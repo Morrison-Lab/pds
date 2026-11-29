@@ -3474,8 +3474,16 @@
    "pds/random-variables#def-pdf"
   ],
   [
+   "pds/distributions#def-laplace",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
    "pds/distributions#def-mixture-component",
    "pds/distributions#def-mixture"
+  ],
+  [
+   "pds/distributions#def-nb",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/distributions#def-offset",
@@ -3498,8 +3506,20 @@
    "mds/sets#def-set"
   ],
   [
+   "pds/distributions#def-poisson",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/distributions#def-poisson",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
    "pds/distributions#def-responsibility",
    "pds/distributions#thm-mixture-posterior"
+  ],
+  [
+   "pds/distributions#def-weibull",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/distributions#def-weibull",
@@ -5827,7 +5847,15 @@
   ],
   [
    "pds/random-variables#def-exponential",
+   "pds/distributions#def-event-rate"
+  ],
+  [
+   "pds/random-variables#def-exponential",
    "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/random-variables#def-exponential",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/random-variables#def-hazard",
@@ -5894,6 +5922,10 @@
    "pds/random-variables#def-pdf"
   ],
   [
+   "pds/random-variables#def-normal",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
    "pds/random-variables#def-normalizing-constant",
    "pds/random-variables#def-kernel"
   ],
@@ -5940,6 +5972,10 @@
   [
    "pds/random-variables#def-uniform",
    "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/random-variables#def-uniform",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/random-variables#def-uniform",

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 00:58:31 (PST)
+Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
@@ -229,7 +229,7 @@ Last modified: 2026-11-29 00:58:31 (PST)
 
 > **NOTE:**
 >
-> **Definition 10 (Uniform distribution on an interval)** The **uniform distribution** on an interval $[\alpha, \beta]$ ([Definition 9](#def-uniform-set) with $\mu$ the length), with $\alpha< \beta$, is the distribution of a random variable $X$, written $X \sim \text{Uniform}(\alpha, \beta)$, that is continuous with [density](#def-pdf) [\[5\]](#ref-wikipedia_continuous_uniform_distribution):
+> **Definition 10 (Uniform distribution on an interval)** The **uniform distribution** on an interval $[\alpha, \beta]$ ([Definition 9](#def-uniform-set) with $\mu$ the length), with $\alpha< \beta$, is the distribution of a [random variable](#def-random-variable) $X$, written $X \sim \text{Uniform}(\alpha, \beta)$, that is continuous with [density](#def-pdf) [\[5\]](#ref-wikipedia_continuous_uniform_distribution):
 >
 > $$f(x) \stackrel{\text{def}}{=}\begin{cases}
 > \frac{1}{\beta- \alpha}, & \alpha\le x \le \beta\\
@@ -360,7 +360,7 @@ Last modified: 2026-11-29 00:58:31 (PST)
 
 > **NOTE:**
 >
-> **Definition 12 (Normal distribution (Gaussian distribution))** A random variable $X$ has the **normal distribution** (or **Gaussian distribution**) with mean parameter $\mu\in \mathbb{R}$ and variance parameter $\sigma^2> 0$, written $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ [\[7\]](#ref-wikipedia_normal_distribution), if $X$ is continuous with [density](#def-pdf):
+> **Definition 12 (Normal distribution (Gaussian distribution))** A [random variable](#def-random-variable) $X$ has the **normal distribution** (or **Gaussian distribution**) with mean parameter $\mu\in \mathbb{R}$ and variance parameter $\sigma^2> 0$, written $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ [\[7\]](#ref-wikipedia_normal_distribution), if $X$ is continuous with [density](#def-pdf):
 >
 > $$\mathbb{p}(X=x) \stackrel{\text{def}}{=}\frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{(x-\mu)^2}{2\sigma^2}}, \quad x \in \mathbb{R}$$
 
@@ -491,7 +491,7 @@ Last modified: 2026-11-29 00:58:31 (PST)
 
 > **NOTE:**
 >
-> **Definition 14 (Exponential distribution)** A random variable $T$ has the **exponential distribution** with rate ${\lambda}> 0$ [\[9\]](#ref-wikipedia_exponential_distribution) if $T$ is continuous with [density](#def-pdf):
+> **Definition 14 (Exponential distribution)** A [random variable](#def-random-variable) $T$ has the **exponential distribution** with [rate](distributions.llms.md#def-event-rate) ${\lambda}> 0$ [\[9\]](#ref-wikipedia_exponential_distribution) if $T$ is continuous with [density](#def-pdf):
 >
 > $$f(t) \stackrel{\text{def}}{=}\begin{cases}
 > {\lambda}\text{e}^{-{\lambda}t}, & t \ge 0 \\
