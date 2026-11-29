@@ -2,15 +2,17 @@
 #### The univariate normal is the case $p = 1$
 
 With $p = 1$, $\vecf{\mean} = (\mean)$, and $\matr{\covmat} = (\ss)$ for $\ss > 0$,
-$\detf{\tau \matr{\covmat}} = \tau \ss$
-([determinant](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant), $p = 1$)
-and the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\matr{\covmat}$ is $\concmat = (1/\ss)$,
-so the [Mahalanobis distance](#def-mahalanobis) satisfies $\mahal(\vx)^2 = (x - \mean)^2 / \ss$, and:
+the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\matr{\covmat}$ is $\concmat = (1/\ss)$,
+so $\concmat / \tau = (1 / (\tau \ss))$
+and $\detf{\concmat / \tau} = 1 / (\tau \ss)$
+([determinant](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#def-determinant), $p = 1$).
+The [Mahalanobis distance](#def-mahalanobis) satisfies $\mahal(\vx)^2 = (x - \mean)^2 / \ss$,
+so the [density](random-variables.qmd#def-pdf) of $\vX$ is:
 
 $$
 \ba
 \p(\vX = \vx)
-&= \frac{1}{\sqrt{\tau \ss}}
+&= \powf{\frac{1}{\tau \ss}}{1/2}
 \ef{-\frac{1}{2} \cd \frac{(x - \mean)^2}{\ss}}
 && \text{(substitute into the multivariate normal density)} \\
 &= \frac{1}{\sdpar\sqrt{\tau}} \ef{-\frac{(x - \mean)^2}{2\ss}}
