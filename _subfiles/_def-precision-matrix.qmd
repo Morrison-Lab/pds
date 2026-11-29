@@ -1,5 +1,5 @@
 :::{#def-precision-matrix}
-#### Concentration matrix (precision matrix)
+#### Concentration matrix, precision matrix
 
 Let $\vX$ be a $p \times 1$ [multivariate Gaussian](#def-mvn) vector.
 The **concentration matrix** $\concmat(\vX)$ of $\vX$ is the $p \times p$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix)
