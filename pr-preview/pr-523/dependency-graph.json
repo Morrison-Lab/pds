@@ -454,6 +454,16 @@
    "url": "https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function"
   },
   {
+   "id": "mds/linear-algebra-definite-matrices#def-positive-definite",
+   "site": "mds",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-positive-definite",
+   "kind": "def",
+   "title": "positive definite",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite"
+  },
+  {
    "id": "mds/linear-algebra-determinants#def-determinant",
    "site": "mds",
    "page": "linear-algebra-determinants",
@@ -472,6 +482,16 @@
    "title": "det product",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-product"
+  },
+  {
+   "id": "mds/linear-algebra-determinants#thm-det-scalar-multiple",
+   "site": "mds",
+   "page": "linear-algebra-determinants",
+   "div": "thm-det-scalar-multiple",
+   "kind": "thm",
+   "title": "det scalar multiple",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-scalar-multiple"
   },
   {
    "id": "mds/linear-algebra-diagonalization#def-block-matrix",
@@ -4995,6 +5015,10 @@
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
+   "mds/linear-algebra-determinants#thm-det-scalar-multiple"
+  ],
+  [
+   "pds/multivariate-gaussian#cor-mvn-mahalanobis",
    "mds/linear-algebra-matrix-multiplication#def-identity-matrix"
   ],
   [
@@ -5107,15 +5131,15 @@
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "pds/multivariate-gaussian#def-mvn",
    "mds/linear-algebra-determinants#def-determinant"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
    "mds/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#def-mvn",
-   "mds/linear-algebra-special-matrices#def-positive-definite"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
