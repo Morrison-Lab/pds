@@ -454,6 +454,16 @@
    "url": "https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function"
   },
   {
+   "id": "mds/linear-algebra-definite-matrices#def-positive-definite",
+   "site": "mds",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-positive-definite",
+   "kind": "def",
+   "title": "positive definite",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite"
+  },
+  {
    "id": "mds/linear-algebra-determinants#thm-det-scalar-multiple",
    "site": "mds",
    "page": "linear-algebra-determinants",
@@ -5083,11 +5093,11 @@
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
-   "mds/linear-algebra-special-matrices#def-determinant"
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
-   "mds/linear-algebra-special-matrices#def-positive-definite"
+   "mds/linear-algebra-special-matrices#def-determinant"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
