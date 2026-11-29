@@ -9,7 +9,7 @@ $$\E{T^k} = \frac{\gammafn(\shape + k)}{\gammafn(\shape) \, \rate^k}$$
 
 ::: proof
 
-The substitution below reduces the [expectation](expectation.qmd#def-expectation) to the [gamma function](#def-gamma-function):
+The substitution below reduces the [expectation](expectation.qmd#def-expectation) to the [gamma function](https://morrison-lab.github.io/mds/calculus-integration.html#def-gamma-function):
 
 $$
 \ba
