@@ -23,7 +23,7 @@ $$
 &= \frac{1}{0.6 \cd 2\pi}
 && \text{(} \tau = 2\pi \text{)}
 \ea
-$$
+$$ {#eq-mvn-bivariate-peak}
 
 which is about
 `r round(1 / (0.6 * 2 * pi), 3)`.

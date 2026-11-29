@@ -17,7 +17,7 @@ $$
 \frac{1}{\detf{\tau \matr{\covmat}}^{1/2}}
 \ef{-\frac{1}{2} \mahal(\vx)^2},
 \quad \vx \in \reals^p
-$$
+$$ {#eq-mvn-density}
 
 where $\tau = 2\pi$ is the [number tau](https://morrison-lab.github.io/mds/algebra-trigonometry.html#rem-tau),
 $\detf{\tau \matr{\covmat}}$ is the

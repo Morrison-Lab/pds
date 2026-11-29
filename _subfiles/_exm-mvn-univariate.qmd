@@ -18,7 +18,7 @@ $$
 &= \frac{1}{\sdpar\sqrt{2\pi}} \ef{-\frac{(x - \mean)^2}{2\ss}}
 && \text{(} \tau = 2\pi \text{)}
 \ea
-$$
+$$ {#eq-mvn-univariate-density}
 
 which is the [normal density](random-variables.qmd#def-normal) $\ndist{\mean, \ss}$.
 <!-- no-figure: an algebraic reduction to the normal density, which random-variables.qmd graphs at its definition -->

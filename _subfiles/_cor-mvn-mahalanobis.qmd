@@ -5,7 +5,7 @@ If $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$, then:
 
 $$
 \p(\vX = \vx) = \frac{1}{(2\pi)^{p/2} \detf{\matr{\covmat}}^{1/2}} \ef{-\frac{\mahal(\vx)^2}{2}}
-$$
+$$ {#eq-mvn-density-expanded}
 
 where $\mahal$ is the Mahalanobis distance to $\vecf{\mean}$ with respect to $\matr{\covmat}$ (@def-mahalanobis).
 So the density is highest at $\vx = \vecf{\mean}$,
@@ -31,7 +31,7 @@ $$
 &= \frac{1}{(2\pi)^{p/2} \detf{\matr{\covmat}}^{1/2}}
 && \text{(} \tau = 2\pi \text{)}
 \ea
-$$
+$$ {#eq-mvn-normalizing-factor}
 
 Substituting this factor into @def-mvn gives the displayed [joint density](random-variables.qmd#def-joint-pdf).
 The function $\mahaldist \mapsto \ef{-\mahaldist^2/2}$ decreases on $\mahaldist \ge 0$,
