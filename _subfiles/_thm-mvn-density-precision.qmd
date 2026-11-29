@@ -1,5 +1,5 @@
 :::{#thm-mvn-density-precision}
-#### The multivariate Gaussian density in terms of the precision matrix
+#### The concentration matrix gives the multivariate Gaussian density without a matrix inverse
 
 If $\vX$ has the [multivariate Gaussian distribution](#def-mvn) $\Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
 and $\matr{\Lambda} = \precision(\vX)$ is its [concentration matrix](#def-precision-matrix),

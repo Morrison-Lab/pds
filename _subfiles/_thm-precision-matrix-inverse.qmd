@@ -1,8 +1,12 @@
 :::{#thm-precision-matrix-inverse}
-#### The precision matrix is the inverse of the variance matrix
+#### The concentration matrix is the inverse of the variance matrix
 
 If $\vX$ has the [multivariate normal distribution](#def-mvn) $\Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
-then $\precision(\vX) = \inv{\matr{\covmat}}$.
+then the [concentration matrix](#def-precision-matrix) of $\vX$ is the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of its [variance matrix](variance-covariance.qmd#def-cov-vec-x):
+
+$$
+\precision(\vX) = \inv{\matr{\covmat}}.
+$$ {#eq-concentration-matrix-inverse}
 
 :::
 

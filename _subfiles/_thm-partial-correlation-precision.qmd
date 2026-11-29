@@ -1,15 +1,15 @@
 :::{#thm-partial-correlation-precision}
-#### The partial correlation from the precision matrix
+#### The partial correlation is a scaled off-diagonal element of the concentration matrix
 
-Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ with $p \ge 2$,
-and let $i \ne j$.
+Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ be a [Gaussian](#def-mvn) vector with at least two elements ($p \ge 2$),
+and let $i$ and $j$ be two different indices ($i \ne j$).
 Then the [partial correlation](#def-partial-correlation) of $X_i$ and $X_j$ given $\vX_{-ij}$ is
 
 $$
 \frac{-\precision(\vX)_{ij}}{\sqrt{\precision(\vX)_{ii}\precision(\vX)_{jj}}},
 $$
 
-where $\precision(\vX)$ is the [precision matrix](#def-precision-matrix) of $\vX$.
+where $\precision(\vX)$ is the [concentration matrix](#def-precision-matrix) of $\vX$.
 
 :::
 

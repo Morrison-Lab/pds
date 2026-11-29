@@ -1,11 +1,17 @@
 :::{#thm-precision-zero-cind}
-#### A zero off-diagonal element of the precision matrix means conditional independence
+#### An off-diagonal element of the concentration matrix is zero exactly when two elements are conditionally independent
 
-Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ with $p \ge 2$,
-and let $i \ne j$.
-The $(i, j)$ element of the [precision matrix](#def-precision-matrix) $\precision(\vX)$ is zero
+Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ be a [Gaussian](#def-mvn) vector with at least two elements ($p \ge 2$),
+and let $i$ and $j$ be two different indices ($i \ne j$).
+The $(i, j)$ element of the [concentration matrix](#def-precision-matrix) $\precision(\vX)$ is zero
 [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) $X_i$ and $X_j$ are [conditionally independent given the continuous random vector](independence.qmd#def-cind-continuous) $\vX_{-ij}$,
-that is, $\vX$ without its $i$th and $j$th elements.
+that is, $\vX$ without its $i$th and $j$th elements:
+
+$$
+\precision(\vX)_{ij} = 0
+\iff
+X_i \ind X_j \mid \vX_{-ij}.
+$$ {#eq-concentration-zero-cind}
 
 :::
 
