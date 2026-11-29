@@ -464,6 +464,26 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite"
   },
   {
+   "id": "mds/linear-algebra-determinants#def-determinant",
+   "site": "mds",
+   "page": "linear-algebra-determinants",
+   "div": "def-determinant",
+   "kind": "def",
+   "title": "determinant",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-determinants.html#def-determinant"
+  },
+  {
+   "id": "mds/linear-algebra-determinants#thm-det-product",
+   "site": "mds",
+   "page": "linear-algebra-determinants",
+   "div": "thm-det-product",
+   "kind": "thm",
+   "title": "det product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-product"
+  },
+  {
    "id": "mds/linear-algebra-determinants#thm-det-scalar-multiple",
    "site": "mds",
    "page": "linear-algebra-determinants",
@@ -562,6 +582,16 @@
    "title": "matrix row",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row"
+  },
+  {
+   "id": "mds/linear-algebra-matrix-multiplication#def-identity-matrix",
+   "site": "mds",
+   "page": "linear-algebra-matrix-multiplication",
+   "div": "def-identity-matrix",
+   "kind": "def",
+   "title": "identity matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-identity-matrix"
   },
   {
    "id": "mds/linear-algebra-matrix-multiplication#def-matrix-mult",
@@ -4981,7 +5011,15 @@
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
+   "mds/linear-algebra-determinants#thm-det-product"
+  ],
+  [
+   "pds/multivariate-gaussian#cor-mvn-mahalanobis",
    "mds/linear-algebra-determinants#thm-det-scalar-multiple"
+  ],
+  [
+   "pds/multivariate-gaussian#cor-mvn-mahalanobis",
+   "mds/linear-algebra-matrix-multiplication#def-identity-matrix"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
@@ -5097,7 +5135,11 @@
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
-   "mds/linear-algebra-special-matrices#def-determinant"
+   "mds/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "pds/multivariate-gaussian#def-mvn",
+   "mds/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
