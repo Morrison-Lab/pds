@@ -6,8 +6,8 @@
 Let $\vX = \tp{(X_1, X_2, X_3)}$ have $\E{\vX} = \matr{0}$ and [concentration matrix](#def-precision-matrix)
 
 $$
-\precision(\vX) = \pmat{2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2}.
-$$
+\concmat(\vX) = \pmat{2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2}.
+$$ {#eq-exm-precision-zero-cind}
 
 By @thm-precision-matrix-inverse, the [variance matrix](variance-covariance.qmd#def-cov-vec-x) is the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of this [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix),
 

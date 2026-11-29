@@ -10,8 +10,8 @@ and the [coprecision](#def-coprecision) of $X_1$ and $X_2$ is $-\rho / (1 - \rho
 so
 
 $$
-\precision(\vX) = \frac{1}{1 - \rho^2} \pmat{1 & -\rho \\ -\rho & 1}.
-$$
+\concmat(\vX) = \frac{1}{1 - \rho^2} \pmat{1 & -\rho \\ -\rho & 1}.
+$$ {#eq-exm-precision-matrix}
 
 This [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) is the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\pmat{1 & \rho \\ \rho & 1}$,
 as [the concentration matrix is the inverse of the variance matrix](#thm-precision-matrix-inverse) says,
@@ -29,7 +29,7 @@ The [off-diagonal entries](https://morrison-lab.github.io/mds/linear-algebra-mat
 Each [diagonal entry](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-diagonal-entry), $1 / (1 - \rho^2)$,
 is at least the [precision](#def-precision) $1 / \Var{X_1} = 1$ of $X_1$ alone,
 and it grows indefinitely as $\abs{\rho} \to 1$.
-If $\rho = 0$, then $\precision(\vX)$ is the [identity matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-identity-matrix),
+If $\rho = 0$, then $\concmat(\vX)$ is the [identity matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-identity-matrix),
 which is [diagonal](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) like $\Varf{\vX}$
 (compare [independent components give a diagonal variance matrix](variance-covariance.qmd#cor-vcov-indpt-diagonal)).
 
