@@ -2028,7 +2028,7 @@
    "page": "multivariate-gaussian",
    "div": "def-precision-matrix",
    "kind": "def",
-   "title": "Precision matrix",
+   "title": "Concentration matrix (precision matrix)",
    "external": false
   },
   {
@@ -2046,7 +2046,7 @@
    "page": "multivariate-gaussian",
    "div": "thm-conditional-mean-precision",
    "kind": "thm",
-   "title": "The conditional mean of one element from the precision matrix",
+   "title": "The conditional mean of one element is linear in the others, with coefficients from the concentration matrix",
    "external": false
   },
   {
@@ -2082,7 +2082,7 @@
    "page": "multivariate-gaussian",
    "div": "thm-mvn-density-precision",
    "kind": "thm",
-   "title": "The multivariate Gaussian density in terms of the precision matrix",
+   "title": "The concentration matrix gives the multivariate Gaussian density without a matrix inverse",
    "external": false
   },
   {
@@ -2118,7 +2118,7 @@
    "page": "multivariate-gaussian",
    "div": "thm-partial-correlation-precision",
    "kind": "thm",
-   "title": "The partial correlation from the precision matrix",
+   "title": "The partial correlation is a scaled off-diagonal element of the concentration matrix",
    "external": false
   },
   {
@@ -2127,7 +2127,7 @@
    "page": "multivariate-gaussian",
    "div": "thm-precision-matrix-inverse",
    "kind": "thm",
-   "title": "The precision matrix is the inverse of the variance matrix",
+   "title": "The concentration matrix is the inverse of the variance matrix",
    "external": false
   },
   {
@@ -2136,7 +2136,7 @@
    "page": "multivariate-gaussian",
    "div": "thm-precision-zero-cind",
    "kind": "thm",
-   "title": "A zero off-diagonal element of the precision matrix means conditional independence",
+   "title": "An off-diagonal element of the concentration matrix is zero exactly when two elements are conditionally independent",
    "external": false
   },
   {
@@ -5031,6 +5031,10 @@
   ],
   [
    "pds/multivariate-gaussian#thm-conditional-mean-precision",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-conditional-mean-precision",
    "pds/multivariate-gaussian#def-precision-matrix"
   ],
   [
@@ -5227,6 +5231,10 @@
   ],
   [
    "pds/multivariate-gaussian#thm-partial-correlation-precision",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-partial-correlation-precision",
    "pds/multivariate-gaussian#def-partial-correlation"
   ],
   [
@@ -5291,6 +5299,10 @@
   ],
   [
    "pds/multivariate-gaussian#thm-precision-matrix-inverse",
+   "pds/multivariate-gaussian#def-precision-matrix"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-precision-matrix-inverse",
    "pds/multivariate-gaussian#thm-mvn-conditional"
   ],
   [
@@ -5332,6 +5344,10 @@
   [
    "pds/multivariate-gaussian#thm-precision-zero-cind",
    "pds/multivariate-gaussian#def-coprecision"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-precision-zero-cind",
+   "pds/multivariate-gaussian#def-mvn"
   ],
   [
    "pds/multivariate-gaussian#thm-precision-zero-cind",
