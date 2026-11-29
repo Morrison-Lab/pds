@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 10:55:53 (PST)
+Last modified: 2026-11-29 11:09:42 (PST)
 
 > **NOTE:**
 >
@@ -597,7 +597,7 @@ print(plot2)
 > \cdot \frac{\Gamma(\rho+ y)}{\Gamma(\rho) \cdot (\rho+ \mu)^y}
 > \cdot \mathopen{}\left(1+\frac{\mu}{\rho}\right)\mathclose{}^{-\rho}$$
 >
-> where $\Gamma$ is the gamma function, which satisfies $\Gamma(x) = (x-1)!$ for positive integers $x$.
+> where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-integration.html#def-gamma-function), which satisfies $\Gamma(x) = (x-1)!$ for positive integers $x$.
 
 > **NOTE:**
 >
@@ -836,20 +836,14 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 8 (Gamma function)** The **gamma function** $\Gamma$ is defined for each $s > 0$ by:
->
-> $$\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du$$
-
-> **NOTE:**
->
-> **Definition 9 (Gamma distribution)** A non-negative [random variable](random-variables.llms.md#def-random-variable) $T$ has the **gamma [distribution](random-variables.llms.md#def-distribution)** with shape $\alpha> 0$ and [rate](#def-event-rate) ${\lambda}> 0$, written $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, if $T$ is [continuous](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf):
+> **Definition 8 (Gamma distribution)** A non-negative [random variable](random-variables.llms.md#def-random-variable) $T$ has the **gamma [distribution](random-variables.llms.md#def-distribution)** with shape $\alpha> 0$ and [rate](#def-event-rate) ${\lambda}> 0$, written $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, if $T$ is [continuous](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf):
 >
 > $$f(t) \stackrel{\text{def}}{=}\begin{cases}
 > \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \, t^{\alpha- 1} \text{e}^{-{\lambda}t}, & t > 0 \\
 > 0, & t \le 0
 > \end{cases}$$
 >
-> where $\Gamma$ is the [gamma function](#def-gamma-function).
+> where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-integration.html#def-gamma-function).
 
 > **NOTE:**
 >
@@ -900,7 +894,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> *Proof*. The substitution below reduces the [expectation](expectation.llms.md#def-expectation) to the [gamma function](#def-gamma-function):
+> *Proof*. The substitution below reduces the [expectation](expectation.llms.md#def-expectation) to the [gamma function](https://morrison-lab.github.io/mds/calculus-integration.html#def-gamma-function):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}}
@@ -992,7 +986,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 10 (Weibull distribution)** A non-negative [random variable](random-variables.llms.md#def-random-variable) $T$ has the **Weibull [distribution](random-variables.llms.md#def-distribution)** with shape $\alpha> 0$ and rate ${\lambda}> 0$ [\[6\]](#ref-wikipedia_weibull_distribution) if its [survival function](random-variables.llms.md#def-surv-fn) is:
+> **Definition 9 (Weibull distribution)** A non-negative [random variable](random-variables.llms.md#def-random-variable) $T$ has the **Weibull [distribution](random-variables.llms.md#def-distribution)** with shape $\alpha> 0$ and rate ${\lambda}> 0$ [\[6\]](#ref-wikipedia_weibull_distribution) if its [survival function](random-variables.llms.md#def-surv-fn) is:
 >
 > $$\mathbb{S}(t) \stackrel{\text{def}}{=}\text{e}^{-{\lambda}t^\alpha}, \quad t \ge 0$$
 
@@ -1122,7 +1116,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 11 (Mixture density)** Let ${\mathbb{p}_1}, \ldots, {\mathbb{p}_K}$ be densities on $\mathbb{R}$, and let $w_1, \ldots, w_K$ be numbers with:
+> **Definition 10 (Mixture density)** Let ${\mathbb{p}_1}, \ldots, {\mathbb{p}_K}$ be densities on $\mathbb{R}$, and let $w_1, \ldots, w_K$ be numbers with:
 >
 > - $w_c \ge 0$ for every $c$, and
 > - $\sum_{c=1}^{K} w_c = 1$.
@@ -1133,7 +1127,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 12 (Mixture component)** The densities ${\mathbb{p}_1}, \ldots, {\mathbb{p}_K}$ in a mixture ([Definition 11](#def-mixture)) are its **components**.
+> **Definition 11 (Mixture component)** The densities ${\mathbb{p}_1}, \ldots, {\mathbb{p}_K}$ in a mixture ([Definition 10](#def-mixture)) are its **components**.
 
 > **NOTE:**
 >
@@ -1141,7 +1135,7 @@ print(plot2)
 >
 > $$\mathbb{p}(C = c,\, X = x) = w_c \, {\mathbb{p}_c}(x), \quad c \in {\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}},$$
 >
-> with ${\mathbb{p}_c}$ and $w_c$ as in [Definition 11](#def-mixture). Then:
+> with ${\mathbb{p}_c}$ and $w_c$ as in [Definition 10](#def-mixture). Then:
 >
 > - $\mathbb{P}(C = c) = w_c$,
 > - for each $c$ with $w_c > 0$, the [conditional density](expectation.llms.md#def-cond-mixed) of $X$ given $C = c$ is ${\mathbb{p}_c}$, and
@@ -1185,7 +1179,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Theorem 17 (The mean of a mixture is the weighted mean of the component means)** If $X$ has density ${\mathbb{p}_{\text{mix}}}$ ([Definition 11](#def-mixture)), and each component ${\mathbb{p}_c}$ has a defined mean $\mu_c = \int_{-\infty}^{\infty} x \, {\mathbb{p}_c}(x)\,dx$, then:
+> **Theorem 17 (The mean of a mixture is the weighted mean of the component means)** If $X$ has density ${\mathbb{p}_{\text{mix}}}$ ([Definition 10](#def-mixture)), and each component ${\mathbb{p}_c}$ has a defined mean $\mu_c = \int_{-\infty}^{\infty} x \, {\mathbb{p}_c}(x)\,dx$, then:
 >
 > $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \sum_{c=1}^{K} w_c \, \mu_c$$
 
@@ -1231,7 +1225,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 13 (Responsibility of a mixture component)** In the setting of [Theorem 18](#thm-mixture-posterior), the conditional probability $\mathbb{P}(C = c \mid X = x)$ is called, in machine learning, the **responsibility** of component $c$ for $x$.
+> **Definition 12 (Responsibility of a mixture component)** In the setting of [Theorem 18](#thm-mixture-posterior), the conditional probability $\mathbb{P}(C = c \mid X = x)$ is called, in machine learning, the **responsibility** of component $c$ for $x$.
 
 > **NOTE:**
 >
@@ -1263,7 +1257,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 19 (The negative binomial as a continuous mixture)** The [negative binomial distribution](#def-nb) is a mixture of Poisson distributions with a continuum of components, one for each mean ${\lambda}> 0$: its PMF is $\mathbb{P}(Y = y) = \int_0^\infty g({\lambda})\,\frac{{\lambda}^y e^{-{\lambda}}}{y!}\,d{\lambda}$, where the gamma density $g$ plays the role of the mixing weights and the integral replaces the sum in [Definition 11](#def-mixture) (see the proof of [Theorem 11](#thm-nb)).
+> **Example 19 (The negative binomial as a continuous mixture)** The [negative binomial distribution](#def-nb) is a mixture of Poisson distributions with a continuum of components, one for each mean ${\lambda}> 0$: its PMF is $\mathbb{P}(Y = y) = \int_0^\infty g({\lambda})\,\frac{{\lambda}^y e^{-{\lambda}}}{y!}\,d{\lambda}$, where the gamma density $g$ plays the role of the mixing weights and the integral replaces the sum in [Definition 10](#def-mixture) (see the proof of [Theorem 11](#thm-nb)).
 
 > **NOTE:**
 >
@@ -1369,12 +1363,11 @@ The value of `dbinom(2, size = 3, prob = 1 / 2)` is $3/8 = 0.375$, which matches
 - [Definition 5 (Offset)](#def-offset)
 - [Definition 6 (Negative binomial distribution)](#def-nb)
 - [Definition 7 (Laplace distribution)](#def-laplace)
-- [Definition 8 (Gamma function)](#def-gamma-function)
-- [Definition 9 (Gamma distribution)](#def-gamma)
-- [Definition 10 (Weibull distribution)](#def-weibull)
-- [Definition 11 (Mixture density)](#def-mixture)
-- [Definition 12 (Mixture component)](#def-mixture-component)
-- [Definition 13 (Responsibility of a mixture component)](#def-responsibility)
+- [Definition 8 (Gamma distribution)](#def-gamma)
+- [Definition 9 (Weibull distribution)](#def-weibull)
+- [Definition 10 (Mixture density)](#def-mixture)
+- [Definition 11 (Mixture component)](#def-mixture-component)
+- [Definition 12 (Responsibility of a mixture component)](#def-responsibility)
 
 # References
 

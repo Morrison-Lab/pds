@@ -384,6 +384,16 @@
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous"
   },
   {
+   "id": "mds/calculus-integration#def-gamma-function",
+   "site": "mds",
+   "page": "calculus-integration",
+   "div": "def-gamma-function",
+   "kind": "def",
+   "title": "gamma function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-gamma-function"
+  },
+  {
    "id": "mds/calculus-integration#def-integrand",
    "site": "mds",
    "page": "calculus-integration",
@@ -972,15 +982,6 @@
    "div": "def-gamma",
    "kind": "def",
    "title": "Gamma distribution",
-   "external": false
-  },
-  {
-   "id": "pds/distributions#def-gamma-function",
-   "site": "pds",
-   "page": "distributions",
-   "div": "def-gamma-function",
-   "kind": "def",
-   "title": "Gamma function",
    "external": false
   },
   {
@@ -3514,11 +3515,11 @@
   ],
   [
    "pds/distributions#def-gamma",
-   "pds/distributions#def-event-rate"
+   "mds/calculus-integration#def-gamma-function"
   ],
   [
    "pds/distributions#def-gamma",
-   "pds/distributions#def-gamma-function"
+   "pds/distributions#def-event-rate"
   ],
   [
    "pds/distributions#def-gamma",
@@ -3551,6 +3552,10 @@
   [
    "pds/distributions#def-mixture-component",
    "pds/distributions#def-mixture"
+  ],
+  [
+   "pds/distributions#def-nb",
+   "mds/calculus-integration#def-gamma-function"
   ],
   [
    "pds/distributions#def-nb",
@@ -3638,7 +3643,7 @@
   ],
   [
    "pds/distributions#thm-gamma-moments",
-   "pds/distributions#def-gamma-function"
+   "mds/calculus-integration#def-gamma-function"
   ],
   [
    "pds/distributions#thm-gamma-moments",
