@@ -3,7 +3,7 @@
 
 For the number of heads $X$ in two fair coin flips
 (@exm-random-variable),
-the [distribution](#def-distribution) of $X$ assigns to the set $A = \set{1, 2}$ the probability
+the [distribution](#def-distribution) of $X$ assigns to the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A = \set{1, 2}$ the [probability](probability-basics.qmd#def-probability)
 
 $$
 \begin{aligned}
@@ -13,7 +13,7 @@ $$
 \end{aligned}
 $$
 
-since exactly the outcomes $HH$, $HT$ and $TH$ have at least one head.
+since exactly the [outcomes](probability-basics.qmd#def-outcome) $HH$, $HT$ and $TH$ have at least one head.
 
 <!-- no-figure: the example computes one probability of one set, so there is nothing to plot -->
 
