@@ -2,7 +2,7 @@
 #### Multivariate normal distribution (multivariate Gaussian distribution)
 
 A $p \times 1$ random vector $\vX = \tp{(X_1, \ldots, X_p)}$
-has the **multivariate normal distribution**
+has the **multivariate normal [distribution](random-variables.qmd#def-distribution)**
 (or **multivariate Gaussian distribution**)
 with mean parameter $\vecf{\mean} \in \reals^p$
 and variance parameter $\matr{\covmat}$,
