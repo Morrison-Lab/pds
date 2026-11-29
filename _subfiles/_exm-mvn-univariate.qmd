@@ -4,13 +4,13 @@
 With $p = 1$, $\vecf{\mean} = (\mean)$, and $\matr{\covmat} = (\ss)$ for $\ss > 0$,
 $\detf{\tau \matr{\covmat}} = \tau \ss$
 ([determinant](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant), $p = 1$)
-and the inverse of $\matr{\covmat}$ is $\concmat = (1/\ss)$,
+and the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\matr{\covmat}$ is $\concmat = (1/\ss)$,
 so the [Mahalanobis distance](#def-mahalanobis) satisfies $\mahal(\vx)^2 = (x - \mean)^2 / \ss$, and:
 
 $$
 \ba
 \p(\vX = \vx)
-&= (\tau \ss)^{-1/2}
+&= \frac{1}{\sqrt{\tau \ss}}
 \ef{-\frac{1}{2} \cd \frac{(x - \mean)^2}{\ss}}
 && \text{(substitute into the multivariate normal density)} \\
 &= \frac{1}{\sdpar\sqrt{\tau}} \ef{-\frac{(x - \mean)^2}{2\ss}}
@@ -21,5 +21,6 @@ $$
 $$
 
 which is the [normal density](random-variables.qmd#def-normal) $\ndist{\mean, \ss}$.
+<!-- no-figure: an algebraic reduction to the normal density, which random-variables.qmd graphs at its definition -->
 
 :::

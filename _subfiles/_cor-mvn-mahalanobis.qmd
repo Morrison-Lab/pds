@@ -21,21 +21,19 @@ using the [determinant of a scalar multiple](https://morrison-lab.github.io/mds/
 
 $$
 \ba
-\detf{\tau \matr{\covmat}}^{-1/2}
-&= \paren{\tau^p \detf{\matr{\covmat}}}^{-1/2}
+\frac{1}{\detf{\tau \matr{\covmat}}^{1/2}}
+&= \frac{1}{\powf{\tau^p \detf{\matr{\covmat}}}{1/2}}
 && \text{(determinant of a scalar multiple)} \\
-&= \paren{\tau^p}^{-1/2} \detf{\matr{\covmat}}^{-1/2}
+&= \frac{1}{\powf{\tau^p}{1/2} \detf{\matr{\covmat}}^{1/2}}
 && \text{(power of a product)} \\
-&= \tau^{-p/2} \detf{\matr{\covmat}}^{-1/2}
-&& \text{(power of a power)} \\
 &= \frac{1}{\tau^{p/2} \detf{\matr{\covmat}}^{1/2}}
-&& \text{(negative exponent)} \\
+&& \text{(power of a power)} \\
 &= \frac{1}{(2\pi)^{p/2} \detf{\matr{\covmat}}^{1/2}}
 && \text{(} \tau = 2\pi \text{)}
 \ea
 $$
 
-Substituting this factor into @def-mvn gives the displayed density.
+Substituting this factor into @def-mvn gives the displayed [joint density](random-variables.qmd#def-joint-pdf).
 The function $\mahaldist \mapsto \ef{-\mahaldist^2/2}$ decreases on $\mahaldist \ge 0$,
 and by @lem-mahalanobis-nonneg, $\mahal(\vx) = 0$ only at $\vx = \vecf{\mean}$.
 
