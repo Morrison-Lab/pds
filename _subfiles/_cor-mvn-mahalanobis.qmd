@@ -17,7 +17,7 @@ and is the same at every $\vx$ with the same $\mahal(\vx)$.
 ::: proof
 
 In @def-mvn, $\concmat = \invn{\matr{\covmat}}$,
-so $\concmat \matr{\covmat}$ is the identity matrix $\matr{I}$.
+so $\concmat \matr{\covmat}$ is the [identity matrix](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-identity-matrix) $\matr{I}$.
 By the [determinant of a product](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-product),
 $\detf{\concmat} \detf{\matr{\covmat}} = \detf{\matr{I}} = 1$,
 so $\detf{\concmat} = 1 / \detf{\matr{\covmat}}$.
