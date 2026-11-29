@@ -1,7 +1,7 @@
 :::{#def-exponential}
 #### Exponential distribution
 
-A random variable $T$ has the **exponential distribution** with rate $\rate > 0$
+A [random variable](#def-random-variable) $T$ has the **exponential distribution** with rate $\rate > 0$
 [@wikipedia_exponential_distribution]
 if $T$ is continuous with [density](#def-pdf):
 
