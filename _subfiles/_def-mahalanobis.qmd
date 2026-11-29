@@ -2,11 +2,14 @@
 #### Mahalanobis distance
 
 For a $p \times p$ positive definite matrix $\matr{\covmat}$
+with [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) $\concmat$,
 and $\vx, \vecf{\mean} \in \reals^p$,
-the **Mahalanobis distance** from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$ is:
+the **Mahalanobis distance** $\mahal(\vx)$ from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$ is:
 
 $$
-\mahal(\vx) \eqdef \sqrt{\tp{(\vx - \vecf{\mean})} \matr{\covmat}^{-1} (\vx - \vecf{\mean})}
-$$
+\mahal(\vx) \eqdef \sqrt{\qform{\concmat}{\deviationv}}
+$$ {#eq-mahalanobis}
+
+where $\deviationv$ is the [deviation](variance-covariance.qmd#def-deviation) $\devof{\vx}{\vecf{\mean}}$ of $\vx$ from $\vecf{\mean}$.
 
 :::

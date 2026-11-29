@@ -1,8 +1,8 @@
 :::{#lem-mahalanobis-nonneg}
-#### The quadratic form in the multivariate normal density is non-negative
+#### The quadratic form of the inverse of a positive definite matrix is non-negative
 
-If $\matr{\covmat}$ is a $p \times p$ positive definite matrix
-and $\vx, \vecf{\mean} \in \reals^p$, then
+If $\matr{\covmat}$ is a $p \times p$ [positive definite matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-definite)
+and $\vx, \vecf{\mean} \in \reals^p$, then the [quadratic form](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-quadratic-form) of the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) $\inv{\matr{\covmat}}$ at $\vx - \vecf{\mean}$ is non-negative,
 
 $$\tp{(\vx - \vecf{\mean})} \matr{\covmat}^{-1} (\vx - \vecf{\mean}) \ge 0,$$
 

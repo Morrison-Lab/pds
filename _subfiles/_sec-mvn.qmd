@@ -1,3 +1,13 @@
+{{< include pds/_subfiles/_lem-mahalanobis-nonneg.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_def-mahalanobis.qmd >}}
+
+{{< include pds/_subfiles/_rem-mahalanobis-notes.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/_def-mvn.qmd >}}
 
 {{< slidebreak >}}
@@ -19,16 +29,6 @@
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_exm-mvn-univariate.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_lem-mahalanobis-nonneg.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_def-mahalanobis.qmd >}}
-
-{{< include pds/_subfiles/_rem-mahalanobis-notes.qmd >}}
 
 {{< slidebreak >}}
 
