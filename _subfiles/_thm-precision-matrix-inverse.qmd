@@ -13,7 +13,7 @@ $$ {#eq-concentration-matrix-inverse}
 ::: proof
 
 By @thm-mvn-moments, the [variance matrix](variance-covariance.qmd#def-cov-vec-x) of $\vX$ is $\Varf{\vX} = \matr{\covmat}$,
-which is [positive definite](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite) by @def-mvn.
+which [is positive definite](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite) by @def-mvn.
 So by the [definition of the concentration matrix](variance-covariance.qmd#def-precision-matrix), $\concmat(\vX) = \inv{\Varf{\vX}} = \inv{\matr{\covmat}}$.
 
 :::

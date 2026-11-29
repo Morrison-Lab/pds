@@ -3,17 +3,17 @@
 
 <!-- no-figure: a single 2 x 2 matrix and its inverse; nothing to plot -->
 
-Let $\vX = \tp{(X_1, X_2)}$ be any random vector,
-Gaussian or not,
+Let $\vX = \tp{(X_1, X_2)}$ be a [random vector](random-variables.qmd#def-random-variable),
+with any [joint distribution](random-variables.qmd#def-distribution),
 whose [variance matrix](#def-cov-vec-x) is
 
 $$
 \Varf{\vX} = \pmat{1 & \rho \\ \rho & 1}
-$$
+$$ {#eq-exm-precision-matrix-vcov}
 
 with $\abs{\rho} < 1$,
 so that $X_1$ and $X_2$ each have [variance](#def-variance) 1 and [correlation](#def-correlation) $\rho$.
-This matrix is [positive definite](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-definite):
+This [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) [is positive definite](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-definite):
 for every nonzero vector $\va = \tp{(a_1, a_2)}$,
 
 $$
@@ -26,7 +26,8 @@ $$
 &> 0
 && \text{(} 1 - \rho^2 > 0 \text{, and } a_2 = 0 \text{ forces } a_1 \ne 0 \text{)}
 \ea
-$$
+$$ {#eq-exm-precision-matrix-pd}
+
 Its [concentration matrix](#def-precision-matrix) is
 
 $$
@@ -44,7 +45,7 @@ $$
 &= \matr{I}_2
 && \text{(simplify)}
 \ea
-$$
+$$ {#eq-exm-precision-matrix-check}
 
 The [off-diagonal entries](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-off-diagonal-entry) have the opposite sign of $\rho$.
 Each [diagonal entry](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-diagonal-entry), $1 / (1 - \rho^2)$,
