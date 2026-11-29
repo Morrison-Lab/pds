@@ -1,11 +1,11 @@
 :::{#exm-mvn-density-precision}
-#### A bivariate Gaussian density from its precision matrix
+#### A bivariate Gaussian density from its concentration matrix
 
 <!-- no-figure: @exm-mvn-bivariate already plots this density -->
 
 Take the [Gaussian](#def-mvn) vector $\vX \sim \Normal_2\paren{\vzero, \matr{\covmat}}$ of @exm-mvn-bivariate,
 with $\matr{\covmat} = \pmat{1 & 0.8 \\ 0.8 & 1}$.
-By @exm-precision-matrix with $\rho = 0.8$, its [precision matrix](#def-precision-matrix) is
+By @exm-precision-matrix with $\rho = 0.8$, its [concentration matrix](#def-precision-matrix) is
 
 $$
 \matr{\Lambda} = \frac{1}{0.36} \pmat{1 & -0.8 \\ -0.8 & 1},
@@ -40,7 +40,7 @@ which is about
 `r round(exp(-5 / 9) / (0.6 * 2 * pi), 3)`.
 At $\vx = \vzero$ the [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) is $0$,
 and the density is $1 / (0.6 \cd 2\pi)$, the peak value that @exm-mvn-bivariate found from $\matr{\covmat}$.
-Written with the precision matrix, the density needs no [matrix inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse),
+Written with the concentration matrix, the density needs no [matrix inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse),
 because $\matr{\Lambda}$ appears in the density as it is.
 
 :::

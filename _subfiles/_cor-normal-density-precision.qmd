@@ -17,7 +17,7 @@ $$
 By @exm-mvn-univariate, $X$ is the case $p = 1$ of the [multivariate Gaussian distribution](#def-mvn), with $\matr{\covmat} = (\ss)$.
 By [the mean and variance of the Gaussian distribution](random-variables.qmd#thm-normal-moments), $\Var{X} = \ss$,
 so the [precision](variance-covariance.qmd#def-precision) of $X$ is $1 / \ss = \precision$.
-By @thm-precision-matrix-inverse, the [precision matrix](#def-precision-matrix) of $X$ is the $1 \times 1$ [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $(\ss)$,
+By @thm-precision-matrix-inverse, the [concentration matrix](#def-precision-matrix) of $X$ is the $1 \times 1$ [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $(\ss)$,
 which is $\matr{\Lambda} = (\precision)$,
 so by @thm-mvn-density-precision with $p = 1$:
 

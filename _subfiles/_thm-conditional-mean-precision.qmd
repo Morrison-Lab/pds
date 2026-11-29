@@ -1,7 +1,7 @@
 :::{#thm-conditional-mean-precision}
-#### The conditional mean of one element from the precision matrix
+#### The conditional mean of one element is linear in the others, with coefficients from the concentration matrix
 
-Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ with $p \ge 2$,
+Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ be a [Gaussian](#def-mvn) vector with at least two elements ($p \ge 2$),
 let $\vX_{-i}$ be $\vX$ without its $i$th element,
 and let $\vx_{-i}$ be a fixed value of $\vX_{-i}$.
 Then
@@ -12,7 +12,7 @@ $$
 $$
 
 and $\condVar{X_i}{\vX_{-i} = \vx_{-i}} = 1 / \precision(\vX)_{ii}$,
-where $\precision(\vX)$ is the [precision matrix](#def-precision-matrix) of $\vX$.
+where $\precision(\vX)$ is the [concentration matrix](#def-precision-matrix) of $\vX$.
 
 :::
 
