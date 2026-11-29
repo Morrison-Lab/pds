@@ -1,7 +1,7 @@
 :::{#def-nb}
 #### Negative binomial distribution
 
-A random variable $Y$ has the **negative binomial distribution**
+A [random variable](random-variables.qmd#def-random-variable) $Y$ has the **negative binomial distribution**
 with mean $\mean > 0$ and overdispersion parameter $\overdisp > 0$,
 written $Y \sim \NegBin(\mean, \overdisp)$
 [@wikipedia_negative_binomial_distribution],
