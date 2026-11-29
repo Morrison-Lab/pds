@@ -1,7 +1,7 @@
 :::{#def-poisson}
 #### Poisson distribution
 
-A [random variable](random-variables.qmd#def-random-variable) $Y$ has the **Poisson distribution** with mean parameter $\mean > 0$,
+A [random variable](random-variables.qmd#def-random-variable) $Y$ has the **Poisson distribution** with [mean](expectation.qmd#def-expectation) parameter $\mean > 0$,
 written $Y \sim \Pois(\mean)$
 [@wikipedia_poisson_distribution],
 if:
