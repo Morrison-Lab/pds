@@ -92,6 +92,8 @@
 
 {{< include pds/_subfiles/_exm-precision-matrix.qmd >}}
 
+{{< include pds/_subfiles/_rem-precision-concentration.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_thm-mvn-density-precision.qmd >}}

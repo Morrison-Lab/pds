@@ -1,0 +1,15 @@
+:::{#rem-precision-concentration}
+#### The precision is the one-variable concentration matrix
+
+When $\vX$ has a single element ($p = 1$),
+its [variance matrix](variance-covariance.qmd#def-cov-vec-x) is the $1 \times 1$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) holding $\Var{X_1}$,
+so by @thm-precision-matrix-inverse its [concentration matrix](#def-precision-matrix) is the $1 \times 1$ matrix holding the [precision](variance-covariance.qmd#def-precision) $\precision(X_1)$
+[@wikipedia_precision_statistics].
+That is why the precision and the concentration matrix are written with one letter in its Greek and Latin forms, $\precision$ and $\concmat$.
+Sources do not usually call the [scalar](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-scalar) precision a "concentration",
+but some call a parameter that plays the role of a precision a concentration parameter:
+the concentration parameter of the von Mises [distribution](random-variables.qmd#def-distribution)
+"is analogous to the inverse [variance](variance-covariance.qmd#def-variance) (precision) for the Gaussian" <!-- check-term-links: allow: verbatim Bishop quote, where inverse means reciprocal -->
+[@bishop2006prml, Section 2.3.8, page 108].
+
+:::
