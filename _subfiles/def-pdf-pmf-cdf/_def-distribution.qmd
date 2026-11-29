@@ -1,0 +1,10 @@
+:::{#def-distribution}
+#### Distribution, probability distribution
+
+The **distribution**, or **probability distribution**, of a [random variable](#def-random-variable) $X$
+is the [function](https://morrison-lab.github.io/mcs/chapters/functional-programming.html#def-function) that assigns to each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A \subseteq \reals$
+for which $\{X \in A\}$ is an [event](probability-basics.qmd#def-event)
+the [probability](probability-basics.qmd#def-probability) $\Pr(X \in A)$
+[@wikipedia_probability_distribution].
+
+:::
