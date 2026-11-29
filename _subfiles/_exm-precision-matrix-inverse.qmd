@@ -1,0 +1,16 @@
+:::{#exm-precision-matrix-inverse}
+#### The concentration matrix of a bivariate Gaussian vector
+
+<!-- no-figure: a single 2 x 2 matrix; nothing to plot -->
+
+Let $\vX = \tp{(X_1, X_2)} \sim \Normal_2\paren{\matr{0}, \pmat{1 & \rho \\ \rho & 1}}$
+with $\abs{\rho} < 1$.
+By @thm-precision-matrix-inverse,
+the [concentration matrix](variance-covariance.qmd#def-precision-matrix) of $\vX$ is the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\pmat{1 & \rho \\ \rho & 1}$,
+which [an example on the variance page](variance-covariance.qmd#exm-precision-matrix) computes:
+
+$$
+\concmat(\vX) = \frac{1}{1 - \rho^2} \pmat{1 & -\rho \\ -\rho & 1}.
+$$
+
+:::

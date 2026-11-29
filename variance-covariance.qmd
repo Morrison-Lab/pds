@@ -309,6 +309,16 @@ reticulate::py_require(python_packages)
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/_def-precision-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-precision-matrix.qmd >}}
+
+{{< include pds/_subfiles/_rem-precision-concentration.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/_thm-cor-bounds.qmd >}}
 
 {{< include pds/_subfiles/_exm-cor-auto.qmd >}}

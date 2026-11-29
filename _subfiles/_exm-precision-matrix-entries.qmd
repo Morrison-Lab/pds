@@ -1,0 +1,14 @@
+:::{#exm-precision-matrix-entries}
+#### The entries of a bivariate Gaussian concentration matrix
+
+<!-- no-figure: a single 2 x 2 matrix; nothing to plot -->
+
+Let $\vX = \tp{(X_1, X_2)} \sim \Normal_2\paren{\matr{0}, \pmat{1 & \rho \\ \rho & 1}}$
+with $\abs{\rho} < 1$.
+By @exm-precision-matrix-inverse, the [concentration matrix](variance-covariance.qmd#def-precision-matrix) of $\vX$ has diagonal entries $1 / (1 - \rho^2)$
+and off-diagonal entries $-\rho / (1 - \rho^2)$.
+These match @thm-precision-matrix-entries:
+by @exm-conditional-precision, the [conditional precision](#def-conditional-precision) of each element given the other is $1 / (1 - \rho^2)$,
+and by @exm-coprecision, the [coprecision](#def-coprecision) of $X_1$ and $X_2$ is $-\rho / (1 - \rho^2)$.
+
+:::
