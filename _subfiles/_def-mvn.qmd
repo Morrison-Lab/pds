@@ -19,7 +19,7 @@ $$
 \quad \vx \in \reals^p
 $$
 
-where $\tau = 2\pi$,
+where $\tau = 2\pi$ is the [number tau](https://morrison-lab.github.io/mds/algebra-trigonometry.html#rem-tau),
 $\detf{\tau \matr{\covmat}}$ is the
 [determinant](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant)
 of $\tau \matr{\covmat}$,
