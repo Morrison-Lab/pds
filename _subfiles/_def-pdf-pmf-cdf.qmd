@@ -1,3 +1,11 @@
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_def-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-distribution.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/def-pdf-pmf-cdf/_def-pmf.qmd >}}
 
 {{< slidebreak >}}

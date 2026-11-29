@@ -1,0 +1,20 @@
+:::{#exm-distribution}
+#### Distribution of the number of heads
+
+For the number of heads $X$ in two fair coin flips
+(@exm-random-variable),
+the [distribution](#def-distribution) of $X$ assigns to the set $A = \set{1, 2}$ the probability
+
+$$
+\begin{aligned}
+\Pr(X \in A)
+&= \Pr(\set{HH, HT, TH}) \\
+&= \tfrac{3}{4}
+\end{aligned}
+$$
+
+since exactly the outcomes $HH$, $HT$ and $TH$ have at least one head.
+
+<!-- no-figure: the example computes one probability of one set, so there is nothing to plot -->
+
+:::
