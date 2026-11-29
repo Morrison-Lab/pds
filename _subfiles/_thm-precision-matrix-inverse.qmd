@@ -5,7 +5,7 @@ If $\vX$ has the [multivariate normal distribution](#def-mvn) $\Normal_p\paren{\
 then the [concentration matrix](#def-precision-matrix) of $\vX$ is the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of its [variance matrix](variance-covariance.qmd#def-cov-vec-x):
 
 $$
-\precision(\vX) = \inv{\matr{\covmat}}.
+\concmat(\vX) = \inv{\matr{\covmat}}.
 $$ {#eq-concentration-matrix-inverse}
 
 :::

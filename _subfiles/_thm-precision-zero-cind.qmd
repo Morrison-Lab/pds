@@ -3,12 +3,12 @@
 
 Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ be a [Gaussian](#def-mvn) vector with at least two elements ($p \ge 2$),
 and let $i$ and $j$ be two different indices ($i \ne j$).
-The $(i, j)$ element of the [concentration matrix](#def-precision-matrix) $\precision(\vX)$ is zero
+The $(i, j)$ element of the [concentration matrix](#def-precision-matrix) $\concmat(\vX)$ is zero
 [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) $X_i$ and $X_j$ are [conditionally independent given the continuous random vector](independence.qmd#def-cind-continuous) $\vX_{-ij}$,
 that is, $\vX$ without its $i$th and $j$th elements:
 
 $$
-\precision(\vX)_{ij} = 0
+\concmat(\vX)_{ij} = 0
 \iff
 X_i \ind X_j \mid \vX_{-ij}.
 $$ {#eq-concentration-zero-cind}
@@ -17,7 +17,7 @@ $$ {#eq-concentration-zero-cind}
 
 ::: proof
 
-By @thm-precision-matrix-inverse, the $(i, j)$ element of $\precision(\vX)$ is the [coprecision](#def-coprecision) of $X_i$ and $X_j$ given $\vX_{-ij} = \vx_{-ij}$.
+By @thm-precision-matrix-inverse, the $(i, j)$ element of $\concmat(\vX)$ is the [coprecision](#def-coprecision) of $X_i$ and $X_j$ given $\vX_{-ij} = \vx_{-ij}$.
 Write $v_i$ and $v_j$ for the [conditional variances](variance-covariance.qmd#def-cond-variance) of $X_i$ and $X_j$ given $\vX_{-ij} = \vx_{-ij}$,
 and $c_{ij}$ for their [conditional covariance](variance-covariance.qmd#def-cond-cov).
 By @thm-mvn-conditional, given $\vX_{-ij} = \vx_{-ij}$,

@@ -2,7 +2,7 @@
 #### Concentration matrix (precision matrix)
 
 Let $\vX$ be a $p \times 1$ [multivariate Gaussian](#def-mvn) vector.
-The **concentration matrix** $\precision(\vX)$ of $\vX$ is the $p \times p$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix)
+The **concentration matrix** $\concmat(\vX)$ of $\vX$ is the $p \times p$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix)
 whose $i$th [diagonal](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-diagonal-entry) element is the [conditional precision](#def-conditional-precision) of $X_i$ given $\vX_{-i}$,
 and whose $(i, j)$ element, for $i \ne j$, is the [coprecision](#def-coprecision) of $X_i$ and $X_j$ given $\vX_{-ij}$.
 The concentration matrix is also called the **precision matrix**

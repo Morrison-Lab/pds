@@ -7,13 +7,13 @@ Let $\vX = \tp{(X_1, X_2, X_3)}$ be the [Gaussian](#def-normal) vector of @exm-p
 with
 
 $$
-\precision(\vX) = \pmat{2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2}.
+\concmat(\vX) = \pmat{2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2}.
 $$
 
 By @thm-partial-correlation-precision, the [partial correlation](#def-partial-correlation) of $X_1$ and $X_2$ given $X_3$ is
 
 $$
-\frac{-\precision(\vX)_{12}}{\sqrt{\precision(\vX)_{11}\precision(\vX)_{22}}}
+\frac{-\concmat(\vX)_{12}}{\sqrt{\concmat(\vX)_{11}\concmat(\vX)_{22}}}
 = \frac{1}{\sqrt{2 \cdot 2}}
 = \frac{1}{2},
 $$
