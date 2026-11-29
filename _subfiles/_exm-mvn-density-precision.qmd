@@ -8,21 +8,21 @@ with $\matr{\covmat} = \pmat{1 & 0.8 \\ 0.8 & 1}$.
 By @exm-precision-matrix with $\rho = 0.8$, its [concentration matrix](#def-precision-matrix) is
 
 $$
-\matr{\Lambda} = \frac{1}{0.36} \pmat{1 & -0.8 \\ -0.8 & 1},
-$$
+\concmat = \frac{1}{0.36} \pmat{1 & -0.8 \\ -0.8 & 1},
+$$ {#eq-mvn-density-precision-concmat}
 
-so $\detf{\matr{\Lambda}} = (1 - 0.8^2) / 0.36^2 = 1 / 0.36$.
+so $\detf{\concmat} = (1 - 0.8^2) / 0.36^2 = 1 / 0.36$.
 At $\vx = \tp{(1, 1)}$, the [quadratic form](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-quadratic-form) is
 
 $$
 \ba
-\tp{\vx} \matr{\Lambda} \vx
+\qform{\concmat}{\vx}
 &= \frac{1}{0.36} (1 - 0.8 - 0.8 + 1)
 && \text{(multiply out)} \\
 &= \frac{0.4}{0.36} = \frac{10}{9}
 && \text{(simplify)}
 \ea
-$$
+$$ {#eq-mvn-density-precision-qform}
 
 so by @thm-mvn-density-precision the [density](random-variables.qmd#def-pdf) there is
 
@@ -41,6 +41,6 @@ which is about
 At $\vx = \vzero$ the [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) is $0$,
 and the density is $1 / (0.6 \cd 2\pi)$, the peak value that @exm-mvn-bivariate found from $\matr{\covmat}$.
 Written with the concentration matrix, the density needs no [matrix inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse),
-because $\matr{\Lambda}$ appears in the density as it is.
+because $\concmat$ appears in the density as it is.
 
 :::
