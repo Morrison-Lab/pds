@@ -13,7 +13,7 @@ form an [ellipse](https://morrison-lab.github.io/mds/linear-algebra-vectors.html
 stretched along $\tp{(1, 1)}$, with half-length $\sqrt{3}$,
 and squeezed along $\tp{(1, -1)}$, with half-length $1$
 ([elliptical contours of the Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#exm-mahalanobis-eigen)).
-So the density is [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) on that ellipse,
+So the density is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) on that ellipse,
 and is higher inside it than outside it.
 The ellipse leans along $\tp{(1, 1)}$:
 $X_1$ and $X_2$ tend to be large together,
@@ -114,7 +114,7 @@ if (mh_is_html) {
 
 The contours of the [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) at $1$ and $2$ for @exm-mvn-density-mahalanobis,
 where the $\Normal_2\paren{\vzero, \matr{\covmat}}$ [density](random-variables.qmd#def-pdf)
-is [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function).
+is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function).
 The dots are the [points](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-real-coordinate-space) $\sqrt{3}\,\vecf{q}_1$ and $\vecf{q}_2$
 on the inner [ellipse](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-ellipse).
 [A 3D surface plot of the same distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#fig-mahalanobis-eigen-3d) is in mds.
