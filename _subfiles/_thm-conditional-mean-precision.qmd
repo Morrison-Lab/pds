@@ -9,7 +9,7 @@ Then
 $$
 \condE{X_i}{\vX_{-i} = \vx_{-i}}
 = \mean_i - \sum_{j \ne i} \frac{\concmat(\vX)_{ij}}{\concmat(\vX)_{ii}} \devof{x_j}{\mean_j},
-$$
+$$ {#eq-thm-conditional-mean-precision-1}
 
 and $\condVar{X_i}{\vX_{-i} = \vx_{-i}} = 1 / \concmat(\vX)_{ii}$,
 where $\concmat(\vX)$ is the [concentration matrix](#def-precision-matrix) of $\vX$.
@@ -54,13 +54,13 @@ $$
 &= -\frac{\matr{\Omega}_{21}}{\concmat(\vX)_{ii}}.
 && \text{(} \matr{S} = 1 / \concmat(\vX)_{ii} \text{)}
 \ea
-$$
+$$ {#eq-thm-conditional-mean-precision-2}
 
 The elements of $\matr{\Omega}_{21}$ are $\concmat(\vX)_{ij}$ for $j \ne i$,
 so the conditional mean is
 
 $$
 \mean_i - \sum_{j \ne i} \frac{\concmat(\vX)_{ij}}{\concmat(\vX)_{ii}} \devof{x_j}{\mean_j}.
-$$
+$$ {#eq-thm-conditional-mean-precision-3}
 
 :::

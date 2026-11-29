@@ -17,7 +17,7 @@ the [concentration matrix](#def-precision-matrix) is the [inverse](https://morri
 
 $$
 \concmat(\vX) = \pmat{3/2 & 1/2 & -1 \\ 1/2 & 3/2 & -1 \\ -1 & -1 & 2},
-$$
+$$ {#eq-exm-vcov-zero-indpt}
 
 which one can check by multiplying the two matrices to get $\matr{I}_3$.
 Its $(1, 2)$ element is $1/2 \ne 0$,

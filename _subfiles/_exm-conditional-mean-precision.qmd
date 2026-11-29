@@ -8,7 +8,7 @@ with $\E{\vX} = \matr{0}$ and
 
 $$
 \concmat(\vX) = \pmat{2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2}.
-$$
+$$ {#eq-exm-conditional-mean-precision}
 
 By @thm-conditional-mean-precision with $i = 2$,
 using the second row of the [concentration matrix](#def-precision-matrix), <!-- check-term-links: allow: rows of a matrix are linked in the proof of the theorem this example applies -->

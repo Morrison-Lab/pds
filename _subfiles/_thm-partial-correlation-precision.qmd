@@ -7,7 +7,7 @@ Then the [partial correlation](#def-partial-correlation) of $X_i$ and $X_j$ give
 
 $$
 \frac{-\concmat(\vX)_{ij}}{\sqrt{\concmat(\vX)_{ii}\concmat(\vX)_{jj}}},
-$$
+$$ {#eq-thm-partial-correlation-precision-1}
 
 where $\concmat(\vX)$ is the [concentration matrix](#def-precision-matrix) of $\vX$.
 
@@ -46,7 +46,7 @@ $$
 &= \frac{c_{ij}}{\sqrt{v_i v_j}},
 && \text{(cancel } d > 0 \text{)}
 \ea
-$$
+$$ {#eq-thm-partial-correlation-precision-2}
 
 which is the [partial correlation](#def-partial-correlation) of $X_i$ and $X_j$.
 
