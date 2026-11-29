@@ -1,9 +1,13 @@
 ::: {.remark .notes}
 
+This page writes $\mahal(\vx)$ for the [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean})$
+from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$,
+since $\vecf{\mean}$ and $\matr{\covmat}$ are fixed in each result that uses it:
+
+$$
+\mahal(\vx) = \sqrt{\qform{\inv{\matr{\covmat}}}{(\vx - \vecf{\mean})}}.
+$$ {#eq-mahalanobis-shorthand}
+
 The square root is defined by @lem-mahalanobis-nonneg.
-The symbol $\concmat$ anticipates @thm-precision-matrix-inverse:
-when $\matr{\covmat}$ is the [variance matrix](variance-covariance.qmd#def-cov-vec-x) of a [multivariate Gaussian](#def-mvn) vector,
-$\concmat$ is that vector's [concentration matrix](#def-precision-matrix).
-See also [@wikipedia_mahalanobis_distance].
 
 :::

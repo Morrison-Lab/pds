@@ -5,7 +5,7 @@ Let $p = 2$, $\vecf{\mean} = \vzero$, and
 $\matr{\covmat} = \pmat{1 & 0.8 \\ 0.8 & 1}$.
 Then $\tau \matr{\covmat} = \pmat{\tau & 0.8\tau \\ 0.8\tau & \tau}$,
 so $\detf{\tau \matr{\covmat}} = \tau^2 - (0.8\tau)^2 = 0.36 \tau^2$.
-The [Mahalanobis distance](#def-mahalanobis) from $\vzero$ to the [mean](expectation.qmd#def-expectation) $\vzero$ is $0$,
+The [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) from $\vzero$ to the [mean](expectation.qmd#def-expectation) $\vzero$ is $0$,
 so the [density](random-variables.qmd#def-pdf)
 of $\vX \sim \Normal_2\paren{\vzero, \matr{\covmat}}$ ([multivariate Gaussian](#def-mvn))
 at the mean,

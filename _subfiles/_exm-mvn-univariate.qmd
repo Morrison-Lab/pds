@@ -5,7 +5,7 @@ With $p = 1$, $\vecf{\mean} = (\mean)$, and $\matr{\covmat} = (\ss)$ for $\ss > 
 $\detf{\tau \matr{\covmat}} = \tau \ss$
 ([determinant](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant), $p = 1$)
 and the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\matr{\covmat}$ is $\concmat = (1/\ss)$,
-so the [Mahalanobis distance](#def-mahalanobis) satisfies $\mahal(\vx)^2 = (x - \mean)^2 / \ss$, and:
+so the [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) satisfies $\mahal(\vx)^2 = (x - \mean)^2 / \ss$, and:
 
 $$
 \ba

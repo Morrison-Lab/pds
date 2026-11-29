@@ -23,6 +23,6 @@ where $\tau = 2\pi$ is the [number tau](https://morrison-lab.github.io/mds/algeb
 $\detf{\tau \matr{\covmat}}$ is the
 [determinant](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant)
 of $\tau \matr{\covmat}$,
-and $\mahal(\vx)$ is the [Mahalanobis distance](#def-mahalanobis) from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$.
+and $\mahal(\vx)$ is the [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$.
 
 :::

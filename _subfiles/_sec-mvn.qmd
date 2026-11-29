@@ -2,8 +2,6 @@
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_def-mahalanobis.qmd >}}
-
 {{< include pds/_subfiles/_rem-mahalanobis-notes.qmd >}}
 
 {{< slidebreak >}}
