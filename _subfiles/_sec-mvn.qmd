@@ -1,7 +1,3 @@
-{{< include pds/_subfiles/_lem-mahalanobis-nonneg.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include pds/_subfiles/_rem-mahalanobis-notes.qmd >}}
 
 {{< slidebreak >}}
@@ -34,7 +30,7 @@
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-mahalanobis-special.qmd >}}
+{{< include pds/_subfiles/_exm-mvn-density-mahalanobis.qmd >}}
 
 {{< slidebreak >}}
 
@@ -143,12 +139,4 @@
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_exm-conditional-mean-precision.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_thm-mahalanobis-eigen.qmd >}}
-
-{{< include pds/_subfiles/_rem-mahalanobis-eigen-notes.qmd >}}
-
-{{< slidebreak >}}
 
