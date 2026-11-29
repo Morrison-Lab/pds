@@ -98,6 +98,14 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   lds's `.github/workflows/cluster-checks.yml` has one `run-check.sh <check> <ENV>=... -- python3 ...` line per gha check,
   which gives each check's environment variables;
   set the base ref to `origin/main` and run them in a full (not shallow) clone.
+  Each check's `action.yml` also names its variables (`*_BASE_REF`, `*_GLOBS`, `*_FAIL`, and `TERM_LINKS_TERMS_DIRS` pointing at an mds clone),
+  so a short loop over a gha clone's `check-*/action.yml` that sets them can run every check in one pass (pds#526).
+  Commit first, because the checks diff `HEAD`.
+- **Cross-page references**: pds has no `site-xrefs` filter, so `@id` resolves only to an id on the same page.
+  Reference an id on another page with a link, `[text](page.qmd#id)`,
+  and when a div moves to another page, rewrite the old page's `@id` references to it as links (pds#526).
+- **Rendering `variance-covariance.qmd`** also needs `reticulate` and `readr`;
+  installing the `Imports` and `Suggests` in `DESCRIPTION` from `https://packagemanager.posit.co/cran/__linux__/noble/latest` covers them.
 
 ## Pull request expectations
 
@@ -121,6 +129,9 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
     name the referent ("This one-variable case is why").
     To run it locally, set `ODA_BASE_REF=origin/main` and `ODA_GLOBS='*.qmd'`, not a `CDA_` or `DA_` prefix,
     which it ignores and then skips the run (pds#520).
+  - `check-equation-labels` fails any new display equation without an `{#eq-...}` label, in examples as well as results (pds#526).
+  - `check-term-links` reads "is positive definite" as one defined phrase:
+    link the whole phrase, `[is positive definite](...)`, not "positive definite" alone (pds#526).
   - `check-result-titles` needs a result's title to be a declarative sentence,
     and it reads a verb after "that" as part of a subordinate clause,
     not as the main verb.
