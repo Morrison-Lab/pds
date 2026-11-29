@@ -3,7 +3,7 @@
 
 Let $\vX$ be a $p \times 1$ [random vector](random-variables.qmd#def-random-variable)
 whose [variance matrix](#def-cov-vec-x) $\Varf{\vX}$
-[is positive definite](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-definite).
+[is positive definite](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite).
 The **concentration matrix** $\concmat(\vX)$ of $\vX$ is the
 [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse)
 of $\Varf{\vX}$:

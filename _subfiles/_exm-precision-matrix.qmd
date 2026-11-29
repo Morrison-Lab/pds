@@ -13,7 +13,7 @@ $$ {#eq-exm-precision-matrix-vcov}
 
 with $\abs{\rho} < 1$,
 so that $X_1$ and $X_2$ each have [variance](#def-variance) 1 and [correlation](#def-correlation) $\rho$.
-This [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) [is positive definite](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-definite):
+This [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) [is positive definite](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite):
 for every nonzero vector $\va = \tp{(a_1, a_2)}$,
 
 $$
