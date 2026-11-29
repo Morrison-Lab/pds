@@ -8,7 +8,7 @@ Then
 
 $$
 \condE{X_i}{\vX_{-i} = \vx_{-i}}
-= \mean_i - \sum_{j \ne i} \frac{\concmat(\vX)_{ij}}{\concmat(\vX)_{ii}} \paren{x_j - \mean_j},
+= \mean_i - \sum_{j \ne i} \frac{\concmat(\vX)_{ij}}{\concmat(\vX)_{ii}} \devof{x_j}{\mean_j},
 $$
 
 and $\condVar{X_i}{\vX_{-i} = \vx_{-i}} = 1 / \concmat(\vX)_{ii}$,
@@ -60,7 +60,7 @@ The elements of $\matr{\Omega}_{21}$ are $\concmat(\vX)_{ij}$ for $j \ne i$,
 so the conditional mean is
 
 $$
-\mean_i - \sum_{j \ne i} \frac{\concmat(\vX)_{ij}}{\concmat(\vX)_{ii}} \paren{x_j - \mean_j}.
+\mean_i - \sum_{j \ne i} \frac{\concmat(\vX)_{ij}}{\concmat(\vX)_{ii}} \devof{x_j}{\mean_j}.
 $$
 
 :::
