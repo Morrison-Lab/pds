@@ -14,6 +14,6 @@ f(t) \eqdef \begin{cases}
 \end{cases}
 $$
 
-where $\gammafn$ is the [gamma function](#def-gamma-function).
+where $\gammafn$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-integration.html#def-gamma-function).
 
 :::
