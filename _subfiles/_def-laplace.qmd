@@ -1,7 +1,7 @@
 :::{#def-laplace}
 #### Laplace distribution
 
-A random variable $Y$ has the **Laplace distribution**
+A [random variable](random-variables.qmd#def-random-variable) $Y$ has the **Laplace distribution**
 with location parameter $\mean \in \reals$ and scale parameter $b > 0$,
 written $Y \sim \dLaplacef{\mean, b}$
 [@wikipedia_laplace_distribution],
