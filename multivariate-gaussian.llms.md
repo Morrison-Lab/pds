@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 14:55:43 (PST)
+Last modified: 2026-11-29 15:22:37 (PST)
 
 > **NOTE:**
 >
@@ -70,15 +70,17 @@ Last modified: 2026-11-29 14:55:43 (PST)
 > > viewof mbMean2 = Inputs.range([-2, 2], {value: 0, step: 0.1, label: "mean of X2"})
 > > viewof mbVar1 = Inputs.range([0.2, 3], {value: 1, step: 0.05, label: "variance of X1"})
 > > viewof mbVar2 = Inputs.range([0.2, 3], {value: 1, step: 0.05, label: "variance of X2"})
-> > viewof mbCor = Inputs.range([-0.95, 0.95], {value: 0.8, step: 0.05, label: "correlation"})
+> > viewof mbCov = Inputs.range([-3, 3], {value: 0.8, step: 0.05, label: "covariance of X1 and X2"})
 > > ```
 > >
 > > Show code
 > >
 > > ``` js
-> > mbCov = mbCor * Math.sqrt(mbVar1 * mbVar2)
-> > mbPeak = 1 / (2 * Math.PI * Math.sqrt(mbVar1 * mbVar2 - mbCov * mbCov))
-> > md`Covariance: ${mbCov.toFixed(3)}. Density at the mean: ${mbPeak.toFixed(3)}.`
+> > mbDet = mbVar1 * mbVar2 - mbCov * mbCov
+> > mbPeak = mbDet > 0 ? 1 / (2 * Math.PI * Math.sqrt(mbDet)) : NaN
+> > mbDet > 0
+> >   ? md`Determinant of the variance matrix: ${mbDet.toFixed(3)}. Density at the mean: ${mbPeak.toFixed(3)}.`
+> >   : md`Determinant of the variance matrix: ${mbDet.toFixed(3)}. The variance matrix is positive definite only when the covariance is between -${Math.sqrt(mbVar1 * mbVar2).toFixed(3)} and ${Math.sqrt(mbVar1 * mbVar2).toFixed(3)}, the square root of the product of the variances. At this setting it is not, so there is no density to draw.`
 > > ```
 > >
 > > Show code
@@ -93,19 +95,23 @@ Last modified: 2026-11-29 14:55:43 (PST)
 > >
 > > ``` js
 > > // One div that every redraw reuses, so a rotated view stays rotated.
-> > mbDiv = html`<div role="img" aria-label="Surface plot of a bivariate Gaussian density over x1 and x2, redrawn for the means, variances and correlation chosen with the sliders. At the starting values it is a single bell-shaped peak of height about 0.265 at the origin, stretched along the line x2 = x1." style="width:100%;height:450px"></div>`
+> > mbDiv = html`<div role="img" aria-label="Surface plot of a bivariate Gaussian density over x1 and x2, redrawn for the means, variances and covariance chosen with the sliders. At the starting values it is a single bell-shaped peak of height about 0.265 at the origin, stretched along the line x2 = x1." style="width:100%;height:450px"></div>`
 > > ```
 > >
 > > Show code
 > >
 > > ``` js
 > > {
+> >   // With no density to draw (mbDet <= 0), clear the plot and stop.
+> >   if (!(mbDet > 0)) {
+> >     mbPlotly.purge(mbDiv);
+> >     return;
+> >   }
 > >   // The density over the grid; row j holds x2 = mbGrid[j], as plotly expects.
-> >   const det = mbVar1 * mbVar2 - mbCov * mbCov;
 > >   const z = mbGrid.map((x2) => mbGrid.map((x1) => {
 > >     const d1 = x1 - mbMean1;
 > >     const d2 = x2 - mbMean2;
-> >     const quad = (mbVar2 * d1 * d1 - 2 * mbCov * d1 * d2 + mbVar1 * d2 * d2) / det;
+> >     const quad = (mbVar2 * d1 * d1 - 2 * mbCov * d1 * d2 + mbVar1 * d2 * d2) / mbDet;
 > >     return mbPeak * Math.exp(-quad / 2);
 > >   }));
 > >   const surface = {
