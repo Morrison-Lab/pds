@@ -115,6 +115,12 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
     Reword it rather than link it.
   - The `check-term-links` opt-out pragma must carry a reason,
     as in `<!-- check-term-links: allow: reason -->`.
+    It must also sit on the same line as the term it excuses:
+    on a line of its own it suppresses nothing, and the check fails it as `stale-allow` (pds#520).
+  - `check-definite-antecedents` fails a bare demonstrative such as "That is why";
+    name the referent ("This one-variable case is why").
+    To run it locally, set `ODA_BASE_REF=origin/main` and `ODA_GLOBS='*.qmd'`, not a `CDA_` or `DA_` prefix,
+    which it ignores and then skips the run (pds#520).
   - `check-result-titles` needs a result's title to be a declarative sentence,
     and it reads a verb after "that" as part of a subordinate clause,
     not as the main verb.
