@@ -514,6 +514,16 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix"
   },
   {
+   "id": "mds/linear-algebra-matrices#def-matrix-column",
+   "site": "mds",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-column",
+   "kind": "def",
+   "title": "matrix column",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column"
+  },
+  {
    "id": "mds/linear-algebra-matrices#def-matrix-equality",
    "site": "mds",
    "page": "linear-algebra-matrices",
@@ -522,6 +532,16 @@
    "title": "matrix equality",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-equality"
+  },
+  {
+   "id": "mds/linear-algebra-matrices#def-matrix-row",
+   "site": "mds",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-row",
+   "kind": "def",
+   "title": "matrix row",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row"
   },
   {
    "id": "mds/linear-algebra-matrix-multiplication#def-matrix-mult",
@@ -5134,7 +5154,11 @@
   ],
   [
    "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "mds/linear-algebra-matrices#def-matrix"
+   "mds/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-conditional-mean-precision",
+   "mds/linear-algebra-matrices#def-matrix-row"
   ],
   [
    "pds/multivariate-gaussian#thm-conditional-mean-precision",
@@ -5347,6 +5371,14 @@
   [
    "pds/multivariate-gaussian#thm-partial-correlation-precision",
    "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-partial-correlation-precision",
+   "mds/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-partial-correlation-precision",
+   "mds/linear-algebra-matrices#def-matrix-row"
   ],
   [
    "pds/multivariate-gaussian#thm-partial-correlation-precision",

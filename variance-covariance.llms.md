@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 03:30:17 (PST)
+Last modified: 2026-11-29 10:55:53 (PST)
 
 # 1 Deviation, error, and noise
 
@@ -370,9 +370,9 @@ Last modified: 2026-11-29 03:30:17 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Precision)** The **precision** of a [random variable](random-variables.llms.md#def-random-variable) $X$, often denoted $\tau(X)$, $\tau_X$, or shorthanded as $\tau$, is the inverse of that random variable’s [variance](#def-variance) (for ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} > 0$); that is:
+> **Definition 7 (Precision)** The **precision** of a [random variable](random-variables.llms.md#def-random-variable) $X$, written $\kappa(X)$, $\kappa_X$, or $\kappa$ for short, is the inverse of that random variable’s [variance](#def-variance) (for ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} > 0$); that is:
 >
-> $$\tau(X) \stackrel{\text{def}}{=}{\mathopen{}\left({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{-1}$$
+> $$\kappa(X) \stackrel{\text{def}}{=}{\mathopen{}\left({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{-1}$$
 
 > **NOTE:**
 >
@@ -389,7 +389,7 @@ Last modified: 2026-11-29 03:30:17 (PST)
 > **Example 8 (Precision and standard deviation of a fair coin flip)** In [Example 3](#exm-variance-bernoulli), a fair coin flip has ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 1/4$, so its precision is
 >
 > $$\begin{aligned}
-> \tau(X) &= 1 / (1/4) \\
+> \kappa(X) &= 1 / (1/4) \\
 > &= 4
 > \end{aligned}$$
 >
