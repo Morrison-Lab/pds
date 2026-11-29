@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 02:19:24 (PST)
+Last modified: 2026-11-29 02:31:51 (PST)
 
 > **NOTE:**
 >
@@ -60,7 +60,7 @@ Last modified: 2026-11-29 02:19:24 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Binomial distribution)** A [discrete](random-variables.llms.md#def-discrete-rv) random variable $X$ has the **binomial distribution** with number of trials $n \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}$ and event probability $\pi\in [0, 1]$, written $X \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$ [\[1\]](#ref-wikipedia_binomial_distribution), if:
+> **Definition 1 (Binomial distribution)** A [discrete](random-variables.llms.md#def-discrete-rv) random variable $X$ has the **binomial [distribution](random-variables.llms.md#def-distribution)** with number of trials $n \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}$ and event probability $\pi\in [0, 1]$, written $X \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$ [\[1\]](#ref-wikipedia_binomial_distribution), if:
 >
 > $$\mathbb{P}(X = x) \stackrel{\text{def}}{=}\binom{n}{x} \pi^x (1 - \pi)^{n - x},
 > \quad x \in {\mathopen{}\left\{0, 1, \dots, n\right\}\mathclose{}}
@@ -218,7 +218,7 @@ Last modified: 2026-11-29 02:19:24 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Poisson distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **Poisson distribution** with [mean](expectation.llms.md#def-expectation) parameter $\mu> 0$, written $Y \sim \operatorname{Pois}(\mu)$ [\[3\]](#ref-wikipedia_poisson_distribution), if:
+> **Definition 2 (Poisson distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **Poisson [distribution](random-variables.llms.md#def-distribution)** with [mean](expectation.llms.md#def-expectation) parameter $\mu> 0$, written $Y \sim \operatorname{Pois}(\mu)$ [\[3\]](#ref-wikipedia_poisson_distribution), if:
 >
 > $$\mathbb{P}(Y = y) \stackrel{\text{def}}{=}\frac{\mu^{y} \text{e}^{-\mu}}{y!} \, \text{1}_{y \in \mathbb{N}}, \quad y \in \mathbb{R} \tag{2}$$
 >
@@ -590,7 +590,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 6 (Negative binomial distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **negative binomial distribution** with mean $\mu> 0$ and overdispersion parameter $\rho> 0$, written $Y \sim \operatorname{NegBin}(\mu, \rho)$ [\[4\]](#ref-wikipedia_negative_binomial_distribution), if, for $y \in {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}$:
+> **Definition 6 (Negative binomial distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **negative binomial [distribution](random-variables.llms.md#def-distribution)** with mean $\mu> 0$ and overdispersion parameter $\rho> 0$, written $Y \sim \operatorname{NegBin}(\mu, \rho)$ [\[4\]](#ref-wikipedia_negative_binomial_distribution), if, for $y \in {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}$:
 >
 > $$\mathbb{P}(Y=y)
 > \stackrel{\text{def}}{=}\frac{\mu^y}{y!}
@@ -719,7 +719,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 7 (Laplace distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **Laplace distribution** with location parameter $\mu\in \mathbb{R}$ and scale parameter $b > 0$, written $Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$ [\[5\]](#ref-wikipedia_laplace_distribution), if $Y$ is continuous with [density](random-variables.llms.md#def-pdf):
+> **Definition 7 (Laplace distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **Laplace [distribution](random-variables.llms.md#def-distribution)** with location parameter $\mu\in \mathbb{R}$ and scale parameter $b > 0$, written $Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$ [\[5\]](#ref-wikipedia_laplace_distribution), if $Y$ is continuous with [density](random-variables.llms.md#def-pdf):
 >
 > $$\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{6}$$
 
@@ -842,7 +842,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 9 (Gamma distribution)** A non-negative [random variable](random-variables.llms.md#def-random-variable) $T$ has the **gamma distribution** with shape $\alpha> 0$ and [rate](#def-event-rate) ${\lambda}> 0$, written $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, if $T$ is [continuous](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf):
+> **Definition 9 (Gamma distribution)** A non-negative [random variable](random-variables.llms.md#def-random-variable) $T$ has the **gamma [distribution](random-variables.llms.md#def-distribution)** with shape $\alpha> 0$ and [rate](#def-event-rate) ${\lambda}> 0$, written $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, if $T$ is [continuous](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf):
 >
 > $$f(t) \stackrel{\text{def}}{=}\begin{cases}
 > \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \, t^{\alpha- 1} \text{e}^{-{\lambda}t}, & t > 0 \\
@@ -992,7 +992,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 10 (Weibull distribution)** A non-negative [random variable](random-variables.llms.md#def-random-variable) $T$ has the **Weibull distribution** with shape $\alpha> 0$ and rate ${\lambda}> 0$ [\[6\]](#ref-wikipedia_weibull_distribution) if its [survival function](random-variables.llms.md#def-surv-fn) is:
+> **Definition 10 (Weibull distribution)** A non-negative [random variable](random-variables.llms.md#def-random-variable) $T$ has the **Weibull [distribution](random-variables.llms.md#def-distribution)** with shape $\alpha> 0$ and rate ${\lambda}> 0$ [\[6\]](#ref-wikipedia_weibull_distribution) if its [survival function](random-variables.llms.md#def-surv-fn) is:
 >
 > $$\mathbb{S}(t) \stackrel{\text{def}}{=}\text{e}^{-{\lambda}t^\alpha}, \quad t \ge 0$$
 

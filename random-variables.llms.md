@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 02:19:24 (PST)
+Last modified: 2026-11-29 02:31:51 (PST)
 
 > **NOTE:**
 >
@@ -189,7 +189,7 @@ Last modified: 2026-11-29 02:19:24 (PST)
 >
 > **Definition 8 (Bernoulli distribution)**  
 >
-> A [discrete](#def-discrete-rv) random variable $X$ has the **Bernoulli distribution** with parameter $\pi\in [0, 1]$, written $X \sim \operatorname{Ber}(\pi)$ [\[4\]](#ref-wikipedia_bernoulli_distribution), if:
+> A [discrete random variable](#def-discrete-rv) $X$ has the **Bernoulli [distribution](#def-distribution)** with parameter $\pi\in [0, 1]$, written $X \sim \operatorname{Ber}(\pi)$ [\[4\]](#ref-wikipedia_bernoulli_distribution), if:
 >
 > $$\begin{aligned}
 > \Pr(X=x) &\stackrel{\text{def}}{=}\text{1}_{x\in {\mathopen{}\left\{0,1\right\}\mathclose{}}}\pi^x(1-\pi)^{1-x}\\
@@ -240,13 +240,13 @@ Last modified: 2026-11-29 02:19:24 (PST)
 
 > **NOTE:**
 >
-> **Definition 10 (Uniform distribution on a set)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. The **uniform distribution** on $S$ is the [probability measure](probability-basics.llms.md#def-probability)
+> **Definition 10 (Uniform distribution on a set)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. The **uniform [distribution](#def-distribution)** on $S$ is the [probability measure](probability-basics.llms.md#def-probability)
 >
 > $$\Pr(A) \stackrel{\text{def}}{=}\frac{\mu(A)}{\mu(S)}, \quad A \subseteq S.$$
 
 > **NOTE:**
 >
-> **Definition 11 (Uniform distribution on an interval)** The **uniform distribution** on an interval $[\alpha, \beta]$ ([Definition 10](#def-uniform-set) with $\mu$ the length), with $\alpha< \beta$, is the distribution of a [random variable](#def-random-variable) $X$, written $X \sim \text{Uniform}(\alpha, \beta)$, that is continuous with [density](#def-pdf) [\[6\]](#ref-wikipedia_continuous_uniform_distribution):
+> **Definition 11 (Uniform distribution on an interval)** The **uniform [distribution](#def-distribution)** on an [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) $[\alpha, \beta]$ ([Definition 10](#def-uniform-set) with $\mu$ the length), with $\alpha< \beta$, is the distribution of a [random variable](#def-random-variable) $X$, written $X \sim \text{Uniform}(\alpha, \beta)$, that is continuous with [density](#def-pdf) [\[6\]](#ref-wikipedia_continuous_uniform_distribution):
 >
 > $$f(x) \stackrel{\text{def}}{=}\begin{cases}
 > \frac{1}{\beta- \alpha}, & \alpha\le x \le \beta\\
@@ -377,7 +377,7 @@ Last modified: 2026-11-29 02:19:24 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Normal distribution (Gaussian distribution))** A [random variable](#def-random-variable) $X$ has the **normal distribution** (or **Gaussian distribution**) with mean parameter $\mu\in \mathbb{R}$ and variance parameter $\sigma^2> 0$, written $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ [\[8\]](#ref-wikipedia_normal_distribution), if $X$ is continuous with [density](#def-pdf):
+> **Definition 13 (Normal distribution (Gaussian distribution))** A [random variable](#def-random-variable) $X$ has the **normal [distribution](#def-distribution)** (or **Gaussian distribution**) with mean parameter $\mu\in \mathbb{R}$ and variance parameter $\sigma^2> 0$, written $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ [\[8\]](#ref-wikipedia_normal_distribution), if $X$ is continuous with [density](#def-pdf):
 >
 > $$\mathbb{p}(X=x) \stackrel{\text{def}}{=}\frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{(x-\mu)^2}{2\sigma^2}}, \quad x \in \mathbb{R}$$
 
@@ -508,7 +508,7 @@ Last modified: 2026-11-29 02:19:24 (PST)
 
 > **NOTE:**
 >
-> **Definition 15 (Exponential distribution)** A [random variable](#def-random-variable) $T$ has the **exponential distribution** with [rate](distributions.llms.md#def-event-rate) ${\lambda}> 0$ [\[10\]](#ref-wikipedia_exponential_distribution) if $T$ is continuous with [density](#def-pdf):
+> **Definition 15 (Exponential distribution)** A [random variable](#def-random-variable) $T$ has the **exponential [distribution](#def-distribution)** with [rate](distributions.llms.md#def-event-rate) ${\lambda}> 0$ [\[10\]](#ref-wikipedia_exponential_distribution) if $T$ is continuous with [density](#def-pdf):
 >
 > $$f(t) \stackrel{\text{def}}{=}\begin{cases}
 > {\lambda}\text{e}^{-{\lambda}t}, & t \ge 0 \\

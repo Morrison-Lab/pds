@@ -114,6 +114,16 @@
    "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-iff"
   },
   {
+   "id": "mcs/sets#def-interval",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-interval",
+   "kind": "def",
+   "title": "interval",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/sets.html#def-interval"
+  },
+  {
    "id": "mcs/sets#def-open-interval",
    "site": "mcs",
    "page": "sets",
@@ -3475,6 +3485,10 @@
    "pds/random-variables#def-discrete-rv"
   ],
   [
+   "pds/distributions#def-binomial",
+   "pds/random-variables#def-distribution"
+  ],
+  [
    "pds/distributions#def-event-rate",
    "pds/distributions#def-exposure"
   ],
@@ -3492,11 +3506,19 @@
   ],
   [
    "pds/distributions#def-gamma",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/distributions#def-gamma",
    "pds/random-variables#def-pdf"
   ],
   [
    "pds/distributions#def-gamma",
    "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/distributions#def-laplace",
+   "pds/random-variables#def-distribution"
   ],
   [
    "pds/distributions#def-laplace",
@@ -3509,6 +3531,10 @@
   [
    "pds/distributions#def-mixture-component",
    "pds/distributions#def-mixture"
+  ],
+  [
+   "pds/distributions#def-nb",
+   "pds/random-variables#def-distribution"
   ],
   [
    "pds/distributions#def-nb",
@@ -3540,11 +3566,19 @@
   ],
   [
    "pds/distributions#def-poisson",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/distributions#def-poisson",
    "pds/random-variables#def-random-variable"
   ],
   [
    "pds/distributions#def-responsibility",
    "pds/distributions#thm-mixture-posterior"
+  ],
+  [
+   "pds/distributions#def-weibull",
+   "pds/random-variables#def-distribution"
   ],
   [
    "pds/distributions#def-weibull",
@@ -5035,6 +5069,10 @@
    "pds/multivariate-gaussian#def-mahalanobis"
   ],
   [
+   "pds/multivariate-gaussian#def-mvn",
+   "pds/random-variables#def-distribution"
+  ],
+  [
    "pds/multivariate-gaussian#def-partial-correlation",
    "mds/algebra-basics#def-square-root"
   ],
@@ -5859,6 +5897,10 @@
    "pds/random-variables#def-discrete-rv"
   ],
   [
+   "pds/random-variables#def-bernoulli",
+   "pds/random-variables#def-distribution"
+  ],
+  [
    "pds/random-variables#def-cond-pdf",
    "pds/random-variables#def-joint-pdf"
   ],
@@ -5936,6 +5978,10 @@
   ],
   [
    "pds/random-variables#def-exponential",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/random-variables#def-exponential",
    "pds/random-variables#def-pdf"
   ],
   [
@@ -6004,6 +6050,10 @@
   ],
   [
    "pds/random-variables#def-normal",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/random-variables#def-normal",
    "pds/random-variables#def-pdf"
   ],
   [
@@ -6056,6 +6106,14 @@
   ],
   [
    "pds/random-variables#def-uniform",
+   "mcs/sets#def-interval"
+  ],
+  [
+   "pds/random-variables#def-uniform",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/random-variables#def-uniform",
    "pds/random-variables#def-pdf"
   ],
   [
@@ -6073,6 +6131,10 @@
   [
    "pds/random-variables#def-uniform-set",
    "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-variables#def-uniform-set",
+   "pds/random-variables#def-distribution"
   ],
   [
    "pds/random-variables#prp-density-limit-right-derivative",

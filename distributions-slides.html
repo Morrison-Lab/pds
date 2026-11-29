@@ -367,7 +367,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-11-29 02:19:24 (PST)</p>
+  <p class="date">Last modified: 2026-11-29 02:31:51 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -510,7 +510,7 @@ Table&nbsp;2: Distributions typically used for test statistics
 <section class="slide level2">
 
 <div id="def-binomial" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Binomial distribution)</strong></span> A <a href="./random-variables.html#def-discrete-rv">discrete</a> random variable <span class="math inline">\(X\)</span> has the <strong>binomial distribution</strong> with number of trials <span class="math inline">\(n \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}\)</span> and event probability <span class="math inline">\(\pi\in [0, 1]\)</span>, written <span class="math inline">\(X \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}\)</span> <span class="citation" data-cites="wikipedia_binomial_distribution"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, if:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Binomial distribution)</strong></span> A <a href="./random-variables.html#def-discrete-rv">discrete</a> random variable <span class="math inline">\(X\)</span> has the <strong>binomial <a href="./random-variables.html#def-distribution">distribution</a></strong> with number of trials <span class="math inline">\(n \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}\)</span> and event probability <span class="math inline">\(\pi\in [0, 1]\)</span>, written <span class="math inline">\(X \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}\)</span> <span class="citation" data-cites="wikipedia_binomial_distribution"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, if:</p>
 <p><span id="eq-binom-pmf"><span class="math display">\[
 \mathbb{P}(X = x) \stackrel{\text{def}}{=}\binom{n}{x} \pi^x (1 - \pi)^{n - x},
 \quad x \in {\mathopen{}\left\{0, 1, \dots, n\right\}\mathclose{}}
@@ -693,7 +693,7 @@ Table&nbsp;2: Distributions typically used for test statistics
 <section class="slide level2">
 
 <div id="def-poisson" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Poisson distribution)</strong></span> A <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> has the <strong>Poisson distribution</strong> with <a href="./expectation.html#def-expectation">mean</a> parameter <span class="math inline">\(\mu&gt; 0\)</span>, written <span class="math inline">\(Y \sim \operatorname{Pois}(\mu)\)</span> <span class="citation" data-cites="wikipedia_poisson_distribution"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, if:</p>
+<p><span class="theorem-title"><strong>Definition 2 (Poisson distribution)</strong></span> A <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> has the <strong>Poisson <a href="./random-variables.html#def-distribution">distribution</a></strong> with <a href="./expectation.html#def-expectation">mean</a> parameter <span class="math inline">\(\mu&gt; 0\)</span>, written <span class="math inline">\(Y \sim \operatorname{Pois}(\mu)\)</span> <span class="citation" data-cites="wikipedia_poisson_distribution"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, if:</p>
 <p><span id="eq-pois-pmf"><span class="math display">\[\mathbb{P}(Y = y) \stackrel{\text{def}}{=}\frac{\mu^{y} \text{e}^{-\mu}}{y!} \, \text{1}_{y \in \mathbb{N}}, \quad y \in \mathbb{R} \tag{2}\]</span></span></p>
 <p>where <span class="math inline">\(\mathbb{N}= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mds/sets.html#def-set">set</a> of <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-nonnegative-integers">non-negative integers</a>. The <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator</a> makes the mass <span class="math inline">\(0\)</span> outside <span class="math inline">\(\mathbb{N}\)</span>, where <span class="math inline">\(y!\)</span> is undefined.</p>
 </div>
@@ -1224,7 +1224,7 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 <section class="slide level2">
 
 <div id="def-nb" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Negative binomial distribution)</strong></span> A <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> has the <strong>negative binomial distribution</strong> with mean <span class="math inline">\(\mu&gt; 0\)</span> and overdispersion parameter <span class="math inline">\(\rho&gt; 0\)</span>, written <span class="math inline">\(Y \sim \operatorname{NegBin}(\mu, \rho)\)</span> <span class="citation" data-cites="wikipedia_negative_binomial_distribution"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, if, for <span class="math inline">\(y \in {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 6 (Negative binomial distribution)</strong></span> A <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> has the <strong>negative binomial <a href="./random-variables.html#def-distribution">distribution</a></strong> with mean <span class="math inline">\(\mu&gt; 0\)</span> and overdispersion parameter <span class="math inline">\(\rho&gt; 0\)</span>, written <span class="math inline">\(Y \sim \operatorname{NegBin}(\mu, \rho)\)</span> <span class="citation" data-cites="wikipedia_negative_binomial_distribution"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, if, for <span class="math inline">\(y \in {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}\)</span>:</p>
 <p><span class="math display">\[
 \mathbb{P}(Y=y)
 \stackrel{\text{def}}{=}\frac{\mu^y}{y!}
@@ -1360,7 +1360,7 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 <section class="slide level2">
 
 <div id="def-laplace" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Laplace distribution)</strong></span> A <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> has the <strong>Laplace distribution</strong> with location parameter <span class="math inline">\(\mu\in \mathbb{R}\)</span> and scale parameter <span class="math inline">\(b &gt; 0\)</span>, written <span class="math inline">\(Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}\)</span> <span class="citation" data-cites="wikipedia_laplace_distribution"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>, if <span class="math inline">\(Y\)</span> is continuous with <a href="./random-variables.html#def-pdf">density</a>:</p>
+<p><span class="theorem-title"><strong>Definition 7 (Laplace distribution)</strong></span> A <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> has the <strong>Laplace <a href="./random-variables.html#def-distribution">distribution</a></strong> with location parameter <span class="math inline">\(\mu\in \mathbb{R}\)</span> and scale parameter <span class="math inline">\(b &gt; 0\)</span>, written <span class="math inline">\(Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}\)</span> <span class="citation" data-cites="wikipedia_laplace_distribution"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>, if <span class="math inline">\(Y\)</span> is continuous with <a href="./random-variables.html#def-pdf">density</a>:</p>
 <p><span id="eq-laplace-pdf"><span class="math display">\[\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{6}\]</span></span></p>
 </div>
 <aside class="notes proof remark">
@@ -1500,7 +1500,7 @@ Figure&nbsp;3: Laplace and standard normal densities with the same mean (0) and 
 <section class="slide level2">
 
 <div id="def-gamma" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Gamma distribution)</strong></span> A non-negative <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span> has the <strong>gamma distribution</strong> with shape <span class="math inline">\(\alpha&gt; 0\)</span> and <a href="#/def-event-rate">rate</a> <span class="math inline">\({\lambda}&gt; 0\)</span>, written <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}\)</span>, if <span class="math inline">\(T\)</span> is <a href="./random-variables.html#def-continuous-rv">continuous</a> with <a href="./random-variables.html#def-pdf">density</a>:</p>
+<p><span class="theorem-title"><strong>Definition 9 (Gamma distribution)</strong></span> A non-negative <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span> has the <strong>gamma <a href="./random-variables.html#def-distribution">distribution</a></strong> with shape <span class="math inline">\(\alpha&gt; 0\)</span> and <a href="#/def-event-rate">rate</a> <span class="math inline">\({\lambda}&gt; 0\)</span>, written <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}\)</span>, if <span class="math inline">\(T\)</span> is <a href="./random-variables.html#def-continuous-rv">continuous</a> with <a href="./random-variables.html#def-pdf">density</a>:</p>
 <p><span class="math display">\[
 f(t) \stackrel{\text{def}}{=}\begin{cases}
 \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \, t^{\alpha- 1} \text{e}^{-{\lambda}t}, &amp; t &gt; 0 \\
@@ -1667,7 +1667,7 @@ f(t)
 <section class="slide level2">
 
 <div id="def-weibull" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 10 (Weibull distribution)</strong></span> A non-negative <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span> has the <strong>Weibull distribution</strong> with shape <span class="math inline">\(\alpha&gt; 0\)</span> and rate <span class="math inline">\({\lambda}&gt; 0\)</span> <span class="citation" data-cites="wikipedia_weibull_distribution"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> if its <a href="./random-variables.html#def-surv-fn">survival function</a> is:</p>
+<p><span class="theorem-title"><strong>Definition 10 (Weibull distribution)</strong></span> A non-negative <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span> has the <strong>Weibull <a href="./random-variables.html#def-distribution">distribution</a></strong> with shape <span class="math inline">\(\alpha&gt; 0\)</span> and rate <span class="math inline">\({\lambda}&gt; 0\)</span> <span class="citation" data-cites="wikipedia_weibull_distribution"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> if its <a href="./random-variables.html#def-surv-fn">survival function</a> is:</p>
 <p><span class="math display">\[\mathbb{S}(t) \stackrel{\text{def}}{=}\text{e}^{-{\lambda}t^\alpha}, \quad t \ge 0\]</span></p>
 </div>
 </section>
