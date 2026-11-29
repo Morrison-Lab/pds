@@ -7,8 +7,7 @@ has the **multivariate normal [distribution](random-variables.qmd#def-distributi
 with mean parameter $\vecf{\mean} \in \reals^p$
 and variance parameter $\matr{\covmat}$,
 a $p \times p$
-[positive definite](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-definite)
-matrix,
+[positive definite matrix](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite),
 written $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
 if $\vX$ has joint density:
 
