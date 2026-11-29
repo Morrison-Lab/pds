@@ -14,15 +14,15 @@ if $\vX$ has joint density:
 
 $$
 \p(\vX = \vx) \eqdef
-\frac{1}{(2\pi)^{p/2} \det(\matr{\covmat})^{1/2}}
-\ef{-\frac{1}{2} \tp{(\vx - \vecf{\mean})} \matr{\covmat}^{-1} (\vx - \vecf{\mean})},
+\detf{\tau \matr{\covmat}}^{-1/2}
+\ef{-\frac{1}{2} \mahal(\vx)^2},
 \quad \vx \in \reals^p
 $$
 
-where $\det(\matr{\covmat})$ is the
+where $\tau = 2\pi$ is the circle constant,
+$\detf{\tau \matr{\covmat}}$ is the
 [determinant](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant)
-of $\matr{\covmat}$
-and $\matr{\covmat}^{-1}$ is its
-[inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse).
+of $\tau \matr{\covmat}$,
+and $\mahal(\vx)$ is the [Mahalanobis distance](#def-mahalanobis) from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$.
 
 :::

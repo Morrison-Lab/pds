@@ -10,8 +10,9 @@ The density is well defined because $\matr{\covmat}$ is positive definite:
 
 - $\matr{\covmat}^{-1}$ exists
   ([positive definite matrices have positive definite inverses](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#thm-pd-inverse)), and
-- $\det(\matr{\covmat}) > 0$
-  ([positive definite matrices have positive determinants](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#cor-det-pd)),
+- $\detf{\tau \matr{\covmat}} > 0$,
+  because $\tau \matr{\covmat}$ is positive definite when $\tau > 0$
+  and [positive definite matrices have positive determinants](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#cor-det-pd),
   so its square root is a positive number.
 
 :::

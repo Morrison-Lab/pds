@@ -3,7 +3,9 @@
 
 Let $p = 2$, $\vecf{\mean} = \vzero$, and
 $\matr{\covmat} = \pmat{1 & 0.8 \\ 0.8 & 1}$.
-Then $\det(\matr{\covmat}) = 1 - 0.8^2 = 0.36$,
+Then $\tau \matr{\covmat} = \pmat{\tau & 0.8\tau \\ 0.8\tau & \tau}$,
+so $\detf{\tau \matr{\covmat}} = \tau^2 - (0.8\tau)^2 = 0.36 \tau^2$.
+The [Mahalanobis distance](#def-mahalanobis) from $\vzero$ to the mean $\vzero$ is $0$,
 so the [density](random-variables.qmd#def-pdf)
 of $\vX \sim \Normal_2\paren{\vzero, \matr{\covmat}}$ ([multivariate Gaussian](#def-mvn))
 at the [mean](expectation.qmd#def-expectation),
@@ -13,11 +15,13 @@ is:
 $$
 \ba
 \pf{\vzero}
-&= \frac{1}{2\pi \cd 0.36^{1/2}}
+&= \paren{0.36 \tau^2}^{-1/2}
 \ef{0}
 && \text{(substitute into the multivariate normal density)} \\
+&= \frac{1}{0.6 \tau}
+&& \text{(simplify)} \\
 &= \frac{1}{0.6 \cd 2\pi}
-&& \text{(simplify)}
+&& \text{(} \tau = 2\pi \text{)}
 \ea
 $$
 

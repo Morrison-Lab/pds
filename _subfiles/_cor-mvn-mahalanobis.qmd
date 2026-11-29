@@ -4,7 +4,7 @@
 If $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$, then:
 
 $$
-\p(\vX = \vx) = \frac{1}{(2\pi)^{p/2} \det(\matr{\covmat})^{1/2}} \ef{-\frac{\mahal(\vx)^2}{2}}
+\p(\vX = \vx) = \frac{1}{(2\pi)^{p/2} \detf{\matr{\covmat}}^{1/2}} \ef{-\frac{\mahal(\vx)^2}{2}}
 $$
 
 where $\mahal$ is the Mahalanobis distance to $\vecf{\mean}$ with respect to $\matr{\covmat}$ (@def-mahalanobis).
@@ -16,7 +16,26 @@ and is the same at every $\vx$ with the same $\mahal(\vx)$.
 
 ::: proof
 
-Substitute @def-mahalanobis into @def-mvn.
+The normalizing factor in @def-mvn simplifies,
+using the [determinant of a scalar multiple](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-scalar-multiple) in the first step:
+
+$$
+\ba
+\detf{\tau \matr{\covmat}}^{-1/2}
+&= \paren{\tau^p \detf{\matr{\covmat}}}^{-1/2}
+&& \text{(determinant of a scalar multiple)} \\
+&= \paren{\tau^p}^{-1/2} \detf{\matr{\covmat}}^{-1/2}
+&& \text{(power of a product)} \\
+&= \tau^{-p/2} \detf{\matr{\covmat}}^{-1/2}
+&& \text{(power of a power)} \\
+&= \frac{1}{\tau^{p/2} \detf{\matr{\covmat}}^{1/2}}
+&& \text{(negative exponent)} \\
+&= \frac{1}{(2\pi)^{p/2} \detf{\matr{\covmat}}^{1/2}}
+&& \text{(} \tau = 2\pi \text{)}
+\ea
+$$
+
+Substituting this factor into @def-mvn gives the displayed density.
 The function $\mahaldist \mapsto \ef{-\mahaldist^2/2}$ decreases on $\mahaldist \ge 0$,
 and by @lem-mahalanobis-nonneg, $\mahal(\vx) = 0$ only at $\vx = \vecf{\mean}$.
 
