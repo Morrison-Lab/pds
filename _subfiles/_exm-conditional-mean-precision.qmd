@@ -11,7 +11,7 @@ $$
 $$
 
 By @thm-conditional-mean-precision with $i = 2$,
-using the second row of the [precision matrix](#def-precision-matrix),
+using the second [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) of the [concentration matrix](#def-precision-matrix),
 
 $$
 \condE{X_2}{X_1 = x_1, X_3 = x_3}
