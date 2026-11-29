@@ -4,8 +4,9 @@
 With $p = 1$, $\vecf{\mean} = (\mean)$, and $\matr{\covmat} = (\ss)$ for $\ss > 0$,
 the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\matr{\covmat}$ is $\concmat = (1/\ss)$,
 so $\detf{\concmat} = 1/\ss$
-([determinant](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#def-determinant), $p = 1$),
-and the [Mahalanobis distance](#def-mahalanobis) satisfies $\mahal(\vx)^2 = (x - \mean)^2 / \ss$, and:
+([determinant](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#def-determinant), $p = 1$).
+The [Mahalanobis distance](#def-mahalanobis) satisfies $\mahal(\vx)^2 = (x - \mean)^2 / \ss$,
+so the [density](random-variables.qmd#def-pdf) of $\vX$ is:
 
 $$
 \ba
