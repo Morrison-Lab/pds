@@ -21,15 +21,18 @@ so $\concmat \matr{\covmat}$ is the [identity matrix](https://morrison-lab.githu
 By the [determinant of a product](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-product),
 $\detf{\concmat} \detf{\matr{\covmat}} = \detf{\matr{I}} = 1$,
 so $\detf{\concmat} = 1 / \detf{\matr{\covmat}}$.
-The normalizing factor in @def-mvn then simplifies:
+The normalizing factor in @def-mvn then simplifies,
+using the [determinant of a scalar multiple](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-scalar-multiple) in the first step:
 
 $$
 \ba
-\frac{\detf{\concmat}^{1/2}}{\tau^{p/2}}
-&= \frac{\powf{1 / \detf{\matr{\covmat}}}{1/2}}{\tau^{p/2}}
+\detf{\concmat / \tau}^{1/2}
+&= \powf{\tau^{-p} \detf{\concmat}}{1/2}
+&& \text{(determinant of a scalar multiple)} \\
+&= \powf{\frac{1}{\tau^p \detf{\matr{\covmat}}}}{1/2}
 && \text{(} \detf{\concmat} = 1 / \detf{\matr{\covmat}} \text{)} \\
 &= \frac{1}{\tau^{p/2} \detf{\matr{\covmat}}^{1/2}}
-&& \text{(power of a quotient)} \\
+&& \text{(power of a quotient and of a product)} \\
 &= \frac{1}{(2\pi)^{p/2} \detf{\matr{\covmat}}^{1/2}}
 && \text{(} \tau = 2\pi \text{)}
 \ea
