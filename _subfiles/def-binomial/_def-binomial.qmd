@@ -2,7 +2,7 @@
 #### Binomial distribution
 
 A [discrete](random-variables.qmd#def-discrete-rv) random variable $X$
-has the **binomial distribution**
+has the **binomial [distribution](random-variables.qmd#def-distribution)**
 with number of trials $n \in \set{1, 2, \dots}$
 and event probability $\prob \in [0, 1]$,
 written $X \sim \dBinf{n, \prob}$

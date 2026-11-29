@@ -1,7 +1,7 @@
 :::{#def-uniform}
 #### Uniform distribution on an interval
 
-The **uniform distribution** on an interval $[\lowend, \highend]$ (@def-uniform-set
+The **uniform [distribution](#def-distribution)** on an [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) $[\lowend, \highend]$ (@def-uniform-set
 with $\measure$ the length),
 with $\lowend < \highend$,
 is the distribution of a [random variable](#def-random-variable) $X$,

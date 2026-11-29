@@ -1,7 +1,7 @@
 :::{#def-weibull}
 #### Weibull distribution
 
-A non-negative [random variable](random-variables.qmd#def-random-variable) $T$ has the **Weibull distribution**
+A non-negative [random variable](random-variables.qmd#def-random-variable) $T$ has the **Weibull [distribution](random-variables.qmd#def-distribution)**
 with shape $\shape > 0$ and rate $\rate > 0$
 [@wikipedia_weibull_distribution]
 if its
