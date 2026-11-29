@@ -5,7 +5,7 @@ from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$,
 since $\vecf{\mean}$ and $\matr{\covmat}$ are fixed in each result that uses it:
 
 $$
-\mahal(\vx) = \sqrt{\qform{\inv{\matr{\covmat}}}{(\vx - \vecf{\mean})}}.
+\mahal(\vx) = \sqrt{\qform{\inv{\matr{\covmat}}}{\devof{\vx}{\vecf{\mean}}}}.
 $$ {#eq-mahalanobis-shorthand}
 
 The square root is defined by @lem-mahalanobis-nonneg.
