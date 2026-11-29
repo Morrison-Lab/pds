@@ -434,6 +434,16 @@
    "url": "https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function"
   },
   {
+   "id": "mds/linear-algebra-determinants#thm-det-scalar-multiple",
+   "site": "mds",
+   "page": "linear-algebra-determinants",
+   "div": "thm-det-scalar-multiple",
+   "kind": "thm",
+   "title": "det scalar multiple",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-scalar-multiple"
+  },
+  {
    "id": "mds/linear-algebra-diagonalization#def-block-matrix",
    "site": "mds",
    "page": "linear-algebra-diagonalization",
@@ -572,6 +582,16 @@
    "title": "positive semidefinite",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-semidefinite"
+  },
+  {
+   "id": "mds/linear-algebra-special-matrices#def-quadratic-form",
+   "site": "mds",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-quadratic-form",
+   "kind": "def",
+   "title": "quadratic form",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-quadratic-form"
   },
   {
    "id": "mds/linear-algebra-special-matrices#def-symmetric-matrix",
@@ -2037,7 +2057,7 @@
    "page": "multivariate-gaussian",
    "div": "lem-mahalanobis-nonneg",
    "kind": "lem",
-   "title": "The quadratic form in the multivariate normal density is non-negative",
+   "title": "The quadratic form of the inverse of a positive definite matrix is non-negative",
    "external": false
   },
   {
@@ -4892,6 +4912,10 @@
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
+   "mds/linear-algebra-determinants#thm-det-scalar-multiple"
+  ],
+  [
+   "pds/multivariate-gaussian#cor-mvn-mahalanobis",
    "pds/multivariate-gaussian#def-mahalanobis"
   ],
   [
@@ -4901,6 +4925,10 @@
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
    "pds/multivariate-gaussian#lem-mahalanobis-nonneg"
+  ],
+  [
+   "pds/multivariate-gaussian#cor-mvn-mahalanobis",
+   "pds/random-variables#def-joint-pdf"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-uncorrelated-indpt",
@@ -4987,16 +5015,24 @@
    "pds/variance-covariance#def-cond-variance"
   ],
   [
+   "pds/multivariate-gaussian#def-mahalanobis",
+   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "pds/multivariate-gaussian#def-mahalanobis",
+   "pds/variance-covariance#def-deviation"
+  ],
+  [
    "pds/multivariate-gaussian#def-mvn",
    "mds/linear-algebra-special-matrices#def-determinant"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+   "mds/linear-algebra-special-matrices#def-positive-definite"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
-   "mds/linear-algebra-special-matrices#def-positive-definite"
+   "pds/multivariate-gaussian#def-mahalanobis"
   ],
   [
    "pds/multivariate-gaussian#def-partial-correlation",
@@ -5036,7 +5072,15 @@
   ],
   [
    "pds/multivariate-gaussian#lem-mahalanobis-nonneg",
+   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "pds/multivariate-gaussian#lem-mahalanobis-nonneg",
    "mds/linear-algebra-special-matrices#def-positive-definite"
+  ],
+  [
+   "pds/multivariate-gaussian#lem-mahalanobis-nonneg",
+   "mds/linear-algebra-special-matrices#def-quadratic-form"
   ],
   [
    "pds/multivariate-gaussian#lem-mahalanobis-nonneg",
@@ -5136,6 +5180,14 @@
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-density-precision",
+   "pds/multivariate-gaussian#cor-mvn-mahalanobis"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-density-precision",
+   "pds/multivariate-gaussian#def-mahalanobis"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-density-precision",
    "pds/multivariate-gaussian#def-mvn"
   ],
   [
@@ -5152,6 +5204,14 @@
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
+   "mds/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
    "mds/linear-algebra-special-matrices#thm-det-diagonal"
   ],
   [
@@ -5161,6 +5221,10 @@
   [
    "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
    "pds/independence#thm-indpt-density"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
+   "pds/multivariate-gaussian#cor-mvn-mahalanobis"
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
