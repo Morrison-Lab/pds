@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 01:25:20 (PST)
+Last modified: 2026-11-29 02:09:24 (PST)
 
 > **NOTE:**
 >
@@ -158,21 +158,38 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Probability mass function (PMF))** If $X$ is a [discrete random variable](#def-discrete-rv), the **probability mass function** of $X$ at value $x$, denoted $f(x)$, $f_X(x)$, $\mathbb{P}(x)$, $\mathbb{P}_X(x)$, or $\mathbb{P}(X=x)$, is the probability that $X$ takes exactly the value $x$ [\[2\]](#ref-wikipedia_probability_mass_function):
+> **Definition 6 (Distribution, probability distribution)** The **distribution**, or **probability distribution**, of a [random variable](#def-random-variable) $X$ is the [function](https://morrison-lab.github.io/mcs/chapters/functional-programming.html#def-function) that assigns to each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A \subseteq \mathbb{R}$ for which $\{X \in A\}$ is an [event](probability-basics.llms.md#def-event) the [probability](probability-basics.llms.md#def-probability) $\Pr(X \in A)$ [\[2\]](#ref-wikipedia_probability_distribution).
+
+> **NOTE:**
+>
+> **Example 7 (Distribution of the number of heads)** For the number of heads $X$ in two fair coin flips ([Example 1](#exm-random-variable)), the [distribution](#def-distribution) of $X$ assigns to the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$ the [probability](probability-basics.llms.md#def-probability)
+>
+> $$\begin{aligned}
+> \Pr(X \in A)
+> &= \Pr({\mathopen{}\left\{HH, HT, TH\right\}\mathclose{}}) \\
+> &= \tfrac{3}{4}
+> \end{aligned}
+> \tag{1}$$
+>
+> since exactly the [outcomes](probability-basics.llms.md#def-outcome) $HH$, $HT$ and $TH$ have at least one head.
+
+> **NOTE:**
+>
+> **Definition 7 (Probability mass function (PMF))** If $X$ is a [discrete random variable](#def-discrete-rv), the **probability mass function** of $X$ at value $x$, denoted $f(x)$, $f_X(x)$, $\mathbb{P}(x)$, $\mathbb{P}_X(x)$, or $\mathbb{P}(X=x)$, is the probability that $X$ takes exactly the value $x$ [\[3\]](#ref-wikipedia_probability_mass_function):
 >
 > $$\mathbb{P}(X=x) \stackrel{\text{def}}{=}\Pr(\{X=x\})$$
 
 > **NOTE:**
 >
-> **Example 7 (PMF of the number of heads)** For the number of heads $X$ in two fair coin flips ([Example 1](#exm-random-variable)):
+> **Example 8 (PMF of the number of heads)** For the number of heads $X$ in two fair coin flips ([Example 1](#exm-random-variable)):
 >
 > $$\mathbb{P}(X = 0) = \tfrac{1}{4}, \quad \mathbb{P}(X = 1) = \tfrac{1}{2}, \quad \mathbb{P}(X = 2) = \tfrac{1}{4}$$
 
 > **NOTE:**
 >
-> **Definition 7 (Bernoulli distribution)**  
+> **Definition 8 (Bernoulli distribution)**  
 >
-> A [discrete](#def-discrete-rv) random variable $X$ has the **Bernoulli distribution** with parameter $\pi\in [0, 1]$, written $X \sim \operatorname{Ber}(\pi)$ [\[3\]](#ref-wikipedia_bernoulli_distribution), if:
+> A [discrete](#def-discrete-rv) random variable $X$ has the **Bernoulli distribution** with parameter $\pi\in [0, 1]$, written $X \sim \operatorname{Ber}(\pi)$ [\[4\]](#ref-wikipedia_bernoulli_distribution), if:
 >
 > $$\begin{aligned}
 > \Pr(X=x) &\stackrel{\text{def}}{=}\text{1}_{x\in {\mathopen{}\left\{0,1\right\}\mathclose{}}}\pi^x(1-\pi)^{1-x}\\
@@ -184,7 +201,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (The first of two coin flips)** In [Example 1](#exm-random-variable), let $X_1$ indicate heads on the first flip, so
+> **Example 9 (The first of two coin flips)** In [Example 1](#exm-random-variable), let $X_1$ indicate heads on the first flip, so
 >
 > $$\begin{aligned}
 > X_1(HH) &= X_1(HT) \\
@@ -216,20 +233,20 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Definition 8 (Probability density function (PDF))** If $X$ is a [continuous random variable](#def-continuous-rv), a **probability density function** of $X$, denoted $f(x)$, $f_X(x)$, $\mathbb{p}(x)$, $\mathbb{p}_X(x)$, or $\mathbb{p}(X=x)$, is a function $f$ that satisfies [\[4\]](#ref-wikipedia_probability_density_function):
+> **Definition 9 (Probability density function (PDF))** If $X$ is a [continuous random variable](#def-continuous-rv), a **probability density function** of $X$, denoted $f(x)$, $f_X(x)$, $\mathbb{p}(x)$, $\mathbb{p}_X(x)$, or $\mathbb{p}(X=x)$, is a function $f$ that satisfies [\[5\]](#ref-wikipedia_probability_density_function):
 >
 > - $f(x) \ge 0$ for every $x$.
 > - The integral of $f$ over any interval is the [probability](probability-basics.llms.md#def-probability) that $X$ falls in that interval: $$\Pr(a \le X \le b) = \int_a^b f(x)\,dx \quad \text{for all } a \le b$$
 
 > **NOTE:**
 >
-> **Definition 9 (Uniform distribution on a set)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. The **uniform distribution** on $S$ is the [probability measure](probability-basics.llms.md#def-probability)
+> **Definition 10 (Uniform distribution on a set)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. The **uniform distribution** on $S$ is the [probability measure](probability-basics.llms.md#def-probability)
 >
 > $$\Pr(A) \stackrel{\text{def}}{=}\frac{\mu(A)}{\mu(S)}, \quad A \subseteq S.$$
 
 > **NOTE:**
 >
-> **Definition 10 (Uniform distribution on an interval)** The **uniform distribution** on an interval $[\alpha, \beta]$ ([Definition 9](#def-uniform-set) with $\mu$ the length), with $\alpha< \beta$, is the distribution of a [random variable](#def-random-variable) $X$, written $X \sim \text{Uniform}(\alpha, \beta)$, that is continuous with [density](#def-pdf) [\[5\]](#ref-wikipedia_continuous_uniform_distribution):
+> **Definition 11 (Uniform distribution on an interval)** The **uniform distribution** on an interval $[\alpha, \beta]$ ([Definition 10](#def-uniform-set) with $\mu$ the length), with $\alpha< \beta$, is the distribution of a [random variable](#def-random-variable) $X$, written $X \sim \text{Uniform}(\alpha, \beta)$, that is continuous with [density](#def-pdf) [\[6\]](#ref-wikipedia_continuous_uniform_distribution):
 >
 > $$f(x) \stackrel{\text{def}}{=}\begin{cases}
 > \frac{1}{\beta- \alpha}, & \alpha\le x \le \beta\\
@@ -238,7 +255,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (Subinterval probabilities of a uniform random variable)** For $X \sim \text{Uniform}(\alpha, \beta)$ ([Definition 10](#def-uniform)) and any subinterval $[a, b] \subseteq [\alpha, \beta]$ (so $a, b \in [\alpha, \beta]$ and $a \le b$):
+> **Example 10 (Subinterval probabilities of a uniform random variable)** For $X \sim \text{Uniform}(\alpha, \beta)$ ([Definition 11](#def-uniform)) and any subinterval $[a, b] \subseteq [\alpha, \beta]$ (so $a, b \in [\alpha, \beta]$ and $a \le b$):
 >
 > $$\begin{aligned}
 > \Pr(a \le X \le b)
@@ -254,15 +271,15 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Definition 11 (Density with respect to a measure, Radon–Nikodym derivative)**  
+> **Definition 12 (Density with respect to a measure, Radon–Nikodym derivative)**  
 >
-> Let $\mu$ be a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [range of a random variable](#def-range) $X$, written $\mathcal{R}(X)$. A **density with respect to a measure** $\mu$, or **Radon–Nikodym derivative**, of the [distribution](#def-cdf) of $X$ is a non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $f$ on $\mathcal{R}(X)$ whose [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) against $\mu$, not its [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral), over each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \mathcal{R}(X)$ is the [probability](probability-basics.llms.md#def-probability) that $X$ falls in $A$ [\[6, pp. 213, 423\]](#ref-billingsley1995probability):
+> Let $\mu$ be a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [range of a random variable](#def-range) $X$, written $\mathcal{R}(X)$. A **density with respect to a measure** $\mu$, or **Radon–Nikodym derivative**, of the [distribution](#def-cdf) of $X$ is a non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $f$ on $\mathcal{R}(X)$ whose [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) against $\mu$, not its [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral), over each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \mathcal{R}(X)$ is the [probability](probability-basics.llms.md#def-probability) that $X$ falls in $A$ [\[7, pp. 213, 423\]](#ref-billingsley1995probability):
 >
 > $$\Pr(X \in A) = \int_A f(x)\,d\mu(x)$$
 
 > **NOTE:**
 >
-> **Example 10 (A fair die roll and counting measure)**  
+> **Example 11 (A fair die roll and counting measure)**  
 >
 > Let $X$ be the roll of a fair six-sided die, so $\mathcal{R}(X) = D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, and let $\mu$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $D$. The [constant function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) $f(x) = \tfrac{1}{6}$ on $D$ is a [density with respect to](#def-density-measure) $\mu$ of the [distribution](#def-cdf) of $X$. For each [subset](https://morrison-lab.github.io/mcs/sets.html#def-subset) $A \subseteq D$:
 >
@@ -302,9 +319,9 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (The number of heads, integrated against counting measure)**  
+> **Example 12 (The number of heads, integrated against counting measure)**  
 >
-> For the number of heads $X$ in two fair coin flips, with the [PMF](#def-pmf) $f_X$ of [Example 7](#exm-pmf), let $\mu$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $\mathcal{R}(X) = {\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}$. For $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$:
+> For the number of heads $X$ in two fair coin flips, with the [PMF](#def-pmf) $f_X$ of [Example 8](#exm-pmf), let $\mu$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $\mathcal{R}(X) = {\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}$. For $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$:
 >
 > $$\begin{aligned}
 > \Pr(X \in {\mathopen{}\left\{1, 2\right\}\mathclose{}})
@@ -318,11 +335,11 @@ Last modified: 2026-11-29 01:25:20 (PST)
 > && \text{(add)}
 > \end{aligned}$$
 >
-> The first step is [Proposition 1](#prp-pmf-density-counting), and the third uses the PMF values in [Example 7](#exm-pmf).
+> The first step is [Proposition 1](#prp-pmf-density-counting), and the third uses the PMF values in [Example 8](#exm-pmf).
 
 > **NOTE:**
 >
-> *Remark 2* (PMFs and PDFs differ in the reference measure). A [PDF](#def-pdf) plays the role of a [PMF](#def-pmf) with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) in place of [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure): [Definition 8](#def-pdf) integrates it with $dx$. [Definition 11](#def-density-measure) uses the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral), because the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative $f$ over $A$ adds up the values of $f$ on $A$, which is how a PMF gives $\Pr(X \in A)$. Against Lebesgue measure, the Lebesgue integral of a non-negative $f$ over $[a, b]$ agrees with its Riemann integral whenever $f$ has one ([mds](https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums)), so [Definition 8](#def-pdf) gives the same values with either one. If the [CDF](#def-cdf) $F$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity), then $F'$ is a [Radon–Nikodym derivative](#def-density-measure) of its [distribution](#def-cdf) against Lebesgue measure [\[6, p. 423\]](#ref-billingsley1995probability). So a PMF and a PDF are both [densities with respect to a measure](#def-density-measure), for different reference measures. Because the two share that role, these notes let $f_X$ denote either one, and the [joint-distribution form of Fubini–Tonelli](expectation.llms.md#cor-fubini-joint) covers PMFs, PDFs, and density-mass [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) in one statement.
+> *Remark 2* (PMFs and PDFs differ in the reference measure). A [PDF](#def-pdf) plays the role of a [PMF](#def-pmf) with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) in place of [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure): [Definition 9](#def-pdf) integrates it with $dx$. [Definition 12](#def-density-measure) uses the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral), because the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative $f$ over $A$ adds up the values of $f$ on $A$, which is how a PMF gives $\Pr(X \in A)$. Against Lebesgue measure, the Lebesgue integral of a non-negative $f$ over $[a, b]$ agrees with its Riemann integral whenever $f$ has one ([mds](https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums)), so [Definition 9](#def-pdf) gives the same values with either one. If the [CDF](#def-cdf) $F$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity), then $F'$ is a [Radon–Nikodym derivative](#def-density-measure) of its [distribution](#def-cdf) against Lebesgue measure [\[7, p. 423\]](#ref-billingsley1995probability). So a PMF and a PDF are both [densities with respect to a measure](#def-density-measure), for different reference measures. Because the two share that role, these notes let $f_X$ denote either one, and the [joint-distribution form of Fubini–Tonelli](expectation.llms.md#cor-fubini-joint) covers PMFs, PDFs, and density-mass [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) in one statement.
 
 > **NOTE:**
 >
@@ -342,7 +359,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 > && \text{(} f \text{ is a density of } X \text{)}
 > \end{aligned}$$
 >
-> Together with $g \ge 0$, this is [Definition 8](#def-pdf) for $g$.
+> Together with $g \ge 0$, this is [Definition 9](#def-pdf) for $g$.
 
 > **NOTE:**
 >
@@ -360,13 +377,13 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Definition 12 (Normal distribution (Gaussian distribution))** A [random variable](#def-random-variable) $X$ has the **normal distribution** (or **Gaussian distribution**) with mean parameter $\mu\in \mathbb{R}$ and variance parameter $\sigma^2> 0$, written $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ [\[7\]](#ref-wikipedia_normal_distribution), if $X$ is continuous with [density](#def-pdf):
+> **Definition 13 (Normal distribution (Gaussian distribution))** A [random variable](#def-random-variable) $X$ has the **normal distribution** (or **Gaussian distribution**) with mean parameter $\mu\in \mathbb{R}$ and variance parameter $\sigma^2> 0$, written $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ [\[8\]](#ref-wikipedia_normal_distribution), if $X$ is continuous with [density](#def-pdf):
 >
 > $$\mathbb{p}(X=x) \stackrel{\text{def}}{=}\frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{(x-\mu)^2}{2\sigma^2}}, \quad x \in \mathbb{R}$$
 
 > **NOTE:**
 >
-> **Example 12 (Normal densities at their centers)** For $X \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$, the density at $x = 0$ is:
+> **Example 13 (Normal densities at their centers)** For $X \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$, the density at $x = 0$ is:
 >
 > $$\begin{aligned}
 > \mathbb{p}(X=0)
@@ -382,21 +399,21 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> *Remark*. A density is not a probability: it can exceed 1, as the second density in [Example 12](#exm-normal) does.
+> *Remark*. A density is not a probability: it can exceed 1, as the second density in [Example 13](#exm-normal) does.
 
 > **NOTE:**
 >
-> **Theorem 3 (The normal density integrates to 1)** If $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ ([Definition 12](#def-normal)), then:
+> **Theorem 3 (The normal density integrates to 1)** If $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ ([Definition 13](#def-normal)), then:
 >
 > $$\int_{-\infty}^{\infty} \frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{(x-\mu)^2}{2\sigma^2}}\,dx = 1$$
 
 > **NOTE:**
 >
-> **Theorem 4 (The mean and variance of the normal distribution)** If $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ ([Definition 12](#def-normal)), then $X$ has [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \mu$ and [variance](variance-covariance.llms.md#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \sigma^2$.
+> **Theorem 4 (The mean and variance of the normal distribution)** If $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ ([Definition 13](#def-normal)), then $X$ has [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \mu$ and [variance](variance-covariance.llms.md#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \sigma^2$.
 
 > **NOTE:**
 >
-> *Remark*. The proofs of these two theorems evaluate three integrals by calculus: the total of the density, the mean integral and the variance integral. The total is the Gaussian integral. This page omits the proofs [\[8\]](#ref-CaseBerg01). These facts are where the parameters’ names come from.
+> *Remark*. The proofs of these two theorems evaluate three integrals by calculus: the total of the density, the mean integral and the variance integral. The total is the Gaussian integral. This page omits the proofs [\[9\]](#ref-CaseBerg01). These facts are where the parameters’ names come from.
 
 > **NOTE:**
 >
@@ -433,7 +450,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (The peak of the Gaussian density grows as the standard deviation shrinks)** By [Theorem 5](#thm-normal-density-max), the peak of the [density](random-variables.llms.md#def-pdf) of ${\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is $1 / (\sigma\sqrt{2\pi})$. [Figure 1](#fig-normal-density-max) marks each peak for [standard deviations](variance-covariance.llms.md#def-sd) $0.5$, $1$ and $2$.
+> **Example 14 (The peak of the Gaussian density grows as the standard deviation shrinks)** By [Theorem 5](#thm-normal-density-max), the peak of the [density](random-variables.llms.md#def-pdf) of ${\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is $1 / (\sigma\sqrt{2\pi})$. [Figure 1](#fig-normal-density-max) marks each peak for [standard deviations](variance-covariance.llms.md#def-sd) $0.5$, $1$ and $2$.
 >
 > Show code
 >
@@ -483,15 +500,15 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Standard normal distribution)** The **standard normal distribution** is the [normal distribution](#def-normal) with mean parameter 0 and variance parameter 1, ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$.
+> **Definition 14 (Standard normal distribution)** The **standard normal distribution** is the [normal distribution](#def-normal) with mean parameter 0 and variance parameter 1, ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 14 (Half of a standard normal lies below 0)** If $Z$ has the standard normal distribution, its density $\mathbb{p}(Z=z) = \frac{1}{\sqrt{2\pi}} \text{e}^{-z^2/2}$ takes the same value at $z$ and $-z$, so $\Pr(Z \le 0) = \Pr(Z \ge 0)$. Those two probabilities sum to 1, because $\Pr(Z = 0) = 0$ for a continuous $Z$, so each is $\tfrac{1}{2}$.
+> **Example 15 (Half of a standard normal lies below 0)** If $Z$ has the standard normal distribution, its density $\mathbb{p}(Z=z) = \frac{1}{\sqrt{2\pi}} \text{e}^{-z^2/2}$ takes the same value at $z$ and $-z$, so $\Pr(Z \le 0) = \Pr(Z \ge 0)$. Those two probabilities sum to 1, because $\Pr(Z = 0) = 0$ for a continuous $Z$, so each is $\tfrac{1}{2}$.
 
 > **NOTE:**
 >
-> **Definition 14 (Exponential distribution)** A [random variable](#def-random-variable) $T$ has the **exponential distribution** with [rate](distributions.llms.md#def-event-rate) ${\lambda}> 0$ [\[9\]](#ref-wikipedia_exponential_distribution) if $T$ is continuous with [density](#def-pdf):
+> **Definition 15 (Exponential distribution)** A [random variable](#def-random-variable) $T$ has the **exponential distribution** with [rate](distributions.llms.md#def-event-rate) ${\lambda}> 0$ [\[10\]](#ref-wikipedia_exponential_distribution) if $T$ is continuous with [density](#def-pdf):
 >
 > $$f(t) \stackrel{\text{def}}{=}\begin{cases}
 > {\lambda}\text{e}^{-{\lambda}t}, & t \ge 0 \\
@@ -500,7 +517,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (Probability of an event within one time unit)** Let $T$ be exponential with rate ${\lambda}$. The probability that $T$ falls in $[0, 1]$ is:
+> **Example 16 (Probability of an event within one time unit)** Let $T$ be exponential with rate ${\lambda}$. The probability that $T$ falls in $[0, 1]$ is:
 >
 > $$\begin{aligned}
 > \Pr(0 \le T \le 1)
@@ -516,7 +533,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Definition 15 (Cumulative distribution function (CDF))** For a random variable $X$ (discrete or continuous), its **cumulative distribution function** [\[10\]](#ref-wikipedia_cumulative_distribution_function) is:
+> **Definition 16 (Cumulative distribution function (CDF))** For a random variable $X$ (discrete or continuous), its **cumulative distribution function** [\[11\]](#ref-wikipedia_cumulative_distribution_function) is:
 >
 > $${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\Pr(X\le t), \quad t\in\mathbb{R}.$$
 
@@ -526,7 +543,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (CDF of the number of heads)** Summing the PMF in [Example 7](#exm-pmf) over values at or below $t$:
+> **Example 17 (CDF of the number of heads)** Summing the PMF in [Example 8](#exm-pmf) over values at or below $t$:
 >
 > $${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \begin{cases}
 > 0, & t < 0 \\
@@ -575,11 +592,11 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> *Remark*. The proof needs measure theory beyond these notes [\[6\]](#ref-billingsley1995probability), [\[10\]](#ref-wikipedia_cumulative_distribution_function).
+> *Remark*. The proof needs measure theory beyond these notes [\[7\]](#ref-billingsley1995probability), [\[11\]](#ref-wikipedia_cumulative_distribution_function).
 
 > **NOTE:**
 >
-> **Definition 16 (Quantile function (population inverse CDF))** For a random variable $X$ with [cumulative distribution function (CDF)](#def-cdf) $\mathbb{F}$, its population **quantile function** (generalized inverse of $\mathbb{F}$) is [\[11\]](#ref-wikipedia_quantile_function):
+> **Definition 17 (Quantile function (population inverse CDF))** For a random variable $X$ with [cumulative distribution function (CDF)](#def-cdf) $\mathbb{F}$, its population **quantile function** (generalized inverse of $\mathbb{F}$) is [\[12\]](#ref-wikipedia_quantile_function):
 >
 > $${\mathbb{Q}\mathopen{}\left(p\right)\mathclose{}} \stackrel{\text{def}}{=}\inf {\mathopen{}\left\{t : {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} \ge p\right\}\mathclose{}}, \quad p \in (0, 1).$$
 
@@ -589,7 +606,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (Median of the number of heads)** From [Example 16](#exm-cdf), ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} \ge 0.5$ first holds at $t = 1$, so the median of the number of heads is ${\mathbb{Q}\mathopen{}\left(0.5\right)\mathclose{}} = 1$.
+> **Example 18 (Median of the number of heads)** From [Example 17](#exm-cdf), ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} \ge 0.5$ first holds at $t = 1$, so the median of the number of heads is ${\mathbb{Q}\mathopen{}\left(0.5\right)\mathclose{}} = 1$.
 
 > **NOTE:**
 >
@@ -746,7 +763,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 18 (CDF and density of a uniform random variable)** For $X \sim \text{Uniform}(0, 1)$ with the density $f$ of [Definition 10](#def-uniform), and $t \in [0, 1]$:
+> **Example 19 (CDF and density of a uniform random variable)** For $X \sim \text{Uniform}(0, 1)$ with the density $f$ of [Definition 11](#def-uniform), and $t \in [0, 1]$:
 >
 > $$\begin{aligned}
 > {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}
@@ -801,7 +818,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 19 (A density from a CDF with a corner)** Let $X$ have CDF ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 0$ for $t < 0$, ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = t^2$ for $0 \le t \le 1$, and ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 1$ for $t > 1$. This $\mathbb{F}$ is continuous everywhere, and has a continuous derivative everywhere except $t = 1$, where its slope drops from 2 to 0. By [Theorem 10](#thm-cdf-derivative-density), $X$ is continuous with density $f(t) = 2t$ for $0 \le t < 1$ and $f(t) = 0$ otherwise. As a check, $\int_0^1 2t\,dt = 1$.
+> **Example 20 (A density from a CDF with a corner)** Let $X$ have CDF ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 0$ for $t < 0$, ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = t^2$ for $0 \le t \le 1$, and ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 1$ for $t > 1$. This $\mathbb{F}$ is continuous everywhere, and has a continuous derivative everywhere except $t = 1$, where its slope drops from 2 to 0. By [Theorem 10](#thm-cdf-derivative-density), $X$ is continuous with density $f(t) = 2t$ for $0 \le t < 1$ and $f(t) = 0$ otherwise. As a check, $\int_0^1 2t\,dt = 1$.
 
 > **NOTE:**
 >
@@ -827,11 +844,11 @@ Last modified: 2026-11-29 01:25:20 (PST)
 >
 > *Remark*. For small $\Delta> 0$, $f(x) \cdot\Delta\approx \Pr(x \le X < x + \Delta)$. Although a density is not unique ([Theorem 1](#thm-density-not-unique)), this limit pins down its value at every point where it is continuous.
 >
-> See also Rothman et al. [\[12\]](#ref-me4) (Chapter 22, p. 535).
+> See also Rothman et al. [\[13\]](#ref-me4) (Chapter 22, p. 535).
 
 > **NOTE:**
 >
-> **Example 20 (The uniform density as a limit)** For $X \sim \text{Uniform}(0, 1)$ and $x \in [0, 1)$, $\Pr(x \le X < x + \Delta) = \Delta$ once $\Delta\le 1 - x$, so:
+> **Example 21 (The uniform density as a limit)** For $X \sim \text{Uniform}(0, 1)$ and $x \in [0, 1)$, $\Pr(x \le X < x + \Delta) = \Delta$ once $\Delta\le 1 - x$, so:
 >
 > $$\begin{aligned}
 > f(x)
@@ -839,7 +856,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 > &= 1
 > \end{aligned}$$
 >
-> For $x < 0$ or $x > 1$, the interval eventually misses $[0, 1]$, so the limit is $0$. Both agree with the density of [Definition 10](#def-uniform).
+> For $x < 0$ or $x > 1$, the interval eventually misses $[0, 1]$, so the limit is $0$. Both agree with the density of [Definition 11](#def-uniform).
 
 > **NOTE:**
 >
@@ -856,7 +873,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 21 (The density limit at a jump)** At a point where $f$ is not continuous, the limit can differ from the chosen value $f(x)$. For $X \sim \text{Uniform}(0, 1)$ with the density $f$ of [Definition 10](#def-uniform), which sets $f(1) = 1$ and $f(x) = 0$ for $x > 1$, and for $\Delta> 0$:
+> **Example 22 (The density limit at a jump)** At a point where $f$ is not continuous, the limit can differ from the chosen value $f(x)$. For $X \sim \text{Uniform}(0, 1)$ with the density $f$ of [Definition 11](#def-uniform), which sets $f(1) = 1$ and $f(x) = 0$ for $x > 1$, and for $\Delta> 0$:
 >
 > $$\begin{aligned}
 > \Pr(1 \le X < 1 + \Delta)
@@ -868,7 +885,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 > && \text{(} f = 0 \text{ on } (1, 1 + \Delta] \text{; one point does not change an integral)}
 > \end{aligned}$$
 >
-> So the limit of $\Pr(1 \le X < 1 + \Delta) / \Delta$ at $x = 1$ is 0, although $f(1) = 1$. By [Proposition 2](#prp-density-limit-right-derivative), 0 is also the right derivative of $\mathbb{F}$ at 1, matching the slope of 0 on the right in [Example 18](#exm-density-vs-CDF).
+> So the limit of $\Pr(1 \le X < 1 + \Delta) / \Delta$ at $x = 1$ is 0, although $f(1) = 1$. By [Proposition 2](#prp-density-limit-right-derivative), 0 is also the right derivative of $\mathbb{F}$ at 1, matching the slope of 0 on the right in [Example 19](#exm-density-vs-CDF).
 
 > **NOTE:**
 >
@@ -892,7 +909,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 22 (The uniform density integrates to 1)** For $X \sim \text{Uniform}(0, 1)$ ([Definition 10](#def-uniform)),
+> **Example 23 (The uniform density integrates to 1)** For $X \sim \text{Uniform}(0, 1)$ ([Definition 11](#def-uniform)),
 >
 > $$\begin{aligned}
 > \int_{-\infty}^{\infty} f(x)\,dx &= \int_0^1 1\,dx \\
@@ -959,7 +976,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 23 (Standardizing a Gaussian random variable)**  
+> **Example 24 (Standardizing a Gaussian random variable)**  
 >
 > Let $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ with $\sigma> 0$, and let $Z = (X - \mu) / \sigma$. Then $Z = aX + b$ with $a = 1 / \sigma$ and $b = -\mu/ \sigma$, and $a \ne 0$. By [Theorem 13](#thm-normal-affine), $Z$ is [Gaussian](random-variables.llms.md#def-normal) with parameters:
 >
@@ -981,7 +998,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Definition 17 (Jointly distributed random variables)** Random variables $X_1, \ldots, X_n$ are **jointly distributed** when they are defined on the same [sample space](probability-basics.llms.md#def-sample-space) $\Omega$, so that an event about several of them at once, such as $\{X_1 \le x_1\} \cap \{X_2 \le x_2\}$, has a probability.
+> **Definition 18 (Jointly distributed random variables)** Random variables $X_1, \ldots, X_n$ are **jointly distributed** when they are defined on the same [sample space](probability-basics.llms.md#def-sample-space) $\Omega$, so that an event about several of them at once, such as $\{X_1 \le x_1\} \cap \{X_2 \le x_2\}$, has a probability.
 
 > **NOTE:**
 >
@@ -989,7 +1006,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 24 (The first flip and the total)** In [Example 1](#exm-random-variable), let $X_1$ indicate heads on the first flip (as in [Example 8](#exm-bernoulli-pmf)), and let $X$ be the total number of heads. Both are functions on the same sample space, ${\mathopen{}\left\{HH, HT, TH, TT\right\}\mathclose{}}$, so they are jointly distributed, and, for example:
+> **Example 25 (The first flip and the total)** In [Example 1](#exm-random-variable), let $X_1$ indicate heads on the first flip (as in [Example 9](#exm-bernoulli-pmf)), and let $X$ be the total number of heads. Both are functions on the same sample space, ${\mathopen{}\left\{HH, HT, TH, TT\right\}\mathclose{}}$, so they are jointly distributed, and, for example:
 >
 > $$\begin{aligned}
 > \Pr(X_1 = 1, X = 1)
@@ -1000,11 +1017,11 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Definition 18 (Joint distribution)** The **joint distribution** of [jointly distributed](#def-jointly-distributed) random variables $X_1, \ldots, X_n$ is the function that assigns to each set $A \subseteq \mathbb{R}^n$ for which $\{(X_1, \ldots, X_n) \in A\}$ is an [event](probability-basics.llms.md#def-event) the probability $\Pr((X_1, \ldots, X_n) \in A)$ [\[13\]](#ref-wikipedia_joint_probability_distribution).
+> **Definition 19 (Joint distribution)** The **joint distribution** of [jointly distributed](#def-jointly-distributed) random variables $X_1, \ldots, X_n$ is the function that assigns to each set $A \subseteq \mathbb{R}^n$ for which $\{(X_1, \ldots, X_n) \in A\}$ is an [event](probability-basics.llms.md#def-event) the probability $\Pr((X_1, \ldots, X_n) \in A)$ [\[14\]](#ref-wikipedia_joint_probability_distribution).
 
 > **NOTE:**
 >
-> **Example 25 (Joint distribution of the first flip and the total)** In [Example 24](#exm-jointly-distributed), the joint distribution of $X_1$ and $X$ assigns to the set $A = {\mathopen{}\left\{(x_1, x) : x_1 = 1,\, x \ge 1\right\}\mathclose{}}$ the probability
+> **Example 26 (Joint distribution of the first flip and the total)** In [Example 25](#exm-jointly-distributed), the joint distribution of $X_1$ and $X$ assigns to the set $A = {\mathopen{}\left\{(x_1, x) : x_1 = 1,\, x \ge 1\right\}\mathclose{}}$ the probability
 >
 > $$\begin{aligned}
 > \Pr((X_1, X) \in A)
@@ -1024,17 +1041,17 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> *Remark*. The proof needs measure theory beyond these notes: the sets $A_1 \times \cdots \times A_n$ form a $\pi$-system, and two probability measures that agree on a $\pi$-system agree on the $\sigma$-algebra it generates [\[6\]](#ref-billingsley1995probability).
+> *Remark*. The proof needs measure theory beyond these notes: the sets $A_1 \times \cdots \times A_n$ form a $\pi$-system, and two probability measures that agree on a $\pi$-system agree on the $\sigma$-algebra it generates [\[7\]](#ref-billingsley1995probability).
 
 > **NOTE:**
 >
-> **Definition 19 (Joint probability mass function (joint PMF))** For [jointly distributed](#def-jointly-distributed) discrete random variables $X$ and $Y$, the **joint probability mass function** (**joint PMF**) of $X$ and $Y$ is the probability that $X$ takes the value $x$ and $Y$ takes the value $y$:
+> **Definition 20 (Joint probability mass function (joint PMF))** For [jointly distributed](#def-jointly-distributed) discrete random variables $X$ and $Y$, the **joint probability mass function** (**joint PMF**) of $X$ and $Y$ is the probability that $X$ takes the value $x$ and $Y$ takes the value $y$:
 >
 > $$\mathbb{P}(X = x,\, Y = y) \stackrel{\text{def}}{=}\Pr(\{X = x\} \cap \{Y = y\})$$
 
 > **NOTE:**
 >
-> **Example 26 (Joint PMF of the first flip and the total)** Continuing [Example 24](#exm-jointly-distributed), each outcome of the two flips fixes both $X_1$ and $X$, so the joint PMF puts probability $1/4$ on each outcome’s pair of values:
+> **Example 27 (Joint PMF of the first flip and the total)** Continuing [Example 25](#exm-jointly-distributed), each outcome of the two flips fixes both $X_1$ and $X$, so the joint PMF puts probability $1/4$ on each outcome’s pair of values:
 >
 > |           |   $X = 0$    |   $X = 1$    |   $X = 2$    |
 > |:---------:|:------------:|:------------:|:------------:|
@@ -1043,7 +1060,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Definition 20 (Marginal distribution)** When a random variable $X$ is one of several [jointly distributed](#def-jointly-distributed) random variables, the distribution of $X$ by itself (its CDF, and its PMF or density) is called the **marginal distribution** of $X$ [\[14\]](#ref-wikipedia_marginal_distribution).
+> **Definition 21 (Marginal distribution)** When a random variable $X$ is one of several [jointly distributed](#def-jointly-distributed) random variables, the distribution of $X$ by itself (its CDF, and its PMF or density) is called the **marginal distribution** of $X$ [\[15\]](#ref-wikipedia_marginal_distribution).
 
 > **NOTE:**
 >
@@ -1051,7 +1068,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 27 (Marginal distribution of the total)** In [Example 26](#exm-joint-pmf), the marginal distribution of the total $X$ is the PMF of [Example 7](#exm-pmf): $\mathbb{P}(X = 0) = 1/4$, $\mathbb{P}(X = 1) = 1/2$, $\mathbb{P}(X = 2) = 1/4$.
+> **Example 28 (Marginal distribution of the total)** In [Example 27](#exm-joint-pmf), the marginal distribution of the total $X$ is the PMF of [Example 8](#exm-pmf): $\mathbb{P}(X = 0) = 1/4$, $\mathbb{P}(X = 1) = 1/2$, $\mathbb{P}(X = 2) = 1/4$.
 
 > **NOTE:**
 >
@@ -1075,7 +1092,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 28 (Summing a row of the joint PMF)** In [Example 26](#exm-joint-pmf), summing the $X_1 = 1$ row:
+> **Example 29 (Summing a row of the joint PMF)** In [Example 27](#exm-joint-pmf), summing the $X_1 = 1$ row:
 >
 > $$\begin{aligned}
 > \mathbb{P}(X_1 = 1)
@@ -1087,11 +1104,11 @@ Last modified: 2026-11-29 01:25:20 (PST)
 > && \text{(add)}
 > \end{aligned}$$
 >
-> which matches $X_1 \sim \operatorname{Ber}(1/2)$ from [Example 8](#exm-bernoulli-pmf).
+> which matches $X_1 \sim \operatorname{Ber}(1/2)$ from [Example 9](#exm-bernoulli-pmf).
 
 > **NOTE:**
 >
-> **Definition 21 (Joint probability density function (joint density))** For [jointly distributed](#def-jointly-distributed) continuous random variables $X$ and $Y$, a **joint probability density function** (**joint density**) of $X$ and $Y$, denoted $f_{X,Y}(x, y)$ or $\mathbb{p}(X = x,\, Y = y)$, is a function $f_{X,Y}$ on $\mathbb{R}^2$ that satisfies:
+> **Definition 22 (Joint probability density function (joint density))** For [jointly distributed](#def-jointly-distributed) continuous random variables $X$ and $Y$, a **joint probability density function** (**joint density**) of $X$ and $Y$, denoted $f_{X,Y}(x, y)$ or $\mathbb{p}(X = x,\, Y = y)$, is a function $f_{X,Y}$ on $\mathbb{R}^2$ that satisfies:
 >
 > - $f_{X,Y}(x, y) \ge 0$ for every $(x, y)$.
 > - The integral of $f_{X,Y}$ over any region $A \subseteq \mathbb{R}^2$ is the probability that the pair $(X, Y)$ falls in $A$: $$\Pr((X, Y) \in A) = \iint_A f_{X,Y}(x, y)\,dx\,dy$$
@@ -1102,7 +1119,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 29 (A joint density on a triangle)** Let $f_{X,Y}(x, y) = 2$ for $0 \le x \le y \le 1$, and $0$ otherwise. The triangle $\{(x, y) : 0 \le x \le y \le 1\}$ has area $1/2$, so $f_{X,Y}$ gives the whole plane probability $2 \cdot\tfrac{1}{2} = 1$, and it is the joint density of a pair $(X, Y)$ with $X \le Y$ always. For example, the probability that both are at most $1/2$ is $2$ times the area of the smaller triangle $\{0 \le x \le y \le 1/2\}$:
+> **Example 30 (A joint density on a triangle)** Let $f_{X,Y}(x, y) = 2$ for $0 \le x \le y \le 1$, and $0$ otherwise. The triangle $\{(x, y) : 0 \le x \le y \le 1\}$ has area $1/2$, so $f_{X,Y}$ gives the whole plane probability $2 \cdot\tfrac{1}{2} = 1$, and it is the joint density of a pair $(X, Y)$ with $X \le Y$ always. For example, the probability that both are at most $1/2$ is $2$ times the area of the smaller triangle $\{0 \le x \le y \le 1/2\}$:
 >
 > $$\begin{aligned}
 > \Pr(X \le \tfrac{1}{2}, Y \le \tfrac{1}{2})
@@ -1132,7 +1149,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 > && \text{(integrate)}
 > \end{aligned}$$
 >
-> which is a contradiction. Tonelli’s theorem allows the iterated integral because $f \ge 0$ ([Fubini–Tonelli theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli); Billingsley [\[6\]](#ref-billingsley1995probability), Theorem 18.3).
+> which is a contradiction. Tonelli’s theorem allows the iterated integral because $f \ge 0$ ([Fubini–Tonelli theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli); Billingsley [\[7\]](#ref-billingsley1995probability), Theorem 18.3).
 
 > **NOTE:**
 >
@@ -1156,11 +1173,11 @@ Last modified: 2026-11-29 01:25:20 (PST)
 > && \text{(definition of } f_X \text{)}
 > \end{aligned}$$
 >
-> Tonelli’s theorem allows the iterated integral because $f_{X,Y} \ge 0$ ([Fubini–Tonelli theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli); Billingsley [\[6\]](#ref-billingsley1995probability), Theorem 18.3). So $f_X$ satisfies [Definition 8](#def-pdf).
+> Tonelli’s theorem allows the iterated integral because $f_{X,Y} \ge 0$ ([Fubini–Tonelli theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli); Billingsley [\[7\]](#ref-billingsley1995probability), Theorem 18.3). So $f_X$ satisfies [Definition 9](#def-pdf).
 
 > **NOTE:**
 >
-> **Example 30 (Marginal densities on the triangle)** For the joint density of [Example 29](#exm-joint-pdf) and $x \in [0, 1]$, $f_{X,Y}(x, y) = 2$ exactly when $x \le y \le 1$, so:
+> **Example 31 (Marginal densities on the triangle)** For the joint density of [Example 30](#exm-joint-pdf) and $x \in [0, 1]$, $f_{X,Y}(x, y) = 2$ exactly when $x \le y \le 1$, so:
 >
 > $$\begin{aligned}
 > f_X(x)
@@ -1183,7 +1200,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Definition 22 (Joint density-mass function)** Let $X$ be a discrete random variable and $Y$ a continuous random variable, [jointly distributed](#def-jointly-distributed). A **joint density-mass function** of $X$ and $Y$, denoted $\mathbb{p}(X = x,\, Y = y)$, is a function $\mathbb{p}(X = x,\, Y = y) \ge 0$ that is a probability mass in $x$ and a probability density in $y$: for every $x$ and every set $B \subseteq \mathbb{R}$,
+> **Definition 23 (Joint density-mass function)** Let $X$ be a discrete random variable and $Y$ a continuous random variable, [jointly distributed](#def-jointly-distributed). A **joint density-mass function** of $X$ and $Y$, denoted $\mathbb{p}(X = x,\, Y = y)$, is a function $\mathbb{p}(X = x,\, Y = y) \ge 0$ that is a probability mass in $x$ and a probability density in $y$: for every $x$ and every set $B \subseteq \mathbb{R}$,
 >
 > $$\Pr(X = x,\, Y \in B) = \int_{B} \mathbb{p}(X = x,\, Y = y)\,dy$$
 
@@ -1213,7 +1230,7 @@ Last modified: 2026-11-29 01:25:20 (PST)
 
 > **NOTE:**
 >
-> **Example 31 (A coin flip and a waiting time)** Let $\mathbb{p}(X = 0,\, Y = y) = 1/2$ for $y \in [0, 1]$, $\mathbb{p}(X = 1,\, Y = y) = 1/4$ for $y \in [0, 2]$, and $0$ otherwise. Integrating over $y$ gives $\mathbb{P}(X = 0) = 1/2$ and $\mathbb{P}(X = 1) = 1/2$, which add to 1. For example, the probability that $X = 1$ and $Y \le 1$ is:
+> **Example 32 (A coin flip and a waiting time)** Let $\mathbb{p}(X = 0,\, Y = y) = 1/2$ for $y \in [0, 1]$, $\mathbb{p}(X = 1,\, Y = y) = 1/4$ for $y \in [0, 2]$, and $0$ otherwise. Integrating over $y$ gives $\mathbb{P}(X = 0) = 1/2$ and $\mathbb{P}(X = 1) = 1/2$, which add to 1. For example, the probability that $X = 1$ and $Y \le 1$ is:
 >
 > $$\begin{aligned}
 > \Pr(X = 1,\, Y \le 1)
@@ -1241,7 +1258,7 @@ The resulting distributions $\mathbb{P}(x)$ and $\mathbb{P}(y)$ are the **margin
 
 > **NOTE:**
 >
-> **Example 32 (Joint probabilities and marginalization)** Consider an example adapted from Brian Hutchinson’s notes [\[15\]](#ref-hutchinson2024data471). Let $m \in \{0, 1\}$ indicate whether a meteorite hits your house on a given day ($m = 1$), and let $d \in \{0, 1\}$ indicate whether you have a good day ($d = 1$). In this distribution, 9 out of 10 days are good days ($\mathbb{P}(d=1) = 0.9$), and the probability of a meteorite strike is 1 in a million ($\mathbb{P}(m=1) = 10^{-6}$):
+> **Example 33 (Joint probabilities and marginalization)** Consider an example adapted from Brian Hutchinson’s notes [\[16\]](#ref-hutchinson2024data471). Let $m \in \{0, 1\}$ indicate whether a meteorite hits your house on a given day ($m = 1$), and let $d \in \{0, 1\}$ indicate whether you have a good day ($d = 1$). In this distribution, 9 out of 10 days are good days ($\mathbb{P}(d=1) = 0.9$), and the probability of a meteorite strike is 1 in a million ($\mathbb{P}(m=1) = 10^{-6}$):
 >
 > > **NOTE:**
 > >
@@ -1289,7 +1306,7 @@ $$\Pr(X \in A) = \int_{A} \mathbb{p}(x)\,\mathrm{d}x$$
 >
 > $$\Pr(X = a) = 0$$
 
-Why? As Brian Hutchinson notes [\[15\]](#ref-hutchinson2024data471), what is the probability that someone’s height is *exactly* $6.0000000000\dots$ feet? Zero. A single real point has width zero, so the integral over a single point is zero.
+Why? As Brian Hutchinson notes [\[16\]](#ref-hutchinson2024data471), what is the probability that someone’s height is *exactly* $6.0000000000\dots$ feet? Zero. A single real point has width zero, so the integral over a single point is zero.
 
 Non-zero probabilities attach to intervals or regions of non-zero width:
 
@@ -1301,11 +1318,11 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Definition 23 (Kernel of a density)** A **kernel** of a [density](#def-pdf) $f$ is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $g \ge 0$ such that $f(x) = c\, g(x)$ for every $x$, for some constant $c > 0$ that does not depend on $x$.
+> **Definition 24 (Kernel of a density)** A **kernel** of a [density](#def-pdf) $f$ is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $g \ge 0$ such that $f(x) = c\, g(x)$ for every $x$, for some constant $c > 0$ that does not depend on $x$.
 
 > **NOTE:**
 >
-> **Definition 24 (Normalizing constant of a density)** Let $g$ be a [kernel of a density](#def-kernel) $f$. The **normalizing constant** of $g$ is the constant $c > 0$ with
+> **Definition 25 (Normalizing constant of a density)** Let $g$ be a [kernel of a density](#def-kernel) $f$. The **normalizing constant** of $g$ is the constant $c > 0$ with
 >
 > $$f(x) = c\, g(x) \quad \text{for every } x.$$
 
@@ -1333,7 +1350,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Definition 25 (Mode of a density or mass function)** Let $X$ be a [random variable](#def-random-variable) with [density](#def-pdf) or [mass function](#def-pmf) $f$. The **modes** of $f$ are the elements of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $f$ over the [range](#def-range) of $X$:
+> **Definition 26 (Mode of a density or mass function)** Let $X$ be a [random variable](#def-random-variable) with [density](#def-pdf) or [mass function](#def-pmf) $f$. The **modes** of $f$ are the elements of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $f$ over the [range](#def-range) of $X$:
 >
 > $${\operatorname{mode}\mathopen{}\left(f\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} f(x).$$
 >
@@ -1355,11 +1372,11 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> *Proof*. Write $f(x) = c\, g(x)$ with $c > 0$ ([Definition 23](#def-kernel)). By [the theorem that a positive multiple has the same argmax](https://morrison-lab.github.io/mds/algebra-basics.html#thm-argmax-positive-multiple), $\arg \max_{x \in \mathcal{R}(X)} f(x) = \arg \max_{x \in \mathcal{R}(X)} g(x)$. The left side is ${\operatorname{mode}\mathopen{}\left(f\right)\mathclose{}}$ by [Definition 25](#def-mode).
+> *Proof*. Write $f(x) = c\, g(x)$ with $c > 0$ ([Definition 24](#def-kernel)). By [the theorem that a positive multiple has the same argmax](https://morrison-lab.github.io/mds/algebra-basics.html#thm-argmax-positive-multiple), $\arg \max_{x \in \mathcal{R}(X)} f(x) = \arg \max_{x \in \mathcal{R}(X)} g(x)$. The left side is ${\operatorname{mode}\mathopen{}\left(f\right)\mathclose{}}$ by [Definition 26](#def-mode).
 
 > **NOTE:**
 >
-> **Example 33 (The kernel, normalizing constant, and mode of an exponential density)** The [exponential density](#def-exponential) with rate ${\lambda}$ is $f(t) = {\lambda}\text{e}^{-{\lambda}t}$ for $t \ge 0$, and $f(t) = 0$ for $t < 0$. Its [kernel](#def-kernel) is $g(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, and $g(t) = 0$ for $t < 0$, and the [normalizing constant](#def-normalizing-constant) is
+> **Example 34 (The kernel, normalizing constant, and mode of an exponential density)** The [exponential density](#def-exponential) with rate ${\lambda}$ is $f(t) = {\lambda}\text{e}^{-{\lambda}t}$ for $t \ge 0$, and $f(t) = 0$ for $t < 0$. Its [kernel](#def-kernel) is $g(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, and $g(t) = 0$ for $t < 0$, and the [normalizing constant](#def-normalizing-constant) is
 >
 > $$\begin{aligned}
 > c
@@ -1377,25 +1394,25 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **TIP:**
 >
-> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers probability mass functions and probability density functions [\[16\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
+> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers probability mass functions and probability density functions [\[17\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
 
 > **NOTE:**
 >
-> 5MinuteAI explains [discrete random variables](https://www.youtube.com/watch?v=STcqHZyPRI8) and [continuous random variables](https://www.youtube.com/watch?v=xP6uYaU-E0Y) in five minutes each, following the University of Washington’s CSE 312 [\[17\]](#ref-fiveminuteai_probstat).
+> 5MinuteAI explains [discrete random variables](https://www.youtube.com/watch?v=STcqHZyPRI8) and [continuous random variables](https://www.youtube.com/watch?v=xP6uYaU-E0Y) in five minutes each, following the University of Washington’s CSE 312 [\[18\]](#ref-fiveminuteai_probstat).
 
 # 2 Conditional distributions
 
 > **NOTE:**
 >
-> **Definition 26 (Conditional probability mass function)** Let $X$ and $Y$ be [jointly distributed](random-variables.llms.md#def-jointly-distributed) discrete random variables. The **conditional probability mass function** of $Y$ given $X = x$ (for values of $x$ with $\mathbb{P}(X = x) > 0$) is:
+> **Definition 27 (Conditional probability mass function)** Let $X$ and $Y$ be [jointly distributed](random-variables.llms.md#def-jointly-distributed) discrete random variables. The **conditional probability mass function** of $Y$ given $X = x$ (for values of $x$ with $\mathbb{P}(X = x) > 0$) is:
 >
 > $$\mathbb{P}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{P}(X = x,\, Y = y)}{\mathbb{P}(X = x)}$$
 
 > **NOTE:**
 >
-> **Example 34 (Conditional PMF from a vaccine trial)**  
+> **Example 35 (Conditional PMF from a vaccine trial)**  
 >
-> The `vaccine` dataset in the `dobson` package (Dobson and Barnett [\[18\]](#ref-dobson4e), Table 9.6) records the responses in a flu vaccine trial: $X$ is treatment group (placebo or vaccine) and $Y$ is the level of response to treatment (small, moderate, or large).
+> The `vaccine` dataset in the `dobson` package (Dobson and Barnett [\[19\]](#ref-dobson4e), Table 9.6) records the responses in a flu vaccine trial: $X$ is treatment group (placebo or vaccine) and $Y$ is the level of response to treatment (small, moderate, or large).
 >
 > Show code
 >
@@ -1438,7 +1455,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > && \text{(add)}
 > \end{aligned}$$
 >
-> By [Definition 26](#def-cond-pmf), the conditional PMF of $Y$ given $X = \text{placebo}$ is:
+> By [Definition 27](#def-cond-pmf), the conditional PMF of $Y$ given $X = \text{placebo}$ is:
 >
 > $$\begin{aligned}
 > \mathbb{P}(Y = \text{small} \mid X = \text{placebo})
@@ -1452,15 +1469,15 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Definition 27 (Conditional probability density function)** Let $X$ and $Y$ be jointly distributed continuous random variables with [joint density](random-variables.llms.md#def-joint-pdf) $\mathbb{p}(X = x,\, Y = y)$ and [marginal density](random-variables.llms.md#thm-marginal-density) $\mathbb{p}(X = x)$. The **conditional probability density function** of $Y$ given $X = x$ (for values of $x$ with $\mathbb{p}(X = x) > 0$) is:
+> **Definition 28 (Conditional probability density function)** Let $X$ and $Y$ be jointly distributed continuous random variables with [joint density](random-variables.llms.md#def-joint-pdf) $\mathbb{p}(X = x,\, Y = y)$ and [marginal density](random-variables.llms.md#thm-marginal-density) $\mathbb{p}(X = x)$. The **conditional probability density function** of $Y$ given $X = x$ (for values of $x$ with $\mathbb{p}(X = x) > 0$) is:
 >
 > $$\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)}$$
 
 > **NOTE:**
 >
-> **Example 35 (Conditional PDF from a bivariate normal model of birthweight data)**  
+> **Example 36 (Conditional PDF from a bivariate normal model of birthweight data)**  
 >
-> The `birthweight` dataset in the `dobson` package (Dobson and Barnett [\[18\]](#ref-dobson4e), Table 2.3) records gestational age (weeks) and birthweight (grams) for 12 boys and 12 girls. Let $X$ be gestational age and $Y$ be birthweight, pooling both sexes into $n = 24$ observations.
+> The `birthweight` dataset in the `dobson` package (Dobson and Barnett [\[19\]](#ref-dobson4e), Table 2.3) records gestational age (weeks) and birthweight (grams) for 12 boys and 12 girls. Let $X$ be gestational age and $Y$ be birthweight, pooling both sexes into $n = 24$ observations.
 >
 > Show code
 >
@@ -1498,7 +1515,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > |  sigma_y  | 282.1  |
 > |    rho    | 0.7443 |
 >
-> Modeling $(X, Y)$ as bivariate normal with parameters set equal to these values computed from the data (they stand in for the parameters here): $\mu_X$ and $\mu_Y$ are the means of $X$ and $Y$, $\sigma^2_X$ and $\sigma^2_Y$ their [variances](variance-covariance.llms.md#def-variance), and $\rho$ their [correlation](variance-covariance.llms.md#def-correlation) (the next page defines the last two). The joint density is (a standard result; e.g. Casella and Berger [\[8\]](#ref-CaseBerg01)):
+> Modeling $(X, Y)$ as bivariate normal with parameters set equal to these values computed from the data (they stand in for the parameters here): $\mu_X$ and $\mu_Y$ are the means of $X$ and $Y$, $\sigma^2_X$ and $\sigma^2_Y$ their [variances](variance-covariance.llms.md#def-variance), and $\rho$ their [correlation](variance-covariance.llms.md#def-correlation) (the next page defines the last two). The joint density is (a standard result; e.g. Casella and Berger [\[9\]](#ref-CaseBerg01)):
 >
 > $$\mathbb{p}(X=x,\,Y=y) = \frac{1}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}}
 > \text{e}^{-\frac{1}{2(1-\rho^2)}
@@ -1506,7 +1523,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > - \frac{2\rho(x-\mu_X)(y-\mu_Y)}{\sigma_X\sigma_Y}
 > + \frac{(y-\mu_Y)^2}{\sigma^2_Y}\right]\mathclose{}}$$
 >
-> A further standard fact about the bivariate normal (Casella and Berger [\[8\]](#ref-CaseBerg01)) is that the marginal distribution of $X$ is [normal](random-variables.llms.md#def-normal), $X \sim {\operatorname{N}\mathopen{}\left(\mu_X, \sigma^2_X\right)\mathclose{}}$. At $x = 40$ weeks (a full-term pregnancy), $\mu_X = 38.5417$ and $\sigma_X = 1.8173$, so:
+> A further standard fact about the bivariate normal (Casella and Berger [\[9\]](#ref-CaseBerg01)) is that the marginal distribution of $X$ is [normal](random-variables.llms.md#def-normal), $X \sim {\operatorname{N}\mathopen{}\left(\mu_X, \sigma^2_X\right)\mathclose{}}$. At $x = 40$ weeks (a full-term pregnancy), $\mu_X = 38.5417$ and $\sigma_X = 1.8173$, so:
 >
 > $$\begin{aligned}
 > \mathbb{p}(X=40) &= \frac{1}{\sigma_X\sqrt{2\pi}}
@@ -1519,7 +1536,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > && \text{(evaluate)}
 > \end{aligned}$$
 >
-> By [Definition 27](#def-cond-pdf), dividing the joint density by this marginal density and simplifying the exponent (completing the square in $y$; Casella and Berger [\[8\]](#ref-CaseBerg01)) gives the conditional PDF of $Y$ given $X = 40$, which is itself normal with mean shifted along the regression line and variance reduced by a factor of $1-\rho^2$:
+> By [Definition 28](#def-cond-pdf), dividing the joint density by this marginal density and simplifying the exponent (completing the square in $y$; Casella and Berger [\[9\]](#ref-CaseBerg01)) gives the conditional PDF of $Y$ given $X = 40$, which is itself normal with mean shifted along the regression line and variance reduced by a factor of $1-\rho^2$:
 >
 > $$\begin{aligned}
 > \mathbb{p}(Y=y \mid X=40) &= \frac{\mathbb{p}(X=40,\,Y=y)}{\mathbb{p}(X=40)}
@@ -1563,7 +1580,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Definition 28 (Survival function (survivor function))** The **survival function** (or **survivor function**) of a random variable $T$, denoted $\mathbb{S}(t)$, is the probability that $T$ exceeds $t$ [\[19\]](#ref-wikipedia_survival_function):
+> **Definition 29 (Survival function (survivor function))** The **survival function** (or **survivor function**) of a random variable $T$, denoted $\mathbb{S}(t)$, is the probability that $T$ exceeds $t$ [\[20\]](#ref-wikipedia_survival_function):
 >
 > $$\mathbb{S}(t) \stackrel{\text{def}}{=}\Pr(T > t)$$
 
@@ -1607,7 +1624,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Example 36 (Survival function of an exponential distribution)** Let $T$ be exponential with rate ${\lambda}> 0$ ([Definition 14](#def-exponential)), so $T$ has density $f(t) = {\lambda}\text{e}^{-{\lambda}t}$ for $t \ge 0$. For $t \ge 0$, by [Theorem 21](#thm-survival-expressions-1):
+> **Example 37 (Survival function of an exponential distribution)** Let $T$ be exponential with rate ${\lambda}> 0$ ([Definition 15](#def-exponential)), so $T$ has density $f(t) = {\lambda}\text{e}^{-{\lambda}t}$ for $t \ge 0$. For $t \ge 0$, by [Theorem 21](#thm-survival-expressions-1):
 >
 > $$\begin{aligned}
 > \mathbb{S}(t)
@@ -1632,21 +1649,21 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Definition 29 (Hazard function (hazard rate, hazard rate function))** The **hazard function** (also called the **hazard rate** or **hazard rate function**) of a continuous random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$, typically denoted ${\lambda}(t)$ or $\mathbb{h}(t)$, is the limit of the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ falls in an interval starting at $t$, given $T \ge t$, divided by the width of that interval, as that width shrinks to 0 [\[20\]](#ref-wikipedia_failure_rate):
+> **Definition 30 (Hazard function (hazard rate, hazard rate function))** The **hazard function** (also called the **hazard rate** or **hazard rate function**) of a continuous random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$, typically denoted ${\lambda}(t)$ or $\mathbb{h}(t)$, is the limit of the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ falls in an interval starting at $t$, given $T \ge t$, divided by the width of that interval, as that width shrinks to 0 [\[21\]](#ref-wikipedia_failure_rate):
 >
 > $${\lambda}(t) \stackrel{\text{def}}{=}\lim_{\Delta\downarrow 0} \frac{\Pr(t \le T < t + \Delta\mid T \ge t)}{\Delta}$$
 
 > **NOTE:**
 >
-> *Remark*. Sources differ on the symbol: $\mathbb{h}(t)$ appears in Dobson and Barnett [\[18\]](#ref-dobson4e), Vittinghoff et al. [\[21\]](#ref-vittinghoff2e), Klein and Moeschberger [\[22\]](#ref-klein2003survival), and Kleinbaum and Klein [\[23\]](#ref-kleinbaum2012survival), while $\lambda(t)$ appears in Rothman et al. [\[12\]](#ref-me4) and Kalbfleisch and Prentice [\[24\]](#ref-kalbfleisch2011statistical).
+> *Remark*. Sources differ on the symbol: $\mathbb{h}(t)$ appears in Dobson and Barnett [\[19\]](#ref-dobson4e), Vittinghoff et al. [\[22\]](#ref-vittinghoff2e), Klein and Moeschberger [\[23\]](#ref-klein2003survival), and Kleinbaum and Klein [\[24\]](#ref-kleinbaum2012survival), while $\lambda(t)$ appears in Rothman et al. [\[13\]](#ref-me4) and Kalbfleisch and Prentice [\[25\]](#ref-kalbfleisch2011statistical).
 >
-> If $T$ is the time at which an event occurs, then ${\lambda}(t)$ is a rate, not a probability: for a small interval width $\Delta> 0$, ${\lambda}(t) \cdot\Delta$ is approximately the probability that the event occurs in $[t, t + \Delta)$, given that it has not occurred before $t$. Many sources write the hazard as ${\lambda}(t) = \mathbb{p}(T = t \mid T \ge t)$, reading it as the density of $T$ at $t$, conditional on the event $T \ge t$; that notation abbreviates the limit in [Definition 29](#def-hazard). For a discrete $T$, the analogous quantity is the [discrete-time hazard](#def-discrete-hazard).
+> If $T$ is the time at which an event occurs, then ${\lambda}(t)$ is a rate, not a probability: for a small interval width $\Delta> 0$, ${\lambda}(t) \cdot\Delta$ is approximately the probability that the event occurs in $[t, t + \Delta)$, given that it has not occurred before $t$. Many sources write the hazard as ${\lambda}(t) = \mathbb{p}(T = t \mid T \ge t)$, reading it as the density of $T$ at $t$, conditional on the event $T \ge t$; that notation abbreviates the limit in [Definition 30](#def-hazard). For a discrete $T$, the analogous quantity is the [discrete-time hazard](#def-discrete-hazard).
 >
 > The name “hazard” carries a connotation that the event is undesirable — death, relapse, equipment failure, and so on. When the event in question is neutral or desirable (recovery, conception, graduation, response to treatment), the same quantity ${\lambda}(t)$ is often called the **event incidence rate** instead. This terminology parallels the convention that conditional probabilities of undesirable events are called **risks**, while the same conditional probabilities for neutral or desirable events are simply called **probabilities**. The math is identical; only the name changes with the valence of the event.
 
 > **NOTE:**
 >
-> **Example 37 (A hazard greater than 1)** A hazard can exceed 1, just as a density can ([Example 12](#exm-normal)). Let $T$ be [exponential](#def-exponential) with rate ${\lambda}= 2$, so $\mathbb{S}(t) = \text{e}^{-2t}$ for $t \ge 0$ ([Example 36](#exm-exp-survfn)). Since $T$ is continuous, $\Pr(T = s) = 0$ for every $s$, so
+> **Example 38 (A hazard greater than 1)** A hazard can exceed 1, just as a density can ([Example 13](#exm-normal)). Let $T$ be [exponential](#def-exponential) with rate ${\lambda}= 2$, so $\mathbb{S}(t) = \text{e}^{-2t}$ for $t \ge 0$ ([Example 37](#exm-exp-survfn)). Since $T$ is continuous, $\Pr(T = s) = 0$ for every $s$, so
 >
 > $$\begin{aligned}
 > \Pr(T \ge s) &= \Pr(T > s) \\
@@ -1689,13 +1706,13 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Definition 30 (Discrete-time hazard)** The **discrete-time hazard** of a [discrete](#def-discrete-rv) random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$ is the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ equals $t$, given $T \ge t$:
+> **Definition 31 (Discrete-time hazard)** The **discrete-time hazard** of a [discrete](#def-discrete-rv) random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$ is the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ equals $t$, given $T \ge t$:
 >
 > $$\Pr(T = t \mid T \ge t)$$
 
 > **NOTE:**
 >
-> **Example 38 (Rolling until the first six)** Roll a fair die repeatedly, and let $T$ be the number of the roll that first shows a six. Then $T \ge t$ exactly when the first $t - 1$ rolls are not sixes, which has probability $(5/6)^{t-1}$, and $T = t$ when, in addition, roll $t$ is a six. So, for each $t = 1, 2, \ldots$:
+> **Example 39 (Rolling until the first six)** Roll a fair die repeatedly, and let $T$ be the number of the roll that first shows a six. Then $T \ge t$ exactly when the first $t - 1$ rolls are not sixes, which has probability $(5/6)^{t-1}$, and $T = t$ when, in addition, roll $t$ is a six. So, for each $t = 1, 2, \ldots$:
 >
 > $$\begin{aligned}
 > \Pr(T = t \mid T \ge t)
@@ -1733,7 +1750,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> *Remark*. Unlike the continuous-time [hazard function](#def-hazard), which is a rate and can exceed 1 ([Example 37](#exm-hazard-exceeds-one)), the discrete-time hazard is a probability.
+> *Remark*. Unlike the continuous-time [hazard function](#def-hazard), which is a rate and can exceed 1 ([Example 38](#exm-hazard-exceeds-one)), the discrete-time hazard is a probability.
 
 > **NOTE:**
 >
@@ -1755,7 +1772,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> *Remark 4* (The range of a hazard). A hazard can exceed $1$: [Example 37](#exm-hazard-exceeds-one) has ${\lambda}(t) = 2$. Together with [Theorem 22](#thm-hazard-nonnegative), the hazards of a [continuous random variable](#def-continuous-rv) take values in $[0, \infty)$. The [discrete-time hazard](#def-discrete-hazard) differs: it lies in $[0, 1]$ by [Corollary 3](#cor-discrete-hazard-unit-interval).
+> *Remark 4* (The range of a hazard). A hazard can exceed $1$: [Example 38](#exm-hazard-exceeds-one) has ${\lambda}(t) = 2$. Together with [Theorem 22](#thm-hazard-nonnegative), the hazards of a [continuous random variable](#def-continuous-rv) take values in $[0, \infty)$. The [discrete-time hazard](#def-discrete-hazard) differs: it lies in $[0, 1]$ by [Corollary 3](#cor-discrete-hazard-unit-interval).
 
 > **NOTE:**
 >
@@ -1792,7 +1809,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Example 39 (Hazard function of an exponential distribution)** Continuing [Example 36](#exm-exp-survfn), for $t > 0$, where $f$ is continuous:
+> **Example 40 (Hazard function of an exponential distribution)** Continuing [Example 37](#exm-exp-survfn), for $t > 0$, where $f$ is continuous:
 >
 > $$\begin{aligned}
 > {\lambda}(t)
@@ -1804,17 +1821,17 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > && \text{(cancel } \text{e}^{-{\lambda}t} \text{)}
 > \end{aligned}$$
 >
-> At $t = 0$, where $f$ jumps from $0$ to ${\lambda}$, [Definition 29](#def-hazard) gives the same value directly: $\Pr(0 \le T < \Delta\mid T \ge 0) / \Delta= \mathopen{}\left(1 - \text{e}^{-{\lambda}\Delta}\right)\mathclose{} / \Delta\to {\lambda}$ as $\Delta\downarrow 0$. So the exponential distribution has a constant hazard for $t \ge 0$, equal to its rate parameter; for $t < 0$, $f(t) = 0$, so ${\lambda}(t) = 0$.
+> At $t = 0$, where $f$ jumps from $0$ to ${\lambda}$, [Definition 30](#def-hazard) gives the same value directly: $\Pr(0 \le T < \Delta\mid T \ge 0) / \Delta= \mathopen{}\left(1 - \text{e}^{-{\lambda}\Delta}\right)\mathclose{} / \Delta\to {\lambda}$ as $\Delta\downarrow 0$. So the exponential distribution has a constant hazard for $t \ge 0$, equal to its rate parameter; for $t < 0$, $f(t) = 0$, so ${\lambda}(t) = 0$.
 
 > **NOTE:**
 >
-> **Definition 31 (Cumulative hazard function)** The **cumulative hazard function** of a continuous random variable $T$, often denoted ${\Lambda}(t)$ or $\mathbb{H}(t)$, is the integral of its [hazard function](#def-hazard) up to $t$:
+> **Definition 32 (Cumulative hazard function)** The **cumulative hazard function** of a continuous random variable $T$, often denoted ${\Lambda}(t)$ or $\mathbb{H}(t)$, is the integral of its [hazard function](#def-hazard) up to $t$:
 >
 > $${\Lambda}(t) \stackrel{\text{def}}{=}\int_{u=-\infty}^{t} {\lambda}(u)\,du$$
 
 > **NOTE:**
 >
-> **Example 40 (Cumulative hazard function of an exponential distribution)** Continuing [Example 39](#exm-exp-haz), the hazard is ${\lambda}(u) = {\lambda}$ for $u \ge 0$ and $0$ for $u < 0$, so for $t \ge 0$:
+> **Example 41 (Cumulative hazard function of an exponential distribution)** Continuing [Example 40](#exm-exp-haz), the hazard is ${\lambda}(u) = {\lambda}$ for $u \ge 0$ and $0$ for $u < 0$, so for $t \ge 0$:
 >
 > $$\begin{aligned}
 > {\Lambda}(t)
@@ -1878,7 +1895,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > and therefore:
 >
-> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}} \tag{1}$$
+> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}} \tag{2}$$
 
 > **NOTE:**
 >
@@ -1910,11 +1927,11 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > && \text{(simplify)}
 > \end{aligned}$$
 >
-> Exponentiating both sides of $-{\Lambda}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$ gives [Equation 1](#eq-surv-int-haz).
+> Exponentiating both sides of $-{\Lambda}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$ gives [Equation 2](#eq-surv-int-haz).
 
 > **NOTE:**
 >
-> **Example 41 (Recovering the exponential survival function from its cumulative hazard)** Continuing [Example 40](#exm-exp-cumhaz), for $t \ge 0$:
+> **Example 42 (Recovering the exponential survival function from its cumulative hazard)** Continuing [Example 41](#exm-exp-cumhaz), for $t \ge 0$:
 >
 > $$\begin{aligned}
 > \mathbb{S}(t)
@@ -1924,7 +1941,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > && \text{(substitute } {\Lambda}(t) = {\lambda}t \text{)}
 > \end{aligned}$$
 >
-> which matches the survival function computed directly in [Example 36](#exm-exp-survfn).
+> which matches the survival function computed directly in [Example 37](#exm-exp-survfn).
 
 > **NOTE:**
 >
@@ -1974,7 +1991,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **TIP:**
 >
-> Evans and Rosenthal’s free textbook [\[25\]](#ref-evans2010probability) covers [random variables](#def-random-variable) in Chapter 2.
+> Evans and Rosenthal’s free textbook [\[26\]](#ref-evans2010probability) covers [random variables](#def-random-variable) in Chapter 2.
 
 # Definitions on this page
 
@@ -1983,32 +2000,33 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 - [Definition 3 (Discrete random variable)](#def-discrete-rv)
 - [Definition 4 (Continuous random variable)](#def-continuous-rv)
 - [Definition 5 (Realization (observed value))](#def-realization)
-- [Definition 6 (Probability mass function (PMF))](#def-pmf)
-- [Definition 7 (Bernoulli distribution)](#def-bernoulli)
-- [Definition 8 (Probability density function (PDF))](#def-pdf)
-- [Definition 9 (Uniform distribution on a set)](#def-uniform-set)
-- [Definition 10 (Uniform distribution on an interval)](#def-uniform)
-- [Definition 11 (Density with respect to a measure, Radon–Nikodym derivative)](#def-density-measure)
-- [Definition 12 (Normal distribution (Gaussian distribution))](#def-normal)
-- [Definition 13 (Standard normal distribution)](#def-std-normal)
-- [Definition 14 (Exponential distribution)](#def-exponential)
-- [Definition 15 (Cumulative distribution function (CDF))](#def-cdf)
-- [Definition 16 (Quantile function (population inverse CDF))](#def-quantile-function)
-- [Definition 17 (Jointly distributed random variables)](#def-jointly-distributed)
-- [Definition 18 (Joint distribution)](#def-joint-distribution)
-- [Definition 19 (Joint probability mass function (joint PMF))](#def-joint-pmf)
-- [Definition 20 (Marginal distribution)](#def-marginal)
-- [Definition 21 (Joint probability density function (joint density))](#def-joint-pdf)
-- [Definition 22 (Joint density-mass function)](#def-joint-density-mass)
-- [Definition 23 (Kernel of a density)](#def-kernel)
-- [Definition 24 (Normalizing constant of a density)](#def-normalizing-constant)
-- [Definition 25 (Mode of a density or mass function)](#def-mode)
-- [Definition 26 (Conditional probability mass function)](#def-cond-pmf)
-- [Definition 27 (Conditional probability density function)](#def-cond-pdf)
-- [Definition 28 (Survival function (survivor function))](#def-surv-fn)
-- [Definition 29 (Hazard function (hazard rate, hazard rate function))](#def-hazard)
-- [Definition 30 (Discrete-time hazard)](#def-discrete-hazard)
-- [Definition 31 (Cumulative hazard function)](#def-cuhaz)
+- [Definition 6 (Distribution, probability distribution)](#def-distribution)
+- [Definition 7 (Probability mass function (PMF))](#def-pmf)
+- [Definition 8 (Bernoulli distribution)](#def-bernoulli)
+- [Definition 9 (Probability density function (PDF))](#def-pdf)
+- [Definition 10 (Uniform distribution on a set)](#def-uniform-set)
+- [Definition 11 (Uniform distribution on an interval)](#def-uniform)
+- [Definition 12 (Density with respect to a measure, Radon–Nikodym derivative)](#def-density-measure)
+- [Definition 13 (Normal distribution (Gaussian distribution))](#def-normal)
+- [Definition 14 (Standard normal distribution)](#def-std-normal)
+- [Definition 15 (Exponential distribution)](#def-exponential)
+- [Definition 16 (Cumulative distribution function (CDF))](#def-cdf)
+- [Definition 17 (Quantile function (population inverse CDF))](#def-quantile-function)
+- [Definition 18 (Jointly distributed random variables)](#def-jointly-distributed)
+- [Definition 19 (Joint distribution)](#def-joint-distribution)
+- [Definition 20 (Joint probability mass function (joint PMF))](#def-joint-pmf)
+- [Definition 21 (Marginal distribution)](#def-marginal)
+- [Definition 22 (Joint probability density function (joint density))](#def-joint-pdf)
+- [Definition 23 (Joint density-mass function)](#def-joint-density-mass)
+- [Definition 24 (Kernel of a density)](#def-kernel)
+- [Definition 25 (Normalizing constant of a density)](#def-normalizing-constant)
+- [Definition 26 (Mode of a density or mass function)](#def-mode)
+- [Definition 27 (Conditional probability mass function)](#def-cond-pmf)
+- [Definition 28 (Conditional probability density function)](#def-cond-pdf)
+- [Definition 29 (Survival function (survivor function))](#def-surv-fn)
+- [Definition 30 (Hazard function (hazard rate, hazard rate function))](#def-hazard)
+- [Definition 31 (Discrete-time hazard)](#def-discrete-hazard)
+- [Definition 32 (Cumulative hazard function)](#def-cuhaz)
 
 # References
 
@@ -2018,97 +2036,101 @@ Wikipedia contributors, “Random variable — Wikipedia, the free encyclopedia.
 
 \[2\]
 
-Wikipedia contributors, “Probability mass function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Probability_mass_function>
+Wikipedia contributors, “Probability distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Probability_distribution>
 
 \[3\]
 
-Wikipedia contributors, “Bernoulli distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bernoulli_distribution>
+Wikipedia contributors, “Probability mass function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Probability_mass_function>
 
 \[4\]
 
-Wikipedia contributors, “Probability density function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Probability_density_function>
+Wikipedia contributors, “Bernoulli distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bernoulli_distribution>
 
 \[5\]
 
-Wikipedia contributors, “Continuous uniform distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Continuous_uniform_distribution>
+Wikipedia contributors, “Probability density function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Probability_density_function>
 
 \[6\]
 
-P. Billingsley, *Probability and measure*, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.
+Wikipedia contributors, “Continuous uniform distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Continuous_uniform_distribution>
 
 \[7\]
 
-Wikipedia contributors, “Normal distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Normal_distribution>
+P. Billingsley, *Probability and measure*, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.
 
 \[8\]
 
-G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
+Wikipedia contributors, “Normal distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Normal_distribution>
 
 \[9\]
 
-Wikipedia contributors, “Exponential distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Exponential_distribution>
+G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
 
 \[10\]
 
-Wikipedia contributors, “Cumulative distribution function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Cumulative_distribution_function>
+Wikipedia contributors, “Exponential distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Exponential_distribution>
 
 \[11\]
 
-Wikipedia contributors, “Quantile function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quantile_function>
+Wikipedia contributors, “Cumulative distribution function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Cumulative_distribution_function>
 
 \[12\]
 
-K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiology*, Fourth edition. Philadelphia: Wolters Kluwer, 2021.
+Wikipedia contributors, “Quantile function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quantile_function>
 
 \[13\]
 
-Wikipedia contributors, “Joint probability distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Joint_probability_distribution>
+K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiology*, Fourth edition. Philadelphia: Wolters Kluwer, 2021.
 
 \[14\]
 
-Wikipedia contributors, “Marginal distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Marginal_distribution>
+Wikipedia contributors, “Joint probability distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Joint_probability_distribution>
 
 \[15\]
 
-B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
+Wikipedia contributors, “Marginal distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Marginal_distribution>
 
 \[16\]
 
-B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
+B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
 
 \[17\]
 
-5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
+B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
 
 \[18\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
+5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
 
 \[19\]
 
-Wikipedia contributors, “Survival function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Survival_function>
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
 
 \[20\]
 
-Wikipedia contributors, “Failure rate — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Failure_rate>
+Wikipedia contributors, “Survival function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Survival_function>
 
 \[21\]
 
-E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. doi: [10.1007/978-1-4614-1353-0](https://doi.org/10.1007/978-1-4614-1353-0).
+Wikipedia contributors, “Failure rate — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Failure_rate>
 
 \[22\]
 
-J. P. Klein and M. L. Moeschberger, *Survival analysis: Techniques for censored and truncated data*, 2nd ed. Springer, 2003. Available: <https://link.springer.com/book/10.1007/b97377>
+E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. doi: [10.1007/978-1-4614-1353-0](https://doi.org/10.1007/978-1-4614-1353-0).
 
 \[23\]
 
-D. G. Kleinbaum and M. Klein, *Survival analysis: A self-learning text*, 3rd ed. Springer, 2012. Available: <https://link.springer.com/book/10.1007/978-1-4419-6646-9>
+J. P. Klein and M. L. Moeschberger, *Survival analysis: Techniques for censored and truncated data*, 2nd ed. Springer, 2003. Available: <https://link.springer.com/book/10.1007/b97377>
 
 \[24\]
 
-J. D. Kalbfleisch and R. L. Prentice, *The statistical analysis of failure time data*. John Wiley & Sons, 2011.
+D. G. Kleinbaum and M. Klein, *Survival analysis: A self-learning text*, 3rd ed. Springer, 2012. Available: <https://link.springer.com/book/10.1007/978-1-4419-6646-9>
 
 \[25\]
+
+J. D. Kalbfleisch and R. L. Prentice, *The statistical analysis of failure time data*. John Wiley & Sons, 2011.
+
+\[26\]
 
 M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
 

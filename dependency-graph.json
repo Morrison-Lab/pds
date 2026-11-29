@@ -2599,6 +2599,15 @@
    "external": false
   },
   {
+   "id": "pds/random-variables#def-distribution",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-distribution",
+   "kind": "def",
+   "title": "Distribution, probability distribution",
+   "external": false
+  },
+  {
    "id": "pds/random-variables#def-exponential",
    "site": "pds",
    "page": "random-variables",
@@ -5844,6 +5853,18 @@
   [
    "pds/random-variables#def-discrete-rv",
    "pds/random-variables#def-range"
+  ],
+  [
+   "pds/random-variables#def-distribution",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/random-variables#def-distribution",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-variables#def-distribution",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/random-variables#def-exponential",
