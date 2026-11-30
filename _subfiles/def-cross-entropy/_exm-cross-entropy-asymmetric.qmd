@@ -1,0 +1,36 @@
+:::{#exm-cross-entropy-asymmetric}
+#### Swapping the two coins
+
+<!-- no-figure: the example computes four numbers -->
+
+Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{1}{4}, \tfrac{3}{4})$ from @exm-cross-entropy,
+which found the [cross-entropy](#def-cross-entropy) $\crossentropyf{p}{q} = 2 - \tfrac{1}{2} \log_2 3 \approx 1.208$ [bits](https://morrison-lab.github.io/ids/entropy.html#def-bit).
+Swapping the coins, with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2,
+
+$$
+\ba
+\crossentropyf{q}{p} &= -\tfrac{1}{4} \log_2 \tfrac{1}{2} - \tfrac{3}{4} \log_2 \tfrac{1}{2} \\
+&= \tfrac{1}{4} + \tfrac{3}{4} \\
+&= 1 \text{ bit}.
+\ea
+$$ {#eq-cross-entropy-asymmetric-coins}
+
+So $\crossentropyf{p}{q} > \crossentropyf{q}{p}$,
+as @thm-cross-entropy-asymmetric requires with $K = 2$.
+
+Swapping can also turn a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) into $\infty$.
+Let $p = (1, 0)$ be a coin that always shows its first side,
+and keep the fair coin, now called $q = (\tfrac{1}{2}, \tfrac{1}{2})$.
+By @thm-cross-entropy-discrete,
+
+$$
+\ba
+\crossentropyf{p}{q} &= -1 \cd \log_2 \tfrac{1}{2} - 0 \cd \log_2 \tfrac{1}{2} = 1 \text{ bit}, \\
+\crossentropyf{q}{p} &= -\tfrac{1}{2} \log_2 1 - \tfrac{1}{2} \log_2 0 = \infty.
+\ea
+$$ {#eq-cross-entropy-asymmetric-degenerate}
+
+The value $\crossentropyf{q}{p}$ is $\infty$ because $q$ gives the second side [probability](probability-basics.qmd#def-probability) $\tfrac{1}{2}$,
+while $p$ gives that side probability $0$.
+
+:::

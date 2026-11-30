@@ -88,6 +88,14 @@ the cross-entropy is infinite when $\P(q(X) = 0) > 0$.
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/def-cross-entropy/_thm-cross-entropy-discrete-nonnegative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cross-entropy/_exm-cross-entropy-negative-density.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/def-cross-entropy/_exr-cross-entropy-numeric-self.qmd >}}
 
 {{< slidebreak >}}
@@ -149,6 +157,14 @@ the cross-entropy is infinite when $\P(q(X) = 0) > 0$.
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/def-cross-entropy/_exm-cross-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cross-entropy/_thm-cross-entropy-asymmetric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cross-entropy/_exm-cross-entropy-asymmetric.qmd >}}
 
 {{< slidebreak >}}
 

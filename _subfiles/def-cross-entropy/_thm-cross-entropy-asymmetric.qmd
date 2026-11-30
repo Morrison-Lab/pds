@@ -1,0 +1,53 @@
+:::{#thm-cross-entropy-asymmetric}
+#### Cross-entropy is not symmetric
+
+Let $p$ be the [mass function](random-variables.qmd#def-pmf) with $p_k = \tfrac{1}{K}$ for every $k \in \set{1, \ldots, K}$,
+and let $q$ be a mass function on $\set{1, \ldots, K}$ that differs from $p$ ($q \ne p$).
+Then the [cross-entropy](#def-cross-entropy) of $q$ relative to $p$ is larger than the cross-entropy of $p$ relative to $q$:
+
+$$\crossentropyf{p}{q} > \crossentropyf{q}{p}.$$ {#eq-cross-entropy-asymmetric}
+
+:::
+
+::: proof
+
+Let $X$ have [mass function](random-variables.qmd#def-pmf) $p$.
+By @thm-cross-entropy-discrete,
+
+$$
+\ba
+\crossentropyf{q}{p}
+&= -\sumto{k}{K} q_k \log \tfrac{1}{K} && \text{(cross-entropy of two mass functions)} \\
+&= \log K \cd \sumto{k}{K} q_k && \text{(} -\log \tfrac{1}{K} = \log K \text{)} \\
+&= \log K. && \text{(} q \text{ sums to one)}
+\ea
+$$ {#eq-cross-entropy-asymmetric-uniform-second}
+
+The same steps with $q = p$ give $\crossentropyf{p}{p} = \log K$,
+so the [entropy](#def-entropy) of $X$ is $\entropyf{X} = \log K$ by @cor-cross-entropy-entropy.
+
+Suppose first that $q_k > 0$ for every $k$.
+Then each term $-p_k \log q_k$ in @thm-cross-entropy-discrete is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers),
+so their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $\crossentropyf{p}{q}$ is a real number too,
+and @thm-kl-divergence-cross-entropy applies:
+
+$$
+\ba
+\crossentropyf{p}{q}
+&= \entropyf{X} + \kldivf{p}{q} && \text{(KL divergence is cross-entropy minus entropy)} \\
+&= \log K + \kldivf{p}{q} && \text{(}\entropyf{X} = \log K\text{)} \\
+&> \log K. && \text{(Gibbs' inequality, with } q \ne p \text{)}
+\ea
+$$ {#eq-cross-entropy-asymmetric-uniform-first}
+
+The last step uses @thm-kl-divergence-nonnegative,
+which gives $\kldivf{p}{q} > 0$ because $q \ne p$.
+
+Now suppose that $q_k = 0$ for some $k$.
+Then $p_k = \tfrac{1}{K} > 0$,
+so $\crossentropyf{p}{q} = \infty > \log K$ by @thm-cross-entropy-discrete.
+
+Whether or not $q$ has a zero entry, $\crossentropyf{p}{q} > \log K = \crossentropyf{q}{p}$.
+So swapping the two [arguments](https://morrison-lab.github.io/mcs/functions.html#def-argument) of a [cross-entropy](#def-cross-entropy) can change its value.
+
+:::
