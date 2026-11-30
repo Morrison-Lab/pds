@@ -1,7 +1,7 @@
 :::{#lem-prediction-error-split}
 #### Prediction error splits at the conditional mean
 
-Let $\truemeanf{\Predvar} \eqdef \E{\Outvar \mid \Predvar}$ be the [conditional expectation function](#def-cond-expectation-function) of $\Outvar$ given $\Predvar$.
+Let $\truemeanf{\Predvar} \eqdef \E{\Outvar \mid \Predvar}$ be the [conditional expectation function](expectation.qmd#def-cond-expectation-function) of $\Outvar$ given $\Predvar$.
 For any [prediction function](#def-prediction-function) $\predfn$,
 the [prediction error](#def-prediction-error) of $\predfn$ is the prediction error of $\truemean$
 plus the difference $\devof{\predfnf{\Predvar}}{\truemeanf{\Predvar}}$ between the [prediction](#def-prediction) $\predfnf{\Predvar}$ and $\truemeanf{\Predvar}$:

@@ -32,13 +32,13 @@ $$
 \end{aligned}
 $$
 
-so the [squared-error risk](expectation.qmd#def-squared-error-risk) reduces to:
+so the [squared-error risk](#def-squared-error-risk) reduces to:
 
 $$
 = \E{\sqf{Y - \mean}} + \sqf{\mean - c} .
 $$
 
-The first term is the [variance of $Y$](#thm-variance-expanded):
+The first term is the [variance of $Y$](variance-covariance.qmd#thm-variance-expanded):
 
 $$
 = \Var{Y} + \sqf{\mean - c} .

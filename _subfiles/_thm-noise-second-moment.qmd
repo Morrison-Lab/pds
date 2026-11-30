@@ -12,6 +12,6 @@ $$\Ep[\noise^2] = \varpar$$
 ::: proof
 
 This is the solution to @exr-noise-second-moment, worked in @sol-noise-second-moment.
-It rearranges @thm-variance, using $\Ep[\noise] = 0$.
+It rearranges [the simplified expression for variance](variance-covariance.qmd#thm-variance), using $\Ep[\noise] = 0$.
 
 :::

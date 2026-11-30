@@ -16,7 +16,7 @@ and one that grows as $c$ moves away from $\mean$.
 Inside the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), add and subtract $\mean$.
 Then use the [square of a sum](https://morrison-lab.github.io/mds/algebra-sums.html#thm-square-of-a-sum),
 [linearity of expectation](expectation.qmd#thm-linearity-expectation),
-and the [variance as an expected squared deviation](#thm-variance-expanded).
+and the [variance as an expected squared deviation](variance-covariance.qmd#thm-variance-expanded).
 :::
 
 :::

@@ -23,7 +23,7 @@ $$
 \ea
 $$
 
-The [variance](#def-variance) of $\Rvar$ is the variance of the prediction:
+The [variance](variance-covariance.qmd#def-variance) of $\Rvar$ is the variance of the prediction:
 
 $$
 \ba
@@ -37,7 +37,7 @@ $$
 
 Substituting these two results into the theorem,
 with $\sqf{-\bias{\eoutvar}} = \sqf{\bias{\eoutvar}}$,
-gives the squared [prediction error](expectation.qmd#def-prediction-error) of the new outcome as
+gives the squared [prediction error](#def-prediction-error) of the new outcome as
 
 $$
 \E{\sqf{\noise + \Rvar}} = \varpar + \Var{\eoutvar} + \sqf{\bias{\eoutvar}},

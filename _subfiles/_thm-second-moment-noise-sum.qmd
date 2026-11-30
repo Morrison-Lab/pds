@@ -46,7 +46,7 @@ Each of the three terms is evaluated in turn.
   \ea
   $$
 
-- $\E{\Rvar^2} = \Var{\Rvar} + \sqf{\E{\Rvar}}$, by @thm-variance.
+- $\E{\Rvar^2} = \Var{\Rvar} + \sqf{\E{\Rvar}}$, by [the simplified expression for variance](variance-covariance.qmd#thm-variance).
 
 Substituting the three terms gives
 

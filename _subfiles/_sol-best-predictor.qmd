@@ -15,7 +15,7 @@
    &= 5
    \end{aligned}
    $$
-   By the law of iterated expectations (@thm-lie), the marginal mean is:
+   By [the law of iterated expectations](expectation.qmd#thm-lie), the marginal mean is:
    $$
    \begin{aligned}
    \E{\Outvar}
@@ -46,7 +46,7 @@
    &= 5
    \end{aligned}
    $$
-   By the law of iterated expectations (@thm-lie):
+   By [the law of iterated expectations](expectation.qmd#thm-lie):
    $$
    \begin{aligned}
    \E{\sqf{\Outvar - \predfn_1\paren{\Predvar}}}
@@ -76,7 +76,7 @@
    &= 2
    \end{aligned}
    $$
-   By @thm-lie:
+   By [the law of iterated expectations](expectation.qmd#thm-lie):
    $$
    \begin{aligned}
    \E{\sqf{\Outvar - \predfn_2\paren{\Predvar}}}
@@ -104,7 +104,7 @@
    &= 1
    \end{aligned}
    $$
-   By @thm-lie:
+   By [the law of iterated expectations](expectation.qmd#thm-lie):
    $$
    \begin{aligned}
    \E{\sqf{\Outvar - \bestpredfnf{\Predvar}}}
