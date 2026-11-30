@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 23:13:34 (PST)
+Last modified: 2026-11-30 00:03:16 (PST)
 
 # Welcome
 
@@ -17,6 +17,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Random variables](random-variables.llms.md): PMF, PDF, CDF, quantile function, and survival, hazard, and cumulative hazard functions
 - [Independence](independence.llms.md): independence, conditional independence, and (conditionally) IID random variables
 - [Expectation](expectation.llms.md): expectation, LOTUS, conditional expectation, Fubini-Tonelli, and the law of iterated expectations
+- [Entropy and divergences](entropy.llms.md): [surprisal](entropy.llms.md#def-surprisal), [entropy](entropy.llms.md#def-entropy), [cross-entropy](entropy.llms.md#def-cross-entropy), [KL divergence](entropy.llms.md#def-kl-divergence), [Jensen-Shannon divergence](entropy.llms.md#def-js-divergence), and [total variation distance](entropy.llms.md#def-tv-distance)
 - [Variance and covariance](variance-covariance.llms.md): deviation, variance, conditional variance, homoskedasticity, and covariance
 - [Key distributions](distributions.llms.md): Bernoulli, binomial, Poisson, negative binomial, and Weibull distributions
 - [Multivariate Gaussian distribution](multivariate-gaussian.llms.md): [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis), conditional and [marginal distributions](random-variables.llms.md#def-marginal), the [concentration matrix](variance-covariance.llms.md#def-precision-matrix), and [partial correlation](multivariate-gaussian.llms.md#def-partial-correlation)

@@ -1349,6 +1349,258 @@
    "external": false
   },
   {
+   "id": "pds/entropy#cor-cross-entropy-entropy",
+   "site": "pds",
+   "page": "entropy",
+   "div": "cor-cross-entropy-entropy",
+   "kind": "cor",
+   "title": "Entropy is the cross-entropy of a distribution with itself",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#cor-entropy-quantization-diverges",
+   "site": "pds",
+   "page": "entropy",
+   "div": "cor-entropy-quantization-diverges",
+   "kind": "cor",
+   "title": "Entropy of a quantized random variable grows without bound",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#def-cross-entropy",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-cross-entropy",
+   "kind": "def",
+   "title": "Cross-entropy",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#def-divergence",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-divergence",
+   "kind": "def",
+   "title": "Divergence",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#def-entropy",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-entropy",
+   "kind": "def",
+   "title": "Entropy (differential entropy, for continuous random variables)",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#def-js-divergence",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-js-divergence",
+   "kind": "def",
+   "title": "Jensen--Shannon divergence",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#def-kl-divergence",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-kl-divergence",
+   "kind": "def",
+   "title": "Kullback--Leibler divergence (KL divergence, relative entropy)",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#def-surprisal",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-surprisal",
+   "kind": "def",
+   "title": "Surprisal (**self-information**, **information content**)",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#def-surprisal-continuous",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-surprisal-continuous",
+   "kind": "def",
+   "title": "Surprisal of a value of a continuous random variable",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#def-surprisal-under",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-surprisal-under",
+   "kind": "def",
+   "title": "Surprisal under a mass function or density",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#def-tv-distance",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-tv-distance",
+   "kind": "def",
+   "title": "Total variation distance, statistical distance, variational distance",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-cross-entropy-asymmetric",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-cross-entropy-asymmetric",
+   "kind": "thm",
+   "title": "Cross-entropy is not symmetric",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-cross-entropy-continuous",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-cross-entropy-continuous",
+   "kind": "thm",
+   "title": "Cross-entropy of two densities",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-cross-entropy-discrete",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-cross-entropy-discrete",
+   "kind": "thm",
+   "title": "Cross-entropy of two mass functions",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-cross-entropy-discrete-nonnegative",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-cross-entropy-discrete-nonnegative",
+   "kind": "thm",
+   "title": "Cross-entropy of two mass functions is nonnegative",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-entropy-continuous",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-entropy-continuous",
+   "kind": "thm",
+   "title": "Entropy of a continuous random variable",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-entropy-discrete",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-entropy-discrete",
+   "kind": "thm",
+   "title": "Entropy of a discrete random variable",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-entropy-discrete-nonnegative",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-entropy-discrete-nonnegative",
+   "kind": "thm",
+   "title": "Entropy of a discrete random variable is nonnegative",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-entropy-quantization",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-entropy-quantization",
+   "kind": "thm",
+   "title": "Entropy of a quantized random variable",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-entropy-scaling",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-entropy-scaling",
+   "kind": "thm",
+   "title": "Rescaling changes entropy by the log of the scale",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-entropy-shift",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-entropy-shift",
+   "kind": "thm",
+   "title": "Shifting does not change entropy",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-js-divergence-bound",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-js-divergence-bound",
+   "kind": "thm",
+   "title": "The Jensen--Shannon divergence is at most one bit",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-js-divergence-is-divergence",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-js-divergence-is-divergence",
+   "kind": "thm",
+   "title": "The Jensen--Shannon divergence is a divergence with real values",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-kl-divergence-cross-entropy",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-kl-divergence-cross-entropy",
+   "kind": "thm",
+   "title": "KL divergence is cross-entropy minus entropy",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-kl-divergence-discrete",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-kl-divergence-discrete",
+   "kind": "thm",
+   "title": "KL divergence of two mass functions",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-kl-divergence-nonnegative",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-kl-divergence-nonnegative",
+   "kind": "thm",
+   "title": "Gibbs' inequality: the divergence is nonnegative",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-tv-distance-half-sum",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-tv-distance-half-sum",
+   "kind": "thm",
+   "title": "Total variation distance is half the sum of absolute differences",
+   "external": false
+  },
+  {
+   "id": "pds/entropy#thm-tv-distance-metric",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-tv-distance-metric",
+   "kind": "thm",
+   "title": "Total variation distance is a metric",
+   "external": false
+  },
+  {
    "id": "pds/expectation#cor-best-predictor-argmin",
    "site": "pds",
    "page": "expectation",
@@ -1373,24 +1625,6 @@
    "div": "cor-cond-expectation-general-y",
    "kind": "cor",
    "title": "With $h(x, y) = y$, the general definition gives ${\\E{Y \\mid X = x}}$",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#cor-cross-entropy-entropy",
-   "site": "pds",
-   "page": "expectation",
-   "div": "cor-cross-entropy-entropy",
-   "kind": "cor",
-   "title": "Entropy is the cross-entropy of a distribution with itself",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#cor-entropy-quantization-diverges",
-   "site": "pds",
-   "page": "expectation",
-   "div": "cor-entropy-quantization-diverges",
-   "kind": "cor",
-   "title": "Entropy of a quantized random variable grows without bound",
    "external": false
   },
   {
@@ -1457,33 +1691,6 @@
    "external": false
   },
   {
-   "id": "pds/expectation#def-cross-entropy",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-cross-entropy",
-   "kind": "def",
-   "title": "Cross-entropy",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-divergence",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-divergence",
-   "kind": "def",
-   "title": "Divergence",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-entropy",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-entropy",
-   "kind": "def",
-   "title": "Entropy (differential entropy, for continuous random variables)",
-   "external": false
-  },
-  {
    "id": "pds/expectation#def-expectation",
    "site": "pds",
    "page": "expectation",
@@ -1517,24 +1724,6 @@
    "div": "def-irreducible-risk",
    "kind": "def",
    "title": "Residual risk (irreducible risk)",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-js-divergence",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-js-divergence",
-   "kind": "def",
-   "title": "Jensen--Shannon divergence",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-kl-divergence",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-kl-divergence",
-   "kind": "def",
-   "title": "Kullback--Leibler divergence (KL divergence, relative entropy)",
    "external": false
   },
   {
@@ -1625,42 +1814,6 @@
    "div": "def-squared-error-risk",
    "kind": "def",
    "title": "Squared-error risk (expected prediction error)",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-surprisal",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-surprisal",
-   "kind": "def",
-   "title": "Surprisal (**self-information**, **information content**)",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-surprisal-continuous",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-surprisal-continuous",
-   "kind": "def",
-   "title": "Surprisal of a value of a continuous random variable",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-surprisal-under",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-surprisal-under",
-   "kind": "def",
-   "title": "Surprisal under a mass function or density",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-tv-distance",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-tv-distance",
-   "kind": "def",
-   "title": "Total variation distance, statistical distance, variational distance",
    "external": false
   },
   {
@@ -1772,96 +1925,6 @@
    "external": false
   },
   {
-   "id": "pds/expectation#thm-cross-entropy-asymmetric",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-cross-entropy-asymmetric",
-   "kind": "thm",
-   "title": "Cross-entropy is not symmetric",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-cross-entropy-continuous",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-cross-entropy-continuous",
-   "kind": "thm",
-   "title": "Cross-entropy of two densities",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-cross-entropy-discrete",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-cross-entropy-discrete",
-   "kind": "thm",
-   "title": "Cross-entropy of two mass functions",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-cross-entropy-discrete-nonnegative",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-cross-entropy-discrete-nonnegative",
-   "kind": "thm",
-   "title": "Cross-entropy of two mass functions is nonnegative",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-entropy-continuous",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-entropy-continuous",
-   "kind": "thm",
-   "title": "Entropy of a continuous random variable",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-entropy-discrete",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-entropy-discrete",
-   "kind": "thm",
-   "title": "Entropy of a discrete random variable",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-entropy-discrete-nonnegative",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-entropy-discrete-nonnegative",
-   "kind": "thm",
-   "title": "Entropy of a discrete random variable is nonnegative",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-entropy-quantization",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-entropy-quantization",
-   "kind": "thm",
-   "title": "Entropy of a quantized random variable",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-entropy-scaling",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-entropy-scaling",
-   "kind": "thm",
-   "title": "Rescaling changes entropy by the log of the scale",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-entropy-shift",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-entropy-shift",
-   "kind": "thm",
-   "title": "Shifting does not change entropy",
-   "external": false
-  },
-  {
    "id": "pds/expectation#thm-fubini-tonelli-measure",
    "site": "pds",
    "page": "expectation",
@@ -1877,51 +1940,6 @@
    "div": "thm-irreducible-risk-cond-variance",
    "kind": "thm",
    "title": "The residual risk is the expected conditional variance",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-js-divergence-bound",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-js-divergence-bound",
-   "kind": "thm",
-   "title": "The Jensen--Shannon divergence is at most one bit",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-js-divergence-is-divergence",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-js-divergence-is-divergence",
-   "kind": "thm",
-   "title": "The Jensen--Shannon divergence is a divergence with real values",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-kl-divergence-cross-entropy",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-kl-divergence-cross-entropy",
-   "kind": "thm",
-   "title": "KL divergence is cross-entropy minus entropy",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-kl-divergence-discrete",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-kl-divergence-discrete",
-   "kind": "thm",
-   "title": "KL divergence of two mass functions",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-kl-divergence-nonnegative",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-kl-divergence-nonnegative",
-   "kind": "thm",
-   "title": "Gibbs' inequality: the divergence is nonnegative",
    "external": false
   },
   {
@@ -1976,24 +1994,6 @@
    "div": "thm-surv-mean",
    "kind": "thm",
    "title": "Expectation of time-to-event variables",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-tv-distance-half-sum",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-tv-distance-half-sum",
-   "kind": "thm",
-   "title": "Total variation distance is half the sum of absolute differences",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-tv-distance-metric",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-tv-distance-metric",
-   "kind": "thm",
-   "title": "Total variation distance is a metric",
    "external": false
   },
   {
@@ -3972,6 +3972,702 @@
    "pds/expectation#thm-surv-mean"
   ],
   [
+   "pds/entropy#cor-cross-entropy-entropy",
+   "pds/entropy#def-cross-entropy"
+  ],
+  [
+   "pds/entropy#cor-cross-entropy-entropy",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "pds/entropy#cor-cross-entropy-entropy",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "pds/entropy#cor-cross-entropy-entropy",
+   "pds/entropy#def-surprisal-continuous"
+  ],
+  [
+   "pds/entropy#cor-cross-entropy-entropy",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/entropy#cor-cross-entropy-entropy",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/entropy#cor-cross-entropy-entropy",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/entropy#cor-cross-entropy-entropy",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/entropy#cor-cross-entropy-entropy",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/entropy#cor-entropy-quantization-diverges",
+   "mds/algebra-sums#def-bounded"
+  ],
+  [
+   "pds/entropy#cor-entropy-quantization-diverges",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "pds/entropy#cor-entropy-quantization-diverges",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "pds/entropy#cor-entropy-quantization-diverges",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "pds/entropy#cor-entropy-quantization-diverges",
+   "pds/entropy#thm-entropy-quantization"
+  ],
+  [
+   "pds/entropy#cor-entropy-quantization-diverges",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/entropy#def-cross-entropy",
+   "pds/entropy#def-surprisal-under"
+  ],
+  [
+   "pds/entropy#def-cross-entropy",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/entropy#def-cross-entropy",
+   "pds/random-variables#def-cdf"
+  ],
+  [
+   "pds/entropy#def-cross-entropy",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/entropy#def-cross-entropy",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/entropy#def-cross-entropy",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/entropy#def-divergence",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "pds/entropy#def-divergence",
+   "mcs/functions#def-function"
+  ],
+  [
+   "pds/entropy#def-divergence",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "pds/entropy#def-divergence",
+   "mcs/sets#def-set"
+  ],
+  [
+   "pds/entropy#def-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/entropy#def-entropy",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "pds/entropy#def-entropy",
+   "pds/entropy#def-surprisal-continuous"
+  ],
+  [
+   "pds/entropy#def-entropy",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/entropy#def-entropy",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/entropy#def-entropy",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/entropy#def-js-divergence",
+   "mcs/sets#def-set"
+  ],
+  [
+   "pds/entropy#def-js-divergence",
+   "mds/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "pds/entropy#def-js-divergence",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "pds/entropy#def-js-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/entropy#def-kl-divergence",
+   "pds/entropy#def-cross-entropy"
+  ],
+  [
+   "pds/entropy#def-kl-divergence",
+   "pds/entropy#def-surprisal-under"
+  ],
+  [
+   "pds/entropy#def-kl-divergence",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/entropy#def-kl-divergence",
+   "pds/random-variables#def-cdf"
+  ],
+  [
+   "pds/entropy#def-surprisal",
+   "ids/entropy#def-bit"
+  ],
+  [
+   "pds/entropy#def-surprisal",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "pds/entropy#def-surprisal",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/entropy#def-surprisal",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/entropy#def-surprisal",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/entropy#def-surprisal-continuous",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "pds/entropy#def-surprisal-continuous",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/entropy#def-surprisal-continuous",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/entropy#def-surprisal-continuous",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/entropy#def-surprisal-continuous",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/entropy#def-surprisal-under",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "pds/entropy#def-surprisal-under",
+   "pds/entropy#def-surprisal-continuous"
+  ],
+  [
+   "pds/entropy#def-surprisal-under",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/entropy#def-surprisal-under",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/entropy#def-surprisal-under",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/entropy#def-tv-distance",
+   "mcs/sets#def-set"
+  ],
+  [
+   "pds/entropy#def-tv-distance",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/entropy#def-tv-distance",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/entropy#def-tv-distance",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-asymmetric",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-asymmetric",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-asymmetric",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-asymmetric",
+   "pds/entropy#cor-cross-entropy-entropy"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-asymmetric",
+   "pds/entropy#def-cross-entropy"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-asymmetric",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-asymmetric",
+   "pds/entropy#thm-cross-entropy-discrete"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-asymmetric",
+   "pds/entropy#thm-kl-divergence-cross-entropy"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-asymmetric",
+   "pds/entropy#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-asymmetric",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-continuous",
+   "pds/entropy#def-cross-entropy"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-continuous",
+   "pds/expectation#thm-lotus"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-continuous",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-continuous",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-continuous",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-continuous",
+   "pds/random-variables#def-range"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-discrete",
+   "pds/entropy#def-cross-entropy"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-discrete",
+   "pds/entropy#thm-entropy-discrete"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-discrete",
+   "pds/expectation#thm-lotus"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-discrete",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-discrete",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-discrete-nonnegative",
+   "pds/entropy#def-cross-entropy"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-discrete-nonnegative",
+   "pds/entropy#def-surprisal-under"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-discrete-nonnegative",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-discrete-nonnegative",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-discrete-nonnegative",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/entropy#thm-cross-entropy-discrete-nonnegative",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/entropy#thm-entropy-continuous",
+   "pds/expectation#thm-lotus"
+  ],
+  [
+   "pds/entropy#thm-entropy-continuous",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/entropy#thm-entropy-continuous",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/entropy#thm-entropy-discrete",
+   "pds/expectation#thm-lotus"
+  ],
+  [
+   "pds/entropy#thm-entropy-discrete",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/entropy#thm-entropy-discrete",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/entropy#thm-entropy-discrete-nonnegative",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "pds/entropy#thm-entropy-discrete-nonnegative",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/entropy#thm-entropy-discrete-nonnegative",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/entropy#thm-entropy-discrete-nonnegative",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/entropy#thm-entropy-discrete-nonnegative",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "mds/algebra-basics#def-maximum"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "mds/algebra-basics#def-minimum"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "mds/algebra-exponentials#def-constant-function"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "mds/algebra-sums#def-bounded"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "mds/calculus-integration#def-integrand"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "mds/calculus-integration#def-riemann-sum"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "mds/calculus-integration#thm-riemann-general"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "pds/entropy#thm-entropy-continuous"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "pds/entropy#thm-entropy-discrete"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/entropy#thm-entropy-quantization",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/entropy#thm-entropy-scaling",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "pds/entropy#thm-entropy-scaling",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "pds/entropy#thm-entropy-scaling",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "pds/entropy#thm-entropy-scaling",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/entropy#thm-entropy-scaling",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/entropy#thm-entropy-scaling",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/entropy#thm-entropy-shift",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "pds/entropy#thm-entropy-shift",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "pds/entropy#thm-entropy-shift",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "pds/entropy#thm-entropy-shift",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/entropy#thm-entropy-shift",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/entropy#thm-entropy-shift",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-bound",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-bound",
+   "mcs/sets#def-bound"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-bound",
+   "mds/algebra-basics#def-power-base"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-bound",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-bound",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-bound",
+   "mds/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-bound",
+   "pds/entropy#def-js-divergence"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-bound",
+   "pds/entropy#thm-kl-divergence-discrete"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-is-divergence",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-is-divergence",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-is-divergence",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-is-divergence",
+   "mds/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-is-divergence",
+   "pds/entropy#def-divergence"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-is-divergence",
+   "pds/entropy#def-js-divergence"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-is-divergence",
+   "pds/entropy#thm-kl-divergence-discrete"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-is-divergence",
+   "pds/entropy#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-cross-entropy",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-cross-entropy",
+   "pds/entropy#cor-cross-entropy-entropy"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-cross-entropy",
+   "pds/entropy#def-cross-entropy"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-cross-entropy",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-cross-entropy",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-cross-entropy",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-cross-entropy",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-discrete",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-discrete",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-discrete",
+   "pds/expectation#thm-lotus"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-discrete",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-discrete",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-discrete",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-nonnegative",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-nonnegative",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-nonnegative",
+   "mds/algebra-sums#def-term"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-nonnegative",
+   "mds/optimization-convexity#cor-log-below-tangent"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-nonnegative",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-nonnegative",
+   "pds/entropy#thm-kl-divergence-discrete"
+  ],
+  [
+   "pds/entropy#thm-tv-distance-half-sum",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "pds/entropy#thm-tv-distance-half-sum",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "pds/entropy#thm-tv-distance-half-sum",
+   "mds/algebra-basics#def-maximum"
+  ],
+  [
+   "pds/entropy#thm-tv-distance-half-sum",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/entropy#thm-tv-distance-half-sum",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "pds/entropy#thm-tv-distance-half-sum",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/entropy#thm-tv-distance-half-sum",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "pds/entropy#thm-tv-distance-half-sum",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/entropy#thm-tv-distance-metric",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "pds/entropy#thm-tv-distance-metric",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/entropy#thm-tv-distance-metric",
+   "mds/linear-algebra-vectors#def-distance-metric"
+  ],
+  [
+   "pds/entropy#thm-tv-distance-metric",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "pds/entropy#thm-tv-distance-metric",
+   "pds/entropy#thm-tv-distance-half-sum"
+  ],
+  [
    "pds/expectation#cor-best-predictor-argmin",
    "mds/algebra-basics#def-argmin"
   ],
@@ -4044,66 +4740,6 @@
    "pds/expectation#def-cond-mixed"
   ],
   [
-   "pds/expectation#cor-cross-entropy-entropy",
-   "pds/expectation#def-cross-entropy"
-  ],
-  [
-   "pds/expectation#cor-cross-entropy-entropy",
-   "pds/expectation#def-entropy"
-  ],
-  [
-   "pds/expectation#cor-cross-entropy-entropy",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/expectation#cor-cross-entropy-entropy",
-   "pds/expectation#def-surprisal"
-  ],
-  [
-   "pds/expectation#cor-cross-entropy-entropy",
-   "pds/expectation#def-surprisal-continuous"
-  ],
-  [
-   "pds/expectation#cor-cross-entropy-entropy",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/expectation#cor-cross-entropy-entropy",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/expectation#cor-cross-entropy-entropy",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "pds/expectation#cor-cross-entropy-entropy",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/expectation#cor-entropy-quantization-diverges",
-   "mds/algebra-sums#def-bounded"
-  ],
-  [
-   "pds/expectation#cor-entropy-quantization-diverges",
-   "mds/calculus-integration#def-continuous"
-  ],
-  [
-   "pds/expectation#cor-entropy-quantization-diverges",
-   "mds/calculus-integration#def-riemann-integral"
-  ],
-  [
-   "pds/expectation#cor-entropy-quantization-diverges",
-   "pds/expectation#def-entropy"
-  ],
-  [
-   "pds/expectation#cor-entropy-quantization-diverges",
-   "pds/expectation#thm-entropy-quantization"
-  ],
-  [
-   "pds/expectation#cor-entropy-quantization-diverges",
-   "pds/random-variables#def-pdf"
-  ],
-  [
    "pds/expectation#cor-fubini-joint",
    "pds/expectation#def-cond-mixed"
   ],
@@ -4156,70 +4792,6 @@
    "pds/random-variables#def-joint-density-mass"
   ],
   [
-   "pds/expectation#def-cross-entropy",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/expectation#def-cross-entropy",
-   "pds/expectation#def-surprisal-under"
-  ],
-  [
-   "pds/expectation#def-cross-entropy",
-   "pds/random-variables#def-cdf"
-  ],
-  [
-   "pds/expectation#def-cross-entropy",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/expectation#def-cross-entropy",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "pds/expectation#def-cross-entropy",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/expectation#def-divergence",
-   "mcs/functions#def-argument"
-  ],
-  [
-   "pds/expectation#def-divergence",
-   "mcs/functions#def-function"
-  ],
-  [
-   "pds/expectation#def-divergence",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "pds/expectation#def-divergence",
-   "mcs/sets#def-set"
-  ],
-  [
-   "pds/expectation#def-divergence",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "pds/expectation#def-entropy",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/expectation#def-entropy",
-   "pds/expectation#def-surprisal"
-  ],
-  [
-   "pds/expectation#def-entropy",
-   "pds/expectation#def-surprisal-continuous"
-  ],
-  [
-   "pds/expectation#def-entropy",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/expectation#def-entropy",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
    "pds/expectation#def-expectation",
    "mds/algebra-sums#def-summation"
   ],
@@ -4258,38 +4830,6 @@
   [
    "pds/expectation#def-irreducible-risk",
    "pds/expectation#thm-risk-decomposition"
-  ],
-  [
-   "pds/expectation#def-js-divergence",
-   "mcs/sets#def-set"
-  ],
-  [
-   "pds/expectation#def-js-divergence",
-   "mds/linear-algebra-vectors#def-mean"
-  ],
-  [
-   "pds/expectation#def-js-divergence",
-   "pds/expectation#def-kl-divergence"
-  ],
-  [
-   "pds/expectation#def-js-divergence",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "pds/expectation#def-kl-divergence",
-   "pds/expectation#def-cross-entropy"
-  ],
-  [
-   "pds/expectation#def-kl-divergence",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/expectation#def-kl-divergence",
-   "pds/expectation#def-surprisal-under"
-  ],
-  [
-   "pds/expectation#def-kl-divergence",
-   "pds/random-variables#def-cdf"
   ],
   [
    "pds/expectation#def-loss-function",
@@ -4382,82 +4922,6 @@
   [
    "pds/expectation#def-squared-error-risk",
    "pds/expectation#def-prediction-function"
-  ],
-  [
-   "pds/expectation#def-surprisal",
-   "ids/entropy#def-bit"
-  ],
-  [
-   "pds/expectation#def-surprisal",
-   "ids/entropy#def-nat"
-  ],
-  [
-   "pds/expectation#def-surprisal",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/expectation#def-surprisal",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "pds/expectation#def-surprisal",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/expectation#def-surprisal-continuous",
-   "pds/expectation#def-surprisal"
-  ],
-  [
-   "pds/expectation#def-surprisal-continuous",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/expectation#def-surprisal-continuous",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/expectation#def-surprisal-continuous",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/expectation#def-surprisal-continuous",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/expectation#def-surprisal-under",
-   "pds/expectation#def-surprisal"
-  ],
-  [
-   "pds/expectation#def-surprisal-under",
-   "pds/expectation#def-surprisal-continuous"
-  ],
-  [
-   "pds/expectation#def-surprisal-under",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/expectation#def-surprisal-under",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "pds/expectation#def-surprisal-under",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/expectation#def-tv-distance",
-   "mcs/sets#def-set"
-  ],
-  [
-   "pds/expectation#def-tv-distance",
-   "pds/probability-basics#def-event"
-  ],
-  [
-   "pds/expectation#def-tv-distance",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/expectation#def-tv-distance",
-   "pds/random-variables#def-pmf"
   ],
   [
    "pds/expectation#lem-cross-term-zero",
@@ -4616,278 +5080,6 @@
    "pds/random-variables#thm-marginal-density"
   ],
   [
-   "pds/expectation#thm-cross-entropy-asymmetric",
-   "mcs/functions#def-argument"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-asymmetric",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-asymmetric",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-asymmetric",
-   "pds/expectation#cor-cross-entropy-entropy"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-asymmetric",
-   "pds/expectation#def-cross-entropy"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-asymmetric",
-   "pds/expectation#def-entropy"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-asymmetric",
-   "pds/expectation#thm-cross-entropy-discrete"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-asymmetric",
-   "pds/expectation#thm-kl-divergence-cross-entropy"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-asymmetric",
-   "pds/expectation#thm-kl-divergence-nonnegative"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-asymmetric",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-continuous",
-   "pds/expectation#def-cross-entropy"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-continuous",
-   "pds/expectation#thm-lotus"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-continuous",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-continuous",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-continuous",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-continuous",
-   "pds/random-variables#def-range"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-discrete",
-   "pds/expectation#def-cross-entropy"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-discrete",
-   "pds/expectation#thm-entropy-discrete"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-discrete",
-   "pds/expectation#thm-lotus"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-discrete",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-discrete",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-discrete-nonnegative",
-   "pds/expectation#def-cross-entropy"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-discrete-nonnegative",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-discrete-nonnegative",
-   "pds/expectation#def-surprisal-under"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-discrete-nonnegative",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-discrete-nonnegative",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "pds/expectation#thm-cross-entropy-discrete-nonnegative",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/expectation#thm-entropy-continuous",
-   "pds/expectation#thm-lotus"
-  ],
-  [
-   "pds/expectation#thm-entropy-continuous",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/expectation#thm-entropy-continuous",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/expectation#thm-entropy-discrete",
-   "pds/expectation#thm-lotus"
-  ],
-  [
-   "pds/expectation#thm-entropy-discrete",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/expectation#thm-entropy-discrete",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "pds/expectation#thm-entropy-discrete-nonnegative",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/expectation#thm-entropy-discrete-nonnegative",
-   "pds/expectation#def-surprisal"
-  ],
-  [
-   "pds/expectation#thm-entropy-discrete-nonnegative",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/expectation#thm-entropy-discrete-nonnegative",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/expectation#thm-entropy-discrete-nonnegative",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "mds/algebra-basics#def-maximum"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "mds/algebra-basics#def-minimum"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "mds/algebra-exponentials#def-constant-function"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "mds/algebra-sums#def-bounded"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "mds/calculus-integration#def-continuous"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "mds/calculus-integration#def-integrand"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "mds/calculus-integration#def-riemann-integral"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "mds/calculus-integration#def-riemann-sum"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "mds/calculus-integration#thm-riemann-general"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "pds/expectation#def-entropy"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "pds/expectation#thm-entropy-continuous"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "pds/expectation#thm-entropy-discrete"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/expectation#thm-entropy-quantization",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "pds/expectation#thm-entropy-scaling",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "pds/expectation#thm-entropy-scaling",
-   "pds/expectation#def-entropy"
-  ],
-  [
-   "pds/expectation#thm-entropy-scaling",
-   "pds/expectation#def-surprisal"
-  ],
-  [
-   "pds/expectation#thm-entropy-scaling",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/expectation#thm-entropy-scaling",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/expectation#thm-entropy-scaling",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/expectation#thm-entropy-shift",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "pds/expectation#thm-entropy-shift",
-   "pds/expectation#def-entropy"
-  ],
-  [
-   "pds/expectation#thm-entropy-shift",
-   "pds/expectation#def-surprisal"
-  ],
-  [
-   "pds/expectation#thm-entropy-shift",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/expectation#thm-entropy-shift",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/expectation#thm-entropy-shift",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
    "pds/expectation#thm-fubini-tonelli-measure",
    "mds/measures#def-measure"
   ],
@@ -4902,146 +5094,6 @@
   [
    "pds/expectation#thm-irreducible-risk-cond-variance",
    "pds/expectation#thm-best-predictor"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-bound",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-bound",
-   "mcs/sets#def-bound"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-bound",
-   "mds/algebra-basics#def-power-base"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-bound",
-   "mds/algebra-exponentials#def-logarithm"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-bound",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-bound",
-   "mds/linear-algebra-vectors#def-mean"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-bound",
-   "pds/expectation#def-js-divergence"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-bound",
-   "pds/expectation#thm-kl-divergence-discrete"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-is-divergence",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-is-divergence",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-is-divergence",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-is-divergence",
-   "mds/linear-algebra-vectors#def-mean"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-is-divergence",
-   "pds/expectation#def-divergence"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-is-divergence",
-   "pds/expectation#def-js-divergence"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-is-divergence",
-   "pds/expectation#thm-kl-divergence-discrete"
-  ],
-  [
-   "pds/expectation#thm-js-divergence-is-divergence",
-   "pds/expectation#thm-kl-divergence-nonnegative"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-cross-entropy",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-cross-entropy",
-   "pds/expectation#cor-cross-entropy-entropy"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-cross-entropy",
-   "pds/expectation#def-cross-entropy"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-cross-entropy",
-   "pds/expectation#def-entropy"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-cross-entropy",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-cross-entropy",
-   "pds/expectation#def-kl-divergence"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-cross-entropy",
-   "pds/expectation#thm-linearity-expectation"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-discrete",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-discrete",
-   "pds/expectation#def-kl-divergence"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-discrete",
-   "pds/expectation#def-outcome"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-discrete",
-   "pds/expectation#thm-lotus"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-discrete",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-discrete",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-nonnegative",
-   "mds/algebra-exponentials#def-logarithm"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-nonnegative",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-nonnegative",
-   "mds/algebra-sums#def-term"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-nonnegative",
-   "mds/optimization-convexity#cor-log-below-tangent"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-nonnegative",
-   "pds/expectation#def-kl-divergence"
-  ],
-  [
-   "pds/expectation#thm-kl-divergence-nonnegative",
-   "pds/expectation#thm-kl-divergence-discrete"
   ],
   [
    "pds/expectation#thm-linearity-expectation",
@@ -5114,58 +5166,6 @@
   [
    "pds/expectation#thm-surv-mean",
    "pds/random-variables#def-surv-fn"
-  ],
-  [
-   "pds/expectation#thm-tv-distance-half-sum",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "pds/expectation#thm-tv-distance-half-sum",
-   "mds/algebra-basics#def-absolute-value"
-  ],
-  [
-   "pds/expectation#thm-tv-distance-half-sum",
-   "mds/algebra-basics#def-maximum"
-  ],
-  [
-   "pds/expectation#thm-tv-distance-half-sum",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/expectation#thm-tv-distance-half-sum",
-   "pds/expectation#def-tv-distance"
-  ],
-  [
-   "pds/expectation#thm-tv-distance-half-sum",
-   "pds/probability-basics#def-event"
-  ],
-  [
-   "pds/expectation#thm-tv-distance-half-sum",
-   "pds/probability-basics#def-experiment-outcome"
-  ],
-  [
-   "pds/expectation#thm-tv-distance-half-sum",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/expectation#thm-tv-distance-metric",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "pds/expectation#thm-tv-distance-metric",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/expectation#thm-tv-distance-metric",
-   "mds/linear-algebra-vectors#def-distance-metric"
-  ],
-  [
-   "pds/expectation#thm-tv-distance-metric",
-   "pds/expectation#def-tv-distance"
-  ],
-  [
-   "pds/expectation#thm-tv-distance-metric",
-   "pds/expectation#thm-tv-distance-half-sum"
   ],
   [
    "pds/independence#def-ciid",
