@@ -367,7 +367,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-11-29 22:30:31 (PST)</p>
+  <p class="date">Last modified: 2026-11-29 22:40:07 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -1409,7 +1409,7 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(U = Y - \mu\)</span>. By <a href="#/eq-laplace-pdf" class="quarto-xref">Equation&nbsp;6</a>, <span class="math inline">\(U\)</span> has density <span class="math inline">\(\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span>, which is symmetric about <span class="math inline">\(0\)</span>.</p>
-<p>For the mean, the integrand <span class="math inline">\(u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span> is an odd function, so its integral over <span class="math inline">\(\mathbb{R}\)</span> is <span class="math inline">\(0\)</span>. Therefore <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>, and</p>
+<p>For the <a href="./expectation.html#def-expectation">mean</a>, the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand">integrand</a> <span class="math inline">\(u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span> is an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function">odd function</a>, so its <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> over <span class="math inline">\(\mathbb{R}\)</span> is <span class="math inline">\(0\)</span>, by the improper-integral form of <a href="https://morrison-lab.github.io/mds/calculus-integration.html#thm-integral-odd-function">the theorem on integrals of odd functions over symmetric intervals</a>. The improper-integral form applies because the integrand decays exponentially. Therefore <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>, and</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} &amp;= \mu+ {\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} \\
@@ -1423,7 +1423,7 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 &amp;= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
 \end{aligned}
 \]</span></p>
-<p>because <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>. The integrand <span class="math inline">\(u^2 \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span> is even, so</p>
+<p>because <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>. The integrand <span class="math inline">\(u^2 \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span> is an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-even-function">even function</a>, so</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}

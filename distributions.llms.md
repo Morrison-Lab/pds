@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 22:30:31 (PST)
+Last modified: 2026-11-29 22:40:07 (PST)
 
 > **NOTE:**
 >
@@ -761,7 +761,7 @@ print(plot2)
 >
 > *Proof*. Write $U = Y - \mu$. By [Equation 6](#eq-laplace-pdf), $U$ has density $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
 >
-> For the mean, the integrand $u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an odd function, so its integral over $\mathbb{R}$ is $0$. Therefore ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$, and
+> For the [mean](expectation.llms.md#def-expectation), the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [odd function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function), so its [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over $\mathbb{R}$ is $0$, by the improper-integral form of [the theorem on integrals of odd functions over symmetric intervals](https://morrison-lab.github.io/mds/calculus-integration.html#thm-integral-odd-function). The improper-integral form applies because the integrand decays exponentially. Therefore ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$, and
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} &= \mu+ {\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} \\
@@ -775,7 +775,7 @@ print(plot2)
 > &= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
 > \end{aligned}$$
 >
-> because ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$. The integrand $u^2 \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is even, so
+> because ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$. The integrand $u^2 \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [even function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-even-function), so
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}

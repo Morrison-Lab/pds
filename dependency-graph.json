@@ -124,6 +124,26 @@
    "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-iff"
   },
   {
+   "id": "mcs/proof-writing#def-universal-quantifier",
+   "site": "mcs",
+   "page": "proof-writing",
+   "div": "def-universal-quantifier",
+   "kind": "def",
+   "title": "universal quantifier",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier"
+  },
+  {
+   "id": "mcs/sets#def-bound",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-bound",
+   "kind": "def",
+   "title": "bound",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/sets.html#def-bound"
+  },
+  {
    "id": "mcs/sets#def-interval",
    "site": "mcs",
    "page": "sets",
@@ -234,6 +254,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum"
   },
   {
+   "id": "mds/algebra-basics#def-power-base",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-power-base",
+   "kind": "def",
+   "title": "power base",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base"
+  },
+  {
    "id": "mds/algebra-basics#def-power-integer",
    "site": "mds",
    "page": "algebra-basics",
@@ -292,6 +322,26 @@
    "title": "logarithm",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-even-function",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-even-function",
+   "kind": "def",
+   "title": "even function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-even-function"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-odd-function",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-odd-function",
+   "kind": "def",
+   "title": "odd function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function"
   },
   {
    "id": "mds/algebra-sums#def-bounded",
@@ -432,6 +482,16 @@
    "title": "riemann sum",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-sum"
+  },
+  {
+   "id": "mds/calculus-integration#thm-integral-odd-function",
+   "site": "mds",
+   "page": "calculus-integration",
+   "div": "thm-integral-odd-function",
+   "kind": "thm",
+   "title": "integral odd function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-integration.html#thm-integral-odd-function"
   },
   {
    "id": "mds/calculus-integration#thm-riemann-general",
@@ -722,6 +782,16 @@
    "title": "column vector",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-column-vector"
+  },
+  {
+   "id": "mds/linear-algebra-vectors#def-distance-metric",
+   "site": "mds",
+   "page": "linear-algebra-vectors",
+   "div": "def-distance-metric",
+   "kind": "def",
+   "title": "distance metric",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-distance-metric"
   },
   {
    "id": "mds/linear-algebra-vectors#def-linear-combination",
@@ -1396,6 +1466,15 @@
    "external": false
   },
   {
+   "id": "pds/expectation#def-divergence",
+   "site": "pds",
+   "page": "expectation",
+   "div": "def-divergence",
+   "kind": "def",
+   "title": "Divergence",
+   "external": false
+  },
+  {
    "id": "pds/expectation#def-entropy",
    "site": "pds",
    "page": "expectation",
@@ -1438,6 +1517,15 @@
    "div": "def-irreducible-risk",
    "kind": "def",
    "title": "Residual risk (irreducible risk)",
+   "external": false
+  },
+  {
+   "id": "pds/expectation#def-js-divergence",
+   "site": "pds",
+   "page": "expectation",
+   "div": "def-js-divergence",
+   "kind": "def",
+   "title": "Jensen--Shannon divergence",
    "external": false
   },
   {
@@ -1564,6 +1652,15 @@
    "div": "def-surprisal-under",
    "kind": "def",
    "title": "Surprisal under a mass function or density",
+   "external": false
+  },
+  {
+   "id": "pds/expectation#def-tv-distance",
+   "site": "pds",
+   "page": "expectation",
+   "div": "def-tv-distance",
+   "kind": "def",
+   "title": "Total variation distance, statistical distance, variational distance",
    "external": false
   },
   {
@@ -1783,6 +1880,24 @@
    "external": false
   },
   {
+   "id": "pds/expectation#thm-js-divergence-bound",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-js-divergence-bound",
+   "kind": "thm",
+   "title": "The Jensen--Shannon divergence is at most one bit",
+   "external": false
+  },
+  {
+   "id": "pds/expectation#thm-js-divergence-is-divergence",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-js-divergence-is-divergence",
+   "kind": "thm",
+   "title": "The Jensen--Shannon divergence is a divergence with real values",
+   "external": false
+  },
+  {
    "id": "pds/expectation#thm-kl-divergence-cross-entropy",
    "site": "pds",
    "page": "expectation",
@@ -1861,6 +1976,24 @@
    "div": "thm-surv-mean",
    "kind": "thm",
    "title": "Expectation of time-to-event variables",
+   "external": false
+  },
+  {
+   "id": "pds/expectation#thm-tv-distance-half-sum",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-tv-distance-half-sum",
+   "kind": "thm",
+   "title": "Total variation distance is half the sum of absolute differences",
+   "external": false
+  },
+  {
+   "id": "pds/expectation#thm-tv-distance-metric",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-tv-distance-metric",
+   "kind": "thm",
+   "title": "Total variation distance is a metric",
    "external": false
   },
   {
@@ -3711,7 +3844,31 @@
   ],
   [
    "pds/distributions#thm-laplace-moments",
+   "mds/algebra-polynomials#def-even-function"
+  ],
+  [
+   "pds/distributions#thm-laplace-moments",
+   "mds/algebra-polynomials#def-odd-function"
+  ],
+  [
+   "pds/distributions#thm-laplace-moments",
+   "mds/calculus-integration#def-integrand"
+  ],
+  [
+   "pds/distributions#thm-laplace-moments",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "pds/distributions#thm-laplace-moments",
+   "mds/calculus-integration#thm-integral-odd-function"
+  ],
+  [
+   "pds/distributions#thm-laplace-moments",
    "pds/distributions#def-laplace"
+  ],
+  [
+   "pds/distributions#thm-laplace-moments",
+   "pds/expectation#def-expectation"
   ],
   [
    "pds/distributions#thm-mean-vs-event-rate",
@@ -4014,6 +4171,26 @@
    "pds/random-variables#def-random-variable"
   ],
   [
+   "pds/expectation#def-divergence",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "pds/expectation#def-divergence",
+   "mcs/functions#def-function"
+  ],
+  [
+   "pds/expectation#def-divergence",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "pds/expectation#def-divergence",
+   "mcs/sets#def-set"
+  ],
+  [
+   "pds/expectation#def-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
    "pds/expectation#def-entropy",
    "pds/expectation#def-expectation"
   ],
@@ -4072,6 +4249,22 @@
   [
    "pds/expectation#def-irreducible-risk",
    "pds/expectation#thm-risk-decomposition"
+  ],
+  [
+   "pds/expectation#def-js-divergence",
+   "mcs/sets#def-set"
+  ],
+  [
+   "pds/expectation#def-js-divergence",
+   "mds/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "pds/expectation#def-js-divergence",
+   "pds/expectation#def-kl-divergence"
+  ],
+  [
+   "pds/expectation#def-js-divergence",
+   "pds/random-variables#def-pmf"
   ],
   [
    "pds/expectation#def-kl-divergence",
@@ -4240,6 +4433,22 @@
   [
    "pds/expectation#def-surprisal-under",
    "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/expectation#def-tv-distance",
+   "mcs/sets#def-set"
+  ],
+  [
+   "pds/expectation#def-tv-distance",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/expectation#def-tv-distance",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/expectation#def-tv-distance",
+   "pds/random-variables#def-pmf"
   ],
   [
    "pds/expectation#lem-cross-term-zero",
@@ -4686,6 +4895,70 @@
    "pds/expectation#thm-best-predictor"
   ],
   [
+   "pds/expectation#thm-js-divergence-bound",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "pds/expectation#thm-js-divergence-bound",
+   "mcs/sets#def-bound"
+  ],
+  [
+   "pds/expectation#thm-js-divergence-bound",
+   "mds/algebra-basics#def-power-base"
+  ],
+  [
+   "pds/expectation#thm-js-divergence-bound",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "pds/expectation#thm-js-divergence-bound",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/expectation#thm-js-divergence-bound",
+   "mds/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "pds/expectation#thm-js-divergence-bound",
+   "pds/expectation#def-js-divergence"
+  ],
+  [
+   "pds/expectation#thm-js-divergence-bound",
+   "pds/expectation#thm-kl-divergence-discrete"
+  ],
+  [
+   "pds/expectation#thm-js-divergence-is-divergence",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "pds/expectation#thm-js-divergence-is-divergence",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "pds/expectation#thm-js-divergence-is-divergence",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/expectation#thm-js-divergence-is-divergence",
+   "mds/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "pds/expectation#thm-js-divergence-is-divergence",
+   "pds/expectation#def-divergence"
+  ],
+  [
+   "pds/expectation#thm-js-divergence-is-divergence",
+   "pds/expectation#def-js-divergence"
+  ],
+  [
+   "pds/expectation#thm-js-divergence-is-divergence",
+   "pds/expectation#thm-kl-divergence-discrete"
+  ],
+  [
+   "pds/expectation#thm-js-divergence-is-divergence",
+   "pds/expectation#thm-kl-divergence-nonnegative"
+  ],
+  [
    "pds/expectation#thm-kl-divergence-cross-entropy",
    "mcs/number-systems#def-real-numbers"
   ],
@@ -4832,6 +5105,58 @@
   [
    "pds/expectation#thm-surv-mean",
    "pds/random-variables#def-surv-fn"
+  ],
+  [
+   "pds/expectation#thm-tv-distance-half-sum",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "pds/expectation#thm-tv-distance-half-sum",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "pds/expectation#thm-tv-distance-half-sum",
+   "mds/algebra-basics#def-maximum"
+  ],
+  [
+   "pds/expectation#thm-tv-distance-half-sum",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/expectation#thm-tv-distance-half-sum",
+   "pds/expectation#def-tv-distance"
+  ],
+  [
+   "pds/expectation#thm-tv-distance-half-sum",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/expectation#thm-tv-distance-half-sum",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "pds/expectation#thm-tv-distance-half-sum",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/expectation#thm-tv-distance-metric",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "pds/expectation#thm-tv-distance-metric",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/expectation#thm-tv-distance-metric",
+   "mds/linear-algebra-vectors#def-distance-metric"
+  ],
+  [
+   "pds/expectation#thm-tv-distance-metric",
+   "pds/expectation#def-tv-distance"
+  ],
+  [
+   "pds/expectation#thm-tv-distance-metric",
+   "pds/expectation#thm-tv-distance-half-sum"
   ],
   [
    "pds/independence#def-ciid",
