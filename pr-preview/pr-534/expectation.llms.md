@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 18:17:04 (PST)
+Last modified: 2026-11-29 18:38:28 (PST)
 
 > **NOTE:**
 >
@@ -2831,6 +2831,32 @@ Last modified: 2026-11-29 18:17:04 (PST)
 
 > **NOTE:**
 >
+> **Theorem 23 (Cross-entropy of two mass functions is nonnegative)** Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv) with [probability mass function](random-variables.llms.md#def-pmf) $p$, and let $q$ be a [mass function](random-variables.llms.md#def-pmf) on the same values. Then the [cross-entropy](#def-cross-entropy) of $q$ relative to $p$ is nonnegative:
+>
+> $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} \ge 0. \tag{2}$$
+
+> **NOTE:**
+>
+> *Proof*. For each value $x$ of $X$, the [mass function](random-variables.llms.md#def-pmf) $q$ satisfies $q(x) \le 1$, so $\log q(x) \le 0$. Hence the [surprisal under](#def-surprisal-under) $q$ of $x$, ${\mathbb{s}_{q}\mathopen{}\left(x\right)\mathclose{}} = -\log q(x)$, is nonnegative, and it is $\infty$ when $q(x) = 0$. A nonnegative [random variable](random-variables.llms.md#def-random-variable) has a nonnegative [expectation](#def-expectation), so ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{E}_{X \sim p}\mathopen{}\left[{\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} \ge 0$.
+
+> **NOTE:**
+>
+> **Example 53 (Cross-entropy of two densities can be negative)** The proof of [Theorem 23](#thm-cross-entropy-discrete-nonnegative) uses $q(x) \le 1$, which holds for a [mass function](random-variables.llms.md#def-pmf) but not for a [density](random-variables.llms.md#def-pdf). For a [counterexample](https://morrison-lab.github.io/mcs/proof-writing.html#def-counterexample), halve the [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) in [Example 52](#exm-cross-entropy-continuous): let $p(x) = 2$ and $q(x) = 8x$ for $x \in (0, \tfrac{1}{2})$. Both $p$ and $q$ are densities, since $\int_0^{1/2} 2 \, dx = 1$ and $\int_0^{1/2} 8x \, dx = 4 \cdot\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^2 = 1$. An [antiderivative](https://morrison-lab.github.io/mds/calculus-integration.html#def-antiderivative) of $\log x$ is $x \log x - x$, so $\int_0^{1/2} \log x \, dx = \tfrac{1}{2} \log \tfrac{1}{2} - \tfrac{1}{2} = -\tfrac{1}{2} \log 2 - \tfrac{1}{2}$. By [Theorem 22](#thm-cross-entropy-continuous), using the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
+>
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
+> &= -\int_0^{1/2} 2 \log (8x) \, dx \\
+> &= -\log 8 - 2 \int_0^{1/2} \log x \, dx \\
+> &= -3 \log 2 + \mathopen{}\left(\log 2 + 1\right)\mathclose{} \\
+> &= 1 - 2 \log 2 \\
+> &\approx -0.386 \text{ nats}.
+> \end{aligned}
+> \tag{3}$$
+>
+> This [cross-entropy](#def-cross-entropy) is negative because $q(x) > 1$ for $x > \tfrac{1}{8}$, where the [surprisal under](#def-surprisal-under) $q$ of $x$ is negative. The value $1 - 2 \log 2$ is $\log 2$ less than the value $1 - \log 2$ in [Example 52](#exm-cross-entropy-continuous). Halving the interval lowers the [entropy](#def-entropy) of $p$ by the same amount $\log 2$, as [Example 49](#exm-entropy-rescaled-uniform) shows for a rescaled uniform [random variable](random-variables.llms.md#def-random-variable).
+
+> **NOTE:**
+>
 > **Exercise 18 (Cross-entropy of a mass function with itself)** Let $p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})$ be a [probability mass function](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$. Compute the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}}$ in bits.
 
 > **NOTE:**
@@ -2899,7 +2925,7 @@ Last modified: 2026-11-29 18:17:04 (PST)
 
 > **NOTE:**
 >
-> **Theorem 23 (KL divergence is cross-entropy minus entropy)** For $X$, $p$ and $q$ as in [Definition 24](#def-cross-entropy), suppose the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ and the [entropy](#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ are [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). Then the [KL divergence](#def-kl-divergence) is
+> **Theorem 24 (KL divergence is cross-entropy minus entropy)** For $X$, $p$ and $q$ as in [Definition 24](#def-cross-entropy), suppose the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ and the [entropy](#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ are [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). Then the [KL divergence](#def-kl-divergence) is
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}.$$
 >
@@ -2918,7 +2944,7 @@ Last modified: 2026-11-29 18:17:04 (PST)
 
 > **NOTE:**
 >
-> **Theorem 24 (KL divergence of two mass functions)** Let $p$ and $q$ be [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, with $p_k$ and $q_k$ the probabilities of [outcome](#def-outcome) $k$, and suppose $q_k > 0$ whenever $p_k > 0$. Then the [KL divergence](#def-kl-divergence) is
+> **Theorem 25 (KL divergence of two mass functions)** Let $p$ and $q$ be [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, with $p_k$ and $q_k$ the probabilities of [outcome](#def-outcome) $k$, and suppose $q_k > 0$ whenever $p_k > 0$. Then the [KL divergence](#def-kl-divergence) is
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = \sum_{k=1}^{K} p_k \log \frac{p_k}{q_k}.$$
 >
@@ -2939,7 +2965,7 @@ Last modified: 2026-11-29 18:17:04 (PST)
 
 > **NOTE:**
 >
-> **Theorem 25 (Gibbs’ inequality: the divergence is nonnegative)** For $p$ and $q$ as in [Theorem 24](#thm-kl-divergence-discrete), the [KL divergence](#def-kl-divergence) satisfies
+> **Theorem 26 (Gibbs’ inequality: the divergence is nonnegative)** For $p$ and $q$ as in [Theorem 25](#thm-kl-divergence-discrete), the [KL divergence](#def-kl-divergence) satisfies
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge 0,$$
 >
@@ -2947,7 +2973,7 @@ Last modified: 2026-11-29 18:17:04 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) below runs over the $k$ with $p_k > 0$. By [Theorem 24](#thm-kl-divergence-discrete), ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = \sum_k p_k \log \frac{p_k}{q_k}
+> *Proof*. Every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) below runs over the $k$ with $p_k > 0$. By [Theorem 25](#thm-kl-divergence-discrete), ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = \sum_k p_k \log \frac{p_k}{q_k}
 > = -\sum_k p_k \log \frac{q_k}{p_k}$.
 >
 > By [the bound on the logarithm](https://morrison-lab.github.io/mds/optimization-convexity.html#cor-log-below-tangent), $\log t \le t - 1$ for every $t > 0$, with equality exactly when $t = 1$. Take $t = q_k / p_k$, and multiply by $p_k > 0$:
@@ -2973,7 +2999,7 @@ Last modified: 2026-11-29 18:17:04 (PST)
 
 > **NOTE:**
 >
-> **Example 53 (Cross-entropy and divergence for two coins)**  
+> **Example 54 (Cross-entropy and divergence for two coins)**  
 >
 > Let $p = (\tfrac{1}{2}, \tfrac{1}{2})$ be a fair coin and $q = (\tfrac{1}{4}, \tfrac{3}{4})$ a coin biased toward the second outcome. Using logarithms to base 2, $\log_2 \tfrac{1}{4} = -2$ and $\log_2 \tfrac{3}{4} = \log_2 3 - 2$, so
 >
@@ -2987,7 +3013,68 @@ Last modified: 2026-11-29 18:17:04 (PST)
 > {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} &= {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = 1 - \tfrac{1}{2} \log_2 3 \approx 0.208.
 > \end{aligned}$$
 >
-> Here the cross-entropy is larger than the entropy of $p$, and by [Theorem 23](#thm-kl-divergence-cross-entropy) the divergence is the difference. It is positive, as [Theorem 25](#thm-kl-divergence-nonnegative) requires for $p \ne q$.
+> Here the cross-entropy is larger than the entropy of $p$, and by [Theorem 24](#thm-kl-divergence-cross-entropy) the divergence is the difference. It is positive, as [Theorem 26](#thm-kl-divergence-nonnegative) requires for $p \ne q$.
+
+> **NOTE:**
+>
+> **Theorem 27 (Cross-entropy is not symmetric)** Let $p$ be the [mass function](random-variables.llms.md#def-pmf) with $p_k = \tfrac{1}{K}$ for every $k \in {\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, and let $q$ be a mass function on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$ that differs from $p$ ($q \ne p$). Then the [cross-entropy](#def-cross-entropy) of $q$ relative to $p$ is larger than the cross-entropy of $p$ relative to $q$:
+>
+> $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} > {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}. \tag{4}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $X$ have [mass function](random-variables.llms.md#def-pmf) $p$. By [Theorem 21](#thm-cross-entropy-discrete),
+>
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}
+> &= -\sum_{k=1}^{K} q_k \log \tfrac{1}{K} && \text{(cross-entropy of two mass functions)} \\
+> &= \log K \cdot\sum_{k=1}^{K} q_k && \text{(} -\log \tfrac{1}{K} = \log K \text{)} \\
+> &= \log K. && \text{(} q \text{ sums to one)}
+> \end{aligned}
+> \tag{5}$$
+>
+> The same steps with $q = p$ give ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = \log K$, so the [entropy](#def-entropy) of $X$ is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log K$ by [Corollary 7](#cor-cross-entropy-entropy).
+>
+> Suppose first that $q_k > 0$ for every $k$. Then each term $-p_k \log q_k$ in [Theorem 21](#thm-cross-entropy-discrete) is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), so their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ is a real number too, and [Theorem 24](#thm-kl-divergence-cross-entropy) applies:
+>
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
+> &= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} && \text{(KL divergence is cross-entropy minus entropy)} \\
+> &= \log K + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} && \text{(}{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log K\text{)} \\
+> &> \log K. && \text{(Gibbs' inequality, with } q \ne p \text{)}
+> \end{aligned}
+> \tag{6}$$
+>
+> The last step uses [Theorem 26](#thm-kl-divergence-nonnegative), which gives ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} > 0$ because $q \ne p$.
+>
+> Now suppose that $q_k = 0$ for some $k$. Then $p_k = \tfrac{1}{K} > 0$, so ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = \infty > \log K$ by [Theorem 21](#thm-cross-entropy-discrete).
+>
+> Whether or not $q$ has a zero entry, ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} > \log K = {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}$. So swapping the two [arguments](https://morrison-lab.github.io/mcs/functions.html#def-argument) of a [cross-entropy](#def-cross-entropy) can change its value.
+
+> **NOTE:**
+>
+> **Example 55 (Swapping the two coins)**  
+>
+> Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{1}{4}, \tfrac{3}{4})$ from [Example 54](#exm-cross-entropy), which found the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = 2 - \tfrac{1}{2} \log_2 3 \approx 1.208$ [bits](https://morrison-lab.github.io/ids/entropy.html#def-bit). Swapping the coins, with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2,
+>
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}} &= -\tfrac{1}{4} \log_2 \tfrac{1}{2} - \tfrac{3}{4} \log_2 \tfrac{1}{2} \\
+> &= \tfrac{1}{4} + \tfrac{3}{4} \\
+> &= 1 \text{ bit}.
+> \end{aligned}
+> \tag{7}$$
+>
+> So ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} > {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}$, as [Theorem 27](#thm-cross-entropy-asymmetric) requires with $K = 2$.
+>
+> Swapping can also turn a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) into $\infty$. Let $p = (1, 0)$ be a coin that always shows its first side, and keep the fair coin, now called $q = (\tfrac{1}{2}, \tfrac{1}{2})$. By [Theorem 21](#thm-cross-entropy-discrete),
+>
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} &= -1 \cdot\log_2 \tfrac{1}{2} - 0 \cdot\log_2 \tfrac{1}{2} = 1 \text{ bit}, \\
+> {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}} &= -\tfrac{1}{2} \log_2 1 - \tfrac{1}{2} \log_2 0 = \infty.
+> \end{aligned}
+> \tag{8}$$
+>
+> The value ${\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}$ is $\infty$ because $q$ gives the second side [probability](probability-basics.llms.md#def-probability) $\tfrac{1}{2}$, while $p$ gives that side probability $0$.
 
 > **NOTE:**
 >
