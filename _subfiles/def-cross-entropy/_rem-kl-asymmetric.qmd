@@ -2,6 +2,6 @@
 #### The divergence is not symmetric
 
 In general, $\kldivf{p}{q} \ne \kldivf{q}{p}$,
-so KL divergence is not a distance between $p$ and $q$.
+so [KL divergence](#def-kl-divergence) is not a [distance](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-distance-metric) between $p$ and $q$.
 
 :::
