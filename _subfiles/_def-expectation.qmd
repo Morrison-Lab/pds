@@ -16,7 +16,7 @@ is the mean of $X$'s possible values, weighted by that density:
 $$\E{X} \eqdef \int_{x\in \rangef{X}} x \cdot \p(X=x)\,dx$$
 
 In both cases, the expectation is defined
-only when the sum or integral converges absolutely,
+only when the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) or [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable),
 that is, when it is finite with $\abs{x}$ in place of $x$.
 
 :::
