@@ -42,6 +42,9 @@ exclude = [
   # islp.readthedocs.io answers CI runners with 403 Forbidden on some runs
   # and passes on a re-run; the link works in a browser.
   "https://islp.readthedocs.io/.*",
+  # YouTube refuses CI runners' requests with an HTTP/2 protocol error on
+  # some runs (pds#545, twice on 2026-11-30); the links work in a browser.
+  "https://www.youtube.com/.*",
   # Temporary (pds#458): courses.cs.washington.edu has returned HTTP 503
   # for 9+ hours, so the host is down, not the link.
   # The Internet Archive has a 2026-10-14 snapshot of the page.
