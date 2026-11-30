@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 16:27:40 (PST)
+Last modified: 2026-11-29 18:04:40 (PST)
 
 > **NOTE:**
 >
@@ -26,7 +26,7 @@ Last modified: 2026-11-29 16:27:40 (PST)
 >
 > $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{x\in \mathcal{R}(X)} x \cdot \mathbb{p}(X=x)\,dx$$
 >
-> In both cases, the expectation is defined only when the sum or integral converges absolutely, that is, when it is finite with $\mathopen{}\left|x\right|\mathclose{}$ in place of $x$.
+> In both cases, the expectation is defined only when the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) or [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), that is, when it is finite with $\mathopen{}\left|x\right|\mathclose{}$ in place of $x$.
 
 > **NOTE:**
 >

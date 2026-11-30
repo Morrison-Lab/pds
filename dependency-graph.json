@@ -864,6 +864,16 @@
    "url": "https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity"
   },
   {
+   "id": "mds/measures-integrals#def-absolutely-integrable",
+   "site": "mds",
+   "page": "measures-integrals",
+   "div": "def-absolutely-integrable",
+   "kind": "def",
+   "title": "absolutely integrable",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable"
+  },
+  {
    "id": "mds/measures-integrals#def-integral",
    "site": "mds",
    "page": "measures-integrals",
@@ -4021,6 +4031,18 @@
   [
    "pds/expectation#def-entropy",
    "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/expectation#def-expectation",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/expectation#def-expectation",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "pds/expectation#def-expectation",
+   "mds/measures-integrals#def-absolutely-integrable"
   ],
   [
    "pds/expectation#def-expectation",
