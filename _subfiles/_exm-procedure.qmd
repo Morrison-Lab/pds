@@ -1,7 +1,7 @@
 :::{#exm-procedure}
 #### Rolling a die once
 
-The [instructions](#def-instruction) "roll a six-sided die once, then read the number facing up" comprise a procedure.
+The [instructions](#def-instruction) "roll a six-sided die once, then read the number facing up" comprise a [procedure](#def-procedure).
 Following the procedure takes the two [steps](#def-step) in @exm-step, and then it is finished.
 
 :::
