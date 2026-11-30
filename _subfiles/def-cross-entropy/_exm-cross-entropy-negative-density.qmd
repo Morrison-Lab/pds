@@ -1,0 +1,34 @@
+:::{#exm-cross-entropy-negative-density}
+#### Cross-entropy of two densities can be negative
+
+The proof of @thm-cross-entropy-discrete-nonnegative uses $q(x) \le 1$,
+which holds for a [mass function](random-variables.qmd#def-pmf) but not for a [density](random-variables.qmd#def-pdf).
+For a [counterexample](https://morrison-lab.github.io/mcs/proof-writing.html#def-counterexample),
+halve the [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) in @exm-cross-entropy-continuous:
+let $p(x) = 2$ and $q(x) = 8x$ for $x \in (0, \tfrac{1}{2})$.
+Both $p$ and $q$ are densities,
+since $\int_0^{1/2} 2 \, dx = 1$ and $\int_0^{1/2} 8x \, dx = 4 \cd \paren{\tfrac{1}{2}}^2 = 1$.
+An [antiderivative](https://morrison-lab.github.io/mds/calculus-integration.html#def-antiderivative) of $\log x$ is $x \log x - x$,
+so $\int_0^{1/2} \log x \, dx = \tfrac{1}{2} \log \tfrac{1}{2} - \tfrac{1}{2} = -\tfrac{1}{2} \log 2 - \tfrac{1}{2}$.
+By @thm-cross-entropy-continuous, using the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
+
+$$
+\ba
+\crossentropyf{p}{q}
+&= -\int_0^{1/2} 2 \log (8x) \, dx \\
+&= -\log 8 - 2 \int_0^{1/2} \log x \, dx \\
+&= -3 \log 2 + \paren{\log 2 + 1} \\
+&= 1 - 2 \log 2 \\
+&\approx -0.386 \text{ nats}.
+\ea
+$$ {#eq-cross-entropy-negative-density}
+
+This [cross-entropy](#def-cross-entropy) is negative because $q(x) > 1$ for $x > \tfrac{1}{8}$,
+where the [surprisal under $q$](#def-surprisal-under) of $x$ is negative.
+The value $1 - 2 \log 2$ is $\log 2$ less than the value $1 - \log 2$ in @exm-cross-entropy-continuous.
+Halving the interval lowers the [entropy](#def-entropy) of $p$ by the same amount $\log 2$,
+as @exm-entropy-rescaled-uniform shows for a rescaled uniform [random variable](random-variables.qmd#def-random-variable).
+
+<!-- no-figure: a single closed-form value -->
+
+:::

@@ -103,9 +103,17 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   Commit first, because the checks diff `HEAD`.
   `check-links` fails in such a loop only because its lychee step is not a Python step;
   check new links instead by fetching each published page and searching it for `id="<anchor>"` (pds#535).
+  To run lds's lines unchanged, make `.terms-from/Morrison-Lab/` hold clones of mds, sds and mcs and a link to this checkout;
+  `.gitignore` keeps it out of commits.
+  `check-term-links` reports only a few findings per run,
+  so re-run it after each fix until it passes (pds#531 took five runs).
 - **Cross-page references**: pds has no `site-xrefs` filter, so `@id` resolves only to an id on the same page.
   Reference an id on another page with a link, `[text](page.qmd#id)`,
   and when a div moves to another page, rewrite the old page's `@id` references to it as links (pds#526).
+- **Re-running the Claude review**: pds has no `/review` comment trigger, so a `/review` comment starts nothing.
+  To review an unchanged head again, for example after an anchor it links to goes live,
+  post `@claude review` or re-run the last `Claude Code Review` run in full
+  (re-running only the failed jobs reuses the old workflow version) (pds#524).
 - **Rendering `variance-covariance.qmd`** also needs `reticulate` and `readr`;
   installing the `Imports` and `Suggests` in `DESCRIPTION` from `https://packagemanager.posit.co/cran/__linux__/noble/latest` covers them.
 

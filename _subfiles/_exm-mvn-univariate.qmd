@@ -6,7 +6,7 @@ the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices
 so $\concmat / \tau = (1 / (\tau \ss))$
 and $\detf{\concmat / \tau} = 1 / (\tau \ss)$
 ([determinant](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#def-determinant), $p = 1$).
-The [Mahalanobis distance](#def-mahalanobis) satisfies $\mahal(\vx)^2 = (x - \mean)^2 / \ss$,
+The [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) satisfies $\mahal(\vx)^2 = (x - \mean)^2 / \ss$,
 so the [density](random-variables.qmd#def-pdf) of $\vX$ is:
 
 $$
