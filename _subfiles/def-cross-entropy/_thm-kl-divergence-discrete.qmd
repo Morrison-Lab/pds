@@ -2,7 +2,7 @@
 #### KL divergence of two mass functions
 
 Let $p$ and $q$ be [probability mass functions](random-variables.qmd#def-pmf) on $\set{1, \ldots, K}$,
-with $p_k$ and $q_k$ the probabilities of [outcome](#def-outcome) $k$,
+with $p_k$ and $q_k$ the [probabilities](probability-basics.qmd#def-probability) of [outcome](probability-basics.qmd#def-experiment-outcome) $k$,
 and suppose $q_k > 0$
 whenever $p_k > 0$.
 Then the [KL divergence](#def-kl-divergence) is
@@ -21,7 +21,7 @@ so that $\surprisalunderf{q}{X} - \surprisalunderf{p}{X} = g(X)$.
 Since $q_k > 0$ whenever $p_k > 0$,
 $g(k)$ is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers)
 for every value $k$ that $X$ takes with positive [probability](probability-basics.qmd#def-probability).
-By [LOTUS](#thm-lotus),
+By [LOTUS](expectation.qmd#thm-lotus),
 
 $$
 \ba

@@ -15,7 +15,7 @@ because $p \log p \to 0$ as $p \to 0$.
 ::: proof
 
 Let $g(x) \eqdef \surprisalf{x} = -\log \p(X=x)$.
-Then [LOTUS](#thm-lotus) gives
+Then [LOTUS](expectation.qmd#thm-lotus) gives
 
 $$
 \ba

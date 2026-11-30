@@ -6,7 +6,7 @@ Let $X$ be a [random variable](random-variables.qmd#def-random-variable) with
 and let $q$ be a [mass function](random-variables.qmd#def-pmf) or density on the same values.
 The **cross-entropy** of $q$ relative to $p$
 [@wikipedia_cross_entropy]
-is the [expectation](#def-expectation),
+is the [expectation](expectation.qmd#def-expectation),
 when $X$ has [distribution](random-variables.qmd#def-cdf) $p$,
 of the [surprisal under $q$](#def-surprisal-under) of $X$:
 

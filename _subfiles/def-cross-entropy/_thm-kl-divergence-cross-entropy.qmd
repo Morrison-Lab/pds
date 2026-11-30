@@ -20,7 +20,7 @@ By the definition of [cross-entropy](#def-cross-entropy),
 $\crossentropyf{p}{q} = \E{\surprisalunderf{q}{X}}$.
 By @cor-cross-entropy-entropy,
 $\crossentropyf{p}{p} = \entropyf{X} = \E{\surprisalunderf{p}{X}}$.
-By assumption, both of these [expectations](#def-expectation) exist,
+By assumption, both of these [expectations](expectation.qmd#def-expectation) exist,
 so [linearity of expectation](expectation.qmd#thm-linearity-expectation) applies:
 
 $$

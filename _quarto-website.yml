@@ -60,6 +60,7 @@ website:
       - text: "Moments"
         menu:
           - expectation.qmd
+          - entropy.qmd
           - variance-covariance.qmd
       - text: "Distributions"
         menu:
@@ -97,6 +98,7 @@ website:
       - section: "Moments"
         contents:
           - expectation.qmd
+          - entropy.qmd
           - variance-covariance.qmd
       - section: "Distributions"
         contents:

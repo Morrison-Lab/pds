@@ -1,10 +1,11 @@
 :::{#sol-cross-entropy-general-sum}
+<!-- restated-ok: thm-cross-entropy-discrete, later in this section, restates this sum as a theorem -->
 
 Let $g(k) \eqdef -\log q_k$,
 so that $-\log q_X = g(X)$.
 Since $q_k > 0$ whenever $p_k > 0$,
 $g(k)$ is finite for every value $k$ that $X$ takes with positive [probability](probability-basics.qmd#def-probability).
-By [LOTUS](#thm-lotus),
+By [LOTUS](expectation.qmd#thm-lotus),
 
 $$
 \ba

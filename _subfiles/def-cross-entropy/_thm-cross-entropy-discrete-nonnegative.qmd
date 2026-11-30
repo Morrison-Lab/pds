@@ -17,7 +17,7 @@ so $\log q(x) \le 0$.
 Hence the [surprisal under $q$](#def-surprisal-under) of $x$, $\surprisalunderf{q}{x} = -\log q(x)$,
 is nonnegative,
 and it is $\infty$ when $q(x) = 0$.
-A nonnegative [random variable](random-variables.qmd#def-random-variable) has a nonnegative [expectation](#def-expectation),
+A nonnegative [random variable](random-variables.qmd#def-random-variable) has a nonnegative [expectation](expectation.qmd#def-expectation),
 so $\crossentropyf{p}{q} = \Expfc{X \sim p}{\surprisalunderf{q}{X}} \ge 0$.
 
 :::

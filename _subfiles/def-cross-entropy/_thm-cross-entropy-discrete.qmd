@@ -21,7 +21,7 @@ so that $-\log q(X) = g(X)$.
 First suppose $q_k > 0$
 whenever $p_k > 0$.
 Then $g(k)$ is finite for every value $k$ that $X$ takes with positive [probability](probability-basics.qmd#def-probability),
-and [LOTUS](#thm-lotus) gives
+and [LOTUS](expectation.qmd#thm-lotus) gives
 
 $$
 \ba

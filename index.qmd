@@ -33,6 +33,11 @@ Some key results are listed here, organized by topic:
 - [Expectation](expectation.qmd):
   expectation, LOTUS, conditional expectation, Fubini-Tonelli,
   and the law of iterated expectations
+- [Entropy and divergences](entropy.qmd): <!-- check-title-references: allow -->
+  [surprisal](entropy.qmd#def-surprisal), [entropy](entropy.qmd#def-entropy),
+  [cross-entropy](entropy.qmd#def-cross-entropy), [KL divergence](entropy.qmd#def-kl-divergence),
+  [Jensen-Shannon divergence](entropy.qmd#def-js-divergence),
+  and [total variation distance](entropy.qmd#def-tv-distance)
 - [Variance and covariance](variance-covariance.qmd):
   deviation, variance, conditional variance, homoskedasticity, and covariance
 - [Key distributions](distributions.qmd):

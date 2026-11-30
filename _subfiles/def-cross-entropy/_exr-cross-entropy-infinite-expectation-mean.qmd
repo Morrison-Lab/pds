@@ -2,6 +2,6 @@
 
 #### Expected negative log probability when $q$ gives zero probability to a possible outcome
 
-In the setting of @exr-cross-entropy-infinite-expectation, find the [expectation](#def-expectation) $\E{-\log q_X}$.
+In the setting of @exr-cross-entropy-infinite-expectation, find the [expectation](expectation.qmd#def-expectation) $\E{-\log q_X}$.
 
 :::
