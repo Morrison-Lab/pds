@@ -1,0 +1,9 @@
+:::{#exm-not-instruction}
+#### A die roll's result is not an instruction
+
+"The die shows a 4" is not an [instruction](#def-instruction):
+it reports what happened,
+and it commands no action.
+<!-- no-figure: a quoted sentence, with no data to plot -->
+
+:::

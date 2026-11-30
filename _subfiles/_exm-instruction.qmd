@@ -1,0 +1,8 @@
+:::{#exm-instruction}
+#### Rolling a die as an instruction
+
+"Roll a six-sided die once" is an [instruction](#def-instruction):
+it commands one action, rolling the die.
+<!-- no-figure: a quoted sentence, with no data to plot -->
+
+:::
