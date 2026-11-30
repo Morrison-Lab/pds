@@ -101,6 +101,8 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   Each check's `action.yml` also names its variables (`*_BASE_REF`, `*_GLOBS`, `*_FAIL`, and `TERM_LINKS_TERMS_DIRS` pointing at an mds clone),
   so a short loop over a gha clone's `check-*/action.yml` that sets them can run every check in one pass (pds#526).
   Commit first, because the checks diff `HEAD`.
+  Check out the submodule first (`git submodule update --init --depth 1 latex-macros`):
+  without it, `check-fform-paren`, `check-macro-expansions` and `check-tautological-equations` skip with a warning instead of running (pds#530).
   `check-links` fails in such a loop only because its lychee step is not a Python step;
   check new links instead by fetching each published page and searching it for `id="<anchor>"` (pds#535).
   To run lds's lines unchanged, make `.terms-from/Morrison-Lab/` hold clones of mds, sds and mcs and a link to this checkout;
