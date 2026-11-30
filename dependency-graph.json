@@ -2474,6 +2474,15 @@
    "external": false
   },
   {
+   "id": "pds/probability-basics#def-instruction",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-instruction",
+   "kind": "def",
+   "title": "Instruction",
+   "external": false
+  },
+  {
    "id": "pds/probability-basics#def-log-odds",
    "site": "pds",
    "page": "probability-basics",
@@ -6108,6 +6117,10 @@
   ],
   [
    "pds/probability-basics#def-procedure",
+   "pds/probability-basics#def-instruction"
+  ],
+  [
+   "pds/probability-basics#def-procedure",
    "pds/probability-basics#def-step"
   ],
   [
@@ -6145,6 +6158,10 @@
   [
    "pds/probability-basics#def-sample-space",
    "pds/probability-basics#def-random-experiment"
+  ],
+  [
+   "pds/probability-basics#def-step",
+   "pds/probability-basics#def-instruction"
   ],
   [
    "pds/probability-basics#lem-complement-from-odds",

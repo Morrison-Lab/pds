@@ -14,37 +14,49 @@ Code
 
 Published
 
-Last modified: 2026-11-29 22:54:22 (PST)
+Last modified: 2026-11-29 23:13:34 (PST)
 
 # 1 Defining probabilities
 
 > **NOTE:**
 >
-> **Definition 1 (Step)** A **step** is the carrying out of one instruction.
+> **Definition 1 (Instruction)** An **[instruction](https://en.wiktionary.org/wiki/instruction)** is a command to carry out one action.
 
 > **NOTE:**
 >
-> **Example 1 (Steps of a die roll)** Carrying out the instruction “roll a six-sided die once” is one step. Carrying out the instruction “read the number facing up” is another step.
+> **Example 1 (Rolling a die as an instruction)** “Roll a six-sided die once” is an [instruction](#def-instruction): it commands one action, rolling the die.
 
 > **NOTE:**
 >
-> **Definition 2 (Procedure)** A **procedure** is a list of instructions that can be followed, one [step](#def-step) at a time, until they are finished.
+> **Example 2 (A die roll’s result is not an instruction)** “The die shows a 4” is not an [instruction](#def-instruction): it reports what happened, and it commands no action.
 
 > **NOTE:**
 >
-> **Example 2 (Rolling a die once)** The instructions “roll a six-sided die once, then read the number facing up” comprise a procedure. Following the procedure takes the two [steps](#def-step) in [Example 1](#exm-step), and then it is finished.
+> **Definition 2 (Step)** A **step** is the carrying out of one [instruction](#def-instruction).
 
 > **NOTE:**
 >
-> **Definition 3 (Outcome)** An **outcome** is a single, fully specified way that a [procedure](#def-procedure) can end, recorded as one value.
+> **Example 3 (Steps of a die roll)** Carrying out the [instruction](#def-instruction) “roll a six-sided die once” is one step. Carrying out the instruction “read the number facing up” is another step.
 
 > **NOTE:**
 >
-> **Example 3 (Outcomes of a die roll)** The [procedure](#def-procedure) in [Example 2](#exm-procedure) ends with one number facing up. Each of the numbers 1, 2, 3, 4, 5 and 6 is an outcome, and one roll ends in exactly one of them.
+> **Definition 3 (Procedure)** A **procedure** is a list of [instructions](#def-instruction) that can be followed, one [step](#def-step) at a time, until they are finished.
 
 > **NOTE:**
 >
-> **Definition 4 (Random experiment)** A **random experiment** is a [procedure](#def-procedure) that ends in exactly one [outcome](#def-experiment-outcome) that we have not determined in advance [\[1\]](#ref-wikipedia_experiment_probability_theory).
+> **Example 4 (Rolling a die once)** The [instructions](#def-instruction) “roll a six-sided die once, then read the number facing up” comprise a [procedure](#def-procedure). Following the procedure takes the two [steps](#def-step) in [Example 3](#exm-step), and then it is finished.
+
+> **NOTE:**
+>
+> **Definition 4 (Outcome)** An **outcome** is a single, fully specified way that a [procedure](#def-procedure) can end, recorded as one value.
+
+> **NOTE:**
+>
+> **Example 5 (Outcomes of a die roll)** The [procedure](#def-procedure) in [Example 4](#exm-procedure) ends with one number facing up. Each of the numbers 1, 2, 3, 4, 5 and 6 is an outcome, and one roll ends in exactly one of them.
+
+> **NOTE:**
+>
+> **Definition 5 (Random experiment)** A **random experiment** is a [procedure](#def-procedure) that ends in exactly one [outcome](#def-experiment-outcome) that we have not determined in advance [\[1\]](#ref-wikipedia_experiment_probability_theory).
 
 > **NOTE:**
 >
@@ -52,11 +64,11 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Rolling a die as a random experiment)** The [procedure](#def-procedure) in [Example 2](#exm-procedure) is a random experiment: it ends in exactly one of the [outcomes](#def-experiment-outcome) 1, 2, 3, 4, 5 or 6 ([Example 3](#exm-experiment-outcome)), and we do not determine in advance which outcome the procedure will produce.
+> **Example 6 (Rolling a die as a random experiment)** The [procedure](#def-procedure) in [Example 4](#exm-procedure) is a random experiment: it ends in exactly one of the [outcomes](#def-experiment-outcome) 1, 2, 3, 4, 5 or 6 ([Example 5](#exm-experiment-outcome)), and we do not determine in advance which outcome the procedure will produce.
 
 > **NOTE:**
 >
-> **Example 5 (Picking a car model from the Auto data)** The Auto data record the number of engine cylinders and the fuel economy (miles per gallon) of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning* and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv).
+> **Example 7 (Picking a car model from the Auto data)** The Auto data record the number of engine cylinders and the fuel economy (miles per gallon) of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning* and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv).
 >
 > Pick one car model from the data without looking, and record its number of cylinders. Which model comes up is not determined in advance, so this procedure is a random experiment. Its possible outcomes are the cylinder counts that occur in the data:
 >
@@ -71,15 +83,15 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Sample space)** The **sample space** of a [random experiment](#def-random-experiment), denoted $\Omega$, is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of all of its possible [outcomes](#def-experiment-outcome) [\[2\]](#ref-wikipedia_sample_space).
+> **Definition 6 (Sample space)** The **sample space** of a [random experiment](#def-random-experiment), denoted $\Omega$, is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of all of its possible [outcomes](#def-experiment-outcome) [\[2\]](#ref-wikipedia_sample_space).
 
 > **NOTE:**
 >
-> **Example 6 (Sample space of a die roll)** Rolling a six-sided die once has [sample space](#def-sample-space) $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$.
+> **Example 8 (Sample space of a die roll)** Rolling a six-sided die once has [sample space](#def-sample-space) $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Definition 6 (Event)** An **event** is a [subset](https://morrison-lab.github.io/mcs/chapters/sets.html#def-subset) of the [sample space](#def-sample-space) $\Omega$ [\[3\]](#ref-wikipedia_event_probability_theory): a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [outcomes](#def-experiment-outcome).
+> **Definition 7 (Event)** An **event** is a [subset](https://morrison-lab.github.io/mcs/chapters/sets.html#def-subset) of the [sample space](#def-sample-space) $\Omega$ [\[3\]](#ref-wikipedia_event_probability_theory): a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [outcomes](#def-experiment-outcome).
 
 > **NOTE:**
 >
@@ -87,7 +99,7 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Rolling an even number)** In [Example 6](#exm-sample-space), the event “the roll is even” is $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$.
+> **Example 9 (Rolling an even number)** In [Example 8](#exm-sample-space), the event “the roll is even” is $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -99,19 +111,19 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (The die roll’s sample space as an event)** In [Example 6](#exm-sample-space), every subset of $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ can be an event, including $\Omega$ itself: the event “the roll is any of 1 through 6”, which always occurs.
+> **Example 10 (The die roll’s sample space as an event)** In [Example 8](#exm-sample-space), every subset of $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ can be an event, including $\Omega$ itself: the event “the roll is any of 1 through 6”, which always occurs.
 
 > **NOTE:**
 >
-> **Definition 7 (Occurrence of an event)** An [event](#def-event) $A$ **occurs** when the outcome of the experiment is in $A$, and does not occur when the outcome is not in $A$.
+> **Definition 8 (Occurrence of an event)** An [event](#def-event) $A$ **occurs** when the outcome of the experiment is in $A$, and does not occur when the outcome is not in $A$.
 
 > **NOTE:**
 >
-> **Example 9 (Rolling a 4)** In [Example 7](#exm-event), if the die shows 4, the event “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, occurs, because $4 \in {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and the event “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, does not occur.
+> **Example 11 (Rolling a 4)** In [Example 9](#exm-event), if the die shows 4, the event “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, occurs, because $4 \in {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and the event “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, does not occur.
 
 > **NOTE:**
 >
-> **Definition 8 (Complement of an event)** The **complement** of an [event](#def-event) $A$, denoted $\neg A$, is the event that $A$ does not [occur](#def-occurs): the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of elements $\omega$ of the [sample space](#def-sample-space) $\Omega$ that are not in $A$:
+> **Definition 9 (Complement of an event)** The **complement** of an [event](#def-event) $A$, denoted $\neg A$, is the event that $A$ does not [occur](#def-occurs): the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of elements $\omega$ of the [sample space](#def-sample-space) $\Omega$ that are not in $A$:
 >
 > $$\neg A \stackrel{\text{def}}{=}{{\mathopen{}\left\{\omega \in \Omega : \omega \notin A\right\}\mathclose{}}}$$
 
@@ -121,7 +133,7 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Rolling an odd number)** In [Example 7](#exm-event), the complement of the event “the roll is even”, $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, is the event “the roll is odd”, $\neg A = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$.
+> **Example 12 (Rolling an odd number)** In [Example 9](#exm-event), the complement of the event “the roll is even”, $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, is the event “the roll is odd”, $\neg A = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -141,11 +153,11 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (A complement as a set difference)** For the fair die in [Example 6](#exm-sample-space), the [sample space](#def-sample-space) is $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$. For the [event](#def-event) $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ in [Example 7](#exm-event), the [set difference](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set-difference) is ${\Omega \setminus A} = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, which is the [complement](#def-complement) $\neg A$ in [Example 10](#exm-complement).
+> **Example 13 (A complement as a set difference)** For the fair die in [Example 8](#exm-sample-space), the [sample space](#def-sample-space) is $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$. For the [event](#def-event) $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ in [Example 9](#exm-event), the [set difference](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set-difference) is ${\Omega \setminus A} = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, which is the [complement](#def-complement) $\neg A$ in [Example 12](#exm-complement).
 
 > **NOTE:**
 >
-> **Definition 9 (Mutually exclusive events (disjoint, pairwise disjoint, mutually disjoint))** Finitely or countably many sets $A_1, A_2, \ldots$, such as [events](#def-event), are **mutually exclusive** (also called **disjoint**, **pairwise disjoint**, or **mutually disjoint**) when no two of them share an element:
+> **Definition 10 (Mutually exclusive events (disjoint, pairwise disjoint, mutually disjoint))** Finitely or countably many sets $A_1, A_2, \ldots$, such as [events](#def-event), are **mutually exclusive** (also called **disjoint**, **pairwise disjoint**, or **mutually disjoint**) when no two of them share an element:
 >
 > $$A_i \cap A_j = \emptyset \quad \text{for all } i \neq j$$
 
@@ -155,11 +167,11 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Low and high rolls)** In [Example 6](#exm-sample-space), the events “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, and “the roll is at least 5”, ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$, are mutually exclusive: no roll is in both. The events “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, are not mutually exclusive: a roll of 2 is in both.
+> **Example 14 (Low and high rolls)** In [Example 8](#exm-sample-space), the events “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, and “the roll is at least 5”, ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$, are mutually exclusive: no roll is in both. The events “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, are not mutually exclusive: a roll of 2 is in both.
 
 > **NOTE:**
 >
-> **Definition 10 (Partition of an event)** A **partition** of an [event](#def-event) $A$ is a finite or countably infinite collection of events $A_1, A_2, \ldots$ that satisfies:
+> **Definition 11 (Partition of an event)** A **partition** of an [event](#def-event) $A$ is a finite or countably infinite collection of events $A_1, A_2, \ldots$ that satisfies:
 >
 > - The events $A_1, A_2, \ldots$ are [mutually exclusive](#def-mutually-exclusive).
 > - Their union is $A$: $\bigcup_{i} A_i = A$.
@@ -174,7 +186,7 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (Partitioning the die roll)** In [Example 6](#exm-sample-space), the events “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and “the roll is odd”, ${\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, are mutually exclusive, and their union is $\Omega$, so they partition the sample space. So do the six single-outcome events ${\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{2\right\}\mathclose{}}, \ldots, {\mathopen{}\left\{6\right\}\mathclose{}}$. The events ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ from [Example 12](#exm-mutually-exclusive) do not partition $\Omega$: their union leaves out 3 and 4.
+> **Example 15 (Partitioning the die roll)** In [Example 8](#exm-sample-space), the events “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and “the roll is odd”, ${\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, are mutually exclusive, and their union is $\Omega$, so they partition the sample space. So do the six single-outcome events ${\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{2\right\}\mathclose{}}, \ldots, {\mathopen{}\left\{6\right\}\mathclose{}}$. The events ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ from [Example 14](#exm-mutually-exclusive) do not partition $\Omega$: their union leaves out 3 and 4.
 
 > **NOTE:**
 >
@@ -186,11 +198,11 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (Even and odd rolls)** In [Example 7](#exm-event) and [Example 10](#exm-complement), the event $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and its complement $\neg A = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ are mutually exclusive, and their union is $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, so they partition $\Omega$.
+> **Example 16 (Even and odd rolls)** In [Example 9](#exm-event) and [Example 12](#exm-complement), the event $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and its complement $\neg A = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ are mutually exclusive, and their union is $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, so they partition $\Omega$.
 
 > **NOTE:**
 >
-> **Definition 11 (Probability measure (probability function))** A **probability measure** (also called a **probability function** [\[4\]](#ref-CaseBerg01), Definition 1.2.4) on a [sample space](#def-sample-space) $\Omega$, often denoted $\Pr()$ or $\mathbb{P}()$, is a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) on the [events](#def-event) of $\Omega$ that gives the whole sample space probability 1 [\[5\]](#ref-wikipedia_probability_space):
+> **Definition 12 (Probability measure (probability function))** A **probability measure** (also called a **probability function** [\[4\]](#ref-CaseBerg01), Definition 1.2.4) on a [sample space](#def-sample-space) $\Omega$, often denoted $\Pr()$ or $\mathbb{P}()$, is a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) on the [events](#def-event) of $\Omega$ that gives the whole sample space probability 1 [\[5\]](#ref-wikipedia_probability_space):
 >
 > $$\Pr(\Omega) = 1$$
 
@@ -200,14 +212,14 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (Probability measure for a fair die)** For the die roll in [Example 6](#exm-sample-space), define $\Pr(A) \stackrel{\text{def}}{=}\mathopen{}\left|A\right|\mathclose{} / 6$, where $\mathopen{}\left|A\right|\mathclose{}$ is the number of outcomes in $A$. This function is $1/6$ times the counting measure $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ on the die rolls ([counting elements is a measure](https://morrison-lab.github.io/mds/measures.html#exm-measure)), so it is a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) on the events of $\Omega$, and it gives
+> **Example 17 (Probability measure for a fair die)** For the die roll in [Example 8](#exm-sample-space), define $\Pr(A) \stackrel{\text{def}}{=}\mathopen{}\left|A\right|\mathclose{} / 6$, where $\mathopen{}\left|A\right|\mathclose{}$ is the number of outcomes in $A$. This function is $1/6$ times the counting measure $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ on the die rolls ([counting elements is a measure](https://morrison-lab.github.io/mds/measures.html#exm-measure)), so it is a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) on the events of $\Omega$, and it gives
 >
 > $$\begin{aligned}
 > \Pr(\Omega) &= 6/6 \\
 > &= 1.
 > \end{aligned}$$
 >
-> The event “the roll is even” from [Example 7](#exm-event) has probability
+> The event “the roll is even” from [Example 9](#exm-event) has probability
 >
 > $$\begin{aligned}
 > \Pr({\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}) &= 3/6 \\
@@ -222,7 +234,7 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> *Proof*. A probability measure is a measure ([Definition 11](#def-probability)), so [measures are finitely additive](https://morrison-lab.github.io/mds/measures.html#cor-measure-finitely-additive) applies to it.
+> *Proof*. A probability measure is a measure ([Definition 12](#def-probability)), so [measures are finitely additive](https://morrison-lab.github.io/mds/measures.html#cor-measure-finitely-additive) applies to it.
 
 > **NOTE:**
 >
@@ -286,9 +298,9 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Suppose $\Pr$ is a probability measure. It is a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure), so its values lie in the [extended non-negative reals](https://morrison-lab.github.io/mds/sets.html#def-extended-nonneg-reals) $[0, \infty]$, which gives axiom 1, and it is countably additive, which is axiom 3. Axiom 2 is the condition $\Pr(\Omega) = 1$ in [Definition 11](#def-probability).
+> *Proof*. Suppose $\Pr$ is a probability measure. It is a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure), so its values lie in the [extended non-negative reals](https://morrison-lab.github.io/mds/sets.html#def-extended-nonneg-reals) $[0, \infty]$, which gives axiom 1, and it is countably additive, which is axiom 3. Axiom 2 is the condition $\Pr(\Omega) = 1$ in [Definition 12](#def-probability).
 >
-> Conversely, suppose $\Pr$ satisfies the three axioms. By axiom 1, $\Pr$ takes values in $[0, \infty]$, so axiom 3 says $\Pr$ is countably additive in the sense of the [definition of countable additivity](https://morrison-lab.github.io/mds/measures.html#def-countable-additivity). Then, by [countable additivity and the empty set](https://morrison-lab.github.io/mds/measures.html#lem-countable-additivity-empty), $\Pr(\emptyset)$ is 0 or $\infty$; $\Pr(\emptyset)$ is a real number, so $\Pr(\emptyset) = 0$. So $\Pr$ satisfies both conditions of the [definition of a measure](https://morrison-lab.github.io/mds/measures.html#def-measure) ($\Pr(\emptyset) = 0$ and countable additivity) and is a measure on the events of $\Omega$. With axiom 2, $\Pr$ is a probability measure ([Definition 11](#def-probability)).
+> Conversely, suppose $\Pr$ satisfies the three axioms. By axiom 1, $\Pr$ takes values in $[0, \infty]$, so axiom 3 says $\Pr$ is countably additive in the sense of the [definition of countable additivity](https://morrison-lab.github.io/mds/measures.html#def-countable-additivity). Then, by [countable additivity and the empty set](https://morrison-lab.github.io/mds/measures.html#lem-countable-additivity-empty), $\Pr(\emptyset)$ is 0 or $\infty$; $\Pr(\emptyset)$ is a real number, so $\Pr(\emptyset) = 0$. So $\Pr$ satisfies both conditions of the [definition of a measure](https://morrison-lab.github.io/mds/measures.html#def-measure) ($\Pr(\emptyset) = 0$ and countable additivity) and is a measure on the events of $\Omega$. With axiom 2, $\Pr$ is a probability measure ([Definition 12](#def-probability)).
 
 > **NOTE:**
 >
@@ -349,15 +361,15 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (Probability of not rolling a six)** For a fair die, the event “the roll is a six” has probability $\pi= 1/6$, so by [Corollary 3](#cor-p-neg) the probability of not rolling a six is $1 - 1/6 = 5/6$.
+> **Example 18 (Probability of not rolling a six)** For a fair die, the event “the roll is a six” has probability $\pi= 1/6$, so by [Corollary 3](#cor-p-neg) the probability of not rolling a six is $1 - 1/6 = 5/6$.
 
 > **NOTE:**
 >
-> **Definition 12 (Choosing at random)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. To **choose an element of** $S$ at random is to run a [random experiment](#def-random-experiment) whose [sample space](#def-sample-space) is $S$ and whose [probability measure](#def-probability) is the [uniform distribution](random-variables.llms.md#def-uniform-set) on $S$.
+> **Definition 13 (Choosing at random)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. To **choose an element of** $S$ at random is to run a [random experiment](#def-random-experiment) whose [sample space](#def-sample-space) is $S$ and whose [probability measure](#def-probability) is the [uniform distribution](random-variables.llms.md#def-uniform-set) on $S$.
 
 > **NOTE:**
 >
-> **Example 17 (Choosing at random from a finite set and from an interval)** For a finite set $S$, let $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ be the [counting measure](https://morrison-lab.github.io/mds/measures.html#exm-measure). Then $\Pr(A) = \mathopen{}\left|A\right|\mathclose{} / \mathopen{}\left|S\right|\mathclose{}$, so every element of $S$ has the same probability $1/\mathopen{}\left|S\right|\mathclose{}$.
+> **Example 19 (Choosing at random from a finite set and from an interval)** For a finite set $S$, let $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ be the [counting measure](https://morrison-lab.github.io/mds/measures.html#exm-measure). Then $\Pr(A) = \mathopen{}\left|A\right|\mathclose{} / \mathopen{}\left|S\right|\mathclose{}$, so every element of $S$ has the same probability $1/\mathopen{}\left|S\right|\mathclose{}$.
 >
 > For the interval $S = [0, 1]$, let $\mu(A)$ be the length of $A$. Then $\Pr(A)$ is the length of $A$, so the probability that the chosen number lies in $[0.2, 0.5]$ is $0.3$. The chosen number has the $\text{Uniform}(0, 1)$ distribution.
 >
@@ -365,7 +377,7 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 18 (Choosing a car at random from the Auto data)** The Auto data of [Example 5](#exm-random-experiment) have 392 car models. Let $S$ be the set of car models in the data. Choosing a car at random from $S$ ([Definition 12](#def-random-choice)), with the counting measure, gives each car probability $1/\mathopen{}\left|S\right|\mathclose{}$, so the probability that the car has four cylinders is the fraction of cars with four cylinders:
+> **Example 20 (Choosing a car at random from the Auto data)** The Auto data of [Example 7](#exm-random-experiment) have 392 car models. Let $S$ be the set of car models in the data. Choosing a car at random from $S$ ([Definition 13](#def-random-choice)), with the counting measure, gives each car probability $1/\mathopen{}\left|S\right|\mathclose{}$, so the probability that the car has four cylinders is the fraction of cars with four cylinders:
 >
 > ``` r
 > # read the local copy of the Auto data (one row per car model):
@@ -382,13 +394,13 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Odds)** Let $A$ be an [event](#def-event) with [probability](#def-probability) $\mathbb{P}(A) \in (0, 1)$. The **odds** of $A$ are [\[7\]](#ref-wikipedia_odds)
+> **Definition 14 (Odds)** Let $A$ be an [event](#def-event) with [probability](#def-probability) $\mathbb{P}(A) \in (0, 1)$. The **odds** of $A$ are [\[7\]](#ref-wikipedia_odds)
 >
 > $$\omega\stackrel{\text{def}}{=}\frac{\mathbb{P}(A)}{1 - \mathbb{P}(A)} \in (0, \infty).$$
 
 > **NOTE:**
 >
-> **Example 19 (Odds that a car in the Auto data is American)** In the Auto data of [Example 5](#exm-random-experiment), let $A$ be the [event](#def-event) that a car [chosen at random](#def-random-choice) is American, which the data code as `origin == 1`. Its [probability](#def-probability) is the fraction of American cars, as in [Example 18](#exm-random-choice-auto), and its [odds](#def-odds) follow from [Definition 13](#def-odds):
+> **Example 21 (Odds that a car in the Auto data is American)** In the Auto data of [Example 7](#exm-random-experiment), let $A$ be the [event](#def-event) that a car [chosen at random](#def-random-choice) is American, which the data code as `origin == 1`. Its [probability](#def-probability) is the fraction of American cars, as in [Example 20](#exm-random-choice-auto), and its [odds](#def-odds) follow from [Definition 14](#def-odds):
 >
 > ``` r
 > auto <- read.csv("data/auto.csv")
@@ -424,9 +436,9 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 20 (The probability that a car in the Auto data is not American, from the odds)**  
+> **Example 22 (The probability that a car in the Auto data is not American, from the odds)**  
 >
-> For the [event](#def-event) $A$ of [Example 19](#exm-odds-auto), [Lemma 2](#lem-complement-from-odds) says that one over one plus the [odds](#def-odds) is the [probability](#def-probability) that the car is not American:
+> For the [event](#def-event) $A$ of [Example 21](#exm-odds-auto), [Lemma 2](#lem-complement-from-odds) says that one over one plus the [odds](#def-odds) is the [probability](#def-probability) that the car is not American:
 >
 > ``` r
 > odds_american <- p_american / (1 - p_american)
@@ -461,9 +473,9 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 21 (The probability that a car in the Auto data is American, from the odds)**  
+> **Example 23 (The probability that a car in the Auto data is American, from the odds)**  
 >
-> For the [event](#def-event) $A$ of [Example 19](#exm-odds-auto), [Lemma 3](#lem-prob-from-odds) says that the [odds](#def-odds) over one plus the odds is the [probability](#def-probability) that the car is American:
+> For the [event](#def-event) $A$ of [Example 21](#exm-odds-auto), [Lemma 3](#lem-prob-from-odds) says that the [odds](#def-odds) over one plus the odds is the [probability](#def-probability) that the car is American:
 >
 > ``` r
 > odds_american <- p_american / (1 - p_american)
@@ -476,13 +488,13 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Definition 14 (Log-odds (also called the logit))** The **log-odds**, also called the **logit**, of an [event](#def-event) $A$ with [probability](#def-probability) $\mathbb{P}(A) \in (0, 1)$ are the natural logarithm of its [odds](#def-odds) [\[8\]](#ref-wikipedia_logit):
+> **Definition 15 (Log-odds (also called the logit))** The **log-odds**, also called the **logit**, of an [event](#def-event) $A$ with [probability](#def-probability) $\mathbb{P}(A) \in (0, 1)$ are the natural logarithm of its [odds](#def-odds) [\[8\]](#ref-wikipedia_logit):
 >
 > $$\eta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\mathbb{P}(A)}{1 - \mathbb{P}(A)}\right\}\mathclose{}} \in \mathbb{R}.$$
 
 > **NOTE:**
 >
-> **Example 22 (Log-odds that a car in the Auto data is American)** For the [event](#def-event) $A$ of [Example 19](#exm-odds-auto), the [log-odds](#def-log-odds) of [Definition 14](#def-log-odds) are:
+> **Example 24 (Log-odds that a car in the Auto data is American)** For the [event](#def-event) $A$ of [Example 21](#exm-odds-auto), the [log-odds](#def-log-odds) of [Definition 15](#def-log-odds) are:
 >
 > ``` r
 > log(p_american / (1 - p_american))
@@ -511,9 +523,9 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 23 (The exponential of minus the log-odds that a car in the Auto data is American)**  
+> **Example 25 (The exponential of minus the log-odds that a car in the Auto data is American)**  
 >
-> For the [event](#def-event) $A$ of [Example 19](#exm-odds-auto), [Lemma 4](#lem-exp-neg-log-odds) says that the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of minus the [log-odds](#def-log-odds) is one over the [odds](#def-odds):
+> For the [event](#def-event) $A$ of [Example 21](#exm-odds-auto), [Lemma 4](#lem-exp-neg-log-odds) says that the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of minus the [log-odds](#def-log-odds) is one over the [odds](#def-odds):
 >
 > ``` r
 > odds_american <- p_american / (1 - p_american)
@@ -526,7 +538,7 @@ Last modified: 2026-11-29 22:54:22 (PST)
 >
 > Both ways give 0.6.
 
-[Figure 1](#fig-prob-odds-log-odds) shows these conversions together. Its lower left arrow is [Lemma 3](#lem-prob-from-odds), and its lower right arrow undoes the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in [Definition 14](#def-log-odds).
+[Figure 1](#fig-prob-odds-log-odds) shows these conversions together. Its lower left arrow is [Lemma 3](#lem-prob-from-odds), and its lower right arrow undoes the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in [Definition 15](#def-log-odds).
 
 > **NOTE:**
 >
@@ -546,7 +558,7 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Definition 15 (Conditional probability)** For two events $A$ and $B$ with $\Pr(B) > 0$, the **conditional probability** of $A$ given $B$ [\[9\]](#ref-wikipedia_conditional_probability), denoted $\Pr(A \mid B)$, is:
+> **Definition 16 (Conditional probability)** For two events $A$ and $B$ with $\Pr(B) > 0$, the **conditional probability** of $A$ given $B$ [\[9\]](#ref-wikipedia_conditional_probability), denoted $\Pr(A \mid B)$, is:
 >
 > $$\Pr(A \mid B) \stackrel{\text{def}}{=}\frac{\Pr(A \cap B)}{\Pr(B)}$$
 
@@ -556,7 +568,7 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 24 (Rolling a six, given an even roll)** For a fair die ([Example 15](#exm-probability)), let $A = {\mathopen{}\left\{6\right\}\mathclose{}}$ and $B = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$. Then $A \cap B = {\mathopen{}\left\{6\right\}\mathclose{}}$, so:
+> **Example 26 (Rolling a six, given an even roll)** For a fair die ([Example 17](#exm-probability)), let $A = {\mathopen{}\left\{6\right\}\mathclose{}}$ and $B = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$. Then $A \cap B = {\mathopen{}\left\{6\right\}\mathclose{}}$, so:
 >
 > $$\begin{aligned}
 > \Pr(A \mid B)
@@ -576,7 +588,7 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Rearranging [Definition 15](#def-conditional-prob):
+> *Proof*. Rearranging [Definition 16](#def-conditional-prob):
 >
 > $$\begin{aligned}
 > \Pr(A \mid B) &= \frac{\Pr(A \cap B)}{\Pr(B)} && \text{(definition of conditional probability)}
@@ -585,7 +597,7 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 25 (Applying the law of conditional probability)** Suppose 30% of adults exercise regularly ($\Pr(E) = 0.30$), and among adults who exercise regularly, 60% have low blood pressure ($\Pr(L \mid E) = 0.60$).
+> **Example 27 (Applying the law of conditional probability)** Suppose 30% of adults exercise regularly ($\Pr(E) = 0.30$), and among adults who exercise regularly, 60% have low blood pressure ($\Pr(L \mid E) = 0.60$).
 >
 > Then, by [Theorem 5](#thm-law-conditional-prob), the probability that a randomly selected adult both exercises regularly and has low blood pressure is:
 >
@@ -623,7 +635,7 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 26 (Three hearts in a row)**  
+> **Example 28 (Three hearts in a row)**  
 >
 > Deal three cards, without replacement, from a shuffled standard deck of 52 cards, 13 of which are hearts. Let $A_i$ be the [event](#def-event) that card $i$ is a heart. After $i - 1$ hearts have been dealt, $13 - (i - 1)$ of the remaining $52 - (i - 1)$ cards are hearts, so by [Theorem 6](#thm-chain-rule-events):
 >
@@ -680,7 +692,7 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By [Definition 15](#def-conditional-prob) and [Theorem 5](#thm-law-conditional-prob):
+> *Proof*. By [Definition 16](#def-conditional-prob) and [Theorem 5](#thm-law-conditional-prob):
 >
 > $$\begin{aligned}
 > \Pr(A \mid B)
@@ -694,7 +706,7 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Example 27 (Positive predictive value of a medical test)** Suppose a disease test has 99% sensitivity and 99% specificity, and the prevalence of the disease in the population is 7%.
+> **Example 29 (Positive predictive value of a medical test)** Suppose a disease test has 99% sensitivity and 99% specificity, and the prevalence of the disease in the population is 7%.
 >
 > Let $D$ be the event “person has the disease” and ${+}$ be the event “test is positive”. Then:
 >
@@ -731,13 +743,13 @@ Last modified: 2026-11-29 22:54:22 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1 (Turn a conditional around)** [Definition 15](#def-conditional-prob) defines $\Pr(A \mid B)$ in terms of $\Pr(A \cap B)$. Write the same definition with $A$ and $B$ swapped, then eliminate $\Pr(A \cap B)$ between the two.
+> **Exercise 1 (Turn a conditional around)** [Definition 16](#def-conditional-prob) defines $\Pr(A \mid B)$ in terms of $\Pr(A \cap B)$. Write the same definition with $A$ and $B$ swapped, then eliminate $\Pr(A \cap B)$ between the two.
 >
 > Your result should express $\Pr(A \mid B)$ using $\Pr(B \mid A)$, $\Pr(A)$ and $\Pr(B)$, and none of them jointly.
 
 > **NOTE:**
 >
-> *Solution 1*. Multiply [Definition 15](#def-conditional-prob) through by $\Pr(B)$, swap $A$ and $B$, and apply the definition again, multiplied through by $\Pr(A)$:
+> *Solution 1*. Multiply [Definition 16](#def-conditional-prob) through by $\Pr(B)$, swap $A$ and $B$, and apply the definition again, multiplied through by $\Pr(A)$:
 >
 > $$\begin{aligned}
 > \Pr(A \mid B) \cdot\Pr(B)
@@ -900,21 +912,22 @@ brFP = (brN - brSick) * (1 - brSpec)
 
 # Definitions on this page
 
-- [Definition 1 (Step)](#def-step)
-- [Definition 2 (Procedure)](#def-procedure)
-- [Definition 3 (Outcome)](#def-experiment-outcome)
-- [Definition 4 (Random experiment)](#def-random-experiment)
-- [Definition 5 (Sample space)](#def-sample-space)
-- [Definition 6 (Event)](#def-event)
-- [Definition 7 (Occurrence of an event)](#def-occurs)
-- [Definition 8 (Complement of an event)](#def-complement)
-- [Definition 9 (Mutually exclusive events (disjoint, pairwise disjoint, mutually disjoint))](#def-mutually-exclusive)
-- [Definition 10 (Partition of an event)](#def-partition)
-- [Definition 11 (Probability measure (probability function))](#def-probability)
-- [Definition 12 (Choosing at random)](#def-random-choice)
-- [Definition 13 (Odds)](#def-odds)
-- [Definition 14 (Log-odds (also called the logit))](#def-log-odds)
-- [Definition 15 (Conditional probability)](#def-conditional-prob)
+- [Definition 1 (Instruction)](#def-instruction)
+- [Definition 2 (Step)](#def-step)
+- [Definition 3 (Procedure)](#def-procedure)
+- [Definition 4 (Outcome)](#def-experiment-outcome)
+- [Definition 5 (Random experiment)](#def-random-experiment)
+- [Definition 6 (Sample space)](#def-sample-space)
+- [Definition 7 (Event)](#def-event)
+- [Definition 8 (Occurrence of an event)](#def-occurs)
+- [Definition 9 (Complement of an event)](#def-complement)
+- [Definition 10 (Mutually exclusive events (disjoint, pairwise disjoint, mutually disjoint))](#def-mutually-exclusive)
+- [Definition 11 (Partition of an event)](#def-partition)
+- [Definition 12 (Probability measure (probability function))](#def-probability)
+- [Definition 13 (Choosing at random)](#def-random-choice)
+- [Definition 14 (Odds)](#def-odds)
+- [Definition 15 (Log-odds (also called the logit))](#def-log-odds)
+- [Definition 16 (Conditional probability)](#def-conditional-prob)
 
 # References
 
