@@ -132,6 +132,17 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   - `check-equation-labels` fails any new display equation without an `{#eq-...}` label, in examples as well as results (pds#526).
   - `check-term-links` reads "is positive definite" as one defined phrase:
     link the whole phrase, `[is positive definite](...)`, not "positive definite" alone (pds#526).
+  - `check-term-links` also reads a bold list label in a solution or proof,
+    such as `**Symmetry:**`, as a first use of a defined term:
+    link the label, or put a reasoned allow pragma on its line.
+    "Finite" for a value has no definition to link;
+    write "is a real number" or "is less than $\infty$" instead.
+  - The lms linters flag `rep(c(...))` inside a data frame (nested calls)
+    and a hardcoded `labs(fill = "...")`.
+    Build a small table with `dplyr::tribble()`,
+    and label its columns with `labelled::set_variable_labels()`, which ggplot2 4 reads as axis and legend titles.
+  - Running the gha checks locally, `check-links` fails only because its lychee step is not a Python step.
+    Check new links instead by fetching each published page and searching it for `id="<anchor>"`.
   - `check-result-titles` needs a result's title to be a declarative sentence,
     and it reads a verb after "that" as part of a subordinate clause,
     not as the main verb.
