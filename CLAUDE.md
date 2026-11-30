@@ -112,6 +112,13 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Cross-page references**: pds has no `site-xrefs` filter, so `@id` resolves only to an id on the same page.
   Reference an id on another page with a link, `[text](page.qmd#id)`,
   and when a div moves to another page, rewrite the old page's `@id` references to it as links (pds#526).
+  A bare `[text](#id)` also breaks when the id is on another page.
+  When moving a section, repoint links by id with a script, not by hand:
+  map each page's ids from its include tree,
+  then give every link into or out of the moved subfiles the page that holds its id.
+  Run once on `main`, the same map found 12 links naming the wrong page (pds#542, pds#543, pds#544).
+  Expect `check-term-links` and `check-restated-results` to re-check the moved lines;
+  a solution whose theorem follows later takes `<!-- restated-ok: reason -->`.
 - **Re-running the Claude review**: pds has no `/review` comment trigger, so a `/review` comment starts nothing.
   To review an unchanged head again, for example after an anchor it links to goes live,
   post `@claude review` or re-run the last `Claude Code Review` run in full
