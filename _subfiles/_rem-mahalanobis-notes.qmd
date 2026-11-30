@@ -10,4 +10,10 @@ $$ {#eq-mahalanobis-shorthand}
 
 The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) is defined because the [quadratic form under it is nonnegative](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#lem-mahalanobis-nonneg).
 
+The square root is defined by @lem-mahalanobis-nonneg.
+The symbol $\concmat$ anticipates @thm-precision-matrix-inverse:
+when $\matr{\covmat}$ is the [variance matrix](variance-covariance.qmd#def-cov-vec-x) of a [multivariate Gaussian](#def-mvn) vector,
+$\concmat$ is that vector's [concentration matrix](variance-covariance.qmd#def-precision-matrix).
+See also [@wikipedia_mahalanobis_distance].
+
 :::

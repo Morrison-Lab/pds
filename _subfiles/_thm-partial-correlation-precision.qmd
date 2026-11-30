@@ -9,7 +9,7 @@ $$
 \frac{-\concmat(\vX)_{ij}}{\sqrt{\concmat(\vX)_{ii}\concmat(\vX)_{jj}}},
 $$ {#eq-thm-partial-correlation-precision-1}
 
-where $\concmat(\vX)$ is the [concentration matrix](#def-precision-matrix) of $\vX$.
+where $\concmat(\vX)$ is the [concentration matrix](variance-covariance.qmd#def-precision-matrix) of $\vX$.
 
 :::
 

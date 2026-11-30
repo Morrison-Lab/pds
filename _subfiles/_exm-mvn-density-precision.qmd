@@ -5,7 +5,7 @@
 
 Take the [Gaussian](#def-mvn) vector $\vX \sim \Normal_2\paren{\vzero, \matr{\covmat}}$ of @exm-mvn-bivariate,
 with $\matr{\covmat} = \pmat{1 & 0.8 \\ 0.8 & 1}$.
-By @exm-precision-matrix with $\rho = 0.8$, its [concentration matrix](#def-precision-matrix) is
+By @exm-precision-matrix-inverse with $\rho = 0.8$, its [concentration matrix](variance-covariance.qmd#def-precision-matrix) is
 
 $$
 \concmat = \frac{1}{0.36} \pmat{1 & -0.8 \\ -0.8 & 1},

@@ -11,7 +11,7 @@ $$
 $$ {#eq-exm-conditional-mean-precision}
 
 By @thm-conditional-mean-precision with $i = 2$,
-using the second row of the [concentration matrix](#def-precision-matrix), <!-- check-term-links: allow: rows of a matrix are linked in the proof of the theorem this example applies -->
+using the second row of the [concentration matrix](variance-covariance.qmd#def-precision-matrix), <!-- check-term-links: allow: rows of a matrix are linked in the proof of the theorem this example applies -->
 
 $$
 \condE{X_2}{X_1 = x_1, X_3 = x_3}
