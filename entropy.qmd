@@ -1,0 +1,45 @@
+---
+title: "Entropy and divergences"
+format:
+  html: default
+  revealjs:
+    output-file: entropy-slides.html
+  pdf:
+    output-file: entropy-handout.pdf
+  docx:
+    output-file: entropy.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Entropy and cross-entropy {#sec-entropy}
+
+<!-- No slidebreak here: the heading shares its slide with the def-surprisal div. -->
+
+{{< include pds/_subfiles/_def-surprisal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_def-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cross-entropy/_def-surprisal-under.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cross-entropy/_exm-surprisal-under-coin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_def-cross-entropy.qmd >}}
+
+# Divergences {#sec-divergences}
+
+{{< include pds/_subfiles/_def-divergence.qmd >}}
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

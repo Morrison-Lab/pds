@@ -3,7 +3,7 @@
 
 For $X$, $p$ and $q$ as in @def-cross-entropy,
 the **Kullback--Leibler divergence** (**KL divergence**, or **relative entropy**)
-of $q$ from $p$ is the [expectation](#def-expectation),
+of $q$ from $p$ is the [expectation](expectation.qmd#def-expectation),
 when $X$ has [distribution](random-variables.qmd#def-cdf) $p$,
 of the amount by which the [surprisal under $q$](#def-surprisal-under) of $X$ exceeds its surprisal under $p$:
 
