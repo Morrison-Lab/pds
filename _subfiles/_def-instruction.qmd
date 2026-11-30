@@ -1,0 +1,6 @@
+:::{#def-instruction}
+#### Instruction
+
+An **[instruction](https://en.wiktionary.org/wiki/instruction)** is a command to carry out one action.
+
+:::

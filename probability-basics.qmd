@@ -18,7 +18,19 @@ format:
 
 []{#sec-prob-axioms}
 
-<!-- No slidebreak here: the heading shares its slide with the def-step div. -->
+<!-- No slidebreak here: the heading shares its slide with the def-instruction div. -->
+
+{{< include pds/_subfiles/_def-instruction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-instruction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-not-instruction.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include pds/_subfiles/_def-step.qmd >}}
 
