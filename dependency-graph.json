@@ -5609,6 +5609,10 @@
   ],
   [
    "pds/multivariate-gaussian#thm-conditional-mean-precision",
+   "pds/expectation#def-cond-expectation-function"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-conditional-mean-precision",
    "pds/multivariate-gaussian#def-mvn"
   ],
   [
@@ -5989,6 +5993,10 @@
   ],
   [
    "pds/multivariate-gaussian#thm-precision-zero-cind",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-precision-zero-cind",
    "pds/variance-covariance#def-cond-cov"
   ],
   [
@@ -6018,6 +6026,10 @@
   [
    "pds/multivariate-gaussian#thm-vcov-zero-indpt",
    "pds/multivariate-gaussian#thm-mvn-marginal"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-vcov-zero-indpt",
+   "pds/random-variables#def-normal"
   ],
   [
    "pds/multivariate-gaussian#thm-vcov-zero-indpt",

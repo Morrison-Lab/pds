@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-30 00:03:16 (PST)
+Last modified: 2026-11-30 03:17:59 (PST)
 
 > **NOTE:**
 >
@@ -1265,7 +1265,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> *Solution 2*. A weekly visit count is a non-negative whole number with no largest value. The [Poisson distribution](#def-poisson) is a natural first choice for such a count, because its values are $0, 1, 2, \ldots$. A [Bernoulli](#def-bernoulli) variable takes only the values $0$ and $1$, and a [Gaussian](#def-normal) count can be negative or fractional, so neither matches the weekly count.
+> *Solution 2*. A weekly visit count is a non-negative whole number with no largest value. The [Poisson distribution](#def-poisson) is a natural first choice for such a count, because its values are $0, 1, 2, \ldots$. A [Bernoulli](random-variables.llms.md#def-bernoulli) variable takes only the values $0$ and $1$, and a [Gaussian](random-variables.llms.md#def-normal) count can be negative or fractional, so neither matches the weekly count.
 >
 > If the weekly counts vary more than a [Poisson](#def-poisson) count allows, the [negative binomial distribution](#def-nb) is the next candidate.
 

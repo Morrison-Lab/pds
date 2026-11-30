@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-30 00:03:16 (PST)
+Last modified: 2026-11-30 03:17:59 (PST)
 
 > **NOTE:**
 >
@@ -575,7 +575,7 @@ Last modified: 2026-11-30 00:03:16 (PST)
 > && \text{(simplify)}
 > \end{aligned}$$
 >
-> A larger [standard deviation](#def-sd) $\sigma$ spreads the density out and lowers its [expected value](#def-expectation).
+> A larger [standard deviation](variance-covariance.llms.md#def-sd) $\sigma$ spreads the density out and lowers its [expected value](#def-expectation).
 
 > **NOTE:**
 >
