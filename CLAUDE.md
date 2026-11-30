@@ -101,6 +101,8 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   Each check's `action.yml` also names its variables (`*_BASE_REF`, `*_GLOBS`, `*_FAIL`, and `TERM_LINKS_TERMS_DIRS` pointing at an mds clone),
   so a short loop over a gha clone's `check-*/action.yml` that sets them can run every check in one pass (pds#526).
   Commit first, because the checks diff `HEAD`.
+  `check-links` fails in such a loop only because its lychee step is not a Python step;
+  check new links instead by fetching each published page and searching it for `id="<anchor>"` (pds#535).
 - **Cross-page references**: pds has no `site-xrefs` filter, so `@id` resolves only to an id on the same page.
   Reference an id on another page with a link, `[text](page.qmd#id)`,
   and when a div moves to another page, rewrite the old page's `@id` references to it as links (pds#526).
@@ -134,15 +136,13 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
     link the whole phrase, `[is positive definite](...)`, not "positive definite" alone (pds#526).
   - `check-term-links` also reads a bold list label in a solution or proof,
     such as `**Symmetry:**`, as a first use of a defined term:
-    link the label, or put a reasoned allow pragma on its line.
+    link the label, or excuse it with the pragma above (pds#535).
     "Finite" for a value has no definition to link;
     write "is a real number" or "is less than $\infty$" instead.
   - The lms linters flag `rep(c(...))` inside a data frame (nested calls)
     and a hardcoded `labs(fill = "...")`.
     Build a small table with `dplyr::tribble()`,
-    and label its columns with `labelled::set_variable_labels()`, which ggplot2 4 reads as axis and legend titles.
-  - Running the gha checks locally, `check-links` fails only because its lychee step is not a Python step.
-    Check new links instead by fetching each published page and searching it for `id="<anchor>"`.
+    and label its columns with `labelled::set_variable_labels()`, which ggplot2 4 reads as axis and legend titles (pds#535).
   - `check-result-titles` needs a result's title to be a declarative sentence,
     and it reads a verb after "that" as part of a subordinate clause,
     not as the main verb.
