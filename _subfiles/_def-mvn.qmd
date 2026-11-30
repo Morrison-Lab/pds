@@ -28,6 +28,7 @@ where:
 - $\detf{\concmat / \tau}$ is the
   [determinant](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#def-determinant)
   of $\concmat / \tau$, and
-- $\mahal(\vx)$ is the [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$.
+- $\mahal(\vx)$ is the [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$,
+  so $\mahal(\vx)^2$ is the [squared Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis-squared).
 
 :::
