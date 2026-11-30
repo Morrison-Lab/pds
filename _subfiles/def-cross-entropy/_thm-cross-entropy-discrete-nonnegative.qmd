@@ -1,0 +1,23 @@
+:::{#thm-cross-entropy-discrete-nonnegative}
+#### Cross-entropy of two mass functions is nonnegative
+
+Let $X$ be a [discrete random variable](random-variables.qmd#def-discrete-rv) with [probability mass function](random-variables.qmd#def-pmf) $p$,
+and let $q$ be a [mass function](random-variables.qmd#def-pmf) on the same values.
+Then the [cross-entropy](#def-cross-entropy) of $q$ relative to $p$ is nonnegative:
+
+$$\crossentropyf{p}{q} \ge 0.$$ {#eq-cross-entropy-discrete-nonnegative}
+
+:::
+
+::: proof
+
+For each value $x$ of $X$,
+the [mass function](random-variables.qmd#def-pmf) $q$ satisfies $q(x) \le 1$,
+so $\log q(x) \le 0$.
+Hence the [surprisal under $q$](#def-surprisal-under) of $x$, $\surprisalunderf{q}{x} = -\log q(x)$,
+is nonnegative,
+and it is $\infty$ when $q(x) = 0$.
+A nonnegative [random variable](random-variables.qmd#def-random-variable) has a nonnegative [expectation](#def-expectation),
+so $\crossentropyf{p}{q} = \Expfc{X \sim p}{\surprisalunderf{q}{X}} \ge 0$.
+
+:::
