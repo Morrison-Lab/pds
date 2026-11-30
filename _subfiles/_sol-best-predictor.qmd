@@ -15,7 +15,7 @@
    &= 5
    \end{aligned}
    $$
-   By [the law of iterated expectations](expectation.qmd#thm-lie), the marginal mean is:
+   By [the law of iterated expectations](expectation.qmd#thm-lie), the [marginal](random-variables.qmd#def-marginal) [mean](expectation.qmd#def-expectation) is:
    $$
    \begin{aligned}
    \E{\Outvar}

@@ -2,7 +2,7 @@
 #### The residual risk is the expected conditional variance
 
 Let $\Predvar$ and $\Outvar$ be as in @thm-best-predictor.
-Then the [residual risk](#def-irreducible-risk) is the [expectation](expectation.qmd#def-expectation) of the [conditional variance](variance-covariance.qmd#def-cond-variance) of $\Outvar$ given $\Predvar$:
+Then the [residual risk](#def-irreducible-risk) is the [expectation of](expectation.qmd#def-expectation) the [conditional variance](variance-covariance.qmd#def-cond-variance) of $\Outvar$ given $\Predvar$:
 
 $$
 \popriskf{\truemean} = \E{\Var{\Outvar \mid \Predvar}}.

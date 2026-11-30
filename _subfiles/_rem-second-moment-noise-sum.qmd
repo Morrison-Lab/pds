@@ -37,7 +37,7 @@ $$
 
 Substituting these two results into the theorem,
 with $\sqf{-\bias{\eoutvar}} = \sqf{\bias{\eoutvar}}$,
-gives the squared [prediction error](#def-prediction-error) of the new outcome as
+gives the squared [prediction error](#def-prediction-error) of the new [outcome](#def-outcome) as
 
 $$
 \E{\sqf{\noise + \Rvar}} = \varpar + \Var{\eoutvar} + \sqf{\bias{\eoutvar}},

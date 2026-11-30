@@ -2,7 +2,7 @@
 #### Reducible risk
 
 The **reducible risk** of a [prediction function](#def-prediction-function) $\predfn$
-is the [expectation](expectation.qmd#def-expectation) of the squared difference
+is the [expectation of](expectation.qmd#def-expectation) the squared difference
 between $\predfnf{\Predvar}$ and the [conditional mean](expectation.qmd#def-cond-expectation-function) $\truemeanf{\Predvar}$ of the [outcome](#def-outcome):
 
 $$\E{\sqf{\predfnf{\Predvar} - \truemeanf{\Predvar}}}$$
