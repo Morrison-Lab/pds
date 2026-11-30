@@ -1,5 +1,6 @@
 :::{#exm-cross-term-zero}
 #### The vanishing cross term in the best-predictor exercise
+<!-- no-figure: the example checks two values of a product, which leaves nothing to plot -->
 
 In @exr-best-predictor, take the constant [prediction](#def-prediction) $\predfn_1\paren{\Predvar} = 3$.
 When $\Predvar = 0$, $\truemeanf{0} = 1$, so $\predfn_1\paren{0} - \truemeanf{0} = 2$,

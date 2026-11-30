@@ -20,7 +20,7 @@ python_packages <- c("numpy", "pandas", "scipy")
 reticulate::py_require(python_packages)
 ```
 
-[]{#sec-loss-risk}
+# Loss, risk, and the best predictor {#sec-loss-risk}
 
 <!-- No slidebreak here: the heading shares its slide with the def-prediction div. -->
 

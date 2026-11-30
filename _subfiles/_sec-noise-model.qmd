@@ -1,4 +1,4 @@
-## Mean-zero noise model {#sec-noise-model}
+## Mean-zero noise model {#sec-noise-model .unnumbered}
 
 Measurement [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) is almost always modeled as a [random variable](random-variables.qmd#def-random-variable)
 $\noise$ with **[mean](expectation.qmd#def-expectation) zero** and [variance](variance-covariance.qmd#def-variance) $\varpar$. <!-- check-term-links: allow: bold "mean zero" states a property of the noise, not a new term -->
