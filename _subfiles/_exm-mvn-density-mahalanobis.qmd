@@ -1,50 +1,23 @@
-:::{#exm-mahalanobis-eigen}
+:::{#exm-mvn-density-mahalanobis}
 #### Elliptical contours of a bivariate normal density
 
-Let $\vecf{\mean} = \vzero$ and
+Let $\vX \sim \Normal_2\paren{\vzero, \matr{\covmat}}$ with
 $\matr{\covmat} = \pmat{2 & 1 \\ 1 & 2}$,
-which has eigenvalues $3$ and $1$,
-with eigenvectors $\vecf{q}_1 = \frac{1}{\sqrt{2}}\tp{(1, 1)}$
+which has [eigenvalues](https://morrison-lab.github.io/mds/linear-algebra-decompositions.html#def-eigenvalue) $3$ and $1$,
+with [eigenvectors](https://morrison-lab.github.io/mds/linear-algebra-decompositions.html#def-eigenvector) $\vecf{q}_1 = \frac{1}{\sqrt{2}}\tp{(1, 1)}$
 and $\vecf{q}_2 = \frac{1}{\sqrt{2}}\tp{(1, -1)}$
 ([an eigendecomposition example](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#exm-spectral)).
-By @thm-mahalanobis-eigen:
-
-$$
-\mahal(\vx)^2 = \frac{(x_1 + x_2)^2}{2 \cd 3} + \frac{(x_1 - x_2)^2}{2 \cd 1}
-$$
-
-The point
-
-$$
-\begin{aligned}
-\vx &= \sqrt{3}\,\vecf{q}_1 \\
-&= \sqrt{3/2}\,\tp{(1, 1)}
-\end{aligned}
-$$
-
-has $x_1 + x_2 = \sqrt{6}$ and $x_1 - x_2 = 0$, so
-
-$$
-\begin{aligned}
-\mahal(\vx)^2 &= 6/6 \\
-&= 1;
-\end{aligned}
-$$
-
-the point $\vx = \vecf{q}_2$
-has $x_1 + x_2 = 0$ and $x_1 - x_2 = \sqrt{2}$, so
-
-$$
-\begin{aligned}
-\mahal(\vx)^2 &= 2/2 \\
-&= 1.
-\end{aligned}
-$$
-
-So the contour $\mahal(\vx) = 1$ of the $\Normal_2\paren{\vzero, \matr{\covmat}}$ density
-is an ellipse stretched along $\tp{(1, 1)}$, with half-length $\sqrt{3}$,
-and squeezed along $\tp{(1, -1)}$, with half-length $1$:
-$X_1$ and $X_2$ are positively correlated (@fig-mahalanobis-eigen).
+By @cor-mvn-mahalanobis, the [density](random-variables.qmd#def-pdf) of $\vX$ is the same at every $\vx$ with the same $\mahal(\vx)$.
+For this $\matr{\covmat}$, the [points](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-real-coordinate-space) with $\mahal(\vx) = 1$
+form an [ellipse](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-ellipse)
+stretched along $\tp{(1, 1)}$, with half-length $\sqrt{3}$,
+and squeezed along $\tp{(1, -1)}$, with half-length $1$
+([elliptical contours of the Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#exm-mahalanobis-eigen)).
+So the density is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) on that ellipse,
+and is higher inside it than outside it.
+The ellipse leans along $\tp{(1, 1)}$:
+$X_1$ and $X_2$ tend to be large together,
+so they are positively correlated (@fig-mahalanobis-eigen).
 
 ```{r}
 #| label: mahalanobis-eigen-alt
@@ -139,10 +112,12 @@ if (mh_is_html) {
 }
 ```
 
-The contours of the Mahalanobis distance at $1$ and $2$ for the example.
-The dots are the points $\sqrt{3}\,\vecf{q}_1$ and $\vecf{q}_2$ of the example on the inner ellipse.
+The contours of the [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) at $1$ and $2$ for @exm-mvn-density-mahalanobis,
+where the $\Normal_2\paren{\vzero, \matr{\covmat}}$ [density](random-variables.qmd#def-pdf)
+is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function).
+The dots are the [points](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-real-coordinate-space) $\sqrt{3}\,\vecf{q}_1$ and $\vecf{q}_2$
+on the inner [ellipse](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-ellipse).
+[A 3D surface plot of the same distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#fig-mahalanobis-eigen-3d) is in mds.
 :::
-
-{{< include pds/_subfiles/_fig-mahalanobis-eigen-3d.qmd >}}
 
 :::
