@@ -1,0 +1,14 @@
+:::{#exm-js-divergence-same-coin}
+#### A coin has Jensen--Shannon divergence zero from itself
+
+<!-- no-figure: the example computes two numbers -->
+
+For the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$,
+the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of $p$ with itself is $m = p$,
+so both terms of @eq-js-divergence are $\kldivf{p}{p} = 0$,
+and the [Jensen--Shannon divergence](#def-js-divergence) $\jsdivf{p}{p}$ is $0$.
+For the two different coins of @exm-js-divergence-coins,
+$\jsdivf{p}{q} \approx 0.147 > 0$,
+as @thm-js-divergence-is-divergence requires.
+
+:::

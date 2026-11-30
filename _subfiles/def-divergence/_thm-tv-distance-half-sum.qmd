@@ -1,0 +1,40 @@
+:::{#thm-tv-distance-half-sum}
+#### Total variation distance is half the sum of absolute differences
+
+[For all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$ and $q$ in $\pmfset{K}$,
+the [total variation distance](#def-tv-distance) is half the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [absolute differences](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) between their [outcome](probability-basics.qmd#def-experiment-outcome) [probabilities](probability-basics.qmd#def-probability):
+
+$$
+\tvdistf{p}{q} = \tfrac{1}{2} \sumto{k}{K} \abs{p_k - q_k}.
+$$ {#eq-tv-distance-half-sum}
+
+The largest difference in @eq-tv-distance is attained by the [event](probability-basics.qmd#def-event) $B = \setbuild{k}{p_k > q_k}$.
+
+:::
+
+::: proof
+
+Let $d_k \eqdef p_k - q_k$ and $s \eqdef \sum_{k \in B} d_k$.
+Since $p$ and $q$ each [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to one, $\sumto{k}{K} d_k = 0$,
+so $\sum_{k \notin B} d_k = -s$.
+Every $d_k$ with $k \in B$ is positive, and every other $d_k$ is at most $0$,
+so $\sumto{k}{K} \abs{d_k} = s - (-s) = 2s$.
+
+Let $A$ be any [event](probability-basics.qmd#def-event).
+Then
+
+$$
+\ba
+\sum_{k \in A} d_k
+&= \sum_{k \in A \cap B} d_k + \sum_{k \in A \setminus B} d_k && \text{(split } A \text{ by } B \text{)} \\
+&\le \sum_{k \in A \cap B} d_k && \text{(terms outside } B \text{ are at most } 0 \text{)} \\
+&\le \sum_{k \in B} d_k = s. && \text{(terms in } B \text{ are positive)}
+\ea
+$$ {#eq-tv-distance-half-sum-proof}
+
+In the same way, $\sum_{k \in A} d_k \ge \sum_{k \notin B} d_k = -s$.
+So $\abs{\sum_{k \in A} d_k} \le s$ for every event $A$,
+with equality for $A = B$,
+and the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) in @eq-tv-distance is $s = \tfrac{1}{2} \sumto{k}{K} \abs{d_k}$.
+
+:::

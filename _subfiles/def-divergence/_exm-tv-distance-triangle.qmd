@@ -1,0 +1,22 @@
+:::{#exm-tv-distance-triangle}
+#### Total variation distance satisfies the triangle inequality where the KL divergence fails it
+
+<!-- no-figure: the example compares three numbers -->
+
+Take the three coins of @exm-kl-triangle:
+$p = (\tfrac{1}{2}, \tfrac{1}{2})$, $r = (\tfrac{7}{10}, \tfrac{3}{10})$ and $q = (\tfrac{9}{10}, \tfrac{1}{10})$.
+By @thm-tv-distance-half-sum,
+
+$$
+\ba
+\tvdistf{p}{r} &= \tfrac{1}{2} \paren{\tfrac{1}{5} + \tfrac{1}{5}} = \tfrac{1}{5}, \\
+\tvdistf{r}{q} &= \tfrac{1}{2} \paren{\tfrac{1}{5} + \tfrac{1}{5}} = \tfrac{1}{5}, \\
+\tvdistf{p}{q} &= \tfrac{1}{2} \paren{\tfrac{2}{5} + \tfrac{2}{5}} = \tfrac{2}{5}.
+\ea
+$$ {#eq-tv-distance-triangle-coins}
+
+So $\tvdistf{p}{q} \le \tvdistf{p}{r} + \tvdistf{r}{q}$, with equality,
+as @thm-tv-distance-metric requires.
+For the same three coins, the [KL divergence](#def-kl-divergence) from $p$ to $q$ is more than twice the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [divergences](#def-divergence) through $r$.
+
+:::

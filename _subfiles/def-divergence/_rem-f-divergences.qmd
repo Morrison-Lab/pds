@@ -1,0 +1,18 @@
+:::{#rem-f-divergences}
+#### Families of divergences
+
+The [KL divergence](#def-kl-divergence), the [Jensen--Shannon divergence](#def-js-divergence), and the [total variation distance](#def-tv-distance)
+all belong to one family, the $f$-divergences
+[@wikipedia_f_divergence].
+Each $f$-divergence [averages](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean), under $q$, a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) $f$ of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p_k / q_k$, with $f(1) = 0$,
+and each choice of $f$ gives a different member.
+Other members include the squared Hellinger distance and the chi-squared [divergence](#def-divergence).
+The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the Jensen--Shannon divergence is a [metric](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-distance-metric)
+[@endres2003metric],
+although the Jensen--Shannon divergence itself is not.
+
+Other families of divergences that machine learning uses include the Rényi divergences, which contain the KL divergence as a [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit),
+and the Bregman divergences, which contain the squared [Euclidean distance](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-euclidean-distance).
+The Wasserstein distance, a metric used to train some generative models, is not an $f$-divergence.
+
+:::

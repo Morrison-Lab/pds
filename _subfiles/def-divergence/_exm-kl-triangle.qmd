@@ -1,0 +1,21 @@
+:::{#exm-kl-triangle}
+#### The KL divergence fails the triangle inequality
+
+<!-- no-figure: the example compares three numbers -->
+
+Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of @exm-divergence-kl,
+and a third coin $r = (\tfrac{7}{10}, \tfrac{3}{10})$ that lands heads with [probability](probability-basics.qmd#def-probability) $\tfrac{7}{10}$.
+By @thm-kl-divergence-discrete, with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2,
+
+$$
+\ba
+\kldivf{p}{r} &= \tfrac{1}{2} \log_2 \tfrac{5}{7} + \tfrac{1}{2} \log_2 \tfrac{5}{3} \approx 0.126, \\
+\kldivf{r}{q} &= \tfrac{7}{10} \log_2 \tfrac{7}{9} + \tfrac{3}{10} \log_2 3 \approx 0.222.
+\ea
+$$ {#eq-kl-triangle}
+
+Their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), about $0.348$, is less than $\kldivf{p}{q} \approx 0.737$,
+so going from $p$ to $q$ by way of $r$ costs less, in [KL divergence](#def-kl-divergence), than going directly.
+A [metric](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-distance-metric) can never give a shortcut like this one.
+
+:::

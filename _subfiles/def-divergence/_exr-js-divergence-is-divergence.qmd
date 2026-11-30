@@ -1,0 +1,15 @@
+:::{#exr-js-divergence-is-divergence}
+#### The Jensen--Shannon divergence as a divergence
+
+The [KL divergence](#def-kl-divergence) is a [divergence](#def-divergence) that can be infinite.
+The [Jensen--Shannon divergence](#def-js-divergence) [averages](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) two KL divergences from the average $m$ of $p$ and $q$.
+
+::: {.callout-tip title="Hint"}
+Use @thm-kl-divergence-discrete and @thm-kl-divergence-nonnegative,
+after checking that $m_k > 0$ wherever $p_k > 0$ or $q_k > 0$.
+:::
+
+Show that $\jsdivf{p}{q}$ is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) in $[0, \infty)$ [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$ and $q$ in $\pmfset{K}$,
+and that $\jsdivf{p}{q} = 0$ exactly when $p = q$.
+
+:::

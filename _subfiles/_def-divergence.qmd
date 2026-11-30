@@ -1,0 +1,109 @@
+{{< include pds/_subfiles/def-divergence/_def-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_exm-divergence-kl.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_exm-kl-triangle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_rem-divergence-metric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_rem-divergence-information-geometry.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_def-js-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_exm-js-divergence-coins.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_exr-js-divergence-one-sided.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_sol-js-divergence-one-sided.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_exr-js-divergence-is-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_sol-js-divergence-is-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_thm-js-divergence-is-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_exm-js-divergence-same-coin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_exr-js-divergence-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_sol-js-divergence-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_thm-js-divergence-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_exm-js-divergence-disjoint.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_def-tv-distance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_exm-tv-distance-coins.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_exr-tv-distance-half-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_sol-tv-distance-half-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_thm-tv-distance-half-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_exm-tv-distance-three-outcomes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_exr-tv-distance-metric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_sol-tv-distance-metric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_thm-tv-distance-metric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_exm-tv-distance-triangle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-divergence/_rem-f-divergences.qmd >}}

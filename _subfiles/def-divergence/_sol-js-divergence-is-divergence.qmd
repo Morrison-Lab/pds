@@ -1,0 +1,22 @@
+:::{#sol-js-divergence-is-divergence}
+
+Let $m$ be the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of $p$ and $q$, as in @def-js-divergence.
+For each $k$ with $p_k > 0$,
+$m_k = \tfrac{1}{2} \paren{p_k + q_k} \ge \tfrac{1}{2} p_k > 0$.
+Likewise $m_k > 0$ for each $k$ with $q_k > 0$.
+So @thm-kl-divergence-discrete applies to $\kldivf{p}{m}$ and to $\kldivf{q}{m}$,
+and writes each as a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $K$ [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers).
+By @thm-kl-divergence-nonnegative, each is also at least $0$.
+So their average, $\jsdivf{p}{q}$, is a real number in $[0, \infty)$.
+
+The average of two nonnegative numbers is $0$ exactly when both are $0$.
+By @thm-kl-divergence-nonnegative,
+$\kldivf{p}{m} = 0$ exactly when $p = m$,
+and $\kldivf{q}{m} = 0$ exactly when $q = m$.
+If $p = q$, then $m = p = q$, so both [KL divergences](#def-kl-divergence) are $0$.
+Conversely, if $p = m$, then $p_k = \tfrac{1}{2} \paren{p_k + q_k}$ for each $k$,
+which gives $p_k = q_k$,
+so $p = q$.
+Hence $\jsdivf{p}{q} = 0$ exactly when $p = q$.
+
+:::

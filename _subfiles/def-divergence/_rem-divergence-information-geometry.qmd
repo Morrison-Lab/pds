@@ -1,0 +1,10 @@
+:::{#rem-divergence-information-geometry}
+#### Stricter definitions of a divergence
+
+In information geometry, a [divergence](#def-divergence) must also be twice [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable),
+and its [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) where its two [arguments](https://morrison-lab.github.io/mcs/functions.html#def-argument) coincide must form a [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) that [is positive definite](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite)
+[@wikipedia_divergence_statistics].
+The definition here asks only for the zero condition in @eq-divergence-zero,
+which is all that the results on this page use.
+
+:::

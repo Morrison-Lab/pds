@@ -1,0 +1,14 @@
+:::{#def-tv-distance}
+#### Total variation distance, statistical distance, variational distance
+
+Let $p$ and $q$ be in $\pmfset{K}$,
+the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [probability mass functions](random-variables.qmd#def-pmf) on $\set{1, \ldots, K}$.
+The **total variation distance**, **statistical distance**, or **variational distance** between $p$ and $q$
+[@wikipedia_total_variation]
+is the largest difference between the [probabilities](probability-basics.qmd#def-probability) that $p$ and $q$ give to the same [event](probability-basics.qmd#def-event):
+
+$$
+\tvdistf{p}{q} \eqdef \max_{A \subseteq \set{1, \ldots, K}} \abs{\sum_{k \in A} p_k - \sum_{k \in A} q_k}.
+$$ {#eq-tv-distance}
+
+:::

@@ -1,0 +1,24 @@
+:::{#exm-js-divergence-coins}
+#### Jensen--Shannon divergence of two coins
+
+<!-- no-figure: the example computes three numbers -->
+
+Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of @exm-divergence-kl.
+Their [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) is $m = (\tfrac{7}{10}, \tfrac{3}{10})$.
+By @thm-kl-divergence-discrete, with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2,
+
+$$
+\ba
+\kldivf{p}{m} &= \tfrac{1}{2} \log_2 \tfrac{5}{7} + \tfrac{1}{2} \log_2 \tfrac{5}{3} \approx 0.126, \\
+\kldivf{q}{m} &= \tfrac{9}{10} \log_2 \tfrac{9}{7} + \tfrac{1}{10} \log_2 \tfrac{1}{3} \approx 0.168, \\
+\jsdivf{p}{q} &= \tfrac{1}{2} \paren{0.126 + 0.168} \approx 0.147.
+\ea
+$$ {#eq-js-divergence-coins}
+
+Swapping $p$ and $q$ leaves $m$ unchanged
+and swaps the two terms of @eq-js-divergence,
+so $\jsdivf{q}{p} \approx 0.147$ too.
+The [KL divergence](#def-kl-divergence) of the same two coins has
+$\kldivf{p}{q} \approx 0.737$ but $\kldivf{q}{p} \approx 0.531$.
+
+:::

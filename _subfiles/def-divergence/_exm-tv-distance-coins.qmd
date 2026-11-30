@@ -1,0 +1,50 @@
+:::{#exm-tv-distance-coins}
+#### Total variation distance between two coins
+
+Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of @exm-divergence-kl.
+The [events](probability-basics.qmd#def-event) are the four [subsets](https://morrison-lab.github.io/mcs/sets.html#def-subset) of $\set{1, 2}$,
+and the difference between their [probabilities](probability-basics.qmd#def-probability) under $p$ and under $q$ is:
+
+- **No [outcome](probability-basics.qmd#def-experiment-outcome), $A = \emptyset$:** $\abs{0 - 0} = 0$.
+- **Heads, $A = \set{1}$:** $\abs{\tfrac{1}{2} - \tfrac{9}{10}} = \tfrac{2}{5}$.
+- **Tails, $A = \set{2}$:** $\abs{\tfrac{1}{2} - \tfrac{1}{10}} = \tfrac{2}{5}$.
+- **Either outcome, $A = \set{1, 2}$:** $\abs{1 - 1} = 0$.
+
+The largest difference is $\tfrac{2}{5}$,
+so the [total variation distance](#def-tv-distance) is $\tvdistf{p}{q} = \tfrac{2}{5}$.
+@fig-tv-distance-coins shows the two [mass functions](random-variables.qmd#def-pmf):
+$q$ moves $\tfrac{2}{5}$ of the probability of tails onto heads,
+and that shifted amount is the distance.
+
+```{r}
+#| label: fig-tv-distance-coins
+#| fig-cap: "Mass functions of a fair coin and a coin biased toward heads"
+#| fig-alt: >
+#|   Side-by-side bars for heads and tails.
+#|   The fair coin has 0.5 on each outcome.
+#|   The biased coin has 0.9 on heads and 0.1 on tails,
+#|   so its heads bar is 0.4 taller
+#|   and its tails bar is 0.4 shorter than the fair coin's.
+#| code-fold: true
+
+# the two coins' mass functions, in one long table for side-by-side bars
+coins <-
+  dplyr::tribble(
+    ~`mass function`, ~outcome, ~probability,
+    "p: fair", "heads", 0.5,
+    "p: fair", "tails", 0.5,
+    "q: biased", "heads", 0.9,
+    "q: biased", "tails", 0.1
+  )
+
+coins_plot <-
+  coins |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = outcome, y = probability, fill = `mass function`) +
+  ggplot2::geom_col(position = "dodge") +
+  ggplot2::theme(legend.position = "bottom")
+
+coins_plot
+```
+
+:::

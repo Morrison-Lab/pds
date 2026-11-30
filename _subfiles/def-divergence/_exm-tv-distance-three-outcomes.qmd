@@ -1,0 +1,23 @@
+:::{#exm-tv-distance-three-outcomes}
+#### Total variation distance between two mass functions on three outcomes
+
+<!-- no-figure: the example computes one number -->
+
+Let $p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})$ and $q = (\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{1}{4})$,
+the [mass functions](random-variables.qmd#def-pmf) of @exr-cross-entropy-numeric-definition.
+By @thm-tv-distance-half-sum,
+
+$$
+\ba
+\tvdistf{p}{q}
+&= \tfrac{1}{2} \paren{\abs{\tfrac{1}{2} - \tfrac{1}{4}} + \abs{\tfrac{1}{4} - \tfrac{1}{2}} + \abs{\tfrac{1}{4} - \tfrac{1}{4}}} \\
+&= \tfrac{1}{2} \paren{\tfrac{1}{4} + \tfrac{1}{4} + 0} \\
+&= \tfrac{1}{4}.
+\ea
+$$ {#eq-tv-distance-three-outcomes}
+
+The [event](probability-basics.qmd#def-event) that attains it is $B = \set{1}$,
+whose [probability](probability-basics.qmd#def-probability) is $\tfrac{1}{2}$ under $p$ and $\tfrac{1}{4}$ under $q$.
+Checking all eight events from the [definition](#def-tv-distance) gives the same answer.
+
+:::

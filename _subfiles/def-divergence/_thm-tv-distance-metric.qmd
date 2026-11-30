@@ -1,0 +1,36 @@
+:::{#thm-tv-distance-metric}
+#### Total variation distance is a metric
+
+The [total variation distance](#def-tv-distance) $\tvdist$ is a [metric](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-distance-metric) on $\pmfset{K}$:
+[for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$, $q$ and $r$ in $\pmfset{K}$,
+$\tvdistf{p}{q} = 0$ exactly when $p = q$,
+$\tvdistf{p}{q} = \tvdistf{q}{p}$,
+and
+
+$$
+\tvdistf{p}{r} \le \tvdistf{p}{q} + \tvdistf{q}{r}.
+$$ {#eq-tv-distance-triangle}
+
+:::
+
+::: proof
+
+By @thm-tv-distance-half-sum,
+$\tvdistf{p}{q} = \tfrac{1}{2} \sumto{k}{K} \abs{p_k - q_k}$.
+This [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of nonnegative terms is $0$ exactly when every term is $0$,
+that is, exactly when $p = q$.
+Each term is unchanged when $p$ and $q$ swap,
+so $\tvdistf{p}{q} = \tvdistf{q}{p}$.
+For each $k$,
+
+$$
+\ba
+\abs{p_k - r_k}
+&= \abs{\devof{p_k}{q_k} + \devof{q_k}{r_k}} && \text{(add and subtract } q_k \text{)} \\
+&\le \abs{p_k - q_k} + \abs{q_k - r_k}. && \text{(triangle inequality for real numbers)}
+\ea
+$$ {#eq-tv-distance-triangle-proof}
+
+Summing over $k$ and halving gives @eq-tv-distance-triangle.
+
+:::
