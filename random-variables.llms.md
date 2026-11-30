@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-30 03:17:59 (PST)
+Last modified: 2026-11-30 10:48:44 (PST)
 
 > **NOTE:**
 >
@@ -171,7 +171,7 @@ Last modified: 2026-11-30 03:17:59 (PST)
 > \end{aligned}
 > \tag{1}$$
 >
-> since exactly the [outcomes](probability-basics.llms.md#def-outcome) $HH$, $HT$ and $TH$ have at least one head.
+> since exactly the [outcomes](probability-basics.llms.md#def-experiment-outcome) $HH$, $HT$ and $TH$ have at least one head.
 
 > **NOTE:**
 >

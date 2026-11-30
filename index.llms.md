@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-30 03:17:59 (PST)
+Last modified: 2026-11-30 10:48:44 (PST)
 
 # Welcome
 
@@ -19,6 +19,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Expectation](expectation.llms.md): expectation, LOTUS, conditional expectation, Fubini-Tonelli, and the law of iterated expectations
 - [Entropy and divergences](entropy.llms.md): [surprisal](entropy.llms.md#def-surprisal), [entropy](entropy.llms.md#def-entropy), [cross-entropy](entropy.llms.md#def-cross-entropy), [KL divergence](entropy.llms.md#def-kl-divergence), [Jensen-Shannon divergence](entropy.llms.md#def-js-divergence), and [total variation distance](entropy.llms.md#def-tv-distance)
 - [Variance and covariance](variance-covariance.llms.md): deviation, variance, conditional variance, homoskedasticity, and covariance
+- [Loss and risk](loss-risk.llms.md): [loss functions](loss-risk.llms.md#def-loss-function), [risk](loss-risk.llms.md#def-risk), the [best predictor](loss-risk.llms.md#thm-best-predictor), and [irreducible risk](loss-risk.llms.md#def-irreducible-risk)
 - [Key distributions](distributions.llms.md): Bernoulli, binomial, Poisson, negative binomial, and Weibull distributions
 - [Multivariate Gaussian distribution](multivariate-gaussian.llms.md): [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis), conditional and [marginal distributions](random-variables.llms.md#def-marginal), the [concentration matrix](variance-covariance.llms.md#def-precision-matrix), and [partial correlation](multivariate-gaussian.llms.md#def-partial-correlation)
 - [Limit theorems](limit-theorems.llms.md): the Central Limit Theorem

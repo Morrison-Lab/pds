@@ -367,7 +367,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-11-30 03:17:59 (PST)</p>
+  <p class="date">Last modified: 2026-11-30 10:48:44 (PST)</p>
 </section>
 <section id="sec-deviation" class="slide level2" data-number="1">
 <h2><span class="header-section-number">1</span> Deviation, error, and noise</h2>
@@ -529,7 +529,7 @@
 <div id="fig-bernoulli-variance" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bernoulli-variance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The <a href="#/def-variance">variance</a> <span class="math inline">\(\pi(1 - \pi)\)</span> of a <a href="./random-variables.html#def-bernoulli">Bernoulli</a> <a href="./random-variables.html#def-random-variable">random variable</a>, against its <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(\pi\)</span>. It is 0 at <span class="math inline">\(\pi= 0\)</span> and <span class="math inline">\(\pi= 1\)</span>, where the <a href="./expectation.html#def-outcome">outcome</a> is certain. It is largest, <span class="math inline">\(1/4\)</span>, at <span class="math inline">\(\pi= 1/2\)</span> (dot), where the outcome is least predictable.
+Figure&nbsp;1: The <a href="#/def-variance">variance</a> <span class="math inline">\(\pi(1 - \pi)\)</span> of a <a href="./random-variables.html#def-bernoulli">Bernoulli</a> <a href="./random-variables.html#def-random-variable">random variable</a>, against its <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(\pi\)</span>. It is 0 at <span class="math inline">\(\pi= 0\)</span> and <span class="math inline">\(\pi= 1\)</span>, where the <a href="./probability-basics.html#def-experiment-outcome">outcome</a> is certain. It is largest, <span class="math inline">\(1/4\)</span>, at <span class="math inline">\(\pi= 1/2\)</span> (dot), where the outcome is least predictable.
 </figcaption>
 <div aria-describedby="fig-bernoulli-variance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
@@ -870,472 +870,8 @@ Figure&nbsp;1: The <a href="#/def-variance">variance</a> <span class="math inlin
 \]</span></p>
 </div>
 </section>
-<section id="sec-best-constant-prediction" class="slide level2" data-number="3">
-<h2><span class="header-section-number">3</span> The best constant prediction</h2>
-</section>
-<section class="slide level2">
-
-<div id="exr-constant-prediction-decompose" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Predicting with one number)</strong></span> A city must predict how many burglaries <span class="math inline">\(Y\)</span> a randomly chosen neighborhood will have next year, using no <a href="./expectation.html#def-input">input</a> at all: it predicts the same number <span class="math inline">\(c\)</span> for every neighborhood. Let <span class="math inline">\(\mu\)</span> be the <a href="./expectation.html#def-expectation">mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> of <span class="math inline">\(Y\)</span>. The <a href="./expectation.html#def-squared-error-risk">expected squared error</a> of <span class="math inline">\(c\)</span> says how far that one number misses on <a href="./expectation.html#def-expectation">average</a>, so it is the quantity the city wants to make small.</p>
-<p>Express the expected squared error of the <a href="./expectation.html#def-prediction">prediction</a> <span class="math inline">\(c\)</span> as a function of <span class="math inline">\(c\)</span>.</p>
-<div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Hint</strong></p>
-</div>
-<div class="callout-content">
-<p>Apply the <a href="./expectation.html#def-squared-error-loss">squared error loss</a> to the number <span class="math inline">\(c\)</span>, and take its <a href="./expectation.html#def-expectation">expectation</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="sol-constant-prediction-decompose" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>The <a href="./expectation.html#def-squared-error-loss">squared error</a> of the <a href="./expectation.html#def-prediction">prediction</a> <span class="math inline">\(c\)</span> is <span class="math inline">\({\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\)</span>, so its <a href="./expectation.html#def-expectation">expectation</a> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}\)</span>.</p>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="exr-constant-prediction-decompose-part2" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Predicting with one number (part 2))</strong></span> Again, <span class="math inline">\(Y\)</span> is next year’s burglary count in a randomly chosen neighborhood, <span class="math inline">\(c\)</span> is a single number predicted for every neighborhood, and <span class="math inline">\(\mu\)</span> is the <a href="./expectation.html#def-expectation">mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> of <span class="math inline">\(Y\)</span>.</p>
-<p>Split <span class="math inline">\({\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}\)</span> into two parts: one that does not depend on <span class="math inline">\(c\)</span>, and one that grows as <span class="math inline">\(c\)</span> moves away from <span class="math inline">\(\mu\)</span>.</p>
-<div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Hint</strong></p>
-</div>
-<div class="callout-content">
-<p>Inside the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a>, add and subtract <span class="math inline">\(\mu\)</span>. Then use the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#thm-square-of-a-sum">square of a sum</a>, <a href="./expectation.html#thm-linearity-expectation">linearity of expectation</a>, and the <a href="#/thm-variance-expanded">variance as an expected squared deviation</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="sol-constant-prediction-decompose-part2" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>Add and subtract <span class="math inline">\(\mu\)</span> inside the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a>:</p>
-<p><span class="math display">\[
-{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
-= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left((Y - \mu) + (\mu- c)\right)\mathclose{}}^{2}\right]\mathclose{}} .
-\]</span></p>
-<p>Expand the square, using the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#thm-square-of-a-sum">square of a sum</a>:</p>
-<p><span class="math display">\[
-= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2} + 2 (Y - \mu)(\mu- c) + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\right]\mathclose{}} .
-\]</span></p>
-<p>Apply <a href="./expectation.html#thm-linearity-expectation">linearity of expectation</a>. The numbers <span class="math inline">\(\mu\)</span> and <span class="math inline">\(c\)</span> are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function">constant</a>s, so <span class="math inline">\(2(\mu- c)\)</span> and <span class="math inline">\({\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\)</span> come outside the expectation:</p>
-<p><span class="math display">\[
-= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + 2 (\mu- c) {\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .
-\]</span></p>
-<p>The middle expectation is zero, because</p>
-<p><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} &amp;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - \mu\\
-&amp;= \mu- \mu\\
-&amp;= 0,
-\end{aligned}
-\]</span></p>
-<p>so the <a href="./expectation.html#def-squared-error-risk">squared-error risk</a> reduces to:</p>
-<p><span class="math display">\[
-= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .
-\]</span></p>
-<p>The first term is the <a href="#/thm-variance-expanded">variance of <span class="math inline">\(Y\)</span></a>:</p>
-<p><span class="math display">\[
-= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .
-\]</span></p>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="thm-constant-prediction-decompose" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (Expected squared error of a constant prediction)</strong></span> Let <span class="math inline">\(Y\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> with <a href="./expectation.html#def-expectation">mean</a> <span class="math inline">\(\mu\)</span> and finite <a href="#/def-variance">variance</a>. <!-- check-term-links: allow --> Then for every number <span class="math inline">\(c\)</span>,</p>
-<p><span id="eq-constant-prediction-decompose"><span class="math display">\[
-{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}.
-\tag{1}\]</span></span></p>
-</div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Add and subtract <span class="math inline">\(\mu\)</span> inside the square, expand it, and take the <a href="./expectation.html#def-expectation">expectation</a> <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-term">term</a> by term:</p>
-<p><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left((Y - \mu) + (\mu- c)\right)\mathclose{}}^{2}\right]\mathclose{}}
-&amp;&amp; \text{(add and subtract } \mu\text{)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2} + 2(\mu- c)(Y - \mu) + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\right]\mathclose{}}
-&amp;&amp; \text{(expand the square of a sum)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + 2(\mu- c){\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
-&amp;&amp; \text{(linearity of expectation; } \mu\text{ and } c \text{ are constants)} \\
-&amp;= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + 2(\mu- c){\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
-&amp;&amp; \text{(variance as expected squared deviation)} \\
-&amp;= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + 2(\mu- c) \cdot 0 + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
-&amp;&amp; \text{(} {\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - \mu= 0 \text{)} \\
-&amp;= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
-&amp;&amp; \text{(zero times a number)}
-\end{aligned}
-\]</span></p>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="exr-best-constant" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (The best single number)</strong></span> Use <a href="#/thm-constant-prediction-decompose" class="quarto-xref">Theorem&nbsp;4</a>.</p>
-<p>Which number <span class="math inline">\(c\)</span> minimizes <span class="math inline">\({\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}\)</span>?</p>
-<div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Hint</strong></p>
-</div>
-<div class="callout-content">
-<p>In <a href="#/eq-constant-prediction-decompose" class="quarto-xref">Equation&nbsp;1</a>, ask which term depends on <span class="math inline">\(c\)</span>, and when a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a> is smallest.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="sol-best-constant" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>In <a href="#/eq-constant-prediction-decompose" class="quarto-xref">Equation&nbsp;1</a>, the first term, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span>, does not depend on <span class="math inline">\(c\)</span>. The second term, <span class="math inline">\({\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\)</span>, is a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a>, so it is never negative, and it is zero exactly when <span class="math inline">\(c = \mu\)</span>. So</p>
-<p><span class="math display">\[
-\begin{aligned}
-c &amp;= \mu\\
-&amp;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
-\end{aligned}
-\]</span></p>
-<p>minimizes the <a href="./expectation.html#def-squared-error-risk">expected squared error</a>, and no other number does. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin">set of minimizers</a> has the single element <span class="math inline">\(\mu\)</span>.</p>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="exr-best-constant-part2" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (The best single number (part 2))</strong></span> Again, <span class="math inline">\(Y\)</span> is next year’s burglary count in a randomly chosen neighborhood, and <span class="math inline">\(c\)</span> is a single number predicted for every neighborhood.</p>
-<p>What is the smallest <a href="./expectation.html#def-squared-error-risk">expected squared error</a> that any <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function">constant</a> <a href="./expectation.html#def-prediction">prediction</a> can achieve?</p>
-<div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Hint</strong></p>
-</div>
-<div class="callout-content">
-<p>Use <a href="#/eq-constant-prediction-decompose" class="quarto-xref">Equation&nbsp;1</a> and your answer to <a href="#/exr-best-constant" class="quarto-xref">Exercise&nbsp;3</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="sol-best-constant-part2" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>At <span class="math inline">\(c = \mu\)</span>, the second term is zero, so the smallest <a href="./expectation.html#def-squared-error-risk">expected squared error</a> is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span>.</p>
-<p>Under <a href="./expectation.html#def-squared-error-loss">squared error</a>, the best <a href="./expectation.html#def-prediction">prediction</a> made without any <a href="./expectation.html#def-input">input</a> is the <a href="./expectation.html#def-expectation">mean</a>, and what remains is the <a href="#/def-variance">variance</a>. A prediction that uses an input <span class="math inline">\(X\)</span> can improve on <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span> only through how the mean of <span class="math inline">\(Y\)</span> changes with <span class="math inline">\(X\)</span>. The <a href="./expectation.html#def-cond-expectation-function">conditional expectation function</a> describes that change.</p>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="cor-best-constant" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 1 (The mean is the best constant prediction under squared error)</strong></span> Under the assumptions of <a href="#/thm-constant-prediction-decompose" class="quarto-xref">Theorem&nbsp;4</a>,</p>
-<p><span class="math display">\[
-\arg \min_{c \in \mathbb{R}} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}} = {\mathopen{}\left\{\mu\right\}\mathclose{}}
-\quad \text{and} \quad
-\min_{c \in \mathbb{R}} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}},
-\]</span></p>
-<p>where <span class="math inline">\(\arg \min\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin">set of minimizers</a>.</p>
-</div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>In <a href="#/eq-constant-prediction-decompose" class="quarto-xref">Equation&nbsp;1</a> the first term, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span>, does not depend on <span class="math inline">\(c\)</span>. The second term, <span class="math inline">\({\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\)</span>, is a square, so it is never negative, and it is zero exactly when <span class="math inline">\(c = \mu\)</span>. So <span class="math inline">\(c = \mu\)</span> minimizes the expected squared error and no other number does, and at <span class="math inline">\(c = \mu\)</span> the expected squared error is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span>.</p>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="exm-best-constant-auto" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (The best constant prediction of fuel economy)</strong></span> Take the 392 cars in the Auto data <a href="./limit-theorems.html#exm-clt-auto">described on the limit theorems page</a> as the whole population, and predict the fuel economy (<code>mpg</code>) of a car drawn at random with one number <span class="math inline">\(c\)</span>. The code below computes the expected squared error of three constants, and sets each beside the right side of <a href="#/eq-constant-prediction-decompose" class="quarto-xref">Equation&nbsp;1</a>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb3-2"><a aria-label="2"></a>mpg <span class="ot">&lt;-</span> auto<span class="sc">$</span>mpg</span>
-<span id="cb3-3"><a aria-label="3"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(mpg)</span>
-<span id="cb3-4"><a aria-label="4"></a>squared_deviations <span class="ot">&lt;-</span> (mpg <span class="sc">-</span> mu)<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb3-5"><a aria-label="5"></a>sigma2 <span class="ot">&lt;-</span> <span class="fu">mean</span>(squared_deviations)</span>
-<span id="cb3-6"><a aria-label="6"></a></span>
-<span id="cb3-7"><a aria-label="7"></a>median_mpg <span class="ot">&lt;-</span> <span class="fu">median</span>(mpg)</span>
-<span id="cb3-8"><a aria-label="8"></a>c_values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">mean =</span> mu, <span class="at">median =</span> median_mpg, <span class="at">twenty =</span> <span class="dv">20</span>)</span>
-<span id="cb3-9"><a aria-label="9"></a>constants <span class="ot">&lt;-</span> <span class="fu">names</span>(c_values)</span>
-<span id="cb3-10"><a aria-label="10"></a></span>
-<span id="cb3-11"><a aria-label="11"></a>errors_by_car <span class="ot">&lt;-</span> <span class="fu">outer</span>(mpg, c_values, <span class="st">"-"</span>)</span>
-<span id="cb3-12"><a aria-label="12"></a>squared_errors <span class="ot">&lt;-</span> errors_by_car<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb3-13"><a aria-label="13"></a>errors <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(squared_errors)</span>
-<span id="cb3-14"><a aria-label="14"></a>shift_squared <span class="ot">&lt;-</span> (mu <span class="sc">-</span> c_values)<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb3-15"><a aria-label="15"></a></span>
-<span id="cb3-16"><a aria-label="16"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb3-17"><a aria-label="17"></a>  <span class="at">constant =</span> constants,</span>
-<span id="cb3-18"><a aria-label="18"></a>  <span class="at">c =</span> c_values,</span>
-<span id="cb3-19"><a aria-label="19"></a>  <span class="at">expected_squared_error =</span> errors,</span>
-<span id="cb3-20"><a aria-label="20"></a>  <span class="at">decomposition =</span> sigma2 <span class="sc">+</span> shift_squared</span>
-<span id="cb3-21"><a aria-label="21"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div data-pagedtable="false">
-  <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":["constant"],"name":[1],"type":["chr"],"align":["left"]},{"label":["c"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["expected_squared_error"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["decomposition"],"name":[4],"type":["dbl"],"align":["right"]}],"data":[{"1":"mean","2":"23.44592","3":"60.76274","4":"60.76274"},{"1":"median","2":"22.75000","3":"61.24704","4":"61.24704"},{"1":"twenty","2":"20.00000","3":"72.63709","4":"72.63709"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
-  </script>
-</div>
-</div>
-</div>
-<p><a href="#/fig-best-constant-auto" class="quarto-xref">Figure&nbsp;2</a> plots the expected squared error of every constant from 10 to 40 against <span class="math inline">\(c\)</span>, and marks the three constants in the table.</p>
-<div class="cell">
-<details class="code-fold">
-<summary>[Code]</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>c_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">40</span>, <span class="at">length.out =</span> <span class="dv">301</span>)</span>
-<span id="cb4-2"><a aria-label="2"></a>grid_deviations <span class="ot">&lt;-</span> <span class="fu">outer</span>(mpg, c_grid, <span class="st">"-"</span>)</span>
-<span id="cb4-3"><a aria-label="3"></a>grid_squared <span class="ot">&lt;-</span> grid_deviations<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb4-4"><a aria-label="4"></a>grid_errors <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(grid_squared)</span>
-<span id="cb4-5"><a aria-label="5"></a>curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">c =</span> c_grid, <span class="at">expected_squared_error =</span> grid_errors)</span>
-<span id="cb4-6"><a aria-label="6"></a>point_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"median"</span>, <span class="st">"c = 20"</span>)</span>
-<span id="cb4-7"><a aria-label="7"></a>label_hjust <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="dv">1</span>)</span>
-<span id="cb4-8"><a aria-label="8"></a>label_vjust <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">2.5</span>, <span class="sc">-</span><span class="fl">2.5</span>, <span class="sc">-</span><span class="dv">2</span>)</span>
-<span id="cb4-9"><a aria-label="9"></a>marked <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb4-10"><a aria-label="10"></a>  <span class="at">point_label =</span> point_labels,</span>
-<span id="cb4-11"><a aria-label="11"></a>  <span class="at">c =</span> c_values,</span>
-<span id="cb4-12"><a aria-label="12"></a>  <span class="at">expected_squared_error =</span> errors,</span>
-<span id="cb4-13"><a aria-label="13"></a>  <span class="at">label_hjust =</span> label_hjust,</span>
-<span id="cb4-14"><a aria-label="14"></a>  <span class="at">label_vjust =</span> label_vjust</span>
-<span id="cb4-15"><a aria-label="15"></a>)</span>
-<span id="cb4-16"><a aria-label="16"></a>curve_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> c, <span class="at">y =</span> expected_squared_error)</span>
-<span id="cb4-17"><a aria-label="17"></a>label_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb4-18"><a aria-label="18"></a>  <span class="at">label =</span> point_label,</span>
-<span id="cb4-19"><a aria-label="19"></a>  <span class="at">hjust =</span> label_hjust,</span>
-<span id="cb4-20"><a aria-label="20"></a>  <span class="at">vjust =</span> label_vjust</span>
-<span id="cb4-21"><a aria-label="21"></a>)</span>
-<span id="cb4-22"><a aria-label="22"></a></span>
-<span id="cb4-23"><a aria-label="23"></a>curve <span class="sc">|&gt;</span></span>
-<span id="cb4-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb4-25"><a aria-label="25"></a>  curve_aes <span class="sc">+</span></span>
-<span id="cb4-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb4-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> marked, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb4-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(label_aes, <span class="at">data =</span> marked) <span class="sc">+</span></span>
-<span id="cb4-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb4-30"><a aria-label="30"></a>    <span class="at">x =</span> <span class="st">"constant prediction c (miles per gallon)"</span>,</span>
-<span id="cb4-31"><a aria-label="31"></a>    <span class="at">y =</span> <span class="st">"expected squared error"</span></span>
-<span id="cb4-32"><a aria-label="32"></a>  ) <span class="sc">+</span></span>
-<span id="cb4-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb4-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div id="fig-best-constant-auto" class="quarto-float quarto-figure quarto-figure-center" alt="A U-shaped curve of expected squared error against the constant c, lowest at about 23.4 miles per gallon. Points on the curve mark the mean, which is at the bottom, the median, which sits just to the left of it, and c = 20, which sits higher on the left arm.">
-<figure class="quarto-float quarto-float-fig">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-best-constant-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Expected squared error of a constant prediction c of fuel economy for the 392 cars in the Auto data, for c from 10 to 40 miles per gallon. The points mark the mean, the median and c = 20.
-</figcaption>
-<div aria-describedby="fig-best-constant-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="variance-covariance_files/figure-html/fig-best-constant-auto-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: Expected squared error of a constant prediction c of fuel economy for the 392 cars in the Auto data, for c from 10 to 40 miles per gallon. The points mark the mean, the median and c = 20."><img data-src="variance-covariance_files/figure-html/fig-best-constant-auto-1.png" alt="A U-shaped curve of expected squared error against the constant c, lowest at about 23.4 miles per gallon. Points on the curve mark the mean, which is at the bottom, the median, which sits just to the left of it, and c = 20, which sits higher on the left arm." width="576"></a>
-</div>
-</figure>
-</div>
-</div>
-</div>
-<p>The two columns agree, as <a href="#/thm-constant-prediction-decompose" class="quarto-xref">Theorem&nbsp;4</a> says. The mean, 23.45, has the smallest expected squared error, 60.76, which is the <a href="#/def-variance">variance</a> of <code>mpg</code> over these cars (divisor the number of cars, not one fewer), as <a href="#/cor-best-constant" class="quarto-xref">Corollary&nbsp;1</a> says; the median and <span class="math inline">\(c = 20\)</span> are each worse by <span class="math inline">\({\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\)</span>.</p>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="exm-best-constant" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Searching for the best constant)</strong></span> &nbsp;</p>
-<!-- no-figure: @fig-best-constant-auto plots the curve this search minimizes -->
-<p>For the <code>mpg</code> values of the Auto data of <a href="#/exm-best-constant-auto" class="quarto-xref">Example&nbsp;10</a>, find the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function">constant</a> <span class="math inline">\(c\)</span> that minimizes the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean">average</a> <a href="./expectation.html#def-squared-error-loss">squared error</a> by numerical search, without using the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean">mean</a>:</p>
-<div class="panel-tabset" data-group="language">
-<ul id="tabset-2" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-2-1">Python</a></li><li><a href="#tabset-2-2">R</a></li></ul>
-<div class="tab-content" data-group="language">
-<div id="tabset-2-1">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb5-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb5-3"><a aria-label="3"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar</span>
-<span id="cb5-4"><a aria-label="4"></a></span>
-<span id="cb5-5"><a aria-label="5"></a>mpg_search <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)[<span class="st">"mpg"</span>].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
-<span id="cb5-6"><a aria-label="6"></a></span>
-<span id="cb5-7"><a aria-label="7"></a></span>
-<span id="cb5-8"><a aria-label="8"></a><span class="kw">def</span> average_squared_error(c):</span>
-<span id="cb5-9"><a aria-label="9"></a>    <span class="co">"""The average squared error of the constant prediction c."""</span></span>
-<span id="cb5-10"><a aria-label="10"></a>    <span class="cf">return</span> np.mean((mpg_search <span class="op">-</span> c) <span class="op">**</span> <span class="dv">2</span>)</span>
-<span id="cb5-11"><a aria-label="11"></a></span>
-<span id="cb5-12"><a aria-label="12"></a></span>
-<span id="cb5-13"><a aria-label="13"></a>best_search <span class="op">=</span> minimize_scalar(average_squared_error)</span>
-<span id="cb5-14"><a aria-label="14"></a><span class="bu">print</span>(best_search.x, best_search.fun)</span>
-<span id="cb5-15"><a aria-label="15"></a><span class="co">#&gt; 23.445918367347897 60.76273844231571</span></span>
-<span id="cb5-16"><a aria-label="16"></a><span class="bu">print</span>(mpg_search.mean(), mpg_search.var())</span>
-<span id="cb5-17"><a aria-label="17"></a><span class="co">#&gt; 23.445918367346938 60.76273844231571</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-<div id="tabset-2-2">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>auto_search <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb6-2"><a aria-label="2"></a>mpg_search <span class="ot">&lt;-</span> auto_search<span class="sc">$</span>mpg</span>
-<span id="cb6-3"><a aria-label="3"></a>mpg_range <span class="ot">&lt;-</span> <span class="fu">range</span>(mpg_search)</span>
-<span id="cb6-4"><a aria-label="4"></a><span class="co"># The average squared error of the constant prediction c, minimized over c.</span></span>
-<span id="cb6-5"><a aria-label="5"></a>best_search <span class="ot">&lt;-</span> <span class="fu">optimize</span>(</span>
-<span id="cb6-6"><a aria-label="6"></a>  \(c) {</span>
-<span id="cb6-7"><a aria-label="7"></a>    errors <span class="ot">&lt;-</span> mpg_search <span class="sc">-</span> c</span>
-<span id="cb6-8"><a aria-label="8"></a>    <span class="fu">mean</span>(errors<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb6-9"><a aria-label="9"></a>  },</span>
-<span id="cb6-10"><a aria-label="10"></a>  <span class="at">interval =</span> mpg_range</span>
-<span id="cb6-11"><a aria-label="11"></a>)</span>
-<span id="cb6-12"><a aria-label="12"></a>mean_search <span class="ot">&lt;-</span> <span class="fu">mean</span>(mpg_search)</span>
-<span id="cb6-13"><a aria-label="13"></a>deviations_search <span class="ot">&lt;-</span> mpg_search <span class="sc">-</span> mean_search</span>
-<span id="cb6-14"><a aria-label="14"></a>variance_search <span class="ot">&lt;-</span> <span class="fu">mean</span>(deviations_search<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb6-15"><a aria-label="15"></a><span class="fu">c</span>(</span>
-<span id="cb6-16"><a aria-label="16"></a>  <span class="at">minimizer =</span> best_search<span class="sc">$</span>minimum,</span>
-<span id="cb6-17"><a aria-label="17"></a>  <span class="at">minimum =</span> best_search<span class="sc">$</span>objective,</span>
-<span id="cb6-18"><a aria-label="18"></a>  <span class="at">mean =</span> mean_search,</span>
-<span id="cb6-19"><a aria-label="19"></a>  <span class="at">variance =</span> variance_search</span>
-<span id="cb6-20"><a aria-label="20"></a>)</span>
-<span id="cb6-21"><a aria-label="21"></a><span class="co">#&gt; minimizer   minimum      mean  variance </span></span>
-<span id="cb6-22"><a aria-label="22"></a><span class="co">#&gt;  23.44592  60.76274  23.44592  60.76274</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-</div>
-</div>
-<p>The search ends at 23.446, the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean">mean</a> of <code>mpg</code>, and the smallest value it finds is 60.763, the <a href="#/def-variance">variance</a> of <code>mpg</code> over these cars. This matches <a href="#/cor-best-constant" class="quarto-xref">Corollary&nbsp;1</a>: the best <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function">constant</a> under <a href="./expectation.html#def-squared-error-loss">squared error</a> is the <a href="./expectation.html#def-expectation">mean</a>, and its <a href="./expectation.html#def-squared-error-risk">expected squared error</a> is the variance.</p>
-</div>
-</section>
-<section id="sec-bias-variance-prediction" class="slide level2" data-number="4">
-<h2><span class="header-section-number">4</span> Independent noise plus a random variable</h2>
-</section>
-<section class="slide level2">
-
-<!-- The bias-variance decomposition of prediction error moved to the sds notes, which define
-     training data and estimation; this section keeps the plain-probability result it rests on. -->
-<h3 data-number="4.1" id="sec-noise-model"><span class="header-section-number">4.1</span> Mean-zero noise model</h3>
-<p>Measurement <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a> is almost always modeled as a <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(\varepsilon\)</span> with <strong><a href="./expectation.html#def-expectation">mean</a> zero</strong> and <a href="#/def-variance">variance</a> <span class="math inline">\(\sigma^2\)</span>. <!-- check-term-links: allow --></p>
-<div id="rem-mean-zero-parametrization" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Mean zero is a parametrization choice). </span>Mean zero is a parametrization choice, not a substantive assumption. In <span class="math inline">\(Y = f(x) + \varepsilon\)</span>, moving a constant from <span class="math inline">\(\varepsilon\)</span> into <span class="math inline">\(f(x)\)</span> changes the split but not the distribution of <span class="math inline">\(Y\)</span>, so the data identify only the sum <span class="math inline">\(f(x) + {\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}}\)</span>, the mean of <span class="math inline">\(Y\)</span> at <span class="math inline">\(x\)</span>. Requiring <span class="math inline">\({\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}} = 0\)</span> picks the one split in which <span class="math inline">\(f(x)\)</span> is that mean. This loses no generality when the model for <span class="math inline">\(f\)</span> can absorb a constant, as any model with an <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-intercept">intercept</a> can. It restricts the model only when <span class="math inline">\(f\)</span> cannot absorb one, as in a regression through the origin.</p>
-</div>
-<p>Mean zero gives one identity, used repeatedly across statistical modeling and machine learning.</p>
-</section>
-<section class="slide level2">
-
-<div id="exr-noise-second-moment" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (The average squared error of pure noise)</strong></span> Let <span class="math inline">\(\varepsilon\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> with <span class="math inline">\(\mathbb{E}[\varepsilon] = 0\)</span> and <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2\)</span>.</p>
-<p>Find <span class="math inline">\(\mathbb{E}[\varepsilon^2]\)</span> in terms of <span class="math inline">\(\sigma^2\)</span>, and say which earlier result you used.</p>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="sol-noise-second-moment" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span><a href="#/thm-variance" class="quarto-xref">Theorem&nbsp;2</a> says <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \mathbb{E}[X^2] - (\mathbb{E}[X])^2\)</span> for any <span class="math inline">\(X\)</span>. Taking <span class="math inline">\(X = \varepsilon\)</span> and substituting <span class="math inline">\(\mathbb{E}[\varepsilon] = 0\)</span>,</p>
-<p><span id="eq-noise-second-moment"><span class="math display">\[
-\begin{aligned}
-\mathbb{E}[\varepsilon^2]
-&amp;= {\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} + 0^2 \\
-&amp;= \sigma^2
-\end{aligned}
-\tag{2}\]</span></span></p>
-<p>so for mean-zero <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a> the average squared value <em>is</em> the <a href="#/def-variance">variance</a>. <!-- check-term-links: allow --></p>
-<p>The identity looks slight and does a lot of work. <a href="#/eq-noise-second-moment" class="quarto-xref">Equation&nbsp;2</a> is the step that produces the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error">residual variance</a> term in regression and statistical modeling: it converts a statement about the <em>spread</em> of the noise, which is what a model of the world gives you, into a statement about <em>squared error</em>, which is what the fitting objective measures.</p>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="thm-noise-second-moment" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (The second moment of mean-zero noise)</strong></span> Let <span class="math inline">\(\varepsilon\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> with <span class="math inline">\(\mathbb{E}[\varepsilon] = 0\)</span> and <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2\)</span>. Then</p>
-<p><span class="math display">\[\mathbb{E}[\varepsilon^2] = \sigma^2\]</span></p>
-</div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-noise-second-moment" class="quarto-xref">Exercise&nbsp;5</a>, worked in <a href="#/sol-noise-second-moment" class="quarto-xref">Solution&nbsp;5</a>. It rearranges <a href="#/thm-variance" class="quarto-xref">Theorem&nbsp;2</a>, using <span class="math inline">\(\mathbb{E}[\varepsilon] = 0\)</span>.</p>
-</div>
-</section>
-<section class="slide level2">
-
-<div id="thm-second-moment-noise-sum" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (The second moment of independent noise plus a random variable)</strong></span> Let <span class="math inline">\(\varepsilon\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}} = 0\)</span> and <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2\)</span>. Let <span class="math inline">\(X\)</span> be a random variable with <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} &lt; \infty\)</span> that is <a href="./independence.html#def-indpt">independent</a> of <span class="math inline">\(\varepsilon\)</span>. Then</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[\mathopen{}\left(\varepsilon+ X\right)\mathclose{}^2\right]\mathclose{}} = \sigma^2+ {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}\]</span></p>
-</div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Expanding the square and using <a href="./expectation.html#thm-linearity-expectation">linearity of expectation</a>, first for the <a href="./expectation.html#def-expectation">expectation</a> of a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> and then for a constant factor, <!-- check-term-links: allow --></p>
-<p><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[\mathopen{}\left(\varepsilon+ X\right)\mathclose{}^2\right]\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[\varepsilon^2 + 2 \varepsilon X+ X^2\right]\mathclose{}}
-&amp;&amp; \text{(expand: } \mathopen{}\left(a + b\right)\mathclose{}^2 = a^2 + 2ab + b^2 \text{)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[\varepsilon^2\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[2 \varepsilon X\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}
-&amp;&amp; \text{(expectation of a sum)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[\varepsilon^2\right]\mathclose{}} + 2{\mathbb{E}\mathopen{}\left[\varepsilon X\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}
-&amp;&amp; \text{(constant factor 2)}
-\end{aligned}
-\]</span></p>
-<p>Each of the three terms is evaluated in turn.</p>
-<ul>
-<li><p><span class="math inline">\({\mathbb{E}\mathopen{}\left[\varepsilon^2\right]\mathclose{}} = \sigma^2\)</span>, by <a href="#/thm-noise-second-moment" class="quarto-xref">Theorem&nbsp;5</a>.</p></li>
-<li><p>Because <span class="math inline">\(\varepsilon\)</span> and <span class="math inline">\(X\)</span> are <a href="./independence.html#def-indpt">independent</a>, the expectation of the product is the product of the expectations:</p>
-<p><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[\varepsilon X\right]\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}}{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
-&amp;&amp; \text{(independence)} \\
-&amp;= 0 \cdot {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
-&amp;&amp; \text{(} {\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}} = 0 \text{)} \\
-&amp;= 0
-&amp;&amp; \text{(zero times a number)}
-\end{aligned}
-\]</span></p></li>
-<li><p><span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}\)</span>, by <a href="#/thm-variance" class="quarto-xref">Theorem&nbsp;2</a>.</p></li>
-</ul>
-<p>Substituting the three terms gives</p>
-<p><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[\mathopen{}\left(\varepsilon+ X\right)\mathclose{}^2\right]\mathclose{}}
-&amp;= \sigma^2+ 2 \cdot 0 + \mathopen{}\left({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}\right)\mathclose{}
-&amp;&amp; \text{(the three terms above)} \\
-&amp;= \sigma^2+ {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}
-&amp;&amp; \text{(drop } 2 \cdot 0 \text{)}
-\end{aligned}
-\]</span></p>
-</div>
-<div class="proof remark">
-<p><span class="proof-title"><em>Remark</em> (Use in statistics and machine learning). </span>Let <span class="math inline">\(\varepsilon\)</span> be the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a> in a new outcome <span class="math inline">\(Y\)</span>, <!-- check-term-links: allow --> and let <span class="math inline">\(X\)</span> be the difference between the true mean <span class="math inline">\(\mu= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> and a prediction <span class="math inline">\(\hat{y}\)</span>:</p>
-<p><span class="math display">\[X\stackrel{\text{def}}{=}\mu- \hat{y}\]</span></p>
-<p>The mean of <span class="math inline">\(X\)</span> is minus the bias of the prediction:</p>
-<p><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[\mu- \hat{y}\right]\mathclose{}}
-&amp;&amp; \text{(definition of } X\text{)} \\
-&amp;= \mu- {\mathbb{E}\mathopen{}\left[\hat{y}\right]\mathclose{}}
-&amp;&amp; \text{(expectation of a difference; } \mu\text{ is a constant)} \\
-&amp;= -\mathopen{}\left({\mathbb{E}\mathopen{}\left[\hat{y}\right]\mathclose{}} - \mu\right)\mathclose{}
-&amp;&amp; \text{(factor out } -1 \text{)} \\
-&amp;= -{\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}
-&amp;&amp; \text{(definition of bias)}
-\end{aligned}
-\]</span></p>
-<p>The <a href="#/def-variance">variance</a> of <span class="math inline">\(X\)</span> is the variance of the prediction:</p>
-<p><span class="math display">\[
-\begin{aligned}
-{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
-&amp;= {\operatorname{Var}\mathopen{}\left(\mu- \hat{y}\right)\mathclose{}}
-&amp;&amp; \text{(definition of } X\text{)} \\
-&amp;= {\operatorname{Var}\mathopen{}\left(\hat{y}\right)\mathclose{}}
-&amp;&amp; \text{(a constant shifts a variable without changing its variance, and a sign flip does not change it either)}
-\end{aligned}
-\]</span></p>
-<p>Substituting these two results into the theorem, with <span class="math inline">\({\mathopen{}\left(-{\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}\right)\mathclose{}}^{2} = {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}\right)\mathclose{}}^{2}\)</span>, gives the squared <a href="./expectation.html#def-prediction-error">prediction error</a> of the new outcome as</p>
-<p><span class="math display">\[
-{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\varepsilon+ X\right)\mathclose{}}^{2}\right]\mathclose{}} = \sigma^2+ {\operatorname{Var}\mathopen{}\left(\hat{y}\right)\mathclose{}} + {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}\right)\mathclose{}}^{2},
-\]</span></p>
-<p>where <span class="math inline">\(\sigma^2\)</span> is the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error">residual variance</a>. The statistics notes define the bias of a prediction and the training data it depends on, and state this result for predictions as the <a href="https://morrison-lab.github.io/sds/model-validation.html#thm-epe-decomposition">bias, variance and noise decomposition</a>, with its exercise, worked example and definition of the residual variance.</p>
-</div>
-</section>
-<section id="covariance" class="slide level2" data-number="5">
-<h2><span class="header-section-number">5</span> Covariance</h2>
+<section id="covariance" class="slide level2" data-number="3">
+<h2><span class="header-section-number">3</span> Covariance</h2>
 </section>
 <section class="slide level2">
 
@@ -1348,7 +884,7 @@ Figure&nbsp;2: Expected squared error of a constant prediction c of fuel economy
 <section class="slide level2">
 
 <div id="thm-alt-cov" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (Alternative formula for covariance)</strong></span> <span class="math display">\[{\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}= {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\]</span></p>
+<p><span class="theorem-title"><strong>Theorem 4 (Alternative formula for covariance)</strong></span> <span class="math display">\[{\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}= {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\]</span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mu_X = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> and <span class="math inline">\(\mu_Y = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> be the <a href="./expectation.html#def-expectation">population means</a> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. They are constants, so <a href="./expectation.html#thm-linearity-expectation">linearity of expectation</a> applies with them as coefficients, analogous to the proof of the <a href="#/thm-variance">simplified expression for variance</a>:</p>
@@ -1368,7 +904,7 @@ Figure&nbsp;2: Expected squared error of a constant prediction c of fuel economy
 <section class="slide level2">
 
 <div id="exm-alt-cov" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Covariance of a binary exposure and outcome)</strong></span> For the <a href="./random-variables.html#def-joint-pmf">joint PMF</a> in <a href="#/exm-cond-variance" class="quarto-xref">Example&nbsp;4</a>,</p>
+<p><span class="theorem-title"><strong>Example 10 (Covariance of a binary exposure and outcome)</strong></span> For the <a href="./random-variables.html#def-joint-pmf">joint PMF</a> in <a href="#/exm-cond-variance" class="quarto-xref">Example&nbsp;4</a>,</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} &amp;= \mathbb{P}(X = 1, Y = 1) \\
@@ -1392,7 +928,7 @@ Figure&nbsp;2: Expected squared error of a constant prediction c of fuel economy
 <section class="slide level2">
 
 <div id="thm-indpt-uncorrelated" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 8 (Independent random variables have zero covariance)</strong></span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="./independence.html#def-indpt">independent</a>, each <a href="./random-variables.html#def-discrete-rv">discrete</a> or <a href="./random-variables.html#def-continuous-rv">continuous</a>, with defined <a href="./expectation.html#def-expectation">expectations</a>, then:</p>
+<p><span class="theorem-title"><strong>Theorem 5 (Independent random variables have zero covariance)</strong></span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="./independence.html#def-indpt">independent</a>, each <a href="./random-variables.html#def-discrete-rv">discrete</a> or <a href="./random-variables.html#def-continuous-rv">continuous</a>, with defined <a href="./expectation.html#def-expectation">expectations</a>, then:</p>
 <p><span class="math display">\[{\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\]</span></p>
 <p>If also <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} &lt; \infty\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} &lt; \infty\)</span>, then <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0\)</span>.</p>
 </div>
@@ -1442,7 +978,7 @@ Figure&nbsp;2: Expected squared error of a constant prediction c of fuel economy
 <section class="slide level2">
 
 <div id="exm-indpt-uncorrelated" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (Two independent coin flips)</strong></span> For the <a href="./independence.html#def-indpt">independent</a> coin flips <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> of <a href="./independence.html#exm-indpt">the independence page’s example</a>, <span class="math inline">\(X_1 X_2 = 1\)</span> only when both flips are heads, so:</p>
+<p><span class="theorem-title"><strong>Example 11 (Two independent coin flips)</strong></span> For the <a href="./independence.html#def-indpt">independent</a> coin flips <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> of <a href="./independence.html#exm-indpt">the independence page’s example</a>, <span class="math inline">\(X_1 X_2 = 1\)</span> only when both flips are heads, so:</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X_1 X_2\right]\mathclose{}}
@@ -1456,13 +992,13 @@ Figure&nbsp;2: Expected squared error of a constant prediction c of fuel economy
 &amp;&amp; \text{(each flip is } \operatorname{Ber}(1/2) \text{)}
 \end{aligned}
 \]</span></p>
-<p>so <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_1, X_2\right)\mathclose{}} = 0\)</span>, as <a href="#/thm-indpt-uncorrelated" class="quarto-xref">Theorem&nbsp;8</a> requires.</p>
+<p>so <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_1, X_2\right)\mathclose{}} = 0\)</span>, as <a href="#/thm-indpt-uncorrelated" class="quarto-xref">Theorem&nbsp;5</a> requires.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="exm-uncorrelated-not-indpt" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (Zero covariance without independence)</strong></span> The <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-converse">converse</a> of <a href="#/thm-indpt-uncorrelated" class="quarto-xref">Theorem&nbsp;8</a> is false. Let <span class="math inline">\(X\)</span> take the values <span class="math inline">\(-1\)</span>, <span class="math inline">\(0\)</span>, and <span class="math inline">\(1\)</span> with <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(1/3\)</span> each, and let <span class="math inline">\(Y = X^2\)</span>. Then</p>
+<p><span class="theorem-title"><strong>Example 12 (Zero covariance without independence)</strong></span> The <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-converse">converse</a> of <a href="#/thm-indpt-uncorrelated" class="quarto-xref">Theorem&nbsp;5</a> is false. Let <span class="math inline">\(X\)</span> take the values <span class="math inline">\(-1\)</span>, <span class="math inline">\(0\)</span>, and <span class="math inline">\(1\)</span> with <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(1/3\)</span> each, and let <span class="math inline">\(Y = X^2\)</span>. Then</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &amp;= (-1 + 0 + 1)/3 \\
@@ -1529,7 +1065,7 @@ XY &amp;= X^3 \\
 <section class="slide level2">
 
 <div id="exm-correlation" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (Correlation of a binary exposure and outcome)</strong></span> In <a href="#/exm-alt-cov" class="quarto-xref">Example&nbsp;12</a>, <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0.05\)</span>, where <span class="math inline">\(X \sim \operatorname{Ber}(0.5)\)</span> has <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 0.25\)</span> (<a href="#/exm-variance-bernoulli" class="quarto-xref">Example&nbsp;3</a>) and <span class="math inline">\(Y\)</span> has <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 0.21\)</span> (<a href="#/exm-total-variance" class="quarto-xref">Example&nbsp;7</a>), so:</p>
+<p><span class="theorem-title"><strong>Example 13 (Correlation of a binary exposure and outcome)</strong></span> In <a href="#/exm-alt-cov" class="quarto-xref">Example&nbsp;10</a>, <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0.05\)</span>, where <span class="math inline">\(X \sim \operatorname{Ber}(0.5)\)</span> has <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 0.25\)</span> (<a href="#/exm-variance-bernoulli" class="quarto-xref">Example&nbsp;3</a>) and <span class="math inline">\(Y\)</span> has <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 0.21\)</span> (<a href="#/exm-total-variance" class="quarto-xref">Example&nbsp;7</a>), so:</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}
@@ -1552,7 +1088,7 @@ XY &amp;= X^3 \\
 <p><span class="math display">\[{\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0\]</span></p>
 </div>
 <aside class="notes proof remark">
-<p><span class="proof-title"><em>Remark</em>. </span><a href="#/thm-indpt-uncorrelated" class="quarto-xref">Theorem&nbsp;8</a> says <a href="./independence.html#def-indpt">independent</a> <a href="./random-variables.html#def-random-variable">random variables</a> are <a href="#/def-uncorrelated">uncorrelated</a>, and <a href="#/exm-uncorrelated-not-indpt" class="quarto-xref">Example&nbsp;14</a> shows the <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-converse">converse</a> fails.</p>
+<p><span class="proof-title"><em>Remark</em>. </span><a href="#/thm-indpt-uncorrelated" class="quarto-xref">Theorem&nbsp;5</a> says <a href="./independence.html#def-indpt">independent</a> <a href="./random-variables.html#def-random-variable">random variables</a> are <a href="#/def-uncorrelated">uncorrelated</a>, and <a href="#/exm-uncorrelated-not-indpt" class="quarto-xref">Example&nbsp;12</a> shows the <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-converse">converse</a> fails.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1568,13 +1104,13 @@ XY &amp;= X^3 \\
 <section class="slide level2">
 
 <div id="exm-uncorrelated" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (Correlated and uncorrelated pairs)</strong></span> In <a href="#/exm-uncorrelated-not-indpt" class="quarto-xref">Example&nbsp;14</a>, <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0\)</span>, so <span class="math inline">\(X\)</span> and <span class="math inline">\(Y = X^2\)</span> are <a href="#/def-uncorrelated">uncorrelated</a>. In <a href="#/exm-alt-cov" class="quarto-xref">Example&nbsp;12</a>, <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0.05 \neq 0\)</span>, so the binary exposure and outcome are not uncorrelated.</p>
+<p><span class="theorem-title"><strong>Example 14 (Correlated and uncorrelated pairs)</strong></span> In <a href="#/exm-uncorrelated-not-indpt" class="quarto-xref">Example&nbsp;12</a>, <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0\)</span>, so <span class="math inline">\(X\)</span> and <span class="math inline">\(Y = X^2\)</span> are <a href="#/def-uncorrelated">uncorrelated</a>. In <a href="#/exm-alt-cov" class="quarto-xref">Example&nbsp;10</a>, <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0.05 \neq 0\)</span>, so the binary exposure and outcome are not uncorrelated.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="cor-uncorrelated-cor-zero" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 2 (Uncorrelated means zero correlation)</strong></span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have finite, positive <a href="#/def-variance">variances</a>, then <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="#/def-uncorrelated">uncorrelated</a> <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-iff">if and only if</a> <span class="math inline">\({\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} = 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Corollary 1 (Uncorrelated means zero correlation)</strong></span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have finite, positive <a href="#/def-variance">variances</a>, then <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="#/def-uncorrelated">uncorrelated</a> <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-iff">if and only if</a> <span class="math inline">\({\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} = 0\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/def-correlation" class="quarto-xref">Definition&nbsp;10</a>, <span class="math inline">\({\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} = {\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} / \mathopen{}\left({\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}}\,{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}\right)\mathclose{}\)</span>, and <span class="math inline">\({\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}}\,{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}} &gt; 0\)</span> because both <a href="#/def-variance">variances</a> are positive, <!-- check-term-links: allow --> so <span class="math inline">\({\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} = 0\)</span> <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-iff">if and only if</a> <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0\)</span>, which is <a href="#/def-uncorrelated" class="quarto-xref">Definition&nbsp;11</a>.</p>
@@ -1591,13 +1127,13 @@ XY &amp;= X^3 \\
 <section class="slide level2">
 
 <div id="exm-cond-cov" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (Conditional covariance of a variable with itself)</strong></span> Taking <span class="math inline">\(Z = Y\)</span> in <a href="#/def-cond-cov" class="quarto-xref">Definition&nbsp;12</a> gives the <a href="#/def-cond-variance">conditional variance</a>: <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = x\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}\)</span>. In <a href="#/exm-cond-variance" class="quarto-xref">Example&nbsp;4</a>, for example, <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = 0\right)\mathclose{}} = 0.24\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 15 (Conditional covariance of a variable with itself)</strong></span> Taking <span class="math inline">\(Z = Y\)</span> in <a href="#/def-cond-cov" class="quarto-xref">Definition&nbsp;12</a> gives the <a href="#/def-cond-variance">conditional variance</a>: <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = x\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}\)</span>. In <a href="#/exm-cond-variance" class="quarto-xref">Example&nbsp;4</a>, for example, <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = 0\right)\mathclose{}} = 0.24\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="thm-total-cov" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 9 (Law of total covariance (covariance decomposition formula, conditional covariance formula))</strong></span> For <a href="./random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, and <span class="math inline">\(Z\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} &lt; \infty\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} &lt; \infty\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 6 (Law of total covariance (covariance decomposition formula, conditional covariance formula))</strong></span> For <a href="./random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, and <span class="math inline">\(Z\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} &lt; \infty\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} &lt; \infty\)</span>:</p>
 <p><span class="math display">\[{\operatorname{Cov}\mathopen{}\left(Y,Z\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\operatorname{Cov}\mathopen{}\left(Y,Z \mid X\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Cov}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}, {\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}\right)\mathclose{}}\]</span></p>
 </div>
 </section>
@@ -1690,7 +1226,7 @@ XY &amp;= X^3 \\
 <section class="slide level2">
 
 <div id="exm-cov-vec-x" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (The variance-covariance matrix of two events on one die roll)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 16 (The variance-covariance matrix of two events on one die roll)</strong></span> &nbsp;</p>
 <!-- no-figure: hand arithmetic over six die outcomes; the result is a 2 by 2 matrix -->
 <p>Roll a fair six-sided die once. Let <span class="math inline">\(X_1 = 1\)</span> if the roll is even and <span class="math inline">\(X_1 = 0\)</span> otherwise, and let <span class="math inline">\(X_2 = 1\)</span> if the roll is at least 4 and <span class="math inline">\(X_2 = 0\)</span> otherwise. Each of <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> is 1 on three of the six equally likely <a href="./probability-basics.html#def-experiment-outcome">outcomes</a>, so</p>
 <p><span class="math display">\[
@@ -1700,7 +1236,7 @@ XY &amp;= X^3 \\
 {\mathbb{E}\mathopen{}\left[X_2\right]\mathclose{}} &amp;= {\mathbb{E}\mathopen{}\left[X_2^2\right]\mathclose{}} = \frac{1}{2},
 \end{aligned}
 \]</span></p>
-<p>since <span class="math inline">\(X_i^2 = X_i\)</span> for a variable that takes only the values 0 and 1. The product <span class="math inline">\(X_1 X_2\)</span> is 1 only when the roll is 4 or 6, <!-- check-term-links: allow: a product of two numbers, not the matrix product that the term names --> so <span class="math inline">\({\mathbb{E}\mathopen{}\left[X_1 X_2\right]\mathclose{}} = 2/6 = 1/3\)</span>. By <a href="#/thm-alt-cov" class="quarto-xref">Theorem&nbsp;7</a>:</p>
+<p>since <span class="math inline">\(X_i^2 = X_i\)</span> for a variable that takes only the values 0 and 1. The product <span class="math inline">\(X_1 X_2\)</span> is 1 only when the roll is 4 or 6, <!-- check-term-links: allow: a product of two numbers, not the matrix product that the term names --> so <span class="math inline">\({\mathbb{E}\mathopen{}\left[X_1 X_2\right]\mathclose{}} = 2/6 = 1/3\)</span>. By <a href="#/thm-alt-cov" class="quarto-xref">Theorem&nbsp;4</a>:</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\operatorname{Cov}\mathopen{}\left(X_1, X_1\right)\mathclose{}} &amp;= {\mathbb{E}\mathopen{}\left[X_1^2\right]\mathclose{}} - \mathopen{}\left({\mathbb{E}\mathopen{}\left[X_1\right]\mathclose{}}\right)\mathclose{}^2 = \frac{1}{2} - \frac{1}{4} = \frac{1}{4},
@@ -1719,7 +1255,7 @@ XY &amp;= X^3 \\
 <section class="slide level2">
 
 <div id="thm-vcov-outer-product" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 10 (The variance-covariance matrix of a random vector is the expected outer product of its deviations from its mean)</strong></span> For a <span class="math inline">\(p \times 1\)</span> <a href="./random-variables.html#def-random-variable">random vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \ldots, X_p)}^{\top}\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} &lt; \infty\)</span> for every <span class="math inline">\(i\)</span>, the <a href="#/def-cov-vec-x">variance-covariance matrix</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> <a href="https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-equality">equals</a> the <a href="./expectation.html#def-expectation-matrix">expectation of</a> the <span class="math inline">\(p \times p\)</span> <a href="https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix">matrix</a> formed by <a href="https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matrix-mult">multiplying</a> the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-column-vector">column vector</a> of <a href="#/def-deviation-pop-mean">deviations from the mean</a>, <span class="math inline">\(\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span>, by its own <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-transpose">transpose</a>:</p>
+<p><span class="theorem-title"><strong>Theorem 7 (The variance-covariance matrix of a random vector is the expected outer product of its deviations from its mean)</strong></span> For a <span class="math inline">\(p \times 1\)</span> <a href="./random-variables.html#def-random-variable">random vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \ldots, X_p)}^{\top}\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} &lt; \infty\)</span> for every <span class="math inline">\(i\)</span>, the <a href="#/def-cov-vec-x">variance-covariance matrix</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> <a href="https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-equality">equals</a> the <a href="./expectation.html#def-expectation-matrix">expectation of</a> the <span class="math inline">\(p \times p\)</span> <a href="https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix">matrix</a> formed by <a href="https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matrix-mult">multiplying</a> the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-column-vector">column vector</a> of <a href="#/def-deviation-pop-mean">deviations from the mean</a>, <span class="math inline">\(\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span>, by its own <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-transpose">transpose</a>:</p>
 <p><span class="math display">\[
 {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) {\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})}^{\top}\right]\mathclose{}}
 \]</span></p>
@@ -1774,9 +1310,9 @@ XY &amp;= X^3 \\
 <section class="slide level2">
 
 <div id="exm-vcov-outer-product" class="theorem example">
-<p><span class="theorem-title"><strong>Example 19 (The die-roll variance matrix as an expected outer product)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 17 (The die-roll variance matrix as an expected outer product)</strong></span> &nbsp;</p>
 <!-- no-figure: the table of the six die outcomes is the display; the result is a 2 by 2 matrix -->
-<p>Take the die roll and the vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}\)</span> of <a href="#/exm-cov-vec-x" class="quarto-xref">Example&nbsp;18</a>, with <span class="math inline">\(\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(1/2, 1/2)}^{\top}\)</span>. The <a href="#/def-deviation-pop-mean">deviation from the mean</a> <span class="math inline">\(\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> takes these values:</p>
+<p>Take the die roll and the vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}\)</span> of <a href="#/exm-cov-vec-x" class="quarto-xref">Example&nbsp;16</a>, with <span class="math inline">\(\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(1/2, 1/2)}^{\top}\)</span>. The <a href="#/def-deviation-pop-mean">deviation from the mean</a> <span class="math inline">\(\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> takes these values:</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 7%">
@@ -1836,13 +1372,13 @@ XY &amp;= X^3 \\
 {\mathbb{E}\mathopen{}\left[\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) {\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})}^{\top}\right]\mathclose{}}
 = \begin{pmatrix}1/4 &amp; 1/12 \\ 1/12 &amp; 1/4\end{pmatrix},
 \]</span></p>
-<p>which matches <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\)</span> from <a href="#/exm-cov-vec-x" class="quarto-xref">Example&nbsp;18</a>, as <a href="#/thm-vcov-outer-product" class="quarto-xref">Theorem&nbsp;10</a> says it must.</p>
+<p>which matches <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\)</span> from <a href="#/exm-cov-vec-x" class="quarto-xref">Example&nbsp;16</a>, as <a href="#/thm-vcov-outer-product" class="quarto-xref">Theorem&nbsp;7</a> says it must.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="thm-vcov-vec" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 11 (The variance matrix of a random vector is its expected self outer product minus the self outer product of its mean)</strong></span> For a <span class="math inline">\(p \times 1\)</span> <a href="./random-variables.html#def-random-variable">random vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} &lt; \infty\)</span> for every <span class="math inline">\(i\)</span>, the <a href="#/def-cov-vec-x">variance matrix</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> is the <a href="./expectation.html#def-expectation-matrix">expectation of</a> the <a href="https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-outer-product">outer product</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> with itself, minus the outer product of its <a href="./expectation.html#def-expectation-matrix">mean</a> <span class="math inline">\(\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> with itself:</p>
+<p><span class="theorem-title"><strong>Theorem 8 (The variance matrix of a random vector is its expected self outer product minus the self outer product of its mean)</strong></span> For a <span class="math inline">\(p \times 1\)</span> <a href="./random-variables.html#def-random-variable">random vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} &lt; \infty\)</span> for every <span class="math inline">\(i\)</span>, the <a href="#/def-cov-vec-x">variance matrix</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> is the <a href="./expectation.html#def-expectation-matrix">expectation of</a> the <a href="https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-outer-product">outer product</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> with itself, minus the outer product of its <a href="./expectation.html#def-expectation-matrix">mean</a> <span class="math inline">\(\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> with itself:</p>
 <p><span class="math display">\[
 {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}}^{\top}\right]\mathclose{}} - \mathopen{}\left(\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{} {\mathopen{}\left(\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}^{\top}
 \]</span></p>
@@ -1851,7 +1387,7 @@ XY &amp;= X^3 \\
 <section class="slide level2">
 
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Start from <a href="#/thm-vcov-outer-product" class="quarto-xref">Theorem&nbsp;10</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Start from <a href="#/thm-vcov-outer-product" class="quarto-xref">Theorem&nbsp;7</a>:</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}
@@ -1884,7 +1420,7 @@ XY &amp;= X^3 \\
 <section class="slide level2">
 
 <div id="thm-var-lincom" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 12 (Variance of a linear combination)</strong></span> For any vector of <a href="./random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= (X_1, \ldots, X_n)\)</span> and corresponding vector of constants <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= (a_1, \ldots, a_n)\)</span>, the <a href="#/def-variance">variance</a> of their <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination">linear combination</a> is:</p>
+<p><span class="theorem-title"><strong>Theorem 9 (Variance of a linear combination)</strong></span> For any vector of <a href="./random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= (X_1, \ldots, X_n)\)</span> and corresponding vector of constants <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= (a_1, \ldots, a_n)\)</span>, the <a href="#/def-variance">variance</a> of their <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination">linear combination</a> is:</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}
@@ -1920,17 +1456,17 @@ XY &amp;= X^3 \\
 &amp;&amp; \text{(expand the quadratic form, using the elements of } {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} \text{)}
 \end{aligned}
 \]</span></p>
-<p>The fifth step uses <a href="#/thm-vcov-outer-product" class="quarto-xref">Theorem&nbsp;10</a>, and the last step uses <a href="#/def-cov-vec-x" class="quarto-xref">Definition&nbsp;13</a>.</p>
+<p>The fifth step uses <a href="#/thm-vcov-outer-product" class="quarto-xref">Theorem&nbsp;7</a>, and the last step uses <a href="#/def-cov-vec-x" class="quarto-xref">Definition&nbsp;13</a>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="cor-var-lincom2" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 3 (Variance of a sum of two random variables)</strong></span> For any two <a href="./random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> and <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-scalar">scalars</a> <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>:</p>
+<p><span class="theorem-title"><strong>Corollary 2 (Variance of a sum of two random variables)</strong></span> For any two <a href="./random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> and <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-scalar">scalars</a> <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>:</p>
 <p><span class="math display">\[{\operatorname{Var}\mathopen{}\left(aX + bY\right)\mathclose{}} = a^2 {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + b^2 {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + 2(a \cdot b) {\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}\]</span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Apply <a href="#/thm-var-lincom" class="quarto-xref">Theorem&nbsp;12</a> with <span class="math inline">\(n=2\)</span>, <span class="math inline">\(X_1 = X\)</span>, and <span class="math inline">\(X_2 = Y\)</span>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Apply <a href="#/thm-var-lincom" class="quarto-xref">Theorem&nbsp;9</a> with <span class="math inline">\(n=2\)</span>, <span class="math inline">\(X_1 = X\)</span>, and <span class="math inline">\(X_2 = Y\)</span>:</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(aX+bY\right)\mathclose{}}
@@ -1958,11 +1494,11 @@ XY &amp;= X^3 \\
 <section class="slide level2">
 
 <div id="cor-var-sum-indpt" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 4 (Variance of a sum of independent random variables)</strong></span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="./independence.html#def-indpt">independent</a>, each <a href="./random-variables.html#def-discrete-rv">discrete</a> or <a href="./random-variables.html#def-continuous-rv">continuous</a>, with <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} &lt; \infty\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} &lt; \infty\)</span>, then:</p>
+<p><span class="theorem-title"><strong>Corollary 3 (Variance of a sum of independent random variables)</strong></span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="./independence.html#def-indpt">independent</a>, each <a href="./random-variables.html#def-discrete-rv">discrete</a> or <a href="./random-variables.html#def-continuous-rv">continuous</a>, with <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} &lt; \infty\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} &lt; \infty\)</span>, then:</p>
 <p><span class="math display">\[{\operatorname{Var}\mathopen{}\left(X + Y\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\]</span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-indpt-uncorrelated" class="quarto-xref">Theorem&nbsp;8</a>, <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0\)</span>. Applying <a href="#/cor-var-lincom2" class="quarto-xref">Corollary&nbsp;3</a> with</p>
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-indpt-uncorrelated" class="quarto-xref">Theorem&nbsp;5</a>, <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0\)</span>. Applying <a href="#/cor-var-lincom2" class="quarto-xref">Corollary&nbsp;2</a> with</p>
 <p><span class="math display">\[
 \begin{aligned}
 a &amp;= b \\
@@ -1982,7 +1518,7 @@ a &amp;= b \\
 \]</span></p>
 </div>
 <aside class="notes proof remark">
-<p><span class="proof-title"><em>Remark</em>. </span><a href="#/cor-var-lincom2" class="quarto-xref">Corollary&nbsp;3</a> is why two variables’ <a href="#/def-cov">covariance</a> matters for combining them: the covariance <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-term">term</a> is what separates the <a href="#/def-variance">variance</a> of their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> from the sum of their variances, and <a href="#/cor-var-sum-indpt" class="quarto-xref">Corollary&nbsp;4</a> is the case where that term is 0.</p>
+<p><span class="proof-title"><em>Remark</em>. </span><a href="#/cor-var-lincom2" class="quarto-xref">Corollary&nbsp;2</a> is why two variables’ <a href="#/def-cov">covariance</a> matters for combining them: the covariance <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-term">term</a> is what separates the <a href="#/def-variance">variance</a> of their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> from the sum of their variances, and <a href="#/cor-var-sum-indpt" class="quarto-xref">Corollary&nbsp;3</a> is the case where that term is 0.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1998,7 +1534,7 @@ a &amp;= b \\
 <section class="slide level2">
 
 <div id="thm-vcov-psd" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 13 (A variance matrix is symmetric and positive semidefinite)</strong></span> For a <span class="math inline">\(p \times 1\)</span> random vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \ldots, X_p)}^{\top}\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} &lt; \infty\)</span> for every <span class="math inline">\(i\)</span>, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\)</span> is <a href="https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a> and <a href="https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-semidefinite">positive semidefinite</a>: for every <span class="math inline">\(p \times 1\)</span> vector of constants <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span>,</p>
+<p><span class="theorem-title"><strong>Theorem 10 (A variance matrix is symmetric and positive semidefinite)</strong></span> For a <span class="math inline">\(p \times 1\)</span> random vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \ldots, X_p)}^{\top}\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} &lt; \infty\)</span> for every <span class="math inline">\(i\)</span>, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\)</span> is <a href="https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a> and <a href="https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-semidefinite">positive semidefinite</a>: for every <span class="math inline">\(p \times 1\)</span> vector of constants <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span>,</p>
 <p><span class="math display">\[{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \ge 0\]</span></p>
 </div>
 <div class="proof">
@@ -2027,13 +1563,13 @@ a &amp;= b \\
 &amp;&amp; \text{(} (Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}})^2 \ge 0 \text{)}
 \end{aligned}
 \]</span></p>
-<p>The first step is <a href="#/thm-var-lincom" class="quarto-xref">Theorem&nbsp;12</a>. The last step holds because a <a href="./random-variables.html#def-random-variable">random variable</a> that is never negative <!-- check-term-links: allow --> has a non-negative <a href="./expectation.html#def-expectation">expectation</a>: in the <a href="./random-variables.html#def-discrete-rv">discrete</a> and <a href="./random-variables.html#def-continuous-rv">continuous</a> cases of the <!-- check-term-links: allow --> <a href="./expectation.html#def-expectation">definition of expectation</a>, every term of the sum, or the integrand, is non-negative (for the general case, see <span class="citation" data-cites="billingsley1995probability">Billingsley <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>).</p>
+<p>The first step is <a href="#/thm-var-lincom" class="quarto-xref">Theorem&nbsp;9</a>. The last step holds because a <a href="./random-variables.html#def-random-variable">random variable</a> that is never negative <!-- check-term-links: allow --> has a non-negative <a href="./expectation.html#def-expectation">expectation</a>: in the <a href="./random-variables.html#def-discrete-rv">discrete</a> and <a href="./random-variables.html#def-continuous-rv">continuous</a> cases of the <!-- check-term-links: allow --> <a href="./expectation.html#def-expectation">definition of expectation</a>, every term of the sum, or the integrand, is non-negative (for the general case, see <span class="citation" data-cites="billingsley1995probability">Billingsley <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>).</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="exm-vcov-psd" class="theorem example">
-<p><span class="theorem-title"><strong>Example 20 (Two variance matrices that differ only in sign)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}\)</span> be equally likely to be each of the four points</p>
+<p><span class="theorem-title"><strong>Example 18 (Two variance matrices that differ only in sign)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}\)</span> be equally likely to be each of the four points</p>
 <p><span class="math display">\[D_1 = {\mathopen{}\left\{(-5, 1),\ (0, -1),\ (0, 1),\ (5, -1)\right\}\mathclose{}},\]</span></p>
 <p>and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}'\)</span> be equally likely to be each of the four points</p>
 <p><span class="math display">\[D_2 = {\mathopen{}\left\{(5, 1),\ (0, -1),\ (0, 1),\ (-5, -1)\right\}\mathclose{}}.\]</span></p>
@@ -2066,13 +1602,13 @@ a &amp;= b \\
 &amp;= 2.5.
 \end{aligned}
 \]</span></p>
-<p>Since the <a href="./expectation.html#def-expectation">means</a> are 0, <a href="#/def-cov-vec-x" class="quarto-xref">Definition&nbsp;13</a> and <a href="#/thm-alt-cov" class="quarto-xref">Theorem&nbsp;7</a> give:</p>
+<p>Since the <a href="./expectation.html#def-expectation">means</a> are 0, <a href="#/def-cov-vec-x" class="quarto-xref">Definition&nbsp;13</a> and <a href="#/thm-alt-cov" class="quarto-xref">Theorem&nbsp;4</a> give:</p>
 <p><span class="math display">\[
 {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = \begin{pmatrix}12.5 &amp; -2.5 \\ -2.5 &amp; 1\end{pmatrix},
 \qquad
 {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}'\right)\mathclose{}} = \begin{pmatrix}12.5 &amp; 2.5 \\ 2.5 &amp; 1\end{pmatrix}.
 \]</span></p>
-<p>Both are symmetric. <a href="#/thm-var-lincom" class="quarto-xref">Theorem&nbsp;12</a> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= {(1, 1)}^{\top}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= {(1, -1)}^{\top}\)</span> gives:</p>
+<p>Both are symmetric. <a href="#/thm-var-lincom" class="quarto-xref">Theorem&nbsp;9</a> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= {(1, 1)}^{\top}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= {(1, -1)}^{\top}\)</span> gives:</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(X_1 + X_2\right)\mathclose{}} &amp;= 12.5 + 1 + 2(-2.5) &amp;
@@ -2089,27 +1625,27 @@ a &amp;= b \\
 <div class="cell">
 <details class="code-fold">
 <summary>[Code]</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>x1_d1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">5</span>)</span>
-<span id="cb7-2"><a aria-label="2"></a>x1_d2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="sc">-</span><span class="dv">5</span>)</span>
-<span id="cb7-3"><a aria-label="3"></a>x2_both <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>)</span>
-<span id="cb7-4"><a aria-label="4"></a>d1 <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x1 =</span> x1_d1, <span class="at">x2 =</span> x2_both, <span class="at">set =</span> <span class="st">"D1"</span>)</span>
-<span id="cb7-5"><a aria-label="5"></a>d2 <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x1 =</span> x1_d2, <span class="at">x2 =</span> x2_both, <span class="at">set =</span> <span class="st">"D2"</span>)</span>
-<span id="cb7-6"><a aria-label="6"></a>points <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(d1, d2)</span>
-<span id="cb7-7"><a aria-label="7"></a>points <span class="sc">|&gt;</span></span>
-<span id="cb7-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb7-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
-<span id="cb7-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb7-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(set)) <span class="sc">+</span></span>
-<span id="cb7-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"X1"</span>, <span class="at">y =</span> <span class="st">"X2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>x1_d1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">5</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a>x1_d2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="sc">-</span><span class="dv">5</span>)</span>
+<span id="cb3-3"><a aria-label="3"></a>x2_both <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb3-4"><a aria-label="4"></a>d1 <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x1 =</span> x1_d1, <span class="at">x2 =</span> x2_both, <span class="at">set =</span> <span class="st">"D1"</span>)</span>
+<span id="cb3-5"><a aria-label="5"></a>d2 <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x1 =</span> x1_d2, <span class="at">x2 =</span> x2_both, <span class="at">set =</span> <span class="st">"D2"</span>)</span>
+<span id="cb3-6"><a aria-label="6"></a>points <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(d1, d2)</span>
+<span id="cb3-7"><a aria-label="7"></a>points <span class="sc">|&gt;</span></span>
+<span id="cb3-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
+<span id="cb3-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb3-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(set)) <span class="sc">+</span></span>
+<span id="cb3-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"X1"</span>, <span class="at">y =</span> <span class="st">"X2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-vcov-psd-points" class="quarto-float quarto-figure quarto-figure-center" alt="Two scatter plots of four points each, with X1 from -5 to 5 on the horizontal axis and X2 from -1 to 1 on the vertical axis. In the left panel the outer points (-5, 1) and (5, -1) slope down from left to right; in the right panel the outer points (-5, -1) and (5, 1) slope up from left to right. The two middle points (0, -1) and (0, 1) are the same in both panels.">
 <figure class="quarto-float quarto-float-fig">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-vcov-psd-points-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: The four equally likely points of X (set D1, left) and of X’ (set D2, right).
+Figure&nbsp;2: The four equally likely points of X (set D1, left) and of X’ (set D2, right).
 </figcaption>
 <div aria-describedby="fig-vcov-psd-points-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="variance-covariance_files/figure-html/fig-vcov-psd-points-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;3: The four equally likely points of X (set D1, left) and of X’ (set D2, right)."><img data-src="variance-covariance_files/figure-html/fig-vcov-psd-points-1.png" alt="Two scatter plots of four points each, with X1 from -5 to 5 on the horizontal axis and X2 from -1 to 1 on the vertical axis. In the left panel the outer points (-5, 1) and (5, -1) slope down from left to right; in the right panel the outer points (-5, -1) and (5, 1) slope up from left to right. The two middle points (0, -1) and (0, 1) are the same in both panels." width="576"></a>
+<a href="variance-covariance_files/figure-html/fig-vcov-psd-points-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: The four equally likely points of X (set D1, left) and of X’ (set D2, right)."><img data-src="variance-covariance_files/figure-html/fig-vcov-psd-points-1.png" alt="Two scatter plots of four points each, with X1 from -5 to 5 on the horizontal axis and X2 from -1 to 1 on the vertical axis. In the left panel the outer points (-5, 1) and (5, -1) slope down from left to right; in the right panel the outer points (-5, -1) and (5, 1) slope up from left to right. The two middle points (0, -1) and (0, 1) are the same in both panels." width="576"></a>
 </div>
 </figure>
 </div>
@@ -2133,7 +1669,7 @@ Figure&nbsp;3: The four equally likely points of X (set D1, left) and of X’ (s
 <section class="slide level2">
 
 <div id="exm-vcov-singular" class="theorem example">
-<p><span class="theorem-title"><strong>Example 21 (A variance matrix that is not positive definite)</strong></span> Let <span class="math inline">\(X_1\)</span> have <a href="#/def-variance">variance</a> <span class="math inline">\(\sigma^2&gt; 0\)</span>, and let <span class="math inline">\(X_2 = X_1\)</span>. Every <a href="#/def-cov">covariance</a> in <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}\)</span> is <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_1, X_1\right)\mathclose{}} = \sigma^2\)</span> by <a href="#/lem-cov-xx" class="quarto-xref">Lemma&nbsp;2</a>, so:</p>
+<p><span class="theorem-title"><strong>Example 19 (A variance matrix that is not positive definite)</strong></span> Let <span class="math inline">\(X_1\)</span> have <a href="#/def-variance">variance</a> <span class="math inline">\(\sigma^2&gt; 0\)</span>, and let <span class="math inline">\(X_2 = X_1\)</span>. Every <a href="#/def-cov">covariance</a> in <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}\)</span> is <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_1, X_1\right)\mathclose{}} = \sigma^2\)</span> by <a href="#/lem-cov-xx" class="quarto-xref">Lemma&nbsp;2</a>, so:</p>
 <p><span class="math display">\[
 {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = \sigma^2\begin{pmatrix}1 &amp; 1 \\ 1 &amp; 1\end{pmatrix}.
 \]</span></p>
@@ -2151,7 +1687,7 @@ Figure&nbsp;3: The four equally likely points of X (set D1, left) and of X’ (s
 <section class="slide level2">
 
 <div id="cor-vcov-indpt-diagonal" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 5 (Independent components give a diagonal variance matrix)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \ldots, X_p)}^{\top}\)</span> be a random vector whose components are each <a href="./random-variables.html#def-discrete-rv">discrete</a> or <a href="./random-variables.html#def-continuous-rv">continuous</a>, <!-- check-term-links: allow --> with:</p>
+<p><span class="theorem-title"><strong>Corollary 4 (Independent components give a diagonal variance matrix)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \ldots, X_p)}^{\top}\)</span> be a random vector whose components are each <a href="./random-variables.html#def-discrete-rv">discrete</a> or <a href="./random-variables.html#def-continuous-rv">continuous</a>, <!-- check-term-links: allow --> with:</p>
 <ul>
 <li><span class="math inline">\({\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} &lt; \infty\)</span> for every <span class="math inline">\(i\)</span>, and</li>
 <li><span class="math inline">\(X_i\)</span> and <span class="math inline">\(X_j\)</span> <a href="./independence.html#def-indpt">independent</a> for every <span class="math inline">\(i \neq j\)</span>.</li>
@@ -2159,7 +1695,7 @@ Figure&nbsp;3: The four equally likely points of X (set D1, left) and of X’ (s
 <p>Then <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\)</span> is <a href="https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix">diagonal</a>, with diagonal elements <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X_1\right)\mathclose{}}, \ldots, {\operatorname{Var}\mathopen{}\left(X_p\right)\mathclose{}}\)</span>.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/def-cov-vec-x" class="quarto-xref">Definition&nbsp;13</a>, the <span class="math inline">\((i,j)\)</span>-th element of <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\)</span> is <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}}\)</span>. For <span class="math inline">\(i \neq j\)</span>, <span class="math inline">\(X_i\)</span> and <span class="math inline">\(X_j\)</span> are <a href="./independence.html#def-indpt">independent</a>, so <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}} = 0\)</span> by <a href="#/thm-indpt-uncorrelated" class="quarto-xref">Theorem&nbsp;8</a>. The <span class="math inline">\((i,i)\)</span>-th element is <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_i, X_i\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}}\)</span> by <a href="#/lem-cov-xx" class="quarto-xref">Lemma&nbsp;2</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/def-cov-vec-x" class="quarto-xref">Definition&nbsp;13</a>, the <span class="math inline">\((i,j)\)</span>-th element of <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\)</span> is <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}}\)</span>. For <span class="math inline">\(i \neq j\)</span>, <span class="math inline">\(X_i\)</span> and <span class="math inline">\(X_j\)</span> are <a href="./independence.html#def-indpt">independent</a>, so <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}} = 0\)</span> by <a href="#/thm-indpt-uncorrelated" class="quarto-xref">Theorem&nbsp;5</a>. The <span class="math inline">\((i,i)\)</span>-th element is <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_i, X_i\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}}\)</span> by <a href="#/lem-cov-xx" class="quarto-xref">Lemma&nbsp;2</a>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -2168,19 +1704,19 @@ Figure&nbsp;3: The four equally likely points of X (set D1, left) and of X’ (s
 <p><span class="theorem-title"><strong>Definition 14 (Concentration matrix, precision matrix)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> be a <span class="math inline">\(p \times 1\)</span> <a href="./random-variables.html#def-random-variable">random vector</a> whose <a href="#/def-cov-vec-x">variance matrix</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\)</span> <a href="https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite">is positive definite</a>. The <strong>concentration matrix</strong> <span class="math inline">\(\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> is the <a href="https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse">inverse</a> of <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\)</span>:</p>
 <p><span id="eq-def-precision-matrix"><span class="math display">\[
 \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) \stackrel{\text{def}}{=}{\mathopen{}\left({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\right)\mathclose{}}^{-1}.
-\tag{3}\]</span></span></p>
+\tag{1}\]</span></span></p>
 <p>The concentration matrix is also called the <strong>precision matrix</strong> <span class="citation" data-cites="wikipedia_precision_statistics"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="exm-precision-matrix" class="theorem example">
-<p><span class="theorem-title"><strong>Example 22 (The concentration matrix of two standardized variables)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 20 (The concentration matrix of two standardized variables)</strong></span> &nbsp;</p>
 <!-- no-figure: a single 2 x 2 matrix and its inverse; nothing to plot -->
 <p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}\)</span> be a <a href="./random-variables.html#def-random-variable">random vector</a>, with any <a href="./random-variables.html#def-distribution">joint distribution</a>, whose <a href="#/def-cov-vec-x">variance matrix</a> is</p>
 <p><span id="eq-exm-precision-matrix-vcov"><span class="math display">\[
 {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = \begin{pmatrix}1 &amp; \rho \\ \rho &amp; 1\end{pmatrix}
-\tag{4}\]</span></span></p>
+\tag{2}\]</span></span></p>
 <p>with <span class="math inline">\(\mathopen{}\left|\rho\right|\mathclose{} &lt; 1\)</span>, so that <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> each have <a href="#/def-variance">variance</a> 1 and <a href="#/def-correlation">correlation</a> <span class="math inline">\(\rho\)</span>. This <a href="https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix">matrix</a> <a href="https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite">is positive definite</a>: for every nonzero vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= {(a_1, a_2)}^{\top}\)</span>,</p>
 <p><span id="eq-exm-precision-matrix-pd"><span class="math display">\[
 \begin{aligned}
@@ -2192,11 +1728,11 @@ Figure&nbsp;3: The four equally likely points of X (set D1, left) and of X’ (s
 &amp;&gt; 0
 &amp;&amp; \text{(} 1 - \rho^2 &gt; 0 \text{, and } a_2 = 0 \text{ forces } a_1 \ne 0 \text{)}
 \end{aligned}
-\tag{5}\]</span></span></p>
+\tag{3}\]</span></span></p>
 <p>Its <a href="#/def-precision-matrix">concentration matrix</a> is</p>
 <p><span id="eq-exm-precision-matrix"><span class="math display">\[
 \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \frac{1}{1 - \rho^2} \begin{pmatrix}1 &amp; -\rho \\ -\rho &amp; 1\end{pmatrix}.
-\tag{6}\]</span></span></p>
+\tag{4}\]</span></span></p>
 <p>This <a href="https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix">matrix</a> is the <a href="https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse">inverse</a> of <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\)</span>, because</p>
 <p><span id="eq-exm-precision-matrix-check"><span class="math display">\[
 \begin{aligned}
@@ -2206,23 +1742,23 @@ Figure&nbsp;3: The four equally likely points of X (set D1, left) and of X’ (s
 &amp;= \mathbf{I}_2
 &amp;&amp; \text{(simplify)}
 \end{aligned}
-\tag{7}\]</span></span></p>
+\tag{5}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-off-diagonal-entry">off-diagonal entries</a> have the opposite sign of <span class="math inline">\(\rho\)</span>. Each <a href="https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-diagonal-entry">diagonal entry</a>, <span class="math inline">\(1 / (1 - \rho^2)\)</span>, is at least the <a href="#/def-precision">precision</a> <span class="math inline">\(1 / {\operatorname{Var}\mathopen{}\left(X_1\right)\mathclose{}} = 1\)</span> of <span class="math inline">\(X_1\)</span> alone, and it grows indefinitely as <span class="math inline">\(\mathopen{}\left|\rho\right|\mathclose{} \to 1\)</span>. If <span class="math inline">\(\rho = 0\)</span>, then <span class="math inline">\(\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})\)</span> is the <a href="https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-identity-matrix">identity matrix</a>, which is <a href="https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix">diagonal</a> like <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\)</span> (compare <a href="#/cor-vcov-indpt-diagonal">independent components give a diagonal variance matrix</a>).</p>
 </div>
 <div id="rem-precision-concentration" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (The precision is the one-variable concentration matrix). </span>When <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> has a single element (<span class="math inline">\(p = 1\)</span>), its <a href="#/def-cov-vec-x">variance matrix</a> is the <span class="math inline">\(1 \times 1\)</span> <a href="https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix">matrix</a> holding <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X_1\right)\mathclose{}}\)</span>, so its <a href="#/def-precision-matrix">concentration matrix</a> is the <span class="math inline">\(1 \times 1\)</span> matrix holding the <a href="#/def-precision">precision</a> <span class="math inline">\(\kappa(X_1)\)</span> <span class="citation" data-cites="wikipedia_precision_statistics"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. This one-variable case is why the precision and the concentration matrix are written with one letter in its Greek and Latin forms, <span class="math inline">\(\kappa\)</span> and <span class="math inline">\(\mathbf{K}\)</span>. Sources do not usually call the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-scalar">scalar</a> precision a “concentration”, but some call a parameter that plays the role of a precision a concentration parameter: the concentration parameter of the von Mises <a href="./random-variables.html#def-distribution">distribution</a> “is analogous to the inverse <a href="#/def-variance">variance</a> (precision) for the Gaussian” <!-- check-term-links: allow: verbatim Bishop quote, where inverse means reciprocal --> <span class="citation" data-cites="bishop2006prml"><a href="#/references" role="doc-biblioref" onclick="">[6, Sec. 2.3.8]</a>, page 108</span>.</p>
+<p><span class="proof-title"><em>Remark 1</em> (The precision is the one-variable concentration matrix). </span>When <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> has a single element (<span class="math inline">\(p = 1\)</span>), its <a href="#/def-cov-vec-x">variance matrix</a> is the <span class="math inline">\(1 \times 1\)</span> <a href="https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix">matrix</a> holding <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X_1\right)\mathclose{}}\)</span>, so its <a href="#/def-precision-matrix">concentration matrix</a> is the <span class="math inline">\(1 \times 1\)</span> matrix holding the <a href="#/def-precision">precision</a> <span class="math inline">\(\kappa(X_1)\)</span> <span class="citation" data-cites="wikipedia_precision_statistics"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. This one-variable case is why the precision and the concentration matrix are written with one letter in its Greek and Latin forms, <span class="math inline">\(\kappa\)</span> and <span class="math inline">\(\mathbf{K}\)</span>. Sources do not usually call the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-scalar">scalar</a> precision a “concentration”, but some call a parameter that plays the role of a precision a concentration parameter: the concentration parameter of the von Mises <a href="./random-variables.html#def-distribution">distribution</a> “is analogous to the inverse <a href="#/def-variance">variance</a> (precision) for the Gaussian” <!-- check-term-links: allow: verbatim Bishop quote, where inverse means reciprocal --> <span class="citation" data-cites="bishop2006prml"><a href="#/references" role="doc-biblioref" onclick="">[6, Sec. 2.3.8]</a>, page 108</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="thm-cor-bounds" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 14 (Correlation lies between <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span>)</strong></span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have finite, positive <a href="#/def-variance">variances</a>, then their <a href="#/def-correlation">correlation</a> lies in <span class="math inline">\([-1, 1]\)</span> <span class="citation" data-cites="CaseBerg01"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>:</p>
+<p><span class="theorem-title"><strong>Theorem 11 (Correlation lies between <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span>)</strong></span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have finite, positive <a href="#/def-variance">variances</a>, then their <a href="#/def-correlation">correlation</a> lies in <span class="math inline">\([-1, 1]\)</span> <span class="citation" data-cites="CaseBerg01"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>:</p>
 <p><span class="math display">\[-1 \le {\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} \le 1\]</span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(\sigma_X\)</span> and <span class="math inline">\(\sigma_Y\)</span> for the <a href="#/def-sd">standard deviations</a>,</p>
 <p><span class="math display">\[\sigma_X \stackrel{\text{def}}{=}{\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}} &gt; 0, \qquad \sigma_Y \stackrel{\text{def}}{=}{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}} &gt; 0,\]</span></p>
-<p>and take either sign <span class="math inline">\(\pm\)</span> throughout. A <a href="#/def-variance">variance</a> is the <a href="./expectation.html#def-expectation">expectation</a> of a squared <a href="#/def-deviation">deviation</a>, a non-negative <a href="./random-variables.html#def-random-variable">random variable</a>, so it is non-negative. Applying <a href="#/cor-var-lincom2" class="quarto-xref">Corollary&nbsp;3</a> with <span class="math inline">\(a = 1/\sigma_X\)</span> and <span class="math inline">\(b = \pm 1/\sigma_Y\)</span>:</p>
+<p>and take either sign <span class="math inline">\(\pm\)</span> throughout. A <a href="#/def-variance">variance</a> is the <a href="./expectation.html#def-expectation">expectation</a> of a squared <a href="#/def-deviation">deviation</a>, a non-negative <a href="./random-variables.html#def-random-variable">random variable</a>, so it is non-negative. Applying <a href="#/cor-var-lincom2" class="quarto-xref">Corollary&nbsp;2</a> with <span class="math inline">\(a = 1/\sigma_X\)</span> and <span class="math inline">\(b = \pm 1/\sigma_Y\)</span>:</p>
 <p><span class="math display">\[
 \begin{aligned}
 0
@@ -2242,90 +1778,90 @@ Figure&nbsp;3: The four equally likely points of X (set D1, left) and of X’ (s
 <section class="slide level2">
 
 <div id="exm-cor-auto" class="theorem example">
-<p><span class="theorem-title"><strong>Example 23 (Correlation of horsepower and fuel economy)</strong></span> The Auto data record the horsepower and fuel economy (miles per gallon) of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book <em>An Introduction to Statistical Learning</em>, in the Python package <a href="https://islp.readthedocs.io/"><code>ISLP</code></a> (<code>ISLP.load_data("Auto")</code>) and the R package <a href="https://cran.r-project.org/package=ISLR2"><code>ISLR2</code></a> (<code>ISLR2::Auto</code>). This site has a copy at <a href="data/auto.csv"><code>data/auto.csv</code></a>, and both code tabs below read that file.</p>
+<p><span class="theorem-title"><strong>Example 21 (Correlation of horsepower and fuel economy)</strong></span> The Auto data record the horsepower and fuel economy (miles per gallon) of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book <em>An Introduction to Statistical Learning</em>, in the Python package <a href="https://islp.readthedocs.io/"><code>ISLP</code></a> (<code>ISLP.load_data("Auto")</code>) and the R package <a href="https://cran.r-project.org/package=ISLR2"><code>ISLR2</code></a> (<code>ISLR2::Auto</code>). This site has a copy at <a href="data/auto.csv"><code>data/auto.csv</code></a>, and both code tabs below read that file.</p>
 <p>Choose one car at random, each with the same <a href="./probability-basics.html#def-probability">probability</a>, <!-- check-term-links: allow --> and let <span class="math inline">\(X\)</span> be its horsepower and <span class="math inline">\(Y\)</span> its miles per gallon. Then each <a href="./expectation.html#def-expectation">expectation</a> in the definitions of the <a href="#/def-variance">variance</a> and the <a href="#/def-cov">covariance</a> is an average over the cars in the data, <!-- check-term-links: allow --> and <a href="#/def-correlation" class="quarto-xref">Definition&nbsp;10</a> gives their <a href="#/def-correlation">correlation</a>. The code below computes each part of the definition directly.</p>
 <div class="panel-tabset">
-<ul id="tabset-3" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-3-1">Python</a></li><li><a href="#tabset-3-2">R</a></li></ul>
+<ul id="tabset-2" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-2-1">Python</a></li><li><a href="#tabset-2-2">R</a></li></ul>
 <div class="tab-content">
-<div id="tabset-3-1">
+<div id="tabset-2-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb8-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb8-3"><a aria-label="3"></a></span>
-<span id="cb8-4"><a aria-label="4"></a>auto <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)</span>
-<span id="cb8-5"><a aria-label="5"></a>x <span class="op">=</span> auto[<span class="st">"horsepower"</span>].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
-<span id="cb8-6"><a aria-label="6"></a>y <span class="op">=</span> auto[<span class="st">"mpg"</span>].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
-<span id="cb8-7"><a aria-label="7"></a></span>
-<span id="cb8-8"><a aria-label="8"></a>cov_xy <span class="op">=</span> np.mean((x <span class="op">-</span> x.mean()) <span class="op">*</span> (y <span class="op">-</span> y.mean()))</span>
-<span id="cb8-9"><a aria-label="9"></a>sd_x <span class="op">=</span> np.sqrt(np.mean((x <span class="op">-</span> x.mean()) <span class="op">**</span> <span class="dv">2</span>))</span>
-<span id="cb8-10"><a aria-label="10"></a>sd_y <span class="op">=</span> np.sqrt(np.mean((y <span class="op">-</span> y.mean()) <span class="op">**</span> <span class="dv">2</span>))</span>
-<span id="cb8-11"><a aria-label="11"></a></span>
-<span id="cb8-12"><a aria-label="12"></a>pd.Series({</span>
-<span id="cb8-13"><a aria-label="13"></a>    <span class="st">"Cov(X, Y)"</span>: cov_xy,</span>
-<span id="cb8-14"><a aria-label="14"></a>    <span class="st">"SD(X)"</span>: sd_x,</span>
-<span id="cb8-15"><a aria-label="15"></a>    <span class="st">"SD(Y)"</span>: sd_y,</span>
-<span id="cb8-16"><a aria-label="16"></a>    <span class="st">"Cor(X, Y)"</span>: cov_xy <span class="op">/</span> (sd_x <span class="op">*</span> sd_y),</span>
-<span id="cb8-17"><a aria-label="17"></a>})</span>
-<span id="cb8-18"><a aria-label="18"></a><span class="co">#&gt; Cov(X, Y)   -233.261349</span></span>
-<span id="cb8-19"><a aria-label="19"></a><span class="co">#&gt; SD(X)         38.442033</span></span>
-<span id="cb8-20"><a aria-label="20"></a><span class="co">#&gt; SD(Y)          7.795046</span></span>
-<span id="cb8-21"><a aria-label="21"></a><span class="co">#&gt; Cor(X, Y)     -0.778427</span></span>
-<span id="cb8-22"><a aria-label="22"></a><span class="co">#&gt; dtype: float64</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb4-3"><a aria-label="3"></a></span>
+<span id="cb4-4"><a aria-label="4"></a>auto <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)</span>
+<span id="cb4-5"><a aria-label="5"></a>x <span class="op">=</span> auto[<span class="st">"horsepower"</span>].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb4-6"><a aria-label="6"></a>y <span class="op">=</span> auto[<span class="st">"mpg"</span>].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb4-7"><a aria-label="7"></a></span>
+<span id="cb4-8"><a aria-label="8"></a>cov_xy <span class="op">=</span> np.mean((x <span class="op">-</span> x.mean()) <span class="op">*</span> (y <span class="op">-</span> y.mean()))</span>
+<span id="cb4-9"><a aria-label="9"></a>sd_x <span class="op">=</span> np.sqrt(np.mean((x <span class="op">-</span> x.mean()) <span class="op">**</span> <span class="dv">2</span>))</span>
+<span id="cb4-10"><a aria-label="10"></a>sd_y <span class="op">=</span> np.sqrt(np.mean((y <span class="op">-</span> y.mean()) <span class="op">**</span> <span class="dv">2</span>))</span>
+<span id="cb4-11"><a aria-label="11"></a></span>
+<span id="cb4-12"><a aria-label="12"></a>pd.Series({</span>
+<span id="cb4-13"><a aria-label="13"></a>    <span class="st">"Cov(X, Y)"</span>: cov_xy,</span>
+<span id="cb4-14"><a aria-label="14"></a>    <span class="st">"SD(X)"</span>: sd_x,</span>
+<span id="cb4-15"><a aria-label="15"></a>    <span class="st">"SD(Y)"</span>: sd_y,</span>
+<span id="cb4-16"><a aria-label="16"></a>    <span class="st">"Cor(X, Y)"</span>: cov_xy <span class="op">/</span> (sd_x <span class="op">*</span> sd_y),</span>
+<span id="cb4-17"><a aria-label="17"></a>})</span>
+<span id="cb4-18"><a aria-label="18"></a><span class="co">#&gt; Cov(X, Y)   -233.261349</span></span>
+<span id="cb4-19"><a aria-label="19"></a><span class="co">#&gt; SD(X)         38.442033</span></span>
+<span id="cb4-20"><a aria-label="20"></a><span class="co">#&gt; SD(Y)          7.795046</span></span>
+<span id="cb4-21"><a aria-label="21"></a><span class="co">#&gt; Cor(X, Y)     -0.778427</span></span>
+<span id="cb4-22"><a aria-label="22"></a><span class="co">#&gt; dtype: float64</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div id="tabset-3-2">
+<div id="tabset-2-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/auto.csv"</span>)</span>
-<span id="cb9-2"><a aria-label="2"></a>x <span class="ot">&lt;-</span> auto<span class="sc">$</span>horsepower</span>
-<span id="cb9-3"><a aria-label="3"></a>y <span class="ot">&lt;-</span> auto<span class="sc">$</span>mpg</span>
-<span id="cb9-4"><a aria-label="4"></a></span>
-<span id="cb9-5"><a aria-label="5"></a>cov_xy <span class="ot">&lt;-</span> <span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x)) <span class="sc">*</span> (y <span class="sc">-</span> <span class="fu">mean</span>(y)))</span>
-<span id="cb9-6"><a aria-label="6"></a>sd_x <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb9-7"><a aria-label="7"></a>sd_y <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((y <span class="sc">-</span> <span class="fu">mean</span>(y))<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb9-8"><a aria-label="8"></a></span>
-<span id="cb9-9"><a aria-label="9"></a><span class="fu">c</span>(</span>
-<span id="cb9-10"><a aria-label="10"></a>  <span class="st">"Cov(X, Y)"</span> <span class="ot">=</span> cov_xy,</span>
-<span id="cb9-11"><a aria-label="11"></a>  <span class="st">"SD(X)"</span> <span class="ot">=</span> sd_x,</span>
-<span id="cb9-12"><a aria-label="12"></a>  <span class="st">"SD(Y)"</span> <span class="ot">=</span> sd_y,</span>
-<span id="cb9-13"><a aria-label="13"></a>  <span class="st">"Cor(X, Y)"</span> <span class="ot">=</span> cov_xy <span class="sc">/</span> (sd_x <span class="sc">*</span> sd_y)</span>
-<span id="cb9-14"><a aria-label="14"></a>)</span>
-<span id="cb9-15"><a aria-label="15"></a><span class="co">#&gt;    Cov(X, Y)        SD(X)        SD(Y)    Cor(X, Y) </span></span>
-<span id="cb9-16"><a aria-label="16"></a><span class="co">#&gt; -233.2613494   38.4420327    7.7950458   -0.7784268</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/auto.csv"</span>)</span>
+<span id="cb5-2"><a aria-label="2"></a>x <span class="ot">&lt;-</span> auto<span class="sc">$</span>horsepower</span>
+<span id="cb5-3"><a aria-label="3"></a>y <span class="ot">&lt;-</span> auto<span class="sc">$</span>mpg</span>
+<span id="cb5-4"><a aria-label="4"></a></span>
+<span id="cb5-5"><a aria-label="5"></a>cov_xy <span class="ot">&lt;-</span> <span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x)) <span class="sc">*</span> (y <span class="sc">-</span> <span class="fu">mean</span>(y)))</span>
+<span id="cb5-6"><a aria-label="6"></a>sd_x <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb5-7"><a aria-label="7"></a>sd_y <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((y <span class="sc">-</span> <span class="fu">mean</span>(y))<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb5-8"><a aria-label="8"></a></span>
+<span id="cb5-9"><a aria-label="9"></a><span class="fu">c</span>(</span>
+<span id="cb5-10"><a aria-label="10"></a>  <span class="st">"Cov(X, Y)"</span> <span class="ot">=</span> cov_xy,</span>
+<span id="cb5-11"><a aria-label="11"></a>  <span class="st">"SD(X)"</span> <span class="ot">=</span> sd_x,</span>
+<span id="cb5-12"><a aria-label="12"></a>  <span class="st">"SD(Y)"</span> <span class="ot">=</span> sd_y,</span>
+<span id="cb5-13"><a aria-label="13"></a>  <span class="st">"Cor(X, Y)"</span> <span class="ot">=</span> cov_xy <span class="sc">/</span> (sd_x <span class="sc">*</span> sd_y)</span>
+<span id="cb5-14"><a aria-label="14"></a>)</span>
+<span id="cb5-15"><a aria-label="15"></a><span class="co">#&gt;    Cov(X, Y)        SD(X)        SD(Y)    Cor(X, Y) </span></span>
+<span id="cb5-16"><a aria-label="16"></a><span class="co">#&gt; -233.2613494   38.4420327    7.7950458   -0.7784268</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
-<p><a href="#/fig-cor-auto" class="quarto-xref">Figure&nbsp;4</a> plots each car’s miles per gallon against its horsepower.</p>
+<p><a href="#/fig-cor-auto" class="quarto-xref">Figure&nbsp;3</a> plots each car’s miles per gallon against its horsepower.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>[Code]</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(x, y) <span class="sc">|&gt;</span></span>
-<span id="cb10-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y)) <span class="sc">+</span></span>
-<span id="cb10-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb10-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"horsepower"</span>, <span class="at">y =</span> <span class="st">"miles per gallon"</span>) <span class="sc">+</span></span>
-<span id="cb10-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(x, y) <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y)) <span class="sc">+</span></span>
+<span id="cb6-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb6-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"horsepower"</span>, <span class="at">y =</span> <span class="st">"miles per gallon"</span>) <span class="sc">+</span></span>
+<span id="cb6-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-cor-auto" class="quarto-float quarto-figure quarto-figure-center" alt="A scatter plot of miles per gallon on the vertical axis against horsepower on the horizontal axis. The points slope downward from the upper left to the lower right and curve toward a flat floor.">
 <figure class="quarto-float quarto-float-fig">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cor-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Miles per gallon against horsepower for the cars in the Auto data. Cars with more horsepower tend to have lower fuel economy.
+Figure&nbsp;3: Miles per gallon against horsepower for the cars in the Auto data. Cars with more horsepower tend to have lower fuel economy.
 </figcaption>
 <div aria-describedby="fig-cor-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="variance-covariance_files/figure-html/fig-cor-auto-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4: Miles per gallon against horsepower for the cars in the Auto data. Cars with more horsepower tend to have lower fuel economy."><img data-src="variance-covariance_files/figure-html/fig-cor-auto-1.png" alt="A scatter plot of miles per gallon on the vertical axis against horsepower on the horizontal axis. The points slope downward from the upper left to the lower right and curve toward a flat floor." width="480"></a>
+<a href="variance-covariance_files/figure-html/fig-cor-auto-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;3: Miles per gallon against horsepower for the cars in the Auto data. Cars with more horsepower tend to have lower fuel economy."><img data-src="variance-covariance_files/figure-html/fig-cor-auto-1.png" alt="A scatter plot of miles per gallon on the vertical axis against horsepower on the horizontal axis. The points slope downward from the upper left to the lower right and curve toward a flat floor." width="480"></a>
 </div>
 </figure>
 </div>
 </div>
 </div>
-<p>The <a href="#/def-cov">covariance</a> is -233.3, in units of horsepower times miles per gallon. It is negative, so cars with more horsepower than average tend to have lower fuel economy than average. Dividing by the two <a href="#/def-sd">standard deviations</a>, 38.4 horsepower and 7.8 miles per gallon, removes the units and gives a <a href="#/def-correlation">correlation</a> of -0.78, which lies between <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span> as <a href="#/thm-cor-bounds" class="quarto-xref">Theorem&nbsp;14</a> requires. The same value comes from R’s built-in <code>cor(x, y)</code>, because the correlation computed from the data divides the covariance and both standard deviations by the same count, which cancels.</p>
+<p>The <a href="#/def-cov">covariance</a> is -233.3, in units of horsepower times miles per gallon. It is negative, so cars with more horsepower than average tend to have lower fuel economy than average. Dividing by the two <a href="#/def-sd">standard deviations</a>, 38.4 horsepower and 7.8 miles per gallon, removes the units and gives a <a href="#/def-correlation">correlation</a> of -0.78, which lies between <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span> as <a href="#/thm-cor-bounds" class="quarto-xref">Theorem&nbsp;11</a> requires. The same value comes from R’s built-in <code>cor(x, y)</code>, because the correlation computed from the data divides the covariance and both standard deviations by the same count, which cancels.</p>
 </div>
 <div class="videos">
 <p>5MinuteAI explains <a href="https://www.youtube.com/watch?v=5CT1DXPp2HY">variance</a> and <a href="https://www.youtube.com/watch?v=hiim8HlI81Y">covariance and correlation</a> in five minutes each, following the University of Washington’s CSE 312 <span class="citation" data-cites="fiveminuteai_probstat"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </section>
-<section id="sec-moments" class="slide level2" data-number="6">
-<h2><span class="header-section-number">6</span> Moments and moment generating functions</h2>
+<section id="sec-moments" class="slide level2" data-number="4">
+<h2><span class="header-section-number">4</span> Moments and moment generating functions</h2>
 </section>
 <section class="slide level2">
 
@@ -2338,7 +1874,7 @@ Figure&nbsp;4: Miles per gallon against horsepower for the cars in the Auto data
 <section class="slide level2">
 
 <div id="exm-moment-die" class="theorem example">
-<p><span class="theorem-title"><strong>Example 24 (Raw moments of a die roll)</strong></span> Let <span class="math inline">\(X\)</span> be the number shown by one roll of a fair six-sided die, so that <span class="math inline">\(\mathbb{P}(X = x) = 1/6\)</span> for each <span class="math inline">\(x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}\)</span>. The first <a href="#/def-moment">raw moment</a> is the <a href="./expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span>, and the second is <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 22 (Raw moments of a die roll)</strong></span> Let <span class="math inline">\(X\)</span> be the number shown by one roll of a fair six-sided die, so that <span class="math inline">\(\mathbb{P}(X = x) = 1/6\)</span> for each <span class="math inline">\(x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}\)</span>. The first <a href="#/def-moment">raw moment</a> is the <a href="./expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span>, and the second is <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}\)</span>:</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
@@ -2368,7 +1904,7 @@ Figure&nbsp;4: Miles per gallon against horsepower for the cars in the Auto data
 <section class="slide level2">
 
 <div id="exm-central-moment-bernoulli" class="theorem example">
-<p><span class="theorem-title"><strong>Example 25 (The third central moment of a Bernoulli random variable)</strong></span> Let <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span>, so <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi\)</span> and <span class="math inline">\(\mathbb{d}(X) = X - \pi\)</span>. The third <a href="#/def-central-moment">central moment</a> is:</p>
+<p><span class="theorem-title"><strong>Example 23 (The third central moment of a Bernoulli random variable)</strong></span> Let <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span>, so <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi\)</span> and <span class="math inline">\(\mathbb{d}(X) = X - \pi\)</span>. The third <a href="#/def-central-moment">central moment</a> is:</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^3\right]\mathclose{}}
@@ -2389,7 +1925,7 @@ Figure&nbsp;4: Miles per gallon against horsepower for the cars in the Auto data
 <section class="slide level2">
 
 <div id="thm-moments-low-order" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 15 (The second central moment is the variance)</strong></span> If <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} &lt; \infty\)</span>, then the second <a href="#/def-central-moment">central moment</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 12 (The second central moment is the variance)</strong></span> If <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} &lt; \infty\)</span>, then the second <a href="#/def-central-moment">central moment</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The second <a href="#/def-central-moment">central moment</a> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^2\right]\mathclose{}}\)</span> by <a href="#/def-central-moment" class="quarto-xref">Definition&nbsp;16</a>, which is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\)</span> by <a href="#/def-variance" class="quarto-xref">Definition&nbsp;3</a>.</p>
@@ -2398,7 +1934,7 @@ Figure&nbsp;4: Miles per gallon against horsepower for the cars in the Auto data
 <section class="slide level2">
 
 <div id="exm-moments-low-order-die" class="theorem example">
-<p><span class="theorem-title"><strong>Example 26 (The variance of a die roll as a central moment)</strong></span> For the die roll <span class="math inline">\(X\)</span> of <a href="#/exm-moment-die" class="quarto-xref">Example&nbsp;24</a>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 7/2\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} = 91/6\)</span>. By <a href="#/thm-moments-low-order" class="quarto-xref">Theorem&nbsp;15</a>, the second <a href="#/def-central-moment">central moment</a> of <span class="math inline">\(X\)</span> is the <a href="#/def-variance">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\)</span>, which <a href="#/thm-variance" class="quarto-xref">Theorem&nbsp;2</a> gives as:</p>
+<p><span class="theorem-title"><strong>Example 24 (The variance of a die roll as a central moment)</strong></span> For the die roll <span class="math inline">\(X\)</span> of <a href="#/exm-moment-die" class="quarto-xref">Example&nbsp;22</a>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 7/2\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} = 91/6\)</span>. By <a href="#/thm-moments-low-order" class="quarto-xref">Theorem&nbsp;12</a>, the second <a href="#/def-central-moment">central moment</a> of <span class="math inline">\(X\)</span> is the <a href="#/def-variance">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\)</span>, which <a href="#/thm-variance" class="quarto-xref">Theorem&nbsp;2</a> gives as:</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
@@ -2425,7 +1961,7 @@ Figure&nbsp;4: Miles per gallon against horsepower for the cars in the Auto data
 <section class="slide level2">
 
 <div id="exm-mgf-bernoulli" class="theorem example">
-<p><span class="theorem-title"><strong>Example 27 (Moment generating function of a Bernoulli random variable)</strong></span> Let <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span>, so <span class="math inline">\(\mathbb{P}(X = 1) = \pi\)</span> and <span class="math inline">\(\mathbb{P}(X = 0) = 1 - \pi\)</span>. For every <span class="math inline">\(t\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 25 (Moment generating function of a Bernoulli random variable)</strong></span> Let <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span>, so <span class="math inline">\(\mathbb{P}(X = 1) = \pi\)</span> and <span class="math inline">\(\mathbb{P}(X = 0) = 1 - \pi\)</span>. For every <span class="math inline">\(t\)</span>:</p>
 <p><span class="math display">\[
 \begin{aligned}
 M_X(t)
@@ -2445,7 +1981,7 @@ M_X(t)
 <section class="slide level2">
 
 <div id="thm-mgf-moments" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 16 (Moments from the moment generating function)</strong></span> If <span class="math inline">\(M_X(t)\)</span> is defined at every <span class="math inline">\(t\)</span> in some <a href="https://morrison-lab.github.io/mcs/sets.html#def-open-interval">open interval</a> around <span class="math inline">\(0\)</span>, then for every <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer">positive integer</a> <span class="math inline">\(k\)</span>, the <span class="math inline">\(k\)</span>-th <a href="#/def-moment">raw moment</a> of <span class="math inline">\(X\)</span> is the <span class="math inline">\(k\)</span>-th <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of <span class="math inline">\(M_X\)</span> at <span class="math inline">\(0\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 13 (Moments from the moment generating function)</strong></span> If <span class="math inline">\(M_X(t)\)</span> is defined at every <span class="math inline">\(t\)</span> in some <a href="https://morrison-lab.github.io/mcs/sets.html#def-open-interval">open interval</a> around <span class="math inline">\(0\)</span>, then for every <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer">positive integer</a> <span class="math inline">\(k\)</span>, the <span class="math inline">\(k\)</span>-th <a href="#/def-moment">raw moment</a> of <span class="math inline">\(X\)</span> is the <span class="math inline">\(k\)</span>-th <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of <span class="math inline">\(M_X\)</span> at <span class="math inline">\(0\)</span>:</p>
 <p><span class="math display">\[{\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}} = M_X^{(k)}(0)\]</span></p>
 </div>
 <div class="proof">
@@ -2467,7 +2003,7 @@ M_X(t)
 <section class="slide level2">
 
 <div id="exm-mgf-bernoulli-moments" class="theorem example">
-<p><span class="theorem-title"><strong>Example 28 (Moments of a Bernoulli random variable from its moment generating function)</strong></span> For <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span>, <a href="#/exm-mgf-bernoulli" class="quarto-xref">Example&nbsp;27</a> gives <span class="math inline">\(M_X(t) = 1 - \pi+ \pi\,\text{e}^{t}\)</span> for every <span class="math inline">\(t\)</span>, so <span class="math inline">\(M_X^{(k)}(t) = \pi\,\text{e}^{t}\)</span> for every <span class="math inline">\(k \ge 1\)</span>. By <a href="#/thm-mgf-moments" class="quarto-xref">Theorem&nbsp;16</a>, for every <span class="math inline">\(k \ge 1\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 26 (Moments of a Bernoulli random variable from its moment generating function)</strong></span> For <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span>, <a href="#/exm-mgf-bernoulli" class="quarto-xref">Example&nbsp;25</a> gives <span class="math inline">\(M_X(t) = 1 - \pi+ \pi\,\text{e}^{t}\)</span> for every <span class="math inline">\(t\)</span>, so <span class="math inline">\(M_X^{(k)}(t) = \pi\,\text{e}^{t}\)</span> for every <span class="math inline">\(k \ge 1\)</span>. By <a href="#/thm-mgf-moments" class="quarto-xref">Theorem&nbsp;13</a>, for every <span class="math inline">\(k \ge 1\)</span>:</p>
 <p><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}
@@ -2486,7 +2022,7 @@ M_X(t)
 <section class="slide level2">
 
 <div id="thm-mgf-sum" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 17 (Moment generating function of a sum of independent random variables)</strong></span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="./independence.html#def-indpt">independent</a>, and <span class="math inline">\(M_X(t)\)</span> and <span class="math inline">\(M_Y(t)\)</span> are defined at a number <span class="math inline">\(t\)</span>, then:</p>
+<p><span class="theorem-title"><strong>Theorem 14 (Moment generating function of a sum of independent random variables)</strong></span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="./independence.html#def-indpt">independent</a>, and <span class="math inline">\(M_X(t)\)</span> and <span class="math inline">\(M_Y(t)\)</span> are defined at a number <span class="math inline">\(t\)</span>, then:</p>
 <p><span class="math display">\[M_{X+Y}(t) = M_X(t)\,M_Y(t)\]</span></p>
 </div>
 <div class="proof">
@@ -2509,7 +2045,7 @@ M_{X+Y}(t)
 <section class="slide level2">
 
 <div id="exm-mgf-binomial" class="theorem example">
-<p><span class="theorem-title"><strong>Example 29 (Moment generating function of a binomial random variable)</strong></span> By the <a href="./distributions.html#thm-binomial-sum-bernoulli">sum of Bernoulli variables</a>, a <a href="./distributions.html#def-binomial">binomial</a> <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(S \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> <span class="math inline">\(S = \sum_{i=1}^n X_i\)</span> of <span class="math inline">\(n\)</span> <a href="./independence.html#def-indpt">independent</a> <span class="math inline">\(\operatorname{Ber}(\pi)\)</span> variables. Each has <a href="#/def-mgf">moment generating function</a> <span class="math inline">\(1 - \pi+ \pi\,\text{e}^{t}\)</span> (<a href="#/exm-mgf-bernoulli" class="quarto-xref">Example&nbsp;27</a>). Applying <a href="#/thm-mgf-sum" class="quarto-xref">Theorem&nbsp;17</a> one summand at a time:</p>
+<p><span class="theorem-title"><strong>Example 27 (Moment generating function of a binomial random variable)</strong></span> By the <a href="./distributions.html#thm-binomial-sum-bernoulli">sum of Bernoulli variables</a>, a <a href="./distributions.html#def-binomial">binomial</a> <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(S \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> <span class="math inline">\(S = \sum_{i=1}^n X_i\)</span> of <span class="math inline">\(n\)</span> <a href="./independence.html#def-indpt">independent</a> <span class="math inline">\(\operatorname{Ber}(\pi)\)</span> variables. Each has <a href="#/def-mgf">moment generating function</a> <span class="math inline">\(1 - \pi+ \pi\,\text{e}^{t}\)</span> (<a href="#/exm-mgf-bernoulli" class="quarto-xref">Example&nbsp;25</a>). Applying <a href="#/thm-mgf-sum" class="quarto-xref">Theorem&nbsp;14</a> one summand at a time:</p>
 <p><span class="math display">\[
 \begin{aligned}
 M_S(t)

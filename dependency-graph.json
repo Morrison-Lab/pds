@@ -1601,24 +1601,6 @@
    "external": false
   },
   {
-   "id": "pds/expectation#cor-best-predictor-argmin",
-   "site": "pds",
-   "page": "expectation",
-   "div": "cor-best-predictor-argmin",
-   "kind": "cor",
-   "title": "Conditional mean as the minimizer of squared-error risk",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#cor-best-predictor-unique",
-   "site": "pds",
-   "page": "expectation",
-   "div": "cor-best-predictor-unique",
-   "kind": "cor",
-   "title": "The minimizer of squared-error risk is unique up to probability-1 equality",
-   "external": false
-  },
-  {
    "id": "pds/expectation#cor-cond-expectation-general-y",
    "site": "pds",
    "page": "expectation",
@@ -1643,15 +1625,6 @@
    "div": "cor-linearity-affine",
    "kind": "cor",
    "title": "Expectation of a linear function of one random variable",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-absolute-error-loss",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-absolute-error-loss",
-   "kind": "def",
-   "title": "Absolute error loss",
    "external": false
   },
   {
@@ -1709,138 +1682,12 @@
    "external": false
   },
   {
-   "id": "pds/expectation#def-input",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-input",
-   "kind": "def",
-   "title": "Input",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-irreducible-risk",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-irreducible-risk",
-   "kind": "def",
-   "title": "Residual risk (irreducible risk)",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-loss-function",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-loss-function",
-   "kind": "def",
-   "title": "Loss function",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-new-observation",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-new-observation",
-   "kind": "def",
-   "title": "New observation",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-outcome",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-outcome",
-   "kind": "def",
-   "title": "Outcome",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-prediction",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-prediction",
-   "kind": "def",
-   "title": "Prediction",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-prediction-error",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-prediction-error",
-   "kind": "def",
-   "title": "Prediction error",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-prediction-function",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-prediction-function",
-   "kind": "def",
-   "title": "Prediction function",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-reducible-risk",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-reducible-risk",
-   "kind": "def",
-   "title": "Reducible risk",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-risk",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-risk",
-   "kind": "def",
-   "title": "Risk (expected loss)",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-squared-error-loss",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-squared-error-loss",
-   "kind": "def",
-   "title": "Squared error loss",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#def-squared-error-risk",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-squared-error-risk",
-   "kind": "def",
-   "title": "Squared-error risk (expected prediction error)",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#lem-cross-term-zero",
-   "site": "pds",
-   "page": "expectation",
-   "div": "lem-cross-term-zero",
-   "kind": "lem",
-   "title": "The conditional mean's error is uncorrelated with any function of the input",
-   "external": false
-  },
-  {
    "id": "pds/expectation#lem-linearity-finite-sum",
    "site": "pds",
    "page": "expectation",
    "div": "lem-linearity-finite-sum",
    "kind": "lem",
    "title": "Linearity of expectation for finite sums",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#lem-prediction-error-split",
-   "site": "pds",
-   "page": "expectation",
-   "div": "lem-prediction-error-split",
-   "kind": "lem",
-   "title": "Prediction error splits at the conditional mean",
    "external": false
   },
   {
@@ -1862,30 +1709,12 @@
    "external": false
   },
   {
-   "id": "pds/expectation#prp-reducible-risk-zero",
-   "site": "pds",
-   "page": "expectation",
-   "div": "prp-reducible-risk-zero",
-   "kind": "prp",
-   "title": "The reducible risk is zero only for the conditional mean",
-   "external": false
-  },
-  {
    "id": "pds/expectation#thm-bernoulli-mean",
    "site": "pds",
    "page": "expectation",
    "div": "thm-bernoulli-mean",
    "kind": "thm",
    "title": "Expectation of the Bernoulli distribution",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-best-predictor",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-best-predictor",
-   "kind": "thm",
-   "title": "Conditional mean minimizes squared-error risk",
    "external": false
   },
   {
@@ -1934,15 +1763,6 @@
    "external": false
   },
   {
-   "id": "pds/expectation#thm-irreducible-risk-cond-variance",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-irreducible-risk-cond-variance",
-   "kind": "thm",
-   "title": "The residual risk is the expected conditional variance",
-   "external": false
-  },
-  {
    "id": "pds/expectation#thm-lie",
    "site": "pds",
    "page": "expectation",
@@ -1967,15 +1787,6 @@
    "div": "thm-lotus",
    "kind": "thm",
    "title": "Law of the Unconscious Statistician (LOTUS)",
-   "external": false
-  },
-  {
-   "id": "pds/expectation#thm-risk-decomposition",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-risk-decomposition",
-   "kind": "thm",
-   "title": "Squared-error risk decomposition",
    "external": false
   },
   {
@@ -2210,6 +2021,231 @@
    "div": "thm-wlln",
    "kind": "thm",
    "title": "Weak law of large numbers",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#cor-best-constant",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "cor-best-constant",
+   "kind": "cor",
+   "title": "The mean is the best constant prediction under squared error",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#cor-best-predictor-argmin",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "cor-best-predictor-argmin",
+   "kind": "cor",
+   "title": "Conditional mean as the minimizer of squared-error risk",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#cor-best-predictor-unique",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "cor-best-predictor-unique",
+   "kind": "cor",
+   "title": "The minimizer of squared-error risk is unique up to probability-1 equality",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#def-absolute-error-loss",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-absolute-error-loss",
+   "kind": "def",
+   "title": "Absolute error loss",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#def-input",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-input",
+   "kind": "def",
+   "title": "Input",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#def-irreducible-risk",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-irreducible-risk",
+   "kind": "def",
+   "title": "Residual risk (irreducible risk)",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#def-loss-function",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-loss-function",
+   "kind": "def",
+   "title": "Loss function",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#def-new-observation",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-new-observation",
+   "kind": "def",
+   "title": "New observation",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#def-outcome",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-outcome",
+   "kind": "def",
+   "title": "Outcome",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#def-prediction",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-prediction",
+   "kind": "def",
+   "title": "Prediction",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#def-prediction-error",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-prediction-error",
+   "kind": "def",
+   "title": "Prediction error",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#def-prediction-function",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-prediction-function",
+   "kind": "def",
+   "title": "Prediction function",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#def-reducible-risk",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-reducible-risk",
+   "kind": "def",
+   "title": "Reducible risk",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#def-risk",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-risk",
+   "kind": "def",
+   "title": "Risk (expected loss)",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#def-squared-error-loss",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-squared-error-loss",
+   "kind": "def",
+   "title": "Squared error loss",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#def-squared-error-risk",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-squared-error-risk",
+   "kind": "def",
+   "title": "Squared-error risk (expected prediction error)",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#lem-cross-term-zero",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "lem-cross-term-zero",
+   "kind": "lem",
+   "title": "The conditional mean's error is uncorrelated with any function of the input",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#lem-prediction-error-split",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "lem-prediction-error-split",
+   "kind": "lem",
+   "title": "Prediction error splits at the conditional mean",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#prp-reducible-risk-zero",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "prp-reducible-risk-zero",
+   "kind": "prp",
+   "title": "The reducible risk is zero only for the conditional mean",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#thm-best-predictor",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "thm-best-predictor",
+   "kind": "thm",
+   "title": "Conditional mean minimizes squared-error risk",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#thm-constant-prediction-decompose",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "thm-constant-prediction-decompose",
+   "kind": "thm",
+   "title": "Expected squared error of a constant prediction",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#thm-irreducible-risk-cond-variance",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "thm-irreducible-risk-cond-variance",
+   "kind": "thm",
+   "title": "The residual risk is the expected conditional variance",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#thm-noise-second-moment",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "thm-noise-second-moment",
+   "kind": "thm",
+   "title": "The second moment of mean-zero noise",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#thm-risk-decomposition",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "thm-risk-decomposition",
+   "kind": "thm",
+   "title": "Squared-error risk decomposition",
+   "external": false
+  },
+  {
+   "id": "pds/loss-risk#thm-second-moment-noise-sum",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "thm-second-moment-noise-sum",
+   "kind": "thm",
+   "title": "The second moment of independent noise plus a random variable",
    "external": false
   },
   {
@@ -3275,15 +3311,6 @@
    "external": false
   },
   {
-   "id": "pds/variance-covariance#cor-best-constant",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "cor-best-constant",
-   "kind": "cor",
-   "title": "The mean is the best constant prediction under squared error",
-   "external": false
-  },
-  {
    "id": "pds/variance-covariance#cor-uncorrelated-cor-zero",
    "site": "pds",
    "page": "variance-covariance",
@@ -3500,15 +3527,6 @@
    "external": false
   },
   {
-   "id": "pds/variance-covariance#thm-constant-prediction-decompose",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "thm-constant-prediction-decompose",
-   "kind": "thm",
-   "title": "Expected squared error of a constant prediction",
-   "external": false
-  },
-  {
    "id": "pds/variance-covariance#thm-cor-bounds",
    "site": "pds",
    "page": "variance-covariance",
@@ -3551,24 +3569,6 @@
    "div": "thm-moments-low-order",
    "kind": "thm",
    "title": "The second central moment is the variance",
-   "external": false
-  },
-  {
-   "id": "pds/variance-covariance#thm-noise-second-moment",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "thm-noise-second-moment",
-   "kind": "thm",
-   "title": "The second moment of mean-zero noise",
-   "external": false
-  },
-  {
-   "id": "pds/variance-covariance#thm-second-moment-noise-sum",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "thm-second-moment-noise-sum",
-   "kind": "thm",
-   "title": "The second moment of independent noise plus a random variable",
    "external": false
   },
   {
@@ -4668,66 +4668,6 @@
    "pds/entropy#thm-tv-distance-half-sum"
   ],
   [
-   "pds/expectation#cor-best-predictor-argmin",
-   "mds/algebra-basics#def-argmin"
-  ],
-  [
-   "pds/expectation#cor-best-predictor-argmin",
-   "mds/algebra-basics#def-global-minimizer"
-  ],
-  [
-   "pds/expectation#cor-best-predictor-argmin",
-   "pds/expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/expectation#cor-best-predictor-argmin",
-   "pds/expectation#def-prediction-function"
-  ],
-  [
-   "pds/expectation#cor-best-predictor-argmin",
-   "pds/expectation#def-risk"
-  ],
-  [
-   "pds/expectation#cor-best-predictor-argmin",
-   "pds/expectation#def-squared-error-risk"
-  ],
-  [
-   "pds/expectation#cor-best-predictor-argmin",
-   "pds/expectation#thm-best-predictor"
-  ],
-  [
-   "pds/expectation#cor-best-predictor-argmin",
-   "pds/random-variables#def-jointly-distributed"
-  ],
-  [
-   "pds/expectation#cor-best-predictor-unique",
-   "mds/algebra-basics#def-global-minimizer"
-  ],
-  [
-   "pds/expectation#cor-best-predictor-unique",
-   "pds/expectation#cor-best-predictor-argmin"
-  ],
-  [
-   "pds/expectation#cor-best-predictor-unique",
-   "pds/expectation#def-prediction-function"
-  ],
-  [
-   "pds/expectation#cor-best-predictor-unique",
-   "pds/expectation#def-risk"
-  ],
-  [
-   "pds/expectation#cor-best-predictor-unique",
-   "pds/expectation#def-squared-error-risk"
-  ],
-  [
-   "pds/expectation#cor-best-predictor-unique",
-   "pds/expectation#thm-best-predictor"
-  ],
-  [
-   "pds/expectation#cor-best-predictor-unique",
-   "pds/random-variables#def-jointly-distributed"
-  ],
-  [
    "pds/expectation#cor-cond-expectation-general-y",
    "pds/expectation#def-cond-expectation"
   ],
@@ -4758,14 +4698,6 @@
   [
    "pds/expectation#cor-linearity-affine",
    "pds/expectation#thm-lotus"
-  ],
-  [
-   "pds/expectation#def-absolute-error-loss",
-   "pds/expectation#def-loss-function"
-  ],
-  [
-   "pds/expectation#def-absolute-error-loss",
-   "pds/expectation#def-prediction"
   ],
   [
    "pds/expectation#def-cond-expectation",
@@ -4812,138 +4744,6 @@
    "pds/random-variables#def-pmf"
   ],
   [
-   "pds/expectation#def-input",
-   "pds/expectation#def-outcome"
-  ],
-  [
-   "pds/expectation#def-input",
-   "pds/expectation#def-prediction"
-  ],
-  [
-   "pds/expectation#def-irreducible-risk",
-   "pds/expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/expectation#def-irreducible-risk",
-   "pds/expectation#def-squared-error-risk"
-  ],
-  [
-   "pds/expectation#def-irreducible-risk",
-   "pds/expectation#thm-risk-decomposition"
-  ],
-  [
-   "pds/expectation#def-loss-function",
-   "pds/expectation#def-prediction"
-  ],
-  [
-   "pds/expectation#def-new-observation",
-   "pds/expectation#def-input"
-  ],
-  [
-   "pds/expectation#def-new-observation",
-   "pds/expectation#def-outcome"
-  ],
-  [
-   "pds/expectation#def-new-observation",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "pds/expectation#def-new-observation",
-   "pds/random-variables#def-joint-distribution"
-  ],
-  [
-   "pds/expectation#def-outcome",
-   "pds/expectation#def-prediction"
-  ],
-  [
-   "pds/expectation#def-prediction-error",
-   "pds/expectation#def-outcome"
-  ],
-  [
-   "pds/expectation#def-prediction-error",
-   "pds/expectation#def-prediction"
-  ],
-  [
-   "pds/expectation#def-prediction-function",
-   "mcs/functions#def-function"
-  ],
-  [
-   "pds/expectation#def-prediction-function",
-   "pds/expectation#def-input"
-  ],
-  [
-   "pds/expectation#def-prediction-function",
-   "pds/expectation#def-outcome"
-  ],
-  [
-   "pds/expectation#def-prediction-function",
-   "pds/expectation#def-prediction"
-  ],
-  [
-   "pds/expectation#def-reducible-risk",
-   "pds/expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/expectation#def-reducible-risk",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/expectation#def-reducible-risk",
-   "pds/expectation#def-outcome"
-  ],
-  [
-   "pds/expectation#def-reducible-risk",
-   "pds/expectation#def-prediction-function"
-  ],
-  [
-   "pds/expectation#def-risk",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/expectation#def-risk",
-   "pds/expectation#def-loss-function"
-  ],
-  [
-   "pds/expectation#def-risk",
-   "pds/expectation#def-prediction"
-  ],
-  [
-   "pds/expectation#def-squared-error-loss",
-   "pds/expectation#def-loss-function"
-  ],
-  [
-   "pds/expectation#def-squared-error-loss",
-   "pds/expectation#def-prediction"
-  ],
-  [
-   "pds/expectation#def-squared-error-risk",
-   "pds/expectation#def-prediction-error"
-  ],
-  [
-   "pds/expectation#def-squared-error-risk",
-   "pds/expectation#def-prediction-function"
-  ],
-  [
-   "pds/expectation#lem-cross-term-zero",
-   "pds/expectation#def-cond-expectation"
-  ],
-  [
-   "pds/expectation#lem-cross-term-zero",
-   "pds/expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/expectation#lem-cross-term-zero",
-   "pds/expectation#def-prediction-function"
-  ],
-  [
-   "pds/expectation#lem-cross-term-zero",
-   "pds/expectation#thm-cond-pull-out"
-  ],
-  [
-   "pds/expectation#lem-cross-term-zero",
-   "pds/expectation#thm-lie"
-  ],
-  [
    "pds/expectation#lem-linearity-finite-sum",
    "pds/expectation#def-expectation"
   ],
@@ -4954,22 +4754,6 @@
   [
    "pds/expectation#lem-linearity-finite-sum",
    "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/expectation#lem-prediction-error-split",
-   "pds/expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/expectation#lem-prediction-error-split",
-   "pds/expectation#def-prediction"
-  ],
-  [
-   "pds/expectation#lem-prediction-error-split",
-   "pds/expectation#def-prediction-error"
-  ],
-  [
-   "pds/expectation#lem-prediction-error-split",
-   "pds/expectation#def-prediction-function"
   ],
   [
    "pds/expectation#prp-mean-expectation",
@@ -5004,60 +4788,8 @@
    "pds/probability-basics#def-random-choice"
   ],
   [
-   "pds/expectation#prp-reducible-risk-zero",
-   "mcs/proof-writing#def-iff"
-  ],
-  [
-   "pds/expectation#prp-reducible-risk-zero",
-   "pds/expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/expectation#prp-reducible-risk-zero",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/expectation#prp-reducible-risk-zero",
-   "pds/expectation#def-prediction-function"
-  ],
-  [
-   "pds/expectation#prp-reducible-risk-zero",
-   "pds/expectation#def-reducible-risk"
-  ],
-  [
-   "pds/expectation#prp-reducible-risk-zero",
-   "pds/probability-basics#def-event"
-  ],
-  [
-   "pds/expectation#prp-reducible-risk-zero",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/expectation#prp-reducible-risk-zero",
-   "pds/probability-basics#thm-continuity-probability"
-  ],
-  [
    "pds/expectation#thm-bernoulli-mean",
    "pds/random-variables#def-bernoulli"
-  ],
-  [
-   "pds/expectation#thm-best-predictor",
-   "pds/expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/expectation#thm-best-predictor",
-   "pds/expectation#def-prediction-function"
-  ],
-  [
-   "pds/expectation#thm-best-predictor",
-   "pds/expectation#def-squared-error-risk"
-  ],
-  [
-   "pds/expectation#thm-best-predictor",
-   "pds/expectation#thm-risk-decomposition"
-  ],
-  [
-   "pds/expectation#thm-best-predictor",
-   "pds/random-variables#def-jointly-distributed"
   ],
   [
    "pds/expectation#thm-cond-linearity",
@@ -5082,18 +4814,6 @@
   [
    "pds/expectation#thm-fubini-tonelli-measure",
    "mds/measures#def-measure"
-  ],
-  [
-   "pds/expectation#thm-irreducible-risk-cond-variance",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/expectation#thm-irreducible-risk-cond-variance",
-   "pds/expectation#def-irreducible-risk"
-  ],
-  [
-   "pds/expectation#thm-irreducible-risk-cond-variance",
-   "pds/expectation#thm-best-predictor"
   ],
   [
    "pds/expectation#thm-linearity-expectation",
@@ -5134,30 +4854,6 @@
   [
    "pds/expectation#thm-lotus",
    "pds/random-variables#def-range"
-  ],
-  [
-   "pds/expectation#thm-risk-decomposition",
-   "pds/expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/expectation#thm-risk-decomposition",
-   "pds/expectation#def-prediction-function"
-  ],
-  [
-   "pds/expectation#thm-risk-decomposition",
-   "pds/expectation#def-squared-error-risk"
-  ],
-  [
-   "pds/expectation#thm-risk-decomposition",
-   "pds/expectation#lem-cross-term-zero"
-  ],
-  [
-   "pds/expectation#thm-risk-decomposition",
-   "pds/expectation#lem-prediction-error-split"
-  ],
-  [
-   "pds/expectation#thm-risk-decomposition",
-   "pds/expectation#thm-linearity-expectation"
   ],
   [
    "pds/expectation#thm-sample-mean-expectation",
@@ -5438,6 +5134,374 @@
   [
    "pds/limit-theorems#thm-wlln",
    "pds/limit-theorems#thm-chebyshev"
+  ],
+  [
+   "pds/loss-risk#cor-best-constant",
+   "mds/algebra-basics#def-argmin"
+  ],
+  [
+   "pds/loss-risk#cor-best-constant",
+   "pds/loss-risk#thm-constant-prediction-decompose"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-argmin",
+   "mds/algebra-basics#def-argmin"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-argmin",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-argmin",
+   "pds/expectation#def-cond-expectation-function"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-argmin",
+   "pds/loss-risk#def-prediction-function"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-argmin",
+   "pds/loss-risk#def-risk"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-argmin",
+   "pds/loss-risk#def-squared-error-risk"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-argmin",
+   "pds/loss-risk#thm-best-predictor"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-argmin",
+   "pds/random-variables#def-jointly-distributed"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-unique",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-unique",
+   "pds/loss-risk#cor-best-predictor-argmin"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-unique",
+   "pds/loss-risk#def-prediction-function"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-unique",
+   "pds/loss-risk#def-risk"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-unique",
+   "pds/loss-risk#def-squared-error-risk"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-unique",
+   "pds/loss-risk#thm-best-predictor"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-unique",
+   "pds/random-variables#def-jointly-distributed"
+  ],
+  [
+   "pds/loss-risk#def-absolute-error-loss",
+   "pds/loss-risk#def-loss-function"
+  ],
+  [
+   "pds/loss-risk#def-absolute-error-loss",
+   "pds/loss-risk#def-prediction"
+  ],
+  [
+   "pds/loss-risk#def-input",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "pds/loss-risk#def-input",
+   "pds/loss-risk#def-prediction"
+  ],
+  [
+   "pds/loss-risk#def-irreducible-risk",
+   "pds/expectation#def-cond-expectation-function"
+  ],
+  [
+   "pds/loss-risk#def-irreducible-risk",
+   "pds/loss-risk#def-squared-error-risk"
+  ],
+  [
+   "pds/loss-risk#def-irreducible-risk",
+   "pds/loss-risk#thm-risk-decomposition"
+  ],
+  [
+   "pds/loss-risk#def-loss-function",
+   "pds/loss-risk#def-prediction"
+  ],
+  [
+   "pds/loss-risk#def-new-observation",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/loss-risk#def-new-observation",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "pds/loss-risk#def-new-observation",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "pds/loss-risk#def-new-observation",
+   "pds/random-variables#def-joint-distribution"
+  ],
+  [
+   "pds/loss-risk#def-outcome",
+   "pds/loss-risk#def-prediction"
+  ],
+  [
+   "pds/loss-risk#def-prediction-error",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "pds/loss-risk#def-prediction-error",
+   "pds/loss-risk#def-prediction"
+  ],
+  [
+   "pds/loss-risk#def-prediction-function",
+   "mcs/functions#def-function"
+  ],
+  [
+   "pds/loss-risk#def-prediction-function",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "pds/loss-risk#def-prediction-function",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "pds/loss-risk#def-prediction-function",
+   "pds/loss-risk#def-prediction"
+  ],
+  [
+   "pds/loss-risk#def-reducible-risk",
+   "pds/expectation#def-cond-expectation-function"
+  ],
+  [
+   "pds/loss-risk#def-reducible-risk",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/loss-risk#def-reducible-risk",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "pds/loss-risk#def-reducible-risk",
+   "pds/loss-risk#def-prediction-function"
+  ],
+  [
+   "pds/loss-risk#def-risk",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/loss-risk#def-risk",
+   "pds/loss-risk#def-loss-function"
+  ],
+  [
+   "pds/loss-risk#def-risk",
+   "pds/loss-risk#def-prediction"
+  ],
+  [
+   "pds/loss-risk#def-squared-error-loss",
+   "pds/loss-risk#def-loss-function"
+  ],
+  [
+   "pds/loss-risk#def-squared-error-loss",
+   "pds/loss-risk#def-prediction"
+  ],
+  [
+   "pds/loss-risk#def-squared-error-risk",
+   "pds/loss-risk#def-prediction-error"
+  ],
+  [
+   "pds/loss-risk#def-squared-error-risk",
+   "pds/loss-risk#def-prediction-function"
+  ],
+  [
+   "pds/loss-risk#lem-cross-term-zero",
+   "pds/expectation#def-cond-expectation"
+  ],
+  [
+   "pds/loss-risk#lem-cross-term-zero",
+   "pds/expectation#def-cond-expectation-function"
+  ],
+  [
+   "pds/loss-risk#lem-cross-term-zero",
+   "pds/expectation#thm-cond-pull-out"
+  ],
+  [
+   "pds/loss-risk#lem-cross-term-zero",
+   "pds/expectation#thm-lie"
+  ],
+  [
+   "pds/loss-risk#lem-cross-term-zero",
+   "pds/loss-risk#def-prediction-function"
+  ],
+  [
+   "pds/loss-risk#lem-prediction-error-split",
+   "pds/expectation#def-cond-expectation-function"
+  ],
+  [
+   "pds/loss-risk#lem-prediction-error-split",
+   "pds/loss-risk#def-prediction"
+  ],
+  [
+   "pds/loss-risk#lem-prediction-error-split",
+   "pds/loss-risk#def-prediction-error"
+  ],
+  [
+   "pds/loss-risk#lem-prediction-error-split",
+   "pds/loss-risk#def-prediction-function"
+  ],
+  [
+   "pds/loss-risk#prp-reducible-risk-zero",
+   "mcs/proof-writing#def-iff"
+  ],
+  [
+   "pds/loss-risk#prp-reducible-risk-zero",
+   "pds/expectation#def-cond-expectation-function"
+  ],
+  [
+   "pds/loss-risk#prp-reducible-risk-zero",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/loss-risk#prp-reducible-risk-zero",
+   "pds/loss-risk#def-prediction-function"
+  ],
+  [
+   "pds/loss-risk#prp-reducible-risk-zero",
+   "pds/loss-risk#def-reducible-risk"
+  ],
+  [
+   "pds/loss-risk#prp-reducible-risk-zero",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/loss-risk#prp-reducible-risk-zero",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/loss-risk#prp-reducible-risk-zero",
+   "pds/probability-basics#thm-continuity-probability"
+  ],
+  [
+   "pds/loss-risk#thm-best-predictor",
+   "pds/expectation#def-cond-expectation-function"
+  ],
+  [
+   "pds/loss-risk#thm-best-predictor",
+   "pds/loss-risk#def-prediction-function"
+  ],
+  [
+   "pds/loss-risk#thm-best-predictor",
+   "pds/loss-risk#def-squared-error-risk"
+  ],
+  [
+   "pds/loss-risk#thm-best-predictor",
+   "pds/loss-risk#thm-risk-decomposition"
+  ],
+  [
+   "pds/loss-risk#thm-best-predictor",
+   "pds/random-variables#def-jointly-distributed"
+  ],
+  [
+   "pds/loss-risk#thm-constant-prediction-decompose",
+   "mds/algebra-sums#def-term"
+  ],
+  [
+   "pds/loss-risk#thm-constant-prediction-decompose",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/loss-risk#thm-constant-prediction-decompose",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/loss-risk#thm-constant-prediction-decompose",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "pds/loss-risk#thm-irreducible-risk-cond-variance",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/loss-risk#thm-irreducible-risk-cond-variance",
+   "pds/loss-risk#def-irreducible-risk"
+  ],
+  [
+   "pds/loss-risk#thm-irreducible-risk-cond-variance",
+   "pds/loss-risk#thm-best-predictor"
+  ],
+  [
+   "pds/loss-risk#thm-irreducible-risk-cond-variance",
+   "pds/variance-covariance#def-cond-variance"
+  ],
+  [
+   "pds/loss-risk#thm-noise-second-moment",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/loss-risk#thm-noise-second-moment",
+   "pds/variance-covariance#thm-variance"
+  ],
+  [
+   "pds/loss-risk#thm-risk-decomposition",
+   "pds/expectation#def-cond-expectation-function"
+  ],
+  [
+   "pds/loss-risk#thm-risk-decomposition",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
+   "pds/loss-risk#thm-risk-decomposition",
+   "pds/loss-risk#def-prediction-function"
+  ],
+  [
+   "pds/loss-risk#thm-risk-decomposition",
+   "pds/loss-risk#def-squared-error-risk"
+  ],
+  [
+   "pds/loss-risk#thm-risk-decomposition",
+   "pds/loss-risk#lem-cross-term-zero"
+  ],
+  [
+   "pds/loss-risk#thm-risk-decomposition",
+   "pds/loss-risk#lem-prediction-error-split"
+  ],
+  [
+   "pds/loss-risk#thm-second-moment-noise-sum",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/loss-risk#thm-second-moment-noise-sum",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/loss-risk#thm-second-moment-noise-sum",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
+   "pds/loss-risk#thm-second-moment-noise-sum",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/loss-risk#thm-second-moment-noise-sum",
+   "pds/loss-risk#thm-noise-second-moment"
+  ],
+  [
+   "pds/loss-risk#thm-second-moment-noise-sum",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/loss-risk#thm-second-moment-noise-sum",
+   "pds/variance-covariance#thm-variance"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
@@ -6916,14 +6980,6 @@
    "pds/random-variables#thm-density-vs-CDF"
   ],
   [
-   "pds/variance-covariance#cor-best-constant",
-   "mds/algebra-basics#def-argmin"
-  ],
-  [
-   "pds/variance-covariance#cor-best-constant",
-   "pds/variance-covariance#thm-constant-prediction-decompose"
-  ],
-  [
    "pds/variance-covariance#cor-uncorrelated-cor-zero",
    "mcs/proof-writing#def-iff"
   ],
@@ -7228,22 +7284,6 @@
    "pds/variance-covariance#thm-variance"
   ],
   [
-   "pds/variance-covariance#thm-constant-prediction-decompose",
-   "mds/algebra-sums#def-term"
-  ],
-  [
-   "pds/variance-covariance#thm-constant-prediction-decompose",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/variance-covariance#thm-constant-prediction-decompose",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#thm-constant-prediction-decompose",
-   "pds/variance-covariance#def-variance"
-  ],
-  [
    "pds/variance-covariance#thm-cor-bounds",
    "pds/expectation#def-expectation"
   ],
@@ -7378,42 +7418,6 @@
   [
    "pds/variance-covariance#thm-moments-low-order",
    "pds/variance-covariance#def-variance"
-  ],
-  [
-   "pds/variance-covariance#thm-noise-second-moment",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#thm-noise-second-moment",
-   "pds/variance-covariance#thm-variance"
-  ],
-  [
-   "pds/variance-covariance#thm-second-moment-noise-sum",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/variance-covariance#thm-second-moment-noise-sum",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/variance-covariance#thm-second-moment-noise-sum",
-   "pds/expectation#thm-linearity-expectation"
-  ],
-  [
-   "pds/variance-covariance#thm-second-moment-noise-sum",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "pds/variance-covariance#thm-second-moment-noise-sum",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#thm-second-moment-noise-sum",
-   "pds/variance-covariance#thm-noise-second-moment"
-  ],
-  [
-   "pds/variance-covariance#thm-second-moment-noise-sum",
-   "pds/variance-covariance#thm-variance"
   ],
   [
    "pds/variance-covariance#thm-total-cov",
