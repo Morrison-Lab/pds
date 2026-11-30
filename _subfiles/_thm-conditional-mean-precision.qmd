@@ -24,7 +24,7 @@ Cut $\vX$, $\vecf{\mean}$ and $\matr{\covmat}$ into [blocks](https://morrison-la
 as in @thm-mvn-conditional with $\vX_1 = \vX_{-i}$ and $\vX_2 = X_i$,
 and let $\matr{S} = \matr{\covmat}_{22} - \matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}\matr{\covmat}_{12}$.
 By @thm-mvn-conditional,
-the [conditional mean](#def-cond-expectation-function) and [conditional variance](variance-covariance.qmd#def-cond-variance) of $X_i$ given $\vX_{-i} = \vx_{-i}$ are
+the [conditional mean](expectation.qmd#def-cond-expectation-function) and [conditional variance](variance-covariance.qmd#def-cond-variance) of $X_i$ given $\vX_{-i} = \vx_{-i}$ are
 
 $$
 \mean_i + \matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}\paren{\vx_{-i} - \vecf{\mean}_{-i}}

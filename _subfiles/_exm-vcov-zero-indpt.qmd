@@ -3,7 +3,7 @@
 
 <!-- no-figure: one 3 x 3 matrix and its inverse; nothing to plot -->
 
-Let $\vX = \tp{(X_1, X_2, X_3)}$ be a [Gaussian](#def-normal) vector with $\E{\vX} = \matr{0}$ and
+Let $\vX = \tp{(X_1, X_2, X_3)}$ be a [Gaussian](random-variables.qmd#def-normal) vector with $\E{\vX} = \matr{0}$ and
 
 $$
 \Varf{\vX} = \pmat{1 & 0 & 1/2 \\ 0 & 1 & 1/2 \\ 1/2 & 1/2 & 1}.
