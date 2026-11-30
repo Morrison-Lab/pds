@@ -3,7 +3,7 @@
 
 <!-- no-figure: one 3 x 3 matrix and its inverse; nothing to plot -->
 
-Let $\vX = \tp{(X_1, X_2, X_3)}$ have $\E{\vX} = \matr{0}$ and [concentration matrix](#def-precision-matrix)
+Let $\vX = \tp{(X_1, X_2, X_3)}$ have $\E{\vX} = \matr{0}$ and [concentration matrix](variance-covariance.qmd#def-precision-matrix)
 
 $$
 \concmat(\vX) = \pmat{2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2}.

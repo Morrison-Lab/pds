@@ -1,10 +1,17 @@
 :::{#def-precision-matrix}
 #### Concentration matrix, precision matrix
 
-Let $\vX$ be a $p \times 1$ [multivariate Gaussian](#def-mvn) vector.
-The **concentration matrix** $\concmat(\vX)$ of $\vX$ is the $p \times p$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix)
-whose $i$th [diagonal](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-diagonal-entry) element is the [conditional precision](#def-conditional-precision) of $X_i$ given $\vX_{-i}$,
-and whose $(i, j)$ element, for $i \ne j$, is the [coprecision](#def-coprecision) of $X_i$ and $X_j$ given $\vX_{-ij}$.
+Let $\vX$ be a $p \times 1$ [random vector](random-variables.qmd#def-random-variable)
+whose [variance matrix](#def-cov-vec-x) $\Varf{\vX}$
+[is positive definite](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite).
+The **concentration matrix** $\concmat(\vX)$ of $\vX$ is the
+[inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse)
+of $\Varf{\vX}$:
+
+$$
+\concmat(\vX) \eqdef \inv{\Varf{\vX}}.
+$$ {#eq-def-precision-matrix}
+
 The concentration matrix is also called the **precision matrix**
 [@wikipedia_precision_statistics].
 

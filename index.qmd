@@ -40,7 +40,7 @@ Some key results are listed here, organized by topic:
 - [Multivariate Gaussian distribution](multivariate-gaussian.qmd):
   [Mahalanobis distance](multivariate-gaussian.qmd#def-mahalanobis),
   conditional and [marginal distributions](random-variables.qmd#def-marginal),
-  the [concentration matrix](multivariate-gaussian.qmd#def-precision-matrix),
+  the [concentration matrix](variance-covariance.qmd#def-precision-matrix),
   and [partial correlation](multivariate-gaussian.qmd#def-partial-correlation)
 - [Limit theorems](limit-theorems.qmd):
   the Central Limit Theorem

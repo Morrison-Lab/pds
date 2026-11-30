@@ -2,7 +2,7 @@
 #### The concentration matrix gives the multivariate Gaussian density without a matrix inverse
 
 If $\vX$ has the [multivariate Gaussian distribution](#def-mvn) $\Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
-and $\concmat(\vX)$, or $\concmat$ for short, is its [concentration matrix](#def-precision-matrix),
+and $\concmat(\vX)$, or $\concmat$ for short, is its [concentration matrix](variance-covariance.qmd#def-precision-matrix),
 then $\vX$ has [joint density](random-variables.qmd#def-joint-pdf):
 
 $$

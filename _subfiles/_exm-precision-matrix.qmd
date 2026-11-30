@@ -1,29 +1,51 @@
 :::{#exm-precision-matrix}
-#### The concentration matrix of a bivariate Gaussian vector
+#### The concentration matrix of two standardized variables
 
 <!-- no-figure: a single 2 x 2 matrix and its inverse; nothing to plot -->
 
-Let $\vX = \tp{(X_1, X_2)} \sim \Normal_2\paren{\matr{0}, \pmat{1 & \rho \\ \rho & 1}}$
-with $\abs{\rho} < 1$.
-By @exm-conditional-precision and @exm-coprecision, the [conditional precision](#def-conditional-precision) of each element is $1 / (1 - \rho^2)$,
-and the [coprecision](#def-coprecision) of $X_1$ and $X_2$ is $-\rho / (1 - \rho^2)$,
-so
+Let $\vX = \tp{(X_1, X_2)}$ be a [random vector](random-variables.qmd#def-random-variable),
+with any [joint distribution](random-variables.qmd#def-distribution),
+whose [variance matrix](#def-cov-vec-x) is
+
+$$
+\Varf{\vX} = \pmat{1 & \rho \\ \rho & 1}
+$$ {#eq-exm-precision-matrix-vcov}
+
+with $\abs{\rho} < 1$,
+so that $X_1$ and $X_2$ each have [variance](#def-variance) 1 and [correlation](#def-correlation) $\rho$.
+This [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) [is positive definite](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite):
+for every nonzero vector $\va = \tp{(a_1, a_2)}$,
+
+$$
+\ba
+\qform{\Varf{\vX}}{\va}
+&= a_1^2 + 2 \rho a_1 a_2 + a_2^2
+&& \text{(multiply out)} \\
+&= (a_1 + \rho a_2)^2 + (1 - \rho^2) a_2^2
+&& \text{(complete the square)} \\
+&> 0
+&& \text{(} 1 - \rho^2 > 0 \text{, and } a_2 = 0 \text{ forces } a_1 \ne 0 \text{)}
+\ea
+$$ {#eq-exm-precision-matrix-pd}
+
+Its [concentration matrix](#def-precision-matrix) is
 
 $$
 \concmat(\vX) = \frac{1}{1 - \rho^2} \pmat{1 & -\rho \\ -\rho & 1}.
 $$ {#eq-exm-precision-matrix}
 
-This [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) is the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\pmat{1 & \rho \\ \rho & 1}$,
-as [the concentration matrix is the inverse of the variance matrix](#thm-precision-matrix-inverse) says,
+This [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) is the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\Varf{\vX}$,
 because
 
 $$
 \ba
 \pmat{1 & \rho \\ \rho & 1} \cdot \frac{1}{1 - \rho^2} \pmat{1 & -\rho \\ -\rho & 1}
-&= \frac{1}{1 - \rho^2} \pmat{1 - \rho^2 & -\rho + \rho \\ \rho - \rho & -\rho^2 + 1} \\
-&= \matr{I}_2.
+&= \frac{1}{1 - \rho^2} \pmat{1 - \rho^2 & -\rho + \rho \\ \rho - \rho & -\rho^2 + 1}
+&& \text{(multiply the matrices)} \\
+&= \matr{I}_2
+&& \text{(simplify)}
 \ea
-$$
+$$ {#eq-exm-precision-matrix-check}
 
 The [off-diagonal entries](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-off-diagonal-entry) have the opposite sign of $\rho$.
 Each [diagonal entry](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-diagonal-entry), $1 / (1 - \rho^2)$,
@@ -31,6 +53,6 @@ is at least the [precision](#def-precision) $1 / \Var{X_1} = 1$ of $X_1$ alone,
 and it grows indefinitely as $\abs{\rho} \to 1$.
 If $\rho = 0$, then $\concmat(\vX)$ is the [identity matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-identity-matrix),
 which is [diagonal](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) like $\Varf{\vX}$
-(compare [independent components give a diagonal variance matrix](variance-covariance.qmd#cor-vcov-indpt-diagonal)).
+(compare [independent components give a diagonal variance matrix](#cor-vcov-indpt-diagonal)).
 
 :::
