@@ -142,7 +142,9 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   - The lms linters flag `rep(c(...))` inside a data frame (nested calls)
     and a hardcoded `labs(fill = "...")`.
     Build a small table with `dplyr::tribble()`,
-    and label its columns with `labelled::set_variable_labels()`, which ggplot2 4 reads as axis and legend titles (pds#535).
+    and give a column the name its legend should show, such as `` ~`mass function` ``.
+    Do not reach for `labelled::set_variable_labels()`:
+    the preview build does not install packages from `Suggests`, so the page fails to render (pds#535).
   - `check-result-titles` needs a result's title to be a declarative sentence,
     and it reads a verb after "that" as part of a subordinate clause,
     not as the main verb.
