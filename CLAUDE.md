@@ -101,8 +101,8 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   Each check's `action.yml` also names its variables (`*_BASE_REF`, `*_GLOBS`, `*_FAIL`, and `TERM_LINKS_TERMS_DIRS` pointing at an mds clone),
   so a short loop over a gha clone's `check-*/action.yml` that sets them can run every check in one pass (pds#526).
   Commit first, because the checks diff `HEAD`.
-  To run lds's lines unchanged, make `.terms-from/Morrison-Lab/` hold clones of mds, sds and mcs and a link to this checkout,
-  and never commit it.
+  To run lds's lines unchanged, make `.terms-from/Morrison-Lab/` hold clones of mds, sds and mcs and a link to this checkout;
+  `.gitignore` keeps it out of commits.
   `check-term-links` reports only a few findings per run,
   so re-run it after each fix until it passes (pds#531 took five runs).
 - **Cross-page references**: pds has no `site-xrefs` filter, so `@id` resolves only to an id on the same page.
