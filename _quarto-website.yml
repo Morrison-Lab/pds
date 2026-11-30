@@ -62,6 +62,7 @@ website:
           - expectation.qmd
           - entropy.qmd
           - variance-covariance.qmd
+          - loss-risk.qmd
       - text: "Distributions"
         menu:
           - distributions.qmd
@@ -100,6 +101,7 @@ website:
           - expectation.qmd
           - entropy.qmd
           - variance-covariance.qmd
+          - loss-risk.qmd
       - section: "Distributions"
         contents:
           - distributions.qmd

@@ -10,6 +10,6 @@ It is
 $$\prederrf{\predfn} = \predfnf{\Predvar} - \Outvar$$
 
 The reference value in a prediction error is the observed outcome $\Outvar$,
-not the [conditional mean](#def-cond-expectation-function) of that outcome.
+not the [conditional mean](expectation.qmd#def-cond-expectation-function) of that outcome.
 
 :::

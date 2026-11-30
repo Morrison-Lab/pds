@@ -1,9 +1,10 @@
 :::{#exm-cross-term-zero}
 #### The vanishing cross term in the best-predictor exercise
+<!-- no-figure: the example checks two values of a product, which leaves nothing to plot -->
 
 In @exr-best-predictor, take the constant [prediction](#def-prediction) $\predfn_1\paren{\Predvar} = 3$.
 When $\Predvar = 0$, $\truemeanf{0} = 1$, so $\predfn_1\paren{0} - \truemeanf{0} = 2$,
-and $\prederrf{\truemean} = 1 - \Outvar$ is $1$ or $-1$ with equal [probability](#def-probability),
+and $\prederrf{\truemean} = 1 - \Outvar$ is $1$ or $-1$ with equal [probability](probability-basics.qmd#def-probability), <!-- check-term-links: allow: "equal" compares two probabilities in its everyday sense -->
 so the product has conditional mean $0$.
 The same cancellation happens when $\Predvar = 1$,
 so the expectation of the product is $0$.

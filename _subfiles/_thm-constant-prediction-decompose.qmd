@@ -1,7 +1,7 @@
 :::{#thm-constant-prediction-decompose}
 #### Expected squared error of a constant prediction
 
-Let $Y$ be a [random variable](random-variables.qmd#def-random-variable) with [mean](expectation.qmd#def-expectation) $\mean$ and finite [variance](#def-variance). <!-- check-term-links: allow -->
+Let $Y$ be a [random variable](random-variables.qmd#def-random-variable) with [mean](expectation.qmd#def-expectation) $\mean$ and finite [variance](variance-covariance.qmd#def-variance). <!-- check-term-links: allow: "finite" describes the variance and has no definition to link -->
 Then for every number $c$,
 
 $$

@@ -1,7 +1,7 @@
 :::{#lem-cross-term-zero}
 #### The conditional mean's error is uncorrelated with any function of the input
 
-Let $\truemeanf{\Predvar} \eqdef \E{\Outvar \mid \Predvar}$ be the [conditional expectation function](#def-cond-expectation-function) of $\Outvar$ given $\Predvar$.
+Let $\truemeanf{\Predvar} \eqdef \E{\Outvar \mid \Predvar}$ be the [conditional expectation function](expectation.qmd#def-cond-expectation-function) of $\Outvar$ given $\Predvar$.
 For any [prediction function](#def-prediction-function) $\predfn$ with $\E{\predfnf{\Predvar}^2} < \infty$:
 
 $$\E{\prederrf{\truemean} \cd \paren{\predfnf{\Predvar} - \truemeanf{\Predvar}}} = 0$$
@@ -11,7 +11,7 @@ $$\E{\prederrf{\truemean} \cd \paren{\predfnf{\Predvar} - \truemeanf{\Predvar}}}
 ::: proof
 
 Because $\predfnf{\Predvar} - \truemeanf{\Predvar}$ is a function of $\Predvar$,
-by @thm-cond-pull-out it factors out of the [conditional expectation](#def-cond-expectation):
+by [the pull-out property](expectation.qmd#thm-cond-pull-out) it factors out of the [conditional expectation](expectation.qmd#def-cond-expectation):
 
 $$
 \ba
@@ -29,7 +29,7 @@ $$
 \ea
 $$
 
-By the law of iterated expectations (@thm-lie):
+By [the law of iterated expectations](expectation.qmd#thm-lie):
 
 $$
 \ba
