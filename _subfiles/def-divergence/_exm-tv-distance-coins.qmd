@@ -30,18 +30,17 @@ and that shifted amount is the distance.
 # the two coins' mass functions, in one long table for side-by-side bars
 coins <-
   dplyr::tribble(
-    ~coin, ~outcome, ~probability,
+    ~`mass function`, ~outcome, ~probability,
     "p: fair", "heads", 0.5,
     "p: fair", "tails", 0.5,
     "q: biased", "heads", 0.9,
     "q: biased", "tails", 0.1
-  ) |>
-  labelled::set_variable_labels(coin = "mass function")
+  )
 
 coins_plot <-
   coins |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = outcome, y = probability, fill = coin) +
+  ggplot2::aes(x = outcome, y = probability, fill = `mass function`) +
   ggplot2::geom_col(position = "dodge") +
   ggplot2::theme(legend.position = "bottom")
 

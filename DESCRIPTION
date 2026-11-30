@@ -17,7 +17,6 @@ Suggests:
     dobson,
     ggplot2,
     knitr,
-    labelled,
     latex2exp,
     pander,
     plotly,
