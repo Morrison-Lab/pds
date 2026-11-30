@@ -2,7 +2,7 @@
 #### Moment generating function of a binomial random variable
 
 By the [sum of Bernoulli variables](distributions.qmd#thm-binomial-sum-bernoulli),
-a [binomial](random-variables.qmd#def-binomial)
+a [binomial](distributions.qmd#def-binomial)
 [random variable](random-variables.qmd#def-random-variable) $S \sim \dBinf{n, \prob}$
 is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $S = \sum_{i=1}^n X_i$
 of $n$ [independent](independence.qmd#def-indpt) $\Ber(\prob)$ variables.
