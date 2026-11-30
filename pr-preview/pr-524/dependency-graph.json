@@ -464,6 +464,46 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis"
   },
   {
+   "id": "mds/linear-algebra-definite-matrices#def-positive-definite",
+   "site": "mds",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-positive-definite",
+   "kind": "def",
+   "title": "positive definite",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite"
+  },
+  {
+   "id": "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg",
+   "site": "mds",
+   "page": "linear-algebra-definite-matrices",
+   "div": "lem-mahalanobis-nonneg",
+   "kind": "lem",
+   "title": "mahalanobis nonneg",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#lem-mahalanobis-nonneg"
+  },
+  {
+   "id": "mds/linear-algebra-determinants#def-determinant",
+   "site": "mds",
+   "page": "linear-algebra-determinants",
+   "div": "def-determinant",
+   "kind": "def",
+   "title": "determinant",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-determinants.html#def-determinant"
+  },
+  {
+   "id": "mds/linear-algebra-determinants#thm-det-product",
+   "site": "mds",
+   "page": "linear-algebra-determinants",
+   "div": "thm-det-product",
+   "kind": "thm",
+   "title": "det product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-product"
+  },
+  {
    "id": "mds/linear-algebra-determinants#thm-det-scalar-multiple",
    "site": "mds",
    "page": "linear-algebra-determinants",
@@ -564,6 +604,16 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row"
   },
   {
+   "id": "mds/linear-algebra-matrix-multiplication#def-identity-matrix",
+   "site": "mds",
+   "page": "linear-algebra-matrix-multiplication",
+   "div": "def-identity-matrix",
+   "kind": "def",
+   "title": "identity matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-identity-matrix"
+  },
+  {
    "id": "mds/linear-algebra-matrix-multiplication#def-matrix-mult",
    "site": "mds",
    "page": "linear-algebra-matrix-multiplication",
@@ -592,16 +642,6 @@
    "title": "diagonal matrix",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix"
-  },
-  {
-   "id": "mds/linear-algebra-special-matrices#def-eigendecomposition",
-   "site": "mds",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-eigendecomposition",
-   "kind": "def",
-   "title": "eigendecomposition",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-eigendecomposition"
   },
   {
    "id": "mds/linear-algebra-special-matrices#def-matrix-inverse",
@@ -662,16 +702,6 @@
    "title": "det diagonal",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#thm-det-diagonal"
-  },
-  {
-   "id": "mds/linear-algebra-special-matrices#thm-pd-inverse",
-   "site": "mds",
-   "page": "linear-algebra-special-matrices",
-   "div": "thm-pd-inverse",
-   "kind": "thm",
-   "title": "pd inverse",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#thm-pd-inverse"
   },
   {
    "id": "mds/linear-algebra-vectors#def-column-vector",
@@ -2084,30 +2114,12 @@
    "external": false
   },
   {
-   "id": "pds/multivariate-gaussian#lem-mahalanobis-nonneg",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "lem-mahalanobis-nonneg",
-   "kind": "lem",
-   "title": "The quadratic form of the inverse of a positive definite matrix is non-negative",
-   "external": false
-  },
-  {
    "id": "pds/multivariate-gaussian#thm-conditional-mean-precision",
    "site": "pds",
    "page": "multivariate-gaussian",
    "div": "thm-conditional-mean-precision",
    "kind": "thm",
    "title": "The conditional mean of one element is linear in the others, with coefficients from the concentration matrix",
-   "external": false
-  },
-  {
-   "id": "pds/multivariate-gaussian#thm-mahalanobis-eigen",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "thm-mahalanobis-eigen",
-   "kind": "thm",
-   "title": "Mahalanobis distance in eigenvector coordinates",
    "external": false
   },
   {
@@ -4976,15 +4988,23 @@
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
+   "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg"
+  ],
+  [
+   "pds/multivariate-gaussian#cor-mvn-mahalanobis",
+   "mds/linear-algebra-determinants#thm-det-product"
+  ],
+  [
+   "pds/multivariate-gaussian#cor-mvn-mahalanobis",
    "mds/linear-algebra-determinants#thm-det-scalar-multiple"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
-   "pds/multivariate-gaussian#def-mvn"
+   "mds/linear-algebra-matrix-multiplication#def-identity-matrix"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
-   "pds/multivariate-gaussian#lem-mahalanobis-nonneg"
+   "pds/multivariate-gaussian#def-mvn"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
@@ -5080,11 +5100,15 @@
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
-   "mds/linear-algebra-special-matrices#def-determinant"
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
-   "mds/linear-algebra-special-matrices#def-positive-definite"
+   "mds/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "pds/multivariate-gaussian#def-mvn",
+   "mds/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
@@ -5127,22 +5151,6 @@
    "pds/multivariate-gaussian#def-mvn"
   ],
   [
-   "pds/multivariate-gaussian#lem-mahalanobis-nonneg",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#lem-mahalanobis-nonneg",
-   "mds/linear-algebra-special-matrices#def-positive-definite"
-  ],
-  [
-   "pds/multivariate-gaussian#lem-mahalanobis-nonneg",
-   "mds/linear-algebra-special-matrices#def-quadratic-form"
-  ],
-  [
-   "pds/multivariate-gaussian#lem-mahalanobis-nonneg",
-   "mds/linear-algebra-special-matrices#thm-pd-inverse"
-  ],
-  [
    "pds/multivariate-gaussian#thm-conditional-mean-precision",
    "mds/linear-algebra-diagonalization#def-block-matrix"
   ],
@@ -5181,14 +5189,6 @@
   [
    "pds/multivariate-gaussian#thm-conditional-mean-precision",
    "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mahalanobis-eigen",
-   "mds/linear-algebra-special-matrices#def-eigendecomposition"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mahalanobis-eigen",
-   "mds/linear-algebra-special-matrices#thm-pd-inverse"
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-conditional",

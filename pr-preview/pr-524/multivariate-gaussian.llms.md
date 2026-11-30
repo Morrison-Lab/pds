@@ -4,19 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 13:56:08 (PST)
-
-> **NOTE:**
->
-> **Lemma 1 (The quadratic form of the inverse of a positive definite matrix is non-negative)** If $\mathbf{\Sigma}$ is a $p \times p$ [positive definite matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-definite) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} \in \mathbb{R}^p$, then the [quadratic form](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-quadratic-form) of the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) ${\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ is non-negative,
->
-> $${(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}^{\top} \mathbf{\Sigma}^{-1} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}) \ge 0,$$
->
-> with equality if and only if $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$.
-
-> **NOTE:**
->
-> *Proof*. $\mathbf{\Sigma}^{-1}$ is positive definite ([positive definite inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#thm-pd-inverse)). If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$, then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} \neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so the quadratic form is positive by the [definition of positive definite](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-definite). If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$, then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, and the quadratic form is $0$.
+Last modified: 2026-11-29 15:57:38 (PST)
 
 > **NOTE:**
 >
@@ -25,27 +13,27 @@ Last modified: 2026-11-29 13:56:08 (PST)
 > $$\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \sqrt{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}}^{\top} {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}}.
 > \tag{1}$$
 >
-> The square root is defined by [Lemma 1](#lem-mahalanobis-nonneg).
+> The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) is defined because the [quadratic form under it is nonnegative](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#lem-mahalanobis-nonneg).
 
 > **NOTE:**
 >
-> **Definition 1 (Multivariate normal distribution (multivariate Gaussian distribution))** A $p \times 1$ random vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \ldots, X_p)}^{\top}$ has the **multivariate normal [distribution](random-variables.llms.md#def-distribution)** (or **multivariate Gaussian distribution**) with mean parameter $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} \in \mathbb{R}^p$ and variance parameter $\mathbf{\Sigma}$, a $p \times p$ [positive definite](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-definite) matrix, written $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}$, if $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has joint density:
+> **Definition 1 (Multivariate normal distribution (multivariate Gaussian distribution))** A $p \times 1$ random vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \ldots, X_p)}^{\top}$ has the **multivariate normal [distribution](random-variables.llms.md#def-distribution)** (or **multivariate Gaussian distribution**) with mean parameter $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} \in \mathbb{R}^p$ and variance parameter $\mathbf{\Sigma}$, a $p \times p$ [positive definite matrix](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite), written $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}$, if $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has joint density:
 >
 > $$\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}
-> \frac{1}{{\det\mathopen{}\left(\tau \mathbf{\Sigma}\right)\mathclose{}}^{1/2}}
+> {\det\mathopen{}\left(\mathbf{K}/ \tau\right)\mathclose{}}^{1/2}
 > \text{e}^{-\frac{1}{2} \Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^2},
 > \quad \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p
 > \tag{2}$$
 >
-> where $\tau = 2\pi$ is the [number tau](https://morrison-lab.github.io/mds/algebra-trigonometry.html#rem-tau), ${\det\mathopen{}\left(\tau \mathbf{\Sigma}\right)\mathclose{}}$ is the [determinant](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant) of $\tau \mathbf{\Sigma}$, and $\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is the [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ with respect to $\mathbf{\Sigma}$.
+> where $\mathbf{K}= {\mathbf{\Sigma}^{-1}}$ is the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\mathbf{\Sigma}$, as in the [definition of the Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis), $\tau = 2\pi$ is the [number tau](https://morrison-lab.github.io/mds/algebra-trigonometry.html#rem-tau), ${\det\mathopen{}\left(\mathbf{K}/ \tau\right)\mathclose{}}$ is the [determinant](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#def-determinant) of $\mathbf{K}/ \tau$, and $\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is the [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ with respect to $\mathbf{\Sigma}$.
 
 > **NOTE:**
 >
-> **Example 1 (A bivariate Gaussian density)** Let $p = 2$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, and $\mathbf{\Sigma} = \begin{pmatrix}1 & 0.8 \\ 0.8 & 1\end{pmatrix}$. Then $\tau \mathbf{\Sigma} = \begin{pmatrix}\tau & 0.8\tau \\ 0.8\tau & \tau\end{pmatrix}$, so ${\det\mathopen{}\left(\tau \mathbf{\Sigma}\right)\mathclose{}} = \tau^2 - (0.8\tau)^2 = 0.36 \tau^2$. The [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ to the [mean](expectation.llms.md#def-expectation) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is $0$, so the [density](random-variables.llms.md#def-pdf) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathbf{\Sigma}\right)\mathclose{}$ ([multivariate Gaussian](#def-mvn)) at the mean, which is also its peak, is:
+> **Example 1 (A bivariate Gaussian density)** Let $p = 2$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, and $\mathbf{\Sigma} = \begin{pmatrix}1 & 0.8 \\ 0.8 & 1\end{pmatrix}$. Then the [determinant](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#def-determinant) of $\mathbf{\Sigma}$ is ${\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}} = 1^2 - 0.8^2 = 0.36$, and the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\mathbf{\Sigma}$ is $\mathbf{K}= \frac{1}{0.36} \begin{pmatrix}1 & -0.8 \\ -0.8 & 1\end{pmatrix}$, so $\mathbf{K}/ \tau = \frac{1}{0.36 \tau} \begin{pmatrix}1 & -0.8 \\ -0.8 & 1\end{pmatrix}$ and ${\det\mathopen{}\left(\mathbf{K}/ \tau\right)\mathclose{}} = \frac{1^2 - 0.8^2}{(0.36 \tau)^2} = \frac{1}{0.36 \tau^2}$. The [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ to the [mean](expectation.llms.md#def-expectation) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is $0$, so the [density](random-variables.llms.md#def-pdf) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathbf{\Sigma}\right)\mathclose{}$ ([multivariate Gaussian](#def-mvn)) at the mean, which is also its peak, is:
 >
 > $$\begin{aligned}
 > {\mathbb{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}}
-> &= \frac{1}{\sqrt{0.36 \tau^2}}
+> &= {\mathopen{}\left(\frac{1}{0.36 \tau^2}\right)\mathclose{}}^{1/2}
 > \text{e}^{0}
 > && \text{(substitute into the multivariate normal density)} \\
 > &= \frac{1}{0.6 \tau}
@@ -66,15 +54,17 @@ Last modified: 2026-11-29 13:56:08 (PST)
 > > viewof mbMean2 = Inputs.range([-2, 2], {value: 0, step: 0.1, label: "mean of X2"})
 > > viewof mbVar1 = Inputs.range([0.2, 3], {value: 1, step: 0.05, label: "variance of X1"})
 > > viewof mbVar2 = Inputs.range([0.2, 3], {value: 1, step: 0.05, label: "variance of X2"})
-> > viewof mbCor = Inputs.range([-0.95, 0.95], {value: 0.8, step: 0.05, label: "correlation"})
+> > viewof mbCov = Inputs.range([-3, 3], {value: 0.8, step: 0.05, label: "covariance of X1 and X2"})
 > > ```
 > >
 > > Show code
 > >
 > > ``` js
-> > mbCov = mbCor * Math.sqrt(mbVar1 * mbVar2)
-> > mbPeak = 1 / (2 * Math.PI * Math.sqrt(mbVar1 * mbVar2 - mbCov * mbCov))
-> > md`Covariance: ${mbCov.toFixed(3)}. Density at the mean: ${mbPeak.toFixed(3)}.`
+> > mbDet = mbVar1 * mbVar2 - mbCov * mbCov
+> > mbPeak = mbDet > 0 ? 1 / (2 * Math.PI * Math.sqrt(mbDet)) : NaN
+> > mbDet > 0
+> >   ? md`Determinant of the variance matrix: ${mbDet.toFixed(3)}. Density at the mean: ${mbPeak.toFixed(3)}.`
+> >   : md`Determinant of the variance matrix: ${mbDet.toFixed(3)}. The variance matrix is positive definite only when the covariance is between -${Math.sqrt(mbVar1 * mbVar2).toFixed(3)} and ${Math.sqrt(mbVar1 * mbVar2).toFixed(3)}, the square root of the product of the variances. At this setting it is not, so there is no density to draw.`
 > > ```
 > >
 > > Show code
@@ -89,19 +79,23 @@ Last modified: 2026-11-29 13:56:08 (PST)
 > >
 > > ``` js
 > > // One div that every redraw reuses, so a rotated view stays rotated.
-> > mbDiv = html`<div role="img" aria-label="Surface plot of a bivariate Gaussian density over x1 and x2, redrawn for the means, variances and correlation chosen with the sliders. At the starting values it is a single bell-shaped peak of height about 0.265 at the origin, stretched along the line x2 = x1." style="width:100%;height:450px"></div>`
+> > mbDiv = html`<div role="img" aria-label="Surface plot of a bivariate Gaussian density over x1 and x2, redrawn for the means, variances and covariance chosen with the sliders. At the starting values it is a single bell-shaped peak of height about 0.265 at the origin, stretched along the line x2 = x1." style="width:100%;height:450px"></div>`
 > > ```
 > >
 > > Show code
 > >
 > > ``` js
 > > {
+> >   // With no density to draw (mbDet <= 0), clear the plot and stop.
+> >   if (!(mbDet > 0)) {
+> >     mbPlotly.purge(mbDiv);
+> >     return;
+> >   }
 > >   // The density over the grid; row j holds x2 = mbGrid[j], as plotly expects.
-> >   const det = mbVar1 * mbVar2 - mbCov * mbCov;
 > >   const z = mbGrid.map((x2) => mbGrid.map((x1) => {
 > >     const d1 = x1 - mbMean1;
 > >     const d2 = x2 - mbMean2;
-> >     const quad = (mbVar2 * d1 * d1 - 2 * mbCov * d1 * d2 + mbVar1 * d2 * d2) / det;
+> >     const quad = (mbVar2 * d1 * d1 - 2 * mbCov * d1 * d2 + mbVar1 * d2 * d2) / mbDet;
 > >     return mbPeak * Math.exp(-quad / 2);
 > >   }));
 > >   const surface = {
@@ -133,8 +127,8 @@ Last modified: 2026-11-29 13:56:08 (PST)
 >
 > The density is well defined because $\mathbf{\Sigma}$ is positive definite:
 >
-> - $\mathbf{\Sigma}^{-1}$ exists ([positive definite matrices have positive definite inverses](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#thm-pd-inverse)), and
-> - ${\det\mathopen{}\left(\tau \mathbf{\Sigma}\right)\mathclose{}} > 0$, because $\tau \mathbf{\Sigma}$ is positive definite when $\tau > 0$ and [positive definite matrices have positive determinants](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#cor-det-pd), so its square root is a positive number.
+> - $\mathbf{\Sigma}$ has an [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) $\mathbf{K}$, and $\mathbf{K}$ is positive definite ([positive definite matrices have positive definite inverses](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#thm-pd-inverse)), and
+> - ${\det\mathopen{}\left(\mathbf{K}/ \tau\right)\mathclose{}} > 0$, because $\mathbf{K}/ \tau$ is positive definite when $\tau > 0$ and [positive definite matrices have positive determinants](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#cor-det-pd), so the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of ${\det\mathopen{}\left(\mathbf{K}/ \tau\right)\mathclose{}}$ is a positive number.
 
 > **NOTE:**
 >
@@ -150,11 +144,11 @@ Last modified: 2026-11-29 13:56:08 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (The univariate normal is the case** $p = 1$) With $p = 1$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} = (\mu)$, and $\mathbf{\Sigma} = (\sigma^2)$ for $\sigma^2> 0$, ${\det\mathopen{}\left(\tau \mathbf{\Sigma}\right)\mathclose{}} = \tau \sigma^2$ ([determinant](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant), $p = 1$) and the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\mathbf{\Sigma}$ is $\mathbf{K}= (1/\sigma^2)$, so the [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) satisfies $\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^2 = (x - \mu)^2 / \sigma^2$, and:
+> **Example 2 (The univariate normal is the case** $p = 1$) With $p = 1$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} = (\mu)$, and $\mathbf{\Sigma} = (\sigma^2)$ for $\sigma^2> 0$, the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\mathbf{\Sigma}$ is $\mathbf{K}= (1/\sigma^2)$, so $\mathbf{K}/ \tau = (1 / (\tau \sigma^2))$ and ${\det\mathopen{}\left(\mathbf{K}/ \tau\right)\mathclose{}} = 1 / (\tau \sigma^2)$ ([determinant](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#def-determinant), $p = 1$). The [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) satisfies $\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^2 = (x - \mu)^2 / \sigma^2$, so the [density](random-variables.llms.md#def-pdf) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is:
 >
 > $$\begin{aligned}
 > \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> &= \frac{1}{\sqrt{\tau \sigma^2}}
+> &= {\mathopen{}\left(\frac{1}{\tau \sigma^2}\right)\mathclose{}}^{1/2}
 > \text{e}^{-\frac{1}{2} \cdot\frac{(x - \mu)^2}{\sigma^2}}
 > && \text{(substitute into the multivariate normal density)} \\
 > &= \frac{1}{\sigma\sqrt{\tau}} \text{e}^{-\frac{(x - \mu)^2}{2\sigma^2}}
@@ -177,35 +171,100 @@ Last modified: 2026-11-29 13:56:08 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The normalizing factor in [Definition 1](#def-mvn) simplifies, using the [determinant of a scalar multiple](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-scalar-multiple) in the first step:
+> *Proof*. In [Definition 1](#def-mvn), $\mathbf{K}= {\mathbf{\Sigma}^{-1}}$, so $\mathbf{K}\mathbf{\Sigma}$ is the [identity matrix](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-identity-matrix) $\mathbf{I}$. By the [determinant of a product](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-product), ${\det\mathopen{}\left(\mathbf{K}\right)\mathclose{}} {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}} = {\det\mathopen{}\left(\mathbf{I}\right)\mathclose{}} = 1$, so ${\det\mathopen{}\left(\mathbf{K}\right)\mathclose{}} = 1 / {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}$. The normalizing factor in [Definition 1](#def-mvn) then simplifies, using the [determinant of a scalar multiple](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-scalar-multiple) in the first step:
 >
 > $$\begin{aligned}
-> \frac{1}{{\det\mathopen{}\left(\tau \mathbf{\Sigma}\right)\mathclose{}}^{1/2}}
-> &= \frac{1}{{\mathopen{}\left(\tau^p {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}\right)\mathclose{}}^{1/2}}
+> {\det\mathopen{}\left(\mathbf{K}/ \tau\right)\mathclose{}}^{1/2}
+> &= {\mathopen{}\left(\tau^{-p} {\det\mathopen{}\left(\mathbf{K}\right)\mathclose{}}\right)\mathclose{}}^{1/2}
 > && \text{(determinant of a scalar multiple)} \\
-> &= \frac{1}{{\mathopen{}\left(\tau^p\right)\mathclose{}}^{1/2} {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{1/2}}
-> && \text{(power of a product)} \\
+> &= {\mathopen{}\left(\frac{1}{\tau^p {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}}\right)\mathclose{}}^{1/2}
+> && \text{(} {\det\mathopen{}\left(\mathbf{K}\right)\mathclose{}} = 1 / {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}} \text{)} \\
 > &= \frac{1}{\tau^{p/2} {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{1/2}}
-> && \text{(power of a power)} \\
+> && \text{(power of a quotient and of a product)} \\
 > &= \frac{1}{(2\pi)^{p/2} {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{1/2}}
 > && \text{(} \tau = 2\pi \text{)}
 > \end{aligned}
 > \tag{6}$$
 >
-> Substituting this factor into [Definition 1](#def-mvn) gives the displayed [joint density](random-variables.llms.md#def-joint-pdf). The function $\delta\mapsto \text{e}^{-\delta^2/2}$ decreases on $\delta\ge 0$, and by [Lemma 1](#lem-mahalanobis-nonneg), $\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0$ only at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$.
+> Substituting this factor into [Definition 1](#def-mvn) gives the displayed [joint density](random-variables.llms.md#def-joint-pdf). The function $\delta\mapsto \text{e}^{-\delta^2/2}$ decreases on $\delta\ge 0$, and $\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0$ only at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$, because the [quadratic form under the square root is zero only there](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#lem-mahalanobis-nonneg).
 
 > **NOTE:**
 >
-> **Example 3 (Mahalanobis distance for diagonal variance matrices)** If $\mathbf{\Sigma}$ is [diagonal](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) with diagonal elements $\sigma^2_1, \ldots, \sigma^2_p$, all positive, then $\mathbf{\Sigma}^{-1}$ is diagonal with diagonal elements $1/\sigma^2_1, \ldots, 1/\sigma^2_p$ (multiplying the two gives $\mathbf{I}_p$; [matrix inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse)), so:
+> **Example 3 (Elliptical contours of a bivariate normal density)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathbf{\Sigma}\right)\mathclose{}$ with $\mathbf{\Sigma} = \begin{pmatrix}2 & 1 \\ 1 & 2\end{pmatrix}$, which has [eigenvalues](https://morrison-lab.github.io/mds/linear-algebra-decompositions.html#def-eigenvalue) $3$ and $1$, with [eigenvectors](https://morrison-lab.github.io/mds/linear-algebra-decompositions.html#def-eigenvector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = \frac{1}{\sqrt{2}}{(1, 1)}^{\top}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_2 = \frac{1}{\sqrt{2}}{(1, -1)}^{\top}$ ([an eigendecomposition example](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#exm-spectral)). By [Corollary 1](#cor-mvn-mahalanobis), the [density](random-variables.llms.md#def-pdf) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is the same at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with the same $\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. For this $\mathbf{\Sigma}$, the [points](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-real-coordinate-space) with $\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1$ form an [ellipse](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-ellipse) stretched along ${(1, 1)}^{\top}$, with half-length $\sqrt{3}$, and squeezed along ${(1, -1)}^{\top}$, with half-length $1$ ([elliptical contours of the Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#exm-mahalanobis-eigen)). So the density is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) on that ellipse, and is higher inside it than outside it. The ellipse leans along ${(1, 1)}^{\top}$: $X_1$ and $X_2$ tend to be large together, so they are positively correlated ([Figure 2](#fig-mahalanobis-eigen)).
 >
-> $$\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^2 = \sum_{i=1}^p\frac{(x_i - \mu_i)^2}{\sigma^2_i}$$
->
-> Two special cases:
->
-> - If $\mathbf{\Sigma} = \mathbf{I}_p$, then $\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^2 = \sum_{i=1}^p(x_i - \mu_i)^2$, so the Mahalanobis distance is the ordinary (Euclidean) distance.
-> - If $\mathbf{\Sigma} = \sigma^2\mathbf{I}_p$, then $\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is the Euclidean distance divided by $\sigma$.
->
-> In general, each coordinate’s difference is measured in units of that coordinate’s standard deviation.
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` r
+> > # The covariance matrix of the example and its eigendecomposition.
+> > mh_entries <- c(2, 1, 1, 2)
+> > mh_covmat <- matrix(mh_entries, nrow = 2)
+> > mh_eig <- eigen(mh_covmat)
+> > mh_values <- mh_eig$values
+> > mh_expected <- c(3, 1)
+> > mh_matches <- all.equal(mh_values, mh_expected)
+> > stopifnot(mh_matches)
+> >
+> > # The Mahalanobis distance of each grid point from the mean zero.
+> > mh_axis <- seq(-3.5, 3.5, length.out = 200)
+> > mh_grid <- tidyr::expand_grid(x1 = mh_axis, x2 = mh_axis)
+> > mh_points <- as.matrix(mh_grid)
+> > mh_inverse <- solve(mh_covmat)
+> > mh_quad <- (mh_points %*% mh_inverse) * mh_points
+> > mh_sums <- rowSums(mh_quad)
+> > mh_dist <- sqrt(mh_sums)
+> > mh_grid <- dplyr::mutate(mh_grid, mahal = mh_dist)
+> >
+> > # The points of the example: sqrt(3) q1 and q2, each at distance 1.
+> > mh_long <- sqrt(3 / 2)
+> > mh_short <- 1 / sqrt(2)
+> > mh_marks_x1 <- c(mh_long, mh_short)
+> > mh_marks_x2 <- c(mh_long, -mh_short)
+> > mh_marks <- tibble::tibble(x1 = mh_marks_x1, x2 = mh_marks_x2)
+> >
+> > mh_contour_aes <- ggplot2::aes(z = mahal, colour = ggplot2::after_stat(level))
+> > mh_breaks <- c(1, 2)
+> > mh_contours <- ggplot2::geom_contour(mh_contour_aes, breaks = mh_breaks)
+> > mh_dots <- ggplot2::geom_point(data = mh_marks, size = 2.5)
+> > mh_colours <- ggplot2::scale_colour_viridis_c(
+> >   name = "Mahalanobis distance",
+> >   end = 0.7,
+> >   breaks = mh_breaks,
+> >   guide = "legend"
+> > )
+> > mh_plot <- mh_grid |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x1, x2) +
+> >   mh_contours +
+> >   mh_dots +
+> >   mh_colours +
+> >   ggplot2::coord_fixed(expand = FALSE) +
+> >   ggplot2::labs(x = "x1", y = "x2") +
+> >   ggplot2::theme(legend.position = "bottom")
+> >
+> > mh_is_html <- knitr::is_html_output()
+> > if (mh_is_html) {
+> >   mh_legend <- list(
+> >     orientation = "h",
+> >     x = 0.5,
+> >     xanchor = "center",
+> >     y = -0.25
+> >   )
+> >   mh_widget <- plotly::ggplotly(mh_plot) |>
+> >     plotly::layout(legend = mh_legend) |>
+> >     plotly::config(displaylogo = FALSE, responsive = TRUE)
+> >   htmltools::div(
+> >     role = "img",
+> >     `aria-label` = fig_alt_mahal_eigen,
+> >     mh_widget
+> >   )
+> > } else {
+> >   mh_plot
+> > }
+> > ```
+> >
+> > Figure 2: The contours of the [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) at $1$ and $2$ for [Example 3](#exm-mvn-density-mahalanobis), where the $\operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathbf{\Sigma}\right)\mathclose{}$ [density](random-variables.llms.md#def-pdf) is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function). The dots are the [points](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-real-coordinate-space) $\sqrt{3}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_2$ on the inner [ellipse](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-ellipse). [A 3D surface plot of the same distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#fig-mahalanobis-eigen-3d) is in mds.
 
 > **NOTE:**
 >
@@ -217,7 +276,7 @@ Last modified: 2026-11-29 13:56:08 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By the [determinant of a diagonal matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#thm-det-diagonal), $\det(\mathbf{\Sigma}) = \prod_{i=1}^p \sigma^2_i$, so $\det(\mathbf{\Sigma})^{1/2} = \prod_{i=1}^p \sigma_i$. Substitute this [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) into [Corollary 1](#cor-mvn-mahalanobis), using [Example 3](#exm-mahalanobis-special) for the [quadratic form](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-quadratic-form):
+> *Proof*. By the [determinant of a diagonal matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#thm-det-diagonal), $\det(\mathbf{\Sigma}) = \prod_{i=1}^p \sigma^2_i$, so $\det(\mathbf{\Sigma})^{1/2} = \prod_{i=1}^p \sigma_i$. Substitute this [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) into [Corollary 1](#cor-mvn-mahalanobis), using the [Mahalanobis distance for a diagonal matrix](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#exm-mahalanobis-special) for the [quadratic form](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-quadratic-form):
 >
 > $$\begin{aligned}
 > \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -708,213 +767,6 @@ Last modified: 2026-11-29 13:56:08 (PST)
 > = \frac{x_1 + x_3}{2},$$
 >
 > and ${{\operatorname{Var}\mathopen{}\left(X_2 \mid X_1 = x_1, X_3 = x_3\right)\mathclose{}}} = 1 / 2$. So the [conditional mean](#def-cond-expectation-function) of $X_2$ is the midpoint of its two neighbors’ values. The coefficient of $x_1$ is $-\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{21} / \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{22} = 1/2$, and the coefficient of a neighbor with a zero off-diagonal element would be zero, as [Theorem 8](#thm-precision-zero-cind) says.
-
-> **NOTE:**
->
-> **Theorem 12 (Mahalanobis distance in eigenvector coordinates)** Let $\mathbf{\Sigma}$ be positive definite, with [eigendecomposition](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-eigendecomposition) $\mathbf{\Sigma} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}$, where $\mathbf{Q}$ has columns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_p$ and $\mathbf{\Lambda}$ has diagonal elements $\lambda_1, \ldots, \lambda_p$. Then:
->
-> $$\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^2 = \sum_{i=1}^p\frac{\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})\right)\mathclose{}^2}{\lambda_i}$$
-
-> **NOTE:**
->
-> *Proof*. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = {\mathbf{Q}}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})$, whose $i$-th element is $y_i = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})$. By the [inverse of a positive definite matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#thm-pd-inverse), $\mathbf{\Sigma}^{-1} = \mathbf{Q}\mathbf{\Lambda}^{-1}{\mathbf{Q}}^{\top}$, with every $\lambda_i > 0$. So:
->
-> $$\begin{aligned}
-> \Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^2
-> &= {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}^{\top} \mathbf{Q}\mathbf{\Lambda}^{-1}{\mathbf{Q}}^{\top} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})
-> && \text{(definition; substitute } \mathbf{\Sigma}^{-1} \text{)} \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{\Lambda}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> && \text{(} {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}^{\top}\mathbf{Q} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \text{)} \\
-> &= \sum_{i=1}^p\frac{y_i^2}{\lambda_i}
-> && \text{(} \mathbf{\Lambda}^{-1} \text{ is diagonal)}
-> \end{aligned}$$
-
-> **NOTE:**
->
-> *Remark*. $y_i$ is the coordinate of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ along the eigenvector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i$. So the set of points at Mahalanobis distance $\delta$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$, where the multivariate normal density is constant ([Corollary 1](#cor-mvn-mahalanobis)), is an ellipse ($p = 2$) or ellipsoid centered at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$, with axes along the eigenvectors of $\mathbf{\Sigma}$ and half-length $\delta\sqrt{\lambda_i}$ along $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i$.
-
-> **NOTE:**
->
-> **Example 15 (Elliptical contours of a bivariate normal density)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and $\mathbf{\Sigma} = \begin{pmatrix}2 & 1 \\ 1 & 2\end{pmatrix}$, which has eigenvalues $3$ and $1$, with eigenvectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = \frac{1}{\sqrt{2}}{(1, 1)}^{\top}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_2 = \frac{1}{\sqrt{2}}{(1, -1)}^{\top}$ ([an eigendecomposition example](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#exm-spectral)). By [Theorem 12](#thm-mahalanobis-eigen):
->
-> $$\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^2 = \frac{(x_1 + x_2)^2}{2 \cdot 3} + \frac{(x_1 - x_2)^2}{2 \cdot 1}$$
->
-> The point
->
-> $$\begin{aligned}
-> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}&= \sqrt{3}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 \\
-> &= \sqrt{3/2}\,{(1, 1)}^{\top}
-> \end{aligned}$$
->
-> has $x_1 + x_2 = \sqrt{6}$ and $x_1 - x_2 = 0$, so
->
-> $$\begin{aligned}
-> \Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^2 &= 6/6 \\
-> &= 1;
-> \end{aligned}$$
->
-> the point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_2$ has $x_1 + x_2 = 0$ and $x_1 - x_2 = \sqrt{2}$, so
->
-> $$\begin{aligned}
-> \Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^2 &= 2/2 \\
-> &= 1.
-> \end{aligned}$$
->
-> So the contour $\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1$ of the $\operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathbf{\Sigma}\right)\mathclose{}$ density is an ellipse stretched along ${(1, 1)}^{\top}$, with half-length $\sqrt{3}$, and squeezed along ${(1, -1)}^{\top}$, with half-length $1$: $X_1$ and $X_2$ are positively correlated ([Figure 2](#fig-mahalanobis-eigen)).
->
-> > **NOTE:**
-> >
-> > Show code
-> >
-> > ``` r
-> > # The covariance matrix of the example and its eigendecomposition.
-> > mh_entries <- c(2, 1, 1, 2)
-> > mh_covmat <- matrix(mh_entries, nrow = 2)
-> > mh_eig <- eigen(mh_covmat)
-> > mh_values <- mh_eig$values
-> > mh_expected <- c(3, 1)
-> > mh_matches <- all.equal(mh_values, mh_expected)
-> > stopifnot(mh_matches)
-> >
-> > # The Mahalanobis distance of each grid point from the mean zero.
-> > mh_axis <- seq(-3.5, 3.5, length.out = 200)
-> > mh_grid <- tidyr::expand_grid(x1 = mh_axis, x2 = mh_axis)
-> > mh_points <- as.matrix(mh_grid)
-> > mh_inverse <- solve(mh_covmat)
-> > mh_quad <- (mh_points %*% mh_inverse) * mh_points
-> > mh_sums <- rowSums(mh_quad)
-> > mh_dist <- sqrt(mh_sums)
-> > mh_grid <- dplyr::mutate(mh_grid, mahal = mh_dist)
-> >
-> > # The points of the example: sqrt(3) q1 and q2, each at distance 1.
-> > mh_long <- sqrt(3 / 2)
-> > mh_short <- 1 / sqrt(2)
-> > mh_marks_x1 <- c(mh_long, mh_short)
-> > mh_marks_x2 <- c(mh_long, -mh_short)
-> > mh_marks <- tibble::tibble(x1 = mh_marks_x1, x2 = mh_marks_x2)
-> >
-> > mh_contour_aes <- ggplot2::aes(z = mahal, colour = ggplot2::after_stat(level))
-> > mh_breaks <- c(1, 2)
-> > mh_contours <- ggplot2::geom_contour(mh_contour_aes, breaks = mh_breaks)
-> > mh_dots <- ggplot2::geom_point(data = mh_marks, size = 2.5)
-> > mh_colours <- ggplot2::scale_colour_viridis_c(
-> >   name = "Mahalanobis distance",
-> >   end = 0.7,
-> >   breaks = mh_breaks,
-> >   guide = "legend"
-> > )
-> > mh_plot <- mh_grid |>
-> >   ggplot2::ggplot() +
-> >   ggplot2::aes(x1, x2) +
-> >   mh_contours +
-> >   mh_dots +
-> >   mh_colours +
-> >   ggplot2::coord_fixed(expand = FALSE) +
-> >   ggplot2::labs(x = "x1", y = "x2") +
-> >   ggplot2::theme(legend.position = "bottom")
-> >
-> > mh_is_html <- knitr::is_html_output()
-> > if (mh_is_html) {
-> >   mh_legend <- list(
-> >     orientation = "h",
-> >     x = 0.5,
-> >     xanchor = "center",
-> >     y = -0.25
-> >   )
-> >   mh_widget <- plotly::ggplotly(mh_plot) |>
-> >     plotly::layout(legend = mh_legend) |>
-> >     plotly::config(displaylogo = FALSE, responsive = TRUE)
-> >   htmltools::div(
-> >     role = "img",
-> >     `aria-label` = fig_alt_mahal_eigen,
-> >     mh_widget
-> >   )
-> > } else {
-> >   mh_plot
-> > }
-> > ```
-> >
-> > Figure 2: The contours of the Mahalanobis distance at $1$ and $2$ for the example. The dots are the points $\sqrt{3}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_2$ of the example on the inner ellipse.
->
-> > **NOTE:**
-> >
-> > Show code
-> >
-> > ``` r
-> > mh3_entries <- c(2, 1, 1, 2)
-> > mh3_covmat <- matrix(mh3_entries, nrow = 2)
-> > mh3_inverse <- solve(mh3_covmat)
-> > mh3_x1 <- seq(-3.5, 3.5, length.out = 101)
-> > mh3_x2 <- seq(-3.5, 3.5, length.out = 101)
-> > mh3_grid <- tidyr::expand_grid(x1 = mh3_x1, x2 = mh3_x2)
-> > mh3_points <- as.matrix(mh3_grid)
-> > mh3_quad <- (mh3_points %*% mh3_inverse) * mh3_points
-> > mh3_sums <- rowSums(mh3_quad)
-> > mh3_dist <- sqrt(mh3_sums)
-> > mh3_n_x2 <- length(mh3_x2)
-> > mh3_z <- matrix(mh3_dist, nrow = mh3_n_x2)
-> >
-> > # The points of the example: sqrt(3) q1 and q2, each at distance 1.
-> > mh3_long <- sqrt(3 / 2)
-> > mh3_short <- 1 / sqrt(2)
-> > mh3_marks_x1 <- c(mh3_long, mh3_short)
-> > mh3_marks_x2 <- c(mh3_long, -mh3_short)
-> > mh3_marks_z <- c(1, 1)
-> > mh3_marks <- tibble::tibble(
-> >   x1 = mh3_marks_x1,
-> >   x2 = mh3_marks_x2,
-> >   z = mh3_marks_z
-> > )
-> > mh3_marker <- list(color = "black", size = 5)
-> > mh3_contours_z <- list(
-> >   show = TRUE,
-> >   start = 1,
-> >   end = 2,
-> >   size = 1,
-> >   color = "red"
-> > )
-> > mh3_contours <- list(z = mh3_contours_z)
-> > mh3_stops <- c(0, 1)
-> > mh3_cols <- c("#CCE0F0", "#0072B2")
-> > mh3_scale <- list(mh3_stops, mh3_cols)
-> > mh3_eye <- list(x = 1.6, y = -1.6, z = 0.9)
-> > mh3_camera <- list(eye = mh3_eye)
-> > mh3_xaxis <- list(title = "x1")
-> > mh3_yaxis <- list(title = "x2")
-> > mh3_zaxis <- list(title = "Mahalanobis distance")
-> > mh3_scene <- list(
-> >   xaxis = mh3_xaxis,
-> >   yaxis = mh3_yaxis,
-> >   zaxis = mh3_zaxis,
-> >   camera = mh3_camera
-> > )
-> > mh3_widget <- plotly::plot_ly() |>
-> >   plotly::add_surface(
-> >     x = mh3_x1,
-> >     y = mh3_x2,
-> >     z = mh3_z,
-> >     contours = mh3_contours,
-> >     colorscale = mh3_scale,
-> >     showscale = FALSE,
-> >     opacity = 0.8
-> >   ) |>
-> >   plotly::add_markers(
-> >     data = mh3_marks,
-> >     x = ~x1,
-> >     y = ~x2,
-> >     z = ~z,
-> >     showlegend = FALSE,
-> >     marker = mh3_marker
-> >   ) |>
-> >   plotly::layout(scene = mh3_scene)
-> > htmltools::div(
-> >   role = "img",
-> >   `aria-label` = fig_alt_mahal_surf,
-> >   mh3_widget
-> > )
-> > ```
-> >
-> > Figure 3: The [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) is a surface over the plane, a cone whose horizontal slices are the [ellipses](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-ellipse) of [Figure 2](#fig-mahalanobis-eigen). The red lines are the contours at $1$ and $2$, and the dots are the points $\sqrt{3}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_2$ of the example on the inner one.
 
 # Definitions on this page
 
