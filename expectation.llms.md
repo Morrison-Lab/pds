@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 18:51:08 (PST)
+Last modified: 2026-11-29 22:30:31 (PST)
 
 > **NOTE:**
 >
@@ -2995,7 +2995,7 @@ Last modified: 2026-11-29 18:51:08 (PST)
 
 > **NOTE:**
 >
-> *Remark 14* (The divergence is not symmetric). In general, ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ne {{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, p\right)\mathclose{}}$, so KL divergence is not a distance between $p$ and $q$.
+> *Remark 14* (The divergence is not symmetric). In general, ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ne {{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, p\right)\mathclose{}}$, so [KL divergence](#def-kl-divergence) is not a [distance](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-distance-metric) between $p$ and $q$.
 
 > **NOTE:**
 >
