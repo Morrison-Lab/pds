@@ -3,6 +3,6 @@
 
 An **event** is a [subset](https://morrison-lab.github.io/mcs/chapters/sets.html#def-subset) of the [sample space](#def-sample-space) $\samplespace$
 [@wikipedia_event_probability_theory]:
-a set of [outcomes](#def-experiment-outcome).
+a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [outcomes](#def-experiment-outcome).
 
 :::
