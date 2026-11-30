@@ -158,6 +158,13 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   and merge the first with a merge commit, not a squash,
   because squashing it gives `main` different commits from the branch stacked on it.
   Check that the split is a pure move by rendering the page before and after and diffing the `<body>` (as in pds#426).
+- **Keep `main`'s lines in a merge resolution, and rewrite them in the next commit** (pds#524).
+  `check-merge-drops` runs with `fail: true` and reads only merge commits.
+  It reports a line `main` added that the merge drops, unless a new line at least 0.6 word-similar replaces it,
+  and a short line rewritten as a link (`as in @def-mahalanobis,`) scores below that.
+  So keep the line as is in the merge, then make the rewrite in an ordinary commit whose message says why.
+  A PR that conflicts with `main` gets no `pull_request` checks at all (gha#859),
+  so a head with only CodeQL check runs is a sign to run `git merge-tree --write-tree origin/main <branch>`.
 - Write commit messages and PR descriptions explaining the *why*, not just the *what*.
 - Don't bypass CI failures (spell check, link check, lint, bibliography DOIs, non-standard chars) --- fix the underlying issue.
 - Don't commit `_site/` or `_freeze/` changes unless that is genuinely the intent of the PR.
