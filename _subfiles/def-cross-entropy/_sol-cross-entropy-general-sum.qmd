@@ -1,4 +1,5 @@
 :::{#sol-cross-entropy-general-sum}
+<!-- restated-ok: thm-cross-entropy-discrete, later in this section, restates this sum as a theorem -->
 
 Let $g(k) \eqdef -\log q_k$,
 so that $-\log q_X = g(X)$.
