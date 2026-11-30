@@ -24,6 +24,16 @@
    "url": "https://morrison-lab.github.io/ids/entropy.html#def-nat"
   },
   {
+   "id": "mcs/functions#def-argument",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-argument",
+   "kind": "def",
+   "title": "argument",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/functions.html#def-argument"
+  },
+  {
    "id": "mcs/functions#def-countable-set",
    "site": "mcs",
    "page": "functions",
@@ -454,6 +464,16 @@
    "url": "https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function"
   },
   {
+   "id": "mds/linear-algebra-definite-matrices#def-mahalanobis",
+   "site": "mds",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-mahalanobis",
+   "kind": "def",
+   "title": "mahalanobis",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis"
+  },
+  {
    "id": "mds/linear-algebra-definite-matrices#def-positive-definite",
    "site": "mds",
    "page": "linear-algebra-definite-matrices",
@@ -462,6 +482,16 @@
    "title": "positive definite",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite"
+  },
+  {
+   "id": "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg",
+   "site": "mds",
+   "page": "linear-algebra-definite-matrices",
+   "div": "lem-mahalanobis-nonneg",
+   "kind": "lem",
+   "title": "mahalanobis nonneg",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#lem-mahalanobis-nonneg"
   },
   {
    "id": "mds/linear-algebra-determinants#def-determinant",
@@ -624,16 +654,6 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix"
   },
   {
-   "id": "mds/linear-algebra-special-matrices#def-eigendecomposition",
-   "site": "mds",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-eigendecomposition",
-   "kind": "def",
-   "title": "eigendecomposition",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-eigendecomposition"
-  },
-  {
    "id": "mds/linear-algebra-special-matrices#def-matrix-inverse",
    "site": "mds",
    "page": "linear-algebra-special-matrices",
@@ -692,16 +712,6 @@
    "title": "det diagonal",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#thm-det-diagonal"
-  },
-  {
-   "id": "mds/linear-algebra-special-matrices#thm-pd-inverse",
-   "site": "mds",
-   "page": "linear-algebra-special-matrices",
-   "div": "thm-pd-inverse",
-   "kind": "thm",
-   "title": "pd inverse",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#thm-pd-inverse"
   },
   {
    "id": "mds/linear-algebra-vectors#def-column-vector",
@@ -1665,6 +1675,15 @@
    "external": false
   },
   {
+   "id": "pds/expectation#thm-cross-entropy-asymmetric",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-cross-entropy-asymmetric",
+   "kind": "thm",
+   "title": "Cross-entropy is not symmetric",
+   "external": false
+  },
+  {
    "id": "pds/expectation#thm-cross-entropy-continuous",
    "site": "pds",
    "page": "expectation",
@@ -1680,6 +1699,15 @@
    "div": "thm-cross-entropy-discrete",
    "kind": "thm",
    "title": "Cross-entropy of two mass functions",
+   "external": false
+  },
+  {
+   "id": "pds/expectation#thm-cross-entropy-discrete-nonnegative",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-cross-entropy-discrete-nonnegative",
+   "kind": "thm",
+   "title": "Cross-entropy of two mass functions is nonnegative",
    "external": false
   },
   {
@@ -2097,15 +2125,6 @@
    "external": false
   },
   {
-   "id": "pds/multivariate-gaussian#def-mahalanobis",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "def-mahalanobis",
-   "kind": "def",
-   "title": "Mahalanobis distance",
-   "external": false
-  },
-  {
    "id": "pds/multivariate-gaussian#def-mvn",
    "site": "pds",
    "page": "multivariate-gaussian",
@@ -2124,30 +2143,12 @@
    "external": false
   },
   {
-   "id": "pds/multivariate-gaussian#lem-mahalanobis-nonneg",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "lem-mahalanobis-nonneg",
-   "kind": "lem",
-   "title": "The quadratic form of the inverse of a positive definite matrix is non-negative",
-   "external": false
-  },
-  {
    "id": "pds/multivariate-gaussian#thm-conditional-mean-precision",
    "site": "pds",
    "page": "multivariate-gaussian",
    "div": "thm-conditional-mean-precision",
    "kind": "thm",
    "title": "The conditional mean of one element is linear in the others, with coefficients from the concentration matrix",
-   "external": false
-  },
-  {
-   "id": "pds/multivariate-gaussian#thm-mahalanobis-eigen",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "thm-mahalanobis-eigen",
-   "kind": "thm",
-   "title": "Mahalanobis distance in eigenvector coordinates",
    "external": false
   },
   {
@@ -4397,6 +4398,46 @@
    "pds/random-variables#thm-marginal-density"
   ],
   [
+   "pds/expectation#thm-cross-entropy-asymmetric",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "pds/expectation#thm-cross-entropy-asymmetric",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "pds/expectation#thm-cross-entropy-asymmetric",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/expectation#thm-cross-entropy-asymmetric",
+   "pds/expectation#cor-cross-entropy-entropy"
+  ],
+  [
+   "pds/expectation#thm-cross-entropy-asymmetric",
+   "pds/expectation#def-cross-entropy"
+  ],
+  [
+   "pds/expectation#thm-cross-entropy-asymmetric",
+   "pds/expectation#def-entropy"
+  ],
+  [
+   "pds/expectation#thm-cross-entropy-asymmetric",
+   "pds/expectation#thm-cross-entropy-discrete"
+  ],
+  [
+   "pds/expectation#thm-cross-entropy-asymmetric",
+   "pds/expectation#thm-kl-divergence-cross-entropy"
+  ],
+  [
+   "pds/expectation#thm-cross-entropy-asymmetric",
+   "pds/expectation#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "pds/expectation#thm-cross-entropy-asymmetric",
+   "pds/random-variables#def-pmf"
+  ],
+  [
    "pds/expectation#thm-cross-entropy-continuous",
    "pds/expectation#def-cross-entropy"
   ],
@@ -4439,6 +4480,30 @@
   [
    "pds/expectation#thm-cross-entropy-discrete",
    "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/expectation#thm-cross-entropy-discrete-nonnegative",
+   "pds/expectation#def-cross-entropy"
+  ],
+  [
+   "pds/expectation#thm-cross-entropy-discrete-nonnegative",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/expectation#thm-cross-entropy-discrete-nonnegative",
+   "pds/expectation#def-surprisal-under"
+  ],
+  [
+   "pds/expectation#thm-cross-entropy-discrete-nonnegative",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/expectation#thm-cross-entropy-discrete-nonnegative",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/expectation#thm-cross-entropy-discrete-nonnegative",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/expectation#thm-entropy-continuous",
@@ -5042,6 +5107,14 @@
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
+   "mds/linear-algebra-definite-matrices#def-mahalanobis"
+  ],
+  [
+   "pds/multivariate-gaussian#cor-mvn-mahalanobis",
+   "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg"
+  ],
+  [
+   "pds/multivariate-gaussian#cor-mvn-mahalanobis",
    "mds/linear-algebra-determinants#thm-det-product"
   ],
   [
@@ -5054,15 +5127,7 @@
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
-   "pds/multivariate-gaussian#def-mahalanobis"
-  ],
-  [
-   "pds/multivariate-gaussian#cor-mvn-mahalanobis",
    "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/multivariate-gaussian#cor-mvn-mahalanobis",
-   "pds/multivariate-gaussian#lem-mahalanobis-nonneg"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
@@ -5153,12 +5218,8 @@
    "pds/variance-covariance#def-cond-variance"
   ],
   [
-   "pds/multivariate-gaussian#def-mahalanobis",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#def-mahalanobis",
-   "pds/variance-covariance#def-deviation"
+   "pds/multivariate-gaussian#def-mvn",
+   "mds/linear-algebra-definite-matrices#def-mahalanobis"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
@@ -5171,10 +5232,6 @@
   [
    "pds/multivariate-gaussian#def-mvn",
    "mds/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#def-mvn",
-   "pds/multivariate-gaussian#def-mahalanobis"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
@@ -5195,22 +5252,6 @@
   [
    "pds/multivariate-gaussian#def-partial-correlation",
    "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/multivariate-gaussian#lem-mahalanobis-nonneg",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#lem-mahalanobis-nonneg",
-   "mds/linear-algebra-special-matrices#def-positive-definite"
-  ],
-  [
-   "pds/multivariate-gaussian#lem-mahalanobis-nonneg",
-   "mds/linear-algebra-special-matrices#def-quadratic-form"
-  ],
-  [
-   "pds/multivariate-gaussian#lem-mahalanobis-nonneg",
-   "mds/linear-algebra-special-matrices#thm-pd-inverse"
   ],
   [
    "pds/multivariate-gaussian#thm-conditional-mean-precision",
@@ -5251,14 +5292,6 @@
   [
    "pds/multivariate-gaussian#thm-conditional-mean-precision",
    "pds/variance-covariance#def-precision-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mahalanobis-eigen",
-   "mds/linear-algebra-special-matrices#def-eigendecomposition"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mahalanobis-eigen",
-   "mds/linear-algebra-special-matrices#thm-pd-inverse"
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-conditional",
@@ -5302,6 +5335,10 @@
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-density-precision",
+   "mds/linear-algebra-definite-matrices#def-mahalanobis"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-density-precision",
    "mds/linear-algebra-special-matrices#def-determinant"
   ],
   [
@@ -5311,10 +5348,6 @@
   [
    "pds/multivariate-gaussian#thm-mvn-density-precision",
    "pds/multivariate-gaussian#cor-mvn-mahalanobis"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-density-precision",
-   "pds/multivariate-gaussian#def-mahalanobis"
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-density-precision",
