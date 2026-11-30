@@ -1,0 +1,16 @@
+:::{#def-js-divergence}
+#### Jensen--Shannon divergence
+
+Let $p$ and $q$ be in $\pmfset{K}$,
+the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [probability mass functions](random-variables.qmd#def-pmf) on $\set{1, \ldots, K}$,
+and let $m \in \pmfset{K}$ be their [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean),
+with $m_k = \tfrac{1}{2} \paren{p_k + q_k}$ for each $k$.
+The **Jensen--Shannon divergence** of $p$ and $q$
+[@lin1991divergence; @wikipedia_jensen_shannon]
+is the average of the [KL divergences](#def-kl-divergence) of $m$ from $p$ and from $q$:
+
+$$
+\jsdivf{p}{q} \eqdef \tfrac{1}{2} \kldivf{p}{m} + \tfrac{1}{2} \kldivf{q}{m}.
+$$ {#eq-js-divergence}
+
+:::

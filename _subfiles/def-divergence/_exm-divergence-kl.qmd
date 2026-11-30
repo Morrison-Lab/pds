@@ -1,0 +1,34 @@
+:::{#exm-divergence-kl}
+#### The KL divergence is a divergence
+
+<!-- no-figure: the example checks two cases and computes two numbers -->
+
+The [KL divergence](#def-kl-divergence) is a [divergence](#def-divergence) on $\pmfset{K}$.
+Its values are in $[0, \infty]$,
+and it is zero exactly when $p = q$:
+
+- **When $q_k > 0$ whenever $p_k > 0$:**
+  @thm-kl-divergence-nonnegative gives $\kldivf{p}{q} \ge 0$,
+  with equality exactly when $p = q$.
+- **Otherwise:**
+  some $k$ has $p_k > 0 = q_k$,
+  so $p \ne q$,
+  and $\kldivf{p}{q} = \infty$ by @def-kl-divergence.
+
+A divergence need not be [symmetric](https://morrison-lab.github.io/mds/algebra-sums.html#def-commutative),
+and the KL divergence is not.
+Let $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and $q = (\tfrac{9}{10}, \tfrac{1}{10})$
+be the [mass functions](random-variables.qmd#def-pmf)
+of a fair coin
+and of a coin that lands heads with [probability](probability-basics.qmd#def-probability) $\tfrac{9}{10}$,
+with heads as [outcome](probability-basics.qmd#def-experiment-outcome) 1 and tails as outcome 2.
+By @thm-kl-divergence-discrete, with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2,
+
+$$
+\ba
+\kldivf{p}{q} &= \tfrac{1}{2} \log_2 \tfrac{5}{9} + \tfrac{1}{2} \log_2 5 = \log_2 \tfrac{5}{3} \approx 0.737, \\
+\kldivf{q}{p} &= \tfrac{9}{10} \log_2 \tfrac{9}{5} + \tfrac{1}{10} \log_2 \tfrac{1}{5} \approx 0.531.
+\ea
+$$ {#eq-divergence-kl-coins}
+
+:::

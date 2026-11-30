@@ -1,0 +1,39 @@
+:::{#thm-js-divergence-bound}
+#### The Jensen--Shannon divergence is at most one bit
+
+[For all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$ and $q$ in $\pmfset{K}$, the [Jensen--Shannon divergence](#def-js-divergence) satisfies
+
+$$
+\jsdivf{p}{q} \le \log 2,
+$$ {#eq-js-divergence-bound}
+
+which is $1$ bit with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2.
+Equality holds exactly when no $k$ has both $p_k > 0$ and $q_k > 0$.
+
+:::
+
+::: proof
+
+Let $m$ be the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
+Every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) below runs over the $k$ with $p_k > 0$.
+For each such $k$, $m_k \ge \tfrac{1}{2} p_k$,
+so $\log \paren{p_k / m_k} \le \log 2$,
+with equality exactly when $q_k = 0$.
+By @thm-kl-divergence-discrete,
+
+$$
+\ba
+\kldivf{p}{m}
+&= \sum_k p_k \log \frac{p_k}{m_k} && \text{(KL divergence of two mass functions)} \\
+&\le \sum_k p_k \log 2 && \text{(bound each term)} \\
+&= \log 2, && \text{(} p \text{ sums to one)}
+\ea
+$$ {#eq-js-divergence-bound-proof}
+
+with equality exactly when $q_k = 0$ for every $k$ with $p_k > 0$.
+Swapping $p$ and $q$ gives $\kldivf{q}{m} \le \log 2$,
+with equality exactly when $p_k = 0$ for every $k$ with $q_k > 0$.
+Averaging the two [bounds](https://morrison-lab.github.io/mcs/sets.html#def-bound) gives @eq-js-divergence-bound,
+with equality exactly when both bounds are equalities.
+
+:::

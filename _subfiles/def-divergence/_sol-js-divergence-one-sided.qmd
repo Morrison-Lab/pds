@@ -1,0 +1,17 @@
+:::{#sol-js-divergence-one-sided}
+
+This solution uses $m = (\tfrac{3}{4}, \tfrac{1}{4})$, the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
+By @thm-kl-divergence-discrete, with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2,
+and dropping the term of $\kldivf{q}{m}$ with $q_2 = 0$,
+
+$$
+\ba
+\kldivf{p}{m} &= \tfrac{1}{2} \log_2 \tfrac{2}{3} + \tfrac{1}{2} \log_2 2 \approx 0.208, \\
+\kldivf{q}{m} &= 1 \cd \log_2 \tfrac{4}{3} \approx 0.415, \\
+\jsdivf{p}{q} &= \tfrac{1}{2} \paren{0.208 + 0.415} \approx 0.311 \text{ bits}.
+\ea
+$$ {#eq-js-divergence-one-sided}
+
+The [Jensen--Shannon divergence](#def-js-divergence) is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), although $\kldivf{p}{q} = \infty$.
+
+:::

@@ -5,6 +5,7 @@ Ani
 Bienaymé
 Blitzstein
 Borel
+Bregman
 Cantor
 Carnegie
 Chebyshev
@@ -17,7 +18,9 @@ Dembo
 DOCX
 Duchi
 Epi
+equalities
 Fubini
+Hellinger
 Hwang
 Kolmogorov
 Kullback
@@ -33,6 +36,7 @@ Pitman
 PMF
 Radon
 RevealJS
+Rényi
 Sahami
 SERG
 StatLib
@@ -71,5 +75,7 @@ Gamal
 Hoeffding
 Tsachy
 Tse
+variational
+Wasserstein
 Weissman
 Özgür

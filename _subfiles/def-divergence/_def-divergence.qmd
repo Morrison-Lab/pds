@@ -1,0 +1,19 @@
+:::{#def-divergence}
+#### Divergence
+<!-- def-equiv-ok: the display is the defining condition of a divergence, not an equivalence derived from a definition -->
+
+Let $\pmfset{K}$ be the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [probability mass functions](random-variables.qmd#def-pmf) on $\set{1, \ldots, K}$.
+A **[divergence](https://en.wiktionary.org/wiki/divergence)** on $\pmfset{K}$
+[@wikipedia_divergence_statistics]
+is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function)
+$\divergence : \pmfset{K} \times \pmfset{K} \to [0, \infty]$
+that is zero exactly when its two [arguments](https://morrison-lab.github.io/mcs/functions.html#def-argument) are the same [PMF](random-variables.qmd#def-pmf):
+[for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$ and $q$ in $\pmfset{K}$,
+
+$$
+\divergencef{p}{q} = 0 \iff p = q.
+$$ {#eq-divergence-zero}
+
+The value $\divergencef{p}{q}$ is the divergence of $q$ from $p$.
+
+:::

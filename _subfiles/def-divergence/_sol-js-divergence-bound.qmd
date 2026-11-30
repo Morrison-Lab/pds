@@ -1,0 +1,28 @@
+:::{#sol-js-divergence-bound}
+
+Let $m$ be the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
+For each $k$ with $p_k > 0$,
+$m_k = \tfrac{1}{2} \paren{p_k + q_k} \ge \tfrac{1}{2} p_k$,
+so $p_k / m_k \le 2$,
+with equality exactly when $q_k = 0$.
+The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is increasing,
+so by @thm-kl-divergence-discrete,
+with every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the $k$ with $p_k > 0$,
+
+$$
+\ba
+\kldivf{p}{m}
+&= \sum_k p_k \log \frac{p_k}{m_k} \\
+&\le \sum_k p_k \log 2 \\
+&= \log 2,
+\ea
+$$ {#eq-sol-js-divergence-bound}
+
+with equality exactly when $q_k = 0$ for every $k$ with $p_k > 0$.
+In the same way, $\kldivf{q}{m} \le \log 2$,
+with equality exactly when $p_k = 0$ for every $k$ with $q_k > 0$.
+So $\jsdivf{p}{q}$, the average of the two, is at most $\log 2$.
+The average is $\log 2$ exactly when both [bounds](https://morrison-lab.github.io/mcs/sets.html#def-bound) hold with equality,
+which is exactly when no $k$ has both $p_k > 0$ and $q_k > 0$.
+
+:::

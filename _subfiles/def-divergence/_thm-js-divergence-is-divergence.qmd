@@ -1,0 +1,29 @@
+:::{#thm-js-divergence-is-divergence}
+#### The Jensen--Shannon divergence is a divergence with real values
+
+The [Jensen--Shannon divergence](#def-js-divergence) is a [divergence](#def-divergence) on $\pmfset{K}$ whose values are [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers):
+[for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$ and $q$ in $\pmfset{K}$,
+
+$$
+\jsdivf{p}{q} \in [0, \infty),
+$$ {#eq-js-divergence-finite}
+
+with $\jsdivf{p}{q} = 0$ exactly when $p = q$.
+
+:::
+
+::: proof
+
+Let $m$ be the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
+Wherever $p_k > 0$, $m_k \ge \tfrac{1}{2} p_k$, so $m_k > 0$,
+and wherever $q_k > 0$, $m_k \ge \tfrac{1}{2} q_k$, so $m_k > 0$ there too.
+So @thm-kl-divergence-discrete writes $\kldivf{p}{m}$ and $\kldivf{q}{m}$ as [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $K$ [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) each,
+and @thm-kl-divergence-nonnegative gives $\kldivf{p}{m} \ge 0$ and $\kldivf{q}{m} \ge 0$.
+Their average $\jsdivf{p}{q}$ is then in $[0, \infty)$.
+
+The average is $0$ exactly when $\kldivf{p}{m} = 0$ and $\kldivf{q}{m} = 0$,
+which by @thm-kl-divergence-nonnegative holds exactly when $p = m$ and $q = m$.
+Since $p_k = m_k$ holds exactly when $p_k = q_k$,
+both hold exactly when $p = q$.
+
+:::

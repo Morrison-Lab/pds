@@ -1,0 +1,23 @@
+:::{#sol-tv-distance-half-sum}
+
+For each $k$, let $d_k \eqdef p_k - q_k$ denote the difference of the two [probabilities](probability-basics.qmd#def-probability).
+Both $p$ and $q$ [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to one, so $\sumto{k}{K} d_k = 0$.
+Let $B$ be the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of $k$ with $d_k > 0$,
+and let $s \eqdef \sum_{k \in B} d_k$.
+The terms outside $B$ then sum to $-s$, and each of them is at most $0$, so
+
+$$
+\sumto{k}{K} \abs{d_k} = \sum_{k \in B} d_k - \sum_{k \notin B} d_k = s + s = 2s.
+$$ {#eq-sol-tv-distance-half-sum}
+
+For any [event](probability-basics.qmd#def-event) $A \subseteq \set{1, \ldots, K}$,
+the difference $\sum_{k \in A} d_k$ is at most $s$,
+because dropping the terms of $A$ outside $B$, which are at most $0$,
+and adding the terms of $B$ outside $A$, which are positive,
+can only increase it.
+In the same way, $\sum_{k \in A} d_k$ is at least $\sum_{k \notin B} d_k = -s$.
+So $\abs{\sum_{k \in A} d_k} \le s$ for every $A$,
+and $A = B$ attains $s$.
+The [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) in @def-tv-distance is therefore $s = \tfrac{1}{2} \sumto{k}{K} \abs{p_k - q_k}$.
+
+:::
