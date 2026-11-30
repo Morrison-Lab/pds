@@ -6048,6 +6048,10 @@
   ],
   [
    "pds/probability-basics#def-event",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "pds/probability-basics#def-event",
    "pds/probability-basics#def-sample-space"
   ],
   [

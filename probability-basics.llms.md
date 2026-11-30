@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 22:40:07 (PST)
+Last modified: 2026-11-29 22:54:22 (PST)
 
 # 1 Defining probabilities
 
@@ -75,11 +75,11 @@ Last modified: 2026-11-29 22:40:07 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Sample space of a die roll)** Rolling a six-sided die once has sample space $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$.
+> **Example 6 (Sample space of a die roll)** Rolling a six-sided die once has [sample space](#def-sample-space) $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Definition 6 (Event)** An **event** is a subset of the [sample space](#def-sample-space) $\Omega$ [\[3\]](#ref-wikipedia_event_probability_theory): a set of outcomes.
+> **Definition 6 (Event)** An **event** is a [subset](https://morrison-lab.github.io/mcs/chapters/sets.html#def-subset) of the [sample space](#def-sample-space) $\Omega$ [\[3\]](#ref-wikipedia_event_probability_theory): a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [outcomes](#def-experiment-outcome).
 
 > **NOTE:**
 >
