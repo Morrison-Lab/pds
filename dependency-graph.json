@@ -534,6 +534,16 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis"
   },
   {
+   "id": "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
+   "site": "mds",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-mahalanobis-squared",
+   "kind": "def",
+   "title": "mahalanobis squared",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis-squared"
+  },
+  {
    "id": "mds/linear-algebra-definite-matrices#def-positive-definite",
    "site": "mds",
    "page": "linear-algebra-definite-matrices",
@@ -5509,6 +5519,10 @@
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
+   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared"
+  ],
+  [
+   "pds/multivariate-gaussian#cor-mvn-mahalanobis",
    "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg"
   ],
   [
@@ -5618,6 +5632,10 @@
   [
    "pds/multivariate-gaussian#def-mvn",
    "mds/linear-algebra-definite-matrices#def-mahalanobis"
+  ],
+  [
+   "pds/multivariate-gaussian#def-mvn",
+   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
