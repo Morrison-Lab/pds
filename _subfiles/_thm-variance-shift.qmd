@@ -17,7 +17,7 @@ so the [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#d
 $$
 \ba
 \Var{X + c}
-&\eqdef \E{[\devn(X + c)]^2}
+&\eqdef \E{\sqf{\devn(X + c)}}
 && \text{(definition of variance)} \\
 &= \E{\sqf{\devof{X + c}{\E{X + c}}}}
 && \text{(definition of deviation from the mean)} \\
@@ -25,7 +25,7 @@ $$
 && \text{(linearity of expectation)} \\
 &= \E{\sqf{\devof{X}{\E{X}}}}
 && \text{(cancel } c \text{)} \\
-&= \E{[\devn(X)]^2}
+&= \E{\sqf{\devn(X)}}
 && \text{(definition of deviation from the mean)} \\
 &= \Var{X}
 && \text{(definition of variance)}
