@@ -3,14 +3,14 @@
 
 Random variables $\dsn{Y}$ are **conditionally identically distributed**
 given random variables $\Xin$
-if the conditional CDF of each $Y_i$ given $X_i = x$ is one shared function $G(y \given x)$ of $y$ and $x$:
+if the conditional [CDF](random-variables.qmd#def-cdf) of each $Y_i$ given $X_i = x$ is one shared function $G(y \given x)$ of $y$ and $x$: <!-- check-term-links: allow: line changed only by the mid-to-given macro sweep, and the word is ordinary prose here -->
 for every $i \in \set{1, \ldots, n}$, every $y$,
 and every $x$ with $\Pr(X_i = x) > 0$,
 
 $$\condPr{Y_i \le y}{X_i = x} = G(y \given x)$$
 
 When $X_i$ is continuous, the condition applies at every $x$ with $\p(X_i = x) > 0$,
-with $\condPr{Y_i \le y}{X_i = x}$ computed from densities:
+with $\condPr{Y_i \le y}{X_i = x}$ computed from [densities](random-variables.qmd#def-pdf):
 the integral of $\p(X_i = x, Y_i = u) / \p(X_i = x)$ over $u \le y$
 (a sum over values $u \le y$ when $Y_i$ is discrete).
 

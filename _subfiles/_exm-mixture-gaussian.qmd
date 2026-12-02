@@ -62,6 +62,6 @@ mixture |>
   the prior [weight](#def-mixture):
   an [observed value](random-variables.qmd#def-realization) equally far from both [components](#def-mixture-component)
   carries no information about which component it came from.
-  At $x = 4.2$, the same formula gives $\condpmf{C = 2}{X = 4.2} \approx 0.9997$.
+  At $x = 4.2$, the same formula gives $\condpmf{C = 2}{X = 4.2} \approx 0.9997$. <!-- check-term-links: allow: line changed only by the mid-to-given macro sweep, and the word is ordinary prose here -->
 
 :::

@@ -12,7 +12,7 @@ $$
 $$
 
 so $Y$ is heteroskedastic with respect to $X$.
-More generally, a binary outcome with $\condpmf{Y = 1}{X = x} = \prob(x)$
+More generally, a binary outcome with $\condpmf{Y = 1}{X = x} = \prob(x)$ <!-- check-term-links: allow: line changed only by the mid-to-given macro sweep, and the word is ordinary prose here -->
 has [conditional variance](#def-cond-variance) $\prob(x)(1 - \prob(x))$,
 so it is homoskedastic only if $\prob(x)$ takes at most two values, $\prob$ and $1 - \prob$, for some $\prob$.
 

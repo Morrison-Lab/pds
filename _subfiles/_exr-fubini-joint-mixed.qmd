@@ -99,7 +99,7 @@ cat(
 )
 ```
 
-Joint density $f_{X,Y}(x, y) = f_{X \given Y}(x \given y)\,\P(Y = y)$
+[Joint density](random-variables.qmd#def-joint-pdf) $f_{X,Y}(x, y) = f_{X \given Y}(x \given y)\,\P(Y = y)$
 for each value of the discrete variable $Y$.
 The area under each component integrates to $\P(Y = y)$:
 $0.4 \cdot 1 = 0.4$ (blue) and $0.3 \cdot 2 = 0.6$ (red),
