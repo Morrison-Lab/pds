@@ -114,7 +114,8 @@ Several universities offer open-access courses with comparable or complementary 
     [expectation](expectation.qmd#def-expectation),
     and [deviations](variance-covariance.qmd#def-deviation)
   - @wasserman2004all,
-    a concise course in statistical inference whose first chapters cover probability, random variables, and expectation
+    a concise course in statistical inference,
+    whose first chapters cover probability, random variables, and expectation
   - @downey2025think,
     a free online text that teaches probability and statistics with Python simulation
 - @james2021islr2e
