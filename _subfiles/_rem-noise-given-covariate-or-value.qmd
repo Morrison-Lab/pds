@@ -1,7 +1,7 @@
 ::: {#rem-noise-given-covariate-or-value}
 #### Noise given the covariate and given an observed value of it
 
-Write $\noise = Y - \condE{Y}{X}$ for the [conditional](expectation.qmd#def-cond-expectation) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) of @rem-conditional-marginal-noise.
+Let $\noise = Y - \condE{Y}{X}$ denote the [conditional](expectation.qmd#def-cond-expectation) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) of @rem-conditional-marginal-noise.
 It can be conditioned on $X$ in two ways,
 as a [conditional expectation](expectation.qmd#def-cond-expectation) can:
 
