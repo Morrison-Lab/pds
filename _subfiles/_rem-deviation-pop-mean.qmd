@@ -5,7 +5,13 @@ In regression settings,
 the reference mean is often conditional on covariates:
 $\devn(y_i) \eqdef y_i - \E{Y_i \mid X_i = x_i}$.
 
-These notes prefer "[deviation](#def-deviation)" for the quantity just defined.
+These notes prefer "[deviation](#def-deviation)" for the [deviation from the mean](#def-deviation-pop-mean),
+and keep "error" and "noise" for two narrower deviations:
+
+- An [estimation error](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error) is the deviation of an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from its [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand).
+- The [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) is the deviation of an outcome from its mean given the covariates, <!-- check-term-links: allow: outcome here is a regression response, not the sample-space outcome of the mds definition -->
+  the deviation from the [conditional expectation](expectation.qmd#def-cond-expectation) in @rem-conditional-marginal-noise.
+
 The Morrison Lab's regression notes use "residual"
 (defined in their [Linear regression chapter](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#def-resid-fitted))
 for deviations from fitted values,

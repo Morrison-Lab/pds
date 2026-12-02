@@ -1,10 +1,9 @@
 :::{#def-deviation-pop-mean}
-#### Deviation from a population or subpopulation mean (error, noise term)
+#### Deviation from a population or subpopulation mean
 
 The **deviation from the mean** of a [random variable](random-variables.qmd#def-random-variable) $Y$
 is its [deviation](#def-deviation)
-from its [expectation](expectation.qmd#def-expectation),
-also called its **error** or **noise term**:
+from its [expectation](expectation.qmd#def-expectation):
 
 $$\devn(Y) \eqdef Y - \E{Y}$$
 
