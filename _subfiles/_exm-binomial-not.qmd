@@ -11,7 +11,7 @@ because the draws are not [independent](independence.qmd#def-indpt):
 $$
 \ba
 \P(X = 2)
-&= \P(\text{first red}) \cd \P(\text{second red} \mid \text{first red})
+&= \P(\text{first red}) \cd \condpmf{\text{second red}}{\text{first red}}
 && \text{(multiplication rule)} \\
 &= \frac{2}{4} \cd \frac{1}{3}
 && \text{(one red ball is left among three)} \\

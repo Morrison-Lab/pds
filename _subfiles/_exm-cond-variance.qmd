@@ -9,16 +9,16 @@ Given $X = 0$, $Y$ is binary with
 
 $$
 \begin{aligned}
-\P(Y = 1 \mid X = 0) &= 0.3/0.5 \\
+\condpmf{Y = 1}{X = 0} &= 0.3/0.5 \\
 &= 0.6,
 \end{aligned}
 $$
 
-so $\E{Y \mid X = 0} = 0.6$, and by @def-cond-variance:
+so $\condE{Y}{X = 0} = 0.6$, and by @def-cond-variance:
 
 $$
 \ba
-\Var{Y \mid X = 0}
+\condVar{Y}{X = 0}
 &= (0 - 0.6)^2 \cd 0.4 + (1 - 0.6)^2 \cd 0.6
 && \text{(definition of conditional variance)} \\
 &= 0.144 + 0.096
@@ -32,7 +32,7 @@ The same steps with
 
 $$
 \begin{aligned}
-\P(Y = 1 \mid X = 1) &= 0.4/0.5 \\
+\condpmf{Y = 1}{X = 1} &= 0.4/0.5 \\
 &= 0.8
 \end{aligned}
 $$
@@ -41,7 +41,7 @@ give
 
 $$
 \begin{aligned}
-\Var{Y \mid X = 1} &= (0.2)^2 \cd 0.8 + (0.8)^2 \cd 0.2 \\
+\condVar{Y}{X = 1} &= (0.2)^2 \cd 0.8 + (0.8)^2 \cd 0.2 \\
 &= 0.16.
 \end{aligned}
 $$

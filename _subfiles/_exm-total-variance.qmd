@@ -10,16 +10,16 @@ $$
 \end{aligned}
 $$
 
-$\E{Y \mid X = 0} = 0.6$, and $\E{Y \mid X = 1} = 0.8$,
-so $\E{\E{Y \mid X}} = 0.7$, and by @thm-total-variance:
+$\condE{Y}{X = 0} = 0.6$, and $\condE{Y}{X = 1} = 0.8$,
+so $\E{\condE{Y}{X}} = 0.7$, and by @thm-total-variance:
 
 $$
 \ba
-\E{\Var{Y \mid X}}
+\E{\condVar{Y}{X}}
 &= 0.5 \cd 0.24 + 0.5 \cd 0.16
 && \text{(average the conditional variances)} \\
 &= 0.20 \\
-\Var{\E{Y \mid X}}
+\Var{\condE{Y}{X}}
 &= 0.5 \cd (0.6 - 0.7)^2 + 0.5 \cd (0.8 - 0.7)^2
 && \text{(variance of the conditional means)} \\
 &= 0.01 \\

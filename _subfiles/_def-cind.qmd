@@ -9,6 +9,6 @@ and all sets of real numbers $\dsn{A}$,
 the conditional probability that every $Y_i$ falls in its set
 is the product of the individual conditional probabilities:
 
-$$\Pr(Y_1 \in A_1, \ldots, Y_n \in A_n \mid \vX = \vx) = \prodin{\Pr(Y_i \in A_i \mid \vX = \vx)}$$
+$$\condPr{Y_1 \in A_1, \ldots, Y_n \in A_n}{\vX = \vx} = \prodin{\condPr{Y_i \in A_i}{\vX = \vx}}$$
 
 :::

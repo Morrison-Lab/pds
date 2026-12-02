@@ -13,7 +13,7 @@ so by @thm-chain-rule-events:
 $$
 \ba
 \Pr(A_1 \cap A_2 \cap A_3)
-&= \Pr(A_1) \cd \Pr(A_2 \mid A_1) \cd \Pr(A_3 \mid A_1 \cap A_2)
+&= \Pr(A_1) \cd \condPr{A_2}{A_1} \cd \condPr{A_3}{A_1 \cap A_2}
 && \text{(chain rule for three events)}
 \\ &= \frac{13}{52} \cd \frac{12}{51} \cd \frac{11}{50}
 && \text{(count the hearts left before each card)}

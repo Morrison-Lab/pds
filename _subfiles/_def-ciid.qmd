@@ -3,7 +3,7 @@
 
 Random variables $\dsn{Y}$ are **conditionally independent and identically distributed**
 given $\dsn{X}$
-(shorthand: "$Y_i \mid X_i\ \ciid$" or just "$Y_i \mid X_i\ \iid$")
+(shorthand: "$Y_i \given X_i\ \ciid$" or just "$Y_i \given X_i\ \iid$")
 if:
 
 - $\dsn{Y}$ are [conditionally independent](#def-cind) given $(\Xin)$,

@@ -4,9 +4,9 @@
 For two events $A$ and $B$ with $\Pr(B) > 0$,
 the **conditional probability** of $A$ given $B$
 [@wikipedia_conditional_probability],
-denoted $\Pr(A \mid B)$, is:
+denoted $\condPr{A}{B}$, is:
 
-$$\Pr(A \mid B) \eqdef \frac{\Pr(A \cap B)}{\Pr(B)}$$
+$$\condPr{A}{B} \eqdef \frac{\Pr(A \cap B)}{\Pr(B)}$$
 
 :::
 
@@ -30,7 +30,7 @@ Then $A \cap B = \set{6}$, so:
 
 $$
 \ba
-\Pr(A \mid B)
+\condPr{A}{B}
 &= \frac{\Pr(A \cap B)}{\Pr(B)}
 && \text{(definition of conditional probability)} \\
 &= \frac{1/6}{3/6}

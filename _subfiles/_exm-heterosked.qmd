@@ -5,14 +5,14 @@ In @exm-cond-variance,
 
 $$
 \begin{aligned}
-\Var{Y \mid X = 0} &= 0.24 \\
+\condVar{Y}{X = 0} &= 0.24 \\
 &\ne 0.16 \\
-&= \Var{Y \mid X = 1},
+&= \condVar{Y}{X = 1},
 \end{aligned}
 $$
 
 so $Y$ is heteroskedastic with respect to $X$.
-More generally, a binary outcome with $\P(Y = 1 \mid X = x) = \prob(x)$
+More generally, a binary outcome with $\condpmf{Y = 1}{X = x} = \prob(x)$
 has [conditional variance](#def-cond-variance) $\prob(x)(1 - \prob(x))$,
 so it is homoskedastic only if $\prob(x)$ takes at most two values, $\prob$ and $1 - \prob$, for some $\prob$.
 

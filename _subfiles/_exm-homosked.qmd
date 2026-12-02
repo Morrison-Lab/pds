@@ -10,7 +10,7 @@ so
 
 $$
 \begin{aligned}
-\Var{Y \mid X_1 = 0} &= \Var{Y \mid X_1 = 1} \\
+\condVar{Y}{X_1 = 0} &= \condVar{Y}{X_1 = 1} \\
 &= 1/4,
 \end{aligned}
 $$

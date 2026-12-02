@@ -4,7 +4,7 @@
 
 Let $Y$ be Geometric on $\{0, 1, 2, \dots\}$
 with $\P(Y = y) = (1-q)\,q^y$ for a fixed $q \in (0, 1)$ and,
-given $Y = y$, let $X \mid Y = y \sim \mathrm{Uniform}(0,\, y+1)$.
+given $Y = y$, let $X \given Y = y \sim \mathrm{Uniform}(0,\, y+1)$.
 Unlike @exr-fubini-joint-mixed, $Y$'s range here is countably infinite.
 
 Compute $\E{X}$.
@@ -20,7 +20,7 @@ The joint density w.r.t. Lebesgue $\times$ counting measure is
 
 $$
 \begin{aligned}
-f_{X,Y}(x, y) &= f_{X \mid Y}(x \mid y)\,\P(Y = y) \\
+f_{X,Y}(x, y) &= f_{X \given Y}(x \given y)\,\P(Y = y) \\
 &= \frac{(1-q)\,q^y}{y+1}
 \end{aligned}
 $$
@@ -63,16 +63,16 @@ using the same geometric-series facts as @exr-fubini-joint-disc-infinite
 
 As a check using the law of iterated expectations (@thm-lie)
 and the expectation of a linear function (@cor-linearity-affine):
-$\E{X \mid Y=y} = \frac{y+1}{2}$ (the mean of $\mathrm{Uniform}(0,y+1)$)
+$\condE{X}{Y=y} = \frac{y+1}{2}$ (the mean of $\mathrm{Uniform}(0,y+1)$)
 and $\E{Y} = \frac{q}{1-q}$ (the mean of this Geometric distribution;
 @CaseBerg01), so:
 
 $$
 \ba
-\E{X} &= \E{\E{X \mid Y}}
+\E{X} &= \E{\condE{X}{Y}}
 && \text{(law of iterated expectations)}
 \\&= \E{\frac{Y+1}{2}}
-&& \text{(} \E{X \mid Y = y} = \tfrac{y+1}{2} \text{)}
+&& \text{(} \condE{X}{Y = y} = \tfrac{y+1}{2} \text{)}
 \\&= \frac{\E{Y} + 1}{2}
 && \text{(expectation of a linear function of one random variable)}
 \\&= \frac{1}{2}\paren{\frac{q}{1-q} + 1}

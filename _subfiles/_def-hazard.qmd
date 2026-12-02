@@ -28,7 +28,7 @@ for a small interval width $\change > 0$,
 $\haz(t) \cd \change$ is approximately the probability
 that the event occurs in $[t, t + \change)$,
 given that it has not occurred before $t$.
-Many sources write the hazard as $\haz(t) = \p(T = t \mid T \ge t)$,
+Many sources write the hazard as $\haz(t) = \p(T = t \given T \ge t)$,
 reading it as the density of $T$ at $t$, conditional on the event $T \ge t$;
 that notation abbreviates the limit in @def-hazard.
 For a discrete $T$, the analogous quantity is the
@@ -72,7 +72,7 @@ so:
 
 $$
 \ba
-\Pr(t \le T < t + \change \mid T \ge t)
+\condPr{t \le T < t + \change}{T \ge t}
 &= \frac{\Pr(\{t \le T < t + \change\} \cap \{T \ge t\})}{\Pr(T \ge t)}
 && \text{(definition of conditional probability)} \\
 &= \frac{\Pr(t \le T < t + \change)}{\Pr(T \ge t)}
@@ -121,7 +121,7 @@ at a value $t$ with $\Pr(T \ge t) > 0$
 is the [conditional probability](probability-basics.qmd#def-conditional-prob)
 that $T$ equals $t$, given $T \ge t$:
 
-$$\Pr(T = t \mid T \ge t)$$
+$$\condPr{T = t}{T \ge t}$$
 
 :::
 
@@ -137,7 +137,7 @@ So, for each $t = 1, 2, \ldots$:
 
 $$
 \ba
-\Pr(T = t \mid T \ge t)
+\condPr{T = t}{T \ge t}
 &= \frac{\Pr(T = t,\, T \ge t)}{\Pr(T \ge t)}
 && \text{(definition of conditional probability)} \\
 &= \frac{\Pr(T = t)}{\Pr(T \ge t)}
@@ -162,7 +162,7 @@ having gone without a six so far does not change the chance of a six on the next
 The [discrete-time hazard](#def-discrete-hazard) of a discrete random variable $T$
 at a value $t$ with $\Pr(T \ge t) > 0$ satisfies:
 
-$$0 \le \Pr(T = t \mid T \ge t) \le 1$$
+$$0 \le \condPr{T = t}{T \ge t} \le 1$$
 
 :::
 
@@ -174,7 +174,7 @@ Since $\{T = t\} \subseteq \{T \ge t\}$:
 
 $$
 \ba
-\Pr(T = t \mid T \ge t)
+\condPr{T = t}{T \ge t}
 &= \frac{\Pr(\{T = t\} \cap \{T \ge t\})}{\Pr(T \ge t)}
 && \text{(definition of conditional probability)} \\
 &= \frac{\Pr(T = t)}{\Pr(T \ge t)}
