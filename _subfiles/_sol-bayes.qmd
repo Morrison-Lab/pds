@@ -25,8 +25,8 @@ which the two conditionals need in order to be defined at all.
 
 As Hutchinson emphasizes [@hutchinson2024data471], each component carries standard Bayesian terminology:
 
--   $\condPr{A}{B}$ is the **posterior probability** of $A$ given the observed evidence $B$.
--   $\condPr{B}{A}$ is the **likelihood** of the evidence $B$ given $A$.
+-   $\condPr{A}{B}$ is the **posterior probability** of $A$ given the observed evidence $B$. <!-- check-term-links: allow: line changed only by the mid-to-given macro sweep, and the bold label names a part of Bayes rule --> <!-- check-term-links: allow: line changed only by the mid-to-given macro sweep, and the bold labels name parts of Bayes rule -->
+-   $\condPr{B}{A}$ is the **likelihood** of the evidence $B$ given $A$. <!-- check-term-links: allow: line changed only by the mid-to-given macro sweep, and the bold label names a part of Bayes rule -->
 -   $\Pr(A)$ is the **prior probability** of $A$ before seeing $B$.
 -   $\Pr(B)$ is the marginal probability of the **evidence**.
 
