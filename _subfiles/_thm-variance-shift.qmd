@@ -1,8 +1,9 @@
 :::{#thm-variance-shift}
 #### The variance of a random variable is unchanged by adding a constant
 
-For a [random variable](random-variables.qmd#def-random-variable) $X$ whose [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has an [expected value](expectation.qmd#def-expectation) less than $\infty$ ($\E{X^2} < \infty$),
-and a [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) $c$:
+Let $X$ be a [random variable](random-variables.qmd#def-random-variable) whose [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has an [expected value](expectation.qmd#def-expectation) less than $\infty$ ($\E{X^2} < \infty$),
+and let $c$ be a [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function).
+Then the [variance](#def-variance) of $X + c$ equals the variance of $X$: <!-- check-term-links: allow: equality of two real numbers, which no notes repo defines, since mds defines only matrix equality -->
 
 $$\Var{X + c} = \Var{X}$$ {#eq-variance-shift}
 
