@@ -2,7 +2,8 @@
 #### Variance of a shifted Bernoulli random variable
 
 Let $X \sim \Ber(\prob)$, as in @exm-variance-bernoulli,
-and let $Y = X + 3$, so $Y$ is 4 with [probability](probability-basics.qmd#def-probability) $\prob$ and 3 otherwise.
+and let $Y = X + 3$,
+so $Y$ is 4 with [probability](probability-basics.qmd#def-probability) $\prob$ and 3 otherwise.
 By @thm-variance-shift with $c = 3$:
 
 $$

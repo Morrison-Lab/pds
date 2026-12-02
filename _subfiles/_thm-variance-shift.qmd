@@ -1,7 +1,7 @@
 :::{#thm-variance-shift}
 #### The variance of a random variable is unchanged by adding a constant
 
-For a [random variable](random-variables.qmd#def-random-variable) $X$ whose second [raw moment](#def-moment) $\E{X^2}$ is less than $\infty$,
+For a [random variable](random-variables.qmd#def-random-variable) $X$ with $\E{X^2} < \infty$,
 and a [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) $c$:
 
 $$\Var{X + c} = \Var{X}$$ {#eq-variance-shift}
