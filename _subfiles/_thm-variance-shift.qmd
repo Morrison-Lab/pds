@@ -1,7 +1,7 @@
 :::{#thm-variance-shift}
-#### Adding a constant to a random variable leaves its variance unchanged
+#### The variance of a random variable is unchanged by adding a constant
 
-For a [random variable](random-variables.qmd#def-random-variable) $X$ with $\E{X^2} < \infty$
+For a [random variable](random-variables.qmd#def-random-variable) $X$ whose second [raw moment](#def-moment) $\E{X^2}$ is less than $\infty$,
 and a [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) $c$:
 
 $$\Var{X + c} = \Var{X}$$ {#eq-variance-shift}
@@ -12,18 +12,18 @@ $$\Var{X + c} = \Var{X}$$ {#eq-variance-shift}
 
 The [population mean](expectation.qmd#def-expectation) of $X + c$ is $\E{X} + c$,
 by [linearity of expectation](expectation.qmd#cor-linearity-affine) with $a = 1$,
-so the constant cancels from the [deviation from the mean](#def-deviation-pop-mean):
+so the [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) cancels from the [deviation from the mean](#def-deviation-pop-mean):
 
 $$
 \ba
 \Var{X + c}
 &\eqdef \E{[\devn(X + c)]^2}
 && \text{(definition of variance)} \\
-&= \E{\paren{X + c - \E{X + c}}^2}
+&= \E{\sqf{\devof{X + c}{\E{X + c}}}}
 && \text{(definition of deviation from the mean)} \\
-&= \E{\paren{X + c - \paren{\E{X} + c}}^2}
+&= \E{\sqf{\devof{X + c}{\paren{\E{X} + c}}}}
 && \text{(linearity of expectation)} \\
-&= \E{\paren{X - \E{X}}^2}
+&= \E{\sqf{\devof{X}{\E{X}}}}
 && \text{(cancel } c \text{)} \\
 &= \E{[\devn(X)]^2}
 && \text{(definition of deviation from the mean)} \\

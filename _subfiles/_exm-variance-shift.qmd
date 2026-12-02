@@ -2,7 +2,7 @@
 #### Variance of a shifted Bernoulli random variable
 
 Let $X \sim \Ber(\prob)$, as in @exm-variance-bernoulli,
-and let $Y = X + 3$, so $Y$ is 4 with probability $\prob$ and 3 otherwise.
+and let $Y = X + 3$, so $Y$ is 4 with [probability](probability-basics.qmd#def-probability) $\prob$ and 3 otherwise.
 By @thm-variance-shift with $c = 3$:
 
 $$
@@ -10,7 +10,7 @@ $$
 $$ {#eq-variance-shift-bernoulli}
 
 For a fair coin ($\prob = 1/2$), $\Var{Y} = 1/4$, the same as $\Var{X}$.
-The shift moves both values, and the mean, up by 3,
+The shift moves both values, and the [population mean](expectation.qmd#def-expectation), up by 3,
 so each [deviation from the mean](#def-deviation-pop-mean) is the same as before,
 as @fig-variance-shift shows for $\prob = 0.3$.
 
