@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 11:17:41 (PST)
+Last modified: 2026-12-02 12:32:08 (PST)
 
 # 1 Deviation, error, and noise
 
@@ -177,7 +177,7 @@ Last modified: 2026-12-02 11:17:41 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (The variance of a random variable is unchanged by adding a constant)** For a [random variable](random-variables.llms.md#def-random-variable) $X$ whose [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has an [expected value](expectation.llms.md#def-expectation) less than $\infty$ (${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$), and a [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) $c$:
+> **Theorem 3 (The variance of a random variable is unchanged by adding a constant)** Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) whose [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has an [expected value](expectation.llms.md#def-expectation) less than $\infty$ (${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$), and let $c$ be a [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function). Then the [variance](#def-variance) of $X + c$ equals the variance of $X$:
 >
 > $${\operatorname{Var}\mathopen{}\left(X + c\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \tag{1}$$
 

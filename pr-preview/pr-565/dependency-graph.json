@@ -7527,6 +7527,10 @@
    "pds/variance-covariance#def-deviation-pop-mean"
   ],
   [
+   "pds/variance-covariance#thm-variance-shift",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
    "pds/variance-covariance#thm-vcov-outer-product",
    "mds/linear-algebra-matrices#def-matrix"
   ],
