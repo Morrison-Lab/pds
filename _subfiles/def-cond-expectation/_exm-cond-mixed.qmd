@@ -66,7 +66,7 @@ Modeling $\condpmf{Y = 1}{X = x}$ with the fitted logistic regression:
 
 $$\logit \condpmf{Y = 1}{X = x} = `r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, x$$
 
-By @def-cond-mixed, since $Y \given X=x$ is Bernoulli:
+By @def-cond-mixed, since $Y \given X=x$ is Bernoulli: <!-- check-term-links: allow: line changed only by the mid-to-given macro sweep, and the word names the distribution in prose -->
 
 $$
 \ba

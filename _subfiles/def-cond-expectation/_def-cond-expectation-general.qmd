@@ -19,6 +19,6 @@ and for continuous $Y$:
 $$\condE{h(X, Y)}{X = x} \eqdef \int_{y \in \rangef{Y}} h(x, y) \cd \p(Y = y \given X = x)\,dy$$
 
 when the sum or integral converges absolutely.
-Evaluating this function of $x$ at $X$ gives the random variable $\condE{h(X, Y)}{X}$.
+Evaluating this function of $x$ at $X$ gives the [random variable](random-variables.qmd#def-random-variable) $\condE{h(X, Y)}{X}$.
 
 :::

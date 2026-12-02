@@ -7,7 +7,7 @@ $W \eqdef h(X, Y)$,
 and $x$ a value with $\P(X = x) > 0$.
 Then $W$ is discrete,
 and $\condE{h(X, Y)}{X = x}$ from @def-cond-expectation-general
-equals $\condE{W}{X = x}$ from @def-cond-expectation,
+equals $\condE{W}{X = x}$ from @def-cond-expectation, <!-- check-term-links: allow: line changed only by the mid-to-given macro sweep, and the word is a verb here -->
 with one sum converging absolutely exactly when the other does.
 
 :::

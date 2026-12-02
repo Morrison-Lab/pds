@@ -31,7 +31,7 @@ $$
 \ea
 $$
 
-For $h = 1$, the remaining sum is $\sum_{y \in \rangef{Y}} \condpmf{Y = y}{X = x} = 1$:
+For $h = 1$, the remaining [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is $\sum_{y \in \rangef{Y}} \condpmf{Y = y}{X = x} = 1$:
 
 $$
 \ba
