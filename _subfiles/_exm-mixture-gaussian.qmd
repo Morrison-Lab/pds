@@ -4,6 +4,29 @@
 Let ${\p_1}$ be the $\ndist{0, 1}$ density and ${\p_2}$ the $\ndist{6, 1}$ density,
 with mixing weights $w_1 = 0.3$ and $w_2 = 0.7$,
 and let $X$ have density ${\p_{\text{mix}}} = 0.3\,{\p_1} + 0.7\,{\p_2}$.
+@fig-mixture-gaussian plots ${\p_{\text{mix}}}$.
+
+```{r}
+#| label: fig-mixture-gaussian
+#| fig-cap: >-
+#|   Density of the two-component normal mixture
+#|   with weights 0.3 on N(0, 1) and 0.7 on N(6, 1);
+#|   the dashed line marks the mean, 4.2
+#| fig-alt: >-
+#|   A curve over x from minus 3 to 9 with two bell-shaped peaks,
+#|   a lower one at 0 and a taller one at 6,
+#|   and a trough near zero density around 3.
+#|   A dashed vertical line at 4.2 marks the mean,
+#|   on the left slope of the taller peak, where the density is low.
+#| code-fold: true
+grid <- seq(-3, 9, length.out = 601)
+mix_density <- 0.3 * dnorm(grid, mean = 0) + 0.7 * dnorm(grid, mean = 6)
+mixture <- tibble::tibble(x = grid, density = mix_density)
+ggplot2::ggplot(mixture) +
+  ggplot2::aes(x = x, y = density) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(xintercept = 4.2, linetype = "dashed")
+```
 
 - **Mean.**
   By @thm-mixture-mean and the [normal means](random-variables.qmd#thm-normal-moments),
