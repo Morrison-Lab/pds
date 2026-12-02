@@ -1,0 +1,28 @@
+::: {#rem-noise-given-covariate-or-value}
+#### Noise given the covariate and given an observed value of it
+
+The [conditional](expectation.qmd#def-cond-expectation) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) of @rem-conditional-marginal-noise can be conditioned on $X$ in two ways,
+as a [conditional expectation](expectation.qmd#def-cond-expectation) can:
+
+- **Given the [random variable](random-variables.qmd#def-random-variable) $X$:**
+  the noise $Y - \E{Y \mid X}$ is measured from the [conditional expectation function](expectation.qmd#def-cond-expectation-function) evaluated at $X$.
+  Its conditional expectation given $X$ is the random variable $\E{Y \mid X} - \E{Y \mid X}$,
+  which is $0$ for every value of $X$,
+  by [linearity of conditional expectation](expectation.qmd#thm-cond-linearity)
+  and the [pull-out property](expectation.qmd#thm-cond-pull-out).
+  Its [conditional variance](#def-cond-variance) given $X$ is $\Var{Y \mid X}$,
+  which is also a random variable.
+- **Given an [observed value](random-variables.qmd#def-realization) $x$ of $X$:**
+  the noise $Y - \E{Y \mid X = x}$ is measured from the number $\E{Y \mid X = x}$.
+  Given $X = x$, its [expectation](expectation.qmd#def-expectation) is the number $0$,
+  and its [variance](#def-variance) is the number $\Var{Y \mid X = x}$.
+
+The first version is the one that [averages](expectation.qmd#def-expectation) over $X$:
+the variance $\E{\Var{Y \mid X}}$ of the conditional noise in @rem-conditional-marginal-noise
+is the [expectation of](expectation.qmd#def-expectation) the random variable $\Var{Y \mid X}$.
+The second version describes the noise of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) whose value of $X$ is known.
+When $Y$ is [heteroskedastic](#def-heterosked) with respect to $X$,
+$\Var{Y \mid X = x}$ differs between values of $x$,
+so that noise has a different variance for different observed values of $X$.
+
+:::
