@@ -85,7 +85,7 @@
    \end{aligned}
    $$
 
-4. For the [conditional mean](expectation.qmd#def-cond-expectation-function) predictor $\bestpredfnf{\Predvar} = \condE{\Outvar}{\Predvar}$: <!-- check-term-links: allow: line changed only by the mid-to-given macro sweep, and the word names the prediction rule in prose -->
+4. For the [conditional mean](expectation.qmd#def-cond-expectation-function) predictor $\bestpredfnf{\Predvar} = \condE{\Outvar}{\Predvar}$: <!-- check-term-links: allow: the word names the prediction rule in prose, not a first use of a defined term -->
    Given $\Predvar = 0$, $\bestpredfnf{0} = 1$:
    $$
    \begin{aligned}
