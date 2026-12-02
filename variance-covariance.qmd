@@ -68,6 +68,14 @@ reticulate::py_require(python_packages)
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/_thm-variance-shift.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-variance-shift.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/_def-cond-variance.qmd >}}
 
 {{< slidebreak >}}

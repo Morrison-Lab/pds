@@ -1,0 +1,35 @@
+:::{#thm-variance-shift}
+#### Adding a constant to a random variable leaves its variance unchanged
+
+For a [random variable](random-variables.qmd#def-random-variable) $X$ with $\E{X^2} < \infty$
+and a [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) $c$:
+
+$$\Var{X + c} = \Var{X}$$ {#eq-variance-shift}
+
+:::
+
+::: proof
+
+The [population mean](expectation.qmd#def-expectation) of $X + c$ is $\E{X} + c$,
+by [linearity of expectation](expectation.qmd#cor-linearity-affine) with $a = 1$,
+so the constant cancels from the [deviation from the mean](#def-deviation-pop-mean):
+
+$$
+\ba
+\Var{X + c}
+&\eqdef \E{[\devn(X + c)]^2}
+&& \text{(definition of variance)} \\
+&= \E{\paren{X + c - \E{X + c}}^2}
+&& \text{(definition of deviation from the mean)} \\
+&= \E{\paren{X + c - \paren{\E{X} + c}}^2}
+&& \text{(linearity of expectation)} \\
+&= \E{\paren{X - \E{X}}^2}
+&& \text{(cancel } c \text{)} \\
+&= \E{[\devn(X)]^2}
+&& \text{(definition of deviation from the mean)} \\
+&= \Var{X}
+&& \text{(definition of variance)}
+\ea
+$$ {#eq-variance-shift-steps}
+
+:::
