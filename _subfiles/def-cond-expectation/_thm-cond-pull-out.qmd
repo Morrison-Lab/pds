@@ -7,11 +7,11 @@ a function $g$ of one argument,
 and a function $h$ of two arguments
 whose conditional expectation given $X = x$ is defined:
 
-$$\E{g(X)\,h(X, Y) \mid X = x} = g(x) \cd \E{h(X, Y) \mid X = x}$$
+$$\condE{g(X)\,h(X, Y)}{X = x} = g(x) \cd \condE{h(X, Y)}{X = x}$$
 
 Evaluating both sides at $X$ gives
-$\E{g(X)\,h(X, Y) \mid X} = g(X) \cd \E{h(X, Y) \mid X}$.
-In particular, taking $h = 1$ gives $\E{g(X) \mid X} = g(X)$.
+$\condE{g(X)\,h(X, Y)}{X} = g(X) \cd \condE{h(X, Y)}{X}$.
+In particular, taking $h = 1$ gives $\condE{g(X)}{X} = g(X)$.
 
 :::
 
@@ -21,21 +21,21 @@ For discrete $Y$:
 
 $$
 \ba
-\E{g(X)\,h(X, Y) \mid X = x}
-&= \sum_{y \in \rangef{Y}} g(x)\,h(x, y) \cd \P(Y = y \mid X = x)
+\condE{g(X)\,h(X, Y)}{X = x}
+&= \sum_{y \in \rangef{Y}} g(x)\,h(x, y) \cd \condpmf{Y = y}{X = x}
 && \text{(definition of conditional expectation)} \\
-&= g(x) \sum_{y \in \rangef{Y}} h(x, y) \cd \P(Y = y \mid X = x)
+&= g(x) \sum_{y \in \rangef{Y}} h(x, y) \cd \condpmf{Y = y}{X = x}
 && \text{(} g(x) \text{ does not depend on } y \text{)} \\
-&= g(x) \cd \E{h(X, Y) \mid X = x}
+&= g(x) \cd \condE{h(X, Y)}{X = x}
 && \text{(definition of conditional expectation)}
 \ea
 $$
 
-For $h = 1$, the remaining sum is $\sum_{y \in \rangef{Y}} \P(Y = y \mid X = x) = 1$:
+For $h = 1$, the remaining sum is $\sum_{y \in \rangef{Y}} \condpmf{Y = y}{X = x} = 1$:
 
 $$
 \ba
-\sum_{y \in \rangef{Y}} \P(Y = y \mid X = x)
+\sum_{y \in \rangef{Y}} \condpmf{Y = y}{X = x}
 &= \sum_{y \in \rangef{Y}} \frac{\P(X = x,\, Y = y)}{\P(X = x)}
 && \text{(definition of the conditional PMF)} \\
 &= \frac{\P(X = x)}{\P(X = x)}

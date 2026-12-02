@@ -63,7 +63,7 @@ and variance reduced by a factor of $1-\corpar^2$:
 
 $$
 \ba
-\p(Y=y \mid X=`r x0`) &= \frac{\p(X=`r x0`,\,Y=y)}{\p(X=`r x0`)}
+\p(Y=y \given X=`r x0`) &= \frac{\p(X=`r x0`,\,Y=y)}{\p(X=`r x0`)}
 && \text{(definition of the conditional PDF)}
 \\&= \frac{1}{\sdpar_Y\sqrt{2\pi(1-\corpar^2)}}
   \e{-\frac{1}{2(1-\corpar^2)}\sb{\frac{(`r x0`-\mean_X)^2}{\varpar_X}
@@ -89,7 +89,7 @@ $$
 
 Multiplying out each of the last two exponents reproduces the one before it.
 
-So $Y \mid X = `r x0` \sim \ndist{`r round(cond_mean, 2)`,\, `r round(cond_sd, 2)`^2}$:
+So $Y \given X = `r x0` \sim \ndist{`r round(cond_mean, 2)`,\, `r round(cond_sd, 2)`^2}$:
 the conditional mean, `r round(cond_mean, 2)` g,
 is exactly the fitted regression line's prediction at $x=`r x0`$
 ($`r round(intercept, 4)` + `r round(beta, 4)` \times `r x0` = `r round(cond_mean, 2)`$),

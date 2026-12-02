@@ -6,6 +6,6 @@ Let $X$ and $Y$ be [jointly distributed](random-variables.qmd#def-jointly-distri
 The **conditional probability mass function** of $Y$ given $X = x$
 (for values of $x$ with $\P(X = x) > 0$) is:
 
-$$\P(Y = y \mid X = x) \eqdef \frac{\P(X = x,\, Y = y)}{\P(X = x)}$$
+$$\condpmf{Y = y}{X = x} \eqdef \frac{\P(X = x,\, Y = y)}{\P(X = x)}$$
 
 :::

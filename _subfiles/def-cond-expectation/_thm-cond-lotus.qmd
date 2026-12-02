@@ -6,8 +6,8 @@ $h$ a function of two arguments,
 $W \eqdef h(X, Y)$,
 and $x$ a value with $\P(X = x) > 0$.
 Then $W$ is discrete,
-and $\E{h(X, Y) \mid X = x}$ from @def-cond-expectation-general
-equals $\E{W \mid X = x}$ from @def-cond-expectation,
+and $\condE{h(X, Y)}{X = x}$ from @def-cond-expectation-general
+equals $\condE{W}{X = x}$ from @def-cond-expectation,
 with one sum converging absolutely exactly when the other does.
 
 :::
@@ -23,17 +23,17 @@ of the events $\set{X = x,\, Y = y}$ over the values $y \in \rangef{Y}$ with $h(
 
 $$
 \ba
-\P(W = w \mid X = x)
+\condpmf{W = w}{X = x}
 &= \frac{\P(X = x,\, W = w)}{\P(X = x)}
 && \text{(conditional PMF of } W \text{)} \\
 &= \frac{1}{\P(X = x)} \sum_{\substack{y \in \rangef{Y} \\ h(x, y) = w}} \P(X = x,\, Y = y)
 && \text{(countable additivity over the disjoint events } \set{X = x,\, Y = y} \text{)} \\
-&= \sum_{\substack{y \in \rangef{Y} \\ h(x, y) = w}} \P(Y = y \mid X = x)
+&= \sum_{\substack{y \in \rangef{Y} \\ h(x, y) = w}} \condpmf{Y = y}{X = x}
 && \text{(divide each term; conditional PMF of } Y \text{)}
 \ea
 $$
 
-Every $y \in \rangef{Y}$ with $\P(Y = y \mid X = x) > 0$
+Every $y \in \rangef{Y}$ with $\condpmf{Y = y}{X = x} > 0$
 has $h(x, y) \in \rangef{W}$,
 because some outcome has $X = x$ and $Y = y$, and $W = h(x, y)$ there;
 the other values of $y$ contribute terms equal to $0$.
@@ -42,18 +42,18 @@ contain every $y$ with a non-zero term, each exactly once:
 
 $$
 \ba
-\E{W \mid X = x}
-&= \sum_{w \in \rangef{W}} w \cd \P(W = w \mid X = x)
+\condE{W}{X = x}
+&= \sum_{w \in \rangef{W}} w \cd \condpmf{W = w}{X = x}
 && \text{(conditional expectation of } W \text{)} \\
-&= \sum_{w \in \rangef{W}} w \cd \sum_{\substack{y \in \rangef{Y} \\ h(x, y) = w}} \P(Y = y \mid X = x)
+&= \sum_{w \in \rangef{W}} w \cd \sum_{\substack{y \in \rangef{Y} \\ h(x, y) = w}} \condpmf{Y = y}{X = x}
 && \text{(the display above)} \\
-&= \sum_{w \in \rangef{W}} \sum_{\substack{y \in \rangef{Y} \\ h(x, y) = w}} w \cd \P(Y = y \mid X = x)
+&= \sum_{w \in \rangef{W}} \sum_{\substack{y \in \rangef{Y} \\ h(x, y) = w}} w \cd \condpmf{Y = y}{X = x}
 && \text{(distribute } w \text{ into the inner sum)} \\
-&= \sum_{w \in \rangef{W}} \sum_{\substack{y \in \rangef{Y} \\ h(x, y) = w}} h(x, y) \cd \P(Y = y \mid X = x)
+&= \sum_{w \in \rangef{W}} \sum_{\substack{y \in \rangef{Y} \\ h(x, y) = w}} h(x, y) \cd \condpmf{Y = y}{X = x}
 && \text{(} w = h(x, y) \text{ for every term of the inner sum)} \\
-&= \sum_{y \in \rangef{Y}} h(x, y) \cd \P(Y = y \mid X = x)
+&= \sum_{y \in \rangef{Y}} h(x, y) \cd \condpmf{Y = y}{X = x}
 && \text{(the groups contain every non-zero term once)} \\
-&= \E{h(X, Y) \mid X = x}
+&= \condE{h(X, Y)}{X = x}
 && \text{(conditional expectation of a function of } X \text{ and } Y \text{)}
 \ea
 $$

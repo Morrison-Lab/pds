@@ -43,7 +43,7 @@ By @def-cond-pmf, the conditional PMF of $Y$ given $X = \text{placebo}$ is:
 
 $$
 \ba
-\P(Y = \text{small} \mid X = \text{placebo})
+\condpmf{Y = \text{small}}{X = \text{placebo}}
 &= \frac{\P(X = \text{placebo},\, Y = \text{small})}{\P(X = \text{placebo})}
 && \text{(definition of conditional PMF)}
 \\&= \frac{`r n_placebo[["small"]]`/`r n_vaccine`}{`r sum(n_placebo)`/`r n_vaccine`}
