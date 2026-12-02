@@ -22,7 +22,8 @@ and let $X$ have density ${\p_{\text{mix}}} = 0.3\,{\p_1} + 0.7\,{\p_2}$.
 grid <- seq(-3, 9, length.out = 601)
 mix_density <- 0.3 * dnorm(grid, mean = 0) + 0.7 * dnorm(grid, mean = 6)
 mixture <- tibble::tibble(x = grid, density = mix_density)
-ggplot2::ggplot(mixture) +
+mixture |>
+  ggplot2::ggplot() +
   ggplot2::aes(x = x, y = density) +
   ggplot2::geom_line() +
   ggplot2::geom_vline(xintercept = 4.2, linetype = "dashed")
