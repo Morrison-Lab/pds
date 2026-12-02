@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 06:00:28 (PST)
+Last modified: 2026-12-02 09:13:22 (PST)
 
 # 1 Deviation, error, and noise
 
@@ -36,7 +36,7 @@ Last modified: 2026-12-02 06:00:28 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Deviation from a population or subpopulation mean (error, noise term))** The **deviation from the mean** of a [random variable](random-variables.llms.md#def-random-variable) $Y$ is its [deviation](#def-deviation) from its [expectation](expectation.llms.md#def-expectation), also called its **error** or **noise term**:
+> **Definition 2 (Deviation from a population or subpopulation mean)** The **deviation from the mean** of a [random variable](random-variables.llms.md#def-random-variable) $Y$ is its [deviation](#def-deviation) from its [expectation](expectation.llms.md#def-expectation):
 >
 > $$\mathbb{d}(Y) \stackrel{\text{def}}{=}Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$$
 >
@@ -48,7 +48,12 @@ Last modified: 2026-12-02 06:00:28 (PST)
 >
 > *Remark*. Other sources often call this quantity an **error** or **noise term** [\[1\]](#ref-wikipedia_errors_and_residuals). In regression settings, the reference mean is often conditional on covariates: $\mathbb{d}(y_i) \stackrel{\text{def}}{=}y_i - {\mathbb{E}\mathopen{}\left[Y_i \mid X_i = x_i\right]\mathclose{}}$.
 >
-> These notes prefer “[deviation](#def-deviation)” for the quantity just defined. The Morrison Lab’s regression notes use “residual” (defined in their [Linear regression chapter](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#def-resid-fitted)) for deviations from fitted values, write $\mathbb{d}(\cdot)$ for these model/data deviations, and reserve ${\varepsilon\mathopen{}\left(\cdot\right)\mathclose{}}$ for estimator-to-estimand deviations (see [Estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error)).
+> These notes prefer “[deviation](#def-deviation)” for the [deviation from the mean](#def-deviation-pop-mean), and keep “error” and “noise” for two narrower deviations:
+>
+> - An [estimation error](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error) is the deviation of an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from its [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand).
+> - The [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) is the deviation of an outcome from its mean given the covariates, the deviation from the [conditional expectation](expectation.llms.md#def-cond-expectation) in [Remark 1](#rem-conditional-marginal-noise).
+>
+> The Morrison Lab’s regression notes use “residual” (defined in their [Linear regression chapter](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#def-resid-fitted)) for deviations from fitted values, write $\mathbb{d}(\cdot)$ for these model/data deviations, and reserve ${\varepsilon\mathopen{}\left(\cdot\right)\mathclose{}}$ for estimator-to-estimand deviations (see [Estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error)).
 >
 > See:
 >
@@ -1463,7 +1468,7 @@ Last modified: 2026-12-02 06:00:28 (PST)
 # Definitions on this page
 
 - [Definition 1 (Deviation)](#def-deviation)
-- [Definition 2 (Deviation from a population or subpopulation mean (error, noise term))](#def-deviation-pop-mean)
+- [Definition 2 (Deviation from a population or subpopulation mean)](#def-deviation-pop-mean)
 - [Definition 3 (Variance)](#def-variance)
 - [Definition 4 (Conditional variance)](#def-cond-variance)
 - [Definition 5 (Homoskedasticity)](#def-homosked)

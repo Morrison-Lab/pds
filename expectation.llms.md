@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 06:00:28 (PST)
+Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
@@ -1858,6 +1858,10 @@ Last modified: 2026-12-02 06:00:28 (PST)
 > **TIP:**
 >
 > Lange’s textbook [\[12\]](#ref-lange2024applied) covers conditioning as a tool for computing [expectations](#def-expectation) in Section 2.3 and tail [probability](probability-basics.llms.md#def-probability) methods in Section 2.5. Evans and Rosenthal’s free textbook [\[13\]](#ref-evans2010probability) covers expectation in Chapter 3.
+
+> **TIP:**
+>
+> [Mathlib](https://leanprover-community.github.io/), the library of formalized mathematics for the proof assistant [Lean](https://lean-lang.org), states and proves results about [expectation](#def-expectation), [variance](variance-covariance.llms.md#def-variance) and [independence](independence.llms.md#def-indpt), and a computer checks every step. Its documentation lists them by topic, such as [variance](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/Variance.html) and [independence](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Basic.html).
 
 # Definitions on this page
 

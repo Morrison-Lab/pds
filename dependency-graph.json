@@ -3425,7 +3425,7 @@
    "page": "variance-covariance",
    "div": "def-deviation-pop-mean",
    "kind": "def",
-   "title": "Deviation from a population or subpopulation mean (error, noise term)",
+   "title": "Deviation from a population or subpopulation mean",
    "external": false
   },
   {

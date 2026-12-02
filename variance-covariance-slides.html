@@ -367,7 +367,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-02 06:00:28 (PST)</p>
+  <p class="date">Last modified: 2026-12-02 09:13:22 (PST)</p>
 </section>
 <section id="sec-deviation" class="slide level2" data-number="1">
 <h2><span class="header-section-number">1</span> Deviation, error, and noise</h2>
@@ -404,14 +404,19 @@
 <section class="slide level2">
 
 <div id="def-deviation-pop-mean" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Deviation from a population or subpopulation mean (error, noise term))</strong></span> The <strong>deviation from the mean</strong> of a <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> is its <a href="#/def-deviation">deviation</a> from its <a href="./expectation.html#def-expectation">expectation</a>, also called its <strong>error</strong> or <strong>noise term</strong>:</p>
+<p><span class="theorem-title"><strong>Definition 2 (Deviation from a population or subpopulation mean)</strong></span> The <strong>deviation from the mean</strong> of a <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> is its <a href="#/def-deviation">deviation</a> from its <a href="./expectation.html#def-expectation">expectation</a>:</p>
 <p><span class="math display">\[\mathbb{d}(Y) \stackrel{\text{def}}{=}Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\]</span></p>
 <p>For an <a href="./random-variables.html#def-realization">observed value</a> <span class="math inline">\(y\)</span> of <span class="math inline">\(Y\)</span>:</p>
 <p><span class="math display">\[\mathbb{d}(y) \stackrel{\text{def}}{=}y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\]</span></p>
 </div>
 <aside class="notes proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>Other sources often call this quantity an <strong>error</strong> or <strong>noise term</strong> <span class="citation" data-cites="wikipedia_errors_and_residuals"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. In regression settings, the reference mean is often conditional on covariates: <span class="math inline">\(\mathbb{d}(y_i) \stackrel{\text{def}}{=}y_i - {\mathbb{E}\mathopen{}\left[Y_i \mid X_i = x_i\right]\mathclose{}}\)</span>.</p>
-<p>These notes prefer “<a href="#/def-deviation">deviation</a>” for the quantity just defined. The Morrison Lab’s regression notes use “residual” (defined in their <a href="https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#def-resid-fitted">Linear regression chapter</a>) for deviations from fitted values, write <span class="math inline">\(\mathbb{d}(\cdot)\)</span> for these model/data deviations, and reserve <span class="math inline">\({\varepsilon\mathopen{}\left(\cdot\right)\mathclose{}}\)</span> for estimator-to-estimand deviations (see <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimation-error">Estimation</a>).</p>
+<p>These notes prefer “<a href="#/def-deviation">deviation</a>” for the <a href="#/def-deviation-pop-mean">deviation from the mean</a>, and keep “error” and “noise” for two narrower deviations:</p>
+<ul>
+<li>An <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimation-error">estimation error</a> is the deviation of an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> from its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand">estimand</a>.</li>
+<li>The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a> is the deviation of an outcome from its mean given the covariates, <!-- check-term-links: allow: outcome here is a regression response, not the sample-space outcome of the mds definition --> the deviation from the <a href="./expectation.html#def-cond-expectation">conditional expectation</a> in <a href="#/rem-conditional-marginal-noise" class="quarto-xref">Remark&nbsp;1</a>.</li>
+</ul>
+<p>The Morrison Lab’s regression notes use “residual” (defined in their <a href="https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#def-resid-fitted">Linear regression chapter</a>) for deviations from fitted values, write <span class="math inline">\(\mathbb{d}(\cdot)\)</span> for these model/data deviations, and reserve <span class="math inline">\({\varepsilon\mathopen{}\left(\cdot\right)\mathclose{}}\)</span> for estimator-to-estimand deviations (see <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimation-error">Estimation</a>).</p>
 <p>See:</p>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Errors_and_residuals">Wikipedia: Errors and residuals</a></li>
