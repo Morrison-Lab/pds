@@ -5,7 +5,7 @@ Under the conditions of @thm-mixture-two-stage,
 for each $x$ with ${\p_{\text{mix}}}(x) > 0$:
 
 $$
-\P(C = c \mid X = x) = \frac{w_c \, {\p_c}(x)}{\sumto{k}{K} w_k \, {\p_k}(x)}
+\condpmf{C = c}{X = x} = \frac{w_c \, {\p_c}(x)}{\sumto{k}{K} w_k \, {\p_k}(x)}
 $$
 
 :::
@@ -18,7 +18,7 @@ By the [definition of the conditional PMF](expectation.qmd#def-cond-mixed)
 
 $$
 \ba
-\P(C = c \mid X = x)
+\condpmf{C = c}{X = x}
 &= \frac{\p(C = c,\, X = x)}{\p(X = x)}
 && \text{(definition of the conditional PMF)} \\
 &= \frac{w_c \, {\p_c}(x)}{\sumto{k}{K} w_k \, {\p_k}(x)}

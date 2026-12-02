@@ -9,7 +9,7 @@ exactly one coin is heads, so:
 
 $$
 \ba
-\Pr(Y_1 = 1, Y_2 = 1 \mid X = 1)
+\condPr{Y_1 = 1, Y_2 = 1}{X = 1}
 &= \frac{\Pr(Y_1 = 1, Y_2 = 1, X = 1)}{\Pr(X = 1)}
 && \text{(definition of conditional probability)} \\
 &= \frac{0}{1/2}
@@ -23,7 +23,7 @@ but
 
 $$
 \ba
-\Pr(Y_1 = 1 \mid X = 1)
+\condPr{Y_1 = 1}{X = 1}
 &= \frac{\Pr(Y_1 = 1, X = 1)}{\Pr(X = 1)}
 && \text{(definition of conditional probability)} \\
 &= \frac{\Pr(Y_1 = 1, Y_2 = 0)}{\Pr(X = 1)}
@@ -35,7 +35,7 @@ $$
 \ea
 $$
 
-and likewise $\Pr(Y_2 = 1 \mid X = 1) = 1/2$,
+and likewise $\condPr{Y_2 = 1}{X = 1} = 1/2$,
 so the product of the conditional probabilities is $1/4 \ne 0$:
 $Y_1$ and $Y_2$ are independent, but not conditionally independent given $X$.
 

@@ -5,7 +5,7 @@ If $\vX$ has the [multivariate Gaussian distribution](#def-mvn) $\Normal_p\paren
 then the $i$th [diagonal](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-diagonal-entry) element of its [concentration matrix](variance-covariance.qmd#def-precision-matrix) $\concmat(\vX)$ is the [conditional precision](#def-conditional-precision) of $X_i$ given $\vX_{-i}$,
 
 $$
-\concmat(\vX)_{ii} = \precision\paren{X_i \mid \vX_{-i} = \vx_{-i}},
+\concmat(\vX)_{ii} = \precision\paren{X_i \given \vX_{-i} = \vx_{-i}},
 $$ {#eq-precision-matrix-diagonal}
 
 and, for $i \ne j$, its $(i, j)$ element is the [coprecision](#def-coprecision) of $X_i$ and $X_j$ given $\vX_{-ij}$:

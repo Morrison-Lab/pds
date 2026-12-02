@@ -12,13 +12,13 @@ of $Y$ given $X = x$ is defined.
 The **conditional expectation** of $h(X, Y)$ given $X = x$ is,
 for discrete $Y$:
 
-$$\E{h(X, Y) \mid X = x} \eqdef \sum_{y \in \rangef{Y}} h(x, y) \cd \P(Y = y \mid X = x)$$
+$$\condE{h(X, Y)}{X = x} \eqdef \sum_{y \in \rangef{Y}} h(x, y) \cd \condpmf{Y = y}{X = x}$$
 
 and for continuous $Y$:
 
-$$\E{h(X, Y) \mid X = x} \eqdef \int_{y \in \rangef{Y}} h(x, y) \cd \p(Y = y \mid X = x)\,dy$$
+$$\condE{h(X, Y)}{X = x} \eqdef \int_{y \in \rangef{Y}} h(x, y) \cd \p(Y = y \given X = x)\,dy$$
 
 when the sum or integral converges absolutely.
-Evaluating this function of $x$ at $X$ gives the random variable $\E{h(X, Y) \mid X}$.
+Evaluating this function of $x$ at $X$ gives the random variable $\condE{h(X, Y)}{X}$.
 
 :::

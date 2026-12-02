@@ -51,8 +51,8 @@ The choice of reference measures covers three cases:
 - **Mixed** (one continuous, one discrete):
   one reference measure is Lebesgue and the other is counting;
   $f_{X,Y}$ is the [joint density-mass function](random-variables.qmd#def-joint-density-mass),
-  $f_{X,Y}(x,y) = f_{X \mid Y}(x \mid y)\,\P(Y = y)$
-  (or $\P(X = x \mid Y = y)\,f_Y(y)$ if $X$ is discrete and $Y$ continuous),
+  $f_{X,Y}(x,y) = f_{X \given Y}(x \given y)\,\P(Y = y)$
+  (or $\condpmf{X = x}{Y = y}\,f_Y(y)$ if $X$ is discrete and $Y$ continuous),
   and the iterated integrals combine an ordinary integral with a sum.
   The conditional densities/PMFs here are defined the same way as in
   @def-cond-mixed, just conditioning on $Y$ instead of $X$.

@@ -8,13 +8,13 @@ Let $D$ be the event "person has the disease"
 and $\posclass$ be the event "test is positive".
 Then:
 
-- $\Pr(\posclass \mid D) = 0.99$ (sensitivity)
-- $\Pr(\negclass \mid \neg D) = 0.99$ (specificity),
+- $\condPr{\posclass}{D} = 0.99$ (sensitivity)
+- $\condPr{\negclass}{\neg D} = 0.99$ (specificity),
   so the false positive rate is
 
   $$
   \begin{aligned}
-  \Pr(\posclass \mid \neg D) &= 1 - 0.99 \\
+  \condPr{\posclass}{\neg D} &= 1 - 0.99 \\
   &= 0.01
   \end{aligned}
   $$
@@ -27,10 +27,10 @@ By @thm-bayes, with the denominator expanded by the
 
 $$
 \ba
-\Pr(D \mid \posclass)
-&= \frac{\Pr(\posclass \mid D) \cd \Pr(D)}{\Pr(\posclass)}
+\condPr{D}{\posclass}
+&= \frac{\condPr{\posclass}{D} \cd \Pr(D)}{\Pr(\posclass)}
 && \text{(Bayes' theorem)} \\
-&= \frac{\Pr(\posclass \mid D) \cd \Pr(D)}{\Pr(\posclass \mid D) \cd \Pr(D) + \Pr(\posclass \mid \neg D) \cd \Pr(\neg D)}
+&= \frac{\condPr{\posclass}{D} \cd \Pr(D)}{\condPr{\posclass}{D} \cd \Pr(D) + \condPr{\posclass}{\neg D} \cd \Pr(\neg D)}
 && \text{(law of total probability)} \\
 &= \frac{0.99 \cd 0.07}{0.99 \cd 0.07 + 0.01 \cd 0.93}
 && \text{(substitute the given values)} \\

@@ -6,7 +6,7 @@ and not on the prediction function $\predfn$,
 so no choice of $\predfn$ can achieve a smaller risk.
 It is the minimum only among [prediction functions](#def-prediction-function) of the given $\Predvar$:
 the [outcome](#def-outcome) may also depend on variables that $\Predvar$ leaves out,
-and those variables are part of the unexplained variation $\Outvar - \E{\Outvar \mid \Predvar}$.
+and those variables are part of the unexplained variation $\Outvar - \condE{\Outvar}{\Predvar}$.
 Measuring one of them and adding it to the variables in $\Predvar$ can lower the residual risk,
 as in @exm-irreducible-risk-added-predictor.
 [@james2021islr2e, Section 2.1.1, p. 18] makes the same point:

@@ -7,7 +7,7 @@ The **conditional precision** of $X_i$ given $\vX_{-i} = \vx_{-i}$
 is the [precision](variance-covariance.qmd#def-precision) computed from the [conditional variance](variance-covariance.qmd#def-cond-variance) of $X_i$ given $\vX_{-i} = \vx_{-i}$:
 
 $$
-\precision\paren{X_i \mid \vX_{-i} = \vx_{-i}}
+\precision\paren{X_i \given \vX_{-i} = \vx_{-i}}
 \eqdef \inv{\condVar{X_i}{\vX_{-i} = \vx_{-i}}}.
 $$
 

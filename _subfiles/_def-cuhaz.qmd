@@ -56,7 +56,7 @@ because $u + \change \le 0$, so:
 $$
 \ba
 \haz(u)
-&= \lim_{\change \downarrow 0} \frac{\Pr(u \le T < u + \change \mid T \ge u)}{\change}
+&= \lim_{\change \downarrow 0} \frac{\condPr{u \le T < u + \change}{T \ge u}}{\change}
 && \text{(definition of the hazard function)} \\
 &= \lim_{\change \downarrow 0} \frac{\Pr(\{u \le T < u + \change\} \cap \{T \ge u\})}{\change \cd \Pr(T \ge u)}
 && \text{(definition of conditional probability)} \\

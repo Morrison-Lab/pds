@@ -33,7 +33,7 @@ Then, by the [definition of the conditional density](expectation.qmd#def-cond-mi
 
 $$
 \begin{aligned}
-\p(X = x \mid C = c) &= w_c \, {\p_c}(x) / w_c \\
+\p(X = x \given C = c) &= w_c \, {\p_c}(x) / w_c \\
 &= {\p_c}(x).
 \end{aligned}
 $$

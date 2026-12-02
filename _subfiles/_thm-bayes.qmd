@@ -4,7 +4,7 @@
 For any two events $A$ and $B$ with $\Pr(A) > 0$ and $\Pr(B) > 0$
 [@wikipedia_bayes_theorem]:
 
-$$\Pr(A \mid B) = \frac{\Pr(B \mid A) \cd \Pr(A)}{\Pr(B)}$$
+$$\condPr{A}{B} = \frac{\condPr{B}{A} \cd \Pr(A)}{\Pr(B)}$$
 
 :::
 
@@ -14,12 +14,12 @@ By @def-conditional-prob and @thm-law-conditional-prob:
 
 $$
 \ba
-\Pr(A \mid B)
+\condPr{A}{B}
 &= \frac{\Pr(A \cap B)}{\Pr(B)}
 && \text{(definition of conditional probability)} \\
 &= \frac{\Pr(B \cap A)}{\Pr(B)}
 && \text{(intersection is commutative: } A \cap B = B \cap A \text{)} \\
-&= \frac{\Pr(B \mid A) \cd \Pr(A)}{\Pr(B)}
+&= \frac{\condPr{B}{A} \cd \Pr(A)}{\Pr(B)}
 && \text{(law of conditional probability applied to } \Pr(B \cap A) \text{)}
 \ea
 $$

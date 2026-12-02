@@ -5,7 +5,7 @@ If $B_1, B_2, \ldots$ is a [partition of](#def-partition) the [sample space](#de
 with $\Pr(B_i) > 0$ for every $i$,
 then for any [event](#def-event) $A$:
 
-$$\Pr(A) = \sumto{i}{\infty} \Pr(A \mid B_i) \cd \Pr(B_i)$$
+$$\Pr(A) = \sumto{i}{\infty} \condPr{A}{B_i} \cd \Pr(B_i)$$
 
 :::
 
@@ -18,7 +18,7 @@ $$
 \ba
 \Pr(A)
 &= \sumto{i}{\infty} \Pr(A \cap B_i) && \text{(law of total probability)}
-\\&= \sumto{i}{\infty} \Pr(A \mid B_i) \cd \Pr(B_i) && \text{(law of conditional probability; } \Pr(B_i) > 0 \text{)}
+\\&= \sumto{i}{\infty} \condPr{A}{B_i} \cd \Pr(B_i) && \text{(law of conditional probability; } \Pr(B_i) > 0 \text{)}
 \ea
 $$
 

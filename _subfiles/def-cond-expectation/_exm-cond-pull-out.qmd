@@ -6,11 +6,11 @@ Continuing @exm-cond-linearity, with $g(x) = x$ and $h(x, y) = y$:
 
 $$
 \ba
-\E{XY \mid X = 1}
-&= 1 \cd \E{Y \mid X = 1}
+\condE{XY}{X = 1}
+&= 1 \cd \condE{Y}{X = 1}
 && \text{(a function of } X \text{ factors out)} \\
 &= \tfrac{3}{2}
-&& \text{(substitute } \E{Y \mid X = 1} = \tfrac{3}{2} \text{)}
+&& \text{(substitute } \condE{Y}{X = 1} = \tfrac{3}{2} \text{)}
 \ea
 $$
 
@@ -18,7 +18,7 @@ and
 
 $$
 \begin{aligned}
-\E{XY \mid X = 0} &= 0 \cd \E{Y \mid X = 0} \\
+\condE{XY}{X = 0} &= 0 \cd \condE{Y}{X = 0} \\
 &= 0.
 \end{aligned}
 $$

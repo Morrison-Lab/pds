@@ -3,7 +3,7 @@
 
 For [random variables](random-variables.qmd#def-random-variable) $X$ and $Y$ with $\E{Y^2} < \infty$:
 
-$$\Var{Y} = \E{\Var{Y \mid X}} + \Var{\E{Y \mid X}}$$
+$$\Var{Y} = \E{\condVar{Y}{X}} + \Var{\condE{Y}{X}}$$
 
 :::
 
@@ -11,7 +11,7 @@ $$\Var{Y} = \E{\Var{Y \mid X}} + \Var{\E{Y \mid X}}$$
 
 ::: proof
 
-Write $\mean \eqdef \E{Y}$ and $m(X) \eqdef \E{Y \mid X}$.
+Write $\mean \eqdef \E{Y}$ and $m(X) \eqdef \condE{Y}{X}$.
 Adding and subtracting $m(X)$ inside the deviation and expanding the square:
 
 $$
@@ -40,9 +40,9 @@ First term:
 $$
 \ba
 \E{\sqf{Y - m(X)}}
-&= \E{\E{\sqf{Y - m(X)} \mid X}}
+&= \E{\condE{\sqf{Y - m(X)}}{X}}
 && \text{(law of iterated expectations)} \\
-&= \E{\Var{Y \mid X}}
+&= \E{\condVar{Y}{X}}
 && \text{(definition of conditional variance)}
 \ea
 $$
@@ -51,7 +51,7 @@ Second term: by the [law of iterated expectations](expectation.qmd#thm-lie),
 
 $$
 \begin{aligned}
-\E{m(X)} &= \E{\E{Y \mid X}} \\
+\E{m(X)} &= \E{\condE{Y}{X}} \\
 &= \mean,
 \end{aligned}
 $$
@@ -65,7 +65,7 @@ $$
 && \text{(} \mean = \E{m(X)} \text{)} \\
 &= \Var{m(X)}
 && \text{(definition of variance)} \\
-&= \Var{\E{Y \mid X}}
+&= \Var{\condE{Y}{X}}
 && \text{(definition of } m(X) \text{)}
 \ea
 $$
@@ -75,16 +75,16 @@ Third term:
 $$
 \ba
 \E{\sb{Y - m(X)}\sb{m(X) - \mean}}
-&= \E{\E{\sb{Y - m(X)}\sb{m(X) - \mean} \mid X}}
+&= \E{\condE{\sb{Y - m(X)}\sb{m(X) - \mean}}{X}}
 && \text{(law of iterated expectations)} \\
-&= \E{\sb{m(X) - \mean} \cd \E{Y - m(X) \mid X}}
+&= \E{\sb{m(X) - \mean} \cd \condE{Y - m(X)}{X}}
 && \text{(a function of } X \text{ factors out, with } g(X) = m(X) - \mean \text{)} \\
-&= \E{\sb{m(X) - \mean} \cd \sb{\E{Y \mid X} - \E{m(X) \mid X}}}
+&= \E{\sb{m(X) - \mean} \cd \sb{\condE{Y}{X} - \condE{m(X)}{X}}}
 && \text{(linearity of conditional expectation)} \\
-&= \E{\sb{m(X) - \mean} \cd \sb{\E{Y \mid X} - m(X)}}
-&& \text{(} \E{g(X) \mid X} = g(X) \text{, with } g = m \text{)} \\
+&= \E{\sb{m(X) - \mean} \cd \sb{\condE{Y}{X} - m(X)}}
+&& \text{(} \condE{g(X)}{X} = g(X) \text{, with } g = m \text{)} \\
 &= \E{\sb{m(X) - \mean} \cd 0}
-&& \text{(} \E{Y \mid X} = m(X) \text{)} \\
+&& \text{(} \condE{Y}{X} = m(X) \text{)} \\
 &= 0
 && \text{(expectation of a constant)}
 \ea
@@ -95,9 +95,9 @@ Substituting the three terms:
 $$
 \ba
 \Var{Y}
-&= \E{\Var{Y \mid X}} + \Var{\E{Y \mid X}} + 2 \cd 0
+&= \E{\condVar{Y}{X}} + \Var{\condE{Y}{X}} + 2 \cd 0
 && \text{(substitute the three terms)} \\
-&= \E{\Var{Y \mid X}} + \Var{\E{Y \mid X}}
+&= \E{\condVar{Y}{X}} + \Var{\condE{Y}{X}}
 && \text{(simplify)}
 \ea
 $$

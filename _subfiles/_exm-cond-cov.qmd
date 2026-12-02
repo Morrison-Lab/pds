@@ -3,7 +3,7 @@
 
 Taking $Z = Y$ in @def-cond-cov gives the
 [conditional variance](#def-cond-variance):
-$\Cov{Y,Y \mid X = x} = \Var{Y \mid X = x}$.
-In @exm-cond-variance, for example, $\Cov{Y,Y \mid X = 0} = 0.24$.
+$\condCov{Y}{Y}{X = x} = \condVar{Y}{X = x}$.
+In @exm-cond-variance, for example, $\condCov{Y}{Y}{X = 0} = 0.24$.
 
 :::

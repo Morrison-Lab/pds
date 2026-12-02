@@ -20,7 +20,7 @@ Let $\matr{S} = \matr{\covmat}_{22} - \matr{\covmat}_{21}\inv{\matr{\covmat}_{11
 Then, given $\vX_1 = \vx_1$,
 
 $$
-\vX_2 \mid \vX_1 = \vx_1
+\vX_2 \given \vX_1 = \vx_1
 \sim \Normal_m\paren{
 \vecf{\mean}_2 + \matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}(\vx_1 - \vecf{\mean}_1),
 \matr{S}}.

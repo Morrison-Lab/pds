@@ -3,7 +3,7 @@
 #### Mixed case: one continuous variable, one discrete variable
 
 Let $Y \sim \mathrm{Bernoulli}(0.6)$ and,
-given $Y = y$, let $X \mid Y = y \sim \mathrm{Uniform}(0,\, y + 1)$.
+given $Y = y$, let $X \given Y = y \sim \mathrm{Uniform}(0,\, y + 1)$.
 
 Compute $\E{X}$.
 
@@ -15,7 +15,7 @@ Compute $\E{X}$ using @cor-fubini-joint with $\measure_X = \text{Lebesgue measur
 $\measure_Y = \text{counting measure}$, and $h(x, y) = x$.
 
 The joint density w.r.t. Lebesgue $\times$ counting measure is
-$f_{X,Y}(x, y) = f_{X \mid Y}(x \mid y)\,\P(Y = y)$:
+$f_{X,Y}(x, y) = f_{X \given Y}(x \given y)\,\P(Y = y)$:
 
 $$
 \ba
@@ -46,7 +46,7 @@ $$
 $$
 
 As a check using the law of iterated expectations (@thm-lie):
-$\E{X \mid Y = 0} = \tfrac{1}{2}$ and $\E{X \mid Y = 1} = 1$, so
+$\condE{X}{Y = 0} = \tfrac{1}{2}$ and $\condE{X}{Y = 1} = 1$, so
 
 $$
 \begin{aligned}
@@ -99,7 +99,7 @@ cat(
 )
 ```
 
-Joint density $f_{X,Y}(x, y) = f_{X \mid Y}(x \mid y)\,\P(Y = y)$
+Joint density $f_{X,Y}(x, y) = f_{X \given Y}(x \given y)\,\P(Y = y)$
 for each value of the discrete variable $Y$.
 The area under each component integrates to $\P(Y = y)$:
 $0.4 \cdot 1 = 0.4$ (blue) and $0.3 \cdot 2 = 0.6$ (red),

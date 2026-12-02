@@ -37,14 +37,14 @@ Modeling phosphate as approximately normal within each group,
 with parameters set equal to each group's sample mean and SD,
 and $\P(X = \text{H-O}) = `r n_ho`/`r n_ho + n_c`$:
 
-$$Y \mid X = \text{H-O} \sim \ndist{`r round(mean_ho, 2)`,\, `r round(sd_ho, 2)`^2}$$
-$$Y \mid X = \text{C} \sim \ndist{`r round(mean_c, 2)`,\, `r round(sd_c, 2)`^2}$$
+$$Y \given X = \text{H-O} \sim \ndist{`r round(mean_ho, 2)`,\, `r round(sd_ho, 2)`^2}$$
+$$Y \given X = \text{C} \sim \ndist{`r round(mean_c, 2)`,\, `r round(sd_c, 2)`^2}$$
 
 By @def-cond-mixed, since the mean of a normal distribution
 is its location parameter:
 
-$$\E{Y \mid X = \text{H-O}} = `r round(mean_ho, 2)` \text{ mg/dL}, \qquad
-  \E{Y \mid X = \text{C}} = `r round(mean_c, 2)` \text{ mg/dL}$$
+$$\condE{Y}{X = \text{H-O}} = `r round(mean_ho, 2)` \text{ mg/dL}, \qquad
+  \condE{Y}{X = \text{C}} = `r round(mean_c, 2)` \text{ mg/dL}$$
 
 **$X$ continuous, $Y$ discrete.**
 The `senility` dataset in the `dobson` package
@@ -62,17 +62,17 @@ b1 <- coef(senility_fit)[["x"]]
 pander::pander(coef(senility_fit))
 ```
 
-Modeling $\P(Y = 1 \mid X = x)$ with the fitted logistic regression:
+Modeling $\condpmf{Y = 1}{X = x}$ with the fitted logistic regression:
 
-$$\logit \P(Y = 1 \mid X = x) = `r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, x$$
+$$\logit \condpmf{Y = 1}{X = x} = `r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, x$$
 
-By @def-cond-mixed, since $Y \mid X=x$ is Bernoulli:
+By @def-cond-mixed, since $Y \given X=x$ is Bernoulli:
 
 $$
 \ba
-\E{Y \mid X = x} &= 0 \cd \P(Y=0 \mid X=x) + 1 \cd \P(Y=1 \mid X=x)
+\condE{Y}{X = x} &= 0 \cd \condpmf{Y=0}{X=x} + 1 \cd \condpmf{Y=1}{X=x}
 && \text{(definition of conditional expectation, mixed case)}
-\\&= \P(Y=1 \mid X=x)
+\\&= \condpmf{Y=1}{X=x}
 && \text{(simplify)}
 \\&= \frac{1}{1 + \e{-(`r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, x)}}
 && \text{(invert the logit)}
@@ -93,8 +93,8 @@ senility_p15 <- predict(
 )
 ```
 
-At $x = 10$: $\E{Y \mid X=10} = `r round(senility_p10, 2)`$.
-At $x = 15$: $\E{Y \mid X=15} = `r round(senility_p15, 2)`$ ---
+At $x = 10$: $\condE{Y}{X=10} = `r round(senility_p10, 2)`$.
+At $x = 15$: $\condE{Y}{X=15} = `r round(senility_p15, 2)`$ ---
 a lower WAIS score is associated with higher predicted probability
 of senility symptoms.
 

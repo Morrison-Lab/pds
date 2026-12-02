@@ -10,7 +10,7 @@ that is, $\vX$ without its $i$th and $j$th elements:
 $$
 \concmat(\vX)_{ij} = 0
 \iff
-X_i \ind X_j \mid \vX_{-ij}.
+X_i \ind X_j \given \vX_{-ij}.
 $$ {#eq-concentration-zero-cind}
 
 :::

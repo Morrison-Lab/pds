@@ -3,14 +3,14 @@
 1. For each value of $\Predvar$, compute the conditional expectation:
    $$
    \begin{aligned}
-   \E{\Outvar \mid \Predvar = 0}
+   \condE{\Outvar}{\Predvar = 0}
    &= 0 \cd 0.5 + 2 \cd 0.5 \\
    &= 1
    \end{aligned}
    $$
    $$
    \begin{aligned}
-   \E{\Outvar \mid \Predvar = 1}
+   \condE{\Outvar}{\Predvar = 1}
    &= 4 \cd 0.5 + 6 \cd 0.5 \\
    &= 5
    \end{aligned}
@@ -19,7 +19,7 @@
    $$
    \begin{aligned}
    \E{\Outvar}
-   &= \E{\E{\Outvar \mid \Predvar}} \\
+   &= \E{\condE{\Outvar}{\Predvar}} \\
    &= 1 \cd 0.5 + 5 \cd 0.5 \\
    &= 3
    \end{aligned}
@@ -31,7 +31,7 @@
    Given $\Predvar = 0$:
    $$
    \begin{aligned}
-   \E{\sqf{\Outvar - 3} \mid \Predvar = 0}
+   \condE{\sqf{\Outvar - 3}}{\Predvar = 0}
    &= \sqf{0 - 3} \cd 0.5 + \sqf{2 - 3} \cd 0.5 \\
    &= 9 \cd 0.5 + 1 \cd 0.5 \\
    &= 5
@@ -40,7 +40,7 @@
    Given $\Predvar = 1$:
    $$
    \begin{aligned}
-   \E{\sqf{\Outvar - 3} \mid \Predvar = 1}
+   \condE{\sqf{\Outvar - 3}}{\Predvar = 1}
    &= \sqf{4 - 3} \cd 0.5 + \sqf{6 - 3} \cd 0.5 \\
    &= 1 \cd 0.5 + 9 \cd 0.5 \\
    &= 5
@@ -50,7 +50,7 @@
    $$
    \begin{aligned}
    \E{\sqf{\Outvar - \predfn_1\paren{\Predvar}}}
-   &= \E{\E{\sqf{\Outvar - 3} \mid \Predvar}} \\
+   &= \E{\condE{\sqf{\Outvar - 3}}{\Predvar}} \\
    &= 5 \cd 0.5 + 5 \cd 0.5 \\
    &= 5
    \end{aligned}
@@ -61,7 +61,7 @@
    Given $\Predvar = 0$:
    $$
    \begin{aligned}
-   \E{\sqf{\Outvar - 0} \mid \Predvar = 0}
+   \condE{\sqf{\Outvar - 0}}{\Predvar = 0}
    &= \sqf{0 - 0} \cd 0.5 + \sqf{2 - 0} \cd 0.5 \\
    &= 0 \cd 0.5 + 4 \cd 0.5 \\
    &= 2
@@ -70,7 +70,7 @@
    Given $\Predvar = 1$:
    $$
    \begin{aligned}
-   \E{\sqf{\Outvar - 4} \mid \Predvar = 1}
+   \condE{\sqf{\Outvar - 4}}{\Predvar = 1}
    &= \sqf{4 - 4} \cd 0.5 + \sqf{6 - 4} \cd 0.5 \\
    &= 0 \cd 0.5 + 4 \cd 0.5 \\
    &= 2
@@ -85,11 +85,11 @@
    \end{aligned}
    $$
 
-4. For the conditional mean predictor $\bestpredfnf{\Predvar} = \E{\Outvar \mid \Predvar}$:
+4. For the conditional mean predictor $\bestpredfnf{\Predvar} = \condE{\Outvar}{\Predvar}$:
    Given $\Predvar = 0$, $\bestpredfnf{0} = 1$:
    $$
    \begin{aligned}
-   \E{\sqf{\Outvar - 1} \mid \Predvar = 0}
+   \condE{\sqf{\Outvar - 1}}{\Predvar = 0}
    &= \sqf{0 - 1} \cd 0.5 + \sqf{2 - 1} \cd 0.5 \\
    &= 1 \cd 0.5 + 1 \cd 0.5 \\
    &= 1
@@ -98,7 +98,7 @@
    Given $\Predvar = 1$, $\bestpredfnf{1} = 5$:
    $$
    \begin{aligned}
-   \E{\sqf{\Outvar - 5} \mid \Predvar = 1}
+   \condE{\sqf{\Outvar - 5}}{\Predvar = 1}
    &= \sqf{4 - 5} \cd 0.5 + \sqf{6 - 5} \cd 0.5 \\
    &= 1 \cd 0.5 + 1 \cd 0.5 \\
    &= 1

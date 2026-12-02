@@ -32,7 +32,7 @@ Third, because $f$ is continuous at $t$,
 $$
 \ba
 \haz(t)
-&\eqdef \lim_{\change \downarrow 0} \frac{\Pr(t \le T < t + \change \mid T \ge t)}{\change}
+&\eqdef \lim_{\change \downarrow 0} \frac{\condPr{t \le T < t + \change}{T \ge t}}{\change}
 && \text{(definition of the hazard function)} \\
 &= \lim_{\change \downarrow 0} \frac{1}{\change} \cd \frac{\Pr(\{t \le T < t + \change\} \cap \{T \ge t\})}{\Pr(T \ge t)}
 && \text{(definition of conditional probability)} \\
@@ -71,7 +71,7 @@ $$
 
 At $t = 0$, where $f$ jumps from $0$ to $\rate$,
 @def-hazard gives the same value directly:
-$\Pr(0 \le T < \change \mid T \ge 0) / \change = \paren{1 - \ef{-\rate \change}} / \change \to \rate$
+$\condPr{0 \le T < \change}{T \ge 0} / \change = \paren{1 - \ef{-\rate \change}} / \change \to \rate$
 as $\change \downarrow 0$.
 So the exponential distribution has a constant hazard for $t \ge 0$,
 equal to its rate parameter;

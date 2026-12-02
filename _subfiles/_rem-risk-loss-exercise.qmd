@@ -18,7 +18,7 @@ $$
 
 Only $c = 2$ has the smallest squared error risk.
 Under squared error loss, the prediction function that minimizes risk
-is the conditional mean $\E{Y \mid X}$, proved below (@thm-best-predictor).
+is the conditional mean $\condE{Y}{X}$, proved below (@thm-best-predictor).
 @hastie2009elements [p. 20] state that, for absolute error loss,
 the best prediction function is the conditional median
 instead of the conditional mean.

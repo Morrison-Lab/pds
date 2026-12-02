@@ -13,11 +13,11 @@ from the [vaccine trial example](random-variables.qmd#exm-cond-pmf), is:
 
 $$
 \ba
-\P(Y = \text{small} \mid X = \text{placebo}) &= \tfrac{`r n_placebo[["small"]]`}{`r sum(n_placebo)`}
+\condpmf{Y = \text{small}}{X = \text{placebo}} &= \tfrac{`r n_placebo[["small"]]`}{`r sum(n_placebo)`}
 \\
-\P(Y = \text{moderate} \mid X = \text{placebo}) &= \tfrac{`r n_placebo[["moderate"]]`}{`r sum(n_placebo)`}
+\condpmf{Y = \text{moderate}}{X = \text{placebo}} &= \tfrac{`r n_placebo[["moderate"]]`}{`r sum(n_placebo)`}
 \\
-\P(Y = \text{large} \mid X = \text{placebo}) &= \tfrac{`r n_placebo[["large"]]`}{`r sum(n_placebo)`}
+\condpmf{Y = \text{large}}{X = \text{placebo}} &= \tfrac{`r n_placebo[["large"]]`}{`r sum(n_placebo)`}
 \ea
 $$
 
@@ -25,7 +25,7 @@ so:
 
 $$
 \ba
-\E{Y \mid X = \text{placebo}}
+\condE{Y}{X = \text{placebo}}
 &= 1 \cd \tfrac{`r n_placebo[["small"]]`}{`r sum(n_placebo)`}
  + 2 \cd \tfrac{`r n_placebo[["moderate"]]`}{`r sum(n_placebo)`}
  + 3 \cd \tfrac{`r n_placebo[["large"]]`}{`r sum(n_placebo)`}
@@ -39,15 +39,15 @@ $$
 
 **Continuous case.**
 Continuing the [birthweight example](random-variables.qmd#exm-cond-pdf),
-$Y \mid X = `r x0` \sim \ndist{`r round(cond_mean, 2)`,\, `r round(cond_sd, 2)`^2}$.
+$Y \given X = `r x0` \sim \ndist{`r round(cond_mean, 2)`,\, `r round(cond_sd, 2)`^2}$.
 The mean of a normal distribution is its location parameter
 (@CaseBerg01),
 so integrating $y$ against this conditional density gives:
 
 $$
 \ba
-\E{Y \mid X = `r x0`}
-&= \int_{-\infty}^{\infty} y \cd \p(Y=y \mid X=`r x0`)\,dy
+\condE{Y}{X = `r x0`}
+&= \int_{-\infty}^{\infty} y \cd \p(Y=y \given X=`r x0`)\,dy
 && \text{(definition of conditional expectation)}
 \\&= `r round(cond_mean, 2)` \text{ g}
 && \text{(the mean of a normal distribution is its location parameter)}

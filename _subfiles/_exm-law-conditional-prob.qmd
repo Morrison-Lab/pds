@@ -3,7 +3,7 @@
 
 Suppose 30% of adults exercise regularly ($\Pr(E) = 0.30$),
 and among adults who exercise regularly,
-60% have low blood pressure ($\Pr(L \mid E) = 0.60$).
+60% have low blood pressure ($\condPr{L}{E} = 0.60$).
 
 Then, by @thm-law-conditional-prob,
 the probability that a randomly selected adult both exercises
@@ -11,7 +11,7 @@ regularly and has low blood pressure is:
 
 $$
 \ba
-\Pr(L \cap E) &= \Pr(L \mid E) \cd \Pr(E)
+\Pr(L \cap E) &= \condPr{L}{E} \cd \Pr(E)
 && \text{(law of conditional probability)} \\
 &= 0.60 \cd 0.30
 && \text{(substitute the given values)} \\

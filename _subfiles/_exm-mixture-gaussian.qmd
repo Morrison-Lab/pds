@@ -52,7 +52,7 @@ mixture |>
 
   $$
   \begin{aligned}
-  \P(C = 2 \mid X = 3)
+  \condpmf{C = 2}{X = 3}
   &= \frac{0.7\,{\p_2}(3)}{0.3\,{\p_1}(3) + 0.7\,{\p_2}(3)} \\
   &= \frac{0.7}{0.3 + 0.7} \\
   &= 0.7,
@@ -62,6 +62,6 @@ mixture |>
   the prior [weight](#def-mixture):
   an [observed value](random-variables.qmd#def-realization) equally far from both [components](#def-mixture-component)
   carries no information about which component it came from.
-  At $x = 4.2$, the same formula gives $\P(C = 2 \mid X = 4.2) \approx 0.9997$.
+  At $x = 4.2$, the same formula gives $\condpmf{C = 2}{X = 4.2} \approx 0.9997$.
 
 :::

@@ -2,7 +2,7 @@
 #### Conditional mean minimizes squared-error risk
 
 Let $\Predvar$ and $\Outvar$ be [jointly distributed](random-variables.qmd#def-jointly-distributed) random variables with $\E{\Outvar^2} < \infty$.
-Let $\truemeanf{\Predvar} \eqdef \E{\Outvar \mid \Predvar}$ be the [conditional expectation function](expectation.qmd#def-cond-expectation-function) of $\Outvar$ given $\Predvar$.
+Let $\truemeanf{\Predvar} \eqdef \condE{\Outvar}{\Predvar}$ be the [conditional expectation function](expectation.qmd#def-cond-expectation-function) of $\Outvar$ given $\Predvar$.
 Write $\bestpredfn \eqdef \truemean$ for the [prediction function](#def-prediction-function) that uses it.
 Then for any prediction function $\predfn$ with $\E{\predfnf{\Predvar}^2} < \infty$:
 

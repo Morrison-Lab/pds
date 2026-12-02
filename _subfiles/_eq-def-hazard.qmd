@@ -1,1 +1,1 @@
-$$\haz(t) \eqdef \lim_{\change \downarrow 0} \frac{\Pr(t \le T < t + \change \mid T \ge t)}{\change}$$
+$$\haz(t) \eqdef \lim_{\change \downarrow 0} \frac{\condPr{t \le T < t + \change}{T \ge t}}{\change}$$

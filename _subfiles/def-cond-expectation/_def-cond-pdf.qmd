@@ -8,6 +8,6 @@ and [marginal density](random-variables.qmd#thm-marginal-density) $\p(X = x)$.
 The **conditional probability density function** of $Y$ given $X = x$
 (for values of $x$ with $\p(X = x) > 0$) is:
 
-$$\p(Y = y \mid X = x) \eqdef \frac{\p(X = x,\, Y = y)}{\p(X = x)}$$
+$$\p(Y = y \given X = x) \eqdef \frac{\p(X = x,\, Y = y)}{\p(X = x)}$$
 
 :::

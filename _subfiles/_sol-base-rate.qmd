@@ -3,14 +3,14 @@
 Write $S$ for having the disease and $\posclass$ for a positive test.
 The three given numbers are
 
-$$\Pr(\posclass \mid S) = 0.99, \qquad \Pr(\posclass \mid \text{not } S) = 0.01, \qquad \Pr(S) = 0.001$$
+$$\condPr{\posclass}{S} = 0.99, \qquad \condPr{\posclass}{\text{not } S} = 0.01, \qquad \Pr(S) = 0.001$$
 
 @eq-bayes needs $\Pr(\posclass)$, the overall chance of a positive result.
 Assemble it with @thm-total-prob-conditional, splitting on whether the person is
 sick:
 
 $$\begin{aligned}
-\Pr(\posclass) &= \Pr(\posclass \mid S)\Pr(S) + \Pr(\posclass \mid \text{not } S)\Pr(\text{not } S) \\
+\Pr(\posclass) &= \condPr{\posclass}{S}\Pr(S) + \condPr{\posclass}{\text{not } S}\Pr(\text{not } S) \\
 &= (0.99)(0.001) + (0.01)(0.999) \\
 &= 0.00099 + 0.00999 \\
 &= 0.01098
@@ -20,8 +20,8 @@ Then
 
 $$
 \begin{aligned}
-\Pr(S \mid \posclass)
-&= \frac{\Pr(\posclass \mid S)\,\Pr(S)}{\Pr(\posclass)} \\
+\condPr{S}{\posclass}
+&= \frac{\condPr{\posclass}{S}\,\Pr(S)}{\Pr(\posclass)} \\
 &= \frac{0.00099}{0.01098} \\
 &\approx 0.0902
 \end{aligned}

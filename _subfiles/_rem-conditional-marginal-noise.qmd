@@ -9,19 +9,19 @@ For a [random variable](random-variables.qmd#def-random-variable) $Y$ and a [cov
   measured from $\E{Y}$,
   which [averages](expectation.qmd#def-expectation) over every value of $X$.
 - **[Conditional](expectation.qmd#def-cond-expectation) noise:**
-  the deviation $Y - \E{Y \mid X}$,
+  the deviation $Y - \condE{Y}{X}$,
   measured from the [conditional expectation](expectation.qmd#def-cond-expectation) of $Y$ given $X$.
   The [statistics notes](https://morrison-lab.github.io/sds/model-validation.html#def-noise)
   use "noise" for this deviation.
 
-The two deviations differ by $\E{Y \mid X} - \E{Y}$,
+The two deviations differ by $\condE{Y}{X} - \E{Y}$,
 the part of the deviation of $Y$ that varies with $X$.
 Both have [expectation](expectation.qmd#def-expectation) zero, by the [law of iterated expectations](expectation.qmd#thm-lie).
 Their [variances](#def-variance) differ,
 as the proof of @thm-total-variance shows:
 the marginal noise has variance $\Var{Y}$,
-and the conditional noise has variance $\E{\Var{Y \mid X}}$,
-which is smaller by $\Var{\E{Y \mid X}}$.
+and the conditional noise has variance $\E{\condVar{Y}{X}}$,
+which is smaller by $\Var{\condE{Y}{X}}$.
 In @exm-total-variance, those variances are $0.21$ and $0.20$.
 
 :::
