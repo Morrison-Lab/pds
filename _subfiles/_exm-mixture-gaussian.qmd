@@ -35,7 +35,7 @@ and let $X$ have density ${\p_{\text{mix}}} = 0.3\,{\p_1} + 0.7\,{\p_2}$.
   \end{aligned}
   $$
 
-  the prior weight: an [observed value](random-variables.qmd#def-realization) equally far from both components
+  the prior [weight](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weight): an [observed value](random-variables.qmd#def-realization) equally far from both [components](#def-mixture-component)
   carries no information about which component it came from.
   At $x = 4.2$, the same formula gives $\P(C = 2 \mid X = 4.2) \approx 0.9997$.
 
