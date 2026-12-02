@@ -104,6 +104,10 @@ reticulate::py_require(python_packages)
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/_rem-noise-given-covariate-or-value.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/_def-precision.qmd >}}
 
 {{< slidebreak >}}
