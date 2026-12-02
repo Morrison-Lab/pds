@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 23:31:12 (PST)
+Last modified: 2026-12-02 00:17:04 (PST)
 
 # 1 Deviation, error, and noise
 
@@ -40,7 +40,7 @@ Last modified: 2026-12-01 23:31:12 (PST)
 >
 > $$\mathbb{d}(Y) \stackrel{\text{def}}{=}Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$$
 >
-> For a realized [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $y$:
+> For an [observed value](random-variables.llms.md#def-realization) $y$ of $Y$:
 >
 > $$\mathbb{d}(y) \stackrel{\text{def}}{=}y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$$
 

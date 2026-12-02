@@ -367,7 +367,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-01 23:31:12 (PST)</p>
+  <p class="date">Last modified: 2026-12-02 00:17:04 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -1939,7 +1939,7 @@ f(t)
 \]</span></p>
 </div>
 <aside class="notes proof remark">
-<p><span class="proof-title"><em>Remark</em>. </span><a href="#/thm-mixture-posterior" class="quarto-xref">Theorem&nbsp;18</a> has the form of <a href="./probability-basics.html#thm-bayes">Bayes’ theorem</a>, with densities in place of some probabilities: the prior probability <span class="math inline">\(w_c\)</span> of component <span class="math inline">\(c\)</span> is multiplied by the component density <span class="math inline">\({\mathbb{p}_c}(x)\)</span> at the observation and divided by the overall density <span class="math inline">\({\mathbb{p}_{\text{mix}}}(x)\)</span>, which plays the role of the <a href="./probability-basics.html#thm-total-prob-conditional">law of total probability</a>.</p>
+<p><span class="proof-title"><em>Remark</em>. </span><a href="#/thm-mixture-posterior" class="quarto-xref">Theorem&nbsp;18</a> has the form of <a href="./probability-basics.html#thm-bayes">Bayes’ theorem</a>, with densities in place of some probabilities: the prior probability <span class="math inline">\(w_c\)</span> of component <span class="math inline">\(c\)</span> is multiplied by the component density <span class="math inline">\({\mathbb{p}_c}(x)\)</span> at the <a href="./random-variables.html#def-realization">observed value</a> <span class="math inline">\(x\)</span> and divided by the overall density <span class="math inline">\({\mathbb{p}_{\text{mix}}}(x)\)</span>, which plays the role of the <a href="./probability-basics.html#thm-total-prob-conditional">law of total probability</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1961,7 +1961,32 @@ f(t)
 <section class="slide level2">
 
 <div id="exm-mixture-gaussian" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (A two-component normal mixture)</strong></span> Let <span class="math inline">\({\mathbb{p}_1}\)</span> be the <span class="math inline">\({\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}\)</span> density and <span class="math inline">\({\mathbb{p}_2}\)</span> the <span class="math inline">\({\operatorname{N}\mathopen{}\left(6, 1\right)\mathclose{}}\)</span> density, with mixing weights <span class="math inline">\(w_1 = 0.3\)</span> and <span class="math inline">\(w_2 = 0.7\)</span>, and let <span class="math inline">\(X\)</span> have density <span class="math inline">\({\mathbb{p}_{\text{mix}}} = 0.3\,{\mathbb{p}_1} + 0.7\,{\mathbb{p}_2}\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 18 (A two-component normal mixture)</strong></span> Let <span class="math inline">\({\mathbb{p}_1}\)</span> be the <span class="math inline">\({\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}\)</span> density and <span class="math inline">\({\mathbb{p}_2}\)</span> the <span class="math inline">\({\operatorname{N}\mathopen{}\left(6, 1\right)\mathclose{}}\)</span> density, with mixing weights <span class="math inline">\(w_1 = 0.3\)</span> and <span class="math inline">\(w_2 = 0.7\)</span>, and let <span class="math inline">\(X\)</span> have density <span class="math inline">\({\mathbb{p}_{\text{mix}}} = 0.3\,{\mathbb{p}_1} + 0.7\,{\mathbb{p}_2}\)</span>. <a href="#/fig-mixture-gaussian" class="quarto-xref">Figure&nbsp;5</a> plots <span class="math inline">\({\mathbb{p}_{\text{mix}}}\)</span>.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>[Code]</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">9</span>, <span class="at">length.out =</span> <span class="dv">601</span>)</span>
+<span id="cb7-2"><a aria-label="2"></a>mix_density <span class="ot">&lt;-</span> <span class="fl">0.3</span> <span class="sc">*</span> <span class="fu">dnorm</span>(grid, <span class="at">mean =</span> <span class="dv">0</span>) <span class="sc">+</span> <span class="fl">0.7</span> <span class="sc">*</span> <span class="fu">dnorm</span>(grid, <span class="at">mean =</span> <span class="dv">6</span>)</span>
+<span id="cb7-3"><a aria-label="3"></a>mixture <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> grid, <span class="at">density =</span> mix_density)</span>
+<span id="cb7-4"><a aria-label="4"></a>mixture <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> density) <span class="sc">+</span></span>
+<span id="cb7-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb7-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">4.2</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-mixture-gaussian" class="quarto-float quarto-figure quarto-figure-center" alt="A curve over x from minus 3 to 9 with two bell-shaped peaks, a lower one at 0 and a taller one at 6, and a trough near zero density around 3. A dashed vertical line at 4.2 marks the mean, on the left slope of the taller peak, where the density is low.">
+<figure class="quarto-float quarto-float-fig">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mixture-gaussian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Density of the two-component normal mixture with weights 0.3 on N(0, 1) and 0.7 on N(6, 1); the dashed line marks the mean, 4.2
+</figcaption>
+<div aria-describedby="fig-mixture-gaussian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="distributions_files/figure-html/fig-mixture-gaussian-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Density of the two-component normal mixture with weights 0.3 on N(0, 1) and 0.7 on N(6, 1); the dashed line marks the mean, 4.2"><img data-src="distributions_files/figure-html/fig-mixture-gaussian-1.png" alt="A curve over x from minus 3 to 9 with two bell-shaped peaks, a lower one at 0 and a taller one at 6, and a trough near zero density around 3. A dashed vertical line at 4.2 marks the mean, on the left slope of the taller peak, where the density is low." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
 <ul>
 <li><p><strong>Mean.</strong> By <a href="#/thm-mixture-mean" class="quarto-xref">Theorem&nbsp;17</a> and the <a href="./random-variables.html#thm-normal-moments">normal means</a>,</p>
 <p><span class="math display">\[
@@ -1980,11 +2005,11 @@ f(t)
 &amp;= 0.7,
 \end{aligned}
 \]</span></p>
-<p>the prior weight: an observation equally far from both components carries no information about which component it came from. At <span class="math inline">\(x = 4.2\)</span>, the same formula gives <span class="math inline">\(\mathbb{P}(C = 2 \mid X = 4.2) \approx 0.9997\)</span>.</p></li>
+<p>the prior <a href="#/def-mixture">weight</a>: an <a href="./random-variables.html#def-realization">observed value</a> equally far from both <a href="#/def-mixture-component">components</a> carries no information about which component it came from. At <span class="math inline">\(x = 4.2\)</span>, the same formula gives <span class="math inline">\(\mathbb{P}(C = 2 \mid X = 4.2) \approx 0.9997\)</span>.</p></li>
 </ul>
 </div>
 <aside class="notes proof remark">
-<p><span class="proof-title"><em>Remark</em>. </span><a href="#/exm-mixture-gaussian" class="quarto-xref">Example&nbsp;18</a> shows that the mean of a mixture can fall where observations are rare, so a single normal distribution fitted to such data would describe them poorly.</p>
+<p><span class="proof-title"><em>Remark</em>. </span><a href="#/exm-mixture-gaussian" class="quarto-xref">Example&nbsp;18</a> shows that the mean of a mixture can fall where an <a href="./random-variables.html#def-realization">observed value</a> is unlikely to land, so a single normal distribution fitted to such data would describe them poorly.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2114,41 +2139,41 @@ Table&nbsp;5: R names for some families in this chapter.
 </div>
 <p>R has no separate <a href="./random-variables.html#def-bernoulli">Bernoulli</a> family: use the <a href="#/def-binomial">binomial</a> <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a>s with <code>size = 1</code>. The next chunk evaluates each prefix for the standard <a href="./random-variables.html#def-normal">Gaussian distribution</a> and for a <a href="#/def-binomial">binomial distribution</a> with three trials (<a href="#/tbl-r-calls" class="quarto-xref">Table&nbsp;6</a>).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb7-2"><a aria-label="2"></a>gaussian_density <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(<span class="dv">0</span>)</span>
-<span id="cb7-3"><a aria-label="3"></a>gaussian_cdf <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(<span class="fl">1.96</span>)</span>
-<span id="cb7-4"><a aria-label="4"></a>gaussian_quantile <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)</span>
-<span id="cb7-5"><a aria-label="5"></a>gaussian_draw <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1</span>)</span>
-<span id="cb7-6"><a aria-label="6"></a>binomial_mass <span class="ot">&lt;-</span> <span class="fu">dbinom</span>(<span class="dv">2</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb7-7"><a aria-label="7"></a>binomial_cdf <span class="ot">&lt;-</span> <span class="fu">pbinom</span>(<span class="dv">2</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb7-8"><a aria-label="8"></a>binomial_quantile <span class="ot">&lt;-</span> <span class="fu">qbinom</span>(<span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb7-9"><a aria-label="9"></a>binomial_draw <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb7-10"><a aria-label="10"></a></span>
-<span id="cb7-11"><a aria-label="11"></a>call_text <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb7-12"><a aria-label="12"></a>  <span class="st">"dnorm(0)"</span>,</span>
-<span id="cb7-13"><a aria-label="13"></a>  <span class="st">"pnorm(1.96)"</span>,</span>
-<span id="cb7-14"><a aria-label="14"></a>  <span class="st">"qnorm(0.975)"</span>,</span>
-<span id="cb7-15"><a aria-label="15"></a>  <span class="st">"rnorm(1)"</span>,</span>
-<span id="cb7-16"><a aria-label="16"></a>  <span class="st">"dbinom(2, size = 3, prob = 1 / 2)"</span>,</span>
-<span id="cb7-17"><a aria-label="17"></a>  <span class="st">"pbinom(2, size = 3, prob = 1 / 2)"</span>,</span>
-<span id="cb7-18"><a aria-label="18"></a>  <span class="st">"qbinom(0.5, size = 3, prob = 1 / 2)"</span>,</span>
-<span id="cb7-19"><a aria-label="19"></a>  <span class="st">"rbinom(1, size = 3, prob = 1 / 2)"</span></span>
-<span id="cb7-20"><a aria-label="20"></a>)</span>
-<span id="cb7-21"><a aria-label="21"></a></span>
-<span id="cb7-22"><a aria-label="22"></a>call_values <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb7-23"><a aria-label="23"></a>  gaussian_density,</span>
-<span id="cb7-24"><a aria-label="24"></a>  gaussian_cdf,</span>
-<span id="cb7-25"><a aria-label="25"></a>  gaussian_quantile,</span>
-<span id="cb7-26"><a aria-label="26"></a>  gaussian_draw,</span>
-<span id="cb7-27"><a aria-label="27"></a>  binomial_mass,</span>
-<span id="cb7-28"><a aria-label="28"></a>  binomial_cdf,</span>
-<span id="cb7-29"><a aria-label="29"></a>  binomial_quantile,</span>
-<span id="cb7-30"><a aria-label="30"></a>  binomial_draw</span>
-<span id="cb7-31"><a aria-label="31"></a>)</span>
-<span id="cb7-32"><a aria-label="32"></a></span>
-<span id="cb7-33"><a aria-label="33"></a>calls <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">call =</span> call_text, <span class="at">value =</span> call_values)</span>
-<span id="cb7-34"><a aria-label="34"></a></span>
-<span id="cb7-35"><a aria-label="35"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(calls, <span class="at">digits =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb8-2"><a aria-label="2"></a>gaussian_density <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(<span class="dv">0</span>)</span>
+<span id="cb8-3"><a aria-label="3"></a>gaussian_cdf <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(<span class="fl">1.96</span>)</span>
+<span id="cb8-4"><a aria-label="4"></a>gaussian_quantile <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)</span>
+<span id="cb8-5"><a aria-label="5"></a>gaussian_draw <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1</span>)</span>
+<span id="cb8-6"><a aria-label="6"></a>binomial_mass <span class="ot">&lt;-</span> <span class="fu">dbinom</span>(<span class="dv">2</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb8-7"><a aria-label="7"></a>binomial_cdf <span class="ot">&lt;-</span> <span class="fu">pbinom</span>(<span class="dv">2</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb8-8"><a aria-label="8"></a>binomial_quantile <span class="ot">&lt;-</span> <span class="fu">qbinom</span>(<span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb8-9"><a aria-label="9"></a>binomial_draw <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb8-10"><a aria-label="10"></a></span>
+<span id="cb8-11"><a aria-label="11"></a>call_text <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb8-12"><a aria-label="12"></a>  <span class="st">"dnorm(0)"</span>,</span>
+<span id="cb8-13"><a aria-label="13"></a>  <span class="st">"pnorm(1.96)"</span>,</span>
+<span id="cb8-14"><a aria-label="14"></a>  <span class="st">"qnorm(0.975)"</span>,</span>
+<span id="cb8-15"><a aria-label="15"></a>  <span class="st">"rnorm(1)"</span>,</span>
+<span id="cb8-16"><a aria-label="16"></a>  <span class="st">"dbinom(2, size = 3, prob = 1 / 2)"</span>,</span>
+<span id="cb8-17"><a aria-label="17"></a>  <span class="st">"pbinom(2, size = 3, prob = 1 / 2)"</span>,</span>
+<span id="cb8-18"><a aria-label="18"></a>  <span class="st">"qbinom(0.5, size = 3, prob = 1 / 2)"</span>,</span>
+<span id="cb8-19"><a aria-label="19"></a>  <span class="st">"rbinom(1, size = 3, prob = 1 / 2)"</span></span>
+<span id="cb8-20"><a aria-label="20"></a>)</span>
+<span id="cb8-21"><a aria-label="21"></a></span>
+<span id="cb8-22"><a aria-label="22"></a>call_values <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb8-23"><a aria-label="23"></a>  gaussian_density,</span>
+<span id="cb8-24"><a aria-label="24"></a>  gaussian_cdf,</span>
+<span id="cb8-25"><a aria-label="25"></a>  gaussian_quantile,</span>
+<span id="cb8-26"><a aria-label="26"></a>  gaussian_draw,</span>
+<span id="cb8-27"><a aria-label="27"></a>  binomial_mass,</span>
+<span id="cb8-28"><a aria-label="28"></a>  binomial_cdf,</span>
+<span id="cb8-29"><a aria-label="29"></a>  binomial_quantile,</span>
+<span id="cb8-30"><a aria-label="30"></a>  binomial_draw</span>
+<span id="cb8-31"><a aria-label="31"></a>)</span>
+<span id="cb8-32"><a aria-label="32"></a></span>
+<span id="cb8-33"><a aria-label="33"></a>calls <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">call =</span> call_text, <span class="at">value =</span> call_values)</span>
+<span id="cb8-34"><a aria-label="34"></a></span>
+<span id="cb8-35"><a aria-label="35"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(calls, <span class="at">digits =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-r-calls" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-r-calls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 23:31:12 (PST)
+Last modified: 2026-12-02 00:17:04 (PST)
 
 > **NOTE:**
 >
@@ -1221,7 +1221,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> *Remark*. [Theorem 18](#thm-mixture-posterior) has the form of [Bayes’ theorem](probability-basics.llms.md#thm-bayes), with densities in place of some probabilities: the prior probability $w_c$ of component $c$ is multiplied by the component density ${\mathbb{p}_c}(x)$ at the observation and divided by the overall density ${\mathbb{p}_{\text{mix}}}(x)$, which plays the role of the [law of total probability](probability-basics.llms.md#thm-total-prob-conditional).
+> *Remark*. [Theorem 18](#thm-mixture-posterior) has the form of [Bayes’ theorem](probability-basics.llms.md#thm-bayes), with densities in place of some probabilities: the prior probability $w_c$ of component $c$ is multiplied by the component density ${\mathbb{p}_c}(x)$ at the [observed value](random-variables.llms.md#def-realization) $x$ and divided by the overall density ${\mathbb{p}_{\text{mix}}}(x)$, which plays the role of the [law of total probability](probability-basics.llms.md#thm-total-prob-conditional).
 
 > **NOTE:**
 >
@@ -1229,7 +1229,26 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 18 (A two-component normal mixture)** Let ${\mathbb{p}_1}$ be the ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$ density and ${\mathbb{p}_2}$ the ${\operatorname{N}\mathopen{}\left(6, 1\right)\mathclose{}}$ density, with mixing weights $w_1 = 0.3$ and $w_2 = 0.7$, and let $X$ have density ${\mathbb{p}_{\text{mix}}} = 0.3\,{\mathbb{p}_1} + 0.7\,{\mathbb{p}_2}$.
+> **Example 18 (A two-component normal mixture)** Let ${\mathbb{p}_1}$ be the ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$ density and ${\mathbb{p}_2}$ the ${\operatorname{N}\mathopen{}\left(6, 1\right)\mathclose{}}$ density, with mixing weights $w_1 = 0.3$ and $w_2 = 0.7$, and let $X$ have density ${\mathbb{p}_{\text{mix}}} = 0.3\,{\mathbb{p}_1} + 0.7\,{\mathbb{p}_2}$. [Figure 5](#fig-mixture-gaussian) plots ${\mathbb{p}_{\text{mix}}}$.
+>
+> Show code
+>
+> ``` r
+> grid <- seq(-3, 9, length.out = 601)
+> mix_density <- 0.3 * dnorm(grid, mean = 0) + 0.7 * dnorm(grid, mean = 6)
+> mixture <- tibble::tibble(x = grid, density = mix_density)
+> mixture |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = x, y = density) +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_vline(xintercept = 4.2, linetype = "dashed")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A curve over x from minus 3 to 9 with two bell-shaped peaks, a lower one at 0 and a taller one at 6, and a trough near zero density around 3. A dashed vertical line at 4.2 marks the mean, on the left slope of the taller peak, where the density is low.](distributions_files/figure-html/fig-mixture-gaussian-1.png)](distributions_files/figure-html/fig-mixture-gaussian-1.png "Figure 5: Density of the two-component normal mixture with weights 0.3 on N(0, 1) and 0.7 on N(6, 1); the dashed line marks the mean, 4.2")
+> >
+> > Figure 5: Density of the two-component normal mixture with weights 0.3 on N(0, 1) and 0.7 on N(6, 1); the dashed line marks the mean, 4.2
 >
 > - **Mean.** By [Theorem 17](#thm-mixture-mean) and the [normal means](random-variables.llms.md#thm-normal-moments),
 >
@@ -1249,11 +1268,11 @@ print(plot2)
 >   &= 0.7,
 >   \end{aligned}$$
 >
->   the prior weight: an observation equally far from both components carries no information about which component it came from. At $x = 4.2$, the same formula gives $\mathbb{P}(C = 2 \mid X = 4.2) \approx 0.9997$.
+>   the prior [weight](#def-mixture): an [observed value](random-variables.llms.md#def-realization) equally far from both [components](#def-mixture-component) carries no information about which component it came from. At $x = 4.2$, the same formula gives $\mathbb{P}(C = 2 \mid X = 4.2) \approx 0.9997$.
 
 > **NOTE:**
 >
-> *Remark*. [Example 18](#exm-mixture-gaussian) shows that the mean of a mixture can fall where observations are rare, so a single normal distribution fitted to such data would describe them poorly.
+> *Remark*. [Example 18](#exm-mixture-gaussian) shows that the mean of a mixture can fall where an [observed value](random-variables.llms.md#def-realization) is unlikely to land, so a single normal distribution fitted to such data would describe them poorly.
 
 > **NOTE:**
 >

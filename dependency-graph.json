@@ -3652,16 +3652,6 @@
    "kind": "thm",
    "title": "The variance matrix of a random vector is its expected self outer product minus the self outer product of its mean",
    "external": false
-  },
-  {
-   "id": "sds/exploratory-descriptive#def-observation",
-   "site": "sds",
-   "page": "exploratory-descriptive",
-   "div": "def-observation",
-   "kind": "def",
-   "title": "observation",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation"
   }
  ],
  "edges": [
@@ -7167,11 +7157,11 @@
   ],
   [
    "pds/variance-covariance#def-deviation-pop-mean",
-   "pds/variance-covariance#def-deviation"
+   "pds/random-variables#def-realization"
   ],
   [
    "pds/variance-covariance#def-deviation-pop-mean",
-   "sds/exploratory-descriptive#def-observation"
+   "pds/variance-covariance#def-deviation"
   ],
   [
    "pds/variance-covariance#def-heterosked",
