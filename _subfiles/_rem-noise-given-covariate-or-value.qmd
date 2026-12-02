@@ -17,9 +17,14 @@ as a [conditional expectation](expectation.qmd#def-cond-expectation) can:
   Given $X = x$, its [expectation](expectation.qmd#def-expectation) is the number $0$,
   and its [variance](#def-variance) is the number $\Var{Y \mid X = x}$.
 
-The first version is the one that [averages](expectation.qmd#def-expectation) over $X$:
-the variance $\E{\Var{Y \mid X}}$ of the conditional noise in @rem-conditional-marginal-noise
-is the [expectation of](expectation.qmd#def-expectation) the random variable $\Var{Y \mid X}$.
+The first version is the one that [averages](expectation.qmd#def-expectation) over $X$.
+The variance of the conditional noise in @rem-conditional-marginal-noise is $\Var{Y - \E{Y \mid X}}$,
+taken over $X$ as well as $Y$.
+By the [law of total variance](#thm-total-variance),
+it is the [expectation](expectation.qmd#def-expectation) $\E{\Var{Y \mid X}}$ of the random variable $\Var{Y \mid X}$,
+plus the variance of the noise's conditional expectation given $X$.
+That conditional expectation is $0$ for every value of $X$,
+so its variance is $0$.
 The second version describes the noise of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) whose value of $X$ is known.
 When $Y$ is [heteroskedastic](#def-heterosked) with respect to $X$,
 $\Var{Y \mid X = x}$ differs between values of $x$,
