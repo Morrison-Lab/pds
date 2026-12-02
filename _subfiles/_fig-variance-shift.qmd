@@ -7,6 +7,7 @@
 ```{python}
 #| label: variance-shift-py
 #| code-fold: true
+#| code-summary: "Code: plot the mass functions of X and X + 3 with their means"
 #| fig-alt: "Two pairs of probability bars on one axis. The left pair, for a Bernoulli random variable with probability 0.3 of a 1, sits at 0 (height 0.7) and 1 (height 0.3), with a dashed line at its mean, 0.3. The right pair, for the same variable plus 3, has the same heights at 3 and 4, with a dashed line at its mean, 3.3. Each bar is the same distance from its own mean in both pairs."
 import matplotlib.pyplot as plt
 
@@ -46,6 +47,7 @@ fig_alt <- paste(
 ```{r}
 #| label: variance-shift-r
 #| code-fold: true
+#| code-summary: "Code: plot the mass functions of X and X + 3 with their means"
 #| fig-alt: !expr fig_alt
 #| fig-width: 6
 #| fig-height: 3.5
