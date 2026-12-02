@@ -8,7 +8,7 @@ also called its **error** or **noise term**:
 
 $$\devn(Y) \eqdef Y - \E{Y}$$
 
-For a realized [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $y$:
+For an [observed value](random-variables.qmd#def-realization) $y$ of $Y$:
 
 $$\devn(y) \eqdef y - \E{Y}$$
 

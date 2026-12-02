@@ -1,7 +1,7 @@
 ::: {.remark .notes}
 
 @exm-mixture-gaussian shows that the mean of a mixture
-can fall where observations are rare,
+can fall where [observed value](random-variables.qmd#def-realization)s are rare,
 so a single normal distribution fitted to such data
 would describe them poorly.
 
