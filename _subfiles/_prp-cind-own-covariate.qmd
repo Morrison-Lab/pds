@@ -7,11 +7,11 @@ Suppose also that each $Y_i$ depends on $\vX$ only through $X_i$:
 for every $\vx = (\dsn{x})$ with $\Pr(\vX = \vx) > 0$
 and every set of real numbers $A_i$,
 
-$$\Pr(Y_i \in A_i \mid \vX = \vx) = \Pr(Y_i \in A_i \mid X_i = x_i)$$
+$$\condPr{Y_i \in A_i}{\vX = \vx} = \condPr{Y_i \in A_i}{X_i = x_i}$$
 
 Then, for every such $\vx$ and all sets of real numbers $\dsn{A}$:
 
-$$\Pr(Y_1 \in A_1, \ldots, Y_n \in A_n \mid \vX = \vx) = \prodin{\Pr(Y_i \in A_i \mid X_i = x_i)}$$
+$$\condPr{Y_1 \in A_1, \ldots, Y_n \in A_n}{\vX = \vx} = \prodin{\condPr{Y_i \in A_i}{X_i = x_i}}$$
 
 :::
 
@@ -22,10 +22,10 @@ because $\Pr(X_i = x_i) \ge \Pr(\vX = \vx) > 0$. So:
 
 $$
 \ba
-\Pr(Y_1 \in A_1, \ldots, Y_n \in A_n \mid \vX = \vx)
-&= \prodin{\Pr(Y_i \in A_i \mid \vX = \vx)}
+\condPr{Y_1 \in A_1, \ldots, Y_n \in A_n}{\vX = \vx}
+&= \prodin{\condPr{Y_i \in A_i}{\vX = \vx}}
 && \text{(conditional independence given } \vX \text{)} \\
-&= \prodin{\Pr(Y_i \in A_i \mid X_i = x_i)}
+&= \prodin{\condPr{Y_i \in A_i}{X_i = x_i}}
 && \text{(each } Y_i \text{ depends on } \vX \text{ only through } X_i \text{)}
 \ea
 $$

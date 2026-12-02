@@ -7,7 +7,7 @@ that is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def
 (see @cor-best-predictor-argmin)
 satisfies:
 
-$$\P(\predfnf{\Predvar} = \E{\Outvar \mid \Predvar}) = 1$$
+$$\P(\predfnf{\Predvar} = \condE{\Outvar}{\Predvar}) = 1$$
 
 :::
 

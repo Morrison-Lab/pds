@@ -15,7 +15,7 @@ if $\rvrate$ has the gamma density
 $g(\rate) = \frac{(\overdisp/\mean)^\overdisp}{\gammafn(\overdisp)} \rate^{\overdisp - 1} e^{-\overdisp\rate/\mean}$
 for $\rate > 0$,
 which has mean $\mean$ and variance $\mean^2/\overdisp$ [@CaseBerg01],
-and $Y \mid \rvrate = \rate \sim \Pois(\rate)$,
+and $Y \given \rvrate = \rate \sim \Pois(\rate)$,
 then $Y \sim \NegBin(\mean, \overdisp)$.
 To check this, integrate the joint density over $\rate$:
 
@@ -43,7 +43,7 @@ using
 
 $$
 \begin{aligned}
-\E{Y \mid \rvrate} &= \Varr(Y \mid \rvrate) \\
+\condE{Y}{\rvrate} &= \Varr(Y \given \rvrate) \\
 &= \rvrate
 \end{aligned}
 $$
@@ -53,17 +53,17 @@ $$
 $$
 \ba
 \Expp[Y]
-&= \E{\E{Y \mid \rvrate}}
+&= \E{\condE{Y}{\rvrate}}
 && (\text{law of iterated expectations}) \\
 &= \E{\rvrate}
-&& (\E{Y \mid \rvrate} = \rvrate) \\
+&& (\condE{Y}{\rvrate} = \rvrate) \\
 &= \mean
 && (\text{mean of the gamma distribution}) \\
 \Var{Y}
-&= \E{\Var{Y \mid \rvrate}} + \Var{\E{Y \mid \rvrate}}
+&= \E{\condVar{Y}{\rvrate}} + \Var{\condE{Y}{\rvrate}}
 && (\text{law of total variance}) \\
 &= \E{\rvrate} + \Var{\rvrate}
-&& (\Var{Y \mid \rvrate} = \rvrate \text{ and } \E{Y \mid \rvrate} = \rvrate) \\
+&& (\condVar{Y}{\rvrate} = \rvrate \text{ and } \condE{Y}{\rvrate} = \rvrate) \\
 &= \mean + \frac{\mean^2}{\overdisp}
 && (\text{mean and variance of the gamma distribution})
 \ea

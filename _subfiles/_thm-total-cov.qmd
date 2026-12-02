@@ -3,7 +3,7 @@
 
 For [random variables](random-variables.qmd#def-random-variable) $X$, $Y$, and $Z$ with $\E{Y^2} < \infty$ and $\E{Z^2} < \infty$:
 
-$$\Cov{Y,Z} = \E{\Cov{Y,Z \mid X}} + \Cov{\E{Y \mid X}, \E{Z \mid X}}$$
+$$\Cov{Y,Z} = \E{\condCov{Y}{Z}{X}} + \Cov{\condE{Y}{X}, \condE{Z}{X}}$$
 
 :::
 
@@ -13,7 +13,7 @@ $$\Cov{Y,Z} = \E{\Cov{Y,Z \mid X}} + \Cov{\E{Y \mid X}, \E{Z \mid X}}$$
 
 The proof follows the proof of the [law of total variance](#thm-total-variance),
 which is the special case $Z = Y$.
-Write $m_Y(X) \eqdef \E{Y \mid X}$, $m_Z(X) \eqdef \E{Z \mid X}$,
+Write $m_Y(X) \eqdef \condE{Y}{X}$, $m_Z(X) \eqdef \condE{Z}{X}$,
 $\mean_Y \eqdef \E{Y}$, and $\mean_Z \eqdef \E{Z}$.
 Adding and subtracting $m_Y(X)$ and $m_Z(X)$ inside the deviations:
 
@@ -37,16 +37,16 @@ The two middle terms are 0,
 by the same steps as the cross term in the proof of @thm-total-variance:
 condition on $X$ by the [law of iterated expectations](expectation.qmd#thm-lie),
 factor out the function of $X$ ([pull-out property](expectation.qmd#thm-cond-pull-out)),
-and use $\E{Y - m_Y(X) \mid X} = 0$ (or $\E{Z - m_Z(X) \mid X} = 0$),
+and use $\condE{Y - m_Y(X)}{X} = 0$ (or $\condE{Z - m_Z(X)}{X} = 0$),
 which follows from [linearity of conditional expectation](expectation.qmd#thm-cond-linearity).
 For the first term:
 
 $$
 \ba
 \E{\sb{Y - m_Y(X)}\sb{Z - m_Z(X)}}
-&= \E{\E{\sb{Y - m_Y(X)}\sb{Z - m_Z(X)} \mid X}}
+&= \E{\condE{\sb{Y - m_Y(X)}\sb{Z - m_Z(X)}}{X}}
 && \text{(law of iterated expectations)} \\
-&= \E{\Cov{Y,Z \mid X}}
+&= \E{\condCov{Y}{Z}{X}}
 && \text{(definition of conditional covariance)}
 \ea
 $$
@@ -61,7 +61,7 @@ $$
 && \text{(substitute the means)} \\
 &= \Cov{m_Y(X), m_Z(X)}
 && \text{(definition of covariance)} \\
-&= \Cov{\E{Y \mid X}, \E{Z \mid X}}
+&= \Cov{\condE{Y}{X}, \condE{Z}{X}}
 && \text{(definitions of } m_Y, m_Z \text{)}
 \ea
 $$
