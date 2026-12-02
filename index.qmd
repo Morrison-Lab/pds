@@ -101,9 +101,9 @@ Several universities offer open-access courses with comparable or complementary 
 - Texts for computer scientists and data scientists:
   - @baron2019probability, which develops probability and statistics with R and Python examples, queues, and Monte Carlo methods
   - @forsyth2018probability, which emphasizes data representation, exploratory plots, and the machine learning tools that probability supports
-  - @johnson2003probability, a gentle-paced text with simulation and discrete decision theory
+  - @johnson2003probability, a gentle-paced text with simulation and discrete decision theory <!-- check-term-links: allow: "discrete" modifies decision theory, not a random variable -->
   - @mitzenmacher2017probability, which applies probability to randomized algorithms and data analysis
-  - @lehman2017mathematics, whose probability chapters (free online) cover conditional probability, random variables, expectation, and deviations
+  - @lehman2017mathematics, whose probability chapters (free online) cover [conditional probability](probability-basics.qmd#def-conditional-prob), [random variables](random-variables.qmd#def-random-variable), [expectation](expectation.qmd#def-expectation), and [deviations](variance-covariance.qmd#def-deviation)
   - @wasserman2004all, a concise graduate-level text whose first chapters cover probability, random variables, and expectation
   - @downey2025think, a free online text that teaches probability and statistics with Python simulation
 - @james2021islr2e
