@@ -1,0 +1,85 @@
+::: {#fig-variance-shift}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: variance-shift-py
+#| code-fold: true
+#| code-summary: "Code: plot the mass functions of X and X + 3 with their means"
+#| fig-alt: "Two pairs of probability bars on one axis. The left pair, for a Bernoulli random variable with probability 0.3 of a 1, sits at 0 (height 0.7) and 1 (height 0.3), with a dashed line at its mean, 0.3. The right pair, for the same variable plus 3, has the same heights at 3 and 4, with a dashed line at its mean, 3.3. Each bar is the same distance from its own mean in both pairs."
+import matplotlib.pyplot as plt
+
+prob = 0.3
+values = [0, 1]
+masses = [1 - prob, prob]
+shift = 3
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.bar(values, masses, width=0.3, color="#1f77b4", label="X")
+ax.bar([v + shift for v in values], masses, width=0.3, color="#ff7f0e", label="X + 3")
+ax.axvline(prob, color="#1f77b4", linestyle="--")
+ax.axvline(prob + shift, color="#ff7f0e", linestyle="--")
+ax.set_xlabel("value")
+ax.set_ylabel("probability")
+ax.legend()
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: variance-shift-r-alt
+#| include: false
+fig_alt <- paste(
+  "Two pairs of probability bars on one axis.",
+  "The left pair, for a Bernoulli random variable with probability 0.3 of a 1,",
+  "sits at 0 (height 0.7) and 1 (height 0.3),",
+  "with a dashed line at its mean, 0.3.",
+  "The right pair, for the same variable plus 3,",
+  "has the same heights at 3 and 4,",
+  "with a dashed line at its mean, 3.3.",
+  "Each bar is the same distance from its own mean in both pairs."
+)
+```
+
+```{r}
+#| label: variance-shift-r
+#| code-fold: true
+#| code-summary: "Code: plot the mass functions of X and X + 3 with their means"
+#| fig-alt: !expr fig_alt
+#| fig-width: 6
+#| fig-height: 3.5
+pmfs <- dplyr::tribble(
+  ~value, ~probability, ~`random variable`,
+  0, 0.7, "X",
+  1, 0.3, "X",
+  3, 0.7, "X + 3",
+  4, 0.3, "X + 3"
+)
+means <- dplyr::tribble(
+  ~mean, ~`random variable`,
+  0.3, "X",
+  3.3, "X + 3"
+)
+
+pmfs |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = value, y = probability, fill = `random variable`) +
+  ggplot2::geom_col(width = 0.3) +
+  ggplot2::geom_vline(
+    data = means,
+    mapping = ggplot2::aes(xintercept = mean, colour = `random variable`),
+    linetype = "dashed"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+The [probability mass functions](random-variables.qmd#def-pmf) of $X \sim \Ber(0.3)$ and of $X + 3$,
+with each [population mean](expectation.qmd#def-expectation) dashed.
+Adding 3 moves the values and the population mean together,
+so each [deviation from the mean](#def-deviation-pop-mean), and so the [variance](#def-variance), is unchanged.
+:::
