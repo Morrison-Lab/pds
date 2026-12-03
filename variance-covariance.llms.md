@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 09:13:22 (PST)
+Last modified: 2026-12-02 16:34:44 (PST)
 
 # 1 Deviation, error, and noise
 
@@ -177,6 +177,103 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
+> **Theorem 3 (The variance of a random variable is unchanged by adding a constant)** Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) whose [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has an [expected value](expectation.llms.md#def-expectation) less than $\infty$ (${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$), and let $c$ be a [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function). Then the [variance](#def-variance) of $X + c$ equals the variance of $X$:
+>
+> $${\operatorname{Var}\mathopen{}\left(X + c\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \tag{1}$$
+
+> **NOTE:**
+>
+> *Proof*. The [population mean](expectation.llms.md#def-expectation) of $X + c$ is ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c$, by [linearity of expectation](expectation.llms.md#cor-linearity-affine) with $a = 1$, so the [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) cancels from the [deviation from the mean](#def-deviation-pop-mean):
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(X + c\right)\mathclose{}}
+> &\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\mathbb{d}(X + c)\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(definition of variance)} \\
+> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left(X + c - {\mathbb{E}\mathopen{}\left[X + c\right]\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(definition of deviation from the mean)} \\
+> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left(X + c - \mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c\right)\mathclose{}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(linearity of expectation)} \\
+> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left(X - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(cancel } c \text{)} \\
+> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\mathbb{d}(X)\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(definition of deviation from the mean)} \\
+> &= {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
+> && \text{(definition of variance)}
+> \end{aligned}
+> \tag{2}$$
+
+> **NOTE:**
+>
+> **Example 4 (Variance of a shifted Bernoulli random variable)** Let $X \sim \operatorname{Ber}(\pi)$, as in [Example 3](#exm-variance-bernoulli), and let $Y = X + 3$, so $Y$ is 4 with [probability](probability-basics.llms.md#def-probability) $\pi$ and 3 otherwise. By [Theorem 3](#thm-variance-shift) with $c = 3$:
+>
+> $${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X + 3\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \pi(1 - \pi) .
+> \tag{3}$$
+>
+> For a fair coin ($\pi= 1/2$), ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 1/4$, the same as ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$. The shift moves both values, and the [population mean](expectation.llms.md#def-expectation), up by 3, so each [deviation from the mean](#def-deviation-pop-mean) is the same as before, as [Figure 2](#fig-variance-shift) shows for $\pi= 0.3$.
+>
+> > **NOTE:**
+> >
+> > Code: plot the mass functions of X and X + 3 with their means
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > prob = 0.3
+> > values = [0, 1]
+> > masses = [1 - prob, prob]
+> > shift = 3
+> >
+> > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> > ax.bar(values, masses, width=0.3, color="#1f77b4", label="X")
+> > ax.bar([v + shift for v in values], masses, width=0.3, color="#ff7f0e", label="X + 3")
+> > ax.axvline(prob, color="#1f77b4", linestyle="--")
+> > ax.axvline(prob + shift, color="#ff7f0e", linestyle="--")
+> > ax.set_xlabel("value")
+> > ax.set_ylabel("probability")
+> > ax.legend()
+> > plt.show()
+> > ```
+> >
+> > Code: plot the mass functions of X and X + 3 with their means
+> >
+> > ``` r
+> > pmfs <- dplyr::tribble(
+> >   ~value, ~probability, ~`random variable`,
+> >   0, 0.7, "X",
+> >   1, 0.3, "X",
+> >   3, 0.7, "X + 3",
+> >   4, 0.3, "X + 3"
+> > )
+> > means <- dplyr::tribble(
+> >   ~mean, ~`random variable`,
+> >   0.3, "X",
+> >   3.3, "X + 3"
+> > )
+> >
+> > pmfs |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = value, y = probability, fill = `random variable`) +
+> >   ggplot2::geom_col(width = 0.3) +
+> >   ggplot2::geom_vline(
+> >     data = means,
+> >     mapping = ggplot2::aes(xintercept = mean, colour = `random variable`),
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > ## Python
+> >
+> > [![Two pairs of probability bars on one axis. The left pair, for a Bernoulli random variable with probability 0.3 of a 1, sits at 0 (height 0.7) and 1 (height 0.3), with a dashed line at its mean, 0.3. The right pair, for the same variable plus 3, has the same heights at 3 and 4, with a dashed line at its mean, 3.3. Each bar is the same distance from its own mean in both pairs.](variance-covariance_files/figure-html/variance-shift-py-1.png)](variance-covariance_files/figure-html/variance-shift-py-1.png "Figure 2: The probability mass functions of X \sim \operatorname{Ber}(0.3) and of X + 3, with each population mean dashed. Adding 3 moves the values and the population mean together, so each deviation from the mean, and so the variance, is unchanged.")
+> >
+> > ## R
+> >
+> > [![Two pairs of probability bars on one axis. The left pair, for a Bernoulli random variable with probability 0.3 of a 1, sits at 0 (height 0.7) and 1 (height 0.3), with a dashed line at its mean, 0.3. The right pair, for the same variable plus 3, has the same heights at 3 and 4, with a dashed line at its mean, 3.3. Each bar is the same distance from its own mean in both pairs.](variance-covariance_files/figure-html/variance-shift-r-1.png)](variance-covariance_files/figure-html/variance-shift-r-1.png "Figure 2: The probability mass functions of X \sim \operatorname{Ber}(0.3) and of X + 3, with each population mean dashed. Adding 3 moves the values and the population mean together, so each deviation from the mean, and so the variance, is unchanged.")
+> >
+> > Figure 2: The [probability mass functions](random-variables.llms.md#def-pmf) of $X \sim \operatorname{Ber}(0.3)$ and of $X + 3$, with each [population mean](expectation.llms.md#def-expectation) dashed. Adding 3 moves the values and the population mean together, so each [deviation from the mean](#def-deviation-pop-mean), and so the [variance](#def-variance), is unchanged.
+
+> **NOTE:**
+>
 > **Definition 4 (Conditional variance)** The **conditional variance** of $Y$ given $X = x$ is the [variance](#def-variance) of $Y$ under its conditional distribution given $X = x$:
 >
 > $${\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\mathopen{}\left(Y - {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}\right)\mathclose{}^2 \mid X = x\right]\mathclose{}}$$
@@ -185,7 +282,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Conditional variance of a binary outcome)** Let $(X, Y)$ have the [joint PMF](random-variables.llms.md#def-joint-pmf) $\mathbb{P}(X=0, Y=0) = 0.2$, $\mathbb{P}(X=0, Y=1) = 0.3$, $\mathbb{P}(X=1, Y=0) = 0.1$, $\mathbb{P}(X=1, Y=1) = 0.4$ (the table in the [expectation page’s exercise](expectation.llms.md#exr-fubini-joint-disc)). Given $X = 0$, $Y$ is binary with
+> **Example 5 (Conditional variance of a binary outcome)** Let $(X, Y)$ have the [joint PMF](random-variables.llms.md#def-joint-pmf) $\mathbb{P}(X=0, Y=0) = 0.2$, $\mathbb{P}(X=0, Y=1) = 0.3$, $\mathbb{P}(X=1, Y=0) = 0.1$, $\mathbb{P}(X=1, Y=1) = 0.4$ (the table in the [expectation page’s exercise](expectation.llms.md#exr-fubini-joint-disc)). Given $X = 0$, $Y$ is binary with
 >
 > $$\begin{aligned}
 > \mathbb{P}(Y = 1 \mid X = 0) &= 0.3/0.5 \\
@@ -228,7 +325,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (A homoskedastic total)** Flip two fair coins, let $X_1$ indicate heads on the first, and let $Y$ be the total number of heads. Given $X_1 = 0$, $Y$ is $0$ or $1$ with [probability](probability-basics.llms.md#def-probability) $1/2$ each; given $X_1 = 1$, $Y$ is $1$ or $2$ with probability $1/2$ each. Either way, $Y$ is $1/2$ away from its conditional mean with probability 1, so
+> **Example 6 (A homoskedastic total)** Flip two fair coins, let $X_1$ indicate heads on the first, and let $Y$ be the total number of heads. Given $X_1 = 0$, $Y$ is $0$ or $1$ with [probability](probability-basics.llms.md#def-probability) $1/2$ each; given $X_1 = 1$, $Y$ is $1$ or $2$ with probability $1/2$ each. Either way, $Y$ is $1/2$ away from its conditional mean with probability 1, so
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y \mid X_1 = 0\right)\mathclose{}} &= {\operatorname{Var}\mathopen{}\left(Y \mid X_1 = 1\right)\mathclose{}} \\
@@ -243,7 +340,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (A heteroskedastic binary outcome)** In [Example 4](#exm-cond-variance),
+> **Example 7 (A heteroskedastic binary outcome)** In [Example 5](#exm-cond-variance),
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y \mid X = 0\right)\mathclose{}} &= 0.24 \\
@@ -255,7 +352,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula))** For [random variables](random-variables.llms.md#def-random-variable) $X$ and $Y$ with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$:
+> **Theorem 4 (Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula))** For [random variables](random-variables.llms.md#def-random-variable) $X$ and $Y$ with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$:
 >
 > $${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}$$
 
@@ -335,14 +432,14 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Decomposing the variance of a binary outcome)** Continuing [Example 4](#exm-cond-variance),
+> **Example 8 (Decomposing the variance of a binary outcome)** Continuing [Example 5](#exm-cond-variance),
 >
 > $$\begin{aligned}
 > \mathbb{P}(X = 0) &= \mathbb{P}(X = 1) \\
 > &= 0.5,
 > \end{aligned}$$
 >
-> ${\mathbb{E}\mathopen{}\left[Y \mid X = 0\right]\mathclose{}} = 0.6$, and ${\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 0.8$, so ${\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}} = 0.7$, and by [Theorem 3](#thm-total-variance):
+> ${\mathbb{E}\mathopen{}\left[Y \mid X = 0\right]\mathclose{}} = 0.6$, and ${\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 0.8$, so ${\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}} = 0.7$, and by [Theorem 4](#thm-total-variance):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}
@@ -380,7 +477,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 > - **[Marginal](random-variables.llms.md#def-marginal) noise:** the [deviation from the mean](#def-deviation-pop-mean) $Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, measured from ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, which [averages](expectation.llms.md#def-expectation) over every value of $X$.
 > - **[Conditional](expectation.llms.md#def-cond-expectation) noise:** the deviation $Y - {\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$, measured from the [conditional expectation](expectation.llms.md#def-cond-expectation) of $Y$ given $X$. The [statistics notes](https://morrison-lab.github.io/sds/model-validation.html#def-noise) use “noise” for this deviation.
 >
-> The two deviations differ by ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, the part of the deviation of $Y$ that varies with $X$. Both have [expectation](expectation.llms.md#def-expectation) zero, by the [law of iterated expectations](expectation.llms.md#thm-lie). Their [variances](#def-variance) differ, as the proof of [Theorem 3](#thm-total-variance) shows: the marginal noise has variance ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, and the conditional noise has variance ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}$, which is smaller by ${\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}$. In [Example 7](#exm-total-variance), those variances are $0.21$ and $0.20$.
+> The two deviations differ by ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, the part of the deviation of $Y$ that varies with $X$. Both have [expectation](expectation.llms.md#def-expectation) zero, by the [law of iterated expectations](expectation.llms.md#thm-lie). Their [variances](#def-variance) differ, as the proof of [Theorem 4](#thm-total-variance) shows: the marginal noise has variance ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, and the conditional noise has variance ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}$, which is smaller by ${\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}$. In [Example 8](#exm-total-variance), those variances are $0.21$ and $0.20$.
 
 > **NOTE:**
 >
@@ -409,7 +506,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Precision and standard deviation of a fair coin flip)** In [Example 3](#exm-variance-bernoulli), a fair coin flip has ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 1/4$, so its precision is
+> **Example 9 (Precision and standard deviation of a fair coin flip)** In [Example 3](#exm-variance-bernoulli), a fair coin flip has ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 1/4$, so its precision is
 >
 > $$\begin{aligned}
 > \kappa(X) &= 1 / (1/4) \\
@@ -435,7 +532,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (The second moment of a Bernoulli random variable)** Let $Z$ be a [Bernoulli](random-variables.llms.md#def-bernoulli) [random variable](random-variables.llms.md#def-random-variable) with success [probability](probability-basics.llms.md#def-probability) $\pi$, so $Z \sim \operatorname{Ber}(\pi)$. Then ${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} = \pi$ directly, because $Z^2 = Z$ when $Z$ is $0$ or $1$. The [lemma](#lem-second-moment-variance) gives the same value from the [mean](expectation.llms.md#def-expectation) and the [variance](#def-variance):
+> **Example 10 (The second moment of a Bernoulli random variable)** Let $Z$ be a [Bernoulli](random-variables.llms.md#def-bernoulli) [random variable](random-variables.llms.md#def-random-variable) with success [probability](probability-basics.llms.md#def-probability) $\pi$, so $Z \sim \operatorname{Ber}(\pi)$. Then ${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} = \pi$ directly, because $Z^2 = Z$ when $Z$ is $0$ or $1$. The [lemma](#lem-second-moment-variance) gives the same value from the [mean](expectation.llms.md#def-expectation) and the [variance](#def-variance):
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Z\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}}^{2}
@@ -455,7 +552,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Alternative formula for covariance)** $${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}= {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$$
+> **Theorem 5 (Alternative formula for covariance)** $${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}= {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$$
 
 > **NOTE:**
 >
@@ -473,7 +570,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Covariance of a binary exposure and outcome)** For the [joint PMF](random-variables.llms.md#def-joint-pmf) in [Example 4](#exm-cond-variance),
+> **Example 11 (Covariance of a binary exposure and outcome)** For the [joint PMF](random-variables.llms.md#def-joint-pmf) in [Example 5](#exm-cond-variance),
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} &= \mathbb{P}(X = 1, Y = 1) \\
@@ -494,7 +591,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Theorem 5 (Independent random variables have zero covariance)** If $X$ and $Y$ are [independent](independence.llms.md#def-indpt), each [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv), with defined [expectations](expectation.llms.md#def-expectation), then:
+> **Theorem 6 (Independent random variables have zero covariance)** If $X$ and $Y$ are [independent](independence.llms.md#def-indpt), each [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv), with defined [expectations](expectation.llms.md#def-expectation), then:
 >
 > $${\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$$
 >
@@ -544,7 +641,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Two independent coin flips)** For the [independent](independence.llms.md#def-indpt) coin flips $X_1$ and $X_2$ of [the independence page’s example](independence.llms.md#exm-indpt), $X_1 X_2 = 1$ only when both flips are heads, so:
+> **Example 12 (Two independent coin flips)** For the [independent](independence.llms.md#def-indpt) coin flips $X_1$ and $X_2$ of [the independence page’s example](independence.llms.md#exm-indpt), $X_1 X_2 = 1$ only when both flips are heads, so:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X_1 X_2\right]\mathclose{}}
@@ -558,11 +655,11 @@ Last modified: 2026-12-02 09:13:22 (PST)
 > && \text{(each flip is } \operatorname{Ber}(1/2) \text{)}
 > \end{aligned}$$
 >
-> so ${\operatorname{Cov}\mathopen{}\left(X_1, X_2\right)\mathclose{}} = 0$, as [Theorem 5](#thm-indpt-uncorrelated) requires.
+> so ${\operatorname{Cov}\mathopen{}\left(X_1, X_2\right)\mathclose{}} = 0$, as [Theorem 6](#thm-indpt-uncorrelated) requires.
 
 > **NOTE:**
 >
-> **Example 12 (Zero covariance without independence)** The [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) of [Theorem 5](#thm-indpt-uncorrelated) is false. Let $X$ take the values $-1$, $0$, and $1$ with [probability](probability-basics.llms.md#def-probability) $1/3$ each, and let $Y = X^2$. Then
+> **Example 13 (Zero covariance without independence)** The [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) of [Theorem 6](#thm-indpt-uncorrelated) is false. Let $X$ take the values $-1$, $0$, and $1$ with [probability](probability-basics.llms.md#def-probability) $1/3$ each, and let $Y = X^2$. Then
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &= (-1 + 0 + 1)/3 \\
@@ -616,7 +713,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (Correlation of a binary exposure and outcome)** In [Example 10](#exm-alt-cov), ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0.05$, where $X \sim \operatorname{Ber}(0.5)$ has ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 0.25$ ([Example 3](#exm-variance-bernoulli)) and $Y$ has ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 0.21$ ([Example 7](#exm-total-variance)), so:
+> **Example 14 (Correlation of a binary exposure and outcome)** In [Example 11](#exm-alt-cov), ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0.05$, where $X \sim \operatorname{Ber}(0.5)$ has ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 0.25$ ([Example 3](#exm-variance-bernoulli)) and $Y$ has ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 0.21$ ([Example 8](#exm-total-variance)), so:
 >
 > $$\begin{aligned}
 > {\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}
@@ -638,11 +735,11 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> *Remark*. [Theorem 5](#thm-indpt-uncorrelated) says [independent](independence.llms.md#def-indpt) [random variables](random-variables.llms.md#def-random-variable) are [uncorrelated](#def-uncorrelated), and [Example 12](#exm-uncorrelated-not-indpt) shows the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) fails.
+> *Remark*. [Theorem 6](#thm-indpt-uncorrelated) says [independent](independence.llms.md#def-indpt) [random variables](random-variables.llms.md#def-random-variable) are [uncorrelated](#def-uncorrelated), and [Example 13](#exm-uncorrelated-not-indpt) shows the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) fails.
 
 > **NOTE:**
 >
-> **Example 14 (Correlated and uncorrelated pairs)** In [Example 12](#exm-uncorrelated-not-indpt), ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0$, so $X$ and $Y = X^2$ are [uncorrelated](#def-uncorrelated). In [Example 10](#exm-alt-cov), ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0.05 \neq 0$, so the binary exposure and outcome are not uncorrelated.
+> **Example 15 (Correlated and uncorrelated pairs)** In [Example 13](#exm-uncorrelated-not-indpt), ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0$, so $X$ and $Y = X^2$ are [uncorrelated](#def-uncorrelated). In [Example 11](#exm-alt-cov), ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0.05 \neq 0$, so the binary exposure and outcome are not uncorrelated.
 
 > **NOTE:**
 >
@@ -662,11 +759,11 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (Conditional covariance of a variable with itself)** Taking $Z = Y$ in [Definition 12](#def-cond-cov) gives the [conditional variance](#def-cond-variance): ${\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = x\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}$. In [Example 4](#exm-cond-variance), for example, ${\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = 0\right)\mathclose{}} = 0.24$.
+> **Example 16 (Conditional covariance of a variable with itself)** Taking $Z = Y$ in [Definition 12](#def-cond-cov) gives the [conditional variance](#def-cond-variance): ${\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = x\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}$. In [Example 5](#exm-cond-variance), for example, ${\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = 0\right)\mathclose{}} = 0.24$.
 
 > **NOTE:**
 >
-> **Theorem 6 (Law of total covariance (covariance decomposition formula, conditional covariance formula))** For [random variables](random-variables.llms.md#def-random-variable) $X$, $Y$, and $Z$ with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$ and ${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} < \infty$:
+> **Theorem 7 (Law of total covariance (covariance decomposition formula, conditional covariance formula))** For [random variables](random-variables.llms.md#def-random-variable) $X$, $Y$, and $Z$ with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$ and ${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} < \infty$:
 >
 > $${\operatorname{Cov}\mathopen{}\left(Y,Z\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\operatorname{Cov}\mathopen{}\left(Y,Z \mid X\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Cov}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}, {\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}\right)\mathclose{}}$$
 
@@ -688,7 +785,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 > && \text{(expand the product; linearity of expectation)}
 > \end{aligned}$$
 >
-> The two middle terms are 0, by the same steps as the cross term in the proof of [Theorem 3](#thm-total-variance): condition on $X$ by the [law of iterated expectations](expectation.llms.md#thm-lie), factor out the function of $X$ ([pull-out property](expectation.llms.md#thm-cond-pull-out)), and use ${\mathbb{E}\mathopen{}\left[Y - m_Y(X) \mid X\right]\mathclose{}} = 0$ (or ${\mathbb{E}\mathopen{}\left[Z - m_Z(X) \mid X\right]\mathclose{}} = 0$), which follows from [linearity of conditional expectation](expectation.llms.md#thm-cond-linearity). For the first term:
+> The two middle terms are 0, by the same steps as the cross term in the proof of [Theorem 4](#thm-total-variance): condition on $X$ by the [law of iterated expectations](expectation.llms.md#thm-lie), factor out the function of $X$ ([pull-out property](expectation.llms.md#thm-cond-pull-out)), and use ${\mathbb{E}\mathopen{}\left[Y - m_Y(X) \mid X\right]\mathclose{}} = 0$ (or ${\mathbb{E}\mathopen{}\left[Z - m_Z(X) \mid X\right]\mathclose{}} = 0$), which follows from [linearity of conditional expectation](expectation.llms.md#thm-cond-linearity). For the first term:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m_Y(X)\right]\mathclose{}\mathopen{}\left[Z - m_Z(X)\right]\mathclose{}\right]\mathclose{}}
@@ -753,7 +850,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (The variance-covariance matrix of two events on one die roll)**  
+> **Example 17 (The variance-covariance matrix of two events on one die roll)**  
 >
 > Roll a fair six-sided die once. Let $X_1 = 1$ if the roll is even and $X_1 = 0$ otherwise, and let $X_2 = 1$ if the roll is at least 4 and $X_2 = 0$ otherwise. Each of $X_1$ and $X_2$ is 1 on three of the six equally likely [outcomes](probability-basics.llms.md#def-experiment-outcome), so
 >
@@ -763,7 +860,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 > {\mathbb{E}\mathopen{}\left[X_2\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[X_2^2\right]\mathclose{}} = \frac{1}{2},
 > \end{aligned}$$
 >
-> since $X_i^2 = X_i$ for a variable that takes only the values 0 and 1. The product $X_1 X_2$ is 1 only when the roll is 4 or 6, so ${\mathbb{E}\mathopen{}\left[X_1 X_2\right]\mathclose{}} = 2/6 = 1/3$. By [Theorem 4](#thm-alt-cov):
+> since $X_i^2 = X_i$ for a variable that takes only the values 0 and 1. The product $X_1 X_2$ is 1 only when the roll is 4 or 6, so ${\mathbb{E}\mathopen{}\left[X_1 X_2\right]\mathclose{}} = 2/6 = 1/3$. By [Theorem 5](#thm-alt-cov):
 >
 > $$\begin{aligned}
 > {\operatorname{Cov}\mathopen{}\left(X_1, X_1\right)\mathclose{}} &= {\mathbb{E}\mathopen{}\left[X_1^2\right]\mathclose{}} - \mathopen{}\left({\mathbb{E}\mathopen{}\left[X_1\right]\mathclose{}}\right)\mathclose{}^2 = \frac{1}{2} - \frac{1}{4} = \frac{1}{4},
@@ -779,7 +876,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Theorem 7 (The variance-covariance matrix of a random vector is the expected outer product of its deviations from its mean)** For a $p \times 1$ [random vector](random-variables.llms.md#def-random-variable) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \ldots, X_p)}^{\top}$ with ${\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} < \infty$ for every $i$, the [variance-covariance matrix](#def-cov-vec-x) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ [equals](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-equality) the [expectation of](expectation.llms.md#def-expectation-matrix) the $p \times p$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) formed by [multiplying](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matrix-mult) the [column vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-column-vector) of [deviations from the mean](#def-deviation-pop-mean), $\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$, by its own [transpose](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-transpose):
+> **Theorem 8 (The variance-covariance matrix of a random vector is the expected outer product of its deviations from its mean)** For a $p \times 1$ [random vector](random-variables.llms.md#def-random-variable) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \ldots, X_p)}^{\top}$ with ${\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} < \infty$ for every $i$, the [variance-covariance matrix](#def-cov-vec-x) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ [equals](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-equality) the [expectation of](expectation.llms.md#def-expectation-matrix) the $p \times p$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) formed by [multiplying](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matrix-mult) the [column vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-column-vector) of [deviations from the mean](#def-deviation-pop-mean), $\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$, by its own [transpose](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-transpose):
 >
 > $${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) {\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})}^{\top}\right]\mathclose{}}$$
 
@@ -828,9 +925,9 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (The die-roll variance matrix as an expected outer product)**  
+> **Example 18 (The die-roll variance matrix as an expected outer product)**  
 >
-> Take the die roll and the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}$ of [Example 16](#exm-cov-vec-x), with $\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(1/2, 1/2)}^{\top}$. The [deviation from the mean](#def-deviation-pop-mean) $\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ takes these values:
+> Take the die roll and the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}$ of [Example 17](#exm-cov-vec-x), with $\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(1/2, 1/2)}^{\top}$. The [deviation from the mean](#def-deviation-pop-mean) $\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ takes these values:
 >
 > | Roll | ${(X_1, X_2)}^{\top}$ | ${\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})}^{\top}$ | $(X_1 - 1/2)(X_2 - 1/2)$ |
 > |:--:|:--:|:--:|:--:|
@@ -846,17 +943,17 @@ Last modified: 2026-12-02 09:13:22 (PST)
 > $${\mathbb{E}\mathopen{}\left[\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) {\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})}^{\top}\right]\mathclose{}}
 > = \begin{pmatrix}1/4 & 1/12 \\ 1/12 & 1/4\end{pmatrix},$$
 >
-> which matches ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$ from [Example 16](#exm-cov-vec-x), as [Theorem 7](#thm-vcov-outer-product) says it must.
+> which matches ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$ from [Example 17](#exm-cov-vec-x), as [Theorem 8](#thm-vcov-outer-product) says it must.
 
 > **NOTE:**
 >
-> **Theorem 8 (The variance matrix of a random vector is its expected self outer product minus the self outer product of its mean)** For a $p \times 1$ [random vector](random-variables.llms.md#def-random-variable) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with ${\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} < \infty$ for every $i$, the [variance matrix](#def-cov-vec-x) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is the [expectation of](expectation.llms.md#def-expectation-matrix) the [outer product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-outer-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with itself, minus the outer product of its [mean](expectation.llms.md#def-expectation-matrix) $\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with itself:
+> **Theorem 9 (The variance matrix of a random vector is its expected self outer product minus the self outer product of its mean)** For a $p \times 1$ [random vector](random-variables.llms.md#def-random-variable) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with ${\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} < \infty$ for every $i$, the [variance matrix](#def-cov-vec-x) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is the [expectation of](expectation.llms.md#def-expectation-matrix) the [outer product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-outer-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with itself, minus the outer product of its [mean](expectation.llms.md#def-expectation-matrix) $\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with itself:
 >
 > $${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}}^{\top}\right]\mathclose{}} - \mathopen{}\left(\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{} {\mathopen{}\left(\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}^{\top}$$
 
 > **NOTE:**
 >
-> *Proof*. Start from [Theorem 7](#thm-vcov-outer-product):
+> *Proof*. Start from [Theorem 8](#thm-vcov-outer-product):
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}
@@ -886,7 +983,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Theorem 9 (Variance of a linear combination)** For any vector of [random variables](random-variables.llms.md#def-random-variable) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= (X_1, \ldots, X_n)$ and corresponding vector of constants $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= (a_1, \ldots, a_n)$, the [variance](#def-variance) of their [linear combination](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) is:
+> **Theorem 10 (Variance of a linear combination)** For any vector of [random variables](random-variables.llms.md#def-random-variable) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= (X_1, \ldots, X_n)$ and corresponding vector of constants $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= (a_1, \ldots, a_n)$, the [variance](#def-variance) of their [linear combination](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) is:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}
@@ -922,7 +1019,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 > && \text{(expand the quadratic form, using the elements of } {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} \text{)}
 > \end{aligned}$$
 >
-> The fifth step uses [Theorem 7](#thm-vcov-outer-product), and the last step uses [Definition 13](#def-cov-vec-x).
+> The fifth step uses [Theorem 8](#thm-vcov-outer-product), and the last step uses [Definition 13](#def-cov-vec-x).
 
 > **NOTE:**
 >
@@ -932,7 +1029,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Apply [Theorem 9](#thm-var-lincom) with $n=2$, $X_1 = X$, and $X_2 = Y$:
+> *Proof*. Apply [Theorem 10](#thm-var-lincom) with $n=2$, $X_1 = X$, and $X_2 = Y$:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(aX+bY\right)\mathclose{}}
@@ -963,7 +1060,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 5](#thm-indpt-uncorrelated), ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0$. Applying [Corollary 2](#cor-var-lincom2) with
+> *Proof*. By [Theorem 6](#thm-indpt-uncorrelated), ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0$. Applying [Corollary 2](#cor-var-lincom2) with
 >
 > $$\begin{aligned}
 > a &= b \\
@@ -986,7 +1083,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Theorem 10 (A variance matrix is symmetric and positive semidefinite)** For a $p \times 1$ random vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \ldots, X_p)}^{\top}$ with ${\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} < \infty$ for every $i$, ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$ is [symmetric](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-symmetric-matrix) and [positive semidefinite](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-semidefinite): for every $p \times 1$ vector of constants $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$,
+> **Theorem 11 (A variance matrix is symmetric and positive semidefinite)** For a $p \times 1$ random vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \ldots, X_p)}^{\top}$ with ${\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} < \infty$ for every $i$, ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$ is [symmetric](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-symmetric-matrix) and [positive semidefinite](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-semidefinite): for every $p \times 1$ vector of constants $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$,
 >
 > $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \ge 0$$
 
@@ -1018,11 +1115,11 @@ Last modified: 2026-12-02 09:13:22 (PST)
 > && \text{(} (Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}})^2 \ge 0 \text{)}
 > \end{aligned}$$
 >
-> The first step is [Theorem 9](#thm-var-lincom). The last step holds because a [random variable](random-variables.llms.md#def-random-variable) that is never negative has a non-negative [expectation](expectation.llms.md#def-expectation): in the [discrete](random-variables.llms.md#def-discrete-rv) and [continuous](random-variables.llms.md#def-continuous-rv) cases of the [definition of expectation](expectation.llms.md#def-expectation), every term of the sum, or the integrand, is non-negative (for the general case, see Billingsley [\[4\]](#ref-billingsley1995probability)).
+> The first step is [Theorem 10](#thm-var-lincom). The last step holds because a [random variable](random-variables.llms.md#def-random-variable) that is never negative has a non-negative [expectation](expectation.llms.md#def-expectation): in the [discrete](random-variables.llms.md#def-discrete-rv) and [continuous](random-variables.llms.md#def-continuous-rv) cases of the [definition of expectation](expectation.llms.md#def-expectation), every term of the sum, or the integrand, is non-negative (for the general case, see Billingsley [\[4\]](#ref-billingsley1995probability)).
 
 > **NOTE:**
 >
-> **Example 18 (Two variance matrices that differ only in sign)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}$ be equally likely to be each of the four points
+> **Example 19 (Two variance matrices that differ only in sign)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}$ be equally likely to be each of the four points
 >
 > $$D_1 = {\mathopen{}\left\{(-5, 1),\ (0, -1),\ (0, 1),\ (5, -1)\right\}\mathclose{}},$$
 >
@@ -1058,13 +1155,13 @@ Last modified: 2026-12-02 09:13:22 (PST)
 > &= 2.5.
 > \end{aligned}$$
 >
-> Since the [means](expectation.llms.md#def-expectation) are 0, [Definition 13](#def-cov-vec-x) and [Theorem 4](#thm-alt-cov) give:
+> Since the [means](expectation.llms.md#def-expectation) are 0, [Definition 13](#def-cov-vec-x) and [Theorem 5](#thm-alt-cov) give:
 >
 > $${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = \begin{pmatrix}12.5 & -2.5 \\ -2.5 & 1\end{pmatrix},
 > \qquad
 > {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}'\right)\mathclose{}} = \begin{pmatrix}12.5 & 2.5 \\ 2.5 & 1\end{pmatrix}.$$
 >
-> Both are symmetric. [Theorem 9](#thm-var-lincom) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= {(1, 1)}^{\top}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= {(1, -1)}^{\top}$ gives:
+> Both are symmetric. [Theorem 10](#thm-var-lincom) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= {(1, 1)}^{\top}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= {(1, -1)}^{\top}$ gives:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(X_1 + X_2\right)\mathclose{}} &= 12.5 + 1 + 2(-2.5) &
@@ -1098,9 +1195,9 @@ Last modified: 2026-12-02 09:13:22 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Two scatter plots of four points each, with X1 from -5 to 5 on the horizontal axis and X2 from -1 to 1 on the vertical axis. In the left panel the outer points (-5, 1) and (5, -1) slope down from left to right; in the right panel the outer points (-5, -1) and (5, 1) slope up from left to right. The two middle points (0, -1) and (0, 1) are the same in both panels.](variance-covariance_files/figure-html/fig-vcov-psd-points-1.png)](variance-covariance_files/figure-html/fig-vcov-psd-points-1.png "Figure 2: The four equally likely points of X (set D1, left) and of X’ (set D2, right).")
+> > [![Two scatter plots of four points each, with X1 from -5 to 5 on the horizontal axis and X2 from -1 to 1 on the vertical axis. In the left panel the outer points (-5, 1) and (5, -1) slope down from left to right; in the right panel the outer points (-5, -1) and (5, 1) slope up from left to right. The two middle points (0, -1) and (0, 1) are the same in both panels.](variance-covariance_files/figure-html/fig-vcov-psd-points-1.png)](variance-covariance_files/figure-html/fig-vcov-psd-points-1.png "Figure 3: The four equally likely points of X (set D1, left) and of X’ (set D2, right).")
 > >
-> > Figure 2: The four equally likely points of X (set D1, left) and of X’ (set D2, right).
+> > Figure 3: The four equally likely points of X (set D1, left) and of X’ (set D2, right).
 
 > **NOTE:**
 >
@@ -1108,7 +1205,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 19 (A variance matrix that is not positive definite)** Let $X_1$ have [variance](#def-variance) $\sigma^2> 0$, and let $X_2 = X_1$. Every [covariance](#def-cov) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}$ is ${\operatorname{Cov}\mathopen{}\left(X_1, X_1\right)\mathclose{}} = \sigma^2$ by [Lemma 2](#lem-cov-xx), so:
+> **Example 20 (A variance matrix that is not positive definite)** Let $X_1$ have [variance](#def-variance) $\sigma^2> 0$, and let $X_2 = X_1$. Every [covariance](#def-cov) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}$ is ${\operatorname{Cov}\mathopen{}\left(X_1, X_1\right)\mathclose{}} = \sigma^2$ by [Lemma 2](#lem-cov-xx), so:
 >
 > $${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = \sigma^2\begin{pmatrix}1 & 1 \\ 1 & 1\end{pmatrix}.$$
 >
@@ -1133,25 +1230,25 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By [Definition 13](#def-cov-vec-x), the $(i,j)$-th element of ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$ is ${\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}}$. For $i \neq j$, $X_i$ and $X_j$ are [independent](independence.llms.md#def-indpt), so ${\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}} = 0$ by [Theorem 5](#thm-indpt-uncorrelated). The $(i,i)$-th element is ${\operatorname{Cov}\mathopen{}\left(X_i, X_i\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}}$ by [Lemma 2](#lem-cov-xx).
+> *Proof*. By [Definition 13](#def-cov-vec-x), the $(i,j)$-th element of ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$ is ${\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}}$. For $i \neq j$, $X_i$ and $X_j$ are [independent](independence.llms.md#def-indpt), so ${\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}} = 0$ by [Theorem 6](#thm-indpt-uncorrelated). The $(i,i)$-th element is ${\operatorname{Cov}\mathopen{}\left(X_i, X_i\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}}$ by [Lemma 2](#lem-cov-xx).
 
 > **NOTE:**
 >
 > **Definition 14 (Concentration matrix, precision matrix)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ be a $p \times 1$ [random vector](random-variables.llms.md#def-random-variable) whose [variance matrix](#def-cov-vec-x) ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$ [is positive definite](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite). The **concentration matrix** $\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$:
 >
 > $$\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) \stackrel{\text{def}}{=}{\mathopen{}\left({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\right)\mathclose{}}^{-1}.
-> \tag{1}$$
+> \tag{4}$$
 >
 > The concentration matrix is also called the **precision matrix** [\[5\]](#ref-wikipedia_precision_statistics).
 
 > **NOTE:**
 >
-> **Example 20 (The concentration matrix of two standardized variables)**  
+> **Example 21 (The concentration matrix of two standardized variables)**  
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}$ be a [random vector](random-variables.llms.md#def-random-variable), with any [joint distribution](random-variables.llms.md#def-distribution), whose [variance matrix](#def-cov-vec-x) is
 >
 > $${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = \begin{pmatrix}1 & \rho \\ \rho & 1\end{pmatrix}
-> \tag{2}$$
+> \tag{5}$$
 >
 > with $\mathopen{}\left|\rho\right|\mathclose{} < 1$, so that $X_1$ and $X_2$ each have [variance](#def-variance) 1 and [correlation](#def-correlation) $\rho$. This [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) [is positive definite](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite): for every nonzero vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= {(a_1, a_2)}^{\top}$,
 >
@@ -1164,12 +1261,12 @@ Last modified: 2026-12-02 09:13:22 (PST)
 > &> 0
 > && \text{(} 1 - \rho^2 > 0 \text{, and } a_2 = 0 \text{ forces } a_1 \ne 0 \text{)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{6}$$
 >
 > Its [concentration matrix](#def-precision-matrix) is
 >
 > $$\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \frac{1}{1 - \rho^2} \begin{pmatrix}1 & -\rho \\ -\rho & 1\end{pmatrix}.
-> \tag{4}$$
+> \tag{7}$$
 >
 > This [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) is the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$, because
 >
@@ -1180,7 +1277,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 > &= \mathbf{I}_2
 > && \text{(simplify)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{8}$$
 >
 > The [off-diagonal entries](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-off-diagonal-entry) have the opposite sign of $\rho$. Each [diagonal entry](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-diagonal-entry), $1 / (1 - \rho^2)$, is at least the [precision](#def-precision) $1 / {\operatorname{Var}\mathopen{}\left(X_1\right)\mathclose{}} = 1$ of $X_1$ alone, and it grows indefinitely as $\mathopen{}\left|\rho\right|\mathclose{} \to 1$. If $\rho = 0$, then $\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})$ is the [identity matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-identity-matrix), which is [diagonal](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) like ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$ (compare [independent components give a diagonal variance matrix](#cor-vcov-indpt-diagonal)).
 
@@ -1190,7 +1287,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Theorem 11 (Correlation lies between** $-1$ and $1$) If $X$ and $Y$ have finite, positive [variances](#def-variance), then their [correlation](#def-correlation) lies in $[-1, 1]$ [\[7\]](#ref-CaseBerg01):
+> **Theorem 12 (Correlation lies between** $-1$ and $1$) If $X$ and $Y$ have finite, positive [variances](#def-variance), then their [correlation](#def-correlation) lies in $[-1, 1]$ [\[7\]](#ref-CaseBerg01):
 >
 > $$-1 \le {\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} \le 1$$
 
@@ -1218,7 +1315,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 21 (Correlation of horsepower and fuel economy)** The Auto data record the horsepower and fuel economy (miles per gallon) of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning*, in the Python package [`ISLP`](https://islp.readthedocs.io/) (`ISLP.load_data("Auto")`) and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv), and both code tabs below read that file.
+> **Example 22 (Correlation of horsepower and fuel economy)** The Auto data record the horsepower and fuel economy (miles per gallon) of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning*, in the Python package [`ISLP`](https://islp.readthedocs.io/) (`ISLP.load_data("Auto")`) and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv), and both code tabs below read that file.
 >
 > Choose one car at random, each with the same [probability](probability-basics.llms.md#def-probability), and let $X$ be its horsepower and $Y$ its miles per gallon. Then each [expectation](expectation.llms.md#def-expectation) in the definitions of the [variance](#def-variance) and the [covariance](#def-cov) is an average over the cars in the data, and [Definition 10](#def-correlation) gives their [correlation](#def-correlation). The code below computes each part of the definition directly.
 >
@@ -1270,7 +1367,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 > #> -233.2613494   38.4420327    7.7950458   -0.7784268
 > ```
 >
-> [Figure 3](#fig-cor-auto) plots each car’s miles per gallon against its horsepower.
+> [Figure 4](#fig-cor-auto) plots each car’s miles per gallon against its horsepower.
 >
 > Show code
 >
@@ -1284,11 +1381,11 @@ Last modified: 2026-12-02 09:13:22 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A scatter plot of miles per gallon on the vertical axis against horsepower on the horizontal axis. The points slope downward from the upper left to the lower right and curve toward a flat floor.](variance-covariance_files/figure-html/fig-cor-auto-1.png)](variance-covariance_files/figure-html/fig-cor-auto-1.png "Figure 3: Miles per gallon against horsepower for the cars in the Auto data. Cars with more horsepower tend to have lower fuel economy.")
+> > [![A scatter plot of miles per gallon on the vertical axis against horsepower on the horizontal axis. The points slope downward from the upper left to the lower right and curve toward a flat floor.](variance-covariance_files/figure-html/fig-cor-auto-1.png)](variance-covariance_files/figure-html/fig-cor-auto-1.png "Figure 4: Miles per gallon against horsepower for the cars in the Auto data. Cars with more horsepower tend to have lower fuel economy.")
 > >
-> > Figure 3: Miles per gallon against horsepower for the cars in the Auto data. Cars with more horsepower tend to have lower fuel economy.
+> > Figure 4: Miles per gallon against horsepower for the cars in the Auto data. Cars with more horsepower tend to have lower fuel economy.
 >
-> The [covariance](#def-cov) is -233.3, in units of horsepower times miles per gallon. It is negative, so cars with more horsepower than average tend to have lower fuel economy than average. Dividing by the two [standard deviations](#def-sd), 38.4 horsepower and 7.8 miles per gallon, removes the units and gives a [correlation](#def-correlation) of -0.78, which lies between $-1$ and $1$ as [Theorem 11](#thm-cor-bounds) requires. The same value comes from R’s built-in `cor(x, y)`, because the correlation computed from the data divides the covariance and both standard deviations by the same count, which cancels.
+> The [covariance](#def-cov) is -233.3, in units of horsepower times miles per gallon. It is negative, so cars with more horsepower than average tend to have lower fuel economy than average. Dividing by the two [standard deviations](#def-sd), 38.4 horsepower and 7.8 miles per gallon, removes the units and gives a [correlation](#def-correlation) of -0.78, which lies between $-1$ and $1$ as [Theorem 12](#thm-cor-bounds) requires. The same value comes from R’s built-in `cor(x, y)`, because the correlation computed from the data divides the covariance and both standard deviations by the same count, which cancels.
 
 > **NOTE:**
 >
@@ -1304,7 +1401,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 22 (Raw moments of a die roll)** Let $X$ be the number shown by one roll of a fair six-sided die, so that $\mathbb{P}(X = x) = 1/6$ for each $x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$. The first [raw moment](#def-moment) is the [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$, and the second is ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}$:
+> **Example 23 (Raw moments of a die roll)** Let $X$ be the number shown by one roll of a fair six-sided die, so that $\mathbb{P}(X = x) = 1/6$ for each $x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$. The first [raw moment](#def-moment) is the [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$, and the second is ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
@@ -1329,7 +1426,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 23 (The third central moment of a Bernoulli random variable)** Let $X \sim \operatorname{Ber}(\pi)$, so ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi$ and $\mathbb{d}(X) = X - \pi$. The third [central moment](#def-central-moment) is:
+> **Example 24 (The third central moment of a Bernoulli random variable)** Let $X \sim \operatorname{Ber}(\pi)$, so ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi$ and $\mathbb{d}(X) = X - \pi$. The third [central moment](#def-central-moment) is:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^3\right]\mathclose{}}
@@ -1347,7 +1444,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Theorem 12 (The second central moment is the variance)** If ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$, then the second [central moment](#def-central-moment) of $X$ is ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$.
+> **Theorem 13 (The second central moment is the variance)** If ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$, then the second [central moment](#def-central-moment) of $X$ is ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -1355,7 +1452,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 24 (The variance of a die roll as a central moment)** For the die roll $X$ of [Example 22](#exm-moment-die), ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 7/2$ and ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} = 91/6$. By [Theorem 12](#thm-moments-low-order), the second [central moment](#def-central-moment) of $X$ is the [variance](#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$, which [Theorem 2](#thm-variance) gives as:
+> **Example 25 (The variance of a die roll as a central moment)** For the die roll $X$ of [Example 23](#exm-moment-die), ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 7/2$ and ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} = 91/6$. By [Theorem 13](#thm-moments-low-order), the second [central moment](#def-central-moment) of $X$ is the [variance](#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$, which [Theorem 2](#thm-variance) gives as:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
@@ -1377,7 +1474,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 25 (Moment generating function of a Bernoulli random variable)** Let $X \sim \operatorname{Ber}(\pi)$, so $\mathbb{P}(X = 1) = \pi$ and $\mathbb{P}(X = 0) = 1 - \pi$. For every $t$:
+> **Example 26 (Moment generating function of a Bernoulli random variable)** Let $X \sim \operatorname{Ber}(\pi)$, so $\mathbb{P}(X = 1) = \pi$ and $\mathbb{P}(X = 0) = 1 - \pi$. For every $t$:
 >
 > $$\begin{aligned}
 > M_X(t)
@@ -1393,7 +1490,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Theorem 13 (Moments from the moment generating function)** If $M_X(t)$ is defined at every $t$ in some [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) around $0$, then for every [positive integer](https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer) $k$, the $k$-th [raw moment](#def-moment) of $X$ is the $k$-th [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $M_X$ at $0$:
+> **Theorem 14 (Moments from the moment generating function)** If $M_X(t)$ is defined at every $t$ in some [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) around $0$, then for every [positive integer](https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer) $k$, the $k$-th [raw moment](#def-moment) of $X$ is the $k$-th [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $M_X$ at $0$:
 >
 > $${\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}} = M_X^{(k)}(0)$$
 
@@ -1417,7 +1514,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 26 (Moments of a Bernoulli random variable from its moment generating function)** For $X \sim \operatorname{Ber}(\pi)$, [Example 25](#exm-mgf-bernoulli) gives $M_X(t) = 1 - \pi+ \pi\,\text{e}^{t}$ for every $t$, so $M_X^{(k)}(t) = \pi\,\text{e}^{t}$ for every $k \ge 1$. By [Theorem 13](#thm-mgf-moments), for every $k \ge 1$:
+> **Example 27 (Moments of a Bernoulli random variable from its moment generating function)** For $X \sim \operatorname{Ber}(\pi)$, [Example 26](#exm-mgf-bernoulli) gives $M_X(t) = 1 - \pi+ \pi\,\text{e}^{t}$ for every $t$, so $M_X^{(k)}(t) = \pi\,\text{e}^{t}$ for every $k \ge 1$. By [Theorem 14](#thm-mgf-moments), for every $k \ge 1$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}
@@ -1433,7 +1530,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Theorem 14 (Moment generating function of a sum of independent random variables)** If $X$ and $Y$ are [independent](independence.llms.md#def-indpt), and $M_X(t)$ and $M_Y(t)$ are defined at a number $t$, then:
+> **Theorem 15 (Moment generating function of a sum of independent random variables)** If $X$ and $Y$ are [independent](independence.llms.md#def-indpt), and $M_X(t)$ and $M_Y(t)$ are defined at a number $t$, then:
 >
 > $$M_{X+Y}(t) = M_X(t)\,M_Y(t)$$
 
@@ -1455,7 +1552,7 @@ Last modified: 2026-12-02 09:13:22 (PST)
 
 > **NOTE:**
 >
-> **Example 27 (Moment generating function of a binomial random variable)** By the [sum of Bernoulli variables](distributions.llms.md#thm-binomial-sum-bernoulli), a [binomial](distributions.llms.md#def-binomial) [random variable](random-variables.llms.md#def-random-variable) $S \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $S = \sum_{i=1}^n X_i$ of $n$ [independent](independence.llms.md#def-indpt) $\operatorname{Ber}(\pi)$ variables. Each has [moment generating function](#def-mgf) $1 - \pi+ \pi\,\text{e}^{t}$ ([Example 25](#exm-mgf-bernoulli)). Applying [Theorem 14](#thm-mgf-sum) one summand at a time:
+> **Example 28 (Moment generating function of a binomial random variable)** By the [sum of Bernoulli variables](distributions.llms.md#thm-binomial-sum-bernoulli), a [binomial](distributions.llms.md#def-binomial) [random variable](random-variables.llms.md#def-random-variable) $S \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $S = \sum_{i=1}^n X_i$ of $n$ [independent](independence.llms.md#def-indpt) $\operatorname{Ber}(\pi)$ variables. Each has [moment generating function](#def-mgf) $1 - \pi+ \pi\,\text{e}^{t}$ ([Example 26](#exm-mgf-bernoulli)). Applying [Theorem 15](#thm-mgf-sum) one summand at a time:
 >
 > $$\begin{aligned}
 > M_S(t)

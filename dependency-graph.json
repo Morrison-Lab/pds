@@ -274,6 +274,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-power-integer"
   },
   {
+   "id": "mds/algebra-basics#def-square",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-square",
+   "kind": "def",
+   "title": "square",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square"
+  },
+  {
    "id": "mds/algebra-basics#def-square-root",
    "site": "mds",
    "page": "algebra-basics",
@@ -3624,6 +3634,15 @@
    "div": "thm-variance-expanded",
    "kind": "thm",
    "title": "Variance as expected squared deviation from the mean",
+   "external": false
+  },
+  {
+   "id": "pds/variance-covariance#thm-variance-shift",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "thm-variance-shift",
+   "kind": "thm",
+   "title": "The variance of a random variable is unchanged by adding a constant",
    "external": false
   },
   {
@@ -7481,6 +7500,34 @@
   ],
   [
    "pds/variance-covariance#thm-variance-expanded",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "pds/variance-covariance#thm-variance-shift",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "pds/variance-covariance#thm-variance-shift",
+   "mds/algebra-exponentials#def-constant-function"
+  ],
+  [
+   "pds/variance-covariance#thm-variance-shift",
+   "pds/expectation#cor-linearity-affine"
+  ],
+  [
+   "pds/variance-covariance#thm-variance-shift",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/variance-covariance#thm-variance-shift",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/variance-covariance#thm-variance-shift",
+   "pds/variance-covariance#def-deviation-pop-mean"
+  ],
+  [
+   "pds/variance-covariance#thm-variance-shift",
    "pds/variance-covariance#def-variance"
   ],
   [
