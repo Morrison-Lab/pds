@@ -98,6 +98,26 @@ Several universities offer open-access courses with comparable or complementary 
 - @problifesaver
 - @blitzstein2019introduction
 - @hastie2009elements
+- Texts for computer scientists and data scientists:
+  - @baron2019probability,
+    which develops probability and statistics with Monte Carlo methods
+  - @forsyth2018probability,
+    which emphasizes data representation, exploratory plots, and machine learning tools
+  - @johnson2003probability,
+    a text with simulation and discrete decision theory <!-- check-term-links: allow: "discrete" modifies decision theory, not a random variable -->
+  - @mitzenmacher2017probability,
+    which applies probability to randomized algorithms and data analysis
+  - @lehman2017mathematics,
+    whose probability chapters (free online) cover
+    [conditional probability](probability-basics.qmd#def-conditional-prob),
+    [random variables](random-variables.qmd#def-random-variable),
+    [expectation](expectation.qmd#def-expectation),
+    and [deviations](variance-covariance.qmd#def-deviation)
+  - @wasserman2004all,
+    a concise course in statistical inference,
+    whose first chapters cover probability, random variables, and expectation
+  - @downey2025think,
+    a free online text that teaches probability and statistics with Python simulation
 - @james2021islr2e
 - Amir Dembo and Kevin Ross, [*Stochastic Processes*](https://adembo.su.domains/math-136/nnotes.pdf) lecture notes (@dembo-notes, Stanford MATH 136 / STAT 219)
 - Amir Dembo, [*Probability Theory*](https://web.stanford.edu/~montanar/TEACHING/Stat310B/NOTES/amir_notes.pdf) lecture notes (Stanford STAT 310 / MATH 230, the measure-theoretic sequel to this material; used in STATS 310B)
