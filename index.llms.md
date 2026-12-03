@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 16:34:44 (PST)
+Last modified: 2026-12-02 16:53:37 (PST)
 
 # Welcome
 
@@ -54,8 +54,16 @@ Several universities offer open-access courses with comparable or complementary 
 - Miller [\[6\]](#ref-problifesaver)
 - Blitzstein and Hwang [\[1\]](#ref-blitzstein2019introduction)
 - Hastie et al. [\[7\]](#ref-hastie2009elements)
-- James et al. [\[8\]](#ref-james2021islr2e)
-- Amir Dembo and Kevin Ross, [*Stochastic Processes*](https://adembo.su.domains/math-136/nnotes.pdf) lecture notes (Dembo and Ross [\[9\]](#ref-dembo-notes), Stanford MATH 136 / STAT 219)
+- Texts for computer scientists and data scientists:
+  - Baron [\[8\]](#ref-baron2019probability), which develops probability and statistics with Monte Carlo methods
+  - Forsyth [\[9\]](#ref-forsyth2018probability), which emphasizes data representation, exploratory plots, and machine learning tools
+  - Johnson [\[10\]](#ref-johnson2003probability), a text with simulation and discrete decision theory
+  - Mitzenmacher and Upfal [\[11\]](#ref-mitzenmacher2017probability), which applies probability to randomized algorithms and data analysis
+  - Lehman et al. [\[12\]](#ref-lehman2017mathematics), whose probability chapters (free online) cover [conditional probability](probability-basics.llms.md#def-conditional-prob), [random variables](random-variables.llms.md#def-random-variable), [expectation](expectation.llms.md#def-expectation), and [deviations](variance-covariance.llms.md#def-deviation)
+  - Wasserman [\[13\]](#ref-wasserman2004all), a concise course in statistical inference, whose first chapters cover probability, random variables, and expectation
+  - Downey [\[14\]](#ref-downey2025think), a free online text that teaches probability and statistics with Python simulation
+- James et al. [\[15\]](#ref-james2021islr2e)
+- Amir Dembo and Kevin Ross, [*Stochastic Processes*](https://adembo.su.domains/math-136/nnotes.pdf) lecture notes (Dembo and Ross [\[16\]](#ref-dembo-notes), Stanford MATH 136 / STAT 219)
 - Amir Dembo, [*Probability Theory*](https://web.stanford.edu/~montanar/TEACHING/Stat310B/NOTES/amir_notes.pdf) lecture notes (Stanford STAT 310 / MATH 230, the measure-theoretic sequel to this material; used in STATS 310B)
 - John Duchi, [*Lecture Notes on Statistics and Information Theory*](https://web.stanford.edu/class/stats311/) (Stanford STATS 311), which develops entropy and divergences beyond the definitions here
 - Morrison Lab’s [*Regression Models for Epidemiology*](https://morrison-lab.github.io/rme/), which applies this material to regression and survival analysis
@@ -96,9 +104,37 @@ T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning
 
 \[8\]
 
-G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+M. Baron, *Probability and statistics for computer scientists*, 3rd ed. Chapman and Hall/CRC, 2019. Available: <https://www.routledge.com/Probability-and-Statistics-for-Computer-Scientists/Baron/p/book/9781138044487>
 
 \[9\]
+
+D. Forsyth, *Probability and statistics for computer science*. Springer, 2018. doi: [10.1007/978-3-319-64410-3](https://doi.org/10.1007/978-3-319-64410-3).
+
+\[10\]
+
+J. L. Johnson, *Probability and statistics for computer science*. Wiley-Interscience, 2003.
+
+\[11\]
+
+M. Mitzenmacher and E. Upfal, *Probability and computing: Randomization and probabilistic techniques in algorithms and data analysis*, 2nd ed. Cambridge University Press, 2017. Available: <https://www.cambridge.org/9781107154889>
+
+\[12\]
+
+E. Lehman, F. T. Leighton, and A. R. Meyer, *Mathematics for computer science*. MIT OpenCourseWare, 2017. Available: <https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook_pdf/>
+
+\[13\]
+
+L. Wasserman, *All of statistics: A concise course in statistical inference*. Springer, 2004. doi: [10.1007/978-0-387-21736-9](https://doi.org/10.1007/978-0-387-21736-9).
+
+\[14\]
+
+A. B. Downey, *Think stats: Exploratory data analysis*, 3rd ed. O’Reilly Media, 2025. Available: <https://allendowney.github.io/ThinkStats/>
+
+\[15\]
+
+G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+
+\[16\]
 
 A. Dembo and K. Ross, “Stochastic processes.” Stanford University, 2021. Available: <https://adembo.su.domains/math-136/nnotes.pdf>
 
