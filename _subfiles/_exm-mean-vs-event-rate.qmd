@@ -2,7 +2,7 @@
 #### Calculating expected counts from event rates
 
 Suppose a city records a disease event rate of $\rate = 0.05$ cases per person-year.
-For a subpopulation with an exposure magnitude of $t = 100$ person-years,
+For a [subpopulation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation) with an exposure magnitude of $t = 100$ person-years,
 the expected count of cases is, by @thm-mean-vs-event-rate:
 
 $$
