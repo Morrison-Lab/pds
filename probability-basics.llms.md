@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 00:51:35 (PST)
+Last modified: 2026-12-04 11:30:45 (PST)
 
 # 1 Defining probabilities
 
@@ -912,7 +912,7 @@ brFP = (brN - brSick) * (1 - brSpec)
 
 > **TIP:**
 >
-> Silver [\[19\]](#ref-silver2012signal), a book for a general audience, uses [Bayes’ theorem](#thm-bayes) to update forecasts of weather, elections, sports and the economy as new [evidence](#sol-bayes) arrives.
+> Silver [\[19\]](#ref-silver2012signal), a book for a general audience, uses [Bayes’ theorem](#thm-bayes) to update forecasts in many fields as new [evidence](#sol-bayes) arrives.
 
 > **TIP:**
 >
