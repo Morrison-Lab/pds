@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 23:48:41 (PST)
+Last modified: 2026-12-04 00:51:35 (PST)
 
 # 1 Defining probabilities
 
@@ -913,6 +913,10 @@ brFP = (brN - brSick) * (1 - brSpec)
 > **TIP:**
 >
 > Silver [\[19\]](#ref-silver2012signal), a book for a general audience, uses [Bayes’ theorem](#thm-bayes) to update forecasts of weather, elections, sports and the economy as new [evidence](#sol-bayes) arrives.
+
+> **TIP:**
+>
+> Peter Hammond’s lecture notes for a mathematics course for economics graduate students (<https://web.stanford.edu/~hammond/pjhLects.html>) include two parts on [probability](#def-probability): [Part A](https://web.stanford.edu/~hammond/Probab20A.pdf) and [Part B](https://web.stanford.edu/~hammond/Probab20B.pdf).
 
 # Definitions on this page
 
