@@ -128,7 +128,7 @@ and the [central limit theorem](#thm-clt) in Chapter 4.
 
 ::: {.callout-tip title="Courses at Western Washington University"}
 - [EECE 502, Random Processes](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=167016)
-  covers [convergence](#def-convergence-in-probability) of sequences of [random variables](random-variables.qmd#def-random-variable),
+  covers [convergence](#def-convergence-in-probability) of [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of [random variables](random-variables.qmd#def-random-variable),
   [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) [mean squared error](loss-risk.qmd#def-squared-error-risk) estimation, <!-- check-term-links: allow: "estimation" here names the engineering method, not a defined estimator -->
   and Markov processes.
 :::
