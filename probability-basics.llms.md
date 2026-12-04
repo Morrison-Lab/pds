@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 16:53:37 (PST)
+Last modified: 2026-12-03 23:48:41 (PST)
 
 # 1 Defining probabilities
 
@@ -910,6 +910,10 @@ brFP = (brN - brSick) * (1 - brSpec)
 >
 > Evans and Rosenthal’s free textbook [\[18\]](#ref-evans2010probability) covers [probability](#def-probability) models, [conditional probability](#def-conditional-prob) and independence in Chapter 1.
 
+> **TIP:**
+>
+> Silver [\[19\]](#ref-silver2012signal), a book for a general audience, uses [Bayes’ theorem](#thm-bayes) to update forecasts of weather, elections, sports and the economy as new [evidence](#sol-bayes) arrives.
+
 # Definitions on this page
 
 - [Definition 1 (Instruction)](#def-instruction)
@@ -1002,5 +1006,9 @@ K. Lange, *Applied probability*, 3rd ed. in Springer texts in statistics. Spring
 \[18\]
 
 M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
+
+\[19\]
+
+N. Silver, *The signal and the noise: Why so many predictions fail—but some don’t*. Penguin Press, 2012. Available: <https://www.penguinrandomhouse.com/books/305826/the-signal-and-the-noise-by-nate-silver/>
 
 Back to top
