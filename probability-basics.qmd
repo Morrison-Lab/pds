@@ -274,6 +274,12 @@ Evans and Rosenthal's free textbook [@evans2010probability] covers [probability]
 and independence in Chapter 1.
 :::
 
+::: {.callout-tip title="Another explanation"}
+@silver2012signal, a book for a general audience, uses [Bayes' theorem](#thm-bayes)
+to update forecasts of weather, elections, sports and the economy
+as new [evidence](#sol-bayes) arrives.
+:::
+
 
 # References {.unnumbered}
 
