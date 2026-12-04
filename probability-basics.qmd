@@ -290,7 +290,7 @@ and [Part B](https://web.stanford.edu/~hammond/Probab20B.pdf).
 
 ::: {.callout-tip title="Courses at Western Washington University"}
 - [MATH 341, Probability and Statistical Inference](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164353)
-  covers [probability](#def-probability) for discrete and continuous [distributions](random-variables.qmd#def-distribution),
+  covers [probability](#def-probability) for [discrete](random-variables.qmd#def-discrete-rv) and [continuous](random-variables.qmd#def-continuous-rv) [distributions](random-variables.qmd#def-distribution),
   then [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and hypothesis testing.
 - [EECE 346, Probability and Statistics for Electrical and Computer Engineering](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=166947)
   covers [probability](#def-probability) models,
