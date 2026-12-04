@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 11:30:45 (PST)
+Last modified: 2026-12-04 15:26:35 (PST)
 
 > **NOTE:**
 >
@@ -31,7 +31,7 @@ Last modified: 2026-12-04 11:30:45 (PST)
 > | Negative binomial | Mixtures of Poisson distributions, counts of non-events until a given number of events occurs |
 > | [Normal (Gaussian)](random-variables.llms.md#def-normal) | Continuous outcomes without a more specific distribution |
 > | [Multivariate normal](multivariate-gaussian.llms.md) | Vectors of continuous outcomes |
-> | [Mixtures](#sec-mixture) | Outcomes from a population of unobserved subpopulations |
+> | [Mixtures](#sec-mixture) | Outcomes from a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of unobserved [subpopulation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation)s |
 > | [Exponential](random-variables.llms.md#def-exponential) | Time to event outcomes |
 > | [Gamma](#def-gamma) | Time to event outcomes |
 > | Weibull | Time to event outcomes |
@@ -481,7 +481,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 8 (Calculating expected counts from event rates)** Suppose a city records a disease event rate of ${\lambda}= 0.05$ cases per person-year. For a subpopulation with an exposure magnitude of $t = 100$ person-years, the expected count of cases is, by [Theorem 6](#thm-mean-vs-event-rate):
+> **Example 8 (Calculating expected counts from event rates)** Suppose a city records a disease event rate of ${\lambda}= 0.05$ cases per person-year. For a [subpopulation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation) with an [exposure magnitude](#def-exposure) of $t = 100$ [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), the expected count of cases is, by [Theorem 6](#thm-mean-vs-event-rate):
 >
 > $$\begin{aligned}
 > \mu&= {\lambda}\cdot t && (\text{transformation from event rate to mean}) \\
@@ -1175,7 +1175,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> *Remark*. [Theorem 16](#thm-mixture-two-stage) describes how to generate a draw from a mixture: first draw a component label $C$ with $\mathbb{P}(C = c) = w_c$, then draw $X$ from the component density ${\mathbb{p}_C}$. In applications, $C$ is often an unobserved subpopulation, such as a disease subtype. Mixtures of multivariate densities, such as mixtures of [multivariate normal densities](multivariate-gaussian.llms.md#def-mvn) (Gaussian mixture models), work the same way, with $p$-variable densities in place of densities on $\mathbb{R}$.
+> *Remark*. [Theorem 16](#thm-mixture-two-stage) describes how to generate a draw from a mixture: first draw a component label $C$ with $\mathbb{P}(C = c) = w_c$, then draw $X$ from the component density ${\mathbb{p}_C}$. In applications, $C$ is often an unobserved [subpopulation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation), such as a disease subtype. Mixtures of multivariate densities, such as mixtures of [multivariate normal densities](multivariate-gaussian.llms.md#def-mvn) (Gaussian mixture models), work the same way, with $p$-variable densities in place of densities on $\mathbb{R}$.
 
 > **NOTE:**
 >

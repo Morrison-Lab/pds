@@ -367,7 +367,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-04 11:30:45 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 15:26:35 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -429,7 +429,7 @@ Table&nbsp;1: Distributions typically used for outcome models
 </tr>
 <tr class="even">
 <td><a href="#/sec-mixture">Mixtures</a></td>
-<td>Outcomes from a population of unobserved subpopulations</td>
+<td>Outcomes from a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population">population</a> of unobserved <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation">subpopulation</a>s</td>
 </tr>
 <tr class="odd">
 <td><a href="./random-variables.html#def-exponential">Exponential</a></td>
@@ -1066,7 +1066,7 @@ Table&nbsp;3: Examples of exposure units
 <section class="slide level2">
 
 <div id="exm-mean-vs-event-rate" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Calculating expected counts from event rates)</strong></span> Suppose a city records a disease event rate of <span class="math inline">\({\lambda}= 0.05\)</span> cases per person-year. For a subpopulation with an exposure magnitude of <span class="math inline">\(t = 100\)</span> person-years, the expected count of cases is, by <a href="#/thm-mean-vs-event-rate" class="quarto-xref">Theorem&nbsp;6</a>:</p>
+<p><span class="theorem-title"><strong>Example 8 (Calculating expected counts from event rates)</strong></span> Suppose a city records a disease event rate of <span class="math inline">\({\lambda}= 0.05\)</span> cases per person-year. For a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation">subpopulation</a> with an <a href="#/def-exposure">exposure magnitude</a> of <span class="math inline">\(t = 100\)</span> <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years">person-years</a>, the expected count of cases is, by <a href="#/thm-mean-vs-event-rate" class="quarto-xref">Theorem&nbsp;6</a>:</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mu&amp;= {\lambda}\cdot t &amp;&amp; (\text{transformation from event rate to mean}) \\
@@ -1881,7 +1881,7 @@ f(t)
 <p>And <span class="math inline">\({\mathbb{p}_{\text{mix}}} \ge 0\)</span>, as a sum of non-negative terms, so <span class="math inline">\({\mathbb{p}_{\text{mix}}}\)</span> is a <a href="./random-variables.html#def-pdf">density</a> of <span class="math inline">\(X\)</span>.</p>
 </div>
 <aside class="notes proof remark">
-<p><span class="proof-title"><em>Remark</em>. </span><a href="#/thm-mixture-two-stage" class="quarto-xref">Theorem&nbsp;16</a> describes how to generate a draw from a mixture: first draw a component label <span class="math inline">\(C\)</span> with <span class="math inline">\(\mathbb{P}(C = c) = w_c\)</span>, then draw <span class="math inline">\(X\)</span> from the component density <span class="math inline">\({\mathbb{p}_C}\)</span>. In applications, <span class="math inline">\(C\)</span> is often an unobserved subpopulation, such as a disease subtype. Mixtures of multivariate densities, such as mixtures of <a href="./multivariate-gaussian.html#def-mvn">multivariate normal densities</a> (Gaussian mixture models), work the same way, with <span class="math inline">\(p\)</span>-variable densities in place of densities on <span class="math inline">\(\mathbb{R}\)</span>.</p>
+<p><span class="proof-title"><em>Remark</em>. </span><a href="#/thm-mixture-two-stage" class="quarto-xref">Theorem&nbsp;16</a> describes how to generate a draw from a mixture: first draw a component label <span class="math inline">\(C\)</span> with <span class="math inline">\(\mathbb{P}(C = c) = w_c\)</span>, then draw <span class="math inline">\(X\)</span> from the component density <span class="math inline">\({\mathbb{p}_C}\)</span>. In applications, <span class="math inline">\(C\)</span> is often an unobserved <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation">subpopulation</a>, such as a disease subtype. Mixtures of multivariate densities, such as mixtures of <a href="./multivariate-gaussian.html#def-mvn">multivariate normal densities</a> (Gaussian mixture models), work the same way, with <span class="math inline">\(p\)</span>-variable densities in place of densities on <span class="math inline">\(\mathbb{R}\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
