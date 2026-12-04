@@ -277,7 +277,7 @@ and independence in Chapter 1.
 ::: {.callout-tip title="More lecture notes"}
 Peter Hammond's lecture notes for a mathematics course for economics graduate students
 (<https://web.stanford.edu/~hammond/pjhLects.html>)
-include two parts on probability:
+include two parts on [probability](#def-probability):
 [Part A](https://web.stanford.edu/~hammond/Probab20A.pdf)
 and [Part B](https://web.stanford.edu/~hammond/Probab20B.pdf).
 :::
