@@ -274,6 +274,14 @@ Evans and Rosenthal's free textbook [@evans2010probability] covers [probability]
 and independence in Chapter 1.
 :::
 
+::: {.callout-tip title="More lecture notes"}
+Peter Hammond's lecture notes for a mathematics course for economics graduate students
+(<https://web.stanford.edu/~hammond/pjhLects.html>)
+include two parts on probability:
+[Part A](https://web.stanford.edu/~hammond/Probab20A.pdf)
+and [Part B](https://web.stanford.edu/~hammond/Probab20B.pdf).
+:::
+
 
 # References {.unnumbered}
 
