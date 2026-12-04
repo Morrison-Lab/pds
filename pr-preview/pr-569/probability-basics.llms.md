@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 23:48:43 (PST)
+Last modified: 2026-12-04 00:08:07 (PST)
 
 # 1 Defining probabilities
 
@@ -912,6 +912,10 @@ brFP = (brN - brSick) * (1 - brSpec)
 
 > **TIP:**
 >
+> Silver [\[19\]](#ref-silver2012signal), a book for a general audience, uses [Bayes’ theorem](#thm-bayes) to update forecasts of weather, elections, sports and the economy as new [evidence](#sol-bayes) arrives.
+
+> **TIP:**
+>
 > Peter Hammond’s lecture notes for a mathematics course for economics graduate students (<https://web.stanford.edu/~hammond/pjhLects.html>) include two parts on [probability](#def-probability): [Part A](https://web.stanford.edu/~hammond/Probab20A.pdf) and [Part B](https://web.stanford.edu/~hammond/Probab20B.pdf).
 
 # Definitions on this page
@@ -1006,5 +1010,9 @@ K. Lange, *Applied probability*, 3rd ed. in Springer texts in statistics. Spring
 \[18\]
 
 M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
+
+\[19\]
+
+N. Silver, *The signal and the noise: Why so many predictions fail—but some don’t*. Penguin Press, 2012. Available: <https://www.penguinrandomhouse.com/books/305826/the-signal-and-the-noise-by-nate-silver/>
 
 Back to top
