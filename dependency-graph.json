@@ -1437,7 +1437,7 @@
    "page": "entropy",
    "div": "def-surprisal",
    "kind": "def",
-   "title": "Surprisal (**self-information**, **information content**)",
+   "title": "Surprisal (**self-information**, **information content**, **Shannon information content**)",
    "external": false
   },
   {
@@ -4153,6 +4153,10 @@
   [
    "pds/entropy#def-surprisal",
    "ids/entropy#def-nat"
+  ],
+  [
+   "pds/entropy#def-surprisal",
+   "mds/algebra-exponentials#def-logarithm"
   ],
   [
    "pds/entropy#def-surprisal",
