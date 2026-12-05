@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 15:26:35 (PST)
+Last modified: 2026-12-04 16:30:18 (PST)
 
 # 1 The Central Limit Theorem
 
@@ -745,6 +745,10 @@ Last modified: 2026-12-04 15:26:35 (PST)
 > **TIP:**
 >
 > Evans and Rosenthal’s free textbook [\[15\]](#ref-evans2010probability) covers sampling, the [law of large numbers](#thm-wlln) and the [central limit theorem](#thm-clt) in Chapter 4.
+
+> **TIP:**
+>
+> - [EECE 502, Random Processes](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=167016) covers [convergence](#def-convergence-in-probability) of [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of [random variables](random-variables.llms.md#def-random-variable), [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) [mean squared error](loss-risk.llms.md#def-squared-error-risk) estimation, and Markov processes.
 
 # Definitions on this page
 

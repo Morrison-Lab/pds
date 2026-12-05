@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 15:26:35 (PST)
+Last modified: 2026-12-04 16:30:18 (PST)
 
 > **NOTE:**
 >
@@ -1992,6 +1992,10 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > **TIP:**
 >
 > Evans and Rosenthal’s free textbook [\[26\]](#ref-evans2010probability) covers [random variables](#def-random-variable) in Chapter 2.
+
+> **TIP:**
+>
+> - [MATH 441, Probability](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164374) covers [discrete](#def-discrete-rv) and [continuous random variables](#def-continuous-rv), [moment generating functions](variance-covariance.llms.md#def-mgf), [joint distributions](#def-joint-distribution), and the [normal](#def-normal), chi-square, [gamma](distributions.llms.md#def-gamma), t, and F [distributions](#def-distribution), with an emphasis on theory.
 
 # Definitions on this page
 

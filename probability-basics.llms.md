@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 15:26:35 (PST)
+Last modified: 2026-12-04 16:30:18 (PST)
 
 # 1 Defining probabilities
 
@@ -917,6 +917,11 @@ brFP = (brN - brSick) * (1 - brSpec)
 > **TIP:**
 >
 > Peter Hammond’s lecture notes for a mathematics course for economics graduate students (<https://web.stanford.edu/~hammond/pjhLects.html>) include two parts on [probability](#def-probability): [Part A](https://web.stanford.edu/~hammond/Probab20A.pdf) and [Part B](https://web.stanford.edu/~hammond/Probab20B.pdf).
+
+> **TIP:**
+>
+> - [MATH 341, Probability and Statistical Inference](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164353) covers [probability](#def-probability) for [discrete](random-variables.llms.md#def-discrete-rv) and [continuous](random-variables.llms.md#def-continuous-rv) [distributions](random-variables.llms.md#def-distribution), then [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and hypothesis testing.
+> - [EECE 346, Probability and Statistics for Electrical and Computer Engineering](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=166947) covers [probability](#def-probability) models, [conditional probability](#def-conditional-prob), [Bayes’ theorem](#thm-bayes), and [random variables](random-variables.llms.md#def-random-variable), with applications in electrical and computer engineering.
 
 # Definitions on this page
 
