@@ -25,6 +25,6 @@ $$
 &= \sum_{x \in \rangef{X}} g(x) \cd \P(X=x) && \text{(LOTUS)} \\
 &= -\sum_{x \in \rangef{X}} \P(X=x) \log \P(X=x). && \text{(definition of } g \text{)}
 \ea
-$$
+$$ {#eq-thm-entropy-discrete}
 
 :::
