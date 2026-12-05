@@ -143,6 +143,15 @@ Each arrow in the following diagram converts one function into the next:
 Evans and Rosenthal's free textbook [@evans2010probability] covers [random variables](#def-random-variable) in Chapter 2.
 :::
 
+::: {.callout-tip title="Courses at Western Washington University"}
+- [MATH 441, Probability](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164374)
+  covers [discrete](#def-discrete-rv) and [continuous random variables](#def-continuous-rv),
+  [moment generating functions](variance-covariance.qmd#def-mgf),
+  [joint distributions](#def-joint-distribution),
+  and the [normal](#def-normal), chi-square, [gamma](distributions.qmd#def-gamma), t, and F [distributions](#def-distribution),
+  with an emphasis on theory.
+:::
+
 
 # References {.unnumbered}
 
