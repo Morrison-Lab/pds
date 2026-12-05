@@ -6,13 +6,7 @@ The **entropy** of a [discrete](random-variables.qmd#def-discrete-rv) or [contin
 [@wikipedia_entropy_information_theory; @cover2006elements, section 8.1],
 when that expectation exists:
 
-$$
-\entropyf{X} \eqdef
-\begin{cases}
-\E{\Surprisalf{X}} & \text{if } X \text{ is discrete,} \\
-\E{\surprisalf{X}} & \text{if } X \text{ is continuous.}
-\end{cases}
-$$
+$$\entropyf{X} \eqdef \E{\surprisalf{X}}.$$ {#eq-def-entropy}
 
 For a [continuous random variable](random-variables.qmd#def-continuous-rv), the entropy is also called the **differential entropy**.
 
