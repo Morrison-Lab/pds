@@ -367,7 +367,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-05 08:43:39 (PST)</p>
+  <p class="date">Last modified: 2026-12-07 13:44:44 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -407,7 +407,7 @@
 <p><span class="theorem-title"><strong>Definition 2 (Surprisal of a value of a continuous random variable)</strong></span> &nbsp;</p>
 <!-- no-graph: the surprisal of x depends on the density of X, so it has no single graph -->
 <p>The <strong>surprisal</strong> of a possible value <span class="math inline">\(x\)</span> of a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a> <span class="math inline">\(X\)</span> with <a href="./random-variables.html#def-pdf">probability density function</a> <span class="math inline">\(\mathbb{p}(X=x)\)</span> and <span class="math inline">\(\mathbb{p}(X=x) &gt; 0\)</span> is</p>
-<p><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}-\log \mathbb{p}(X=x).\]</span></p>
+<p><span id="eqn-0da3ea8f" class="equation-anchor-auto"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}-\log \mathbb{p}(X=x).\]</span></span></p>
 <p>This extends the <a href="#/def-surprisal">surprisal</a> of a value of a <a href="./random-variables.html#def-discrete-rv">discrete random variable</a>, with the <a href="./random-variables.html#def-pdf">density</a> in place of the <a href="./probability-basics.html#def-probability">probability</a>.</p>
 </div>
 </section>
@@ -415,7 +415,7 @@
 
 <div id="exm-surprisal-uniform" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Surprisal of a value of a uniform random variable)</strong></span> Let <span class="math inline">\(X\)</span> be <a href="./random-variables.html#def-uniform">uniformly distributed</a> on the interval from <span class="math inline">\(0\)</span> to <span class="math inline">\(a &gt; 0\)</span>, so that its <a href="./random-variables.html#def-pdf">density</a> is <span class="math inline">\(\mathbb{p}(X=x) = 1/a\)</span> for <span class="math inline">\(x \in (0, a)\)</span>. Every value in the interval has <a href="#/def-surprisal-continuous">surprisal</a></p>
-<p><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log \tfrac{1}{a} = \log a.\]</span></p>
+<p><span id="eqn-298dac27" class="equation-anchor-auto"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log \tfrac{1}{a} = \log a.\]</span></span></p>
 <p>With <span class="math inline">\(a = \tfrac{1}{2}\)</span> and logarithms to base 2, the surprisal of every value is <span class="math inline">\(\log_2 \tfrac{1}{2} = -1\)</span> bit. A density value can exceed <span class="math inline">\(1\)</span>, so unlike the surprisal of a <a href="./random-variables.html#def-discrete-rv">discrete</a> value, it can be negative.</p>
 <!-- no-figure: a single closed-form value -->
 </div>
@@ -432,7 +432,7 @@
 
 <div id="thm-entropy-discrete" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Entropy of a discrete random variable)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-discrete-rv">discrete random variable</a> with <a href="./random-variables.html#def-pmf">probability mass function</a> <span class="math inline">\(\mathbb{P}(X=x)\)</span>. Then</p>
-<p><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = -\sum_{x \in \mathcal{R}(X)} \mathbb{P}(X=x) \log \mathbb{P}(X=x).\]</span></p>
+<p><span id="eqn-00d0c86c" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = -\sum_{x \in \mathcal{R}(X)} \mathbb{P}(X=x) \log \mathbb{P}(X=x).\]</span></span></p>
 <p>A term with <span class="math inline">\(\mathbb{P}(X=x) = 0\)</span> is taken to be <span class="math inline">\(0\)</span>, because <span class="math inline">\(p \log p \to 0\)</span> as <span class="math inline">\(p \to 0\)</span>.</p>
 </div>
 <div class="proof">
@@ -452,12 +452,12 @@
 
 <div id="thm-entropy-continuous" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Entropy of a continuous random variable)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="./random-variables.html#def-pdf">probability density function</a> <span class="math inline">\(\mathbb{p}(X=x)\)</span>. Then</p>
-<p><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = -\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x) \log \mathbb{p}(X=x) \, dx.\]</span></p>
+<p><span id="eqn-d12443a1" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = -\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x) \log \mathbb{p}(X=x) \, dx.\]</span></span></p>
 <p>The integrand is taken to be <span class="math inline">\(0\)</span> where <span class="math inline">\(\mathbb{p}(X=x) = 0\)</span>, because <span class="math inline">\(p \log p \to 0\)</span> as <span class="math inline">\(p \to 0\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(g(x) \stackrel{\text{def}}{=}{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log \mathbb{p}(X=x)\)</span>. Then <a href="./expectation.html#thm-lotus">LOTUS</a> gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-cc2e826a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} &amp;&amp; \text{(definition of entropy)} \\
@@ -465,20 +465,20 @@
 &amp;= \int_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{p}(X=x) \, dx &amp;&amp; \text{(LOTUS)} \\
 &amp;= -\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x) \log \mathbb{p}(X=x) \, dx. &amp;&amp; \text{(definition of } g \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="exm-entropy-uniform" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Entropy of a uniform random variable)</strong></span> Let <span class="math inline">\(X\)</span> be <a href="./random-variables.html#def-uniform">uniformly distributed</a> on the interval from <span class="math inline">\(0\)</span> to <span class="math inline">\(a &gt; 0\)</span>, as in <a href="#/exm-surprisal-uniform" class="quarto-xref">Example&nbsp;2</a>. By <a href="#/thm-entropy-continuous" class="quarto-xref">Theorem&nbsp;2</a>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-772884fb" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}
 &amp;= -\int_0^a \tfrac{1}{a} \log \tfrac{1}{a} \, dx \\
 &amp;= \log a.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Every value has the same <a href="#/def-surprisal-continuous">surprisal</a> <span class="math inline">\(\log a\)</span>, so its <a href="./expectation.html#def-expectation">expectation</a> is also <span class="math inline">\(\log a\)</span>. With <span class="math inline">\(a = \tfrac{1}{2}\)</span> and logarithms to base 2, the <a href="#/def-entropy">entropy</a> is <span class="math inline">\(-1\)</span> bit. The entropy of a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a> can be negative <span class="citation" data-cites="cover2006elements"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, Example 8.1.1</span>.</p>
 <!-- no-figure: a single closed-form value -->
 </div>
@@ -493,23 +493,23 @@
 
 <div id="exm-entropy-coin" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Entropy of a coin flip)</strong></span> Let <span class="math inline">\(X\)</span> be the result of one flip of a coin with <span class="math inline">\(\mathbb{P}(X=1) = \pi\)</span> and <span class="math inline">\(\mathbb{P}(X=0) = 1 - \pi\)</span> (<a href="./random-variables.html#def-bernoulli">Bernoulli distribution</a>). By <a href="#/thm-entropy-discrete" class="quarto-xref">Theorem&nbsp;1</a>, using logarithms to base 2,</p>
-<p><span class="math display">\[H(X) = -\pi\log_2 \pi- (1 - \pi) \log_2 (1 - \pi).\]</span></p>
+<p><span id="eqn-a179dceb" class="equation-anchor-auto"><span class="math display">\[H(X) = -\pi\log_2 \pi- (1 - \pi) \log_2 (1 - \pi).\]</span></span></p>
 <p>For a fair coin, <span class="math inline">\(\pi= 1/2\)</span>, and</p>
-<p><span class="math display">\[
+<p><span id="eqn-3d72a29f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 H(X)
 &amp;= -\tfrac{1}{2} \log_2 \tfrac{1}{2} - \tfrac{1}{2} \log_2 \tfrac{1}{2} \\
 &amp;= \tfrac{1}{2} + \tfrac{1}{2} \\
 &amp;= 1 \text{ bit}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>For a coin that always lands heads, <span class="math inline">\(\pi= 1\)</span>, and</p>
-<p><span class="math display">\[
+<p><span id="eqn-35b5807f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 &amp;= 0.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The outcome is known in advance, so there is no uncertainty to measure. An entropy of <span class="math inline">\(0\)</span> means that all of the probability is on one outcome.</p>
 </div>
 </section>
@@ -517,7 +517,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="thm-entropy-discrete-nonnegative" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Entropy of a discrete random variable is nonnegative)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-discrete-rv">discrete random variable</a>. Then</p>
-<p><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \ge 0.\]</span></p>
+<p><span id="eqn-4390fa26" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \ge 0.\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For each value <span class="math inline">\(x\)</span> with <span class="math inline">\(\mathbb{P}(X=x) &gt; 0\)</span>, the <a href="./probability-basics.html#def-probability">probability</a> satisfies <span class="math inline">\(\mathbb{P}(X=x) \le 1\)</span>, so <span class="math inline">\(\log \mathbb{P}(X=x) \le 0\)</span>. Hence the <a href="#/def-surprisal">surprisal</a> <span class="math inline">\({\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log \mathbb{P}(X=x)\)</span> is nonnegative. The <a href="./expectation.html#def-expectation">expectation of</a> a nonnegative <a href="./random-variables.html#def-random-variable">random variable</a> is nonnegative, so <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} \ge 0\)</span>.</p>
@@ -527,7 +527,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="exm-entropy-degenerate" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Entropy of a random variable that is not random)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-discrete-rv">discrete random variable</a> that takes one value <span class="math inline">\(x_0\)</span> with <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(1\)</span>. By <a href="#/thm-entropy-discrete" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="#/def-entropy">entropy</a> of <span class="math inline">\(X\)</span> is</p>
-<p><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = -1 \cdot \log 1 = 0.\]</span></p>
+<p><span id="eqn-071f32bf" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = -1 \cdot \log 1 = 0.\]</span></span></p>
 <p>The value <span class="math inline">\(0\)</span> is the smallest that <a href="#/thm-entropy-discrete-nonnegative" class="quarto-xref">Theorem&nbsp;3</a> allows, and the fair coin in <a href="#/exm-entropy-coin" class="quarto-xref">Example&nbsp;4</a> has a larger entropy.</p>
 <!-- no-figure: a single closed-form value -->
 </div>
@@ -536,16 +536,16 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="thm-entropy-scaling" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Rescaling changes entropy by the log of the scale)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="#/def-entropy">entropy</a> <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span>, and let <span class="math inline">\(a \ne 0\)</span> be a <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a>. Then</p>
-<p><span class="math display">\[{\mathbb{H}\mathopen{}\left(aX\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + \log \mathopen{}\left|a\right|\mathclose{}.\]</span></p>
+<p><span id="eqn-ea0c5d01" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}\mathopen{}\left(aX\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + \log \mathopen{}\left|a\right|\mathclose{}.\]</span></span></p>
 <p><span class="citation" data-cites="cover2006elements"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, Theorem 8.6.4</span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(Y \stackrel{\text{def}}{=}aX\)</span>. The <a href="./random-variables.html#def-pdf">density</a> of <span class="math inline">\(Y\)</span> is</p>
-<p><span class="math display">\[\mathbb{p}(Y=y) = \frac{1}{\mathopen{}\left|a\right|\mathclose{}} {\mathbb{p}\mathopen{}\left(X = \frac{y}{a}\right)\mathclose{}}.\]</span></p>
+<p><span id="eqn-3d2c1ccb" class="equation-anchor-auto"><span class="math display">\[\mathbb{p}(Y=y) = \frac{1}{\mathopen{}\left|a\right|\mathclose{}} {\mathbb{p}\mathopen{}\left(X = \frac{y}{a}\right)\mathclose{}}.\]</span></span></p>
 <p>At the value <span class="math inline">\(y = ax\)</span>, the density of <span class="math inline">\(Y\)</span> is therefore <span class="math inline">\(1/\mathopen{}\left|a\right|\mathclose{}\)</span> times the density of <span class="math inline">\(X\)</span> at <span class="math inline">\(x\)</span>. That relation holds at every value <span class="math inline">\(x\)</span>, so it holds between the <a href="./random-variables.html#def-random-variable">random variables</a>. Taking <span class="math inline">\(-\log\)</span> of both sides turns this relation into one between <a href="#/def-surprisal">surprisals</a>:</p>
-<p><span class="math display">\[{\mathbb{s}\mathopen{}\left(aX\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(X\right)\mathclose{}} + \log \mathopen{}\left|a\right|\mathclose{}.\]</span></p>
+<p><span id="eqn-671e3497" class="equation-anchor-auto"><span class="math display">\[{\mathbb{s}\mathopen{}\left(aX\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(X\right)\mathclose{}} + \log \mathopen{}\left|a\right|\mathclose{}.\]</span></span></p>
 <p>Hence</p>
-<p><span class="math display">\[
+<p><span id="eqn-4d249ead" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(aX\right)\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(aX\right)\mathclose{}}\right]\mathclose{}} &amp;&amp; \text{(definition of entropy)} \\
@@ -553,30 +553,30 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 &amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} + \log \mathopen{}\left|a\right|\mathclose{} &amp;&amp; \text{(linearity of expectation)} \\
 &amp;= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + \log \mathopen{}\left|a\right|\mathclose{}. &amp;&amp; \text{(definition of entropy)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="thm-entropy-shift" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (Shifting does not change entropy)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="#/def-entropy">entropy</a> <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span>, and let <span class="math inline">\(c\)</span> be a <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a>. Then</p>
-<p><span class="math display">\[{\mathbb{H}\mathopen{}\left(X + c\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}.\]</span></p>
+<p><span id="eqn-b505e9c5" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X + c\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}.\]</span></span></p>
 <p><span class="citation" data-cites="cover2006elements"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, Theorem 8.6.3</span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(Y \stackrel{\text{def}}{=}X + c\)</span>. The <a href="./random-variables.html#def-pdf">density</a> of <span class="math inline">\(Y\)</span> is</p>
-<p><span class="math display">\[\mathbb{p}(Y=y) = \mathbb{p}(X=y-c).\]</span></p>
+<p><span id="eqn-4835f943" class="equation-anchor-auto"><span class="math display">\[\mathbb{p}(Y=y) = \mathbb{p}(X=y-c).\]</span></span></p>
 <p>At the value <span class="math inline">\(y = x + c\)</span>, the density of <span class="math inline">\(Y\)</span> therefore matches the density of <span class="math inline">\(X\)</span> at <span class="math inline">\(x\)</span>. That relation holds at every value <span class="math inline">\(x\)</span>, so it holds between the <a href="./random-variables.html#def-random-variable">random variables</a>. So the <a href="#/def-surprisal">surprisal</a> of <span class="math inline">\(X + c\)</span> matches the surprisal of <span class="math inline">\(X\)</span>:</p>
-<p><span class="math display">\[{\mathbb{s}\mathopen{}\left(X + c\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}.\]</span></p>
+<p><span id="eqn-1e34363d" class="equation-anchor-auto"><span class="math display">\[{\mathbb{s}\mathopen{}\left(X + c\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}.\]</span></span></p>
 <p>Hence</p>
-<p><span class="math display">\[
+<p><span id="eqn-4f16f077" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(X + c\right)\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X + c\right)\mathclose{}}\right]\mathclose{}} &amp;&amp; \text{(definition of entropy)} \\
 &amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} &amp;&amp; \text{(surprisal of } X + c \text{)} \\
 &amp;= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. &amp;&amp; \text{(definition of entropy)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
@@ -592,19 +592,19 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="thm-entropy-quantization" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Entropy of a quantized random variable)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a> whose <a href="./random-variables.html#def-pdf">density</a> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous">continuous</a> and is <span class="math inline">\(0\)</span> outside a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-bounded">bounded</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-interval">interval</a>. For a bin width <span class="math inline">\(\Delta &gt; 0\)</span>, let <span class="math inline">\(X^\Delta\)</span> be the <a href="./random-variables.html#def-discrete-rv">discrete random variable</a> that equals <span class="math inline">\(i\)</span> when <span class="math inline">\(i\Delta \le X &lt; (i+1)\Delta\)</span>. Then</p>
-<p><span class="math display">\[{\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta \to {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \quad \text{as } \Delta \to 0.\]</span></p>
+<p><span id="eqn-4fdcce9e" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta \to {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \quad \text{as } \Delta \to 0.\]</span></span></p>
 <p><span class="citation" data-cites="cover2006elements"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, Theorem 8.3.1</span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Only <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set">finitely many</a> bins meet the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-bounded">bounded</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-interval">interval</a>, so <span class="math inline">\({\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}}\)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set">finite</a> <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> over those bins. Because the <a href="./random-variables.html#def-pdf">density</a> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous">continuous</a>, in every bin it takes the value <span class="math inline">\(\mathbb{P}(i\Delta \le X &lt; (i+1)\Delta)/\Delta\)</span> at some point <span class="math inline">\(x_i\)</span> of that bin. If the density is <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function">constant</a> on the bin, any point of the bin takes that value. Otherwise <span class="math inline">\(\mathbb{P}(i\Delta \le X &lt; (i+1)\Delta)/\Delta\)</span> equals <span class="math inline">\(\frac{1}{\Delta}\int_{i\Delta}^{(i+1)\Delta} \mathbb{p}(X=x)\,dx\)</span>, the density’s <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> over the bin divided by the bin’s width, so the value lies strictly between the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum">minimum</a> and the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum">maximum</a> of the density on the closed bin, so by <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous">continuity</a> the density takes it at a point strictly between the two, which is inside the bin. By the choice of <span class="math inline">\(x_i\)</span>, the <a href="./random-variables.html#def-pmf">probability mass</a> of <span class="math inline">\(X^\Delta\)</span> at <span class="math inline">\(i\)</span> is <span class="math inline">\(\mathbb{P}(X^\Delta = i) = \mathbb{p}(X=x_i)\,\Delta\)</span>. By <a href="#/thm-entropy-discrete" class="quarto-xref">Theorem&nbsp;1</a>, with each sum over the bins of positive <a href="./probability-basics.html#def-probability">probability</a> (a bin of probability <span class="math inline">\(0\)</span> adds nothing to the <a href="#/def-entropy">entropy</a>),</p>
-<p><span class="math display">\[
+<p><span id="eqn-5deaaa8f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}}
 &amp;= -\sum_i \mathbb{p}(X=x_i)\,\Delta \log \mathopen{}\left(\mathbb{p}(X=x_i)\,\Delta\right)\mathclose{} \\
 &amp;= -\sum_i \Delta\, \mathbb{p}(X=x_i) \log \mathbb{p}(X=x_i) - \sum_i \mathbb{p}(X=x_i)\,\Delta \log \Delta &amp;&amp; \text{(log of a product)} \\
 &amp;= -\sum_i \Delta\, \mathbb{p}(X=x_i) \log \mathbb{p}(X=x_i) - \log \Delta. &amp;&amp; \text{(the masses sum to } 1 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Adding <span class="math inline">\(\log \Delta\)</span> to both sides leaves the first sum. A bin of probability <span class="math inline">\(0\)</span> has density <span class="math inline">\(0\)</span> throughout, because a continuous density is never negative, so that bin adds <span class="math inline">\(0\)</span> to this sum too, by the convention <span class="math inline">\(0 \log 0 = 0\)</span> of <a href="#/thm-entropy-continuous" class="quarto-xref">Theorem&nbsp;2</a>. The sum is therefore a <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-sum">Riemann sum</a> for <span class="math inline">\(-\int \mathbb{p}(X=x) \log \mathbb{p}(X=x)\, dx\)</span> over the bounded interval, with mesh <span class="math inline">\(\Delta\)</span> (the bin grid need not line up with where the interval starts and ends, because the density is <span class="math inline">\(0\)</span> outside it), whose <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand">integrand</a> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous">continuous</a>. By <a href="#/thm-entropy-continuous" class="quarto-xref">Theorem&nbsp;2</a>, the value of that integral is <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span>, and a Riemann sum <a href="https://morrison-lab.github.io/mds/calculus-integration.html#thm-riemann-general">converges</a> to its <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">Riemann integral</a> as <span class="math inline">\(\Delta \to 0\)</span>.</p>
 </div>
 </section>
@@ -612,11 +612,11 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="cor-entropy-quantization-diverges" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Entropy of a quantized random variable grows without bound)</strong></span> In the setting of <a href="#/thm-entropy-quantization" class="quarto-xref">Theorem&nbsp;6</a>, the <a href="#/def-entropy">entropy</a> of the quantized variable tends to <span class="math inline">\(\infty\)</span> as the bin width shrinks:</p>
-<p><span class="math display">\[{\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} \to \infty \quad \text{as } \Delta \to 0.\]</span></p>
+<p><span id="eqn-9c3f9915" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} \to \infty \quad \text{as } \Delta \to 0.\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-entropy-quantization" class="quarto-xref">Theorem&nbsp;6</a>, <span class="math inline">\({\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta \to {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span> as <span class="math inline">\(\Delta \to 0\)</span>. Moving <span class="math inline">\(\log \Delta\)</span> to the other side,</p>
-<p><span class="math display">\[{\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} = \mathopen{}\left({\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta\right)\mathclose{} - \log \Delta.\]</span></p>
+<p><span id="eqn-cee1b590" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} = \mathopen{}\left({\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta\right)\mathclose{} - \log \Delta.\]</span></span></p>
 <p>The first quantity on the right tends to <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span>, not <span class="math inline">\(\pm\infty\)</span>: the <a href="./random-variables.html#def-pdf">density</a> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous">continuous</a> and <span class="math inline">\(0\)</span> outside a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-bounded">bounded</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-interval">interval</a>, so <span class="math inline">\(-\mathbb{p}(X=x) \log \mathbb{p}(X=x)\)</span> is continuous there, with the convention <span class="math inline">\(0 \log 0 = 0\)</span>, and a <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous">continuous function</a> has an <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> over a bounded interval. Also, <span class="math inline">\(-\log \Delta \to \infty\)</span> as <span class="math inline">\(\Delta \to 0\)</span>, so <span class="math inline">\({\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} \to \infty\)</span>.</p>
 </div>
 </section>
@@ -624,7 +624,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="exm-entropy-quantized-uniform" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Quantizing a uniform random variable)</strong></span> Let <span class="math inline">\(X\)</span> be <a href="./random-variables.html#def-uniform">uniformly distributed</a> between <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, and let the bin width be <span class="math inline">\(\Delta = 1/n\)</span> for a positive whole number <span class="math inline">\(n\)</span>. Then <span class="math inline">\(X^\Delta\)</span> takes each of <span class="math inline">\(n\)</span> values with <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(1/n\)</span>, so by <a href="#/thm-entropy-discrete" class="quarto-xref">Theorem&nbsp;1</a>, its <a href="#/def-entropy">entropy</a> is</p>
-<p><span class="math display">\[{\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} = -n \cdot \tfrac{1}{n} \log \tfrac{1}{n} = \log n = -\log \Delta.\]</span></p>
+<p><span id="eqn-2f762407" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} = -n \cdot \tfrac{1}{n} \log \tfrac{1}{n} = \log n = -\log \Delta.\]</span></span></p>
 <p>Hence <span class="math inline">\({\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta = 0\)</span>, which equals <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 0\)</span>. The <a href="./random-variables.html#def-pdf">density</a> of <span class="math inline">\(X\)</span> jumps at <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, so it is not <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous">continuous</a>, and <a href="#/thm-entropy-quantization" class="quarto-xref">Theorem&nbsp;6</a> does not apply as stated. Its conclusion still holds here, because the density takes one value on every bin. Measured in <a href="https://morrison-lab.github.io/ids/entropy.html#def-bit">bits</a>, with <span class="math inline">\(n = 2^k\)</span>, the entropy is <span class="math inline">\(k\)</span>. It tends to <span class="math inline">\(\infty\)</span> as <span class="math inline">\(k\)</span> grows <span class="citation" data-cites="cover2006elements"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, Example 8.3.1</span>, which agrees with <a href="#/cor-entropy-quantization-diverges" class="quarto-xref">Corollary&nbsp;1</a>.</p>
 <!-- no-figure: closed-form values -->
 </div>
@@ -639,7 +639,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="def-surprisal-under" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Surprisal under a mass function or density)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a>, and let <span class="math inline">\(q\)</span> be a <a href="./random-variables.html#def-pmf">probability mass function</a> or <a href="./random-variables.html#def-pdf">density</a> on the possible values of <span class="math inline">\(X\)</span>. The <strong>surprisal under <span class="math inline">\(q\)</span></strong> of a possible value <span class="math inline">\(x\)</span> of <span class="math inline">\(X\)</span> is</p>
-<p><span class="math display">\[{\mathbb{s}_{q}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}-\log q(x),\]</span></p>
+<p><span id="eqn-3c6c2648" class="equation-anchor-auto"><span class="math display">\[{\mathbb{s}_{q}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}-\log q(x),\]</span></span></p>
 <p>with <span class="math inline">\(-\log 0 \stackrel{\text{def}}{=}\infty\)</span>. It is the <a href="#/def-surprisal">surprisal</a> (or its <a href="#/def-surprisal-continuous">continuous</a> form) that <span class="math inline">\(x\)</span> would have if <span class="math inline">\(q\)</span> were the <a href="./random-variables.html#def-pmf">mass function</a> or density of <span class="math inline">\(X\)</span>, whether or not it is. Evaluating <span class="math inline">\({\mathbb{s}_{q}\mathopen{}\left(\cdot\right)\mathclose{}}\)</span> at <span class="math inline">\(X\)</span> itself gives the <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\({\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}}\)</span>, whose value is <span class="math inline">\({\mathbb{s}_{q}\mathopen{}\left(x\right)\mathclose{}}\)</span> when <span class="math inline">\(X = x\)</span>.</p>
 </div>
 </section>
@@ -649,12 +649,12 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 <p><span class="theorem-title"><strong>Example 8 (Surprisal of a fair coin’s values under a biased coin’s mass function)</strong></span> &nbsp;</p>
 <!-- no-figure: the example computes four numbers -->
 <p>Let <span class="math inline">\(X\)</span> be a fair coin flip, with <span class="math inline">\(X = 1\)</span> for heads and <span class="math inline">\(X = 0\)</span> for tails, so <span class="math inline">\(X\)</span> has <a href="./random-variables.html#def-pmf">mass function</a> <span class="math inline">\(p\)</span> with <span class="math inline">\(p(1) = p(0) = \tfrac{1}{2}\)</span>. Let <span class="math inline">\(q\)</span> be the mass function of the biased coin in <a href="#/exm-surprisal-coin" class="quarto-xref">Example&nbsp;1</a>, with <span class="math inline">\(q(1) = \tfrac{1}{4}\)</span> and <span class="math inline">\(q(0) = \tfrac{3}{4}\)</span>. Using <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> to <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-power-base">base</a> 2, so that <a href="#/def-surprisal">surprisal</a> is measured in <a href="https://morrison-lab.github.io/ids/entropy.html#def-bit">bits</a>, the <a href="#/def-surprisal-under">surprisal under <span class="math inline">\(q\)</span></a> of the two values is</p>
-<p><span class="math display">\[
+<p><span id="eqn-f8eba528" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{s}_{q}\mathopen{}\left(1\right)\mathclose{}} &amp;= -\log_2 \tfrac{1}{4} = 2 \text{ bits}, \\
 {\mathbb{s}_{q}\mathopen{}\left(0\right)\mathclose{}} &amp;= -\log_2 \tfrac{3}{4} \approx 0.415 \text{ bits},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>while their surprisal under <span class="math inline">\(p\)</span> is <span class="math inline">\({\mathbb{s}_{p}\mathopen{}\left(1\right)\mathclose{}} = {\mathbb{s}_{p}\mathopen{}\left(0\right)\mathclose{}} = -\log_2 \tfrac{1}{2} = 1\)</span> bit. The surprisal under <span class="math inline">\(q\)</span> of each value depends only on <span class="math inline">\(q\)</span>. The mass function <span class="math inline">\(p\)</span> of <span class="math inline">\(X\)</span> enters only through how often <span class="math inline">\({\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}}\)</span> takes each of its two values, <span class="math inline">\(2\)</span> bits and about <span class="math inline">\(0.415\)</span> bits, which here is with <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(\tfrac{1}{2}\)</span> each.</p>
 </div>
 </section>
@@ -662,7 +662,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="def-cross-entropy" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Cross-entropy)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> with <a href="./random-variables.html#def-pmf">probability mass function</a> or <a href="./random-variables.html#def-pdf">density</a> <span class="math inline">\(p\)</span>, and let <span class="math inline">\(q\)</span> be a <a href="./random-variables.html#def-pmf">mass function</a> or density on the same values. The <strong>cross-entropy</strong> of <span class="math inline">\(q\)</span> relative to <span class="math inline">\(p\)</span> <span class="citation" data-cites="wikipedia_cross_entropy"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> is the <a href="./expectation.html#def-expectation">expectation</a>, when <span class="math inline">\(X\)</span> has <a href="./random-variables.html#def-cdf">distribution</a> <span class="math inline">\(p\)</span>, of the <a href="#/def-surprisal-under">surprisal under <span class="math inline">\(q\)</span></a> of <span class="math inline">\(X\)</span>:</p>
-<p><span class="math display">\[{\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{X \sim p}\mathopen{}\left[{\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}.\]</span></p>
+<p><span id="eqn-234ec328" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{X \sim p}\mathopen{}\left[{\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}.\]</span></span></p>
 <p>The subscript <span class="math inline">\(X \sim p\)</span> records that <span class="math inline">\(p\)</span> is the distribution of <span class="math inline">\(X\)</span> in the expectation. Since <span class="math inline">\({\mathbb{s}_{q}\mathopen{}\left(x\right)\mathclose{}} = \infty\)</span> when <span class="math inline">\(q(x) = 0\)</span>, the cross-entropy is infinite when <span class="math inline">\(\mathbb{P}(q(X) = 0) &gt; 0\)</span>.</p>
 </div>
 </section>
@@ -689,13 +689,13 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="sol-cross-entropy-numeric-expectation" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>From the <a href="./random-variables.html#def-pmf">mass function</a> in <a href="#/sol-cross-entropy-numeric-pmf" class="quarto-xref">Solution&nbsp;1</a>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-67cef6d6" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 &amp;= 2 \cdot\tfrac{3}{4} + 1 \cdot\tfrac{1}{4} \\
 &amp;= \tfrac{7}{4}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
@@ -709,14 +709,14 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="sol-cross-entropy-numeric-definition" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>From the definition,</p>
-<p><span class="math display">\[
+<p><span id="eqn-26ca0475" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
 &amp;= -\tfrac{1}{2} \log_2 \tfrac{1}{4} - \tfrac{1}{4} \log_2 \tfrac{1}{2} - \tfrac{1}{4} \log_2 \tfrac{1}{4} \\
 &amp;= \tfrac{1}{2} \cdot 2 + \tfrac{1}{4} \cdot 1 + \tfrac{1}{4} \cdot 2 \\
 &amp;= \tfrac{7}{4}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
@@ -743,7 +743,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 <p><span class="proof-title"><em>Solution 5</em>. </span></p>
 <!-- restated-ok: thm-cross-entropy-discrete, later in this section, restates this sum as a theorem -->
 <p>Let <span class="math inline">\(g(k) \stackrel{\text{def}}{=}-\log q_k\)</span>, so that <span class="math inline">\(-\log q_X = g(X)\)</span>. Since <span class="math inline">\(q_k &gt; 0\)</span> whenever <span class="math inline">\(p_k &gt; 0\)</span>, <span class="math inline">\(g(k)\)</span> is finite for every value <span class="math inline">\(k\)</span> that <span class="math inline">\(X\)</span> takes with positive <a href="./probability-basics.html#def-probability">probability</a>. By <a href="./expectation.html#thm-lotus">LOTUS</a>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-58eacd86" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[-\log q_X\right]\mathclose{}} \\
@@ -752,7 +752,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 &amp;= -\sum_{k : p_k &gt; 0} p_k \log q_k \\
 &amp;= -\sum_{k=1}^{K} p_k \log q_k.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The last line adds the terms with <span class="math inline">\(p_k = 0\)</span>, which are <span class="math inline">\(0\)</span> by the convention in <a href="#/thm-cross-entropy-discrete" class="quarto-xref">Theorem&nbsp;7</a>.</p>
 </div>
 </section>
@@ -785,12 +785,12 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="thm-cross-entropy-discrete" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Cross-entropy of two mass functions)</strong></span> Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="./random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, with <span class="math inline">\(p_k\)</span> and <span class="math inline">\(q_k\)</span> the probabilities of outcome <span class="math inline">\(k\)</span>. Then the <a href="#/def-cross-entropy">cross-entropy</a> is</p>
-<p><span class="math display">\[{\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = -\sum_{k=1}^{K} p_k \log q_k.\]</span></p>
+<p><span id="eqn-e4a22252" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = -\sum_{k=1}^{K} p_k \log q_k.\]</span></span></p>
 <p>A term with <span class="math inline">\(p_k = 0\)</span> is taken to be <span class="math inline">\(0\)</span> whatever <span class="math inline">\(q_k\)</span> is, as for <a href="#/thm-entropy-discrete">entropy</a>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(X\)</span> have <a href="./random-variables.html#def-pmf">mass function</a> <span class="math inline">\(p\)</span>, and let <span class="math inline">\(g(k) \stackrel{\text{def}}{=}-\log q_k\)</span>, so that <span class="math inline">\(-\log q(X) = g(X)\)</span>. First suppose <span class="math inline">\(q_k &gt; 0\)</span> whenever <span class="math inline">\(p_k &gt; 0\)</span>. Then <span class="math inline">\(g(k)\)</span> is finite for every value <span class="math inline">\(k\)</span> that <span class="math inline">\(X\)</span> takes with positive <a href="./probability-basics.html#def-probability">probability</a>, and <a href="./expectation.html#thm-lotus">LOTUS</a> gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-6b7b6082" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} &amp;&amp; \text{(definition)} \\
@@ -798,7 +798,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 &amp;= -\sum_{k : p_k &gt; 0} p_k \log q_k &amp;&amp; \text{(definition of } g \text{ and } \mathbb{P}(X = k) = p_k \text{)} \\
 &amp;= -\sum_{k=1}^{K} p_k \log q_k. &amp;&amp; \text{(terms with } p_k = 0 \text{ are } 0 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Now suppose <span class="math inline">\(q_k = 0\)</span> for some <span class="math inline">\(k\)</span> with <span class="math inline">\(p_k &gt; 0\)</span>. Then <span class="math inline">\(-\log q(X) \ge 0\)</span>, and <span class="math inline">\(-\log q(X) = \infty\)</span> with probability at least <span class="math inline">\(p_k &gt; 0\)</span>, so <span class="math inline">\({\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = \infty\)</span>. The right side is also <span class="math inline">\(\infty\)</span>, because its term for <span class="math inline">\(k\)</span> is <span class="math inline">\(-p_k \log 0 = \infty\)</span> and its other terms are finite or <span class="math inline">\(\infty\)</span> but never <span class="math inline">\(-\infty\)</span>.</p>
 </div>
 </section>
@@ -806,19 +806,19 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="thm-cross-entropy-continuous" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (Cross-entropy of two densities)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="./random-variables.html#def-pdf">density</a> <span class="math inline">\(p\)</span> on its <a href="./random-variables.html#def-range">range</a> <span class="math inline">\(\mathcal{R}(X)\)</span>, and let <span class="math inline">\(q\)</span> be a density on <span class="math inline">\(\mathcal{R}(X)\)</span>. Then the <a href="#/def-cross-entropy">cross-entropy</a> is</p>
-<p><span class="math display">\[{\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = -\int_{x \in \mathcal{R}(X)} p(x) \log q(x) \, dx.\]</span></p>
+<p><span id="eqn-943fcfda" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = -\int_{x \in \mathcal{R}(X)} p(x) \log q(x) \, dx.\]</span></span></p>
 <p>The integrand is taken to be <span class="math inline">\(0\)</span> where <span class="math inline">\(p(x) = 0\)</span>. If <span class="math inline">\(\mathbb{P}(q(X) = 0) &gt; 0\)</span>, both sides are <span class="math inline">\(\infty\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(g(x) \stackrel{\text{def}}{=}-\log q(x)\)</span>, so that <span class="math inline">\(-\log q(X) = g(X)\)</span>. Then <a href="./expectation.html#thm-lotus">LOTUS</a> gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-27c8d3f5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} &amp;&amp; \text{(definition)} \\
 &amp;= \int_{x \in \mathcal{R}(X)} g(x) \cdot p(x) \, dx &amp;&amp; \text{(LOTUS)} \\
 &amp;= -\int_{x \in \mathcal{R}(X)} p(x) \log q(x) \, dx. &amp;&amp; \text{(definition of } g \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Now suppose <span class="math inline">\(\mathbb{P}(q(X) = 0) &gt; 0\)</span>. Then <span class="math inline">\(-\log q(X) \ge 0\)</span>, and <span class="math inline">\(-\log q(X) = \infty\)</span> with positive <a href="./probability-basics.html#def-probability">probability</a>, so <span class="math inline">\({\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = \infty\)</span>. The integrand <span class="math inline">\(-p(x) \log q(x)\)</span> is <span class="math inline">\(\infty\)</span> wherever <span class="math inline">\(q(x) = 0\)</span> and <span class="math inline">\(p(x) &gt; 0\)</span>, which is a region of positive probability under <span class="math inline">\(p\)</span>, and it is never <span class="math inline">\(-\infty\)</span>, so the right side is also <span class="math inline">\(\infty\)</span>.</p>
 </div>
 </section>
@@ -826,7 +826,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="exm-cross-entropy-continuous" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Cross-entropy of two densities on the unit interval)</strong></span> Let <span class="math inline">\(p(x) = 1\)</span> and <span class="math inline">\(q(x) = 2x\)</span> for <span class="math inline">\(x \in (0, 1)\)</span> be <a href="./random-variables.html#def-pdf">densities</a>. By <a href="#/thm-cross-entropy-continuous" class="quarto-xref">Theorem&nbsp;8</a>, using the natural logarithm,</p>
-<p><span class="math display">\[
+<p><span id="eqn-8121da3a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
 &amp;= -\int_0^1 \log (2x) \, dx \\
@@ -834,7 +834,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 &amp;= -\log 2 + 1 \\
 &amp;\approx 0.307 \text{ nats}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <!-- no-figure: a single closed-form value -->
 </div>
 </section>
@@ -875,14 +875,14 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 <section class="slide level2">
 
 <div id="sol-cross-entropy-numeric-self" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span><span class="math display">\[
+<p><span class="proof-title"><em>Solution 8</em>. </span><span id="eqn-82a273d2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}}
 &amp;= -\tfrac{1}{2} \log_2 \tfrac{1}{2} - \tfrac{1}{4} \log_2 \tfrac{1}{4} - \tfrac{1}{4} \log_2 \tfrac{1}{4} \\
 &amp;= \tfrac{1}{2} \cdot 1 + \tfrac{1}{4} \cdot 2 + \tfrac{1}{4} \cdot 2 \\
 &amp;= \tfrac{3}{2} \text{ bits}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
@@ -896,14 +896,14 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="sol-cross-entropy-numeric-entropy" class="proof solution">
 <p><span class="proof-title"><em>Solution 9</em>. </span>The <a href="./random-variables.html#def-range">range</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\({\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span>, and <span class="math inline">\(\mathbb{P}(X = k) = p_k\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-a4ed3046" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}
 &amp;= -\sum_{k \in \mathcal{R}(X)} \mathbb{P}(X = k) \log_2 \mathbb{P}(X = k) \\
 &amp;= -\tfrac{1}{2} \log_2 \tfrac{1}{2} - \tfrac{1}{4} \log_2 \tfrac{1}{4} - \tfrac{1}{4} \log_2 \tfrac{1}{4} \\
 &amp;= \tfrac{3}{2} \text{ bits}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
@@ -934,7 +934,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="cor-cross-entropy-entropy" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 2 (Entropy is the cross-entropy of a distribution with itself)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> with <a href="./random-variables.html#def-pmf">probability mass function</a> or <a href="./random-variables.html#def-pdf">density</a> <span class="math inline">\(p\)</span>. Then</p>
-<p><span class="math display">\[{\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}.\]</span></p>
+<p><span id="eqn-5e11cf83" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}.\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By the definition of <a href="#/def-cross-entropy">cross-entropy</a> with <span class="math inline">\(q = p\)</span>, <span class="math inline">\({\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[-\log p(X)\right]\mathclose{}}\)</span>. The <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(-\log p(X)\)</span> is the <a href="#/def-surprisal">surprisal</a> <span class="math inline">\({\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\)</span> when <span class="math inline">\(X\)</span> is <a href="./random-variables.html#def-discrete-rv">discrete</a>, and its <a href="#/def-surprisal-continuous">continuous</a> form when <span class="math inline">\(X\)</span> is continuous. So <span class="math inline">\({\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}}\)</span> is the <a href="./expectation.html#def-expectation">expectation of</a> that surprisal, which is <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span> by the definition of <a href="#/def-entropy">entropy</a>.</p>
@@ -950,7 +950,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="def-kl-divergence" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Kullback–Leibler divergence (KL divergence, relative entropy))</strong></span> For <span class="math inline">\(X\)</span>, <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> as in <a href="#/def-cross-entropy" class="quarto-xref">Definition&nbsp;5</a>, the <strong>Kullback–Leibler divergence</strong> (<strong>KL divergence</strong>, or <strong>relative entropy</strong>) of <span class="math inline">\(q\)</span> from <span class="math inline">\(p\)</span> is the <a href="./expectation.html#def-expectation">expectation</a>, when <span class="math inline">\(X\)</span> has <a href="./random-variables.html#def-cdf">distribution</a> <span class="math inline">\(p\)</span>, of the amount by which the <a href="#/def-surprisal-under">surprisal under <span class="math inline">\(q\)</span></a> of <span class="math inline">\(X\)</span> exceeds its surprisal under <span class="math inline">\(p\)</span>:</p>
-<p><span class="math display">\[{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{X \sim p}\mathopen{}\left[{\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}.\]</span></p>
+<p><span id="eqn-d6242d4f" class="equation-anchor-auto"><span class="math display">\[{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{X \sim p}\mathopen{}\left[{\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}.\]</span></span></p>
 <p>As for <a href="#/def-cross-entropy">cross-entropy</a>, the divergence is infinite when <span class="math inline">\(\mathbb{P}(q(X) = 0) &gt; 0\)</span>, because <span class="math inline">\({\mathbb{s}_{q}\mathopen{}\left(x\right)\mathclose{}} = \infty\)</span> when <span class="math inline">\(q(x) = 0\)</span>.</p>
 </div>
 </section>
@@ -958,31 +958,31 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 
 <div id="thm-kl-divergence-cross-entropy" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 10 (KL divergence is cross-entropy minus entropy)</strong></span> For <span class="math inline">\(X\)</span>, <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> as in <a href="#/def-cross-entropy" class="quarto-xref">Definition&nbsp;5</a>, suppose the <a href="#/def-cross-entropy">cross-entropy</a> <span class="math inline">\({\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}\)</span> and the <a href="#/def-entropy">entropy</a> <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span> are <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real numbers</a>. Then the <a href="#/def-kl-divergence">KL divergence</a> is</p>
-<p><span class="math display">\[{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}.\]</span></p>
+<p><span id="eqn-24d97d5f" class="equation-anchor-auto"><span class="math display">\[{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}.\]</span></span></p>
 <p>This result does not cover the case <span class="math inline">\(\mathbb{P}(q(X) = 0) &gt; 0\)</span>, in which the cross-entropy is <span class="math inline">\(\infty\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By the definition of <a href="#/def-cross-entropy">cross-entropy</a>, <span class="math inline">\({\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}\)</span>. By <a href="#/cor-cross-entropy-entropy" class="quarto-xref">Corollary&nbsp;2</a>, <span class="math inline">\({\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{s}_{p}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}\)</span>. By assumption, both of these <a href="./expectation.html#def-expectation">expectations</a> exist, so <a href="./expectation.html#thm-linearity-expectation">linearity of expectation</a> applies:</p>
-<p><span class="math display">\[
+<p><span id="eqn-fc1100ae" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} &amp;&amp; \text{(definition)} \\
 &amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathbb{s}_{p}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} &amp;&amp; \text{(linearity of expectation)} \\
 &amp;= {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. &amp;&amp; \text{(the two expectations above)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="thm-kl-divergence-discrete" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 11 (KL divergence of two mass functions)</strong></span> Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="./random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, with <span class="math inline">\(p_k\)</span> and <span class="math inline">\(q_k\)</span> the <a href="./probability-basics.html#def-probability">probabilities</a> of <a href="./probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(k\)</span>, and suppose <span class="math inline">\(q_k &gt; 0\)</span> whenever <span class="math inline">\(p_k &gt; 0\)</span>. Then the <a href="#/def-kl-divergence">KL divergence</a> is</p>
-<p><span class="math display">\[{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = \sum_{k=1}^{K} p_k \log \frac{p_k}{q_k}.\]</span></p>
+<p><span id="eqn-3751bded" class="equation-anchor-auto"><span class="math display">\[{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = \sum_{k=1}^{K} p_k \log \frac{p_k}{q_k}.\]</span></span></p>
 <p>A term with <span class="math inline">\(p_k = 0\)</span> is taken to be <span class="math inline">\(0\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(X\)</span> have <a href="./random-variables.html#def-pmf">mass function</a> <span class="math inline">\(p\)</span>, and let <span class="math inline">\(g(k) \stackrel{\text{def}}{=}-\log q_k + \log p_k\)</span> for each <span class="math inline">\(k\)</span> with <span class="math inline">\(p_k &gt; 0\)</span>, so that <span class="math inline">\({\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(X\right)\mathclose{}} = g(X)\)</span>. Since <span class="math inline">\(q_k &gt; 0\)</span> whenever <span class="math inline">\(p_k &gt; 0\)</span>, <span class="math inline">\(g(k)\)</span> is a <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a> for every value <span class="math inline">\(k\)</span> that <span class="math inline">\(X\)</span> takes with positive <a href="./probability-basics.html#def-probability">probability</a>. By <a href="./expectation.html#thm-lotus">LOTUS</a>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-dc44313f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} &amp;&amp; \text{(definition)} \\
@@ -991,30 +991,30 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 &amp;= \sum_{k : p_k &gt; 0} p_k \log \frac{p_k}{q_k} &amp;&amp; \text{(difference of logarithms)} \\
 &amp;= \sum_{k=1}^{K} p_k \log \frac{p_k}{q_k}. &amp;&amp; \text{(terms with } p_k = 0 \text{ are } 0 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="thm-kl-divergence-nonnegative" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 12 (Gibbs’ inequality: the divergence is nonnegative)</strong></span> For <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> as in <a href="#/thm-kl-divergence-discrete" class="quarto-xref">Theorem&nbsp;11</a>, the <a href="#/def-kl-divergence">KL divergence</a> satisfies</p>
-<p><span class="math display">\[{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge 0,\]</span></p>
+<p><span id="eqn-6907ca6c" class="equation-anchor-auto"><span class="math display">\[{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge 0,\]</span></span></p>
 <p>with <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0\)</span> exactly when <span class="math inline">\(p_k = q_k\)</span> for every <span class="math inline">\(k\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> is natural here. Any other logarithm multiplies the divergence by a positive number.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Every <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> below runs over the <span class="math inline">\(k\)</span> with <span class="math inline">\(p_k &gt; 0\)</span>. By <a href="#/thm-kl-divergence-discrete" class="quarto-xref">Theorem&nbsp;11</a>, <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = \sum_k p_k \log \frac{p_k}{q_k}
 = -\sum_k p_k \log \frac{q_k}{p_k}\)</span>.</p>
 <p>By <a href="https://morrison-lab.github.io/mds/optimization-convexity.html#cor-log-below-tangent">the bound on the logarithm</a>, <span class="math inline">\(\log t \le t - 1\)</span> for every <span class="math inline">\(t &gt; 0\)</span>, with equality exactly when <span class="math inline">\(t = 1\)</span>. Take <span class="math inline">\(t = q_k / p_k\)</span>, and multiply by <span class="math inline">\(p_k &gt; 0\)</span>:</p>
-<p><span class="math display">\[p_k \log \frac{q_k}{p_k} \le q_k - p_k,\]</span></p>
+<p><span id="eqn-90edaf74" class="equation-anchor-auto"><span class="math display">\[p_k \log \frac{q_k}{p_k} \le q_k - p_k,\]</span></span></p>
 <p>with equality exactly when <span class="math inline">\(q_k = p_k\)</span>. Summing over <span class="math inline">\(k\)</span> gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-c7b174e8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_k p_k \log \frac{q_k}{p_k}
 &amp;\le \sum_k q_k - \sum_k p_k &amp;&amp; \text{(sum the bound over } k \text{)} \\
 &amp;= \sum_k q_k - 1 &amp;&amp; \text{(} p \text{ sums to one)} \\
 &amp;\le 0. &amp;&amp; \text{(} q \text{ sums to at most one)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Hence <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = -\sum_k p_k \log \frac{q_k}{p_k} \ge 0\)</span>.</p>
 <p>Suppose <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0\)</span>. Then both relations above hold with equality. Equality in the first forces <span class="math inline">\(q_k = p_k\)</span> whenever <span class="math inline">\(p_k &gt; 0\)</span>. Equality in the second then gives <span class="math inline">\(\sum_k q_k = 1\)</span>, so <span class="math inline">\(q_k = 0\)</span> whenever <span class="math inline">\(p_k = 0\)</span>. Hence <span class="math inline">\(q_k = p_k\)</span> for every <span class="math inline">\(k\)</span>. Conversely, if <span class="math inline">\(q_k = p_k\)</span> for every <span class="math inline">\(k\)</span>, every <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-term">term</a> <span class="math inline">\(p_k \log \frac{p_k}{q_k}\)</span> is <span class="math inline">\(0\)</span>.</p>
 </div>
@@ -1031,7 +1031,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 <p><span class="theorem-title"><strong>Example 11 (Cross-entropy and divergence for two coins)</strong></span> &nbsp;</p>
 <!-- no-figure: the example computes three numbers -->
 <p>Let <span class="math inline">\(p = (\tfrac{1}{2}, \tfrac{1}{2})\)</span> be a fair coin and <span class="math inline">\(q = (\tfrac{1}{4}, \tfrac{3}{4})\)</span> a coin biased toward the second outcome. Using logarithms to base 2, <span class="math inline">\(\log_2 \tfrac{1}{4} = -2\)</span> and <span class="math inline">\(\log_2 \tfrac{3}{4} = \log_2 3 - 2\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-2b17d5a4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} &amp;= -\tfrac{1}{2} \log_2 \tfrac{1}{4} - \tfrac{1}{2} \log_2 \tfrac{3}{4} \\
 &amp;= 1 + \tfrac{1}{2} \mathopen{}\left(2 - \log_2 3\right)\mathclose{} \\
@@ -1041,7 +1041,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 &amp;= 1, \\
 {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} &amp;= {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = 1 - \tfrac{1}{2} \log_2 3 \approx 0.208.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Here the cross-entropy is larger than the entropy of <span class="math inline">\(p\)</span>, and by <a href="#/thm-kl-divergence-cross-entropy" class="quarto-xref">Theorem&nbsp;10</a> the divergence is the difference. It is positive, as <a href="#/thm-kl-divergence-nonnegative" class="quarto-xref">Theorem&nbsp;12</a> requires for <span class="math inline">\(p \ne q\)</span>.</p>
 </div>
 </section>
@@ -1599,18 +1599,67 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 
 
 <script>
-const defaultAnchorIconFallback = "#";
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
 
 function getDefaultAnchorTemplate() {
-  const defaultAnchor = document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
   if (!defaultAnchor) {
     return null;
   }
 
   return {
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon"),
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
     style: defaultAnchor.getAttribute("style")
   };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
 }
 
 function alignEquationAnchorWithDefault(anchor, template) {
@@ -1619,12 +1668,19 @@ function alignEquationAnchorWithDefault(anchor, template) {
   }
 
   anchor.classList.remove("external");
+  anchor.classList.add("no-external");
 
-  if (template && template.icon) {
-    anchor.setAttribute("data-anchorjs-icon", template.icon);
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
     anchor.textContent = "";
-  } else if (!anchor.textContent) {
-    anchor.textContent = defaultAnchorIconFallback;
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
   }
 
   if (template && template.style) {
@@ -1641,35 +1697,180 @@ function alignEquationAnchorsWithDefault() {
   });
 }
 
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const equations = document.querySelectorAll("span[id^='eq-']");
-  equations.forEach(function (equation) {
-    if (equation.querySelector(".equation-anchor")) {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
       return;
     }
 
-    if (!equation.querySelector(".math.display")) {
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
       return;
     }
 
-    const id = equation.getAttribute("id");
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
     if (!id) {
-      return;
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
     }
 
-    equation.classList.add("equation-anchor-target");
+    target.classList.add("equation-anchor-target");
 
     const anchor = document.createElement("a");
     anchor.className = "equation-anchor anchorjs-link";
     anchor.href = "#" + id;
     anchor.setAttribute("aria-label", "Permalink to this equation");
-    equation.appendChild(anchor);
+    target.appendChild(anchor);
   });
 
   alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
 });
 
-window.addEventListener("load", alignEquationAnchorsWithDefault);
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
 </script>
 
 <script>

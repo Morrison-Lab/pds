@@ -241,6 +241,16 @@ cookieconsent.run({
 <link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 <style>
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-lem.callout {
   border-left-color: #1565C0;
 }
@@ -251,15 +261,65 @@ div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-remark.callout {
-  border-left-color: #AD1457;
+div.callout-solution.callout {
+  border-left-color: #4E342E;
 }
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
 }
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-def.callout {
   border-left-color: #1B5E20;
@@ -270,6 +330,26 @@ div.callout-def.callout-style-default .callout-header {
 div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-videos.callout {
   border-left-color: #283593;
@@ -285,95 +365,15 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   content: '\f144' !important;
   background-image: none;
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
+div.callout-remark.callout {
+  border-left-color: #AD1457;
 }
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
 }
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 
@@ -848,7 +848,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-05 08:43:39 (PST)</p>
+      <p class="date">Last modified: 2026-12-07 13:44:44 (PST)</p>
     </div>
   </div>
   
@@ -876,9 +876,9 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="def-expectation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Expectation, expected value, population mean)</strong></span> The <strong>expectation</strong>, <strong>expected value</strong>, or <strong>population mean</strong> of a <em>discrete</em> random variable <span class="math inline">\(X\)</span>, denoted <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span>, <span class="math inline">\(\mu(X)\)</span>, or <span class="math inline">\(\mu_X\)</span>, is the mean of <span class="math inline">\(X\)</span>’s possible values <span class="citation" data-cites="wikipedia_expected_value"><a href="#ref-wikipedia_expected_value" role="doc-biblioref">[1]</a></span>, weighted by the <a href="./random-variables.html#def-pmf">probability mass function</a> of those values:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \stackrel{\text{def}}{=}\sum_{x \in \mathcal{R}(X)} x \cdot \mathbb{P}(X=x)\]</span></p>
+<p><span id="eqn-9ab1c1cc" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \stackrel{\text{def}}{=}\sum_{x \in \mathcal{R}(X)} x \cdot \mathbb{P}(X=x)\]</span></span></p>
 <p>The <strong>expectation</strong> of a <em>continuous</em> random variable <span class="math inline">\(X\)</span> with <a href="./random-variables.html#def-pdf">probability density function</a> <span class="math inline">\(\mathbb{p}(X=x)\)</span> is the mean of <span class="math inline">\(X\)</span>’s possible values, weighted by that density:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{x\in \mathcal{R}(X)} x \cdot \mathbb{p}(X=x)\,dx\]</span></p>
+<p><span id="eqn-53adb4b8" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{x\in \mathcal{R}(X)} x \cdot \mathbb{p}(X=x)\,dx\]</span></span></p>
 <p>In both cases, the expectation is defined only when the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> or <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable">converges absolutely</a>, that is, when it is finite with <span class="math inline">\(\mathopen{}\left|x\right|\mathclose{}\)</span> in place of <span class="math inline">\(x\)</span>.</p>
 </div>
 </div>
@@ -898,7 +898,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="prp-mean-expectation" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 1 (The mean of numbers is the expectation of one chosen at random)</strong></span> Let <span class="math inline">\(a_1, \ldots, a_n\)</span> be distinct <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real numbers</a>, and let <span class="math inline">\(Y\)</span> be one of them <a href="./probability-basics.html#def-random-choice">chosen at random</a>. Then the <a href="#def-expectation">expectation</a> of <span class="math inline">\(Y\)</span> is the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean">mean</a> of the numbers:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{1}{n}\sum_{i=1}^na_i\]</span></p>
+<p><span id="eqn-73b42c3b" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{1}{n}\sum_{i=1}^na_i\]</span></span></p>
 </div>
 </div>
 </div>
@@ -916,7 +916,7 @@ window.Quarto = {
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eqn-3055520f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 &amp;= \sum_{i=1}^na_i \cdot\mathbb{P}(Y = a_i)
@@ -926,7 +926,7 @@ window.Quarto = {
 \\&amp;= \frac{1}{n}\sum_{i=1}^na_i
 &amp;&amp; \text{(definition of the mean)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -945,7 +945,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="exm-mean-expectation" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Expectation of one of four numbers chosen at random)</strong></span> Let <span class="math inline">\(Y\)</span> be one of the four distinct numbers <span class="math inline">\(2, 3, 5, 10\)</span>, <a href="./probability-basics.html#def-random-choice">chosen at random</a>. By <a href="#prp-mean-expectation" class="quarto-xref">Proposition&nbsp;1</a>, the <a href="#def-expectation">expectation</a> of <span class="math inline">\(Y\)</span> is the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean">mean</a> of the four numbers:</p>
-<p><span class="math display">\[
+<p><span id="eqn-0d8205c9" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 &amp;= \frac{1}{4} \cdot\mathopen{}\left(2 + 3 + 5 + 10\right)\mathclose{}
@@ -955,7 +955,7 @@ window.Quarto = {
 &amp;= 5
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <!-- no-figure: arithmetic example, no data to plot -->
 </div>
 </div>
@@ -975,7 +975,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="prp-population-mean-expectation" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 2 (The expectation of a randomly chosen unit’s value is the average over the population)</strong></span> Let a population of <span class="math inline">\(n\)</span> units have values <span class="math inline">\(a_1, \ldots, a_n\)</span>, which need not be distinct. Let <span class="math inline">\(U\)</span> be one of the units <span class="math inline">\(1, \ldots, n\)</span>, <a href="./probability-basics.html#def-random-choice">chosen at random</a>, and let <span class="math inline">\(Y = a_U\)</span> be the value of the chosen unit. Then the <a href="#def-expectation">expectation</a> of <span class="math inline">\(Y\)</span> is the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean">mean</a> of the values over the whole population:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{1}{n}\sum_{i=1}^na_i\]</span></p>
+<p><span id="eqn-73b42c3b-2" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{1}{n}\sum_{i=1}^na_i\]</span></span></p>
 </div>
 </div>
 </div>
@@ -994,7 +994,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For each possible value <span class="math inline">\(y\)</span> of <span class="math inline">\(Y\)</span>, let <span class="math inline">\(n_y\)</span> be the number of units whose value is <span class="math inline">\(y\)</span>.</p>
-<p><span class="math display">\[
+<p><span id="eqn-072f4ded" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 &amp;= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y = y)
@@ -1006,7 +1006,7 @@ window.Quarto = {
 \\&amp;= \frac{1}{n}\sum_{i=1}^na_i
 &amp;&amp; \text{(each unit has exactly one value, so the double sum counts every unit once)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>When the values are distinct, every <span class="math inline">\(n_y\)</span> is <span class="math inline">\(1\)</span>, and the proposition reduces to <a href="#prp-mean-expectation" class="quarto-xref">Proposition&nbsp;1</a>.</p>
 </div>
 </div>
@@ -1087,9 +1087,9 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="rem-expectation-generalizes-population-mean" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (The expectation extends the population mean to populations without a finite size). </span>Group the units of a <a href="https://morrison-lab.github.io/mcs/functions.html#def-finite-set">finite</a> population by their values, as in the proof of <a href="#prp-population-mean-expectation" class="quarto-xref">Proposition&nbsp;2</a>, so that <span class="math inline">\(n_y\)</span> of the <span class="math inline">\(n\)</span> units have value <span class="math inline">\(y\)</span>. Then the <a href="#def-expectation">population mean</a> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-e0a96d5e" class="equation-anchor-auto"><span class="math display">\[
 \frac{1}{n}\sum_{i=1}^na_i = \sum_{y} y \cdot\frac{n_y}{n},
-\]</span></p>
+\]</span></span></p>
 <p>a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> over the distinct values, each weighted by its relative frequency <span class="math inline">\(n_y / n\)</span>. For a unit <a href="./probability-basics.html#def-random-choice">chosen at random</a>, that relative frequency is the <a href="./random-variables.html#def-pmf">probability mass function</a> of its value: <span class="math inline">\(\mathbb{P}(Y = y) = n_y / n\)</span>.</p>
 <p>The <a href="#def-expectation">definition of expectation</a> keeps the <a href="https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-closed-form-expression">formula</a> but replaces the relative frequencies with <a href="./probability-basics.html#def-probability">probabilities</a>: <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \sum_{x} x \cdot\mathbb{P}(X = x)\)</span>. That version no longer needs a population size <span class="math inline">\(n\)</span> to divide by. So it also covers <a href="./random-variables.html#def-random-variable">random variables</a> that no finite population produces:</p>
 <ul>
@@ -1115,7 +1115,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="exm-population-mean-uniform-limit" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Population means of finer and finer grids approach the expectation of a uniform variable)</strong></span> For a whole number <span class="math inline">\(n \ge 1\)</span>, take the <a href="https://morrison-lab.github.io/mcs/functions.html#def-finite-set">finite</a> population of <span class="math inline">\(n\)</span> evenly spaced values <span class="math inline">\(\frac{1}{n}, \frac{2}{n}, \ldots, \frac{n}{n}\)</span> in the <a href="https://morrison-lab.github.io/mcs/sets.html#def-interval">interval</a> <span class="math inline">\((0, 1]\)</span>. By <a href="#prp-population-mean-expectation" class="quarto-xref">Proposition&nbsp;2</a>, the <a href="#def-expectation">expectation</a> of one value <a href="./probability-basics.html#def-random-choice">chosen at random</a> is the <a href="#def-expectation">population mean</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-1d274334" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{1}{n}\sum_{i=1}^n\frac{i}{n}
 &amp;= \frac{1}{n} \frac{1}{n}\sum_{i=1}^ni
@@ -1127,10 +1127,10 @@ window.Quarto = {
 \\&amp;= \frac{1}{2} + \frac{1}{2n}
 &amp;&amp; \text{(simplify)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>As <span class="math inline">\(n\)</span> grows, the grid fills the interval, and the population mean <span class="math inline">\(\frac{1}{2} + \frac{1}{2n}\)</span> approaches <span class="math inline">\(\frac{1}{2}\)</span>.</p>
 <p>No finite population has every number in <span class="math inline">\([0, 1]\)</span> as a unit. Even so, a <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> <a href="./random-variables.html#def-uniform">uniformly distributed</a> on <span class="math inline">\([0, 1]\)</span> has <a href="./random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{p}(X = x) = 1\)</span> there, and <a href="#def-expectation" class="quarto-xref">Definition&nbsp;1</a> gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-ce23fdd7" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 &amp;= \int_0^1 x \cdot 1 \,dx
@@ -1138,7 +1138,7 @@ window.Quarto = {
 \\&amp;= \frac{1}{2}
 &amp;&amp; \text{(integrate)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>That value is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit">limit</a> of the finite population means.</p>
 <!-- no-figure: arithmetic example, no data to plot -->
 </div>
@@ -1183,7 +1183,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="exm-expectation-die" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Expectation of a fair die roll)</strong></span> Let <span class="math inline">\(Y\)</span> be the result of a fair die roll, so the <a href="./random-variables.html#def-range">range</a> is <span class="math inline">\(\mathcal{R}(Y) ={\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}\)</span> and <span class="math inline">\(\mathbb{P}(Y=y) = 1/6\)</span> for each <span class="math inline">\(y\)</span> in the range. Every value has the same weight, so the <a href="#def-expectation">expectation</a> is the ordinary <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean">mean</a> of <span class="math inline">\(1, \ldots, 6\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-ea46429d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 &amp;= \sum_{y \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}} y \cdot\mathbb{P}(Y=y)
@@ -1195,9 +1195,9 @@ window.Quarto = {
 &amp;= 3.5
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Now load the die so that the result <span class="math inline">\(6\)</span> has <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(1/2\)</span>, and each of <span class="math inline">\(1, \ldots, 5\)</span> has probability <span class="math inline">\(1/10\)</span>. The weights still add to <span class="math inline">\(1\)</span>, and the expectation moves toward <span class="math inline">\(6\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-fa66cdd5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 &amp;= \mathopen{}\left(1 + 2 + 3 + 4 + 5\right)\mathclose{} \cdot\frac{1}{10} + 6 \cdot\frac{1}{2}
@@ -1207,7 +1207,7 @@ window.Quarto = {
 &amp;= 4.5
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1226,7 +1226,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="exm-cauchy-no-mean" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (The standard Cauchy distribution has no expectation)</strong></span> Let <span class="math inline">\(X\)</span> have the standard Cauchy distribution, with density <span class="math inline">\(\mathbb{p}(X=x) = \frac{1}{\pi(1 + x^2)}\)</span> for every real <span class="math inline">\(x\)</span>. For <span class="math inline">\(x \ge 0\)</span>, <span class="math inline">\(\frac{1}{2\pi}\log(1 + x^2)\)</span> is an antiderivative of <span class="math inline">\(\mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)} = \frac{x}{\pi(1 + x^2)}\)</span>, and for <span class="math inline">\(x \le 0\)</span>, <span class="math inline">\(-\frac{1}{2\pi}\log(1 + x^2)\)</span> is an antiderivative of <span class="math inline">\(\mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)} = \frac{-x}{\pi(1 + x^2)}\)</span>. So, integrating over each half-line:</p>
-<p><span class="math display">\[
+<p><span id="eqn-8391cad2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_{0}^{\infty} \mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)}\,dx
 &amp;= \lim_{b \to \infty} \mathopen{}\left[\frac{1}{2\pi}\log(1 + x^2)\right]\mathclose{}_{0}^{b}
@@ -1236,8 +1236,8 @@ window.Quarto = {
 &amp;= \infty
 &amp;&amp; \text{(} \log(1 + b^2) \to \infty \text{ as } b \to \infty \text{)}
 \end{aligned}
-\]</span></p>
-<p><span class="math display">\[
+\]</span></span></p>
+<p><span id="eqn-a11d537e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_{-\infty}^{0} \mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)}\,dx
 &amp;= \lim_{a \to -\infty} \mathopen{}\left[-\frac{1}{2\pi}\log(1 + x^2)\right]\mathclose{}_{a}^{0}
@@ -1247,7 +1247,7 @@ window.Quarto = {
 &amp;= \infty
 &amp;&amp; \text{(} \log(1 + a^2) \to \infty \text{ as } a \to -\infty \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Both halves diverge, so <span class="math inline">\(\int_{-\infty}^{\infty} \mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)}\,dx\)</span> diverges, and by <a href="#def-expectation" class="quarto-xref">Definition&nbsp;1</a>, <span class="math inline">\(X\)</span> has no expectation.</p>
 </div>
 </div>
@@ -1267,7 +1267,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="thm-bernoulli-mean" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Expectation of the Bernoulli distribution)</strong></span> If <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span> (<a href="./random-variables.html#def-bernoulli">Bernoulli distribution</a>), that is, <span class="math inline">\(\mathbb{P}(X = 1) = \pi\)</span> and <span class="math inline">\(\mathbb{P}(X = 0) = 1 - \pi\)</span>, then:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi\]</span></p>
+<p><span id="eqn-9ba3eeb6" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1285,7 +1285,7 @@ window.Quarto = {
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eqn-c3b228b4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 &amp;= \sum_{x\in \mathcal{R}(X)} x \cdot\mathbb{P}(X=x) &amp;&amp; \text{(definition of expectation for discrete r.v.)}
@@ -1295,7 +1295,7 @@ window.Quarto = {
 \\&amp;= 0 + \pi&amp;&amp; \text{(multiplication by 0 and 1)}
 \\&amp;= \pi&amp;&amp; \text{(addition of 0)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1314,7 +1314,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="thm-surv-mean" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Expectation of time-to-event variables)</strong></span> If <span class="math inline">\(T\)</span> is a non-negative random variable with <a href="./random-variables.html#def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}(t)\)</span> and a defined expectation, then:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \int_{t=0}^{\infty} \mathbb{S}(t)\,dt\]</span></p>
+<p><span id="eqn-935eaa6a" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \int_{t=0}^{\infty} \mathbb{S}(t)\,dt\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1333,7 +1333,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>We prove the continuous case, in which <span class="math inline">\(T\)</span> has a density <span class="math inline">\(\mathbb{f}\)</span>. The integrand <span class="math inline">\(\mathbb{f}(u) \cdot{\mathbb{1}\mathopen{}\left(0 \le t \le u\right)\mathclose{}}\)</span> is non-negative on <span class="math inline">\([0, \infty) \times [0, \infty)\)</span>, so Tonelli’s theorem (the non-negative case of the <a href="https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli">Fubini–Tonelli theorem</a>; <span class="citation" data-cites="billingsley1995probability">Billingsley <a href="#ref-billingsley1995probability" role="doc-biblioref">[2]</a></span>, Theorem 18.3) lets us exchange the order of integration:</p>
-<p><span class="math display">\[
+<p><span id="eqn-3b7e793e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
 &amp;= \int_{u=0}^{\infty} u\,\mathbb{f}(u)\,du
@@ -1349,7 +1349,7 @@ window.Quarto = {
 &amp;= \int_{t=0}^{\infty}\mathbb{S}(t)\,dt
 &amp;&amp; \text{(definition of the survival function)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Every step also holds when <span class="math inline">\(\int_{u=0}^{\infty} u\,\mathbb{f}(u)\,du\)</span> is infinite, because Tonelli’s theorem needs only a non-negative integrand; so <span class="math inline">\(\int_{t=0}^{\infty} \mathbb{S}(t)\,dt\)</span> is finite exactly when <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\)</span> is defined.</p>
 <p>See <span class="citation" data-cites="statproofbook:mean-nnrvar"><a href="#ref-statproofbook:mean-nnrvar" role="doc-biblioref">[3]</a></span> for an alternative presentation of this proof.</p>
 </div>
@@ -1370,7 +1370,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="exm-fubini-survfn" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Mean of an exponential random variable via survival function)</strong></span> Let <span class="math inline">\(T\)</span> be <a href="./random-variables.html#def-exponential">exponential</a> with rate <span class="math inline">\({\lambda}&gt; 0\)</span>, so <span class="math inline">\(\mathbb{S}(t) = \text{e}^{-{\lambda}t}\)</span> for <span class="math inline">\(t \ge 0\)</span>, as computed on the <a href="./random-variables.html#exm-exp-survfn">random variables page</a>. By <a href="#thm-surv-mean" class="quarto-xref">Theorem&nbsp;2</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-a8aac95c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
 &amp;= \int_0^\infty \mathbb{S}(t)\,dt
@@ -1384,7 +1384,7 @@ window.Quarto = {
 &amp;= \frac{1}{{\lambda}}
 &amp;&amp; \text{(simplify)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1403,14 +1403,14 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="def-expectation-matrix" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Expectation of a random matrix)</strong></span> For a random matrix <span class="math inline">\(\mathbf{A}\)</span> of size <span class="math inline">\(m \times n\)</span> with <span class="math inline">\((i,j)\)</span>-th element <span class="math inline">\(A_{ij}\)</span>, the <strong>expectation</strong> <span class="math inline">\(\mathbb{E}\mathbf{A}\)</span> is the <span class="math inline">\(m \times n\)</span> matrix whose <span class="math inline">\((i,j)\)</span>-th element is <span class="math inline">\({\mathbb{E}\mathopen{}\left[A_{ij}\right]\mathclose{}}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-2b8a3440" class="equation-anchor-auto"><span class="math display">\[
 \mathbb{E}\mathbf{A} \stackrel{\text{def}}{=}\begin{pmatrix}
   {\mathbb{E}\mathopen{}\left[A_{11}\right]\mathclose{}} &amp; {\mathbb{E}\mathopen{}\left[A_{12}\right]\mathclose{}} &amp; \cdots &amp; {\mathbb{E}\mathopen{}\left[A_{1n}\right]\mathclose{}} \\
   {\mathbb{E}\mathopen{}\left[A_{21}\right]\mathclose{}} &amp; {\mathbb{E}\mathopen{}\left[A_{22}\right]\mathclose{}} &amp; \cdots &amp; {\mathbb{E}\mathopen{}\left[A_{2n}\right]\mathclose{}} \\
   \vdots     &amp; \vdots     &amp; \ddots &amp; \vdots     \\
   {\mathbb{E}\mathopen{}\left[A_{m1}\right]\mathclose{}} &amp; {\mathbb{E}\mathopen{}\left[A_{m2}\right]\mathclose{}} &amp; \cdots &amp; {\mathbb{E}\mathopen{}\left[A_{mn}\right]\mathclose{}}
 \end{pmatrix}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1447,7 +1447,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="exm-expectation-matrix" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Expectation of a random vector of coin flips)</strong></span> For the two fair coin flips in <a href="./independence.html#exm-indpt">the independence page’s example</a>, the random vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}\)</span> is a <span class="math inline">\(2 \times 1\)</span> random matrix, and:</p>
-<p><span class="math display">\[\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \begin{pmatrix}{\mathbb{E}\mathopen{}\left[X_1\right]\mathclose{}} \\ {\mathbb{E}\mathopen{}\left[X_2\right]\mathclose{}}\end{pmatrix} = \begin{pmatrix}1/2 \\ 1/2\end{pmatrix}\]</span></p>
+<p><span id="eqn-ffbd6fc2" class="equation-anchor-auto"><span class="math display">\[\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \begin{pmatrix}{\mathbb{E}\mathopen{}\left[X_1\right]\mathclose{}} \\ {\mathbb{E}\mathopen{}\left[X_2\right]\mathclose{}}\end{pmatrix} = \begin{pmatrix}1/2 \\ 1/2\end{pmatrix}\]</span></span></p>
 <p>since each <span class="math inline">\(X_i\)</span> is Bernoulli with <span class="math inline">\(\pi= 1/2\)</span> (<a href="#thm-bernoulli-mean" class="quarto-xref">Theorem&nbsp;1</a>).</p>
 </div>
 </div>
@@ -1467,9 +1467,9 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="thm-lotus" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Law of the Unconscious Statistician (LOTUS))</strong></span> <strong>Discrete case.</strong> For any function <span class="math inline">\(g\)</span> of a <em>discrete</em> random variable <span class="math inline">\(X\)</span> <span class="citation" data-cites="wikipedia_law_of_the_unconscious_statistician"><a href="#ref-wikipedia_law_of_the_unconscious_statistician" role="doc-biblioref">[4]</a></span>:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x)\]</span></p>
+<p><span id="eqn-866a5227" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x)\]</span></span></p>
 <p><strong>Continuous case.</strong> For any function <span class="math inline">\(g\)</span> of a <em>continuous</em> random variable <span class="math inline">\(X\)</span> with density <span class="math inline">\(\mathbb{p}(X=x)\)</span>:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \int_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{p}(X=x)\, dx\]</span></p>
+<p><span id="eqn-c303128a" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \int_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{p}(X=x)\, dx\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1488,7 +1488,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>We prove the case of a <a href="./random-variables.html#def-discrete-rv">discrete random variable</a> first. Let <span class="math inline">\(Y = g(X)\)</span>. For each <span class="math inline">\(y \in \mathcal{R}(Y)\)</span>, the event <span class="math inline">\(\{Y = y\}\)</span> is the disjoint union of the events <span class="math inline">\(\{X = x\}\)</span> over the values <span class="math inline">\(x\)</span> with <span class="math inline">\(g(x) = y\)</span>, and each <span class="math inline">\(x \in \mathcal{R}(X)\)</span> belongs to exactly one such group.</p>
-<p><span class="math display">\[
+<p><span id="eqn-8e318f27" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} &amp;&amp; \text{(substitution } Y = g(X) \text{)}
@@ -1498,10 +1498,10 @@ window.Quarto = {
 \\&amp;= \sum_{y \in \mathcal{R}(Y)} \sum_{\substack{x \in \mathcal{R}(X) \\ g(x) = y}} g(x) \cdot\mathbb{P}(X=x) &amp;&amp; \text{(} y = g(x) \text{ for every term of the inner sum)}
 \\&amp;= \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x) &amp;&amp; \text{(the groups partition } \mathcal{R}(X) \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The last step regroups a possibly infinite sum, which is valid because <span class="math inline">\({\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}}\)</span> is defined only when the sum converges absolutely.</p>
 <p>We prove the case of a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a> <span class="math inline">\(X\)</span> and a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(g\)</span> that is strictly increasing and continuously <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable">differentiable on</a> <span class="math inline">\(\mathcal{R}(X)\)</span>, with <a href="https://morrison-lab.github.io/mcs/functions.html#def-inverse-function">inverse function</a> <span class="math inline">\(h = {\mathopen{}\left(g\right)\mathclose{}}^{-1}\)</span>. Let <span class="math inline">\(Y = g(X)\)</span>. Because <span class="math inline">\(g\)</span> is strictly increasing, <span class="math inline">\(\{Y \le y\} = \{X \le h(y)\}\)</span>, so the <a href="./random-variables.html#def-cdf">CDF</a> of <span class="math inline">\(Y\)</span> is <span class="math inline">\(\Pr(Y \le y) = \Pr(X \le h(y))\)</span>. Differentiating with the chain rule gives the <a href="./random-variables.html#def-pdf">density</a> of <span class="math inline">\(Y\)</span>: <span class="math inline">\(\mathbb{p}(Y=y) = \mathbb{p}(X=h(y)) \cdot h'(y)\)</span>.</p>
-<p><span class="math display">\[
+<p><span id="eqn-cd65aaa1" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} &amp;&amp; \text{(substitution } Y = g(X) \text{)}
@@ -1509,7 +1509,7 @@ window.Quarto = {
 \\&amp;= \int y \cdot\mathbb{p}(X=h(y)) \cdot h'(y)\,dy &amp;&amp; \text{(density of } Y \text{)}
 \\&amp;= \int g(x) \cdot\mathbb{p}(X=x)\,dx &amp;&amp; \text{(substitute } y = g(x) \text{, so } h(y) = x \text{ and } h'(y)\,dy = dx \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Each <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> runs over the <a href="./random-variables.html#def-range">range of</a> its variable, and <span class="math inline">\(g\)</span> carries <span class="math inline">\(\mathcal{R}(X)\)</span> onto <span class="math inline">\(\mathcal{R}(Y)\)</span>. For a strictly decreasing <span class="math inline">\(g\)</span>, the same calculation holds with <span class="math inline">\(\Pr(Y \le y) = \Pr(X \ge h(y))\)</span> and <span class="math inline">\(\mathopen{}\left|h'(y)\right|\mathclose{}\)</span> in place of <span class="math inline">\(h'(y)\)</span>.</p>
 </div>
 </div>
@@ -1547,7 +1547,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="exm-lotus" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Expected value of <span class="math inline">\(X^2\)</span> for a Bernoulli variable)</strong></span> Let <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span>. By LOTUS (<a href="#thm-lotus" class="quarto-xref">Theorem&nbsp;3</a>, discrete case):</p>
-<p><span class="math display">\[
+<p><span id="eqn-785517a1" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}
 &amp;= \sum_{x \in {\mathopen{}\left\{0,1\right\}\mathclose{}}} x^2 \cdot\mathbb{P}(X=x)
@@ -1561,7 +1561,7 @@ window.Quarto = {
 &amp;= \pi
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1580,7 +1580,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="exm-lotus-continuous" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Expected value of <span class="math inline">\(X^2\)</span> for a Uniform(0,1) variable)</strong></span> Let <span class="math inline">\(X \sim \text{Uniform}(0,1)\)</span> (<a href="./random-variables.html#def-uniform">uniform distribution</a>), so <span class="math inline">\(\mathbb{p}(X=x) = 1\)</span> for <span class="math inline">\(x \in [0,1]\)</span>. By LOTUS (<a href="#thm-lotus" class="quarto-xref">Theorem&nbsp;3</a>, continuous case):</p>
-<p><span class="math display">\[
+<p><span id="eqn-cbca1b34" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}
 &amp;= \int_0^1 x^2 \cdot\mathbb{p}(X=x)\,dx
@@ -1592,7 +1592,7 @@ window.Quarto = {
 \\&amp;= \frac{1}{3}.
 &amp;&amp; \text{(evaluate at the bounds)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1611,7 +1611,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="thm-linearity-expectation" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Linearity of expectation)</strong></span> For random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with defined expectations, and constants <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(c\)</span>:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[aX + bY + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + c\]</span></p>
+<p><span id="eqn-6c442a77" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[aX + bY + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + c\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1630,7 +1630,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>We prove the discrete case, applying <a href="#thm-lotus" class="quarto-xref">Theorem&nbsp;3</a> to the pair <span class="math inline">\((X, Y)\)</span>, which is a single discrete random object with values <span class="math inline">\((x, y)\)</span>, and <span class="math inline">\(g(x, y) = ax + by + c\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-7618c493" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[aX + bY + c\right]\mathclose{}}
 &amp;= \sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} (ax + by + c) \cdot\mathbb{P}(X=x, Y=y)
@@ -1652,7 +1652,7 @@ window.Quarto = {
 &amp;= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + c
 &amp;&amp; \text{(definition of expectation)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Splitting and exchanging the sums is valid because the sums converge absolutely, since <span class="math inline">\(\mathopen{}\left|ax + by + c\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{}\mathopen{}\left|x\right|\mathclose{} + \mathopen{}\left|b\right|\mathclose{}\mathopen{}\left|y\right|\mathclose{} + \mathopen{}\left|c\right|\mathclose{}\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> are defined.</p>
 <p>Beyond the discrete case, this proof does not carry over by replacing sums with integrals. That replacement would need a joint density for <span class="math inline">\((X, Y)\)</span>, and some pairs have none: if <span class="math inline">\(X\)</span> is continuous, the pair <span class="math inline">\((X, X)\)</span> has no joint density. In general, expectation is an integral against the probability measure, and the theorem is the linearity of that (Lebesgue) integral <span class="citation" data-cites="billingsley1995probability"><a href="#ref-billingsley1995probability" role="doc-biblioref">[2]</a></span>, which is beyond these notes’ scope.</p>
 </div>
@@ -1673,14 +1673,14 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="exm-linearity-expectation" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (Expected total of two dice)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be the results of two six-sided die rolls. Each has expectation</p>
-<p><span class="math display">\[
+<p><span id="eqn-27d81d59" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_{x=1}^{6} x \cdot\tfrac{1}{6} &amp;= \tfrac{21}{6} \\
 &amp;= 3.5,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so:</p>
-<p><span class="math display">\[
+<p><span id="eqn-951124af" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
@@ -1690,7 +1690,7 @@ window.Quarto = {
 &amp;= 7
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>This calculation does not need the rolls to be independent.</p>
 </div>
 </div>
@@ -1710,7 +1710,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="cor-linearity-affine" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Expectation of a linear function of one random variable)</strong></span> For a random variable <span class="math inline">\(X\)</span> with a defined expectation, and constants <span class="math inline">\(a\)</span> and <span class="math inline">\(c\)</span>:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[aX + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c\]</span></p>
+<p><span id="eqn-304c8a8b" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[aX + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1729,7 +1729,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For discrete <span class="math inline">\(X\)</span>, this identity is <a href="#thm-linearity-expectation" class="quarto-xref">Theorem&nbsp;4</a> with <span class="math inline">\(b = 0\)</span>. For continuous <span class="math inline">\(X\)</span> with density <span class="math inline">\(\mathbb{p}(X=x)\)</span>, apply <a href="#thm-lotus" class="quarto-xref">Theorem&nbsp;3</a> with <span class="math inline">\(g(x) = ax + c\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-c502ef0d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[aX + c\right]\mathclose{}}
 &amp;= \int_{x \in \mathcal{R}(X)} (ax + c) \cdot\mathbb{p}(X=x)\,dx
@@ -1744,7 +1744,7 @@ window.Quarto = {
 &amp;= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c
 &amp;&amp; \text{(simplify)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Splitting the integral is valid because both pieces converge absolutely: the first because <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> is defined, and the second because its integrand is a non-negative density.</p>
 </div>
 </div>
@@ -1764,14 +1764,14 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="exm-linearity-affine" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Expectation of a rescaled uniform variable)</strong></span> Let <span class="math inline">\(X \sim \text{Uniform}(0,1)\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-b2d0c0a7" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &amp;= \int_0^1 x\,dx \\
 &amp;= \tfrac{1}{2}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>By <a href="#cor-linearity-affine" class="quarto-xref">Corollary&nbsp;1</a> with <span class="math inline">\(a = 2\)</span> and <span class="math inline">\(c = 1\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-cea4226e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[2X + 1\right]\mathclose{}}
 &amp;= 2{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + 1
@@ -1781,7 +1781,7 @@ window.Quarto = {
 &amp;= 2
 &amp;&amp; \text{(evaluate)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1819,7 +1819,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="sol-expected-density" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>Apply <a href="#thm-lotus" class="quarto-xref">Theorem&nbsp;3</a> to a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a>, with <span class="math inline">\(g(x) = \mathbb{p}(X=x)\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-e7e35a4d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[\mathbb{p}(X=X)\right]\mathclose{}}
 &amp;= \int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x) \cdot\mathbb{p}(X=x)\,dx
@@ -1827,7 +1827,7 @@ window.Quarto = {
 \\&amp;= \int_{x \in \mathcal{R}(X)} \mathopen{}\left[\mathbb{p}(X=x)\right]\mathclose{}^2\,dx.
 &amp;&amp; \text{(combine the two factors)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The <a href="#def-expectation">expectation</a> of the <a href="./random-variables.html#def-pdf">density</a> is the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> of the squared density. It is large when the density is concentrated, because then <span class="math inline">\(X\)</span> tends to land where the density is high.</p>
 </div>
 </div>
@@ -1866,7 +1866,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="sol-expected-density-uniform" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>The <a href="./random-variables.html#def-pdf">density</a> is <span class="math inline">\(\mathbb{p}(X=x) = \tfrac{1}{b-a}\)</span> on <span class="math inline">\([a, b]\)</span> and <span class="math inline">\(0\)</span> elsewhere:</p>
-<p><span class="math display">\[
+<p><span id="eqn-31fb3abf" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[\mathbb{p}(X=X)\right]\mathclose{}}
 &amp;= \int_a^b \mathopen{}\left(\frac{1}{b-a}\right)\mathclose{}^2\,dx
@@ -1876,7 +1876,7 @@ window.Quarto = {
 \\&amp;= \frac{1}{b-a}.
 &amp;&amp; \text{(cancel one factor of } b-a \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The density takes the single value <span class="math inline">\(\tfrac{1}{b-a}\)</span> on <span class="math inline">\([a, b]\)</span>, so its <a href="#def-expectation">expectation</a> is that same value.</p>
 </div>
 </div>
@@ -1915,7 +1915,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="sol-expected-density-normal" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>The <a href="./random-variables.html#def-pdf">density</a> is <span class="math inline">\(\mathbb{p}(X=x) = \frac{1}{\sqrt{2\pi\sigma^2}}{\operatorname{exp}\mathopen{}\left\{-\frac{(x-\mu)^2}{2\sigma^2}\right\}\mathclose{}}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-8e96cfa8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[\mathbb{p}(X=X)\right]\mathclose{}}
 &amp;= \int_{-\infty}^{\infty} \frac{1}{2\pi\sigma^2}{\operatorname{exp}\mathopen{}\left\{-\frac{(x-\mu)^2}{\sigma^2}\right\}\mathclose{}}\,dx
@@ -1927,7 +1927,7 @@ window.Quarto = {
 \\&amp;= \frac{1}{2\sigma\sqrt{\pi}}.
 &amp;&amp; \text{(simplify)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>A larger <a href="./variance-covariance.html#def-sd">standard deviation</a> <span class="math inline">\(\sigma\)</span> spreads the density out and lowers its <a href="#def-expectation">expected value</a>.</p>
 </div>
 </div>
@@ -1947,7 +1947,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="lem-linearity-finite-sum" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 1 (Linearity of expectation for finite sums)</strong></span> For <a href="./random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(X_1, \ldots, X_n\)</span> with defined <a href="./expectation.html#def-expectation">expectations</a>, and constants <span class="math inline">\(a_1, \ldots, a_n\)</span>:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[\sum_{i=1}^na_i X_i\right]\mathclose{}} = \sum_{i=1}^na_i {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}}\]</span></p>
+<p><span id="eqn-3d46f82c" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[\sum_{i=1}^na_i X_i\right]\mathclose{}} = \sum_{i=1}^na_i {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1967,7 +1967,7 @@ window.Quarto = {
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Prove this by induction on <span class="math inline">\(n\)</span>, applying <a href="./expectation.html#thm-linearity-expectation">linearity of expectation</a> for two variables in each step.</p>
 <p>For <span class="math inline">\(n = 1\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-55e57e9f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[a_1 X_1\right]\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[a_1 X_1 + 0 \cdot X_1\right]\mathclose{}}
@@ -1981,9 +1981,9 @@ window.Quarto = {
 &amp;= a_1 {\mathbb{E}\mathopen{}\left[X_1\right]\mathclose{}}
 &amp;&amp; \text{(} v + 0 = v \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>For the inductive step, assume the lemma holds for <span class="math inline">\(n - 1\)</span> variables, and let <span class="math inline">\(W \stackrel{\text{def}}{=}\sum_{i=1}^{n-1} a_i X_i\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-95f0db6a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[\sum_{i=1}^na_i X_i\right]\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[W + a_n X_n\right]\mathclose{}}
@@ -2003,7 +2003,7 @@ window.Quarto = {
 &amp;= \sum_{i=1}^na_i {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}}
 &amp;&amp; \text{(include the last term in the sum)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2022,7 +2022,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="exm-linearity-finite-sum" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (Expected total of five dice)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_5\)</span> be the <a href="./probability-basics.html#def-experiment-outcome">outcomes</a> of five rolls of a fair die. Each roll has <a href="./expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}} = 3.5\)</span>. Applying <a href="#lem-linearity-finite-sum" class="quarto-xref">Lemma&nbsp;1</a> with every <span class="math inline">\(a_i = 1\)</span> gives the expected total:</p>
-<p><span class="math display">\[
+<p><span id="eqn-45a45c63" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[\sum_{i=1}^5 X_i\right]\mathclose{}}
 &amp;= \sum_{i=1}^5 {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}}
@@ -2032,7 +2032,7 @@ window.Quarto = {
 &amp;= 17.5
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2070,7 +2070,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="sol-linearity-use" class="proof solution">
 <p><span class="proof-title"><em>Solution 4</em>. </span>Pull the constant <span class="math inline">\(1/n\)</span> out and distribute the sum over the terms, both by <a href="#thm-linearity-expectation" class="quarto-xref">Theorem&nbsp;4</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-cf4874a6" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{E}[\bar X]
 &amp;= \mathbb{E}\mathopen{}\left[\frac{1}{n}\sum_{i=1}^nX_i\right]\mathclose{} \\
@@ -2078,7 +2078,7 @@ window.Quarto = {
 &amp;= \frac{1}{n}\,(n\mu) \\
 &amp;= \mu
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>So the sample mean is right <em>on average</em>. Independence was never used: <a href="#thm-linearity-expectation" class="quarto-xref">Theorem&nbsp;4</a> holds regardless, so this much would be true even for draws that influence one another.</p>
 <p>What it does not tell us is how far any <em>particular</em> sample mean falls from <span class="math inline">\(\mu\)</span> — that is a statement about variance, not expectation, and it is where independence does the work. The distinction matters because an estimator or fitted model is a function of one particular sample. Knowing that the procedure is right on average says nothing about the estimate actually in front of you, and separating those two statements is foundational to understanding bias and variance.</p>
 </div>
@@ -2099,7 +2099,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="thm-sample-mean-expectation" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (The expectation of a sample mean)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be random variables, with <span class="math inline">\(n \ge 1\)</span>, that each have finite population mean <span class="math inline">\(\mu\)</span>, and let <span class="math inline">\(\bar X \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i\)</span>. The <span class="math inline">\(X_i\)</span> need not be independent. Then</p>
-<p><span class="math display">\[\mathbb{E}[\bar X] = \mu\]</span></p>
+<p><span id="eqn-64000cb0" class="equation-anchor-auto"><span class="math display">\[\mathbb{E}[\bar X] = \mu\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2141,9 +2141,9 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="def-cond-expectation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Conditional expectation)</strong></span> <strong>Discrete case.</strong> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be jointly distributed discrete random variables. The <strong>conditional expectation</strong> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span>, using the <a href="./random-variables.html#def-cond-pmf">conditional PMF</a>, is <span class="citation" data-cites="wikipedia_conditional_expectation"><a href="#ref-wikipedia_conditional_expectation" role="doc-biblioref">[8]</a></span>:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y = y \mid X = x)\]</span></p>
+<p><span id="eqn-8e0eed43" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y = y \mid X = x)\]</span></span></p>
 <p><strong>Continuous case.</strong> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be jointly distributed continuous random variables. The <strong>conditional expectation</strong> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span>, using the <a href="./random-variables.html#def-cond-pdf">conditional PDF</a>, is:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(Y = y \mid X = x)\, dy\]</span></p>
+<p><span id="eqn-cf6c70af" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(Y = y \mid X = x)\, dy\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2164,7 +2164,7 @@ window.Quarto = {
 <p><span class="theorem-title"><strong>Example 13 (Conditional expectation from real trial and birthweight data)</strong></span> &nbsp;</p>
 <!-- no-figure: the example computes two single numbers from the vaccine trial and birthweight examples; figure tracked in pds#493 -->
 <p><strong>Discrete case.</strong> Continuing the <a href="./random-variables.html#exm-cond-pmf">vaccine trial example</a>, score the vaccine trial’s response levels <span class="math inline">\(\text{small} = 1\)</span>, <span class="math inline">\(\text{moderate} = 2\)</span>, <span class="math inline">\(\text{large} = 3\)</span>. The <a href="./random-variables.html#def-cond-pmf">conditional PMF</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = \text{placebo}\)</span>, from the <a href="./random-variables.html#exm-cond-pmf">vaccine trial example</a>, is:</p>
-<p><span class="math display">\[
+<p><span id="eqn-c7b3c4d2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{P}(Y = \text{small} \mid X = \text{placebo}) &amp;= \tfrac{25}{38}
 \\
@@ -2172,9 +2172,9 @@ window.Quarto = {
 \\
 \mathbb{P}(Y = \text{large} \mid X = \text{placebo}) &amp;= \tfrac{5}{38}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so:</p>
-<p><span class="math display">\[
+<p><span id="eqn-f6f4e3f9" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y \mid X = \text{placebo}\right]\mathclose{}}
 &amp;= 1 \cdot\tfrac{25}{38}
@@ -2186,9 +2186,9 @@ window.Quarto = {
 \\&amp;\approx 1.47
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Continuous case.</strong> Continuing the <a href="./random-variables.html#exm-cond-pdf">birthweight example</a>, <span class="math inline">\(Y \mid X = 40 \sim {\operatorname{N}\mathopen{}\left(3136.15,\, 188.37^2\right)\mathclose{}}\)</span>. The mean of a normal distribution is its location parameter (<span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#ref-CaseBerg01" role="doc-biblioref">[6]</a></span>), so integrating <span class="math inline">\(y\)</span> against this conditional density gives:</p>
-<p><span class="math display">\[
+<p><span id="eqn-483bea1d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y \mid X = 40\right]\mathclose{}}
 &amp;= \int_{-\infty}^{\infty} y \cdot\mathbb{p}(Y=y \mid X=40)\,dy
@@ -2196,7 +2196,7 @@ window.Quarto = {
 \\&amp;= 3136.15 \text{ g}
 &amp;&amp; \text{(the mean of a normal distribution is its location parameter)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>matching the fitted regression line’s prediction at <span class="math inline">\(x=40\)</span> weeks exactly, as expected since the conditional mean of a bivariate normal <em>is</em> the linear regression of <span class="math inline">\(Y\)</span> on <span class="math inline">\(X\)</span>.</p>
 </div>
 </div>
@@ -2217,13 +2217,13 @@ window.Quarto = {
 <div id="def-cond-mixed" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Conditional expectation: mixed case)</strong></span> Suppose exactly one of <span class="math inline">\(X, Y\)</span> is discrete and the other is continuous, with <a href="./random-variables.html#def-joint-density-mass">joint density-mass function</a> <span class="math inline">\(\mathbb{p}(X = x,\, Y = y)\)</span>.</p>
 <p><strong><span class="math inline">\(X\)</span> discrete, <span class="math inline">\(Y\)</span> continuous.</strong> Here <span class="math inline">\(\mathbb{p}(X=x,\,Y=y)\)</span> is, for each fixed <span class="math inline">\(x\)</span>, a probability density in <span class="math inline">\(y\)</span>, with <span class="math inline">\(\int_{y \in \mathcal{R}(Y)} \mathbb{p}(X=x,\,Y=y)\,dy = \mathbb{P}(X=x)\)</span>. The conditional PDF of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> (for values of <span class="math inline">\(x\)</span> with <span class="math inline">\(\mathbb{P}(X = x) &gt; 0\)</span>) is:</p>
-<p><span class="math display">\[\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{P}(X = x)}\]</span></p>
+<p><span id="eqn-18014648" class="equation-anchor-auto"><span class="math display">\[\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{P}(X = x)}\]</span></span></p>
 <p>and the conditional expectation of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(Y = y \mid X = x)\, dy\]</span></p>
+<p><span id="eqn-cf6c70af-2" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(Y = y \mid X = x)\, dy\]</span></span></p>
 <p><strong><span class="math inline">\(X\)</span> continuous, <span class="math inline">\(Y\)</span> discrete.</strong> Here <span class="math inline">\(\mathbb{p}(X=x,\,Y=y)\)</span> is, for each fixed <span class="math inline">\(y\)</span>, a probability density in <span class="math inline">\(x\)</span>, and <span class="math inline">\(\sum_{y \in \mathcal{R}(Y)} \mathbb{p}(X=x,\,Y=y) = \mathbb{p}(X=x)\)</span> is a density of <span class="math inline">\(X\)</span>. The conditional PMF of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> (for values of <span class="math inline">\(x\)</span> with <span class="math inline">\(\mathbb{p}(X = x) &gt; 0\)</span>) is:</p>
-<p><span class="math display">\[\mathbb{P}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)}\]</span></p>
+<p><span id="eqn-6feaabff" class="equation-anchor-auto"><span class="math display">\[\mathbb{P}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)}\]</span></span></p>
 <p>and the conditional expectation of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y = y \mid X = x)\]</span></p>
+<p><span id="eqn-8e0eed43-2" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y = y \mid X = x)\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2299,10 +2299,10 @@ window.Quarto = {
 </div>
 </div>
 <p>Modeling phosphate as approximately normal within each group, with parameters set equal to each group’s sample mean and SD, and <span class="math inline">\(\mathbb{P}(X = \text{H-O}) = 11/23\)</span>:</p>
-<p><span class="math display">\[Y \mid X = \text{H-O} \sim {\operatorname{N}\mathopen{}\left(3.95,\, 0.78^2\right)\mathclose{}}\]</span> <span class="math display">\[Y \mid X = \text{C} \sim {\operatorname{N}\mathopen{}\left(2.78,\, 0.41^2\right)\mathclose{}}\]</span></p>
+<p><span id="eqn-80d8ec04" class="equation-anchor-auto"><span class="math display">\[Y \mid X = \text{H-O} \sim {\operatorname{N}\mathopen{}\left(3.95,\, 0.78^2\right)\mathclose{}}\]</span></span> <span id="eqn-68977946" class="equation-anchor-auto"><span class="math display">\[Y \mid X = \text{C} \sim {\operatorname{N}\mathopen{}\left(2.78,\, 0.41^2\right)\mathclose{}}\]</span></span></p>
 <p>By <a href="#def-cond-mixed" class="quarto-xref">Definition&nbsp;4</a>, since the mean of a normal distribution is its location parameter:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X = \text{H-O}\right]\mathclose{}} = 3.95 \text{ mg/dL}, \qquad
-  {\mathbb{E}\mathopen{}\left[Y \mid X = \text{C}\right]\mathclose{}} = 2.78 \text{ mg/dL}\]</span></p>
+<p><span id="eqn-9304888c" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X = \text{H-O}\right]\mathclose{}} = 3.95 \text{ mg/dL}, \qquad
+  {\mathbb{E}\mathopen{}\left[Y \mid X = \text{C}\right]\mathclose{}} = 2.78 \text{ mg/dL}\]</span></span></p>
 <p><strong><span class="math inline">\(X\)</span> continuous, <span class="math inline">\(Y\)</span> discrete.</strong> The <code>senility</code> dataset in the <code>dobson</code> package (<span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[9]</a></span>, Table 7.8) records, for 54 elderly people, a WAIS (Wechsler Adult Intelligence Scale) score and whether symptoms of senility were present. Let <span class="math inline">\(X\)</span> be WAIS score and <span class="math inline">\(Y\)</span> indicate senility symptoms.</p>
 <div class="cell">
 <details class="code-fold">
@@ -2334,9 +2334,9 @@ window.Quarto = {
 </div>
 </div>
 <p>Modeling <span class="math inline">\(\mathbb{P}(Y = 1 \mid X = x)\)</span> with the fitted logistic regression:</p>
-<p><span class="math display">\[\operatorname{logit}\mathbb{P}(Y = 1 \mid X = x) = 2.4040 - 0.3235\, x\]</span></p>
+<p><span id="eqn-96d73d37" class="equation-anchor-auto"><span class="math display">\[\operatorname{logit}\mathbb{P}(Y = 1 \mid X = x) = 2.4040 - 0.3235\, x\]</span></span></p>
 <p>By <a href="#def-cond-mixed" class="quarto-xref">Definition&nbsp;4</a>, since <span class="math inline">\(Y \mid X=x\)</span> is Bernoulli:</p>
-<p><span class="math display">\[
+<p><span id="eqn-13af9761" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} &amp;= 0 \cdot\mathbb{P}(Y=0 \mid X=x) + 1 \cdot\mathbb{P}(Y=1 \mid X=x)
 &amp;&amp; \text{(definition of conditional expectation, mixed case)}
@@ -2345,7 +2345,7 @@ window.Quarto = {
 \\&amp;= \frac{1}{1 + \text{e}^{-(2.4040 - 0.3235\, x)}}
 &amp;&amp; \text{(invert the logit)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -2400,14 +2400,14 @@ window.Quarto = {
 <p><span class="theorem-title"><strong>Example 15 (The conditional expectation function of the birthweight model)</strong></span> &nbsp;</p>
 <!-- no-figure: the example evaluates a closed-form line from the birthweight example's fitted parameters; figure tracked in pds#493 -->
 <p>Continuing the <a href="./random-variables.html#exm-cond-pdf">birthweight example</a> and <a href="#exm-cond-expectation" class="quarto-xref">Example&nbsp;13</a>, <span class="math inline">\((X, Y)\)</span> (gestational age, birthweight) is modeled as bivariate normal. The general form of the <a href="#def-cond-expectation-function">conditional mean</a> derived in the <a href="./random-variables.html#exm-cond-pdf">birthweight example</a>, evaluated at an arbitrary <span class="math inline">\(x\)</span> instead of just <span class="math inline">\(x=40\)</span>, gives the conditional expectation function directly:</p>
-<p><span class="math display">\[
+<p><span id="eqn-1e303e40" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 g(x) &amp;= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 \\&amp;= -1484.9846 + 115.5283\, x
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>which is exactly the fitted regression line (the general algebraic identity <span class="math inline">\(\mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X) = \mathopen{}\left(\mu_Y - \rho\frac{\sigma_Y}{\sigma_X}\mu_X\right)\mathclose{} + \rho\frac{\sigma_Y}{\sigma_X}x\)</span> is what makes the bivariate-normal conditional mean linear in <span class="math inline">\(x\)</span>). As a check, evaluating at <span class="math inline">\(x = 40\)</span> recovers <a href="#exm-cond-expectation" class="quarto-xref">Example&nbsp;13</a>’s result:</p>
-<p><span class="math display">\[g(40) = -1484.9846 + 115.5283 \times 40 = 3136.15 \text{ g}\]</span></p>
+<p><span id="eqn-2f797eba" class="equation-anchor-auto"><span class="math display">\[g(40) = -1484.9846 + 115.5283 \times 40 = 3136.15 \text{ g}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2426,9 +2426,9 @@ g(x) &amp;= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 <div class="callout-body-container callout-body">
 <div id="def-cond-expectation-general" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Conditional expectation of a function of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be jointly distributed random variables, <span class="math inline">\(h\)</span> a function of two arguments, and <span class="math inline">\(x\)</span> a value at which the <a href="./random-variables.html#def-cond-pmf">conditional PMF</a>, the <a href="./random-variables.html#def-cond-pdf">conditional PDF</a>, or the <a href="#def-cond-mixed">mixed-case conditional density</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is defined. The <strong>conditional expectation</strong> of <span class="math inline">\(h(X, Y)\)</span> given <span class="math inline">\(X = x\)</span> is, for discrete <span class="math inline">\(Y\)</span>:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)\]</span></p>
+<p><span id="eqn-24d31238" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)\]</span></span></p>
 <p>and for continuous <span class="math inline">\(Y\)</span>:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{p}(Y = y \mid X = x)\,dy\]</span></p>
+<p><span id="eqn-29f82714" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{p}(Y = y \mid X = x)\,dy\]</span></span></p>
 <p>when the sum or integral converges absolutely. Evaluating this function of <span class="math inline">\(x\)</span> at <span class="math inline">\(X\)</span> gives the random variable <span class="math inline">\({\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}\)</span>.</p>
 </div>
 </div>
@@ -2448,7 +2448,7 @@ g(x) &amp;= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 <div class="callout-body-container callout-body">
 <div id="exm-cond-expectation-general" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (The second flip, given the first)</strong></span> In the <a href="./random-variables.html#exm-joint-pmf">joint PMF of two coin flips</a>, write <span class="math inline">\(X\)</span> for the first flip and <span class="math inline">\(Y\)</span> for the total number of heads. Given <span class="math inline">\(X = 1\)</span>, <span class="math inline">\(Y\)</span> is <span class="math inline">\(1\)</span> or <span class="math inline">\(2\)</span> with conditional probability <span class="math inline">\(1/2\)</span> each, and <span class="math inline">\(Y - X\)</span> is the second flip. With <span class="math inline">\(h(x, y) = (y - x)^2\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-8698ae61" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[(Y - X)^2 \mid X = 1\right]\mathclose{}}
 &amp;= (1 - 1)^2 \cdot\tfrac{1}{2} + (2 - 1)^2 \cdot\tfrac{1}{2}
@@ -2458,7 +2458,7 @@ g(x) &amp;= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 &amp;= \tfrac{1}{2}
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2477,7 +2477,7 @@ g(x) &amp;= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 <div class="callout-body-container callout-body">
 <div id="cor-cond-expectation-general-y" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 2 (With <span class="math inline">\(h(x, y) = y\)</span>, the general definition gives <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}\)</span>)</strong></span> For jointly distributed <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> and <span class="math inline">\(h(x, y) = y\)</span>, <a href="#def-cond-expectation-general" class="quarto-xref">Definition&nbsp;6</a> gives the conditional expectation of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> from <a href="#def-cond-expectation" class="quarto-xref">Definition&nbsp;3</a> (when <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are both discrete or both continuous) or from <a href="#def-cond-mixed" class="quarto-xref">Definition&nbsp;4</a> (when one is discrete and the other continuous):</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}\]</span></p>
+<p><span id="eqn-ca9ee0ca" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2496,7 +2496,7 @@ g(x) &amp;= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For discrete <span class="math inline">\(Y\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-c9c95ed4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
 &amp;= \sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
@@ -2506,7 +2506,7 @@ g(x) &amp;= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 &amp;= {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}
 &amp;&amp; \text{(conditional expectation, discrete } Y \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The last step is <a href="#def-cond-expectation" class="quarto-xref">Definition&nbsp;3</a> when <span class="math inline">\(X\)</span> is discrete and <a href="#def-cond-mixed" class="quarto-xref">Definition&nbsp;4</a> when <span class="math inline">\(X\)</span> is continuous. For continuous <span class="math inline">\(Y\)</span>, the same steps hold with integrals over <span class="math inline">\(y\)</span> in place of the sums and <span class="math inline">\(\mathbb{p}(Y = y \mid X = x)\)</span> in place of <span class="math inline">\(\mathbb{P}(Y = y \mid X = x)\)</span>.</p>
 </div>
 </div>
@@ -2544,7 +2544,7 @@ g(x) &amp;= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(W\)</span> is discrete because its range is contained in <span class="math inline">\({\mathopen{}\left\{h(u, y) : u \in \mathcal{R}(X),\, y \in \mathcal{R}(Y)\right\}\mathclose{}}\)</span>, which is countable. For each <span class="math inline">\(w \in \mathcal{R}(W)\)</span>, the event <span class="math inline">\({\mathopen{}\left\{X = x,\, W = w\right\}\mathclose{}}\)</span> is the disjoint union of the events <span class="math inline">\({\mathopen{}\left\{X = x,\, Y = y\right\}\mathclose{}}\)</span> over the values <span class="math inline">\(y \in \mathcal{R}(Y)\)</span> with <span class="math inline">\(h(x, y) = w\)</span>, so:</p>
-<p><span class="math display">\[
+<p><span id="eqn-8e95f880" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{P}(W = w \mid X = x)
 &amp;= \frac{\mathbb{P}(X = x,\, W = w)}{\mathbb{P}(X = x)}
@@ -2554,9 +2554,9 @@ g(x) &amp;= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 &amp;= \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} \mathbb{P}(Y = y \mid X = x)
 &amp;&amp; \text{(divide each term; conditional PMF of } Y \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Every <span class="math inline">\(y \in \mathcal{R}(Y)\)</span> with <span class="math inline">\(\mathbb{P}(Y = y \mid X = x) &gt; 0\)</span> has <span class="math inline">\(h(x, y) \in \mathcal{R}(W)\)</span>, because some outcome has <span class="math inline">\(X = x\)</span> and <span class="math inline">\(Y = y\)</span>, and <span class="math inline">\(W = h(x, y)\)</span> there; the other values of <span class="math inline">\(y\)</span> contribute terms equal to <span class="math inline">\(0\)</span>. So the groups <span class="math inline">\({\mathopen{}\left\{y \in \mathcal{R}(Y) : h(x, y) = w\right\}\mathclose{}}\)</span>, over <span class="math inline">\(w \in \mathcal{R}(W)\)</span>, contain every <span class="math inline">\(y\)</span> with a non-zero term, each exactly once:</p>
-<p><span class="math display">\[
+<p><span id="eqn-ddd4336c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}
 &amp;= \sum_{w \in \mathcal{R}(W)} w \cdot\mathbb{P}(W = w \mid X = x)
@@ -2572,7 +2572,7 @@ g(x) &amp;= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 &amp;= {\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
 &amp;&amp; \text{(conditional expectation of a function of } X \text{ and } Y \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The same steps with <span class="math inline">\(\mathopen{}\left|w\right|\mathclose{}\)</span> and <span class="math inline">\(\mathopen{}\left|h(x, y)\right|\mathclose{}\)</span> in place of <span class="math inline">\(w\)</span> and <span class="math inline">\(h(x, y)\)</span> regroup a sum of non-negative terms, which is valid whether or not it converges, so one sum converges absolutely exactly when the other does, and then the regrouping above is valid too.</p>
 </div>
 </div>
@@ -2610,7 +2610,7 @@ g(x) &amp;= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 <div class="callout-body-container callout-body">
 <div id="thm-cond-linearity" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Linearity of conditional expectation)</strong></span> For jointly distributed <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, functions <span class="math inline">\(h_1\)</span> and <span class="math inline">\(h_2\)</span> whose conditional expectations given <span class="math inline">\(X = x\)</span> are defined, and constants <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[a h_1(X, Y) + b h_2(X, Y) \mid X = x\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X = x\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X = x\right]\mathclose{}}\]</span></p>
+<p><span id="eqn-de3fce33" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[a h_1(X, Y) + b h_2(X, Y) \mid X = x\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X = x\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X = x\right]\mathclose{}}\]</span></span></p>
 <p>Evaluating both sides at <span class="math inline">\(X\)</span> gives <span class="math inline">\({\mathbb{E}\mathopen{}\left[a h_1(X, Y) + b h_2(X, Y) \mid X\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X\right]\mathclose{}}\)</span>.</p>
 </div>
 </div>
@@ -2630,7 +2630,7 @@ g(x) &amp;= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For discrete <span class="math inline">\(Y\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-609cf6a1" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 &amp;{\mathbb{E}\mathopen{}\left[a h_1(X, Y) + b h_2(X, Y) \mid X = x\right]\mathclose{}}
 \\&amp;= \sum_{y \in \mathcal{R}(Y)} \mathopen{}\left(a h_1(x, y) + b h_2(x, y)\right)\mathclose{} \cdot\mathbb{P}(Y = y \mid X = x)
@@ -2640,7 +2640,7 @@ g(x) &amp;= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 &amp;= a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X = x\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X = x\right]\mathclose{}}
 &amp;&amp; \text{(definition of conditional expectation)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Splitting the sum is valid because both sums converge absolutely. For continuous <span class="math inline">\(Y\)</span>, the same steps hold with integrals over <span class="math inline">\(y\)</span> in place of the sums, by linearity of the integral: unlike <a href="#thm-linearity-expectation" class="quarto-xref">Theorem&nbsp;4</a>, only one variable, <span class="math inline">\(y\)</span>, is integrated, against one conditional density.</p>
 </div>
 </div>
@@ -2660,20 +2660,20 @@ g(x) &amp;= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 <div class="callout-body-container callout-body">
 <div id="exm-cond-linearity" class="theorem example">
 <p><span class="theorem-title"><strong>Example 17 (Linearity, given the first flip)</strong></span> Continuing <a href="#exm-cond-expectation-general" class="quarto-xref">Example&nbsp;16</a>, given <span class="math inline">\(X = 1\)</span>, <span class="math inline">\(Y\)</span> is <span class="math inline">\(1\)</span> or <span class="math inline">\(2\)</span> with probability <span class="math inline">\(1/2\)</span> each, so <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 3/2\)</span> and</p>
-<p><span class="math display">\[
+<p><span id="eqn-709fe687" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y^2 \mid X = 1\right]\mathclose{}} &amp;= (1 + 4)/2 \\
 &amp;= 5/2.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>By <a href="#thm-cond-linearity" class="quarto-xref">Theorem&nbsp;7</a> with</p>
-<p><span class="math display">\[
+<p><span id="eqn-3bf20bf3" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 a &amp;= b \\
 &amp;= 1:
 \end{aligned}
-\]</span></p>
-<p><span class="math display">\[
+\]</span></span></p>
+<p><span id="eqn-01ae7d4b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y + Y^2 \mid X = 1\right]\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[Y^2 \mid X = 1\right]\mathclose{}}
@@ -2683,14 +2683,14 @@ a &amp;= b \\
 &amp;= 4
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>As a check, directly:</p>
-<p><span class="math display">\[
+<p><span id="eqn-8838fa89" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (1 + 1) \cdot\tfrac{1}{2} + (2 + 4) \cdot\tfrac{1}{2} &amp;= 1 + 3 \\
 &amp;= 4.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2709,7 +2709,7 @@ a &amp;= b \\
 <div class="callout-body-container callout-body">
 <div id="thm-cond-pull-out" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (A function of <span class="math inline">\(X\)</span> factors out of a conditional expectation given <span class="math inline">\(X\)</span>)</strong></span> For jointly distributed <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, a function <span class="math inline">\(g\)</span> of one argument, and a function <span class="math inline">\(h\)</span> of two arguments whose conditional expectation given <span class="math inline">\(X = x\)</span> is defined:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[g(X)\,h(X, Y) \mid X = x\right]\mathclose{}} = g(x) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}\]</span></p>
+<p><span id="eqn-15407fb8" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[g(X)\,h(X, Y) \mid X = x\right]\mathclose{}} = g(x) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}\]</span></span></p>
 <p>Evaluating both sides at <span class="math inline">\(X\)</span> gives <span class="math inline">\({\mathbb{E}\mathopen{}\left[g(X)\,h(X, Y) \mid X\right]\mathclose{}} = g(X) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}\)</span>. In particular, taking <span class="math inline">\(h = 1\)</span> gives <span class="math inline">\({\mathbb{E}\mathopen{}\left[g(X) \mid X\right]\mathclose{}} = g(X)\)</span>.</p>
 </div>
 </div>
@@ -2729,7 +2729,7 @@ a &amp;= b \\
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For discrete <span class="math inline">\(Y\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-77f446ab" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[g(X)\,h(X, Y) \mid X = x\right]\mathclose{}}
 &amp;= \sum_{y \in \mathcal{R}(Y)} g(x)\,h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
@@ -2739,9 +2739,9 @@ a &amp;= b \\
 &amp;= g(x) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
 &amp;&amp; \text{(definition of conditional expectation)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>For <span class="math inline">\(h = 1\)</span>, the remaining sum is <span class="math inline">\(\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(Y = y \mid X = x) = 1\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-0fdaed5c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_{y \in \mathcal{R}(Y)} \mathbb{P}(Y = y \mid X = x)
 &amp;= \sum_{y \in \mathcal{R}(Y)} \frac{\mathbb{P}(X = x,\, Y = y)}{\mathbb{P}(X = x)}
@@ -2751,7 +2751,7 @@ a &amp;= b \\
 &amp;= 1
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>For continuous <span class="math inline">\(Y\)</span>, the same steps hold with integrals over <span class="math inline">\(y\)</span> in place of the sums; the conditional density integrates to 1 by <a href="./random-variables.html#thm-marginal-density">the marginal density theorem</a> (or, in the mixed case, by <a href="./random-variables.html#def-joint-density-mass">the joint density-mass function’s</a> marginal identity).</p>
 </div>
 </div>
@@ -2789,7 +2789,7 @@ a &amp;= b \\
 <div class="callout-body-container callout-body">
 <div id="exm-cond-pull-out" class="theorem example">
 <p><span class="theorem-title"><strong>Example 18 (Taking out the first flip)</strong></span> Continuing <a href="#exm-cond-linearity" class="quarto-xref">Example&nbsp;17</a>, with <span class="math inline">\(g(x) = x\)</span> and <span class="math inline">\(h(x, y) = y\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-1a2a5834" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[XY \mid X = 1\right]\mathclose{}}
 &amp;= 1 \cdot{\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}}
@@ -2797,14 +2797,14 @@ a &amp;= b \\
 &amp;= \tfrac{3}{2}
 &amp;&amp; \text{(substitute } {\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = \tfrac{3}{2} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p><span id="eqn-f07a29f2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[XY \mid X = 0\right]\mathclose{}} &amp;= 0 \cdot{\mathbb{E}\mathopen{}\left[Y \mid X = 0\right]\mathclose{}} \\
 &amp;= 0.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>As a check, given <span class="math inline">\(X = 1\)</span> the product <span class="math inline">\(XY\)</span> equals <span class="math inline">\(Y\)</span>, which is <span class="math inline">\(1\)</span> or <span class="math inline">\(2\)</span> with probability <span class="math inline">\(1/2\)</span> each.</p>
 </div>
 </div>
@@ -2868,7 +2868,7 @@ a &amp;= b \\
 <div class="callout-body-container callout-body">
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>Treating <span class="math inline">\((X, Y)\)</span> as a single discrete random object taking one of the four values <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((0,1)\)</span>, <span class="math inline">\((1,0)\)</span>, <span class="math inline">\((1,1)\)</span>, LOTUS (<a href="#thm-lotus" class="quarto-xref">Theorem&nbsp;3</a>) applied to <span class="math inline">\(g(x, y) = x + y\)</span> gives directly:</p>
-<p><span class="math display">\[
+<p><span id="eqn-e8bbf52a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
 &amp;= \sum_{x \in \{0,1\}} \sum_{y \in \{0,1\}} (x + y)\,\mathbb{P}(X = x,\, Y = y) &amp;&amp; \text{(LOTUS)} \\
@@ -2876,28 +2876,28 @@ a &amp;= b \\
 &amp;= 0 + 0.3 + 0.1 + 0.8 &amp;&amp; \text{(multiply)} \\
 &amp;= 1.2 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>As a check:</p>
-<p><span class="math display">\[
+<p><span id="eqn-6caf9693" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &amp;= 0(0.5) + 1(0.5) \\
 &amp;= 0.5
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p><span id="eqn-58519f24" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} &amp;= 0(0.3) + 1(0.7) \\
 &amp;= 0.7,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so</p>
-<p><span class="math display">\[
+<p><span id="eqn-fbf1a4e7" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}} &amp;= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \\
 &amp;= 1.2
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>by <a href="#thm-linearity-expectation">linearity of expectation</a>.</p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
@@ -2962,13 +2962,13 @@ Figure&nbsp;1: Joint probability mass function <span class="math inline">\(\math
 <div class="callout-body-container callout-body">
 <div class="notes proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>Note that <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <strong>not</strong> independent here:</p>
-<p><span class="math display">\[
+<p><span id="eqn-2e162403" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{P}(X = 0, Y = 0) &amp;= 0.2 \\
 &amp;\neq 0.15 \\
 &amp;= \mathbb{P}(X = 0)\,\mathbb{P}(Y = 0).
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>LOTUS applies regardless, since it requires only the <em>actual</em> joint mass function, not independence.</p>
 <p>There are only four <span class="math inline">\((x,y)\)</span> pairs here, so summing them in any order — row by row, column by column, or any other listing — gives the same total by ordinary commutativity and associativity of addition; no result about interchanging summation order is needed. Once the support is countably infinite, exchanging the order of summation needs a justification, which the Fubini–Tonelli theorem provides.</p>
 </div>
@@ -2994,13 +2994,13 @@ Figure&nbsp;1: Joint probability mass function <span class="math inline">\(\math
 <li><p><span class="math inline">\(\int_{S_1 \times S_2} \mathopen{}\left|f\right|\mathclose{}\,d(\mu_1 \otimes \mu_2) &lt; \infty\)</span> (Fubini),</p></li>
 </ol>
 <p>then the integral of <span class="math inline">\(f\)</span> against the product measure <span class="math inline">\(\mu_1 \otimes \mu_2\)</span> equals both iterated integrals:</p>
-<p><span class="math display">\[
+<p><span id="eqn-38bdfe8d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_{S_1 \times S_2} f\,d(\mu_1 \otimes \mu_2)
 &amp;= \int_{S_1}\mathopen{}\left(\int_{S_2} f(s_1, s_2)\,d\mu_2(s_2)\right)\mathclose{}\,d\mu_1(s_1)
 \\&amp;= \int_{S_2}\mathopen{}\left(\int_{S_1} f(s_1, s_2)\,d\mu_1(s_1)\right)\mathclose{}\,d\mu_2(s_2).
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>In case (b), each inner integral is finite except on a set of measure <span class="math inline">\(0\)</span>, which does not affect the outer integral.</p>
 </div>
 </div>
@@ -3043,30 +3043,30 @@ Figure&nbsp;1: Joint probability mass function <span class="math inline">\(\math
 <li><p><span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X, Y)\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span>,</p></li>
 </ol>
 <p>then the expectation of <span class="math inline">\(h(X, Y)\)</span> can be written as an iterated integral against <span class="math inline">\(f_{X,Y}\)</span>, with the order of integration exchangeable:</p>
-<p><span class="math display">\[
+<p><span id="eqn-1448dd15" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[h(X, Y)\right]\mathclose{}}
 &amp;= \int_{\mathcal{R}(X)}\mathopen{}\left(\int_{\mathcal{R}(Y)} h(x, y)\,f_{X,Y}(x, y)\,d\mu_Y(y)\right)\mathclose{}\,d\mu_X(x)
 \\&amp;= \int_{\mathcal{R}(Y)}\mathopen{}\left(\int_{\mathcal{R}(X)} h(x, y)\,f_{X,Y}(x, y)\,d\mu_X(x)\right)\mathclose{}\,d\mu_Y(y).
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The choice of reference measures covers three cases:</p>
 <ul>
 <li><p><strong>Both continuous:</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-72bb2bfa" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mu_X &amp;= \mu_Y \\
 &amp;= \text{Lebesgue measure};
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><span class="math inline">\(f_{X,Y}\)</span> is the joint probability density function (PDF), and <span class="math inline">\(\int_{\mathcal{R}(X)} g(x)\,d\mu_X(x) = \int_{\mathcal{R}(X)} g(x)\,dx\)</span>.</p></li>
 <li><p><strong>Both discrete:</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-1000afa2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mu_X &amp;= \mu_Y \\
 &amp;= \text{counting measure};
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><span class="math inline">\(f_{X,Y}(x,y) = \mathbb{P}(X = x,\, Y = y)\)</span> is the joint probability mass function (PMF), and <span class="math inline">\(\int_{\mathcal{R}(X)} g(x)\,d\mu_X(x) = \sum_{x \in \mathcal{R}(X)} g(x)\)</span>.</p></li>
 <li><p><strong>Mixed</strong> (one continuous, one discrete): one reference measure is Lebesgue and the other is counting; <span class="math inline">\(f_{X,Y}\)</span> is the <a href="./random-variables.html#def-joint-density-mass">joint density-mass function</a>, <span class="math inline">\(f_{X,Y}(x,y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)\)</span> (or <span class="math inline">\(\mathbb{P}(X = x \mid Y = y)\,f_Y(y)\)</span> if <span class="math inline">\(X\)</span> is discrete and <span class="math inline">\(Y\)</span> continuous), and the iterated integrals combine an ordinary integral with a sum. The conditional densities/PMFs here are defined the same way as in <a href="#def-cond-mixed" class="quarto-xref">Definition&nbsp;4</a>, just conditioning on <span class="math inline">\(Y\)</span> instead of <span class="math inline">\(X\)</span>.</p></li>
 </ul>
@@ -3107,20 +3107,20 @@ Figure&nbsp;1: Joint probability mass function <span class="math inline">\(\math
 <div id="exm-fubini-prob" class="theorem example">
 <p><span class="theorem-title"><strong>Example 19 (Expectation of a product of independent variables)</strong></span> Let <span class="math inline">\(X \sim \mathrm{Uniform}(0, 1)\)</span> and <span class="math inline">\(Y \sim \mathrm{Uniform}(0, 2)\)</span>, independently distributed. Compute <span class="math inline">\({\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}\)</span>.</p>
 <p>We apply <a href="#cor-fubini-joint" class="quarto-xref">Corollary&nbsp;3</a> (both-continuous case) with <span class="math inline">\(h(x, y) = xy\)</span>. Since <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent with densities <span class="math inline">\(f_X(x) = 1\)</span> on <span class="math inline">\([0,1]\)</span> and <span class="math inline">\(f_Y(y) = \tfrac{1}{2}\)</span> on <span class="math inline">\([0,2]\)</span>, the joint density factors as</p>
-<p><span class="math display">\[
+<p><span id="eqn-d477e8b1" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f_{X,Y}(x,y) &amp;= f_X(x)\,f_Y(y) \\
 &amp;= \tfrac{1}{2},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p><span id="eqn-c517bedc" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mu_X &amp;= \mu_Y \\
 &amp;= \text{Lebesgue measure}:
 \end{aligned}
-\]</span></p>
-<p><span class="math display">\[
+\]</span></span></p>
+<p><span id="eqn-323b3ca6" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}
 &amp;= \int_0^1 \mathopen{}\left(\int_0^2 xy \cdot\tfrac{1}{2}\,dy\right)\mathclose{}\,dx
@@ -3136,7 +3136,7 @@ f_{X,Y}(x,y) &amp;= f_X(x)\,f_Y(y) \\
 \\&amp;= \frac{1}{2}
 &amp;&amp; \text{(integrate)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>As a check: <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \tfrac{1}{2}\)</span>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 1\)</span>, and <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \tfrac{1}{2}\)</span>.</p>
 </div>
 </div>
@@ -3158,7 +3158,7 @@ f_{X,Y}(x,y) &amp;= f_X(x)\,f_Y(y) \\
 <p><span class="theorem-title"><strong>Example 20 (When independence fails: a counterexample)</strong></span> Correctly applying <a href="#cor-fubini-joint" class="quarto-xref">Corollary&nbsp;3</a> requires the <em>actual</em> joint density <span class="math inline">\(f_{X,Y}\)</span> — not the product of marginals <span class="math inline">\(f_X(x)\,f_Y(y)\)</span>, which is valid only when <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent. Using the wrong joint density gives the wrong answer.</p>
 <p>Let <span class="math inline">\(X \sim \mathrm{Uniform}(0, 1)\)</span> and set <span class="math inline">\(Y = X\)</span> (so <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are perfectly correlated and <strong>not</strong> independent).</p>
 <p><strong>True expectation:</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-53203016" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[X \cdot X\right]\mathclose{}}
@@ -3170,18 +3170,18 @@ f_{X,Y}(x,y) &amp;= f_X(x)\,f_Y(y) \\
 \\&amp;= \frac{1}{3}
 &amp;&amp; \text{(integrate)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Erroneously applying the product-measure formula:</strong></p>
 <p>Note that Fubini–Tonelli’s own conditions still hold here (<span class="math inline">\(h(x,y) = xy\)</span> is nonnegative and integrable), so the error is not a failure of <a href="https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli">Fubini–Tonelli</a> itself. Rather, the error is using the <em>wrong measure</em>: the joint distribution of <span class="math inline">\((X, X)\)</span> is concentrated on the diagonal <span class="math inline">\(\{(x, x) : x \in [0, 1]\} \subset [0, 1]^2\)</span>, which has Lebesgue measure zero in <span class="math inline">\(\mathbb{R}^2\)</span>. The joint distribution is therefore <strong>not</strong> absolutely continuous with respect to two-dimensional Lebesgue measure, so <strong>no joint density <span class="math inline">\(f_{X,Y}\)</span> on <span class="math inline">\([0, 1]^2\)</span> exists</strong>, which is the reference density <a href="#cor-fubini-joint" class="quarto-xref">Corollary&nbsp;3</a> requires.</p>
 <p>The following calculation is what someone would <em>erroneously</em> write if they assumed independence and used <span class="math inline">\(f_X(x)\,f_Y(y)\)</span> as a “joint density” — a function that does not in fact correspond to the joint distribution of <span class="math inline">\((X, X)\)</span>. The marginals <span class="math inline">\(X \sim \mathrm{Uniform}(0,1)\)</span> and <span class="math inline">\(Y \sim \mathrm{Uniform}(0,1)\)</span> do have densities</p>
-<p><span class="math display">\[
+<p><span id="eqn-8d347621" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f_X &amp;= f_Y \\
 &amp;= 1,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>but the <em>product</em> <span class="math inline">\(f_X(x)\,f_Y(y) = 1\)</span> on <span class="math inline">\([0, 1]^2\)</span> is the density of an <em>independent</em> pair, not of <span class="math inline">\((X, X)\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-2afd7b33" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1\!\int_0^1 xy \cdot f_X(x) \cdot f_Y(y)\,dy\,dx
 &amp;= \int_0^1\!\int_0^1 xy\,dy\,dx
@@ -3193,7 +3193,7 @@ f_X &amp;= f_Y \\
 \\&amp;= \frac{1}{4}
 &amp;&amp; \text{(} \textstyle\int_0^1 \tfrac{x}{2}\,dx = \tfrac{1}{4} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>This calculation recovers <span class="math inline">\({\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}\)</span> for <em>independent</em> uniforms (<span class="math inline">\(\tfrac{1}{4}\)</span>), not <span class="math inline">\({\mathbb{E}\mathopen{}\left[XX\right]\mathclose{}}\)</span> for the perfectly correlated pair (<span class="math inline">\(\tfrac{1}{3}\)</span>). The lesson is that <a href="#cor-fubini-joint" class="quarto-xref">Corollary&nbsp;3</a> requires the <em>actual</em> joint density <span class="math inline">\(f_{X,Y}\)</span>. For independent <span class="math inline">\((X, Y)\)</span>, this density factors as <span class="math inline">\(f_X(x)\,f_Y(y)\)</span>; for dependent <span class="math inline">\((X, Y)\)</span>, <span class="math inline">\(f_{X,Y}\)</span> need not factor — and for <span class="math inline">\((X, X)\)</span>, no joint density on <span class="math inline">\(\mathbb{R}^2\)</span> exists at all, so <a href="#cor-fubini-joint" class="quarto-xref">Corollary&nbsp;3</a> simply does not apply.</p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
@@ -3269,7 +3269,7 @@ Figure&nbsp;2: Samples from the joint distribution of <span class="math inline">
 <div id="exm-fubini-joint" class="theorem example">
 <p><span class="theorem-title"><strong>Example 21 (Both-continuous case: joint PDF on a non-rectangular support)</strong></span> Let <span class="math inline">\((X, Y)\)</span> have joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</span> for <span class="math inline">\(0 \le x \le y \le 1\)</span> (and <span class="math inline">\(0\)</span> otherwise). Compute <span class="math inline">\({\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}\)</span>.</p>
 <p>By <a href="#cor-fubini-joint" class="quarto-xref">Corollary&nbsp;3</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-fd3594c3" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
 &amp;= \int_0^1\!\int_0^y (x + y) \cdot 2\,dx\,dy
@@ -3287,7 +3287,7 @@ Figure&nbsp;2: Samples from the joint distribution of <span class="math inline">
 \\&amp;= 1
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -3352,7 +3352,7 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 <div class="callout-body-container callout-body">
 <div id="thm-lie" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 10 (Law of iterated expectations)</strong></span> For any two random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span>:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}\]</span></p>
+<p><span id="eqn-a6891a35" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3371,7 +3371,7 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong>Discrete case.</strong> When <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are discrete, applying <a href="#def-expectation" class="quarto-xref">Definition&nbsp;1</a> to <span class="math inline">\({\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}\)</span> and then the <a href="./probability-basics.html#thm-total-prob-conditional">law of total probability</a> applied to the countable partition <span class="math inline">\(\{X = x : x \in \mathcal{R}(X)\}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-5647e946" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
 &amp;= \sum_{x \in \mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \cdot\mathbb{P}(X=x) &amp;&amp; \text{(LOTUS for the function } x \mapsto {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \text{)}
@@ -3380,9 +3380,9 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 \\&amp;= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y) &amp;&amp; \text{(law of total probability over } X \text{)}
 \\&amp;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} &amp;&amp; \text{(definition of expectation of } Y \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Continuous case.</strong> When <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are continuous:</p>
-<p><span class="math display">\[
+<p><span id="eqn-6c9b3708" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
 &amp;= \int_{x \in \mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \cdot\mathbb{p}(X=x)\, dx
@@ -3398,9 +3398,9 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 \\&amp;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 &amp;&amp; \text{(definition of expectation)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Mixed case, <span class="math inline">\(X\)</span> discrete and <span class="math inline">\(Y\)</span> continuous.</strong> With the <a href="./random-variables.html#def-joint-density-mass">joint density-mass function</a> <span class="math inline">\(\mathbb{p}(X = x,\, Y = y)\)</span>, <a href="#cor-fubini-joint" class="quarto-xref">Corollary&nbsp;3</a> applies with <span class="math inline">\(h(x, y) = y\)</span>, counting measure for <span class="math inline">\(X\)</span>, and Lebesgue measure for <span class="math inline">\(Y\)</span>; its condition (b) holds because <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span>. The sum runs over the <span class="math inline">\(x\)</span> with <span class="math inline">\(\mathbb{P}(X = x) &gt; 0\)</span>, where <a href="#def-cond-mixed" class="quarto-xref">Definition&nbsp;4</a> defines <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-c54d052b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
 &amp;= \sum_{x \in \mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \cdot\mathbb{P}(X=x)
@@ -3414,9 +3414,9 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 \\&amp;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 &amp;&amp; \text{(joint-distribution form of Fubini--Tonelli, with } h(x, y) = y \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Mixed case, <span class="math inline">\(X\)</span> continuous and <span class="math inline">\(Y\)</span> discrete.</strong> The same steps apply with the integral and the sum swapped, over the <span class="math inline">\(x\)</span> with <span class="math inline">\(\mathbb{p}(X = x) &gt; 0\)</span>; at any other <span class="math inline">\(x\)</span>, <span class="math inline">\(\mathbb{p}(X = x,\, Y = y) = 0\)</span> for every <span class="math inline">\(y\)</span>, because these non-negative terms sum to <span class="math inline">\(\mathbb{p}(X = x)\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-0404779f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
 &amp;= \int_{\mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \cdot\mathbb{p}(X=x)\,dx
@@ -3430,7 +3430,7 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 \\&amp;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 &amp;&amp; \text{(joint-distribution form of Fubini--Tonelli, with } h(x, y) = y \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3543,7 +3543,7 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 <div class="callout-body-container callout-body">
 <div id="thm-conditional-lie" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 11 (Conditional law of iterated expectations)</strong></span> For random variables <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, and <span class="math inline">\(Z\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span>:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X,Z\right]\mathclose{}} \mid Z\right]\mathclose{}}\]</span></p>
+<p><span id="eqn-cb3ec1cc" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X,Z\right]\mathclose{}} \mid Z\right]\mathclose{}}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3563,7 +3563,7 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Choose a value <span class="math inline">\(z\)</span> with positive <a href="./probability-basics.html#def-probability">probability</a> (<a href="./random-variables.html#def-discrete-rv">discrete</a> case) or positive <a href="./random-variables.html#def-pdf">density</a> (<a href="./random-variables.html#def-continuous-rv">continuous</a> case). Conditioning every probability on <span class="math inline">\(Z = z\)</span> gives a probability measure, and the proof of <a href="#thm-lie" class="quarto-xref">Theorem&nbsp;10</a> goes through under it, line by line.</p>
 <p><strong>Discrete case.</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-b43d7438" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X,Z\right]\mathclose{}} \mid Z=z\right]\mathclose{}}
 &amp;= \sum_{x \in \mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x,Z=z\right]\mathclose{}} \cdot\mathbb{P}(X=x \mid Z=z) &amp;&amp; \text{(expectation given } Z=z \text{)}
@@ -3572,9 +3572,9 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 \\&amp;= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y \mid Z=z) &amp;&amp; \text{(law of total probability given } Z=z \text{)}
 \\&amp;= {\mathbb{E}\mathopen{}\left[Y \mid Z=z\right]\mathclose{}} &amp;&amp; \text{(definition of conditional expectation given } Z=z \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Continuous case.</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-c07a3bad" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X,Z\right]\mathclose{}} \mid Z=z\right]\mathclose{}}
 &amp;= \int_{x \in \mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x,Z=z\right]\mathclose{}} \cdot\mathbb{p}(X=x \mid Z=z)\, dx
@@ -3590,7 +3590,7 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 \\&amp;= {\mathbb{E}\mathopen{}\left[Y \mid Z=z\right]\mathclose{}}
 &amp;&amp; \text{(definition of conditional expectation given } Z=z \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Since the two sides agree at every such <span class="math inline">\(z\)</span>, they agree as random variables (functions of <span class="math inline">\(Z\)</span>): <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X,Z\right]\mathclose{}} \mid Z\right]\mathclose{}}\)</span>.</p>
 </div>
 </div>
@@ -3628,9 +3628,9 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 <div class="callout-body-container callout-body">
 <div id="exm-lie" class="theorem example">
 <p><span class="theorem-title"><strong>Example 23 (Marginal expectation from conditional expectations)</strong></span> Suppose <span class="math inline">\(X\)</span> is a binary random variable indicating treatment assignment (<span class="math inline">\(X=1\)</span> treated, <span class="math inline">\(X=0\)</span> control), with <span class="math inline">\(\mathbb{P}(X=1) = 0.5\)</span>, and suppose the outcome <span class="math inline">\(Y\)</span> has conditional expectations:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X=1\right]\mathclose{}} = 10, \quad {\mathbb{E}\mathopen{}\left[Y \mid X=0\right]\mathclose{}} = 6\]</span></p>
+<p><span id="eqn-571f27bc" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X=1\right]\mathclose{}} = 10, \quad {\mathbb{E}\mathopen{}\left[Y \mid X=0\right]\mathclose{}} = 6\]</span></span></p>
 <p>By the law of iterated expectations (<a href="#thm-lie" class="quarto-xref">Theorem&nbsp;10</a>):</p>
-<p><span class="math display">\[
+<p><span id="eqn-8c58544d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
@@ -3644,7 +3644,7 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 \\&amp;= 8
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3663,12 +3663,12 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 <div class="callout-body-container callout-body">
 <div id="exr-fubini-joint-disc-infinite" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6 (Both-discrete case, infinite support: joint PMF)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be independent, each Geometric on</p>
-<p><span class="math display">\[
+<p><span id="eqn-4724a1d2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathcal{R}(X) &amp;= \mathcal{R}(Y) \\
 &amp;= \{0, 1, 2, \dots\}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>with <span class="math inline">\(\mathbb{P}(X = x) = (1-p)\,p^x\)</span> for a fixed <span class="math inline">\(p \in (0, 1)\)</span> (<span class="math inline">\(X\)</span> counts the number of failures before the first success in a sequence of independent trials with success probability <span class="math inline">\(1-p\)</span>; likewise for <span class="math inline">\(Y\)</span>). Unlike <a href="#exr-fubini-joint-disc" class="quarto-xref">Exercise&nbsp;5</a>, the support here is countably infinite. The joint PMF is <span class="math inline">\(\mathbb{P}(X = x,\, Y = y) = (1-p)^2\,p^{x+y}\)</span>.</p>
 <p>Compute <span class="math inline">\({\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}\)</span>.</p>
 </div>
@@ -3689,15 +3689,15 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 <div class="callout-body-container callout-body">
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>Compute <span class="math inline">\({\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}\)</span> using <a href="#cor-fubini-joint" class="quarto-xref">Corollary&nbsp;3</a> with</p>
-<p><span class="math display">\[
+<p><span id="eqn-c6952360" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mu_X &amp;= \mu_Y \\
 &amp;= \text{counting measure}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and <span class="math inline">\(h(x, y) = x + y\)</span>. Since <span class="math inline">\(h(x,y) = x + y \ge 0\)</span> for every <span class="math inline">\((x,y)\)</span> in this support, condition (a) holds, so <a href="#cor-fubini-joint" class="quarto-xref">Corollary&nbsp;3</a> (via Tonelli’s theorem) guarantees the order of this now-infinite double sum is exchangeable — unlike the finite case, elementary algebra alone could not establish this.</p>
 <p>The derivation uses the standard geometric-series facts <span class="math inline">\(\sum_{y=0}^{\infty} p^y = \frac{1}{1-p}\)</span> and <span class="math inline">\(\sum_{y=0}^{\infty} y\,p^y = \frac{p}{(1-p)^2}\)</span> (e.g. <span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#ref-CaseBerg01" role="doc-biblioref">[6]</a></span>). By <a href="#cor-fubini-joint" class="quarto-xref">Corollary&nbsp;3</a> (both-discrete case), summing over <span class="math inline">\(y\)</span> first for each fixed <span class="math inline">\(x\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-7cec0d2a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
 &amp;= \sum_{x=0}^{\infty} \sum_{y=0}^{\infty} (x + y)\,\mathbb{P}(X = x,\, Y = y)
@@ -3723,21 +3723,21 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 \\&amp;= \frac{2p}{1-p}
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>As a check,</p>
-<p><span class="math display">\[
+<p><span id="eqn-29db7bc2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &amp;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \\
 &amp;= \frac{p}{1-p}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>(the mean of this Geometric distribution; <span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#ref-CaseBerg01" role="doc-biblioref">[6]</a></span>), so</p>
-<p><span class="math display">\[
+<p><span id="eqn-550b3f2a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}} &amp;= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \\
 &amp;= \frac{2p}{1-p}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>by <a href="#thm-linearity-expectation">linearity of expectation</a>, matching.</p>
 <div class="cell">
 <details class="code-fold">
@@ -3842,16 +3842,16 @@ Figure&nbsp;3: Joint density <span class="math inline">\(f_{X,Y}(x, y) = 2\)</sp
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>Compute <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> using <a href="#cor-fubini-joint" class="quarto-xref">Corollary&nbsp;3</a> with <span class="math inline">\(\mu_X = \text{Lebesgue measure}\)</span>, <span class="math inline">\(\mu_Y = \text{counting measure}\)</span>, and <span class="math inline">\(h(x, y) = x\)</span>.</p>
 <p>The joint density w.r.t. Lebesgue <span class="math inline">\(\times\)</span> counting measure is <span class="math inline">\(f_{X,Y}(x, y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-7cac9db1" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f_{X,Y}(x,\, 0) &amp;= 1 \cdot 0.4 \\
 &amp;= 0.4 &amp;&amp;\text{ for } x \in [0,1]; \\
 f_{X,Y}(x,\, 1) &amp;= \tfrac{1}{2} \cdot 0.6 \\
 &amp;= 0.3 &amp;&amp;\text{ for } x \in [0,2].
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>By <a href="#cor-fubini-joint" class="quarto-xref">Corollary&nbsp;3</a> (mixed case):</p>
-<p><span class="math display">\[
+<p><span id="eqn-9e872dbb" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 &amp;= \sum_{y \in \{0,1\}} \int_0^{y+1} x\,f_{X,Y}(x,\, y)\,dx
@@ -3866,15 +3866,15 @@ f_{X,Y}(x,\, 1) &amp;= \tfrac{1}{2} \cdot 0.6 \\
 &amp;= 0.8
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>As a check using the law of iterated expectations (<a href="#thm-lie" class="quarto-xref">Theorem&nbsp;10</a>): <span class="math inline">\({\mathbb{E}\mathopen{}\left[X \mid Y = 0\right]\mathclose{}} = \tfrac{1}{2}\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[X \mid Y = 1\right]\mathclose{}} = 1\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-94cf2b1c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &amp;= \tfrac{1}{2}(0.4) + 1(0.6) \\
 &amp;= 0.2 + 0.6 \\
 &amp;= 0.8.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -3981,16 +3981,16 @@ Figure&nbsp;4: Joint density <span class="math inline">\(f_{X,Y}(x, y) = f_{X \m
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>Compute <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> using <a href="#cor-fubini-joint" class="quarto-xref">Corollary&nbsp;3</a> with <span class="math inline">\(\mu_X = \text{Lebesgue measure}\)</span>, <span class="math inline">\(\mu_Y = \text{counting measure}\)</span>, and <span class="math inline">\(h(x, y) = x\)</span>.</p>
 <p>The joint density w.r.t. Lebesgue <span class="math inline">\(\times\)</span> counting measure is</p>
-<p><span class="math display">\[
+<p><span id="eqn-79daaee0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f_{X,Y}(x, y) &amp;= f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y) \\
 &amp;= \frac{(1-q)\,q^y}{y+1}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>for <span class="math inline">\(x \in [0, y+1]\)</span>.</p>
 <p>Since <span class="math inline">\(h(x, y) = x \ge 0\)</span> on this support, condition (a) holds, so <a href="#cor-fubini-joint" class="quarto-xref">Corollary&nbsp;3</a> (via Tonelli’s theorem) guarantees the now-infinite sum-of-integrals expression is valid — unlike in <a href="#exr-fubini-joint-mixed" class="quarto-xref">Exercise&nbsp;7</a>, this Fubini–Tonelli justification is required because the sum is infinite rather than finite.</p>
 <p>By <a href="#cor-fubini-joint" class="quarto-xref">Corollary&nbsp;3</a> (mixed case):</p>
-<p><span class="math display">\[
+<p><span id="eqn-94c23761" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 &amp;= \sum_{y=0}^{\infty} \int_0^{y+1} x\,f_{X,Y}(x,\,y)\,dx
@@ -4012,10 +4012,10 @@ f_{X,Y}(x, y) &amp;= f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y) \\
 \\&amp;= \frac{1}{2(1-q)}
 &amp;&amp; \text{(cancel } 1 - q \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>using the same geometric-series facts as <a href="#exr-fubini-joint-disc-infinite" class="quarto-xref">Exercise&nbsp;6</a> (e.g. <span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#ref-CaseBerg01" role="doc-biblioref">[6]</a></span>).</p>
 <p>As a check using the law of iterated expectations (<a href="#thm-lie" class="quarto-xref">Theorem&nbsp;10</a>) and the expectation of a linear function (<a href="#cor-linearity-affine" class="quarto-xref">Corollary&nbsp;1</a>): <span class="math inline">\({\mathbb{E}\mathopen{}\left[X \mid Y=y\right]\mathclose{}} = \frac{y+1}{2}\)</span> (the mean of <span class="math inline">\(\mathrm{Uniform}(0,y+1)\)</span>) and <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{q}{1-q}\)</span> (the mean of this Geometric distribution; <span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#ref-CaseBerg01" role="doc-biblioref">[6]</a></span>), so:</p>
-<p><span class="math display">\[
+<p><span id="eqn-7c9d7876" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[X \mid Y\right]\mathclose{}}\right]\mathclose{}}
 &amp;&amp; \text{(law of iterated expectations)}
@@ -4030,7 +4030,7 @@ f_{X,Y}(x, y) &amp;= f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y) \\
 \\&amp;= \frac{1}{2(1-q)}
 &amp;&amp; \text{(simplify the numerator)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>matching.</p>
 <div class="cell">
 <details class="code-fold">
@@ -4347,18 +4347,67 @@ window.addEventListener("load", () => {
 </script>
 
 <script>
-const defaultAnchorIconFallback = "#";
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
 
 function getDefaultAnchorTemplate() {
-  const defaultAnchor = document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
   if (!defaultAnchor) {
     return null;
   }
 
   return {
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon"),
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
     style: defaultAnchor.getAttribute("style")
   };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
 }
 
 function alignEquationAnchorWithDefault(anchor, template) {
@@ -4367,12 +4416,19 @@ function alignEquationAnchorWithDefault(anchor, template) {
   }
 
   anchor.classList.remove("external");
+  anchor.classList.add("no-external");
 
-  if (template && template.icon) {
-    anchor.setAttribute("data-anchorjs-icon", template.icon);
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
     anchor.textContent = "";
-  } else if (!anchor.textContent) {
-    anchor.textContent = defaultAnchorIconFallback;
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
   }
 
   if (template && template.style) {
@@ -4389,35 +4445,180 @@ function alignEquationAnchorsWithDefault() {
   });
 }
 
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const equations = document.querySelectorAll("span[id^='eq-']");
-  equations.forEach(function (equation) {
-    if (equation.querySelector(".equation-anchor")) {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
       return;
     }
 
-    if (!equation.querySelector(".math.display")) {
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
       return;
     }
 
-    const id = equation.getAttribute("id");
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
     if (!id) {
-      return;
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
     }
 
-    equation.classList.add("equation-anchor-target");
+    target.classList.add("equation-anchor-target");
 
     const anchor = document.createElement("a");
     anchor.className = "equation-anchor anchorjs-link";
     anchor.href = "#" + id;
     anchor.setAttribute("aria-label", "Permalink to this equation");
-    equation.appendChild(anchor);
+    target.appendChild(anchor);
   });
 
   alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
 });
 
-window.addEventListener("load", alignEquationAnchorsWithDefault);
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
 </script>
 
 </section>

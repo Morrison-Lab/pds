@@ -367,7 +367,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-05 08:43:39 (PST)</p>
+  <p class="date">Last modified: 2026-12-07 13:44:44 (PST)</p>
 </section>
 <section id="sec-clt" class="slide level2" data-number="1">
 <h2><span class="header-section-number">1</span> The Central Limit Theorem</h2>
@@ -382,9 +382,9 @@
 
 <div id="thm-clt" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Central Limit Theorem)</strong></span> Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="./independence.html#def-iid">IID</a> random variables with population mean <span class="math inline">\(\mu\)</span> and finite variance <span class="math inline">\(\sigma^2&gt; 0\)</span>, and let <span class="math inline">\({{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i\)</span>. Then for every real number <span class="math inline">\(z\)</span> <span class="citation" data-cites="wikipedia_central_limit_theorem"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-eed1348e" class="equation-anchor-auto"><span class="math display">\[
 \lim_{n \to \infty} {\Pr\mathopen{}\left(\frac{\sqrt{n}\,({{\bar{X}}_{n}} - \mu)}{\sigma} \le z\right)\mathclose{}} = \Phi(z)
-\]</span></p>
+\]</span></span></p>
 <p>where <span class="math inline">\(\Phi(z) \stackrel{\text{def}}{=}\int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}} \text{e}^{-u^2/2}\,du\)</span> is the CDF of the <a href="./random-variables.html#def-std-normal">standard normal distribution</a> <span class="math inline">\({\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}\)</span>.</p>
 </div>
 <aside class="notes proof remark">
@@ -405,17 +405,17 @@
 
 <div id="cor-clt-sum" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Central Limit Theorem for a sum)</strong></span> Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="./independence.html#def-iid">IID</a> random variables with population mean <span class="math inline">\(\mu\)</span> and finite variance <span class="math inline">\(\sigma^2&gt; 0\)</span>, and let <span class="math inline">\(S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i\)</span>. Then for every real number <span class="math inline">\(z\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-0d97b559" class="equation-anchor-auto"><span class="math display">\[
 \lim_{n \to \infty} {\Pr\mathopen{}\left(\frac{S_n - n\mu}{\sigma\sqrt{n}} \le z\right)\mathclose{}} = \Phi(z)
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Since <span class="math inline">\(S_n = n{{\bar{X}}_{n}}\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-71adc58d" class="equation-anchor-auto"><span class="math display">\[
 \frac{S_n - n\mu}{\sigma\sqrt{n}}
 = \frac{n({{\bar{X}}_{n}} - \mu)}{\sigma\sqrt{n}}
 = \frac{\sqrt{n}\,({{\bar{X}}_{n}} - \mu)}{\sigma},
-\]</span></p>
+\]</span></span></p>
 <p>so the event in this corollary is the event in <a href="#/thm-clt" class="quarto-xref">Theorem&nbsp;1</a>, and the limits agree.</p>
 </div>
 </section>
@@ -423,16 +423,16 @@
 
 <div id="thm-sum-iid-moments" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Mean and variance of a sum of IID random variables)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="./independence.html#def-iid">IID</a> random variables, each discrete or continuous, with population mean <span class="math inline">\(\mu\)</span> and finite variance <span class="math inline">\(\sigma^2\)</span>, and let <span class="math inline">\(S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i\)</span>. Then, by <a href="./expectation.html#lem-linearity-finite-sum">linearity of expectation for finite sums</a> and the <a href="./variance-covariance.html#thm-var-lincom">variance of a linear combination</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-50223c8a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[S_n\right]\mathclose{}} &amp;= n\mu\\
 {\operatorname{Var}\mathopen{}\left(S_n\right)\mathclose{}} &amp;= n\sigma^2
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For the mean, apply <a href="./expectation.html#lem-linearity-finite-sum">linearity of expectation for finite sums</a> with every <span class="math inline">\(a_i = 1\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-ffad2b7c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[S_n\right]\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[\sum_{i=1}^n1 \cdot X_i\right]\mathclose{}}
@@ -444,9 +444,9 @@
 &amp;= n\mu
 &amp;&amp; \text{(each } X_i \text{ has mean } \mu\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>For the variance, apply the <a href="./variance-covariance.html#thm-var-lincom">variance of a linear combination</a> with every <span class="math inline">\(a_i = 1\)</span>. For <span class="math inline">\(i \ne j\)</span>, <span class="math inline">\(X_i\)</span> and <span class="math inline">\(X_j\)</span> are independent (take <span class="math inline">\(A_k = \mathbb{R}\)</span> for every other <span class="math inline">\(k\)</span> in the <a href="./independence.html#def-indpt">definition of independence</a>), so <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}} = 0\)</span> for <a href="./variance-covariance.html#thm-indpt-uncorrelated">independent summands</a>; and <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_i, X_i\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}}\)</span> (<a href="./variance-covariance.html#lem-cov-xx">covariance of a variable with itself</a>):</p>
-<p><span class="math display">\[
+<p><span id="eqn-7a2b8f4a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(S_n\right)\mathclose{}}
 &amp;= \sum_{i=1}^n\sum_{j=1}^n {\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}}
@@ -458,23 +458,23 @@
 &amp;= n\sigma^2
 &amp;&amp; \text{(each } X_i \text{ has variance } \sigma^2\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="cor-mean-iid-moments" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 2 (Mean and variance of a sample mean of IID random variables)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="./independence.html#def-iid">IID</a> <a href="./random-variables.html#def-random-variable">random variables</a>, each <a href="./random-variables.html#def-discrete-rv">discrete</a> or <a href="./random-variables.html#def-continuous-rv">continuous</a>, with <a href="./expectation.html#def-expectation">population mean</a> <span class="math inline">\(\mu\)</span> and finite <a href="./variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\sigma^2\)</span>, and let <span class="math inline">\({{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i\)</span>. Then:</p>
-<p><span class="math display">\[
+<p><span id="eqn-733e75e5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[{{\bar{X}}_{n}}\right]\mathclose{}} &amp;= \mu\\
 {\operatorname{Var}\mathopen{}\left({{\bar{X}}_{n}}\right)\mathclose{}} &amp;= \frac{\sigma^2}{n}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i\)</span>, so <span class="math inline">\({{\bar{X}}_{n}} = S_n / n\)</span>. By <a href="#/thm-sum-iid-moments" class="quarto-xref">Theorem&nbsp;2</a>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[S_n\right]\mathclose{}} = n\mu\)</span> and <span class="math inline">\({\operatorname{Var}\mathopen{}\left(S_n\right)\mathclose{}} = n\sigma^2\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-c4cbc0c2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[{{\bar{X}}_{n}}\right]\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[\frac{S_n}{n}\right]\mathclose{}}
@@ -495,7 +495,7 @@
 &amp;= \frac{\sigma^2}{n}
 &amp;&amp; \text{(cancel one factor of $n$)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 <aside class="notes proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>In practice, <a href="#/thm-clt" class="quarto-xref">Theorem&nbsp;1</a> justifies approximating <span class="math inline">\({{\bar{X}}_{n}}\)</span> by a <a href="./random-variables.html#def-normal">normal distribution</a> with <a href="./expectation.html#def-expectation">mean</a> <span class="math inline">\(\mu\)</span> and <a href="./variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\sigma^2/n\)</span>, and <a href="#/cor-clt-sum" class="quarto-xref">Corollary&nbsp;1</a> justifies approximating <span class="math inline">\(S_n\)</span> by a normal distribution with mean <span class="math inline">\(n\mu\)</span> and variance <span class="math inline">\(n\sigma^2\)</span>. By <a href="#/thm-sum-iid-moments" class="quarto-xref">Theorem&nbsp;2</a>, these are exactly the means and <a href="./variance-covariance.html#def-variance">variances</a> of <span class="math inline">\({{\bar{X}}_{n}} = S_n/n\)</span> and <span class="math inline">\(S_n\)</span>.</p>
@@ -515,12 +515,12 @@
 
 <div id="exm-clt-5d6" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (The sum of five dice)</strong></span> A single fair die roll has the discrete uniform distribution on <span class="math inline">\({\mathopen{}\left\{1, \ldots, 6\right\}\mathclose{}}\)</span>, which is flat, not bell-shaped (<a href="#/fig-clt-1d6" class="quarto-xref">Figure&nbsp;1</a>). Its mean is <span class="math inline">\(\mu= 3.5\)</span>, and its variance is</p>
-<p><span class="math display">\[
+<p><span id="eqn-c255df65" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sigma^2&amp;= \sum_{x=1}^{6} (x - 3.5)^2 / 6 \\
 &amp;= 35/12.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <div class="cell">
 <details class="code-fold">
 <summary>[Code]</summary>
@@ -709,17 +709,17 @@ Figure&nbsp;3: Histograms of 10,000 sample means of horsepower, for samples of n
 
 <div id="thm-markov" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Markov’s inequality: a nonnegative random variable is at least a threshold with probability at most its expectation over the threshold)</strong></span> Let <span class="math inline">\(X\)</span> be a nonnegative <a href="./random-variables.html#def-random-variable">random variable</a> (<span class="math inline">\(X \ge 0\)</span>) with a finite <a href="./expectation.html#def-expectation">expectation</a> (<span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &lt; \infty\)</span>), <!-- check-term-links: allow: finite means a real number here, not a finite set --> and let <span class="math inline">\(a\)</span> be a positive number (<span class="math inline">\(a &gt; 0\)</span>). Then the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X\)</span> is at least <span class="math inline">\(a\)</span> is at most <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> divided by <span class="math inline">\(a\)</span> <span class="citation" data-cites="wikipedia_markovs_inequality"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-203dfde1" class="equation-anchor-auto"><span class="math display">\[
 {\Pr\mathopen{}\left(X \ge a\right)\mathclose{}} \le \frac{{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{a}
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Because <span class="math inline">\(X \ge 0\)</span>, every outcome satisfies <span class="math inline">\(X \ge a \cdot \mathbb{1}_{{\mathopen{}\left\{X \ge a\right\}\mathclose{}}}\)</span>: when <span class="math inline">\(X \ge a\)</span> the right side is <span class="math inline">\(a \le X\)</span>, and otherwise it is <span class="math inline">\(0 \le X\)</span>. The expectation of a nonnegative random variable is nonnegative, so by <a href="./expectation.html#thm-linearity-expectation">linearity of expectation</a>, and because the expectation of an indicator is the probability of its event,</p>
-<p><span class="math display">\[
+<p><span id="eqn-820490ab" class="equation-anchor-auto"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} - a \cdot {\Pr\mathopen{}\left(X \ge a\right)\mathclose{}}
 = {\mathbb{E}\mathopen{}\left[X - a \cdot \mathbb{1}_{{\mathopen{}\left\{X \ge a\right\}\mathclose{}}}\right]\mathclose{}}
 \ge 0
-\]</span></p>
+\]</span></span></p>
 <p>and dividing by <span class="math inline">\(a &gt; 0\)</span> gives the claim.</p>
 </div>
 <aside class="notes proof remark">
@@ -740,18 +740,18 @@ Figure&nbsp;3: Histograms of 10,000 sample means of horsepower, for samples of n
 
 <div id="thm-chebyshev" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Chebyshev’s inequality: a random variable is at least <span class="math inline">\(k\)</span> standard deviations from its mean with probability at most <span class="math inline">\(1/k^2\)</span>)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> with <a href="./expectation.html#def-expectation">expectation</a> <span class="math inline">\(\mu\)</span> and a finite, positive <a href="./variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\sigma^2\)</span> (<span class="math inline">\(\sigma^2\in (0, \infty)\)</span>), <!-- check-term-links: allow: finite means a real number here, not a finite set --> and let <span class="math inline">\(k\)</span> be a positive number (<span class="math inline">\(k &gt; 0\)</span>). Then the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X\)</span> is at least <span class="math inline">\(k\)</span> <a href="./variance-covariance.html#def-sd">standard deviations</a> <span class="math inline">\(\sigma\)</span> from <span class="math inline">\(\mu\)</span> is at most <span class="math inline">\(1/k^2\)</span> <span class="citation" data-cites="wikipedia_chebyshevs_inequality"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-2fea33b9" class="equation-anchor-auto"><span class="math display">\[
 {\Pr\mathopen{}\left(\mathopen{}\left|X - \mu\right|\mathclose{} \ge k\sigma\right)\mathclose{}} \le \frac{1}{k^2}
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The random variable <span class="math inline">\((X - \mu)^2\)</span> is nonnegative, and its expectation is <span class="math inline">\(\sigma^2\)</span>. Because <span class="math inline">\(\mathopen{}\left|X - \mu\right|\mathclose{} \ge k\sigma\)</span> exactly when <span class="math inline">\((X - \mu)^2 \ge k^2\sigma^2\)</span>, <a href="#/thm-markov" class="quarto-xref">Theorem&nbsp;3</a> gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-29cf7bca" class="equation-anchor-auto"><span class="math display">\[
 {\Pr\mathopen{}\left(\mathopen{}\left|X - \mu\right|\mathclose{} \ge k\sigma\right)\mathclose{}}
 = {\Pr\mathopen{}\left((X - \mu)^2 \ge k^2\sigma^2\right)\mathclose{}}
 \le \frac{\sigma^2}{k^2\sigma^2}
 = \frac{1}{k^2}
-\]</span></p>
+\]</span></span></p>
 </div>
 <aside class="notes proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span><a href="#/thm-chebyshev" class="quarto-xref">Theorem&nbsp;4</a> needs only a mean and a variance, not a distribution, so it holds for every distribution that has them. That generality makes it loose: for a normal distribution, the chance of landing more than two standard deviations from the mean is about 5%, but the bound at <span class="math inline">\(k = 2\)</span> is 25%.</p>
@@ -808,9 +808,9 @@ Figure&nbsp;3: Histograms of 10,000 sample means of horsepower, for samples of n
 <div id="exr-chebyshev-sample-size" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Chebyshev’s bound for the mean fuel economy)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="./independence.html#def-iid">IID</a> draws of the fuel economy (<code>mpg</code>) of a car chosen at random from the Auto data, with population mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2\)</span>, and let <span class="math inline">\({{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i\)</span>.</p>
 <p>Use <a href="#/thm-sum-iid-moments" class="quarto-xref">Theorem&nbsp;2</a> and <a href="#/thm-chebyshev" class="quarto-xref">Theorem&nbsp;4</a> to show that for every <span class="math inline">\(\epsilon &gt; 0\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-98e3f7de" class="equation-anchor-auto"><span class="math display">\[
 {\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \epsilon\right)\mathclose{}} \le \frac{\sigma^2}{n\epsilon^2}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
@@ -901,9 +901,9 @@ Figure&nbsp;3: Histograms of 10,000 sample means of horsepower, for samples of n
 
 <div id="thm-chebyshev-sample-mean" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (Chebyshev’s inequality for a sample mean)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="./independence.html#def-iid">IID</a> random variables with population mean <span class="math inline">\(\mu\)</span> and finite variance <span class="math inline">\(\sigma^2&gt; 0\)</span>, and let <span class="math inline">\({{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i\)</span>. Then for every <span class="math inline">\(\epsilon &gt; 0\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-98e3f7de-2" class="equation-anchor-auto"><span class="math display">\[
 {\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \epsilon\right)\mathclose{}} \le \frac{\sigma^2}{n\epsilon^2}
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-chebyshev-sample-size" class="quarto-xref">Exercise&nbsp;1</a>, worked in <a href="#/sol-chebyshev-sample-size" class="quarto-xref">Solution&nbsp;1</a>. It applies <a href="#/thm-chebyshev" class="quarto-xref">Theorem&nbsp;4</a> to <span class="math inline">\({{\bar{X}}_{n}}\)</span>, whose <a href="./variance-covariance.html#def-variance">variance</a> is <span class="math inline">\(\sigma^2/n\)</span> by <a href="#/cor-mean-iid-moments" class="quarto-xref">Corollary&nbsp;2</a>.</p>
@@ -913,13 +913,13 @@ Figure&nbsp;3: Histograms of 10,000 sample means of horsepower, for samples of n
 
 <div id="lem-hoeffding" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 1 (Hoeffding’s lemma)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> with <span class="math inline">\(X \in [0, 1]\)</span> and <a href="./expectation.html#def-expectation">mean</a> <span class="math inline">\(\mu\)</span>. Then for every real number <span class="math inline">\(s\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-e4f16539" class="equation-anchor-auto"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}} \le e^{s^2/8}.
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>First bound <span class="math inline">\(e^{sX}\)</span> by a line. The function <span class="math inline">\(x \mapsto e^{x}\)</span> is <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-convex-function">convex</a>, and for <span class="math inline">\(X \in [0, 1]\)</span> the number <span class="math inline">\(sX\)</span> is the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weighted-average">weighted average</a> <span class="math inline">\((1 - X) \cdot 0 + X \cdot s\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-7867ac80" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 e^{sX}
 &amp;\le (1 - X) e^{0} + X e^{s}
@@ -927,9 +927,9 @@ e^{sX}
 &amp;= 1 - X + X e^{s}
 &amp;&amp; \text{(} e^{0} = 1 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Take the expectation of both sides, which preserves the inequality:</p>
-<p><span class="math display">\[
+<p><span id="eqn-47dbb7f5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[e^{sX}\right]\mathclose{}}
 &amp;\le 1 - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} e^{s}
@@ -937,9 +937,9 @@ e^{sX}
 &amp;= 1 - \mu+ \mu e^{s}
 &amp;&amp; \text{(definition of } \mu\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The number <span class="math inline">\(1 - \mu+ \mu e^{s}\)</span> is a weighted average of <span class="math inline">\(1\)</span> and <span class="math inline">\(e^{s}\)</span> with weights <span class="math inline">\(1 - \mu\)</span> and <span class="math inline">\(\mu\)</span>, so it is positive. Multiply by the constant <span class="math inline">\(e^{-s\mu}\)</span> and write the result as an exponential:</p>
-<p><span class="math display">\[
+<p><span id="eqn-9e0f54d4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}}
 &amp;= e^{-s\mu} {\mathbb{E}\mathopen{}\left[e^{sX}\right]\mathclose{}}
@@ -949,13 +949,13 @@ e^{sX}
 &amp;= e^{L(s)}
 &amp;&amp; \text{(define } L(s) \stackrel{\text{def}}{=}-s\mu+ \log\mathopen{}\left(1 - \mu+ \mu e^{s}\right)\mathclose{} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>It remains to show <span class="math inline">\(L(s) \le s^2/8\)</span>. Write</p>
-<p><span class="math display">\[
+<p><span id="eqn-49a9d2b3" class="equation-anchor-auto"><span class="math display">\[
 p(s) \stackrel{\text{def}}{=}\frac{\mu e^{s}}{1 - \mu+ \mu e^{s}},
-\]</span></p>
+\]</span></span></p>
 <p>which lies in <span class="math inline">\([0, 1]\)</span>. The first derivative of <span class="math inline">\(L\)</span> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-90ea3778" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 L'(s)
 &amp;= -\mu+ \frac{\mu e^{s}}{1 - \mu+ \mu e^{s}}
@@ -963,9 +963,9 @@ L'(s)
 &amp;= -\mu+ p(s)
 &amp;&amp; \text{(definition of } p \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The derivative of <span class="math inline">\(p\)</span> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-5484fe9d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 p'(s)
 &amp;= \frac{\mu e^{s}\mathopen{}\left(1 - \mu+ \mu e^{s}\right)\mathclose{} - \mu e^{s} \cdot \mu e^{s}}{\mathopen{}\left(1 - \mu+ \mu e^{s}\right)\mathclose{}^2}
@@ -975,9 +975,9 @@ p'(s)
 &amp;= p(s)\mathopen{}\left(1 - p(s)\right)\mathclose{}
 &amp;&amp; \text{(} 1 - p(s) = \tfrac{1 - \mu}{1 - \mu+ \mu e^{s}} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\(L''(s) = p'(s) = p(s)\mathopen{}\left(1 - p(s)\right)\mathclose{}\)</span>. Completing the square gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-3981fc12" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 p(s)\mathopen{}\left(1 - p(s)\right)\mathclose{}
 &amp;= \frac{1}{4} - \mathopen{}\left(p(s) - \frac{1}{2}\right)\mathclose{}^2
@@ -985,9 +985,9 @@ p(s)\mathopen{}\left(1 - p(s)\right)\mathclose{}
 &amp;\le \frac{1}{4}
 &amp;&amp; \text{(a square is not negative)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>At <span class="math inline">\(s = 0\)</span>, <span class="math inline">\(L(0) = 0 + \log 1 = 0\)</span> and <span class="math inline">\(L'(0) = -\mu+ \mu= 0\)</span>. By Taylor’s theorem with the Lagrange remainder, there is a number <span class="math inline">\(\xi\)</span> between <span class="math inline">\(0\)</span> and <span class="math inline">\(s\)</span> with</p>
-<p><span class="math display">\[
+<p><span id="eqn-dc00fc2f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 L(s)
 &amp;= L(0) + L'(0)\, s + \frac{L''(\xi)}{2} s^2
@@ -997,7 +997,7 @@ L(s)
 &amp;\le \frac{s^2}{8}
 &amp;&amp; \text{(} L''(\xi) \le \tfrac{1}{4} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Therefore <span class="math inline">\({\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}} \le e^{L(s)} \le e^{s^2/8}\)</span>.</p>
 </div>
 <aside class="notes proof remark">
@@ -1024,7 +1024,7 @@ L(s)
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let the free parameter be <span class="math inline">\(s &gt; 0\)</span>. The event <span class="math inline">\({\mathopen{}\left\{{{\bar{X}}_{n}} - \mu\ge \varepsilon\right\}\mathclose{}}\)</span> is the event <span class="math inline">\({\mathopen{}\left\{e^{sn({{\bar{X}}_{n}} - \mu)} \ge e^{sn\varepsilon}\right\}\mathclose{}}\)</span>, because the exponential is increasing and <span class="math inline">\(sn &gt; 0\)</span>. The random variable <span class="math inline">\(e^{sn({{\bar{X}}_{n}} - \mu)}\)</span> is positive, so <a href="#/thm-markov">Markov’s inequality</a> applies:</p>
-<p><span class="math display">\[
+<p><span id="eqn-98905c13" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}}
 &amp;= {\Pr\mathopen{}\left(e^{sn({{\bar{X}}_{n}} - \mu)} \ge e^{sn\varepsilon}\right)\mathclose{}}
@@ -1032,9 +1032,9 @@ L(s)
 &amp;\le e^{-sn\varepsilon} {\mathbb{E}\mathopen{}\left[e^{sn({{\bar{X}}_{n}} - \mu)}\right]\mathclose{}}
 &amp;&amp; \text{(Markov's inequality)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Rewrite the exponent as a sum, so that the exponential becomes a product:</p>
-<p><span class="math display">\[
+<p><span id="eqn-087c7fbf" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 e^{sn({{\bar{X}}_{n}} - \mu)}
 &amp;= e^{s\sum_{i=1}^n(X_i - \mu)}
@@ -1042,9 +1042,9 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 &amp;= \prod_{i=1}^n e^{s(X_i - \mu)}
 &amp;&amp; \text{(} e^{a + b} = e^{a} e^{b} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The factors are functions of independent random variables, so they are independent, and the expectation of a product of independent random variables is the product of their expectations (the <a href="./variance-covariance.html#thm-indpt-uncorrelated">expectation of a product of independent variables</a>, applied one factor at a time). Then apply <a href="#/lem-hoeffding" class="quarto-xref">Lemma&nbsp;1</a> to each factor:</p>
-<p><span class="math display">\[
+<p><span id="eqn-b8139b26" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[e^{sn({{\bar{X}}_{n}} - \mu)}\right]\mathclose{}}
 &amp;= \prod_{i=1}^n {\mathbb{E}\mathopen{}\left[e^{s(X_i - \mu)}\right]\mathclose{}}
@@ -1054,13 +1054,13 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 &amp;= e^{ns^2/8}
 &amp;&amp; \text{(} n \text{ equal factors)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Combining the two displays, for every <span class="math inline">\(s &gt; 0\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-59c8d7b1" class="equation-anchor-auto"><span class="math display">\[
 {\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}} \le e^{-sn\varepsilon+ ns^2/8}.
-\]</span></p>
+\]</span></span></p>
 <p>The right side is smallest where the exponent <span class="math inline">\(-sn\varepsilon+ ns^2/8\)</span> is smallest. The exponent is a quadratic in <span class="math inline">\(s\)</span> with a positive leading coefficient, so it has one minimum, where its derivative is zero. Its derivative in <span class="math inline">\(s\)</span> is <span class="math inline">\(-n\varepsilon+ ns/4\)</span>, which is zero at <span class="math inline">\(s = 4\varepsilon\)</span>, and <span class="math inline">\(4\varepsilon&gt; 0\)</span> is allowed. There the exponent is</p>
-<p><span class="math display">\[
+<p><span id="eqn-c489f87a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 -4\varepsilon\cdot n\varepsilon+ \frac{n(4\varepsilon)^2}{8}
 &amp;= -4n\varepsilon^2 + 2n\varepsilon^2
@@ -1068,7 +1068,7 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 &amp;= -2n\varepsilon^2
 &amp;&amp; \text{(combine like terms)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>which is the claim.</p>
 </div>
 </section>
@@ -1084,7 +1084,7 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The variables <span class="math inline">\(1 - X_1, \ldots, 1 - X_n\)</span> are IID, lie in <span class="math inline">\([0, 1]\)</span>, and have mean <span class="math inline">\(1 - \mu\)</span>. Their sample mean is <span class="math inline">\(1 - {{\bar{X}}_{n}}\)</span>, so <a href="#/thm-hoeffding" class="quarto-xref">Theorem&nbsp;6</a> applied to them gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-50f615cd" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(\mu- {{\bar{X}}_{n}} \ge \varepsilon\right)\mathclose{}}
 &amp;= {\Pr\mathopen{}\left((1 - {{\bar{X}}_{n}}) - (1 - \mu) \ge \varepsilon\right)\mathclose{}}
@@ -1092,9 +1092,9 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 &amp;\le e^{-2n\varepsilon^2}
 &amp;&amp; \text{(Hoeffding's inequality for } 1 - X_i \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The event <span class="math inline">\({\mathopen{}\left\{\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right\}\mathclose{}}\)</span> is the union of <span class="math inline">\({\mathopen{}\left\{{{\bar{X}}_{n}} - \mu\ge \varepsilon\right\}\mathclose{}}\)</span> and <span class="math inline">\({\mathopen{}\left\{\mu- {{\bar{X}}_{n}} \ge \varepsilon\right\}\mathclose{}}\)</span>. The probability of a union is at most the sum of the probabilities, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-32d19ec0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
 &amp;\le {\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}} + {\Pr\mathopen{}\left(\mu- {{\bar{X}}_{n}} \ge \varepsilon\right)\mathclose{}}
@@ -1104,7 +1104,7 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 &amp;= 2e^{-2n\varepsilon^2}
 &amp;&amp; \text{(combine like terms)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 <aside class="notes proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>Hoeffding stated the inequality for sums of independent bounded random variables, with different bounds for each term <span class="citation" data-cites="hoeffding1963"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>. This page states the case of the sample mean of IID variables in <span class="math inline">\([0, 1]\)</span>, which is the case that bounds the gap between a sample proportion and the probability it estimates. For an indicator variable, <span class="math inline">\(\mu\)</span> is the probability of the event and <span class="math inline">\({{\bar{X}}_{n}}\)</span> is the share of the <span class="math inline">\(n\)</span> draws in which it occurs.</p>
@@ -1163,9 +1163,9 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 
 <div id="def-convergence-in-probability" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Convergence in probability)</strong></span> A sequence of random variables <span class="math inline">\(Y_1, Y_2, \ldots\)</span> <strong>converges in probability</strong> to a constant <span class="math inline">\(c\)</span> <span class="citation" data-cites="wikipedia_convergence_of_random_variables"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span> if, for every distance <span class="math inline">\(\varepsilon &gt; 0\)</span>, the probability that <span class="math inline">\(Y_n\)</span> lies at least <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span> goes to zero as <span class="math inline">\(n\)</span> grows:</p>
-<p><span class="math display">\[
+<p><span id="eqn-b6adcf5b" class="equation-anchor-auto"><span class="math display">\[
 \lim_{n \to \infty} {\Pr\mathopen{}\left(\mathopen{}\left|Y_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}} = 0
-\]</span></p>
+\]</span></span></p>
 <p>We write <span class="math inline">\(Y_n \overset{\scriptstyle p}{\longrightarrow}c\)</span>.</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
@@ -1186,9 +1186,9 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 
 <div id="thm-wlln" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Weak law of large numbers)</strong></span> Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="./independence.html#def-iid">IID</a> random variables with population mean <span class="math inline">\(\mu\)</span> and finite variance <span class="math inline">\(\sigma^2&gt; 0\)</span>, and let <span class="math inline">\({{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i\)</span> be the sample mean. Then the sample mean <a href="#/def-convergence-in-probability">converges in probability</a> to <span class="math inline">\(\mu\)</span> <span class="citation" data-cites="wikipedia_law_of_large_numbers"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-49a70289" class="equation-anchor-auto"><span class="math display">\[
 {{\bar{X}}_{n}} \overset{\scriptstyle p}{\longrightarrow}\mu
-\]</span></p>
+\]</span></span></p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1206,7 +1206,7 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/cor-mean-iid-moments" class="quarto-xref">Corollary&nbsp;2</a>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[{{\bar{X}}_{n}}\right]\mathclose{}} = \mu\)</span> and <span class="math inline">\({\operatorname{Var}\mathopen{}\left({{\bar{X}}_{n}}\right)\mathclose{}} = \sigma^2/n\)</span>.</p>
 <p>Let the tolerance be <span class="math inline">\(\varepsilon &gt; 0\)</span> and let the multiplier be <span class="math inline">\(k \stackrel{\text{def}}{=}\varepsilon \sqrt{n} / \sigma\)</span>, so that <span class="math inline">\(k \sigma/ \sqrt{n} = \varepsilon\)</span>. <a href="#/thm-chebyshev">Chebyshev’s inequality</a> for <span class="math inline">\({{\bar{X}}_{n}}\)</span>, whose standard deviation is <span class="math inline">\(\sigma/ \sqrt{n}\)</span>, gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-b017e0c7" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 0 \le {\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
 &amp;= {\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge k \frac{\sigma}{\sqrt{n}}\right)\mathclose{}}
@@ -1216,7 +1216,7 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 &amp;= \frac{\sigma^2}{n \varepsilon^2}
 &amp;&amp; \text{(substitute $k$)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The bound goes to zero as <span class="math inline">\(n \to \infty\)</span>, so the probability, squeezed between zero and the bound, goes to zero. This holds for every <span class="math inline">\(\varepsilon &gt; 0\)</span>.</p>
 </div>
 </section>
@@ -1356,18 +1356,67 @@ Figure&nbsp;4: Running average of the fuel economy of cars drawn at random, with
 
 
 <script>
-const defaultAnchorIconFallback = "#";
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
 
 function getDefaultAnchorTemplate() {
-  const defaultAnchor = document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
   if (!defaultAnchor) {
     return null;
   }
 
   return {
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon"),
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
     style: defaultAnchor.getAttribute("style")
   };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
 }
 
 function alignEquationAnchorWithDefault(anchor, template) {
@@ -1376,12 +1425,19 @@ function alignEquationAnchorWithDefault(anchor, template) {
   }
 
   anchor.classList.remove("external");
+  anchor.classList.add("no-external");
 
-  if (template && template.icon) {
-    anchor.setAttribute("data-anchorjs-icon", template.icon);
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
     anchor.textContent = "";
-  } else if (!anchor.textContent) {
-    anchor.textContent = defaultAnchorIconFallback;
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
   }
 
   if (template && template.style) {
@@ -1398,35 +1454,180 @@ function alignEquationAnchorsWithDefault() {
   });
 }
 
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const equations = document.querySelectorAll("span[id^='eq-']");
-  equations.forEach(function (equation) {
-    if (equation.querySelector(".equation-anchor")) {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
       return;
     }
 
-    if (!equation.querySelector(".math.display")) {
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
       return;
     }
 
-    const id = equation.getAttribute("id");
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
     if (!id) {
-      return;
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
     }
 
-    equation.classList.add("equation-anchor-target");
+    target.classList.add("equation-anchor-target");
 
     const anchor = document.createElement("a");
     anchor.className = "equation-anchor anchorjs-link";
     anchor.href = "#" + id;
     anchor.setAttribute("aria-label", "Permalink to this equation");
-    equation.appendChild(anchor);
+    target.appendChild(anchor);
   });
 
   alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
 });
 
-window.addEventListener("load", alignEquationAnchorsWithDefault);
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
 </script>
 
 <script>
