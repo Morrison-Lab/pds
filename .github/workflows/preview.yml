@@ -45,6 +45,10 @@ jobs:
       setup-chrome: false
       # PDF handouts are part of the default render below, so TinyTeX is always needed.
       tinytex: true
+      # Quarto prints this for the `{ojs}` chunks the pages include from
+      # `_subfiles/`. It says only that line numbers in OJS errors may be off,
+      # and the widgets render (Ezra allowed it on pds#582, 2026-12-08).
+      allow-render-warnings: 'OJS block count mismatch'
       # `_quarto.yml` already selects the `website` profile by default.
       render-profile: ''
       # One bare `quarto render` of every format the project declares (html,
