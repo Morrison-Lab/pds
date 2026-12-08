@@ -6,7 +6,7 @@ format:
 
 # How to read the tree {.unnumbered}
 
-Every definition and [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem) in these notes is one dot or box, colored by kind.
+Every definition and [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) in these notes is one dot or box, colored by kind.
 The radial layout, shown first, places and sizes each definition and theorem
 by how many of the others use it, directly or through a chain:
 the more that do, the nearer the center it sits and the bigger its dot.
