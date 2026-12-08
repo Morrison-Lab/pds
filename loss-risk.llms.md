@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:53:51 (PST)
+Last modified: 2026-12-08 14:22:36 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -283,17 +283,17 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > **Definition 10 (Prediction error)** The **prediction error** of a [prediction](#def-prediction) $\hat{Y}$ of an [outcome](#def-outcome) $Y$ is the prediction minus the outcome:
 >
-> $${\varepsilon\mathopen{}\left(\hat{Y}\right)\mathclose{}} \stackrel{\text{def}}{=}\hat{Y} - Y$$
+> $${\mathbb{e}\mathopen{}\left(\hat{Y}\right)\mathclose{}} \stackrel{\text{def}}{=}\hat{Y} - Y$$
 
 > **NOTE:**
 >
-> **Example 10 (Prediction error in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), consider the constant [prediction](#def-prediction) $f_1\mathopen{}\left(X\right)\mathclose{} = 3$. Its [prediction error](#def-prediction-error) is ${\varepsilon\mathopen{}\left(f_1\right)\mathclose{}} = 3 - Y$. This is $3$ when $Y= 0$. It is $-3$ when $Y= 6$.
+> **Example 10 (Prediction error in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), consider the constant [prediction](#def-prediction) $f_1\mathopen{}\left(X\right)\mathclose{} = 3$. Its [prediction error](#def-prediction-error) is ${\mathbb{e}\mathopen{}\left(f_1\right)\mathclose{}} = 3 - Y$. This is $3$ when $Y= 0$. It is $-3$ when $Y= 6$.
 
 > **NOTE:**
 >
-> *Remark 5* (The prediction error of a prediction function). A [prediction function](#def-prediction-function) $f$ makes the [prediction](#def-prediction) ${f\mathopen{}\left(X\right)\mathclose{}}$ for the [outcome](#def-outcome) $Y$ of a [new observation](#def-new-observation) with [input](#def-input) $X$. We write ${\varepsilon\mathopen{}\left(f\right)\mathclose{}}$ for the [prediction error](#def-prediction-error) of that prediction, meaning ${\varepsilon\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$. It is
+> *Remark 5* (The prediction error of a prediction function). A [prediction function](#def-prediction-function) $f$ makes the [prediction](#def-prediction) ${f\mathopen{}\left(X\right)\mathclose{}}$ for the [outcome](#def-outcome) $Y$ of a [new observation](#def-new-observation) with [input](#def-input) $X$. We write ${\mathbb{e}\mathopen{}\left(f\right)\mathclose{}}$ for the [prediction error](#def-prediction-error) of that prediction, meaning ${\mathbb{e}\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$. It is
 >
-> $${\varepsilon\mathopen{}\left(f\right)\mathclose{}} = {f\mathopen{}\left(X\right)\mathclose{}} - Y$$
+> $${\mathbb{e}\mathopen{}\left(f\right)\mathclose{}} = {f\mathopen{}\left(X\right)\mathclose{}} - Y$$
 >
 > The reference value in a prediction error is the observed outcome $Y$, not the [conditional mean](expectation.llms.md#def-cond-expectation-function) of that outcome.
 
@@ -301,7 +301,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > **Definition 11 (Squared-error risk (expected prediction error))** The **squared-error risk** of a [prediction function](#def-prediction-function) $f$, also called its **expected prediction error** [\[2, p. 18\]](#ref-hastie2009elements), is the expected square of its [prediction error](#def-prediction-error):
 >
-> $${R\mathopen{}\left(f\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\varepsilon\mathopen{}\left(f\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
+> $${R\mathopen{}\left(f\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(f\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
 
 > **NOTE:**
 >
@@ -315,42 +315,42 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > **Lemma 1 (Prediction error splits at the conditional mean)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. For any [prediction function](#def-prediction-function) $f$, the [prediction error](#def-prediction-error) of $f$ is the prediction error of $\mu$ plus the difference ${\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ between the [prediction](#def-prediction) ${f\mathopen{}\left(X\right)\mathclose{}}$ and ${\mu\mathopen{}\left(X\right)\mathclose{}}$:
 >
-> $${\varepsilon\mathopen{}\left(f\right)\mathclose{}} = {\varepsilon\mathopen{}\left(\mu\right)\mathclose{}} + {\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$$
+> $${\mathbb{e}\mathopen{}\left(f\right)\mathclose{}} = {\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} + {\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$$
 
 > **NOTE:**
 >
-> *Proof*. The notation ${\varepsilon\mathopen{}\left(f\right)\mathclose{}}$ is introduced in [Remark 5](#rem-prediction-error).
+> *Proof*. The notation ${\mathbb{e}\mathopen{}\left(f\right)\mathclose{}}$ is introduced in [Remark 5](#rem-prediction-error).
 >
 > $$\begin{aligned}
-> {\varepsilon\mathopen{}\left(f\right)\mathclose{}}
+> {\mathbb{e}\mathopen{}\left(f\right)\mathclose{}}
 > &= {f\mathopen{}\left(X\right)\mathclose{}} - Y
 > && \text{(prediction error notation)} \\
 > &= \mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - Y\right)\mathclose{} + {\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
 > && \text{(add and subtract } {\mu\mathopen{}\left(X\right)\mathclose{}} \text{)} \\
-> &= {\varepsilon\mathopen{}\left(\mu\right)\mathclose{}} + {\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+> &= {\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} + {\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
 > && \text{(prediction error notation)}
 > \end{aligned}$$
 
 > **NOTE:**
 >
-> **Example 12 (The split in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), when $X= 0$ and $Y= 0$, the constant [prediction function](#def-prediction-function) $f_1$, with $f_1\mathopen{}\left(X\right)\mathclose{} = 3$, has [prediction error](#def-prediction-error) ${\varepsilon\mathopen{}\left(f_1\right)\mathclose{}} = 3$. The conditional mean is ${\mu\mathopen{}\left(0\right)\mathclose{}} = 1$, so ${\varepsilon\mathopen{}\left(\mu\right)\mathclose{}} = 1$ and ${\mathopen{}\left(f_1\mathopen{}\left(0\right)\mathclose{} - {\mu\mathopen{}\left(0\right)\mathclose{}}\right)\mathclose{}} = 2$, and $3 = 1 + 2$.
+> **Example 12 (The split in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), when $X= 0$ and $Y= 0$, the constant [prediction function](#def-prediction-function) $f_1$, with $f_1\mathopen{}\left(X\right)\mathclose{} = 3$, has [prediction error](#def-prediction-error) ${\mathbb{e}\mathopen{}\left(f_1\right)\mathclose{}} = 3$. The conditional mean is ${\mu\mathopen{}\left(0\right)\mathclose{}} = 1$, so ${\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} = 1$ and ${\mathopen{}\left(f_1\mathopen{}\left(0\right)\mathclose{} - {\mu\mathopen{}\left(0\right)\mathclose{}}\right)\mathclose{}} = 2$, and $3 = 1 + 2$.
 
 > **NOTE:**
 >
 > **Lemma 2 (The conditional mean’s error is uncorrelated with any function of the input)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. For any [prediction function](#def-prediction-function) $f$ with ${\mathbb{E}\mathopen{}\left[{f\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$:
 >
-> $${\mathbb{E}\mathopen{}\left[{\varepsilon\mathopen{}\left(\mu\right)\mathclose{}} \cdot\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}\right]\mathclose{}} = 0$$
+> $${\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} \cdot\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}\right]\mathclose{}} = 0$$
 
 > **NOTE:**
 >
 > *Proof*. Because ${f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}$ is a function of $X$, by [the pull-out property](expectation.llms.md#thm-cond-pull-out) it factors out of the [conditional expectation](expectation.llms.md#def-cond-expectation):
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\varepsilon\mathopen{}\left(\mu\right)\mathclose{}}\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \mid X\right]\mathclose{}}
-> &= \mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \cdot{\mathbb{E}\mathopen{}\left[{\varepsilon\mathopen{}\left(\mu\right)\mathclose{}} \mid X\right]\mathclose{}}
+> {\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \mid X\right]\mathclose{}}
+> &= \mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \cdot{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} \mid X\right]\mathclose{}}
 > && \text{(a function of } X\text{ factors out)} \\
 > &= \mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \cdot{\mathbb{E}\mathopen{}\left[{\mu\mathopen{}\left(X\right)\mathclose{}} - Y\mid X\right]\mathclose{}}
-> && \text{(definition of } {\varepsilon\mathopen{}\left(\mu\right)\mathclose{}} \text{)} \\
+> && \text{(definition of } {\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} \text{)} \\
 > &= \mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \cdot\mathopen{}\left({\mathbb{E}\mathopen{}\left[{\mu\mathopen{}\left(X\right)\mathclose{}} \mid X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}\right)\mathclose{}
 > && \text{(linearity of conditional expectation)} \\
 > &= \mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \cdot\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}
@@ -362,8 +362,8 @@ Last modified: 2026-12-07 23:53:51 (PST)
 > By [the law of iterated expectations](expectation.llms.md#thm-lie):
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\varepsilon\mathopen{}\left(\mu\right)\mathclose{}}\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[{\varepsilon\mathopen{}\left(\mu\right)\mathclose{}}\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \mid X\right]\mathclose{}}\right]\mathclose{}}
+> {\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \mid X\right]\mathclose{}}\right]\mathclose{}}
 > && \text{(law of iterated expectations)} \\
 > &= {\mathbb{E}\mathopen{}\left[0\right]\mathclose{}}
 > && \text{(the conditional expectation is } 0 \text{)} \\
@@ -375,7 +375,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > **Example 13 (The vanishing cross term in the best-predictor exercise)**  
 >
-> In [Exercise 2](#exr-best-predictor), take the constant [prediction](#def-prediction) $f_1\mathopen{}\left(X\right)\mathclose{} = 3$. When $X= 0$, ${\mu\mathopen{}\left(0\right)\mathclose{}} = 1$, so $f_1\mathopen{}\left(0\right)\mathclose{} - {\mu\mathopen{}\left(0\right)\mathclose{}} = 2$, and ${\varepsilon\mathopen{}\left(\mu\right)\mathclose{}} = 1 - Y$ is $1$ or $-1$ with equal [probability](probability-basics.llms.md#def-probability), so the product has conditional mean $0$. The same cancellation happens when $X= 1$, so the expectation of the product is $0$.
+> In [Exercise 2](#exr-best-predictor), take the constant [prediction](#def-prediction) $f_1\mathopen{}\left(X\right)\mathclose{} = 3$. When $X= 0$, ${\mu\mathopen{}\left(0\right)\mathclose{}} = 1$, so $f_1\mathopen{}\left(0\right)\mathclose{} - {\mu\mathopen{}\left(0\right)\mathclose{}} = 2$, and ${\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} = 1 - Y$ is $1$ or $-1$ with equal [probability](probability-basics.llms.md#def-probability), so the product has conditional mean $0$. The same cancellation happens when $X= 1$, so the expectation of the product is $0$.
 
 > **NOTE:**
 >
@@ -389,15 +389,15 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > $$\begin{aligned}
 > {R\mathopen{}\left(f\right)\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\varepsilon\mathopen{}\left(f\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(f\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > && \text{(definition of the squared-error risk)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\varepsilon\mathopen{}\left(\mu\right)\mathclose{}} + {\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} + {\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > && \text{(the prediction error splits at } \mu\text{)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\varepsilon\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> + 2 \cdot{\mathbb{E}\mathopen{}\left[{\varepsilon\mathopen{}\left(\mu\right)\mathclose{}} \cdot{\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> + 2 \cdot{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} \cdot{\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right]\mathclose{}}
 > + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > && \text{(expand the square; linearity of expectation)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\varepsilon\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > + 2 \cdot 0
 > + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left({f\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > && \text{(the cross term is } 0 \text{)} \\
@@ -440,7 +440,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > **Definition 12 (Residual risk (irreducible risk))** The **residual risk** (also called the **irreducible risk**) is the [squared-error risk](#def-squared-error-risk) of the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) $\mu$ of [Theorem 1](#thm-risk-decomposition):
 >
-> $${R\mathopen{}\left(\mu\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\varepsilon\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
+> $${R\mathopen{}\left(\mu\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
 
 > **NOTE:**
 >
@@ -453,7 +453,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > *Proof*. $$\begin{aligned}
 > {R\mathopen{}\left(\mu\right)\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\varepsilon\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > && \text{(definition of the residual risk)} \\
 > &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - Y\right)\mathclose{}}^{2}\right]\mathclose{}}
 > && \text{(definition of the prediction error)} \\
@@ -703,7 +703,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > **Example 21 (The best constant prediction of fuel economy)** Take the 392 cars in the Auto data [described on the limit theorems page](limit-theorems.llms.md#exm-clt-auto) as the whole population, and predict the fuel economy (`mpg`) of a car drawn at random with one number $c$. The code below computes the expected squared error of three constants, and sets each beside the right side of [Equation 2](#eq-constant-prediction-decompose).
 >
-> ``` r
+> ``` downlit
 > auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
 > mpg <- auto$mpg
 > mu <- mean(mpg)
@@ -731,7 +731,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > c_grid <- seq(10, 40, length.out = 301)
 > grid_deviations <- outer(mpg, c_grid, "-")
 > grid_squared <- grid_deviations^2
@@ -806,7 +806,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > ## R
 >
-> ``` r
+> ``` downlit
 > auto_search <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
 > mpg_search <- auto_search$mpg
 > mpg_range <- range(mpg_search)

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:53:51 (PST)
+Last modified: 2026-12-08 14:22:36 (PST)
 
 # 1 Defining probabilities
 
@@ -72,7 +72,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Pick one car model from the data without looking, and record its number of cylinders. Which model comes up is not determined in advance, so this procedure is a random experiment. Its possible outcomes are the cylinder counts that occur in the data:
 >
-> ``` r
+> ``` downlit
 > # read the local copy of the Auto data (one row per car model):
 > auto <- read.csv("data/auto.csv")
 >
@@ -379,7 +379,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > **Example 20 (Choosing a car at random from the Auto data)** The Auto data of [Example 7](#exm-random-experiment) have 392 car models. Let $S$ be the set of car models in the data. Choosing a car at random from $S$ ([Definition 13](#def-random-choice)), with the counting measure, gives each car probability $1/\mathopen{}\left|S\right|\mathclose{}$, so the probability that the car has four cylinders is the fraction of cars with four cylinders:
 >
-> ``` r
+> ``` downlit
 > # read the local copy of the Auto data (one row per car model):
 > auto <- read.csv("data/auto.csv")
 >
@@ -402,7 +402,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > **Example 21 (Odds that a car in the Auto data is American)** In the Auto data of [Example 7](#exm-random-experiment), let $A$ be the [event](#def-event) that a car [chosen at random](#def-random-choice) is American, which the data code as `origin == 1`. Its [probability](#def-probability) is the fraction of American cars, as in [Example 20](#exm-random-choice-auto), and its [odds](#def-odds) follow from [Definition 14](#def-odds):
 >
-> ``` r
+> ``` downlit
 > auto <- read.csv("data/auto.csv")
 > p_american <- mean(auto$origin == 1)
 > c(probability = p_american, odds = p_american / (1 - p_american))
@@ -440,7 +440,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > For the [event](#def-event) $A$ of [Example 21](#exm-odds-auto), [Lemma 2](#lem-complement-from-odds) says that one over one plus the [odds](#def-odds) is the [probability](#def-probability) that the car is not American:
 >
-> ``` r
+> ``` downlit
 > odds_american <- p_american / (1 - p_american)
 > c(from_odds = 1 / (1 + odds_american), complement = 1 - p_american)
 > #>  from_odds complement 
@@ -477,7 +477,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > For the [event](#def-event) $A$ of [Example 21](#exm-odds-auto), [Lemma 3](#lem-prob-from-odds) says that the [odds](#def-odds) over one plus the odds is the [probability](#def-probability) that the car is American:
 >
-> ``` r
+> ``` downlit
 > odds_american <- p_american / (1 - p_american)
 > c(from_odds = odds_american / (1 + odds_american), probability = p_american)
 > #>   from_odds probability 
@@ -496,7 +496,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > **Example 24 (Log-odds that a car in the Auto data is American)** For the [event](#def-event) $A$ of [Example 21](#exm-odds-auto), the [log-odds](#def-log-odds) of [Definition 15](#def-log-odds) are:
 >
-> ``` r
+> ``` downlit
 > log(p_american / (1 - p_american))
 > #> [1] 0.5108256
 > ```
@@ -527,7 +527,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > For the [event](#def-event) $A$ of [Example 21](#exm-odds-auto), [Lemma 4](#lem-exp-neg-log-odds) says that the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of minus the [log-odds](#def-log-odds) is one over the [odds](#def-odds):
 >
-> ``` r
+> ``` downlit
 > odds_american <- p_american / (1 - p_american)
 > log_odds_american <- log(odds_american)
 > exp_neg_log_odds <- exp(-log_odds_american)

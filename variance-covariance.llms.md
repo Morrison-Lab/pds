@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:53:51 (PST)
+Last modified: 2026-12-08 14:22:36 (PST)
 
 # 1 Deviation, error, and noise
 
@@ -53,7 +53,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 > - An [estimation error](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error) is the deviation of an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from its [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand).
 > - The [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) is the deviation of an outcome from its mean given the covariates, the deviation from the [conditional expectation](expectation.llms.md#def-cond-expectation) in [Remark 1](#rem-conditional-marginal-noise).
 >
-> The Morrison Lab’s regression notes use “residual” (defined in their [Linear regression chapter](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#def-resid-fitted)) for deviations from fitted values, write $\mathbb{d}(\cdot)$ for these model/data deviations, and reserve ${\varepsilon\mathopen{}\left(\cdot\right)\mathclose{}}$ for estimator-to-estimand deviations (see [Estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error)).
+> The Morrison Lab’s regression notes use “residual” (defined in their [Linear regression chapter](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#def-resid-fitted)) for deviations from fitted values, write $\mathbb{d}(\cdot)$ for these model/data deviations, and reserve ${\mathbb{e}\mathopen{}\left(\cdot\right)\mathclose{}}$ for estimator-to-estimand deviations (see [Estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error)).
 >
 > See:
 >
@@ -157,7 +157,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > ## R
 >
-> ``` r
+> ``` downlit
 > library(ggplot2)
 >
 > prob <- seq(0, 1, length.out = 201)
@@ -236,7 +236,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 > >
 > > Code: plot the mass functions of X and X + 3 with their means
 > >
-> > ``` r
+> > ``` downlit
 > > pmfs <- dplyr::tribble(
 > >   ~value, ~probability, ~`random variable`,
 > >   0, 0.7, "X",
@@ -1178,7 +1178,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > x1_d1 <- c(-5, 0, 0, 5)
 > x1_d2 <- c(5, 0, 0, -5)
 > x2_both <- c(1, -1, 1, -1)
@@ -1348,7 +1348,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > ## R
 >
-> ``` r
+> ``` downlit
 > auto <- read.csv("data/auto.csv")
 > x <- auto$horsepower
 > y <- auto$mpg
@@ -1371,7 +1371,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > tibble::tibble(x, y) |>
 >   ggplot2::ggplot(ggplot2::aes(x = x, y = y)) +
 >   ggplot2::geom_point(alpha = 0.4, size = 2) +

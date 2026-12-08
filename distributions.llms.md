@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:53:51 (PST)
+Last modified: 2026-12-08 14:22:36 (PST)
 
 > **NOTE:**
 >
@@ -275,7 +275,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 
 Show code
 
-``` r
+``` downlit
 pois_dists <-
   dplyr::tibble(mu = c(0.5, 1, 2, 5, 10, 20)) |>
   dplyr::reframe(.by = mu, x = 0:30) |>
@@ -318,7 +318,7 @@ print(plot1)
 
 Show code
 
-``` r
+``` downlit
 plot2 <-
   plot0 +
   ggplot2::geom_step(alpha = 0.75) +
@@ -738,7 +738,7 @@ print(plot2)
 >
 > so the density is $\frac{1}{2b}\text{e}^{-1}$. Here are both values:
 >
-> ``` r
+> ``` downlit
 > b <- 2
 > c(
 >   at_mu = 1 / (2 * b),
@@ -797,7 +797,7 @@ print(plot2)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > b <- 1 / sqrt(2)
 > grid <- seq(-4, 4, length.out = 801)
 > dlaplace <- function(y, mu = 0, b = 1) exp(-abs(y - mu) / b) / (2 * b)
@@ -820,7 +820,7 @@ print(plot2)
 >
 > The probability of landing more than $3$ standard deviations from the mean shows the difference in the tails. For the Laplace distribution, $\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} > t) = \text{e}^{-t/b}$, because each tail has probability $\frac{1}{2}\text{e}^{-t/b}$ by integrating [Equation 6](#eq-laplace-pdf).
 >
-> ``` r
+> ``` downlit
 > t <- 3
 > c(
 >   Laplace = exp(-t / b),
@@ -855,7 +855,7 @@ print(plot2)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > rates <- c(0.5, 1, 2)
 > t_grid <- seq(0, 8, length.out = 400)
 > rate_label <- latex2exp::TeX("$\\lambda$")
@@ -1233,7 +1233,7 @@ print(plot2)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > grid <- seq(-3, 9, length.out = 601)
 > mix_density <- 0.3 * dnorm(grid, mean = 0) + 0.7 * dnorm(grid, mean = 6)
 > mixture <- tibble::tibble(x = grid, density = mix_density)
@@ -1296,10 +1296,10 @@ R names its [function](https://morrison-lab.github.io/mcs/functions.html#def-fun
 >
 > | Prefix | Computes | Example |
 > |:---|:---|:---|
-> | `d` | the [mass function](random-variables.llms.md#def-pmf) or [density](random-variables.llms.md#def-pdf) | `dnorm()` |
-> | `p` | the [cumulative distribution function](random-variables.llms.md#def-cdf) | `pnorm()` |
-> | `q` | the [quantile function](random-variables.llms.md#def-quantile-function) | `qnorm()` |
-> | `r` | [random](notation.llms.md#def-random) draws | `rnorm()` |
+> | `d` | the [mass function](random-variables.llms.md#def-pmf) or [density](random-variables.llms.md#def-pdf) | [`dnorm()`](https://rdrr.io/r/stats/Normal.html) |
+> | `p` | the [cumulative distribution function](random-variables.llms.md#def-cdf) | [`pnorm()`](https://rdrr.io/r/stats/Normal.html) |
+> | `q` | the [quantile function](random-variables.llms.md#def-quantile-function) | [`qnorm()`](https://rdrr.io/r/stats/Normal.html) |
+> | `r` | [random](notation.llms.md#def-random) draws | [`rnorm()`](https://rdrr.io/r/stats/Normal.html) |
 >
 > Table 4: Prefixes of R’s [function](https://morrison-lab.github.io/mcs/functions.html#def-function) names, with the [Gaussian](random-variables.llms.md#def-normal) family as the example.
 
@@ -1318,7 +1318,7 @@ R names its [function](https://morrison-lab.github.io/mcs/functions.html#def-fun
 
 R has no separate [Bernoulli](random-variables.llms.md#def-bernoulli) family: use the [binomial](#def-binomial) [function](https://morrison-lab.github.io/mcs/functions.html#def-function)s with `size = 1`. The next chunk evaluates each prefix for the standard [Gaussian distribution](random-variables.llms.md#def-normal) and for a [binomial distribution](#def-binomial) with three trials ([Table 6](#tbl-r-calls)).
 
-``` r
+``` downlit
 set.seed(1)
 gaussian_density <- dnorm(0)
 gaussian_cdf <- pnorm(1.96)

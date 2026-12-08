@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:53:51 (PST)
+Last modified: 2026-12-08 14:22:36 (PST)
 
 > **NOTE:**
 >
@@ -74,7 +74,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
 > is_american <- auto$origin == 1
 > has_four <- auto$cylinders == 4
@@ -90,7 +90,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > by_origin <- auto |>
 >   dplyr::mutate(american = origin == 1, four = cylinders == 4) |>
 >   dplyr::summarise(fraction_four = mean(four), .by = american)

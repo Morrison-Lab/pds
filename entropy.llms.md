@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:53:51 (PST)
+Last modified: 2026-12-08 14:22:36 (PST)
 
 # 1 Entropy and cross-entropy
 
@@ -912,7 +912,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > # the two coins' mass functions, in one long table for side-by-side bars
 > coins <-
 >   dplyr::tribble(

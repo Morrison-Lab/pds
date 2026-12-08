@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:53:51 (PST)
+Last modified: 2026-12-08 14:22:36 (PST)
 
 > **NOTE:**
 >
@@ -454,7 +454,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > sds <- c(0.5, 1, 2)
 > x_grid <- seq(-6, 6, length.out = 400)
 > sd_label <- latex2exp::TeX("$\\sigma$")
@@ -616,7 +616,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > # One ggplot2 figure serves every format:
 > # qnp::interactive_plot() turns it into an interactive plotly widget
 > # in HTML formats,
@@ -1416,7 +1416,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > response_levels <- c("small", "moderate", "large")
 > vaccine_tab <-
 >   dobson::vaccine |>
@@ -1434,7 +1434,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > n_vaccine <- sum(vaccine_tab)
 > n_placebo <- vaccine_tab["placebo", ] # nolint: base_subset_linter. A matrix.
 > ```
@@ -1481,7 +1481,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > birthweight <- dobson::birthweight
 > ga <- c(
 >   birthweight[["boys gestational age"]],
@@ -1568,7 +1568,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > pander::pander(coef(lm(wt ~ ga)))
 > ```
 >

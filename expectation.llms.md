@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:53:51 (PST)
+Last modified: 2026-12-08 14:22:36 (PST)
 
 > **NOTE:**
 >
@@ -109,7 +109,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > ## R
 >
-> ``` r
+> ``` downlit
 > auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
 >
 > pmf <- auto |>
@@ -749,7 +749,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > plasma_summary <-
 >   dobson::plasma |>
 >   dplyr::filter(Group %in% c("H-O", "C")) |>
@@ -789,7 +789,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > senility_fit <- glm(s ~ x, data = dobson::senility, family = binomial)
 > b0 <- coef(senility_fit)[["(Intercept)"]]
 > b1 <- coef(senility_fit)[["x"]]
@@ -817,7 +817,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > senility_p10 <- predict(
 >   senility_fit,
 >   newdata = tibble::tibble(x = 10),
@@ -1111,7 +1111,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 > >
 > > Show code
 > >
-> > ``` r
+> > ``` downlit
 > > x_labs <- c("X=0", "X=0", "X=1", "X=1")
 > > y_labs <- c("Y=0", "Y=1", "Y=0", "Y=1")
 > > probs <- c(0.2, 0.3, 0.1, 0.4)
@@ -1299,7 +1299,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 > >
 > > Show code
 > >
-> > ``` r
+> > ``` downlit
 > > set.seed(204)
 > > n <- 400
 > > x_dep <- runif(n)
@@ -1360,7 +1360,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 > >
 > > Show code
 > >
-> > ``` r
+> > ``` downlit
 > > n_grid <- 51
 > > x_seq <- seq(0, 1, length.out = n_grid)
 > > y_seq <- seq(0, 1, length.out = n_grid)
@@ -1490,7 +1490,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > ## R
 >
-> ``` r
+> ``` downlit
 > auto <- read.csv("data/auto.csv")
 >
 > counts <- table(auto$cylinders)
@@ -1648,7 +1648,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > p <- 0.4
 > exact_sum <- 2 * p / (1 - p)
 >
@@ -1729,7 +1729,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 > >
 > > Show code
 > >
-> > ``` r
+> > ``` downlit
 > > x_fine <- seq(0, 2, by = 0.005)
 > > df <- tibble::tibble(
 > >   x = c(x_fine[x_fine <= 1], x_fine),
@@ -1829,7 +1829,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > q <- 0.5
 > exact_ex <- 1 / (2 * (1 - q))
 >

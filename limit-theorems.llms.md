@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:53:51 (PST)
+Last modified: 2026-12-08 14:22:36 (PST)
 
 # 1 The Central Limit Theorem
 
@@ -138,7 +138,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > dice_sum_pmf <- function(n_dice) {
 >   totals <- rowSums(expand.grid(rep(list(1:6), n_dice)))
 >   probs <- prop.table(table(totals))
@@ -164,7 +164,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > pmf_five_dice <- dice_sum_pmf(5)
 > dice_plot + ggplot2::geom_col(data = pmf_five_dice)
 > ```
@@ -213,7 +213,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > ## R
 >
-> ``` r
+> ``` downlit
 > hp <- read.csv("data/auto.csv")$horsepower
 > mu <- mean(hp)
 > sigma <- sqrt(mean((hp - mu)^2))
@@ -238,7 +238,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > n_labels <- paste("n =", sizes)
 > means_long <- tibble::tibble(
 >   n = factor(
@@ -337,7 +337,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > **Example 3 (How loose is Chebyshev’s bound for car horsepower?)** Take the 392 horsepower values in the Auto data described in [Example 2](#exm-clt-auto) as the whole population, and draw one car at random. For each $k$, the code below counts the share of cars whose horsepower is at least $k$ standard deviations from the mean, and sets it beside the bound $1/k^2$ from [Theorem 4](#thm-chebyshev).
 >
-> ``` r
+> ``` downlit
 > hp <- read.csv("data/auto.csv")$horsepower
 > mu <- mean(hp)
 > sigma <- sqrt(mean((hp - mu)^2))
@@ -369,7 +369,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > *Solution 2*.
 >
-> ``` r
+> ``` downlit
 > mpg <- read.csv("data/auto.csv")$mpg
 > mu <- mean(mpg)
 > sigma2 <- mean((mpg - mu)^2)
@@ -387,7 +387,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > *Solution 3*. Setting $\sigma^2/(n \cdot 1^2) \le 0.05$ gives $n \ge 20\sigma^2$.
 >
-> ``` r
+> ``` downlit
 > n_min <- ceiling(20 * sigma2)
 > n_min
 > #> [1] 1216
@@ -403,7 +403,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > *Solution 4*.
 >
-> ``` r
+> ``` downlit
 > # Uses mpg and mu from sol-chebyshev-variance,
 > # and n_min from sol-chebyshev-min-n.
 > set.seed(571)
@@ -423,7 +423,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > *Solution 5*.
 >
-> ``` r
+> ``` downlit
 > normal_approx <- 2 * pnorm(-1 / sqrt(sigma2 / n_min))
 > normal_approx
 > #> [1] 7.694705e-06
@@ -633,7 +633,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > **Example 4 (How loose is Hoeffding’s bound for the share of efficient cars?)** Take the 392 cars in the Auto data described in [Example 2](#exm-clt-auto) as the whole population, and call a car efficient if its fuel economy (`mpg`) is above $25$. Let $X_i = 1$ if the $i$th car drawn at random is efficient and $X_i = 0$ otherwise, so $\mu$ is the share of efficient cars and ${{\bar{X}}_{n}}$ is the share in a sample of $n$ draws. Each $X_i$ lies in $[0, 1]$, and the draws are made with replacement, so the $X_i$ are IID and [Corollary 3](#cor-hoeffding-two-sided) applies. The code below draws $10{,}000$ samples of each size, computes the proportion of samples whose share misses $\mu$ by at least $\varepsilon= 0.1$, and sets that proportion beside the bound $2e^{-2n\varepsilon^2}$ of [Equation 2](#eq-hoeffding) and the bound $\sigma^2/(n\varepsilon^2)$ that Chebyshev’s inequality gives ([Theorem 5](#thm-chebyshev-sample-mean)).
 >
-> ``` r
+> ``` downlit
 > mpg <- read.csv("data/auto.csv")$mpg
 > efficient <- as.numeric(mpg > 25)
 > mu <- mean(efficient)
@@ -704,7 +704,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 >
 > **Example 5 (The average fuel economy of many randomly drawn cars settles near the population mean)** Take the cars in the Auto data described in [Example 2](#exm-clt-auto) as the whole population. Let $X_i$ be the fuel economy (`mpg`) of the $i$th car drawn [at random](probability-basics.llms.md#def-random-choice), with replacement. The draws are [IID](independence.llms.md#def-iid). By [the population-mean proposition](expectation.llms.md#prp-population-mean-expectation), their population mean $\mu$ is the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) `mpg` over all the cars. The code for [Figure 4](#fig-wlln-auto) draws $10{,}000$ cars. It then plots the running average ${{\bar{X}}_{n}}$ of the first $n$ draws against $n$.
 >
-> ``` r
+> ``` downlit
 > auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
 > mu <- mean(auto$mpg)
 >

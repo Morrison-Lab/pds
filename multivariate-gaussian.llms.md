@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:53:51 (PST)
+Last modified: 2026-12-08 14:22:36 (PST)
 
 > **NOTE:**
 >
@@ -201,7 +201,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 > >
 > > Show code
 > >
-> > ``` r
+> > ``` downlit
 > > # The covariance matrix of the example and its eigendecomposition.
 > > mh_entries <- c(2, 1, 1, 2)
 > > mh_covmat <- matrix(mh_entries, nrow = 2)
@@ -615,7 +615,7 @@ Last modified: 2026-12-07 23:53:51 (PST)
 > && \text{(simplify)}
 > \end{aligned}$$
 >
-> which is about 0.108. The variance form of the [Gaussian density](random-variables.llms.md#def-normal) gives the same value, since $\sigma= 1/2$ makes $\frac{1}{\sigma\sqrt{2\pi}} = \frac{2}{\sqrt{2\pi}} = \sqrt{\frac{2}{\pi}}$ and $\frac{(1 - 0)^2}{2 \cdot(1/4)} = 2$. R’s `dnorm()` takes the [standard deviation](variance-covariance.llms.md#def-sd), $1/\sqrt{\kappa} = 1/2$: `dnorm(1, mean = 0, sd = 1 / 2)` is 0.108.
+> which is about 0.108. The variance form of the [Gaussian density](random-variables.llms.md#def-normal) gives the same value, since $\sigma= 1/2$ makes $\frac{1}{\sigma\sqrt{2\pi}} = \frac{2}{\sqrt{2\pi}} = \sqrt{\frac{2}{\pi}}$ and $\frac{(1 - 0)^2}{2 \cdot(1/4)} = 2$. R’s [`dnorm()`](https://rdrr.io/r/stats/Normal.html) takes the [standard deviation](variance-covariance.llms.md#def-sd), $1/\sqrt{\kappa} = 1/2$: `dnorm(1, mean = 0, sd = 1 / 2)` is 0.108.
 
 > **NOTE:**
 >
