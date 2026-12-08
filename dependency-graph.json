@@ -6696,6 +6696,10 @@
   ],
   [
    "pds/random-variables#def-random-variable",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "pds/random-variables#def-random-variable",
    "pds/probability-basics#def-random-experiment"
   ],
   [

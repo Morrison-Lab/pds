@@ -14,11 +14,11 @@ Code
 
 Published
 
-Last modified: 2026-12-08 14:22:36 (PST)
+Last modified: 2026-12-08 14:41:50 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Random variable)** A **random variable** is a [function](https://morrison-lab.github.io/mcs/chapters/functional-programming.html#def-function) from a [sample space](probability-basics.llms.md#def-sample-space) $\Omega$ to the real numbers $\mathbb{R}$ [\[1\]](#ref-wikipedia_random_variable): it assigns a number to each possible outcome of a [random experiment](probability-basics.llms.md#def-random-experiment).
+> **Definition 1 (Random variable)** A **random variable** is a [function](https://morrison-lab.github.io/mcs/chapters/functional-programming.html#def-function) from a [sample space](probability-basics.llms.md#def-sample-space) $\Omega$ to the real numbers $\mathbb{R}$ [\[1\]](#ref-wikipedia_random_variable): it assigns a number to each possible [outcome](probability-basics.llms.md#def-experiment-outcome) of a [random experiment](probability-basics.llms.md#def-random-experiment).
 
 > **NOTE:**
 >
