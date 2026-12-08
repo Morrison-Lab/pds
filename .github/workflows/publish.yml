@@ -26,6 +26,7 @@ jobs:
       r-packages: |
         any::dobson
         any::dplyr
+        any::downlit
         any::ggplot2
         any::knitr
         any::latex2exp
@@ -36,6 +37,7 @@ jobs:
         any::reticulate
         any::rmarkdown
         any::tibble
+        any::xml2
       tinytex: true
       # One bare `quarto render` of every declared format, as before.
       formats: ''
