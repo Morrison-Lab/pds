@@ -26,6 +26,7 @@ jobs:
       r-packages: |
         any::dobson
         any::dplyr
+        any::downlit
         any::ggplot2
         any::knitr
         any::latex2exp
@@ -36,6 +37,7 @@ jobs:
         any::reticulate
         any::rmarkdown
         any::tibble
+        any::xml2
       # The pages do not call this repo's own R functions, and the old workflow
       # never installed the package.
       install-package: false
