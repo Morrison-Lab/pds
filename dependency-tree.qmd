@@ -24,3 +24,20 @@ and click it to open its page.
 
 ::: {#dependency-graph-site}
 :::
+
+# With the prerequisites from the earlier notes {.unnumbered}
+
+These notes build on two earlier sets of notes:
+
+- [math for computer science](https://morrison-lab.github.io/mcs/dependency-tree.html)
+- [mathematics](https://morrison-lab.github.io/mds/dependency-tree.html)
+
+This tree joins all three, drawn the same way,
+except that each wedge is one set of notes.
+The rings layout puts each set of notes on a ring outside every set it uses,
+and the layered layout puts each in a band.
+Hover over a dot or box to see its name
+and which notes it is in.
+
+::: {#dependency-graph-all data-json="https://morrison-lab.github.io/mcs/dependency-graph.json,https://morrison-lab.github.io/mds/dependency-graph.json,dependency-graph.json"}
+:::
