@@ -1,0 +1,13 @@
+::: {#rem-expected-value-name}
+#### The name "expected value" is misleading
+
+The [expected value](#def-expectation) $\E{X}$ is a [probability-weighted average](#rem-expectation-weighted-average) of the possible values of $X$.
+It need not be one of those values,
+and it is not the value we should expect to observe.
+As @exm-expectation-die shows, a fair die roll has [expectation](#def-expectation) $3.5$,
+which no roll can show.
+A [Bernoulli](random-variables.qmd#def-bernoulli) variable $X \sim \Ber(\prob)$ takes only the values $0$ and $1$.
+By @thm-bernoulli-mean, its expectation is $\prob$,
+which is neither $0$ nor $1$ whenever $\prob \in (0, 1)$.
+
+:::
