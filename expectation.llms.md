@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 03:47:12 (PST)
+Last modified: 2026-12-09 08:04:37 (PST)
 
 > **NOTE:**
 >
@@ -256,6 +256,10 @@ Last modified: 2026-12-09 03:47:12 (PST)
 > \\&= 0 + \pi&& \text{(multiplication by 0 and 1)}
 > \\&= \pi&& \text{(addition of 0)}
 > \end{aligned}$$
+
+> **NOTE:**
+>
+> *Remark 3* (The name “expected value” is misleading). The [expected value](#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is a [probability-weighted average](#rem-expectation-weighted-average) of the possible values of $X$. It need not be one of those values, and it is not the value we should expect to observe. As [Example 4](#exm-expectation-die) shows, a fair die roll has [expectation](#def-expectation) $3.5$, which no roll can show. A [Bernoulli](random-variables.llms.md#def-bernoulli) variable $X \sim \operatorname{Ber}(\pi)$ takes only the values $0$ and $1$. By [Theorem 1](#thm-bernoulli-mean), its expectation is $\pi$, which is neither $0$ nor $1$ whenever $\pi\in (0, 1)$.
 
 > **NOTE:**
 >
