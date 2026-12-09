@@ -9,7 +9,8 @@ format:
 Every definition and [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) in these notes is one dot or box, colored by kind.
 The radial layout, shown first, places and sizes each definition and theorem
 by how many of the others use it, directly or through a chain:
-the more that do, the nearer the center it sits and the bigger its dot.
+the more that do,
+the nearer the center it sits and the bigger its dot.
 So each one sits inside everything that uses it.
 Each wedge is a module, in the order of the sidebar,
 and each shaded part of a wedge is a page.
@@ -23,4 +24,21 @@ Hover over a dot or box to see its name,
 and click it to open its page.
 
 ::: {#dependency-graph-site}
+:::
+
+# With the prerequisites from the earlier notes {.unnumbered}
+
+These notes build on the notes of two earlier courses:
+
+- [math for computer science](https://morrison-lab.github.io/mcs/dependency-tree.html)
+- [mathematics](https://morrison-lab.github.io/mds/dependency-tree.html)
+
+This tree joins all three, drawn the same way,
+except that each wedge is one course's notes.
+The rings layout puts each course's notes on a ring outside the notes they use,
+and the layered layout puts each in a band.
+Hover over a dot or box to see its name
+and which notes it is in.
+
+::: {#dependency-graph-all data-json="https://morrison-lab.github.io/mcs/dependency-graph.json,https://morrison-lab.github.io/mds/dependency-graph.json,dependency-graph.json"}
 :::
