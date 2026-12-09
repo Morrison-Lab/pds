@@ -21,6 +21,10 @@ it assigns a number to each possible [outcome](probability-basics.qmd#def-experi
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/_rem-random-variable-name.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/_def-range.qmd >}}
 
 {{< include pds/_subfiles/_rem-range-notes.qmd >}}

@@ -1,0 +1,15 @@
+::: {#rem-random-variable-name}
+#### The name "random variable" is misleading
+
+A [random variable](#def-random-variable) $X$ is a fixed [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function):
+it gives each [outcome](probability-basics.qmd#def-experiment-outcome) $\outcome \in \samplespace$ the same number $X(\outcome)$ every time.
+Nothing about the function itself is [random](notation.qmd#def-random),
+and $X$ is not a variable in the algebra sense,
+a letter that stands for one unknown number.
+What [occurs](probability-basics.qmd#def-occurs) by chance is the outcome $\outcome$ of the [random experiment](probability-basics.qmd#def-random-experiment).
+The number $X(\outcome)$ varies only because $\outcome$ varies,
+so before the experiment we can describe $X(\outcome)$ only through [probabilities](probability-basics.qmd#def-probability).
+In @exm-random-variable, the rule $\Sumsym$ that counts heads never changes;
+only the [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) of flips does.
+
+:::

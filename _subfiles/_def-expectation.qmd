@@ -63,6 +63,10 @@ that is, when it is finite with $\abs{x}$ in place of $x$.
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/def-expectation/_rem-expected-value-name.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/def-expectation/_thm-surv-mean.qmd >}}
 
 {{< slidebreak >}}
