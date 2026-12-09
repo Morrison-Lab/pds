@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 00:00:13 (PST)
+Last modified: 2026-12-09 03:14:16 (PST)
 
 # 1 Deviation, error, and noise
 
