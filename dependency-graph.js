@@ -709,9 +709,10 @@
       layers(mine, nodes, uses), edges, g, false);
   }
 
-  /* Optional: an element with id "dependency-graph-prereqs" (filters/page-prerequisites.lua puts one
-     in a page's "Before you start" callout) gets a folded graph of everything on other pages that
-     this page builds on, directly or through a chain, prerequisites at the top. */
+  /* Optional: an element with id "dependency-graph-prereqs" gets a folded graph of everything on
+     other pages that this page builds on, directly or through a chain, prerequisites at the top.
+     A site places the element itself; lds's own filters/page-prerequisites.lua puts one in each
+     page's "Before you start" callout.  On a page with no such element this function does nothing. */
   function pagePrereqs(g, nodes, uses) {
     var host = document.getElementById("dependency-graph-prereqs");
     if (!host) return;
@@ -779,8 +780,13 @@
     var edges = g.edges.filter(function (e) { return ids[e[0]] && ids[e[1]]; }).map(function (e) { return [e[1], e[0]]; });
     var kinds = {}, levels = layers(keys, nodes, uses), state = { layout: "radial", group: groups[0] };
     keys.forEach(function (k) { kinds[nodes[k].kind] = 1; });
+    /* A tree joining several sites (g.site is "") says how many boxes each site defines. */
+    var perSite = {}, parts = [];
+    keys.forEach(function (k) { perSite[nodes[k].site] = (perSite[nodes[k].site] || 0) + 1; });
+    if (!g.site) Object.keys(perSite).sort().forEach(function (s) { parts.push(perSite[s] + " from " + s); });
     var p = document.createElement("p");
-    p.textContent = keys.length + " definitions and results, " + edges.length + " dependencies, " + levels.length + " levels.";
+    p.textContent = keys.length + " definitions and results" + (parts.length ? " (" + parts.join(", ") + ")" : "") +
+      ", " + edges.length + " dependencies, " + levels.length + " levels.";
     host.appendChild(p);
     var frame = document.createElement("div");  // what goes full screen: the menus, the key and the diagram
     frame.className = "dg-frame";
