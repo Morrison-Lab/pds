@@ -5,19 +5,19 @@ Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
 and let $\vX_J$ be the subvector of $k$ elements of $\vX$ whose indices are in $J$.
 Then $\vX_J \sim \Normal_k\paren{\vecf{\mean}_J, \matr{\covmat}_{JJ}}$,
 where $\vecf{\mean}_J$ holds the elements of $\vecf{\mean}$ with indices in $J$,
-and $\matr{\covmat}_{JJ}$ holds the [rows](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) and [columns](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) of $\matr{\covmat}$ with indices in $J$.
+and $\matr{\covmat}_{JJ}$ holds the [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) and [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) of $\matr{\covmat}$ with indices in $J$.
 
 :::
 
 ::: proof
 
-Reordering the elements of $\vX$ reorders the [rows](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) and [columns](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) of $\matr{\covmat}$ in the same way,
+Reordering the elements of $\vX$ reorders the [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) and [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) of $\matr{\covmat}$ in the same way,
 so we may take $\vX_J$ to be the first $k$ elements.
-Cut $\vX$, $\vecf{\mean}$ and $\matr{\covmat}$ into [blocks](https://morrison-lab.github.io/mds/linear-algebra-diagonalization.html#def-block-matrix) as in @thm-mvn-conditional,
+Cut $\vX$, $\vecf{\mean}$ and $\matr{\covmat}$ into [blocks](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#def-block-matrix) as in @thm-mvn-conditional,
 with $\vX_1 = \vX_J$ and $m = p - k$ elements in $\vX_2$,
 and let $\matr{S} = \matr{\covmat}_{22} - \matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}\matr{\covmat}_{12}$.
 Write $\matr{\Omega} = \inv{\matr{\covmat}}$ with blocks $\matr{\Omega}_{ij}$.
-By [the inverse of a positive definite block matrix](https://morrison-lab.github.io/mds/linear-algebra-diagonalization.html#thm-block-inverse),
+By [the inverse of a positive definite block matrix](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-block-inverse),
 
 $$
 \matr{\Omega}_{22} = \inv{\matr{S}},
@@ -56,7 +56,7 @@ $$
 
 The [marginal density](random-variables.qmd#def-marginal) of $\vX_1$ is the joint density [integrated](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over $\vx_2$.
 The first summand does not involve $\vx_2$,
-and $\matr{S}$ [is positive definite](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-definite),
+and $\matr{S}$ [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
 so by @thm-mvn-density-integral integrating the factor from the second summand over $\vx_2$ gives a number that does not depend on $\vx_1$.
 So the marginal density of $\vX_1$ equals a factor free of $\vx_1$ times
 

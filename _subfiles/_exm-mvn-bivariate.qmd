@@ -3,13 +3,13 @@
 
 Let $p = 2$, $\vecf{\mean} = \vzero$, and
 $\matr{\covmat} = \pmat{1 & 0.8 \\ 0.8 & 1}$.
-Then the [determinant](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#def-determinant) of $\matr{\covmat}$ is
+Then the [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) of $\matr{\covmat}$ is
 $\detf{\matr{\covmat}} = 1^2 - 0.8^2 = 0.36$,
-and the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\matr{\covmat}$ is
+and the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of $\matr{\covmat}$ is
 $\concmat = \frac{1}{0.36} \pmat{1 & -0.8 \\ -0.8 & 1}$,
 so $\concmat / \tau = \frac{1}{0.36 \tau} \pmat{1 & -0.8 \\ -0.8 & 1}$
 and $\detf{\concmat / \tau} = \frac{1^2 - 0.8^2}{(0.36 \tau)^2} = \frac{1}{0.36 \tau^2}$.
-The [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) from $\vzero$ to the [mean](expectation.qmd#def-expectation) $\vzero$ is $0$,
+The [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) from $\vzero$ to the [mean](expectation.qmd#def-expectation) $\vzero$ is $0$,
 so the [density](random-variables.qmd#def-pdf)
 of $\vX \sim \Normal_2\paren{\vzero, \matr{\covmat}}$ ([multivariate Gaussian](#def-mvn))
 at the mean,

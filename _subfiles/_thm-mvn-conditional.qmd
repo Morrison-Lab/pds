@@ -31,9 +31,9 @@ $$
 ::: proof
 
 [$\matr{\covmat}$ is positive definite](#def-mvn),
-so by [the inverse of a positive definite block matrix](https://morrison-lab.github.io/mds/linear-algebra-diagonalization.html#thm-block-inverse),
+so by [the inverse of a positive definite block matrix](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-block-inverse),
 $\matr{S}$ is positive definite,
-and $\inv{\matr{\covmat}}$ has [blocks](https://morrison-lab.github.io/mds/linear-algebra-diagonalization.html#def-block-matrix) $\matr{\Omega}_{ij}$ with
+and $\inv{\matr{\covmat}}$ has [blocks](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#def-block-matrix) $\matr{\Omega}_{ij}$ with
 
 $$
 \matr{\Omega}_{22} = \inv{\matr{S}},

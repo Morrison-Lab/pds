@@ -19,8 +19,8 @@ $$
 $$
 
 so $\Varf{\vX}$ is positive semidefinite
-but not [positive definite](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-definite)
-(compare [this example](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#exm-positive-semidefinite)).
+but not [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite)
+(compare [this example](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#exm-positive-semidefinite)).
 If $X_1$ is [continuous](random-variables.qmd#def-continuous-rv),
 $\vX$ has no [joint density](random-variables.qmd#thm-no-joint-density-diagonal).
 

@@ -2,11 +2,11 @@
 #### The univariate normal is the case $p = 1$
 
 With $p = 1$, $\vecf{\mean} = (\mean)$, and $\matr{\covmat} = (\ss)$ for $\ss > 0$,
-the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\matr{\covmat}$ is $\concmat = (1/\ss)$,
+the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of $\matr{\covmat}$ is $\concmat = (1/\ss)$,
 so $\concmat / \tau = (1 / (\tau \ss))$
 and $\detf{\concmat / \tau} = 1 / (\tau \ss)$
-([determinant](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#def-determinant), $p = 1$).
-The [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) satisfies $\mahal(\vx)^2 = (x - \mean)^2 / \ss$,
+([determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant), $p = 1$).
+The [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) satisfies $\mahal(\vx)^2 = (x - \mean)^2 / \ss$,
 so the [density](random-variables.qmd#def-pdf) of $\vX$ is:
 
 $$

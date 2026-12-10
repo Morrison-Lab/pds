@@ -13,7 +13,7 @@ $$ {#eq-exm-precision-matrix-vcov}
 
 with $\abs{\rho} < 1$,
 so that $X_1$ and $X_2$ each have [variance](#def-variance) 1 and [correlation](#def-correlation) $\rho$.
-This [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) [is positive definite](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite):
+This [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite):
 for every nonzero vector $\va = \tp{(a_1, a_2)}$,
 
 $$
@@ -34,7 +34,7 @@ $$
 \concmat(\vX) = \frac{1}{1 - \rho^2} \pmat{1 & -\rho \\ -\rho & 1}.
 $$ {#eq-exm-precision-matrix}
 
-This [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) is the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\Varf{\vX}$,
+This [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of $\Varf{\vX}$,
 because
 
 $$
@@ -47,12 +47,12 @@ $$
 \ea
 $$ {#eq-exm-precision-matrix-check}
 
-The [off-diagonal entries](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-off-diagonal-entry) have the opposite sign of $\rho$.
-Each [diagonal entry](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-diagonal-entry), $1 / (1 - \rho^2)$,
+The [off-diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-off-diagonal-entry) have the opposite sign of $\rho$.
+Each [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry), $1 / (1 - \rho^2)$,
 is at least the [precision](#def-precision) $1 / \Var{X_1} = 1$ of $X_1$ alone,
 and it grows indefinitely as $\abs{\rho} \to 1$.
-If $\rho = 0$, then $\concmat(\vX)$ is the [identity matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-identity-matrix),
-which is [diagonal](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) like $\Varf{\vX}$
+If $\rho = 0$, then $\concmat(\vX)$ is the [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix),
+which is [diagonal](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) like $\Varf{\vX}$
 (compare [independent components give a diagonal variance matrix](#cor-vcov-indpt-diagonal)).
 
 :::

@@ -3,16 +3,16 @@
 
 Let $\vX \sim \Normal_2\paren{\vzero, \matr{\covmat}}$ with
 $\matr{\covmat} = \pmat{2 & 1 \\ 1 & 2}$,
-which has [eigenvalues](https://morrison-lab.github.io/mds/linear-algebra-decompositions.html#def-eigenvalue) $3$ and $1$,
-with [eigenvectors](https://morrison-lab.github.io/mds/linear-algebra-decompositions.html#def-eigenvector) $\vecf{q}_1 = \frac{1}{\sqrt{2}}\tp{(1, 1)}$
+which has [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $3$ and $1$,
+with [eigenvectors](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector) $\vecf{q}_1 = \frac{1}{\sqrt{2}}\tp{(1, 1)}$
 and $\vecf{q}_2 = \frac{1}{\sqrt{2}}\tp{(1, -1)}$
-([an eigendecomposition example](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#exm-spectral)).
+([an eigendecomposition example](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#exm-spectral)).
 By @cor-mvn-mahalanobis, the [density](random-variables.qmd#def-pdf) of $\vX$ is the same at every $\vx$ with the same $\mahal(\vx)$.
-For this $\matr{\covmat}$, the [points](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-real-coordinate-space) with $\mahal(\vx) = 1$
-form an [ellipse](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-ellipse)
+For this $\matr{\covmat}$, the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) with $\mahal(\vx) = 1$
+form an [ellipse](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-ellipse)
 stretched along $\tp{(1, 1)}$, with half-length $\sqrt{3}$,
 and squeezed along $\tp{(1, -1)}$, with half-length $1$
-([elliptical contours of the Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#exm-mahalanobis-eigen)).
+([elliptical contours of the Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#exm-mahalanobis-eigen)).
 So the density is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) on that ellipse,
 and is higher inside it than outside it.
 The ellipse leans along $\tp{(1, 1)}$:
@@ -112,12 +112,12 @@ if (mh_is_html) {
 }
 ```
 
-The contours of the [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) at $1$ and $2$ for @exm-mvn-density-mahalanobis,
+The contours of the [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) at $1$ and $2$ for @exm-mvn-density-mahalanobis,
 where the $\Normal_2\paren{\vzero, \matr{\covmat}}$ [density](random-variables.qmd#def-pdf)
 is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function).
-The dots are the [points](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-real-coordinate-space) $\sqrt{3}\,\vecf{q}_1$ and $\vecf{q}_2$
-on the inner [ellipse](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-ellipse).
-[A 3D surface plot of the same distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#fig-mahalanobis-eigen-3d) is in mds.
+The dots are the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\sqrt{3}\,\vecf{q}_1$ and $\vecf{q}_2$
+on the inner [ellipse](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-ellipse).
+[A 3D surface plot of the same distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#fig-mahalanobis-eigen-3d) is in mds.
 :::
 
 :::

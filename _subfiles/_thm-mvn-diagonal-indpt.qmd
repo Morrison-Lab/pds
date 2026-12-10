@@ -15,11 +15,11 @@ then:
 
 ::: proof
 
-By the [determinant of a diagonal matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#thm-det-diagonal),
+By the [determinant of a diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-diagonal),
 $\det(\matr{\covmat}) = \prod_{i=1}^p \varpar_i$,
 so $\det(\matr{\covmat})^{1/2} = \prod_{i=1}^p \sdpar_i$.
 Substitute this [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) into @cor-mvn-mahalanobis,
-using the [Mahalanobis distance for a diagonal matrix](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#exm-mahalanobis-special) for the [quadratic form](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-quadratic-form):
+using the [Mahalanobis distance for a diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#exm-mahalanobis-special) for the [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form):
 
 $$
 \ba

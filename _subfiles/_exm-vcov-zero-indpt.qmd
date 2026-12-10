@@ -13,7 +13,7 @@ The $(1, 2)$ element is 0,
 so by @thm-vcov-zero-indpt,
 $X_1$ and $X_2$ are [independent](independence.qmd#def-indpt).
 By @thm-precision-matrix-inverse,
-the [concentration matrix](variance-covariance.qmd#def-precision-matrix) is the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of this [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix),
+the [concentration matrix](variance-covariance.qmd#def-precision-matrix) is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of this [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix),
 
 $$
 \concmat(\vX) = \pmat{3/2 & 1/2 & -1 \\ 1/2 & 3/2 & -1 \\ -1 & -1 & 2},
