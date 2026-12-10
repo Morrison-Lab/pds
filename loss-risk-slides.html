@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 05:27:11 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 05:47:42 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-loss-risk" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Loss, risk, and the best predictor</h2>
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-prediction div. --><div id="def-prediction" class="theorem definition">
@@ -1100,7 +1100,7 @@ Figure&nbsp;1: Expected squared error of a constant prediction c of fuel economy
 </section><section class="slide level2"><div id="exm-best-constant" class="theorem example">
 <p><span class="theorem-title"><strong>Example 22 (Searching for the best constant)</strong></span> &nbsp;</p>
 <!-- no-figure: @fig-best-constant-auto plots the curve this search minimizes -->
-<p>For the <code>mpg</code> values of the Auto data of <a href="#/exm-best-constant-auto" class="quarto-xref">Example&nbsp;21</a>, find the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function">constant</a> <span class="math inline">\(c\)</span> that minimizes the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean">average</a> <a href="#/def-squared-error-loss">squared error</a> by numerical search, without using the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean">mean</a>:</p>
+<p>For the <code>mpg</code> values of the Auto data of <a href="#/exm-best-constant-auto" class="quarto-xref">Example&nbsp;21</a>, find the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function">constant</a> <span class="math inline">\(c\)</span> that minimizes the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> <a href="#/def-squared-error-loss">squared error</a> by numerical search, without using the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">mean</a>:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Python</a></li>
@@ -1156,7 +1156,7 @@ Figure&nbsp;1: Expected squared error of a constant prediction c of fuel economy
 </div>
 </div>
 </div>
-<p>The search ends at 23.446, the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean">mean</a> of <code>mpg</code>, and the smallest value it finds is 60.763, the <a href="./variance-covariance.html#def-variance">variance</a> of <code>mpg</code> over these cars. This matches <a href="#/cor-best-constant" class="quarto-xref">Corollary&nbsp;3</a>: the best <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function">constant</a> under <a href="#/def-squared-error-loss">squared error</a> is the <a href="./expectation.html#def-expectation">mean</a>, and its <a href="#/def-squared-error-risk">expected squared error</a> is the variance.</p>
+<p>The search ends at 23.446, the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">mean</a> of <code>mpg</code>, and the smallest value it finds is 60.763, the <a href="./variance-covariance.html#def-variance">variance</a> of <code>mpg</code> over these cars. This matches <a href="#/cor-best-constant" class="quarto-xref">Corollary&nbsp;3</a>: the best <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function">constant</a> under <a href="#/def-squared-error-loss">squared error</a> is the <a href="./expectation.html#def-expectation">mean</a>, and its <a href="#/def-squared-error-risk">expected squared error</a> is the variance.</p>
 </div>
 </section><section id="sec-bias-variance-prediction" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Independent noise plus a random variable</h2>

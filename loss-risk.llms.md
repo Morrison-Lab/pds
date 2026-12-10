@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 05:27:11 (PST)
+Last modified: 2026-12-10 05:47:42 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -780,7 +780,7 @@ Last modified: 2026-12-10 05:27:11 (PST)
 >
 > **Example 22 (Searching for the best constant)**  
 >
-> For the `mpg` values of the Auto data of [Example 21](#exm-best-constant-auto), find the [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) $c$ that minimizes the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) [squared error](#def-squared-error-loss) by numerical search, without using the [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean):
+> For the `mpg` values of the Auto data of [Example 21](#exm-best-constant-auto), find the [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) $c$ that minimizes the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) [squared error](#def-squared-error-loss) by numerical search, without using the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean):
 >
 > ## Python
 >
@@ -831,7 +831,7 @@ Last modified: 2026-12-10 05:27:11 (PST)
 > #>  23.44592  60.76274  23.44592  60.76274
 > ```
 >
-> The search ends at 23.446, the [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of `mpg`, and the smallest value it finds is 60.763, the [variance](variance-covariance.llms.md#def-variance) of `mpg` over these cars. This matches [Corollary 3](#cor-best-constant): the best [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) under [squared error](#def-squared-error-loss) is the [mean](expectation.llms.md#def-expectation), and its [expected squared error](#def-squared-error-risk) is the variance.
+> The search ends at 23.446, the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of `mpg`, and the smallest value it finds is 60.763, the [variance](variance-covariance.llms.md#def-variance) of `mpg` over these cars. This matches [Corollary 3](#cor-best-constant): the best [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) under [squared error](#def-squared-error-loss) is the [mean](expectation.llms.md#def-expectation), and its [expected squared error](#def-squared-error-risk) is the variance.
 
 # 3 Independent noise plus a random variable
 

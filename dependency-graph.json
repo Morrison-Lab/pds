@@ -94,6 +94,36 @@
    "url": "https://morrison-lab.github.io/ids/entropy.html#def-nat"
   },
   {
+   "id": "lads/linear-algebra-cholesky#def-block-matrix",
+   "site": "lads",
+   "page": "linear-algebra-cholesky",
+   "div": "def-block-matrix",
+   "kind": "def",
+   "title": "block matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#def-block-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-cholesky#def-schur-complement",
+   "site": "lads",
+   "page": "linear-algebra-cholesky",
+   "div": "def-schur-complement",
+   "kind": "def",
+   "title": "schur complement",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#def-schur-complement"
+  },
+  {
+   "id": "lads/linear-algebra-cholesky#thm-block-inverse",
+   "site": "lads",
+   "page": "linear-algebra-cholesky",
+   "div": "thm-block-inverse",
+   "kind": "thm",
+   "title": "block inverse",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-block-inverse"
+  },
+  {
    "id": "lads/linear-algebra-definite-matrices#def-positive-definite",
    "site": "lads",
    "page": "linear-algebra-definite-matrices",
@@ -124,6 +154,66 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant"
   },
   {
+   "id": "lads/linear-algebra-determinants#thm-det-diagonal",
+   "site": "lads",
+   "page": "linear-algebra-determinants",
+   "div": "thm-det-diagonal",
+   "kind": "thm",
+   "title": "det diagonal",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-diagonal"
+  },
+  {
+   "id": "lads/linear-algebra-determinants#thm-det-product",
+   "site": "lads",
+   "page": "linear-algebra-determinants",
+   "div": "thm-det-product",
+   "kind": "thm",
+   "title": "det product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-product"
+  },
+  {
+   "id": "lads/linear-algebra-determinants#thm-det-scalar-multiple",
+   "site": "lads",
+   "page": "linear-algebra-determinants",
+   "div": "thm-det-scalar-multiple",
+   "kind": "thm",
+   "title": "det scalar multiple",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-scalar-multiple"
+  },
+  {
+   "id": "lads/linear-algebra-mahalanobis#def-mahalanobis",
+   "site": "lads",
+   "page": "linear-algebra-mahalanobis",
+   "div": "def-mahalanobis",
+   "kind": "def",
+   "title": "mahalanobis",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis"
+  },
+  {
+   "id": "lads/linear-algebra-mahalanobis#def-mahalanobis-squared",
+   "site": "lads",
+   "page": "linear-algebra-mahalanobis",
+   "div": "def-mahalanobis-squared",
+   "kind": "def",
+   "title": "mahalanobis squared",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared"
+  },
+  {
+   "id": "lads/linear-algebra-mahalanobis#lem-mahalanobis-nonneg",
+   "site": "lads",
+   "page": "linear-algebra-mahalanobis",
+   "div": "lem-mahalanobis-nonneg",
+   "kind": "lem",
+   "title": "mahalanobis nonneg",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#lem-mahalanobis-nonneg"
+  },
+  {
    "id": "lads/linear-algebra-matrices#def-matrix",
    "site": "lads",
    "page": "linear-algebra-matrices",
@@ -134,6 +224,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix"
   },
   {
+   "id": "lads/linear-algebra-matrices#def-matrix-column",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-column",
+   "kind": "def",
+   "title": "matrix column",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column"
+  },
+  {
    "id": "lads/linear-algebra-matrices#def-matrix-equality",
    "site": "lads",
    "page": "linear-algebra-matrices",
@@ -142,6 +242,36 @@
    "title": "matrix equality",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-equality"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix-row",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-row",
+   "kind": "def",
+   "title": "matrix row",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row"
+  },
+  {
+   "id": "lads/linear-algebra-matrix-multiplication#def-diagonal-entry",
+   "site": "lads",
+   "page": "linear-algebra-matrix-multiplication",
+   "div": "def-diagonal-entry",
+   "kind": "def",
+   "title": "diagonal entry",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry"
+  },
+  {
+   "id": "lads/linear-algebra-matrix-multiplication#def-identity-matrix",
+   "site": "lads",
+   "page": "linear-algebra-matrix-multiplication",
+   "div": "def-identity-matrix",
+   "kind": "def",
+   "title": "identity matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix"
   },
   {
    "id": "lads/linear-algebra-matrix-multiplication#def-matrix-mult",
@@ -164,6 +294,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product"
   },
   {
+   "id": "lads/linear-algebra-special-matrices#def-diagonal-matrix",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-diagonal-matrix",
+   "kind": "def",
+   "title": "diagonal matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix"
+  },
+  {
    "id": "lads/linear-algebra-special-matrices#def-matrix-inverse",
    "site": "lads",
    "page": "linear-algebra-special-matrices",
@@ -172,6 +312,16 @@
    "title": "matrix inverse",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-quadratic-form",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-quadratic-form",
+   "kind": "def",
+   "title": "quadratic form",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form"
   },
   {
    "id": "lads/linear-algebra-special-matrices#def-symmetric-matrix",
@@ -242,6 +392,16 @@
    "title": "transpose",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-weighted-average",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-weighted-average",
+   "kind": "def",
+   "title": "weighted average",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average"
   },
   {
    "id": "mcs/functions#def-argument",
@@ -752,236 +912,6 @@
    "title": "indicator function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function"
-  },
-  {
-   "id": "mds/linear-algebra-definite-matrices#def-mahalanobis",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "def-mahalanobis",
-   "kind": "def",
-   "title": "mahalanobis",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis"
-  },
-  {
-   "id": "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "def-mahalanobis-squared",
-   "kind": "def",
-   "title": "mahalanobis squared",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis-squared"
-  },
-  {
-   "id": "mds/linear-algebra-definite-matrices#def-positive-definite",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "def-positive-definite",
-   "kind": "def",
-   "title": "positive definite",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite"
-  },
-  {
-   "id": "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "lem-mahalanobis-nonneg",
-   "kind": "lem",
-   "title": "mahalanobis nonneg",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#lem-mahalanobis-nonneg"
-  },
-  {
-   "id": "mds/linear-algebra-determinants#def-determinant",
-   "site": "mds",
-   "page": "linear-algebra-determinants",
-   "div": "def-determinant",
-   "kind": "def",
-   "title": "determinant",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-determinants.html#def-determinant"
-  },
-  {
-   "id": "mds/linear-algebra-determinants#thm-det-product",
-   "site": "mds",
-   "page": "linear-algebra-determinants",
-   "div": "thm-det-product",
-   "kind": "thm",
-   "title": "det product",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-product"
-  },
-  {
-   "id": "mds/linear-algebra-determinants#thm-det-scalar-multiple",
-   "site": "mds",
-   "page": "linear-algebra-determinants",
-   "div": "thm-det-scalar-multiple",
-   "kind": "thm",
-   "title": "det scalar multiple",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-scalar-multiple"
-  },
-  {
-   "id": "mds/linear-algebra-diagonalization#def-block-matrix",
-   "site": "mds",
-   "page": "linear-algebra-diagonalization",
-   "div": "def-block-matrix",
-   "kind": "def",
-   "title": "block matrix",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-diagonalization.html#def-block-matrix"
-  },
-  {
-   "id": "mds/linear-algebra-diagonalization#def-schur-complement",
-   "site": "mds",
-   "page": "linear-algebra-diagonalization",
-   "div": "def-schur-complement",
-   "kind": "def",
-   "title": "schur complement",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-diagonalization.html#def-schur-complement"
-  },
-  {
-   "id": "mds/linear-algebra-diagonalization#thm-block-inverse",
-   "site": "mds",
-   "page": "linear-algebra-diagonalization",
-   "div": "thm-block-inverse",
-   "kind": "thm",
-   "title": "block inverse",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-diagonalization.html#thm-block-inverse"
-  },
-  {
-   "id": "mds/linear-algebra-matrices#def-diagonal-entry",
-   "site": "mds",
-   "page": "linear-algebra-matrices",
-   "div": "def-diagonal-entry",
-   "kind": "def",
-   "title": "diagonal entry",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-diagonal-entry"
-  },
-  {
-   "id": "mds/linear-algebra-matrices#def-matrix",
-   "site": "mds",
-   "page": "linear-algebra-matrices",
-   "div": "def-matrix",
-   "kind": "def",
-   "title": "matrix",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix"
-  },
-  {
-   "id": "mds/linear-algebra-matrices#def-matrix-column",
-   "site": "mds",
-   "page": "linear-algebra-matrices",
-   "div": "def-matrix-column",
-   "kind": "def",
-   "title": "matrix column",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column"
-  },
-  {
-   "id": "mds/linear-algebra-matrices#def-matrix-row",
-   "site": "mds",
-   "page": "linear-algebra-matrices",
-   "div": "def-matrix-row",
-   "kind": "def",
-   "title": "matrix row",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row"
-  },
-  {
-   "id": "mds/linear-algebra-matrix-multiplication#def-identity-matrix",
-   "site": "mds",
-   "page": "linear-algebra-matrix-multiplication",
-   "div": "def-identity-matrix",
-   "kind": "def",
-   "title": "identity matrix",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-identity-matrix"
-  },
-  {
-   "id": "mds/linear-algebra-special-matrices#def-determinant",
-   "site": "mds",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-determinant",
-   "kind": "def",
-   "title": "determinant",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant"
-  },
-  {
-   "id": "mds/linear-algebra-special-matrices#def-diagonal-matrix",
-   "site": "mds",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-diagonal-matrix",
-   "kind": "def",
-   "title": "diagonal matrix",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix"
-  },
-  {
-   "id": "mds/linear-algebra-special-matrices#def-matrix-inverse",
-   "site": "mds",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-matrix-inverse",
-   "kind": "def",
-   "title": "matrix inverse",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse"
-  },
-  {
-   "id": "mds/linear-algebra-special-matrices#def-positive-definite",
-   "site": "mds",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-positive-definite",
-   "kind": "def",
-   "title": "positive definite",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-definite"
-  },
-  {
-   "id": "mds/linear-algebra-special-matrices#def-quadratic-form",
-   "site": "mds",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-quadratic-form",
-   "kind": "def",
-   "title": "quadratic form",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-quadratic-form"
-  },
-  {
-   "id": "mds/linear-algebra-special-matrices#thm-det-diagonal",
-   "site": "mds",
-   "page": "linear-algebra-special-matrices",
-   "div": "thm-det-diagonal",
-   "kind": "thm",
-   "title": "det diagonal",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#thm-det-diagonal"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-scalar",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-scalar",
-   "kind": "def",
-   "title": "scalar",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-scalar"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-weighted-average",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-weighted-average",
-   "kind": "def",
-   "title": "weighted average",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-weighted-average"
   },
   {
    "id": "mds/measures#cor-measure-finitely-additive",
@@ -5427,11 +5357,11 @@
   ],
   [
    "pds/limit-theorems#lem-hoeffding",
-   "mds/algebra-sums#def-convex-function"
+   "lads/linear-algebra-vectors#def-weighted-average"
   ],
   [
    "pds/limit-theorems#lem-hoeffding",
-   "mds/linear-algebra-vectors#def-weighted-average"
+   "mds/algebra-sums#def-convex-function"
   ],
   [
    "pds/limit-theorems#lem-hoeffding",
@@ -5939,27 +5869,27 @@
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
-   "mds/linear-algebra-definite-matrices#def-mahalanobis"
+   "lads/linear-algebra-determinants#thm-det-product"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
-   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared"
+   "lads/linear-algebra-determinants#thm-det-scalar-multiple"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
-   "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg"
+   "lads/linear-algebra-mahalanobis#def-mahalanobis"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
-   "mds/linear-algebra-determinants#thm-det-product"
+   "lads/linear-algebra-mahalanobis#def-mahalanobis-squared"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
-   "mds/linear-algebra-determinants#thm-det-scalar-multiple"
+   "lads/linear-algebra-mahalanobis#lem-mahalanobis-nonneg"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
-   "mds/linear-algebra-matrix-multiplication#def-identity-matrix"
+   "lads/linear-algebra-matrix-multiplication#def-identity-matrix"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
@@ -5995,7 +5925,7 @@
   ],
   [
    "pds/multivariate-gaussian#cor-normal-density-precision",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
    "pds/multivariate-gaussian#cor-normal-density-precision",
@@ -6055,23 +5985,23 @@
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
-   "mds/linear-algebra-definite-matrices#def-mahalanobis"
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
-   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared"
+   "lads/linear-algebra-determinants#def-determinant"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
+   "lads/linear-algebra-mahalanobis#def-mahalanobis"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
-   "mds/linear-algebra-determinants#def-determinant"
+   "lads/linear-algebra-mahalanobis#def-mahalanobis-squared"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
@@ -6095,23 +6025,23 @@
   ],
   [
    "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "mds/linear-algebra-diagonalization#def-block-matrix"
+   "lads/linear-algebra-cholesky#def-block-matrix"
   ],
   [
    "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "mds/linear-algebra-diagonalization#thm-block-inverse"
+   "lads/linear-algebra-cholesky#thm-block-inverse"
   ],
   [
    "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "mds/linear-algebra-matrices#def-matrix-column"
+   "lads/linear-algebra-matrices#def-matrix-column"
   ],
   [
    "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "mds/linear-algebra-matrices#def-matrix-row"
+   "lads/linear-algebra-matrices#def-matrix-row"
   ],
   [
    "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "mds/linear-algebra-vectors#def-scalar"
+   "lads/linear-algebra-vectors#def-scalar"
   ],
   [
    "pds/multivariate-gaussian#thm-conditional-mean-precision",
@@ -6139,15 +6069,15 @@
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-conditional",
+   "lads/linear-algebra-cholesky#def-block-matrix"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-conditional",
+   "lads/linear-algebra-cholesky#thm-block-inverse"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-conditional",
    "mcs/functions#def-function"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-conditional",
-   "mds/linear-algebra-diagonalization#def-block-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-conditional",
-   "mds/linear-algebra-diagonalization#thm-block-inverse"
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-conditional",
@@ -6175,19 +6105,19 @@
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-density-precision",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-density-precision",
+   "lads/linear-algebra-mahalanobis#def-mahalanobis"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-density-precision",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-density-precision",
    "mcs/number-systems#def-reciprocal"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-density-precision",
-   "mds/linear-algebra-definite-matrices#def-mahalanobis"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-density-precision",
-   "mds/linear-algebra-special-matrices#def-determinant"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-density-precision",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-density-precision",
@@ -6211,15 +6141,15 @@
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
+   "lads/linear-algebra-determinants#thm-det-diagonal"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
+   "lads/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
    "mds/algebra-basics#def-square-root"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
-   "mds/linear-algebra-special-matrices#def-quadratic-form"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
-   "mds/linear-algebra-special-matrices#thm-det-diagonal"
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
@@ -6247,23 +6177,23 @@
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-marginal",
+   "lads/linear-algebra-cholesky#def-block-matrix"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-marginal",
+   "lads/linear-algebra-cholesky#thm-block-inverse"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-marginal",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-marginal",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-marginal",
    "mds/calculus-integration#def-riemann-integral"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-marginal",
-   "mds/linear-algebra-diagonalization#def-block-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-marginal",
-   "mds/linear-algebra-diagonalization#thm-block-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-marginal",
-   "mds/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-marginal",
-   "mds/linear-algebra-special-matrices#def-positive-definite"
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-marginal",
@@ -6303,39 +6233,39 @@
   ],
   [
    "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "mds/linear-algebra-diagonalization#def-block-matrix"
+   "lads/linear-algebra-cholesky#def-block-matrix"
   ],
   [
    "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "mds/linear-algebra-diagonalization#def-schur-complement"
+   "lads/linear-algebra-cholesky#def-schur-complement"
   ],
   [
    "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "mds/linear-algebra-diagonalization#thm-block-inverse"
+   "lads/linear-algebra-cholesky#thm-block-inverse"
   ],
   [
    "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "mds/linear-algebra-matrices#def-matrix"
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
   ],
   [
    "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "mds/linear-algebra-matrices#def-matrix-column"
+   "lads/linear-algebra-determinants#def-determinant"
   ],
   [
    "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "mds/linear-algebra-matrices#def-matrix-row"
+   "lads/linear-algebra-matrices#def-matrix"
   ],
   [
    "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "mds/linear-algebra-special-matrices#def-determinant"
+   "lads/linear-algebra-matrices#def-matrix-column"
   ],
   [
    "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+   "lads/linear-algebra-matrices#def-matrix-row"
   ],
   [
    "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "mds/linear-algebra-special-matrices#def-positive-definite"
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
    "pds/multivariate-gaussian#thm-partial-correlation-precision",
@@ -6371,27 +6301,27 @@
   ],
   [
    "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "mds/linear-algebra-diagonalization#def-block-matrix"
+   "lads/linear-algebra-cholesky#def-block-matrix"
   ],
   [
    "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "mds/linear-algebra-diagonalization#def-schur-complement"
+   "lads/linear-algebra-cholesky#def-schur-complement"
   ],
   [
    "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "mds/linear-algebra-diagonalization#thm-block-inverse"
+   "lads/linear-algebra-cholesky#thm-block-inverse"
   ],
   [
    "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "mds/linear-algebra-matrices#def-diagonal-entry"
+   "lads/linear-algebra-matrices#def-matrix"
   ],
   [
    "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "mds/linear-algebra-matrices#def-matrix"
+   "lads/linear-algebra-matrix-multiplication#def-diagonal-entry"
   ],
   [
    "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
    "pds/multivariate-gaussian#thm-precision-matrix-entries",
@@ -7443,7 +7373,7 @@
   ],
   [
    "pds/variance-covariance#cor-var-lincom2",
-   "mds/linear-algebra-vectors#def-scalar"
+   "lads/linear-algebra-vectors#def-scalar"
   ],
   [
    "pds/variance-covariance#cor-var-lincom2",
@@ -7479,7 +7409,7 @@
   ],
   [
    "pds/variance-covariance#cor-vcov-indpt-diagonal",
-   "mds/linear-algebra-special-matrices#def-diagonal-matrix"
+   "lads/linear-algebra-special-matrices#def-diagonal-matrix"
   ],
   [
    "pds/variance-covariance#cor-vcov-indpt-diagonal",
@@ -7575,7 +7505,7 @@
   ],
   [
    "pds/variance-covariance#def-cov-vec-x",
-   "mds/linear-algebra-matrices#def-matrix"
+   "lads/linear-algebra-matrices#def-matrix"
   ],
   [
    "pds/variance-covariance#def-cov-vec-x",
@@ -7655,11 +7585,11 @@
   ],
   [
    "pds/variance-covariance#def-precision-matrix",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
   ],
   [
    "pds/variance-covariance#def-precision-matrix",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
    "pds/variance-covariance#def-precision-matrix",
