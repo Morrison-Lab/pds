@@ -1,8 +1,8 @@
 :::{#rem-divergence-metric}
 #### Divergences and metrics
 
-A [divergence](#def-divergence) and a [metric](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-distance-metric) are both zero exactly when their two [arguments](https://morrison-lab.github.io/mcs/functions.html#def-argument) coincide.
-A metric must also be [symmetric](https://morrison-lab.github.io/mds/algebra-sums.html#def-commutative) and satisfy the [triangle inequality](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-distance-metric),
+A [divergence](#def-divergence) and a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) are both zero exactly when their two [arguments](https://morrison-lab.github.io/mcs/functions.html#def-argument) coincide.
+A metric must also be [symmetric](https://morrison-lab.github.io/mds/algebra-sums.html#def-commutative) and satisfy the [triangle inequality](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric),
 and a divergence need not do either.
 @exm-divergence-kl and @exm-kl-triangle show that the [KL divergence](#def-kl-divergence) does neither,
 so a divergence gauges how far one [distribution](random-variables.qmd#def-distribution) is from another

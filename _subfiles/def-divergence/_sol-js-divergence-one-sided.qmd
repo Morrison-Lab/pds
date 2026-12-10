@@ -1,6 +1,6 @@
 :::{#sol-js-divergence-one-sided}
 
-This solution uses $m = (\tfrac{3}{4}, \tfrac{1}{4})$, the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
+This solution uses $m = (\tfrac{3}{4}, \tfrac{1}{4})$, the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
 By @thm-kl-divergence-discrete, with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2,
 and dropping the term of $\kldivf{q}{m}$ with $q_2 = 0$,
 

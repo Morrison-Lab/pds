@@ -7,7 +7,7 @@ Let $p = (1, 0)$ be a coin that always lands heads
 and $q = (0, 1)$ a coin that always lands tails.
 No [outcome](probability-basics.qmd#def-experiment-outcome) has positive [probability](probability-basics.qmd#def-probability) under both,
 so @thm-js-divergence-bound says that $\jsdivf{p}{q} = \log 2$.
-Directly, the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of $p$ and $q$ is $m = (\tfrac{1}{2}, \tfrac{1}{2})$,
+Directly, the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$ is $m = (\tfrac{1}{2}, \tfrac{1}{2})$,
 and with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2,
 
 $$

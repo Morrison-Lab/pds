@@ -1,6 +1,6 @@
 :::{#sol-js-divergence-bound}
 
-Let $m$ be the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
+Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
 For each $k$ with $p_k > 0$,
 $m_k = \tfrac{1}{2} \paren{p_k + q_k} \ge \tfrac{1}{2} p_k$,
 so $p_k / m_k \le 2$,

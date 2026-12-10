@@ -1,6 +1,6 @@
 :::{#sol-js-divergence-is-divergence}
 
-Let $m$ be the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of $p$ and $q$, as in @def-js-divergence.
+Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$, as in @def-js-divergence.
 For each $k$ with $p_k > 0$,
 $m_k = \tfrac{1}{2} \paren{p_k + q_k} \ge \tfrac{1}{2} p_k > 0$.
 Likewise $m_k > 0$ for each $k$ with $q_k > 0$.

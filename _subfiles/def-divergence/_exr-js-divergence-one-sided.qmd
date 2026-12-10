@@ -7,7 +7,7 @@ The [KL divergence](#def-kl-divergence) $\kldivf{p}{q}$ is infinite by @def-kl-d
 because $p$ gives tails positive [probability](probability-basics.qmd#def-probability) and $q$ gives it none.
 
 ::: {.callout-tip title="Hint"}
-Find the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) $m$ of $p$ and $q$ first, as in @def-js-divergence,
+Find the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) $m$ of $p$ and $q$ first, as in @def-js-divergence,
 then use @thm-kl-divergence-discrete for each of the two [KL divergences](#def-kl-divergence) from $m$.
 :::
 

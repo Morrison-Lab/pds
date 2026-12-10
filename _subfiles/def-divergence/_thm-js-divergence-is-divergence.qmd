@@ -14,7 +14,7 @@ with $\jsdivf{p}{q} = 0$ exactly when $p = q$.
 
 ::: proof
 
-Let $m$ be the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
+Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
 Wherever $p_k > 0$, $m_k \ge \tfrac{1}{2} p_k$, so $m_k > 0$,
 and wherever $q_k > 0$, $m_k \ge \tfrac{1}{2} q_k$, so $m_k > 0$ there too.
 So @thm-kl-divergence-discrete writes $\kldivf{p}{m}$ and $\kldivf{q}{m}$ as [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $K$ [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) each,

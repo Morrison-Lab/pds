@@ -21,10 +21,10 @@ By @thm-precision-matrix-entries, the $(i, j)$ element of $\concmat(\vX)$ is the
 Write $v_i$ and $v_j$ for the [conditional variances](variance-covariance.qmd#def-cond-variance) of $X_i$ and $X_j$ given $\vX_{-ij} = \vx_{-ij}$,
 and $c_{ij}$ for their [conditional covariance](variance-covariance.qmd#def-cond-cov).
 By @thm-mvn-conditional, given $\vX_{-ij} = \vx_{-ij}$,
-$\tp{(X_i, X_j)}$ has a bivariate [Gaussian distribution](random-variables.qmd#def-normal) whose [variance matrix](variance-covariance.qmd#def-cov-vec-x) $\matr{S}$ [is positive definite](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-definite),
+$\tp{(X_i, X_j)}$ has a bivariate [Gaussian distribution](random-variables.qmd#def-normal) whose [variance matrix](variance-covariance.qmd#def-cov-vec-x) $\matr{S}$ [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
 with diagonal elements $v_i$ and $v_j$ and off-diagonal element $c_{ij}$,
 and $\matr{S}$ does not depend on $\vx_{-ij}$.
-A [positive definite matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-definite) has a positive [determinant](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant),
+A [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) has a positive [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant),
 so $v_i v_j - c_{ij}^2 > 0$,
 and the coprecision $-c_{ij} / (v_i v_j - c_{ij}^2)$ is zero exactly when $c_{ij} = 0$.
 

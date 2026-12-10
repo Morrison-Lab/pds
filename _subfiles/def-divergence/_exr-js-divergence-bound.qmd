@@ -6,7 +6,7 @@ and in fact it never exceeds a fixed number that depends on neither $p$ nor $q$.
 
 ::: {.callout-tip title="Hint"}
 Use @thm-kl-divergence-discrete to write $\kldivf{p}{m}$ as a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the $k$ with $p_k > 0$,
-and [bound](https://morrison-lab.github.io/mcs/sets.html#def-bound) each [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p_k / m_k$, where $m$ is the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
+and [bound](https://morrison-lab.github.io/mcs/sets.html#def-bound) each [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p_k / m_k$, where $m$ is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
 :::
 
 Show that $\jsdivf{p}{q} \le \log 2$ [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$ and $q$ in $\pmfset{K}$,

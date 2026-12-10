@@ -4,7 +4,7 @@
 Let $\dsn{a}$ be distinct [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers),
 and let $Y$ be one of them [chosen at random](probability-basics.qmd#def-random-choice).
 Then the [expectation](#def-expectation) of $Y$ is the
-[mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of the numbers:
+[mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the numbers:
 
 $$\E{Y} = \avgin a_i$$
 

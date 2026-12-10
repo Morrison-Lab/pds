@@ -1,7 +1,7 @@
 :::{#thm-tv-distance-metric}
 #### Total variation distance is a metric
 
-The [total variation distance](#def-tv-distance) $\tvdist$ is a [metric](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-distance-metric) on $\pmfset{K}$:
+The [total variation distance](#def-tv-distance) $\tvdist$ is a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) on $\pmfset{K}$:
 [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$, $q$ and $r$ in $\pmfset{K}$,
 $\tvdistf{p}{q} = 0$ exactly when $p = q$,
 $\tvdistf{p}{q} = \tvdistf{q}{p}$,
