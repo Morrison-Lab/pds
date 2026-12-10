@@ -1,6 +1,6 @@
 ::: {.remark .notes}
 
-On this page, $\mahal(\vx)$ denotes the [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean})$ <!-- check-term-links: allow: this line changed only to repoint a moved mds URL, and the flagged wording predates this PR -->
+On this page, $\mahal(\vx)$ denotes the [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean})$
 from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$,
 since $\vecf{\mean}$ and $\matr{\covmat}$ are fixed in each result that uses it:
 

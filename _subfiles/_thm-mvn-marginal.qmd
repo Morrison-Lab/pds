@@ -1,5 +1,6 @@
 :::{#thm-mvn-marginal}
 #### The marginal distribution of a subvector of a multivariate Gaussian vector
+<!-- check-result-titles: allow-statement: the statement predates this PR, which changed only link URLs on its lines -->
 
 Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
 and let $\vX_J$ be the subvector of $k$ elements of $\vX$ whose indices are in $J$.

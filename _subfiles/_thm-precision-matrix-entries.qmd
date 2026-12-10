@@ -34,7 +34,7 @@ By @thm-mvn-conditional,
 $\matr{S}$ is the [variance matrix](variance-covariance.qmd#def-cov-vec-x) of $\tp{(X_i, X_j)}$ given $\vX_{-ij} = \vx_{-ij}$,
 so the [diagonal](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) elements $v_i$ and $v_j$ of $\matr{S}$ are the [conditional variances](variance-covariance.qmd#def-cond-variance) of $X_i$ and $X_j$,
 and its off-diagonal element $c_{ij}$ is their [conditional covariance](variance-covariance.qmd#def-cond-cov).
-The [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of a $2 \times 2$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) gives the off-diagonal element of $\matr{\Omega}$: <!-- check-term-links: allow: this line changed only to repoint a moved mds URL, and the flagged wording predates this PR -->
+The [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of a $2 \times 2$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) gives the off-diagonal element of $\matr{\Omega}$:
 
 $$
 \ba

@@ -117,7 +117,7 @@ where the $\Normal_2\paren{\vzero, \matr{\covmat}}$ [density](random-variables.q
 is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function).
 The dots are the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\sqrt{3}\,\vecf{q}_1$ and $\vecf{q}_2$
 on the inner [ellipse](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-ellipse).
-[A 3D surface plot of the same distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#fig-mahalanobis-eigen-3d) is in mds.
+[A 3D surface plot of the same distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#fig-mahalanobis-eigen-3d) is in lads.
 :::
 
 :::

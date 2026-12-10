@@ -27,7 +27,7 @@ $\matr{S}$ is the [variance matrix](variance-covariance.qmd#def-cov-vec-x) of $\
 so its diagonal elements $v_i$ and $v_j$ are the [conditional variances](variance-covariance.qmd#def-cond-variance) of $X_i$ and $X_j$,
 and its off-diagonal element $c_{ij}$ is their [conditional covariance](variance-covariance.qmd#def-cond-cov).
 Let $d = v_i v_j - c_{ij}^2$, the [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) of $\matr{S}$.
-The [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of a $2 \times 2$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) gives <!-- check-term-links: allow: this line changed only to repoint a moved mds URL, and the flagged wording predates this PR -->
+The [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of a $2 \times 2$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) gives
 
 $$
 \inv{\matr{S}} = \frac{1}{d}\pmat{v_j & -c_{ij} \\ -c_{ij} & v_i},
