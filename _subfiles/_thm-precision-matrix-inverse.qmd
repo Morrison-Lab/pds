@@ -2,7 +2,7 @@
 #### A Gaussian vector's concentration matrix is the inverse of its variance parameter
 
 If $\vX$ has the [multivariate normal distribution](#def-mvn) $\Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
-then the [concentration matrix](variance-covariance.qmd#def-precision-matrix) of $\vX$ is the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of $\matr{\covmat}$:
+then the [concentration matrix](variance-covariance.qmd#def-precision-matrix) of $\vX$ is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of $\matr{\covmat}$:
 
 $$
 \concmat(\vX) = \inv{\matr{\covmat}}.
@@ -13,7 +13,7 @@ $$ {#eq-concentration-matrix-inverse}
 ::: proof
 
 By @thm-mvn-moments, the [variance matrix](variance-covariance.qmd#def-cov-vec-x) of $\vX$ is $\Varf{\vX} = \matr{\covmat}$,
-which [is positive definite](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite) by @def-mvn.
+which [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) by @def-mvn.
 So by the [definition of the concentration matrix](variance-covariance.qmd#def-precision-matrix), $\concmat(\vX) = \inv{\Varf{\vX}} = \inv{\matr{\covmat}}$.
 
 :::

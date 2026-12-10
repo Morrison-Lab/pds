@@ -1,7 +1,7 @@
 :::{#exr-tv-distance-metric}
 #### Is the total variation distance a metric?
 
-@exm-kl-triangle shows that the [KL divergence](#def-kl-divergence) is not a [metric](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-distance-metric).
+@exm-kl-triangle shows that the [KL divergence](#def-kl-divergence) is not a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric).
 The [total variation distance](#def-tv-distance), as its name suggests, behaves like a distance.
 
 ::: {.callout-tip title="Hint"}
@@ -9,6 +9,6 @@ Start from @thm-tv-distance-half-sum,
 and apply the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) $\abs{a + b} \le \abs{a} + \abs{b}$ for [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) to each [outcome](probability-basics.qmd#def-experiment-outcome).
 :::
 
-Show that $\tvdist$ is a [metric](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-distance-metric) on $\pmfset{K}$.
+Show that $\tvdist$ is a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) on $\pmfset{K}$.
 
 :::

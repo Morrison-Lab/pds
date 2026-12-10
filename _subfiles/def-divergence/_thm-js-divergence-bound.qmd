@@ -14,7 +14,7 @@ Equality holds exactly when no $k$ has both $p_k > 0$ and $q_k > 0$.
 
 ::: proof
 
-Let $m$ be the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
+Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
 Every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) below runs over the $k$ with $p_k > 0$.
 For each such $k$, $m_k \ge \tfrac{1}{2} p_k$,
 so $\log \paren{p_k / m_k} \le \log 2$,

@@ -4,7 +4,7 @@
 <!-- no-figure: the example computes three numbers -->
 
 Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of @exm-divergence-kl.
-Their [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) is $m = (\tfrac{7}{10}, \tfrac{3}{10})$.
+Their [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) is $m = (\tfrac{7}{10}, \tfrac{3}{10})$.
 By @thm-kl-divergence-discrete, with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2,
 
 $$

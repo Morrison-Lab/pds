@@ -16,6 +16,6 @@ $$ {#eq-kl-triangle}
 
 Their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), about $0.348$, is less than $\kldivf{p}{q} \approx 0.737$,
 so going from $p$ to $q$ by way of $r$ costs less, in [KL divergence](#def-kl-divergence), than going directly.
-A [metric](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-distance-metric) can never give a shortcut like this one.
+A [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) can never give a shortcut like this one.
 
 :::

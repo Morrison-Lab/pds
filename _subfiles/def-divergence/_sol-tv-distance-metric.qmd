@@ -3,7 +3,7 @@
 Let $p$, $q$ and $r$ be in $\pmfset{K}$.
 By @thm-tv-distance-half-sum, $\tvdistf{p}{q} = \tfrac{1}{2} \sumto{k}{K} \abs{p_k - q_k}$,
 which is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers).
-The three conditions of a [metric](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-distance-metric) hold:
+The three conditions of a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) hold:
 
 - **Zero exactly at equality:**
   a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of nonnegative terms is $0$ exactly when every term is $0$,
@@ -11,7 +11,7 @@ The three conditions of a [metric](https://morrison-lab.github.io/mds/linear-alg
 - **Symmetry:** <!-- check-term-links: allow: a label naming the metric condition in eq-metric-symmetric, not inner-product symmetry -->
   $\abs{p_k - q_k} = \abs{q_k - p_k}$ for every $k$,
   so $\tvdistf{p}{q} = \tvdistf{q}{p}$.
-- **[Triangle inequality](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-distance-metric):**
+- **[Triangle inequality](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric):**
   for every $k$,
   $\abs{p_k - r_k} = \abs{\devof{p_k}{q_k} + \devof{q_k}{r_k}} \le \abs{p_k - q_k} + \abs{q_k - r_k}$.
   Summing over $k$ and halving gives $\tvdistf{p}{r} \le \tvdistf{p}{q} + \tvdistf{q}{r}$.

@@ -7,7 +7,7 @@ Let $U$ be one of the units $1, \ldots, n$,
 [chosen at random](probability-basics.qmd#def-random-choice),
 and let $Y = a_U$ be the value of the chosen unit.
 Then the [expectation](#def-expectation) of $Y$
-is the [mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of the values
+is the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the values
 over the whole population:
 
 $$\E{Y} = \avgin a_i$$

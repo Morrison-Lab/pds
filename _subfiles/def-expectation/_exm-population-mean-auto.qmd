@@ -29,7 +29,7 @@ The code tabs compute $\E{Y}$ in two ways.
 The first follows the [definition](#def-expectation):
 it takes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of each distinct value
 times the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of cars with that value.
-The second takes the plain [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of `mpg` over all the cars.
+The second takes the plain [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of `mpg` over all the cars.
 
 ::: {.panel-tabset}
 
@@ -89,7 +89,7 @@ So the [expectation](#def-expectation) of the `mpg` of one car
 [chosen at random](probability-basics.qmd#def-random-choice)
 is the [population mean](#def-expectation) `mpg` of all `{r} n_cars` cars.
 Suppose that you instead draw many cars [at random](probability-basics.qmd#def-random-choice), with replacement.
-Then the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of their `mpg` values settles near this number,
+Then the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of their `mpg` values settles near this number,
 as [the remark on long-run averages](limit-theorems.qmd#rem-expectation-long-run-average) explains.
 
 <!-- no-figure: the example compares two computations of one number -->
