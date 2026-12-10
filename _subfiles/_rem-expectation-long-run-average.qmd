@@ -7,10 +7,10 @@ Draw $X_1, X_2, \ldots$ independently
 from the [distribution](random-variables.qmd#def-cdf) of $X$,
 so that they are [IID](independence.qmd#def-iid)
 with [population mean](expectation.qmd#def-expectation) $\E{X}$.
-The [sample mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of the first $n$ draws
+The [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first $n$ draws
 then [converges in probability](#def-convergence-in-probability) to $\E{X}$:
 for a large $n$,
-the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of the draws
+the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the draws
 is very probably close to $\E{X}$.
 So the expectation is the value
 that the average of many repeated draws settles near.

@@ -7,8 +7,8 @@ $$
 \p(\vX = \vx) = \frac{1}{(2\pi)^{p/2} \detf{\matr{\covmat}}^{1/2}} \ef{-\frac{\mahal(\vx)^2}{2}}
 $$ {#eq-mvn-density-expanded}
 
-where $\mahal$ is the [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) to $\vecf{\mean}$ with respect to $\matr{\covmat}$,
-and $\mahal(\vx)^2$ is the [squared Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis-squared).
+where $\mahal$ is the [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) to $\vecf{\mean}$ with respect to $\matr{\covmat}$,
+and $\mahal(\vx)^2$ is the [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared).
 So the density is highest at $\vx = \vecf{\mean}$,
 decreases as $\mahal(\vx)$ increases,
 and is the same at every $\vx$ with the same $\mahal(\vx)$.
@@ -18,12 +18,12 @@ and is the same at every $\vx$ with the same $\mahal(\vx)$.
 ::: proof
 
 In @def-mvn, $\concmat = \invn{\matr{\covmat}}$,
-so $\concmat \matr{\covmat}$ is the [identity matrix](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-identity-matrix) $\matr{I}$.
-By the [determinant of a product](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-product),
+so $\concmat \matr{\covmat}$ is the [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix) $\matr{I}$.
+By the [determinant of a product](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-product),
 $\detf{\concmat} \detf{\matr{\covmat}} = \detf{\matr{I}} = 1$,
 so $\detf{\concmat} = 1 / \detf{\matr{\covmat}}$.
 The normalizing factor in @def-mvn then simplifies,
-using the [determinant of a scalar multiple](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#thm-det-scalar-multiple) in the first step:
+using the [determinant of a scalar multiple](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-scalar-multiple) in the first step:
 
 $$
 \ba
@@ -42,6 +42,6 @@ $$ {#eq-mvn-normalizing-factor}
 Substituting this factor into @def-mvn gives the displayed [joint density](random-variables.qmd#def-joint-pdf).
 The function $\mahaldist \mapsto \ef{-\mahaldist^2/2}$ decreases on $\mahaldist \ge 0$,
 and $\mahal(\vx) = 0$ only at $\vx = \vecf{\mean}$,
-because the [quadratic form under the square root is zero only there](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#lem-mahalanobis-nonneg).
+because the [quadratic form under the square root is zero only there](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#lem-mahalanobis-nonneg).
 
 :::

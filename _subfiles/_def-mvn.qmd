@@ -7,7 +7,7 @@ has the **multivariate normal [distribution](random-variables.qmd#def-distributi
 with mean parameter $\vecf{\mean} \in \reals^p$
 and variance parameter $\matr{\covmat}$,
 a $p \times p$
-[positive definite matrix](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-positive-definite),
+[positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
 written $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
 if $\vX$ has joint density:
 
@@ -21,14 +21,14 @@ $$ {#eq-mvn-density}
 where:
 
 - $\concmat = \invn{\matr{\covmat}}$ is the
-  [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse)
+  [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse)
   of $\matr{\covmat}$,
-  as in the [definition of the Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis),
+  as in the [definition of the Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis),
 - $\tau = 2\pi$ is the [number tau](https://morrison-lab.github.io/mds/algebra-trigonometry.html#rem-tau),
 - $\detf{\concmat / \tau}$ is the
-  [determinant](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#def-determinant)
+  [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant)
   of $\concmat / \tau$, and
-- $\mahal(\vx)$ is the [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$,
-  so $\mahal(\vx)^2$ is the [squared Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis-squared).
+- $\mahal(\vx)$ is the [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$,
+  so $\mahal(\vx)^2$ is the [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared).
 
 :::

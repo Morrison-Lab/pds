@@ -9,7 +9,7 @@ with:
 - $X_i$ and $X_j$ [independent](independence.qmd#def-indpt) for every $i \neq j$.
 
 Then $\Varf{\vX}$ is
-[diagonal](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix),
+[diagonal](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix),
 with diagonal elements $\Var{X_1}, \ldots, \Var{X_p}$.
 
 :::

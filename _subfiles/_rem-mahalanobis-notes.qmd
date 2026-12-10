@@ -1,6 +1,6 @@
 ::: {.remark .notes}
 
-On this page, $\mahal(\vx)$ denotes the [Mahalanobis distance](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#def-mahalanobis) $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean})$
+On this page, $\mahal(\vx)$ denotes the [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean})$
 from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$,
 since $\vecf{\mean}$ and $\matr{\covmat}$ are fixed in each result that uses it:
 
@@ -8,6 +8,6 @@ $$
 \mahal(\vx) = \sqrt{\qform{\inv{\matr{\covmat}}}{\devof{\vx}{\vecf{\mean}}}}.
 $$ {#eq-mahalanobis-shorthand}
 
-The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) is defined because the [quadratic form under it is nonnegative](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#lem-mahalanobis-nonneg).
+The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) is defined because the [quadratic form under it is nonnegative](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#lem-mahalanobis-nonneg).
 
 :::

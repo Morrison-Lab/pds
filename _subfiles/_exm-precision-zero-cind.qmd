@@ -9,7 +9,7 @@ $$
 \concmat(\vX) = \pmat{2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2}.
 $$ {#eq-exm-precision-zero-cind}
 
-By @thm-precision-matrix-inverse, the [variance matrix](variance-covariance.qmd#def-cov-vec-x) is the [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) of this [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix),
+By @thm-precision-matrix-inverse, the [variance matrix](variance-covariance.qmd#def-cov-vec-x) is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of this [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix),
 
 $$
 \Varf{\vX} = \frac{1}{4} \pmat{3 & 2 & 1 \\ 2 & 4 & 2 \\ 1 & 2 & 3},

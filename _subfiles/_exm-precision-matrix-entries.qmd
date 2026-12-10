@@ -5,8 +5,8 @@
 
 Let $\vX = \tp{(X_1, X_2)} \sim \Normal_2\paren{\matr{0}, \pmat{1 & \rho \\ \rho & 1}}$
 with $\abs{\rho} < 1$.
-By @exm-precision-matrix-inverse, the [concentration matrix](variance-covariance.qmd#def-precision-matrix) of $\vX$ has [diagonal entries](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-diagonal-entry) $1 / (1 - \rho^2)$
-and [off-diagonal entries](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-off-diagonal-entry) $-\rho / (1 - \rho^2)$.
+By @exm-precision-matrix-inverse, the [concentration matrix](variance-covariance.qmd#def-precision-matrix) of $\vX$ has [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) $1 / (1 - \rho^2)$
+and [off-diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-off-diagonal-entry) $-\rho / (1 - \rho^2)$.
 These match @thm-precision-matrix-entries:
 by @exm-conditional-precision, the [conditional precision](#def-conditional-precision) of each element given the other is $1 / (1 - \rho^2)$,
 and by @exm-coprecision, the [coprecision](#def-coprecision) of $X_1$ and $X_2$ is $-\rho / (1 - \rho^2)$.

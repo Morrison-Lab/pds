@@ -8,12 +8,12 @@ is $\Pr(\vX \in A)$.
 
 The density is well defined because $\matr{\covmat}$ is positive definite:
 
-- $\matr{\covmat}$ has an [inverse](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-matrix-inverse) $\concmat$,
+- $\matr{\covmat}$ has an [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) $\concmat$,
   and $\concmat$ is positive definite
-  ([positive definite matrices have positive definite inverses](https://morrison-lab.github.io/mds/linear-algebra-definite-matrices.html#thm-pd-inverse)), and
+  ([positive definite matrices have positive definite inverses](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-pd-inverse)), and
 - $\detf{\concmat / \tau} > 0$,
   because $\concmat / \tau$ is positive definite when $\tau > 0$
-  and [positive definite matrices have positive determinants](https://morrison-lab.github.io/mds/linear-algebra-determinants.html#cor-det-pd),
+  and [positive definite matrices have positive determinants](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#cor-det-pd),
   so the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $\detf{\concmat / \tau}$ is a positive number.
 
 :::
