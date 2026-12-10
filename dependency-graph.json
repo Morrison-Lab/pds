@@ -94,6 +94,156 @@
    "url": "https://morrison-lab.github.io/ids/entropy.html#def-nat"
   },
   {
+   "id": "lads/linear-algebra-definite-matrices#def-positive-definite",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-positive-definite",
+   "kind": "def",
+   "title": "positive definite",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#def-positive-semidefinite",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-positive-semidefinite",
+   "kind": "def",
+   "title": "positive semidefinite",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite"
+  },
+  {
+   "id": "lads/linear-algebra-determinants#def-determinant",
+   "site": "lads",
+   "page": "linear-algebra-determinants",
+   "div": "def-determinant",
+   "kind": "def",
+   "title": "determinant",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix",
+   "kind": "def",
+   "title": "matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix-equality",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-equality",
+   "kind": "def",
+   "title": "matrix equality",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-equality"
+  },
+  {
+   "id": "lads/linear-algebra-matrix-multiplication#def-matrix-mult",
+   "site": "lads",
+   "page": "linear-algebra-matrix-multiplication",
+   "div": "def-matrix-mult",
+   "kind": "def",
+   "title": "matrix mult",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult"
+  },
+  {
+   "id": "lads/linear-algebra-orthonormal-bases#def-outer-product",
+   "site": "lads",
+   "page": "linear-algebra-orthonormal-bases",
+   "div": "def-outer-product",
+   "kind": "def",
+   "title": "outer product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-matrix-inverse",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-matrix-inverse",
+   "kind": "def",
+   "title": "matrix inverse",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-symmetric-matrix",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-symmetric-matrix",
+   "kind": "def",
+   "title": "symmetric matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-column-vector",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-column-vector",
+   "kind": "def",
+   "title": "column vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-distance-metric",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-distance-metric",
+   "kind": "def",
+   "title": "distance metric",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-linear-combination",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-linear-combination",
+   "kind": "def",
+   "title": "linear combination",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-mean",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-mean",
+   "kind": "def",
+   "title": "mean",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-scalar",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-scalar",
+   "kind": "def",
+   "title": "scalar",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-transpose",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-transpose",
+   "kind": "def",
+   "title": "transpose",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose"
+  },
+  {
    "id": "mcs/functions#def-argument",
    "site": "mcs",
    "page": "functions",
@@ -704,16 +854,6 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-diagonalization.html#thm-block-inverse"
   },
   {
-   "id": "mds/linear-algebra-inner-products#def-outer-product",
-   "site": "mds",
-   "page": "linear-algebra-inner-products",
-   "div": "def-outer-product",
-   "kind": "def",
-   "title": "outer product",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-outer-product"
-  },
-  {
    "id": "mds/linear-algebra-matrices#def-diagonal-entry",
    "site": "mds",
    "page": "linear-algebra-matrices",
@@ -744,16 +884,6 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column"
   },
   {
-   "id": "mds/linear-algebra-matrices#def-matrix-equality",
-   "site": "mds",
-   "page": "linear-algebra-matrices",
-   "div": "def-matrix-equality",
-   "kind": "def",
-   "title": "matrix equality",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-equality"
-  },
-  {
    "id": "mds/linear-algebra-matrices#def-matrix-row",
    "site": "mds",
    "page": "linear-algebra-matrices",
@@ -772,16 +902,6 @@
    "title": "identity matrix",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-identity-matrix"
-  },
-  {
-   "id": "mds/linear-algebra-matrix-multiplication#def-matrix-mult",
-   "site": "mds",
-   "page": "linear-algebra-matrix-multiplication",
-   "div": "def-matrix-mult",
-   "kind": "def",
-   "title": "matrix mult",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matrix-mult"
   },
   {
    "id": "mds/linear-algebra-special-matrices#def-determinant",
@@ -824,16 +944,6 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-definite"
   },
   {
-   "id": "mds/linear-algebra-special-matrices#def-positive-semidefinite",
-   "site": "mds",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-positive-semidefinite",
-   "kind": "def",
-   "title": "positive semidefinite",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-positive-semidefinite"
-  },
-  {
    "id": "mds/linear-algebra-special-matrices#def-quadratic-form",
    "site": "mds",
    "page": "linear-algebra-special-matrices",
@@ -842,16 +952,6 @@
    "title": "quadratic form",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-quadratic-form"
-  },
-  {
-   "id": "mds/linear-algebra-special-matrices#def-symmetric-matrix",
-   "site": "mds",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-symmetric-matrix",
-   "kind": "def",
-   "title": "symmetric matrix",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-symmetric-matrix"
   },
   {
    "id": "mds/linear-algebra-special-matrices#thm-det-diagonal",
@@ -864,46 +964,6 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#thm-det-diagonal"
   },
   {
-   "id": "mds/linear-algebra-vectors#def-column-vector",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-column-vector",
-   "kind": "def",
-   "title": "column vector",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-column-vector"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-distance-metric",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-distance-metric",
-   "kind": "def",
-   "title": "distance metric",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-distance-metric"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-linear-combination",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-linear-combination",
-   "kind": "def",
-   "title": "linear combination",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-mean",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-mean",
-   "kind": "def",
-   "title": "mean",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean"
-  },
-  {
    "id": "mds/linear-algebra-vectors#def-scalar",
    "site": "mds",
    "page": "linear-algebra-vectors",
@@ -912,16 +972,6 @@
    "title": "scalar",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-scalar"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-transpose",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-transpose",
-   "kind": "def",
-   "title": "transpose",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-transpose"
   },
   {
    "id": "mds/linear-algebra-vectors#def-weighted-average",
@@ -1092,16 +1142,6 @@
    "title": "measure",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure"
-  },
-  {
-   "id": "mds/optimization-convexity#cor-log-below-tangent",
-   "site": "mds",
-   "page": "optimization-convexity",
-   "div": "cor-log-below-tangent",
-   "kind": "cor",
-   "title": "log below tangent",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/optimization-convexity.html#cor-log-below-tangent"
   },
   {
    "id": "mds/sets#def-extended-nonneg-reals",
@@ -4032,6 +4072,16 @@
    "title": "The variance matrix of a random vector is its expected self outer product minus the self outer product of its mean",
    "external": false,
    "position": 24
+  },
+  {
+   "id": "vcods/optimization-convexity#cor-log-below-tangent",
+   "site": "vcods",
+   "page": "optimization-convexity",
+   "div": "cor-log-below-tangent",
+   "kind": "cor",
+   "title": "log below tangent",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent"
   }
  ],
  "edges": [
@@ -4477,11 +4527,11 @@
   ],
   [
    "pds/entropy#def-js-divergence",
-   "mcs/sets#def-set"
+   "lads/linear-algebra-vectors#def-mean"
   ],
   [
    "pds/entropy#def-js-divergence",
-   "mds/linear-algebra-vectors#def-mean"
+   "mcs/sets#def-set"
   ],
   [
    "pds/entropy#def-js-divergence",
@@ -4861,6 +4911,10 @@
   ],
   [
    "pds/entropy#thm-js-divergence-bound",
+   "lads/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-bound",
    "mcs/proof-writing#def-universal-quantifier"
   ],
   [
@@ -4881,15 +4935,15 @@
   ],
   [
    "pds/entropy#thm-js-divergence-bound",
-   "mds/linear-algebra-vectors#def-mean"
-  ],
-  [
-   "pds/entropy#thm-js-divergence-bound",
    "pds/entropy#def-js-divergence"
   ],
   [
    "pds/entropy#thm-js-divergence-bound",
    "pds/entropy#thm-kl-divergence-discrete"
+  ],
+  [
+   "pds/entropy#thm-js-divergence-is-divergence",
+   "lads/linear-algebra-vectors#def-mean"
   ],
   [
    "pds/entropy#thm-js-divergence-is-divergence",
@@ -4902,10 +4956,6 @@
   [
    "pds/entropy#thm-js-divergence-is-divergence",
    "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/entropy#thm-js-divergence-is-divergence",
-   "mds/linear-algebra-vectors#def-mean"
   ],
   [
    "pds/entropy#thm-js-divergence-is-divergence",
@@ -4989,15 +5039,15 @@
   ],
   [
    "pds/entropy#thm-kl-divergence-nonnegative",
-   "mds/optimization-convexity#cor-log-below-tangent"
-  ],
-  [
-   "pds/entropy#thm-kl-divergence-nonnegative",
    "pds/entropy#def-kl-divergence"
   ],
   [
    "pds/entropy#thm-kl-divergence-nonnegative",
    "pds/entropy#thm-kl-divergence-discrete"
+  ],
+  [
+   "pds/entropy#thm-kl-divergence-nonnegative",
+   "vcods/optimization-convexity#cor-log-below-tangent"
   ],
   [
    "pds/entropy#thm-tv-distance-half-sum",
@@ -5033,15 +5083,15 @@
   ],
   [
    "pds/entropy#thm-tv-distance-metric",
+   "lads/linear-algebra-vectors#def-distance-metric"
+  ],
+  [
+   "pds/entropy#thm-tv-distance-metric",
    "mcs/proof-writing#def-universal-quantifier"
   ],
   [
    "pds/entropy#thm-tv-distance-metric",
    "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/entropy#thm-tv-distance-metric",
-   "mds/linear-algebra-vectors#def-distance-metric"
   ],
   [
    "pds/entropy#thm-tv-distance-metric",
@@ -5141,11 +5191,11 @@
   ],
   [
    "pds/expectation#prp-mean-expectation",
-   "mcs/number-systems#def-real-numbers"
+   "lads/linear-algebra-vectors#def-mean"
   ],
   [
    "pds/expectation#prp-mean-expectation",
-   "mds/linear-algebra-vectors#def-mean"
+   "mcs/number-systems#def-real-numbers"
   ],
   [
    "pds/expectation#prp-mean-expectation",
@@ -5157,7 +5207,7 @@
   ],
   [
    "pds/expectation#prp-population-mean-expectation",
-   "mds/linear-algebra-vectors#def-mean"
+   "lads/linear-algebra-vectors#def-mean"
   ],
   [
    "pds/expectation#prp-population-mean-expectation",
@@ -6381,11 +6431,11 @@
   ],
   [
    "pds/multivariate-gaussian#thm-precision-matrix-inverse",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
   ],
   [
    "pds/multivariate-gaussian#thm-precision-matrix-inverse",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
    "pds/multivariate-gaussian#thm-precision-matrix-inverse",
@@ -6405,15 +6455,15 @@
   ],
   [
    "pds/multivariate-gaussian#thm-precision-zero-cind",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-precision-zero-cind",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-precision-zero-cind",
    "mcs/proof-writing#def-iff"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "mds/linear-algebra-special-matrices#def-determinant"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "mds/linear-algebra-special-matrices#def-positive-definite"
   ],
   [
    "pds/multivariate-gaussian#thm-precision-zero-cind",
@@ -7825,15 +7875,15 @@
   ],
   [
    "pds/variance-covariance#thm-var-lincom",
-   "mds/linear-algebra-vectors#def-column-vector"
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "pds/variance-covariance#thm-var-lincom",
-   "mds/linear-algebra-vectors#def-linear-combination"
+   "lads/linear-algebra-vectors#def-linear-combination"
   ],
   [
    "pds/variance-covariance#thm-var-lincom",
-   "mds/linear-algebra-vectors#def-scalar"
+   "lads/linear-algebra-vectors#def-scalar"
   ],
   [
    "pds/variance-covariance#thm-var-lincom",
@@ -7901,23 +7951,23 @@
   ],
   [
    "pds/variance-covariance#thm-vcov-outer-product",
-   "mds/linear-algebra-matrices#def-matrix"
+   "lads/linear-algebra-matrices#def-matrix"
   ],
   [
    "pds/variance-covariance#thm-vcov-outer-product",
-   "mds/linear-algebra-matrices#def-matrix-equality"
+   "lads/linear-algebra-matrices#def-matrix-equality"
   ],
   [
    "pds/variance-covariance#thm-vcov-outer-product",
-   "mds/linear-algebra-matrix-multiplication#def-matrix-mult"
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
   ],
   [
    "pds/variance-covariance#thm-vcov-outer-product",
-   "mds/linear-algebra-vectors#def-column-vector"
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "pds/variance-covariance#thm-vcov-outer-product",
-   "mds/linear-algebra-vectors#def-transpose"
+   "lads/linear-algebra-vectors#def-transpose"
   ],
   [
    "pds/variance-covariance#thm-vcov-outer-product",
@@ -7937,11 +7987,11 @@
   ],
   [
    "pds/variance-covariance#thm-vcov-psd",
-   "mds/linear-algebra-special-matrices#def-positive-semidefinite"
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
   ],
   [
    "pds/variance-covariance#thm-vcov-psd",
-   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
    "pds/variance-covariance#thm-vcov-psd",
@@ -7973,7 +8023,7 @@
   ],
   [
    "pds/variance-covariance#thm-vcov-vec",
-   "mds/linear-algebra-inner-products#def-outer-product"
+   "lads/linear-algebra-orthonormal-bases#def-outer-product"
   ],
   [
    "pds/variance-covariance#thm-vcov-vec",
