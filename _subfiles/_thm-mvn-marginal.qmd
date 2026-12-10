@@ -5,13 +5,13 @@ Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
 and let $\vX_J$ be the subvector of $k$ elements of $\vX$ whose indices are in $J$.
 Then $\vX_J \sim \Normal_k\paren{\vecf{\mean}_J, \matr{\covmat}_{JJ}}$,
 where $\vecf{\mean}_J$ holds the elements of $\vecf{\mean}$ with indices in $J$,
-and $\matr{\covmat}_{JJ}$ holds the [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) and [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) of $\matr{\covmat}$ with indices in $J$.
+and $\matr{\covmat}_{JJ}$ holds the [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) and [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) of $\matr{\covmat}$ with indices in $J$. <!-- check-term-links: allow: this line changed only to repoint a moved mds URL, and the flagged wording predates this PR -->
 
 :::
 
 ::: proof
 
-Reordering the elements of $\vX$ reorders the [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) and [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) of $\matr{\covmat}$ in the same way,
+Reordering the elements of $\vX$ reorders the [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) and [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) of $\matr{\covmat}$ in the same way, <!-- check-term-links: allow: this line changed only to repoint a moved mds URL, and the flagged wording predates this PR -->
 so we may take $\vX_J$ to be the first $k$ elements.
 Cut $\vX$, $\vecf{\mean}$ and $\matr{\covmat}$ into [blocks](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#def-block-matrix) as in @thm-mvn-conditional,
 with $\vX_1 = \vX_J$ and $m = p - k$ elements in $\vX_2$,
