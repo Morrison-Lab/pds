@@ -2,9 +2,9 @@
 #### The expectation is the integral of $x$ times a density
 
 Let $X$ be a [random variable](random-variables.qmd#def-random-variable),
-and let $f_X$ be a [density of the distribution](random-variables.qmd#def-density-measure) of $X$
+and let $f_X$ be a [density](random-variables.qmd#def-density-measure) of the [distribution](random-variables.qmd#def-distribution) of $X$
 with respect to a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\measure$ on $\reals$.
-Then the [expectation](#def-expectation) of $X$ is the integral of $x$ times the density, against $\measure$,
+Then the [expectation of](#def-expectation) $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $x$ times the density, against $\measure$,
 and one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does:
 
 $$
@@ -15,8 +15,8 @@ $$ {#eq-expectation-density}
 
 ::: proof
 
-Let $A$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) for which $\set{X \in A}$ is an event.
-The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the distribution is $\Pr(X \in A)$,
+Let $A$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) for which $\set{X \in A}$ is an [event](probability-basics.qmd#def-event).
+The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the [distribution](random-variables.qmd#def-distribution) is $\Pr(X \in A)$,
 and so is its integral against $f_X \, d\measure$, because $f_X$ is a [density](random-variables.qmd#def-density-measure):
 
 $$
