@@ -15,7 +15,7 @@ so it is not [continuous](https://morrison-lab.github.io/mds/calculus-integratio
 and @thm-entropy-quantization does not apply as stated.
 Its conclusion still holds here,
 because the density takes one value on every bin.
-Measured in [bits](https://morrison-lab.github.io/ids/entropy.html#def-bit), with $n = 2^k$,
+Measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), with $n = 2^k$,
 the entropy is $k$.
 It tends to $\infty$ as $k$ grows [@cover2006elements, Example 8.3.1],
 which agrees with @cor-entropy-quantization-diverges.

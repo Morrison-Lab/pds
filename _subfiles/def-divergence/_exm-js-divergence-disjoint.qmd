@@ -19,6 +19,6 @@ $$
 $$ {#eq-js-divergence-disjoint}
 
 The two coins of @exm-js-divergence-coins share both outcomes,
-and their [Jensen--Shannon divergence](#def-js-divergence), about $0.147$ [bits](https://morrison-lab.github.io/ids/entropy.html#def-bit), is well below the $1$-bit ceiling in @thm-js-divergence-bound.
+and their [Jensen--Shannon divergence](#def-js-divergence), about $0.147$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), is well below the $1$-bit ceiling in @thm-js-divergence-bound.
 
 :::
