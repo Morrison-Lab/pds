@@ -1,0 +1,37 @@
+# Thin caller of Morrison-Lab/gha's undefined-notation check.
+#
+# It flags a notation form in math on lines a PR adds when no file in the
+# repository introduces the form: a definition with the form on the left of
+# `\eqdef`, a `.notation` div or page, or a "we write ... for ..." sentence.
+# The bundled forms are the differential event (`\Pr(X \in dx)`) and the
+# measure differential (`\mu(dx)`).
+# It is diff-scoped, so it never reflags older text. Blocking.
+# Mark a deliberate use with
+# `<!-- check-undefined-notation: allow: <reason> -->`.
+#
+# Why it exists: Ezra, 2026-12-11, asked how the checks and reviews missed
+# `\Pr(X \in dx)` in this repository's definition of expectation, which was
+# used with no definition. The check came in Morrison-Lab/gha#2417
+# (issue Morrison-Lab/gha#2416).
+# A manual run scans the whole tree.
+
+name: Check undefined notation
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-undefined-notation.yml@v3
+    with:
+      # Vendored and submodule files are not ours to edit.
+      paths-ignore: '_extensions/**,latex-macros/**'
+      # A manual run has no PR to diff against; make it report the whole tree.
+      whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
