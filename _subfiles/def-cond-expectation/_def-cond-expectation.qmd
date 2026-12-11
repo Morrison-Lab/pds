@@ -1,6 +1,7 @@
 :::{#def-cond-expectation}
 
 #### Conditional expectation
+<!-- local-definition-ok: the conditional expectation of Y itself; def-cond-expectation-general extends it to a function h(X, Y) -->
 
 Let $X$ and $Y$ be [jointly distributed random variables](random-variables.qmd#def-jointly-distributed),
 and $x$ a value at which the [conditional distribution](random-variables.qmd#def-cond-distribution) of $Y$ given $X = x$ is defined.

@@ -73,7 +73,7 @@ $$
 \\&= \E{Y}
 && \text{(joint-distribution form of Fubini--Tonelli, with } h(x, y) = y \text{)}
 \ea
-$$
+$$ {#eq-lie-mixed-xd-proof}
 
 **Mixed case, $X$ continuous and $Y$ discrete.**
 The same steps apply with the integral and the sum swapped,
@@ -95,6 +95,6 @@ $$
 \\&= \E{Y}
 && \text{(joint-distribution form of Fubini--Tonelli, with } h(x, y) = y \text{)}
 \ea
-$$
+$$ {#eq-lie-mixed-xc-proof}
 
 :::

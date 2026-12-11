@@ -27,7 +27,7 @@ $$
 &= a\E{h_1(X, Y) \mid X = x} + b\E{h_2(X, Y) \mid X = x}
 && \text{(conditional expectation of a function, as a sum)}
 \ea
-$$
+$$ {#eq-cond-linearity-proof}
 
 Splitting the sum is valid because both sums converge absolutely.
 For continuous $Y$, the same steps hold with integrals over $y$ in place of the sums,

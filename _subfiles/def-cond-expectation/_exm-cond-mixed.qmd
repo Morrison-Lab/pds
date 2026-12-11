@@ -2,6 +2,8 @@
 
 #### Conditional expectation, one discrete variable and one continuous variable
 
+<!-- no-figure: the example reads two conditional means and a fitted logistic curve at two points; figure tracked in pds#493 -->
+
 **$X$ discrete, $Y$ continuous.**
 The `plasma` dataset in the `dobson` package
 (@dobson4e, Table 6.25)
@@ -40,7 +42,7 @@ and $\P(X = \text{H-O}) = `r n_ho`/`r n_ho + n_c`$:
 $$Y \mid X = \text{H-O} \sim \ndist{`r round(mean_ho, 2)`,\, `r round(sd_ho, 2)`^2}$$
 $$Y \mid X = \text{C} \sim \ndist{`r round(mean_c, 2)`,\, `r round(sd_c, 2)`^2}$$
 
-By the continuous case of @cor-cond-expectation-pmf-pdf, since the mean of a normal distribution
+By the continuous case of @cor-cond-expectation-pmf-pdf, since the mean of a [Gaussian distribution](random-variables.qmd#def-normal)
 is its location parameter:
 
 $$\E{Y \mid X = \text{H-O}} = `r round(mean_ho, 2)` \text{ mg/dL}, \qquad
@@ -66,7 +68,7 @@ Modeling $\P(Y = 1 \mid X = x)$ with the fitted logistic regression:
 
 $$\logit \P(Y = 1 \mid X = x) = `r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, x$$
 
-By the discrete case of @cor-cond-expectation-pmf-pdf, since $Y \mid X=x$ is Bernoulli:
+By the discrete case of @cor-cond-expectation-pmf-pdf, since $Y \mid X=x$ is [Bernoulli](random-variables.qmd#def-bernoulli):
 
 $$
 \ba
@@ -77,7 +79,7 @@ $$
 \\&= \frac{1}{1 + \e{-(`r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, x)}}
 && \text{(invert the logit)}
 \ea
-$$
+$$ {#eq-cond-mixed-senility}
 
 ```{r}
 #| code-fold: true

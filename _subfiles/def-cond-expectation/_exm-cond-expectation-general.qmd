@@ -2,6 +2,8 @@
 
 #### The second flip, given the first
 
+<!-- no-figure: one conditional expectation of a two-valued variable -->
+
 In the [joint PMF of two coin flips](random-variables.qmd#exm-joint-pmf),
 write $X$ for the first flip and $Y$ for the total number of heads.
 Given $X = 1$, $Y$ is $1$ or $2$ with conditional probability $1/2$ each,
@@ -20,6 +22,6 @@ $$
 &= \tfrac{1}{2}
 && \text{(add)}
 \ea
-$$
+$$ {#eq-cond-expectation-general-coins}
 
 :::

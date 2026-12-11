@@ -29,7 +29,7 @@ $$
 &= g(x) \cd \E{h(X, Y) \mid X = x}
 && \text{(conditional expectation of a function, as a sum)}
 \ea
-$$
+$$ {#eq-cond-pull-out-proof}
 
 For $h = 1$, the remaining sum is $\sum_{y \in \rangef{Y}} \P(Y = y \mid X = x) = 1$:
 

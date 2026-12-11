@@ -22,7 +22,7 @@ $$
 $$
 
 The conditional PMF is a [conditional density](random-variables.qmd#def-cond-density) with respect to [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure),
-and an integral against counting measure is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation),
+and an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) against counting measure is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation),
 so @def-cond-expectation and [the integral against the conditional density](random-variables.qmd#thm-cond-distribution-integral) give:
 
 $$
@@ -37,7 +37,7 @@ $$
 \\&\approx `r round(sum(1:3 * n_placebo) / sum(n_placebo), 2)`
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-cond-expectation-vaccine}
 
 **Continuous case.**
 Continuing the [birthweight example](random-variables.qmd#exm-cond-pdf),
@@ -55,7 +55,7 @@ $$
 \\&= `r round(cond_mean, 2)` \text{ g}
 && \text{(the mean of a normal distribution is its location parameter)}
 \ea
-$$
+$$ {#eq-cond-expectation-birthweight}
 
 matching the fitted regression line's prediction at $x=`r x0`$ weeks exactly,
 as expected since the conditional mean of a bivariate normal

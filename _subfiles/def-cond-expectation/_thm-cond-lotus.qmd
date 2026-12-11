@@ -15,7 +15,7 @@ $$ {#eq-cond-lotus-discrete}
 
 The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) for $\condE{W}{X = x}$ in the discrete case of @cor-cond-expectation-pmf-pdf [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable)
 exactly when the sum for $\condE{h(X, Y)}{X = x}$ that @def-cond-expectation-general gives,
-with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference measure for $Y$, converges absolutely:
+with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) for $Y$, converges absolutely:
 
 $$
 \sum_{w \in \rangef{W}} \abs{w} \cd \P(W = w \given X = x) < \infty
@@ -78,7 +78,7 @@ $$
 &= \E{h(X, Y) \mid X = x}
 && \text{(conditional expectation of a function, as a sum against counting measure)}
 \ea
-$$
+$$ {#eq-cond-lotus-proof}
 
 The same steps with $\abs{w}$ and $\abs{h(x, y)}$ in place of $w$ and $h(x, y)$
 regroup a sum of non-negative terms, which is valid whether or not it converges,

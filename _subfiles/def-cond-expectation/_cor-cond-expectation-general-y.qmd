@@ -21,6 +21,6 @@ $$
 &= \E{Y \mid X = x}
 && \text{(conditional expectation)}
 \ea
-$$
+$$ {#eq-cond-expectation-general-y-proof}
 
 :::
