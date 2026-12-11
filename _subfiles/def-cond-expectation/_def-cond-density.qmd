@@ -1,0 +1,17 @@
+:::{#def-cond-density}
+#### Conditional density with respect to a measure
+<!-- local-definition-ok: the general case; def-cond-pmf, def-cond-pdf and def-cond-mixed are its cases for counting and Lebesgue reference measures -->
+
+Let $X$ and $Y$ be [jointly distributed random variables](random-variables.qmd#def-jointly-distributed),
+let $\measure$ and $\measureb$ be [$\sigma$-finite](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sigma-finite) [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [ranges](random-variables.qmd#def-range) $\rangef{X}$ and $\rangef{Y}$,
+and let $\p(X = x,\, Y = y)$ be a [density](random-variables.qmd#def-density-measure) of the [joint distribution](random-variables.qmd#def-joint-distribution) of $X$ and $Y$
+with respect to the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure) $\measure \otimes \measureb$.
+Let $\p(X = x)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $\p(X = x,\, Y = v)$ over $v$,
+$\int_{\rangef{Y}} \p(X = x,\, Y = v)\,d\measureb(v)$.
+For each $x$ at which $\p(X = x)$ is positive and less than $\infty$,
+the **conditional density** of $Y$ given $X = x$ with respect to $\measureb$
+is the density of the joint distribution divided by $\p(X = x)$:
+
+$$\p(Y = y \given X = x) \eqdef \frac{\p(X = x,\, Y = y)}{\p(X = x)}$$ {#eq-cond-density}
+
+:::

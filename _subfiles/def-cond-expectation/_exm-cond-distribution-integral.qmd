@@ -1,0 +1,24 @@
+:::{#exm-cond-distribution-integral}
+#### Integrating the waiting time against its conditional distribution
+
+<!-- no-figure: one integral of a linear function over an interval -->
+
+In @exm-cond-density, given $X = 1$ the [conditional density](#def-cond-density) of $Y$ is $\tfrac{1}{2}$ on $[0, 2]$ and $0$ elsewhere,
+with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure).
+With $g(y) = y$, @thm-cond-distribution-integral gives:
+
+$$
+\ba
+\int_{\rangef{Y}} y \, \Pr(Y \in dy \given X = 1)
+&= \int_{0}^{2} y \cd \tfrac{1}{2} \, dy
+&& \text{(integral against the conditional density; it is } 0 \text{ outside } [0, 2] \text{)} \\
+&= \tfrac{1}{2} \cd \frac{2^2 - 0^2}{2}
+&& \text{(antiderivative } y^2/2 \text{)} \\
+&= \tfrac{1}{2} \cd 2
+&& \text{(arithmetic)} \\
+&= 1
+&& \text{(multiply)}
+\ea
+$$ {#eq-cond-distribution-integral-coin}
+
+:::
