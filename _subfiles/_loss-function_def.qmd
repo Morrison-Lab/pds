@@ -1,9 +1,10 @@
 :::{#def-loss-function}
 #### Loss function
 
-A **loss function** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $L$
+A **loss function** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\loss$
 from [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(y, \hy)$ to $[0, \infty)$
-whose [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) $L(y, \hy)$ is the cost of [predicting](#def-prediction) $\hy$ when the true value is $y$
+whose [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) $\lossf{y, \hy}$ is the cost of [predicting](#def-prediction) $\hy$
+when the true value is $y$
 [@wikipedia_loss_function].
 
 :::
