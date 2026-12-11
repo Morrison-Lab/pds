@@ -10,7 +10,7 @@ and $\Pr(X \in A) = 0$ for every set $A$ that does not.
 
 The [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) of $x$ is $x^{+} = \max(x, 0)$.
 Split $\reals$ into $\set{c}$ and the rest, $\setdiff{\reals}{\set{c}}$.
-That split gives the sum:
+That split gives the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation):
 
 $$
 \ba

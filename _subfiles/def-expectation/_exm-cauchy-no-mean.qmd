@@ -37,6 +37,6 @@ $$
 
 Both halves diverge,
 so $\int_{-\infty}^{\infty} \abs{x} \cd \frac{1}{\pi(1 + x^2)}\,dx$ diverges,
-and by @thm-expectation-density, $X$ has no expectation.
+and by @thm-expectation-density, $X$ has no [expectation](#def-expectation).
 
 :::
