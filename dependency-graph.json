@@ -1124,6 +1124,26 @@
    "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure"
   },
   {
+   "id": "mds/measures-measure-spaces#def-sigma-finite",
+   "site": "mds",
+   "page": "measures-measure-spaces",
+   "div": "def-sigma-finite",
+   "kind": "def",
+   "title": "sigma finite",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sigma-finite"
+  },
+  {
+   "id": "mds/measures-product#def-product-measure",
+   "site": "mds",
+   "page": "measures-product",
+   "div": "def-product-measure",
+   "kind": "def",
+   "title": "product measure",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/measures-product.html#def-product-measure"
+  },
+  {
    "id": "mds/sets#def-extended-nonneg-reals",
    "site": "mds",
    "page": "sets",
@@ -3091,7 +3111,7 @@
    "kind": "cor",
    "title": "Cumulative hazard of a non-negative random variable",
    "external": false,
-   "position": 60
+   "position": 63
   },
   {
    "id": "pds/random-variables#cor-discrete-hazard-unit-interval",
@@ -3101,7 +3121,7 @@
    "kind": "cor",
    "title": "A discrete-time hazard lies in ${[0, 1]}$",
    "external": false,
-   "position": 56
+   "position": 59
   },
   {
    "id": "pds/random-variables#cor-joint-density-mass-marginal",
@@ -3121,7 +3141,7 @@
    "kind": "cor",
    "title": "Survival function from the cumulative hazard",
    "external": false,
-   "position": 61
+   "position": 64
   },
   {
    "id": "pds/random-variables#def-bernoulli",
@@ -3142,6 +3162,26 @@
    "title": "Cumulative distribution function (CDF)",
    "external": false,
    "position": 21
+  },
+  {
+   "id": "pds/random-variables#def-cond-density",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-cond-density",
+   "kind": "def",
+   "title": "Conditional density with respect to a measure",
+   "external": false,
+   "position": 52
+  },
+  {
+   "id": "pds/random-variables#def-cond-distribution",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-cond-distribution",
+   "kind": "def",
+   "title": "Conditional distribution",
+   "external": false,
+   "position": 53
   },
   {
    "id": "pds/random-variables#def-cond-pdf",
@@ -3181,7 +3221,7 @@
    "kind": "def",
    "title": "Cumulative hazard function",
    "external": false,
-   "position": 59
+   "position": 62
   },
   {
    "id": "pds/random-variables#def-density-measure",
@@ -3201,7 +3241,7 @@
    "kind": "def",
    "title": "Discrete-time hazard",
    "external": false,
-   "position": 55
+   "position": 58
   },
   {
    "id": "pds/random-variables#def-discrete-rv",
@@ -3241,7 +3281,7 @@
    "kind": "def",
    "title": "Hazard function (hazard rate, hazard rate function)",
    "external": false,
-   "position": 54
+   "position": 57
   },
   {
    "id": "pds/random-variables#def-joint-density-mass",
@@ -3421,7 +3461,7 @@
    "kind": "def",
    "title": "Survival function (survivor function)",
    "external": false,
-   "position": 52
+   "position": 55
   },
   {
    "id": "pds/random-variables#def-uniform",
@@ -3504,6 +3544,16 @@
    "position": 22
   },
   {
+   "id": "pds/random-variables#thm-cond-distribution-integral",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "thm-cond-distribution-integral",
+   "kind": "thm",
+   "title": "An integral against the conditional distribution is an integral against the conditional density",
+   "external": false,
+   "position": 54
+  },
+  {
    "id": "pds/random-variables#thm-continuous-no-density",
    "site": "pds",
    "page": "random-variables",
@@ -3561,7 +3611,7 @@
    "kind": "thm",
    "title": "Hazard equals density over survival",
    "external": false,
-   "position": 58
+   "position": 61
   },
   {
    "id": "pds/random-variables#thm-hazard-nonnegative",
@@ -3571,7 +3621,7 @@
    "kind": "thm",
    "title": "A hazard is non-negative",
    "external": false,
-   "position": 57
+   "position": 60
   },
   {
    "id": "pds/random-variables#thm-joint-distribution-rectangles",
@@ -3681,7 +3731,7 @@
    "kind": "thm",
    "title": "Survival function and CDF",
    "external": false,
-   "position": 53
+   "position": 56
   },
   {
    "id": "pds/random-variables#thm-zero-point-prob",
@@ -7062,6 +7112,54 @@
    "pds/random-variables#def-distribution"
   ],
   [
+   "pds/random-variables#def-cond-density",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/random-variables#def-cond-density",
+   "mds/measures-measure-spaces#def-measure"
+  ],
+  [
+   "pds/random-variables#def-cond-density",
+   "mds/measures-measure-spaces#def-sigma-finite"
+  ],
+  [
+   "pds/random-variables#def-cond-density",
+   "mds/measures-product#def-product-measure"
+  ],
+  [
+   "pds/random-variables#def-cond-density",
+   "pds/random-variables#def-density-measure"
+  ],
+  [
+   "pds/random-variables#def-cond-density",
+   "pds/random-variables#def-joint-distribution"
+  ],
+  [
+   "pds/random-variables#def-cond-density",
+   "pds/random-variables#def-jointly-distributed"
+  ],
+  [
+   "pds/random-variables#def-cond-density",
+   "pds/random-variables#def-range"
+  ],
+  [
+   "pds/random-variables#def-cond-distribution",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/random-variables#def-cond-distribution",
+   "mds/measures-measure-spaces#def-measurable-set"
+  ],
+  [
+   "pds/random-variables#def-cond-distribution",
+   "mds/measures-measure-spaces#def-measure"
+  ],
+  [
+   "pds/random-variables#def-cond-distribution",
+   "pds/random-variables#def-cond-density"
+  ],
+  [
    "pds/random-variables#def-cond-pdf",
    "pds/random-variables#def-joint-pdf"
   ],
@@ -7384,6 +7482,50 @@
   [
    "pds/random-variables#thm-cdf-properties",
    "pds/random-variables#def-cdf"
+  ],
+  [
+   "pds/random-variables#thm-cond-distribution-integral",
+   "mds/algebra-basics#def-negative-part"
+  ],
+  [
+   "pds/random-variables#thm-cond-distribution-integral",
+   "mds/algebra-basics#def-positive-negative-parts"
+  ],
+  [
+   "pds/random-variables#thm-cond-distribution-integral",
+   "mds/algebra-polynomials#def-sequence-limit"
+  ],
+  [
+   "pds/random-variables#thm-cond-distribution-integral",
+   "mds/indicator-functions#def-indicator-function"
+  ],
+  [
+   "pds/random-variables#thm-cond-distribution-integral",
+   "mds/measures-integrals#def-absolutely-integrable"
+  ],
+  [
+   "pds/random-variables#thm-cond-distribution-integral",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/random-variables#thm-cond-distribution-integral",
+   "mds/measures-integrals#def-measurable-function"
+  ],
+  [
+   "pds/random-variables#thm-cond-distribution-integral",
+   "mds/measures-measure-spaces#def-measurable-set"
+  ],
+  [
+   "pds/random-variables#thm-cond-distribution-integral",
+   "pds/expectation#thm-expectation-density"
+  ],
+  [
+   "pds/random-variables#thm-cond-distribution-integral",
+   "pds/random-variables#def-cond-density"
+  ],
+  [
+   "pds/random-variables#thm-cond-distribution-integral",
+   "pds/random-variables#def-cond-distribution"
   ],
   [
    "pds/random-variables#thm-continuous-no-density",

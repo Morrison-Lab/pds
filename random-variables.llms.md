@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 01:40:35 (PST)
+Last modified: 2026-12-11 04:04:20 (PST)
 
 > **NOTE:**
 >
@@ -1580,11 +1580,112 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > |:-----------:|:-----:|
 > |    -1485    | 115.5 |
 
+> **NOTE:**
+>
+> **Definition 29 (Conditional density with respect to a measure)**  
+>
+> Let $X$ and $Y$ be [jointly distributed random variables](random-variables.llms.md#def-jointly-distributed), let $\mu$ and $\nu$ be $\sigma$-finite [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [ranges](random-variables.llms.md#def-range) $\mathcal{R}(X)$ and $\mathcal{R}(Y)$, and let $\mathbb{p}(X = x,\, Y = y)$ be a [density](random-variables.llms.md#def-density-measure) of the [joint distribution](random-variables.llms.md#def-joint-distribution) of $X$ and $Y$ with respect to the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure) $\mu\otimes \nu$. Let $\mathbb{p}(X = x)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $\mathbb{p}(X = x,\, Y = v)$ over $v$, $\int_{\mathcal{R}(Y)} \mathbb{p}(X = x,\, Y = v)\,d\nu(v)$. For each $x$ at which $\mathbb{p}(X = x)$ is positive and less than $\infty$, the **conditional density** of $Y$ given $X = x$ with respect to $\nu$ is the density of the joint distribution divided by $\mathbb{p}(X = x)$:
+>
+> $$\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)} \tag{2}$$
+
+> **NOTE:**
+>
+> **Example 37 (The waiting time, given the coin flip)**  
+>
+> In the [coin flip and waiting time example](random-variables.llms.md#exm-joint-density-mass), $X$ is [discrete](random-variables.llms.md#def-discrete-rv) and $Y$ is [continuous](random-variables.llms.md#def-continuous-rv), so take [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) for $\mu$ and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) for $\nu$. The [joint density-mass function](random-variables.llms.md#def-joint-density-mass) is then a [density with respect to](random-variables.llms.md#def-density-measure) $\mu\otimes \nu$, and its [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $y$ at $x = 1$ is:
+>
+> $$\begin{aligned}
+> \mathbb{p}(X = 1)
+> &= \int_{0}^{2} \tfrac{1}{4}\,dv
+> && \text{(the joint density is } \tfrac{1}{4} \text{ on } [0, 2] \text{ and } 0 \text{ elsewhere)} \\
+> &= \tfrac{1}{4} \cdot 2
+> && \text{(integral of a constant over an interval)} \\
+> &= \tfrac{1}{2}
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{3}$$
+>
+> So, by [Definition 29](#def-cond-density), the [conditional density](#def-cond-density) of $Y$ given $X = 1$ is:
+>
+> $$\begin{aligned}
+> \mathbb{p}(Y = y \mid X = 1)
+> &= \frac{1/4}{1/2}
+> && \text{(divide the joint density by } \mathbb{p}(X = 1) \text{, for } y \in [0, 2] \text{)} \\
+> &= \tfrac{1}{2}
+> && \text{(divide)}
+> \end{aligned}
+> \tag{4}$$
+>
+> for $y \in [0, 2]$, and $0$ elsewhere: given $X = 1$, $Y$ is uniform on $[0, 2]$. The same steps at $x = 0$ give the [density](random-variables.llms.md#def-density-measure) $1$ on $[0, 1]$.
+
+> **NOTE:**
+>
+> **Definition 30 (Conditional distribution)** Let $X$, $Y$, $\nu$ and $x$ be as in [Definition 29](#def-cond-density). The **conditional distribution** of $Y$ given $X = x$ is the [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) that gives each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \mathcal{R}(Y)$ the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of the [conditional density](#def-cond-density) over $A$:
+>
+> $$\Pr(Y \in A \mid X = x) \stackrel{\text{def}}{=}\int_{A} \mathbb{p}(Y = y \mid X = x)\,d\nu(y) \tag{5}$$
+
+> **NOTE:**
+>
+> **Example 38 (The chance of a short wait, given the coin flip)**  
+>
+> In [Example 37](#exm-cond-density), given $X = 1$ the [conditional density](#def-cond-density) of $Y$ is $\tfrac{1}{2}$ on $[0, 2]$. So, by [Definition 30](#def-cond-distribution), the [probability](probability-basics.llms.md#def-probability) that $Y$ is at most $1$, given $X = 1$, is:
+>
+> $$\begin{aligned}
+> \Pr(Y \in [0, 1] \mid X = 1)
+> &= \int_{0}^{1} \tfrac{1}{2}\,dy
+> && \text{(conditional distribution; the conditional density is } \tfrac{1}{2} \text{ on } [0, 1] \text{)} \\
+> &= \tfrac{1}{2}
+> && \text{(integral of a constant over an interval)}
+> \end{aligned}
+> \tag{6}$$
+
+> **NOTE:**
+>
+> **Theorem 21 (An integral against the conditional distribution is an integral against the conditional density)** Let $X$, $Y$, $\nu$ and $x$ be as in [Definition 29](#def-cond-density), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathcal{R}(Y)$. Then the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ against the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$ is the integral of $g$ times the [conditional density](#def-cond-density), against $\nu$, and one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does:
+>
+> $$\int_{\mathcal{R}(Y)} g(y) \, \Pr(Y \in dy \mid X = x)
+> = \int_{\mathcal{R}(Y)} g(y) \, \mathbb{p}(Y = y \mid X = x) \, d\nu(y)
+> \tag{7}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $A \subseteq \mathcal{R}(Y)$ be a [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set). The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the [conditional distribution](#def-cond-distribution) is $\Pr(Y \in A \mid X = x)$, and so is its integral against $\mathbb{p}(Y = y \mid X = x) \, d\nu(y)$, by [Definition 30](#def-cond-distribution):
+>
+> $$\begin{aligned}
+> \int_{\mathcal{R}(Y)} {\mathbb{1}\mathopen{}\left(y \in A\right)\mathclose{}} \, \Pr(Y \in dy \mid X = x)
+> &= \Pr(Y \in A \mid X = x)
+> && \text{(integral of an indicator against a measure)} \\
+> &= \int_{\mathcal{R}(Y)} {\mathbb{1}\mathopen{}\left(y \in A\right)\mathclose{}} \, \mathbb{p}(Y = y \mid X = x) \, d\nu(y)
+> && \text{(conditional distribution)}
+> \end{aligned}
+> \tag{8}$$
+>
+> Integrals are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit), so they agree for every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function), and in particular for $g^{+}$ and $g^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $g$. Taking $\mathopen{}\left|g\right|\mathclose{} = g^{+} + g^{-}$ shows that one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does, and taking $g = g^{+} - g^{-}$ gives [Equation 7](#eq-cond-distribution-integral). This proof follows the proof of [the density form of the expectation](expectation.llms.md#thm-expectation-density).
+
+> **NOTE:**
+>
+> **Example 39 (Integrating the waiting time against its conditional distribution)**  
+>
+> In [Example 37](#exm-cond-density), given $X = 1$ the [conditional density](#def-cond-density) of $Y$ is $\tfrac{1}{2}$ on $[0, 2]$ and $0$ elsewhere, with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure). With $g(y) = y$, [Theorem 21](#thm-cond-distribution-integral) gives:
+>
+> $$\begin{aligned}
+> \int_{\mathcal{R}(Y)} y \, \Pr(Y \in dy \mid X = 1)
+> &= \int_{0}^{2} y \cdot\tfrac{1}{2} \, dy
+> && \text{(integral against the conditional density; it is } 0 \text{ outside } [0, 2] \text{)} \\
+> &= \tfrac{1}{2} \cdot\frac{2^2 - 0^2}{2}
+> && \text{(antiderivative } y^2/2 \text{)} \\
+> &= \tfrac{1}{2} \cdot 2
+> && \text{(arithmetic)} \\
+> &= 1
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{9}$$
+
 # 3 Survival, hazard, and cumulative hazard functions
 
 > **NOTE:**
 >
-> **Definition 29 (Survival function (survivor function))** The **survival function** (or **survivor function**) of a random variable $T$, denoted $\mathbb{S}(t)$, is the probability that $T$ exceeds $t$ [\[20\]](#ref-wikipedia_survival_function):
+> **Definition 31 (Survival function (survivor function))** The **survival function** (or **survivor function**) of a random variable $T$, denoted $\mathbb{S}(t)$, is the probability that $T$ exceeds $t$ [\[20\]](#ref-wikipedia_survival_function):
 >
 > $$\mathbb{S}(t) \stackrel{\text{def}}{=}\Pr(T > t)$$
 
@@ -1594,7 +1695,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Theorem 21 (Survival function and CDF)** For any random variable $T$ with [CDF](#def-cdf) $F(t)$:
+> **Theorem 22 (Survival function and CDF)** For any random variable $T$ with [CDF](#def-cdf) $F(t)$:
 >
 > $$\mathbb{S}(t) = 1 - F(t)$$
 >
@@ -1628,7 +1729,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Example 37 (Survival function of an exponential distribution)** Let $T$ be exponential with rate ${\lambda}> 0$ ([Definition 15](#def-exponential)), so $T$ has density $f(t) = {\lambda}\text{e}^{-{\lambda}t}$ for $t \ge 0$. For $t \ge 0$, by [Theorem 21](#thm-survival-expressions-1):
+> **Example 40 (Survival function of an exponential distribution)** Let $T$ be exponential with rate ${\lambda}> 0$ ([Definition 15](#def-exponential)), so $T$ has density $f(t) = {\lambda}\text{e}^{-{\lambda}t}$ for $t \ge 0$. For $t \ge 0$, by [Theorem 22](#thm-survival-expressions-1):
 >
 > $$\begin{aligned}
 > \mathbb{S}(t)
@@ -1653,7 +1754,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Definition 30 (Hazard function (hazard rate, hazard rate function))** The **hazard function** (also called the **hazard rate** or **hazard rate function**) of a continuous random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$, typically denoted ${\lambda}(t)$ or $\mathbb{h}(t)$, is the limit of the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ falls in an interval starting at $t$, given $T \ge t$, divided by the width of that interval, as that width shrinks to 0 [\[21\]](#ref-wikipedia_failure_rate):
+> **Definition 32 (Hazard function (hazard rate, hazard rate function))** The **hazard function** (also called the **hazard rate** or **hazard rate function**) of a continuous random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$, typically denoted ${\lambda}(t)$ or $\mathbb{h}(t)$, is the limit of the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ falls in an interval starting at $t$, given $T \ge t$, divided by the width of that interval, as that width shrinks to 0 [\[21\]](#ref-wikipedia_failure_rate):
 >
 > $${\lambda}(t) \stackrel{\text{def}}{=}\lim_{\Delta\downarrow 0} \frac{\Pr(t \le T < t + \Delta\mid T \ge t)}{\Delta}$$
 
@@ -1661,13 +1762,13 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > *Remark*. Sources differ on the symbol: $\mathbb{h}(t)$ appears in Dobson and Barnett [\[19\]](#ref-dobson4e), Vittinghoff et al. [\[22\]](#ref-vittinghoff2e), Klein and Moeschberger [\[23\]](#ref-klein2003survival), and Kleinbaum and Klein [\[24\]](#ref-kleinbaum2012survival), while $\lambda(t)$ appears in Rothman et al. [\[13\]](#ref-me4) and Kalbfleisch and Prentice [\[25\]](#ref-kalbfleisch2011statistical).
 >
-> If $T$ is the time at which an event occurs, then ${\lambda}(t)$ is a rate, not a probability: for a small interval width $\Delta> 0$, ${\lambda}(t) \cdot\Delta$ is approximately the probability that the event occurs in $[t, t + \Delta)$, given that it has not occurred before $t$. Many sources write the hazard as ${\lambda}(t) = \mathbb{p}(T = t \mid T \ge t)$, reading it as the density of $T$ at $t$, conditional on the event $T \ge t$; that notation abbreviates the limit in [Definition 30](#def-hazard). For a discrete $T$, the analogous quantity is the [discrete-time hazard](#def-discrete-hazard).
+> If $T$ is the time at which an event occurs, then ${\lambda}(t)$ is a rate, not a probability: for a small interval width $\Delta> 0$, ${\lambda}(t) \cdot\Delta$ is approximately the probability that the event occurs in $[t, t + \Delta)$, given that it has not occurred before $t$. Many sources write the hazard as ${\lambda}(t) = \mathbb{p}(T = t \mid T \ge t)$, reading it as the density of $T$ at $t$, conditional on the event $T \ge t$; that notation abbreviates the limit in [Definition 32](#def-hazard). For a discrete $T$, the analogous quantity is the [discrete-time hazard](#def-discrete-hazard).
 >
 > The name “hazard” carries a connotation that the event is undesirable — death, relapse, equipment failure, and so on. When the event in question is neutral or desirable (recovery, conception, graduation, response to treatment), the same quantity ${\lambda}(t)$ is often called the **event incidence rate** instead. This terminology parallels the convention that conditional probabilities of undesirable events are called **risks**, while the same conditional probabilities for neutral or desirable events are simply called **probabilities**. The math is identical; only the name changes with the valence of the event.
 
 > **NOTE:**
 >
-> **Example 38 (A hazard greater than 1)** A hazard can exceed 1, just as a density can ([Example 13](#exm-normal)). Let $T$ be [exponential](#def-exponential) with rate ${\lambda}= 2$, so $\mathbb{S}(t) = \text{e}^{-2t}$ for $t \ge 0$ ([Example 37](#exm-exp-survfn)). Since $T$ is continuous, $\Pr(T = s) = 0$ for every $s$, so
+> **Example 41 (A hazard greater than 1)** A hazard can exceed 1, just as a density can ([Example 13](#exm-normal)). Let $T$ be [exponential](#def-exponential) with rate ${\lambda}= 2$, so $\mathbb{S}(t) = \text{e}^{-2t}$ for $t \ge 0$ ([Example 40](#exm-exp-survfn)). Since $T$ is continuous, $\Pr(T = s) = 0$ for every $s$, so
 >
 > $$\begin{aligned}
 > \Pr(T \ge s) &= \Pr(T > s) \\
@@ -1710,13 +1811,13 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Definition 31 (Discrete-time hazard)** The **discrete-time hazard** of a [discrete](#def-discrete-rv) random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$ is the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ equals $t$, given $T \ge t$:
+> **Definition 33 (Discrete-time hazard)** The **discrete-time hazard** of a [discrete](#def-discrete-rv) random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$ is the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ equals $t$, given $T \ge t$:
 >
 > $$\Pr(T = t \mid T \ge t)$$
 
 > **NOTE:**
 >
-> **Example 39 (Rolling until the first six)** Roll a fair die repeatedly, and let $T$ be the number of the roll that first shows a six. Then $T \ge t$ exactly when the first $t - 1$ rolls are not sixes, which has probability $(5/6)^{t-1}$, and $T = t$ when, in addition, roll $t$ is a six. So, for each $t = 1, 2, \ldots$:
+> **Example 42 (Rolling until the first six)** Roll a fair die repeatedly, and let $T$ be the number of the roll that first shows a six. Then $T \ge t$ exactly when the first $t - 1$ rolls are not sixes, which has probability $(5/6)^{t-1}$, and $T = t$ when, in addition, roll $t$ is a six. So, for each $t = 1, 2, \ldots$:
 >
 > $$\begin{aligned}
 > \Pr(T = t \mid T \ge t)
@@ -1754,11 +1855,11 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> *Remark*. Unlike the continuous-time [hazard function](#def-hazard), which is a rate and can exceed 1 ([Example 38](#exm-hazard-exceeds-one)), the discrete-time hazard is a probability.
+> *Remark*. Unlike the continuous-time [hazard function](#def-hazard), which is a rate and can exceed 1 ([Example 41](#exm-hazard-exceeds-one)), the discrete-time hazard is a probability.
 
 > **NOTE:**
 >
-> **Theorem 22 (A hazard is non-negative)** If ${\lambda}(t)$ is the [hazard function](#def-hazard) of a [continuous random variable](#def-continuous-rv) $T$ at a value $t$ with $\Pr(T \ge t) > 0$, then:
+> **Theorem 23 (A hazard is non-negative)** If ${\lambda}(t)$ is the [hazard function](#def-hazard) of a [continuous random variable](#def-continuous-rv) $T$ at a value $t$ with $\Pr(T \ge t) > 0$, then:
 >
 > $${\lambda}(t) \ge 0$$
 
@@ -1776,11 +1877,11 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> *Remark 5* (The range of a hazard). A hazard can exceed $1$: [Example 38](#exm-hazard-exceeds-one) has ${\lambda}(t) = 2$. Together with [Theorem 22](#thm-hazard-nonnegative), the hazards of a [continuous random variable](#def-continuous-rv) take values in $[0, \infty)$. The [discrete-time hazard](#def-discrete-hazard) differs: it lies in $[0, 1]$ by [Corollary 3](#cor-discrete-hazard-unit-interval).
+> *Remark 5* (The range of a hazard). A hazard can exceed $1$: [Example 41](#exm-hazard-exceeds-one) has ${\lambda}(t) = 2$. Together with [Theorem 23](#thm-hazard-nonnegative), the hazards of a [continuous random variable](#def-continuous-rv) take values in $[0, \infty)$. The [discrete-time hazard](#def-discrete-hazard) differs: it lies in $[0, 1]$ by [Corollary 3](#cor-discrete-hazard-unit-interval).
 
 > **NOTE:**
 >
-> **Theorem 23 (Hazard equals density over survival)** If $T$ is a continuous random variable with [density](#def-pdf) $f(t)$ and [survival function](#def-surv-fn) $\mathbb{S}(t)$, then for every $t$ with $\mathbb{S}(t) > 0$ at which $f$ is continuous:
+> **Theorem 24 (Hazard equals density over survival)** If $T$ is a continuous random variable with [density](#def-pdf) $f(t)$ and [survival function](#def-surv-fn) $\mathbb{S}(t)$, then for every $t$ with $\mathbb{S}(t) > 0$ at which $f$ is continuous:
 >
 > $${\lambda}(t) = \frac{f(t)}{\mathbb{S}(t)}$$
 
@@ -1813,7 +1914,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Example 40 (Hazard function of an exponential distribution)** Continuing [Example 37](#exm-exp-survfn), for $t > 0$, where $f$ is continuous:
+> **Example 43 (Hazard function of an exponential distribution)** Continuing [Example 40](#exm-exp-survfn), for $t > 0$, where $f$ is continuous:
 >
 > $$\begin{aligned}
 > {\lambda}(t)
@@ -1825,17 +1926,17 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > && \text{(cancel } \text{e}^{-{\lambda}t} \text{)}
 > \end{aligned}$$
 >
-> At $t = 0$, where $f$ jumps from $0$ to ${\lambda}$, [Definition 30](#def-hazard) gives the same value directly: $\Pr(0 \le T < \Delta\mid T \ge 0) / \Delta= \mathopen{}\left(1 - \text{e}^{-{\lambda}\Delta}\right)\mathclose{} / \Delta\to {\lambda}$ as $\Delta\downarrow 0$. So the exponential distribution has a constant hazard for $t \ge 0$, equal to its rate parameter; for $t < 0$, $f(t) = 0$, so ${\lambda}(t) = 0$.
+> At $t = 0$, where $f$ jumps from $0$ to ${\lambda}$, [Definition 32](#def-hazard) gives the same value directly: $\Pr(0 \le T < \Delta\mid T \ge 0) / \Delta= \mathopen{}\left(1 - \text{e}^{-{\lambda}\Delta}\right)\mathclose{} / \Delta\to {\lambda}$ as $\Delta\downarrow 0$. So the exponential distribution has a constant hazard for $t \ge 0$, equal to its rate parameter; for $t < 0$, $f(t) = 0$, so ${\lambda}(t) = 0$.
 
 > **NOTE:**
 >
-> **Definition 32 (Cumulative hazard function)** The **cumulative hazard function** of a continuous random variable $T$, often denoted ${\Lambda}(t)$ or $\mathbb{H}(t)$, is the integral of its [hazard function](#def-hazard) up to $t$:
+> **Definition 34 (Cumulative hazard function)** The **cumulative hazard function** of a continuous random variable $T$, often denoted ${\Lambda}(t)$ or $\mathbb{H}(t)$, is the integral of its [hazard function](#def-hazard) up to $t$:
 >
 > $${\Lambda}(t) \stackrel{\text{def}}{=}\int_{u=-\infty}^{t} {\lambda}(u)\,du$$
 
 > **NOTE:**
 >
-> **Example 41 (Cumulative hazard function of an exponential distribution)** Continuing [Example 40](#exm-exp-haz), the hazard is ${\lambda}(u) = {\lambda}$ for $u \ge 0$ and $0$ for $u < 0$, so for $t \ge 0$:
+> **Example 44 (Cumulative hazard function of an exponential distribution)** Continuing [Example 43](#exm-exp-haz), the hazard is ${\lambda}(u) = {\lambda}$ for $u \ge 0$ and $0$ for $u < 0$, so for $t \ge 0$:
 >
 > $$\begin{aligned}
 > {\Lambda}(t)
@@ -1899,11 +2000,11 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > and therefore:
 >
-> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}} \tag{2}$$
+> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}} \tag{10}$$
 
 > **NOTE:**
 >
-> *Proof*. Since $\mathbb{S}(t) = 1 - F(t)$ ([Theorem 21](#thm-survival-expressions-1)) and $F$ has derivative $f$ wherever $f$ is continuous ([Theorem 9](#thm-cdf-derivative-is-density)), $\mathbb{S}$ has derivative $-f$ at those points. At each such $u$ with $\mathbb{S}(u) > 0$:
+> *Proof*. Since $\mathbb{S}(t) = 1 - F(t)$ ([Theorem 22](#thm-survival-expressions-1)) and $F$ has derivative $f$ wherever $f$ is continuous ([Theorem 9](#thm-cdf-derivative-is-density)), $\mathbb{S}$ has derivative $-f$ at those points. At each such $u$ with $\mathbb{S}(u) > 0$:
 >
 > $$\begin{aligned}
 > \frac{d}{du}\mathopen{}\left(-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}\right)\mathclose{}
@@ -1931,11 +2032,11 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > && \text{(simplify)}
 > \end{aligned}$$
 >
-> Exponentiating both sides of $-{\Lambda}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$ gives [Equation 2](#eq-surv-int-haz).
+> Exponentiating both sides of $-{\Lambda}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$ gives [Equation 10](#eq-surv-int-haz).
 
 > **NOTE:**
 >
-> **Example 42 (Recovering the exponential survival function from its cumulative hazard)** Continuing [Example 41](#exm-exp-cumhaz), for $t \ge 0$:
+> **Example 45 (Recovering the exponential survival function from its cumulative hazard)** Continuing [Example 44](#exm-exp-cumhaz), for $t \ge 0$:
 >
 > $$\begin{aligned}
 > \mathbb{S}(t)
@@ -1945,7 +2046,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > && \text{(substitute } {\Lambda}(t) = {\lambda}t \text{)}
 > \end{aligned}$$
 >
-> which matches the survival function computed directly in [Example 37](#exm-exp-survfn).
+> which matches the survival function computed directly in [Example 40](#exm-exp-survfn).
 
 > **NOTE:**
 >
@@ -1964,8 +2065,8 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > *Remark*. For a continuous random variable $T \ge 0$ whose density is continuous at all but finitely many points, the following results connect the functions in [Table 2](#tbl-prob-dist-fns):
 >
-> - [Theorem 21](#thm-survival-expressions-1)
-> - [Theorem 23](#thm-hazard-dens-surv)
+> - [Theorem 22](#thm-survival-expressions-1)
+> - [Theorem 24](#thm-hazard-dens-surv)
 > - [Corollary 4](#cor-cuhaz-nonneg)
 > - [Corollary 5](#cor-surv-int-haz)
 >
@@ -2031,10 +2132,12 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 - [Definition 26 (Mode of a density or mass function)](#def-mode)
 - [Definition 27 (Conditional probability mass function)](#def-cond-pmf)
 - [Definition 28 (Conditional probability density function)](#def-cond-pdf)
-- [Definition 29 (Survival function (survivor function))](#def-surv-fn)
-- [Definition 30 (Hazard function (hazard rate, hazard rate function))](#def-hazard)
-- [Definition 31 (Discrete-time hazard)](#def-discrete-hazard)
-- [Definition 32 (Cumulative hazard function)](#def-cuhaz)
+- [Definition 29 (Conditional density with respect to a measure)](#def-cond-density)
+- [Definition 30 (Conditional distribution)](#def-cond-distribution)
+- [Definition 31 (Survival function (survivor function))](#def-surv-fn)
+- [Definition 32 (Hazard function (hazard rate, hazard rate function))](#def-hazard)
+- [Definition 33 (Discrete-time hazard)](#def-discrete-hazard)
+- [Definition 34 (Cumulative hazard function)](#def-cuhaz)
 
 # References
 
