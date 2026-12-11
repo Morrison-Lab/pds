@@ -6,10 +6,8 @@ Let $X$ and $Y$ be [jointly distributed](random-variables.qmd#def-jointly-distri
 let $\measure$ and $\measureb$ be [$\sigma$-finite](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sigma-finite) [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [ranges](random-variables.qmd#def-range) $\rangef{X}$ and $\rangef{Y}$,
 and let $\p(X = x,\, Y = y)$ be a [density](random-variables.qmd#def-density-measure) of the [joint distribution](random-variables.qmd#def-joint-distribution) of $X$ and $Y$
 with respect to the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure) $\measure \otimes \measureb$.
-Write $\p(X = x)$ for the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of the joint density over $y$:
-
-$$\p(X = x) = \int_{\rangef{Y}} \p(X = x,\, Y = v)\,d\measureb(v)$$ {#eq-cond-density-marginal}
-
+Let $\p(X = x)$ denote the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of the joint density over $y$,
+$\int_{\rangef{Y}} \p(X = x,\, Y = v)\,d\measureb(v)$.
 For each $x$ at which $\p(X = x)$ is positive and less than $\infty$,
 the **conditional density** of $Y$ given $X = x$ with respect to $\measureb$
 is the joint density divided by $\p(X = x)$:

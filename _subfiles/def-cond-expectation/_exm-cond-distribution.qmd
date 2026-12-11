@@ -5,7 +5,7 @@
 
 In @exm-cond-density, given $X = 1$ the [conditional density](#def-cond-density) of $Y$ is $\tfrac{1}{2}$ on $[0, 2]$.
 So, by @def-cond-distribution,
-the probability that $Y$ is at most $1$, given $X = 1$, is:
+the [probability](probability-basics.qmd#def-probability) that $Y$ is at most $1$, given $X = 1$, is:
 
 $$
 \ba

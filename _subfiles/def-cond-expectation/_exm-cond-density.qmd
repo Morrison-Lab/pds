@@ -7,8 +7,8 @@ In the [coin flip and waiting time example](random-variables.qmd#exm-joint-densi
 $X$ is discrete and $Y$ is continuous,
 so take [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) for $\measure$
 and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) for $\measureb$.
-The [joint density-mass function](random-variables.qmd#def-joint-density-mass) is then a density with respect to $\measure \otimes \measureb$,
-and its integral over $y$ at $x = 1$ is:
+The [joint density-mass function](random-variables.qmd#def-joint-density-mass) is then a [density with respect to](random-variables.qmd#def-density-measure) $\measure \otimes \measureb$,
+and its [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $y$ at $x = 1$ is:
 
 $$
 \ba
@@ -23,7 +23,7 @@ $$
 $$ {#eq-cond-density-coin-marginal}
 
 So, by @def-cond-density,
-the conditional density of $Y$ given $X = 1$ is:
+the [conditional density](#def-cond-density) of $Y$ given $X = 1$ is:
 
 $$
 \ba
@@ -37,6 +37,6 @@ $$ {#eq-cond-density-coin}
 
 for $y \in [0, 2]$, and $0$ elsewhere:
 given $X = 1$, $Y$ is uniform on $[0, 2]$.
-The same steps at $x = 0$ give the density $1$ on $[0, 1]$.
+The same steps at $x = 0$ give the [density](random-variables.qmd#def-density-measure) $1$ on $[0, 1]$.
 
 :::
