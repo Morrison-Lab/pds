@@ -28,7 +28,29 @@ reticulate::py_require(python_packages)
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_def-loss-function.qmd >}}
+{{< include pds/_subfiles/_loss-function_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_loss-function_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_squared-error-loss_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_squared-error-loss_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_absolute-error-loss_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_absolute-error-loss_exm.qmd >}}
+
+{{< include pds/_subfiles/_squared-error-loss-common_rem.qmd >}}
 
 {{< slidebreak >}}
 

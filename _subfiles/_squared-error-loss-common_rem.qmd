@@ -1,0 +1,7 @@
+::: {#rem-squared-error-loss-common}
+#### Squared error loss is the most common choice
+
+@hastie2009elements [p. 18] call squared error loss
+"by far the most common and convenient" choice.
+
+:::
