@@ -17,7 +17,7 @@ $$ {#eq-cond-distribution-integral}
 ::: proof
 
 Let $A \subseteq \rangef{Y}$ be a [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set).
-The integral of its [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the conditional distribution is $\Pr(Y \in A \given X = x)$,
+The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the [conditional distribution](#def-cond-distribution) is $\Pr(Y \in A \given X = x)$,
 and so is its integral against $\p(Y = y \given X = x) \, d\measureb(y)$,
 by @def-cond-distribution:
 
@@ -32,9 +32,9 @@ $$
 $$ {#eq-cond-distribution-integral-indicator}
 
 Integrals are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit),
-so they agree for every non-negative measurable function,
+so they agree for every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function),
 and in particular for $g^{+}$ and $g^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $g$.
-Taking $\abs{g} = g^{+} + g^{-}$ shows that one integral converges absolutely exactly when the other does,
+Taking $\abs{g} = g^{+} + g^{-}$ shows that one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does,
 and taking $g = g^{+} - g^{-}$ gives @eq-cond-distribution-integral.
 This proof follows the proof of [the density form of the expectation](expectation.qmd#thm-expectation-density).
 
