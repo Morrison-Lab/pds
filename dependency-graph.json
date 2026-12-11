@@ -5175,11 +5175,31 @@
   ],
   [
    "pds/expectation#thm-cond-lotus",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/expectation#thm-cond-lotus",
+   "mds/measures-integrals#def-absolutely-integrable"
+  ],
+  [
+   "pds/expectation#thm-cond-lotus",
    "pds/expectation#def-cond-expectation"
   ],
   [
    "pds/expectation#thm-cond-lotus",
    "pds/expectation#def-cond-expectation-general"
+  ],
+  [
+   "pds/expectation#thm-cond-lotus",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/expectation#thm-cond-lotus",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/expectation#thm-cond-lotus",
+   "pds/random-variables#def-range"
   ],
   [
    "pds/expectation#thm-cond-pull-out",

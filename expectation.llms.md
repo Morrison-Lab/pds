@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 01:05:01 (PST)
+Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
@@ -905,7 +905,23 @@ Last modified: 2026-12-11 01:05:01 (PST)
 
 > **NOTE:**
 >
-> **Theorem 6 (Conditional LOTUS, discrete case)** Let $X$ and $Y$ be jointly distributed discrete random variables, $h$ a function of two arguments, $W \stackrel{\text{def}}{=}h(X, Y)$, and $x$ a value with $\mathbb{P}(X = x) > 0$. Then $W$ is discrete, and ${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}$ from [Definition 6](#def-cond-expectation-general) equals ${\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}$ from [Definition 3](#def-cond-expectation), with one sum converging absolutely exactly when the other does.
+> **Theorem 6 (Conditional LOTUS, discrete case)** Let $X$ and $Y$ be jointly distributed discrete random variables, $h$ a function of two arguments, $W \stackrel{\text{def}}{=}h(X, Y)$, and $x$ a value that $X$ takes with positive [probability](probability-basics.llms.md#def-probability), that is, $\mathbb{P}(X = x) > 0$. Then $W$ is [discrete](random-variables.llms.md#def-discrete-rv), that is, the [range of](random-variables.llms.md#def-range) $W$ is [countable](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countable-set):
+>
+> $${\mathopen{}\left|\mathcal{R}(W)\right|\mathclose{}} \le {\mathopen{}\left|{\mathbb{Z}_{> 0}}\right|\mathclose{}}
+> \tag{1}$$
+>
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) that defines ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ in [Definition 3](#def-cond-expectation) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the sum that defines ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ in [Definition 6](#def-cond-expectation-general) converges absolutely:
+>
+> $$\sum_{w \in \mathcal{R}(W)} \mathopen{}\left|w\right|\mathclose{} \cdot\mathbb{P}(W = w \mid X = x) < \infty
+> \iff
+> \sum_{y \in \mathcal{R}(Y)} \mathopen{}\left|h(x, y)\right|\mathclose{} \cdot\mathbb{P}(Y = y \mid X = x) < \infty
+> \tag{2}$$
+>
+> When both sums [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ from [Definition 6](#def-cond-expectation-general) equals ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ from [Definition 3](#def-cond-expectation):
+>
+> $$\sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
+> = \sum_{w \in \mathcal{R}(W)} w \cdot\mathbb{P}(W = w \mid X = x)
+> \tag{3}$$
 
 > **NOTE:**
 >
