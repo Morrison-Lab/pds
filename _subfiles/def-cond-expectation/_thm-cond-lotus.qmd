@@ -13,8 +13,9 @@ $$
 \card{\rangef{W}} \le \card{\posints}
 $$ {#eq-cond-lotus-discrete}
 
-The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) that defines $\condE{W}{X = x}$ in @def-cond-expectation [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable)
-exactly when the sum that defines $\condE{h(X, Y)}{X = x}$ in @def-cond-expectation-general converges absolutely:
+The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) for $\condE{W}{X = x}$ in the discrete case of @cor-cond-expectation-pmf-pdf [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable)
+exactly when the sum for $\condE{h(X, Y)}{X = x}$ that @def-cond-expectation-general gives,
+with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference measure for $Y$, converges absolutely:
 
 $$
 \sum_{w \in \rangef{W}} \abs{w} \cd \P(W = w \given X = x) < \infty
@@ -65,7 +66,7 @@ $$
 \ba
 \E{W \mid X = x}
 &= \sum_{w \in \rangef{W}} w \cd \P(W = w \mid X = x)
-&& \text{(conditional expectation of } W \text{)} \\
+&& \text{(conditional expectation of a discrete } W \text{)} \\
 &= \sum_{w \in \rangef{W}} w \cd \sum_{\substack{y \in \rangef{Y} \\ h(x, y) = w}} \P(Y = y \mid X = x)
 && \text{(the display above)} \\
 &= \sum_{w \in \rangef{W}} \sum_{\substack{y \in \rangef{Y} \\ h(x, y) = w}} w \cd \P(Y = y \mid X = x)
@@ -75,7 +76,7 @@ $$
 &= \sum_{y \in \rangef{Y}} h(x, y) \cd \P(Y = y \mid X = x)
 && \text{(the groups contain every non-zero term once)} \\
 &= \E{h(X, Y) \mid X = x}
-&& \text{(conditional expectation of a function of } X \text{ and } Y \text{)}
+&& \text{(conditional expectation of a function, as a sum against counting measure)}
 \ea
 $$
 

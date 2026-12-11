@@ -1,0 +1,40 @@
+:::{#cor-cond-expectation-pmf-pdf}
+#### The conditional expectation of a discrete or continuous $Y$ is a sum or an integral
+
+Let $X$ and $Y$ be [jointly distributed random variables](random-variables.qmd#def-jointly-distributed),
+each [discrete](random-variables.qmd#def-discrete-rv) or [continuous](random-variables.qmd#def-continuous-rv),
+and $x$ a value at which the conditional PMF or PDF of $Y$ given $X = x$ is defined:
+@def-cond-mixed when exactly one of $X$ and $Y$ is discrete,
+and otherwise the [conditional PMF](random-variables.qmd#def-cond-pmf) or the [conditional PDF](random-variables.qmd#def-cond-pdf).
+
+**Discrete $Y$.** <!-- check-term-links: allow: case label, linked in the hypotheses above -->
+The [conditional expectation](#def-cond-expectation) of $Y$ given $X = x$
+is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the values of $Y$, each weighted by its conditional PMF:
+
+$$\E{Y \mid X = x} = \sum_{y \in \rangef{Y}} y \cd \P(Y = y \mid X = x)$$ {#eq-cond-expectation-discrete}
+
+**Continuous $Y$.** <!-- check-term-links: allow: case label, linked in the hypotheses above -->
+The conditional expectation of $Y$ given $X = x$
+is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of the values of $Y$, each weighted by its conditional PDF:
+
+$$\E{Y \mid X = x} = \int_{\rangef{Y}} y \cd \p(Y = y \mid X = x)\,dy$$ {#eq-cond-expectation-continuous}
+
+In each case, the conditional expectation is defined exactly when the sum or integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
+
+:::
+
+::: proof
+
+Take [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference measure for each discrete variable
+and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) for each continuous one.
+The joint PMF, [joint PDF](random-variables.qmd#def-joint-pdf) or [joint density-mass function](random-variables.qmd#def-joint-density-mass) of $X$ and $Y$
+is then a [density](random-variables.qmd#def-density-measure) of their [joint distribution](random-variables.qmd#def-joint-distribution) with respect to the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure),
+and its integral over $y$ is $\P(X = x)$ or $\p(X = x)$.
+So the conditional PMF or PDF of $Y$ given $X = x$ is its [conditional density](random-variables.qmd#def-cond-density).
+With $g(y) = y$,
+[the integral against the conditional density](random-variables.qmd#thm-cond-distribution-integral) turns @eq-cond-expectation into an integral of $y$ times that conditional density,
+with the same absolute convergence.
+That integral is a sum against counting measure, which gives @eq-cond-expectation-discrete,
+and an ordinary integral against Lebesgue measure, which gives @eq-cond-expectation-continuous.
+
+:::

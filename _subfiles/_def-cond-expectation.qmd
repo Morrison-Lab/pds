@@ -10,6 +10,10 @@
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/def-cond-expectation/_cor-cond-expectation-pmf-pdf.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/def-cond-expectation/_exm-cond-mixed.qmd >}}
 
 {{< slidebreak >}}

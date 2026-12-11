@@ -23,11 +23,11 @@ $$
 \ba
 \E{g(X)\,h(X, Y) \mid X = x}
 &= \sum_{y \in \rangef{Y}} g(x)\,h(x, y) \cd \P(Y = y \mid X = x)
-&& \text{(definition of conditional expectation)} \\
+&& \text{(conditional expectation of a function, as a sum)} \\
 &= g(x) \sum_{y \in \rangef{Y}} h(x, y) \cd \P(Y = y \mid X = x)
 && \text{(} g(x) \text{ does not depend on } y \text{)} \\
 &= g(x) \cd \E{h(X, Y) \mid X = x}
-&& \text{(definition of conditional expectation)}
+&& \text{(conditional expectation of a function, as a sum)}
 \ea
 $$
 
