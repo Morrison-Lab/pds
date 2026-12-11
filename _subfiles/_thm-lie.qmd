@@ -56,7 +56,7 @@ $\p(X = x,\, Y = y)$,
 counting measure for $X$, and Lebesgue measure for $Y$;
 its condition (b) holds because $\E{\abs{Y}} < \infty$.
 The sum runs over the $x$ with $\P(X = x) > 0$,
-where @def-cond-mixed defines the conditional density of $Y$
+where @def-cond-mixed defines the [conditional density](random-variables.qmd#def-cond-density) of $Y$
 and the continuous case of @cor-cond-expectation-pmf-pdf gives $\E{Y \mid X = x}$:
 
 $$

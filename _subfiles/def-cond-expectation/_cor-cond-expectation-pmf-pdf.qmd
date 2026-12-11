@@ -3,7 +3,7 @@
 
 Let $X$ and $Y$ be [jointly distributed random variables](random-variables.qmd#def-jointly-distributed),
 each [discrete](random-variables.qmd#def-discrete-rv) or [continuous](random-variables.qmd#def-continuous-rv),
-and $x$ a value at which the conditional PMF or [PDF](random-variables.qmd#def-cond-pdf) of $Y$ given $X = x$ is defined:
+and $x$ a value at which the [conditional PMF](random-variables.qmd#def-cond-pmf) or [PDF](random-variables.qmd#def-cond-pdf) of $Y$ given $X = x$ is defined:
 @def-cond-mixed when exactly one of $X$ and $Y$ is discrete,
 and otherwise the [conditional PMF](random-variables.qmd#def-cond-pmf) or the [conditional PDF](random-variables.qmd#def-cond-pdf).
 
