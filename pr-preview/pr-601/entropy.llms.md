@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 23:51:05 (PST)
+Last modified: 2026-12-11 00:13:04 (PST)
 
 # 1 Entropy and cross-entropy
 
@@ -26,13 +26,13 @@ Last modified: 2026-12-10 23:51:05 (PST)
 >
 > $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}-\log \mathbb{P}(X=x). \tag{1}$$
 >
-> The surprisal is also called the **self-information** [\[1, p. 73\]](#ref-goodfellow2016deep) or the **information content** [\[2, p. 49\]](#ref-bishop2006prml) of $x$. With base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), it is also called the **Shannon information content** of $x$ [\[3, Sec. 2.4\]](#ref-mackay2003information). With the natural logarithm, the surprisal is measured in [nats](https://morrison-lab.github.io/ids/entropy.html#def-nat), and with base 2 in [bits](https://morrison-lab.github.io/ids/entropy.html#def-bit). Evaluating ${\mathbb{s}\mathopen{}\left(\cdot\right)\mathclose{}}$ at the [random variable](random-variables.llms.md#def-random-variable) $X$ itself gives the random variable ${\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}$, whose value is ${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}}$ when $X = x$. The notation leaves the [probability mass function](random-variables.llms.md#def-pmf) of $X$ implicit.
+> The surprisal is also called the **self-information** [\[1, p. 73\]](#ref-goodfellow2016deep) or the **information content** [\[2, p. 49\]](#ref-bishop2006prml) of $x$. With base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), it is also called the **Shannon information content** of $x$ [\[3, Sec. 2.4\]](#ref-mackay2003information). With the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), the surprisal is measured in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat), and with [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2 in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Evaluating ${\mathbb{s}\mathopen{}\left(\cdot\right)\mathclose{}}$ at the [random variable](random-variables.llms.md#def-random-variable) $X$ itself gives the random variable ${\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}$, whose value is ${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}}$ when $X = x$. The notation leaves the [probability mass function](random-variables.llms.md#def-pmf) of $X$ implicit.
 
 > **NOTE:**
 >
 > **Example 1 (Surprisal of the values of a biased coin flip)**  
 >
-> Let $X$ be $1$ if one flip of a coin lands heads and $0$ if it lands tails, with $\mathbb{P}(X=1) = \tfrac{1}{4}$ and $\mathbb{P}(X=0) = \tfrac{3}{4}$. Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-power-base) 2, so that [surprisal](#def-surprisal) is measured in [bits](https://morrison-lab.github.io/ids/entropy.html#def-bit), the surprisal of the value $1$ (heads) is ${\mathbb{s}\mathopen{}\left(1\right)\mathclose{}} = -\log_2 \tfrac{1}{4} = 2$ bits, and the surprisal of the value $0$ (tails) is ${\mathbb{s}\mathopen{}\left(0\right)\mathclose{}} = -\log_2 \tfrac{3}{4} = \log_2 \tfrac{4}{3} \approx 0.415$ bits. For a fair coin, each value of $X$ has surprisal $-\log_2 \tfrac{1}{2} = 1$ bit.
+> Let $X$ be $1$ if one flip of a coin lands heads and $0$ if it lands tails, with $\mathbb{P}(X=1) = \tfrac{1}{4}$ and $\mathbb{P}(X=0) = \tfrac{3}{4}$. Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-power-base) 2, so that [surprisal](#def-surprisal) is measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), the surprisal of the value $1$ (heads) is ${\mathbb{s}\mathopen{}\left(1\right)\mathclose{}} = -\log_2 \tfrac{1}{4} = 2$ bits, and the surprisal of the value $0$ (tails) is ${\mathbb{s}\mathopen{}\left(0\right)\mathclose{}} = -\log_2 \tfrac{3}{4} = \log_2 \tfrac{4}{3} \approx 0.415$ bits. For a fair coin, each value of $X$ has surprisal $-\log_2 \tfrac{1}{2} = 1$ bit.
 
 > **NOTE:**
 >
@@ -119,7 +119,7 @@ Last modified: 2026-12-10 23:51:05 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (The base of the logarithm is a unit). With the natural logarithm, [entropy](#def-entropy) is measured in [*nats*](https://morrison-lab.github.io/ids/entropy.html#def-nat). With base 2, it is measured in [*bits*](https://morrison-lab.github.io/ids/entropy.html#def-bit). Changing the base multiplies every entropy by the same positive constant. It does not change which distribution has the larger entropy.
+> *Remark 2* (The base of the logarithm is a unit). With the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), [entropy](#def-entropy) is measured in [*nats*](https://morrison-lab.github.io/itds/entropy.html#def-nat). With [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2, it is measured in [*bits*](https://morrison-lab.github.io/itds/entropy.html#def-bit). Changing the base multiplies every entropy by the same positive constant. It does not change which distribution has the larger entropy.
 
 > **NOTE:**
 >
@@ -267,7 +267,7 @@ Last modified: 2026-12-10 23:51:05 (PST)
 >
 > $${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} = -n \cdot \tfrac{1}{n} \log \tfrac{1}{n} = \log n = -\log \Delta.$$
 >
-> Hence ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta = 0$, which equals ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 0$. The [density](random-variables.llms.md#def-pdf) of $X$ jumps at $0$ and $1$, so it is not [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), and [Theorem 6](#thm-entropy-quantization) does not apply as stated. Its conclusion still holds here, because the density takes one value on every bin. Measured in [bits](https://morrison-lab.github.io/ids/entropy.html#def-bit), with $n = 2^k$, the entropy is $k$. It tends to $\infty$ as $k$ grows [\[5\]](#ref-cover2006elements), Example 8.3.1, which agrees with [Corollary 1](#cor-entropy-quantization-diverges).
+> Hence ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta = 0$, which equals ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 0$. The [density](random-variables.llms.md#def-pdf) of $X$ jumps at $0$ and $1$, so it is not [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), and [Theorem 6](#thm-entropy-quantization) does not apply as stated. Its conclusion still holds here, because the density takes one value on every bin. Measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), with $n = 2^k$, the entropy is $k$. It tends to $\infty$ as $k$ grows [\[5\]](#ref-cover2006elements), Example 8.3.1, which agrees with [Corollary 1](#cor-entropy-quantization-diverges).
 
 > **NOTE:**
 >
@@ -285,7 +285,7 @@ Last modified: 2026-12-10 23:51:05 (PST)
 >
 > **Example 8 (Surprisal of a fair coin’s values under a biased coin’s mass function)**  
 >
-> Let $X$ be a fair coin flip, with $X = 1$ for heads and $X = 0$ for tails, so $X$ has [mass function](random-variables.llms.md#def-pmf) $p$ with $p(1) = p(0) = \tfrac{1}{2}$. Let $q$ be the mass function of the biased coin in [Example 1](#exm-surprisal-coin), with $q(1) = \tfrac{1}{4}$ and $q(0) = \tfrac{3}{4}$. Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-power-base) 2, so that [surprisal](#def-surprisal) is measured in [bits](https://morrison-lab.github.io/ids/entropy.html#def-bit), the [surprisal under](#def-surprisal-under) $q$ of the two values is
+> Let $X$ be a fair coin flip, with $X = 1$ for heads and $X = 0$ for tails, so $X$ has [mass function](random-variables.llms.md#def-pmf) $p$ with $p(1) = p(0) = \tfrac{1}{2}$. Let $q$ be the mass function of the biased coin in [Example 1](#exm-surprisal-coin), with $q(1) = \tfrac{1}{4}$ and $q(0) = \tfrac{3}{4}$. Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-power-base) 2, so that [surprisal](#def-surprisal) is measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), the [surprisal under](#def-surprisal-under) $q$ of the two values is
 >
 > $$\begin{aligned}
 > {\mathbb{s}_{q}\mathopen{}\left(1\right)\mathclose{}} &= -\log_2 \tfrac{1}{4} = 2 \text{ bits}, \\
@@ -671,7 +671,7 @@ Last modified: 2026-12-10 23:51:05 (PST)
 >
 > **Example 12 (Swapping the two coins)**  
 >
-> Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{1}{4}, \tfrac{3}{4})$ from [Example 11](#exm-cross-entropy), which found the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = 2 - \tfrac{1}{2} \log_2 3 \approx 1.208$ [bits](https://morrison-lab.github.io/ids/entropy.html#def-bit). Swapping the coins, with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2,
+> Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{1}{4}, \tfrac{3}{4})$ from [Example 11](#exm-cross-entropy), which found the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = 2 - \tfrac{1}{2} \log_2 3 \approx 1.208$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Swapping the coins, with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2,
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}} &= -\tfrac{1}{4} \log_2 \tfrac{1}{2} - \tfrac{3}{4} \log_2 \tfrac{1}{2} \\
@@ -778,7 +778,7 @@ Last modified: 2026-12-10 23:51:05 (PST)
 > >
 > > Find the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) $m$ of $p$ and $q$ first, as in [Definition 8](#def-js-divergence), then use [Theorem 11](#thm-kl-divergence-discrete) for each of the two [KL divergences](#def-kl-divergence) from $m$.
 >
-> Compute the [Jensen–Shannon divergence](#def-js-divergence) ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ in [bits](https://morrison-lab.github.io/ids/entropy.html#def-bit).
+> Compute the [Jensen–Shannon divergence](#def-js-divergence) ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit).
 
 > **NOTE:**
 >
@@ -890,7 +890,7 @@ Last modified: 2026-12-10 23:51:05 (PST)
 > \end{aligned}
 > \tag{21}$$
 >
-> The two coins of [Example 15](#exm-js-divergence-coins) share both outcomes, and their [Jensen–Shannon divergence](#def-js-divergence), about $0.147$ [bits](https://morrison-lab.github.io/ids/entropy.html#def-bit), is well below the $1$-bit ceiling in [Theorem 15](#thm-js-divergence-bound).
+> The two coins of [Example 15](#exm-js-divergence-coins) share both outcomes, and their [Jensen–Shannon divergence](#def-js-divergence), about $0.147$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), is well below the $1$-bit ceiling in [Theorem 15](#thm-js-divergence-bound).
 
 > **NOTE:**
 >

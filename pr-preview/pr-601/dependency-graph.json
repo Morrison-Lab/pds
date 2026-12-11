@@ -74,24 +74,24 @@
  ],
  "nodes": [
   {
-   "id": "ids/entropy#def-bit",
-   "site": "ids",
+   "id": "itds/entropy#def-bit",
+   "site": "itds",
    "page": "entropy",
    "div": "def-bit",
    "kind": "def",
    "title": "bit",
    "external": true,
-   "url": "https://morrison-lab.github.io/ids/entropy.html#def-bit"
+   "url": "https://morrison-lab.github.io/itds/entropy.html#def-bit"
   },
   {
-   "id": "ids/entropy#def-nat",
-   "site": "ids",
+   "id": "itds/entropy#def-nat",
+   "site": "itds",
    "page": "entropy",
    "div": "def-nat",
    "kind": "def",
    "title": "nat",
    "external": true,
-   "url": "https://morrison-lab.github.io/ids/entropy.html#def-nat"
+   "url": "https://morrison-lab.github.io/itds/entropy.html#def-nat"
   },
   {
    "id": "lads/linear-algebra-cholesky#def-block-matrix",
@@ -712,6 +712,16 @@
    "title": "logarithm",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm"
+  },
+  {
+   "id": "mds/algebra-exponentials#def-natural-log",
+   "site": "mds",
+   "page": "algebra-exponentials",
+   "div": "def-natural-log",
+   "kind": "def",
+   "title": "natural log",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log"
   },
   {
    "id": "mds/algebra-polynomials#def-even-function",
@@ -4489,15 +4499,19 @@
   ],
   [
    "pds/entropy#def-surprisal",
-   "ids/entropy#def-bit"
+   "itds/entropy#def-bit"
   ],
   [
    "pds/entropy#def-surprisal",
-   "ids/entropy#def-nat"
+   "itds/entropy#def-nat"
   ],
   [
    "pds/entropy#def-surprisal",
    "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "pds/entropy#def-surprisal",
+   "mds/algebra-exponentials#def-natural-log"
   ],
   [
    "pds/entropy#def-surprisal",
