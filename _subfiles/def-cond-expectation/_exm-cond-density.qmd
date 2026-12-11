@@ -4,7 +4,7 @@
 <!-- no-figure: the conditional densities are two uniform densities, read off one line each -->
 
 In the [coin flip and waiting time example](random-variables.qmd#exm-joint-density-mass),
-$X$ is discrete and $Y$ is continuous,
+$X$ is [discrete](random-variables.qmd#def-discrete-rv) and $Y$ is [continuous](random-variables.qmd#def-continuous-rv),
 so take [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) for $\measure$
 and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) for $\measureb$.
 The [joint density-mass function](random-variables.qmd#def-joint-density-mass) is then a [density with respect to](random-variables.qmd#def-density-measure) $\measure \otimes \measureb$,
