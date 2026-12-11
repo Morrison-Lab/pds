@@ -8,7 +8,7 @@ let $A = \set{1, 2}$, as in @exm-distribution,
 and let $g(x) = \indicp{x \in A}$, the [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $A$.
 The function $g$ is non-negative,
 so its [integral against the distribution](#def-distribution-integral) of $X$ is the supremum in the [integral of a non-negative function](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg),
-over ways of splitting $\reals$ into finitely many disjoint pieces $A_1, \ldots, A_n$.
+over ways of splitting $\reals$ into finitely many disjoint pieces $\dsn{A}$.
 
 The infimum of $g$ on a piece is $1$ when the piece lies inside $A$ and $0$ otherwise,
 so each sum in that supremum is the total probability of the pieces inside $A$,
