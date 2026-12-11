@@ -51,6 +51,11 @@ jobs:
       # (d-morrison/macros), is public, so the review workflow's
       # anonymous-clone notice is harmless.
       # Remove this if a private submodule is ever added.
+      # Second exception: preview.yml names docx in `formats` (pds#609), so on
+      # every content pull request gha's preview prints a notice that
+      # docx-tracked-changes adds the docx render. The notice reports the
+      # intended setting, not a defect (pds#608, run 48862070526).
       allow-patterns: |
         SUBMODULES_TOKEN is empty; cloning submodules anonymously
+        docx-tracked-changes is on, so the preview renders docx
     #   levels: 'warning,failure'              # skip notices
