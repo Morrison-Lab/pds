@@ -26,7 +26,7 @@ $$
 \\&= \sum_{y \in \rangef{Y}} y \cd \P(Y=y) && \text{(law of total probability over } X \text{)}
 \\&= \E{Y} && \text{(expectation of a discrete random variable)}
 \ea
-$$
+$$ {#eq-lie-discrete-proof}
 
 **Continuous case.**
 When $X$ and $Y$ are continuous:
@@ -47,7 +47,7 @@ $$
 \\&= \E{Y}
 && \text{(expectation of a continuous random variable)}
 \ea
-$$
+$$ {#eq-lie-continuous-proof}
 
 **Mixed case, $X$ discrete and $Y$ continuous.**
 With the [joint density-mass function](random-variables.qmd#def-joint-density-mass)

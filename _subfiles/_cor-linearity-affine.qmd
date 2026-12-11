@@ -29,7 +29,7 @@ $$
 &= a\E{X} + c
 && \text{(simplify)}
 \ea
-$$
+$$ {#eq-linearity-affine-proof}
 
 Splitting the integral is valid because both pieces converge absolutely:
 the first because $\E{X}$ is defined,

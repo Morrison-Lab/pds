@@ -21,7 +21,7 @@ $$
 &= \frac{91}{6}
 && \text{(} 1 + 4 + 9 + 16 + 25 + 36 = 91 \text{)}
 \ea
-$$
+$$ {#eq-moment-exm-die-mean}
 
 <!-- no-figure: the example computes single numbers, not data -->
 

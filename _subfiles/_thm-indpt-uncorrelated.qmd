@@ -54,7 +54,7 @@ $$
 &= \E{X} \cd \E{Y}
 && \text{(expectation as the integral of } x \text{ times a density)}
 \ea
-$$
+$$ {#eq-indpt-uncorrelated-proof}
 
 Finally, by the [alternative formula for covariance](#thm-alt-cov):
 

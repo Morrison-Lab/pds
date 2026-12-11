@@ -25,6 +25,6 @@ $$
 &= \frac{\gammafn(\shape + k)}{\gammafn(\shape) \, \rate^k}
 && (\rate^{\shape} / \rate^{\shape + k} = \rate^{-k})
 \ea
-$$
+$$ {#eq-gamma-moments-proof}
 
 :::

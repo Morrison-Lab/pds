@@ -11,7 +11,7 @@ It is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#
 with respect to the [distribution](random-variables.qmd#def-distribution) of $X$,
 the measure that gives each set $A$ the probability $\Pr(X \in A)$:
 
-$$\E{X} \eqdef \int_{\reals} x \, \Pr(X \in dx)$$
+$$\E{X} \eqdef \int_{\reals} x \, \Pr(X \in dx)$$ {#eq-expectation}
 
 The expectation is defined
 only when this integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable),
