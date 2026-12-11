@@ -32,7 +32,7 @@ Even so,
 a [random variable](random-variables.qmd#def-random-variable) $X$
 [uniformly distributed](random-variables.qmd#def-uniform) on $[0, 1]$
 has [density](random-variables.qmd#def-pdf) $\p(X = x) = 1$ there,
-and the continuous case of @cor-expectation-pmf-pdf gives
+and the [continuous](random-variables.qmd#def-continuous-rv) case of @cor-expectation-pmf-pdf gives
 
 $$
 \ba
