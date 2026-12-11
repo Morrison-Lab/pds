@@ -9,7 +9,7 @@ and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measur
 The **integral of $g$ against the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$**
 is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$
 with respect to the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$,
-written:
+and we write the following for it:
 
 $$\int_{\rangef{Y}} g(y) \, \Pr(Y \in dy \given X = x)$$ {#eq-cond-distribution-integral-notation}
 

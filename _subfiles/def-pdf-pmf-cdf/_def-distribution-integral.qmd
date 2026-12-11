@@ -9,7 +9,7 @@ and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measur
 The [distribution](#def-distribution) of $X$ is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on $\reals$.
 The **integral of $g$ against the distribution of $X$**
 is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to that measure,
-written:
+and we write the following for it:
 
 $$\int_{\reals} g(x) \, \Pr(X \in dx)$$ {#eq-distribution-integral}
 
