@@ -39,8 +39,12 @@ jobs:
         any::tibble
         any::xml2
       tinytex: true
-      # One bare `quarto render` of every declared format, as before.
-      formats: ''
+      # One process for every declared format ran Deno out of its 12 GB heap
+      # on pds#608's preview (run 48786590708, exit 133). Render html, slides
+      # and docx in one process, then each PDF in its own, as mds does
+      # (https://github.com/Morrison-Lab/gha/issues/1170).
+      formats: 'html revealjs docx'
+      per-file-formats: pdf
       timezone: America/Los_Angeles
       freeze-cache: true
       checkout-submodules: true
