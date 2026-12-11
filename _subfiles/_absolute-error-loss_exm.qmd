@@ -1,0 +1,9 @@
+:::{#exm-absolute-error-loss}
+#### Absolute error loss for one prediction
+
+For the true value $y = 2$ and the prediction $\hy = 7$,
+the [absolute error loss](#def-absolute-error-loss) is
+
+$$\abs{2 - 7} = 5.$$
+
+:::
