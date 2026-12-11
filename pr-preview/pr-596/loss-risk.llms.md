@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 23:05:58 (PST)
+Last modified: 2026-12-10 23:35:23 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -36,7 +36,7 @@ Last modified: 2026-12-10 23:05:58 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Loss function)** A **loss function** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $L$ from [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(y, \hat y)$ to $[0, \infty)$ whose [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) $L(y, \hat y)$ is the cost of [predicting](#def-prediction) $\hat y$ when the true value is $y$ [\[1\]](#ref-wikipedia_loss_function).
+> **Definition 2 (Loss function)** A **loss function** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $L$ from [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(y, \hat y)$ to $[0, \infty)$ whose [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) ${L\mathopen{}\left(y, \hat y\right)\mathclose{}}$ is the cost of [predicting](#def-prediction) $\hat y$ when the true value is $y$ [\[1\]](#ref-wikipedia_loss_function).
 
 > **NOTE:**
 >
