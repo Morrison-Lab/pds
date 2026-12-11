@@ -1,0 +1,42 @@
+:::{#exm-cond-density}
+#### The waiting time, given the coin flip
+
+<!-- no-figure: the conditional densities are two uniform densities, read off one line each -->
+
+In the [coin flip and waiting time example](random-variables.qmd#exm-joint-density-mass),
+$X$ is discrete and $Y$ is continuous,
+so take [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) for $\measure$
+and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) for $\measureb$.
+The [joint density-mass function](random-variables.qmd#def-joint-density-mass) is then a density with respect to $\measure \otimes \measureb$,
+and its integral over $y$ at $x = 1$ is:
+
+$$
+\ba
+\p(X = 1)
+&= \int_{0}^{2} \tfrac{1}{4}\,dv
+&& \text{(the joint density is } \tfrac{1}{4} \text{ on } [0, 2] \text{ and } 0 \text{ elsewhere)} \\
+&= \tfrac{1}{4} \cd 2
+&& \text{(integral of a constant over an interval)} \\
+&= \tfrac{1}{2}
+&& \text{(multiply)}
+\ea
+$$ {#eq-cond-density-coin-marginal}
+
+So, by @def-cond-density,
+the conditional density of $Y$ given $X = 1$ is:
+
+$$
+\ba
+\p(Y = y \given X = 1)
+&= \frac{1/4}{1/2}
+&& \text{(divide the joint density by } \p(X = 1) \text{, for } y \in [0, 2] \text{)} \\
+&= \tfrac{1}{2}
+&& \text{(divide)}
+\ea
+$$ {#eq-cond-density-coin}
+
+for $y \in [0, 2]$, and $0$ elsewhere:
+given $X = 1$, $Y$ is uniform on $[0, 2]$.
+The same steps at $x = 0$ give the density $1$ on $[0, 1]$.
+
+:::

@@ -11,3 +11,19 @@
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/def-cond-expectation/_exm-cond-pdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_def-cond-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_exm-cond-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_def-cond-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_exm-cond-distribution.qmd >}}

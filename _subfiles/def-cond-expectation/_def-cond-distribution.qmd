@@ -1,0 +1,11 @@
+:::{#def-cond-distribution}
+#### Conditional distribution
+
+Let $X$, $Y$, $\measureb$ and $x$ be as in @def-cond-density.
+The **conditional distribution** of $Y$ given $X = x$
+is the [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) that gives each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \rangef{Y}$
+the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of the [conditional density](#def-cond-density) over $A$:
+
+$$\Pr(Y \in A \given X = x) \eqdef \int_{A} \p(Y = y \given X = x)\,d\measureb(y)$$ {#eq-cond-distribution}
+
+:::

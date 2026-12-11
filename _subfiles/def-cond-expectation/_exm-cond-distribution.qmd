@@ -1,0 +1,20 @@
+:::{#exm-cond-distribution}
+#### The chance of a short wait, given the coin flip
+
+<!-- no-figure: one probability, the integral of a constant over an interval -->
+
+In @exm-cond-density, given $X = 1$ the [conditional density](#def-cond-density) of $Y$ is $\tfrac{1}{2}$ on $[0, 2]$.
+So, by @def-cond-distribution,
+the probability that $Y$ is at most $1$, given $X = 1$, is:
+
+$$
+\ba
+\Pr(Y \in [0, 1] \given X = 1)
+&= \int_{0}^{1} \tfrac{1}{2}\,dy
+&& \text{(conditional distribution; the conditional density is } \tfrac{1}{2} \text{ on } [0, 1] \text{)} \\
+&= \tfrac{1}{2}
+&& \text{(integral of a constant over an interval)}
+\ea
+$$ {#eq-cond-distribution-coin}
+
+:::
