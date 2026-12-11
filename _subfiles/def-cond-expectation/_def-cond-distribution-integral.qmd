@@ -1,6 +1,8 @@
 :::{#def-cond-distribution-integral}
 #### Integral against a conditional distribution
-<!-- check-definition-expectation: allow: this notation is what the expectation is defined from, so it cannot be written as one -->
+
+<!-- check-definition-expectation: allow -->
+<!-- This notation is what the expectation is defined from, so it cannot be written as one. -->
 
 Let $X$, $Y$, $\measureb$ and $x$ be as in @def-cond-density,
 and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\rangef{Y}$.
