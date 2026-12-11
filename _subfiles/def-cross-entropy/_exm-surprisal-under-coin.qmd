@@ -7,7 +7,7 @@ Let $X$ be a fair coin flip, with $X = 1$ for heads and $X = 0$ for tails,
 so $X$ has [mass function](random-variables.qmd#def-pmf) $p$ with $p(1) = p(0) = \tfrac{1}{2}$.
 Let $q$ be the mass function of the biased coin in @exm-surprisal-coin, with $q(1) = \tfrac{1}{4}$ and $q(0) = \tfrac{3}{4}$.
 Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-power-base) 2,
-so that [surprisal](#def-surprisal) is measured in [bits](https://morrison-lab.github.io/ids/entropy.html#def-bit),
+so that [surprisal](#def-surprisal) is measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit),
 the [surprisal under $q$](#def-surprisal-under) of the two values is
 
 $$
