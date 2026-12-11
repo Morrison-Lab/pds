@@ -1,8 +1,10 @@
 :::{#def-loss-function}
 #### Loss function
 
-A **loss function** $L(y, \hy)$ is a rule that gives a number that is 0 or larger:
-the cost of [predicting](#def-prediction) $\hy$ when the true value is $y$
+A **loss function** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\loss$
+from [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(y, \hy)$ to $[0, \infty)$
+whose [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) $\lossf{y, \hy}$ is the cost of [predicting](#def-prediction) $\hy$
+when the true value is $y$
 [@wikipedia_loss_function].
 
 :::
