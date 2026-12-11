@@ -23,7 +23,7 @@ $$
  + c\int_{x \in \rangef{X}} \p(X=x)\,dx
 && \text{(linearity of the integral)} \\
 &= a\E{X} + c\int_{x \in \rangef{X}} \p(X=x)\,dx
-&& \text{(definition of expectation)} \\
+&& \text{(expectation of a continuous random variable)} \\
 &= a\E{X} + c \cd 1
 && \text{(a density integrates to 1)} \\
 &= a\E{X} + c

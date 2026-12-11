@@ -2,24 +2,41 @@
 #### Expectation, expected value, population mean
 
 The **expectation**, **expected value**, or **population mean** of a
-*discrete* random variable $X$, denoted $\E{X}$, $\mean(X)$, or $\mean_X$,
+[random variable](random-variables.qmd#def-random-variable) $X$, denoted $\E{X}$, $\mean(X)$, or $\mean_X$,
 is the mean of $X$'s possible values
 [@wikipedia_expected_value],
-weighted by the [probability mass function](random-variables.qmd#def-pmf) of those values:
+each weighted by the [probability](probability-basics.qmd#def-probability) that $X$ lands near it.
+It is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $x$
+with respect to the [distribution](random-variables.qmd#def-distribution) of $X$,
+the measure that gives each set $A$ the probability $\Pr(X \in A)$:
 
-$$\E{X} \eqdef \sum_{x \in \rangef{X}} x \cdot \P(X=x)$$
+$$\E{X} \eqdef \int_{\reals} x \, \Pr(X \in dx)$$
 
-The **expectation** of a *continuous* random variable $X$
-with [probability density function](random-variables.qmd#def-pdf) $\p(X=x)$
-is the mean of $X$'s possible values, weighted by that density:
-
-$$\E{X} \eqdef \int_{x\in \rangef{X}} x \cdot \p(X=x)\,dx$$
-
-In both cases, the expectation is defined
-only when the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) or [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable),
+The expectation is defined
+only when this integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable),
 that is, when it is finite with $\abs{x}$ in place of $x$.
 
 :::
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-expectation/_exm-expectation-constant.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-expectation/_thm-expectation-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-expectation/_exm-expectation-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-expectation/_cor-expectation-pmf-pdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-expectation/_exm-expectation-uniform.qmd >}}
 
 {{< slidebreak >}}
 

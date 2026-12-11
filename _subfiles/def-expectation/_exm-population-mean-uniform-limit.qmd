@@ -32,13 +32,13 @@ Even so,
 a [random variable](random-variables.qmd#def-random-variable) $X$
 [uniformly distributed](random-variables.qmd#def-uniform) on $[0, 1]$
 has [density](random-variables.qmd#def-pdf) $\p(X = x) = 1$ there,
-and @def-expectation gives
+and the continuous case of @cor-expectation-pmf-pdf gives
 
 $$
 \ba
 \E{X}
 &= \int_0^1 x \cd 1 \,dx
-&& \text{(definition of expectation, with density } 1 \text{)}
+&& \text{(expectation of a continuous random variable, with density } 1 \text{)}
 \\&= \frac{1}{2}
 && \text{(integrate)}
 \ea

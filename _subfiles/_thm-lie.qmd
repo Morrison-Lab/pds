@@ -13,7 +13,7 @@ $$\E{Y} = \E{\E{Y \mid X}}$$
 
 **Discrete case.**
 When $X$ and $Y$ are discrete,
-applying @def-expectation to $\E{\E{Y \mid X}}$
+applying the discrete case of [the formula for the expectation](expectation.qmd#cor-expectation-pmf-pdf) to $\E{\E{Y \mid X}}$
 and then the [law of total probability](probability-basics.qmd#thm-total-prob-conditional)
 applied to the countable partition $\{X = x : x \in \rangef{X}\}$:
 
@@ -24,7 +24,7 @@ $$
 \\&= \sum_{x \in \rangef{X}} \paren{\sum_{y \in \rangef{Y}} y \cd \P(Y=y \mid X=x)} \cd \P(X=x) && \text{(definition of conditional expectation } \E{Y \mid X=x} \text{)}
 \\&= \sum_{y \in \rangef{Y}} y \cd \sum_{x \in \rangef{X}} \P(Y=y \mid X=x) \cd \P(X=x) && \text{(exchange order of summation: Fubini, since } \E{\abs{Y}} < \infty \text{)}
 \\&= \sum_{y \in \rangef{Y}} y \cd \P(Y=y) && \text{(law of total probability over } X \text{)}
-\\&= \E{Y} && \text{(definition of expectation of } Y \text{)}
+\\&= \E{Y} && \text{(expectation of a discrete random variable)}
 \ea
 $$
 
@@ -45,7 +45,7 @@ $$
 \\&= \int_{y \in \rangef{Y}} y \cd \p(Y=y)\, dy
 && \text{(marginal density from a joint density)}
 \\&= \E{Y}
-&& \text{(definition of expectation)}
+&& \text{(expectation of a continuous random variable)}
 \ea
 $$
 

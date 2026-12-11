@@ -26,7 +26,7 @@ $$
 \ba
 \E{T}
 &= \int_{u=0}^{\infty} u\,\pdf(u)\,du
-&& \text{(definition of expectation; } T \ge 0 \text{)}\\
+&& \text{(expectation of a continuous random variable; } T \ge 0 \text{)}\\
 &= \int_{u=0}^{\infty}\paren{\int_{t=0}^{u} 1\,dt}\pdf(u)\,du
 && \text{(} u = \textstyle\int_0^u 1\,dt \text{)}\\
 &= \int_{u=0}^{\infty}\int_{t=0}^{u} \pdf(u)\,dt\,du

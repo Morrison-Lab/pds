@@ -10,7 +10,7 @@ $$
 \ba
 \E{Y}
 &= \sum_{y \in \set{1, 2, 3, 4, 5, 6}} y \cd \P(Y=y)
-&& \text{(definition of expectation for discrete r.v.)}\\
+&& \text{(expectation of a discrete random variable)}\\
 &= \paren{1 + 2 + 3 + 4 + 5 + 6} \cd \frac{1}{6}
 && \text{(every weight is } 1/6 \text{)}\\
 &= \frac{21}{6}

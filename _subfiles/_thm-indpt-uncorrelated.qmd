@@ -50,9 +50,9 @@ $$
 &= \int_{\rangef{X}} x\,f_X(x)\paren{\int_{\rangef{Y}} y\,f_Y(y)\,d\measure_Y(y)}\,d\measure_X(x)
 && \text{(} x\,f_X(x) \text{ does not depend on } y \text{)} \\
 &= \int_{\rangef{X}} x\,f_X(x) \cd \E{Y}\,d\measure_X(x)
-&& \text{(definition of expectation)} \\
+&& \text{(expectation as the integral of } x \text{ times a density)} \\
 &= \E{X} \cd \E{Y}
-&& \text{(definition of expectation)}
+&& \text{(expectation as the integral of } x \text{ times a density)}
 \ea
 $$
 

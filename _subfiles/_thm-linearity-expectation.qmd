@@ -34,7 +34,7 @@ $$
 &= a\sum_{x \in \rangef{X}} x \cd \P(X=x) + b\sum_{y \in \rangef{Y}} y \cd \P(Y=y) + c
 && \text{(marginalize: countable additivity)}\\
 &= a\E{X} + b\E{Y} + c
-&& \text{(definition of expectation)}
+&& \text{(expectation of a discrete random variable)}
 \ea
 $$
 

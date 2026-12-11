@@ -19,7 +19,7 @@ $$
 \ba
 \E{X}
 &= \int_{-\infty}^{\infty} x \, {\p_{\text{mix}}}(x)\,dx
-&& \text{(definition of expectation)} \\
+&& \text{(expectation of a continuous random variable)} \\
 &= \int_{-\infty}^{\infty} x \sumto{c}{K} w_c \, {\p_c}(x)\,dx
 && \text{(definition of a mixture)} \\
 &= \sumto{c}{K} w_c \int_{-\infty}^{\infty} x \, {\p_c}(x)\,dx
@@ -29,6 +29,6 @@ $$
 \ea
 $$
 
-The first step is the [definition of expectation](expectation.qmd#def-expectation).
+The first step is the [expectation of a continuous random variable](expectation.qmd#cor-expectation-pmf-pdf).
 
 :::

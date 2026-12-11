@@ -1,0 +1,29 @@
+:::{#cor-expectation-pmf-pdf}
+#### The expectation of a discrete or continuous random variable is a sum or an integral
+
+**Discrete case.**
+If $X$ is a [discrete random variable](random-variables.qmd#def-discrete-rv),
+then its expectation is the sum of its values, each weighted by its [PMF](random-variables.qmd#def-pmf):
+
+$$\E{X} = \sum_{x \in \rangef{X}} x \cd \P(X=x)$$ {#eq-expectation-discrete}
+
+**Continuous case.**
+If $X$ is a [continuous random variable](random-variables.qmd#def-continuous-rv) with [PDF](random-variables.qmd#def-pdf) $\p(X=x)$,
+then its expectation is the integral of its values, each weighted by its density:
+
+$$\E{X} = \int_{x \in \rangef{X}} x \cd \p(X=x)\,dx$$ {#eq-expectation-continuous}
+
+In each case, the expectation is defined exactly when the sum or integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
+
+:::
+
+::: proof
+
+In the discrete case, the PMF is a [density with respect to counting measure](random-variables.qmd#prp-pmf-density-counting) on $\rangef{X}$,
+and an [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg) is a sum.
+In the continuous case, the PDF is a density with respect to Lebesgue measure,
+and the Lebesgue integral agrees with the Riemann integral whenever the Riemann integral exists
+([PMFs and PDFs differ in the reference measure](random-variables.qmd#rem-pmf-pdf-reference-measures)).
+In both cases, @thm-expectation-density gives the formula and the condition for absolute convergence.
+
+:::
