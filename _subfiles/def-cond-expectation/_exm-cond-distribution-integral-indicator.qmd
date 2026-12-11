@@ -4,10 +4,10 @@
 <!-- no-figure: one integral of an indicator function, whose value is one probability -->
 
 In @exm-cond-distribution, given $X = 1$,
-the probability that $Y$ is in $[0, 1]$ is $\tfrac{1}{2}$.
+the [probability](probability-basics.qmd#def-probability) that $Y$ is in $[0, 1]$ is $\tfrac{1}{2}$.
 Let $g(y) = \indicp{y \in [0, 1]}$, the [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $[0, 1]$.
 As in @exm-distribution-integral,
-the [integral](#def-cond-distribution-integral) of an indicator against the conditional distribution is the probability of its set,
+the [integral](#def-cond-distribution-integral) of an [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the [conditional distribution](#def-cond-distribution) is the probability of its [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set),
 here under the conditional distribution:
 
 $$
