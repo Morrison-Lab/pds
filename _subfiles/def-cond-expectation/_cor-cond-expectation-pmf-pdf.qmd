@@ -27,14 +27,14 @@ In each case, the conditional expectation is defined exactly when the sum or int
 
 Take [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference measure for each discrete variable
 and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) for each continuous one.
-The joint PMF, [joint PDF](random-variables.qmd#def-joint-pdf) or [joint density-mass function](random-variables.qmd#def-joint-density-mass) of $X$ and $Y$
+The [joint PMF](random-variables.qmd#def-joint-pmf), [joint PDF](random-variables.qmd#def-joint-pdf) or [joint density-mass function](random-variables.qmd#def-joint-density-mass) of $X$ and $Y$
 is then a [density](random-variables.qmd#def-density-measure) of their [joint distribution](random-variables.qmd#def-joint-distribution) with respect to the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure),
-and its integral over $y$ is $\P(X = x)$ or $\p(X = x)$.
-So the conditional PMF or PDF of $Y$ given $X = x$ is its [conditional density](random-variables.qmd#def-cond-density).
+and its [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $y$ is $\P(X = x)$ or $\p(X = x)$.
+So the [conditional PMF](random-variables.qmd#def-cond-pmf) or [PDF](random-variables.qmd#def-cond-pdf) of $Y$ given $X = x$ is its [conditional density](random-variables.qmd#def-cond-density).
 With $g(y) = y$,
 [the integral against the conditional density](random-variables.qmd#thm-cond-distribution-integral) turns @eq-cond-expectation into an integral of $y$ times that conditional density,
-with the same absolute convergence.
-That integral is a sum against counting measure, which gives @eq-cond-expectation-discrete,
+and one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does.
+That integral is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) against counting measure, which gives @eq-cond-expectation-discrete,
 and an ordinary integral against Lebesgue measure, which gives @eq-cond-expectation-continuous.
 
 :::

@@ -26,7 +26,7 @@ $$
 \\&= \sum_{y \in \rangef{Y}} y \cd \P(Y=y \mid Z=z) && \text{(law of total probability given } Z=z \text{)}
 \\&= \E{Y \mid Z=z} && \text{(conditional expectation of a discrete } Y \text{ given } Z=z \text{)}
 \ea
-$$
+$$ {#eq-conditional-lie-discrete-proof}
 
 **Continuous case.**
 
@@ -46,7 +46,7 @@ $$
 \\&= \E{Y \mid Z=z}
 && \text{(conditional expectation of a continuous } Y \text{ given } Z=z \text{)}
 \ea
-$$
+$$ {#eq-conditional-lie-continuous-proof}
 
 Since the two sides agree at every such $z$,
 they agree as random variables (functions of $Z$):
