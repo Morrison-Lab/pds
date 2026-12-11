@@ -1,0 +1,17 @@
+:::{#def-distribution-integral}
+#### Integral against a distribution
+
+Let $X$ be a [random variable](#def-random-variable),
+and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\reals$.
+The [distribution](#def-distribution) of $X$ is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on $\reals$.
+The **integral of $g$ against the distribution of $X$**
+is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to that measure,
+written:
+
+$$\int_{\reals} g(x) \, \Pr(X \in dx)$$ {#eq-distribution-integral}
+
+In this notation, $dx$ stands for a small set around $x$,
+so $\Pr(X \in dx)$ is the [probability](probability-basics.qmd#def-probability) that $X$ lands in that set,
+and the integral adds up $g(x)$ times these probabilities.
+
+:::

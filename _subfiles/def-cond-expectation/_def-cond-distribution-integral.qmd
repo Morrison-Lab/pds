@@ -1,0 +1,17 @@
+:::{#def-cond-distribution-integral}
+#### Integral against a conditional distribution
+
+Let $X$, $Y$, $\measureb$ and $x$ be as in @def-cond-density,
+and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\rangef{Y}$.
+The **integral of $g$ against the conditional distribution of $Y$ given $X = x$**
+is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$
+with respect to the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$,
+written:
+
+$$\int_{\rangef{Y}} g(y) \, \Pr(Y \in dy \given X = x)$$ {#eq-cond-distribution-integral-notation}
+
+As in the [integral against a distribution](#def-distribution-integral),
+$dy$ stands for a small set around $y$,
+and $\Pr(Y \in dy \given X = x)$ is the probability that $Y$ lands in that set, given $X = x$.
+
+:::

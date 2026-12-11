@@ -1,0 +1,23 @@
+:::{#exm-cond-distribution-integral-indicator}
+#### Integrating an indicator against the conditional distribution of the waiting time
+
+<!-- no-figure: one integral of an indicator function, whose value is one probability -->
+
+In @exm-cond-distribution, given $X = 1$,
+the probability that $Y$ is in $[0, 1]$ is $\tfrac{1}{2}$.
+Let $g(y) = \indicp{y \in [0, 1]}$, the [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $[0, 1]$.
+As in @exm-distribution-integral,
+the [integral](#def-cond-distribution-integral) of an indicator against the conditional distribution is the probability of its set,
+here under the conditional distribution:
+
+$$
+\ba
+\int_{\rangef{Y}} \indicp{y \in [0, 1]} \, \Pr(Y \in dy \given X = 1)
+&= \Pr(Y \in [0, 1] \given X = 1)
+&& \text{(integral of an indicator against a measure)} \\
+&= \tfrac{1}{2}
+&& \text{(the probability computed in the conditional distribution example)}
+\ea
+$$ {#eq-cond-distribution-integral-indicator}
+
+:::

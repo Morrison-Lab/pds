@@ -7,8 +7,8 @@ Let $X$ and $Y$ be [jointly distributed random variables](random-variables.qmd#d
 $h$ a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument),
 and $x$ a value at which the [conditional distribution](random-variables.qmd#def-cond-distribution) of $Y$ given $X = x$ is defined.
 The **conditional expectation** of $h(X, Y)$ given $X = x$
-is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $h(x, y)$
-with respect to the conditional distribution of $Y$ given $X = x$:
+is the [integral of $h(x, y)$ against the conditional distribution](random-variables.qmd#def-cond-distribution-integral)
+of $Y$ given $X = x$:
 
 $$\E{h(X, Y) \mid X = x} \eqdef \int_{\rangef{Y}} h(x, y) \, \Pr(Y \in dy \given X = x)$$ {#eq-cond-expectation-general}
 
