@@ -1,13 +1,13 @@
 :::{#cor-expectation-pmf-pdf}
 #### The expectation of a discrete or continuous random variable is a sum or an integral
 
-**Discrete case.**
+**Discrete case.** <!-- check-term-links: allow: case label, linked on the next line -->
 If $X$ is a [discrete random variable](random-variables.qmd#def-discrete-rv),
-then its expectation is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of its values, each weighted by its [PMF](random-variables.qmd#def-pmf):
+then its [expectation](#def-expectation) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of its values, each weighted by its [PMF](random-variables.qmd#def-pmf):
 
 $$\E{X} = \sum_{x \in \rangef{X}} x \cd \P(X=x)$$ {#eq-expectation-discrete}
 
-**Continuous case.** <!-- check-term-links: allow: case label; the next line links continuous random variable -->
+**Continuous case.** <!-- check-term-links: allow: case label, linked on the next line -->
 If $X$ is a [continuous random variable](random-variables.qmd#def-continuous-rv) with [PDF](random-variables.qmd#def-pdf) $\p(X=x)$,
 then its expectation is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its values, each weighted by its [density](random-variables.qmd#def-density-measure):
 

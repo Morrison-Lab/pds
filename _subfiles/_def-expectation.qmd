@@ -9,7 +9,7 @@ is the mean of $X$'s possible values
 each weighted by the [probability](probability-basics.qmd#def-probability) that $X$ lands near it.
 It is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $x$
 with respect to the [distribution](random-variables.qmd#def-distribution) of $X$,
-the measure that gives each set $A$ the probability $\Pr(X \in A)$:
+the [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) that gives each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ the probability $\Pr(X \in A)$:
 
 $$\E{X} \eqdef \int_{\reals} x \, \Pr(X \in dx)$$ {#eq-expectation}
 
