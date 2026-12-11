@@ -17,7 +17,8 @@ $$ {#eq-expectation-density}
 
 Let $A$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) for which $\set{X \in A}$ is an [event](probability-basics.qmd#def-event).
 The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the [distribution](random-variables.qmd#def-distribution) is $\Pr(X \in A)$,
-and so is its integral against $f_X \, d\measure$, because $f_X$ is a [density](random-variables.qmd#def-density-measure):
+and so is its integral against $f_X \, d\measure$,
+because $f_X$ is a [density](random-variables.qmd#def-density-measure):
 
 $$
 \ba

@@ -25,7 +25,8 @@ $$ {#eq-expectation-constant-split}
 
 Any other split has exactly one piece containing $c$,
 which contributes at most $c^{+} \cd 1 = c$,
-and every other piece contributes $0$, because its [probability](probability-basics.qmd#def-probability) is $0$.
+and every other piece contributes $0$,
+because its [probability](probability-basics.qmd#def-probability) is $0$.
 So the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) of the sums, the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg) of $x^{+}$, is $c$.
 The same steps with the [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) $x^{-} = \max(-x, 0)$ give $c^{-} = 0$.
 So, by @def-expectation:

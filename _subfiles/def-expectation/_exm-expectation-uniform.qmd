@@ -26,6 +26,7 @@ $$
 $$ {#eq-expectation-uniform}
 
 The [expectation](#def-expectation) is the midpoint of the [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval).
-The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), because $\abs{x} \le \max(\abs{\lowend}, \abs{\highend})$ on the interval.
+The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable),
+because $\abs{x} \le \max(\abs{\lowend}, \abs{\highend})$ on the interval.
 
 :::
