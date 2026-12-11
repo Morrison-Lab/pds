@@ -3,11 +3,12 @@
 
 <!-- no-figure: one value with probability one; there is no data, curve or model to plot -->
 
-Let $c > 0$ be a real number, and let $X$ take the value $c$ on every outcome.
-Then $\Pr(X \in A) = 1$ for every set $A$ that contains $c$,
+Let $c > 0$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers),
+and let $X$ take the value $c$ on every [outcome](probability-basics.qmd#def-outcome).
+Then $\Pr(X \in A) = 1$ for every [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $A$ that contains $c$,
 and $\Pr(X \in A) = 0$ for every set $A$ that does not.
 
-The positive part of $x$ is $x^{+} = \max(x, 0)$.
+The [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) of $x$ is $x^{+} = \max(x, 0)$.
 Split $\reals$ into $\set{c}$ and the rest, $\setdiff{\reals}{\set{c}}$.
 That split gives the sum:
 
@@ -24,13 +25,19 @@ $$ {#eq-expectation-constant-split}
 
 Any other split has exactly one piece containing $c$,
 which contributes at most $c^{+} \cd 1 = c$,
-and every other piece contributes $0$, because its probability is $0$.
-So the supremum of the sums, the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg) of $x^{+}$, is $c$.
-The same argument with the negative part $x^{-} = \max(-x, 0)$ gives $c^{-} = 0$.
+and every other piece contributes $0$, because its [probability](probability-basics.qmd#def-probability) is $0$.
+So the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) of the sums, the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg) of $x^{+}$, is $c$.
+The same steps with the [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) $x^{-} = \max(-x, 0)$ give $c^{-} = 0$.
 So, by @def-expectation:
 
 $$
-\E{X} = c - 0 = c
+\ba
+\E{X}
+&= c - 0
+&& \text{(integral of } x^{+} \text{ minus integral of } x^{-} \text{)} \\
+&= c
+&& \text{(subtract } 0 \text{)}
+\ea
 $$ {#eq-expectation-constant}
 
 :::

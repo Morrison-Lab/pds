@@ -7,7 +7,7 @@ Let $X$ be the number of heads in two fair coin flips,
 so $\rangef{X} = \set{0, 1, 2}$,
 with $\P(X = 0) = \tfrac{1}{4}$, $\P(X = 1) = \tfrac{1}{2}$ and $\P(X = 2) = \tfrac{1}{4}$.
 Let $\measure$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $\set{0, 1, 2}$.
-The [PMF](random-variables.qmd#def-pmf) $f_X(x) = \P(X = x)$ is a [density with respect to counting measure](random-variables.qmd#prp-pmf-density-counting) of the distribution of $X$,
+The [PMF](random-variables.qmd#def-pmf) $f_X(x) = \P(X = x)$ is a [density with respect to counting measure](random-variables.qmd#prp-pmf-density-counting) of the [distribution](random-variables.qmd#def-distribution) of $X$,
 so @thm-expectation-density applies:
 
 $$
