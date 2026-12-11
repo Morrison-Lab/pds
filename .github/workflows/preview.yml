@@ -43,7 +43,7 @@ jobs:
       install-package: false
       apt-packages: ''
       setup-chrome: false
-      # PDF handouts are part of the default render below, so TinyTeX is always needed.
+      # PDF handouts render with the `preview:pdf` label, so TinyTeX is always needed.
       tinytex: true
       # Quarto prints this for the `{ojs}` chunks the pages include from
       # `_subfiles/`. It says only that line numbers in OJS errors may be off,
@@ -51,11 +51,15 @@ jobs:
       allow-render-warnings: 'OJS block count mismatch'
       # `_quarto.yml` already selects the `website` profile by default.
       render-profile: ''
-      # One bare `quarto render` of every format the project declares (html,
-      # revealjs, pdf, docx), so slide decks are built in every preview. Never
-      # leave this empty: empty selects a legacy branch that renders html plus
-      # only the formats requested by `preview:*` labels.
-      formats: default
+      # html, the slide decks and docx render in one process. Never leave this
+      # empty: empty selects a legacy branch that renders html plus only the
+      # formats requested by `preview:*` labels.
+      formats: 'html revealjs docx'
+      # With the `preview:pdf` label, each PDF renders in its own Quarto
+      # process after the site render: one process for every format ran Deno
+      # out of its 12 GB heap on the last page of pds#608 (run 48786590708,
+      # exit 133), as it did in mds (mds#924, gha#2241).
+      per-file-formats: pdf
       timezone: America/Los_Angeles
       # Rebuild when this label is added or removed (it toggles highlighting below).
       extra-preview-labels: '["no-preview-highlights"]'
