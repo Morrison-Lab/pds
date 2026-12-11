@@ -1,0 +1,27 @@
+:::{#exm-expectation-density}
+#### Expected number of heads in two fair coin flips
+
+<!-- no-figure: a sum of three tabulated probabilities; there is no data, curve or model to plot -->
+
+Let $X$ be the number of heads in two fair coin flips,
+so $\rangef{X} = \set{0, 1, 2}$,
+with $\P(X = 0) = \tfrac{1}{4}$, $\P(X = 1) = \tfrac{1}{2}$ and $\P(X = 2) = \tfrac{1}{4}$.
+Let $\measure$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $\set{0, 1, 2}$.
+The [PMF](random-variables.qmd#def-pmf) $f_X(x) = \P(X = x)$ is a [density with respect to counting measure](random-variables.qmd#prp-pmf-density-counting) of the [distribution](random-variables.qmd#def-distribution) of $X$,
+so @thm-expectation-density applies:
+
+$$
+\ba
+\E{X}
+&= \int x \, f_X(x) \, d\measure(x)
+&& \text{(the expectation is the integral of } x \text{ times a density)} \\
+&= 0 \cd \tfrac{1}{4} + 1 \cd \tfrac{1}{2} + 2 \cd \tfrac{1}{4}
+&& \text{(an integral with respect to counting measure is a sum)} \\
+&= 1
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-expectation-density-coins}
+
+The second step is the [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg).
+
+:::

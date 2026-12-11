@@ -34,9 +34,9 @@ $$
 &= a\sum_{x \in \rangef{X}} x \cd \P(X=x) + b\sum_{y \in \rangef{Y}} y \cd \P(Y=y) + c
 && \text{(marginalize: countable additivity)}\\
 &= a\E{X} + b\E{Y} + c
-&& \text{(definition of expectation)}
+&& \text{(expectation of a discrete random variable)}
 \ea
-$$
+$$ {#eq-linearity-expectation-discrete-proof}
 
 Splitting and exchanging the sums is valid because the sums converge absolutely,
 since $\abs{ax + by + c} \le \abs{a}\abs{x} + \abs{b}\abs{y} + \abs{c}$

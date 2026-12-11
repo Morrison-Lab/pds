@@ -26,13 +26,13 @@ $$
 \ba
 \E{g(X)}
 &= \E{Y} && \text{(substitution } Y = g(X) \text{)}
-\\&= \sum_{y \in \rangef{Y}} y \cd \P(Y=y) && \text{(definition of expectation for discrete r.v.)}
+\\&= \sum_{y \in \rangef{Y}} y \cd \P(Y=y) && \text{(expectation of a discrete random variable)}
 \\&= \sum_{y \in \rangef{Y}} y \cd \sum_{\substack{x \in \rangef{X} \\ g(x) = y}} \P(X=x) && \text{(countable additivity over the disjoint events } \{X = x\} \text{)}
 \\&= \sum_{y \in \rangef{Y}} \sum_{\substack{x \in \rangef{X} \\ g(x) = y}} y \cd \P(X=x) && \text{(distribute } y \text{ into the inner sum)}
 \\&= \sum_{y \in \rangef{Y}} \sum_{\substack{x \in \rangef{X} \\ g(x) = y}} g(x) \cd \P(X=x) && \text{(} y = g(x) \text{ for every term of the inner sum)}
 \\&= \sum_{x \in \rangef{X}} g(x) \cd \P(X=x) && \text{(the groups partition } \rangef{X} \text{)}
 \ea
-$$
+$$ {#eq-lotus-discrete-proof}
 
 The last step regroups a possibly infinite sum,
 which is valid because $\E{g(X)}$ is defined only when the sum converges absolutely.
@@ -52,11 +52,11 @@ $$
 \ba
 \E{g(X)}
 &= \E{Y} && \text{(substitution } Y = g(X) \text{)}
-\\&= \int y \cd \p(Y=y)\,dy && \text{(definition of expectation for continuous r.v.)}
+\\&= \int y \cd \p(Y=y)\,dy && \text{(expectation of a continuous random variable)}
 \\&= \int y \cd \p(X=h(y)) \cd h'(y)\,dy && \text{(density of } Y \text{)}
 \\&= \int g(x) \cd \p(X=x)\,dx && \text{(substitute } y = g(x) \text{, so } h(y) = x \text{ and } h'(y)\,dy = dx \text{)}
 \ea
-$$
+$$ {#eq-lotus-continuous-proof}
 
 Each [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) runs over the [range of](random-variables.qmd#def-range) its variable,
 and $g$ carries $\rangef{X}$ onto $\rangef{Y}$.

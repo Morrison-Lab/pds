@@ -32,17 +32,17 @@ Even so,
 a [random variable](random-variables.qmd#def-random-variable) $X$
 [uniformly distributed](random-variables.qmd#def-uniform) on $[0, 1]$
 has [density](random-variables.qmd#def-pdf) $\p(X = x) = 1$ there,
-and @def-expectation gives
+and the [continuous](random-variables.qmd#def-continuous-rv) case of @cor-expectation-pmf-pdf gives
 
 $$
 \ba
 \E{X}
 &= \int_0^1 x \cd 1 \,dx
-&& \text{(definition of expectation, with density } 1 \text{)}
+&& \text{(expectation of a continuous random variable, with density } 1 \text{)}
 \\&= \frac{1}{2}
 && \text{(integrate)}
 \ea
-$$
+$$ {#eq-population-mean-uniform-limit}
 
 That value is the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit)
 of the finite population means.

@@ -1,0 +1,30 @@
+:::{#cor-expectation-pmf-pdf}
+#### The expectation of a discrete or continuous random variable is a sum or an integral
+
+**Discrete case.** <!-- check-term-links: allow: case label, linked on the next line -->
+If $X$ is a [discrete random variable](random-variables.qmd#def-discrete-rv),
+then its [expectation](#def-expectation) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of its values, each weighted by its [PMF](random-variables.qmd#def-pmf):
+
+$$\E{X} = \sum_{x \in \rangef{X}} x \cd \P(X=x)$$ {#eq-expectation-discrete}
+
+**Continuous case.** <!-- check-term-links: allow: case label, linked on the next line -->
+If $X$ is a [continuous random variable](random-variables.qmd#def-continuous-rv) with [PDF](random-variables.qmd#def-pdf) $\p(X=x)$,
+then its expectation is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its values, each weighted by its [density](random-variables.qmd#def-density-measure):
+
+$$\E{X} = \int_{x \in \rangef{X}} x \cd \p(X=x)\,dx$$ {#eq-expectation-continuous}
+
+In each case, the expectation is defined exactly when the sum or integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
+
+:::
+
+::: proof
+
+In the [discrete](random-variables.qmd#def-discrete-rv) case, the [PMF](random-variables.qmd#def-pmf) is a [density with respect to counting measure](random-variables.qmd#prp-pmf-density-counting) on $\rangef{X}$,
+and an [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation).
+In the [continuous](random-variables.qmd#def-continuous-rv) case, the [PDF](random-variables.qmd#def-pdf) is a density with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure),
+and the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) agrees with the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) whenever the latter is defined
+([PMFs and PDFs differ in the reference measure](random-variables.qmd#rem-pmf-pdf-reference-measures)).
+So @thm-expectation-density gives @eq-expectation-discrete and @eq-expectation-continuous,
+each defined exactly when it [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
+
+:::

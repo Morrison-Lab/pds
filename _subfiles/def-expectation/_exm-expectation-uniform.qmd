@@ -1,0 +1,32 @@
+:::{#exm-expectation-uniform}
+#### Expectation of a uniform random variable
+
+<!-- no-figure: a single integral of a constant density; there is no data, curve or model to plot -->
+
+Let $X$ have the [uniform distribution](random-variables.qmd#def-uniform) on $[\lowend, \highend]$,
+with [density](random-variables.qmd#def-pdf) $\p(X=x) = \frac{1}{\highend - \lowend}$ for $x \in [\lowend, \highend]$ and $0$ elsewhere.
+By the [continuous](random-variables.qmd#def-continuous-rv) case of @cor-expectation-pmf-pdf:
+
+$$
+\ba
+\E{X}
+&= \int_{\lowend}^{\highend} x \cd \frac{1}{\highend - \lowend}\,dx
+&& \text{(expectation of a continuous random variable; the density is } 0 \text{ outside } [\lowend, \highend] \text{)} \\
+&= \frac{1}{\highend - \lowend} \cd \frac{\highend^2 - \lowend^2}{2}
+&& \text{(antiderivative } x^2/2 \text{)} \\
+&= \frac{1}{\highend - \lowend} \cd \frac{(\highend - \lowend)(\highend + \lowend)}{2}
+&& \text{(difference of squares)} \\
+&= \frac{\highend + \lowend}{2} \cd \frac{\highend - \lowend}{\highend - \lowend}
+&& \text{(regroup the factors)} \\
+&= \frac{\highend + \lowend}{2} \cd 1
+&& \text{(} \highend - \lowend > 0 \text{ divided by itself)} \\
+&= \frac{\highend + \lowend}{2}
+&& \text{(multiply by } 1 \text{)}
+\ea
+$$ {#eq-expectation-uniform}
+
+The [expectation](#def-expectation) is the midpoint of the [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval).
+The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable),
+because $\abs{x} \le \max(\abs{\lowend}, \abs{\highend})$ on the interval.
+
+:::

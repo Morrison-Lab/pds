@@ -15,7 +15,7 @@ $$
 \ba
 \E{T^k}
 &= \int_0^\infty t^k \, \frac{\rate^{\shape}}{\gammafn(\shape)} \, t^{\shape - 1} \ef{-\rate t} \, dt
-&& (\text{definition of expectation, with the gamma density}) \\
+&& (\text{expectation of a continuous random variable, with the gamma density}) \\
 &= \frac{\rate^{\shape}}{\gammafn(\shape)} \int_0^\infty t^{\shape + k - 1} \ef{-\rate t} \, dt
 && (t^k \cdot t^{\shape - 1} = t^{\shape + k - 1}) \\
 &= \frac{\rate^{\shape}}{\gammafn(\shape)} \cdot \frac{1}{\rate^{\shape + k}} \int_0^\infty u^{\shape + k - 1} \ef{-u} \, du
@@ -25,6 +25,6 @@ $$
 &= \frac{\gammafn(\shape + k)}{\gammafn(\shape) \, \rate^k}
 && (\rate^{\shape} / \rate^{\shape + k} = \rate^{-k})
 \ea
-$$
+$$ {#eq-gamma-moments-proof}
 
 :::
