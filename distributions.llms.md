@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 01:22:35 (PST)
+Last modified: 2026-12-11 01:40:35 (PST)
 
 > **NOTE:**
 >
@@ -899,7 +899,7 @@ print(plot2)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}}
 > &= \int_0^\infty t^k \, \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \, t^{\alpha- 1} \text{e}^{-{\lambda}t} \, dt
-> && (\text{definition of expectation, with the gamma density}) \\
+> && (\text{expectation of a continuous random variable, with the gamma density}) \\
 > &= \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \int_0^\infty t^{\alpha+ k - 1} \text{e}^{-{\lambda}t} \, dt
 > && (t^k \cdot t^{\alpha- 1} = t^{\alpha+ k - 1}) \\
 > &= \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \cdot \frac{1}{{\lambda}^{\alpha+ k}} \int_0^\infty u^{\alpha+ k - 1} \text{e}^{-u} \, du
@@ -908,7 +908,8 @@ print(plot2)
 > && (\text{definition of } \Gamma) \\
 > &= \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}
 > && ({\lambda}^{\alpha} / {\lambda}^{\alpha+ k} = {\lambda}^{-k})
-> \end{aligned}$$
+> \end{aligned}
+> \tag{8}$$
 
 > **NOTE:**
 >
@@ -1190,16 +1191,17 @@ print(plot2)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 > &= \int_{-\infty}^{\infty} x \, {\mathbb{p}_{\text{mix}}}(x)\,dx
-> && \text{(definition of expectation)} \\
+> && \text{(expectation of a continuous random variable)} \\
 > &= \int_{-\infty}^{\infty} x \sum_{c=1}^{K} w_c \, {\mathbb{p}_c}(x)\,dx
 > && \text{(definition of a mixture)} \\
 > &= \sum_{c=1}^{K} w_c \int_{-\infty}^{\infty} x \, {\mathbb{p}_c}(x)\,dx
 > && \text{(a finite sum of integrals is the integral of the sum)} \\
 > &= \sum_{c=1}^{K} w_c \, \mu_c
 > && \text{(definition of } \mu_c \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{9}$$
 >
-> The first step is the [definition of expectation](expectation.llms.md#def-expectation).
+> The first step is the [expectation of a continuous random variable](expectation.llms.md#cor-expectation-pmf-pdf).
 
 > **NOTE:**
 >

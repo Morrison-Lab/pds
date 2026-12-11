@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-11 01:22:35 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 01:40:35 (PST)</p>
 </section><section id="sec-deviation" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Deviation, error, and noise</h2>
 </section><section class="slide level2"><p><span id="sec-variance-covariance"></span></p>
@@ -972,7 +972,7 @@ Figure&nbsp;2: The <a href="./random-variables.html#def-pmf">probability mass fu
 \end{aligned}
 \]</span></span></p>
 <p>which is finite, because <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have defined <a href="./expectation.html#def-expectation">expectations</a>. <!-- check-term-links: allow --> So condition (b) holds for <span class="math inline">\(h(x, y) = xy\)</span>, and the same steps without the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute values</a> give: <!-- check-term-links: allow --></p>
-<p><span id="eqn-14349fce" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-indpt-uncorrelated-proof"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}
 &amp;= \int_{\mathcal{R}(X)}\mathopen{}\left(\int_{\mathcal{R}(Y)} xy\,f_X(x)\,f_Y(y)\,d\mu_Y(y)\right)\mathclose{}\,d\mu_X(x)
@@ -980,11 +980,11 @@ Figure&nbsp;2: The <a href="./random-variables.html#def-pmf">probability mass fu
 &amp;= \int_{\mathcal{R}(X)} x\,f_X(x)\mathopen{}\left(\int_{\mathcal{R}(Y)} y\,f_Y(y)\,d\mu_Y(y)\right)\mathclose{}\,d\mu_X(x)
 &amp;&amp; \text{(} x\,f_X(x) \text{ does not depend on } y \text{)} \\
 &amp;= \int_{\mathcal{R}(X)} x\,f_X(x) \cdot{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\,d\mu_X(x)
-&amp;&amp; \text{(definition of expectation)} \\
+&amp;&amp; \text{(expectation as the integral of } x \text{ times a density)} \\
 &amp;= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
-&amp;&amp; \text{(definition of expectation)}
+&amp;&amp; \text{(expectation as the integral of } x \text{ times a density)}
 \end{aligned}
-\]</span></span></p>
+\tag{4}\]</span></span></p>
 <p>Finally, by the <a href="#/thm-alt-cov">alternative formula for covariance</a>:</p>
 <p><span id="eqn-70a361d5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1510,7 +1510,7 @@ a &amp;= b \\
 &amp;&amp; \text{(} (Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}})^2 \ge 0 \text{)}
 \end{aligned}
 \]</span></span></p>
-<p>The first step is <a href="#/thm-var-lincom" class="quarto-xref">Theorem&nbsp;10</a>. The last step holds because a <a href="./random-variables.html#def-random-variable">random variable</a> that is never negative <!-- check-term-links: allow --> has a non-negative <a href="./expectation.html#def-expectation">expectation</a>: in the <a href="./random-variables.html#def-discrete-rv">discrete</a> and <a href="./random-variables.html#def-continuous-rv">continuous</a> cases of the <!-- check-term-links: allow --> <a href="./expectation.html#def-expectation">definition of expectation</a>, every term of the sum, or the integrand, is non-negative (for the general case, see <span class="citation" data-cites="billingsley1995probability">Billingsley <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>).</p>
+<p>The first step is <a href="#/thm-var-lincom" class="quarto-xref">Theorem&nbsp;10</a>. The last step holds because a <a href="./random-variables.html#def-random-variable">random variable</a> that is never negative <!-- check-term-links: allow --> has a non-negative <a href="./expectation.html#def-expectation">expectation</a>: in the <a href="./random-variables.html#def-discrete-rv">discrete</a> and <a href="./random-variables.html#def-continuous-rv">continuous</a> cases of the <!-- check-term-links: allow --> <a href="./expectation.html#cor-expectation-pmf-pdf">formula for the expectation</a>, every term of the sum, or the integrand, is non-negative (for the general case, see <span class="citation" data-cites="billingsley1995probability">Billingsley <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>).</p>
 </div>
 </section><section class="slide level2"><div id="exm-vcov-psd" class="theorem example">
 <p><span class="theorem-title"><strong>Example 19 (Two variance matrices that differ only in sign)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}\)</span> be equally likely to be each of the four points</p>
@@ -1634,7 +1634,7 @@ Figure&nbsp;3: The four equally likely points of X (set D1, left) and of X’ (s
 <p><span class="theorem-title"><strong>Definition 14 (Concentration matrix, precision matrix)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> be a <span class="math inline">\(p \times 1\)</span> <a href="./random-variables.html#def-random-variable">random vector</a> whose <a href="#/def-cov-vec-x">variance matrix</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite">is positive definite</a>. The <strong>concentration matrix</strong> <span class="math inline">\(\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse">inverse</a> of <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\)</span>:</p>
 <p><span id="eq-def-precision-matrix"><span class="math display">\[
 \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) \stackrel{\text{def}}{=}{\mathopen{}\left({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\right)\mathclose{}}^{-1}.
-\tag{4}\]</span></span></p>
+\tag{5}\]</span></span></p>
 <p>The concentration matrix is also called the <strong>precision matrix</strong> <span class="citation" data-cites="wikipedia_precision_statistics"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-precision-matrix" class="theorem example">
@@ -1643,7 +1643,7 @@ Figure&nbsp;3: The four equally likely points of X (set D1, left) and of X’ (s
 <p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}\)</span> be a <a href="./random-variables.html#def-random-variable">random vector</a>, with any <a href="./random-variables.html#def-distribution">joint distribution</a>, whose <a href="#/def-cov-vec-x">variance matrix</a> is</p>
 <p><span id="eq-exm-precision-matrix-vcov"><span class="math display">\[
 {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = \begin{pmatrix}1 &amp; \rho \\ \rho &amp; 1\end{pmatrix}
-\tag{5}\]</span></span></p>
+\tag{6}\]</span></span></p>
 <p>with <span class="math inline">\(\mathopen{}\left|\rho\right|\mathclose{} &lt; 1\)</span>, so that <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> each have <a href="#/def-variance">variance</a> 1 and <a href="#/def-correlation">correlation</a> <span class="math inline">\(\rho\)</span>. This <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix">matrix</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite">is positive definite</a>: for every nonzero vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= {(a_1, a_2)}^{\top}\)</span>,</p>
 <p><span id="eq-exm-precision-matrix-pd"><span class="math display">\[
 \begin{aligned}
@@ -1655,11 +1655,11 @@ Figure&nbsp;3: The four equally likely points of X (set D1, left) and of X’ (s
 &amp;&gt; 0
 &amp;&amp; \text{(} 1 - \rho^2 &gt; 0 \text{, and } a_2 = 0 \text{ forces } a_1 \ne 0 \text{)}
 \end{aligned}
-\tag{6}\]</span></span></p>
+\tag{7}\]</span></span></p>
 <p>Its <a href="#/def-precision-matrix">concentration matrix</a> is</p>
 <p><span id="eq-exm-precision-matrix"><span class="math display">\[
 \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \frac{1}{1 - \rho^2} \begin{pmatrix}1 &amp; -\rho \\ -\rho &amp; 1\end{pmatrix}.
-\tag{7}\]</span></span></p>
+\tag{8}\]</span></span></p>
 <p>This <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix">matrix</a> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse">inverse</a> of <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\)</span>, because</p>
 <p><span id="eq-exm-precision-matrix-check"><span class="math display">\[
 \begin{aligned}
@@ -1669,7 +1669,7 @@ Figure&nbsp;3: The four equally likely points of X (set D1, left) and of X’ (s
 &amp;= \mathbf{I}_2
 &amp;&amp; \text{(simplify)}
 \end{aligned}
-\tag{8}\]</span></span></p>
+\tag{9}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-off-diagonal-entry">off-diagonal entries</a> have the opposite sign of <span class="math inline">\(\rho\)</span>. Each <a href="https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry">diagonal entry</a>, <span class="math inline">\(1 / (1 - \rho^2)\)</span>, is at least the <a href="#/def-precision">precision</a> <span class="math inline">\(1 / {\operatorname{Var}\mathopen{}\left(X_1\right)\mathclose{}} = 1\)</span> of <span class="math inline">\(X_1\)</span> alone, and it grows indefinitely as <span class="math inline">\(\mathopen{}\left|\rho\right|\mathclose{} \to 1\)</span>. If <span class="math inline">\(\rho = 0\)</span>, then <span class="math inline">\(\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix">identity matrix</a>, which is <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix">diagonal</a> like <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\)</span> (compare <a href="#/cor-vcov-indpt-diagonal">independent components give a diagonal variance matrix</a>).</p>
 </div>
 <div id="rem-precision-concentration" class="proof remark">
@@ -1786,11 +1786,11 @@ Figure&nbsp;4: Miles per gallon against horsepower for the cars in the Auto data
 </div>
 </section><section class="slide level2"><div id="exm-moment-die" class="theorem example">
 <p><span class="theorem-title"><strong>Example 23 (Raw moments of a die roll)</strong></span> Let <span class="math inline">\(X\)</span> be the number shown by one roll of a fair six-sided die, so that <span class="math inline">\(\mathbb{P}(X = x) = 1/6\)</span> for each <span class="math inline">\(x \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}\)</span>. The first <a href="#/def-moment">raw moment</a> is the <a href="./expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span>, and the second is <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}\)</span>:</p>
-<p><span id="eqn-e9896d1a" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-moment-exm-die-mean"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 &amp;= \sum_{x=1}^{6} x \cdot\frac{1}{6}
-&amp;&amp; \text{(definition of expectation)} \\
+&amp;&amp; \text{(expectation of a discrete random variable)} \\
 &amp;= \frac{21}{6}
 &amp;&amp; \text{(} 1 + 2 + 3 + 4 + 5 + 6 = 21 \text{)} \\
 &amp;= \frac{7}{2}
@@ -1801,7 +1801,7 @@ Figure&nbsp;4: Miles per gallon against horsepower for the cars in the Auto data
 &amp;= \frac{91}{6}
 &amp;&amp; \text{(} 1 + 4 + 9 + 16 + 25 + 36 = 91 \text{)}
 \end{aligned}
-\]</span></span></p>
+\tag{10}\]</span></span></p>
 <!-- no-figure: the example computes single numbers, not data -->
 </div>
 </section><section class="slide level2"><div id="def-central-moment" class="theorem definition">

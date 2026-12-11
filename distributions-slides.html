@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-11 01:22:35 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 01:40:35 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-distributions"></span></p>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>Some distributions are typically used for outcome models (<a href="#/tbl-outcome-distns" class="quarto-xref">Table&nbsp;1</a>); other distributions are typically used for test statistics (<a href="#/tbl-test-stat-distns" class="quarto-xref">Table&nbsp;2</a>).</p>
 <style type="text/css">
@@ -1358,11 +1358,11 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The substitution below reduces the <a href="./expectation.html#def-expectation">expectation</a> to the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-gamma-function">gamma function</a>:</p>
-<p><span id="eqn-ecfd20a3" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-gamma-moments-proof"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}}
 &amp;= \int_0^\infty t^k \, \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \, t^{\alpha- 1} \text{e}^{-{\lambda}t} \, dt
-&amp;&amp; (\text{definition of expectation, with the gamma density}) \\
+&amp;&amp; (\text{expectation of a continuous random variable, with the gamma density}) \\
 &amp;= \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \int_0^\infty t^{\alpha+ k - 1} \text{e}^{-{\lambda}t} \, dt
 &amp;&amp; (t^k \cdot t^{\alpha- 1} = t^{\alpha+ k - 1}) \\
 &amp;= \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \cdot \frac{1}{{\lambda}^{\alpha+ k}} \int_0^\infty u^{\alpha+ k - 1} \text{e}^{-u} \, du
@@ -1372,7 +1372,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 &amp;= \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}
 &amp;&amp; ({\lambda}^{\alpha} / {\lambda}^{\alpha+ k} = {\lambda}^{-k})
 \end{aligned}
-\]</span></span></p>
+\tag{8}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-gamma-mean" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Mean of the gamma distribution)</strong></span> If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}\)</span>, then <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \alpha/ {\lambda}\)</span>.</p>
@@ -1659,11 +1659,11 @@ f(t)
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The integral defining <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> converges absolutely, because <span class="math inline">\(\int_{-\infty}^\infty \mathopen{}\left|x\right|\mathclose{} \, {\mathbb{p}_{\text{mix}}}(x)\,dx = \sum_{c=1}^{K} w_c \int_{-\infty}^\infty \mathopen{}\left|x\right|\mathclose{} \, {\mathbb{p}_c}(x)\,dx\)</span>, a finite sum of finite numbers. Then:</p>
-<p><span id="eqn-7751387a" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-mixture-mean-proof"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 &amp;= \int_{-\infty}^{\infty} x \, {\mathbb{p}_{\text{mix}}}(x)\,dx
-&amp;&amp; \text{(definition of expectation)} \\
+&amp;&amp; \text{(expectation of a continuous random variable)} \\
 &amp;= \int_{-\infty}^{\infty} x \sum_{c=1}^{K} w_c \, {\mathbb{p}_c}(x)\,dx
 &amp;&amp; \text{(definition of a mixture)} \\
 &amp;= \sum_{c=1}^{K} w_c \int_{-\infty}^{\infty} x \, {\mathbb{p}_c}(x)\,dx
@@ -1671,8 +1671,8 @@ f(t)
 &amp;= \sum_{c=1}^{K} w_c \, \mu_c
 &amp;&amp; \text{(definition of } \mu_c \text{)}
 \end{aligned}
-\]</span></span></p>
-<p>The first step is the <a href="./expectation.html#def-expectation">definition of expectation</a>.</p>
+\tag{9}\]</span></span></p>
+<p>The first step is the <a href="./expectation.html#cor-expectation-pmf-pdf">expectation of a continuous random variable</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-mixture-posterior" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 18 (Which component did an observation come from?)</strong></span> Under the conditions of <a href="#/thm-mixture-two-stage" class="quarto-xref">Theorem&nbsp;16</a>, for each <span class="math inline">\(x\)</span> with <span class="math inline">\({\mathbb{p}_{\text{mix}}}(x) &gt; 0\)</span>:</p>

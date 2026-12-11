@@ -634,6 +634,26 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum"
   },
   {
+   "id": "mds/algebra-basics#def-negative-part",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-negative-part",
+   "kind": "def",
+   "title": "negative part",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part"
+  },
+  {
+   "id": "mds/algebra-basics#def-positive-negative-parts",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-positive-negative-parts",
+   "kind": "def",
+   "title": "positive negative parts",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts"
+  },
+  {
    "id": "mds/algebra-basics#def-power-base",
    "site": "mds",
    "page": "algebra-basics",
@@ -742,6 +762,16 @@
    "title": "odd function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-sequence-limit",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-sequence-limit",
+   "kind": "def",
+   "title": "sequence limit",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit"
   },
   {
    "id": "mds/algebra-sums#def-bounded",
@@ -1062,6 +1092,16 @@
    "title": "counting measure",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure"
+  },
+  {
+   "id": "mds/measures-measure-spaces#def-lebesgue-measure",
+   "site": "mds",
+   "page": "measures-measure-spaces",
+   "div": "def-lebesgue-measure",
+   "kind": "def",
+   "title": "lebesgue measure",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure"
   },
   {
    "id": "mds/measures-measure-spaces#def-measurable-set",
@@ -1741,7 +1781,17 @@
    "kind": "cor",
    "title": "With $h(x, y) = y$, the general definition gives ${\\E{Y \\mid X = x}}$",
    "external": false,
-   "position": 15
+   "position": 17
+  },
+  {
+   "id": "pds/expectation#cor-expectation-pmf-pdf",
+   "site": "pds",
+   "page": "expectation",
+   "div": "cor-expectation-pmf-pdf",
+   "kind": "cor",
+   "title": "The expectation of a discrete or continuous random variable is a sum or an integral",
+   "external": false,
+   "position": 2
   },
   {
    "id": "pds/expectation#cor-fubini-joint",
@@ -1751,7 +1801,7 @@
    "kind": "cor",
    "title": "Joint-distribution form (without independence; corollary of Fubini--Tonelli)",
    "external": false,
-   "position": 20
+   "position": 22
   },
   {
    "id": "pds/expectation#cor-linearity-affine",
@@ -1761,7 +1811,7 @@
    "kind": "cor",
    "title": "Expectation of a linear function of one random variable",
    "external": false,
-   "position": 8
+   "position": 10
   },
   {
    "id": "pds/expectation#def-cond-expectation",
@@ -1771,7 +1821,7 @@
    "kind": "def",
    "title": "Conditional expectation",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "pds/expectation#def-cond-expectation-function",
@@ -1781,7 +1831,7 @@
    "kind": "def",
    "title": "Conditional expectation function",
    "external": false,
-   "position": 13
+   "position": 15
   },
   {
    "id": "pds/expectation#def-cond-expectation-general",
@@ -1791,7 +1841,7 @@
    "kind": "def",
    "title": "Conditional expectation of a function of $X$ and $Y$",
    "external": false,
-   "position": 14
+   "position": 16
   },
   {
    "id": "pds/expectation#def-cond-mixed",
@@ -1801,7 +1851,7 @@
    "kind": "def",
    "title": "Conditional expectation: mixed case",
    "external": false,
-   "position": 12
+   "position": 14
   },
   {
    "id": "pds/expectation#def-expectation",
@@ -1821,7 +1871,7 @@
    "kind": "def",
    "title": "Expectation of a random matrix",
    "external": false,
-   "position": 5
+   "position": 7
   },
   {
    "id": "pds/expectation#lem-linearity-finite-sum",
@@ -1831,7 +1881,7 @@
    "kind": "lem",
    "title": "Linearity of expectation for finite sums",
    "external": false,
-   "position": 9
+   "position": 11
   },
   {
    "id": "pds/expectation#prp-mean-expectation",
@@ -1841,7 +1891,7 @@
    "kind": "prp",
    "title": "The mean of numbers is the expectation of one chosen at random",
    "external": false,
-   "position": 1
+   "position": 3
   },
   {
    "id": "pds/expectation#prp-population-mean-expectation",
@@ -1851,7 +1901,7 @@
    "kind": "prp",
    "title": "The expectation of a randomly chosen unit's value is the average over the population",
    "external": false,
-   "position": 2
+   "position": 4
   },
   {
    "id": "pds/expectation#thm-bernoulli-mean",
@@ -1861,7 +1911,7 @@
    "kind": "thm",
    "title": "Expectation of the Bernoulli distribution",
    "external": false,
-   "position": 3
+   "position": 5
   },
   {
    "id": "pds/expectation#thm-cond-linearity",
@@ -1871,7 +1921,7 @@
    "kind": "thm",
    "title": "Linearity of conditional expectation",
    "external": false,
-   "position": 17
+   "position": 19
   },
   {
    "id": "pds/expectation#thm-cond-lotus",
@@ -1881,7 +1931,7 @@
    "kind": "thm",
    "title": "Conditional LOTUS, discrete case",
    "external": false,
-   "position": 16
+   "position": 18
   },
   {
    "id": "pds/expectation#thm-cond-pull-out",
@@ -1891,7 +1941,7 @@
    "kind": "thm",
    "title": "A function of $X$ factors out of a conditional expectation given $X$",
    "external": false,
-   "position": 18
+   "position": 20
   },
   {
    "id": "pds/expectation#thm-conditional-lie",
@@ -1901,7 +1951,17 @@
    "kind": "thm",
    "title": "Conditional law of iterated expectations",
    "external": false,
-   "position": 22
+   "position": 24
+  },
+  {
+   "id": "pds/expectation#thm-expectation-density",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-expectation-density",
+   "kind": "thm",
+   "title": "The expectation is the integral of $x$ times a density",
+   "external": false,
+   "position": 1
   },
   {
    "id": "pds/expectation#thm-fubini-tonelli-measure",
@@ -1911,7 +1971,7 @@
    "kind": "thm",
    "title": "Fubini--Tonelli theorem, measure-theoretic form",
    "external": false,
-   "position": 19
+   "position": 21
   },
   {
    "id": "pds/expectation#thm-lie",
@@ -1921,7 +1981,7 @@
    "kind": "thm",
    "title": "Law of iterated expectations",
    "external": false,
-   "position": 21
+   "position": 23
   },
   {
    "id": "pds/expectation#thm-linearity-expectation",
@@ -1931,7 +1991,7 @@
    "kind": "thm",
    "title": "Linearity of expectation",
    "external": false,
-   "position": 7
+   "position": 9
   },
   {
    "id": "pds/expectation#thm-lotus",
@@ -1941,7 +2001,7 @@
    "kind": "thm",
    "title": "Law of the Unconscious Statistician (LOTUS)",
    "external": false,
-   "position": 6
+   "position": 8
   },
   {
    "id": "pds/expectation#thm-sample-mean-expectation",
@@ -1951,7 +2011,7 @@
    "kind": "thm",
    "title": "The expectation of a sample mean",
    "external": false,
-   "position": 10
+   "position": 12
   },
   {
    "id": "pds/expectation#thm-surv-mean",
@@ -1961,7 +2021,7 @@
    "kind": "thm",
    "title": "Expectation of time-to-event variables",
    "external": false,
-   "position": 4
+   "position": 6
   },
   {
    "id": "pds/independence#def-cident",
@@ -4259,7 +4319,7 @@
   ],
   [
    "pds/distributions#thm-mixture-mean",
-   "pds/expectation#def-expectation"
+   "pds/expectation#cor-expectation-pmf-pdf"
   ],
   [
    "pds/distributions#thm-mixture-posterior",
@@ -5058,6 +5118,58 @@
    "pds/expectation#def-cond-mixed"
   ],
   [
+   "pds/expectation#cor-expectation-pmf-pdf",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/expectation#cor-expectation-pmf-pdf",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "pds/expectation#cor-expectation-pmf-pdf",
+   "mds/measures-integrals#def-absolutely-integrable"
+  ],
+  [
+   "pds/expectation#cor-expectation-pmf-pdf",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/expectation#cor-expectation-pmf-pdf",
+   "mds/measures-measure-spaces#def-lebesgue-measure"
+  ],
+  [
+   "pds/expectation#cor-expectation-pmf-pdf",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/expectation#cor-expectation-pmf-pdf",
+   "pds/expectation#thm-expectation-density"
+  ],
+  [
+   "pds/expectation#cor-expectation-pmf-pdf",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/expectation#cor-expectation-pmf-pdf",
+   "pds/random-variables#def-density-measure"
+  ],
+  [
+   "pds/expectation#cor-expectation-pmf-pdf",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/expectation#cor-expectation-pmf-pdf",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/expectation#cor-expectation-pmf-pdf",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/expectation#cor-expectation-pmf-pdf",
+   "pds/random-variables#prp-pmf-density-counting"
+  ],
+  [
    "pds/expectation#cor-fubini-joint",
    "pds/expectation#def-cond-mixed"
   ],
@@ -5103,23 +5215,27 @@
   ],
   [
    "pds/expectation#def-expectation",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/expectation#def-expectation",
-   "mds/calculus-integration#def-riemann-integral"
-  ],
-  [
-   "pds/expectation#def-expectation",
    "mds/measures-integrals#def-absolutely-integrable"
   ],
   [
    "pds/expectation#def-expectation",
-   "pds/random-variables#def-pdf"
+   "mds/measures-integrals#def-integral"
   ],
   [
    "pds/expectation#def-expectation",
-   "pds/random-variables#def-pmf"
+   "mds/measures-measure-spaces#def-measure"
+  ],
+  [
+   "pds/expectation#def-expectation",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/expectation#def-expectation",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/expectation#def-expectation",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/expectation#lem-linearity-finite-sum",
@@ -5208,6 +5324,62 @@
   [
    "pds/expectation#thm-cond-pull-out",
    "pds/random-variables#thm-marginal-density"
+  ],
+  [
+   "pds/expectation#thm-expectation-density",
+   "mcs/functions#def-function"
+  ],
+  [
+   "pds/expectation#thm-expectation-density",
+   "mcs/sets#def-set"
+  ],
+  [
+   "pds/expectation#thm-expectation-density",
+   "mds/algebra-basics#def-negative-part"
+  ],
+  [
+   "pds/expectation#thm-expectation-density",
+   "mds/algebra-basics#def-positive-negative-parts"
+  ],
+  [
+   "pds/expectation#thm-expectation-density",
+   "mds/algebra-polynomials#def-sequence-limit"
+  ],
+  [
+   "pds/expectation#thm-expectation-density",
+   "mds/indicator-functions#def-indicator-function"
+  ],
+  [
+   "pds/expectation#thm-expectation-density",
+   "mds/measures-integrals#def-absolutely-integrable"
+  ],
+  [
+   "pds/expectation#thm-expectation-density",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/expectation#thm-expectation-density",
+   "mds/measures-measure-spaces#def-measure"
+  ],
+  [
+   "pds/expectation#thm-expectation-density",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/expectation#thm-expectation-density",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/expectation#thm-expectation-density",
+   "pds/random-variables#def-density-measure"
+  ],
+  [
+   "pds/expectation#thm-expectation-density",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/expectation#thm-expectation-density",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/expectation#thm-fubini-tonelli-measure",
@@ -7956,6 +8128,10 @@
   [
    "pds/variance-covariance#thm-vcov-psd",
    "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "pds/variance-covariance#thm-vcov-psd",
+   "pds/expectation#cor-expectation-pmf-pdf"
   ],
   [
    "pds/variance-covariance#thm-vcov-psd",

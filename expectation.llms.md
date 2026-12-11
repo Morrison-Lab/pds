@@ -14,19 +14,130 @@ Code
 
 Published
 
-Last modified: 2026-12-11 01:22:35 (PST)
+Last modified: 2026-12-11 01:40:35 (PST)
+
+# 1 Defining expectation
 
 > **NOTE:**
 >
-> **Definition 1 (Expectation, expected value, population mean)** The **expectation**, **expected value**, or **population mean** of a *discrete* random variable $X$, denoted ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$, $\mu(X)$, or $\mu_X$, is the mean of $X$’s possible values [\[1\]](#ref-wikipedia_expected_value), weighted by the [probability mass function](random-variables.llms.md#def-pmf) of those values:
+> **Definition 1 (Expectation, expected value, population mean)**  
 >
-> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \stackrel{\text{def}}{=}\sum_{x \in \mathcal{R}(X)} x \cdot \mathbb{P}(X=x)$$
+> The **expectation**, **expected value**, or **population mean** of a [random variable](random-variables.llms.md#def-random-variable) $X$, denoted ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$, $\mu(X)$, or $\mu_X$, is the mean of $X$’s possible values [\[1\]](#ref-wikipedia_expected_value), each weighted by the [probability](probability-basics.llms.md#def-probability) that $X$ lands near it. It is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $x$ with respect to the [distribution](random-variables.llms.md#def-distribution) of $X$, the [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) that gives each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ the probability $\Pr(X \in A)$:
 >
-> The **expectation** of a *continuous* random variable $X$ with [probability density function](random-variables.llms.md#def-pdf) $\mathbb{p}(X=x)$ is the mean of $X$’s possible values, weighted by that density:
+> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathbb{R}} x \, \Pr(X \in dx) \tag{1}$$
 >
-> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{x\in \mathcal{R}(X)} x \cdot \mathbb{p}(X=x)\,dx$$
+> The expectation is defined only when this integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), that is, when it is finite with $\mathopen{}\left|x\right|\mathclose{}$ in place of $x$.
+
+> **NOTE:**
 >
-> In both cases, the expectation is defined only when the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) or [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), that is, when it is finite with $\mathopen{}\left|x\right|\mathclose{}$ in place of $x$.
+> **Example 1 (Expectation of a constant random variable)**  
+>
+> Let $c > 0$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), and let $X$ take the value $c$ on every [outcome](probability-basics.llms.md#def-outcome). Then $\Pr(X \in A) = 1$ for every [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $A$ that contains $c$, and $\Pr(X \in A) = 0$ for every set $A$ that does not.
+>
+> The [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) of $x$ is $x^{+} = \max(x, 0)$. Split $\mathbb{R}$ into ${\mathopen{}\left\{c\right\}\mathclose{}}$ and the rest, ${\mathbb{R} \setminus {\mathopen{}\left\{c\right\}\mathclose{}}}$. That split gives the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation):
+>
+> $$\begin{aligned}
+> \mathopen{}\left(\inf_{x \in {\mathopen{}\left\{c\right\}\mathclose{}}} x^{+}\right)\mathclose{} \Pr(X \in {\mathopen{}\left\{c\right\}\mathclose{}})
+> + \mathopen{}\left(\inf_{x \notin {\mathopen{}\left\{c\right\}\mathclose{}}} x^{+}\right)\mathclose{} \Pr(X \notin {\mathopen{}\left\{c\right\}\mathclose{}})
+> &= c \cdot 1 + 0 \cdot 0
+> && \text{(} X = c \text{ on every outcome; } x^{+} \ge 0 \text{ has infimum } 0 \text{ off } {\mathopen{}\left\{c\right\}\mathclose{}} \text{)} \\
+> &= c
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{2}$$
+>
+> Any other split has exactly one piece containing $c$, which contributes at most $c^{+} \cdot 1 = c$, and every other piece contributes $0$, because its [probability](probability-basics.llms.md#def-probability) is $0$. So the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) of the sums, the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg) of $x^{+}$, is $c$. The same steps with the [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) $x^{-} = \max(-x, 0)$ give $c^{-} = 0$. So, by [Definition 1](#def-expectation):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
+> &= c - 0
+> && \text{(integral of } x^{+} \text{ minus integral of } x^{-} \text{)} \\
+> &= c
+> && \text{(subtract } 0 \text{)}
+> \end{aligned}
+> \tag{3}$$
+
+> **NOTE:**
+>
+> **Theorem 1 (The expectation is the integral of** $x$ times a density) Let $X$ be a [random variable](random-variables.llms.md#def-random-variable), and let $f_X$ be a [density](random-variables.llms.md#def-density-measure) of the [distribution](random-variables.llms.md#def-distribution) of $X$ with respect to a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ on $\mathbb{R}$. Then the [expectation of](#def-expectation) $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $x$ times the density, against $\mu$, and one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does:
+>
+> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \int_{\mathbb{R}} x \, f_X(x) \, d\mu(x)
+> \tag{4}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $A$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) for which ${\mathopen{}\left\{X \in A\right\}\mathclose{}}$ is an [event](probability-basics.llms.md#def-event). The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the [distribution](random-variables.llms.md#def-distribution) is $\Pr(X \in A)$, and so is its integral against $f_X \, d\mu$, because $f_X$ is a [density](random-variables.llms.md#def-density-measure):
+>
+> $$\begin{aligned}
+> \int_{\mathbb{R}} {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}} \, \Pr(X \in dx)
+> &= \Pr(X \in A)
+> && \text{(integral of an indicator against the distribution)} \\
+> &= \int_{\mathbb{R}} {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}} \, f_X(x) \, d\mu(x)
+> && \text{(} f_X \text{ is a density of the distribution of } X \text{)}
+> \end{aligned}
+> \tag{5}$$
+>
+> Integrals are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit), so they agree for every non-negative [function](https://morrison-lab.github.io/mcs/functions.html#def-function), and in particular for $x^{+}$ and $x^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $x$. Taking $\mathopen{}\left|x\right|\mathclose{} = x^{+} + x^{-}$ shows that one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does, and taking $x = x^{+} - x^{-}$ gives [Equation 4](#eq-expectation-density). This proof follows Billingsley [\[2, Sec. 16\]](#ref-billingsley1995probability).
+
+> **NOTE:**
+>
+> **Example 2 (Expected number of heads in two fair coin flips)**  
+>
+> Let $X$ be the number of heads in two fair coin flips, so $\mathcal{R}(X) = {\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}$, with $\mathbb{P}(X = 0) = \tfrac{1}{4}$, $\mathbb{P}(X = 1) = \tfrac{1}{2}$ and $\mathbb{P}(X = 2) = \tfrac{1}{4}$. Let $\mu$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on ${\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}$. The [PMF](random-variables.llms.md#def-pmf) $f_X(x) = \mathbb{P}(X = x)$ is a [density with respect to counting measure](random-variables.llms.md#prp-pmf-density-counting) of the [distribution](random-variables.llms.md#def-distribution) of $X$, so [Theorem 1](#thm-expectation-density) applies:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
+> &= \int x \, f_X(x) \, d\mu(x)
+> && \text{(the expectation is the integral of } x \text{ times a density)} \\
+> &= 0 \cdot\tfrac{1}{4} + 1 \cdot\tfrac{1}{2} + 2 \cdot\tfrac{1}{4}
+> && \text{(an integral with respect to counting measure is a sum)} \\
+> &= 1
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{6}$$
+>
+> The second step is the [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg).
+
+> **NOTE:**
+>
+> **Corollary 1 (The expectation of a discrete or continuous random variable is a sum or an integral)** **Discrete case.** If $X$ is a [discrete random variable](random-variables.llms.md#def-discrete-rv), then its [expectation](#def-expectation) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of its values, each weighted by its [PMF](random-variables.llms.md#def-pmf):
+>
+> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \sum_{x \in \mathcal{R}(X)} x \cdot\mathbb{P}(X=x) \tag{7}$$
+>
+> **Continuous case.** If $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [PDF](random-variables.llms.md#def-pdf) $\mathbb{p}(X=x)$, then its expectation is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its values, each weighted by its [density](random-variables.llms.md#def-density-measure):
+>
+> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \int_{x \in \mathcal{R}(X)} x \cdot\mathbb{p}(X=x)\,dx \tag{8}$$
+>
+> In each case, the expectation is defined exactly when the sum or integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
+
+> **NOTE:**
+>
+> *Proof*. In the [discrete](random-variables.llms.md#def-discrete-rv) case, the [PMF](random-variables.llms.md#def-pmf) is a [density with respect to counting measure](random-variables.llms.md#prp-pmf-density-counting) on $\mathcal{R}(X)$, and an [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation). In the [continuous](random-variables.llms.md#def-continuous-rv) case, the [PDF](random-variables.llms.md#def-pdf) is a density with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), and the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) agrees with the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) whenever the latter is defined ([PMFs and PDFs differ in the reference measure](random-variables.llms.md#rem-pmf-pdf-reference-measures)). So [Theorem 1](#thm-expectation-density) gives [Equation 7](#eq-expectation-discrete) and [Equation 8](#eq-expectation-continuous), each defined exactly when it [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
+
+> **NOTE:**
+>
+> **Example 3 (Expectation of a uniform random variable)**  
+>
+> Let $X$ have the [uniform distribution](random-variables.llms.md#def-uniform) on $[\alpha, \beta]$, with [density](random-variables.llms.md#def-pdf) $\mathbb{p}(X=x) = \frac{1}{\beta- \alpha}$ for $x \in [\alpha, \beta]$ and $0$ elsewhere. By the [continuous](random-variables.llms.md#def-continuous-rv) case of [Corollary 1](#cor-expectation-pmf-pdf):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
+> &= \int_{\alpha}^{\beta} x \cdot\frac{1}{\beta- \alpha}\,dx
+> && \text{(expectation of a continuous random variable; the density is } 0 \text{ outside } [\alpha, \beta] \text{)} \\
+> &= \frac{1}{\beta- \alpha} \cdot\frac{\beta^2 - \alpha^2}{2}
+> && \text{(antiderivative } x^2/2 \text{)} \\
+> &= \frac{1}{\beta- \alpha} \cdot\frac{(\beta- \alpha)(\beta+ \alpha)}{2}
+> && \text{(difference of squares)} \\
+> &= \frac{\beta+ \alpha}{2} \cdot\frac{\beta- \alpha}{\beta- \alpha}
+> && \text{(regroup the factors)} \\
+> &= \frac{\beta+ \alpha}{2} \cdot 1
+> && \text{(} \beta- \alpha> 0 \text{ divided by itself)} \\
+> &= \frac{\beta+ \alpha}{2}
+> && \text{(multiply by } 1 \text{)}
+> \end{aligned}
+> \tag{9}$$
+>
+> The [expectation](#def-expectation) is the midpoint of the [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval). The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), because $\mathopen{}\left|x\right|\mathclose{} \le \max(\mathopen{}\left|\alpha\right|\mathclose{}, \mathopen{}\left|\beta\right|\mathclose{})$ on the interval.
 
 > **NOTE:**
 >
@@ -39,16 +150,17 @@ Last modified: 2026-12-11 01:22:35 (PST)
 > *Proof*. $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > &= \sum_{i=1}^na_i \cdot\mathbb{P}(Y = a_i)
-> && \text{(definition of expectation; the range of } Y \text{ is } {\mathopen{}\left\{a_1, \ldots, a_n\right\}\mathclose{}} \text{)}
+> && \text{(expectation of a discrete random variable; the range of } Y \text{ is } {\mathopen{}\left\{a_1, \ldots, a_n\right\}\mathclose{}} \text{)}
 > \\&= \sum_{i=1}^na_i \cdot\frac{1}{n}
 > && \text{(each of the } n \text{ numbers is chosen with probability } 1/n \text{)}
 > \\&= \frac{1}{n}\sum_{i=1}^na_i
 > && \text{(definition of the mean)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{10}$$
 
 > **NOTE:**
 >
-> **Example 1 (Expectation of one of four numbers chosen at random)** Let $Y$ be one of the four distinct numbers $2, 3, 5, 10$, [chosen at random](probability-basics.llms.md#def-random-choice). By [Proposition 1](#prp-mean-expectation), the [expectation](#def-expectation) of $Y$ is the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the four numbers:
+> **Example 4 (Expectation of one of four numbers chosen at random)** Let $Y$ be one of the four distinct numbers $2, 3, 5, 10$, [chosen at random](probability-basics.llms.md#def-random-choice). By [Proposition 1](#prp-mean-expectation), the [expectation](#def-expectation) of $Y$ is the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the four numbers:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
@@ -73,20 +185,21 @@ Last modified: 2026-12-11 01:22:35 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > &= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y = y)
-> && \text{(definition of expectation)}
+> && \text{(expectation of a discrete random variable)}
 > \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\frac{n_y}{n}
 > && \text{(each unit is chosen with probability } 1/n \text{, and } n_y \text{ units have value } y \text{)}
 > \\&= \frac{1}{n} \sum_{y \in \mathcal{R}(Y)} \; \sum_{i : a_i = y} a_i
 > && \text{(} y \cdot n_y \text{ is the sum of the } n_y \text{ values equal to } y \text{)}
 > \\&= \frac{1}{n}\sum_{i=1}^na_i
 > && \text{(each unit has exactly one value, so the double sum counts every unit once)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{11}$$
 >
 > When the values are distinct, every $n_y$ is $1$, and the proposition reduces to [Proposition 1](#prp-mean-expectation).
 
 > **NOTE:**
 >
-> **Example 2 (The expected fuel economy of a randomly chosen car is the average over all the cars)** Take the 392 cars in the Auto data [described on the limit theorems page](limit-theorems.llms.md#exm-clt-auto) as the whole population. Both code tabs in this example read this site’s copy, [`data/auto.csv`](data/auto.csv). Choose one car [at random](probability-basics.llms.md#def-random-choice), and let $Y$ be its fuel economy (`mpg`, in miles per gallon).
+> **Example 5 (The expected fuel economy of a randomly chosen car is the average over all the cars)** Take the 392 cars in the Auto data [described on the limit theorems page](limit-theorems.llms.md#exm-clt-auto) as the whole population. Both code tabs in this example read this site’s copy, [`data/auto.csv`](data/auto.csv). Choose one car [at random](probability-basics.llms.md#def-random-choice), and let $Y$ be its fuel economy (`mpg`, in miles per gallon).
 >
 > Many cars share a value: the 392 cars have only 127 distinct `mpg` values. So [Proposition 1](#prp-mean-expectation) does not apply, because it needs distinct numbers, but [Proposition 2](#prp-population-mean-expectation) does. The code tabs compute ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ in two ways. The first follows the [definition](#def-expectation): it takes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of each distinct value times the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of cars with that value. The second takes the plain [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of `mpg` over all the cars.
 >
@@ -137,7 +250,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 >
 > a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the distinct values, each weighted by its relative frequency $n_y / n$. For a unit [chosen at random](probability-basics.llms.md#def-random-choice), that relative frequency is the [probability mass function](random-variables.llms.md#def-pmf) of its value: $\mathbb{P}(Y = y) = n_y / n$.
 >
-> The [definition of expectation](#def-expectation) keeps the [formula](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-closed-form-expression) but replaces the relative frequencies with [probabilities](probability-basics.llms.md#def-probability): ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \sum_{x} x \cdot\mathbb{P}(X = x)$. That version no longer needs a population size $n$ to divide by. So it also covers [random variables](random-variables.llms.md#def-random-variable) that no finite population produces:
+> The [expectation of a discrete random variable](#cor-expectation-pmf-pdf) keeps the [formula](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-closed-form-expression) but replaces the relative frequencies with [probabilities](probability-basics.llms.md#def-probability): ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \sum_{x} x \cdot\mathbb{P}(X = x)$. That version no longer needs a population size $n$ to divide by. So it also covers [random variables](random-variables.llms.md#def-random-variable) that no finite population produces:
 >
 > - a [discrete random variable](random-variables.llms.md#def-discrete-rv) with infinitely many possible values, such as the number of trials before the first success, where the sum has infinitely many terms;
 > - a [continuous random variable](random-variables.llms.md#def-continuous-rv), where every single value has probability $0$. There the [density](random-variables.llms.md#def-pdf) takes the place of the relative frequencies. An [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) takes the place of the sum: ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \int x \cdot\mathbb{p}(X = x)\,dx$.
@@ -146,7 +259,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Population means of finer and finer grids approach the expectation of a uniform variable)** For a whole number $n \ge 1$, take the [finite](https://morrison-lab.github.io/mcs/functions.html#def-finite-set) population of $n$ evenly spaced values $\frac{1}{n}, \frac{2}{n}, \ldots, \frac{n}{n}$ in the [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) $(0, 1]$. By [Proposition 2](#prp-population-mean-expectation), the [expectation](#def-expectation) of one value [chosen at random](probability-basics.llms.md#def-random-choice) is the [population mean](#def-expectation):
+> **Example 6 (Population means of finer and finer grids approach the expectation of a uniform variable)** For a whole number $n \ge 1$, take the [finite](https://morrison-lab.github.io/mcs/functions.html#def-finite-set) population of $n$ evenly spaced values $\frac{1}{n}, \frac{2}{n}, \ldots, \frac{n}{n}$ in the [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) $(0, 1]$. By [Proposition 2](#prp-population-mean-expectation), the [expectation](#def-expectation) of one value [chosen at random](probability-basics.llms.md#def-random-choice) is the [population mean](#def-expectation):
 >
 > $$\begin{aligned}
 > \frac{1}{n}\sum_{i=1}^n\frac{i}{n}
@@ -162,15 +275,16 @@ Last modified: 2026-12-11 01:22:35 (PST)
 >
 > As $n$ grows, the grid fills the interval, and the population mean $\frac{1}{2} + \frac{1}{2n}$ approaches $\frac{1}{2}$.
 >
-> No finite population has every number in $[0, 1]$ as a unit. Even so, a [random variable](random-variables.llms.md#def-random-variable) $X$ [uniformly distributed](random-variables.llms.md#def-uniform) on $[0, 1]$ has [density](random-variables.llms.md#def-pdf) $\mathbb{p}(X = x) = 1$ there, and [Definition 1](#def-expectation) gives
+> No finite population has every number in $[0, 1]$ as a unit. Even so, a [random variable](random-variables.llms.md#def-random-variable) $X$ [uniformly distributed](random-variables.llms.md#def-uniform) on $[0, 1]$ has [density](random-variables.llms.md#def-pdf) $\mathbb{p}(X = x) = 1$ there, and the [continuous](random-variables.llms.md#def-continuous-rv) case of [Corollary 1](#cor-expectation-pmf-pdf) gives
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 > &= \int_0^1 x \cdot 1 \,dx
-> && \text{(definition of expectation, with density } 1 \text{)}
+> && \text{(expectation of a continuous random variable, with density } 1 \text{)}
 > \\&= \frac{1}{2}
 > && \text{(integrate)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{12}$$
 >
 > That value is the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of the finite population means.
 
@@ -187,19 +301,22 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Expectation of a fair die roll)** Let $Y$ be the result of a fair die roll, so the [range](random-variables.llms.md#def-range) is $\mathcal{R}(Y) ={\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ and $\mathbb{P}(Y=y) = 1/6$ for each $y$ in the range. Every value has the same weight, so the [expectation](#def-expectation) is the ordinary [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $1, \ldots, 6$:
+> **Example 7 (Expectation of a fair die roll)**  
+>
+> Let $Y$ be the result of a fair die roll, so the [range](random-variables.llms.md#def-range) is $\mathcal{R}(Y) ={\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ and $\mathbb{P}(Y=y) = 1/6$ for each $y$ in the range. Every value has the same weight, so the [expectation](#def-expectation) is the ordinary [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $1, \ldots, 6$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > &= \sum_{y \in {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}} y \cdot\mathbb{P}(Y=y)
-> && \text{(definition of expectation for discrete r.v.)}\\
+> && \text{(expectation of a discrete random variable)}\\
 > &= \mathopen{}\left(1 + 2 + 3 + 4 + 5 + 6\right)\mathclose{} \cdot\frac{1}{6}
 > && \text{(every weight is } 1/6 \text{)}\\
 > &= \frac{21}{6}
 > && \text{(add)}\\
 > &= 3.5
 > && \text{(divide)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{13}$$
 >
 > Now load the die so that the result $6$ has [probability](probability-basics.llms.md#def-probability) $1/2$, and each of $1, \ldots, 5$ has probability $1/10$. The weights still add to $1$, and the expectation moves toward $6$:
 >
@@ -215,7 +332,9 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (The standard Cauchy distribution has no expectation)** Let $X$ have the standard Cauchy distribution, with density $\mathbb{p}(X=x) = \frac{1}{\pi(1 + x^2)}$ for every real $x$. For $x \ge 0$, $\frac{1}{2\pi}\log(1 + x^2)$ is an antiderivative of $\mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)} = \frac{x}{\pi(1 + x^2)}$, and for $x \le 0$, $-\frac{1}{2\pi}\log(1 + x^2)$ is an antiderivative of $\mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)} = \frac{-x}{\pi(1 + x^2)}$. So, integrating over each half-line:
+> **Example 8 (The standard Cauchy distribution has no expectation)**  
+>
+> Let $X$ have the standard Cauchy distribution, with density $\mathbb{p}(X=x) = \frac{1}{\pi(1 + x^2)}$ for every real $x$. For $x \ge 0$, $\frac{1}{2\pi}\log(1 + x^2)$ is an antiderivative of $\mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)} = \frac{x}{\pi(1 + x^2)}$, and for $x \le 0$, $-\frac{1}{2\pi}\log(1 + x^2)$ is an antiderivative of $\mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)} = \frac{-x}{\pi(1 + x^2)}$. So, integrating over each half-line:
 >
 > $$\begin{aligned}
 > \int_{0}^{\infty} \mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)}\,dx
@@ -237,11 +356,11 @@ Last modified: 2026-12-11 01:22:35 (PST)
 > && \text{(} \log(1 + a^2) \to \infty \text{ as } a \to -\infty \text{)}
 > \end{aligned}$$
 >
-> Both halves diverge, so $\int_{-\infty}^{\infty} \mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)}\,dx$ diverges, and by [Definition 1](#def-expectation), $X$ has no expectation.
+> Both halves diverge, so $\int_{-\infty}^{\infty} \mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)}\,dx$ diverges, and by [Theorem 1](#thm-expectation-density), $X$ has no [expectation](#def-expectation).
 
 > **NOTE:**
 >
-> **Theorem 1 (Expectation of the Bernoulli distribution)** If $X \sim \operatorname{Ber}(\pi)$ ([Bernoulli distribution](random-variables.llms.md#def-bernoulli)), that is, $\mathbb{P}(X = 1) = \pi$ and $\mathbb{P}(X = 0) = 1 - \pi$, then:
+> **Theorem 2 (Expectation of the Bernoulli distribution)** If $X \sim \operatorname{Ber}(\pi)$ ([Bernoulli distribution](random-variables.llms.md#def-bernoulli)), that is, $\mathbb{P}(X = 1) = \pi$ and $\mathbb{P}(X = 0) = 1 - \pi$, then:
 >
 > $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi$$
 
@@ -249,21 +368,22 @@ Last modified: 2026-12-11 01:22:35 (PST)
 >
 > *Proof*. $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
-> &= \sum_{x\in \mathcal{R}(X)} x \cdot\mathbb{P}(X=x) && \text{(definition of expectation for discrete r.v.)}
+> &= \sum_{x\in \mathcal{R}(X)} x \cdot\mathbb{P}(X=x) && \text{(expectation of a discrete random variable)}
 > \\&= \sum_{x\in {\mathopen{}\left\{0,1\right\}\mathclose{}}} x \cdot\mathbb{P}(X=x) && \text{(range of Bernoulli r.v. is } \{0, 1\} \text{)}
 > \\&= \mathopen{}\left(0 \cdot\mathbb{P}(X=0)\right)\mathclose{} + \mathopen{}\left(1 \cdot\mathbb{P}(X=1)\right)\mathclose{} && \text{(expand sum over } x = 0 \text{ and } x = 1 \text{)}
 > \\&= \mathopen{}\left(0 \cdot(1-\pi)\right)\mathclose{} + \mathopen{}\left(1 \cdot\pi\right)\mathclose{} && \text{(substitute Bernoulli PMF values)}
 > \\&= 0 + \pi&& \text{(multiplication by 0 and 1)}
 > \\&= \pi&& \text{(addition of 0)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{14}$$
 
 > **NOTE:**
 >
-> *Remark 3* (The name “expected value” is misleading). The [expected value](#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is a [probability-weighted average](#rem-expectation-weighted-average) of the possible values of $X$. It need not be one of those values, and it is not the value we should expect to observe. As [Example 4](#exm-expectation-die) shows, a fair die roll has [expectation](#def-expectation) $3.5$, which no roll can show. A [Bernoulli](random-variables.llms.md#def-bernoulli) variable $X \sim \operatorname{Ber}(\pi)$ takes only the values $0$ and $1$. By [Theorem 1](#thm-bernoulli-mean), its expectation is $\pi$, which is neither $0$ nor $1$ whenever $\pi\in (0, 1)$.
+> *Remark 3* (The name “expected value” is misleading). The [expected value](#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is a [probability-weighted average](#rem-expectation-weighted-average) of the possible values of $X$. It need not be one of those values, and it is not the value we should expect to observe. As [Example 7](#exm-expectation-die) shows, a fair die roll has [expectation](#def-expectation) $3.5$, which no roll can show. A [Bernoulli](random-variables.llms.md#def-bernoulli) variable $X \sim \operatorname{Ber}(\pi)$ takes only the values $0$ and $1$. By [Theorem 2](#thm-bernoulli-mean), its expectation is $\pi$, which is neither $0$ nor $1$ whenever $\pi\in (0, 1)$.
 
 > **NOTE:**
 >
-> **Theorem 2 (Expectation of time-to-event variables)** If $T$ is a non-negative random variable with [survival function](random-variables.llms.md#def-surv-fn) $\mathbb{S}(t)$ and a defined expectation, then:
+> **Theorem 3 (Expectation of time-to-event variables)** If $T$ is a non-negative random variable with [survival function](random-variables.llms.md#def-surv-fn) $\mathbb{S}(t)$ and a defined expectation, then:
 >
 > $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \int_{t=0}^{\infty} \mathbb{S}(t)\,dt$$
 
@@ -274,7 +394,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
 > &= \int_{u=0}^{\infty} u\,\mathbb{f}(u)\,du
-> && \text{(definition of expectation; } T \ge 0 \text{)}\\
+> && \text{(expectation of a continuous random variable; } T \ge 0 \text{)}\\
 > &= \int_{u=0}^{\infty}\mathopen{}\left(\int_{t=0}^{u} 1\,dt\right)\mathclose{}\mathbb{f}(u)\,du
 > && \text{(} u = \textstyle\int_0^u 1\,dt \text{)}\\
 > &= \int_{u=0}^{\infty}\int_{t=0}^{u} \mathbb{f}(u)\,dt\,du
@@ -285,7 +405,8 @@ Last modified: 2026-12-11 01:22:35 (PST)
 > && \text{(integrate the density over } (t, \infty) \text{)}\\
 > &= \int_{t=0}^{\infty}\mathbb{S}(t)\,dt
 > && \text{(definition of the survival function)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{15}$$
 >
 > Every step also holds when $\int_{u=0}^{\infty} u\,\mathbb{f}(u)\,du$ is infinite, because Tonelli’s theorem needs only a non-negative integrand; so $\int_{t=0}^{\infty} \mathbb{S}(t)\,dt$ is finite exactly when ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ is defined.
 >
@@ -293,7 +414,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Mean of an exponential random variable via survival function)** Let $T$ be [exponential](random-variables.llms.md#def-exponential) with rate ${\lambda}> 0$, so $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, as computed on the [random variables page](random-variables.llms.md#exm-exp-survfn). By [Theorem 2](#thm-surv-mean):
+> **Example 9 (Mean of an exponential random variable via survival function)** Let $T$ be [exponential](random-variables.llms.md#def-exponential) with rate ${\lambda}> 0$, so $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, as computed on the [random variables page](random-variables.llms.md#exm-exp-survfn). By [Theorem 3](#thm-surv-mean):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
@@ -326,15 +447,17 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Expectation of a random vector of coin flips)** For the two fair coin flips in [the independence page’s example](independence.llms.md#exm-indpt), the random vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}$ is a $2 \times 1$ random matrix, and:
+> **Example 10 (Expectation of a random vector of coin flips)** For the two fair coin flips in [the independence page’s example](independence.llms.md#exm-indpt), the random vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}$ is a $2 \times 1$ random matrix, and:
 >
 > $$\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \begin{pmatrix}{\mathbb{E}\mathopen{}\left[X_1\right]\mathclose{}} \\ {\mathbb{E}\mathopen{}\left[X_2\right]\mathclose{}}\end{pmatrix} = \begin{pmatrix}1/2 \\ 1/2\end{pmatrix}$$
 >
-> since each $X_i$ is Bernoulli with $\pi= 1/2$ ([Theorem 1](#thm-bernoulli-mean)).
+> since each $X_i$ is Bernoulli with $\pi= 1/2$ ([Theorem 2](#thm-bernoulli-mean)).
+
+# 2 The law of the unconscious statistician
 
 > **NOTE:**
 >
-> **Theorem 3 (Law of the Unconscious Statistician (LOTUS))** **Discrete case.** For any function $g$ of a *discrete* random variable $X$ [\[4\]](#ref-wikipedia_law_of_the_unconscious_statistician):
+> **Theorem 4 (Law of the Unconscious Statistician (LOTUS))** **Discrete case.** For any function $g$ of a *discrete* random variable $X$ [\[4\]](#ref-wikipedia_law_of_the_unconscious_statistician):
 >
 > $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x)$$
 >
@@ -349,12 +472,13 @@ Last modified: 2026-12-11 01:22:35 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}}
 > &= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} && \text{(substitution } Y = g(X) \text{)}
-> \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y) && \text{(definition of expectation for discrete r.v.)}
+> \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y) && \text{(expectation of a discrete random variable)}
 > \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\sum_{\substack{x \in \mathcal{R}(X) \\ g(x) = y}} \mathbb{P}(X=x) && \text{(countable additivity over the disjoint events } \{X = x\} \text{)}
 > \\&= \sum_{y \in \mathcal{R}(Y)} \sum_{\substack{x \in \mathcal{R}(X) \\ g(x) = y}} y \cdot\mathbb{P}(X=x) && \text{(distribute } y \text{ into the inner sum)}
 > \\&= \sum_{y \in \mathcal{R}(Y)} \sum_{\substack{x \in \mathcal{R}(X) \\ g(x) = y}} g(x) \cdot\mathbb{P}(X=x) && \text{(} y = g(x) \text{ for every term of the inner sum)}
 > \\&= \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x) && \text{(the groups partition } \mathcal{R}(X) \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{16}$$
 >
 > The last step regroups a possibly infinite sum, which is valid because ${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}}$ is defined only when the sum converges absolutely.
 >
@@ -363,10 +487,11 @@ Last modified: 2026-12-11 01:22:35 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}}
 > &= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} && \text{(substitution } Y = g(X) \text{)}
-> \\&= \int y \cdot\mathbb{p}(Y=y)\,dy && \text{(definition of expectation for continuous r.v.)}
+> \\&= \int y \cdot\mathbb{p}(Y=y)\,dy && \text{(expectation of a continuous random variable)}
 > \\&= \int y \cdot\mathbb{p}(X=h(y)) \cdot h'(y)\,dy && \text{(density of } Y \text{)}
 > \\&= \int g(x) \cdot\mathbb{p}(X=x)\,dx && \text{(substitute } y = g(x) \text{, so } h(y) = x \text{ and } h'(y)\,dy = dx \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{17}$$
 >
 > Each [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) runs over the [range of](random-variables.llms.md#def-range) its variable, and $g$ carries $\mathcal{R}(X)$ onto $\mathcal{R}(Y)$. For a strictly decreasing $g$, the same calculation holds with $\Pr(Y \le y) = \Pr(X \ge h(y))$ and $\mathopen{}\left|h'(y)\right|\mathclose{}$ in place of $h'(y)$.
 
@@ -376,7 +501,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Expected value of** $X^2$ for a Bernoulli variable) Let $X \sim \operatorname{Ber}(\pi)$. By LOTUS ([Theorem 3](#thm-lotus), discrete case):
+> **Example 11 (Expected value of** $X^2$ for a Bernoulli variable) Let $X \sim \operatorname{Ber}(\pi)$. By LOTUS ([Theorem 4](#thm-lotus), discrete case):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}
@@ -394,7 +519,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (Expected value of** $X^2$ for a Uniform(0,1) variable) Let $X \sim \text{Uniform}(0,1)$ ([uniform distribution](random-variables.llms.md#def-uniform)), so $\mathbb{p}(X=x) = 1$ for $x \in [0,1]$. By LOTUS ([Theorem 3](#thm-lotus), continuous case):
+> **Example 12 (Expected value of** $X^2$ for a Uniform(0,1) variable) Let $X \sim \text{Uniform}(0,1)$ ([uniform distribution](random-variables.llms.md#def-uniform)), so $\mathbb{p}(X=x) = 1$ for $x \in [0,1]$. By LOTUS ([Theorem 4](#thm-lotus), continuous case):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}
@@ -410,120 +535,13 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Linearity of expectation)** For random variables $X$ and $Y$ with defined expectations, and constants $a$, $b$, and $c$:
->
-> $${\mathbb{E}\mathopen{}\left[aX + bY + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + c$$
-
-> **NOTE:**
->
-> *Proof*. We prove the discrete case, applying [Theorem 3](#thm-lotus) to the pair $(X, Y)$, which is a single discrete random object with values $(x, y)$, and $g(x, y) = ax + by + c$:
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[aX + bY + c\right]\mathclose{}}
-> &= \sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} (ax + by + c) \cdot\mathbb{P}(X=x, Y=y)
-> && \text{(LOTUS for the pair } (X, Y) \text{)}\\
-> &= a\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} x \cdot\mathbb{P}(X=x, Y=y)
-> + b\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(X=x, Y=y)
-> + c\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(X=x, Y=y)
-> && \text{(distribute the sum over the terms; constants factor out)}\\
-> &= a\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} x \cdot\mathbb{P}(X=x, Y=y)
-> + b\sum_{y \in \mathcal{R}(Y)}\sum_{x \in \mathcal{R}(X)} y \cdot\mathbb{P}(X=x, Y=y)
-> + c\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(X=x, Y=y)
-> && \text{(exchange the order of summation in the second term)}\\
-> &= a\sum_{x \in \mathcal{R}(X)} x \sum_{y \in \mathcal{R}(Y)} \mathbb{P}(X=x, Y=y)
-> + b\sum_{y \in \mathcal{R}(Y)} y \sum_{x \in \mathcal{R}(X)} \mathbb{P}(X=x, Y=y)
-> + c \cdot 1
-> && \text{(factor } x \text{ and } y \text{ out of the inner sums; total probability is 1)}\\
-> &= a\sum_{x \in \mathcal{R}(X)} x \cdot\mathbb{P}(X=x) + b\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y) + c
-> && \text{(marginalize: countable additivity)}\\
-> &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + c
-> && \text{(definition of expectation)}
-> \end{aligned}$$
->
-> Splitting and exchanging the sums is valid because the sums converge absolutely, since $\mathopen{}\left|ax + by + c\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{}\mathopen{}\left|x\right|\mathclose{} + \mathopen{}\left|b\right|\mathclose{}\mathopen{}\left|y\right|\mathclose{} + \mathopen{}\left|c\right|\mathclose{}$ and ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ and ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ are defined.
->
-> Beyond the discrete case, this proof does not carry over by replacing sums with integrals. That replacement would need a joint density for $(X, Y)$, and some pairs have none: if $X$ is continuous, the pair $(X, X)$ has no joint density. In general, expectation is an integral against the probability measure, and the theorem is the linearity of that (Lebesgue) integral [\[2\]](#ref-billingsley1995probability), which is beyond these notes’ scope.
-
-> **NOTE:**
->
-> **Example 10 (Expected total of two dice)** Let $X$ and $Y$ be the results of two six-sided die rolls. Each has expectation
->
-> $$\begin{aligned}
-> \sum_{x=1}^{6} x \cdot\tfrac{1}{6} &= \tfrac{21}{6} \\
-> &= 3.5,
-> \end{aligned}$$
->
-> so:
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
-> && \text{(linearity of expectation with } a = 1, b = 1, c = 0 \text{)}\\
-> &= 3.5 + 3.5
-> && \text{(substitute)}\\
-> &= 7
-> && \text{(add)}
-> \end{aligned}$$
->
-> This calculation does not need the rolls to be independent.
-
-> **NOTE:**
->
-> **Corollary 1 (Expectation of a linear function of one random variable)** For a random variable $X$ with a defined expectation, and constants $a$ and $c$:
->
-> $${\mathbb{E}\mathopen{}\left[aX + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c$$
-
-> **NOTE:**
->
-> *Proof*. For discrete $X$, this identity is [Theorem 4](#thm-linearity-expectation) with $b = 0$. For continuous $X$ with density $\mathbb{p}(X=x)$, apply [Theorem 3](#thm-lotus) with $g(x) = ax + c$:
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[aX + c\right]\mathclose{}}
-> &= \int_{x \in \mathcal{R}(X)} (ax + c) \cdot\mathbb{p}(X=x)\,dx
-> && \text{(LOTUS, continuous case)} \\
-> &= a\int_{x \in \mathcal{R}(X)} x \cdot\mathbb{p}(X=x)\,dx
-> + c\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x)\,dx
-> && \text{(linearity of the integral)} \\
-> &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x)\,dx
-> && \text{(definition of expectation)} \\
-> &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c \cdot 1
-> && \text{(a density integrates to 1)} \\
-> &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c
-> && \text{(simplify)}
-> \end{aligned}$$
->
-> Splitting the integral is valid because both pieces converge absolutely: the first because ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is defined, and the second because its integrand is a non-negative density.
-
-> **NOTE:**
->
-> **Example 11 (Expectation of a rescaled uniform variable)** Let $X \sim \text{Uniform}(0,1)$, so
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &= \int_0^1 x\,dx \\
-> &= \tfrac{1}{2}.
-> \end{aligned}$$
->
-> By [Corollary 1](#cor-linearity-affine) with $a = 2$ and $c = 1$:
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[2X + 1\right]\mathclose{}}
-> &= 2{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + 1
-> && \text{(expectation of a linear function)} \\
-> &= 2 \cdot\tfrac{1}{2} + 1
-> && \text{(substitute } {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \tfrac{1}{2} \text{)} \\
-> &= 2
-> && \text{(evaluate)}
-> \end{aligned}$$
-
-> **NOTE:**
->
 > **Exercise 1 (Expected value of a density)** Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf) $\mathbb{p}(X=x)$. The density evaluated at $X$ is itself a [random variable](random-variables.llms.md#def-random-variable), $\mathbb{p}(X=X)$.
 >
-> Use [Theorem 3](#thm-lotus) to write ${\mathbb{E}\mathopen{}\left[\mathbb{p}(X=X)\right]\mathclose{}}$ as an [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the density.
+> Use [Theorem 4](#thm-lotus) to write ${\mathbb{E}\mathopen{}\left[\mathbb{p}(X=X)\right]\mathclose{}}$ as an [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the density.
 
 > **NOTE:**
 >
-> *Solution 1*. Apply [Theorem 3](#thm-lotus) to a [continuous random variable](random-variables.llms.md#def-continuous-rv), with $g(x) = \mathbb{p}(X=x)$:
+> *Solution 1*. Apply [Theorem 4](#thm-lotus) to a [continuous random variable](random-variables.llms.md#def-continuous-rv), with $g(x) = \mathbb{p}(X=x)$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\mathbb{p}(X=X)\right]\mathclose{}}
@@ -581,6 +599,117 @@ Last modified: 2026-12-11 01:22:35 (PST)
 >
 > A larger [standard deviation](variance-covariance.llms.md#def-sd) $\sigma$ spreads the density out and lowers its [expected value](#def-expectation).
 
+# 3 Linearity of expectation
+
+> **NOTE:**
+>
+> **Theorem 5 (Linearity of expectation)** For random variables $X$ and $Y$ with defined expectations, and constants $a$, $b$, and $c$:
+>
+> $${\mathbb{E}\mathopen{}\left[aX + bY + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + c$$
+
+> **NOTE:**
+>
+> *Proof*. We prove the discrete case, applying [Theorem 4](#thm-lotus) to the pair $(X, Y)$, which is a single discrete random object with values $(x, y)$, and $g(x, y) = ax + by + c$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[aX + bY + c\right]\mathclose{}}
+> &= \sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} (ax + by + c) \cdot\mathbb{P}(X=x, Y=y)
+> && \text{(LOTUS for the pair } (X, Y) \text{)}\\
+> &= a\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} x \cdot\mathbb{P}(X=x, Y=y)
+> + b\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(X=x, Y=y)
+> + c\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(X=x, Y=y)
+> && \text{(distribute the sum over the terms; constants factor out)}\\
+> &= a\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} x \cdot\mathbb{P}(X=x, Y=y)
+> + b\sum_{y \in \mathcal{R}(Y)}\sum_{x \in \mathcal{R}(X)} y \cdot\mathbb{P}(X=x, Y=y)
+> + c\sum_{x \in \mathcal{R}(X)}\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(X=x, Y=y)
+> && \text{(exchange the order of summation in the second term)}\\
+> &= a\sum_{x \in \mathcal{R}(X)} x \sum_{y \in \mathcal{R}(Y)} \mathbb{P}(X=x, Y=y)
+> + b\sum_{y \in \mathcal{R}(Y)} y \sum_{x \in \mathcal{R}(X)} \mathbb{P}(X=x, Y=y)
+> + c \cdot 1
+> && \text{(factor } x \text{ and } y \text{ out of the inner sums; total probability is 1)}\\
+> &= a\sum_{x \in \mathcal{R}(X)} x \cdot\mathbb{P}(X=x) + b\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y) + c
+> && \text{(marginalize: countable additivity)}\\
+> &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + c
+> && \text{(expectation of a discrete random variable)}
+> \end{aligned}
+> \tag{18}$$
+>
+> Splitting and exchanging the sums is valid because the sums converge absolutely, since $\mathopen{}\left|ax + by + c\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{}\mathopen{}\left|x\right|\mathclose{} + \mathopen{}\left|b\right|\mathclose{}\mathopen{}\left|y\right|\mathclose{} + \mathopen{}\left|c\right|\mathclose{}$ and ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ and ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ are defined.
+>
+> Beyond the discrete case, this proof does not carry over by replacing sums with integrals. That replacement would need a joint density for $(X, Y)$, and some pairs have none: if $X$ is continuous, the pair $(X, X)$ has no joint density. In general, expectation is an integral against the probability measure, and the theorem is the linearity of that (Lebesgue) integral [\[2\]](#ref-billingsley1995probability), which is beyond these notes’ scope.
+
+> **NOTE:**
+>
+> **Example 13 (Expected total of two dice)** Let $X$ and $Y$ be the results of two six-sided die rolls. Each has expectation
+>
+> $$\begin{aligned}
+> \sum_{x=1}^{6} x \cdot\tfrac{1}{6} &= \tfrac{21}{6} \\
+> &= 3.5,
+> \end{aligned}$$
+>
+> so:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> && \text{(linearity of expectation with } a = 1, b = 1, c = 0 \text{)}\\
+> &= 3.5 + 3.5
+> && \text{(substitute)}\\
+> &= 7
+> && \text{(add)}
+> \end{aligned}$$
+>
+> This calculation does not need the rolls to be independent.
+
+> **NOTE:**
+>
+> **Corollary 2 (Expectation of a linear function of one random variable)** For a random variable $X$ with a defined expectation, and constants $a$ and $c$:
+>
+> $${\mathbb{E}\mathopen{}\left[aX + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c$$
+
+> **NOTE:**
+>
+> *Proof*. For discrete $X$, this identity is [Theorem 5](#thm-linearity-expectation) with $b = 0$. For continuous $X$ with density $\mathbb{p}(X=x)$, apply [Theorem 4](#thm-lotus) with $g(x) = ax + c$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[aX + c\right]\mathclose{}}
+> &= \int_{x \in \mathcal{R}(X)} (ax + c) \cdot\mathbb{p}(X=x)\,dx
+> && \text{(LOTUS, continuous case)} \\
+> &= a\int_{x \in \mathcal{R}(X)} x \cdot\mathbb{p}(X=x)\,dx
+> + c\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x)\,dx
+> && \text{(linearity of the integral)} \\
+> &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x)\,dx
+> && \text{(expectation of a continuous random variable)} \\
+> &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c \cdot 1
+> && \text{(a density integrates to 1)} \\
+> &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c
+> && \text{(simplify)}
+> \end{aligned}
+> \tag{19}$$
+>
+> Splitting the integral is valid because both pieces converge absolutely: the first because ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is defined, and the second because its integrand is a non-negative density.
+
+> **NOTE:**
+>
+> **Example 14 (Expectation of a rescaled uniform variable)** Let $X \sim \text{Uniform}(0,1)$, so
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &= \int_0^1 x\,dx \\
+> &= \tfrac{1}{2}.
+> \end{aligned}$$
+>
+> By [Corollary 2](#cor-linearity-affine) with $a = 2$ and $c = 1$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[2X + 1\right]\mathclose{}}
+> &= 2{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + 1
+> && \text{(expectation of a linear function)} \\
+> &= 2 \cdot\tfrac{1}{2} + 1
+> && \text{(substitute } {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \tfrac{1}{2} \text{)} \\
+> &= 2
+> && \text{(evaluate)}
+> \end{aligned}$$
+
 > **NOTE:**
 >
 > **Lemma 1 (Linearity of expectation for finite sums)** For [random variables](random-variables.llms.md#def-random-variable) $X_1, \ldots, X_n$ with defined [expectations](expectation.llms.md#def-expectation), and constants $a_1, \ldots, a_n$:
@@ -631,7 +760,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Expected total of five dice)** Let $X_1, \ldots, X_5$ be the [outcomes](probability-basics.llms.md#def-experiment-outcome) of five rolls of a fair die. Each roll has [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}} = 3.5$. Applying [Lemma 1](#lem-linearity-finite-sum) with every $a_i = 1$ gives the expected total:
+> **Example 15 (Expected total of five dice)** Let $X_1, \ldots, X_5$ be the [outcomes](probability-basics.llms.md#def-experiment-outcome) of five rolls of a fair die. Each roll has [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}} = 3.5$. Applying [Lemma 1](#lem-linearity-finite-sum) with every $a_i = 1$ gives the expected total:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\sum_{i=1}^5 X_i\right]\mathclose{}}
@@ -647,11 +776,11 @@ Last modified: 2026-12-11 01:22:35 (PST)
 >
 > **Exercise 4 (Why the sample mean is a random variable)** Let $X_1, \ldots, X_n$ be independent draws from the same distribution, each with population mean $\mu$ and variance $\sigma^2$, and let $\bar X = \frac{1}{n}\sum_{i=1}^nX_i$ be their sample mean.
 >
-> Use [Theorem 4](#thm-linearity-expectation) to show that $\mathbb{E}[\bar X] = \mu$, and say in one sentence what that does *not* tell us.
+> Use [Theorem 5](#thm-linearity-expectation) to show that $\mathbb{E}[\bar X] = \mu$, and say in one sentence what that does *not* tell us.
 
 > **NOTE:**
 >
-> *Solution 4*. Pull the constant $1/n$ out and distribute the sum over the terms, both by [Theorem 4](#thm-linearity-expectation):
+> *Solution 4*. Pull the constant $1/n$ out and distribute the sum over the terms, both by [Theorem 5](#thm-linearity-expectation):
 >
 > $$\begin{aligned}
 > \mathbb{E}[\bar X]
@@ -661,21 +790,21 @@ Last modified: 2026-12-11 01:22:35 (PST)
 > &= \mu
 > \end{aligned}$$
 >
-> So the sample mean is right *on average*. Independence was never used: [Theorem 4](#thm-linearity-expectation) holds regardless, so this much would be true even for draws that influence one another.
+> So the sample mean is right *on average*. Independence was never used: [Theorem 5](#thm-linearity-expectation) holds regardless, so this much would be true even for draws that influence one another.
 >
 > What it does not tell us is how far any *particular* sample mean falls from $\mu$ — that is a statement about variance, not expectation, and it is where independence does the work. The distinction matters because an estimator or fitted model is a function of one particular sample. Knowing that the procedure is right on average says nothing about the estimate actually in front of you, and separating those two statements is foundational to understanding bias and variance.
 
 > **NOTE:**
 >
-> **Theorem 5 (The expectation of a sample mean)** Let $X_1, \ldots, X_n$ be random variables, with $n \ge 1$, that each have finite population mean $\mu$, and let $\bar X \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. The $X_i$ need not be independent. Then
+> **Theorem 6 (The expectation of a sample mean)** Let $X_1, \ldots, X_n$ be random variables, with $n \ge 1$, that each have finite population mean $\mu$, and let $\bar X \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. The $X_i$ need not be independent. Then
 >
 > $$\mathbb{E}[\bar X] = \mu$$
 
 > **NOTE:**
 >
-> *Proof*. This is the solution to [Exercise 4](#exr-linearity-use), worked in [Solution 4](#sol-linearity-use). It follows from [Theorem 4](#thm-linearity-expectation), which needs no independence and applies because each $\mathbb{E}[X_i] = \mu$ is finite.
+> *Proof*. This is the solution to [Exercise 4](#exr-linearity-use), worked in [Solution 4](#sol-linearity-use). It follows from [Theorem 5](#thm-linearity-expectation), which needs no independence and applies because each $\mathbb{E}[X_i] = \mu$ is finite.
 
-# 1 Conditional expectations
+# 4 Conditional expectations
 
 > **NOTE:**
 >
@@ -689,7 +818,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (Conditional expectation from real trial and birthweight data)**  
+> **Example 16 (Conditional expectation from real trial and birthweight data)**  
 >
 > **Discrete case.** Continuing the [vaccine trial example](random-variables.llms.md#exm-cond-pmf), score the vaccine trial’s response levels $\text{small} = 1$, $\text{moderate} = 2$, $\text{large} = 3$. The [conditional PMF](random-variables.llms.md#def-cond-pmf) of $Y$ given $X = \text{placebo}$, from the [vaccine trial example](random-variables.llms.md#exm-cond-pmf), is:
 >
@@ -749,7 +878,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (Conditional expectation, one discrete variable and one continuous variable)** $X$ discrete, $Y$ continuous. The `plasma` dataset in the `dobson` package (Dobson and Barnett [\[9\]](#ref-dobson4e), Table 6.25) records plasma inorganic phosphate levels (mg/dL) one hour after a glucose tolerance test, for hyperinsulinemic obese (`H-O`) and control (`C`) participants. Let $X$ be group and $Y$ be phosphate level.
+> **Example 17 (Conditional expectation, one discrete variable and one continuous variable)** $X$ discrete, $Y$ continuous. The `plasma` dataset in the `dobson` package (Dobson and Barnett [\[9\]](#ref-dobson4e), Table 6.25) records plasma inorganic phosphate levels (mg/dL) one hour after a glucose tolerance test, for hyperinsulinemic obese (`H-O`) and control (`C`) participants. Let $X$ be group and $Y$ be phosphate level.
 >
 > Show code
 >
@@ -842,16 +971,16 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (The conditional expectation function of the birthweight model)**  
+> **Example 18 (The conditional expectation function of the birthweight model)**  
 >
-> Continuing the [birthweight example](random-variables.llms.md#exm-cond-pdf) and [Example 13](#exm-cond-expectation), $(X, Y)$ (gestational age, birthweight) is modeled as bivariate normal. The general form of the [conditional mean](#def-cond-expectation-function) derived in the [birthweight example](random-variables.llms.md#exm-cond-pdf), evaluated at an arbitrary $x$ instead of just $x=40$, gives the conditional expectation function directly:
+> Continuing the [birthweight example](random-variables.llms.md#exm-cond-pdf) and [Example 16](#exm-cond-expectation), $(X, Y)$ (gestational age, birthweight) is modeled as bivariate normal. The general form of the [conditional mean](#def-cond-expectation-function) derived in the [birthweight example](random-variables.llms.md#exm-cond-pdf), evaluated at an arbitrary $x$ instead of just $x=40$, gives the conditional expectation function directly:
 >
 > $$\begin{aligned}
 > g(x) &= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 > \\&= -1484.9846 + 115.5283\, x
 > \end{aligned}$$
 >
-> which is exactly the fitted regression line (the general algebraic identity $\mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X) = \mathopen{}\left(\mu_Y - \rho\frac{\sigma_Y}{\sigma_X}\mu_X\right)\mathclose{} + \rho\frac{\sigma_Y}{\sigma_X}x$ is what makes the bivariate-normal conditional mean linear in $x$). As a check, evaluating at $x = 40$ recovers [Example 13](#exm-cond-expectation)’s result:
+> which is exactly the fitted regression line (the general algebraic identity $\mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X) = \mathopen{}\left(\mu_Y - \rho\frac{\sigma_Y}{\sigma_X}\mu_X\right)\mathclose{} + \rho\frac{\sigma_Y}{\sigma_X}x$ is what makes the bivariate-normal conditional mean linear in $x$). As a check, evaluating at $x = 40$ recovers [Example 16](#exm-cond-expectation)’s result:
 >
 > $$g(40) = -1484.9846 + 115.5283 \times 40 = 3136.15 \text{ g}$$
 
@@ -869,7 +998,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (The second flip, given the first)** In the [joint PMF of two coin flips](random-variables.llms.md#exm-joint-pmf), write $X$ for the first flip and $Y$ for the total number of heads. Given $X = 1$, $Y$ is $1$ or $2$ with conditional probability $1/2$ each, and $Y - X$ is the second flip. With $h(x, y) = (y - x)^2$:
+> **Example 19 (The second flip, given the first)** In the [joint PMF of two coin flips](random-variables.llms.md#exm-joint-pmf), write $X$ for the first flip and $Y$ for the total number of heads. Given $X = 1$, $Y$ is $1$ or $2$ with conditional probability $1/2$ each, and $Y - X$ is the second flip. With $h(x, y) = (y - x)^2$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[(Y - X)^2 \mid X = 1\right]\mathclose{}}
@@ -883,7 +1012,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Corollary 2 (With** $h(x, y) = y$, the general definition gives ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$) For jointly distributed $X$ and $Y$ and $h(x, y) = y$, [Definition 6](#def-cond-expectation-general) gives the conditional expectation of $Y$ given $X = x$ from [Definition 3](#def-cond-expectation) (when $X$ and $Y$ are both discrete or both continuous) or from [Definition 4](#def-cond-mixed) (when one is discrete and the other continuous):
+> **Corollary 3 (With** $h(x, y) = y$, the general definition gives ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$) For jointly distributed $X$ and $Y$ and $h(x, y) = y$, [Definition 6](#def-cond-expectation-general) gives the conditional expectation of $Y$ given $X = x$ from [Definition 3](#def-cond-expectation) (when $X$ and $Y$ are both discrete or both continuous) or from [Definition 4](#def-cond-mixed) (when one is discrete and the other continuous):
 >
 > $${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$$
 
@@ -905,23 +1034,23 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Theorem 6 (Conditional LOTUS, discrete case)** Let $X$ and $Y$ be jointly distributed discrete random variables, $h$ a function of two arguments, $W \stackrel{\text{def}}{=}h(X, Y)$, and $x$ a value that $X$ takes with positive [probability](probability-basics.llms.md#def-probability), that is, $\mathbb{P}(X = x) > 0$. Then $W$ is [discrete](random-variables.llms.md#def-discrete-rv), that is, the [range of](random-variables.llms.md#def-range) $W$ is [countable](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countable-set):
+> **Theorem 7 (Conditional LOTUS, discrete case)** Let $X$ and $Y$ be jointly distributed discrete random variables, $h$ a function of two arguments, $W \stackrel{\text{def}}{=}h(X, Y)$, and $x$ a value that $X$ takes with positive [probability](probability-basics.llms.md#def-probability), that is, $\mathbb{P}(X = x) > 0$. Then $W$ is [discrete](random-variables.llms.md#def-discrete-rv), that is, the [range of](random-variables.llms.md#def-range) $W$ is [countable](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countable-set):
 >
 > $${\mathopen{}\left|\mathcal{R}(W)\right|\mathclose{}} \le {\mathopen{}\left|{\mathbb{Z}_{> 0}}\right|\mathclose{}}
-> \tag{1}$$
+> \tag{20}$$
 >
 > The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) that defines ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ in [Definition 3](#def-cond-expectation) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the sum that defines ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ in [Definition 6](#def-cond-expectation-general) converges absolutely:
 >
 > $$\sum_{w \in \mathcal{R}(W)} \mathopen{}\left|w\right|\mathclose{} \cdot\mathbb{P}(W = w \mid X = x) < \infty
 > \iff
 > \sum_{y \in \mathcal{R}(Y)} \mathopen{}\left|h(x, y)\right|\mathclose{} \cdot\mathbb{P}(Y = y \mid X = x) < \infty
-> \tag{2}$$
+> \tag{21}$$
 >
 > When both sums [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ from [Definition 6](#def-cond-expectation-general) equals ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ from [Definition 3](#def-cond-expectation):
 >
 > $$\sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
 > = \sum_{w \in \mathcal{R}(W)} w \cdot\mathbb{P}(W = w \mid X = x)
-> \tag{3}$$
+> \tag{22}$$
 
 > **NOTE:**
 >
@@ -959,11 +1088,11 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> *Remark*. [Definition 6](#def-cond-expectation-general) is the conditional version of [LOTUS](#thm-lotus): for discrete $X$, it is LOTUS applied under the probability measure $\Pr(\cdot \mid X = x)$, and by [Theorem 6](#thm-cond-lotus), results about ${\mathbb{E}\mathopen{}\left[W \mid X\right]\mathclose{}}$ apply to it. $Y$ can also be a pair $(Y, Z)$, with the sum or integral taken over both.
+> *Remark*. [Definition 6](#def-cond-expectation-general) is the conditional version of [LOTUS](#thm-lotus): for discrete $X$, it is LOTUS applied under the probability measure $\Pr(\cdot \mid X = x)$, and by [Theorem 7](#thm-cond-lotus), results about ${\mathbb{E}\mathopen{}\left[W \mid X\right]\mathclose{}}$ apply to it. $Y$ can also be a pair $(Y, Z)$, with the sum or integral taken over both.
 
 > **NOTE:**
 >
-> **Theorem 7 (Linearity of conditional expectation)** For jointly distributed $X$ and $Y$, functions $h_1$ and $h_2$ whose conditional expectations given $X = x$ are defined, and constants $a$ and $b$:
+> **Theorem 8 (Linearity of conditional expectation)** For jointly distributed $X$ and $Y$, functions $h_1$ and $h_2$ whose conditional expectations given $X = x$ are defined, and constants $a$ and $b$:
 >
 > $${\mathbb{E}\mathopen{}\left[a h_1(X, Y) + b h_2(X, Y) \mid X = x\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X = x\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X = x\right]\mathclose{}}$$
 >
@@ -983,18 +1112,18 @@ Last modified: 2026-12-11 01:22:35 (PST)
 > && \text{(definition of conditional expectation)}
 > \end{aligned}$$
 >
-> Splitting the sum is valid because both sums converge absolutely. For continuous $Y$, the same steps hold with integrals over $y$ in place of the sums, by linearity of the integral: unlike [Theorem 4](#thm-linearity-expectation), only one variable, $y$, is integrated, against one conditional density.
+> Splitting the sum is valid because both sums converge absolutely. For continuous $Y$, the same steps hold with integrals over $y$ in place of the sums, by linearity of the integral: unlike [Theorem 5](#thm-linearity-expectation), only one variable, $y$, is integrated, against one conditional density.
 
 > **NOTE:**
 >
-> **Example 17 (Linearity, given the first flip)** Continuing [Example 16](#exm-cond-expectation-general), given $X = 1$, $Y$ is $1$ or $2$ with probability $1/2$ each, so ${\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 3/2$ and
+> **Example 20 (Linearity, given the first flip)** Continuing [Example 19](#exm-cond-expectation-general), given $X = 1$, $Y$ is $1$ or $2$ with probability $1/2$ each, so ${\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 3/2$ and
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y^2 \mid X = 1\right]\mathclose{}} &= (1 + 4)/2 \\
 > &= 5/2.
 > \end{aligned}$$
 >
-> By [Theorem 7](#thm-cond-linearity) with
+> By [Theorem 8](#thm-cond-linearity) with
 >
 > $$\begin{aligned}
 > a &= b \\
@@ -1020,7 +1149,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Theorem 8 (A function of** $X$ factors out of a conditional expectation given $X$) For jointly distributed $X$ and $Y$, a function $g$ of one argument, and a function $h$ of two arguments whose conditional expectation given $X = x$ is defined:
+> **Theorem 9 (A function of** $X$ factors out of a conditional expectation given $X$) For jointly distributed $X$ and $Y$, a function $g$ of one argument, and a function $h$ of two arguments whose conditional expectation given $X = x$ is defined:
 >
 > $${\mathbb{E}\mathopen{}\left[g(X)\,h(X, Y) \mid X = x\right]\mathclose{}} = g(x) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}$$
 >
@@ -1060,7 +1189,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 18 (Taking out the first flip)** Continuing [Example 17](#exm-cond-linearity), with $g(x) = x$ and $h(x, y) = y$:
+> **Example 21 (Taking out the first flip)** Continuing [Example 20](#exm-cond-linearity), with $g(x) = x$ and $h(x, y) = y$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[XY \mid X = 1\right]\mathclose{}}
@@ -1079,7 +1208,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 >
 > As a check, given $X = 1$ the product $XY$ equals $Y$, which is $1$ or $2$ with probability $1/2$ each.
 
-# 2 Fubini–Tonelli for expectations
+# 5 Fubini–Tonelli for expectations
 
 > **NOTE:**
 >
@@ -1094,7 +1223,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> *Solution*. Treating $(X, Y)$ as a single discrete random object taking one of the four values $(0,0)$, $(0,1)$, $(1,0)$, $(1,1)$, LOTUS ([Theorem 3](#thm-lotus)) applied to $g(x, y) = x + y$ gives directly:
+> *Solution*. Treating $(X, Y)$ as a single discrete random object taking one of the four values $(0,0)$, $(0,1)$, $(1,0)$, $(1,1)$, LOTUS ([Theorem 4](#thm-lotus)) applied to $g(x, y) = x + y$ gives directly:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
@@ -1170,7 +1299,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Theorem 9 (Fubini–Tonelli theorem, measure-theoretic form)** Let $\mu_1$ and $\mu_2$ be $\sigma$-finite [measures](https://morrison-lab.github.io/mds/measures.html#def-measure) on $\sigma$-algebras of subsets of sets $S_1$ and $S_2$, and let $f$ be a measurable function on $S_1 \times S_2$. If either
+> **Theorem 10 (Fubini–Tonelli theorem, measure-theoretic form)** Let $\mu_1$ and $\mu_2$ be $\sigma$-finite [measures](https://morrison-lab.github.io/mds/measures.html#def-measure) on $\sigma$-algebras of subsets of sets $S_1$ and $S_2$, and let $f$ be a measurable function on $S_1 \times S_2$. If either
 >
 > 1.  $f \ge 0$ (Tonelli), or
 >
@@ -1192,7 +1321,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Corollary 3 (Joint-distribution form (without independence; corollary of Fubini–Tonelli))** Let $(X, Y)$ be jointly distributed random variables whose joint distribution has a density $f_{X,Y}$ with respect to a product of $\sigma$-finite reference measures $\mu_X \otimes \mu_Y$ on $\mathcal{R}(X) \times \mathcal{R}(Y)$, and let $h : \mathcal{R}(X) \times \mathcal{R}(Y) \to \mathbb{R}$ be measurable. If either
+> **Corollary 4 (Joint-distribution form (without independence; corollary of Fubini–Tonelli))** Let $(X, Y)$ be jointly distributed random variables whose joint distribution has a density $f_{X,Y}$ with respect to a product of $\sigma$-finite reference measures $\mu_X \otimes \mu_Y$ on $\mathcal{R}(X) \times \mathcal{R}(Y)$, and let $h : \mathcal{R}(X) \times \mathcal{R}(Y) \to \mathbb{R}$ be measurable. If either
 >
 > 1.  $h(X, Y) \ge 0$ almost surely, or
 >
@@ -1230,13 +1359,13 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Apply [Theorem 9](#thm-fubini-tonelli-measure) with $\mu_1 = \mu_X$ and $\mu_2 = \mu_Y$ to the integrand $h(x,y)\,f_{X,Y}(x,y)$ on $\mathcal{R}(X) \times \mathcal{R}(Y)$. Lebesgue measure and counting measure on a countable set are each $\sigma$-finite, so $\mu_X \otimes \mu_Y$ is $\sigma$-finite in all three cases. The relevant condition is (a) when $h \ge 0$ and (b) when ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X, Y)\right|\mathclose{}\right]\mathclose{}} < \infty$. Independence is not required. When $X$ and $Y$ are independent, $f_{X,Y}(x,y) = f_X(x)\,f_Y(y)$ (or $\mathbb{P}(X=x,Y=y) = \mathbb{P}(X=x)\,\mathbb{P}(Y=y)$ in the discrete case), and the iterated integrals factor into separate integrals over the marginals.
+> *Proof*. Apply [Theorem 10](#thm-fubini-tonelli-measure) with $\mu_1 = \mu_X$ and $\mu_2 = \mu_Y$ to the integrand $h(x,y)\,f_{X,Y}(x,y)$ on $\mathcal{R}(X) \times \mathcal{R}(Y)$. Lebesgue measure and counting measure on a countable set are each $\sigma$-finite, so $\mu_X \otimes \mu_Y$ is $\sigma$-finite in all three cases. The relevant condition is (a) when $h \ge 0$ and (b) when ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X, Y)\right|\mathclose{}\right]\mathclose{}} < \infty$. Independence is not required. When $X$ and $Y$ are independent, $f_{X,Y}(x,y) = f_X(x)\,f_Y(y)$ (or $\mathbb{P}(X=x,Y=y) = \mathbb{P}(X=x)\,\mathbb{P}(Y=y)$ in the discrete case), and the iterated integrals factor into separate integrals over the marginals.
 
 > **NOTE:**
 >
-> **Example 19 (Expectation of a product of independent variables)** Let $X \sim \mathrm{Uniform}(0, 1)$ and $Y \sim \mathrm{Uniform}(0, 2)$, independently distributed. Compute ${\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}$.
+> **Example 22 (Expectation of a product of independent variables)** Let $X \sim \mathrm{Uniform}(0, 1)$ and $Y \sim \mathrm{Uniform}(0, 2)$, independently distributed. Compute ${\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}$.
 >
-> We apply [Corollary 3](#cor-fubini-joint) (both-continuous case) with $h(x, y) = xy$. Since $X$ and $Y$ are independent with densities $f_X(x) = 1$ on $[0,1]$ and $f_Y(y) = \tfrac{1}{2}$ on $[0,2]$, the joint density factors as
+> We apply [Corollary 4](#cor-fubini-joint) (both-continuous case) with $h(x, y) = xy$. Since $X$ and $Y$ are independent with densities $f_X(x) = 1$ on $[0,1]$ and $f_Y(y) = \tfrac{1}{2}$ on $[0,2]$, the joint density factors as
 >
 > $$\begin{aligned}
 > f_{X,Y}(x,y) &= f_X(x)\,f_Y(y) \\
@@ -1270,7 +1399,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 20 (When independence fails: a counterexample)** Correctly applying [Corollary 3](#cor-fubini-joint) requires the *actual* joint density $f_{X,Y}$ — not the product of marginals $f_X(x)\,f_Y(y)$, which is valid only when $X$ and $Y$ are independent. Using the wrong joint density gives the wrong answer.
+> **Example 23 (When independence fails: a counterexample)** Correctly applying [Corollary 4](#cor-fubini-joint) requires the *actual* joint density $f_{X,Y}$ — not the product of marginals $f_X(x)\,f_Y(y)$, which is valid only when $X$ and $Y$ are independent. Using the wrong joint density gives the wrong answer.
 >
 > Let $X \sim \mathrm{Uniform}(0, 1)$ and set $Y = X$ (so $X$ and $Y$ are perfectly correlated and **not** independent).
 >
@@ -1290,7 +1419,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 >
 > **Erroneously applying the product-measure formula:**
 >
-> Note that Fubini–Tonelli’s own conditions still hold here ($h(x,y) = xy$ is nonnegative and integrable), so the error is not a failure of [Fubini–Tonelli](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) itself. Rather, the error is using the *wrong measure*: the joint distribution of $(X, X)$ is concentrated on the diagonal $\{(x, x) : x \in [0, 1]\} \subset [0, 1]^2$, which has Lebesgue measure zero in $\mathbb{R}^2$. The joint distribution is therefore **not** absolutely continuous with respect to two-dimensional Lebesgue measure, so **no joint density** $f_{X,Y}$ on $[0, 1]^2$ exists, which is the reference density [Corollary 3](#cor-fubini-joint) requires.
+> Note that Fubini–Tonelli’s own conditions still hold here ($h(x,y) = xy$ is nonnegative and integrable), so the error is not a failure of [Fubini–Tonelli](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) itself. Rather, the error is using the *wrong measure*: the joint distribution of $(X, X)$ is concentrated on the diagonal $\{(x, x) : x \in [0, 1]\} \subset [0, 1]^2$, which has Lebesgue measure zero in $\mathbb{R}^2$. The joint distribution is therefore **not** absolutely continuous with respect to two-dimensional Lebesgue measure, so **no joint density** $f_{X,Y}$ on $[0, 1]^2$ exists, which is the reference density [Corollary 4](#cor-fubini-joint) requires.
 >
 > The following calculation is what someone would *erroneously* write if they assumed independence and used $f_X(x)\,f_Y(y)$ as a “joint density” — a function that does not in fact correspond to the joint distribution of $(X, X)$. The marginals $X \sim \mathrm{Uniform}(0,1)$ and $Y \sim \mathrm{Uniform}(0,1)$ do have densities
 >
@@ -1313,7 +1442,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 > && \text{(} \textstyle\int_0^1 \tfrac{x}{2}\,dx = \tfrac{1}{4} \text{)}
 > \end{aligned}$$
 >
-> This calculation recovers ${\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}$ for *independent* uniforms ($\tfrac{1}{4}$), not ${\mathbb{E}\mathopen{}\left[XX\right]\mathclose{}}$ for the perfectly correlated pair ($\tfrac{1}{3}$). The lesson is that [Corollary 3](#cor-fubini-joint) requires the *actual* joint density $f_{X,Y}$. For independent $(X, Y)$, this density factors as $f_X(x)\,f_Y(y)$; for dependent $(X, Y)$, $f_{X,Y}$ need not factor — and for $(X, X)$, no joint density on $\mathbb{R}^2$ exists at all, so [Corollary 3](#cor-fubini-joint) simply does not apply.
+> This calculation recovers ${\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}$ for *independent* uniforms ($\tfrac{1}{4}$), not ${\mathbb{E}\mathopen{}\left[XX\right]\mathclose{}}$ for the perfectly correlated pair ($\tfrac{1}{3}$). The lesson is that [Corollary 4](#cor-fubini-joint) requires the *actual* joint density $f_{X,Y}$. For independent $(X, Y)$, this density factors as $f_X(x)\,f_Y(y)$; for dependent $(X, Y)$, $f_{X,Y}$ need not factor — and for $(X, X)$, no joint density on $\mathbb{R}^2$ exists at all, so [Corollary 4](#cor-fubini-joint) simply does not apply.
 >
 > > **NOTE:**
 > >
@@ -1354,9 +1483,9 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 21 (Both-continuous case: joint PDF on a non-rectangular support)** Let $(X, Y)$ have joint density $f_{X,Y}(x, y) = 2$ for $0 \le x \le y \le 1$ (and $0$ otherwise). Compute ${\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}$.
+> **Example 24 (Both-continuous case: joint PDF on a non-rectangular support)** Let $(X, Y)$ have joint density $f_{X,Y}(x, y) = 2$ for $0 \le x \le y \le 1$ (and $0$ otherwise). Compute ${\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}$.
 >
-> By [Corollary 3](#cor-fubini-joint):
+> By [Corollary 4](#cor-fubini-joint):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
@@ -1406,13 +1535,13 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Theorem 10 (Law of iterated expectations)** For any two random variables $X$ and $Y$ with ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$:
+> **Theorem 11 (Law of iterated expectations)** For any two random variables $X$ and $Y$ with ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$:
 >
 > $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}$$
 
 > **NOTE:**
 >
-> *Proof*. **Discrete case.** When $X$ and $Y$ are discrete, applying [Definition 1](#def-expectation) to ${\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}$ and then the [law of total probability](probability-basics.llms.md#thm-total-prob-conditional) applied to the countable partition $\{X = x : x \in \mathcal{R}(X)\}$:
+> *Proof*. **Discrete case.** When $X$ and $Y$ are discrete, applying the discrete case of [the formula for the expectation](expectation.llms.md#cor-expectation-pmf-pdf) to ${\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}$ and then the [law of total probability](probability-basics.llms.md#thm-total-prob-conditional) applied to the countable partition $\{X = x : x \in \mathcal{R}(X)\}$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
@@ -1420,8 +1549,9 @@ Last modified: 2026-12-11 01:22:35 (PST)
 > \\&= \sum_{x \in \mathcal{R}(X)} \mathopen{}\left(\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y \mid X=x)\right)\mathclose{} \cdot\mathbb{P}(X=x) && \text{(definition of conditional expectation } {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \text{)}
 > \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\sum_{x \in \mathcal{R}(X)} \mathbb{P}(Y=y \mid X=x) \cdot\mathbb{P}(X=x) && \text{(exchange order of summation: Fubini, since } {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty \text{)}
 > \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y) && \text{(law of total probability over } X \text{)}
-> \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} && \text{(definition of expectation of } Y \text{)}
-> \end{aligned}$$
+> \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} && \text{(expectation of a discrete random variable)}
+> \end{aligned}
+> \tag{23}$$
 >
 > **Continuous case.** When $X$ and $Y$ are continuous:
 >
@@ -1438,10 +1568,11 @@ Last modified: 2026-12-11 01:22:35 (PST)
 > \\&= \int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(Y=y)\, dy
 > && \text{(marginal density from a joint density)}
 > \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
-> && \text{(definition of expectation)}
-> \end{aligned}$$
+> && \text{(expectation of a continuous random variable)}
+> \end{aligned}
+> \tag{24}$$
 >
-> **Mixed case,** $X$ discrete and $Y$ continuous. With the [joint density-mass function](random-variables.llms.md#def-joint-density-mass) $\mathbb{p}(X = x,\, Y = y)$, [Corollary 3](#cor-fubini-joint) applies with $h(x, y) = y$, counting measure for $X$, and Lebesgue measure for $Y$; its condition (b) holds because ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$. The sum runs over the $x$ with $\mathbb{P}(X = x) > 0$, where [Definition 4](#def-cond-mixed) defines ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$:
+> **Mixed case,** $X$ discrete and $Y$ continuous. With the [joint density-mass function](random-variables.llms.md#def-joint-density-mass) $\mathbb{p}(X = x,\, Y = y)$, [Corollary 4](#cor-fubini-joint) applies with $h(x, y) = y$, counting measure for $X$, and Lebesgue measure for $Y$; its condition (b) holds because ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$. The sum runs over the $x$ with $\mathbb{P}(X = x) > 0$, where [Definition 4](#def-cond-mixed) defines ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
@@ -1479,9 +1610,9 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 22 (Fuel economy by number of cylinders)** The Auto data record the number of engine cylinders and the fuel economy (miles per gallon) of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning*, in the Python package [`ISLP`](https://islp.readthedocs.io/) (`ISLP.load_data("Auto")`) and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv), and both code tabs below read that file.
+> **Example 25 (Fuel economy by number of cylinders)** The Auto data record the number of engine cylinders and the fuel economy (miles per gallon) of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning*, in the Python package [`ISLP`](https://islp.readthedocs.io/) (`ISLP.load_data("Auto")`) and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv), and both code tabs below read that file.
 >
-> Choose one car at random, each with the same probability, and let $X$ be its number of cylinders and $Y$ its miles per gallon. Then $\mathbb{P}(X = x)$ is the fraction of cars with $x$ cylinders, and ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$ from [Definition 3](#def-cond-expectation) is the average miles per gallon among those cars. The code below computes both for every $x$, then checks [Theorem 10](#thm-lie) by averaging the conditional means with weights $\mathbb{P}(X = x)$.
+> Choose one car at random, each with the same probability, and let $X$ be its number of cylinders and $Y$ its miles per gallon. Then $\mathbb{P}(X = x)$ is the fraction of cars with $x$ cylinders, and ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$ from [Definition 3](#def-cond-expectation) is the average miles per gallon among those cars. The code below computes both for every $x$, then checks [Theorem 11](#thm-lie) by averaging the conditional means with weights $\mathbb{P}(X = x)$.
 >
 > ## Python
 >
@@ -1529,17 +1660,17 @@ Last modified: 2026-12-11 01:22:35 (PST)
 > by_cyl
 > ```
 >
-> The conditional mean ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$ is the function $g(x)$ of [Definition 5](#def-cond-expectation-function). Four-cylinder cars average 29.3 miles per gallon, and eight-cylinder cars average 15.0. Weighting the 5 conditional means by $\mathbb{P}(X = x)$ gives 23.446, which equals the overall average miles per gallon, 23.446, as [Theorem 10](#thm-lie) states: ${\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$.
+> The conditional mean ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$ is the function $g(x)$ of [Definition 5](#def-cond-expectation-function). Four-cylinder cars average 29.3 miles per gallon, and eight-cylinder cars average 15.0. Weighting the 5 conditional means by $\mathbb{P}(X = x)$ gives 23.446, which equals the overall average miles per gallon, 23.446, as [Theorem 11](#thm-lie) states: ${\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Theorem 11 (Conditional law of iterated expectations)** For random variables $X$, $Y$, and $Z$ with ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$:
+> **Theorem 12 (Conditional law of iterated expectations)** For random variables $X$, $Y$, and $Z$ with ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$:
 >
 > $${\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X,Z\right]\mathclose{}} \mid Z\right]\mathclose{}}$$
 
 > **NOTE:**
 >
-> *Proof*. Choose a value $z$ with positive [probability](probability-basics.llms.md#def-probability) ([discrete](random-variables.llms.md#def-discrete-rv) case) or positive [density](random-variables.llms.md#def-pdf) ([continuous](random-variables.llms.md#def-continuous-rv) case). Conditioning every probability on $Z = z$ gives a probability measure, and the proof of [Theorem 10](#thm-lie) goes through under it, line by line.
+> *Proof*. Choose a value $z$ with positive [probability](probability-basics.llms.md#def-probability) ([discrete](random-variables.llms.md#def-discrete-rv) case) or positive [density](random-variables.llms.md#def-pdf) ([continuous](random-variables.llms.md#def-continuous-rv) case). Conditioning every probability on $Z = z$ gives a probability measure, and the proof of [Theorem 11](#thm-lie) goes through under it, line by line.
 >
 > **Discrete case.**
 >
@@ -1578,11 +1709,11 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> **Example 23 (Marginal expectation from conditional expectations)** Suppose $X$ is a binary random variable indicating treatment assignment ($X=1$ treated, $X=0$ control), with $\mathbb{P}(X=1) = 0.5$, and suppose the outcome $Y$ has conditional expectations:
+> **Example 26 (Marginal expectation from conditional expectations)** Suppose $X$ is a binary random variable indicating treatment assignment ($X=1$ treated, $X=0$ control), with $\mathbb{P}(X=1) = 0.5$, and suppose the outcome $Y$ has conditional expectations:
 >
 > $${\mathbb{E}\mathopen{}\left[Y \mid X=1\right]\mathclose{}} = 10, \quad {\mathbb{E}\mathopen{}\left[Y \mid X=0\right]\mathclose{}} = 6$$
 >
-> By the law of iterated expectations ([Theorem 10](#thm-lie)):
+> By the law of iterated expectations ([Theorem 11](#thm-lie)):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
@@ -1613,16 +1744,16 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> *Solution*. Compute ${\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}$ using [Corollary 3](#cor-fubini-joint) with
+> *Solution*. Compute ${\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}$ using [Corollary 4](#cor-fubini-joint) with
 >
 > $$\begin{aligned}
 > \mu_X &= \mu_Y \\
 > &= \text{counting measure}
 > \end{aligned}$$
 >
-> and $h(x, y) = x + y$. Since $h(x,y) = x + y \ge 0$ for every $(x,y)$ in this support, condition (a) holds, so [Corollary 3](#cor-fubini-joint) (via Tonelli’s theorem) guarantees the order of this now-infinite double sum is exchangeable — unlike the finite case, elementary algebra alone could not establish this.
+> and $h(x, y) = x + y$. Since $h(x,y) = x + y \ge 0$ for every $(x,y)$ in this support, condition (a) holds, so [Corollary 4](#cor-fubini-joint) (via Tonelli’s theorem) guarantees the order of this now-infinite double sum is exchangeable — unlike the finite case, elementary algebra alone could not establish this.
 >
-> The derivation uses the standard geometric-series facts $\sum_{y=0}^{\infty} p^y = \frac{1}{1-p}$ and $\sum_{y=0}^{\infty} y\,p^y = \frac{p}{(1-p)^2}$ (e.g. Casella and Berger [\[6\]](#ref-CaseBerg01)). By [Corollary 3](#cor-fubini-joint) (both-discrete case), summing over $y$ first for each fixed $x$:
+> The derivation uses the standard geometric-series facts $\sum_{y=0}^{\infty} p^y = \frac{1}{1-p}$ and $\sum_{y=0}^{\infty} y\,p^y = \frac{p}{(1-p)^2}$ (e.g. Casella and Berger [\[6\]](#ref-CaseBerg01)). By [Corollary 4](#cor-fubini-joint) (both-discrete case), summing over $y$ first for each fixed $x$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
@@ -1699,7 +1830,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> The calculation in [Exercise 6](#exr-fubini-joint-disc-infinite) only needed condition (a), $h(X,Y) \ge 0$, because $h(x,y) = x+y$ is nonnegative on this support. For a **signed** $h$, interchanging an infinite double sum is not automatically valid — [Corollary 3](#cor-fubini-joint)’s condition (b), ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X,Y)\right|\mathclose{}\right]\mathclose{}} < \infty$, is what licenses it in that case. Without either condition, the two orders can genuinely disagree. A standard example (a signed array, not a probability distribution; see e.g. [\[11\]](#ref-rudin1976principles), Theorem 3.54, p. 76 for the general theory of rearranging series): let $a_{m,n} = 1$ if $m = n$, $a_{m,n} = -1$ if $m = n+1$, and $a_{m,n} = 0$ otherwise, for $m, n = 0, 1, 2, \dots$. Summing each row $m$ first: row $0$ has only the term $a_{0,0}=1$ (there is no valid $n = -1$), so its row sum is $1$; every row $m \ge 1$ has $a_{m,m} = 1$ and $a_{m,m-1} = -1$, so its row sum is $0$. Summing the rows then gives $1 + 0 + 0 + \cdots = 1$. Summing each column $n$ first: every column $n \ge 0$ has $a_{n,n} = 1$ and $a_{n+1,n} = -1$, so its column sum is always $0$, and summing the columns then gives $0 + 0 + \cdots = 0$. The two orders give $1$ and $0$: genuinely different answers, confirming that a condition like (a) or (b) really is needed once the terms are no longer all nonnegative.
+> The calculation in [Exercise 6](#exr-fubini-joint-disc-infinite) only needed condition (a), $h(X,Y) \ge 0$, because $h(x,y) = x+y$ is nonnegative on this support. For a **signed** $h$, interchanging an infinite double sum is not automatically valid — [Corollary 4](#cor-fubini-joint)’s condition (b), ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X,Y)\right|\mathclose{}\right]\mathclose{}} < \infty$, is what licenses it in that case. Without either condition, the two orders can genuinely disagree. A standard example (a signed array, not a probability distribution; see e.g. [\[11\]](#ref-rudin1976principles), Theorem 3.54, p. 76 for the general theory of rearranging series): let $a_{m,n} = 1$ if $m = n$, $a_{m,n} = -1$ if $m = n+1$, and $a_{m,n} = 0$ otherwise, for $m, n = 0, 1, 2, \dots$. Summing each row $m$ first: row $0$ has only the term $a_{0,0}=1$ (there is no valid $n = -1$), so its row sum is $1$; every row $m \ge 1$ has $a_{m,m} = 1$ and $a_{m,m-1} = -1$, so its row sum is $0$. Summing the rows then gives $1 + 0 + 0 + \cdots = 1$. Summing each column $n$ first: every column $n \ge 0$ has $a_{n,n} = 1$ and $a_{n+1,n} = -1$, so its column sum is always $0$, and summing the columns then gives $0 + 0 + \cdots = 0$. The two orders give $1$ and $0$: genuinely different answers, confirming that a condition like (a) or (b) really is needed once the terms are no longer all nonnegative.
 
 > **NOTE:**
 >
@@ -1709,7 +1840,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> *Solution*. Compute ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ using [Corollary 3](#cor-fubini-joint) with $\mu_X = \text{Lebesgue measure}$, $\mu_Y = \text{counting measure}$, and $h(x, y) = x$.
+> *Solution*. Compute ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ using [Corollary 4](#cor-fubini-joint) with $\mu_X = \text{Lebesgue measure}$, $\mu_Y = \text{counting measure}$, and $h(x, y) = x$.
 >
 > The joint density w.r.t. Lebesgue $\times$ counting measure is $f_{X,Y}(x, y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$:
 >
@@ -1720,7 +1851,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 > &= 0.3 &&\text{ for } x \in [0,2].
 > \end{aligned}$$
 >
-> By [Corollary 3](#cor-fubini-joint) (mixed case):
+> By [Corollary 4](#cor-fubini-joint) (mixed case):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
@@ -1737,7 +1868,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 > && \text{(add)}
 > \end{aligned}$$
 >
-> As a check using the law of iterated expectations ([Theorem 10](#thm-lie)): ${\mathbb{E}\mathopen{}\left[X \mid Y = 0\right]\mathclose{}} = \tfrac{1}{2}$ and ${\mathbb{E}\mathopen{}\left[X \mid Y = 1\right]\mathclose{}} = 1$, so
+> As a check using the law of iterated expectations ([Theorem 11](#thm-lie)): ${\mathbb{E}\mathopen{}\left[X \mid Y = 0\right]\mathclose{}} = \tfrac{1}{2}$ and ${\mathbb{E}\mathopen{}\left[X \mid Y = 1\right]\mathclose{}} = 1$, so
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &= \tfrac{1}{2}(0.4) + 1(0.6) \\
@@ -1779,7 +1910,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> *Remark*. $Y$ takes only finitely many values here (two), so $\sum_{y \in \{0,1\}} \int_0^{y+1} x\,f_{X,Y}(x,\,y)\,dx$ is just linearity of the integral applied to a two-term sum — $\int g + \int k = \int (g + k)$ — not a genuine interchange of summation and integration order. If $Y$ had a countably infinite range instead, the sum of integrals would be an infinite series, and [Corollary 3](#cor-fubini-joint)’s guarantee would be load-bearing.
+> *Remark*. $Y$ takes only finitely many values here (two), so $\sum_{y \in \{0,1\}} \int_0^{y+1} x\,f_{X,Y}(x,\,y)\,dx$ is just linearity of the integral applied to a two-term sum — $\int g + \int k = \int (g + k)$ — not a genuine interchange of summation and integration order. If $Y$ had a countably infinite range instead, the sum of integrals would be an infinite series, and [Corollary 4](#cor-fubini-joint)’s guarantee would be load-bearing.
 
 > **NOTE:**
 >
@@ -1789,7 +1920,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 
 > **NOTE:**
 >
-> *Solution*. Compute ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ using [Corollary 3](#cor-fubini-joint) with $\mu_X = \text{Lebesgue measure}$, $\mu_Y = \text{counting measure}$, and $h(x, y) = x$.
+> *Solution*. Compute ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ using [Corollary 4](#cor-fubini-joint) with $\mu_X = \text{Lebesgue measure}$, $\mu_Y = \text{counting measure}$, and $h(x, y) = x$.
 >
 > The joint density w.r.t. Lebesgue $\times$ counting measure is
 >
@@ -1800,9 +1931,9 @@ Last modified: 2026-12-11 01:22:35 (PST)
 >
 > for $x \in [0, y+1]$.
 >
-> Since $h(x, y) = x \ge 0$ on this support, condition (a) holds, so [Corollary 3](#cor-fubini-joint) (via Tonelli’s theorem) guarantees the now-infinite sum-of-integrals expression is valid — unlike in [Exercise 7](#exr-fubini-joint-mixed), this Fubini–Tonelli justification is required because the sum is infinite rather than finite.
+> Since $h(x, y) = x \ge 0$ on this support, condition (a) holds, so [Corollary 4](#cor-fubini-joint) (via Tonelli’s theorem) guarantees the now-infinite sum-of-integrals expression is valid — unlike in [Exercise 7](#exr-fubini-joint-mixed), this Fubini–Tonelli justification is required because the sum is infinite rather than finite.
 >
-> By [Corollary 3](#cor-fubini-joint) (mixed case):
+> By [Corollary 4](#cor-fubini-joint) (mixed case):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
@@ -1828,7 +1959,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 >
 > using the same geometric-series facts as [Exercise 6](#exr-fubini-joint-disc-infinite) (e.g. Casella and Berger [\[6\]](#ref-CaseBerg01)).
 >
-> As a check using the law of iterated expectations ([Theorem 10](#thm-lie)) and the expectation of a linear function ([Corollary 1](#cor-linearity-affine)): ${\mathbb{E}\mathopen{}\left[X \mid Y=y\right]\mathclose{}} = \frac{y+1}{2}$ (the mean of $\mathrm{Uniform}(0,y+1)$) and ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{q}{1-q}$ (the mean of this Geometric distribution; Casella and Berger [\[6\]](#ref-CaseBerg01)), so:
+> As a check using the law of iterated expectations ([Theorem 11](#thm-lie)) and the expectation of a linear function ([Corollary 2](#cor-linearity-affine)): ${\mathbb{E}\mathopen{}\left[X \mid Y=y\right]\mathclose{}} = \frac{y+1}{2}$ (the mean of $\mathrm{Uniform}(0,y+1)$) and ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{q}{1-q}$ (the mean of this Geometric distribution; Casella and Berger [\[6\]](#ref-CaseBerg01)), so:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[X \mid Y\right]\mathclose{}}\right]\mathclose{}}
@@ -1873,7 +2004,7 @@ Last modified: 2026-12-11 01:22:35 (PST)
 >
 > With $q = 0.5$, the truncated sum-of-integrals matches the closed form $\frac{1}{2(1-q)} = 1$.
 
-# 3 Further reading
+# 6 Further reading
 
 > **TIP:**
 >
