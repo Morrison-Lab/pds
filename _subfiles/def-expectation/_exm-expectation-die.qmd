@@ -1,6 +1,8 @@
 ::: {#exm-expectation-die}
 #### Expectation of a fair die roll
 
+<!-- no-figure: six values with listed weights; a plot would repeat the numbers in the text -->
+
 Let $Y$ be the result of a fair die roll,
 so the [range](random-variables.qmd#def-range) is $\rangef{Y} =\set{1, 2, 3, 4, 5, 6}$ and $\P(Y=y) = 1/6$ for each $y$ in the range.
 Every value has the same weight,
@@ -18,7 +20,7 @@ $$
 &= 3.5
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-expectation-die-fair}
 
 Now load the die so that the result $6$ has [probability](probability-basics.qmd#def-probability) $1/2$,
 and each of $1, \ldots, 5$ has probability $1/10$.

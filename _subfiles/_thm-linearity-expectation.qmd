@@ -36,7 +36,7 @@ $$
 &= a\E{X} + b\E{Y} + c
 && \text{(expectation of a discrete random variable)}
 \ea
-$$
+$$ {#eq-linearity-expectation-discrete-proof}
 
 Splitting and exchanging the sums is valid because the sums converge absolutely,
 since $\abs{ax + by + c} \le \abs{a}\abs{x} + \abs{b}\abs{y} + \abs{c}$

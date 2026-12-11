@@ -1,6 +1,8 @@
 :::{#exm-cauchy-no-mean}
 #### The standard Cauchy distribution has no expectation
 
+<!-- no-figure: the example is two divergent integrals; the Cauchy density itself is not the point -->
+
 Let $X$ have the standard Cauchy distribution,
 with density $\p(X=x) = \frac{1}{\pi(1 + x^2)}$ for every real $x$.
 For $x \ge 0$, $\frac{1}{2\pi}\log(1 + x^2)$ is an antiderivative of

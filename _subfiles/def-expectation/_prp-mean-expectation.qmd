@@ -22,6 +22,6 @@ $$
 \\&= \avgin a_i
 && \text{(definition of the mean)}
 \ea
-$$
+$$ {#eq-mean-expectation-proof}
 
 :::

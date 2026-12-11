@@ -21,6 +21,6 @@ $$
 \\&= 0 + \prob && \text{(multiplication by 0 and 1)}
 \\&= \prob && \text{(addition of 0)}
 \ea
-$$
+$$ {#eq-bernoulli-mean-proof}
 
 :::

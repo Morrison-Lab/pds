@@ -42,7 +42,7 @@ $$
 \\&= \frac{1}{2}
 && \text{(integrate)}
 \ea
-$$
+$$ {#eq-population-mean-uniform-limit}
 
 That value is the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit)
 of the finite population means.

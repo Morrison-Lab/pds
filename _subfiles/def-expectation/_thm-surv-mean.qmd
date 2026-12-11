@@ -38,7 +38,7 @@ $$
 &= \int_{t=0}^{\infty}\surv(t)\,dt
 && \text{(definition of the survival function)}
 \ea
-$$
+$$ {#eq-surv-mean-proof}
 
 Every step also holds when $\int_{u=0}^{\infty} u\,\pdf(u)\,du$ is infinite,
 because Tonelli's theorem needs only a non-negative integrand;

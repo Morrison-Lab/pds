@@ -27,7 +27,7 @@ $$
 &= \sumto{c}{K} w_c \, \mean_c
 && \text{(definition of } \mean_c \text{)}
 \ea
-$$
+$$ {#eq-mixture-mean-proof}
 
 The first step is the [expectation of a continuous random variable](expectation.qmd#cor-expectation-pmf-pdf).
 

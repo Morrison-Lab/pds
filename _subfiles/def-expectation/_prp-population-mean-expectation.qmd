@@ -31,7 +31,7 @@ $$
 \\&= \avgin a_i
 && \text{(each unit has exactly one value, so the double sum counts every unit once)}
 \ea
-$$
+$$ {#eq-population-mean-expectation-proof}
 
 When the values are distinct,
 every $n_y$ is $1$,

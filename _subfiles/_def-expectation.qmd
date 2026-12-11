@@ -1,5 +1,6 @@
 :::{#def-expectation}
 #### Expectation, expected value, population mean
+<!-- local-definition-ok: the expectation of a random variable; def-expectation-matrix extends it entrywise to random matrices -->
 
 The **expectation**, **expected value**, or **population mean** of a
 [random variable](random-variables.qmd#def-random-variable) $X$, denoted $\E{X}$, $\mean(X)$, or $\mean_X$,

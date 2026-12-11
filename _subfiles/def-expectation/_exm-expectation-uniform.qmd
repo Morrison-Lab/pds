@@ -3,8 +3,8 @@
 
 <!-- no-figure: a single integral of a constant density; there is no data, curve or model to plot -->
 
-Let $X \sim \text{Uniform}(\lowend, \highend)$ ([uniform distribution](random-variables.qmd#def-uniform)),
-with density $\p(X=x) = \frac{1}{\highend - \lowend}$ for $\lowend \le x \le \highend$ and $0$ elsewhere.
+Let $X$ have the [uniform distribution](random-variables.qmd#def-uniform) on $[\lowend, \highend]$,
+with density $\p(X=x) = \frac{1}{\highend - \lowend}$ for $x \in [\lowend, \highend]$ and $0$ elsewhere.
 By the continuous case of @cor-expectation-pmf-pdf:
 
 $$

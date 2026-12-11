@@ -18,11 +18,11 @@ $$ {#eq-expectation-density}
 For a set $A$, the density gives
 $\int_{\reals} \indicp{x \in A} \Pr(X \in dx) = \Pr(X \in A) = \int_{\reals} \indicp{x \in A} f_X(x) \, d\measure(x)$,
 so the two integrals agree for every indicator function.
-Integrals are linear and pass to increasing limits,
-so they agree for every non-negative function,
-and in particular for $x^{+}$ and $x^{-}$, the positive and negative parts of $x$.
-Taking $\abs{x} = x^{+} + x^{-}$ shows that one integral converges absolutely exactly when the other does,
-and taking $x = x^{+} - x^{-}$ gives @eq-expectation-density
-[@billingsley1995probability, Section 16].
+[Integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit),
+so they agree for every non-negative [function](https://morrison-lab.github.io/mcs/functions.html#def-function),
+and in particular for $x^{+}$ and $x^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $x$.
+Taking $\abs{x} = x^{+} + x^{-}$ shows that one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does,
+and taking $x = x^{+} - x^{-}$ gives @eq-expectation-density.
+This argument follows Billingsley [@billingsley1995probability, Section 16].
 
 :::

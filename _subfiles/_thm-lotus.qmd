@@ -32,7 +32,7 @@ $$
 \\&= \sum_{y \in \rangef{Y}} \sum_{\substack{x \in \rangef{X} \\ g(x) = y}} g(x) \cd \P(X=x) && \text{(} y = g(x) \text{ for every term of the inner sum)}
 \\&= \sum_{x \in \rangef{X}} g(x) \cd \P(X=x) && \text{(the groups partition } \rangef{X} \text{)}
 \ea
-$$
+$$ {#eq-lotus-discrete-proof}
 
 The last step regroups a possibly infinite sum,
 which is valid because $\E{g(X)}$ is defined only when the sum converges absolutely.
@@ -56,7 +56,7 @@ $$
 \\&= \int y \cd \p(X=h(y)) \cd h'(y)\,dy && \text{(density of } Y \text{)}
 \\&= \int g(x) \cd \p(X=x)\,dx && \text{(substitute } y = g(x) \text{, so } h(y) = x \text{ and } h'(y)\,dy = dx \text{)}
 \ea
-$$
+$$ {#eq-lotus-continuous-proof}
 
 Each [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) runs over the [range of](random-variables.qmd#def-range) its variable,
 and $g$ carries $\rangef{X}$ onto $\rangef{Y}$.
