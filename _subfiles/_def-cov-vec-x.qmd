@@ -3,7 +3,6 @@
 #### Variance-covariance matrix (covariance matrix, variance matrix)
 
 []{#thm-vcov-elements}
-
 For a $p \times 1$ [random vector](random-variables.qmd#def-random-variable) $\vX = \tp{(X_1, \ldots, X_p)}$
 with $\E{X_i^2} < \infty$ for every $i$,
 the **variance-covariance matrix** of $\vX$,
