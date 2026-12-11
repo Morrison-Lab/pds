@@ -3,9 +3,11 @@
 
 Let $X$ and $Y$ be [jointly distributed random variables](random-variables.qmd#def-jointly-distributed),
 each [discrete](random-variables.qmd#def-discrete-rv) or [continuous](random-variables.qmd#def-continuous-rv),
-and $x$ a value at which the [conditional PMF](random-variables.qmd#def-cond-pmf) or [PDF](random-variables.qmd#def-cond-pdf) of $Y$ given $X = x$ is defined:
-@def-cond-mixed when exactly one of $X$ and $Y$ is discrete,
-and otherwise the [conditional PMF](random-variables.qmd#def-cond-pmf) or the [conditional PDF](random-variables.qmd#def-cond-pdf).
+and $x$ a value at which the conditional PMF or PDF of $Y$ given $X = x$ is defined.
+When $X$ and $Y$ are both discrete or both continuous,
+that is the [conditional PMF](random-variables.qmd#def-cond-pmf) or the [conditional PDF](random-variables.qmd#def-cond-pdf).
+When exactly one of them is discrete,
+it is the conditional PMF or PDF of @def-cond-mixed.
 
 **Discrete $Y$.**
 The [conditional expectation](#def-cond-expectation) of $Y$ given $X = x$
