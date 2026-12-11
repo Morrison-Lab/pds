@@ -11,6 +11,6 @@ Find the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.ht
 then use @thm-kl-divergence-discrete for each of the two [KL divergences](#def-kl-divergence) from $m$.
 :::
 
-Compute the [Jensen--Shannon divergence](#def-js-divergence) $\jsdivf{p}{q}$ in [bits](https://morrison-lab.github.io/ids/entropy.html#def-bit).
+Compute the [Jensen--Shannon divergence](#def-js-divergence) $\jsdivf{p}{q}$ in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit).
 
 :::
