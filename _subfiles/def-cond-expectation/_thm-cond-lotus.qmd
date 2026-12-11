@@ -4,7 +4,8 @@
 Let $X$ and $Y$ be jointly distributed discrete random variables,
 $h$ a function of two arguments,
 $W \eqdef h(X, Y)$,
-and $x$ a value that $X$ takes with positive [probability](probability-basics.qmd#def-probability),$\P(X = x) > 0$.
+and $x$ a value that $X$ takes with positive [probability](probability-basics.qmd#def-probability),
+that is, $\P(X = x) > 0$.
 Then $W$ is [discrete](random-variables.qmd#def-discrete-rv),
 that is, the [range of](random-variables.qmd#def-range) $W$ is [countable](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countable-set):
 
