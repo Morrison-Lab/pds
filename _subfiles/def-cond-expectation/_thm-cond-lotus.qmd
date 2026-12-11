@@ -5,10 +5,30 @@ Let $X$ and $Y$ be jointly distributed discrete random variables,
 $h$ a function of two arguments,
 $W \eqdef h(X, Y)$,
 and $x$ a value with $\P(X = x) > 0$.
-Then $W$ is discrete,
-and $\E{h(X, Y) \mid X = x}$ from @def-cond-expectation-general
-equals $\E{W \mid X = x}$ from @def-cond-expectation,
-with one sum converging absolutely exactly when the other does.
+Then $W$ is [discrete](random-variables.qmd#def-discrete-rv),
+that is, the [range of](random-variables.qmd#def-range) $W$ is [countable](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countable-set):
+
+$$
+\card{\rangef{W}} \le \card{\posints}
+$$ {#eq-cond-lotus-discrete}
+
+The sum that defines $\condE{W}{X = x}$ in @def-cond-expectation [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable)
+exactly when the sum that defines $\condE{h(X, Y)}{X = x}$ in @def-cond-expectation-general converges absolutely:
+
+$$
+\sum_{w \in \rangef{W}} \abs{w} \cd \P(W = w \given X = x) < \infty
+\iff
+\sum_{y \in \rangef{Y}} \abs{h(x, y)} \cd \P(Y = y \given X = x) < \infty
+$$ {#eq-cond-lotus-abs-conv}
+
+When both sums converge absolutely,
+$\condE{h(X, Y)}{X = x}$ from @def-cond-expectation-general
+equals $\condE{W}{X = x}$ from @def-cond-expectation:
+
+$$
+\sum_{y \in \rangef{Y}} h(x, y) \cd \P(Y = y \given X = x)
+= \sum_{w \in \rangef{W}} w \cd \P(W = w \given X = x)
+$$ {#eq-cond-lotus}
 
 :::
 
