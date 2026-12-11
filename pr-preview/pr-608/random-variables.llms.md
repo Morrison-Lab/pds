@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 13:24:45 (PST)
+Last modified: 2026-12-11 13:46:09 (PST)
 
 > **NOTE:**
 >
@@ -181,7 +181,7 @@ Last modified: 2026-12-11 13:24:45 (PST)
 >
 > **Definition 7 (Integral against a distribution)**  
 >
-> Let $X$ be a [random variable](#def-random-variable), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathbb{R}$. The [distribution](#def-distribution) of $X$ is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on $\mathbb{R}$. The **integral of** $g$ against the distribution of $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to that measure, written:
+> Let $X$ be a [random variable](#def-random-variable), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathbb{R}$. The [distribution](#def-distribution) of $X$ is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on $\mathbb{R}$. The **integral of** $g$ against the distribution of $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to that measure, and we write the following for it:
 >
 > $$\int_{\mathbb{R}} g(x) \, \Pr(X \in dx) \tag{2}$$
 >
@@ -193,7 +193,7 @@ Last modified: 2026-12-11 13:24:45 (PST)
 >
 > For the number of heads $X$ in two fair coin flips, let $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$, as in [Example 7](#exm-distribution), and let $g(x) = {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}}$, the [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $A$. The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ is non-negative, so its [integral against the distribution](#def-distribution-integral) of $X$ is the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) in the [integral of a non-negative function](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg), over ways of splitting $\mathbb{R}$ into [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/sets.html#def-disjoint-sets) pieces $A_1, \ldots, A_n$.
 >
-> The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of $g$ on a piece is $1$ when the piece lies inside $A$ and $0$ otherwise, so each [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in that supremum is the total [probability](probability-basics.llms.md#def-probability) of the pieces inside $A$, which is at most $\Pr(X \in A)$. The split into $A$ and the rest of $\mathbb{R}$ reaches that [bound](https://morrison-lab.github.io/mcs/chapters/sets.html#def-bound), so:
+> The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of $g$ on a piece is $1$ when the piece lies inside $A$, and $0$ otherwise, so each [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in that supremum is the total [probability](probability-basics.llms.md#def-probability) of the pieces inside $A$, which is at most $\Pr(X \in A)$. The split into $A$ and the rest of $\mathbb{R}$ reaches that [bound](https://morrison-lab.github.io/mcs/chapters/sets.html#def-bound), so:
 >
 > $$\begin{aligned}
 > \int_{\mathbb{R}} {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}} \, \Pr(X \in dx)
@@ -1670,7 +1670,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > **Definition 32 (Integral against a conditional distribution)**  
 >
-> Let $X$, $Y$, $\nu$ and $x$ be as in [Definition 30](#def-cond-density), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathcal{R}(Y)$. The **integral of** $g$ against the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$, written:
+> Let $X$, $Y$, $\nu$ and $x$ be as in [Definition 30](#def-cond-density), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathcal{R}(Y)$. The **integral of** $g$ against the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$, and we write the following for it:
 >
 > $$\int_{\mathcal{R}(Y)} g(y) \, \Pr(Y \in dy \mid X = x) \tag{9}$$
 >
