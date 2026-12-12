@@ -30,6 +30,14 @@
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/def-cond-expectation/_def-cond-distribution-integral.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_exm-cond-distribution-integral-indicator.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/def-cond-expectation/_thm-cond-distribution-integral.qmd >}}
 
 {{< slidebreak >}}

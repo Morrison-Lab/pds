@@ -21,12 +21,12 @@ $$
 \ba
 \E{\E{Y \mid X,Z} \mid Z=z}
 &= \sum_{x \in \rangef{X}} \E{Y \mid X=x,Z=z} \cd \P(X=x \mid Z=z) && \text{(expectation given } Z=z \text{)}
-\\&= \sum_{x \in \rangef{X}} \paren{\sum_{y \in \rangef{Y}} y \cd \P(Y=y \mid X=x,Z=z)} \cd \P(X=x \mid Z=z) && \text{(definition of } \E{Y \mid X=x,Z=z} \text{)}
+\\&= \sum_{x \in \rangef{X}} \paren{\sum_{y \in \rangef{Y}} y \cd \P(Y=y \mid X=x,Z=z)} \cd \P(X=x \mid Z=z) && \text{(conditional expectation of a discrete } Y \text{ given } X=x,Z=z \text{)}
 \\&= \sum_{y \in \rangef{Y}} y \cd \sum_{x \in \rangef{X}} \P(Y=y \mid X=x,Z=z) \cd \P(X=x \mid Z=z) && \text{(exchange order of summation)}
 \\&= \sum_{y \in \rangef{Y}} y \cd \P(Y=y \mid Z=z) && \text{(law of total probability given } Z=z \text{)}
-\\&= \E{Y \mid Z=z} && \text{(definition of conditional expectation given } Z=z \text{)}
+\\&= \E{Y \mid Z=z} && \text{(conditional expectation of a discrete } Y \text{ given } Z=z \text{)}
 \ea
-$$
+$$ {#eq-conditional-lie-discrete-proof}
 
 **Continuous case.**
 
@@ -36,7 +36,7 @@ $$
 &= \int_{x \in \rangef{X}} \E{Y \mid X=x,Z=z} \cd \p(X=x \mid Z=z)\, dx
 && \text{(expectation given } Z=z \text{)}
 \\&= \int_{x \in \rangef{X}} \paren{\int_{y \in \rangef{Y}} y \cd \p(Y=y \mid X=x,Z=z)\, dy} \cd \p(X=x \mid Z=z)\, dx
-&& \text{(definition of } \E{Y \mid X=x,Z=z} \text{)}
+&& \text{(conditional expectation of a continuous } Y \text{ given } X=x,Z=z \text{)}
 \\&= \int_{x \in \rangef{X}} \int_{y \in \rangef{Y}} y \cd \p(X=x, Y=y \mid Z=z)\, dy\, dx
 && \text{(product of conditional densities is the joint conditional density)}
 \\&= \int_{y \in \rangef{Y}} y \cd \paren{\int_{x \in \rangef{X}} \p(X=x, Y=y \mid Z=z)\, dx}\, dy
@@ -44,9 +44,9 @@ $$
 \\&= \int_{y \in \rangef{Y}} y \cd \p(Y=y \mid Z=z)\, dy
 && \text{(marginalize over } x \text{)}
 \\&= \E{Y \mid Z=z}
-&& \text{(definition of conditional expectation given } Z=z \text{)}
+&& \text{(conditional expectation of a continuous } Y \text{ given } Z=z \text{)}
 \ea
-$$
+$$ {#eq-conditional-lie-continuous-proof}
 
 Since the two sides agree at every such $z$,
 they agree as random variables (functions of $Z$):

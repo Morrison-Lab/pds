@@ -1,0 +1,31 @@
+:::{#exm-distribution-integral}
+#### Integrating an indicator against the distribution of the number of heads
+
+<!-- no-figure: one integral of an indicator function, whose value is one probability -->
+
+For the number of heads $X$ in two fair coin flips,
+let $A = \set{1, 2}$, as in @exm-distribution,
+and let $g(x) = \indicp{x \in A}$, the [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $A$.
+The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ is non-negative,
+so its [integral against the distribution](#def-distribution-integral) of $X$ is the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) in the [integral of a non-negative function](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg),
+over ways of splitting $\reals$ into [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/sets.html#def-disjoint-sets) pieces $\dsn{A}$.
+
+The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of $g$ on a piece is $1$
+when the piece lies inside $A$,
+and $0$ otherwise,
+so each [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in that supremum is the total [probability](probability-basics.qmd#def-probability) of the pieces inside $A$,
+which is at most $\Pr(X \in A)$.
+The split into $A$ and the rest of $\reals$ reaches that [bound](https://morrison-lab.github.io/mcs/chapters/sets.html#def-bound),
+so:
+
+$$
+\ba
+\int_{\reals} \indicp{x \in A} \, \Pr(X \in dx)
+&= \Pr(X \in A)
+&& \text{(supremum over splits of } \reals \text{, reached by the split into } A \text{ and the rest)} \\
+&= \tfrac{3}{4}
+&& \text{(the probability computed in the distribution example)}
+\ea
+$$ {#eq-distribution-integral-heads}
+
+:::

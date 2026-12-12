@@ -21,7 +21,7 @@ $$
 \ba
 \E{\E{Y \mid X}}
 &= \sum_{x \in \rangef{X}} \E{Y \mid X=x} \cd \P(X=x) && \text{(LOTUS for the function } x \mapsto \E{Y \mid X=x} \text{)}
-\\&= \sum_{x \in \rangef{X}} \paren{\sum_{y \in \rangef{Y}} y \cd \P(Y=y \mid X=x)} \cd \P(X=x) && \text{(definition of conditional expectation } \E{Y \mid X=x} \text{)}
+\\&= \sum_{x \in \rangef{X}} \paren{\sum_{y \in \rangef{Y}} y \cd \P(Y=y \mid X=x)} \cd \P(X=x) && \text{(conditional expectation of a discrete } Y \text{)}
 \\&= \sum_{y \in \rangef{Y}} y \cd \sum_{x \in \rangef{X}} \P(Y=y \mid X=x) \cd \P(X=x) && \text{(exchange order of summation: Fubini, since } \E{\abs{Y}} < \infty \text{)}
 \\&= \sum_{y \in \rangef{Y}} y \cd \P(Y=y) && \text{(law of total probability over } X \text{)}
 \\&= \E{Y} && \text{(expectation of a discrete random variable)}
@@ -37,7 +37,7 @@ $$
 &= \int_{x \in \rangef{X}} \E{Y \mid X=x} \cd \p(X=x)\, dx
 && \text{(LOTUS)}
 \\&= \int_{x \in \rangef{X}} \paren{\int_{y \in \rangef{Y}} y \cd \p(Y=y \mid X=x)\, dy} \cd \p(X=x)\, dx
-&& \text{(definition of conditional expectation)}
+&& \text{(conditional expectation of a continuous } Y \text{)}
 \\&= \int_{x \in \rangef{X}} \int_{y \in \rangef{Y}} y \cd \p(X=x, Y=y)\, dy\, dx
 && \text{(definition of conditional density: } \p(Y=y \mid X=x)\,\p(X=x) = \p(X=x, Y=y) \text{)}
 \\&= \int_{y \in \rangef{Y}} y \cd \paren{\int_{x \in \rangef{X}} \p(X=x, Y=y)\, dx}\, dy
@@ -56,7 +56,8 @@ $\p(X = x,\, Y = y)$,
 counting measure for $X$, and Lebesgue measure for $Y$;
 its condition (b) holds because $\E{\abs{Y}} < \infty$.
 The sum runs over the $x$ with $\P(X = x) > 0$,
-where @def-cond-mixed defines $\E{Y \mid X = x}$:
+where @def-cond-mixed defines the [conditional density](random-variables.qmd#def-cond-density) of $Y$
+and the continuous case of @cor-cond-expectation-pmf-pdf gives $\E{Y \mid X = x}$:
 
 $$
 \ba
@@ -64,7 +65,7 @@ $$
 &= \sum_{x \in \rangef{X}} \E{Y \mid X=x} \cd \P(X=x)
 && \text{(LOTUS, discrete case)}
 \\&= \sum_{x \in \rangef{X}} \paren{\int_{\rangef{Y}} y \cd \p(Y=y \mid X=x)\,dy} \cd \P(X=x)
-&& \text{(definition of conditional expectation, mixed case)}
+&& \text{(conditional expectation of a continuous } Y \text{)}
 \\&= \sum_{x \in \rangef{X}} \int_{\rangef{Y}} y \cd \p(Y=y \mid X=x) \cd \P(X=x)\,dy
 && \text{(move the constant } \P(X=x) \text{ inside the integral)}
 \\&= \sum_{x \in \rangef{X}} \int_{\rangef{Y}} y \cd \p(X=x,\, Y=y)\,dy
@@ -72,7 +73,7 @@ $$
 \\&= \E{Y}
 && \text{(joint-distribution form of Fubini--Tonelli, with } h(x, y) = y \text{)}
 \ea
-$$
+$$ {#eq-lie-mixed-xd-proof}
 
 **Mixed case, $X$ continuous and $Y$ discrete.**
 The same steps apply with the integral and the sum swapped,
@@ -86,7 +87,7 @@ $$
 &= \int_{\rangef{X}} \E{Y \mid X=x} \cd \p(X=x)\,dx
 && \text{(LOTUS, continuous case)}
 \\&= \int_{\rangef{X}} \paren{\sum_{y \in \rangef{Y}} y \cd \P(Y=y \mid X=x)} \cd \p(X=x)\,dx
-&& \text{(definition of conditional expectation, mixed case)}
+&& \text{(conditional expectation of a discrete } Y \text{)}
 \\&= \int_{\rangef{X}} \sum_{y \in \rangef{Y}} y \cd \P(Y=y \mid X=x) \cd \p(X=x)\,dx
 && \text{(move the constant } \p(X=x) \text{ inside the sum)}
 \\&= \int_{\rangef{X}} \sum_{y \in \rangef{Y}} y \cd \p(X=x,\, Y=y)\,dx
@@ -94,6 +95,6 @@ $$
 \\&= \E{Y}
 && \text{(joint-distribution form of Fubini--Tonelli, with } h(x, y) = y \text{)}
 \ea
-$$
+$$ {#eq-lie-mixed-xc-proof}
 
 :::

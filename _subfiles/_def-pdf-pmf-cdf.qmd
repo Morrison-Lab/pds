@@ -6,6 +6,14 @@
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_def-distribution-integral.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-distribution-integral.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/def-pdf-pmf-cdf/_def-pmf.qmd >}}
 
 {{< slidebreak >}}

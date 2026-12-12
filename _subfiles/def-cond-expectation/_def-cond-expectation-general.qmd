@@ -1,24 +1,18 @@
 :::{#def-cond-expectation-general}
 
 #### Conditional expectation of a function of $X$ and $Y$
+<!-- local-definition-ok: the conditional expectation of a function h(X, Y); def-cond-expectation is the case h(x, y) = y -->
 
-Let $X$ and $Y$ be jointly distributed random variables,
-$h$ a function of two arguments,
-and $x$ a value at which the
-[conditional PMF](random-variables.qmd#def-cond-pmf),
-the [conditional PDF](random-variables.qmd#def-cond-pdf),
-or the [mixed-case conditional density](#def-cond-mixed)
-of $Y$ given $X = x$ is defined.
-The **conditional expectation** of $h(X, Y)$ given $X = x$ is,
-for discrete $Y$:
+Let $X$ and $Y$ be [jointly distributed random variables](random-variables.qmd#def-jointly-distributed),
+$h$ a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument),
+and $x$ a value at which the [conditional distribution](random-variables.qmd#def-cond-distribution) of $Y$ given $X = x$ is defined.
+The **conditional expectation** of $h(X, Y)$ given $X = x$
+is the [integral of $h(x, y)$ against the conditional distribution](random-variables.qmd#def-cond-distribution-integral)
+of $Y$ given $X = x$:
 
-$$\E{h(X, Y) \mid X = x} \eqdef \sum_{y \in \rangef{Y}} h(x, y) \cd \P(Y = y \mid X = x)$$
+$$\E{h(X, Y) \mid X = x} \eqdef \int_{\rangef{Y}} h(x, y) \, \Pr(Y \in dy \given X = x)$$ {#eq-cond-expectation-general}
 
-and for continuous $Y$:
-
-$$\E{h(X, Y) \mid X = x} \eqdef \int_{y \in \rangef{Y}} h(x, y) \cd \p(Y = y \mid X = x)\,dy$$
-
-when the sum or integral converges absolutely.
+when this integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
 Evaluating this function of $x$ at $X$ gives the random variable $\E{h(X, Y) \mid X}$.
 
 :::
