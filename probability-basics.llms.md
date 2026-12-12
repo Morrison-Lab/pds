@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 17:58:12 (PST)
+Last modified: 2026-12-11 23:58:44 (PST)
 
 # 1 Defining probabilities
 
@@ -436,7 +436,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 22 (The probability that a car in the Auto data is not American, from the odds)**  
+> **Example 22 (The probability that a car in the Auto data is not American, from the odds)**
 >
 > For the [event](#def-event) $A$ of [Example 21](#exm-odds-auto), [Lemma 2](#lem-complement-from-odds) says that one over one plus the [odds](#def-odds) is the [probability](#def-probability) that the car is not American:
 >
@@ -473,7 +473,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 23 (The probability that a car in the Auto data is American, from the odds)**  
+> **Example 23 (The probability that a car in the Auto data is American, from the odds)**
 >
 > For the [event](#def-event) $A$ of [Example 21](#exm-odds-auto), [Lemma 3](#lem-prob-from-odds) says that the [odds](#def-odds) over one plus the odds is the [probability](#def-probability) that the car is American:
 >
@@ -523,7 +523,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 25 (The exponential of minus the log-odds that a car in the Auto data is American)**  
+> **Example 25 (The exponential of minus the log-odds that a car in the Auto data is American)**
 >
 > For the [event](#def-event) $A$ of [Example 21](#exm-odds-auto), [Lemma 4](#lem-exp-neg-log-odds) says that the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of minus the [log-odds](#def-log-odds) is one over the [odds](#def-odds):
 >
@@ -635,7 +635,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 28 (Three hearts in a row)**  
+> **Example 28 (Three hearts in a row)**
 >
 > Deal three cards, without replacement, from a shuffled standard deck of 52 cards, 13 of which are hearts. Let $A_i$ be the [event](#def-event) that card $i$ is a heart. After $i - 1$ hearts have been dealt, $13 - (i - 1)$ of the remaining $52 - (i - 1)$ cards are hearts, so by [Theorem 6](#thm-chain-rule-events):
 >

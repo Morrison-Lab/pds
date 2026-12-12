@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 17:58:12 (PST)
+Last modified: 2026-12-11 23:58:44 (PST)
 
 > **NOTE:**
 >
@@ -30,7 +30,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Number of heads in two coin flips)**  
+> **Example 1 (Number of heads in two coin flips)**
 >
 > Flip a fair coin twice. The sample space is $\Omega= {\mathopen{}\left\{HH, HT, TH, TT\right\}\mathclose{}}$, each outcome with probability $1/4$. Let $X_1$ equal $1$ if the first flip lands heads and $0$ otherwise, and let $X_2$ be the same for the second flip. Let $S= X_1 + X_2$ be the number of heads:
 >
@@ -179,7 +179,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Integral against a distribution)**  
+> **Definition 7 (Integral against a distribution)**
 >
 > Let $X$ be a [random variable](#def-random-variable), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathbb{R}$. The [distribution](#def-distribution) of $X$ is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on $\mathbb{R}$. The **integral of** $g$ against the distribution of $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to that measure, and is denoted by:
 >
@@ -189,7 +189,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Integrating an indicator against the distribution of the number of heads)**  
+> **Example 8 (Integrating an indicator against the distribution of the number of heads)**
 >
 > For the number of heads $X$ in two fair coin flips, let $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$, as in [Example 7](#exm-distribution), and let $g(x) = {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}}$, the [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $A$. The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ is non-negative, so its [integral against the distribution](#def-distribution-integral) of $X$ is the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) in the [integral of a non-negative function](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg), over ways of splitting $\mathbb{R}$ into [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/sets.html#def-disjoint-sets) pieces $A_1, \ldots, A_n$.
 >
@@ -218,7 +218,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Definition 9 (Bernoulli distribution)**  
+> **Definition 9 (Bernoulli distribution)**
 >
 > A [discrete random variable](#def-discrete-rv) $X$ has the **Bernoulli [distribution](#def-distribution)** with parameter $\pi\in [0, 1]$, written $X \sim \operatorname{Ber}(\pi)$ [\[4\]](#ref-wikipedia_bernoulli_distribution), if:
 >
@@ -302,7 +302,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Density with respect to a measure, Radon–Nikodym derivative)**  
+> **Definition 13 (Density with respect to a measure, Radon–Nikodym derivative)**
 >
 > Let $\mu$ be a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [range of a random variable](#def-range) $X$, written $\mathcal{R}(X)$. A **density with respect to a measure** $\mu$, or **Radon–Nikodym derivative**, of the [distribution](#def-cdf) of $X$ is a non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $f$ on $\mathcal{R}(X)$ whose [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) against $\mu$, not its [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral), over each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \mathcal{R}(X)$ is the [probability](probability-basics.llms.md#def-probability) that $X$ falls in $A$ [\[7, pp. 213, 423\]](#ref-billingsley1995probability):
 >
@@ -310,7 +310,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (A fair die roll and counting measure)**  
+> **Example 12 (A fair die roll and counting measure)**
 >
 > Let $X$ be the roll of a fair six-sided die, so $\mathcal{R}(X) = D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, and let $\mu$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $D$. The [constant function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) $f(x) = \tfrac{1}{6}$ on $D$ is a [density with respect to](#def-density-measure) $\mu$ of the [distribution](#def-cdf) of $X$. For each [subset](https://morrison-lab.github.io/mcs/sets.html#def-subset) $A \subseteq D$:
 >
@@ -350,7 +350,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (The number of heads, integrated against counting measure)**  
+> **Example 13 (The number of heads, integrated against counting measure)**
 >
 > For the number of heads $X$ in two fair coin flips, with the [PMF](#def-pmf) $f_X$ of [Example 9](#exm-pmf), let $\mu$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $\mathcal{R}(X) = {\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}$. For $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$:
 >
@@ -1007,7 +1007,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 25 (Standardizing a Gaussian random variable)**  
+> **Example 25 (Standardizing a Gaussian random variable)**
 >
 > Let $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ with $\sigma> 0$, and let $Z = (X - \mu) / \sigma$. Then $Z = aX + b$ with $a = 1 / \sigma$ and $b = -\mu/ \sigma$, and $a \ne 0$. By [Theorem 13](#thm-normal-affine), $Z$ is [Gaussian](random-variables.llms.md#def-normal) with parameters:
 >
@@ -1441,7 +1441,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Example 36 (Conditional PMF from a vaccine trial)**  
+> **Example 36 (Conditional PMF from a vaccine trial)**
 >
 > The `vaccine` dataset in the `dobson` package (Dobson and Barnett [\[19\]](#ref-dobson4e), Table 9.6) records the responses in a flu vaccine trial: $X$ is treatment group (placebo or vaccine) and $Y$ is the level of response to treatment (small, moderate, or large).
 >
@@ -1506,7 +1506,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Example 37 (Conditional PDF from a bivariate normal model of birthweight data)**  
+> **Example 37 (Conditional PDF from a bivariate normal model of birthweight data)**
 >
 > The `birthweight` dataset in the `dobson` package (Dobson and Barnett [\[19\]](#ref-dobson4e), Table 2.3) records gestational age (weeks) and birthweight (grams) for 12 boys and 12 girls. Let $X$ be gestational age and $Y$ be birthweight, pooling both sexes into $n = 24$ observations.
 >
@@ -1609,7 +1609,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Definition 30 (Conditional density with respect to a measure)**  
+> **Definition 30 (Conditional density with respect to a measure)**
 >
 > Let $X$ and $Y$ be [jointly distributed random variables](random-variables.llms.md#def-jointly-distributed), let $\mu$ and $\nu$ be $\sigma$-finite [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [ranges](random-variables.llms.md#def-range) $\mathcal{R}(X)$ and $\mathcal{R}(Y)$, and let $\mathbb{p}(X = x,\, Y = y)$ be a [density](random-variables.llms.md#def-density-measure) of the [joint distribution](random-variables.llms.md#def-joint-distribution) of $X$ and $Y$ with respect to the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure) $\mu\otimes \nu$. Let $\mathbb{p}(X = x)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $\mathbb{p}(X = x,\, Y = v)$ over $v$, $\int_{\mathcal{R}(Y)} \mathbb{p}(X = x,\, Y = v)\,d\nu(v)$. For each $x$ at which $\mathbb{p}(X = x)$ is positive and less than $\infty$, the **conditional density** of $Y$ given $X = x$ with respect to $\nu$ is the density of the joint distribution divided by $\mathbb{p}(X = x)$:
 >
@@ -1617,7 +1617,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Example 38 (The waiting time, given the coin flip)**  
+> **Example 38 (The waiting time, given the coin flip)**
 >
 > In the [coin flip and waiting time example](random-variables.llms.md#exm-joint-density-mass), $X$ is [discrete](random-variables.llms.md#def-discrete-rv) and $Y$ is [continuous](random-variables.llms.md#def-continuous-rv), so take [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) for $\mu$ and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) for $\nu$. The [joint density-mass function](random-variables.llms.md#def-joint-density-mass) is then a [density with respect to](random-variables.llms.md#def-density-measure) $\mu\otimes \nu$, and its [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $y$ at $x = 1$ is:
 >
@@ -1653,7 +1653,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Example 39 (The chance of a short wait, given the coin flip)**  
+> **Example 39 (The chance of a short wait, given the coin flip)**
 >
 > In [Example 38](#exm-cond-density), given $X = 1$ the [conditional density](#def-cond-density) of $Y$ is $\tfrac{1}{2}$ on $[0, 2]$. So, by [Definition 31](#def-cond-distribution), the [probability](probability-basics.llms.md#def-probability) that $Y$ is at most $1$, given $X = 1$, is:
 >
@@ -1668,7 +1668,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Definition 32 (Integral against a conditional distribution)**  
+> **Definition 32 (Integral against a conditional distribution)**
 >
 > Let $X$, $Y$, $\nu$ and $x$ be as in [Definition 30](#def-cond-density), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathcal{R}(Y)$. The **integral of** $g$ against the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$, and is denoted by:
 >
@@ -1678,7 +1678,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Example 40 (Integrating an indicator against the conditional distribution of the waiting time)**  
+> **Example 40 (Integrating an indicator against the conditional distribution of the waiting time)**
 >
 > In [Example 39](#exm-cond-distribution), given $X = 1$, the [probability](probability-basics.llms.md#def-probability) that $Y$ is in $[0, 1]$ is $\tfrac{1}{2}$. Let $g(y) = {\mathbb{1}\mathopen{}\left(y \in [0, 1]\right)\mathclose{}}$, the [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $[0, 1]$. As in [Example 8](#exm-distribution-integral), the [integral](#def-cond-distribution-integral) of an [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the [conditional distribution](#def-cond-distribution) is the probability of its [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set), here under the conditional distribution:
 >
@@ -1716,7 +1716,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Example 41 (Integrating the waiting time against its conditional distribution)**  
+> **Example 41 (Integrating the waiting time against its conditional distribution)**
 >
 > In [Example 38](#exm-cond-density), given $X = 1$ the [conditional density](#def-cond-density) of $Y$ is $\tfrac{1}{2}$ on $[0, 2]$ and $0$ elsewhere, with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure). With $g(y) = y$, [Theorem 21](#thm-cond-distribution-integral) gives:
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 17:58:12 (PST)
+Last modified: 2026-12-11 23:58:44 (PST)
 
 # 1 Deviation, error, and noise
 
@@ -851,7 +851,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (The variance-covariance matrix of two events on one die roll)**  
+> **Example 17 (The variance-covariance matrix of two events on one die roll)**
 >
 > Roll a fair six-sided die once. Let $X_1 = 1$ if the roll is even and $X_1 = 0$ otherwise, and let $X_2 = 1$ if the roll is at least 4 and $X_2 = 0$ otherwise. Each of $X_1$ and $X_2$ is 1 on three of the six equally likely [outcomes](probability-basics.llms.md#def-experiment-outcome), so
 >
@@ -926,7 +926,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 18 (The die-roll variance matrix as an expected outer product)**  
+> **Example 18 (The die-roll variance matrix as an expected outer product)**
 >
 > Take the die roll and the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}$ of [Example 17](#exm-cov-vec-x), with $\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(1/2, 1/2)}^{\top}$. The [deviation from the mean](#def-deviation-pop-mean) $\mathbb{d}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ takes these values:
 >
@@ -1244,7 +1244,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 21 (The concentration matrix of two standardized variables)**  
+> **Example 21 (The concentration matrix of two standardized variables)**
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top}$ be a [random vector](random-variables.llms.md#def-random-variable), with any [joint distribution](random-variables.llms.md#def-distribution), whose [variance matrix](#def-cov-vec-x) is
 >

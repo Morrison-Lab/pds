@@ -106,8 +106,8 @@ div.csl-indent {
 <link href="site_libs/bootstrap/bootstrap-dark-e3d608924d8f07ebdc6daf50948dfd29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-f50b23cbd4f49061faf5f7dbc4364508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
-<script src="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
-<link href="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/callouty-theorem-1.9.1/callouty-theorem.js"></script>
+<link href="site_libs/quarto-contrib/callouty-theorem-1.9.1/callouty-theorem.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -220,80 +220,6 @@ cookieconsent.run({
 })();
 </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-videos.callout {
-  border-left-color: #283593;
-}
-div.callout-videos.callout-style-default .callout-header {
-  background-color: rgba(40, 53, 147, 0.13);
-}
-div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f144' !important;
-  background-image: none;
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-tbl.callout {
   border-left-color: #757575;
 }
@@ -314,15 +240,59 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-lem.callout {
-  border-left-color: #1565C0;
+div.callout-remark.callout {
+  border-left-color: #AD1457;
 }
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
 }
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-videos.callout {
+  border-left-color: #283593;
+}
+div.callout-videos.callout-style-default .callout-header {
+  background-color: rgba(40, 53, 147, 0.13);
+}
+div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f144' !important;
+  background-image: none;
 }
 div.callout-fig.callout {
   border-left-color: #757575;
@@ -334,15 +304,45 @@ div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-remark.callout {
-  border-left-color: #AD1457;
+div.callout-lem.callout {
+  border-left-color: #1565C0;
 }
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
 }
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cor.callout {
   border-left-color: #00838F;
@@ -804,7 +804,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-11 17:58:12 (PST)</p>
+      <p class="date">Last modified: 2026-12-11 23:58:44 (PST)</p>
     </div>
   </div>
   
@@ -829,7 +829,7 @@ window.Quarto = {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-surprisal" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Surprisal (<strong>self-information</strong>, <strong>information content</strong>, <strong>Shannon information content</strong>))</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 1 (Surprisal (<strong>self-information</strong>, <strong>information content</strong>, <strong>Shannon information content</strong>))</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-graph: the surprisal of x depends on the distribution of X, so it has no single graph; rem-surprisal-rarity describes how it grows as the probability shrinks -->
 <p>The <strong>surprisal</strong> of a possible value <span class="math inline">\(x\)</span> of a <a href="./random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> with <span class="math inline">\(\mathbb{P}(X=x) &gt; 0\)</span> is</p>
 <p><span id="eq-def-surprisal"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}-\log \mathbb{P}(X=x). \tag{1}\]</span></span></p>
@@ -851,7 +851,7 @@ window.Quarto = {
 <div id="callout-2" class="callout-2-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-surprisal-coin" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Surprisal of the values of a biased coin flip)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 1 (Surprisal of the values of a biased coin flip)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example computes three numbers -->
 <p>Let <span class="math inline">\(X\)</span> be <span class="math inline">\(1\)</span> if one flip of a coin lands heads and <span class="math inline">\(0\)</span> if it lands tails, with <span class="math inline">\(\mathbb{P}(X=1) = \tfrac{1}{4}\)</span> and <span class="math inline">\(\mathbb{P}(X=0) = \tfrac{3}{4}\)</span>. Using <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> to <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-power-base">base</a> 2, so that <a href="#def-surprisal">surprisal</a> is measured in <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit">bits</a>, the surprisal of the value <span class="math inline">\(1\)</span> (heads) is <span class="math inline">\({\mathbb{s}\mathopen{}\left(1\right)\mathclose{}} = -\log_2 \tfrac{1}{4} = 2\)</span> bits, and the surprisal of the value <span class="math inline">\(0\)</span> (tails) is <span class="math inline">\({\mathbb{s}\mathopen{}\left(0\right)\mathclose{}} = -\log_2 \tfrac{3}{4} = \log_2 \tfrac{4}{3} \approx 0.415\)</span> bits. For a fair coin, each value of <span class="math inline">\(X\)</span> has surprisal <span class="math inline">\(-\log_2 \tfrac{1}{2} = 1\)</span> bit.</p>
 </div>
@@ -889,7 +889,7 @@ window.Quarto = {
 <div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-surprisal-continuous" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Surprisal of a value of a continuous random variable)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 2 (Surprisal of a value of a continuous random variable)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-graph: the surprisal of x depends on the density of X, so it has no single graph -->
 <p>The <strong>surprisal</strong> of a possible value <span class="math inline">\(x\)</span> of a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a> <span class="math inline">\(X\)</span> with <a href="./random-variables.html#def-pdf">probability density function</a> <span class="math inline">\(\mathbb{p}(X=x)\)</span> and <span class="math inline">\(\mathbb{p}(X=x) &gt; 0\)</span> is</p>
 <p><span id="eqn-0da3ea8f" class="equation-anchor-auto"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}-\log \mathbb{p}(X=x).\]</span></span></p>
@@ -1452,7 +1452,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 <div id="callout-29" class="callout-29-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-surprisal-under-coin" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Surprisal of a fair coin’s values under a biased coin’s mass function)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 8 (Surprisal of a fair coin’s values under a biased coin’s mass function)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example computes four numbers -->
 <p>Let <span class="math inline">\(X\)</span> be a fair coin flip, with <span class="math inline">\(X = 1\)</span> for heads and <span class="math inline">\(X = 0\)</span> for tails, so <span class="math inline">\(X\)</span> has <a href="./random-variables.html#def-pmf">mass function</a> <span class="math inline">\(p\)</span> with <span class="math inline">\(p(1) = p(0) = \tfrac{1}{2}\)</span>. Let <span class="math inline">\(q\)</span> be the mass function of the biased coin in <a href="#exm-surprisal-coin" class="quarto-xref">Example&nbsp;1</a>, with <span class="math inline">\(q(1) = \tfrac{1}{4}\)</span> and <span class="math inline">\(q(0) = \tfrac{3}{4}\)</span>. Using <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> to <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-power-base">base</a> 2, so that <a href="#def-surprisal">surprisal</a> is measured in <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit">bits</a>, the <a href="#def-surprisal-under">surprisal under <span class="math inline">\(q\)</span></a> of the two values is</p>
 <p><span id="eqn-f8eba528" class="equation-anchor-auto"><span class="math display">\[
@@ -1678,7 +1678,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 <div id="callout-40" class="callout-40-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-cross-entropy-general-sum" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span></p>
+<p><span class="proof-title"><em>Solution 5</em>. </span><span class="callouty-title-only"></span></p>
 <!-- restated-ok: thm-cross-entropy-discrete, later in this section, restates this sum as a theorem -->
 <p>Let <span class="math inline">\(g(k) \stackrel{\text{def}}{=}-\log q_k\)</span>, so that <span class="math inline">\(-\log q_X = g(X)\)</span>. Since <span class="math inline">\(q_k &gt; 0\)</span> whenever <span class="math inline">\(p_k &gt; 0\)</span>, <span class="math inline">\(g(k)\)</span> is finite for every value <span class="math inline">\(k\)</span> that <span class="math inline">\(X\)</span> takes with positive <a href="./probability-basics.html#def-probability">probability</a>. By <a href="./expectation.html#thm-lotus">LOTUS</a>,</p>
 <p><span id="eqn-58eacd86" class="equation-anchor-auto"><span class="math display">\[
@@ -2371,7 +2371,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 <div id="callout-72" class="callout-72-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-cross-entropy" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Cross-entropy and divergence for two coins)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 11 (Cross-entropy and divergence for two coins)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example computes three numbers -->
 <p>Let <span class="math inline">\(p = (\tfrac{1}{2}, \tfrac{1}{2})\)</span> be a fair coin and <span class="math inline">\(q = (\tfrac{1}{4}, \tfrac{3}{4})\)</span> a coin biased toward the second outcome. Using logarithms to base 2, <span class="math inline">\(\log_2 \tfrac{1}{4} = -2\)</span> and <span class="math inline">\(\log_2 \tfrac{3}{4} = \log_2 3 - 2\)</span>, so</p>
 <p><span id="eqn-2b17d5a4" class="equation-anchor-auto"><span class="math display">\[
@@ -2461,7 +2461,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 <div id="callout-75" class="callout-75-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-cross-entropy-asymmetric" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Swapping the two coins)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 12 (Swapping the two coins)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example computes four numbers -->
 <p>Take the fair coin <span class="math inline">\(p = (\tfrac{1}{2}, \tfrac{1}{2})\)</span> and the biased coin <span class="math inline">\(q = (\tfrac{1}{4}, \tfrac{3}{4})\)</span> from <a href="#exm-cross-entropy" class="quarto-xref">Example&nbsp;11</a>, which found the <a href="#def-cross-entropy">cross-entropy</a> <span class="math inline">\({\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = 2 - \tfrac{1}{2} \log_2 3 \approx 1.208\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit">bits</a>. Swapping the coins, with <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> to <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base">base</a> 2,</p>
 <p><span id="eq-cross-entropy-asymmetric-coins"><span class="math display">\[
@@ -2517,7 +2517,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 <div id="callout-77" class="callout-77-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-divergence" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Divergence)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 7 (Divergence)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- def-equiv-ok: the display is the defining condition of a divergence, not an equivalence derived from a definition -->
 <p>Let <span class="math inline">\({\mathcal{P}_{K}}\)</span> be the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of <a href="./random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>. A <strong><a href="https://en.wiktionary.org/wiki/divergence">divergence</a></strong> on <span class="math inline">\({\mathcal{P}_{K}}\)</span> <span class="citation" data-cites="wikipedia_divergence_statistics"><a href="#ref-wikipedia_divergence_statistics" role="doc-biblioref">[8]</a></span> is a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(D: {\mathcal{P}_{K}} \times {\mathcal{P}_{K}} \to [0, \infty]\)</span> that is zero exactly when its two <a href="https://morrison-lab.github.io/mcs/functions.html#def-argument">arguments</a> are the same <a href="./random-variables.html#def-pmf">PMF</a>: <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier">for all</a> <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> in <span class="math inline">\({\mathcal{P}_{K}}\)</span>,</p>
 <p><span id="eq-divergence-zero"><span class="math display">\[
@@ -2541,7 +2541,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 <div id="callout-78" class="callout-78-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-divergence-kl" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (The KL divergence is a divergence)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 13 (The KL divergence is a divergence)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example checks two cases and computes two numbers -->
 <p>The <a href="#def-kl-divergence">KL divergence</a> is a <a href="#def-divergence">divergence</a> on <span class="math inline">\({\mathcal{P}_{K}}\)</span>. Its values are in <span class="math inline">\([0, \infty]\)</span>, and it is zero exactly when <span class="math inline">\(p = q\)</span>:</p>
 <ul>
@@ -2574,7 +2574,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 <div id="callout-79" class="callout-79-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-kl-triangle" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (The KL divergence fails the triangle inequality)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 14 (The KL divergence fails the triangle inequality)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example compares three numbers -->
 <p>Take the fair coin <span class="math inline">\(p = (\tfrac{1}{2}, \tfrac{1}{2})\)</span> and the biased coin <span class="math inline">\(q = (\tfrac{9}{10}, \tfrac{1}{10})\)</span> of <a href="#exm-divergence-kl" class="quarto-xref">Example&nbsp;13</a>, and a third coin <span class="math inline">\(r = (\tfrac{7}{10}, \tfrac{3}{10})\)</span> that lands heads with <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(\tfrac{7}{10}\)</span>. By <a href="#thm-kl-divergence-discrete" class="quarto-xref">Theorem&nbsp;11</a>, with <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> to <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base">base</a> 2,</p>
 <p><span id="eq-kl-triangle"><span class="math display">\[
@@ -2658,7 +2658,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 <div id="callout-83" class="callout-83-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-js-divergence-coins" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (Jensen–Shannon divergence of two coins)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 15 (Jensen–Shannon divergence of two coins)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example computes three numbers -->
 <p>Take the fair coin <span class="math inline">\(p = (\tfrac{1}{2}, \tfrac{1}{2})\)</span> and the biased coin <span class="math inline">\(q = (\tfrac{9}{10}, \tfrac{1}{10})\)</span> of <a href="#exm-divergence-kl" class="quarto-xref">Example&nbsp;13</a>. Their <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> is <span class="math inline">\(m = (\tfrac{7}{10}, \tfrac{3}{10})\)</span>. By <a href="#thm-kl-divergence-discrete" class="quarto-xref">Theorem&nbsp;11</a>, with <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> to <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base">base</a> 2,</p>
 <p><span id="eq-js-divergence-coins"><span class="math display">\[
@@ -2836,7 +2836,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 <div id="callout-92" class="callout-92-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-js-divergence-same-coin" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (A coin has Jensen–Shannon divergence zero from itself)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 16 (A coin has Jensen–Shannon divergence zero from itself)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example computes two numbers -->
 <p>For the fair coin <span class="math inline">\(p = (\tfrac{1}{2}, \tfrac{1}{2})\)</span>, the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> of <span class="math inline">\(p\)</span> with itself is <span class="math inline">\(m = p\)</span>, so both terms of <a href="#eq-js-divergence" class="quarto-xref">Equation&nbsp;14</a> are <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, p\right)\mathclose{}} = 0\)</span>, and the <a href="#def-js-divergence">Jensen–Shannon divergence</a> <span class="math inline">\({{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, p\right)\mathclose{}}\)</span> is <span class="math inline">\(0\)</span>. For the two different coins of <a href="#exm-js-divergence-coins" class="quarto-xref">Example&nbsp;15</a>, <span class="math inline">\({{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \approx 0.147 &gt; 0\)</span>, as <a href="#thm-js-divergence-is-divergence" class="quarto-xref">Theorem&nbsp;14</a> requires.</p>
 </div>
@@ -2964,7 +2964,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 <div id="callout-98" class="callout-98-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-js-divergence-disjoint" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (Two coins that never agree have Jensen–Shannon divergence one bit)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 17 (Two coins that never agree have Jensen–Shannon divergence one bit)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example computes three numbers -->
 <p>Let <span class="math inline">\(p = (1, 0)\)</span> be a coin that always lands heads and <span class="math inline">\(q = (0, 1)\)</span> a coin that always lands tails. No <a href="./probability-basics.html#def-experiment-outcome">outcome</a> has positive <a href="./probability-basics.html#def-probability">probability</a> under both, so <a href="#thm-js-divergence-bound" class="quarto-xref">Theorem&nbsp;15</a> says that <span class="math inline">\({{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = \log 2\)</span>. Directly, the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> is <span class="math inline">\(m = (\tfrac{1}{2}, \tfrac{1}{2})\)</span>, and with <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> to <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base">base</a> 2,</p>
 <p><span id="eq-js-divergence-disjoint"><span class="math display">\[
@@ -3045,7 +3045,7 @@ H(X) &amp;= -1 \cdot \log_2 1 - 0 \\
 <span></span>
 <span><span class="va">coins_plot</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout callout-style-simple callout-fig no-icon" data-fig-alt="Side-by-side bars for heads and tails. The fair coin has 0.5 on each outcome. The biased coin has 0.9 on heads and 0.1 on tails, so its heads bar is 0.4 taller and its tails bar is 0.4 shorter than the fair coin's. ">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -3185,7 +3185,7 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 <div id="callout-106" class="callout-106-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-tv-distance-three-outcomes" class="theorem example">
-<p><span class="theorem-title"><strong>Example 19 (Total variation distance between two mass functions on three outcomes)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 19 (Total variation distance between two mass functions on three outcomes)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example computes one number -->
 <p>Let <span class="math inline">\(p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})\)</span> and <span class="math inline">\(q = (\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{1}{4})\)</span>, the <a href="./random-variables.html#def-pmf">mass functions</a> of <a href="#exr-cross-entropy-numeric-definition" class="quarto-xref">Exercise&nbsp;3</a>. By <a href="#thm-tv-distance-half-sum" class="quarto-xref">Theorem&nbsp;16</a>,</p>
 <p><span id="eq-tv-distance-three-outcomes"><span class="math display">\[
@@ -3320,7 +3320,7 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 <div id="callout-112" class="callout-112-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-tv-distance-triangle" class="theorem example">
-<p><span class="theorem-title"><strong>Example 20 (Total variation distance satisfies the triangle inequality where the KL divergence fails it)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 20 (Total variation distance satisfies the triangle inequality where the KL divergence fails it)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example compares three numbers -->
 <p>Take the three coins of <a href="#exm-kl-triangle" class="quarto-xref">Example&nbsp;14</a>: <span class="math inline">\(p = (\tfrac{1}{2}, \tfrac{1}{2})\)</span>, <span class="math inline">\(r = (\tfrac{7}{10}, \tfrac{3}{10})\)</span> and <span class="math inline">\(q = (\tfrac{9}{10}, \tfrac{1}{10})\)</span>. By <a href="#thm-tv-distance-half-sum" class="quarto-xref">Theorem&nbsp;16</a>,</p>
 <p><span id="eq-tv-distance-triangle-coins"><span class="math display">\[

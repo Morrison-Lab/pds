@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 17:58:12 (PST)
+Last modified: 2026-12-11 23:58:44 (PST)
 
 > **NOTE:**
 >
@@ -161,7 +161,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Two measurements of the same continuous quantity)**  
+> **Example 4 (Two measurements of the same continuous quantity)**
 >
 > Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf) $\mathbb{p}(X = x)$, and suppose that, given $X = x$, the measurements $Y_1$ and $Y_2$ are [independent](#def-indpt), each with density $\mathbb{p}(Y_i = y_i \mid X = x)$. Then $Y_1$ and $Y_2$ are [conditionally independent given a continuous random vector](#def-cind-continuous) $X$:
 >

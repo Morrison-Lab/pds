@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 17:58:12 (PST)
+Last modified: 2026-12-11 23:58:44 (PST)
 
 > **NOTE:**
 >
@@ -373,7 +373,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (The conditional distribution of one element of a bivariate Gaussian vector)**  
+> **Example 4 (The conditional distribution of one element of a bivariate Gaussian vector)**
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top} \sim \operatorname{N}_2\mathopen{}\left(\mathbf{0}, \begin{pmatrix}1 & \rho \\ \rho & 1\end{pmatrix}\right)\mathclose{}$ with $\mathopen{}\left|\rho\right|\mathclose{} < 1$. Here $\mathbf{\Sigma}_{11} = [1]$, $\mathbf{\Sigma}_{21} = [\rho]$ and $\mathbf{\Sigma}_{22} = [1]$, so $\mathbf{S} = [1 - \rho^2]$. By [Theorem 4](#thm-mvn-conditional):
 >
@@ -383,7 +383,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Theorem 5 (The marginal distribution of a subvector of a multivariate Gaussian vector)**  
+> **Theorem 5 (The marginal distribution of a subvector of a multivariate Gaussian vector)**
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_J$ be the subvector of $k$ elements of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ whose indices are in $J$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_J \sim \operatorname{N}_k\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_J, \mathbf{\Sigma}_{JJ}\right)\mathclose{}$, where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_J$ holds the elements of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ with indices in $J$, and $\mathbf{\Sigma}_{JJ}$ holds the [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) and [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) of $\mathbf{\Sigma}$ with indices in $J$.
 
@@ -425,7 +425,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (The marginal distribution of the two end elements of a chain of three Gaussian variables)**  
+> **Example 5 (The marginal distribution of the two end elements of a chain of three Gaussian variables)**
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}$ be the [Gaussian](random-variables.llms.md#def-normal) vector of [Example 12](#exm-precision-zero-cind), with ${\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right]\mathclose{}} = \mathbf{0}$ and
 >
@@ -446,7 +446,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (The conditional precision of one element of a bivariate Gaussian vector)**  
+> **Example 6 (The conditional precision of one element of a bivariate Gaussian vector)**
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top} \sim \operatorname{N}_2\mathopen{}\left(\mathbf{0}, \begin{pmatrix}1 & \rho \\ \rho & 1\end{pmatrix}\right)\mathclose{}$ with $\mathopen{}\left|\rho\right|\mathclose{} < 1$. By [Example 4](#exm-mvn-conditional), $X_1$ given $X_2 = x_2$ has [variance](variance-covariance.llms.md#def-variance) $1 - \rho^2$, so the [conditional precision](#def-conditional-precision) of $X_1$ given $X_2 = x_2$ is
 >
@@ -462,7 +462,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (The coprecision of a bivariate Gaussian vector)**  
+> **Example 7 (The coprecision of a bivariate Gaussian vector)**
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top} \sim \operatorname{N}_2\mathopen{}\left(\mathbf{0}, \begin{pmatrix}1 & \rho \\ \rho & 1\end{pmatrix}\right)\mathclose{}$ with $\mathopen{}\left|\rho\right|\mathclose{} < 1$. With no other elements to condition on, the [conditional variances](variance-covariance.llms.md#def-cond-variance) of $X_1$ and $X_2$ are both 1 and their [conditional covariance](variance-covariance.llms.md#def-cond-cov) is $\rho$, so the [coprecision](#def-coprecision) of $X_1$ and $X_2$ is
 >
@@ -482,7 +482,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (The concentration matrix of a bivariate Gaussian vector)**  
+> **Example 8 (The concentration matrix of a bivariate Gaussian vector)**
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top} \sim \operatorname{N}_2\mathopen{}\left(\mathbf{0}, \begin{pmatrix}1 & \rho \\ \rho & 1\end{pmatrix}\right)\mathclose{}$ with $\mathopen{}\left|\rho\right|\mathclose{} < 1$. By [Theorem 6](#thm-precision-matrix-inverse), the [concentration matrix](variance-covariance.llms.md#def-precision-matrix) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of $\begin{pmatrix}1 & \rho \\ \rho & 1\end{pmatrix}$, which [an example on the variance page](variance-covariance.llms.md#exm-precision-matrix) computes:
 >
@@ -524,7 +524,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (The entries of a bivariate Gaussian concentration matrix)**  
+> **Example 9 (The entries of a bivariate Gaussian concentration matrix)**
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top} \sim \operatorname{N}_2\mathopen{}\left(\mathbf{0}, \begin{pmatrix}1 & \rho \\ \rho & 1\end{pmatrix}\right)\mathclose{}$ with $\mathopen{}\left|\rho\right|\mathclose{} < 1$. By [Example 8](#exm-precision-matrix-inverse), the [concentration matrix](variance-covariance.llms.md#def-precision-matrix) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) $1 / (1 - \rho^2)$ and [off-diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-off-diagonal-entry) $-\rho / (1 - \rho^2)$. These match [Theorem 7](#thm-precision-matrix-entries): by [Example 6](#exm-conditional-precision), the [conditional precision](#def-conditional-precision) of each element given the other is $1 / (1 - \rho^2)$, and by [Example 7](#exm-coprecision), the [coprecision](#def-coprecision) of $X_1$ and $X_2$ is $-\rho / (1 - \rho^2)$.
 
@@ -555,7 +555,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (A bivariate Gaussian density from its concentration matrix)**  
+> **Example 10 (A bivariate Gaussian density from its concentration matrix)**
 >
 > Take the [Gaussian](#def-mvn) vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathbf{\Sigma}\right)\mathclose{}$ of [Example 1](#exm-mvn-bivariate), with $\mathbf{\Sigma} = \begin{pmatrix}1 & 0.8 \\ 0.8 & 1\end{pmatrix}$. By [Example 8](#exm-precision-matrix-inverse) with $\rho = 0.8$, its [concentration matrix](variance-covariance.llms.md#def-precision-matrix) is
 >
@@ -605,7 +605,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (A Gaussian density with precision 4)**  
+> **Example 11 (A Gaussian density with precision 4)**
 >
 > Let $X \sim {\operatorname{N}\mathopen{}\left(0, 1/4\right)\mathclose{}}$, the [Gaussian distribution](random-variables.llms.md#def-normal) with [variance](variance-covariance.llms.md#def-variance) $1/4$, so its [precision](variance-covariance.llms.md#def-precision) is $\kappa= 4$. By [Corollary 3](#cor-normal-density-precision), its [density](random-variables.llms.md#def-pdf) at $x = 1$ is
 >
@@ -636,7 +636,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (A chain of three Gaussian variables)**  
+> **Example 12 (A chain of three Gaussian variables)**
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}$ have ${\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right]\mathclose{}} = \mathbf{0}$ and [concentration matrix](variance-covariance.llms.md#def-precision-matrix)
 >
@@ -659,7 +659,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (Independent but not conditionally independent Gaussian variables)**  
+> **Example 13 (Independent but not conditionally independent Gaussian variables)**
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}$ be a [Gaussian](random-variables.llms.md#def-normal) vector with ${\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right]\mathclose{}} = \mathbf{0}$ and
 >
@@ -709,7 +709,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (The partial correlations of a chain of three Gaussian variables)**  
+> **Example 14 (The partial correlations of a chain of three Gaussian variables)**
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}$ be the [Gaussian](random-variables.llms.md#def-normal) vector of [Example 12](#exm-precision-zero-cind), with
 >
@@ -767,7 +767,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (The conditional mean and variance of the middle element of a chain of three Gaussian variables)**  
+> **Example 15 (The conditional mean and variance of the middle element of a chain of three Gaussian variables)**
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}$ be the [Gaussian](random-variables.llms.md#def-normal) vector of [Example 12](#exm-precision-zero-cind), with ${\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right]\mathclose{}} = \mathbf{0}$ and
 >

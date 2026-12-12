@@ -14,13 +14,13 @@ Code
 
 Published
 
-Last modified: 2026-12-11 17:58:12 (PST)
+Last modified: 2026-12-11 23:58:44 (PST)
 
 # 1 Defining expectation
 
 > **NOTE:**
 >
-> **Definition 1 (Expectation, expected value, population mean)**  
+> **Definition 1 (Expectation, expected value, population mean)**
 >
 > The **expectation**, **expected value**, or **population mean** of a [random variable](random-variables.llms.md#def-random-variable) $X$, denoted ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$, $\mu(X)$, or $\mu_X$, is the mean of $X$’s possible values [\[1\]](#ref-wikipedia_expected_value), each weighted by the [probability](probability-basics.llms.md#def-probability) that $X$ lands near it. It is the [integral of](random-variables.llms.md#def-distribution-integral) $x$ against the distribution of $X$, the [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) that gives each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ the probability $\Pr(X \in A)$:
 >
@@ -30,7 +30,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Expectation of a constant random variable)**  
+> **Example 1 (Expectation of a constant random variable)**
 >
 > Let $c > 0$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), and let $X$ take the value $c$ on every [outcome](probability-basics.llms.md#def-outcome). Then $\Pr(X \in A) = 1$ for every [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $A$ that contains $c$, and $\Pr(X \in A) = 0$ for every set $A$ that does not.
 >
@@ -81,7 +81,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Expected number of heads in two fair coin flips)**  
+> **Example 2 (Expected number of heads in two fair coin flips)**
 >
 > Let $X$ be the number of heads in two fair coin flips, so $\mathcal{R}(X) = {\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}$, with $\mathbb{P}(X = 0) = \tfrac{1}{4}$, $\mathbb{P}(X = 1) = \tfrac{1}{2}$ and $\mathbb{P}(X = 2) = \tfrac{1}{4}$. Let $\mu$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on ${\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}$. The [PMF](random-variables.llms.md#def-pmf) $f_X(x) = \mathbb{P}(X = x)$ is a [density with respect to counting measure](random-variables.llms.md#prp-pmf-density-counting) of the [distribution](random-variables.llms.md#def-distribution) of $X$, so [Theorem 1](#thm-expectation-density) applies:
 >
@@ -116,7 +116,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Expectation of a uniform random variable)**  
+> **Example 3 (Expectation of a uniform random variable)**
 >
 > Let $X$ have the [uniform distribution](random-variables.llms.md#def-uniform) on $[\alpha, \beta]$, with [density](random-variables.llms.md#def-pdf) $\mathbb{p}(X=x) = \frac{1}{\beta- \alpha}$ for $x \in [\alpha, \beta]$ and $0$ elsewhere. By the [continuous](random-variables.llms.md#def-continuous-rv) case of [Corollary 1](#cor-expectation-pmf-pdf):
 >
@@ -301,7 +301,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Expectation of a fair die roll)**  
+> **Example 7 (Expectation of a fair die roll)**
 >
 > Let $Y$ be the result of a fair die roll, so the [range](random-variables.llms.md#def-range) is $\mathcal{R}(Y) ={\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ and $\mathbb{P}(Y=y) = 1/6$ for each $y$ in the range. Every value has the same weight, so the [expectation](#def-expectation) is the ordinary [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $1, \ldots, 6$:
 >
@@ -332,7 +332,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (The standard Cauchy distribution has no expectation)**  
+> **Example 8 (The standard Cauchy distribution has no expectation)**
 >
 > Let $X$ have the standard Cauchy distribution, with density $\mathbb{p}(X=x) = \frac{1}{\pi(1 + x^2)}$ for every real $x$. For $x \ge 0$, $\frac{1}{2\pi}\log(1 + x^2)$ is an antiderivative of $\mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)} = \frac{x}{\pi(1 + x^2)}$, and for $x \le 0$, $-\frac{1}{2\pi}\log(1 + x^2)$ is an antiderivative of $\mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)} = \frac{-x}{\pi(1 + x^2)}$. So, integrating over each half-line:
 >
@@ -808,7 +808,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Conditional expectation)**  
+> **Definition 3 (Conditional expectation)**
 >
 > Let $X$ and $Y$ be [jointly distributed random variables](random-variables.llms.md#def-jointly-distributed), and $x$ a value at which the [conditional distribution](random-variables.llms.md#def-cond-distribution) of $Y$ given $X = x$ is defined. The **conditional expectation** of $Y$ given $X = x$ is the mean of $Y$’s possible values, each weighted by its [probability](probability-basics.llms.md#def-probability) given $X = x$ [\[8\]](#ref-wikipedia_conditional_expectation). It is the [integral of](random-variables.llms.md#def-cond-distribution-integral) $y$ against the conditional distribution of $Y$ given $X = x$:
 >
@@ -818,7 +818,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (Conditional expectation from real trial and birthweight data)**  
+> **Example 16 (Conditional expectation from real trial and birthweight data)**
 >
 > **Discrete case.** Continuing the [vaccine trial example](random-variables.llms.md#exm-cond-pmf), score the vaccine trial’s response levels $\text{small} = 1$, $\text{moderate} = 2$, $\text{large} = 3$. The [conditional PMF](random-variables.llms.md#def-cond-pmf) of $Y$ given $X = \text{placebo}$, from the [vaccine trial example](random-variables.llms.md#exm-cond-pmf), is:
 >
@@ -890,7 +890,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (Conditional expectation, one discrete variable and one continuous variable)**  
+> **Example 17 (Conditional expectation, one discrete variable and one continuous variable)**
 >
 > $X$ discrete, $Y$ continuous. The `plasma` dataset in the `dobson` package (Dobson and Barnett [\[9\]](#ref-dobson4e), Table 6.25) records plasma inorganic phosphate levels (mg/dL) one hour after a glucose tolerance test, for hyperinsulinemic obese (`H-O`) and control (`C`) participants. Let $X$ be group and $Y$ be phosphate level.
 >
@@ -986,7 +986,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 18 (The conditional expectation function of the birthweight model)**  
+> **Example 18 (The conditional expectation function of the birthweight model)**
 >
 > Continuing the [birthweight example](random-variables.llms.md#exm-cond-pdf) and [Example 16](#exm-cond-expectation), $(X, Y)$ (gestational age, birthweight) is modeled as bivariate normal. The general form of the [conditional mean](#def-cond-expectation-function) derived in the [birthweight example](random-variables.llms.md#exm-cond-pdf), evaluated at an arbitrary $x$ instead of just $x=40$, gives the conditional expectation function directly:
 >
@@ -1001,7 +1001,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Conditional expectation of a function of** $X$ and $Y$)  
+> **Definition 6 (Conditional expectation of a function of** $X$ and $Y$)
 >
 > Let $X$ and $Y$ be [jointly distributed random variables](random-variables.llms.md#def-jointly-distributed), $h$ a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), and $x$ a value at which the [conditional distribution](random-variables.llms.md#def-cond-distribution) of $Y$ given $X = x$ is defined. The **conditional expectation** of $h(X, Y)$ given $X = x$ is the [integral of](random-variables.llms.md#def-cond-distribution-integral) $h(x, y)$ against the conditional distribution of $Y$ given $X = x$:
 >
@@ -1011,7 +1011,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 19 (The second flip, given the first)**  
+> **Example 19 (The second flip, given the first)**
 >
 > In the [joint PMF of two coin flips](random-variables.llms.md#exm-joint-pmf), write $X$ for the first flip and $Y$ for the total number of heads. Given $X = 1$, $Y$ is $1$ or $2$ with conditional probability $1/2$ each, and $Y - X$ is the second flip. With $h(x, y) = (y - x)^2$, [Definition 6](#def-cond-expectation-general) and [the integral against the conditional density](random-variables.llms.md#thm-cond-distribution-integral), with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure), under which an integral is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), give:
 >

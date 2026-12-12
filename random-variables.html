@@ -106,8 +106,8 @@ div.csl-indent {
 <link href="site_libs/bootstrap/bootstrap-dark-e3d608924d8f07ebdc6daf50948dfd29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-f50b23cbd4f49061faf5f7dbc4364508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
-<script src="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
-<link href="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/callouty-theorem-1.9.1/callouty-theorem.js"></script>
+<link href="site_libs/quarto-contrib/callouty-theorem-1.9.1/callouty-theorem.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -223,15 +223,15 @@ cookieconsent.run({
 <script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
 <script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-fig.callout {
+  border-left-color: #757575;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
@@ -243,16 +243,6 @@ div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-def.callout {
   border-left-color: #1B5E20;
 }
@@ -262,80 +252,6 @@ div.callout-def.callout-style-default .callout-header {
 div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-videos.callout {
-  border-left-color: #283593;
-}
-div.callout-videos.callout-style-default .callout-header {
-  background-color: rgba(40, 53, 147, 0.13);
-}
-div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f144' !important;
-  background-image: none;
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-prp.callout {
   border-left-color: #827717;
@@ -356,6 +272,90 @@ div.callout-cor.callout-style-default .callout-header {
 div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-videos.callout {
+  border-left-color: #283593;
+}
+div.callout-videos.callout-style-default .callout-header {
+  background-color: rgba(40, 53, 147, 0.13);
+}
+div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f144' !important;
+  background-image: none;
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -815,7 +815,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-11 17:58:12 (PST)</p>
+      <p class="date">Last modified: 2026-12-11 23:58:44 (PST)</p>
     </div>
   </div>
   
@@ -844,7 +844,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -856,7 +856,7 @@ window.Quarto = {
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>We use uppercase letters (<span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, <span class="math inline">\(Z\)</span>, …) for random variables, and lowercase letters (<span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, <span class="math inline">\(z\)</span>, …) for their realized (observed) values. We write <span class="math inline">\(\{X = x\}\)</span> for the event <span class="math inline">\(\{\omega\in \Omega: X(\omega) = x\}\)</span>, and similarly for <span class="math inline">\(\{X \le x\}\)</span> and other conditions on <span class="math inline">\(X\)</span>. A fully rigorous definition also requires the function to be <em>measurable</em>, so that every such set is an event with a probability; that requirement never binds in these notes.</p>
 </div>
 </div>
@@ -893,7 +893,7 @@ window.Quarto = {
 <div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-random-variable" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Number of heads in two coin flips)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 1 (Number of heads in two coin flips)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the four-outcome sample space is listed in full below -->
 <p>Flip a fair coin twice. The sample space is <span class="math inline">\(\Omega= {\mathopen{}\left\{HH, HT, TH, TT\right\}\mathclose{}}\)</span>, each outcome with probability <span class="math inline">\(1/4\)</span>. Let <span class="math inline">\(X_1\)</span> equal <span class="math inline">\(1\)</span> if the first flip lands heads and <span class="math inline">\(0\)</span> otherwise, and let <span class="math inline">\(X_2\)</span> be the same for the second flip. Let <span class="math inline">\(S= X_1 + X_2\)</span> be the number of heads:</p>
 <p><span id="eqn-b3ebc421" class="equation-anchor-auto"><span class="math display">\[
@@ -952,7 +952,7 @@ S(TT) &amp;= 0
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -964,7 +964,7 @@ S(TT) &amp;= 0
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>The <a href="#def-range">range</a> of <span class="math inline">\(X\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/relations.html#def-image">image</a> of <span class="math inline">\(X\)</span> as a <a href="https://morrison-lab.github.io/mcs/chapters/functional-programming.html#def-function">function</a> on <span class="math inline">\(\Omega\)</span>. For a general function, these notes say “image”, because some sources use “range” for the codomain instead; for a random variable, “range” is the standard term.</p>
 </div>
 </div>
@@ -1042,7 +1042,7 @@ S(TT) &amp;= 0
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1054,7 +1054,7 @@ S(TT) &amp;= 0
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>Every continuous random variable in these notes also has a <a href="#def-pdf">probability density function</a>. Continuous random variables without a density exist, but they do not arise in applications.</p>
 </div>
 </div>
@@ -1169,7 +1169,7 @@ a &amp;= b \\
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1181,7 +1181,7 @@ a &amp;= b \\
 </div>
 <div id="callout-16" class="callout-16-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>The <a href="#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> is the rule, before the experiment is run; the realization <span class="math inline">\(x\)</span> is one number, after it is run. Probabilities such as <span class="math inline">\(\Pr(X = x)\)</span> describe the rule, and a realization is a fixed number.</p>
 </div>
 </div>
@@ -1266,7 +1266,7 @@ a &amp;= b \\
 <div id="callout-20" class="callout-20-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-distribution-integral" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Integral against a distribution)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 7 (Integral against a distribution)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-definition-expectation: allow -->
 <!-- This notation is what the expectation is defined from, so it cannot be expressed as one. -->
 <p>Let <span class="math inline">\(X\)</span> be a <a href="#def-random-variable">random variable</a>, and let <span class="math inline">\(g\)</span> be a <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function">measurable function</a> on <span class="math inline">\(\mathbb{R}\)</span>. The <a href="#def-distribution">distribution</a> of <span class="math inline">\(X\)</span> is a <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measure</a> on <span class="math inline">\(\mathbb{R}\)</span>. The <strong>integral of <span class="math inline">\(g\)</span> against the distribution of <span class="math inline">\(X\)</span></strong> is the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integral</a> of <span class="math inline">\(g\)</span> with respect to that measure, and is denoted by:</p>
@@ -1289,7 +1289,7 @@ a &amp;= b \\
 <div id="callout-21" class="callout-21-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-distribution-integral" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Integrating an indicator against the distribution of the number of heads)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 8 (Integrating an indicator against the distribution of the number of heads)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: one integral of an indicator function, whose value is one probability -->
 <p>For the number of heads <span class="math inline">\(X\)</span> in two fair coin flips, let <span class="math inline">\(A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}\)</span>, as in <a href="#exm-distribution" class="quarto-xref">Example&nbsp;7</a>, and let <span class="math inline">\(g(x) = {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}}\)</span>, the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator function</a> of <span class="math inline">\(A\)</span>. The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(g\)</span> is non-negative, so its <a href="#def-distribution-integral">integral against the distribution</a> of <span class="math inline">\(X\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum">supremum</a> in the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg">integral of a non-negative function</a>, over ways of splitting <span class="math inline">\(\mathbb{R}\)</span> into <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set">finitely many</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-disjoint-sets">disjoint</a> pieces <span class="math inline">\(A_1, \ldots, A_n\)</span>.</p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum">infimum</a> of <span class="math inline">\(g\)</span> on a piece is <span class="math inline">\(1\)</span> when the piece lies inside <span class="math inline">\(A\)</span>, and <span class="math inline">\(0\)</span> otherwise, so each <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> in that supremum is the total <a href="./probability-basics.html#def-probability">probability</a> of the pieces inside <span class="math inline">\(A\)</span>, which is at most <span class="math inline">\(\Pr(X \in A)\)</span>. The split into <span class="math inline">\(A\)</span> and the rest of <span class="math inline">\(\mathbb{R}\)</span> reaches that <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-bound">bound</a>, so:</p>
@@ -1357,7 +1357,7 @@ a &amp;= b \\
 <div id="callout-24" class="callout-24-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-bernoulli" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Bernoulli distribution)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 9 (Bernoulli distribution)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- def-equiv-ok: moved unchanged from _def-pdf-pmf-cdf.qmd by a mechanical split -->
 <p>A <a href="#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> has the <strong>Bernoulli <a href="#def-distribution">distribution</a></strong> with parameter <span class="math inline">\(\pi\in [0, 1]\)</span>, written <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span> <span class="citation" data-cites="wikipedia_bernoulli_distribution"><a href="#ref-wikipedia_bernoulli_distribution" role="doc-biblioref">[4]</a></span>, if:</p>
 <p><span id="eqn-931c4047" class="equation-anchor-auto"><span class="math display">\[
@@ -1529,7 +1529,7 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 <div id="callout-30" class="callout-30-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-density-measure" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 13 (Density with respect to a measure, Radon–Nikodym derivative)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 13 (Density with respect to a measure, Radon–Nikodym derivative)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-definition-expectation: allow -->
 <!-- The integral is the density's own defining property, Pr(X in A), not a probability-weighted average of another function, so no expectation fits. -->
 <p>Let <span class="math inline">\(\mu\)</span> be a <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measure</a> on the <a href="#def-range">range of a random variable</a> <span class="math inline">\(X\)</span>, written <span class="math inline">\(\mathcal{R}(X)\)</span>. A <strong>density with respect to a measure</strong> <span class="math inline">\(\mu\)</span>, or <strong>Radon–Nikodym derivative</strong>, of the <a href="#def-cdf">distribution</a> of <span class="math inline">\(X\)</span> is a non-negative <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function">measurable function</a> <span class="math inline">\(f\)</span> on <span class="math inline">\(\mathcal{R}(X)\)</span> whose <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">Lebesgue integral</a> against <span class="math inline">\(\mu\)</span>, not its <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">Riemann integral</a>, over each <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set">measurable set</a> <span class="math inline">\(A \subseteq \mathcal{R}(X)\)</span> is the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X\)</span> falls in <span class="math inline">\(A\)</span> <span class="citation" data-cites="billingsley1995probability"><a href="#ref-billingsley1995probability" role="doc-biblioref">[7, pp. 213, 423]</a></span>:</p>
@@ -1551,7 +1551,7 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 <div id="callout-31" class="callout-31-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-density-measure" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (A fair die roll and counting measure)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 12 (A fair die roll and counting measure)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: a short sum of a few equal or tabulated probabilities; there is no data, curve or model to plot -->
 <p>Let <span class="math inline">\(X\)</span> be the roll of a fair six-sided die, so <span class="math inline">\(\mathcal{R}(X) = D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}\)</span>, and let <span class="math inline">\(\mu\)</span> be the <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a> on <span class="math inline">\(D\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function">constant function</a> <span class="math inline">\(f(x) = \tfrac{1}{6}\)</span> on <span class="math inline">\(D\)</span> is a <a href="#def-density-measure">density with respect to</a> <span class="math inline">\(\mu\)</span> of the <a href="#def-cdf">distribution</a> of <span class="math inline">\(X\)</span>. For each <a href="https://morrison-lab.github.io/mcs/sets.html#def-subset">subset</a> <span class="math inline">\(A \subseteq D\)</span>:</p>
 <p><span id="eqn-89c4d783" class="equation-anchor-auto"><span class="math display">\[
@@ -1632,7 +1632,7 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 <div id="callout-34" class="callout-34-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-pmf-density-counting" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (The number of heads, integrated against counting measure)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 13 (The number of heads, integrated against counting measure)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: a short sum of a few equal or tabulated probabilities; there is no data, curve or model to plot -->
 <p>For the number of heads <span class="math inline">\(X\)</span> in two fair coin flips, with the <a href="#def-pmf">PMF</a> <span class="math inline">\(f_X\)</span> of <a href="#exm-pmf" class="quarto-xref">Example&nbsp;9</a>, let <span class="math inline">\(\mu\)</span> be the <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a> on <span class="math inline">\(\mathcal{R}(X) = {\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}\)</span>. For <span class="math inline">\(A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}\)</span>:</p>
 <p><span id="eqn-4d79bbf6" class="equation-anchor-auto"><span class="math display">\[
@@ -1719,7 +1719,7 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1731,7 +1731,7 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 </div>
 <div id="callout-38" class="callout-38-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>So the value of a density at a single point carries no probability by itself. These notes use the version that is continuous wherever possible.</p>
 </div>
 </div>
@@ -1755,7 +1755,7 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1767,7 +1767,7 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 </div>
 <div id="callout-40" class="callout-40-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>The proof needs measure theory beyond these notes. The standard example is the <a href="https://en.wikipedia.org/wiki/Cantor_distribution">Cantor distribution</a>, which puts no probability on any single point, but puts all of its probability on a set of total length 0, so any candidate density would integrate to 0 over a set of probability 1.</p>
 <p>Every continuous random variable in these notes also has a <a href="#def-pdf">probability density function</a>. Continuous random variables without a density do not arise in applications.</p>
 </div>
@@ -1823,7 +1823,7 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1835,7 +1835,7 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 </div>
 <div id="callout-43" class="callout-43-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>A density is not a probability: it can exceed 1, as the second density in <a href="#exm-normal" class="quarto-xref">Example&nbsp;14</a> does.</p>
 </div>
 </div>
@@ -1878,7 +1878,7 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-46-contents" aria-controls="callout-46" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -1890,7 +1890,7 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 </div>
 <div id="callout-46" class="callout-46-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>The proofs of these two theorems evaluate three integrals by calculus: the total of the density, the mean integral and the variance integral. The total is the Gaussian integral. This page omits the proofs <span class="citation" data-cites="CaseBerg01"><a href="#ref-CaseBerg01" role="doc-biblioref">[9]</a></span>. These facts are where the parameters’ names come from.</p>
 </div>
 </div>
@@ -2005,7 +2005,7 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">normal_plot</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout callout-style-simple callout-fig no-icon" data-fig-alt="Three Gaussian curves; narrower ones peak higher.">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -2138,7 +2138,7 @@ f(t) \stackrel{\text{def}}{=}\begin{cases}
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-55-contents" aria-controls="callout-55" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -2150,7 +2150,7 @@ f(t) \stackrel{\text{def}}{=}\begin{cases}
 </div>
 <div id="callout-55" class="callout-55-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>The CDF is always defined, whether <span class="math inline">\(X\)</span> is discrete or continuous.</p>
 </div>
 </div>
@@ -2260,7 +2260,7 @@ f(t) \stackrel{\text{def}}{=}\begin{cases}
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-60-contents" aria-controls="callout-60" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -2272,7 +2272,7 @@ f(t) \stackrel{\text{def}}{=}\begin{cases}
 </div>
 <div id="callout-60" class="callout-60-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>The proof needs measure theory beyond these notes <span class="citation" data-cites="billingsley1995probability wikipedia_cumulative_distribution_function"><a href="#ref-billingsley1995probability" role="doc-biblioref">[7]</a>, <a href="#ref-wikipedia_cumulative_distribution_function" role="doc-biblioref">[11]</a></span>.</p>
 </div>
 </div>
@@ -2297,7 +2297,7 @@ f(t) \stackrel{\text{def}}{=}\begin{cases}
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-62-contents" aria-controls="callout-62" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -2309,7 +2309,7 @@ f(t) \stackrel{\text{def}}{=}\begin{cases}
 </div>
 <div id="callout-62" class="callout-62-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>The restriction to <span class="math inline">\(p \in (0, 1)\)</span> keeps <span class="math inline">\({\mathbb{Q}\mathopen{}\left(p\right)\mathclose{}}\)</span> finite: for <span class="math inline">\(p = 1\)</span>, the set <span class="math inline">\({\mathopen{}\left\{t : {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} \ge 1\right\}\mathclose{}}\)</span> is empty whenever <span class="math inline">\({\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} &lt; 1\)</span> for every <span class="math inline">\(t\)</span>, as for a <a href="#def-normal">normal distribution</a>, and the infimum of the empty set is <span class="math inline">\(+\infty\)</span>.</p>
 </div>
 </div>
@@ -2593,7 +2593,7 @@ Figure&nbsp;2: A probability mass function, cumulative distribution function and
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-71-contents" aria-controls="callout-71" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -2605,7 +2605,7 @@ Figure&nbsp;2: A probability mass function, cumulative distribution function and
 </div>
 <div id="callout-71" class="callout-71-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>Every density in these notes is continuous at all but finitely many points, so <a href="#cor-cdf-derivative-density-ae" class="quarto-xref">Corollary&nbsp;1</a> applies to each of them.</p>
 </div>
 </div>
@@ -2773,7 +2773,7 @@ Figure&nbsp;2: A probability mass function, cumulative distribution function and
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-78-contents" aria-controls="callout-78" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -2785,7 +2785,7 @@ Figure&nbsp;2: A probability mass function, cumulative distribution function and
 </div>
 <div id="callout-78" class="callout-78-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>For small <span class="math inline">\(\Delta&gt; 0\)</span>, <span class="math inline">\(f(x) \cdot\Delta\approx \Pr(x \le X &lt; x + \Delta)\)</span>. Although a density is not unique (<a href="#thm-density-not-unique" class="quarto-xref">Theorem&nbsp;1</a>), this limit pins down its value at every point where it is continuous.</p>
 <p>See also <span class="citation" data-cites="me4">Rothman et al. <a href="#ref-me4" role="doc-biblioref">[13]</a></span> (Chapter 22, p.&nbsp;535).</p>
 </div>
@@ -3063,7 +3063,7 @@ f(x)
 <div id="callout-88" class="callout-88-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-normal-affine" class="theorem example">
-<p><span class="theorem-title"><strong>Example 25 (Standardizing a Gaussian random variable)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 25 (Standardizing a Gaussian random variable)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: two parameter values computed by substitution; nothing to plot -->
 <p>Let <span class="math inline">\(X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span> with <span class="math inline">\(\sigma&gt; 0\)</span>, and let <span class="math inline">\(Z = (X - \mu) / \sigma\)</span>. Then <span class="math inline">\(Z = aX + b\)</span> with <span class="math inline">\(a = 1 / \sigma\)</span> and <span class="math inline">\(b = -\mu/ \sigma\)</span>, and <span class="math inline">\(a \ne 0\)</span>. By <a href="#thm-normal-affine" class="quarto-xref">Theorem&nbsp;13</a>, <span class="math inline">\(Z\)</span> is <a href="./random-variables.html#def-normal">Gaussian</a> with parameters:</p>
 <p><span id="eqn-0feb125b" class="equation-anchor-auto"><span class="math display">\[
@@ -3104,7 +3104,7 @@ a^2\sigma^2
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-90-contents" aria-controls="callout-90" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -3116,7 +3116,7 @@ a^2\sigma^2
 </div>
 <div id="callout-90" class="callout-90-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>We write <span class="math inline">\(\Pr(X \in A, Y \in B)\)</span> for <span class="math inline">\(\Pr(\{X \in A\} \cap \{Y \in B\})\)</span>, and similarly for more variables.</p>
 </div>
 </div>
@@ -3212,7 +3212,7 @@ a^2\sigma^2
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-95-contents" aria-controls="callout-95" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -3224,7 +3224,7 @@ a^2\sigma^2
 </div>
 <div id="callout-95" class="callout-95-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>The proof needs measure theory beyond these notes: the sets <span class="math inline">\(A_1 \times \cdots \times A_n\)</span> form a <a href="https://en.wikipedia.org/wiki/Pi-system"><span class="math inline">\(\pi\)</span>-system</a>, and two probability measures that agree on a <span class="math inline">\(\pi\)</span>-system agree on the <span class="math inline">\(\sigma\)</span>-algebra it generates <span class="citation" data-cites="billingsley1995probability"><a href="#ref-billingsley1995probability" role="doc-biblioref">[7]</a></span>.</p>
 </div>
 </div>
@@ -3311,7 +3311,7 @@ a^2\sigma^2
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-99-contents" aria-controls="callout-99" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -3323,7 +3323,7 @@ a^2\sigma^2
 </div>
 <div id="callout-99" class="callout-99-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>The word “marginal” only says that the other variables are being set aside; the marginal distribution of <span class="math inline">\(X\)</span> is the same object as the distribution of <span class="math inline">\(X\)</span>.</p>
 </div>
 </div>
@@ -3449,7 +3449,7 @@ a^2\sigma^2
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-105-contents" aria-controls="callout-105" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -3461,7 +3461,7 @@ a^2\sigma^2
 </div>
 <div id="callout-105" class="callout-105-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>As with <a href="./probability-basics.html#def-event">events</a>, a fully rigorous version restricts <span class="math inline">\(A\)</span> to a designated collection of regions; every region that arises in these notes is in it.</p>
 </div>
 </div>
@@ -3651,7 +3651,7 @@ f_Y(y) &amp;= \int_0^y 2\,dx \\
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-113-contents" aria-controls="callout-113" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -3663,7 +3663,7 @@ f_Y(y) &amp;= \int_0^y 2\,dx \\
 </div>
 <div id="callout-113" class="callout-113-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>When <span class="math inline">\(X\)</span> is continuous and <span class="math inline">\(Y\)</span> is discrete, the roles swap: <span class="math inline">\(\Pr(X \in B,\, Y = y) = \int_B \mathbb{p}(X = x,\, Y = y)\,dx\)</span>.</p>
 </div>
 </div>
@@ -4135,7 +4135,7 @@ c
 <div id="callout-131" class="callout-131-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-cond-pmf" class="theorem example">
-<p><span class="theorem-title"><strong>Example 36 (Conditional PMF from a vaccine trial)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 36 (Conditional PMF from a vaccine trial)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example shows the trial's data as a frequency table; bar chart tracked in pds#493 -->
 <p>The <code>vaccine</code> dataset in the <code>dobson</code> package (<span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[19]</a></span>, Table 9.6) records the responses in a flu vaccine trial: <span class="math inline">\(X\)</span> is treatment group (placebo or vaccine) and <span class="math inline">\(Y\)</span> is the level of response to treatment (small, moderate, or large).</p>
 <div class="cell">
@@ -4245,7 +4245,7 @@ c
 <div id="callout-133" class="callout-133-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-cond-pdf" class="theorem example">
-<p><span class="theorem-title"><strong>Example 37 (Conditional PDF from a bivariate normal model of birthweight data)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 37 (Conditional PDF from a bivariate normal model of birthweight data)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example's code and derivation are unchanged by this page move; figure of the conditional density tracked in pds#493 -->
 <p>The <code>birthweight</code> dataset in the <code>dobson</code> package (<span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[19]</a></span>, Table 2.3) records gestational age (weeks) and birthweight (grams) for 12 boys and 12 girls. Let <span class="math inline">\(X\)</span> be gestational age and <span class="math inline">\(Y\)</span> be birthweight, pooling both sexes into <span class="math inline">\(n = 24\)</span> observations.</p>
 <div class="cell">
@@ -4392,7 +4392,7 @@ c
 <div id="callout-134" class="callout-134-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-cond-density" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 30 (Conditional density with respect to a measure)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 30 (Conditional density with respect to a measure)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- local-definition-ok: the general case; def-cond-pmf, def-cond-pdf and def-cond-mixed are its cases for counting and Lebesgue reference measures -->
 <p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be <a href="./random-variables.html#def-jointly-distributed">jointly distributed random variables</a>, let <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\nu\)</span> be <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sigma-finite"><span class="math inline">\(\sigma\)</span>-finite</a> <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measures</a> on the <a href="./random-variables.html#def-range">ranges</a> <span class="math inline">\(\mathcal{R}(X)\)</span> and <span class="math inline">\(\mathcal{R}(Y)\)</span>, and let <span class="math inline">\(\mathbb{p}(X = x,\, Y = y)\)</span> be a <a href="./random-variables.html#def-density-measure">density</a> of the <a href="./random-variables.html#def-joint-distribution">joint distribution</a> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with respect to the <a href="https://morrison-lab.github.io/mds/measures-product.html#def-product-measure">product measure</a> <span class="math inline">\(\mu\otimes \nu\)</span>. Let <span class="math inline">\(\mathbb{p}(X = x)\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes">denote</a> the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integral</a> of <span class="math inline">\(\mathbb{p}(X = x,\, Y = v)\)</span> over <span class="math inline">\(v\)</span>, <span class="math inline">\(\int_{\mathcal{R}(Y)} \mathbb{p}(X = x,\, Y = v)\,d\nu(v)\)</span>. For each <span class="math inline">\(x\)</span> at which <span class="math inline">\(\mathbb{p}(X = x)\)</span> is positive and less than <span class="math inline">\(\infty\)</span>, the <strong>conditional density</strong> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> with respect to <span class="math inline">\(\nu\)</span> is the density of the joint distribution divided by <span class="math inline">\(\mathbb{p}(X = x)\)</span>:</p>
 <p><span id="eq-cond-density"><span class="math display">\[\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)} \tag{4}\]</span></span></p>
@@ -4413,7 +4413,7 @@ c
 <div id="callout-135" class="callout-135-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-cond-density" class="theorem example">
-<p><span class="theorem-title"><strong>Example 38 (The waiting time, given the coin flip)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 38 (The waiting time, given the coin flip)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the conditional densities are two uniform densities, read off one line each -->
 <p>In the <a href="./random-variables.html#exm-joint-density-mass">coin flip and waiting time example</a>, <span class="math inline">\(X\)</span> is <a href="./random-variables.html#def-discrete-rv">discrete</a> and <span class="math inline">\(Y\)</span> is <a href="./random-variables.html#def-continuous-rv">continuous</a>, so take <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a> for <span class="math inline">\(\mu\)</span> and <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a> for <span class="math inline">\(\nu\)</span>. The <a href="./random-variables.html#def-joint-density-mass">joint density-mass function</a> is then a <a href="./random-variables.html#def-density-measure">density with respect to</a> <span class="math inline">\(\mu\otimes \nu\)</span>, and its <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integral</a> over <span class="math inline">\(y\)</span> at <span class="math inline">\(x = 1\)</span> is:</p>
 <p><span id="eq-cond-density-coin-marginal"><span class="math display">\[
@@ -4474,7 +4474,7 @@ c
 <div id="callout-137" class="callout-137-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-cond-distribution" class="theorem example">
-<p><span class="theorem-title"><strong>Example 39 (The chance of a short wait, given the coin flip)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 39 (The chance of a short wait, given the coin flip)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: one probability, the integral of a constant over an interval -->
 <p>In <a href="#exm-cond-density" class="quarto-xref">Example&nbsp;38</a>, given <span class="math inline">\(X = 1\)</span> the <a href="#def-cond-density">conditional density</a> of <span class="math inline">\(Y\)</span> is <span class="math inline">\(\tfrac{1}{2}\)</span> on <span class="math inline">\([0, 2]\)</span>. So, by <a href="#def-cond-distribution" class="quarto-xref">Definition&nbsp;31</a>, the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(Y\)</span> is at most <span class="math inline">\(1\)</span>, given <span class="math inline">\(X = 1\)</span>, is:</p>
 <p><span id="eq-cond-distribution-coin"><span class="math display">\[
@@ -4503,7 +4503,7 @@ c
 <div id="callout-138" class="callout-138-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-cond-distribution-integral" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 32 (Integral against a conditional distribution)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 32 (Integral against a conditional distribution)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-definition-expectation: allow -->
 <!-- This notation is what the expectation is defined from, so it cannot be expressed as one. -->
 <p>Let <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, <span class="math inline">\(\nu\)</span> and <span class="math inline">\(x\)</span> be as in <a href="#def-cond-density" class="quarto-xref">Definition&nbsp;30</a>, and let <span class="math inline">\(g\)</span> be a <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function">measurable function</a> on <span class="math inline">\(\mathcal{R}(Y)\)</span>. The <strong>integral of <span class="math inline">\(g\)</span> against the <a href="#def-cond-distribution">conditional distribution</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span></strong> is the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integral</a> of <span class="math inline">\(g\)</span> with respect to the <a href="#def-cond-distribution">conditional distribution</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span>, and is denoted by:</p>
@@ -4526,7 +4526,7 @@ c
 <div id="callout-139" class="callout-139-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-cond-distribution-integral-indicator" class="theorem example">
-<p><span class="theorem-title"><strong>Example 40 (Integrating an indicator against the conditional distribution of the waiting time)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 40 (Integrating an indicator against the conditional distribution of the waiting time)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: one integral of an indicator function, whose value is one probability -->
 <p>In <a href="#exm-cond-distribution" class="quarto-xref">Example&nbsp;39</a>, given <span class="math inline">\(X = 1\)</span>, the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(Y\)</span> is in <span class="math inline">\([0, 1]\)</span> is <span class="math inline">\(\tfrac{1}{2}\)</span>. Let <span class="math inline">\(g(y) = {\mathbb{1}\mathopen{}\left(y \in [0, 1]\right)\mathclose{}}\)</span>, the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator function</a> of <span class="math inline">\([0, 1]\)</span>. As in <a href="#exm-distribution-integral" class="quarto-xref">Example&nbsp;8</a>, the <a href="#def-cond-distribution-integral">integral</a> of an <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator</a> against the <a href="#def-cond-distribution">conditional distribution</a> is the probability of its <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a>, here under the conditional distribution:</p>
 <p><span id="eq-cond-distribution-integral-indicator"><span class="math display">\[
@@ -4605,7 +4605,7 @@ c
 <div id="callout-142" class="callout-142-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-cond-distribution-integral" class="theorem example">
-<p><span class="theorem-title"><strong>Example 41 (Integrating the waiting time against its conditional distribution)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 41 (Integrating the waiting time against its conditional distribution)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: one integral of a linear function over an interval -->
 <p>In <a href="#exm-cond-density" class="quarto-xref">Example&nbsp;38</a>, given <span class="math inline">\(X = 1\)</span> the <a href="#def-cond-density">conditional density</a> of <span class="math inline">\(Y\)</span> is <span class="math inline">\(\tfrac{1}{2}\)</span> on <span class="math inline">\([0, 2]\)</span> and <span class="math inline">\(0\)</span> elsewhere, with respect to <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a>. With <span class="math inline">\(g(y) = y\)</span>, <a href="#thm-cond-distribution-integral" class="quarto-xref">Theorem&nbsp;21</a> gives:</p>
 <p><span id="eq-cond-distribution-integral-coin"><span class="math display">\[
@@ -4647,7 +4647,7 @@ c
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-144-contents" aria-controls="callout-144" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -4659,7 +4659,7 @@ c
 </div>
 <div id="callout-144" class="callout-144-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>The name comes from time-to-event analysis: if <span class="math inline">\(T\)</span> is the time at which a participant dies, then <span class="math inline">\(\mathbb{S}(t)\)</span> is the probability that the participant is still alive at time <span class="math inline">\(t\)</span>. The definition itself applies to any random variable.</p>
 </div>
 </div>
@@ -4783,7 +4783,7 @@ c
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-149-contents" aria-controls="callout-149" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -4795,7 +4795,7 @@ c
 </div>
 <div id="callout-149" class="callout-149-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>Sources differ on the symbol: <span class="math inline">\(\mathbb{h}(t)\)</span> appears in <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[19]</a></span>, <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[22]</a></span>, <span class="citation" data-cites="klein2003survival">Klein and Moeschberger <a href="#ref-klein2003survival" role="doc-biblioref">[23]</a></span>, and <span class="citation" data-cites="kleinbaum2012survival">Kleinbaum and Klein <a href="#ref-kleinbaum2012survival" role="doc-biblioref">[24]</a></span>, while <span class="math inline">\(\lambda(t)\)</span> appears in <span class="citation" data-cites="me4">Rothman et al. <a href="#ref-me4" role="doc-biblioref">[13]</a></span> and <span class="citation" data-cites="kalbfleisch2011statistical">Kalbfleisch and Prentice <a href="#ref-kalbfleisch2011statistical" role="doc-biblioref">[25]</a></span>.</p>
 <p>If <span class="math inline">\(T\)</span> is the time at which an event occurs, then <span class="math inline">\({\lambda}(t)\)</span> is a rate, not a probability: for a small interval width <span class="math inline">\(\Delta&gt; 0\)</span>, <span class="math inline">\({\lambda}(t) \cdot\Delta\)</span> is approximately the probability that the event occurs in <span class="math inline">\([t, t + \Delta)\)</span>, given that it has not occurred before <span class="math inline">\(t\)</span>. Many sources write the hazard as <span class="math inline">\({\lambda}(t) = \mathbb{p}(T = t \mid T \ge t)\)</span>, reading it as the density of <span class="math inline">\(T\)</span> at <span class="math inline">\(t\)</span>, conditional on the event <span class="math inline">\(T \ge t\)</span>; that notation abbreviates the limit in <a href="#def-hazard" class="quarto-xref">Definition&nbsp;34</a>. For a discrete <span class="math inline">\(T\)</span>, the analogous quantity is the <a href="#def-discrete-hazard">discrete-time hazard</a>.</p>
 <p>The name “hazard” carries a connotation that the event is undesirable — death, relapse, equipment failure, and so on. When the event in question is neutral or desirable (recovery, conception, graduation, response to treatment), the same quantity <span class="math inline">\({\lambda}(t)\)</span> is often called the <strong>event incidence rate</strong> instead. This terminology parallels the convention that conditional probabilities of undesirable events are called <strong>risks</strong>, while the same conditional probabilities for neutral or desirable events are simply called <strong>probabilities</strong>. The math is identical; only the name changes with the valence of the event.</p>
@@ -4958,7 +4958,7 @@ c
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-155-contents" aria-controls="callout-155" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -4970,7 +4970,7 @@ c
 </div>
 <div id="callout-155" class="callout-155-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>Unlike the continuous-time <a href="#def-hazard">hazard function</a>, which is a rate and can exceed 1 (<a href="#exm-hazard-exceeds-one" class="quarto-xref">Example&nbsp;43</a>), the discrete-time hazard is a probability.</p>
 </div>
 </div>
@@ -5245,7 +5245,7 @@ c
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-166-contents" aria-controls="callout-166" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -5257,7 +5257,7 @@ c
 </div>
 <div id="callout-166" class="callout-166-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="notes proof remark">
+<div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>The form in <a href="#cor-cuhaz-nonneg" class="quarto-xref">Corollary&nbsp;4</a>, with lower limit <span class="math inline">\(0\)</span>, is the form most survival-analysis texts use.</p>
 </div>
 </div>

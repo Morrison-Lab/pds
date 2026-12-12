@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 17:58:12 (PST)
+Last modified: 2026-12-11 23:58:44 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -108,7 +108,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1 (Squared and absolute loss)**  
+> **Exercise 1 (Squared and absolute loss)**
 >
 > 1.  For a true value $y = 3$ and a prediction $\hat y= 5$, compute the [squared error loss](#def-squared-error-loss) ${\mathopen{}\left(y - \hat y\right)\mathclose{}}^{2}$ and the [absolute error loss](#def-absolute-error-loss) $\mathopen{}\left|y - \hat y\right|\mathclose{}$.
 >
@@ -373,7 +373,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (The vanishing cross term in the best-predictor exercise)**  
+> **Example 13 (The vanishing cross term in the best-predictor exercise)**
 >
 > In [Exercise 2](#exr-best-predictor), take the constant [prediction](#def-prediction) $f_1\mathopen{}\left(X\right)\mathclose{} = 3$. When $X= 0$, ${\mu\mathopen{}\left(0\right)\mathclose{}} = 1$, so $f_1\mathopen{}\left(0\right)\mathclose{} - {\mu\mathopen{}\left(0\right)\mathclose{}} = 2$, and ${\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} = 1 - Y$ is $1$ or $-1$ with equal [probability](probability-basics.llms.md#def-probability), so the product has conditional mean $0$. The same cancellation happens when $X= 1$, so the expectation of the product is $0$.
 
@@ -778,7 +778,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Example 22 (Searching for the best constant)**  
+> **Example 22 (Searching for the best constant)**
 >
 > For the `mpg` values of the Auto data of [Example 21](#exm-best-constant-auto), find the [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) $c$ that minimizes the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) [squared error](#def-squared-error-loss) by numerical search, without using the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean):
 >

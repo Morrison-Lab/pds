@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 17:58:12 (PST)
+Last modified: 2026-12-11 23:58:44 (PST)
 
 # 1 The Central Limit Theorem
 
@@ -594,7 +594,7 @@ Last modified: 2026-12-11 17:58:12 (PST)
 
 > **NOTE:**
 >
-> **Corollary 3 (Hoeffding’s inequality, two-sided)**  
+> **Corollary 3 (Hoeffding’s inequality, two-sided)**
 >
 > Under the assumptions of [Theorem 6](#thm-hoeffding), for every $\varepsilon> 0$,
 >
