@@ -4,6 +4,18 @@
   display: none;
 }
 
+/* A float whose header carries its label and caption ("Dataset 1: ...")
+   (`title-from-caption`) does not repeat the caption below. */
+.callout.callouty-float-titled .callout-body figcaption {
+  display: none;
+}
+
+/* The paragraph the filter adds to hold that title when the body opens with
+   something else (an HTML comment, a list), so it leaves no blank first line. */
+.callout.callouty-titled .callout-body p:has(> .callouty-title-only) {
+  display: none;
+}
+
 /* A preview of a callout fills the popup. */
 .tippy-box .tippy-content > .callout {
   margin: 0;
