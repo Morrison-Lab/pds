@@ -14,7 +14,7 @@ and is denoted by:
 $$\int_{\reals} g(x) \, \Pr(X \in dx)$$ {#eq-distribution-integral}
 
 In this notation, $dx$ stands for a small [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) around $x$,
-so $\Pr(X \in dx)$ is the [probability](probability-basics.qmd#def-probability) that $X$ lands in that set,
+so $\Pr(X \in dx)$ denotes the [probability](probability-basics.qmd#def-probability) that $X$ lands in that set,
 and the integral adds up $g(x)$ times these probabilities.
 
 :::
