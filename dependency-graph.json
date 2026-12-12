@@ -1801,7 +1801,17 @@
    "kind": "cor",
    "title": "With $h(x, y) = y$, the general definition gives ${\\E{Y \\mid X = x}}$",
    "external": false,
-   "position": 17
+   "position": 18
+  },
+  {
+   "id": "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "site": "pds",
+   "page": "expectation",
+   "div": "cor-cond-expectation-pmf-pdf",
+   "kind": "cor",
+   "title": "The conditional expectation of a discrete or continuous $Y$ is a sum or an integral",
+   "external": false,
+   "position": 15
   },
   {
    "id": "pds/expectation#cor-expectation-pmf-pdf",
@@ -1821,7 +1831,7 @@
    "kind": "cor",
    "title": "Joint-distribution form (without independence; corollary of Fubini--Tonelli)",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "pds/expectation#cor-linearity-affine",
@@ -1851,7 +1861,7 @@
    "kind": "def",
    "title": "Conditional expectation function",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "pds/expectation#def-cond-expectation-general",
@@ -1861,7 +1871,7 @@
    "kind": "def",
    "title": "Conditional expectation of a function of $X$ and $Y$",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "pds/expectation#def-cond-mixed",
@@ -1869,7 +1879,7 @@
    "page": "expectation",
    "div": "def-cond-mixed",
    "kind": "def",
-   "title": "Conditional expectation: mixed case",
+   "title": "Conditional density: mixed case",
    "external": false,
    "position": 14
   },
@@ -1941,7 +1951,7 @@
    "kind": "thm",
    "title": "Linearity of conditional expectation",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "pds/expectation#thm-cond-lotus",
@@ -1951,7 +1961,7 @@
    "kind": "thm",
    "title": "Conditional LOTUS, discrete case",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "pds/expectation#thm-cond-pull-out",
@@ -1961,7 +1971,7 @@
    "kind": "thm",
    "title": "A function of $X$ factors out of a conditional expectation given $X$",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "pds/expectation#thm-conditional-lie",
@@ -1971,7 +1981,7 @@
    "kind": "thm",
    "title": "Conditional law of iterated expectations",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "pds/expectation#thm-expectation-density",
@@ -1991,7 +2001,7 @@
    "kind": "thm",
    "title": "Fubini--Tonelli theorem, measure-theoretic form",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "pds/expectation#thm-lie",
@@ -2001,7 +2011,7 @@
    "kind": "thm",
    "title": "Law of iterated expectations",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "pds/expectation#thm-linearity-expectation",
@@ -3101,7 +3111,7 @@
    "kind": "cor",
    "title": "A CDF has its density as derivative at all but finitely many points",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "pds/random-variables#cor-cuhaz-nonneg",
@@ -3111,7 +3121,7 @@
    "kind": "cor",
    "title": "Cumulative hazard of a non-negative random variable",
    "external": false,
-   "position": 63
+   "position": 65
   },
   {
    "id": "pds/random-variables#cor-discrete-hazard-unit-interval",
@@ -3121,7 +3131,7 @@
    "kind": "cor",
    "title": "A discrete-time hazard lies in ${[0, 1]}$",
    "external": false,
-   "position": 59
+   "position": 61
   },
   {
    "id": "pds/random-variables#cor-joint-density-mass-marginal",
@@ -3131,7 +3141,7 @@
    "kind": "cor",
    "title": "Marginal PMF from a joint density-mass function",
    "external": false,
-   "position": 43
+   "position": 44
   },
   {
    "id": "pds/random-variables#cor-surv-int-haz",
@@ -3141,7 +3151,7 @@
    "kind": "cor",
    "title": "Survival function from the cumulative hazard",
    "external": false,
-   "position": 64
+   "position": 66
   },
   {
    "id": "pds/random-variables#def-bernoulli",
@@ -3151,7 +3161,7 @@
    "kind": "def",
    "title": "Bernoulli distribution",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "pds/random-variables#def-cdf",
@@ -3161,7 +3171,7 @@
    "kind": "def",
    "title": "Cumulative distribution function (CDF)",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "pds/random-variables#def-cond-density",
@@ -3171,7 +3181,7 @@
    "kind": "def",
    "title": "Conditional density with respect to a measure",
    "external": false,
-   "position": 52
+   "position": 53
   },
   {
    "id": "pds/random-variables#def-cond-distribution",
@@ -3181,7 +3191,17 @@
    "kind": "def",
    "title": "Conditional distribution",
    "external": false,
-   "position": 53
+   "position": 54
+  },
+  {
+   "id": "pds/random-variables#def-cond-distribution-integral",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-cond-distribution-integral",
+   "kind": "def",
+   "title": "Integral against a conditional distribution",
+   "external": false,
+   "position": 55
   },
   {
    "id": "pds/random-variables#def-cond-pdf",
@@ -3191,7 +3211,7 @@
    "kind": "def",
    "title": "Conditional probability density function",
    "external": false,
-   "position": 51
+   "position": 52
   },
   {
    "id": "pds/random-variables#def-cond-pmf",
@@ -3201,7 +3221,7 @@
    "kind": "def",
    "title": "Conditional probability mass function",
    "external": false,
-   "position": 50
+   "position": 51
   },
   {
    "id": "pds/random-variables#def-continuous-rv",
@@ -3221,7 +3241,7 @@
    "kind": "def",
    "title": "Cumulative hazard function",
    "external": false,
-   "position": 62
+   "position": 64
   },
   {
    "id": "pds/random-variables#def-density-measure",
@@ -3231,7 +3251,7 @@
    "kind": "def",
    "title": "Density with respect to a measure, Radon--Nikodym derivative",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "pds/random-variables#def-discrete-hazard",
@@ -3241,7 +3261,7 @@
    "kind": "def",
    "title": "Discrete-time hazard",
    "external": false,
-   "position": 58
+   "position": 60
   },
   {
    "id": "pds/random-variables#def-discrete-rv",
@@ -3264,6 +3284,16 @@
    "position": 5
   },
   {
+   "id": "pds/random-variables#def-distribution-integral",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-distribution-integral",
+   "kind": "def",
+   "title": "Integral against a distribution",
+   "external": false,
+   "position": 6
+  },
+  {
    "id": "pds/random-variables#def-exponential",
    "site": "pds",
    "page": "random-variables",
@@ -3271,7 +3301,7 @@
    "kind": "def",
    "title": "Exponential distribution",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "pds/random-variables#def-hazard",
@@ -3281,7 +3311,7 @@
    "kind": "def",
    "title": "Hazard function (hazard rate, hazard rate function)",
    "external": false,
-   "position": 57
+   "position": 59
   },
   {
    "id": "pds/random-variables#def-joint-density-mass",
@@ -3291,7 +3321,7 @@
    "kind": "def",
    "title": "Joint density-mass function",
    "external": false,
-   "position": 42
+   "position": 43
   },
   {
    "id": "pds/random-variables#def-joint-distribution",
@@ -3301,7 +3331,7 @@
    "kind": "def",
    "title": "Joint distribution",
    "external": false,
-   "position": 34
+   "position": 35
   },
   {
    "id": "pds/random-variables#def-joint-pdf",
@@ -3311,7 +3341,7 @@
    "kind": "def",
    "title": "Joint probability density function (joint density)",
    "external": false,
-   "position": 39
+   "position": 40
   },
   {
    "id": "pds/random-variables#def-joint-pmf",
@@ -3321,7 +3351,7 @@
    "kind": "def",
    "title": "Joint probability mass function (joint PMF)",
    "external": false,
-   "position": 36
+   "position": 37
   },
   {
    "id": "pds/random-variables#def-jointly-distributed",
@@ -3331,7 +3361,7 @@
    "kind": "def",
    "title": "Jointly distributed random variables",
    "external": false,
-   "position": 33
+   "position": 34
   },
   {
    "id": "pds/random-variables#def-kernel",
@@ -3341,7 +3371,7 @@
    "kind": "def",
    "title": "Kernel of a density",
    "external": false,
-   "position": 45
+   "position": 46
   },
   {
    "id": "pds/random-variables#def-marginal",
@@ -3351,7 +3381,7 @@
    "kind": "def",
    "title": "Marginal distribution",
    "external": false,
-   "position": 37
+   "position": 38
   },
   {
    "id": "pds/random-variables#def-mode",
@@ -3361,7 +3391,7 @@
    "kind": "def",
    "title": "Mode of a density or mass function",
    "external": false,
-   "position": 48
+   "position": 49
   },
   {
    "id": "pds/random-variables#def-normal",
@@ -3371,7 +3401,7 @@
    "kind": "def",
    "title": "Normal distribution (Gaussian distribution)",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "pds/random-variables#def-normalizing-constant",
@@ -3381,7 +3411,7 @@
    "kind": "def",
    "title": "Normalizing constant of a density",
    "external": false,
-   "position": 46
+   "position": 47
   },
   {
    "id": "pds/random-variables#def-pdf",
@@ -3391,7 +3421,7 @@
    "kind": "def",
    "title": "Probability density function (PDF)",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "pds/random-variables#def-pmf",
@@ -3401,7 +3431,7 @@
    "kind": "def",
    "title": "Probability mass function (PMF)",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "pds/random-variables#def-quantile-function",
@@ -3411,7 +3441,7 @@
    "kind": "def",
    "title": "Quantile function (population inverse CDF)",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "pds/random-variables#def-random-variable",
@@ -3451,7 +3481,7 @@
    "kind": "def",
    "title": "Standard normal distribution",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "pds/random-variables#def-surv-fn",
@@ -3461,7 +3491,7 @@
    "kind": "def",
    "title": "Survival function (survivor function)",
    "external": false,
-   "position": 55
+   "position": 57
   },
   {
    "id": "pds/random-variables#def-uniform",
@@ -3471,7 +3501,7 @@
    "kind": "def",
    "title": "Uniform distribution on an interval",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "pds/random-variables#def-uniform-set",
@@ -3481,7 +3511,7 @@
    "kind": "def",
    "title": "Uniform distribution on a set",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "pds/random-variables#prp-density-limit-right-derivative",
@@ -3491,7 +3521,7 @@
    "kind": "prp",
    "title": "The density limit is the right derivative of the CDF",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "pds/random-variables#prp-pmf-density-counting",
@@ -3501,7 +3531,7 @@
    "kind": "prp",
    "title": "A PMF is a density with respect to counting measure",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "pds/random-variables#thm-cdf-characterizes",
@@ -3511,7 +3541,7 @@
    "kind": "thm",
    "title": "The CDF determines the distribution",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "pds/random-variables#thm-cdf-derivative-density",
@@ -3521,7 +3551,7 @@
    "kind": "thm",
    "title": "A piecewise-smooth CDF has its derivative as a density",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "pds/random-variables#thm-cdf-derivative-is-density",
@@ -3531,7 +3561,7 @@
    "kind": "thm",
    "title": "The derivative of the CDF is the density where the density is continuous",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "pds/random-variables#thm-cdf-properties",
@@ -3541,7 +3571,7 @@
    "kind": "thm",
    "title": "Properties of a CDF",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "pds/random-variables#thm-cond-distribution-integral",
@@ -3551,7 +3581,7 @@
    "kind": "thm",
    "title": "An integral against the conditional distribution is an integral against the conditional density",
    "external": false,
-   "position": 54
+   "position": 56
   },
   {
    "id": "pds/random-variables#thm-continuous-no-density",
@@ -3561,7 +3591,7 @@
    "kind": "thm",
    "title": "Some continuous random variables have no density",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "pds/random-variables#thm-density-limit",
@@ -3571,7 +3601,7 @@
    "kind": "thm",
    "title": "A density as a limit of interval probabilities",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "pds/random-variables#thm-density-not-unique",
@@ -3581,7 +3611,7 @@
    "kind": "thm",
    "title": "A density is not unique",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "pds/random-variables#thm-density-sums-to-one",
@@ -3591,7 +3621,7 @@
    "kind": "thm",
    "title": "Density functions integrate to 1",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "pds/random-variables#thm-density-vs-CDF",
@@ -3601,7 +3631,7 @@
    "kind": "thm",
    "title": "A density integrates to the CDF",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "pds/random-variables#thm-hazard-dens-surv",
@@ -3611,7 +3641,7 @@
    "kind": "thm",
    "title": "Hazard equals density over survival",
    "external": false,
-   "position": 61
+   "position": 63
   },
   {
    "id": "pds/random-variables#thm-hazard-nonnegative",
@@ -3621,7 +3651,7 @@
    "kind": "thm",
    "title": "A hazard is non-negative",
    "external": false,
-   "position": 60
+   "position": 62
   },
   {
    "id": "pds/random-variables#thm-joint-distribution-rectangles",
@@ -3631,7 +3661,7 @@
    "kind": "thm",
    "title": "A joint distribution is determined by its rectangle probabilities",
    "external": false,
-   "position": 35
+   "position": 36
   },
   {
    "id": "pds/random-variables#thm-kernel-same-mode",
@@ -3641,7 +3671,7 @@
    "kind": "thm",
    "title": "A density and its kernel have the same modes",
    "external": false,
-   "position": 49
+   "position": 50
   },
   {
    "id": "pds/random-variables#thm-marginal-density",
@@ -3651,7 +3681,7 @@
    "kind": "thm",
    "title": "Marginal density from a joint density",
    "external": false,
-   "position": 41
+   "position": 42
   },
   {
    "id": "pds/random-variables#thm-marginal-pmf",
@@ -3661,7 +3691,7 @@
    "kind": "thm",
    "title": "Marginal PMF from a joint PMF",
    "external": false,
-   "position": 38
+   "position": 39
   },
   {
    "id": "pds/random-variables#thm-no-joint-density-diagonal",
@@ -3671,7 +3701,7 @@
    "kind": "thm",
    "title": "Not every pair of continuous random variables has a joint density",
    "external": false,
-   "position": 40
+   "position": 41
   },
   {
    "id": "pds/random-variables#thm-normal-affine",
@@ -3681,7 +3711,7 @@
    "kind": "thm",
    "title": "Gaussian distributions are closed under affine transformations",
    "external": false,
-   "position": 32
+   "position": 33
   },
   {
    "id": "pds/random-variables#thm-normal-density",
@@ -3691,7 +3721,7 @@
    "kind": "thm",
    "title": "The normal density integrates to 1",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "pds/random-variables#thm-normal-density-max",
@@ -3701,7 +3731,7 @@
    "kind": "thm",
    "title": "The maximum of the Gaussian density",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "pds/random-variables#thm-normal-moments",
@@ -3711,7 +3741,7 @@
    "kind": "thm",
    "title": "The mean and variance of the normal distribution",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "pds/random-variables#thm-normalizing-constant-formula",
@@ -3721,7 +3751,7 @@
    "kind": "thm",
    "title": "The normalizing constant makes the density integrate to 1",
    "external": false,
-   "position": 47
+   "position": 48
   },
   {
    "id": "pds/random-variables#thm-survival-expressions-1",
@@ -3731,7 +3761,7 @@
    "kind": "thm",
    "title": "Survival function and CDF",
    "external": false,
-   "position": 56
+   "position": 58
   },
   {
    "id": "pds/random-variables#thm-zero-point-prob",
@@ -3741,7 +3771,7 @@
    "kind": "thm",
    "title": "Points have zero probability in continuous distributions",
    "external": false,
-   "position": 44
+   "position": 45
   },
   {
    "id": "pds/variance-covariance#cor-uncorrelated-cor-zero",
@@ -5164,8 +5194,88 @@
    "pds/expectation#def-cond-expectation-general"
   ],
   [
-   "pds/expectation#cor-cond-expectation-general-y",
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "mds/measures-integrals#def-absolutely-integrable"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "mds/measures-measure-spaces#def-counting-measure"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "mds/measures-measure-spaces#def-lebesgue-measure"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "mds/measures-measure-spaces#def-measure"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "mds/measures-product#def-product-measure"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/expectation#def-cond-expectation"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
    "pds/expectation#def-cond-mixed"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/random-variables#def-cond-density"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/random-variables#def-cond-pdf"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/random-variables#def-cond-pmf"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/random-variables#def-density-measure"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/random-variables#def-joint-density-mass"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/random-variables#def-joint-distribution"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/random-variables#def-joint-pdf"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/random-variables#def-joint-pmf"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/random-variables#def-jointly-distributed"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/random-variables#thm-cond-distribution-integral"
   ],
   [
    "pds/expectation#cor-expectation-pmf-pdf",
@@ -5241,23 +5351,39 @@
   ],
   [
    "pds/expectation#def-cond-expectation",
-   "pds/random-variables#def-cond-pdf"
+   "mds/measures-integrals#def-absolutely-integrable"
   ],
   [
    "pds/expectation#def-cond-expectation",
-   "pds/random-variables#def-cond-pmf"
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/expectation#def-cond-expectation",
+   "pds/random-variables#def-cond-distribution"
+  ],
+  [
+   "pds/expectation#def-cond-expectation",
+   "pds/random-variables#def-cond-distribution-integral"
+  ],
+  [
+   "pds/expectation#def-cond-expectation",
+   "pds/random-variables#def-jointly-distributed"
   ],
   [
    "pds/expectation#def-cond-expectation-general",
-   "pds/expectation#def-cond-mixed"
+   "mds/measures-integrals#def-absolutely-integrable"
   ],
   [
    "pds/expectation#def-cond-expectation-general",
-   "pds/random-variables#def-cond-pdf"
+   "pds/random-variables#def-cond-distribution"
   ],
   [
    "pds/expectation#def-cond-expectation-general",
-   "pds/random-variables#def-cond-pmf"
+   "pds/random-variables#def-cond-distribution-integral"
+  ],
+  [
+   "pds/expectation#def-cond-expectation-general",
+   "pds/random-variables#def-jointly-distributed"
   ],
   [
    "pds/expectation#def-cond-mixed",
@@ -5269,10 +5395,6 @@
   ],
   [
    "pds/expectation#def-expectation",
-   "mds/measures-integrals#def-integral"
-  ],
-  [
-   "pds/expectation#def-expectation",
    "mds/measures-measure-spaces#def-measure"
   ],
   [
@@ -5281,7 +5403,7 @@
   ],
   [
    "pds/expectation#def-expectation",
-   "pds/random-variables#def-distribution"
+   "pds/random-variables#def-distribution-integral"
   ],
   [
    "pds/expectation#def-expectation",
@@ -5346,6 +5468,18 @@
   [
    "pds/expectation#thm-cond-lotus",
    "mds/measures-integrals#def-absolutely-integrable"
+  ],
+  [
+   "pds/expectation#thm-cond-lotus",
+   "mds/measures-measure-spaces#def-counting-measure"
+  ],
+  [
+   "pds/expectation#thm-cond-lotus",
+   "mds/measures-measure-spaces#def-measure"
+  ],
+  [
+   "pds/expectation#thm-cond-lotus",
+   "pds/expectation#cor-cond-expectation-pmf-pdf"
   ],
   [
    "pds/expectation#thm-cond-lotus",
@@ -7160,6 +7294,30 @@
    "pds/random-variables#def-cond-density"
   ],
   [
+   "pds/random-variables#def-cond-distribution-integral",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/random-variables#def-cond-distribution-integral",
+   "mds/measures-integrals#def-measurable-function"
+  ],
+  [
+   "pds/random-variables#def-cond-distribution-integral",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-variables#def-cond-distribution-integral",
+   "pds/random-variables#def-cond-density"
+  ],
+  [
+   "pds/random-variables#def-cond-distribution-integral",
+   "pds/random-variables#def-cond-distribution"
+  ],
+  [
+   "pds/random-variables#def-cond-distribution-integral",
+   "pds/random-variables#def-distribution-integral"
+  ],
+  [
    "pds/random-variables#def-cond-pdf",
    "pds/random-variables#def-joint-pdf"
   ],
@@ -7229,6 +7387,30 @@
   ],
   [
    "pds/random-variables#def-distribution",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/random-variables#def-distribution-integral",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/random-variables#def-distribution-integral",
+   "mds/measures-integrals#def-measurable-function"
+  ],
+  [
+   "pds/random-variables#def-distribution-integral",
+   "mds/measures-measure-spaces#def-measure"
+  ],
+  [
+   "pds/random-variables#def-distribution-integral",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-variables#def-distribution-integral",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/random-variables#def-distribution-integral",
    "pds/random-variables#def-random-variable"
   ],
   [

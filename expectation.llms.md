@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 14:39:34 (PST)
+Last modified: 2026-12-11 17:58:12 (PST)
 
 # 1 Defining expectation
 
@@ -22,7 +22,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 >
 > **Definition 1 (Expectation, expected value, population mean)**  
 >
-> The **expectation**, **expected value**, or **population mean** of a [random variable](random-variables.llms.md#def-random-variable) $X$, denoted ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$, $\mu(X)$, or $\mu_X$, is the mean of $X$’s possible values [\[1\]](#ref-wikipedia_expected_value), each weighted by the [probability](probability-basics.llms.md#def-probability) that $X$ lands near it. It is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $x$ with respect to the [distribution](random-variables.llms.md#def-distribution) of $X$, the [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) that gives each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ the probability $\Pr(X \in A)$:
+> The **expectation**, **expected value**, or **population mean** of a [random variable](random-variables.llms.md#def-random-variable) $X$, denoted ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$, $\mu(X)$, or $\mu_X$, is the mean of $X$’s possible values [\[1\]](#ref-wikipedia_expected_value), each weighted by the [probability](probability-basics.llms.md#def-probability) that $X$ lands near it. It is the [integral of](random-variables.llms.md#def-distribution-integral) $x$ against the distribution of $X$, the [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) that gives each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ the probability $\Pr(X \in A)$:
 >
 > $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathbb{R}} x \, \Pr(X \in dx) \tag{1}$$
 >
@@ -808,13 +808,13 @@ Last modified: 2026-12-11 14:39:34 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Conditional expectation)** **Discrete case.** Let $X$ and $Y$ be jointly distributed discrete random variables. The **conditional expectation** of $Y$ given $X = x$, using the [conditional PMF](random-variables.llms.md#def-cond-pmf), is [\[8\]](#ref-wikipedia_conditional_expectation):
+> **Definition 3 (Conditional expectation)**  
 >
-> $${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y = y \mid X = x)$$
+> Let $X$ and $Y$ be [jointly distributed random variables](random-variables.llms.md#def-jointly-distributed), and $x$ a value at which the [conditional distribution](random-variables.llms.md#def-cond-distribution) of $Y$ given $X = x$ is defined. The **conditional expectation** of $Y$ given $X = x$ is the mean of $Y$’s possible values, each weighted by its [probability](probability-basics.llms.md#def-probability) given $X = x$ [\[8\]](#ref-wikipedia_conditional_expectation). It is the [integral of](random-variables.llms.md#def-cond-distribution-integral) $y$ against the conditional distribution of $Y$ given $X = x$:
 >
-> **Continuous case.** Let $X$ and $Y$ be jointly distributed continuous random variables. The **conditional expectation** of $Y$ given $X = x$, using the [conditional PDF](random-variables.llms.md#def-cond-pdf), is:
+> $${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} y \, \Pr(Y \in dy \mid X = x) \tag{20}$$
 >
-> $${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(Y = y \mid X = x)\, dy$$
+> The conditional expectation is defined only when this integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
 
 > **NOTE:**
 >
@@ -830,55 +830,69 @@ Last modified: 2026-12-11 14:39:34 (PST)
 > \mathbb{P}(Y = \text{large} \mid X = \text{placebo}) &= \tfrac{5}{38}
 > \end{aligned}$$
 >
-> so:
+> The conditional PMF is a [conditional density](random-variables.llms.md#def-cond-density) with respect to [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure), and an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) against counting measure is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), so [Definition 3](#def-cond-expectation) and [the integral against the conditional density](random-variables.llms.md#thm-cond-distribution-integral) give:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y \mid X = \text{placebo}\right]\mathclose{}}
 > &= 1 \cdot\tfrac{25}{38}
 > + 2 \cdot\tfrac{8}{38}
 > + 3 \cdot\tfrac{5}{38}
-> && \text{(definition of conditional expectation)}
+> && \text{(conditional expectation as a sum against the conditional PMF)}
 > \\&= \frac{56}{38}
 > && \text{(common denominator)}
 > \\&\approx 1.47
 > && \text{(divide)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{21}$$
 >
-> **Continuous case.** Continuing the [birthweight example](random-variables.llms.md#exm-cond-pdf), $Y \mid X = 40 \sim {\operatorname{N}\mathopen{}\left(3136.15,\, 188.37^2\right)\mathclose{}}$. The mean of a normal distribution is its location parameter (Casella and Berger [\[6\]](#ref-CaseBerg01)), so integrating $y$ against this conditional density gives:
+> **Continuous case.** Continuing the [birthweight example](random-variables.llms.md#exm-cond-pdf), $Y \mid X = 40 \sim {\operatorname{N}\mathopen{}\left(3136.15,\, 188.37^2\right)\mathclose{}}$. The mean of a normal distribution is its location parameter (Casella and Berger [\[6\]](#ref-CaseBerg01)), so integrating $y$ against this conditional density, as [the integral against the conditional density](random-variables.llms.md#thm-cond-distribution-integral) allows with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), gives:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y \mid X = 40\right]\mathclose{}}
 > &= \int_{-\infty}^{\infty} y \cdot\mathbb{p}(Y=y \mid X=40)\,dy
-> && \text{(definition of conditional expectation)}
+> && \text{(conditional expectation as an integral against the conditional PDF)}
 > \\&= 3136.15 \text{ g}
 > && \text{(the mean of a normal distribution is its location parameter)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{22}$$
 >
 > matching the fitted regression line’s prediction at $x=40$ weeks exactly, as expected since the conditional mean of a bivariate normal *is* the linear regression of $Y$ on $X$.
 
 > **NOTE:**
 >
-> **Definition 4 (Conditional expectation: mixed case)** Suppose exactly one of $X, Y$ is discrete and the other is continuous, with [joint density-mass function](random-variables.llms.md#def-joint-density-mass) $\mathbb{p}(X = x,\, Y = y)$.
+> **Definition 4 (Conditional density: mixed case)** Suppose exactly one of $X, Y$ is discrete and the other is continuous, with [joint density-mass function](random-variables.llms.md#def-joint-density-mass) $\mathbb{p}(X = x,\, Y = y)$.
 >
 > $X$ discrete, $Y$ continuous. Here $\mathbb{p}(X=x,\,Y=y)$ is, for each fixed $x$, a probability density in $y$, with $\int_{y \in \mathcal{R}(Y)} \mathbb{p}(X=x,\,Y=y)\,dy = \mathbb{P}(X=x)$. The conditional PDF of $Y$ given $X = x$ (for values of $x$ with $\mathbb{P}(X = x) > 0$) is:
 >
 > $$\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{P}(X = x)}$$
 >
-> and the conditional expectation of $Y$ given $X = x$ is:
->
-> $${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(Y = y \mid X = x)\, dy$$
->
 > $X$ continuous, $Y$ discrete. Here $\mathbb{p}(X=x,\,Y=y)$ is, for each fixed $y$, a probability density in $x$, and $\sum_{y \in \mathcal{R}(Y)} \mathbb{p}(X=x,\,Y=y) = \mathbb{p}(X=x)$ is a density of $X$. The conditional PMF of $Y$ given $X = x$ (for values of $x$ with $\mathbb{p}(X = x) > 0$) is:
 >
 > $$\mathbb{P}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)}$$
->
-> and the conditional expectation of $Y$ given $X = x$ is:
->
-> $${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y = y \mid X = x)$$
 
 > **NOTE:**
 >
-> **Example 17 (Conditional expectation, one discrete variable and one continuous variable)** $X$ discrete, $Y$ continuous. The `plasma` dataset in the `dobson` package (Dobson and Barnett [\[9\]](#ref-dobson4e), Table 6.25) records plasma inorganic phosphate levels (mg/dL) one hour after a glucose tolerance test, for hyperinsulinemic obese (`H-O`) and control (`C`) participants. Let $X$ be group and $Y$ be phosphate level.
+> **Corollary 3 (The conditional expectation of a discrete or continuous** $Y$ is a sum or an integral) Let $X$ and $Y$ be [jointly distributed random variables](random-variables.llms.md#def-jointly-distributed), each [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv), and $x$ a value at which the [conditional PMF](random-variables.llms.md#def-cond-pmf) or [PDF](random-variables.llms.md#def-cond-pdf) of $Y$ given $X = x$ is defined. When exactly one of $X$ and $Y$ is discrete, [Definition 4](#def-cond-mixed) defines them.
+>
+> **Discrete** $Y$. The [conditional expectation](#def-cond-expectation) of $Y$ given $X = x$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the values of $Y$, each weighted by its conditional PMF:
+>
+> $${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} = \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y = y \mid X = x) \tag{23}$$
+>
+> **Continuous** $Y$. The conditional expectation of $Y$ given $X = x$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of the values of $Y$, each weighted by its [conditional PDF](random-variables.llms.md#def-cond-pdf):
+>
+> $${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} = \int_{\mathcal{R}(Y)} y \cdot\mathbb{p}(Y = y \mid X = x)\,dy \tag{24}$$
+>
+> In each case, the conditional expectation is defined exactly when the sum or integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
+
+> **NOTE:**
+>
+> *Proof*. Take [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) for $X$ or $Y$ when it is [discrete](random-variables.llms.md#def-discrete-rv), and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) when it is [continuous](random-variables.llms.md#def-continuous-rv). The [joint PMF](random-variables.llms.md#def-joint-pmf), [joint PDF](random-variables.llms.md#def-joint-pdf) or [joint density-mass function](random-variables.llms.md#def-joint-density-mass) of $X$ and $Y$ is then a [density](random-variables.llms.md#def-density-measure) of their [joint distribution](random-variables.llms.md#def-joint-distribution) with respect to the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure), and its [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $y$ is $\mathbb{P}(X = x)$ or $\mathbb{p}(X = x)$. So the [conditional PMF](random-variables.llms.md#def-cond-pmf) or [PDF](random-variables.llms.md#def-cond-pdf) of $Y$ given $X = x$ is its [conditional density](random-variables.llms.md#def-cond-density). With $g(y) = y$, [the integral against the conditional density](random-variables.llms.md#thm-cond-distribution-integral) turns [Equation 20](#eq-cond-expectation) into an integral of $y$ times that conditional density, and one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does. That integral is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) against counting measure, which gives [Equation 23](#eq-cond-expectation-discrete), and an ordinary integral against Lebesgue measure, which gives [Equation 24](#eq-cond-expectation-continuous).
+
+> **NOTE:**
+>
+> **Example 17 (Conditional expectation, one discrete variable and one continuous variable)**  
+>
+> $X$ discrete, $Y$ continuous. The `plasma` dataset in the `dobson` package (Dobson and Barnett [\[9\]](#ref-dobson4e), Table 6.25) records plasma inorganic phosphate levels (mg/dL) one hour after a glucose tolerance test, for hyperinsulinemic obese (`H-O`) and control (`C`) participants. Let $X$ be group and $Y$ be phosphate level.
 >
 > Show code
 >
@@ -913,7 +927,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 >
 > $$Y \mid X = \text{H-O} \sim {\operatorname{N}\mathopen{}\left(3.95,\, 0.78^2\right)\mathclose{}}$$ $$Y \mid X = \text{C} \sim {\operatorname{N}\mathopen{}\left(2.78,\, 0.41^2\right)\mathclose{}}$$
 >
-> By [Definition 4](#def-cond-mixed), since the mean of a normal distribution is its location parameter:
+> By the continuous case of [Corollary 3](#cor-cond-expectation-pmf-pdf), since the mean of a [Gaussian distribution](random-variables.llms.md#def-normal) is its location parameter:
 >
 > $${\mathbb{E}\mathopen{}\left[Y \mid X = \text{H-O}\right]\mathclose{}} = 3.95 \text{ mg/dL}, \qquad
 >   {\mathbb{E}\mathopen{}\left[Y \mid X = \text{C}\right]\mathclose{}} = 2.78 \text{ mg/dL}$$
@@ -937,16 +951,17 @@ Last modified: 2026-12-11 14:39:34 (PST)
 >
 > $$\operatorname{logit}\mathbb{P}(Y = 1 \mid X = x) = 2.4040 - 0.3235\, x$$
 >
-> By [Definition 4](#def-cond-mixed), since $Y \mid X=x$ is Bernoulli:
+> By the discrete case of [Corollary 3](#cor-cond-expectation-pmf-pdf), since $Y \mid X=x$ is [Bernoulli](random-variables.llms.md#def-bernoulli):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} &= 0 \cdot\mathbb{P}(Y=0 \mid X=x) + 1 \cdot\mathbb{P}(Y=1 \mid X=x)
-> && \text{(definition of conditional expectation, mixed case)}
+> && \text{(conditional expectation of a discrete } Y \text{)}
 > \\&= \mathbb{P}(Y=1 \mid X=x)
 > && \text{(simplify)}
 > \\&= \frac{1}{1 + \text{e}^{-(2.4040 - 0.3235\, x)}}
 > && \text{(invert the logit)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{25}$$
 >
 > Show code
 >
@@ -986,71 +1001,69 @@ Last modified: 2026-12-11 14:39:34 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Conditional expectation of a function of** $X$ and $Y$) Let $X$ and $Y$ be jointly distributed random variables, $h$ a function of two arguments, and $x$ a value at which the [conditional PMF](random-variables.llms.md#def-cond-pmf), the [conditional PDF](random-variables.llms.md#def-cond-pdf), or the [mixed-case conditional density](#def-cond-mixed) of $Y$ given $X = x$ is defined. The **conditional expectation** of $h(X, Y)$ given $X = x$ is, for discrete $Y$:
+> **Definition 6 (Conditional expectation of a function of** $X$ and $Y$)  
 >
-> $${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)$$
+> Let $X$ and $Y$ be [jointly distributed random variables](random-variables.llms.md#def-jointly-distributed), $h$ a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), and $x$ a value at which the [conditional distribution](random-variables.llms.md#def-cond-distribution) of $Y$ given $X = x$ is defined. The **conditional expectation** of $h(X, Y)$ given $X = x$ is the [integral of](random-variables.llms.md#def-cond-distribution-integral) $h(x, y)$ against the conditional distribution of $Y$ given $X = x$:
 >
-> and for continuous $Y$:
+> $${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} h(x, y) \, \Pr(Y \in dy \mid X = x) \tag{26}$$
 >
-> $${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{p}(Y = y \mid X = x)\,dy$$
->
-> when the sum or integral converges absolutely. Evaluating this function of $x$ at $X$ gives the random variable ${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}$.
+> when this integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable). Evaluating this function of $x$ at $X$ gives the random variable ${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 19 (The second flip, given the first)** In the [joint PMF of two coin flips](random-variables.llms.md#exm-joint-pmf), write $X$ for the first flip and $Y$ for the total number of heads. Given $X = 1$, $Y$ is $1$ or $2$ with conditional probability $1/2$ each, and $Y - X$ is the second flip. With $h(x, y) = (y - x)^2$:
+> **Example 19 (The second flip, given the first)**  
+>
+> In the [joint PMF of two coin flips](random-variables.llms.md#exm-joint-pmf), write $X$ for the first flip and $Y$ for the total number of heads. Given $X = 1$, $Y$ is $1$ or $2$ with conditional probability $1/2$ each, and $Y - X$ is the second flip. With $h(x, y) = (y - x)^2$, [Definition 6](#def-cond-expectation-general) and [the integral against the conditional density](random-variables.llms.md#thm-cond-distribution-integral), with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure), under which an integral is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), give:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[(Y - X)^2 \mid X = 1\right]\mathclose{}}
 > &= (1 - 1)^2 \cdot\tfrac{1}{2} + (2 - 1)^2 \cdot\tfrac{1}{2}
-> && \text{(definition, with } x = 1 \text{)} \\
+> && \text{(conditional expectation of a function, as a sum, with } x = 1 \text{)} \\
 > &= 0 + \tfrac{1}{2}
 > && \text{(evaluate each term)} \\
 > &= \tfrac{1}{2}
 > && \text{(add)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{27}$$
 
 > **NOTE:**
 >
-> **Corollary 3 (With** $h(x, y) = y$, the general definition gives ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$) For jointly distributed $X$ and $Y$ and $h(x, y) = y$, [Definition 6](#def-cond-expectation-general) gives the conditional expectation of $Y$ given $X = x$ from [Definition 3](#def-cond-expectation) (when $X$ and $Y$ are both discrete or both continuous) or from [Definition 4](#def-cond-mixed) (when one is discrete and the other continuous):
+> **Corollary 4 (With** $h(x, y) = y$, the general definition gives ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$) For jointly distributed $X$ and $Y$ and $h(x, y) = y$, [Definition 6](#def-cond-expectation-general) gives the conditional expectation of $Y$ given $X = x$ from [Definition 3](#def-cond-expectation):
 >
 > $${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$$
 
 > **NOTE:**
 >
-> *Proof*. For discrete $Y$:
->
-> $$\begin{aligned}
+> *Proof*. $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
-> &= \sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
-> && \text{(conditional expectation of a function, discrete } Y \text{)} \\
-> &= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y = y \mid X = x)
+> &= \int_{\mathcal{R}(Y)} h(x, y) \, \Pr(Y \in dy \mid X = x)
+> && \text{(conditional expectation of a function)} \\
+> &= \int_{\mathcal{R}(Y)} y \, \Pr(Y \in dy \mid X = x)
 > && \text{(} h(x, y) = y \text{)} \\
 > &= {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}
-> && \text{(conditional expectation, discrete } Y \text{)}
-> \end{aligned}$$
->
-> The last step is [Definition 3](#def-cond-expectation) when $X$ is discrete and [Definition 4](#def-cond-mixed) when $X$ is continuous. For continuous $Y$, the same steps hold with integrals over $y$ in place of the sums and $\mathbb{p}(Y = y \mid X = x)$ in place of $\mathbb{P}(Y = y \mid X = x)$.
+> && \text{(conditional expectation)}
+> \end{aligned}
+> \tag{28}$$
 
 > **NOTE:**
 >
 > **Theorem 7 (Conditional LOTUS, discrete case)** Let $X$ and $Y$ be jointly distributed discrete random variables, $h$ a function of two arguments, $W \stackrel{\text{def}}{=}h(X, Y)$, and $x$ a value that $X$ takes with positive [probability](probability-basics.llms.md#def-probability), that is, $\mathbb{P}(X = x) > 0$. Then $W$ is [discrete](random-variables.llms.md#def-discrete-rv), that is, the [range of](random-variables.llms.md#def-range) $W$ is [countable](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countable-set):
 >
 > $${\mathopen{}\left|\mathcal{R}(W)\right|\mathclose{}} \le {\mathopen{}\left|{\mathbb{Z}_{> 0}}\right|\mathclose{}}
-> \tag{20}$$
+> \tag{29}$$
 >
-> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) that defines ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ in [Definition 3](#def-cond-expectation) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the sum that defines ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ in [Definition 6](#def-cond-expectation-general) converges absolutely:
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) for ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ in the discrete case of [Corollary 3](#cor-cond-expectation-pmf-pdf) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the sum for ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ that [Definition 6](#def-cond-expectation-general) gives, with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) for $Y$, converges absolutely:
 >
 > $$\sum_{w \in \mathcal{R}(W)} \mathopen{}\left|w\right|\mathclose{} \cdot\mathbb{P}(W = w \mid X = x) < \infty
 > \iff
 > \sum_{y \in \mathcal{R}(Y)} \mathopen{}\left|h(x, y)\right|\mathclose{} \cdot\mathbb{P}(Y = y \mid X = x) < \infty
-> \tag{21}$$
+> \tag{30}$$
 >
 > When both sums [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ from [Definition 6](#def-cond-expectation-general) equals ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ from [Definition 3](#def-cond-expectation):
 >
 > $$\sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
 > = \sum_{w \in \mathcal{R}(W)} w \cdot\mathbb{P}(W = w \mid X = x)
-> \tag{22}$$
+> \tag{31}$$
 
 > **NOTE:**
 >
@@ -1071,7 +1084,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}
 > &= \sum_{w \in \mathcal{R}(W)} w \cdot\mathbb{P}(W = w \mid X = x)
-> && \text{(conditional expectation of } W \text{)} \\
+> && \text{(conditional expectation of a discrete } W \text{)} \\
 > &= \sum_{w \in \mathcal{R}(W)} w \cdot\sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} \mathbb{P}(Y = y \mid X = x)
 > && \text{(the display above)} \\
 > &= \sum_{w \in \mathcal{R}(W)} \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} w \cdot\mathbb{P}(Y = y \mid X = x)
@@ -1081,8 +1094,9 @@ Last modified: 2026-12-11 14:39:34 (PST)
 > &= \sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
 > && \text{(the groups contain every non-zero term once)} \\
 > &= {\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
-> && \text{(conditional expectation of a function of } X \text{ and } Y \text{)}
-> \end{aligned}$$
+> && \text{(conditional expectation of a function, as a sum against counting measure)}
+> \end{aligned}
+> \tag{32}$$
 >
 > The same steps with $\mathopen{}\left|w\right|\mathclose{}$ and $\mathopen{}\left|h(x, y)\right|\mathclose{}$ in place of $w$ and $h(x, y)$ regroup a sum of non-negative terms, which is valid whether or not it converges, so one sum converges absolutely exactly when the other does, and then the regrouping above is valid too.
 
@@ -1105,12 +1119,13 @@ Last modified: 2026-12-11 14:39:34 (PST)
 > $$\begin{aligned}
 > &{\mathbb{E}\mathopen{}\left[a h_1(X, Y) + b h_2(X, Y) \mid X = x\right]\mathclose{}}
 > \\&= \sum_{y \in \mathcal{R}(Y)} \mathopen{}\left(a h_1(x, y) + b h_2(x, y)\right)\mathclose{} \cdot\mathbb{P}(Y = y \mid X = x)
-> && \text{(definition of conditional expectation)} \\
+> && \text{(conditional expectation of a function; an integral against counting measure is a sum)} \\
 > &= a \sum_{y \in \mathcal{R}(Y)} h_1(x, y) \cdot\mathbb{P}(Y = y \mid X = x) + b \sum_{y \in \mathcal{R}(Y)} h_2(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
 > && \text{(distribute the sum over the terms; factor out the constants)} \\
 > &= a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X = x\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X = x\right]\mathclose{}}
-> && \text{(definition of conditional expectation)}
-> \end{aligned}$$
+> && \text{(conditional expectation of a function; an integral against counting measure is a sum)}
+> \end{aligned}
+> \tag{33}$$
 >
 > Splitting the sum is valid because both sums converge absolutely. For continuous $Y$, the same steps hold with integrals over $y$ in place of the sums, by linearity of the integral: unlike [Theorem 5](#thm-linearity-expectation), only one variable, $y$, is integrated, against one conditional density.
 
@@ -1162,12 +1177,13 @@ Last modified: 2026-12-11 14:39:34 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[g(X)\,h(X, Y) \mid X = x\right]\mathclose{}}
 > &= \sum_{y \in \mathcal{R}(Y)} g(x)\,h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
-> && \text{(definition of conditional expectation)} \\
+> && \text{(conditional expectation of a function; an integral against counting measure is a sum)} \\
 > &= g(x) \sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
 > && \text{(} g(x) \text{ does not depend on } y \text{)} \\
 > &= g(x) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
-> && \text{(definition of conditional expectation)}
-> \end{aligned}$$
+> && \text{(conditional expectation of a function; an integral against counting measure is a sum)}
+> \end{aligned}
+> \tag{34}$$
 >
 > For $h = 1$, the remaining sum is $\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(Y = y \mid X = x) = 1$:
 >
@@ -1321,7 +1337,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 
 > **NOTE:**
 >
-> **Corollary 4 (Joint-distribution form (without independence; corollary of Fubini–Tonelli))** Let $(X, Y)$ be jointly distributed random variables whose joint distribution has a density $f_{X,Y}$ with respect to a product of $\sigma$-finite reference measures $\mu_X \otimes \mu_Y$ on $\mathcal{R}(X) \times \mathcal{R}(Y)$, and let $h : \mathcal{R}(X) \times \mathcal{R}(Y) \to \mathbb{R}$ be measurable. If either
+> **Corollary 5 (Joint-distribution form (without independence; corollary of Fubini–Tonelli))** Let $(X, Y)$ be jointly distributed random variables whose joint distribution has a density $f_{X,Y}$ with respect to a product of $\sigma$-finite reference measures $\mu_X \otimes \mu_Y$ on $\mathcal{R}(X) \times \mathcal{R}(Y)$, and let $h : \mathcal{R}(X) \times \mathcal{R}(Y) \to \mathbb{R}$ be measurable. If either
 >
 > 1.  $h(X, Y) \ge 0$ almost surely, or
 >
@@ -1365,7 +1381,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 >
 > **Example 22 (Expectation of a product of independent variables)** Let $X \sim \mathrm{Uniform}(0, 1)$ and $Y \sim \mathrm{Uniform}(0, 2)$, independently distributed. Compute ${\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}$.
 >
-> We apply [Corollary 4](#cor-fubini-joint) (both-continuous case) with $h(x, y) = xy$. Since $X$ and $Y$ are independent with densities $f_X(x) = 1$ on $[0,1]$ and $f_Y(y) = \tfrac{1}{2}$ on $[0,2]$, the joint density factors as
+> We apply [Corollary 5](#cor-fubini-joint) (both-continuous case) with $h(x, y) = xy$. Since $X$ and $Y$ are independent with densities $f_X(x) = 1$ on $[0,1]$ and $f_Y(y) = \tfrac{1}{2}$ on $[0,2]$, the joint density factors as
 >
 > $$\begin{aligned}
 > f_{X,Y}(x,y) &= f_X(x)\,f_Y(y) \\
@@ -1399,7 +1415,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 
 > **NOTE:**
 >
-> **Example 23 (When independence fails: a counterexample)** Correctly applying [Corollary 4](#cor-fubini-joint) requires the *actual* joint density $f_{X,Y}$ — not the product of marginals $f_X(x)\,f_Y(y)$, which is valid only when $X$ and $Y$ are independent. Using the wrong joint density gives the wrong answer.
+> **Example 23 (When independence fails: a counterexample)** Correctly applying [Corollary 5](#cor-fubini-joint) requires the *actual* joint density $f_{X,Y}$ — not the product of marginals $f_X(x)\,f_Y(y)$, which is valid only when $X$ and $Y$ are independent. Using the wrong joint density gives the wrong answer.
 >
 > Let $X \sim \mathrm{Uniform}(0, 1)$ and set $Y = X$ (so $X$ and $Y$ are perfectly correlated and **not** independent).
 >
@@ -1419,7 +1435,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 >
 > **Erroneously applying the product-measure formula:**
 >
-> Note that Fubini–Tonelli’s own conditions still hold here ($h(x,y) = xy$ is nonnegative and integrable), so the error is not a failure of [Fubini–Tonelli](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) itself. Rather, the error is using the *wrong measure*: the joint distribution of $(X, X)$ is concentrated on the diagonal $\{(x, x) : x \in [0, 1]\} \subset [0, 1]^2$, which has Lebesgue measure zero in $\mathbb{R}^2$. The joint distribution is therefore **not** absolutely continuous with respect to two-dimensional Lebesgue measure, so **no joint density** $f_{X,Y}$ on $[0, 1]^2$ exists, which is the reference density [Corollary 4](#cor-fubini-joint) requires.
+> Note that Fubini–Tonelli’s own conditions still hold here ($h(x,y) = xy$ is nonnegative and integrable), so the error is not a failure of [Fubini–Tonelli](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) itself. Rather, the error is using the *wrong measure*: the joint distribution of $(X, X)$ is concentrated on the diagonal $\{(x, x) : x \in [0, 1]\} \subset [0, 1]^2$, which has Lebesgue measure zero in $\mathbb{R}^2$. The joint distribution is therefore **not** absolutely continuous with respect to two-dimensional Lebesgue measure, so **no joint density** $f_{X,Y}$ on $[0, 1]^2$ exists, which is the reference density [Corollary 5](#cor-fubini-joint) requires.
 >
 > The following calculation is what someone would *erroneously* write if they assumed independence and used $f_X(x)\,f_Y(y)$ as a “joint density” — a function that does not in fact correspond to the joint distribution of $(X, X)$. The marginals $X \sim \mathrm{Uniform}(0,1)$ and $Y \sim \mathrm{Uniform}(0,1)$ do have densities
 >
@@ -1442,7 +1458,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 > && \text{(} \textstyle\int_0^1 \tfrac{x}{2}\,dx = \tfrac{1}{4} \text{)}
 > \end{aligned}$$
 >
-> This calculation recovers ${\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}$ for *independent* uniforms ($\tfrac{1}{4}$), not ${\mathbb{E}\mathopen{}\left[XX\right]\mathclose{}}$ for the perfectly correlated pair ($\tfrac{1}{3}$). The lesson is that [Corollary 4](#cor-fubini-joint) requires the *actual* joint density $f_{X,Y}$. For independent $(X, Y)$, this density factors as $f_X(x)\,f_Y(y)$; for dependent $(X, Y)$, $f_{X,Y}$ need not factor — and for $(X, X)$, no joint density on $\mathbb{R}^2$ exists at all, so [Corollary 4](#cor-fubini-joint) simply does not apply.
+> This calculation recovers ${\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}$ for *independent* uniforms ($\tfrac{1}{4}$), not ${\mathbb{E}\mathopen{}\left[XX\right]\mathclose{}}$ for the perfectly correlated pair ($\tfrac{1}{3}$). The lesson is that [Corollary 5](#cor-fubini-joint) requires the *actual* joint density $f_{X,Y}$. For independent $(X, Y)$, this density factors as $f_X(x)\,f_Y(y)$; for dependent $(X, Y)$, $f_{X,Y}$ need not factor — and for $(X, X)$, no joint density on $\mathbb{R}^2$ exists at all, so [Corollary 5](#cor-fubini-joint) simply does not apply.
 >
 > > **NOTE:**
 > >
@@ -1485,7 +1501,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 >
 > **Example 24 (Both-continuous case: joint PDF on a non-rectangular support)** Let $(X, Y)$ have joint density $f_{X,Y}(x, y) = 2$ for $0 \le x \le y \le 1$ (and $0$ otherwise). Compute ${\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}$.
 >
-> By [Corollary 4](#cor-fubini-joint):
+> By [Corollary 5](#cor-fubini-joint):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
@@ -1546,12 +1562,12 @@ Last modified: 2026-12-11 14:39:34 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
 > &= \sum_{x \in \mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \cdot\mathbb{P}(X=x) && \text{(LOTUS for the function } x \mapsto {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \text{)}
-> \\&= \sum_{x \in \mathcal{R}(X)} \mathopen{}\left(\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y \mid X=x)\right)\mathclose{} \cdot\mathbb{P}(X=x) && \text{(definition of conditional expectation } {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \text{)}
+> \\&= \sum_{x \in \mathcal{R}(X)} \mathopen{}\left(\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y \mid X=x)\right)\mathclose{} \cdot\mathbb{P}(X=x) && \text{(conditional expectation of a discrete } Y \text{)}
 > \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\sum_{x \in \mathcal{R}(X)} \mathbb{P}(Y=y \mid X=x) \cdot\mathbb{P}(X=x) && \text{(exchange order of summation: Fubini, since } {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty \text{)}
 > \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y) && \text{(law of total probability over } X \text{)}
 > \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} && \text{(expectation of a discrete random variable)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{35}$$
 >
 > **Continuous case.** When $X$ and $Y$ are continuous:
 >
@@ -1560,7 +1576,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 > &= \int_{x \in \mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \cdot\mathbb{p}(X=x)\, dx
 > && \text{(LOTUS)}
 > \\&= \int_{x \in \mathcal{R}(X)} \mathopen{}\left(\int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(Y=y \mid X=x)\, dy\right)\mathclose{} \cdot\mathbb{p}(X=x)\, dx
-> && \text{(definition of conditional expectation)}
+> && \text{(conditional expectation of a continuous } Y \text{)}
 > \\&= \int_{x \in \mathcal{R}(X)} \int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(X=x, Y=y)\, dy\, dx
 > && \text{(definition of conditional density: } \mathbb{p}(Y=y \mid X=x)\,\mathbb{p}(X=x) = \mathbb{p}(X=x, Y=y) \text{)}
 > \\&= \int_{y \in \mathcal{R}(Y)} y \cdot\mathopen{}\left(\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x, Y=y)\, dx\right)\mathclose{}\, dy
@@ -1570,23 +1586,24 @@ Last modified: 2026-12-11 14:39:34 (PST)
 > \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > && \text{(expectation of a continuous random variable)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{36}$$
 >
-> **Mixed case,** $X$ discrete and $Y$ continuous. With the [joint density-mass function](random-variables.llms.md#def-joint-density-mass) $\mathbb{p}(X = x,\, Y = y)$, [Corollary 4](#cor-fubini-joint) applies with $h(x, y) = y$, counting measure for $X$, and Lebesgue measure for $Y$; its condition (b) holds because ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$. The sum runs over the $x$ with $\mathbb{P}(X = x) > 0$, where [Definition 4](#def-cond-mixed) defines ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$:
+> **Mixed case,** $X$ discrete and $Y$ continuous. With the [joint density-mass function](random-variables.llms.md#def-joint-density-mass) $\mathbb{p}(X = x,\, Y = y)$, [Corollary 5](#cor-fubini-joint) applies with $h(x, y) = y$, counting measure for $X$, and Lebesgue measure for $Y$; its condition (b) holds because ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$. The sum runs over the $x$ with $\mathbb{P}(X = x) > 0$, where [Definition 4](#def-cond-mixed) defines the [conditional density](random-variables.llms.md#def-cond-density) of $Y$ and the continuous case of [Corollary 3](#cor-cond-expectation-pmf-pdf) gives ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
 > &= \sum_{x \in \mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \cdot\mathbb{P}(X=x)
 > && \text{(LOTUS, discrete case)}
 > \\&= \sum_{x \in \mathcal{R}(X)} \mathopen{}\left(\int_{\mathcal{R}(Y)} y \cdot\mathbb{p}(Y=y \mid X=x)\,dy\right)\mathclose{} \cdot\mathbb{P}(X=x)
-> && \text{(definition of conditional expectation, mixed case)}
+> && \text{(conditional expectation of a continuous } Y \text{)}
 > \\&= \sum_{x \in \mathcal{R}(X)} \int_{\mathcal{R}(Y)} y \cdot\mathbb{p}(Y=y \mid X=x) \cdot\mathbb{P}(X=x)\,dy
 > && \text{(move the constant } \mathbb{P}(X=x) \text{ inside the integral)}
 > \\&= \sum_{x \in \mathcal{R}(X)} \int_{\mathcal{R}(Y)} y \cdot\mathbb{p}(X=x,\, Y=y)\,dy
 > && \text{(definition of the conditional density, mixed case)}
 > \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > && \text{(joint-distribution form of Fubini--Tonelli, with } h(x, y) = y \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{37}$$
 >
 > **Mixed case,** $X$ continuous and $Y$ discrete. The same steps apply with the integral and the sum swapped, over the $x$ with $\mathbb{p}(X = x) > 0$; at any other $x$, $\mathbb{p}(X = x,\, Y = y) = 0$ for every $y$, because these non-negative terms sum to $\mathbb{p}(X = x)$:
 >
@@ -1595,14 +1612,15 @@ Last modified: 2026-12-11 14:39:34 (PST)
 > &= \int_{\mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \cdot\mathbb{p}(X=x)\,dx
 > && \text{(LOTUS, continuous case)}
 > \\&= \int_{\mathcal{R}(X)} \mathopen{}\left(\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y \mid X=x)\right)\mathclose{} \cdot\mathbb{p}(X=x)\,dx
-> && \text{(definition of conditional expectation, mixed case)}
+> && \text{(conditional expectation of a discrete } Y \text{)}
 > \\&= \int_{\mathcal{R}(X)} \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y \mid X=x) \cdot\mathbb{p}(X=x)\,dx
 > && \text{(move the constant } \mathbb{p}(X=x) \text{ inside the sum)}
 > \\&= \int_{\mathcal{R}(X)} \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(X=x,\, Y=y)\,dx
 > && \text{(definition of the conditional PMF, mixed case)}
 > \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > && \text{(joint-distribution form of Fubini--Tonelli, with } h(x, y) = y \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{38}$$
 
 > **NOTE:**
 >
@@ -1677,11 +1695,12 @@ Last modified: 2026-12-11 14:39:34 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X,Z\right]\mathclose{}} \mid Z=z\right]\mathclose{}}
 > &= \sum_{x \in \mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x,Z=z\right]\mathclose{}} \cdot\mathbb{P}(X=x \mid Z=z) && \text{(expectation given } Z=z \text{)}
-> \\&= \sum_{x \in \mathcal{R}(X)} \mathopen{}\left(\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y \mid X=x,Z=z)\right)\mathclose{} \cdot\mathbb{P}(X=x \mid Z=z) && \text{(definition of } {\mathbb{E}\mathopen{}\left[Y \mid X=x,Z=z\right]\mathclose{}} \text{)}
+> \\&= \sum_{x \in \mathcal{R}(X)} \mathopen{}\left(\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y \mid X=x,Z=z)\right)\mathclose{} \cdot\mathbb{P}(X=x \mid Z=z) && \text{(conditional expectation of a discrete } Y \text{ given } X=x,Z=z \text{)}
 > \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\sum_{x \in \mathcal{R}(X)} \mathbb{P}(Y=y \mid X=x,Z=z) \cdot\mathbb{P}(X=x \mid Z=z) && \text{(exchange order of summation)}
 > \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y \mid Z=z) && \text{(law of total probability given } Z=z \text{)}
-> \\&= {\mathbb{E}\mathopen{}\left[Y \mid Z=z\right]\mathclose{}} && \text{(definition of conditional expectation given } Z=z \text{)}
-> \end{aligned}$$
+> \\&= {\mathbb{E}\mathopen{}\left[Y \mid Z=z\right]\mathclose{}} && \text{(conditional expectation of a discrete } Y \text{ given } Z=z \text{)}
+> \end{aligned}
+> \tag{39}$$
 >
 > **Continuous case.**
 >
@@ -1690,7 +1709,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 > &= \int_{x \in \mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x,Z=z\right]\mathclose{}} \cdot\mathbb{p}(X=x \mid Z=z)\, dx
 > && \text{(expectation given } Z=z \text{)}
 > \\&= \int_{x \in \mathcal{R}(X)} \mathopen{}\left(\int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(Y=y \mid X=x,Z=z)\, dy\right)\mathclose{} \cdot\mathbb{p}(X=x \mid Z=z)\, dx
-> && \text{(definition of } {\mathbb{E}\mathopen{}\left[Y \mid X=x,Z=z\right]\mathclose{}} \text{)}
+> && \text{(conditional expectation of a continuous } Y \text{ given } X=x,Z=z \text{)}
 > \\&= \int_{x \in \mathcal{R}(X)} \int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(X=x, Y=y \mid Z=z)\, dy\, dx
 > && \text{(product of conditional densities is the joint conditional density)}
 > \\&= \int_{y \in \mathcal{R}(Y)} y \cdot\mathopen{}\left(\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x, Y=y \mid Z=z)\, dx\right)\mathclose{}\, dy
@@ -1698,8 +1717,9 @@ Last modified: 2026-12-11 14:39:34 (PST)
 > \\&= \int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(Y=y \mid Z=z)\, dy
 > && \text{(marginalize over } x \text{)}
 > \\&= {\mathbb{E}\mathopen{}\left[Y \mid Z=z\right]\mathclose{}}
-> && \text{(definition of conditional expectation given } Z=z \text{)}
-> \end{aligned}$$
+> && \text{(conditional expectation of a continuous } Y \text{ given } Z=z \text{)}
+> \end{aligned}
+> \tag{40}$$
 >
 > Since the two sides agree at every such $z$, they agree as random variables (functions of $Z$): ${\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X,Z\right]\mathclose{}} \mid Z\right]\mathclose{}}$.
 
@@ -1744,16 +1764,16 @@ Last modified: 2026-12-11 14:39:34 (PST)
 
 > **NOTE:**
 >
-> *Solution*. Compute ${\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}$ using [Corollary 4](#cor-fubini-joint) with
+> *Solution*. Compute ${\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}$ using [Corollary 5](#cor-fubini-joint) with
 >
 > $$\begin{aligned}
 > \mu_X &= \mu_Y \\
 > &= \text{counting measure}
 > \end{aligned}$$
 >
-> and $h(x, y) = x + y$. Since $h(x,y) = x + y \ge 0$ for every $(x,y)$ in this support, condition (a) holds, so [Corollary 4](#cor-fubini-joint) (via Tonelli’s theorem) guarantees the order of this now-infinite double sum is exchangeable — unlike the finite case, elementary algebra alone could not establish this.
+> and $h(x, y) = x + y$. Since $h(x,y) = x + y \ge 0$ for every $(x,y)$ in this support, condition (a) holds, so [Corollary 5](#cor-fubini-joint) (via Tonelli’s theorem) guarantees the order of this now-infinite double sum is exchangeable — unlike the finite case, elementary algebra alone could not establish this.
 >
-> The derivation uses the standard geometric-series facts $\sum_{y=0}^{\infty} p^y = \frac{1}{1-p}$ and $\sum_{y=0}^{\infty} y\,p^y = \frac{p}{(1-p)^2}$ (e.g. Casella and Berger [\[6\]](#ref-CaseBerg01)). By [Corollary 4](#cor-fubini-joint) (both-discrete case), summing over $y$ first for each fixed $x$:
+> The derivation uses the standard geometric-series facts $\sum_{y=0}^{\infty} p^y = \frac{1}{1-p}$ and $\sum_{y=0}^{\infty} y\,p^y = \frac{p}{(1-p)^2}$ (e.g. Casella and Berger [\[6\]](#ref-CaseBerg01)). By [Corollary 5](#cor-fubini-joint) (both-discrete case), summing over $y$ first for each fixed $x$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
@@ -1830,7 +1850,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 
 > **NOTE:**
 >
-> The calculation in [Exercise 6](#exr-fubini-joint-disc-infinite) only needed condition (a), $h(X,Y) \ge 0$, because $h(x,y) = x+y$ is nonnegative on this support. For a **signed** $h$, interchanging an infinite double sum is not automatically valid — [Corollary 4](#cor-fubini-joint)’s condition (b), ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X,Y)\right|\mathclose{}\right]\mathclose{}} < \infty$, is what licenses it in that case. Without either condition, the two orders can genuinely disagree. A standard example (a signed array, not a probability distribution; see e.g. [\[11\]](#ref-rudin1976principles), Theorem 3.54, p. 76 for the general theory of rearranging series): let $a_{m,n} = 1$ if $m = n$, $a_{m,n} = -1$ if $m = n+1$, and $a_{m,n} = 0$ otherwise, for $m, n = 0, 1, 2, \dots$. Summing each row $m$ first: row $0$ has only the term $a_{0,0}=1$ (there is no valid $n = -1$), so its row sum is $1$; every row $m \ge 1$ has $a_{m,m} = 1$ and $a_{m,m-1} = -1$, so its row sum is $0$. Summing the rows then gives $1 + 0 + 0 + \cdots = 1$. Summing each column $n$ first: every column $n \ge 0$ has $a_{n,n} = 1$ and $a_{n+1,n} = -1$, so its column sum is always $0$, and summing the columns then gives $0 + 0 + \cdots = 0$. The two orders give $1$ and $0$: genuinely different answers, confirming that a condition like (a) or (b) really is needed once the terms are no longer all nonnegative.
+> The calculation in [Exercise 6](#exr-fubini-joint-disc-infinite) only needed condition (a), $h(X,Y) \ge 0$, because $h(x,y) = x+y$ is nonnegative on this support. For a **signed** $h$, interchanging an infinite double sum is not automatically valid — [Corollary 5](#cor-fubini-joint)’s condition (b), ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X,Y)\right|\mathclose{}\right]\mathclose{}} < \infty$, is what licenses it in that case. Without either condition, the two orders can genuinely disagree. A standard example (a signed array, not a probability distribution; see e.g. [\[11\]](#ref-rudin1976principles), Theorem 3.54, p. 76 for the general theory of rearranging series): let $a_{m,n} = 1$ if $m = n$, $a_{m,n} = -1$ if $m = n+1$, and $a_{m,n} = 0$ otherwise, for $m, n = 0, 1, 2, \dots$. Summing each row $m$ first: row $0$ has only the term $a_{0,0}=1$ (there is no valid $n = -1$), so its row sum is $1$; every row $m \ge 1$ has $a_{m,m} = 1$ and $a_{m,m-1} = -1$, so its row sum is $0$. Summing the rows then gives $1 + 0 + 0 + \cdots = 1$. Summing each column $n$ first: every column $n \ge 0$ has $a_{n,n} = 1$ and $a_{n+1,n} = -1$, so its column sum is always $0$, and summing the columns then gives $0 + 0 + \cdots = 0$. The two orders give $1$ and $0$: genuinely different answers, confirming that a condition like (a) or (b) really is needed once the terms are no longer all nonnegative.
 
 > **NOTE:**
 >
@@ -1840,7 +1860,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 
 > **NOTE:**
 >
-> *Solution*. Compute ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ using [Corollary 4](#cor-fubini-joint) with $\mu_X = \text{Lebesgue measure}$, $\mu_Y = \text{counting measure}$, and $h(x, y) = x$.
+> *Solution*. Compute ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ using [Corollary 5](#cor-fubini-joint) with $\mu_X = \text{Lebesgue measure}$, $\mu_Y = \text{counting measure}$, and $h(x, y) = x$.
 >
 > The joint density w.r.t. Lebesgue $\times$ counting measure is $f_{X,Y}(x, y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$:
 >
@@ -1851,7 +1871,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 > &= 0.3 &&\text{ for } x \in [0,2].
 > \end{aligned}$$
 >
-> By [Corollary 4](#cor-fubini-joint) (mixed case):
+> By [Corollary 5](#cor-fubini-joint) (mixed case):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
@@ -1910,7 +1930,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 
 > **NOTE:**
 >
-> *Remark*. $Y$ takes only finitely many values here (two), so $\sum_{y \in \{0,1\}} \int_0^{y+1} x\,f_{X,Y}(x,\,y)\,dx$ is just linearity of the integral applied to a two-term sum — $\int g + \int k = \int (g + k)$ — not a genuine interchange of summation and integration order. If $Y$ had a countably infinite range instead, the sum of integrals would be an infinite series, and [Corollary 4](#cor-fubini-joint)’s guarantee would be load-bearing.
+> *Remark*. $Y$ takes only finitely many values here (two), so $\sum_{y \in \{0,1\}} \int_0^{y+1} x\,f_{X,Y}(x,\,y)\,dx$ is just linearity of the integral applied to a two-term sum — $\int g + \int k = \int (g + k)$ — not a genuine interchange of summation and integration order. If $Y$ had a countably infinite range instead, the sum of integrals would be an infinite series, and [Corollary 5](#cor-fubini-joint)’s guarantee would be load-bearing.
 
 > **NOTE:**
 >
@@ -1920,7 +1940,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 
 > **NOTE:**
 >
-> *Solution*. Compute ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ using [Corollary 4](#cor-fubini-joint) with $\mu_X = \text{Lebesgue measure}$, $\mu_Y = \text{counting measure}$, and $h(x, y) = x$.
+> *Solution*. Compute ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ using [Corollary 5](#cor-fubini-joint) with $\mu_X = \text{Lebesgue measure}$, $\mu_Y = \text{counting measure}$, and $h(x, y) = x$.
 >
 > The joint density w.r.t. Lebesgue $\times$ counting measure is
 >
@@ -1931,9 +1951,9 @@ Last modified: 2026-12-11 14:39:34 (PST)
 >
 > for $x \in [0, y+1]$.
 >
-> Since $h(x, y) = x \ge 0$ on this support, condition (a) holds, so [Corollary 4](#cor-fubini-joint) (via Tonelli’s theorem) guarantees the now-infinite sum-of-integrals expression is valid — unlike in [Exercise 7](#exr-fubini-joint-mixed), this Fubini–Tonelli justification is required because the sum is infinite rather than finite.
+> Since $h(x, y) = x \ge 0$ on this support, condition (a) holds, so [Corollary 5](#cor-fubini-joint) (via Tonelli’s theorem) guarantees the now-infinite sum-of-integrals expression is valid — unlike in [Exercise 7](#exr-fubini-joint-mixed), this Fubini–Tonelli justification is required because the sum is infinite rather than finite.
 >
-> By [Corollary 4](#cor-fubini-joint) (mixed case):
+> By [Corollary 5](#cor-fubini-joint) (mixed case):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
@@ -2019,7 +2039,7 @@ Last modified: 2026-12-11 14:39:34 (PST)
 - [Definition 1 (Expectation, expected value, population mean)](#def-expectation)
 - [Definition 2 (Expectation of a random matrix)](#def-expectation-matrix)
 - [Definition 3 (Conditional expectation)](#def-cond-expectation)
-- [Definition 4 (Conditional expectation: mixed case)](#def-cond-mixed)
+- [Definition 4 (Conditional density: mixed case)](#def-cond-mixed)
 - [Definition 5 (Conditional expectation function)](#def-cond-expectation-function)
 - [Definition 6 (Conditional expectation of a function of](#def-cond-expectation-general) $X$ and $Y$)
 
