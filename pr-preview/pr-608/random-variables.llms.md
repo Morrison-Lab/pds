@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 13:46:09 (PST)
+Last modified: 2026-12-11 16:26:31 (PST)
 
 > **NOTE:**
 >
@@ -181,11 +181,11 @@ Last modified: 2026-12-11 13:46:09 (PST)
 >
 > **Definition 7 (Integral against a distribution)**  
 >
-> Let $X$ be a [random variable](#def-random-variable), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathbb{R}$. The [distribution](#def-distribution) of $X$ is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on $\mathbb{R}$. The **integral of** $g$ against the distribution of $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to that measure, and we write the following for it:
+> Let $X$ be a [random variable](#def-random-variable), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathbb{R}$. The [distribution](#def-distribution) of $X$ is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on $\mathbb{R}$. The **integral of** $g$ against the distribution of $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to that measure, and is denoted by:
 >
 > $$\int_{\mathbb{R}} g(x) \, \Pr(X \in dx) \tag{2}$$
 >
-> In this notation, $dx$ stands for a small [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) around $x$, so $\Pr(X \in dx)$ is the [probability](probability-basics.llms.md#def-probability) that $X$ lands in that set, and the integral adds up $g(x)$ times these probabilities.
+> In this notation, $dx$ stands for a small [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) around $x$, so $\Pr(X \in dx)$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [probability](probability-basics.llms.md#def-probability) that $X$ lands in that set, and the integral adds up $g(x)$ times these probabilities.
 
 > **NOTE:**
 >
@@ -1670,11 +1670,11 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > **Definition 32 (Integral against a conditional distribution)**  
 >
-> Let $X$, $Y$, $\nu$ and $x$ be as in [Definition 30](#def-cond-density), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathcal{R}(Y)$. The **integral of** $g$ against the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$, and we write the following for it:
+> Let $X$, $Y$, $\nu$ and $x$ be as in [Definition 30](#def-cond-density), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathcal{R}(Y)$. The **integral of** $g$ against the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$, and is denoted by:
 >
 > $$\int_{\mathcal{R}(Y)} g(y) \, \Pr(Y \in dy \mid X = x) \tag{9}$$
 >
-> As in the [integral against a distribution](#def-distribution-integral), $dy$ stands for a small [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) around $y$, and $\Pr(Y \in dy \mid X = x)$ is the [probability](probability-basics.llms.md#def-probability) that $Y$ lands in that set, given $X = x$.
+> As in the [integral against a distribution](#def-distribution-integral), $dy$ stands for a small [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) around $y$, and $\Pr(Y \in dy \mid X = x)$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [probability](probability-basics.llms.md#def-probability) that $Y$ lands in that set, given $X = x$.
 
 > **NOTE:**
 >
