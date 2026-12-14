@@ -181,10 +181,10 @@ and a continuous one
 The shaded area under the normal density up to a point equals the CDF at that point.
 The quantile function reverses the CDF:
 its axes are the CDF's, swapped.
-At each jump of a discrete CDF, a closed dot marks the value the CDF takes
+At each jump of a [discrete](random-variables.qmd#def-discrete-rv) CDF, a closed dot marks the value the CDF takes
 and an open dot the value it skips,
 so the CDF is right-continuous.
-The discrete quantile function jumps at the same probabilities,
+The discrete quantile function jumps at the same [probabilities](probability-basics.qmd#def-probability),
 with the dots the other way round,
 so it is left-continuous.
 :::
