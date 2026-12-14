@@ -10,6 +10,6 @@ is a function $f$ that satisfies
 - $f(x) \ge 0$ for every $x$.
 - The integral of $f$ over any interval
   is the [probability](probability-basics.qmd#def-probability) that $X$ falls in that interval:
-  $$\Pr(a \le X \le b) = \int_a^b f(x)\,dx \quad \text{for all } a \le b$$
+  $$\Prf{X \in \sb{a, b}} = \int_a^b f(x)\,dx \quad \text{for all } a \le b$$
 
 :::
