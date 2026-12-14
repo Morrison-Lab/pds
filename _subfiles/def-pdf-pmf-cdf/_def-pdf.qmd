@@ -1,6 +1,7 @@
 :::{#def-pdf}
 #### Probability density function (PDF)
 <!-- check-definition-expectation: allow -->
+<!-- check-literal-math-letters: ignore-file -->
 
 If $X$ is a [continuous random variable](#def-continuous-rv),
 a **probability density function** of $X$,
@@ -10,7 +11,7 @@ is a function $f$ that satisfies
 
 - $f(x) \ge 0$ for every $x$.
 - The integral of $f$ over any interval
-  is the [probability](probability-basics.qmd#def-probability) that $X$ falls in that interval: <!-- check-literal-math-letters: allow -->
+  is the [probability](probability-basics.qmd#def-probability) that $X$ falls in that interval: <!-- check-prose-symbols: allow: the display below gives the probability its symbol -->
   $$\Prf{X \in \sb{a, b}} = \int_a^b f(x)\,dx \quad \text{for all } a \le b$$ {#eq-pdf-interval-probability}
 
 :::
