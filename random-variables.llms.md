@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-14 14:56:11 (PST)
+Last modified: 2026-12-14 15:10:39 (PST)
 
 > **NOTE:**
 >
@@ -688,11 +688,49 @@ Last modified: 2026-12-14 14:56:11 (PST)
 >     )
 >   }
 >
+>   # A discrete CDF is a right-continuous step function:
+>   # it takes the upper value at each jump,
+>   # so the closed dot is at the top of the jump.
+>   # A discrete quantile function is left-continuous:
+>   # it takes the lower value at each jump,
+>   # so the closed dot is at the bottom.
+>   # Each flat piece is a segment, with no vertical connector.
+>   cdf_levels <- c(0, cdf_steps)
+>   cdf_below <- head(cdf_levels, -1)
+>   jump_probs <- head(cdf_steps, -1)
+>   heads_below <- head(heads, -1)
+>   heads_above <- tail(heads, -1)
+>   cdf_left <- min(heads) - 1
+>   cdf_right <- max(heads) + 1
+>   cdf_starts <- c(cdf_left, heads)
+>   cdf_ends <- c(heads, cdf_right)
+>   quantile_starts <- c(0, jump_probs)
+>   quantile_ends <- c(jump_probs, 1)
+>   cdf_panel <- factor(panel_names[2], levels = panel_names)
+>   quantile_panel <- factor(panel_names[3], levels = panel_names)
+>
 >   bars <- panel_data(panel_names[1], heads, pmf)
->   steps <- rbind(
->     panel_data(panel_names[2], c(-1, heads, 3), c(0, cdf_steps, 1)),
->     panel_data(panel_names[3], c(0, 0.25, 0.75, 1), c(0, 1, 2, 2))
+>   cdf_segments <- tibble::tibble(
+>     panel = cdf_panel,
+>     x = cdf_starts,
+>     xend = cdf_ends,
+>     y = cdf_levels,
+>     yend = cdf_levels
 >   )
+>   quantile_segments <- tibble::tibble(
+>     panel = quantile_panel,
+>     x = quantile_starts,
+>     xend = quantile_ends,
+>     y = heads,
+>     yend = heads
+>   )
+>   segments <- dplyr::bind_rows(cdf_segments, quantile_segments)
+>   closed_cdf <- panel_data(panel_names[2], heads, cdf_steps)
+>   closed_quantile <- panel_data(panel_names[3], jump_probs, heads_below)
+>   closed_dots <- dplyr::bind_rows(closed_cdf, closed_quantile)
+>   open_cdf <- panel_data(panel_names[2], heads, cdf_below)
+>   open_quantile <- panel_data(panel_names[3], jump_probs, heads_above)
+>   open_dots <- dplyr::bind_rows(open_cdf, open_quantile)
 >   curves <- rbind(
 >     panel_data(panel_names[4], z, dnorm(z)),
 >     panel_data(panel_names[5], z, pnorm(z)),
@@ -711,8 +749,19 @@ Last modified: 2026-12-14 14:56:11 (PST)
 >       fill = blue,
 >       width = 0.6
 >     ) +
->     geom_step(
->       data = steps,
+>     geom_segment(
+>       data = segments,
+>       mapping = aes(xend = xend, yend = yend),
+>       colour = blue
+>     ) +
+>     geom_point(
+>       data = open_dots,
+>       shape = 21,
+>       fill = "white",
+>       colour = blue
+>     ) +
+>     geom_point(
+>       data = closed_dots,
 >       colour = blue
 >     ) +
 >     geom_line(
@@ -748,7 +797,7 @@ Last modified: 2026-12-14 14:56:11 (PST)
 > })
 > ```
 >
-> Figure 2: A probability mass function, cumulative distribution function and quantile function for a discrete random variable (top row: the number of heads in two fair coin flips) and a continuous one (bottom row: the standard normal distribution). The shaded area under the normal density up to a point equals the CDF at that point. The quantile function reverses the CDF: its axes are the CDF’s, swapped.
+> Figure 2: A probability mass function, cumulative distribution function and quantile function for a discrete random variable (top row: the number of heads in two fair coin flips) and a continuous one (bottom row: the standard normal distribution). The shaded area under the normal density up to a point equals the CDF at that point. The quantile function reverses the CDF: its axes are the CDF’s, swapped. At each jump of a [discrete](random-variables.llms.md#def-discrete-rv) CDF, a closed dot marks the value the CDF takes at that point and an open dot marks the value it does not take there. The CDF takes the value at the top of each jump. The discrete quantile function jumps at the same [probabilities](probability-basics.llms.md#def-probability), with the closed dot at the bottom of each jump and the open dot at the top.
 
 > **NOTE:**
 >
