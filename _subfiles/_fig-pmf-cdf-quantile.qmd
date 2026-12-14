@@ -1,5 +1,8 @@
 ::: {#fig-pmf-cdf-quantile}
 
+<!-- The remark in def-pdf-pmf-cdf/_rem-quantile-function-2.qmd cites this figure, in another file. -->
+<!-- figure-placement: allow -->
+
 ```{r}
 #| label: pmf-cdf-quantile-alt
 #| include: false
