@@ -1,7 +1,9 @@
 :::{#def-complement}
 #### Complement of an event
 
-The **complement** of an [event](#def-event) $A$, denoted $\neg A$,
+<!-- local-definition-ok: the complement of an event within the sample space, the event case of mcs's set complement (Ezra kept such specializations, lds#3845) -->
+
+The **[complement](@mcs:def-complement)** of an [event](#def-event) $A$, denoted $\neg A$,
 is the event that $A$ does not [occur](#def-occurs):
 the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of elements $\omega$ of the [sample space](#def-sample-space) $\samplespace$ that are not in $A$:
 

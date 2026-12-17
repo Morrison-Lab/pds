@@ -1,7 +1,9 @@
 :::{#def-range}
 #### Range of a random variable
 
-The **range** of a random variable $X$, denoted $\rangef{X}$,
+<!-- local-definition-ok: the range of a random variable, the random-variable case of mcs's range of a function (Ezra kept such specializations, lds#3845) -->
+
+The **[range](@mcs:def-range)** of a [random variable](#def-random-variable) $X$, denoted $\rangef{X}$,
 is the set of values $X$ can take:
 
 $$\rangef{X} \eqdef \set{X(\outcome) : \outcome \in \samplespace}$$
