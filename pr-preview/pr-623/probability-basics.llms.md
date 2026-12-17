@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 00:49:37 (PST)
+Last modified: 2026-12-17 01:14:13 (PST)
 
 # 1 Defining probabilities
 
@@ -97,7 +97,7 @@ Last modified: 2026-12-17 00:49:37 (PST)
 >
 > **Definition 7 (Event)**
 >
-> An **[event](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-event)** is a [subset](https://morrison-lab.github.io/mcs/chapters/sets.html#def-subset) of the [sample space](#def-sample-space) $\Omega$ [\[5\]](#ref-wikipedia_event_probability_theory), [\[6\]](#ref-wiktionary_event): a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [outcomes](#def-experiment-outcome).
+> An **[event](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-event)** is a [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of the [sample space](#def-sample-space) $\Omega$ [\[5\]](#ref-wikipedia_event_probability_theory), [\[6\]](#ref-wiktionary_event): a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [outcomes](#def-experiment-outcome).
 
 > **NOTE:**
 >

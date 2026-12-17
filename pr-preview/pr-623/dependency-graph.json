@@ -1094,16 +1094,6 @@
    "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure"
   },
   {
-   "id": "mds/measures-measure-spaces#def-event",
-   "site": "mds",
-   "page": "measures-measure-spaces",
-   "div": "def-event",
-   "kind": "def",
-   "title": "event",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-event"
-  },
-  {
    "id": "mds/measures-measure-spaces#def-lebesgue-measure",
    "site": "mds",
    "page": "measures-measure-spaces",
@@ -1132,36 +1122,6 @@
    "title": "measure",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure"
-  },
-  {
-   "id": "mds/measures-measure-spaces#def-outcome",
-   "site": "mds",
-   "page": "measures-measure-spaces",
-   "div": "def-outcome",
-   "kind": "def",
-   "title": "outcome",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-outcome"
-  },
-  {
-   "id": "mds/measures-measure-spaces#def-probability-measure",
-   "site": "mds",
-   "page": "measures-measure-spaces",
-   "div": "def-probability-measure",
-   "kind": "def",
-   "title": "probability measure",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-probability-measure"
-  },
-  {
-   "id": "mds/measures-measure-spaces#def-sample-space",
-   "site": "mds",
-   "page": "measures-measure-spaces",
-   "div": "def-sample-space",
-   "kind": "def",
-   "title": "sample space",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sample-space"
   },
   {
    "id": "mds/measures-measure-spaces#def-sigma-finite",
@@ -6935,19 +6895,11 @@
   ],
   [
    "pds/probability-basics#def-event",
-   "mds/measures-measure-spaces#def-event"
-  ],
-  [
-   "pds/probability-basics#def-event",
    "pds/probability-basics#def-experiment-outcome"
   ],
   [
    "pds/probability-basics#def-event",
    "pds/probability-basics#def-sample-space"
-  ],
-  [
-   "pds/probability-basics#def-experiment-outcome",
-   "mds/measures-measure-spaces#def-outcome"
   ],
   [
    "pds/probability-basics#def-experiment-outcome",
@@ -6995,10 +6947,6 @@
   ],
   [
    "pds/probability-basics#def-probability",
-   "mds/measures-measure-spaces#def-probability-measure"
-  ],
-  [
-   "pds/probability-basics#def-probability",
    "pds/probability-basics#def-event"
   ],
   [
@@ -7040,10 +6988,6 @@
   [
    "pds/probability-basics#def-random-experiment",
    "pds/probability-basics#def-procedure"
-  ],
-  [
-   "pds/probability-basics#def-sample-space",
-   "mds/measures-measure-spaces#def-sample-space"
   ],
   [
    "pds/probability-basics#def-sample-space",
