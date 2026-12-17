@@ -3,7 +3,7 @@
 
 <!-- local-definition-ok: the set of outcomes of a random experiment, stated without measure theory; mds defines it as part of a probability space (Ezra kept such specializations, lds#3845) -->
 
-The **[sample space](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sample-space)** of a [random experiment](#def-random-experiment), denoted $\samplespace$,
+The **[sample space](@mds:def-sample-space)** of a [random experiment](#def-random-experiment), denoted $\samplespace$,
 is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of all of its possible [outcomes](#def-experiment-outcome)
 [@wikipedia_sample_space; @wiktionary_sample_space].
 

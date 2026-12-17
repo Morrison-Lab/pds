@@ -3,7 +3,7 @@
 
 <!-- local-definition-ok: the range of a random variable, the random-variable case of mcs's range of a function (Ezra kept such specializations, lds#3845) -->
 
-The **[range](https://morrison-lab.github.io/mcs/chapters/functions.html#def-range)** of a [random variable](#def-random-variable) $X$, denoted $\rangef{X}$,
+The **[range](@mcs:def-range)** of a [random variable](#def-random-variable) $X$, denoted $\rangef{X}$,
 is the set of values $X$ can take:
 
 $$\rangef{X} \eqdef \set{X(\outcome) : \outcome \in \samplespace}$$
