@@ -4,7 +4,7 @@
 <!-- local-definition-ok: a subset of a random experiment's sample space, stated without measure theory; mds defines it as a measurable set of a probability space (Ezra kept such specializations, lds#3845) -->
 
 An **[event](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-event)** is a [subset](https://morrison-lab.github.io/mcs/chapters/sets.html#def-subset) of the [sample space](#def-sample-space) $\samplespace$
-[@wikipedia_event_probability_theory]:
+[@wikipedia_event_probability_theory; @wiktionary_event]:
 a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [outcomes](#def-experiment-outcome).
 
 :::

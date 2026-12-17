@@ -4,6 +4,6 @@
 <!-- local-definition-ok: one way a procedure can end, the elementary case of mds's element of a sample space (Ezra kept such specializations, lds#3845) -->
 
 An **[outcome](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-outcome)** is a single, fully specified way that a [procedure](#def-procedure) can end,
-recorded as one value.
+recorded as one value [@wiktionary_outcome].
 
 :::

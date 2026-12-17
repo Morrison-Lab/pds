@@ -5,7 +5,7 @@
 
 The **[sample space](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sample-space)** of a [random experiment](#def-random-experiment), denoted $\samplespace$,
 is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of all of its possible [outcomes](#def-experiment-outcome)
-[@wikipedia_sample_space].
+[@wikipedia_sample_space; @wiktionary_sample_space].
 
 :::
 
