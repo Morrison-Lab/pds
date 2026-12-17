@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 12:15:40 (PST)
+Last modified: 2026-12-17 02:43:57 (PST)
 
 > **NOTE:**
 >
@@ -54,7 +54,9 @@ Last modified: 2026-12-15 12:15:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Range of a random variable)** The **range** of a random variable $X$, denoted $\mathcal{R}(X)$, is the set of values $X$ can take:
+> **Definition 2 (Range of a random variable)**
+>
+> The **[range](https://morrison-lab.github.io/mcs/chapters/functions.html#def-range)** of a [random variable](#def-random-variable) $X$, denoted $\mathcal{R}(X)$, is the set of values $X$ can take:
 >
 > $$\mathcal{R}(X) \stackrel{\text{def}}{=}{\mathopen{}\left\{X(\omega) : \omega\in \Omega\right\}\mathclose{}}$$
 

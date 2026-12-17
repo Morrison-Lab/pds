@@ -7534,6 +7534,10 @@
    "pds/probability-basics#def-sample-space"
   ],
   [
+   "pds/random-variables#def-range",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
    "pds/random-variables#def-realization",
    "pds/probability-basics#def-random-experiment"
   ],

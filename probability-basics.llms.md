@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 12:15:40 (PST)
+Last modified: 2026-12-17 02:43:57 (PST)
 
 # 1 Defining probabilities
 
@@ -48,7 +48,9 @@ Last modified: 2026-12-15 12:15:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Outcome)** An **outcome** is a single, fully specified way that a [procedure](#def-procedure) can end, recorded as one value.
+> **Definition 4 (Outcome)**
+>
+> An **[outcome](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-outcome)** is a single, fully specified way that a [procedure](#def-procedure) can end, recorded as one value [\[1\]](#ref-wiktionary_outcome).
 
 > **NOTE:**
 >
@@ -56,7 +58,7 @@ Last modified: 2026-12-15 12:15:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Random experiment)** A **random experiment** is a [procedure](#def-procedure) that ends in exactly one [outcome](#def-experiment-outcome) that we have not determined in advance [\[1\]](#ref-wikipedia_experiment_probability_theory).
+> **Definition 5 (Random experiment)** A **random experiment** is a [procedure](#def-procedure) that ends in exactly one [outcome](#def-experiment-outcome) that we have not determined in advance [\[2\]](#ref-wikipedia_experiment_probability_theory).
 
 > **NOTE:**
 >
@@ -83,7 +85,9 @@ Last modified: 2026-12-15 12:15:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Sample space)** The **sample space** of a [random experiment](#def-random-experiment), denoted $\Omega$, is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of all of its possible [outcomes](#def-experiment-outcome) [\[2\]](#ref-wikipedia_sample_space).
+> **Definition 6 (Sample space)**
+>
+> The **[sample space](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sample-space)** of a [random experiment](#def-random-experiment), denoted $\Omega$, is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of all of its possible [outcomes](#def-experiment-outcome) [\[3\]](#ref-wikipedia_sample_space), [\[4\]](#ref-wiktionary_sample_space).
 
 > **NOTE:**
 >
@@ -91,11 +95,13 @@ Last modified: 2026-12-15 12:15:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Event)** An **event** is a [subset](https://morrison-lab.github.io/mcs/chapters/sets.html#def-subset) of the [sample space](#def-sample-space) $\Omega$ [\[3\]](#ref-wikipedia_event_probability_theory): a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [outcomes](#def-experiment-outcome).
+> **Definition 7 (Event)**
+>
+> An **[event](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-event)** is a [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of the [sample space](#def-sample-space) $\Omega$ [\[5\]](#ref-wikipedia_event_probability_theory), [\[6\]](#ref-wiktionary_event): a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [outcomes](#def-experiment-outcome).
 
 > **NOTE:**
 >
-> *Remark*. When $\Omega$ is uncountable, such as an interval of real numbers, only the subsets in a designated $\sigma$-algebra $\mathcal{S}$ on $\Omega$ count as events (some sources call a $\sigma$-algebra a **Borel field** [\[4\]](#ref-CaseBerg01), Def. 1.2.1); every set that arises in these notes is in $\mathcal{S}$. When $\Omega$ is [finite](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) or [countably infinite](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countably-infinite), every subset of $\Omega$ can be an event, because the collection of all subsets of $\Omega$ is a $\sigma$-algebra ([all subsets form a](https://morrison-lab.github.io/mds/measures.html#thm-power-set-sigma-algebra) $\sigma$-algebra), as in $\sigma$-algebras for die rolls.
+> *Remark*. When $\Omega$ is uncountable, such as an interval of real numbers, only the subsets in a designated $\sigma$-algebra $\mathcal{S}$ on $\Omega$ count as events (some sources call a $\sigma$-algebra a **Borel field** [\[7\]](#ref-CaseBerg01), Def. 1.2.1); every set that arises in these notes is in $\mathcal{S}$. When $\Omega$ is [finite](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) or [countably infinite](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countably-infinite), every subset of $\Omega$ can be an event, because the collection of all subsets of $\Omega$ is a $\sigma$-algebra ([all subsets form a](https://morrison-lab.github.io/mds/measures.html#thm-power-set-sigma-algebra) $\sigma$-algebra), as in $\sigma$-algebras for die rolls.
 
 > **NOTE:**
 >
@@ -123,7 +129,9 @@ Last modified: 2026-12-15 12:15:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 9 (Complement of an event)** The **complement** of an [event](#def-event) $A$, denoted $\neg A$, is the event that $A$ does not [occur](#def-occurs): the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of elements $\omega$ of the [sample space](#def-sample-space) $\Omega$ that are not in $A$:
+> **Definition 9 (Complement of an event)**
+>
+> The **[complement](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-complement)** of an [event](#def-event) $A$, denoted $\neg A$, is the event that $A$ does not [occur](#def-occurs): the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of elements $\omega$ of the [sample space](#def-sample-space) $\Omega$ that are not in $A$:
 >
 > $$\neg A \stackrel{\text{def}}{=}{{\mathopen{}\left\{\omega \in \Omega : \omega \notin A\right\}\mathclose{}}}$$
 
@@ -157,7 +165,9 @@ Last modified: 2026-12-15 12:15:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 10 (Mutually exclusive events (disjoint, pairwise disjoint, mutually disjoint))** Finitely or countably many sets $A_1, A_2, \ldots$, such as [events](#def-event), are **mutually exclusive** (also called **disjoint**, **pairwise disjoint**, or **mutually disjoint**) when no two of them share an element:
+> **Definition 10 (Mutually exclusive events (disjoint, pairwise disjoint, mutually disjoint))**
+>
+> Finitely or countably many sets $A_1, A_2, \ldots$, such as [events](#def-event), are **mutually exclusive** (also called **[disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets)**, **[pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint)**, or **mutually disjoint**) when no two of them share an [element](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) [\[8\]](#ref-wiktionary_pairwise_disjoint):
 >
 > $$A_i \cap A_j = \emptyset \quad \text{for all } i \neq j$$
 
@@ -202,7 +212,9 @@ Last modified: 2026-12-15 12:15:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 12 (Probability measure (probability function))** A **probability measure** (also called a **probability function** [\[4\]](#ref-CaseBerg01), Definition 1.2.4) on a [sample space](#def-sample-space) $\Omega$, often denoted $\Pr()$ or $\mathbb{P}()$, is a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) on the [events](#def-event) of $\Omega$ that gives the whole sample space probability 1 [\[5\]](#ref-wikipedia_probability_space):
+> **Definition 12 (Probability measure (probability function))**
+>
+> A **[probability measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-probability-measure)** (also called a **probability function** [\[7\]](#ref-CaseBerg01), Definition 1.2.4) on a [sample space](#def-sample-space) $\Omega$, often denoted $\Pr()$ or $\mathbb{P}()$, is a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) on the [events](#def-event) of $\Omega$ that gives the whole sample space probability 1 [\[9\]](#ref-wikipedia_probability_space):
 >
 > $$\Pr(\Omega) = 1$$
 
@@ -304,7 +316,7 @@ Last modified: 2026-12-15 12:15:40 (PST)
 
 > **NOTE:**
 >
-> *Remark*. Many sources define a probability measure by these three axioms instead; the theorem shows that the two definitions agree. The axioms are named for Kolmogorov, who introduced them in 1933 [\[6\]](#ref-wikipedia_probability_axioms). The axiom form does not list $\Pr(\emptyset) = 0$; the proof above derives it.
+> *Remark*. Many sources define a probability measure by these three axioms instead; the theorem shows that the two definitions agree. The axioms are named for Kolmogorov, who introduced them in 1933 [\[10\]](#ref-wikipedia_probability_axioms). The axiom form does not list $\Pr(\emptyset) = 0$; the proof above derives it.
 
 > **NOTE:**
 >
@@ -394,7 +406,7 @@ Last modified: 2026-12-15 12:15:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 14 (Odds)** Let $A$ be an [event](#def-event) with [probability](#def-probability) $\mathbb{P}(A) \in (0, 1)$. The **odds** of $A$ are [\[7\]](#ref-wikipedia_odds)
+> **Definition 14 (Odds)** Let $A$ be an [event](#def-event) with [probability](#def-probability) $\mathbb{P}(A) \in (0, 1)$. The **odds** of $A$ are [\[11\]](#ref-wikipedia_odds)
 >
 > $$\omega\stackrel{\text{def}}{=}\frac{\mathbb{P}(A)}{1 - \mathbb{P}(A)} \in (0, \infty).$$
 
@@ -488,7 +500,7 @@ Last modified: 2026-12-15 12:15:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 15 (Log-odds (also called the logit))** The **log-odds**, also called the **logit**, of an [event](#def-event) $A$ with [probability](#def-probability) $\mathbb{P}(A) \in (0, 1)$ are the natural logarithm of its [odds](#def-odds) [\[8\]](#ref-wikipedia_logit):
+> **Definition 15 (Log-odds (also called the logit))** The **log-odds**, also called the **logit**, of an [event](#def-event) $A$ with [probability](#def-probability) $\mathbb{P}(A) \in (0, 1)$ are the natural logarithm of its [odds](#def-odds) [\[12\]](#ref-wikipedia_logit):
 >
 > $$\eta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\mathbb{P}(A)}{1 - \mathbb{P}(A)}\right\}\mathclose{}} \in \mathbb{R}.$$
 
@@ -558,13 +570,13 @@ Last modified: 2026-12-15 12:15:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 16 (Conditional probability)** For two events $A$ and $B$ with $\Pr(B) > 0$, the **conditional probability** of $A$ given $B$ [\[9\]](#ref-wikipedia_conditional_probability), denoted $\Pr(A \mid B)$, is:
+> **Definition 16 (Conditional probability)** For two events $A$ and $B$ with $\Pr(B) > 0$, the **conditional probability** of $A$ given $B$ [\[13\]](#ref-wikipedia_conditional_probability), denoted $\Pr(A \mid B)$, is:
 >
 > $$\Pr(A \mid B) \stackrel{\text{def}}{=}\frac{\Pr(A \cap B)}{\Pr(B)}$$
 
 > **NOTE:**
 >
-> *Remark*. Geometrically and computationally, conditioning on an event $B$ can be viewed as *slicing* the sample space to retain only the outcomes compatible with $B$, and then *renormalizing* the remaining probabilities (dividing by $\Pr(B)$) so that they sum to 1 [\[10, Sec. 2.7.4\]](#ref-ross-probsim).
+> *Remark*. Geometrically and computationally, conditioning on an event $B$ can be viewed as *slicing* the sample space to retain only the outcomes compatible with $B$, and then *renormalizing* the remaining probabilities (dividing by $\Pr(B)$) so that they sum to 1 [\[14, Sec. 2.7.4\]](#ref-ross-probsim).
 
 > **NOTE:**
 >
@@ -654,7 +666,7 @@ Last modified: 2026-12-15 12:15:40 (PST)
 
 > **NOTE:**
 >
-> **Theorem 7 (Law of total probability)** If $B_1, B_2, \ldots$ is a [partition](#def-partition) of the sample space, then for any event $A$ [\[11\]](#ref-wikipedia_law_of_total_probability):
+> **Theorem 7 (Law of total probability)** If $B_1, B_2, \ldots$ is a [partition](#def-partition) of the sample space, then for any event $A$ [\[15\]](#ref-wikipedia_law_of_total_probability):
 >
 > $$\Pr(A) = \sum_{i=1}^{\infty} \Pr(A \cap B_i)$$
 
@@ -686,7 +698,7 @@ Last modified: 2026-12-15 12:15:40 (PST)
 
 > **NOTE:**
 >
-> **Theorem 9 (Bayes’ theorem)** For any two events $A$ and $B$ with $\Pr(A) > 0$ and $\Pr(B) > 0$ [\[12\]](#ref-wikipedia_bayes_theorem):
+> **Theorem 9 (Bayes’ theorem)** For any two events $A$ and $B$ with $\Pr(A) > 0$ and $\Pr(B) > 0$ [\[16\]](#ref-wikipedia_bayes_theorem):
 >
 > $$\Pr(A \mid B) = \frac{\Pr(B \mid A) \cdot\Pr(A)}{\Pr(B)}$$
 
@@ -767,7 +779,7 @@ Last modified: 2026-12-15 12:15:40 (PST)
 >
 > Nothing was assumed beyond $\Pr(A) > 0$ and $\Pr(B) > 0$, which the two conditionals need in order to be defined at all.
 >
-> As Hutchinson emphasizes [\[13\]](#ref-hutchinson2024data471), each component carries standard Bayesian terminology:
+> As Hutchinson emphasizes [\[17\]](#ref-hutchinson2024data471), each component carries standard Bayesian terminology:
 >
 > - $\Pr(A \mid B)$ is the **posterior probability** of $A$ given the observed evidence $B$.
 > - $\Pr(B \mid A)$ is the **likelihood** of the evidence $B$ given $A$.
@@ -808,7 +820,7 @@ Last modified: 2026-12-15 12:15:40 (PST)
 >
 > About **9%**, not the $99\%$ most people guess.
 >
-> The reason is the **base rate** [\[14\]](#ref-wikipedia_base_rate_fallacy). Out of $100{,}000$ people screened, about $100$ have the disease and $99$ of them test positive, while $99{,}900$ do not have it and about $999$ of them test positive anyway. The false positives outnumber the true positives ten to one, because there are a thousand times more people available to produce them.
+> The reason is the **base rate** [\[18\]](#ref-wikipedia_base_rate_fallacy). Out of $100{,}000$ people screened, about $100$ have the disease and $99$ of them test positive, while $99{,}900$ do not have it and about $999$ of them test positive anyway. The false positives outnumber the true positives ten to one, because there are a thousand times more people available to produce them.
 >
 > The base rate is fundamental to evaluating screening tests and binary classifiers, and it illustrates why raw accuracy can be misleading on rare events.
 
@@ -890,7 +902,7 @@ brFP = (brN - brSick) * (1 - brSpec)
 
 > **TIP:**
 >
-> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers conditional distributions, the law of total probability, the chain rule of probability, and Bayes’ rule [\[15\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
+> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers conditional distributions, the law of total probability, the chain rule of probability, and Bayes’ rule [\[19\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
 
 > **TIP:**
 >
@@ -898,21 +910,21 @@ brFP = (brN - brSick) * (1 - brSpec)
 
 > **NOTE:**
 >
-> 5MinuteAI’s five-minute videos follow the same course [\[16\]](#ref-fiveminuteai_probstat): [introduction to discrete probability](https://www.youtube.com/watch?v=LfdTIvLfdtA) and [conditional probability](https://www.youtube.com/watch?v=c-yB3q7zYlU).
+> 5MinuteAI’s five-minute videos follow the same course [\[20\]](#ref-fiveminuteai_probstat): [introduction to discrete probability](https://www.youtube.com/watch?v=LfdTIvLfdtA) and [conditional probability](https://www.youtube.com/watch?v=c-yB3q7zYlU).
 
 > **TIP:**
 >
-> Lange’s textbook [\[17\]](#ref-lange2024applied) reviews [probability](#def-probability) and [expectation](expectation.llms.md#def-expectation) in Section 1.2 and [conditional probability](#def-conditional-prob) in Section 1.3.
+> Lange’s textbook [\[21\]](#ref-lange2024applied) reviews [probability](#def-probability) and [expectation](expectation.llms.md#def-expectation) in Section 1.2 and [conditional probability](#def-conditional-prob) in Section 1.3.
 
 # 4 Further reading
 
 > **TIP:**
 >
-> Evans and Rosenthal’s free textbook [\[18\]](#ref-evans2010probability) covers [probability](#def-probability) models, [conditional probability](#def-conditional-prob) and independence in Chapter 1.
+> Evans and Rosenthal’s free textbook [\[22\]](#ref-evans2010probability) covers [probability](#def-probability) models, [conditional probability](#def-conditional-prob) and independence in Chapter 1.
 
 > **TIP:**
 >
-> Silver [\[19\]](#ref-silver2012signal), a book for a general audience, uses [Bayes’ theorem](#thm-bayes) to update forecasts in many fields as new [evidence](#sol-bayes) arrives.
+> Silver [\[23\]](#ref-silver2012signal), a book for a general audience, uses [Bayes’ theorem](#thm-bayes) to update forecasts in many fields as new [evidence](#sol-bayes) arrives.
 
 > **TIP:**
 >
@@ -946,77 +958,93 @@ brFP = (brN - brSick) * (1 - brSpec)
 
 \[1\]
 
-Wikipedia contributors, “Experiment (probability theory) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Experiment_(probability_theory)>
+Wiktionary contributors, “Outcome — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/outcome>
 
 \[2\]
 
-Wikipedia contributors, “Sample space — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Sample_space>
+Wikipedia contributors, “Experiment (probability theory) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Experiment_(probability_theory)>
 
 \[3\]
 
-Wikipedia contributors, “Event (probability theory) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Event_(probability_theory)>
+Wikipedia contributors, “Sample space — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Sample_space>
 
 \[4\]
 
-G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
+Wiktionary contributors, “Sample space — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/sample_space>
 
 \[5\]
 
-Wikipedia contributors, “Probability space — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Probability_space>
+Wikipedia contributors, “Event (probability theory) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Event_(probability_theory)>
 
 \[6\]
 
-Wikipedia contributors, “Probability axioms — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Probability_axioms>
+Wiktionary contributors, “Event — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/event>
 
 \[7\]
 
-Wikipedia contributors, “Odds — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Odds>
+G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
 
 \[8\]
 
-Wikipedia contributors, “Logit — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logit>
+Wiktionary contributors, “Pairwise disjoint — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/pairwise_disjoint>
 
 \[9\]
 
-Wikipedia contributors, “Conditional probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_probability>
+Wikipedia contributors, “Probability space — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Probability_space>
 
 \[10\]
 
-K. Ross, “An introduction to probability and simulation.” Bookdown, 2022. Available: <https://bookdown.org/kevin_davisross/probsim-book/>
+Wikipedia contributors, “Probability axioms — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Probability_axioms>
 
 \[11\]
 
-Wikipedia contributors, “Law of total probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Law_of_total_probability>
+Wikipedia contributors, “Odds — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Odds>
 
 \[12\]
 
-Wikipedia contributors, “Bayes’ theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bayes%27_theorem>
+Wikipedia contributors, “Logit — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logit>
 
 \[13\]
 
-B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
+Wikipedia contributors, “Conditional probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_probability>
 
 \[14\]
 
-Wikipedia contributors, “Base rate fallacy — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Base_rate_fallacy>
+K. Ross, “An introduction to probability and simulation.” Bookdown, 2022. Available: <https://bookdown.org/kevin_davisross/probsim-book/>
 
 \[15\]
 
-B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
+Wikipedia contributors, “Law of total probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Law_of_total_probability>
 
 \[16\]
 
-5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
+Wikipedia contributors, “Bayes’ theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bayes%27_theorem>
 
 \[17\]
 
-K. Lange, *Applied probability*, 3rd ed. in Springer texts in statistics. Springer, 2024. doi: [10.1007/978-1-0716-4172-9](https://doi.org/10.1007/978-1-0716-4172-9).
+B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
 
 \[18\]
 
-M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
+Wikipedia contributors, “Base rate fallacy — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Base_rate_fallacy>
 
 \[19\]
+
+B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
+
+\[20\]
+
+5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
+
+\[21\]
+
+K. Lange, *Applied probability*, 3rd ed. in Springer texts in statistics. Springer, 2024. doi: [10.1007/978-1-0716-4172-9](https://doi.org/10.1007/978-1-0716-4172-9).
+
+\[22\]
+
+M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
+
+\[23\]
 
 N. Silver, *The signal and the noise: Why so many predictions fail—but some don’t*. Penguin Press, 2012. Available: <https://www.penguinrandomhouse.com/books/305826/the-signal-and-the-noise-by-nate-silver/>
 
