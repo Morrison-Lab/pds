@@ -1,10 +1,12 @@
 :::{#def-mutually-exclusive}
 #### Mutually exclusive events (disjoint, pairwise disjoint, mutually disjoint)
 
+<!-- local-definition-ok: names pairwise disjoint sets mutually exclusive, as probability does for events; mcs defines pairwise disjoint sets (Ezra kept such specializations, lds#3845) -->
+
 Finitely or countably many sets $A_1, A_2, \ldots$,
 such as [events](#def-event),
 are **mutually exclusive**
-(also called **disjoint**, **pairwise disjoint**, or **mutually disjoint**)
+(also called **disjoint**, **[pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint)**, or **mutually disjoint**)
 when no two of them share an element:
 
 $$A_i \cap A_j = \emptyset \quad \text{for all } i \neq j$$
