@@ -16,6 +16,6 @@ $$
 \ea
 $$ {#eq-log-likelihood-ratio-surprisal-coins}
 
-the same values that @exm-log-likelihood-ratio-coins finds from the mass functions.
+the same values that @exm-log-likelihood-ratio-coins finds from the [mass functions](random-variables.qmd#def-pmf).
 
 :::
