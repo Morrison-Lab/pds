@@ -1,8 +1,10 @@
-:::{#thm-log-likelihood-ratio-surprisal}
+:::{#prp-log-likelihood-ratio-surprisal}
 #### The log-likelihood ratio is the surprisal under $q$ minus the surprisal under $p$
 
 Let $X$, $p$, and $q$ be as in @def-cross-entropy,
-and let $x$ be a possible value of $X$ that has positive [probability](probability-basics.qmd#def-probability) or [density](random-variables.qmd#def-pdf) under $p$, $p(x) > 0$.
+and let $x$ be a possible value of $X$
+that has positive [probability](probability-basics.qmd#def-probability) or [density](random-variables.qmd#def-pdf) under $p$:
+$p(x) > 0$.
 Then the [log-likelihood ratio](#def-log-likelihood-ratio) of $p$ to $q$ at $x$
 is the amount by which the [surprisal under $q$](#def-surprisal-under) of $x$ exceeds its surprisal under $p$:
 

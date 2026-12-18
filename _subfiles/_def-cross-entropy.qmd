@@ -144,7 +144,7 @@ the cross-entropy is infinite when $\P(q(X) = 0) > 0$.
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_thm-log-likelihood-ratio-surprisal.qmd >}}
+{{< include pds/_subfiles/def-cross-entropy/_prp-log-likelihood-ratio-surprisal.qmd >}}
 
 {{< slidebreak >}}
 
