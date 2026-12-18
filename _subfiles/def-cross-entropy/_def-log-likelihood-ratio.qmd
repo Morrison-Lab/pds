@@ -3,21 +3,9 @@
 
 Let $X$, $p$, and $q$ be as in @def-cross-entropy,
 and let $x$ be a possible value of $X$ with $p(x) > 0$.
-The **log-likelihood ratio** of $p$ to $q$ at $x$
-is the amount by which the [surprisal under $q$](#def-surprisal-under) of $x$ exceeds its surprisal under $p$,
-$\surprisalunderf{q}{x} - \surprisalunderf{p}{x}$.
-By the definition of [surprisal under a mass function or density](#def-surprisal-under),
-
-$$
-\ba
-\surprisalunderf{q}{x} - \surprisalunderf{p}{x}
-&= -\log q(x) + \log p(x) && \text{(surprisal under } q \text{ and under } p \text{)} \\
-&= \log \frac{p(x)}{q(x)}, && \text{(difference of logarithms)}
-\ea
-$$ {#eq-log-likelihood-ratio}
-
-with $\log \frac{p(x)}{0} \eqdef \infty$, so that both sides are $\infty$ when $q(x) = 0$.
-The log-likelihood ratio is positive when $x$ is more probable under $p$ than under $q$,
+The **log-likelihood ratio** of $p$ to $q$ at $x$ is $\log \frac{p(x)}{q(x)}$,
+with $\log \frac{p(x)}{0} \eqdef \infty$.
+It is positive when $x$ is more probable under $p$ than under $q$,
 negative when $x$ is less probable under $p$,
 and $0$ when $p(x) = q(x)$.
 

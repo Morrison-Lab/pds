@@ -1,0 +1,21 @@
+:::{#exm-log-likelihood-ratio-surprisal-coins}
+#### Log-likelihood ratios of two coins from their surprisals
+
+<!-- no-figure: the example checks two numbers -->
+
+For the coins of @exm-log-likelihood-ratio-coins,
+@exm-surprisal-under-coin gives the [surprisal under $q$](#def-surprisal-under) of heads as $2$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit)
+and of tails as about $0.415$ bits,
+and the surprisal under $p$ of each as $1$ bit.
+By @thm-log-likelihood-ratio-surprisal, the [log-likelihood ratios](#def-log-likelihood-ratio) are
+
+$$
+\ba
+\surprisalunderf{q}{1} - \surprisalunderf{p}{1} &= 2 - 1 = 1 \text{ bit}, \\
+\surprisalunderf{q}{0} - \surprisalunderf{p}{0} &\approx 0.415 - 1 = -0.585 \text{ bits},
+\ea
+$$ {#eq-log-likelihood-ratio-surprisal-coins}
+
+the same values that @exm-log-likelihood-ratio-coins finds from the mass functions.
+
+:::

@@ -15,6 +15,7 @@ q(1) &= \tfrac{1}{4}, \\
 q(0) &= \tfrac{3}{4}.
 \ea
 $$ {#eq-log-likelihood-ratio-coins-masses}
+
 Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-power-base) 2,
 the [log-likelihood ratios](#def-log-likelihood-ratio) of $p$ to $q$ at the two values are
 
@@ -25,9 +26,6 @@ $$
 \ea
 $$ {#eq-log-likelihood-ratio-coins}
 
-Each one is the [surprisal under $q$](#def-surprisal-under) minus the surprisal under $p$ from @exm-surprisal-under-coin:
-$2 - 1 = 1$ [bit](https://morrison-lab.github.io/itds/entropy.html#def-bit) for heads,
-and about $0.415 - 1 = -0.585$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) for tails.
 Heads is twice as probable under the fair coin as under the biased coin, so its log-likelihood ratio is positive.
 Tails is less probable under the fair coin, so its log-likelihood ratio is negative.
 

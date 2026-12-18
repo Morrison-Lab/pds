@@ -1,0 +1,29 @@
+:::{#thm-log-likelihood-ratio-surprisal}
+#### The log-likelihood ratio is the surprisal under $q$ minus the surprisal under $p$
+
+Let $X$, $p$, and $q$ be as in @def-cross-entropy,
+and let $x$ be a possible value of $X$ with $p(x) > 0$.
+Then the [log-likelihood ratio](#def-log-likelihood-ratio) of $p$ to $q$ at $x$
+is the amount by which the [surprisal under $q$](#def-surprisal-under) of $x$ exceeds its surprisal under $p$:
+
+$$\log \frac{p(x)}{q(x)} = \surprisalunderf{q}{x} - \surprisalunderf{p}{x}.$$ {#eq-log-likelihood-ratio}
+
+:::
+
+::: proof
+
+Since $p(x) > 0$, $\surprisalunderf{p}{x} = -\log p(x)$ is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers).
+If $q(x) = 0$, both sides are $\infty$,
+by the convention $\log \frac{p(x)}{0} \eqdef \infty$ on the left
+and $-\log 0 \eqdef \infty$ on the right.
+If $q(x) > 0$, then
+
+$$
+\ba
+\surprisalunderf{q}{x} - \surprisalunderf{p}{x}
+&= -\log q(x) + \log p(x) && \text{(surprisal under } q \text{ and under } p \text{)} \\
+&= \log \frac{p(x)}{q(x)}. && \text{(difference of logarithms)}
+\ea
+$$ {#eq-log-likelihood-ratio-proof}
+
+:::
