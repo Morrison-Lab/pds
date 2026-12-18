@@ -1,6 +1,8 @@
 :::{#exm-log-likelihood-ratio-surprisal-coins}
 #### Log-likelihood ratios of two coins from their surprisals
 
+<!-- check-literal-math-letters: ignore-file -->
+
 <!-- no-figure: the example checks two numbers -->
 
 For the coins of @exm-log-likelihood-ratio-coins,

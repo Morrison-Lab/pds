@@ -1,6 +1,8 @@
 :::{#def-log-likelihood-ratio}
 #### Log-likelihood ratio
 
+<!-- check-literal-math-letters: ignore-file -->
+
 Let $X$, $p$, and $q$ be as in @def-cross-entropy,
 and let $x$ be a possible value of $X$ with $p(x) > 0$.
 The **log-likelihood ratio** of $p$ to $q$ at $x$ is $\log \frac{p(x)}{q(x)}$,

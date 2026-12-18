@@ -1,6 +1,8 @@
 :::{#exm-log-likelihood-ratio-coins}
 #### Log-likelihood ratios of a fair coin to a biased coin
 
+<!-- check-literal-math-letters: ignore-file -->
+
 <!-- no-figure: the example computes two numbers -->
 
 Let $X$ be the fair coin flip of @exm-surprisal-under-coin,

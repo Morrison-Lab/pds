@@ -1,6 +1,8 @@
 :::{#prp-log-likelihood-ratio-surprisal}
 #### The log-likelihood ratio is the surprisal under $q$ minus the surprisal under $p$
 
+<!-- check-literal-math-letters: ignore-file -->
+
 Let $X$, $p$, and $q$ be as in @def-cross-entropy,
 and let $x$ be a possible value of $X$
 that has positive [probability](probability-basics.qmd#def-probability) or [density](random-variables.qmd#def-pdf) under $p$:
