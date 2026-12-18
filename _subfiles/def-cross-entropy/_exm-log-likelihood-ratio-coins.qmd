@@ -26,7 +26,9 @@ $$
 \ea
 $$ {#eq-log-likelihood-ratio-coins}
 
-Heads is twice as probable under the fair coin as under the biased coin, so its log-likelihood ratio is positive.
-Tails is less probable under the fair coin, so its log-likelihood ratio is negative.
+Heads is twice as probable under the fair coin as under the biased coin,
+so its log-likelihood ratio is positive.
+Tails is less probable under the fair coin,
+so its log-likelihood ratio is negative.
 
 :::

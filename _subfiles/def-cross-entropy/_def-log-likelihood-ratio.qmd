@@ -5,8 +5,14 @@ Let $X$, $p$, and $q$ be as in @def-cross-entropy,
 and let $x$ be a possible value of $X$ with $p(x) > 0$.
 The **log-likelihood ratio** of $p$ to $q$ at $x$ is $\log \frac{p(x)}{q(x)}$,
 with $\log \frac{p(x)}{0} \eqdef \infty$.
-It is positive when $x$ is more probable under $p$ than under $q$,
-negative when $x$ is less probable under $p$,
-and $0$ when $p(x) = q(x)$.
+Its sign compares how probable $x$ is under the two distributions:
+
+-   **Positive:** $x$ is more probable under $p$ than under $q$.
+-   **Negative:** $x$ is less probable under $p$ than under $q$.
+-   **Zero:** $p(x) = q(x)$.
+
+The name comes from testing which of two candidate distributions, $p$ or $q$, produced an observed value $x$.
+In that setting, $p(x)$ and $q(x)$ are called the likelihoods of the two candidates,
+and the log-likelihood ratio measures how strongly $x$ favors $p$ over $q$.
 
 :::
