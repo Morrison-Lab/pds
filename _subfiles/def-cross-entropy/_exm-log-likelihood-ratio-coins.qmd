@@ -25,9 +25,9 @@ $$
 \ea
 $$ {#eq-log-likelihood-ratio-coins}
 
-These are the differences of the surprisals in @exm-surprisal-under-coin:
-$2 - 1 = 1$ bit for heads,
-and about $0.415 - 1 = -0.585$ bits for tails.
+Each one is the [surprisal under $q$](#def-surprisal-under) minus the surprisal under $p$ from @exm-surprisal-under-coin:
+$2 - 1 = 1$ [bit](https://morrison-lab.github.io/itds/entropy.html#def-bit) for heads,
+and about $0.415 - 1 = -0.585$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) for tails.
 Heads is twice as probable under the fair coin as under the biased coin, so its log-likelihood ratio is positive.
 Tails is less probable under the fair coin, so its log-likelihood ratio is negative.
 

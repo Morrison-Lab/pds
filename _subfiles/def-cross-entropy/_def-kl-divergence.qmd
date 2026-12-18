@@ -11,7 +11,7 @@ which is the amount by which the [surprisal under $q$](#def-surprisal-under) of 
 $$\kldivf{p}{q} \eqdef \Expfc{X \sim p}{\surprisalunderf{q}{X} - \surprisalunderf{p}{X}}.$$
 
 By @eq-log-likelihood-ratio, the same expectation is $\Expfc{X \sim p}{\log \frac{p(X)}{q(X)}}$,
-the expected log-likelihood ratio [@wikipedia_kl_divergence].
+the [expected](expectation.qmd#def-expectation) log-likelihood ratio [@wikipedia_kl_divergence].
 
 As for [cross-entropy](#def-cross-entropy),
 the divergence is infinite when $\P(q(X) = 0) > 0$,

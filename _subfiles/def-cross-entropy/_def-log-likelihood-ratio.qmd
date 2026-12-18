@@ -6,7 +6,7 @@ and let $x$ be a possible value of $X$ with $p(x) > 0$.
 The **log-likelihood ratio** of $p$ to $q$ at $x$
 is the amount by which the [surprisal under $q$](#def-surprisal-under) of $x$ exceeds its surprisal under $p$,
 $\surprisalunderf{q}{x} - \surprisalunderf{p}{x}$.
-By the definition of surprisal under a mass function or density,
+By the definition of [surprisal under a mass function or density](#def-surprisal-under),
 
 $$
 \ba
