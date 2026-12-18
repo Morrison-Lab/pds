@@ -1551,7 +1551,7 @@
    "kind": "def",
    "title": "Divergence",
    "external": false,
-   "position": 21
+   "position": 23
   },
   {
    "id": "pds/entropy#def-entropy",
@@ -1571,7 +1571,7 @@
    "kind": "def",
    "title": "Jensen--Shannon divergence",
    "external": false,
-   "position": 22
+   "position": 24
   },
   {
    "id": "pds/entropy#def-kl-divergence",
@@ -1580,6 +1580,16 @@
    "div": "def-kl-divergence",
    "kind": "def",
    "title": "Kullback--Leibler divergence (KL divergence, relative entropy)",
+   "external": false,
+   "position": 18
+  },
+  {
+   "id": "pds/entropy#def-log-likelihood-ratio",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-log-likelihood-ratio",
+   "kind": "def",
+   "title": "Log-likelihood ratio",
    "external": false,
    "position": 16
   },
@@ -1621,7 +1631,17 @@
    "kind": "def",
    "title": "Total variation distance, statistical distance, variational distance",
    "external": false,
-   "position": 25
+   "position": 27
+  },
+  {
+   "id": "pds/entropy#prp-log-likelihood-ratio-surprisal",
+   "site": "pds",
+   "page": "entropy",
+   "div": "prp-log-likelihood-ratio-surprisal",
+   "kind": "prp",
+   "title": "The log-likelihood ratio is the surprisal under $q$ minus the surprisal under $p$",
+   "external": false,
+   "position": 17
   },
   {
    "id": "pds/entropy#thm-cross-entropy-asymmetric",
@@ -1631,7 +1651,7 @@
    "kind": "thm",
    "title": "Cross-entropy is not symmetric",
    "external": false,
-   "position": 20
+   "position": 22
   },
   {
    "id": "pds/entropy#thm-cross-entropy-continuous",
@@ -1731,7 +1751,7 @@
    "kind": "thm",
    "title": "The Jensen--Shannon divergence is at most one bit",
    "external": false,
-   "position": 24
+   "position": 26
   },
   {
    "id": "pds/entropy#thm-js-divergence-is-divergence",
@@ -1741,7 +1761,7 @@
    "kind": "thm",
    "title": "The Jensen--Shannon divergence is a divergence with real values",
    "external": false,
-   "position": 23
+   "position": 25
   },
   {
    "id": "pds/entropy#thm-kl-divergence-cross-entropy",
@@ -1751,7 +1771,7 @@
    "kind": "thm",
    "title": "KL divergence is cross-entropy minus entropy",
    "external": false,
-   "position": 17
+   "position": 19
   },
   {
    "id": "pds/entropy#thm-kl-divergence-discrete",
@@ -1761,7 +1781,7 @@
    "kind": "thm",
    "title": "KL divergence of two mass functions",
    "external": false,
-   "position": 18
+   "position": 20
   },
   {
    "id": "pds/entropy#thm-kl-divergence-nonnegative",
@@ -1771,7 +1791,7 @@
    "kind": "thm",
    "title": "Gibbs' inequality: the divergence is nonnegative",
    "external": false,
-   "position": 19
+   "position": 21
   },
   {
    "id": "pds/entropy#thm-tv-distance-half-sum",
@@ -1781,7 +1801,7 @@
    "kind": "thm",
    "title": "Total variation distance is half the sum of absolute differences",
    "external": false,
-   "position": 26
+   "position": 28
   },
   {
    "id": "pds/entropy#thm-tv-distance-metric",
@@ -1791,7 +1811,7 @@
    "kind": "thm",
    "title": "Total variation distance is a metric",
    "external": false,
-   "position": 27
+   "position": 29
   },
   {
    "id": "pds/expectation#cor-cond-expectation-general-y",
@@ -4154,6 +4174,16 @@
    "position": 24
   },
   {
+   "id": "sds/intro-MLEs#def-lik",
+   "site": "sds",
+   "page": "intro-MLEs",
+   "div": "def-lik",
+   "kind": "def",
+   "title": "lik",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik"
+  },
+  {
    "id": "vcods/optimization-convexity#cor-log-below-tangent",
    "site": "vcods",
    "page": "optimization-convexity",
@@ -4627,7 +4657,15 @@
   ],
   [
    "pds/entropy#def-kl-divergence",
+   "pds/entropy#def-log-likelihood-ratio"
+  ],
+  [
+   "pds/entropy#def-kl-divergence",
    "pds/entropy#def-surprisal-under"
+  ],
+  [
+   "pds/entropy#def-kl-divergence",
+   "pds/entropy#prp-log-likelihood-ratio-surprisal"
   ],
   [
    "pds/entropy#def-kl-divergence",
@@ -4636,6 +4674,22 @@
   [
    "pds/entropy#def-kl-divergence",
    "pds/random-variables#def-cdf"
+  ],
+  [
+   "pds/entropy#def-log-likelihood-ratio",
+   "pds/entropy#def-cross-entropy"
+  ],
+  [
+   "pds/entropy#def-log-likelihood-ratio",
+   "pds/random-variables#def-cdf"
+  ],
+  [
+   "pds/entropy#def-log-likelihood-ratio",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "pds/entropy#def-log-likelihood-ratio",
+   "sds/intro-MLEs#def-lik"
   ],
   [
    "pds/entropy#def-surprisal",
@@ -4720,6 +4774,30 @@
   [
    "pds/entropy#def-tv-distance",
    "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/entropy#prp-log-likelihood-ratio-surprisal",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "pds/entropy#prp-log-likelihood-ratio-surprisal",
+   "pds/entropy#def-cross-entropy"
+  ],
+  [
+   "pds/entropy#prp-log-likelihood-ratio-surprisal",
+   "pds/entropy#def-log-likelihood-ratio"
+  ],
+  [
+   "pds/entropy#prp-log-likelihood-ratio-surprisal",
+   "pds/entropy#def-surprisal-under"
+  ],
+  [
+   "pds/entropy#prp-log-likelihood-ratio-surprisal",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/entropy#prp-log-likelihood-ratio-surprisal",
+   "pds/random-variables#def-pdf"
   ],
   [
    "pds/entropy#thm-cross-entropy-asymmetric",
