@@ -1,0 +1,24 @@
+:::{#exm-log-likelihood-ratio-coins}
+#### Log-likelihood ratios of a fair coin to a biased coin
+
+<!-- no-figure: the example computes two numbers -->
+
+Let $X$, $p$ and $q$ be the fair coin flip and the two mass functions of @exm-surprisal-under-coin,
+with $p(1) = p(0) = \tfrac{1}{2}$, $q(1) = \tfrac{1}{4}$ and $q(0) = \tfrac{3}{4}$.
+Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-power-base) 2,
+the [log-likelihood ratios](#def-log-likelihood-ratio) of $p$ to $q$ at the two values are
+
+$$
+\ba
+\log_2 \frac{p(1)}{q(1)} &= \log_2 \frac{1/2}{1/4} = \log_2 2 = 1 \text{ bit}, \\
+\log_2 \frac{p(0)}{q(0)} &= \log_2 \frac{1/2}{3/4} = \log_2 \tfrac{2}{3} \approx -0.585 \text{ bits}.
+\ea
+$$ {#eq-log-likelihood-ratio-coins}
+
+These are the differences of the surprisals in @exm-surprisal-under-coin:
+$2 - 1 = 1$ bit for heads,
+and about $0.415 - 1 = -0.585$ bits for tails.
+Heads is twice as probable under the fair coin as under the biased coin, so its log-likelihood ratio is positive.
+Tails is less probable under the fair coin, so its log-likelihood ratio is negative.
+
+:::
