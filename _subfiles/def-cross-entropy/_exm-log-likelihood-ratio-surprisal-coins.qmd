@@ -7,7 +7,8 @@ For the coins of @exm-log-likelihood-ratio-coins,
 @exm-surprisal-under-coin gives the [surprisal under $q$](#def-surprisal-under) of heads as $2$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit)
 and of tails as about $0.415$ bits,
 and the surprisal under $p$ of each as $1$ bit.
-By @prp-log-likelihood-ratio-surprisal, the [log-likelihood ratios](#def-log-likelihood-ratio) are
+By @prp-log-likelihood-ratio-surprisal,
+the [log-likelihood ratios](#def-log-likelihood-ratio) are
 
 $$
 \ba
@@ -16,6 +17,7 @@ $$
 \ea
 $$ {#eq-log-likelihood-ratio-surprisal-coins}
 
-the same values that @exm-log-likelihood-ratio-coins finds from the [mass functions](random-variables.qmd#def-pmf).
+the same values
+that @exm-log-likelihood-ratio-coins finds from the [mass functions](random-variables.qmd#def-pmf).
 
 :::
