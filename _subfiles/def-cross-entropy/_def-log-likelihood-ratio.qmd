@@ -1,7 +1,7 @@
 :::{#def-log-likelihood-ratio}
 #### Log-likelihood ratio
 
-Let $X$, $p$ and $q$ be as in @def-cross-entropy,
+Let $X$, $p$, and $q$ be as in @def-cross-entropy,
 and let $x$ be a possible value of $X$ with $p(x) > 0$.
 The **log-likelihood ratio** of $p$ to $q$ at $x$
 is the amount by which the [surprisal under $q$](#def-surprisal-under) of $x$ exceeds its surprisal under $p$,

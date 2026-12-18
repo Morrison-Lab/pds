@@ -3,8 +3,18 @@
 
 <!-- no-figure: the example computes two numbers -->
 
-Let $X$, $p$ and $q$ be the fair coin flip and the two mass functions of @exm-surprisal-under-coin,
-with $p(1) = p(0) = \tfrac{1}{2}$, $q(1) = \tfrac{1}{4}$ and $q(0) = \tfrac{3}{4}$.
+Let $X$ be the fair coin flip of @exm-surprisal-under-coin,
+with [mass function](random-variables.qmd#def-pmf) $p$,
+and let $q$ be the biased coin's mass function from the same example.
+Their values are
+
+$$
+\ba
+p(1) &= p(0) = \tfrac{1}{2}, \\
+q(1) &= \tfrac{1}{4}, \\
+q(0) &= \tfrac{3}{4}.
+\ea
+$$ {#eq-log-likelihood-ratio-coins-masses}
 Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-power-base) 2,
 the [log-likelihood ratios](#def-log-likelihood-ratio) of $p$ to $q$ at the two values are
 
