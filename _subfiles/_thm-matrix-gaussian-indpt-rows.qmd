@@ -1,7 +1,7 @@
 :::{#thm-matrix-gaussian-indpt-rows}
 #### A matrix Gaussian matrix with identity row covariance has independent multivariate Gaussian rows
 
-Let $\Rmat$ be an $\nrows \times \ncols$ random matrix with rows $\tp{\vX_1}, \ldots, \tp{\vX_{\nrows}}$,
+Let $\Rmat$ be an $\nrows \times \ncols$ [random](notation.qmd#def-random) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\tp{\vX_1}, \ldots, \tp{\vX_{\nrows}}$,
 let $\meanmat$ be an $\nrows \times \ncols$ matrix with rows $\tp{\vecf{\mean}_1}, \ldots, \tp{\vecf{\mean}_{\nrows}}$,
 and let $\colcov$ be a $\ncols \times \ncols$
 [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
@@ -19,8 +19,8 @@ $$ {#eq-matrix-gaussian-indpt-rows}
 
 ::: proof
 
-Let $\rmat$ be an $\nrows \times \ncols$ matrix with rows $\tp{\vx_1}, \ldots, \tp{\vx_{\nrows}}$,
-so the rows of $\rmat - \meanmat$ are the transposes of $\devof{\vx_1}{\vecf{\mean}_1}, \ldots, \devof{\vx_{\nrows}}{\vecf{\mean}_{\nrows}}$.
+Let $\rmat$ be an $\nrows \times \ncols$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\tp{\vx_1}, \ldots, \tp{\vx_{\nrows}}$,
+so the rows of $\rmat - \meanmat$ are the [transposes](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose) of $\devof{\vx_1}{\vecf{\mean}_1}, \ldots, \devof{\vx_{\nrows}}{\vecf{\mean}_{\nrows}}$.
 For each row, let $\mahal_1(\vx_1), \ldots, \mahal_{\nrows}(\vx_{\nrows})$ be the
 [Mahalanobis distances](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis)
 from $\vx_1$ to $\vecf{\mean}_1$, and so on, with respect to $\colcov$,
