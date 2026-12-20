@@ -1,8 +1,8 @@
 :::{#thm-matrix-gaussian-indpt-rows}
 #### A matrix Gaussian matrix with identity row covariance has independent multivariate Gaussian rows
 
-Let $\Rmat$ be an $\nrows \times \ncols$ [random](notation.qmd#def-random) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\tp{\vX_1}, \ldots, \tp{\vX_{\nrows}}$,
-let $\meanmat$ be an $\nrows \times \ncols$ matrix with rows $\tp{\vecf{\mean}_1}, \ldots, \tp{\vecf{\mean}_{\nrows}}$,
+Let $\Rmat$ be an $\nrows \times \ncols$ [random matrix](random-vectors.qmd#def-random-matrix) with [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\tp{\vX_1}, \ldots, \tp{\vX_{\nrows}}$,
+let $\meanmat$ be an $\nrows \times \ncols$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with rows $\tp{\vecf{\mean}_1}, \ldots, \tp{\vecf{\mean}_{\nrows}}$,
 and let $\colcov$ be a $\ncols \times \ncols$
 [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
 Then $\Rmat \sim \dMNf{\meanmat, \idmat_{\nrows}, \colcov}$
