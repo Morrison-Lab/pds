@@ -26,12 +26,12 @@ For each row, let $\mahal_1(\vx_1), \ldots, \mahal_{\nrows}(\vx_{\nrows})$ be th
 from $\vx_1$ to $\vecf{\mean}_1$, and so on, with respect to $\colcov$,
 so that $\mahal_1(\vx_1)^2 = \qform{\invn{\colcov}}{\devof{\vx_1}{\vecf{\mean}_1}}$, and so on.
 
-The identity matrix is diagonal with diagonal entries 1, so
+The [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix) is diagonal with [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) 1, so
 [the determinant of a diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-diagonal)
 gives $\detf{\idmat_{\nrows}} = 1$,
 and $\invn{\idmat_{\nrows}} = \idmat_{\nrows}$.
-Substitute the determinant and the inverse, and the trace that @exr-matrix-gaussian-rows computes in @eq-matrix-gaussian-trace-rows, into @eq-matrix-gaussian-density with $\rowcov = \idmat_{\nrows}$.
-The fourth step writes each [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) with exponent $\nrows / 2$ or $\nrows \ncols / 2$ as $\nrows$ equal factors,
+Substitute the determinant and the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse), and the [trace](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace) that @exr-matrix-gaussian-rows computes in @eq-matrix-gaussian-trace-rows, into @eq-matrix-gaussian-density with $\rowcov = \idmat_{\nrows}$.
+The fourth step writes each [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) with [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) $\nrows / 2$ or $\nrows \ncols / 2$ as $\nrows$ equal factors,
 $\powf{2 \circconst}{\nrows \ncols / 2} = \powf{2 \circconst}{\ncols / 2} \cdots \powf{2 \circconst}{\ncols / 2}$,
 and likewise for $\detf{\colcov}^{\nrows / 2}$,
 and the last step matches each factor of the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) with one of the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator):
