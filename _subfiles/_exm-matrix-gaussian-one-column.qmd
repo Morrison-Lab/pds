@@ -1,7 +1,8 @@
 :::{#exm-matrix-gaussian-one-column}
 #### A matrix Gaussian matrix with one column is a multivariate Gaussian vector
 
-Let $\ncols = 1$, so $\Rmat$, $\rmat$, and $\meanmat$ are $\nrows \times 1$ matrices, that is, column vectors,
+Let $\ncols = 1$, so $\Rmat$, $\rmat$, and $\meanmat$ are $\nrows \times 1$ [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), that is,
+[column vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector),
 and let $\colcov = \pmat{1}$, the $1 \times 1$ [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix).
 Then $\invn{\colcov} = \pmat{1}$ and $\detf{\colcov} = 1$.
 The [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form)
@@ -45,12 +46,12 @@ $$
 \ea
 $$ {#eq-matrix-gaussian-one-column}
 
-which is the multivariate Gaussian density of @eq-mvn-density-expanded
-with $\nrows$ entries, mean $\meanmat$ and variance $\rowcov$.
+which is the [multivariate Gaussian density](#def-mvn) of @eq-mvn-density-expanded
+with $\nrows$ entries, mean $\meanmat$ and [variance](variance-covariance.qmd#def-cov-vec-x) $\rowcov$.
 So $\Rmat \sim \dMNf{\meanmat, \rowcov, \pmat{1}}$ exactly when
 $\Rmat$ has the [multivariate Gaussian distribution](#def-mvn) $\Normal_{\nrows}\paren{\meanmat, \rowcov}$.
 
-For instance, take two rows, mean zero, and a [row covariance](#def-matrix-gaussian) with unequal variances:
+For instance, take two [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), mean zero, and a [row covariance](#def-matrix-gaussian) with unequal variances:
 
 $$
 \ba
