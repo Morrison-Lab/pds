@@ -12,7 +12,7 @@ $$
 }
 $$ {#eq-exm-random-matrix}
 
-Each entry multiplies two [random variables](#def-random-variable) on $\samplespace$,
+Each entry multiplies two [random variables](random-variables.qmd#def-random-variable) on $\samplespace$,
 so each entry is itself a random variable on $\samplespace$.
 For the [outcome](probability-basics.qmd#def-experiment-outcome) $HT$,
 $\Rvar_1 = 1$ and $\Rvar_2 = 0$,

@@ -1,0 +1,36 @@
+---
+title: "Random vectors and matrices"
+format:
+  html: default
+  revealjs:
+    output-file: random-vectors-slides.html
+  pdf:
+    output-file: random-vectors-handout.pdf
+  docx:
+    output-file: random-vectors.docx
+---
+
+[]{#sec-random-vectors}
+
+{{< include latex-macros/macros.qmd >}}
+
+<!-- No slidebreak here: the first slide after the title slide holds the def-random-vector div. -->
+
+{{< include pds/_subfiles/_def-random-vector.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-random-vector.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_def-random-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-random-matrix.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

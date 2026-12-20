@@ -3,7 +3,7 @@
 
 A **random vector** of length $\ncols$
 is a [column vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector)
-whose $\ncols$ entries are [random variables](#def-random-variable)
+whose $\ncols$ entries are [random variables](random-variables.qmd#def-random-variable)
 on one [sample space](probability-basics.qmd#def-sample-space) $\samplespace$
 [@wikipedia_random_vector]:
 

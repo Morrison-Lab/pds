@@ -1,7 +1,7 @@
 :::{#exm-random-vector}
 #### Both coin flips as one random vector
 
-In @exm-random-variable,
+In [the coin-flip example](random-variables.qmd#exm-random-variable),
 $\Rvar_1$ and $\Rvar_2$ record whether the first and second flips land heads.
 Stacking them gives a [random vector](#def-random-vector) of length $2$:
 
