@@ -6,18 +6,18 @@ Its [self outer product](https://morrison-lab.github.io/lads/linear-algebra-orth
 is a [random matrix](#def-random-matrix) of size $2 \times 2$:
 
 $$
-\vX \tp{\vX} = \pmat{
+\soprod{\vX} = \pmat{
   \Rvar_1 \Rvar_1 & \Rvar_1 \Rvar_2 \\
   \Rvar_2 \Rvar_1 & \Rvar_2 \Rvar_2
 }
 $$ {#eq-exm-random-matrix}
 
-Each entry is a product of two random variables on $\samplespace$,
+Each entry multiplies two [random variables](#def-random-variable) on $\samplespace$,
 so each entry is itself a random variable on $\samplespace$.
-For the outcome $HT$,
+For the [outcome](probability-basics.qmd#def-experiment-outcome) $HT$,
 $\Rvar_1 = 1$ and $\Rvar_2 = 0$,
-so the matrix has a $1$ in its top-left entry and $0$ in the other three.
-@fig-random-matrix-coins shows the value of $\vX \tp{\vX}$ for all four outcomes.
+so the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) has a $1$ in its top-left entry and $0$ in the other three.
+@fig-random-matrix-coins shows the value of $\soprod{\vX}$ at each of the four outcomes.
 
 ```{r}
 #| label: fig-random-matrix-coins
