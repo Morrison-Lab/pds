@@ -12,7 +12,8 @@ and column covariance parameter $\colcov$,
 a $\ncols \times \ncols$ positive definite matrix,
 denoted $\Rmat \sim \dMNf{\meanmat, \rowcov, \colcov}$,
 if the $\nrows \ncols$ entries of $\Rmat$ have the
-[joint density](random-variables.qmd#def-joint-pdf) $\p(\Rmat = \rmat)$:
+[joint density](random-variables.qmd#def-joint-pdf) $\p(\Rmat = \rmat)$
+[@wikipedia_matrix_gaussian_distribution]:
 
 $$
 \p(\Rmat = \rmat) \eqdef
