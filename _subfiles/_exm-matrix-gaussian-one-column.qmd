@@ -74,7 +74,7 @@ because the [covariance](variance-covariance.qmd#def-cov) $0.5$ of the two entri
 ```{r}
 #| label: fig-matrix-gaussian-one-column
 #| fig-cap: "500 draws of a 2 by 1 matrix Gaussian matrix with one column"
-#| fig-alt: >
+#| fig-alt: >-
 #|   A scatter plot of 500 points centered at the origin,
 #|   taller than wide, and tilted so that points with a larger
 #|   first entry tend to have a larger second entry.
