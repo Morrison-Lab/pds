@@ -94,6 +94,6 @@ Conversely, suppose the rows are independent with those distributions.
 By the same theorem,
 their joint density is the product of their densities. <!-- check-term-links: allow: product means multiplying numbers here, not the Cartesian product -->
 By @eq-matrix-gaussian-product-of-rows,
-that product is the [matrix Gaussian density](#def-matrix-gaussian).
+that product is the [matrix Gaussian density](#def-matrix-gaussian). <!-- check-term-links: allow: product means multiplying numbers here, not the Cartesian product -->
 
 :::
