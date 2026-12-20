@@ -1,0 +1,18 @@
+:::{#def-random-matrix}
+#### Random matrix
+
+A **random matrix** of size $\nrows \times \ncols$
+is a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix)
+whose entries are [random variables](random-variables.qmd#def-random-variable)
+on one [sample space](probability-basics.qmd#def-sample-space) $\samplespace$
+[@wikipedia_random_matrix]:
+
+$$
+\Rmat \eqdef \pmat{
+  \Rvar_{11}       & \cdots & \Rvar_{1\ncols} \\
+  \vdots           & \ddots & \vdots \\
+  \Rvar_{\nrows 1} & \cdots & \Rvar_{\nrows\ncols}
+}
+$$ {#eq-random-matrix}
+
+:::

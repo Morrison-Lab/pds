@@ -1,8 +1,8 @@
 :::{#thm-matrix-gaussian-indpt-rows}
 #### A matrix Gaussian matrix with identity row covariance has independent multivariate Gaussian rows
 
-Let $\Rmat$ be an $\nrows \times \ncols$ [random](notation.qmd#def-random) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\tp{\vX_1}, \ldots, \tp{\vX_{\nrows}}$,
-let $\meanmat$ be an $\nrows \times \ncols$ matrix with rows $\tp{\vecf{\mean}_1}, \ldots, \tp{\vecf{\mean}_{\nrows}}$,
+Let $\Rmat$ be an $\nrows \times \ncols$ [random matrix](random-vectors.qmd#def-random-matrix) with [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\tp{\vX_1}, \ldots, \tp{\vX_{\nrows}}$,
+let $\meanmat$ be an $\nrows \times \ncols$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with rows $\tp{\vecf{\mean}_1}, \ldots, \tp{\vecf{\mean}_{\nrows}}$,
 and let $\colcov$ be a $\ncols \times \ncols$
 [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
 Then $\Rmat \sim \dMNf{\meanmat, \idmat_{\nrows}, \colcov}$
@@ -86,7 +86,7 @@ is the product of the densities in @eq-matrix-gaussian-indpt-rows. <!-- check-te
 Suppose $\Rmat \sim \dMNf{\meanmat, \idmat_{\nrows}, \colcov}$.
 Then the [joint density](random-variables.qmd#def-joint-pdf) of the rows factors into those densities.
 Apply [the factorization theorem for densities](independence.qmd#thm-indpt-density)
-to the $\nrows$ rows as [random vectors](random-variables.qmd#def-random-variable).
+to the $\nrows$ rows as [random vectors](random-vectors.qmd#def-random-vector).
 It shows that the rows are [independent](independence.qmd#def-indpt)
 with the [distributions](random-variables.qmd#def-distribution) in @eq-matrix-gaussian-indpt-rows.
 

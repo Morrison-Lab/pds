@@ -56,6 +56,7 @@ website:
           - notation.qmd
           - probability-basics.qmd
           - random-variables.qmd
+          - random-vectors.qmd
           - independence.qmd
       - text: "Moments"
         menu:
@@ -95,6 +96,7 @@ website:
           - notation.qmd
           - probability-basics.qmd
           - random-variables.qmd
+          - random-vectors.qmd
           - independence.qmd
       - section: "Moments"
         contents:
