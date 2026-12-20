@@ -47,7 +47,12 @@ matrix_cells <-
     .by = outcome,
     row = c(1, 1, 2, 2),
     column = c(1, 2, 1, 2),
-    entry = c(first * first, first * second, second * first, second * second)
+    entry = c(
+      first * first,
+      first * second,
+      second * first,
+      second * second
+    )
   ) |>
   dplyr::mutate(entry = factor(entry))
 
