@@ -86,7 +86,7 @@ is the product of the densities in @eq-matrix-gaussian-indpt-rows. <!-- check-te
 Suppose $\Rmat \sim \dMNf{\meanmat, \idmat_{\nrows}, \colcov}$.
 Then the [joint density](random-variables.qmd#def-joint-pdf) of the rows factors into those densities.
 Apply [the factorization theorem for densities](independence.qmd#thm-indpt-density)
-to the $\nrows$ rows as [random vectors](random-variables.qmd#def-random-variable).
+to the $\nrows$ rows as [random vectors](random-vectors.qmd#def-random-vector).
 It shows that the rows are [independent](independence.qmd#def-indpt)
 with the [distributions](random-variables.qmd#def-distribution) in @eq-matrix-gaussian-indpt-rows.
 
