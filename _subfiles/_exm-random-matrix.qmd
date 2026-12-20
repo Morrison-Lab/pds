@@ -43,18 +43,13 @@ coin_outcomes <-
 
 matrix_cells <-
   coin_outcomes |>
-  dplyr::reframe(
-    .by = outcome,
-    row = c(1, 1, 2, 2),
-    column = c(1, 2, 1, 2),
-    entry = c(
-      first * first,
-      first * second,
-      second * first,
-      second * second
-    )
-  ) |>
-  dplyr::mutate(entry = factor(entry))
+  tidyr::expand_grid(row = 1:2, column = 1:2) |>
+  dplyr::mutate(
+    row_factor = dplyr::if_else(row == 1, first, second),
+    column_factor = dplyr::if_else(column == 1, first, second),
+    entry = row_factor * column_factor,
+    entry = factor(entry)
+  )
 
 matrix_plot <-
   matrix_cells |>
