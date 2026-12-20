@@ -334,6 +334,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix"
   },
   {
+   "id": "lads/linear-algebra-special-matrices#def-trace",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-trace",
+   "kind": "def",
+   "title": "trace",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace"
+  },
+  {
    "id": "lads/linear-algebra-vectors#def-column-vector",
    "site": "lads",
    "page": "linear-algebra-vectors",
@@ -654,6 +664,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts"
   },
   {
+   "id": "mds/algebra-basics#def-power",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-power",
+   "kind": "def",
+   "title": "power",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-power"
+  },
+  {
    "id": "mds/algebra-basics#def-power-base",
    "site": "mds",
    "page": "algebra-basics",
@@ -662,6 +682,16 @@
    "title": "power base",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base"
+  },
+  {
+   "id": "mds/algebra-basics#def-power-exponent",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-power-exponent",
+   "kind": "def",
+   "title": "power exponent",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent"
   },
   {
    "id": "mds/algebra-basics#def-power-integer",
@@ -792,6 +822,26 @@
    "title": "convex function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-convex-function"
+  },
+  {
+   "id": "mds/algebra-sums#def-denominator",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-denominator",
+   "kind": "def",
+   "title": "denominator",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator"
+  },
+  {
+   "id": "mds/algebra-sums#def-numerator",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-numerator",
+   "kind": "def",
+   "title": "numerator",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator"
   },
   {
    "id": "mds/algebra-sums#def-summation",
@@ -2614,6 +2664,16 @@
    "position": 9
   },
   {
+   "id": "pds/multivariate-gaussian#def-matrix-gaussian",
+   "site": "pds",
+   "page": "multivariate-gaussian",
+   "div": "def-matrix-gaussian",
+   "kind": "def",
+   "title": "Matrix Gaussian distribution, matrix normal distribution <!-- check-avoided-words: allow -->",
+   "external": false,
+   "position": 19
+  },
+  {
    "id": "pds/multivariate-gaussian#def-mvn",
    "site": "pds",
    "page": "multivariate-gaussian",
@@ -2642,6 +2702,16 @@
    "title": "The conditional mean of one element is linear in the others, with coefficients from the concentration matrix",
    "external": false,
    "position": 18
+  },
+  {
+   "id": "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "site": "pds",
+   "page": "multivariate-gaussian",
+   "div": "thm-matrix-gaussian-indpt-rows",
+   "kind": "thm",
+   "title": "A matrix Gaussian matrix with identity row covariance has independent multivariate Gaussian rows",
+   "external": false,
+   "position": 20
   },
   {
    "id": "pds/multivariate-gaussian#thm-mvn-conditional",
@@ -6452,6 +6522,38 @@
    "pds/variance-covariance#def-cond-variance"
   ],
   [
+   "pds/multivariate-gaussian#def-matrix-gaussian",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "pds/multivariate-gaussian#def-matrix-gaussian",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "pds/multivariate-gaussian#def-matrix-gaussian",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "pds/multivariate-gaussian#def-matrix-gaussian",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "pds/multivariate-gaussian#def-matrix-gaussian",
+   "lads/linear-algebra-special-matrices#def-trace"
+  ],
+  [
+   "pds/multivariate-gaussian#def-matrix-gaussian",
+   "pds/notation#def-random"
+  ],
+  [
+   "pds/multivariate-gaussian#def-matrix-gaussian",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/multivariate-gaussian#def-matrix-gaussian",
+   "pds/random-variables#def-joint-pdf"
+  ],
+  [
    "pds/multivariate-gaussian#def-mvn",
    "lads/linear-algebra-definite-matrices#def-positive-definite"
   ],
@@ -6534,6 +6636,98 @@
   [
    "pds/multivariate-gaussian#thm-conditional-mean-precision",
    "pds/variance-covariance#def-precision-matrix"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-determinants#thm-det-diagonal"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-mahalanobis#def-mahalanobis"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-matrix-multiplication#def-diagonal-entry"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-matrix-multiplication#def-identity-matrix"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-special-matrices#def-trace"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-vectors#def-transpose"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "mds/algebra-basics#def-power-exponent"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "mds/algebra-sums#def-denominator"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "mds/algebra-sums#def-numerator"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/independence#thm-indpt-density"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/multivariate-gaussian#def-matrix-gaussian"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/notation#def-random"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/random-variables#def-joint-pdf"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-conditional",
