@@ -28,13 +28,15 @@ $$
 \ea
 $$ {#eq-matrix-gaussian-trace-rows}
 
-The second step distributes the matrix product over the sum.
-The third step holds because each diagonal entry of a sum of matrices is the sum of their diagonal entries,
-so the sum of the diagonal entries of a sum is the sum of the traces.
+The second step [distributes](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive) the
+[matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) over the
+[sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation).
+The third step holds because each [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of a sum of matrices is the sum of their diagonal entries,
+so the sum of the diagonal entries of a sum is the sum of the [traces](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace).
 The fourth step applies
 [the trace of an outer product](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-outer-product-trace)
 to the outer product of $\invn{\colcov} \vd_1$ with $\vd_1$, and likewise for each other row.
-The fifth step swaps the two vectors of each
+The fifth step swaps the two [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of each
 [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product),
 and the last step writes each one as a
 [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form).
