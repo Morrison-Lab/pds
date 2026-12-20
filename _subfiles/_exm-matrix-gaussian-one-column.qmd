@@ -1,7 +1,7 @@
 :::{#exm-matrix-gaussian-one-column}
 #### A matrix normal matrix with one column is a multivariate normal vector
 
-Let $\ncols = 1$, so $\Rmat$, $\rmat$ and $\meanmat$ are $\nrows \times 1$ matrices, that is, column vectors,
+Let $\ncols = 1$, so $\Rmat$, $\rmat$, and $\meanmat$ are $\nrows \times 1$ matrices, that is, column vectors,
 and let $\colcov = \pmat{1}$, the $1 \times 1$ [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix).
 Then $\invn{\colcov} = \pmat{1}$ and $\detf{\colcov} = 1$.
 The [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form)
@@ -50,7 +50,16 @@ with $\nrows$ entries, mean $\meanmat$ and variance $\rowcov$.
 So $\Rmat \sim \dMNf{\meanmat, \rowcov, \pmat{1}}$ exactly when
 $\Rmat \sim \Normal_{\nrows}\paren{\meanmat, \rowcov}$ ([multivariate normal](#def-mvn)).
 
-For instance, take $\nrows = 2$, $\meanmat = \pmat{0 \\ 0}$ and $\rowcov = \pmat{1 & 0.5 \\ 0.5 & 2}$.
+For instance, take two rows, mean zero, and a row covariance with unequal variances:
+
+$$
+\ba
+\nrows &= 2 \\
+\meanmat &= \pmat{0 \\ 0} \\
+\rowcov &= \pmat{1 & 0.5 \\ 0.5 & 2}
+\ea
+$$ {#eq-matrix-gaussian-one-column-instance}
+
 Each draw of $\Rmat$ is then a point in the plane,
 and @fig-matrix-gaussian-one-column plots 500 draws.
 The cloud is centered at the origin,

@@ -1,5 +1,5 @@
 :::{#def-matrix-gaussian}
-#### Matrix normal distribution (matrix Gaussian distribution)
+#### Matrix normal distribution, matrix Gaussian distribution
 
 An $\nrows \times \ncols$ random matrix $\Rmat$
 has the **matrix normal [distribution](random-variables.qmd#def-distribution)**
@@ -12,7 +12,7 @@ and column covariance parameter $\colcov$,
 a $\ncols \times \ncols$ positive definite matrix,
 written $\Rmat \sim \dMNf{\meanmat, \rowcov, \colcov}$,
 if the $\nrows \ncols$ entries of $\Rmat$ have the
-[joint density](random-variables.qmd#def-joint-pdf):
+[joint density](random-variables.qmd#def-joint-pdf) $\p(\Rmat = \rmat)$:
 
 $$
 \p(\Rmat = \rmat) \eqdef

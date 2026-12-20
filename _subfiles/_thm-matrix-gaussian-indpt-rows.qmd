@@ -7,7 +7,7 @@ and let $\colcov$ be a $\ncols \times \ncols$
 [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
 Then $\Rmat \sim \dMNf{\meanmat, \idmat_{\nrows}, \colcov}$
 exactly when $\vX_1, \ldots, \vX_{\nrows}$ are [independent](independence.qmd#def-indpt)
-and each row has the [multivariate normal distribution](#def-mvn) with the mean in the same row of $\meanmat$ and variance $\colcov$:
+and each row has a [multivariate normal distribution](#def-mvn), with the parameters below:
 
 $$
 \vX_1 \sim \Normal_{\ncols}\paren{\vecf{\mean}_1, \colcov},

@@ -1,8 +1,17 @@
 :::{#exm-matrix-gaussian-indpt-rows}
 #### One draw of a matrix normal matrix with identity row covariance
 
-Take $\nrows = 300$, $\ncols = 2$, $\meanmat$ the $300 \times 2$ matrix of zeros,
-and $\colcov = \pmat{1 & -0.6 \\ -0.6 & 1}$.
+Take 300 rows, two columns, a mean matrix of zeros, and a column covariance with a negative off-diagonal entry:
+
+$$
+\ba
+\nrows &= 300 \\
+\ncols &= 2 \\
+\meanmat &= \matr{0}_{300 \times 2} \\
+\colcov &= \pmat{1 & -0.6 \\ -0.6 & 1}
+\ea
+$$ {#eq-matrix-gaussian-indpt-rows-instance}
+
 By @thm-matrix-gaussian-indpt-rows,
 one draw of $\Rmat \sim \dMNf{\meanmat, \idmat_{300}, \colcov}$ is 300 independent rows,
 each from $\Normal_2\paren{\vzero, \colcov}$.
