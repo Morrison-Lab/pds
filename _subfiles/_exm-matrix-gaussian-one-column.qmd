@@ -1,13 +1,15 @@
 :::{#exm-matrix-gaussian-one-column}
 #### A matrix Gaussian matrix with one column is a multivariate Gaussian vector
 
-Let $\ncols = 1$, so $\Rmat$, $\rmat$, and $\meanmat$ are $\nrows \times 1$ [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), that is,
-[column vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector),
-and let $\colcov = \pmat{1}$, the $1 \times 1$ [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix).
+Let $\ncols = 1$,
+so $\Rmat$, $\rmat$, and $\meanmat$ are $\nrows \times 1$ [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix),
+that is, [column vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector),
+and let $\colcov = \pmat{1}$,
+the $1 \times 1$ [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix).
 Then $\invn{\colcov} = \pmat{1}$ and $\detf{\colcov} = 1$.
 The [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form)
-$\qform{\invn{\rowcov}}{\devof{\rmat}{\meanmat}}$ is a $1 \times 1$ matrix,
-and the [trace](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace) of a $1 \times 1$ matrix is its one entry.
+$\qform{\invn{\rowcov}}{\devof{\rmat}{\meanmat}}$ is a $1 \times 1$ matrix.
+The [trace](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace) of a $1 \times 1$ matrix is its one entry.
 That entry is the
 [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared)
 $\mahal(\rmat)^2$ from $\rmat$ to $\meanmat$ with respect to $\rowcov$.
@@ -47,11 +49,15 @@ $$
 $$ {#eq-matrix-gaussian-one-column}
 
 which is the [multivariate Gaussian density](#def-mvn) of @eq-mvn-density-expanded
-with $\nrows$ entries, mean $\meanmat$ and [variance](variance-covariance.qmd#def-cov-vec-x) $\rowcov$.
-So $\Rmat \sim \dMNf{\meanmat, \rowcov, \pmat{1}}$ exactly when
-$\Rmat$ has the [multivariate Gaussian distribution](#def-mvn) $\Normal_{\nrows}\paren{\meanmat, \rowcov}$.
+with $\nrows$ entries,
+mean $\meanmat$,
+and [variance](variance-covariance.qmd#def-cov-vec-x) $\rowcov$.
+So $\Rmat \sim \dMNf{\meanmat, \rowcov, \pmat{1}}$
+exactly when $\Rmat$ has the [multivariate Gaussian distribution](#def-mvn) $\Normal_{\nrows}\paren{\meanmat, \rowcov}$.
 
-For instance, take two [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), mean zero, and a [row covariance](#def-matrix-gaussian) with unequal variances:
+For instance, take two [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row),
+mean zero,
+and a [row covariance](#def-matrix-gaussian) with unequal variances:
 
 $$
 \ba
@@ -61,8 +67,8 @@ $$
 \ea
 $$ {#eq-matrix-gaussian-one-column-instance}
 
-Each draw of $\Rmat$ is then a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) in the plane,
-and @fig-matrix-gaussian-one-column plots 500 draws.
+Each draw of $\Rmat$ is then a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) in the plane.
+@fig-matrix-gaussian-one-column plots 500 draws.
 The cloud is centered at the origin,
 spreads more along the vertical axis,
 where the variance is 2,

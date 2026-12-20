@@ -28,17 +28,25 @@ $$
 \ea
 $$ {#eq-matrix-gaussian-trace-rows}
 
-The second step [distributes](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive) the
-[matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) over the
-[sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation).
-The third step holds because each [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of a sum of [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) is the sum of their diagonal entries,
-so the sum of the diagonal entries of a sum is the sum of the [traces](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace).
-The fourth step applies
+The step marked "distribute"
+[distributes](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive) the
+[matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult)
+over the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation).
+The step marked "trace of a sum" rests on the entries:
+each [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry)
+of a sum of [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix)
+is the sum of their diagonal entries.
+So the sum of the diagonal entries of a sum
+is the sum of the [traces](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace).
+The step marked "trace of an outer product" applies
 [the trace of an outer product](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-outer-product-trace)
-to the outer product of $\invn{\colcov} \vd_1$ with $\vd_1$, and likewise for each other row.
-The fifth step swaps the two [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of each
-[dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product),
-and the last step writes each one as a
+to the outer product of $\invn{\colcov} \vd_1$ with $\vd_1$,
+and likewise for each other row.
+The step marked "symmetry"
+swaps the two [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of each
+[dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product).
+The step marked "quadratic form"
+writes each dot product as a
 [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form).
 
 :::

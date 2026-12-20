@@ -10,7 +10,7 @@ an $\nrows \times \nrows$
 [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
 and column covariance parameter $\colcov$,
 a $\ncols \times \ncols$ positive definite matrix,
-written $\Rmat \sim \dMNf{\meanmat, \rowcov, \colcov}$,
+denoted $\Rmat \sim \dMNf{\meanmat, \rowcov, \colcov}$,
 if the $\nrows \ncols$ entries of $\Rmat$ have the
 [joint density](random-variables.qmd#def-joint-pdf) $\p(\Rmat = \rmat)$:
 
@@ -33,6 +33,6 @@ where:
 - $\detf{\colcov}$ and $\detf{\rowcov}$ are their
   [determinants](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant).
 
-Source: [Wikipedia, "Matrix normal distribution"] <!-- check-avoided-words: allow -->(https://en.wikipedia.org/wiki/Matrix_normal_distribution).
+Source: [Wikipedia, "Matrix normal distribution"](https://en.wikipedia.org/wiki/Matrix_normal_distribution). <!-- check-avoided-words: allow -->
 
 :::
