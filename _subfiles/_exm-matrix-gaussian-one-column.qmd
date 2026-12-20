@@ -1,0 +1,111 @@
+:::{#exm-matrix-gaussian-one-column}
+#### A matrix Gaussian matrix with one column is a multivariate Gaussian vector
+
+Let $\ncols = 1$,
+so $\Rmat$, $\rmat$, and $\meanmat$ are $\nrows \times 1$ [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix),
+that is, [column vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector),
+and let $\colcov = \pmat{1}$,
+the $1 \times 1$ [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix).
+Then $\invn{\colcov} = \pmat{1}$ and $\detf{\colcov} = 1$.
+The [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form)
+$\qform{\invn{\rowcov}}{\devof{\rmat}{\meanmat}}$ is a $1 \times 1$ matrix.
+The [trace](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace) of a $1 \times 1$ matrix is its one entry.
+That entry is the
+[squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared)
+$\mahal(\rmat)^2$ from $\rmat$ to $\meanmat$ with respect to $\rowcov$.
+So @eq-matrix-gaussian-density becomes:
+
+$$
+\ba
+\p(\Rmat = \rmat)
+&= \frac{
+\ef{-\frac{1}{2} \trf{\pmat{1} \qform{\invn{\rowcov}}{\devof{\rmat}{\meanmat}}}}
+}{
+\powf{2 \circconst}{\nrows / 2} \cd 1^{\nrows / 2} \detf{\rowcov}^{1 / 2}
+}
+&& \text{(substitute)} \\
+&= \frac{
+\ef{-\frac{1}{2} \trf{\qform{\invn{\rowcov}}{\devof{\rmat}{\meanmat}}}}
+}{
+\powf{2 \circconst}{\nrows / 2} \cd 1^{\nrows / 2} \detf{\rowcov}^{1 / 2}
+}
+&& \text{(identity matrix)} \\
+&= \frac{
+\ef{-\frac{1}{2} \qform{\invn{\rowcov}}{\devof{\rmat}{\meanmat}}}
+}{
+\powf{2 \circconst}{\nrows / 2} \cd 1^{\nrows / 2} \detf{\rowcov}^{1 / 2}
+}
+&& \text{(trace of a } 1 \times 1 \text{ matrix)} \\
+&= \frac{
+\ef{-\frac{1}{2} \qform{\invn{\rowcov}}{\devof{\rmat}{\meanmat}}}
+}{
+\powf{2 \circconst}{\nrows / 2} \detf{\rowcov}^{1 / 2}
+}
+&& \text{(} 1^{\nrows / 2} = 1 \text{)} \\
+&= \frac{1}{\powf{2 \circconst}{\nrows / 2} \detf{\rowcov}^{1 / 2}}
+\ef{-\frac{\mahal(\rmat)^2}{2}}
+&& \text{(squared Mahalanobis distance)}
+\ea
+$$ {#eq-matrix-gaussian-one-column}
+
+which is the [multivariate Gaussian density](#def-mvn) of @eq-mvn-density-expanded
+with $\nrows$ entries,
+mean $\meanmat$,
+and [variance](variance-covariance.qmd#def-cov-vec-x) $\rowcov$.
+So $\Rmat \sim \dMNf{\meanmat, \rowcov, \pmat{1}}$
+exactly when $\Rmat$ has the [multivariate Gaussian distribution](#def-mvn) $\Normal_{\nrows}\paren{\meanmat, \rowcov}$.
+
+For instance, take two [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row),
+mean zero,
+and a [row covariance](#def-matrix-gaussian) with unequal variances:
+
+$$
+\ba
+\nrows &= 2 \\
+\meanmat &= \pmat{0 \\ 0} \\
+\rowcov &= \pmat{1 & 0.5 \\ 0.5 & 2}
+\ea
+$$ {#eq-matrix-gaussian-one-column-instance}
+
+Each draw of $\Rmat$ is then a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) in the plane.
+@fig-matrix-gaussian-one-column plots 500 draws.
+The cloud is centered at the origin,
+spreads more along the vertical axis,
+where the variance is 2,
+than along the horizontal axis,
+where it is 1,
+and tilts upward,
+because the [covariance](variance-covariance.qmd#def-cov) $0.5$ of the two entries is positive.
+
+```{r}
+#| label: fig-matrix-gaussian-one-column
+#| fig-cap: "500 draws of a 2 by 1 matrix Gaussian matrix with one column"
+#| fig-alt: >-
+#|   A scatter plot of 500 points centered at the origin,
+#|   taller than wide, and tilted so that points with a larger
+#|   first entry tend to have a larger second entry.
+#| code-fold: true
+
+row_cov_entries <- c(1, 0.5, 0.5, 2)
+row_cov <- matrix(row_cov_entries, nrow = 2)
+row_cov_factor <- chol(row_cov)
+
+n_draws <- 500
+set.seed(232)
+std_normals <- rnorm(2 * n_draws)
+std_draws <- matrix(std_normals, ncol = 2)
+draws <- std_draws %*% row_cov_factor
+colnames(draws) <- c("first entry", "second entry")
+
+draw_plot <-
+  draws |>
+  tibble::as_tibble() |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `first entry`, y = `second entry`) +
+  ggplot2::geom_point(alpha = 0.4) +
+  ggplot2::coord_equal()
+
+print(draw_plot)
+```
+
+:::

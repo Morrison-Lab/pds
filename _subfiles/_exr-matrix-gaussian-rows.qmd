@@ -1,0 +1,27 @@
+::: {#exr-matrix-gaussian-rows}
+
+#### The trace in the matrix Gaussian density splits by rows
+
+Let $\rmat$ and $\meanmat$ be $\nrows \times \ncols$ [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix),
+let $\tp{\vd_1}, \ldots, \tp{\vd_{\nrows}}$ be the
+[rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row)
+of $\rmat - \meanmat$,
+and let $\colcov$ be a $\ncols \times \ncols$
+[positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
+Take the [row covariance](#def-matrix-gaussian) to be the $\nrows \times \nrows$
+[identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix) $\idmat_{\nrows}$,
+so that the [trace](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace) in @eq-matrix-gaussian-density is
+$\trf{\invn{\colcov} \stprod{\devof{\rmat}{\meanmat}}}$.
+
+Show that this trace equals <!-- check-term-links: allow: equals compares two numbers here, not two matrices -->
+$\qform{\invn{\colcov}}{\vd_1} + \cdots + \qform{\invn{\colcov}}{\vd_{\nrows}}$,
+the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of one [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form) for each row.
+
+::: {.callout-tip}
+#### Hint
+
+Write $\stprod{\devof{\rmat}{\meanmat}}$ as a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of
+[outer products](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) of the [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row).
+:::
+
+:::

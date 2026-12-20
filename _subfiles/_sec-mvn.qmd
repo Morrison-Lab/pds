@@ -142,3 +142,27 @@
 
 {{< include pds/_subfiles/_exm-conditional-mean-precision.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_def-matrix-gaussian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-matrix-gaussian-one-column.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exr-matrix-gaussian-rows.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_sol-matrix-gaussian-rows.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-matrix-gaussian-indpt-rows.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-matrix-gaussian-indpt-rows.qmd >}}
+

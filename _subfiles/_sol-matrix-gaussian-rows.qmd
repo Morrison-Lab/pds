@@ -1,0 +1,52 @@
+::: {#sol-matrix-gaussian-rows}
+
+By [the cross-product matrix as a sum of outer products of the rows](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#thm-cross-product-sum-outer),
+applied to $\rmat - \meanmat$ with itself:
+
+$$
+\stprod{\devof{\rmat}{\meanmat}}
+= \soprod{\vd_1} + \cdots + \soprod{\vd_{\nrows}}
+$$ {#eq-matrix-gaussian-cross-product-rows}
+
+Substituting @eq-matrix-gaussian-cross-product-rows in the first step:
+
+$$
+\ba
+\trf{\invn{\colcov} \stprod{\devof{\rmat}{\meanmat}}}
+&= \trf{\invn{\colcov} \paren{\soprod{\vd_1} + \cdots + \soprod{\vd_{\nrows}}}}
+&& \text{(substitute)} \\
+&= \trf{\invn{\colcov} \soprod{\vd_1} + \cdots + \invn{\colcov} \soprod{\vd_{\nrows}}}
+&& \text{(distribute)} \\
+&= \trf{\invn{\colcov} \soprod{\vd_1}} + \cdots + \trf{\invn{\colcov} \soprod{\vd_{\nrows}}}
+&& \text{(trace of a sum)} \\
+&= \dprod{\paren{\invn{\colcov} \vd_1}}{\vd_1} + \cdots + \dprod{\paren{\invn{\colcov} \vd_{\nrows}}}{\vd_{\nrows}}
+&& \text{(trace of an outer product)} \\
+&= \dprod{\vd_1}{\paren{\invn{\colcov} \vd_1}} + \cdots + \dprod{\vd_{\nrows}}{\paren{\invn{\colcov} \vd_{\nrows}}}
+&& \text{(symmetry)} \\
+&= \qform{\invn{\colcov}}{\vd_1} + \cdots + \qform{\invn{\colcov}}{\vd_{\nrows}}
+&& \text{(quadratic form)}
+\ea
+$$ {#eq-matrix-gaussian-trace-rows}
+
+The step marked "distribute"
+[distributes](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive) the
+[matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult)
+over the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation).
+The step marked "trace of a sum" rests on the entries: <!-- check-term-links: allow: a quoted step label from the display above -->
+each [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry)
+of a sum of [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix)
+is the sum of their diagonal entries.
+So the sum of the diagonal entries of a sum
+is the sum of the [traces](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace).
+The step marked "trace of an outer product" applies
+[the trace of an outer product](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-outer-product-trace)
+to the outer product of $\invn{\colcov} \vd_1$ with $\vd_1$,
+and likewise for each other row.
+The step marked "symmetry"
+swaps the two [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of each
+[dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product).
+The step marked "quadratic form" <!-- check-term-links: allow: a quoted step label from the display above -->
+writes each dot product as a
+[quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form).
+
+:::

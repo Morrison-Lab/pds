@@ -1,0 +1,99 @@
+:::{#thm-matrix-gaussian-indpt-rows}
+#### A matrix Gaussian matrix with identity row covariance has independent multivariate Gaussian rows
+
+Let $\Rmat$ be an $\nrows \times \ncols$ [random](notation.qmd#def-random) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\tp{\vX_1}, \ldots, \tp{\vX_{\nrows}}$,
+let $\meanmat$ be an $\nrows \times \ncols$ matrix with rows $\tp{\vecf{\mean}_1}, \ldots, \tp{\vecf{\mean}_{\nrows}}$,
+and let $\colcov$ be a $\ncols \times \ncols$
+[positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
+Then $\Rmat \sim \dMNf{\meanmat, \idmat_{\nrows}, \colcov}$
+exactly when $\vX_1, \ldots, \vX_{\nrows}$ are [independent](independence.qmd#def-indpt)
+and each row has a [multivariate Gaussian distribution](#def-mvn), with the parameters below:
+
+$$
+\vX_1 \sim \Normal_{\ncols}\paren{\vecf{\mean}_1, \colcov},
+\quad \ldots, \quad
+\vX_{\nrows} \sim \Normal_{\ncols}\paren{\vecf{\mean}_{\nrows}, \colcov}
+$$ {#eq-matrix-gaussian-indpt-rows}
+
+:::
+
+::: proof
+
+Let $\rmat$ be an $\nrows \times \ncols$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix)
+with [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\tp{\vx_1}, \ldots, \tp{\vx_{\nrows}}$.
+Then the rows of $\rmat - \meanmat$ are the [transposes](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose)
+of $\devof{\vx_1}{\vecf{\mean}_1}, \ldots, \devof{\vx_{\nrows}}{\vecf{\mean}_{\nrows}}$.
+For each row, let $\mahal_1(\vx_1), \ldots, \mahal_{\nrows}(\vx_{\nrows})$ be the
+[Mahalanobis distances](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis)
+from $\vx_1$ to $\vecf{\mean}_1$, and so on,
+with respect to $\colcov$.
+Then $\mahal_1(\vx_1)^2 = \qform{\invn{\colcov}}{\devof{\vx_1}{\vecf{\mean}_1}}$, and so on.
+
+The [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix) is diagonal
+with [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) 1.
+So [the determinant of a diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-diagonal)
+gives $\detf{\idmat_{\nrows}} = 1$,
+and $\invn{\idmat_{\nrows}} = \idmat_{\nrows}$.
+Substitute the determinant
+and the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse)
+into @eq-matrix-gaussian-density with $\rowcov = \idmat_{\nrows}$.
+Substitute also the [trace](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace)
+that @exr-matrix-gaussian-rows computes in @eq-matrix-gaussian-trace-rows.
+The step marked "power of a power" <!-- check-term-links: allow: a quoted step label from the display above -->
+writes each [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power)
+with [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) $\nrows / 2$ or $\nrows \ncols / 2$
+as $\nrows$ equal factors:
+$\powf{2 \circconst}{\nrows \ncols / 2} = \powf{2 \circconst}{\ncols / 2} \cdots \powf{2 \circconst}{\ncols / 2}$,
+and likewise for $\detf{\colcov}^{\nrows / 2}$.
+The step marked "product of fractions" <!-- check-term-links: allow: a quoted step label from the display above -->
+matches each factor of the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator)
+with one of the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator):
+
+$$
+\ba
+\p(\Rmat = \rmat)
+&= \frac{
+\ef{-\frac{1}{2} \paren{\mahal_1(\vx_1)^2 + \cdots + \mahal_{\nrows}(\vx_{\nrows})^2}}
+}{
+\powf{2 \circconst}{\nrows \ncols / 2} \detf{\colcov}^{\nrows / 2} \cd 1^{\ncols / 2}
+}
+&& \text{(substitute)} \\
+&= \frac{
+\ef{-\frac{1}{2} \paren{\mahal_1(\vx_1)^2 + \cdots + \mahal_{\nrows}(\vx_{\nrows})^2}}
+}{
+\powf{2 \circconst}{\nrows \ncols / 2} \detf{\colcov}^{\nrows / 2}
+}
+&& \text{(} 1^{\ncols / 2} = 1 \text{)} \\
+&= \frac{\ef{-\frac{1}{2} \mahal_1(\vx_1)^2} \cdots \ef{-\frac{1}{2} \mahal_{\nrows}(\vx_{\nrows})^2}}
+{\powf{2 \circconst}{\nrows \ncols / 2} \detf{\colcov}^{\nrows / 2}}
+&& \text{(exponential of a sum)} \\
+&= \frac{\ef{-\frac{1}{2} \mahal_1(\vx_1)^2} \cdots \ef{-\frac{1}{2} \mahal_{\nrows}(\vx_{\nrows})^2}}
+{\powf{2 \circconst}{\ncols / 2} \detf{\colcov}^{1 / 2} \cdots \powf{2 \circconst}{\ncols / 2} \detf{\colcov}^{1 / 2}}
+&& \text{(power of a power)} \\
+&= \frac{\ef{-\frac{1}{2} \mahal_1(\vx_1)^2}}{\powf{2 \circconst}{\ncols / 2} \detf{\colcov}^{1 / 2}}
+\cdots
+\frac{\ef{-\frac{1}{2} \mahal_{\nrows}(\vx_{\nrows})^2}}{\powf{2 \circconst}{\ncols / 2} \detf{\colcov}^{1 / 2}}
+&& \text{(product of fractions)}
+\ea
+$$ {#eq-matrix-gaussian-product-of-rows}
+
+By @eq-mvn-density-expanded,
+the first factor is the [density](random-variables.qmd#def-pdf) of $\Normal_{\ncols}\paren{\vecf{\mean}_1, \colcov}$ at $\vx_1$,
+and so on for each row.
+So the density of $\dMNf{\meanmat, \idmat_{\nrows}, \colcov}$
+is the product of the densities in @eq-matrix-gaussian-indpt-rows. <!-- check-term-links: allow: product means multiplying numbers here, not the Cartesian product -->
+
+Suppose $\Rmat \sim \dMNf{\meanmat, \idmat_{\nrows}, \colcov}$.
+Then the [joint density](random-variables.qmd#def-joint-pdf) of the rows factors into those densities.
+Apply [the factorization theorem for densities](independence.qmd#thm-indpt-density)
+to the $\nrows$ rows as [random vectors](random-variables.qmd#def-random-variable).
+It shows that the rows are [independent](independence.qmd#def-indpt)
+with the [distributions](random-variables.qmd#def-distribution) in @eq-matrix-gaussian-indpt-rows.
+
+Conversely, suppose the rows are independent with those distributions.
+By the same theorem,
+their joint density is the product of their densities. <!-- check-term-links: allow: product means multiplying numbers here, not the Cartesian product -->
+By @eq-matrix-gaussian-product-of-rows,
+that product is the [matrix Gaussian density](#def-matrix-gaussian). <!-- check-term-links: allow: product means multiplying numbers here, not the Cartesian product -->
+
+:::
