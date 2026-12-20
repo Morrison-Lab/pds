@@ -1,0 +1,67 @@
+:::{#exm-random-matrix}
+#### The self outer product of the coin-flip vector
+
+Take the [random vector](#def-random-vector) $\vX$ of @exm-random-vector.
+Its [self outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-self-outer-product)
+is a [random matrix](#def-random-matrix) of size $2 \times 2$:
+
+$$
+\vX \tp{\vX} = \pmat{
+  \Rvar_1 \Rvar_1 & \Rvar_1 \Rvar_2 \\
+  \Rvar_2 \Rvar_1 & \Rvar_2 \Rvar_2
+}
+$$ {#eq-exm-random-matrix}
+
+Each entry is a product of two random variables on $\samplespace$,
+so each entry is itself a random variable on $\samplespace$.
+For the outcome $HT$,
+$\Rvar_1 = 1$ and $\Rvar_2 = 0$,
+so the matrix has a $1$ in its top-left entry and $0$ in the other three.
+@fig-random-matrix-coins shows the value of $\vX \tp{\vX}$ for all four outcomes.
+
+```{r}
+#| label: fig-random-matrix-coins
+#| fig-cap: >-
+#|   The value of the self outer product of the coin-flip vector
+#|   for each outcome of two coin flips
+#| fig-alt: >-
+#|   Four 2-by-2 grids of cells, one per outcome.
+#|   HH has all four cells equal to 1.
+#|   HT has only the top-left cell equal to 1.
+#|   TH has only the bottom-right cell equal to 1.
+#|   TT has all four cells equal to 0.
+#| code-fold: true
+
+coin_outcomes <-
+  dplyr::tribble(
+    ~outcome, ~first, ~second,
+    "HH", 1, 1,
+    "HT", 1, 0,
+    "TH", 0, 1,
+    "TT", 0, 0
+  )
+
+matrix_cells <-
+  coin_outcomes |>
+  dplyr::reframe(
+    .by = outcome,
+    row = c(1, 1, 2, 2),
+    column = c(1, 2, 1, 2),
+    entry = c(first * first, first * second, second * first, second * second)
+  ) |>
+  dplyr::mutate(entry = factor(entry))
+
+matrix_plot <-
+  matrix_cells |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = column, y = row, fill = entry, label = entry) +
+  ggplot2::geom_tile(color = "white") +
+  ggplot2::geom_text() +
+  ggplot2::scale_y_reverse() +
+  ggplot2::coord_equal() +
+  ggplot2::facet_wrap(ggplot2::vars(outcome), nrow = 1)
+
+print(matrix_plot)
+```
+
+:::

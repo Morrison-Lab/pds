@@ -1,0 +1,50 @@
+:::{#exm-random-vector}
+#### Both coin flips as one random vector
+
+In @exm-random-variable,
+$\Rvar_1$ and $\Rvar_2$ record whether the first and second flips land heads.
+Stacking them gives a [random vector](#def-random-vector) of length $2$:
+
+$$
+\vX = \pmat{\Rvar_1 \\ \Rvar_2}
+$$ {#eq-exm-random-vector}
+
+Each [outcome](probability-basics.qmd#def-experiment-outcome) in $\samplespace = \set{HH, HT, TH, TT}$
+gives one value of $\vX$,
+which is a point of the plane.
+@fig-random-vector-coins plots those four points.
+
+```{r}
+#| label: fig-random-vector-coins
+#| fig-cap: >-
+#|   The value of the random vector for each outcome of two coin flips
+#| fig-alt: >-
+#|   Four points at the corners of the unit square,
+#|   labeled TT at (0, 0), TH at (0, 1), HT at (1, 0), and HH at (1, 1).
+#| code-fold: true
+
+coin_points <-
+  dplyr::tribble(
+    ~outcome, ~`heads on first flip`, ~`heads on second flip`,
+    "HH", 1, 1,
+    "HT", 1, 0,
+    "TH", 0, 1,
+    "TT", 0, 0
+  )
+
+coin_plot <-
+  coin_points |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `heads on first flip`,
+    y = `heads on second flip`,
+    label = outcome
+  ) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::geom_text(nudge_y = 0.08) +
+  ggplot2::coord_equal()
+
+print(coin_plot)
+```
+
+:::
