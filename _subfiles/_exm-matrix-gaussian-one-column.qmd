@@ -50,7 +50,7 @@ with $\nrows$ entries, mean $\meanmat$ and variance $\rowcov$.
 So $\Rmat \sim \dMNf{\meanmat, \rowcov, \pmat{1}}$ exactly when
 $\Rmat$ has the [multivariate Gaussian distribution](#def-mvn) $\Normal_{\nrows}\paren{\meanmat, \rowcov}$.
 
-For instance, take two rows, mean zero, and a row covariance with unequal variances:
+For instance, take two rows, mean zero, and a [row covariance](#def-matrix-gaussian) with unequal variances:
 
 $$
 \ba
@@ -60,7 +60,7 @@ $$
 \ea
 $$ {#eq-matrix-gaussian-one-column-instance}
 
-Each draw of $\Rmat$ is then a point in the plane,
+Each draw of $\Rmat$ is then a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) in the plane,
 and @fig-matrix-gaussian-one-column plots 500 draws.
 The cloud is centered at the origin,
 spreads more along the vertical axis,
@@ -68,7 +68,7 @@ where the variance is 2,
 than along the horizontal axis,
 where it is 1,
 and tilts upward,
-because the covariance $0.5$ of the two entries is positive.
+because the [covariance](variance-covariance.qmd#def-cov) $0.5$ of the two entries is positive.
 
 ```{r}
 #| label: fig-matrix-gaussian-one-column

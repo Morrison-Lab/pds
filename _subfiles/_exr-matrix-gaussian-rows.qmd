@@ -2,11 +2,12 @@
 
 #### The trace in the matrix Gaussian density splits by rows
 
-Let $\rmat$ and $\meanmat$ be $\nrows \times \ncols$ matrices,
+Let $\rmat$ and $\meanmat$ be $\nrows \times \ncols$ [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix),
 let $\tp{\vd_1}, \ldots, \tp{\vd_{\nrows}}$ be the
 [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row)
 of $\rmat - \meanmat$,
-and let $\colcov$ be a $\ncols \times \ncols$ positive definite matrix.
+and let $\colcov$ be a $\ncols \times \ncols$
+[positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
 Take the [row covariance](#def-matrix-gaussian) to be the $\nrows \times \nrows$
 [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix) $\idmat_{\nrows}$,
 so that the [trace](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace) in @eq-matrix-gaussian-density is
