@@ -1,11 +1,11 @@
 :::{#exm-matrix-gaussian-one-column}
-#### A matrix normal matrix with one column is a multivariate normal vector
+#### A matrix Gaussian matrix with one column is a multivariate Gaussian vector
 
 Let $\ncols = 1$, so $\Rmat$, $\rmat$, and $\meanmat$ are $\nrows \times 1$ matrices, that is, column vectors,
 and let $\colcov = \pmat{1}$, the $1 \times 1$ [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix).
 Then $\invn{\colcov} = \pmat{1}$ and $\detf{\colcov} = 1$.
 The [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form)
-$\qform{\invn{\rowcov}}{\paren{\rmat - \meanmat}}$ is a $1 \times 1$ matrix,
+$\qform{\invn{\rowcov}}{\devof{\rmat}{\meanmat}}$ is a $1 \times 1$ matrix,
 and the [trace](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace) of a $1 \times 1$ matrix is its one entry.
 That entry is the
 [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared)
@@ -16,25 +16,25 @@ $$
 \ba
 \p(\Rmat = \rmat)
 &= \frac{
-\ef{-\frac{1}{2} \trf{\pmat{1} \tp{\paren{\rmat - \meanmat}} \invn{\rowcov} \paren{\rmat - \meanmat}}}
+\ef{-\frac{1}{2} \trf{\pmat{1} \qform{\invn{\rowcov}}{\devof{\rmat}{\meanmat}}}}
 }{
 \powf{2 \circconst}{\nrows / 2} \cd 1^{\nrows / 2} \detf{\rowcov}^{1 / 2}
 }
 && \text{(substitute)} \\
 &= \frac{
-\ef{-\frac{1}{2} \trf{\qform{\invn{\rowcov}}{\paren{\rmat - \meanmat}}}}
+\ef{-\frac{1}{2} \trf{\qform{\invn{\rowcov}}{\devof{\rmat}{\meanmat}}}}
 }{
 \powf{2 \circconst}{\nrows / 2} \cd 1^{\nrows / 2} \detf{\rowcov}^{1 / 2}
 }
 && \text{(identity matrix)} \\
 &= \frac{
-\ef{-\frac{1}{2} \qform{\invn{\rowcov}}{\paren{\rmat - \meanmat}}}
+\ef{-\frac{1}{2} \qform{\invn{\rowcov}}{\devof{\rmat}{\meanmat}}}
 }{
 \powf{2 \circconst}{\nrows / 2} \cd 1^{\nrows / 2} \detf{\rowcov}^{1 / 2}
 }
 && \text{(trace of a } 1 \times 1 \text{ matrix)} \\
 &= \frac{
-\ef{-\frac{1}{2} \qform{\invn{\rowcov}}{\paren{\rmat - \meanmat}}}
+\ef{-\frac{1}{2} \qform{\invn{\rowcov}}{\devof{\rmat}{\meanmat}}}
 }{
 \powf{2 \circconst}{\nrows / 2} \detf{\rowcov}^{1 / 2}
 }
@@ -45,10 +45,10 @@ $$
 \ea
 $$ {#eq-matrix-gaussian-one-column}
 
-which is the multivariate normal density of @eq-mvn-density-expanded
+which is the multivariate Gaussian density of @eq-mvn-density-expanded
 with $\nrows$ entries, mean $\meanmat$ and variance $\rowcov$.
 So $\Rmat \sim \dMNf{\meanmat, \rowcov, \pmat{1}}$ exactly when
-$\Rmat \sim \Normal_{\nrows}\paren{\meanmat, \rowcov}$ ([multivariate normal](#def-mvn)).
+$\Rmat$ has the [multivariate Gaussian distribution](#def-mvn) $\Normal_{\nrows}\paren{\meanmat, \rowcov}$.
 
 For instance, take two rows, mean zero, and a row covariance with unequal variances:
 
@@ -72,7 +72,7 @@ because the covariance $0.5$ of the two entries is positive.
 
 ```{r}
 #| label: fig-matrix-gaussian-one-column
-#| fig-cap: "500 draws of a 2 by 1 matrix normal matrix with one column"
+#| fig-cap: "500 draws of a 2 by 1 matrix Gaussian matrix with one column"
 #| fig-alt: "A scatter plot of 500 points centered at the origin, taller than wide, and tilted so that points with a larger first entry tend to have a larger second entry."
 #| code-fold: true
 

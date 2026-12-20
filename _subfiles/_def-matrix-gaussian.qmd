@@ -1,9 +1,9 @@
 :::{#def-matrix-gaussian}
-#### Matrix normal distribution, matrix Gaussian distribution
+#### Matrix Gaussian distribution, matrix normal distribution <!-- check-avoided-words: allow: the other name readers meet in sources -->
 
 An $\nrows \times \ncols$ random matrix $\Rmat$
-has the **matrix normal [distribution](random-variables.qmd#def-distribution)**
-(or **matrix Gaussian distribution**)
+has the **matrix Gaussian [distribution](random-variables.qmd#def-distribution)**
+(or **matrix normal distribution**) <!-- check-avoided-words: allow: the other name readers meet in sources -->
 with mean parameter $\meanmat \in \reals^{\nrows \times \ncols}$,
 row covariance parameter $\rowcov$,
 an $\nrows \times \nrows$
@@ -17,7 +17,7 @@ if the $\nrows \ncols$ entries of $\Rmat$ have the
 $$
 \p(\Rmat = \rmat) \eqdef
 \frac{
-\ef{-\frac{1}{2} \trf{\invn{\colcov} \tp{\paren{\rmat - \meanmat}} \invn{\rowcov} \paren{\rmat - \meanmat}}}
+\ef{-\frac{1}{2} \trf{\invn{\colcov} \qform{\invn{\rowcov}}{\devof{\rmat}{\meanmat}}}}
 }{
 \powf{2 \circconst}{\nrows \ncols / 2} \detf{\colcov}^{\nrows / 2} \detf{\rowcov}^{\ncols / 2}
 },
@@ -33,6 +33,6 @@ where:
 - $\detf{\colcov}$ and $\detf{\rowcov}$ are their
   [determinants](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant).
 
-Source: [Wikipedia, "Matrix normal distribution"](https://en.wikipedia.org/wiki/Matrix_normal_distribution).
+Source: [Wikipedia, "Matrix normal distribution"] <!-- check-avoided-words: allow: the title of the cited article -->(https://en.wikipedia.org/wiki/Matrix_normal_distribution).
 
 :::

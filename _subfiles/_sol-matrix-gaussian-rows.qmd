@@ -4,20 +4,20 @@ By [the cross-product matrix as a sum of outer products of the rows](https://mor
 applied to $\rmat - \meanmat$ with itself:
 
 $$
-\tp{\paren{\rmat - \meanmat}} \paren{\rmat - \meanmat}
-= \vd_1 \tp{\vd_1} + \cdots + \vd_{\nrows} \tp{\vd_{\nrows}}
+\stprod{\devof{\rmat}{\meanmat}}
+= \soprod{\vd_1} + \cdots + \soprod{\vd_{\nrows}}
 $$ {#eq-matrix-gaussian-cross-product-rows}
 
 Substituting @eq-matrix-gaussian-cross-product-rows in the first step:
 
 $$
 \ba
-\trf{\invn{\colcov} \tp{\paren{\rmat - \meanmat}} \paren{\rmat - \meanmat}}
-&= \trf{\invn{\colcov} \paren{\vd_1 \tp{\vd_1} + \cdots + \vd_{\nrows} \tp{\vd_{\nrows}}}}
+\trf{\invn{\colcov} \stprod{\devof{\rmat}{\meanmat}}}
+&= \trf{\invn{\colcov} \paren{\soprod{\vd_1} + \cdots + \soprod{\vd_{\nrows}}}}
 && \text{(substitute)} \\
-&= \trf{\invn{\colcov} \vd_1 \tp{\vd_1} + \cdots + \invn{\colcov} \vd_{\nrows} \tp{\vd_{\nrows}}}
+&= \trf{\invn{\colcov} \soprod{\vd_1} + \cdots + \invn{\colcov} \soprod{\vd_{\nrows}}}
 && \text{(distribute)} \\
-&= \trf{\invn{\colcov} \vd_1 \tp{\vd_1}} + \cdots + \trf{\invn{\colcov} \vd_{\nrows} \tp{\vd_{\nrows}}}
+&= \trf{\invn{\colcov} \soprod{\vd_1}} + \cdots + \trf{\invn{\colcov} \soprod{\vd_{\nrows}}}
 && \text{(trace of a sum)} \\
 &= \dprod{\paren{\invn{\colcov} \vd_1}}{\vd_1} + \cdots + \dprod{\paren{\invn{\colcov} \vd_{\nrows}}}{\vd_{\nrows}}
 && \text{(trace of an outer product)} \\

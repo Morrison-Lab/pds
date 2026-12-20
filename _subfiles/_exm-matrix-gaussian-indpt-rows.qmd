@@ -1,5 +1,5 @@
 :::{#exm-matrix-gaussian-indpt-rows}
-#### One draw of a matrix normal matrix with identity row covariance
+#### One draw of a matrix Gaussian matrix with identity row covariance
 
 Take 300 rows, two columns, a mean matrix of zeros, and a column covariance with a negative off-diagonal entry:
 
@@ -22,7 +22,7 @@ The cloud tilts downward, because the covariance $-0.6$ of the two columns is ne
 
 ```{r}
 #| label: fig-matrix-gaussian-indpt-rows
-#| fig-cap: "The 300 rows of one draw of a 300 by 2 matrix normal matrix with identity row covariance"
+#| fig-cap: "The 300 rows of one draw of a 300 by 2 matrix Gaussian matrix with identity row covariance"
 #| fig-alt: "A scatter plot of 300 points centered at the origin, about as tall as wide, and tilted so that points with a larger first column entry tend to have a smaller second column entry."
 #| code-fold: true
 
