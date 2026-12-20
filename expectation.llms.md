@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-20 02:18:54 (PST)
+Last modified: 2026-12-20 02:47:11 (PST)
 
 # 1 Defining expectation
 
@@ -432,7 +432,7 @@ Last modified: 2026-12-20 02:18:54 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Expectation of a random matrix)** For a random matrix $\mathbf{A}$ of size $m \times n$ with $(i,j)$-th element $A_{ij}$, the **expectation** $\mathbb{E}\mathbf{A}$ is the $m \times n$ matrix whose $(i,j)$-th element is ${\mathbb{E}\mathopen{}\left[A_{ij}\right]\mathclose{}}$:
+> **Definition 2 (Expectation of a random matrix)** For a [random matrix](random-vectors.llms.md#def-random-matrix) $\mathbf{A}$ of size $m \times n$ with $(i,j)$-th element $A_{ij}$, the **expectation** $\mathbb{E}\mathbf{A}$ is the $m \times n$ matrix whose $(i,j)$-th element is ${\mathbb{E}\mathopen{}\left[A_{ij}\right]\mathclose{}}$:
 >
 > $$\mathbb{E}\mathbf{A} \stackrel{\text{def}}{=}\begin{pmatrix}
 >   {\mathbb{E}\mathopen{}\left[A_{11}\right]\mathclose{}} & {\mathbb{E}\mathopen{}\left[A_{12}\right]\mathclose{}} & \cdots & {\mathbb{E}\mathopen{}\left[A_{1n}\right]\mathclose{}} \\

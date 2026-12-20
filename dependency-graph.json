@@ -19,6 +19,10 @@
      "title": "Random variables"
     },
     {
+     "page": "random-vectors",
+     "title": "Random vectors and matrices"
+    },
+    {
      "page": "independence",
      "title": "Independence"
     }
@@ -3864,6 +3868,26 @@
    "position": 45
   },
   {
+   "id": "pds/random-vectors#def-random-matrix",
+   "site": "pds",
+   "page": "random-vectors",
+   "div": "def-random-matrix",
+   "kind": "def",
+   "title": "Random matrix",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/random-vectors#def-random-vector",
+   "site": "pds",
+   "page": "random-vectors",
+   "div": "def-random-vector",
+   "kind": "def",
+   "title": "Random vector",
+   "external": false,
+   "position": 0
+  },
+  {
    "id": "pds/variance-covariance#cor-uncorrelated-cor-zero",
    "site": "pds",
    "page": "variance-covariance",
@@ -5558,6 +5582,10 @@
    "pds/random-variables#def-random-variable"
   ],
   [
+   "pds/expectation#def-expectation-matrix",
+   "pds/random-vectors#def-random-matrix"
+  ],
+  [
    "pds/expectation#lem-linearity-finite-sum",
    "pds/expectation#def-expectation"
   ],
@@ -6531,10 +6559,6 @@
   ],
   [
    "pds/multivariate-gaussian#def-matrix-gaussian",
-   "lads/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#def-matrix-gaussian",
    "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
@@ -6543,15 +6567,15 @@
   ],
   [
    "pds/multivariate-gaussian#def-matrix-gaussian",
-   "pds/notation#def-random"
-  ],
-  [
-   "pds/multivariate-gaussian#def-matrix-gaussian",
    "pds/random-variables#def-distribution"
   ],
   [
    "pds/multivariate-gaussian#def-matrix-gaussian",
    "pds/random-variables#def-joint-pdf"
+  ],
+  [
+   "pds/multivariate-gaussian#def-matrix-gaussian",
+   "pds/random-vectors#def-random-matrix"
   ],
   [
    "pds/multivariate-gaussian#def-mvn",
@@ -6711,10 +6735,6 @@
   ],
   [
    "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "pds/notation#def-random"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
    "pds/random-variables#def-distribution"
   ],
   [
@@ -6727,7 +6747,11 @@
   ],
   [
    "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "pds/random-variables#def-random-variable"
+   "pds/random-vectors#def-random-matrix"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/random-vectors#def-random-vector"
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-conditional",
@@ -8160,6 +8184,30 @@
   [
    "pds/random-variables#thm-survival-expressions-1",
    "pds/random-variables#thm-density-vs-CDF"
+  ],
+  [
+   "pds/random-vectors#def-random-matrix",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "pds/random-vectors#def-random-matrix",
+   "pds/probability-basics#def-sample-space"
+  ],
+  [
+   "pds/random-vectors#def-random-matrix",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/random-vectors#def-random-vector",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "pds/random-vectors#def-random-vector",
+   "pds/probability-basics#def-sample-space"
+  ],
+  [
+   "pds/random-vectors#def-random-vector",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/variance-covariance#cor-uncorrelated-cor-zero",
