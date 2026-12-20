@@ -45,7 +45,7 @@ and likewise for each other row.
 The step marked "symmetry"
 swaps the two [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of each
 [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product).
-The step marked "quadratic form"
+The step marked "quadratic form" <!-- check-term-links: allow: a quoted step label from the display above -->
 writes each dot product as a
 [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form).
 
