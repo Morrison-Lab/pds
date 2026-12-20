@@ -1,7 +1,7 @@
 :::{#def-matrix-gaussian}
 #### Matrix Gaussian distribution, matrix normal distribution <!-- check-avoided-words: allow -->
 
-An $\nrows \times \ncols$ random matrix $\Rmat$
+An $\nrows \times \ncols$ [random](notation.qmd#def-random) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\Rmat$
 has the **matrix Gaussian [distribution](random-variables.qmd#def-distribution)**
 (or **matrix normal distribution**) <!-- check-avoided-words: allow -->
 with mean parameter $\meanmat \in \reals^{\nrows \times \ncols}$,
