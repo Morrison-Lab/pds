@@ -1,0 +1,81 @@
+:::{#thm-matrix-gaussian-indpt-rows}
+#### A matrix normal matrix with identity row covariance has independent multivariate normal rows
+
+Let $\Rmat$ be an $\nrows \times \ncols$ random matrix with rows $\tp{\vX_1}, \ldots, \tp{\vX_{\nrows}}$,
+let $\meanmat$ be an $\nrows \times \ncols$ matrix with rows $\tp{\vecf{\mean}_1}, \ldots, \tp{\vecf{\mean}_{\nrows}}$,
+and let $\colcov$ be a $\ncols \times \ncols$
+[positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
+Then $\Rmat \sim \dMNf{\meanmat, \idmat_{\nrows}, \colcov}$
+exactly when $\vX_1, \ldots, \vX_{\nrows}$ are [independent](independence.qmd#def-indpt)
+and each row has the [multivariate normal distribution](#def-mvn) with the mean in the same row of $\meanmat$ and variance $\colcov$:
+
+$$
+\vX_1 \sim \Normal_{\ncols}\paren{\vecf{\mean}_1, \colcov},
+\quad \ldots, \quad
+\vX_{\nrows} \sim \Normal_{\ncols}\paren{\vecf{\mean}_{\nrows}, \colcov}
+$$ {#eq-matrix-gaussian-indpt-rows}
+
+:::
+
+::: proof
+
+Let $\rmat$ be an $\nrows \times \ncols$ matrix with rows $\tp{\vx_1}, \ldots, \tp{\vx_{\nrows}}$,
+so the rows of $\rmat - \meanmat$ are $\tp{\paren{\vx_1 - \vecf{\mean}_1}}, \ldots, \tp{\paren{\vx_{\nrows} - \vecf{\mean}_{\nrows}}}$.
+For each row, let $\mahal_1(\vx_1), \ldots, \mahal_{\nrows}(\vx_{\nrows})$ be the
+[Mahalanobis distances](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis)
+from $\vx_1$ to $\vecf{\mean}_1$, and so on, with respect to $\colcov$,
+so that $\mahal_1(\vx_1)^2 = \qform{\invn{\colcov}}{\paren{\vx_1 - \vecf{\mean}_1}}$, and so on.
+
+The identity matrix is diagonal with diagonal entries 1, so
+[the determinant of a diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-diagonal)
+gives $\detf{\idmat_{\nrows}} = 1$,
+and $\invn{\idmat_{\nrows}} = \idmat_{\nrows}$.
+Substitute these, and the trace that @exr-matrix-gaussian-rows computes in @eq-matrix-gaussian-trace-rows, into @eq-matrix-gaussian-density with $\rowcov = \idmat_{\nrows}$.
+The fourth step writes each power with exponent $\nrows / 2$ or $\nrows \ncols / 2$ as $\nrows$ equal factors,
+$\powf{2 \circconst}{\nrows \ncols / 2} = \powf{2 \circconst}{\ncols / 2} \cdots \powf{2 \circconst}{\ncols / 2}$,
+and likewise for $\detf{\colcov}^{\nrows / 2}$,
+and the last step pairs each factor of the numerator with one of the denominator:
+
+$$
+\ba
+\p(\Rmat = \rmat)
+&= \frac{
+\ef{-\frac{1}{2} \paren{\mahal_1(\vx_1)^2 + \cdots + \mahal_{\nrows}(\vx_{\nrows})^2}}
+}{
+\powf{2 \circconst}{\nrows \ncols / 2} \detf{\colcov}^{\nrows / 2} \cd 1^{\ncols / 2}
+}
+&& \text{(substitute)} \\
+&= \frac{
+\ef{-\frac{1}{2} \paren{\mahal_1(\vx_1)^2 + \cdots + \mahal_{\nrows}(\vx_{\nrows})^2}}
+}{
+\powf{2 \circconst}{\nrows \ncols / 2} \detf{\colcov}^{\nrows / 2}
+}
+&& \text{(} 1^{\ncols / 2} = 1 \text{)} \\
+&= \frac{\ef{-\frac{1}{2} \mahal_1(\vx_1)^2} \cdots \ef{-\frac{1}{2} \mahal_{\nrows}(\vx_{\nrows})^2}}
+{\powf{2 \circconst}{\nrows \ncols / 2} \detf{\colcov}^{\nrows / 2}}
+&& \text{(exponential of a sum)} \\
+&= \frac{\ef{-\frac{1}{2} \mahal_1(\vx_1)^2} \cdots \ef{-\frac{1}{2} \mahal_{\nrows}(\vx_{\nrows})^2}}
+{\powf{2 \circconst}{\ncols / 2} \detf{\colcov}^{1 / 2} \cdots \powf{2 \circconst}{\ncols / 2} \detf{\colcov}^{1 / 2}}
+&& \text{(power of a power)} \\
+&= \frac{\ef{-\frac{1}{2} \mahal_1(\vx_1)^2}}{\powf{2 \circconst}{\ncols / 2} \detf{\colcov}^{1 / 2}}
+\cdots
+\frac{\ef{-\frac{1}{2} \mahal_{\nrows}(\vx_{\nrows})^2}}{\powf{2 \circconst}{\ncols / 2} \detf{\colcov}^{1 / 2}}
+&& \text{(product of fractions)}
+\ea
+$$ {#eq-matrix-gaussian-product-of-rows}
+
+By @eq-mvn-density-expanded, the first factor is the density of $\Normal_{\ncols}\paren{\vecf{\mean}_1, \colcov}$ at $\vx_1$,
+and so on for each row.
+So the density of $\dMNf{\meanmat, \idmat_{\nrows}, \colcov}$ is the product of the densities in @eq-matrix-gaussian-indpt-rows.
+
+If $\Rmat \sim \dMNf{\meanmat, \idmat_{\nrows}, \colcov}$,
+then the [joint density](random-variables.qmd#def-joint-pdf) of the rows factors into those densities,
+so the rows are independent with the distributions in @eq-matrix-gaussian-indpt-rows,
+by [the factorization theorem for densities](independence.qmd#thm-indpt-density),
+extended to $\nrows$ random vectors as its remark describes.
+Conversely, if the rows are independent with those distributions,
+then their joint density is the product of their densities,
+by the same theorem,
+which is the matrix normal density by @eq-matrix-gaussian-product-of-rows.
+
+:::
