@@ -31,7 +31,7 @@ $$ {#eq-matrix-gaussian-trace-rows}
 The second step [distributes](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive) the
 [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) over the
 [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation).
-The third step holds because each [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of a sum of matrices is the sum of their diagonal entries,
+The third step holds because each [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of a sum of [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) is the sum of their diagonal entries,
 so the sum of the diagonal entries of a sum is the sum of the [traces](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace).
 The fourth step applies
 [the trace of an outer product](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-outer-product-trace)
