@@ -1,7 +1,9 @@
 :::{#exm-matrix-gaussian-indpt-rows}
 #### One draw of a matrix Gaussian matrix with identity row covariance
 
-Take 300 rows, two columns, a mean matrix of zeros, and a column covariance with a negative off-diagonal entry:
+Take 300 [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), two [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column),
+a mean matrix of zeros,
+and a [column covariance](#def-matrix-gaussian) with a negative off-diagonal entry:
 
 $$
 \ba
@@ -13,12 +15,12 @@ $$
 $$ {#eq-matrix-gaussian-indpt-rows-instance}
 
 By @thm-matrix-gaussian-indpt-rows,
-one draw of $\Rmat \sim \dMNf{\meanmat, \idmat_{300}, \colcov}$ is 300 independent rows,
+one draw of $\Rmat \sim \dMNf{\meanmat, \idmat_{300}, \colcov}$ is 300 [independent](independence.qmd#def-indpt) rows,
 each from $\Normal_2\paren{\vzero, \colcov}$.
-@fig-matrix-gaussian-indpt-rows plots the rows of one draw, one point per row.
+@fig-matrix-gaussian-indpt-rows plots the rows of one draw, one [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) per row.
 Unlike @fig-matrix-gaussian-one-column, where each point is a whole draw of a matrix,
 here the whole cloud is one draw.
-The cloud tilts downward, because the covariance $-0.6$ of the two columns is negative.
+The cloud tilts downward, because the [covariance](variance-covariance.qmd#def-cov) $-0.6$ of the two columns is negative.
 
 ```{r}
 #| label: fig-matrix-gaussian-indpt-rows
@@ -48,8 +50,9 @@ row_plot <-
 print(row_plot)
 ```
 
-Multivariate linear regression assumes this distribution, with identity row covariance,
-for the noise matrix, one row per observation
-([lds: multivariate linear regression](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-multivariate-regression)).
+[Multivariate linear regression](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-multivariate-regression)
+assumes this distribution, with [identity](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix) [row covariance](#def-matrix-gaussian),
+for the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) matrix,
+one row per [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
 
 :::
