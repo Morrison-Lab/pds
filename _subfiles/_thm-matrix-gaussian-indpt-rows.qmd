@@ -81,7 +81,7 @@ By @eq-mvn-density-expanded,
 the first factor is the [density](random-variables.qmd#def-pdf) of $\Normal_{\ncols}\paren{\vecf{\mean}_1, \colcov}$ at $\vx_1$,
 and so on for each row.
 So the density of $\dMNf{\meanmat, \idmat_{\nrows}, \colcov}$
-is the product of the densities in @eq-matrix-gaussian-indpt-rows.
+is the product of the densities in @eq-matrix-gaussian-indpt-rows. <!-- check-term-links: allow: product means multiplying numbers here, not the Cartesian product -->
 
 Suppose $\Rmat \sim \dMNf{\meanmat, \idmat_{\nrows}, \colcov}$.
 Then the [joint density](random-variables.qmd#def-joint-pdf) of the rows factors into those densities.

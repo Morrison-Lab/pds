@@ -32,7 +32,7 @@ The step marked "distribute"
 [distributes](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive) the
 [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult)
 over the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation).
-The step marked "trace of a sum" rests on the entries:
+The step marked "trace of a sum" rests on the entries: <!-- check-term-links: allow: a quoted step label from the display above -->
 each [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry)
 of a sum of [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix)
 is the sum of their diagonal entries.
