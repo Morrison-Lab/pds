@@ -6163,11 +6163,15 @@
   ],
   [
    "pds/loss-risk#def-loss-function",
-   "pds/loss-risk#def-outcome"
+   "pds/loss-risk#def-prediction"
   ],
   [
    "pds/loss-risk#def-loss-function",
-   "pds/loss-risk#def-prediction"
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/loss-risk#def-loss-function",
+   "pds/random-variables#def-realization"
   ],
   [
    "pds/loss-risk#def-new-observation",
@@ -8832,10 +8836,6 @@
  ],
  "cycles": [],
  "forwardReferences": [
-  [
-   "pds/loss-risk#def-loss-function",
-   "pds/loss-risk#def-outcome"
-  ],
   [
    "pds/random-variables#def-density-measure",
    "pds/random-variables#def-cdf"
