@@ -11,7 +11,7 @@ A model assumes something about the noise's [variance](variance-covariance.qmd#d
 such as a constant variance $\varpar$,
 and never about its mean.
 
-{{< include pds/_subfiles/_rem-mean-zero-by-definition.qmd >}}
-
 That the noise has mean zero gives one [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity), used repeatedly across statistical modeling
 and machine learning.
+
+{{< include pds/_subfiles/_rem-mean-zero-by-definition.qmd >}}
