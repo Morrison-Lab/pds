@@ -1,24 +1,29 @@
-## Mean-zero noise model {#sec-noise-model .unnumbered}
+## Additive noise model {#sec-noise-model .unnumbered}
 
-Measurement [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) is a [random variable](random-variables.qmd#def-random-variable)
-$\noise$ whose [mean](expectation.qmd#def-expectation) is zero,
-because it is the [deviation](variance-covariance.qmd#def-deviation) of a measurement from its mean,
-and we assume that its [variance](variance-covariance.qmd#def-variance) is $\varpar$.
+For [random variables](random-variables.qmd#def-random-variable) $\Outvar$ and $\Predvar$, let $\Noise = \Outvar - \condE{\Outvar}{\Predvar}$ be the [conditional noise](variance-covariance.qmd#rem-conditional-marginal-noise) of $\Outvar$.
+Rearranging gives the additive noise model,
+$\Outvar = \condE{\Outvar}{\Predvar} + \Noise$:
+the [outcome](#def-outcome) is its [conditional expectation](expectation.qmd#def-cond-expectation) given $\Predvar$ plus noise.
+Because the noise is measured from that conditional expectation,
+it has [mean](expectation.qmd#def-expectation) zero given every value of $\Predvar$ by definition,
+as [the remark on noise given a covariate or value](variance-covariance.qmd#rem-noise-given-covariate-or-value) shows.
+A model assumes something about the noise's [variance](variance-covariance.qmd#def-variance) or [distribution](random-variables.qmd#def-distribution),
+such as a constant variance $\varpar$,
+and never about its mean.
 
-::: {#rem-mean-zero-parametrization}
-#### Mean zero is a parametrization choice
+::: {#rem-mean-zero-by-definition}
+#### Mean zero holds by definition
 
-Mean zero is a parametrization choice, not a substantive assumption.
-In $Y = f(x) + \noise$, moving a constant from $\noise$ into $f(x)$
-changes the split but not the distribution of $Y$,
-so the data identify only the sum $f(x) + \E{\noise}$, the mean of $Y$ at $x$.
-Requiring $\E{\noise} = 0$ picks the one split in which $f(x)$ is that mean.
-This loses no generality when the model for $f$ can absorb a constant,
-as any model with an [intercept](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-intercept) can.
-It restricts the model only when $f$ cannot absorb one,
-as in a regression through the origin.
+Suppose an [outcome](#def-outcome) is written as a function of the [input](#def-input) plus a [random](random-variables.qmd#def-random-variable) term whose mean is not zero.
+That term is not the [noise](variance-covariance.qmd#rem-conditional-marginal-noise).
+The data identify only the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the function and the term's mean, which is the mean of the outcome given the input,
+and the noise is the [deviation](variance-covariance.qmd#def-deviation) of the term from its own mean.
+So requiring mean zero does not change which [distributions](random-variables.qmd#def-distribution) the data can have.
+It restricts the model for the function only when the function cannot take the value of that mean,
+as with a regression through the origin,
+and then the restriction is on the function, not on the noise.
 
 :::
 
-Mean zero gives one identity, used repeatedly across statistical modeling
+That the noise has mean zero gives one [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity), used repeatedly across statistical modeling
 and machine learning.
