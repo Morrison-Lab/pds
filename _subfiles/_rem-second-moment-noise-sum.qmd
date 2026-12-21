@@ -9,7 +9,7 @@ Then @thm-second-moment-noise-sum gives the [expected](expectation.qmd#def-expec
 as the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error)
 plus the [variance](variance-covariance.qmd#def-variance) of the prediction
 plus the squared [bias](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-bias) of the prediction.
-The [bias, variance, and noise decomposition](https://morrison-lab.github.io/sds/model-validation.html#thm-epe-decomposition) states this in full,
+The [bias, variance, and noise decomposition](https://morrison-lab.github.io/sds/model-validation.html#thm-epe-decomposition) states this [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity) in full,
 with the training data that the prediction depends on.
 
 :::
