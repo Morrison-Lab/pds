@@ -8,7 +8,8 @@ The data identify only the [sum](https://morrison-lab.github.io/mds/algebra-sums
 That sum is the mean of the outcome given the input.
 The noise is the [deviation](variance-covariance.qmd#def-deviation) of the term from its own mean given the input.
 So requiring mean zero does not change which [distributions](random-variables.qmd#def-distribution) the data can have.
-It restricts the model for the function only when the function cannot take the value of that mean,
+It restricts the model for the function
+only when the function cannot take the value of that mean,
 as with a regression through the origin,
 and then the restriction is on the function, not on the noise.
 
