@@ -81,8 +81,10 @@ fig_alt <- paste(
 #| fig-alt: !expr fig_alt
 #| fig-width: 7
 #| fig-height: 3.5
-inputs <- dplyr::tibble(x = c(0, 1, 2))
-grid <- dplyr::tibble(value = seq(-4, 8, length.out = 400))
+input_values <- c(0, 1, 2)
+inputs <- dplyr::tibble(x = input_values)
+value_seq <- seq(-4, 8, length.out = 400)
+grid <- dplyr::tibble(value = value_seq)
 curves <- dplyr::cross_join(inputs, grid)
 curves <- dplyr::mutate(curves, mean = 1 + 2 * x, density = dnorm(value - mean))
 outcome_curves <- dplyr::transmute(
