@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-20 21:25:14 (PST)
+Last modified: 2026-12-20 22:51:27 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -837,7 +837,7 @@ Last modified: 2026-12-20 21:25:14 (PST)
 
 ## Mean-zero noise model
 
-Measurement [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) is almost always modeled as a [random variable](random-variables.llms.md#def-random-variable) $\varepsilon$ with **[mean](expectation.llms.md#def-expectation) zero** and [variance](variance-covariance.llms.md#def-variance) $\sigma^2$.
+Measurement [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) is a [random variable](random-variables.llms.md#def-random-variable) $\varepsilon$ whose [mean](expectation.llms.md#def-expectation) is zero, because it is the [deviation](variance-covariance.llms.md#def-deviation) of a measurement from its mean, and we assume that its [variance](variance-covariance.llms.md#def-variance) is $\sigma^2$.
 
 > **NOTE:**
 >
@@ -926,39 +926,7 @@ Mean zero gives one identity, used repeatedly across statistical modeling and ma
 
 > **NOTE:**
 >
-> *Remark* (Use in statistics and machine learning). Let $\varepsilon$ be the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) in a new outcome $Y$, and let $X$ be the difference between the true mean $\mu= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ and a prediction $\hat{y}$:
->
-> $$X\stackrel{\text{def}}{=}\mu- \hat{y}$$
->
-> The mean of $X$ is minus the bias of the prediction:
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[\mu- \hat{y}\right]\mathclose{}}
-> && \text{(definition of } X\text{)} \\
-> &= \mu- {\mathbb{E}\mathopen{}\left[\hat{y}\right]\mathclose{}}
-> && \text{(expectation of a difference; } \mu\text{ is a constant)} \\
-> &= -\mathopen{}\left({\mathbb{E}\mathopen{}\left[\hat{y}\right]\mathclose{}} - \mu\right)\mathclose{}
-> && \text{(factor out } -1 \text{)} \\
-> &= -{\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}
-> && \text{(definition of bias)}
-> \end{aligned}$$
->
-> The [variance](variance-covariance.llms.md#def-variance) of $X$ is the variance of the prediction:
->
-> $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
-> &= {\operatorname{Var}\mathopen{}\left(\mu- \hat{y}\right)\mathclose{}}
-> && \text{(definition of } X\text{)} \\
-> &= {\operatorname{Var}\mathopen{}\left(\hat{y}\right)\mathclose{}}
-> && \text{(a constant shifts a variable without changing its variance, and a sign flip does not change it either)}
-> \end{aligned}$$
->
-> Substituting these two results into the theorem, with ${\mathopen{}\left(-{\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}\right)\mathclose{}}^{2} = {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}\right)\mathclose{}}^{2}$, gives the squared [prediction error](#def-prediction-error) of the new [outcome](#def-outcome) as
->
-> $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\varepsilon+ X\right)\mathclose{}}^{2}\right]\mathclose{}} = \sigma^2+ {\operatorname{Var}\mathopen{}\left(\hat{y}\right)\mathclose{}} + {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}\right)\mathclose{}}^{2},$$
->
-> where $\sigma^2$ is the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error). The statistics notes define the bias of a prediction and the training data it depends on, and state this result for predictions as the [bias, variance and noise decomposition](https://morrison-lab.github.io/sds/model-validation.html#thm-epe-decomposition), with its exercise, worked example and definition of the residual variance.
+> *Remark 9* (Link to the bias, variance, and noise decomposition). Let $\varepsilon$ be the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) in a new [outcome](#def-outcome), and let $X$ be the difference between the true mean and a [prediction](#def-prediction) of that outcome, where the prediction is [independent](independence.llms.md#def-indpt) of $\varepsilon$. Then [Theorem 6](#thm-second-moment-noise-sum) gives the [expected](expectation.llms.md#def-expectation) squared [prediction error](#def-prediction-error) as the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) plus the [variance](variance-covariance.llms.md#def-variance) of the prediction plus the squared [bias](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-bias) of the prediction. The [bias, variance, and noise decomposition](https://morrison-lab.github.io/sds/model-validation.html#thm-epe-decomposition) states this [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity) in full, with the training data that the prediction depends on.
 
 # Definitions on this page
 

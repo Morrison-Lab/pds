@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-20 21:25:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-20 22:51:27 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-loss-risk" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Loss, risk, and the best predictor</h2>
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-prediction div. --><div id="def-prediction" class="theorem definition">
@@ -1162,7 +1162,7 @@ Figure&nbsp;1: Expected squared error of a constant prediction c of fuel economy
 <span class="header-section-number">3</span> Independent noise plus a random variable</h2>
 </section><section class="slide level2"><!-- The bias-variance decomposition of prediction error moved to the sds notes, which define
      training data and estimation; this section keeps the plain-probability result it rests on. --><h3 class="unnumbered" id="sec-noise-model">Mean-zero noise model</h3>
-<p>Measurement <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a> is almost always modeled as a <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(\varepsilon\)</span> with <strong><a href="./expectation.html#def-expectation">mean</a> zero</strong> and <a href="./variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\sigma^2\)</span>. <!-- check-term-links: allow: bold "mean zero" states a property of the noise, not a new term --></p>
+<p>Measurement <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a> is a <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(\varepsilon\)</span> whose <a href="./expectation.html#def-expectation">mean</a> is zero, because it is the <a href="./variance-covariance.html#def-deviation">deviation</a> of a measurement from its mean, and we assume that its <a href="./variance-covariance.html#def-variance">variance</a> is <span class="math inline">\(\sigma^2\)</span>.</p>
 <div id="rem-mean-zero-parametrization" class="proof remark">
 <p><span class="proof-title"><em>Remark 8</em> (Mean zero is a parametrization choice). </span>Mean zero is a parametrization choice, not a substantive assumption. In <span class="math inline">\(Y = f(x) + \varepsilon\)</span>, moving a constant from <span class="math inline">\(\varepsilon\)</span> into <span class="math inline">\(f(x)\)</span> changes the split but not the distribution of <span class="math inline">\(Y\)</span>, so the data identify only the sum <span class="math inline">\(f(x) + {\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}}\)</span>, the mean of <span class="math inline">\(Y\)</span> at <span class="math inline">\(x\)</span>. Requiring <span class="math inline">\({\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}} = 0\)</span> picks the one split in which <span class="math inline">\(f(x)\)</span> is that mean. This loses no generality when the model for <span class="math inline">\(f\)</span> can absorb a constant, as any model with an <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-intercept">intercept</a> can. It restricts the model only when <span class="math inline">\(f\)</span> cannot absorb one, as in a regression through the origin.</p>
 </div>
@@ -1237,38 +1237,8 @@ Figure&nbsp;1: Expected squared error of a constant prediction c of fuel economy
 \end{aligned}
 \]</span></span></p>
 </div>
-<div class="proof remark">
-<p><span class="proof-title"><em>Remark</em> (Use in statistics and machine learning). </span>Let <span class="math inline">\(\varepsilon\)</span> be the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a> in a new outcome <span class="math inline">\(Y\)</span>, <!-- check-term-links: allow --> and let <span class="math inline">\(X\)</span> be the difference between the true mean <span class="math inline">\(\mu= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> and a prediction <span class="math inline">\(\hat{y}\)</span>:</p>
-<p><span id="eqn-d2b61a62" class="equation-anchor-auto"><span class="math display">\[X\stackrel{\text{def}}{=}\mu- \hat{y}\]</span></span></p>
-<p>The mean of <span class="math inline">\(X\)</span> is minus the bias of the prediction:</p>
-<p><span id="eqn-4248f75f" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[\mu- \hat{y}\right]\mathclose{}}
-&amp;&amp; \text{(definition of } X\text{)} \\
-&amp;= \mu- {\mathbb{E}\mathopen{}\left[\hat{y}\right]\mathclose{}}
-&amp;&amp; \text{(expectation of a difference; } \mu\text{ is a constant)} \\
-&amp;= -\mathopen{}\left({\mathbb{E}\mathopen{}\left[\hat{y}\right]\mathclose{}} - \mu\right)\mathclose{}
-&amp;&amp; \text{(factor out } -1 \text{)} \\
-&amp;= -{\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}
-&amp;&amp; \text{(definition of bias)}
-\end{aligned}
-\]</span></span></p>
-<p>The <a href="./variance-covariance.html#def-variance">variance</a> of <span class="math inline">\(X\)</span> is the variance of the prediction:</p>
-<p><span id="eqn-f3e36917" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
-&amp;= {\operatorname{Var}\mathopen{}\left(\mu- \hat{y}\right)\mathclose{}}
-&amp;&amp; \text{(definition of } X\text{)} \\
-&amp;= {\operatorname{Var}\mathopen{}\left(\hat{y}\right)\mathclose{}}
-&amp;&amp; \text{(a constant shifts a variable without changing its variance, and a sign flip does not change it either)}
-\end{aligned}
-\]</span></span></p>
-<p>Substituting these two results into the theorem, with <span class="math inline">\({\mathopen{}\left(-{\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}\right)\mathclose{}}^{2} = {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}\right)\mathclose{}}^{2}\)</span>, gives the squared <a href="#/def-prediction-error">prediction error</a> of the new <a href="#/def-outcome">outcome</a> as</p>
-<p><span id="eqn-b43ea760" class="equation-anchor-auto"><span class="math display">\[
-{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\varepsilon+ X\right)\mathclose{}}^{2}\right]\mathclose{}} = \sigma^2+ {\operatorname{Var}\mathopen{}\left(\hat{y}\right)\mathclose{}} + {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}\right)\mathclose{}}^{2},
-\]</span></span></p>
-<p>where <span class="math inline">\(\sigma^2\)</span> is the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error">residual variance</a>. The statistics notes define the bias of a prediction and the training data it depends on, and state this result for predictions as the <a href="https://morrison-lab.github.io/sds/model-validation.html#thm-epe-decomposition">bias, variance and noise decomposition</a>, with its exercise, worked example and definition of the residual variance.</p>
+<div id="rem-second-moment-noise-sum" class="proof remark">
+<p><span class="proof-title"><em>Remark 9</em> (Link to the bias, variance, and noise decomposition). </span>Let <span class="math inline">\(\varepsilon\)</span> be the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a> in a new <a href="#/def-outcome">outcome</a>, and let <span class="math inline">\(X\)</span> be the difference between the true mean and a <a href="#/def-prediction">prediction</a> of that outcome, where the prediction is <a href="./independence.html#def-indpt">independent</a> of <span class="math inline">\(\varepsilon\)</span>. Then <a href="#/thm-second-moment-noise-sum" class="quarto-xref">Theorem&nbsp;6</a> gives the <a href="./expectation.html#def-expectation">expected</a> squared <a href="#/def-prediction-error">prediction error</a> as the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error">residual variance</a> plus the <a href="./variance-covariance.html#def-variance">variance</a> of the prediction plus the squared <a href="https://morrison-lab.github.io/sds/model-validation.html#def-prediction-bias">bias</a> of the prediction. The <a href="https://morrison-lab.github.io/sds/model-validation.html#thm-epe-decomposition">bias, variance, and noise decomposition</a> states this <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-identity">identity</a> in full, with the training data that the prediction depends on.</p>
 </div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
