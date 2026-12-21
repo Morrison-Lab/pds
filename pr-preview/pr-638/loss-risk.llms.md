@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-20 23:17:39 (PST)
+Last modified: 2026-12-21 01:04:45 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -839,7 +839,7 @@ Last modified: 2026-12-20 23:17:39 (PST)
 
 > **NOTE:**
 >
-> **Definition 14 (Additive noise model)** For [random variables](random-variables.llms.md#def-random-variable) $Y$ and $X$, the **additive noise model** writes the [outcome](#def-outcome) $Y$ as its [conditional expectation](expectation.llms.md#def-cond-expectation) given $X$ plus the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $\varepsilon= Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$:
+> **Definition 14 (Additive noise model)** For [random variables](random-variables.llms.md#def-random-variable) $Y$ and $X$, the **additive noise model** expresses the [outcome](#def-outcome) $Y$ as its [conditional expectation](expectation.llms.md#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ given $X$ plus the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $\varepsilon= Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ [\[6\]](#ref-wikipedia_additive_noise), [\[7\]](#ref-wiktionary_model):
 >
 > $$Y= {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} + \varepsilon
 > \tag{3}$$
@@ -854,7 +854,7 @@ Because the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) 
 
 > **NOTE:**
 >
-> *Remark 8* (Mean zero holds by definition). Suppose an [outcome](#def-outcome) is written as a function of the [input](#def-input) plus a [random](random-variables.llms.md#def-random-variable) term whose mean is not zero. That term is not the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise). The data identify only the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the function and the term’s mean, which is the mean of the outcome given the input, and the noise is the [deviation](variance-covariance.llms.md#def-deviation) of the term from its own mean. So requiring mean zero does not change which [distributions](random-variables.llms.md#def-distribution) the data can have. It restricts the model for the function only when the function cannot take the value of that mean, as with a regression through the origin, and then the restriction is on the function, not on the noise.
+> *Remark 8* (Mean zero holds by definition). Suppose an [outcome](#def-outcome) is written as a function of the [input](#def-input) plus a [random](random-variables.llms.md#def-random-variable) term whose mean given the input is not zero, and that mean may depend on the input. That term is not the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise). The data identify only the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the function and the term’s mean given the input. That sum is the mean of the outcome given the input. The noise is the [deviation](variance-covariance.llms.md#def-deviation) of the term from its own mean given the input. So requiring mean zero does not change which [distributions](random-variables.llms.md#def-distribution) the data can have. It restricts the model for the function only when the function cannot take the value of that mean, as with a regression through the origin, and then the restriction is on the function, not on the noise.
 
 That the noise has mean zero gives one [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity), used repeatedly across statistical modeling and machine learning.
 
@@ -979,5 +979,13 @@ Wikipedia contributors, “Risk function — Wikipedia, the free encyclopedia.�
 \[5\]
 
 G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+
+\[6\]
+
+Wikipedia contributors, “Additive noise — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Additive_noise>
+
+\[7\]
+
+Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
 
 Back to top
