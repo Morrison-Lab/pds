@@ -5,8 +5,8 @@
 Let $\Outvar$ and $\Predvar$ be [random variables](random-variables.qmd#def-random-variable)
 with [conditional mean](expectation.qmd#def-cond-expectation) $\truemeanf{\predvar} = \condE{\Outvar}{\Predvar = \predvar}$,
 and let $\Noise = \Outvar - \truemeanf{\Predvar}$ be the [conditional noise](variance-covariance.qmd#rem-conditional-marginal-noise) of $\Outvar$.
-Then, given any value $\predvar$ of $\Predvar$, the noise has the same [conditional distribution](random-variables.qmd#def-cond-distribution) as the outcome shifted down by its conditional mean:
-the probability that the noise is at most a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\noise$ equals the probability that the outcome is at most $\truemeanf{\predvar} + \noise$,
+Then, given any value $\predvar$ of $\Predvar$, the noise has the same [conditional distribution](random-variables.qmd#def-cond-distribution) as the [outcome](#def-outcome) shifted down by its conditional mean:
+the [probability](probability-basics.qmd#def-probability) that the noise is at most a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\noise$ equals <!-- check-term-links: allow: "equals" here compares probabilities, not matrices --> the probability that the outcome is at most $\truemeanf{\predvar} + \noise$,
 
 $$
 \condPr{\Noise \le \noise}{\Predvar = \predvar} = \condPr{\Outvar \le \truemeanf{\predvar} + \noise}{\Predvar = \predvar}
@@ -16,14 +16,14 @@ $$ {#eq-noise-shift}
 
 ::: proof
 
-Substituting the definition of the noise,
-the event $\{\Noise \le \noise\}$ is the event $\{\Outvar - \truemeanf{\Predvar} \le \noise\}$.
+Substituting the definition of the [noise](variance-covariance.qmd#rem-conditional-marginal-noise),
+the [event](probability-basics.qmd#def-event) $\{\Noise \le \noise\}$ is the event $\{\Outvar - \truemeanf{\Predvar} \le \noise\}$.
 Given $\Predvar = \predvar$,
 $\truemeanf{\Predvar}$ is the constant $\truemeanf{\predvar}$.
 Adding this constant to both sides turns the event into $\{\Outvar \le \truemeanf{\predvar} + \noise\}$,
 which gives @eq-noise-shift.
-The same steps run in reverse give the converse:
-the outcome's conditional distribution is the noise's, shifted up by the mean.
+The same steps run in reverse give the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse):
+the [outcome](#def-outcome)'s [conditional distribution](random-variables.qmd#def-cond-distribution) is the noise's, shifted up by the mean.
 These steps are the solution to @exr-noise-distribution-shift, worked in @sol-noise-distribution-shift.
 
 :::

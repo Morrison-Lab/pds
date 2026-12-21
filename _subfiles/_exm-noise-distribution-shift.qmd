@@ -4,20 +4,20 @@
 
 Let $\truemeanf{\predvar} = 1 + 2\predvar$,
 and suppose that given $\Predvar = \predvar$
-the outcome $\Outvar$ has the [Gaussian distribution](random-variables.qmd#def-normal) $\ndist{\truemeanf{\predvar}, 1}$.
+the [outcome](#def-outcome) $\Outvar$ has the [Gaussian distribution](random-variables.qmd#def-normal) $\ndist{\truemeanf{\predvar}, 1}$.
 By @thm-noise-distribution-shift,
-the noise's conditional [distribution function](random-variables.qmd#def-cdf) at $\noise$
+the [noise](variance-covariance.qmd#rem-conditional-marginal-noise)'s [conditional distribution](random-variables.qmd#def-cond-distribution) function at $\noise$
 is the outcome's at $\truemeanf{\predvar} + \noise$,
 which is the [standard normal distribution](random-variables.qmd#def-normal) function at $\noise$
 for every $\predvar$. <!-- check-avoided-words: allow -->
 So the noise has the [standard normal distribution](random-variables.qmd#def-normal)
 given every value of $\Predvar$. <!-- check-avoided-words: allow -->
-Conversely, if the noise has that distribution given every value of $\Predvar$,
-then the converse in @thm-noise-distribution-shift says
+Conversely, if the noise has that [distribution](random-variables.qmd#def-distribution) given every value of $\Predvar$,
+then the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) in @thm-noise-distribution-shift says
 $\Outvar = \truemeanf{\Predvar} + \Noise$ has the distribution $\ndist{\truemeanf{\predvar}, 1}$
 given $\Predvar = \predvar$,
 because adding the constant $\truemeanf{\predvar}$ moves the mean of a [normal distribution](random-variables.qmd#def-normal)
-and leaves its variance unchanged. <!-- check-avoided-words: allow -->
+and leaves its [variance](variance-covariance.qmd#def-variance) unchanged. <!-- check-avoided-words: allow -->
 
 So each assumption implies the other.
 @fig-noise-distribution-shift shows the shift.
@@ -116,7 +116,7 @@ both |>
 
 :::
 
-The [conditional densities](random-variables.qmd#def-cond-distribution) of the outcome, and of the noise, given three values of the input.
+The [conditional densities](random-variables.qmd#def-cond-distribution) of the [outcome](#def-outcome), and of the [noise](variance-covariance.qmd#rem-conditional-marginal-noise), given three values of the [input](#def-input).
 Moving each outcome curve left by its [conditional mean](expectation.qmd#def-cond-expectation) lays it exactly on the noise curve,
 which is the same for every value of the input.
 :::
