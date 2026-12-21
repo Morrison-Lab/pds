@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 01:05:11 (PST)
+Last modified: 2026-12-21 01:29:04 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -835,20 +835,20 @@ Last modified: 2026-12-21 01:05:11 (PST)
 
 # 3 Independent noise plus a random variable
 
-## Additive noise model
+## Additive noise decomposition
 
 > **NOTE:**
 >
-> **Definition 14 (Additive noise model)** For [random variables](random-variables.llms.md#def-random-variable) $Y$ and $X$, the **additive noise model** expresses the [outcome](#def-outcome) $Y$ as its [conditional expectation](expectation.llms.md#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ given $X$ plus the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $\varepsilon= Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ [\[6\]](#ref-wikipedia_additive_noise), [\[7\]](#ref-wiktionary_model):
+> **Definition 14 (Additive noise decomposition)** For [random variables](random-variables.llms.md#def-random-variable) $Y$ and $X$, the **additive noise decomposition** expresses the [outcome](#def-outcome) $Y$ as its [conditional expectation](expectation.llms.md#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ given $X$ plus the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $\varepsilon= Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ [\[6\]](#ref-wikipedia_additive_noise), [\[7\]](#ref-wiktionary_decomposition):
 >
 > $$Y= {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} + \varepsilon
 > \tag{3}$$
 
 > **NOTE:**
 >
-> **Example 23 (Additive noise model for a line)**
+> **Example 23 (Additive noise decomposition for a line)**
 >
-> Suppose ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} = 1 + 2X$. Given $X= 3$, the [conditional expectation](expectation.llms.md#def-cond-expectation) is $1 + 2 \cdot 3 = 7$, so an [outcome](#def-outcome) of $Y= 8$ has [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $\varepsilon= 8 - 7 = 1$, and $8 = 7 + 1$ is [Equation 3](#eq-additive-noise-model) at that outcome.
+> Suppose ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} = 1 + 2X$. Given $X= 3$, the [conditional expectation](expectation.llms.md#def-cond-expectation) is $1 + 2 \cdot 3 = 7$, so an [outcome](#def-outcome) of $Y= 8$ has [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $\varepsilon= 8 - 7 = 1$, and $8 = 7 + 1$ is [Equation 3](#eq-additive-noise-decomposition) at that outcome.
 
 Because the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) is measured from that [conditional expectation](expectation.llms.md#def-cond-expectation), it has [mean](expectation.llms.md#def-expectation) zero given every value of $X$ by definition, as [the remark on noise given a covariate or value](variance-covariance.llms.md#rem-noise-given-covariate-or-value) shows. A model assumes something about the noise’s [variance](variance-covariance.llms.md#def-variance) or [distribution](random-variables.llms.md#def-distribution), such as a constant variance $\sigma^2$, and never about its mean.
 
@@ -1077,7 +1077,7 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 - [Definition 11 (Squared-error risk (expected prediction error))](#def-squared-error-risk)
 - [Definition 12 (Residual risk (irreducible risk))](#def-irreducible-risk)
 - [Definition 13 (Reducible risk)](#def-reducible-risk)
-- [Definition 14 (Additive noise model)](#def-additive-noise-model)
+- [Definition 14 (Additive noise decomposition)](#def-additive-noise-decomposition)
 
 # References
 
@@ -1107,6 +1107,6 @@ Wikipedia contributors, “Additive noise — Wikipedia, the free encyclopedia.�
 
 \[7\]
 
-Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
+Wiktionary contributors, “Decomposition — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/decomposition>
 
 Back to top

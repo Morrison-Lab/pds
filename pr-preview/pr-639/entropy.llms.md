@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 01:05:11 (PST)
+Last modified: 2026-12-21 01:29:04 (PST)
 
 # 1 Entropy and cross-entropy
 

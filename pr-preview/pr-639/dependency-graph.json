@@ -2418,12 +2418,12 @@
    "position": 3
   },
   {
-   "id": "pds/loss-risk#def-additive-noise-model",
+   "id": "pds/loss-risk#def-additive-noise-decomposition",
    "site": "pds",
    "page": "loss-risk",
-   "div": "def-additive-noise-model",
+   "div": "def-additive-noise-decomposition",
    "kind": "def",
-   "title": "Additive noise model",
+   "title": "Additive noise decomposition",
    "external": false,
    "position": 23
   },
@@ -6172,15 +6172,15 @@
    "pds/loss-risk#def-prediction"
   ],
   [
-   "pds/loss-risk#def-additive-noise-model",
+   "pds/loss-risk#def-additive-noise-decomposition",
    "pds/expectation#def-cond-expectation"
   ],
   [
-   "pds/loss-risk#def-additive-noise-model",
+   "pds/loss-risk#def-additive-noise-decomposition",
    "pds/loss-risk#def-outcome"
   ],
   [
-   "pds/loss-risk#def-additive-noise-model",
+   "pds/loss-risk#def-additive-noise-decomposition",
    "pds/random-variables#def-random-variable"
   ],
   [
