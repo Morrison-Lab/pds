@@ -6166,6 +6166,14 @@
    "pds/loss-risk#def-prediction"
   ],
   [
+   "pds/loss-risk#def-loss-function",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/loss-risk#def-loss-function",
+   "pds/random-variables#def-realization"
+  ],
+  [
    "pds/loss-risk#def-new-observation",
    "pds/independence#def-indpt"
   ],

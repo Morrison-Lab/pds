@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-20 02:47:11 (PST)
+Last modified: 2026-12-20 17:19:54 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -36,7 +36,7 @@ Last modified: 2026-12-20 02:47:11 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Loss function)** A **loss function** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $L$ from [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(y, \hat y)$ to $[0, \infty)$ whose [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) ${L\mathopen{}\left(y, \hat y\right)\mathclose{}}$ is the cost of [predicting](#def-prediction) $\hat y$ when the true value is $y$ [\[1\]](#ref-wikipedia_loss_function).
+> **Definition 2 (Loss function)** A **loss function** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $L$ from [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(y, \hat{y})$ of an [observed value](random-variables.llms.md#def-realization) $y\in \mathfrak{Y}$ of the [random variable](random-variables.llms.md#def-random-variable) being predicted and a [prediction](#def-prediction) $\hat{y}\in \hat{\mathfrak{Y}}$ of it, to $[0, \infty)$, where $\mathfrak{Y}$ is the set of possible values of the random variable and $\hat{\mathfrak{Y}}$ is the set of possible predictions, whose [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) ${L\mathopen{}\left(y, \hat{y}\right)\mathclose{}}$ is the cost of [predicting](#def-prediction) $\hat{y}$ when the observed value is $y$ [\[1\]](#ref-wikipedia_loss_function), [\[2\]](#ref-wiktionary_loss_function).
 
 > **NOTE:**
 >
@@ -76,11 +76,11 @@ Last modified: 2026-12-20 02:47:11 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Squared error loss is the most common choice). Hastie et al. [\[2, p. 18\]](#ref-hastie2009elements) call squared error loss “by far the most common and convenient” choice.
+> *Remark 2* (Squared error loss is the most common choice). Hastie et al. [\[3, p. 18\]](#ref-hastie2009elements) call squared error loss “by far the most common and convenient” choice.
 
 > **NOTE:**
 >
-> **Definition 5 (Risk (expected loss))** For a random variable $Y$ and a [prediction](#def-prediction) $\hat y$ (a constant, or a function $g(X)$ of a random input $X$), the **risk** is the [expectation](expectation.llms.md#def-expectation) of the [loss](#def-loss-function) [\[3\]](#ref-wikipedia_risk_function):
+> **Definition 5 (Risk (expected loss))** For a random variable $Y$ and a [prediction](#def-prediction) $\hat y$ (a constant, or a function $g(X)$ of a random input $X$), the **risk** is the [expectation](expectation.llms.md#def-expectation) of the [loss](#def-loss-function) [\[4\]](#ref-wikipedia_risk_function):
 >
 > $$R \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[L(Y, \hat y)\right]\mathclose{}}$$
 
@@ -165,7 +165,7 @@ Last modified: 2026-12-20 02:47:11 (PST)
 > &= 2.
 > \end{aligned}$$
 >
-> Only $c = 2$ has the smallest squared error risk. Under squared error loss, the prediction function that minimizes risk is the conditional mean ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$, proved below ([Theorem 2](#thm-best-predictor)). Hastie et al. [\[2, p. 20\]](#ref-hastie2009elements) state that, for absolute error loss, the best prediction function is the conditional median instead of the conditional mean. This statement is given here without proof.
+> Only $c = 2$ has the smallest squared error risk. Under squared error loss, the prediction function that minimizes risk is the conditional mean ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$, proved below ([Theorem 2](#thm-best-predictor)). Hastie et al. [\[3, p. 20\]](#ref-hastie2009elements) state that, for absolute error loss, the best prediction function is the conditional median instead of the conditional mean. This statement is given here without proof.
 
 > **NOTE:**
 >
@@ -299,7 +299,7 @@ Last modified: 2026-12-20 02:47:11 (PST)
 
 > **NOTE:**
 >
-> **Definition 11 (Squared-error risk (expected prediction error))** The **squared-error risk** of a [prediction function](#def-prediction-function) $m$, also called its **expected prediction error** [\[2, p. 18\]](#ref-hastie2009elements), is the expected square of its [prediction error](#def-prediction-error):
+> **Definition 11 (Squared-error risk (expected prediction error))** The **squared-error risk** of a [prediction function](#def-prediction-function) $m$, also called its **expected prediction error** [\[3, p. 18\]](#ref-hastie2009elements), is the expected square of its [prediction error](#def-prediction-error):
 >
 > $${R\mathopen{}\left(m\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(m\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
 
@@ -469,7 +469,7 @@ Last modified: 2026-12-20 02:47:11 (PST)
 
 > **NOTE:**
 >
-> *Remark 7* (The residual risk does not depend on the prediction function). The [residual risk](#def-irreducible-risk) depends only on the [joint distribution](random-variables.llms.md#def-joint-distribution) of $(X, Y)$ and not on the prediction function $m$, so no choice of $m$ can achieve a smaller risk. It is the minimum only among [prediction functions](#def-prediction-function) of the given $X$: the [outcome](#def-outcome) may also depend on variables that $X$ leaves out, and those variables are part of the unexplained variation $Y- {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$. Measuring one of them and adding it to the variables in $X$ can lower the residual risk, as in [Example 17](#exm-irreducible-risk-added-predictor). [\[4, Sec. 2.1.1\]](#ref-james2021islr2e), p. 18 makes the same point: the error term “may contain unmeasured variables that are useful in predicting \[$Y$\]”.
+> *Remark 7* (The residual risk does not depend on the prediction function). The [residual risk](#def-irreducible-risk) depends only on the [joint distribution](random-variables.llms.md#def-joint-distribution) of $(X, Y)$ and not on the prediction function $m$, so no choice of $m$ can achieve a smaller risk. It is the minimum only among [prediction functions](#def-prediction-function) of the given $X$: the [outcome](#def-outcome) may also depend on variables that $X$ leaves out, and those variables are part of the unexplained variation $Y- {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$. Measuring one of them and adding it to the variables in $X$ can lower the residual risk, as in [Example 17](#exm-irreducible-risk-added-predictor). [\[5, Sec. 2.1.1\]](#ref-james2021islr2e), p. 18 makes the same point: the error term “may contain unmeasured variables that are useful in predicting \[$Y$\]”.
 
 > **NOTE:**
 >
@@ -528,11 +528,11 @@ Last modified: 2026-12-20 02:47:11 (PST)
 
 > **NOTE:**
 >
-> *Remark*. This characterization of the best predictor under squared error loss follows Hastie et al. [\[2, Sec. 2.4\]](#ref-hastie2009elements), eq. 2.11. The risk identity in [Theorem 1](#thm-risk-decomposition)
+> *Remark*. This characterization of the best predictor under squared error loss follows Hastie et al. [\[3, Sec. 2.4\]](#ref-hastie2009elements), eq. 2.11. The risk identity in [Theorem 1](#thm-risk-decomposition)
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
 >
-> shows that the total squared-error risk is the sum of the residual risk ([Definition 12](#def-irreducible-risk)) and the reducible risk ([Definition 13](#def-reducible-risk)). James et al. [\[4, Sec. 2.1.1\]](#ref-james2021islr2e), pp. 18–19 calls the squared difference between a [prediction function](#def-prediction-function) and the [conditional mean](expectation.llms.md#def-cond-expectation-function) the “reducible error”.
+> shows that the total squared-error risk is the sum of the residual risk ([Definition 12](#def-irreducible-risk)) and the reducible risk ([Definition 13](#def-reducible-risk)). James et al. [\[5, Sec. 2.1.1\]](#ref-james2021islr2e), pp. 18–19 calls the squared difference between a [prediction function](#def-prediction-function) and the [conditional mean](expectation.llms.md#def-cond-expectation-function) the “reducible error”.
 
 > **NOTE:**
 >
@@ -984,13 +984,17 @@ Wikipedia contributors, “Loss function — Wikipedia, the free encyclopedia.�
 
 \[2\]
 
-T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
+Wiktionary contributors, “Loss function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/loss_function>
 
 \[3\]
 
-Wikipedia contributors, “Risk function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Risk_function>
+T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
 
 \[4\]
+
+Wikipedia contributors, “Risk function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Risk_function>
+
+\[5\]
 
 G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 
