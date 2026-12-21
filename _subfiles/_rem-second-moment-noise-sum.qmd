@@ -1,8 +1,15 @@
 ::: {#rem-second-moment-noise-sum}
 
-#### The second moment of noise plus a random variable gives the bias, variance and noise decomposition
+#### Link to the bias, variance, and noise decomposition
 
-When $\Rvar$ is the difference between the true mean and a prediction, the second moment of the prediction error is the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) plus the variance and squared bias of the prediction,
-which is the [bias, variance and noise decomposition](https://morrison-lab.github.io/sds/model-validation.html#thm-epe-decomposition) of the statistics notes.
+Let $\noise$ be the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) in a new [outcome](#def-outcome),
+and let $\Rvar$ be the difference between the true mean and a [prediction](#def-prediction) of that outcome,
+where the prediction is independent of $\noise$.
+Then @thm-second-moment-noise-sum gives the expected squared [prediction error](#def-prediction-error)
+as the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error)
+plus the [variance](variance-covariance.qmd#def-variance) of the prediction
+plus the squared [bias](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-bias) of the prediction.
+The [bias, variance, and noise decomposition](https://morrison-lab.github.io/sds/model-validation.html#thm-epe-decomposition) states this in full,
+with the training data that the prediction depends on.
 
 :::
