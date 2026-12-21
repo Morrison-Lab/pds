@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 02:36:45 (PST)
+Last modified: 2026-12-21 03:18:56 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -839,7 +839,7 @@ Last modified: 2026-12-21 02:36:45 (PST)
 
 > **NOTE:**
 >
-> **Definition 14 (Additive noise decomposition)** For [random variables](random-variables.llms.md#def-random-variable) $Y$ and $X$, the **additive noise decomposition** expresses the [outcome](#def-outcome) $Y$ as its [conditional expectation](expectation.llms.md#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ given $X$ plus the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $\varepsilon= Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ [\[6\]](#ref-wiktionary_decomposition):
+> **Definition 14 (Additive noise decomposition)** For [random variables](random-variables.llms.md#def-random-variable) $Y$ and $X$, the **additive noise decomposition** expresses the [outcome](#def-outcome) $Y$ as its [conditional expectation](expectation.llms.md#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ given $X$ plus the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $\varepsilon= Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ [\[6\]](#ref-wikipedia_additive_noise), [\[7\]](#ref-wiktionary_decomposition):
 >
 > $$Y= {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} + \varepsilon
 > \tag{3}$$
@@ -981,6 +981,10 @@ Wikipedia contributors, “Risk function — Wikipedia, the free encyclopedia.�
 G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 
 \[6\]
+
+Wikipedia contributors, “Additive noise — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Additive_noise>
+
+\[7\]
 
 Wiktionary contributors, “Decomposition — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/decomposition>
 
