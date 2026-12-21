@@ -2,12 +2,14 @@
 #### Loss function
 
 A **loss function** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\loss$
-from [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(\outvar, \hy)$
-of an observed [outcome](#def-outcome) $\outvar \in \mathcal{Y}$ and a [prediction](#def-prediction) $\hy \in \est{\mathcal{Y}}$,
-where $\mathcal{Y}$ is the set of possible outcomes and $\est{\mathcal{Y}}$ is the set of possible predictions,
-to $[0, \infty)$
-whose [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) $\lossf{\outvar, \hy}$ is the cost of [predicting](#def-prediction) $\hy$
-when the observed outcome is $\outvar$
+from [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(\outvar, \eoutvar)$
+of an observed value $\outvar \in \Outspace$ of the [random variable](random-variables.qmd#def-random-variable) being predicted
+and a [prediction](#def-prediction) $\eoutvar \in \Predspace$ of it,
+to $[0, \infty)$,
+where $\Outspace$ is the set of possible values of the random variable
+and $\Predspace$ is the set of possible predictions,
+whose [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) $\lossf{\outvar, \eoutvar}$ is the cost of [predicting](#def-prediction) $\eoutvar$
+when the observed value is $\outvar$
 [@wikipedia_loss_function].
 
 :::
