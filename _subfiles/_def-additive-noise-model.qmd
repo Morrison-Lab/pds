@@ -1,0 +1,12 @@
+::: {#def-additive-noise-model}
+
+#### Additive noise model
+
+For [random variables](random-variables.qmd#def-random-variable) $\Outvar$ and $\Predvar$,
+the **additive noise model** writes the [outcome](#def-outcome) $\Outvar$ as its [conditional expectation](expectation.qmd#def-cond-expectation) given $\Predvar$ plus the [conditional noise](variance-covariance.qmd#rem-conditional-marginal-noise) $\Noise = \Outvar - \condE{\Outvar}{\Predvar}$:
+
+$$
+\Outvar = \condE{\Outvar}{\Predvar} + \Noise
+$$ {#eq-additive-noise-model}
+
+:::
