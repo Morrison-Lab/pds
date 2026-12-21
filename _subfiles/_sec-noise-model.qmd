@@ -1,8 +1,8 @@
-## Additive noise model {#sec-noise-model .unnumbered}
+## Additive noise decomposition {#sec-noise-model .unnumbered}
 
-{{< include pds/_subfiles/_def-additive-noise-model.qmd >}}
+{{< include pds/_subfiles/_def-additive-noise-decomposition.qmd >}}
 
-{{< include pds/_subfiles/_exm-additive-noise-model.qmd >}}
+{{< include pds/_subfiles/_exm-additive-noise-decomposition.qmd >}}
 
 Because the [noise](variance-covariance.qmd#rem-conditional-marginal-noise) is measured from that [conditional expectation](expectation.qmd#def-cond-expectation),
 it has [mean](expectation.qmd#def-expectation) zero given every value of $\Predvar$ by definition,
