@@ -1,0 +1,124 @@
+::: {#exm-noise-distribution-shift}
+
+#### A Gaussian outcome has Gaussian noise
+
+Let $\truemeanf{\predvar} = 1 + 2\predvar$,
+and suppose that given $\Predvar = \predvar$
+the outcome $\Outvar$ has the [Gaussian distribution](random-variables.qmd#def-normal) $\ndist{\truemeanf{\predvar}, 1}$.
+By @thm-noise-distribution-shift,
+the noise's conditional [distribution function](random-variables.qmd#def-cdf) at $\noise$
+is the outcome's at $\truemeanf{\predvar} + \noise$,
+which is the [standard normal distribution](random-variables.qmd#def-normal) function at $\noise$
+for every $\predvar$. <!-- check-avoided-words: allow -->
+So the noise has the [standard normal distribution](random-variables.qmd#def-normal)
+given every value of $\Predvar$. <!-- check-avoided-words: allow -->
+Conversely, if the noise has that distribution given every value of $\Predvar$,
+then the converse in @thm-noise-distribution-shift says
+$\Outvar = \truemeanf{\Predvar} + \Noise$ has the distribution $\ndist{\truemeanf{\predvar}, 1}$
+given $\Predvar = \predvar$,
+because adding the constant $\truemeanf{\predvar}$ moves the mean of a [normal distribution](random-variables.qmd#def-normal)
+and leaves its variance unchanged. <!-- check-avoided-words: allow -->
+
+So each assumption implies the other.
+@fig-noise-distribution-shift shows the shift.
+
+::: {#fig-noise-distribution-shift}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: noise-distribution-shift-py
+#| code-fold: true
+#| code-summary: "Code: plot the density of the outcome and of the noise at three values of the input"
+#| fig-alt: "Two panels side by side. The left panel shows three bell curves of the outcome, centered at 1, 3 and 5, one for each input value 0, 1 and 2. The right panel shows the noise: the same three curves, each moved to be centered at 0, so that they lie exactly on top of one another."
+import numpy as np
+import matplotlib.pyplot as plt
+
+inputs = [0, 1, 2]
+colors = ["#1f77b4", "#ff7f0e", "#2ca02c"]
+values = np.linspace(-4, 8, 400)
+
+
+def normal_density(z):
+    return np.exp(-(z**2) / 2) / np.sqrt(2 * np.pi)
+
+
+fig, axes = plt.subplots(1, 2, figsize=(7, 3.5), sharey=True, layout="constrained")
+for x, color in zip(inputs, colors):
+    mean = 1 + 2 * x
+    axes[0].plot(values, normal_density(values - mean), color=color, label=f"x = {x}")
+    axes[1].plot(values - mean, normal_density(values - mean), color=color, linestyle="--")
+axes[0].set_title("outcome given x")
+axes[1].set_title("noise given x")
+axes[0].set_xlabel("outcome")
+axes[1].set_xlabel("noise")
+axes[0].set_ylabel("density")
+axes[0].legend()
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: noise-distribution-shift-r-alt
+#| include: false
+fig_alt <- paste(
+  "Two panels side by side.",
+  "The left panel shows three bell curves of the outcome,",
+  "centered at 1, 3 and 5, one for each input value 0, 1 and 2.",
+  "The right panel shows the noise:",
+  "the same three curves, each moved to be centered at 0,",
+  "so that they lie exactly on top of one another."
+)
+```
+
+```{r}
+#| label: noise-distribution-shift-r
+#| code-fold: true
+#| code-summary: "Code: plot the outcome and noise densities"
+#| fig-alt: !expr fig_alt
+#| fig-width: 7
+#| fig-height: 3.5
+inputs <- dplyr::tibble(x = c(0, 1, 2))
+grid <- dplyr::tibble(value = seq(-4, 8, length.out = 400))
+curves <- dplyr::cross_join(inputs, grid)
+curves <- dplyr::mutate(curves, mean = 1 + 2 * x, density = dnorm(value - mean))
+outcome_curves <- dplyr::transmute(
+  curves,
+  x = factor(x),
+  `outcome or noise` = value,
+  density,
+  quantity = "outcome given x"
+)
+noise_curves <- dplyr::transmute(
+  curves,
+  x = factor(x),
+  `outcome or noise` = value - mean,
+  density,
+  quantity = "noise given x"
+)
+both <- dplyr::bind_rows(outcome_curves, noise_curves)
+quantity_order <- c("outcome given x", "noise given x")
+both <- dplyr::mutate(
+  both,
+  quantity = factor(quantity, levels = quantity_order)
+)
+
+both |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `outcome or noise`, y = density, colour = x) +
+  ggplot2::geom_line() +
+  ggplot2::facet_wrap(ggplot2::vars(quantity)) +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+The [conditional densities](random-variables.qmd#def-cond-distribution) of the outcome, and of the noise, given three values of the input.
+Moving each outcome curve left by its [conditional mean](expectation.qmd#def-cond-expectation) lays it exactly on the noise curve,
+which is the same for every value of the input.
+:::
+
+:::
