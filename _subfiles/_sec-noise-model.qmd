@@ -1,9 +1,31 @@
 ## Additive noise model {#sec-noise-model .unnumbered}
 
-For [random variables](random-variables.qmd#def-random-variable) $\Outvar$ and $\Predvar$, let $\Noise = \Outvar - \condE{\Outvar}{\Predvar}$ be the [conditional noise](variance-covariance.qmd#rem-conditional-marginal-noise) of $\Outvar$.
-Rearranging gives the additive noise model,
-$\Outvar = \condE{\Outvar}{\Predvar} + \Noise$:
-the [outcome](#def-outcome) is its [conditional expectation](expectation.qmd#def-cond-expectation) given $\Predvar$ plus noise.
+::: {#def-additive-noise-model}
+
+#### Additive noise model
+
+For [random variables](random-variables.qmd#def-random-variable) $\Outvar$ and $\Predvar$,
+the **additive noise model** writes the [outcome](#def-outcome) $\Outvar$ as its [conditional expectation](expectation.qmd#def-cond-expectation) given $\Predvar$ plus the [conditional noise](variance-covariance.qmd#rem-conditional-marginal-noise) $\Noise = \Outvar - \condE{\Outvar}{\Predvar}$:
+
+$$
+\Outvar = \condE{\Outvar}{\Predvar} + \Noise
+$$ {#eq-additive-noise-model}
+
+:::
+
+::: {#exm-additive-noise-model}
+
+#### Additive noise model for a line
+
+<!-- no-figure: one arithmetic check at a single input value -->
+Suppose $\condE{\Outvar}{\Predvar} = 1 + 2\Predvar$.
+Given $\Predvar = 3$,
+the conditional expectation is $1 + 2 \cdot 3 = 7$,
+so an outcome of $\Outvar = 8$ has noise $\Noise = 8 - 7 = 1$,
+and $8 = 7 + 1$ is @eq-additive-noise-model at that outcome.
+
+:::
+
 Because the noise is measured from that conditional expectation,
 it has [mean](expectation.qmd#def-expectation) zero given every value of $\Predvar$ by definition,
 as [the remark on noise given a covariate or value](variance-covariance.qmd#rem-noise-given-covariate-or-value) shows.
