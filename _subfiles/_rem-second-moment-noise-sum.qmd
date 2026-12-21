@@ -4,8 +4,8 @@
 
 Let $\noise$ be the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) in a new [outcome](#def-outcome),
 and let $\Rvar$ be the difference between the true mean and a [prediction](#def-prediction) of that outcome,
-where the prediction is independent of $\noise$.
-Then @thm-second-moment-noise-sum gives the expected squared [prediction error](#def-prediction-error)
+where the prediction is [independent](independence.qmd#def-indpt) of $\noise$.
+Then @thm-second-moment-noise-sum gives the [expected](expectation.qmd#def-expectation) squared [prediction error](#def-prediction-error)
 as the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error)
 plus the [variance](variance-covariance.qmd#def-variance) of the prediction
 plus the squared [bias](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-bias) of the prediction.
