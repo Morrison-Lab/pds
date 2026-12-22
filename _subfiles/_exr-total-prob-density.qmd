@@ -1,0 +1,17 @@
+::: {#exr-total-prob-density}
+
+#### Combining two conditional densities
+<!-- check-literal-math-letters: ignore-file -->
+<!-- B is the pds letter for a set of values, and d is the differential. -->
+
+Let $\vX$ be a [random vector](#def-random-vector) with $\ncols$ entries,
+and let $\Outvar$ be a [random variable](random-variables.qmd#def-random-variable)
+that equals $0$ or $1$, <!-- check-term-links: allow: this is equality of numbers, and the defined term is equality of matrices -->
+each with positive [probability](probability-basics.qmd#def-probability).
+Suppose that $\vX$ has a [conditional density](random-variables.qmd#def-cond-density) $\p(\vX = \vx \given \Outvar = \outvar)$ for each $\outvar \in \set{0, 1}$.
+
+Write $\Pr(\vX \in B)$, for a [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $B \subseteq \reals^{\ncols}$,
+as one [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $B$.
+What is the [density](random-variables.qmd#def-density-measure) of $\vX$?
+
+:::

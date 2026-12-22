@@ -1,0 +1,116 @@
+:::{#exm-total-prob-density}
+#### A coin flip chooses one of two squares
+
+Flip a fair coin, and let $\Outvar = 1$ if it lands heads and $\Outvar = 0$ if it lands tails.
+Then choose a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\vX$ of the plane
+from the [uniform distribution](random-variables.qmd#def-uniform-set) on a [square](https://en.wikipedia.org/wiki/Square) with one corner at the origin:
+
+- if $\Outvar = 0$, the square $[0, 1] \times [0, 1]$, which has area $1$, and
+- if $\Outvar = 1$, the square $[0, 2] \times [0, 2]$, which has area $4$.
+
+Inside its square, each [conditional density](random-variables.qmd#def-cond-density) is $1$ divided by the square's area.
+Outside its square, it is $0$:
+
+$$
+\ba
+\p(\vX = \vx \given \Outvar = 0) &= 1, && \vx \in [0, 1] \times [0, 1] \\
+\p(\vX = \vx \given \Outvar = 1) &= \tfrac{1}{4}, && \vx \in [0, 2] \times [0, 2]
+\ea
+$$ {#eq-exm-total-prob-density-given}
+
+Every $\vx$ in the small square is in both squares.
+So, by @cor-total-prob-density,
+the [density](random-variables.qmd#def-density-measure) of $\vX$ there is:
+
+$$
+\ba
+\p(\vX = \vx)
+&= \p(\vX = \vx \given \Outvar = 0)\,\P(\Outvar = 0)
+&& \text{(weighted sum)} \\
+&\quad + \p(\vX = \vx \given \Outvar = 1)\,\P(\Outvar = 1)
+&& \\
+&= 1 \cd \tfrac{1}{2} + \tfrac{1}{4} \cd \tfrac{1}{2}
+&& \text{(substitute)} \\
+&= \tfrac{1}{2} + \tfrac{1}{8}
+&& \text{(multiply)} \\
+&= \tfrac{5}{8}
+&& \text{(add)}
+\ea
+$$ {#eq-exm-total-prob-density-inner}
+
+In the rest of the large square, the conditional density given $\Outvar = 0$ is $0$, so there:
+
+$$
+\ba
+\p(\vX = \vx)
+&= 0 \cd \tfrac{1}{2} + \tfrac{1}{4} \cd \tfrac{1}{2}
+&& \text{(weighted sum)} \\
+&= \tfrac{1}{8}
+&& \text{(multiply and add)}
+\ea
+$$ {#eq-exm-total-prob-density-outer}
+
+Outside the large square, both conditional densities are $0$, so the density of $\vX$ is $0$.
+
+@fig-total-prob-density shows the two conditional densities and the density of $\vX$, with darker shading for a higher density.
+The small square has area $1$ and the rest of the large square has area $3$,
+so the density of $\vX$ integrates to $\tfrac{5}{8} \cd 1 + \tfrac{1}{8} \cd 3 = 1$.
+
+```{r}
+#| label: fig-total-prob-density
+#| fig-cap: >-
+#|   The density of the chosen point given each result of the coin flip,
+#|   and its density when the result is not given
+#| fig-alt: >-
+#|   Three panels, each showing the plane from 0 to 2 on both axes.
+#|   Given tails, the density is 1 on the unit square.
+#|   Given heads, the density is 1/4 on the whole 2-by-2 square.
+#|   With the flip not given, the density is 5/8 on the unit square
+#|   and 1/8 on the rest of the 2-by-2 square.
+#| fig-width: 8
+#| fig-height: 3.4
+#| code-fold: true
+
+panel_names <-
+  c("given tails (Y = 0)", "given heads (Y = 1)", "flip not given")
+
+squares <-
+  dplyr::tribble(
+    ~panel, ~side, ~density, ~density_label, ~label_at,
+    "given tails (Y = 0)", 1, 1, "1", 0.5,
+    "given heads (Y = 1)", 2, 1 / 4, "1/4", 1,
+    "flip not given", 2, 1 / 8, "1/8", 1.5,
+    "flip not given", 1, 5 / 8, "5/8", 0.5
+  ) |>
+  dplyr::mutate(
+    panel = factor(panel, levels = panel_names),
+    `first coordinate of the point` = label_at,
+    `second coordinate of the point` = label_at
+  )
+
+density_limits <- c(0, 1)
+
+squares_plot <-
+  squares |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `first coordinate of the point`,
+    y = `second coordinate of the point`,
+    xmin = 0, xmax = side,
+    ymin = 0, ymax = side,
+    fill = density,
+    label = density_label
+  ) +
+  ggplot2::geom_rect(color = "black") +
+  ggplot2::geom_label(fill = "white") +
+  ggplot2::facet_wrap(ggplot2::vars(panel)) +
+  ggplot2::scale_fill_gradient(
+    low = "white", high = "steelblue",
+    limits = density_limits, guide = "none"
+  ) +
+  ggplot2::coord_equal()
+
+print(squares_plot)
+```
+
+:::

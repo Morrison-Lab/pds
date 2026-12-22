@@ -1,0 +1,31 @@
+::: {#sol-total-prob-density}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- B is the pds letter for a set of values, and d is the differential. -->
+
+Split the [event](probability-basics.qmd#def-event) $\set{\vX \in B}$ by the value of $\Outvar$,
+and then write each [conditional probability](probability-basics.qmd#def-conditional-prob) as an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral):
+
+$$
+\ba
+\Pr(\vX \in B)
+&= \sum_{\outvar = 0}^{1} \Pr(\vX \in B,\, \Outvar = \outvar)
+&& \text{(law of total probability)} \\
+&= \sum_{\outvar = 0}^{1} \condPr{\vX \in B}{\Outvar = \outvar}\,\P(\Outvar = \outvar)
+&& \text{(conditional probability)} \\
+&= \sum_{\outvar = 0}^{1} \paren{\int_B \p(\vX = \vx \given \Outvar = \outvar)\,d\vx}\,\P(\Outvar = \outvar)
+&& \text{(conditional density)} \\
+&= \sum_{\outvar = 0}^{1} \int_B \p(\vX = \vx \given \Outvar = \outvar)\,\P(\Outvar = \outvar)\,d\vx
+&& \text{(constant factor)} \\
+&= \int_B \sum_{\outvar = 0}^{1} \p(\vX = \vx \given \Outvar = \outvar)\,\P(\Outvar = \outvar)\,d\vx
+&& \text{(add the two integrals)}
+\ea
+$$ {#eq-sol-total-prob-density}
+
+The last [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is nonnegative and [measurable](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function),
+and its integral over each $B$ is $\Pr(\vX \in B)$,
+so it is a [density](random-variables.qmd#def-density-measure) of $\vX$:
+the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average)
+of the two [conditional densities](random-variables.qmd#def-cond-density),
+with the [probabilities](probability-basics.qmd#def-probability) of the two values of $\Outvar$ as the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average).
+
+:::
