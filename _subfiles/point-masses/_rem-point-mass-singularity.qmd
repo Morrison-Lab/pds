@@ -8,7 +8,7 @@ A positive mass in a region of zero volume can be thought of as having infinite 
 
 A [point mass](#def-point-mass) does the same with [probability](probability-basics.qmd#def-probability).
 It puts a probability of $1$ on a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of length $0$.
-The narrowing [densities](random-variables.qmd#def-pdf) in @exm-narrowing-uniform show the density [growing without bound](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-diverges-to-infinity) as their probability closes in on one point.
+The narrowing [densities](random-variables.qmd#def-pdf) in @exm-narrowing-uniform show the density [growing without bound](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-diverges-to-infinity) as their probability closes in on one value.
 By @thm-discrete-point-masses,
 a [discrete distribution](random-variables.qmd#def-discrete-rv) has one such singularity at each value of positive probability.
 

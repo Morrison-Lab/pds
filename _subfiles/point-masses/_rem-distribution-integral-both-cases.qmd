@@ -7,6 +7,6 @@ It does not need a [density with respect to](random-variables.qmd#def-density-me
 which a [discrete random variable](random-variables.qmd#def-discrete-rv) does not have.
 For a [point mass](#def-point-mass) at $c$,
 all of the [probability](probability-basics.qmd#def-probability) sits at $c$,
-so the integral is $g(c)$.
+so the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) is $g(c)$.
 
 :::
