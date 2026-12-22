@@ -7,7 +7,6 @@ whose results are [independent](#def-indpt),
 and let $X_1$, $X_2$, $X_3$, and $X_4$ indicate heads.
 Let $Y = X_1 + X_2$ and $Z = X_3 + X_4$.
 
-Find $\P(Y = 1, Z = 2)$,
-and compare it with $\P(Y = 1)\,\P(Z = 2)$.
+Does $\P(Y = 1, Z = 2)$ equal $\P(Y = 1)\,\P(Z = 2)$?
 
 :::

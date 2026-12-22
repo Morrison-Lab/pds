@@ -1,5 +1,7 @@
 ::: {#sol-indpt-groups}
 
+Yes, both are $1/8$.
+
 The [event](probability-basics.qmd#def-event) $\set{Y = 1, Z = 2}$ contains two of the $16$ equally likely [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of flips:
 heads, tails, heads, heads,
 and tails, heads, heads, heads.
@@ -12,8 +14,7 @@ so $\P(Z = 2) = 1/4$.
 Together, $\P(Y = 1)\,\P(Z = 2) = \tfrac{1}{2} \cd \tfrac{1}{4} = \tfrac{1}{8}$,
 the same as the [joint PMF](random-variables.qmd#def-joint-pmf) at $(1, 2)$.
 
-The sequences in the event pair each of the $2$ results that give $Y = 1$
-with each of the $1$ results that give $Z = 2$,
+Each of the $2$ results with $Y = 1$ goes with the $1$ result with $Z = 2$,
 so the count for the event is $2 \cd 1$.
 The proof of @thm-indpt-groups uses the same pairing.
 

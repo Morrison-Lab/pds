@@ -21,19 +21,22 @@ dice_pairs_if <- dplyr::mutate(
   first = factor(first),
   second = factor(second)
 )
+dice_pairs_if <- labelled::set_variable_labels(
+  dice_pairs_if,
+  first = "first roll", second = "second roll"
+)
 dice_colours_if <- c(
   "both indicators are 1" = "#D55E00",
   "other pairs" = "grey40"
 )
 dice_shapes_if <- c("both indicators are 1" = 15, "other pairs" = 1)
-dice_aes_if <- ggplot2::aes(first, second, colour = event, shape = event)
-ggplot2::ggplot(dice_pairs_if, dice_aes_if) +
+dice_pairs_if |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = first, y = second, colour = event, shape = event) +
   ggplot2::geom_point(size = 4) +
   ggplot2::scale_colour_manual(values = dice_colours_if) +
   ggplot2::scale_shape_manual(values = dice_shapes_if) +
-  ggplot2::labs(
-    x = "first roll", y = "second roll", colour = NULL, shape = NULL
-  ) +
+  ggplot2::labs(colour = NULL, shape = NULL) +
   ggplot2::theme(legend.position = "bottom")
 ```
 

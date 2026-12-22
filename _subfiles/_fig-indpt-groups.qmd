@@ -52,13 +52,17 @@ both_ig <- dplyr::mutate(
   given = paste("first mean", first / 5),
   groups = factor(groups, levels = c("rolls 6 to 10", "rolls 4 to 8"))
 )
-bars_aes_ig <- ggplot2::aes(mean, probability)
+both_ig <- labelled::set_variable_labels(
+  both_ig,
+  mean = "mean of the second group", probability = "probability"
+)
 rows_ig <- ggplot2::vars(given)
 columns_ig <- ggplot2::vars(groups)
-ggplot2::ggplot(both_ig, bars_aes_ig) +
+both_ig |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = mean, y = probability) +
   ggplot2::geom_col(fill = "#0072B2", width = 0.15) +
-  ggplot2::facet_grid(rows = rows_ig, cols = columns_ig) +
-  ggplot2::labs(x = "mean of the second group", y = "probability")
+  ggplot2::facet_grid(rows = rows_ig, cols = columns_ig)
 ```
 
 ### Python
