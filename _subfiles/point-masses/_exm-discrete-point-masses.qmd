@@ -15,20 +15,22 @@ with those values as the weights (@fig-discrete-point-masses).
 #|   quarter.
 #| code-fold: true
 
-heads_masses <- tibble::tibble(
-  heads = factor(0:2),
-  weight = c(1, 2, 1) / 4
+heads_masses <- tibble::tribble(
+  ~heads, ~weight,
+  "0", 1 / 4,
+  "1", 1 / 2,
+  "2", 1 / 4
 )
+heads_label <- latex2exp::TeX("Number of heads, $x$")
+weight_label <- latex2exp::TeX("Weight, $f_X(x)$")
 
 masses_plot <-
-  ggplot2::ggplot(heads_masses) +
+  heads_masses |>
+  ggplot2::ggplot() +
   ggplot2::aes(x = heads, y = weight) +
   ggplot2::geom_segment(ggplot2::aes(xend = heads, yend = 0)) +
   ggplot2::geom_point(size = 3) +
-  ggplot2::labs(
-    x = latex2exp::TeX("Number of heads, $x$"),
-    y = latex2exp::TeX("Weight, $f_X(x)$")
-  )
+  ggplot2::labs(x = heads_label, y = weight_label)
 
 print(masses_plot)
 ```

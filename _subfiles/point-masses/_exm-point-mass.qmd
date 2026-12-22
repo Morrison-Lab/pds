@@ -3,7 +3,7 @@
 
 Roll a die that has a $4$ on all six faces,
 and let $X$ be the number rolled.
-Then $X = 4$ on every [outcome](probability-basics.qmd#def-outcome),
+Then $X = 4$ on every [outcome](probability-basics.qmd#def-experiment-outcome),
 so the [distribution](random-variables.qmd#def-distribution) of $X$ is the [point mass](#def-point-mass) at $4$:
 
 $$
@@ -25,20 +25,23 @@ So the whole probability of $1$ arrives in one jump at $4$ (@fig-point-mass-cdf)
 #|   a closed dot.
 #| code-fold: true
 
-die_value <- 4
-cdf_pieces <- tibble::tibble(
-  from = c(1, die_value),
-  to = c(die_value, 7),
-  cdf = c(0, 1)
+cdf_pieces <- tibble::tribble(
+  ~from, ~to, ~cdf,
+  1, 4, 0,
+  4, 7, 1
 )
-jump_ends <- tibble::tibble(
-  t = die_value,
-  cdf = c(0, 1),
-  included = c("no", "yes")
+jump_ends <- tibble::tribble(
+  ~t, ~cdf, ~included,
+  4, 0, "no",
+  4, 1, "yes"
 )
+dot_shapes <- c(no = 1, yes = 16)
+t_label <- latex2exp::TeX("$t$")
+cdf_label <- latex2exp::TeX("$\\Pr(X \\leq t)$")
 
 point_mass_plot <-
-  ggplot2::ggplot(cdf_pieces) +
+  cdf_pieces |>
+  ggplot2::ggplot() +
   ggplot2::geom_segment(
     ggplot2::aes(x = from, xend = to, y = cdf, yend = cdf)
   ) +
@@ -48,11 +51,8 @@ point_mass_plot <-
     size = 3,
     show.legend = FALSE
   ) +
-  ggplot2::scale_shape_manual(values = c(no = 1, yes = 16)) +
-  ggplot2::labs(
-    x = latex2exp::TeX("$t$"),
-    y = latex2exp::TeX("$\\Pr(X \\leq t)$")
-  )
+  ggplot2::scale_shape_manual(values = dot_shapes) +
+  ggplot2::labs(x = t_label, y = cdf_label)
 
 print(point_mass_plot)
 ```

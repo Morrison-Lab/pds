@@ -1,12 +1,17 @@
 ::: {#rem-distribution-integral-both-cases}
 #### One integral covers both discrete and continuous distributions
 
-The [integral against a distribution](random-variables.qmd#def-distribution-integral), $\int_{\reals} g(x) \, \Pr(X \in dx)$,
-uses the [distribution](random-variables.qmd#def-distribution) of $X$ itself.
-It does not need a [density with respect to](random-variables.qmd#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure),
-which a [discrete random variable](random-variables.qmd#def-discrete-rv) does not have.
-For a [point mass](#def-point-mass) at $c$,
-all of the [probability](probability-basics.qmd#def-probability) sits at $c$,
-so the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) is $g(c)$.
+The [integral of a function $g$ against the distribution](random-variables.qmd#def-distribution-integral) of $X$, $\int_{\reals} g(x) \, \Pr(X \in dx)$,
+uses the [distribution](random-variables.qmd#def-distribution) itself.
+So it does not need a [density with respect to](random-variables.qmd#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure),
+and it covers both cases:
+
+- A [discrete](random-variables.qmd#def-discrete-rv) $X$ has none,
+  by @thm-point-probability-no-density,
+  because the [probabilities](probability-basics.qmd#def-probability) $\Pr(X = x)$ add up to $1$ and so cannot all be $0$.
+  Each [point mass](#def-point-mass) contributes the value of $g$ there times its weight,
+  so the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) is $\sum_{x \in \rangef{X}} g(x) \cd f_X(x)$.
+- A [continuous](random-variables.qmd#def-continuous-rv) $X$ with [PDF](random-variables.qmd#def-pdf) $f_X$ has $\Pr(X \in dx) = f_X(x) \, dx$,
+  so the integral is $\int_{\reals} g(x) \cd f_X(x) \, dx$.
 
 :::

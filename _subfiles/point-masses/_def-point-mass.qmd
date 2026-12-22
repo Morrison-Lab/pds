@@ -9,7 +9,8 @@ that assigns [probability](probability-basics.qmd#def-probability) $1$ to every 
 and probability $0$ to every set that does not
 [@wiktionary_point_mass; @wikipedia_dirac_measure].
 In symbols, a [random variable](random-variables.qmd#def-random-variable) $X$ has this distribution when,
-for every set $A$ for which $\set{X \in A}$ is an [event](probability-basics.qmd#def-event):
+for every set $A$ for which $\set{X \in A}$ is an [event](probability-basics.qmd#def-event),
+its probability is the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $c \in A$:
 
 $$
 \Pr(X \in A) = \indicp{c \in A}

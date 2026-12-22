@@ -3,7 +3,7 @@
 
 Let $X$ be a [random variable](random-variables.qmd#def-random-variable) that takes the value $c$, a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), with positive [probability](probability-basics.qmd#def-probability) $\Pr(X = c) > 0$.
 Then the [distribution](random-variables.qmd#def-distribution) of $X$ does not have a [density with respect to](random-variables.qmd#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $\lebesgue$.
-In symbols, every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $f$ fails at some [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A$:
+In symbols, every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $f$ on the [range](random-variables.qmd#def-range) $\rangef{X}$ fails at some [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \rangef{X}$:
 
 $$
 \Pr(X \in A) \ne \int_A f(x) \, d\lebesgue(x)
@@ -14,7 +14,9 @@ $$ {#eq-no-lebesgue-density}
 ::: proof
 
 Suppose that $f$ were a [density](random-variables.qmd#def-density-measure) of the [distribution](random-variables.qmd#def-distribution) of $X$ with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $\lebesgue$.
-Then:
+The value $c$ is in $\rangef{X}$,
+because $\Pr(X = c) > 0$,
+so $f(c)$ is defined and:
 
 $$
 \ba

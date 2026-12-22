@@ -19,8 +19,9 @@ $$ {#eq-narrowing-uniform-height}
 
 The interval has length $2 \smallconst$,
 so the total [probability](probability-basics.qmd#def-probability) is $2 \smallconst \cd \frac{1}{2 \smallconst} = 1$ for every $\smallconst$.
-As $\smallconst \to 0$, the height $\frac{1}{2 \smallconst}$ [grows without bound](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-diverges-to-infinity),
-while the area under the density stays $1$ (@fig-narrowing-uniform).
+Each time $\smallconst$ halves, the height $\frac{1}{2 \smallconst}$ doubles,
+so a small enough $\smallconst$ makes the density as high as we like,
+while the area under it stays $1$ (@fig-narrowing-uniform).
 
 ```{r}
 #| label: fig-narrowing-uniform
@@ -32,6 +33,9 @@ while the area under the density stays $1$ (@fig-narrowing-uniform).
 
 center <- 4
 half_widths <- c(1, 1 / 2, 1 / 4, 1 / 8)
+x_label <- latex2exp::TeX("$x$")
+density_label <- latex2exp::TeX("$f(x)$")
+half_width_label <- latex2exp::TeX("$\\epsilon$")
 
 uniform_outlines <-
   tibble::tibble(half_width = half_widths) |>
@@ -43,25 +47,25 @@ uniform_outlines <-
   dplyr::mutate(half_width = factor(half_width, levels = half_widths))
 
 narrowing_plot <-
-  ggplot2::ggplot(uniform_outlines) +
+  uniform_outlines |>
+  ggplot2::ggplot() +
   ggplot2::aes(x = x, y = density, colour = half_width) +
   ggplot2::geom_path() +
   ggplot2::scale_colour_viridis_d(end = 0.85) +
-  ggplot2::labs(
-    x = latex2exp::TeX("$x$"),
-    y = latex2exp::TeX("$f(x)$"),
-    colour = latex2exp::TeX("$\\epsilon$")
-  ) +
+  ggplot2::labs(x = x_label, y = density_label, colour = half_width_label) +
   ggplot2::theme(legend.position = "bottom")
 
 print(narrowing_plot)
 ```
 
-The [cumulative distribution functions](random-variables.qmd#def-cdf) approach the one of the [point mass](#def-point-mass) at $c$ everywhere except at $c$ itself:
+The [cumulative distribution function](random-variables.qmd#def-cdf) of the [point mass](#def-point-mass) at $c$ is $0$ below $c$ and $1$ from $c$ on.
+As $\smallconst$ shrinks,
+the one of $X$ reaches the same value everywhere except at $c$ itself:
 
 - If $t < c$, then $\Pr(X \le t) = 0$ as soon as $\smallconst \le c - t$.
 - If $t > c$, then $\Pr(X \le t) = 1$ as soon as $\smallconst \le t - c$.
 - At $t = c$, $\Pr(X \le c) = \frac{1}{2}$ for every $\smallconst$,
-  because $c$ is the middle of the interval.
+  because $c$ is the middle of the interval,
+  but the point mass gives $1$ there.
 
 :::

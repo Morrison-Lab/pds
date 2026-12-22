@@ -4,7 +4,7 @@
 <!-- no-figure: one value with probability one; there is no data, curve or model to plot -->
 
 Let $c > 0$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers),
-and let $X$ [take the value $c$](point-masses.qmd#def-point-mass) on every [outcome](probability-basics.qmd#def-outcome).
+and let $X$ take the value $c$ on every [outcome](probability-basics.qmd#def-experiment-outcome).
 Then $\Pr(X \in A) = 1$ for every [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $A$ that contains $c$,
 and $\Pr(X \in A) = 0$ for every set $A$ that does not.
 

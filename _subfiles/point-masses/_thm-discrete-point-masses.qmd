@@ -8,7 +8,7 @@ $$
 \Pr(X \in A) = \sum_{x \in \rangef{X}} f_X(x) \cd \indicp{x \in A}
 $$ {#eq-discrete-point-masses}
 
-Here, $\indicp{x \in A}$ is the [probability](probability-basics.qmd#def-probability) that the [point mass](#def-point-mass) at $x$ gives $A$,
+Here, the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) $\indicp{x \in A}$ is the [probability](probability-basics.qmd#def-probability) that the [point mass](#def-point-mass) at $x$ gives $A$,
 and $f_X(x)$ is the weight of that point mass.
 
 :::
