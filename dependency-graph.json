@@ -798,6 +798,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-even-function"
   },
   {
+   "id": "mds/algebra-polynomials#def-infinite-sum",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-infinite-sum",
+   "kind": "def",
+   "title": "infinite sum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum"
+  },
+  {
    "id": "mds/algebra-polynomials#def-odd-function",
    "site": "mds",
    "page": "algebra-polynomials",
@@ -926,6 +936,16 @@
    "title": "fubini tonelli",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli"
+  },
+  {
+   "id": "mds/calculus-double-integrals#thm-tonelli-measure",
+   "site": "mds",
+   "page": "calculus-double-integrals",
+   "div": "thm-tonelli-measure",
+   "kind": "thm",
+   "title": "tonelli measure",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure"
   },
   {
    "id": "mds/calculus-integration#def-continuous",
@@ -3908,6 +3928,16 @@
    "position": 45
   },
   {
+   "id": "pds/random-vectors#cor-total-prob-density",
+   "site": "pds",
+   "page": "random-vectors",
+   "div": "cor-total-prob-density",
+   "kind": "cor",
+   "title": "A marginal density is a weighted sum of conditional densities",
+   "external": false,
+   "position": 1
+  },
+  {
    "id": "pds/random-vectors#def-random-matrix",
    "site": "pds",
    "page": "random-vectors",
@@ -3915,7 +3945,7 @@
    "kind": "def",
    "title": "Random matrix",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "pds/random-vectors#def-random-vector",
@@ -8300,6 +8330,94 @@
   [
    "pds/random-variables#thm-survival-expressions-1",
    "pds/random-variables#thm-density-vs-CDF"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "mds/calculus-double-integrals#thm-tonelli-measure"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "mds/calculus-integration#def-integrand"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "mds/measures-integrals#def-measurable-function"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "mds/measures-measure-spaces#def-counting-measure"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "mds/measures-measure-spaces#def-lebesgue-measure"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "mds/measures-measure-spaces#def-measurable-set"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "mds/measures-measure-spaces#def-sigma-finite"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "mds/measures-product#def-product-measure"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "pds/probability-basics#def-partition"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "pds/probability-basics#def-sample-space"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "pds/probability-basics#thm-law-conditional-prob"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "pds/probability-basics#thm-total-prob"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "pds/random-variables#def-cond-density"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "pds/random-variables#def-density-measure"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "pds/random-variables#def-marginal"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "pds/random-vectors#def-random-vector"
   ],
   [
    "pds/random-vectors#def-random-matrix",

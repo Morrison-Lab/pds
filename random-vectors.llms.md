@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 20:25:53 (PST)
+Last modified: 2026-12-21 21:27:29 (PST)
 
 > **NOTE:**
 >
@@ -67,6 +67,176 @@ Last modified: 2026-12-21 20:25:53 (PST)
 
 > **NOTE:**
 >
+> **Exercise 1 (Combining two conditional densities)**
+>
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ be a [random vector](#def-random-vector) with $p$ entries, and let $Y$ be a [random variable](random-variables.llms.md#def-random-variable) that equals $0$ or $1$, each with positive [probability](probability-basics.llms.md#def-probability). Suppose that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has a [conditional density](random-variables.llms.md#def-cond-density) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= y)$ for each $y\in {\mathopen{}\left\{0, 1\right\}\mathclose{}}$.
+>
+> Write $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B)$, for a [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $B \subseteq \mathbb{R}^{p}$, as one [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $B$. What is the [density](random-variables.llms.md#def-density-measure) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$?
+
+> **NOTE:**
+>
+> *Solution 1*.
+>
+> Split the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B\right\}\mathclose{}}$ by the value of $Y$, and then write each [conditional probability](probability-basics.llms.md#def-conditional-prob) as an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral):
+>
+> $$\begin{aligned}
+> \Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B)
+> &= \sum_{y= 0}^{1} \Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B,\, Y= y)
+> && \text{(law of total probability)} \\
+> &= \sum_{y= 0}^{1} {{\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B \mid Y= y\right)\mathclose{}}}\,\mathbb{P}(Y= y)
+> && \text{(conditional probability)} \\
+> &= \sum_{y= 0}^{1} \mathopen{}\left(\int_B \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= y)\,d\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\,\mathbb{P}(Y= y)
+> && \text{(conditional density)} \\
+> &= \sum_{y= 0}^{1} \int_B \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= y)\,\mathbb{P}(Y= y)\,d\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> && \text{(constant factor)} \\
+> &= \int_B \sum_{y= 0}^{1} \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= y)\,\mathbb{P}(Y= y)\,d\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> && \text{(add the two integrals)}
+> \end{aligned}
+> \tag{3}$$
+>
+> The last [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is nonnegative and [measurable](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function), and its integral over each $B$ is $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B)$, so it is a [density](random-variables.llms.md#def-density-measure) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$: the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the two [conditional densities](random-variables.llms.md#def-cond-density), with the [probabilities](probability-basics.llms.md#def-probability) of the two values of $Y$ as the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average).
+
+> **NOTE:**
+>
+> **Corollary 1 (A marginal density is a weighted sum of conditional densities)**
+>
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ be a [random vector](#def-random-vector) with $p$ entries, and let $Y$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv) on the same [sample space](probability-basics.llms.md#def-sample-space). Suppose that for each value $y$ with positive [probability](probability-basics.llms.md#def-probability) $\mathbb{P}(Y= y)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has a [conditional density](random-variables.llms.md#def-cond-density) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= y)$, meaning a nonnegative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ that satisfies, for every [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $B \subseteq \mathbb{R}^{p}$:
+>
+> $${{\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B \mid Y= y\right)\mathclose{}}} = \int_B \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= y)\,d\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> \tag{4}$$
+>
+> Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has a [marginal density](random-variables.llms.md#def-marginal) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) on $\mathbb{R}^{p}$, which is the [product](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure) of $p$ copies of Lebesgue measure on $\mathbb{R}$. At every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ where the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) below is less than $\infty$, that [density](random-variables.llms.md#def-density-measure) is:
+>
+> $$\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \sum_{y:\, \mathbb{P}(Y= y) > 0} \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= y)\,\mathbb{P}(Y= y)
+> \tag{5}$$
+>
+> If $Y$ has [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values, the sum is less than $\infty$ at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. Otherwise, it is less than $\infty$ at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ outside a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of Lebesgue measure $0$.
+
+> **NOTE:**
+>
+> *Proof*. Let $B \subseteq \mathbb{R}^{p}$ be a [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set). The [events](probability-basics.llms.md#def-event) ${\mathopen{}\left\{Y= y\right\}\mathclose{}}$, for $y\in \mathcal{R}(Y)$, are a [partition of](probability-basics.llms.md#def-partition) the [sample space](probability-basics.llms.md#def-sample-space): $Y$ takes exactly one value for each [outcome](probability-basics.llms.md#def-experiment-outcome), and it has [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) values because it is [discrete](random-variables.llms.md#def-discrete-rv). So the [law of total probability](probability-basics.llms.md#thm-total-prob) applies to the event ${\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B\right\}\mathclose{}}$. In the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) that it gives, a term with $\mathbb{P}(Y= y) = 0$ is $0$, because $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B,\, Y= y) \le \mathbb{P}(Y= y)$. The [law of conditional probability](probability-basics.llms.md#thm-law-conditional-prob) applies to each remaining term. The sum is an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) with respect to [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on the values of $Y$. Counting measure is $\sigma$-finite here, because there are countably many values, and every term is nonnegative, so [Tonelli’s theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure) lets the sum and the integral over $B$ trade places:
+>
+> $$\begin{aligned}
+> \Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B)
+> &= \sum_{y\in \mathcal{R}(Y)} \Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B,\, Y= y)
+> && \text{(law of total probability)} \\
+> &= \sum_{y:\, \mathbb{P}(Y= y) > 0} \Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B,\, Y= y)
+> && \text{(drop the terms that are } 0 \text{)} \\
+> &= \sum_{y:\, \mathbb{P}(Y= y) > 0} {{\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B \mid Y= y\right)\mathclose{}}}\,\mathbb{P}(Y= y)
+> && \text{(conditional probability)} \\
+> &= \sum_{y:\, \mathbb{P}(Y= y) > 0} \mathopen{}\left(\int_B \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= y)\,d\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\,\mathbb{P}(Y= y)
+> && \text{(conditional density)} \\
+> &= \sum_{y:\, \mathbb{P}(Y= y) > 0} \int_B \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= y)\,\mathbb{P}(Y= y)\,d\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> && \text{(constant factor)} \\
+> &= \int_B \sum_{y:\, \mathbb{P}(Y= y) > 0} \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= y)\,\mathbb{P}(Y= y)\,d\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> && \text{(Tonelli's theorem)}
+> \end{aligned}
+> \tag{6}$$
+>
+> Taking $B = \mathbb{R}^{p}$ shows that the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) in the last line, which is the sum in [Equation 5](#eq-total-prob-density), integrates to $1$, the probability that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is in $\mathbb{R}^{p}$. So the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ where that sum is $\infty$ has [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $0$, and it is empty if $Y$ has [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values.
+>
+> Define a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ that equals the sum where the sum is less than $\infty$, and equals $0$ elsewhere. The function is nonnegative, and it is [measurable](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) because a sum of countably many nonnegative [measurable functions](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) is measurable. It differs from the sum only on a set of Lebesgue measure $0$, so its integral over each $B$ is also $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B)$. Therefore, the function is a [density](random-variables.llms.md#def-density-measure) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$.
+
+> **NOTE:**
+>
+> **Example 2 (A coin flip chooses one of two squares)** Flip a fair coin, and let $Y= 1$ if it lands heads and $Y= 0$ if it lands tails. Then choose a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ of the plane from the [uniform distribution](random-variables.llms.md#def-uniform-set) on a [square](https://en.wikipedia.org/wiki/Square) with one corner at the origin:
+>
+> - if $Y= 0$, the square $[0, 1] \times [0, 1]$, which has area $1$, and
+> - if $Y= 1$, the square $[0, 2] \times [0, 2]$, which has area $4$.
+>
+> Inside its square, each [conditional density](random-variables.llms.md#def-cond-density) is $1$ divided by the square’s area. Outside its square, it is $0$:
+>
+> $$\begin{aligned}
+> \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= 0) &= 1, && \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in [0, 1] \times [0, 1] \\
+> \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= 1) &= \tfrac{1}{4}, && \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in [0, 2] \times [0, 2]
+> \end{aligned}
+> \tag{7}$$
+>
+> Every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in the small square is in both squares. So, by [Corollary 1](#cor-total-prob-density), the [density](random-variables.llms.md#def-density-measure) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ there is:
+>
+> $$\begin{aligned}
+> \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+> &= \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= 0)\,\mathbb{P}(Y= 0)
+> && \text{(weighted sum)} \\
+> &\quad + \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= 1)\,\mathbb{P}(Y= 1)
+> && \\
+> &= 1 \cdot\tfrac{1}{2} + \tfrac{1}{4} \cdot\tfrac{1}{2}
+> && \text{(substitute)} \\
+> &= \tfrac{1}{2} + \tfrac{1}{8}
+> && \text{(multiply)} \\
+> &= \tfrac{5}{8}
+> && \text{(add)}
+> \end{aligned}
+> \tag{8}$$
+>
+> In the rest of the large square, the conditional density given $Y= 0$ is $0$, so there:
+>
+> $$\begin{aligned}
+> \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+> &= 0 \cdot\tfrac{1}{2} + \tfrac{1}{4} \cdot\tfrac{1}{2}
+> && \text{(weighted sum)} \\
+> &= \tfrac{1}{8}
+> && \text{(multiply and add)}
+> \end{aligned}
+> \tag{9}$$
+>
+> Outside the large square, both conditional densities are $0$, so the density of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is $0$.
+>
+> [Figure 2](#fig-total-prob-density) shows the two conditional densities and the density of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$, with darker shading for a higher density. The small square has area $1$ and the rest of the large square has area $3$, so the density of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ integrates to $\tfrac{5}{8} \cdot 1 + \tfrac{1}{8} \cdot 3 = 1$.
+>
+> Show code
+>
+> ``` downlit
+> panel_names <-
+>   c("given tails (Y = 0)", "given heads (Y = 1)", "flip not given")
+>
+> squares <-
+>   dplyr::tribble(
+>     ~panel, ~side, ~density, ~density_label, ~label_at,
+>     "given tails (Y = 0)", 1, 1, "1", 0.5,
+>     "given heads (Y = 1)", 2, 1 / 4, "1/4", 1,
+>     "flip not given", 2, 1 / 8, "1/8", 1.5,
+>     "flip not given", 1, 5 / 8, "5/8", 0.5
+>   ) |>
+>   dplyr::mutate(
+>     panel = factor(panel, levels = panel_names),
+>     `first coordinate of the point` = label_at,
+>     `second coordinate of the point` = label_at
+>   )
+>
+> density_limits <- c(0, 1)
+>
+> squares_plot <-
+>   squares |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(
+>     x = `first coordinate of the point`,
+>     y = `second coordinate of the point`,
+>     xmin = 0, xmax = side,
+>     ymin = 0, ymax = side,
+>     fill = density,
+>     label = density_label
+>   ) +
+>   ggplot2::geom_rect(color = "black") +
+>   ggplot2::geom_label(fill = "white") +
+>   ggplot2::facet_wrap(ggplot2::vars(panel)) +
+>   ggplot2::scale_fill_gradient(
+>     low = "white", high = "steelblue",
+>     limits = density_limits, guide = "none"
+>   ) +
+>   ggplot2::coord_equal()
+>
+> print(squares_plot)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Three panels, each showing the plane from 0 to 2 on both axes. Given tails, the density is 1 on the unit square. Given heads, the density is 1/4 on the whole 2-by-2 square. With the flip not given, the density is 5/8 on the unit square and 1/8 on the rest of the 2-by-2 square.](random-vectors_files/figure-html/fig-total-prob-density-1.png)](random-vectors_files/figure-html/fig-total-prob-density-1.png "Figure 2: The density of the chosen point given each result of the coin flip, and its density when the result is not given")
+> >
+> > Figure 2: The density of the chosen point given each result of the coin flip, and its density when the result is not given
+
+> **NOTE:**
+>
 > **Definition 2 (Random matrix)** A **random matrix** of size $n\times p$ is a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) whose entries are [random variables](random-variables.llms.md#def-random-variable) on one [sample space](probability-basics.llms.md#def-sample-space) $\Omega$ [\[2\]](#ref-wikipedia_random_matrix):
 >
 > $$\mathbf{X}\stackrel{\text{def}}{=}\begin{pmatrix}
@@ -74,19 +244,19 @@ Last modified: 2026-12-21 20:25:53 (PST)
 >   \vdots           & \ddots & \vdots \\
 >   X_{n1} & \cdots & X_{np}
 > \end{pmatrix}
-> \tag{3}$$
+> \tag{10}$$
 
 > **NOTE:**
 >
-> **Example 2 (The self outer product of the coin-flip vector)** Take the [random vector](#def-random-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ of [Example 1](#exm-random-vector). Its [self outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-self-outer-product) is a [random matrix](#def-random-matrix) of size $2 \times 2$:
+> **Example 3 (The self outer product of the coin-flip vector)** Take the [random vector](#def-random-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ of [Example 1](#exm-random-vector). Its [self outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-self-outer-product) is a [random matrix](#def-random-matrix) of size $2 \times 2$:
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}}^{\top} = \begin{pmatrix}
 >   X_1 X_1 & X_1 X_2 \\
 >   X_2 X_1 & X_2 X_2
 > \end{pmatrix}
-> \tag{4}$$
+> \tag{11}$$
 >
-> Each entry multiplies two [random variables](random-variables.llms.md#def-random-variable) on $\Omega$, so each entry is itself a random variable on $\Omega$. For the [outcome](probability-basics.llms.md#def-experiment-outcome) $HT$, $X_1 = 1$ and $X_2 = 0$, so the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) has a $1$ in its top-left entry and $0$ in the other three. [Figure 2](#fig-random-matrix-coins) shows the value of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}}^{\top}$ at each of the four outcomes.
+> Each entry multiplies two [random variables](random-variables.llms.md#def-random-variable) on $\Omega$, so each entry is itself a random variable on $\Omega$. For the [outcome](probability-basics.llms.md#def-experiment-outcome) $HT$, $X_1 = 1$ and $X_2 = 0$, so the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) has a $1$ in its top-left entry and $0$ in the other three. [Figure 3](#fig-random-matrix-coins) shows the value of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}}^{\top}$ at each of the four outcomes.
 >
 > Show code
 >
@@ -125,9 +295,9 @@ Last modified: 2026-12-21 20:25:53 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Four 2-by-2 grids of cells, one per outcome. HH has all four cells equal to 1. HT has only the top-left cell equal to 1. TH has only the bottom-right cell equal to 1. TT has all four cells equal to 0.](random-vectors_files/figure-html/fig-random-matrix-coins-1.png)](random-vectors_files/figure-html/fig-random-matrix-coins-1.png "Figure 2: The value of the self outer product of the coin-flip vector for each outcome of two coin flips")
+> > [![Four 2-by-2 grids of cells, one per outcome. HH has all four cells equal to 1. HT has only the top-left cell equal to 1. TH has only the bottom-right cell equal to 1. TT has all four cells equal to 0.](random-vectors_files/figure-html/fig-random-matrix-coins-1.png)](random-vectors_files/figure-html/fig-random-matrix-coins-1.png "Figure 3: The value of the self outer product of the coin-flip vector for each outcome of two coin flips")
 > >
-> > Figure 2: The value of the self outer product of the coin-flip vector for each outcome of two coin flips
+> > Figure 3: The value of the self outer product of the coin-flip vector for each outcome of two coin flips
 
 # Definitions on this page
 

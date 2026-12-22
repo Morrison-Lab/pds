@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 20:25:53 (PST)
+Last modified: 2026-12-21 21:27:29 (PST)
 
 > **NOTE:**
 >
@@ -1176,7 +1176,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> *Remark*. [Theorem 16](#thm-mixture-two-stage) describes how to generate a draw from a mixture: first draw a component label $C$ with $\mathbb{P}(C = c) = w_c$, then draw $X$ from the component density ${\mathbb{p}_C}$. In applications, $C$ is often an unobserved [subpopulation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation), such as a disease subtype. Mixtures of multivariate densities, such as mixtures of [multivariate normal densities](multivariate-gaussian.llms.md#def-mvn) (Gaussian mixture models), work the same way, with $p$-variable densities in place of densities on $\mathbb{R}$.
+> *Remark*. [Theorem 16](#thm-mixture-two-stage) describes how to generate a draw from a mixture: first draw a component label $C$ with $\mathbb{P}(C = c) = w_c$, then draw $X$ from the component density ${\mathbb{p}_C}$. In applications, $C$ is often an unobserved [subpopulation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation), such as a disease subtype. Mixtures of multivariate densities, such as mixtures of [multivariate normal densities](multivariate-gaussian.llms.md#def-mvn) (Gaussian mixture models), work the same way, with $p$-variable densities in place of densities on $\mathbb{R}$. The mixture is then the density of a [random vector](random-vectors.llms.md#def-random-vector). By the [corollary](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-corollary) [A marginal density is a weighted sum of conditional densities](random-vectors.llms.md#cor-total-prob-density), with the component label as the [discrete variable](random-variables.llms.md#def-discrete-rv), the [mixture density](#def-mixture) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the component densities, each multiplied by the [probability](probability-basics.llms.md#def-probability) of its label.
 
 > **NOTE:**
 >
