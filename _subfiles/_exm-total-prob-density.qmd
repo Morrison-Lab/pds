@@ -1,7 +1,9 @@
 :::{#exm-total-prob-density}
 #### A coin flip chooses one of two squares
 
-Flip a fair coin, and let $\Outvar = 1$ if it lands heads and $\Outvar = 0$ if it lands tails.
+Flip a fair coin,
+and let $\Outvar = 1$ if it lands heads
+and $\Outvar = 0$ if it lands tails.
 Then choose a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\vX$ of the plane
 from the [uniform distribution](random-variables.qmd#def-uniform-set) on a [square](https://en.wikipedia.org/wiki/Square) with one corner at the origin:
 
@@ -38,7 +40,8 @@ $$
 \ea
 $$ {#eq-exm-total-prob-density-inner}
 
-In the rest of the large square, the conditional density given $\Outvar = 0$ is $0$, so there:
+In the rest of the large square, the conditional density given $\Outvar = 0$ is $0$,
+so there:
 
 $$
 \ba
@@ -50,10 +53,12 @@ $$
 \ea
 $$ {#eq-exm-total-prob-density-outer}
 
-Outside the large square, both conditional densities are $0$, so the density of $\vX$ is $0$.
+Outside the large square, both conditional densities are $0$,
+so the density of $\vX$ is $0$.
 
 @fig-total-prob-density shows the two conditional densities and the density of $\vX$, with darker shading for a higher density.
-The small square has area $1$ and the rest of the large square has area $3$,
+The small square has area $1$
+and the rest of the large square has area $3$,
 so the density of $\vX$ integrates to $\tfrac{5}{8} \cd 1 + \tfrac{1}{8} \cd 3 = 1$.
 
 ```{r}

@@ -26,7 +26,8 @@ $$
 \p(\vX = \vx) = \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \p(\vX = \vx \given \Outvar = \outvar)\,\P(\Outvar = \outvar)
 $$ {#eq-total-prob-density}
 
-If $\Outvar$ has [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values, the sum is less than $\infty$ at every $\vx$.
+If $\Outvar$ has [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
+the sum is less than $\infty$ at every $\vx$.
 Otherwise, it is less than $\infty$ at every $\vx$ outside a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of Lebesgue measure $0$.
 
 :::
@@ -37,7 +38,8 @@ Let $B \subseteq \reals^{\ncols}$ be a [measurable set](https://morrison-lab.git
 The [events](probability-basics.qmd#def-event) $\set{\Outvar = \outvar}$, for $\outvar \in \rangef{\Outvar}$,
 are a [partition of](probability-basics.qmd#def-partition) the [sample space](probability-basics.qmd#def-sample-space):
 $\Outvar$ takes exactly one value for each [outcome](probability-basics.qmd#def-experiment-outcome),
-and it has [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) values because it is [discrete](random-variables.qmd#def-discrete-rv).
+and it has [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) values
+because it is [discrete](random-variables.qmd#def-discrete-rv).
 So the [law of total probability](probability-basics.qmd#thm-total-prob) applies to the event $\set{\vX \in B}$.
 In the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) that it gives,
 a term with $\P(\Outvar = \outvar) = 0$ is $0$,
@@ -74,10 +76,13 @@ which is the sum in @eq-total-prob-density,
 integrates to $1$, the probability that $\vX$ is in $\reals^{\ncols}$.
 So the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of $\vx$ where that sum is $\infty$
 has [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $0$,
-and it is empty if $\Outvar$ has [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values.
+and it is empty
+if $\Outvar$ has [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values.
 
 Define a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $\vx$
-that equals the sum where the sum is less than $\infty$, and equals $0$ elsewhere. <!-- check-term-links: allow: this is equality of numbers, and the defined term is equality of matrices -->
+that equals the sum <!-- check-term-links: allow: this is equality of numbers, and the defined term is equality of matrices -->
+where the sum is less than $\infty$,
+and equals $0$ elsewhere. <!-- check-term-links: allow: this is equality of numbers, and the defined term is equality of matrices -->
 The function is nonnegative,
 and it is [measurable](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function)
 because a sum of countably many nonnegative [measurable functions](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) is measurable.
