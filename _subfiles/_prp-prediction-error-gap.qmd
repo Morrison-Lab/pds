@@ -21,7 +21,8 @@ which is zero for every value $\predvar$ exactly when $\predfn$ is the condition
 
 Start from the right side of @eq-prediction-error-gap.
 Its [noise](variance-covariance.qmd#rem-conditional-marginal-noise) is $\Noise = \Outvar - \truemeanf{\Predvar}$ by definition,
-and each later row applies one operation, named at its right end: <!-- check-term-links: allow: "row" here means a line of an aligned display, not a matrix row -->
+and each later row <!-- check-term-links: allow: "row" here means a line of an aligned display, not a matrix row --> applies one operation,
+named at its right end:
 
 $$
 \begin{aligned}

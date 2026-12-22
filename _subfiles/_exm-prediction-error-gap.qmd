@@ -5,11 +5,13 @@
 <!-- no-figure: one arithmetic check at a single input value -->
 Suppose $\truemeanf{\predvar} = 1 + 2\predvar$ and $\predfnf{\predvar} = 2\predvar$.
 Given $\Predvar = 3$,
-the [conditional mean](expectation.qmd#def-cond-expectation) is $1 + 2 \cdot 3 = 7$ and the [prediction](#def-prediction) is $2 \cdot 3 = 6$,
+the [conditional mean](expectation.qmd#def-cond-expectation) is $1 + 2 \cdot 3 = 7$
+and the [prediction](#def-prediction) is $2 \cdot 3 = 6$,
 so the gap is $7 - 6 = 1$.
 An [outcome](#def-outcome) of $\Outvar = 8$ has error $8 - 6 = 2$,
 which is the gap $1$ plus the [noise](variance-covariance.qmd#rem-conditional-marginal-noise) $8 - 7 = 1$,
 as @eq-prediction-error-gap says.
-The error has mean $1$ given $\Predvar = 3$ because $\predfn$ is not the conditional mean.
+The error has mean $1$ given $\Predvar = 3$
+because $\predfn$ is not the conditional mean.
 
 :::
