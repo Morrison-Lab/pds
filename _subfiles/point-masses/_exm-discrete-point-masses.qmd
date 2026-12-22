@@ -3,7 +3,7 @@
 
 The [number of heads](random-variables.qmd#exm-pmf) $\Rvar$ in two fair coin flips has the [PMF](random-variables.qmd#def-pmf) values $\frac{1}{4}$, $\frac{1}{2}$, and $\frac{1}{4}$ at $0$, $1$, and $2$.
 So its [distribution](random-variables.qmd#def-distribution) is a weighted [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [point masses](#def-point-mass) at $0$, $1$, and $2$,
-with those values as the weights (@fig-discrete-point-masses).
+with the PMF values as the weights (@fig-discrete-point-masses).
 
 ```{r}
 #| label: fig-discrete-point-masses

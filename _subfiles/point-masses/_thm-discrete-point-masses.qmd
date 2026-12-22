@@ -15,7 +15,7 @@ and $\pdf_{\Rvar}(\rvar)$ is the weight of that point mass.
 
 ::: proof
 
-The [range](random-variables.qmd#def-range) $\rangef{\Rvar}$ is [countable](https://morrison-lab.github.io/mcs/functions.html#def-countable-set),
+The [range](random-variables.qmd#def-range) $\rangef{\Rvar}$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set),
 because $\Rvar$ is [discrete](random-variables.qmd#def-discrete-rv).
 So the [event](probability-basics.qmd#def-event) $\set{\Rvar \in \rvset}$ is the [union](https://morrison-lab.github.io/mcs/sets.html#def-union) of the [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events $\set{\Rvar = \rvar}$ for $\rvar \in \rvset \cap \rangef{\Rvar}$:
 
