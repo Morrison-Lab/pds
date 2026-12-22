@@ -12,8 +12,8 @@ $$
 \Outvar - \predfnf{\Predvar} = \paren{\truemeanf{\Predvar} - \predfnf{\Predvar}} + \Noise
 $$ {#eq-prediction-error-gap}
 
-Given $\Predvar = \predvar$, the error has [expectation](expectation.qmd#def-expectation) $\truemeanf{\predvar} - \predfnf{\predvar}$.
-So the error has mean zero given every value of $\Predvar$ exactly when $\predfn$ is the conditional mean $\truemean$.
+Given $\Predvar = \predvar$, the error has [conditional expectation](expectation.qmd#def-cond-expectation) $\truemeanf{\predvar} - \predfnf{\predvar}$,
+which is zero for every value $\predvar$ exactly when $\predfn$ is the conditional mean $\truemean$.
 
 :::
 
