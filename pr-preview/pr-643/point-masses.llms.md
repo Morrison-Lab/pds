@@ -14,26 +14,26 @@ Code
 
 Published
 
-Last modified: 2026-12-22 02:27:15 (PST)
+Last modified: 2026-12-22 03:03:05 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Point mass, Dirac measure)** Let $c$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). The **point mass** at $c$, or **Dirac measure** at $c$, is the [distribution](random-variables.llms.md#def-distribution) that assigns [probability](probability-basics.llms.md#def-probability) $1$ to every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) that contains $c$ and probability $0$ to every set that does not [\[1\]](#ref-wiktionary_point_mass), [\[2\]](#ref-wikipedia_dirac_measure). In symbols, a [random variable](random-variables.llms.md#def-random-variable) $X$ has this distribution when, for every set $A$ for which ${\mathopen{}\left\{X \in A\right\}\mathclose{}}$ is an [event](probability-basics.llms.md#def-event), its probability is the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $c \in A$:
+> **Definition 1 (Point mass, Dirac measure)** Let $c$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). The **point mass** at $c$, or **Dirac measure** at $c$, is the [distribution](random-variables.llms.md#def-distribution) that assigns [probability](probability-basics.llms.md#def-probability) $1$ to every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) that contains $c$ and probability $0$ to every set that does not [\[1\]](#ref-wiktionary_point_mass), [\[2\]](#ref-wikipedia_dirac_measure). In symbols, a [random variable](random-variables.llms.md#def-random-variable) $X$ has this distribution when, for every set $A$ for which ${\mathopen{}\left\{X\in A\right\}\mathclose{}}$ is an [event](probability-basics.llms.md#def-event), its probability is the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $c\in A$:
 >
-> $$\Pr(X \in A) = {\mathbb{1}\mathopen{}\left(c \in A\right)\mathclose{}}
+> $$\Pr(X\in A) = {\mathbb{1}\mathopen{}\left(c\in A\right)\mathclose{}}
 > \tag{1}$$
 
 > **NOTE:**
 >
-> **Example 1 (A die with a 4 on every face)** Roll a die that has a $4$ on all six faces, and let $X$ be the number rolled. Then $X = 4$ on every [outcome](probability-basics.llms.md#def-experiment-outcome), so the [distribution](random-variables.llms.md#def-distribution) of $X$ is the [point mass](#def-point-mass) at $4$:
+> **Example 1 (A die with a 4 on every face)** Roll a die that has a $4$ on all six faces, and let $X$ be the number rolled. Then $X= 4$ on every [outcome](probability-basics.llms.md#def-experiment-outcome), so the [distribution](random-variables.llms.md#def-distribution) of $X$ is the [point mass](#def-point-mass) at $4$:
 >
 > $$\begin{aligned}
-> \Pr(X \in {\mathopen{}\left\{4, 5, 6\right\}\mathclose{}}) &= {\mathbb{1}\mathopen{}\left(4 \in {\mathopen{}\left\{4, 5, 6\right\}\mathclose{}}\right)\mathclose{}} = 1 \\
-> \Pr(X \in {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}) &= {\mathbb{1}\mathopen{}\left(4 \in {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\right)\mathclose{}} = 0
+> \Pr(X\in {\mathopen{}\left\{4, 5, 6\right\}\mathclose{}}) &= {\mathbb{1}\mathopen{}\left(4 \in {\mathopen{}\left\{4, 5, 6\right\}\mathclose{}}\right)\mathclose{}} = 1 \\
+> \Pr(X\in {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}) &= {\mathbb{1}\mathopen{}\left(4 \in {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\right)\mathclose{}} = 0
 > \end{aligned}
 > \tag{2}$$
 >
-> Its [cumulative distribution function](random-variables.llms.md#def-cdf) at $t$ is the [probability](probability-basics.llms.md#def-probability) of the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of numbers up to $t$, which contains $4$ exactly when $t \ge 4$. So the whole probability of $1$ arrives in one jump at $4$ ([Figure 1](#fig-point-mass-cdf)).
+> Its [cumulative distribution function](random-variables.llms.md#def-cdf) at $x$ is the [probability](probability-basics.llms.md#def-probability) of the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of numbers up to $x$, which contains $4$ exactly when $x\ge 4$. So the whole probability of $1$ arrives in one jump at $4$ ([Figure 1](#fig-point-mass-cdf)).
 >
 > Show code
 >
@@ -44,13 +44,13 @@ Last modified: 2026-12-22 02:27:15 (PST)
 >   4, 7, 1
 > )
 > jump_ends <- tibble::tribble(
->   ~t, ~cdf, ~included,
+>   ~x, ~cdf, ~included,
 >   4, 0, "no",
 >   4, 1, "yes"
 > )
 > dot_shapes <- c(no = 1, yes = 16)
-> t_label <- latex2exp::TeX("$t$")
-> cdf_label <- latex2exp::TeX("$\\Pr(X \\leq t)$")
+> x_label <- latex2exp::TeX("$x$")
+> cdf_label <- latex2exp::TeX("$\\Pr(X \\leq x)$")
 >
 > point_mass_plot <-
 >   cdf_pieces |>
@@ -60,12 +60,12 @@ Last modified: 2026-12-22 02:27:15 (PST)
 >   ) +
 >   ggplot2::geom_point(
 >     data = jump_ends,
->     ggplot2::aes(x = t, y = cdf, shape = included),
+>     ggplot2::aes(x = x, y = cdf, shape = included),
 >     size = 3,
 >     show.legend = FALSE
 >   ) +
 >   ggplot2::scale_shape_manual(values = dot_shapes) +
->   ggplot2::labs(x = t_label, y = cdf_label)
+>   ggplot2::labs(x = x_label, y = cdf_label)
 >
 > print(point_mass_plot)
 > ```
@@ -78,11 +78,11 @@ Last modified: 2026-12-22 02:27:15 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Uniform densities that narrow toward a point mass)** Let $c$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), let $\varepsilon> 0$, and let $X \sim \text{Uniform}(c - \varepsilon, c + \varepsilon)$. By the definition of the [uniform distribution](random-variables.llms.md#def-uniform), the [density](random-variables.llms.md#def-pdf) of $X$ on that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) is:
+> **Example 2 (Uniform densities that narrow toward a point mass)** Let $c$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), let $\varepsilon> 0$, and let $X\sim \text{Uniform}(c- \varepsilon, c+ \varepsilon)$. By the definition of the [uniform distribution](random-variables.llms.md#def-uniform), the [density](random-variables.llms.md#def-pdf) of $X$ on that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) is:
 >
 > $$\begin{aligned}
-> f(x)
-> &= \frac{1}{(c + \varepsilon) - (c - \varepsilon)}
+> \mathbb{f}_{X}(x)
+> &= \frac{1}{(c+ \varepsilon) - (c- \varepsilon)}
 > && \text{(uniform density)} \\
 > &= \frac{1}{2 \varepsilon}
 > && \text{(subtract)}
@@ -97,7 +97,7 @@ Last modified: 2026-12-22 02:27:15 (PST)
 > center <- 4
 > half_widths <- c(1, 1 / 2, 1 / 4, 1 / 8)
 > x_label <- latex2exp::TeX("$x$")
-> density_label <- latex2exp::TeX("$f(x)$")
+> density_label <- latex2exp::TeX("$f_X(x)$")
 > half_width_label <- latex2exp::TeX("$\\epsilon$")
 >
 > uniform_outlines <-
@@ -127,71 +127,71 @@ Last modified: 2026-12-22 02:27:15 (PST)
 > >
 > > Figure 2: Uniform densities centered at 4, by half-width $\varepsilon$
 >
-> The [cumulative distribution function](random-variables.llms.md#def-cdf) of the [point mass](#def-point-mass) at $c$ is $0$ below $c$ and $1$ from $c$ on. As $\varepsilon$ shrinks, the one of $X$ reaches the same value everywhere except at $c$ itself:
+> The [cumulative distribution function](random-variables.llms.md#def-cdf) of the [point mass](#def-point-mass) at $c$ is $0$ below $c$ and $1$ from $c$ on. As $\varepsilon$ shrinks, the cumulative distribution function of $X$ becomes equal to that of the point mass at every number except $c$ itself:
 >
-> - If $t < c$, then $\Pr(X \le t) = 0$ as soon as $\varepsilon\le c - t$.
-> - If $t > c$, then $\Pr(X \le t) = 1$ as soon as $\varepsilon\le t - c$.
-> - At $t = c$, $\Pr(X \le c) = \frac{1}{2}$ for every $\varepsilon$, because $c$ is the middle of the interval, but the point mass gives $1$ there.
+> - If $x< c$, then $\Pr(X\le x) = 0$ as soon as $\varepsilon\le c- x$.
+> - If $x> c$, then $\Pr(X\le x) = 1$ as soon as $\varepsilon\le x- c$.
+> - At $x= c$, $\Pr(X\le c) = \frac{1}{2}$ for every $\varepsilon$, because $c$ is the middle of the interval, but the point mass gives $1$ there.
 
 > **NOTE:**
 >
-> **Theorem 1 (A distribution with a positive probability at one point does not have a density with respect to Lebesgue measure)** Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) that takes the value $c$, a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), with positive [probability](probability-basics.llms.md#def-probability) $\Pr(X = c) > 0$. Then the [distribution](random-variables.llms.md#def-distribution) of $X$ does not have a [density with respect to](random-variables.llms.md#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $\lambda$. In symbols, every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $f$ on the [range](random-variables.llms.md#def-range) $\mathcal{R}(X)$ fails at some [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \mathcal{R}(X)$:
+> **Theorem 1 (A distribution with a positive probability at one point does not have a density with respect to Lebesgue measure)** Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) that takes the value $c$, a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), with positive [probability](probability-basics.llms.md#def-probability) $\Pr(X= c) > 0$. Then the [distribution](random-variables.llms.md#def-distribution) of $X$ does not have a [density](random-variables.llms.md#def-density-measure) $\mathbb{f}$ with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $\lambda$. In symbols, every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $\mathbb{f}$ on the [range](random-variables.llms.md#def-range) $\mathcal{R}(X)$ fails at some [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A\subseteq \mathcal{R}(X)$:
 >
-> $$\Pr(X \in A) \ne \int_A f(x) \, d\lambda(x)
+> $$\Pr(X\in A) \ne \int_A\mathbb{f}(x) \, d\lambda(x)
 > \tag{4}$$
 
 > **NOTE:**
 >
-> *Proof*. Suppose that $f$ were a [density](random-variables.llms.md#def-density-measure) of the [distribution](random-variables.llms.md#def-distribution) of $X$ with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $\lambda$. The value $c$ is in $\mathcal{R}(X)$, because $\Pr(X = c) > 0$, so $f(c)$ is defined and:
+> *Proof*. Suppose that $\mathbb{f}$ were a [density](random-variables.llms.md#def-density-measure) of the [distribution](random-variables.llms.md#def-distribution) of $X$ with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $\lambda$. The value $c$ is in $\mathcal{R}(X)$, because $\Pr(X= c) > 0$, so $\mathbb{f}(c)$ is defined and:
 >
 > $$\begin{aligned}
-> \Pr(X = c)
-> &= \Pr(X \in {\mathopen{}\left\{c\right\}\mathclose{}})
-> && \text{(} X = c \text{ exactly when } X \in {\mathopen{}\left\{c\right\}\mathclose{}} \text{)} \\
-> &= \int_{{\mathopen{}\left\{c\right\}\mathclose{}}} f(x) \, d\lambda(x)
+> \Pr(X= c)
+> &= \Pr(X\in {\mathopen{}\left\{c\right\}\mathclose{}})
+> && \text{(} X= c\text{ exactly when } X\in {\mathopen{}\left\{c\right\}\mathclose{}} \text{)} \\
+> &= \int_{{\mathopen{}\left\{c\right\}\mathclose{}}} \mathbb{f}(x) \, d\lambda(x)
 > && \text{(definition of a density)} \\
-> &= f(c) \cdot\lambda({\mathopen{}\left\{c\right\}\mathclose{}})
-> && \text{(} f \text{ is constant on } {\mathopen{}\left\{c\right\}\mathclose{}} \text{)} \\
-> &= f(c) \cdot 0
+> &= \mathbb{f}(c) \cdot\lambda({\mathopen{}\left\{c\right\}\mathclose{}})
+> && \text{(} \mathbb{f}\text{ is constant on } {\mathopen{}\left\{c\right\}\mathclose{}} \text{)} \\
+> &= \mathbb{f}(c) \cdot 0
 > && \text{(} \lambda({\mathopen{}\left\{c\right\}\mathclose{}}) = 0 \text{)} \\
 > &= 0
 > && \text{(multiply)}
 > \end{aligned}
 > \tag{5}$$
 >
-> The fourth step is the [measure of a single point](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure-zero). The result contradicts $\Pr(X = c) > 0$, so there is no such $f$: every candidate already fails at $A = {\mathopen{}\left\{c\right\}\mathclose{}}$.
+> The fourth step is the [measure of a single point](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure-zero). The result contradicts $\Pr(X= c) > 0$, so there is no such $\mathbb{f}$: every candidate already fails at $A= {\mathopen{}\left\{c\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
 > **Example 3 (Neither the all-4 die nor the number of heads has a density with respect to Lebesgue measure)**
 >
-> The die in [Example 1](#exm-point-mass) has $\Pr(X = 4) = 1 > 0$. The [number of heads in two fair coin flips](random-variables.llms.md#exm-pmf) has $\Pr(X = 0) = \frac{1}{4} > 0$. So by [Theorem 1](#thm-point-probability-no-density), neither [distribution](random-variables.llms.md#def-distribution) has a [density with respect to](random-variables.llms.md#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure).
+> The die in [Example 1](#exm-point-mass) has $\Pr(X= 4) = 1 > 0$. The [number of heads in two fair coin flips](random-variables.llms.md#exm-pmf) has $\Pr(X= 0) = \frac{1}{4} > 0$. So by [Theorem 1](#thm-point-probability-no-density), neither [distribution](random-variables.llms.md#def-distribution) has a [density with respect to](random-variables.llms.md#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure).
 
 > **NOTE:**
 >
-> **Theorem 2 (A discrete distribution is a weighted sum of point masses)** Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv) with [PMF](random-variables.llms.md#def-pmf) $f_X$. Then for every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ for which ${\mathopen{}\left\{X \in A\right\}\mathclose{}}$ is an [event](probability-basics.llms.md#def-event):
+> **Theorem 2 (A discrete distribution is a weighted sum of point masses)** Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv) with [PMF](random-variables.llms.md#def-pmf) $\mathbb{f}_{X}$. Then for every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ for which ${\mathopen{}\left\{X\in A\right\}\mathclose{}}$ is an [event](probability-basics.llms.md#def-event):
 >
-> $$\Pr(X \in A) = \sum_{x \in \mathcal{R}(X)} f_X(x) \cdot{\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}}
+> $$\Pr(X\in A) = \sum_{x\in \mathcal{R}(X)} \mathbb{f}_{X}(x) \cdot{\mathbb{1}\mathopen{}\left(x\in A\right)\mathclose{}}
 > \tag{6}$$
 >
-> Here, the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) ${\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}}$ is the [probability](probability-basics.llms.md#def-probability) that the [point mass](#def-point-mass) at $x$ gives $A$, and $f_X(x)$ is the weight of that point mass.
+> Here, the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) ${\mathbb{1}\mathopen{}\left(x\in A\right)\mathclose{}}$ is the [probability](probability-basics.llms.md#def-probability) that the [point mass](#def-point-mass) at $x$ gives $A$, and $\mathbb{f}_{X}(x)$ is the weight of that point mass.
 
 > **NOTE:**
 >
-> *Proof*. The [range](random-variables.llms.md#def-range) $\mathcal{R}(X)$ is [countable](https://morrison-lab.github.io/mcs/functions.html#def-countable-set), because $X$ is [discrete](random-variables.llms.md#def-discrete-rv). So the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X \in A\right\}\mathclose{}}$ is the [union](https://morrison-lab.github.io/mcs/sets.html#def-union) of the [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events ${\mathopen{}\left\{X = x\right\}\mathclose{}}$ for $x \in A \cap \mathcal{R}(X)$:
+> *Proof*. The [range](random-variables.llms.md#def-range) $\mathcal{R}(X)$ is [countable](https://morrison-lab.github.io/mcs/functions.html#def-countable-set), because $X$ is [discrete](random-variables.llms.md#def-discrete-rv). So the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X\in A\right\}\mathclose{}}$ is the [union](https://morrison-lab.github.io/mcs/sets.html#def-union) of the [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events ${\mathopen{}\left\{X= x\right\}\mathclose{}}$ for $x\in A\cap \mathcal{R}(X)$:
 >
 > $$\begin{aligned}
-> \Pr(X \in A)
-> &= \sum_{x \in A \cap \mathcal{R}(X)} \Pr(X = x)
+> \Pr(X\in A)
+> &= \sum_{x\in A\cap \mathcal{R}(X)} \Pr(X= x)
 > && \text{(countable additivity)} \\
-> &= \sum_{x \in A \cap \mathcal{R}(X)} f_X(x)
+> &= \sum_{x\in A\cap \mathcal{R}(X)} \mathbb{f}_{X}(x)
 > && \text{(definition of the PMF)} \\
-> &= \sum_{x \in \mathcal{R}(X)} f_X(x) \cdot{\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}}
+> &= \sum_{x\in \mathcal{R}(X)} \mathbb{f}_{X}(x) \cdot{\mathbb{1}\mathopen{}\left(x\in A\right)\mathclose{}}
 > && \text{(the added terms are } 0 \text{)}
 > \end{aligned}
 > \tag{7}$$
 >
-> The first step is [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity). The last step adds the terms with $x \notin A$, where ${\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}} = 0$.
+> The first step is [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity). The last step adds the terms with $x\notin A$, where ${\mathbb{1}\mathopen{}\left(x\in A\right)\mathclose{}} = 0$.
 
 > **NOTE:**
 >
@@ -226,10 +226,10 @@ Last modified: 2026-12-22 02:27:15 (PST)
 > >
 > > Figure 3: The three point masses that make up the distribution of the number of heads
 >
-> For the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$, at least one head:
+> For the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A= {\mathopen{}\left\{1, 2\right\}\mathclose{}}$, at least one head:
 >
 > $$\begin{aligned}
-> \Pr(X \in A)
+> \Pr(X\in A)
 > &= \tfrac{1}{4} \cdot{\mathbb{1}\mathopen{}\left(0 \in A\right)\mathclose{}}
 > + \tfrac{1}{2} \cdot{\mathbb{1}\mathopen{}\left(1 \in A\right)\mathclose{}}
 > + \tfrac{1}{4} \cdot{\mathbb{1}\mathopen{}\left(2 \in A\right)\mathclose{}} \\
@@ -250,10 +250,10 @@ Last modified: 2026-12-22 02:27:15 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (One integral covers both discrete and continuous distributions). The [integral of a function](random-variables.llms.md#def-distribution-integral) $g$ against the distribution of $X$, $\int_{\mathbb{R}} g(x) \, \Pr(X \in dx)$, uses the [distribution](random-variables.llms.md#def-distribution) itself. So it does not need a [density with respect to](random-variables.llms.md#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), and it covers both cases:
+> *Remark 2* (One integral covers both discrete and continuous distributions). The [integral of a function](random-variables.llms.md#def-distribution-integral) $g$ against the distribution of $X$, $\int_{\mathbb{R}} {g\mathopen{}\left(x\right)\mathclose{}} \, \Pr(X\in dx)$, uses the [distribution](random-variables.llms.md#def-distribution) itself. So it does not need a [density with respect to](random-variables.llms.md#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), and it covers both cases:
 >
-> - A [discrete](random-variables.llms.md#def-discrete-rv) $X$ has none, by [Theorem 1](#thm-point-probability-no-density), because the [probabilities](probability-basics.llms.md#def-probability) $\Pr(X = x)$ add up to $1$ and so cannot all be $0$. Each [point mass](#def-point-mass) contributes the value of $g$ there times its weight, so the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) is $\sum_{x \in \mathcal{R}(X)} g(x) \cdot f_X(x)$.
-> - A [continuous](random-variables.llms.md#def-continuous-rv) $X$ with [PDF](random-variables.llms.md#def-pdf) $f_X$ has $\Pr(X \in dx) = f_X(x) \, dx$, so the integral is $\int_{\mathbb{R}} g(x) \cdot f_X(x) \, dx$.
+> - A [discrete](random-variables.llms.md#def-discrete-rv) $X$ has none, by [Theorem 1](#thm-point-probability-no-density), because the [probabilities](probability-basics.llms.md#def-probability) $\Pr(X= x)$ add up to $1$ and so cannot all be $0$. Each [point mass](#def-point-mass) contributes the value of $g$ there times its weight, so the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) is $\sum_{x\in \mathcal{R}(X)} {g\mathopen{}\left(x\right)\mathclose{}} \cdot\mathbb{f}_{X}(x)$.
+> - A [continuous](random-variables.llms.md#def-continuous-rv) $X$ with [PDF](random-variables.llms.md#def-pdf) $\mathbb{f}_{X}$ has $\Pr(X\in dx) = \mathbb{f}_{X}(x) \, dx$, so the integral is $\int_{\mathbb{R}} {g\mathopen{}\left(x\right)\mathclose{}} \cdot\mathbb{f}_{X}(x) \, dx$.
 
 # Definitions on this page
 
