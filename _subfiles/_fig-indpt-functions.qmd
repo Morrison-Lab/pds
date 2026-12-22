@@ -2,7 +2,35 @@
 
 ::: {.panel-tabset group="language"}
 
-### R
+#### Python
+
+```{python}
+#| label: indpt-functions-py
+#| fig-alt: >-
+#|   A six by six grid of the pairs of rolls, with the first roll on the
+#|   horizontal axis and the second roll on the vertical axis. The six pairs
+#|   with a first roll of 2, 4 or 6 and a second roll of 5 or 6 are filled
+#|   vermilion squares. The other thirty pairs are open gray circles.
+#| fig-height: 4
+#| fig-width: 4.5
+import matplotlib.pyplot as plt
+import numpy as np
+
+faces_if = np.arange(1, 7)
+first_if, second_if = np.meshgrid(faces_if, faces_if)
+both_if = (first_if % 2 == 0) & (second_if >= 5)
+fig, ax = plt.subplots(figsize=(4.5, 4), layout="constrained")
+ax.plot(first_if[both_if], second_if[both_if], "s", color="#D55E00",
+        markersize=10, label="both indicators are 1")
+ax.plot(first_if[~both_if], second_if[~both_if], "o", color="grey",
+        fillstyle="none", markersize=8, label="other pairs")
+ax.set_xlabel("first roll")
+ax.set_ylabel("second roll")
+fig.legend(loc="outside lower center", ncol=2)
+plt.show()
+```
+
+#### R
 
 ```{r}
 #| label: indpt-functions-r
@@ -41,34 +69,6 @@ dice_pairs_if |>
   ggplot2::scale_shape_manual(values = dice_shapes_if) +
   ggplot2::labs(colour = NULL, shape = NULL) +
   ggplot2::theme(legend.position = "bottom")
-```
-
-### Python
-
-```{python}
-#| label: indpt-functions-python
-#| fig-alt: >-
-#|   A six by six grid of the pairs of rolls, with the first roll on the
-#|   horizontal axis and the second roll on the vertical axis. The six pairs
-#|   with a first roll of 2, 4 or 6 and a second roll of 5 or 6 are filled
-#|   vermilion squares. The other thirty pairs are open gray circles.
-#| fig-height: 4
-#| fig-width: 4.5
-import matplotlib.pyplot as plt
-import numpy as np
-
-faces_if = np.arange(1, 7)
-first_if, second_if = np.meshgrid(faces_if, faces_if)
-both_if = (first_if % 2 == 0) & (second_if >= 5)
-fig, ax = plt.subplots(figsize=(4.5, 4), layout="constrained")
-ax.plot(first_if[both_if], second_if[both_if], "s", color="#D55E00",
-        markersize=10, label="both indicators are 1")
-ax.plot(first_if[~both_if], second_if[~both_if], "o", color="grey",
-        fillstyle="none", markersize=8, label="other pairs")
-ax.set_xlabel("first roll")
-ax.set_ylabel("second roll")
-fig.legend(loc="outside lower center", ncol=2)
-plt.show()
 ```
 
 :::

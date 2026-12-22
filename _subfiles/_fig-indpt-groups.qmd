@@ -2,7 +2,56 @@
 
 ::: {.panel-tabset group="language"}
 
-### R
+#### Python
+
+```{python}
+#| label: indpt-groups-py
+#| fig-alt: >-
+#|   Six bar charts in three rows and two columns. The rows are for a mean of
+#|   2, 3.6 and 5 for the first five rolls. The left column shows the
+#|   probabilities of each mean of the last five rolls, and its three charts
+#|   are the same, centered at 3.5. The right column shows the probabilities
+#|   of each mean of rolls 4 to 8, and its three charts shift to the right
+#|   from the first row to the third, from a center of 2.9 to a center of 4.1.
+#| fig-height: 5
+#| fig-width: 6
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Entry s of each list is the probability that the rolls add to s.
+one_ig = np.array([0] + [1 / 6] * 6)
+two_ig = np.convolve(one_ig, one_ig)
+three_ig = np.convolve(two_ig, one_ig)
+five_ig = np.convolve(three_ig, two_ig)
+
+
+def three_sum_ig(s):
+    return three_ig[s] if 0 <= s <= 18 else 0
+
+
+def shared_ig(first, second):
+    total = sum(two_ig[v] * three_sum_ig(first - v) * three_sum_ig(second - v)
+                for v in range(2, 13))
+    return total / five_ig[first]
+
+
+sums_ig = np.arange(5, 31)
+fig, axes = plt.subplots(3, 2, figsize=(6, 5), sharex=True, sharey=True,
+                         layout="constrained")
+for row, first in zip(axes, [10, 18, 25]):
+    row[0].bar(sums_ig / 5, five_ig[sums_ig], width=0.15, color="#0072B2")
+    row[1].bar(sums_ig / 5, [shared_ig(first, s) for s in sums_ig], width=0.15,
+               color="#0072B2")
+    row[1].yaxis.set_label_position("right")
+    row[1].set_ylabel(f"first mean {first / 5:g}", rotation=270, labelpad=12)
+axes[0, 0].set_title("rolls 6 to 10")
+axes[0, 1].set_title("rolls 4 to 8")
+fig.supxlabel("mean of the second group")
+fig.supylabel("probability")
+plt.show()
+```
+
+#### R
 
 ```{r}
 #| label: indpt-groups-r
@@ -60,55 +109,6 @@ both_ig |>
   ggplot2::aes(x = `mean of the second group`, y = probability) +
   ggplot2::geom_col(fill = "#0072B2", width = 0.15) +
   ggplot2::facet_grid(rows = rows_ig, cols = columns_ig)
-```
-
-### Python
-
-```{python}
-#| label: indpt-groups-python
-#| fig-alt: >-
-#|   Six bar charts in three rows and two columns. The rows are for a mean of
-#|   2, 3.6 and 5 for the first five rolls. The left column shows the
-#|   probabilities of each mean of the last five rolls, and its three charts
-#|   are the same, centered at 3.5. The right column shows the probabilities
-#|   of each mean of rolls 4 to 8, and its three charts shift to the right
-#|   from the first row to the third, from a center of 2.9 to a center of 4.1.
-#| fig-height: 5
-#| fig-width: 6
-import matplotlib.pyplot as plt
-import numpy as np
-
-# Entry s of each list is the probability that the rolls add to s.
-one_ig = np.array([0] + [1 / 6] * 6)
-two_ig = np.convolve(one_ig, one_ig)
-three_ig = np.convolve(two_ig, one_ig)
-five_ig = np.convolve(three_ig, two_ig)
-
-
-def three_sum_ig(s):
-    return three_ig[s] if 0 <= s <= 18 else 0
-
-
-def shared_ig(first, second):
-    total = sum(two_ig[v] * three_sum_ig(first - v) * three_sum_ig(second - v)
-                for v in range(2, 13))
-    return total / five_ig[first]
-
-
-sums_ig = np.arange(5, 31)
-fig, axes = plt.subplots(3, 2, figsize=(6, 5), sharex=True, sharey=True,
-                         layout="constrained")
-for row, first in zip(axes, [10, 18, 25]):
-    row[0].bar(sums_ig / 5, five_ig[sums_ig], width=0.15, color="#0072B2")
-    row[1].bar(sums_ig / 5, [shared_ig(first, s) for s in sums_ig], width=0.15,
-               color="#0072B2")
-    row[1].yaxis.set_label_position("right")
-    row[1].set_ylabel(f"first mean {first / 5:g}", rotation=270, labelpad=12)
-axes[0, 0].set_title("rolls 6 to 10")
-axes[0, 1].set_title("rolls 4 to 8")
-fig.supxlabel("mean of the second group")
-fig.supylabel("probability")
-plt.show()
 ```
 
 :::
