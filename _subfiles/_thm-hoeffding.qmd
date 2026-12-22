@@ -44,10 +44,12 @@ e^{sn(\samplemean{X}{n} - \mean)}
 \ea
 $$
 
-The factors are functions of independent random variables,
-so they are independent,
-and the expectation of a product of independent random variables is the product of their expectations
-(the [expectation of a product of independent variables](variance-covariance.qmd#thm-indpt-uncorrelated), applied one factor at a time).
+Each factor is a function of one of the [independent](independence.qmd#def-indpt) random variables,
+so [the factors are independent](independence.qmd#thm-indpt-functions).
+The [expectation of a product of two independent random variables](variance-covariance.qmd#thm-indpt-uncorrelated) is the product of their [expectations](expectation.qmd#def-expectation).
+Apply that result one factor at a time:
+the product of the first $k$ factors and factor $k + 1$ are [functions of separate groups of independent random variables](independence.qmd#thm-indpt-groups),
+so they are independent.
 Then apply @lem-hoeffding to each factor:
 
 $$

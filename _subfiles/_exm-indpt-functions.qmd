@@ -1,0 +1,19 @@
+::: {#exm-indpt-functions}
+
+#### Fuel use of two randomly chosen cars
+
+Pick two car models from the Auto data of [the random experiment](probability-basics.qmd#exm-random-experiment),
+each [at random](probability-basics.qmd#def-random-choice) from the whole list,
+so that the two picks are [independent](#def-indpt).
+Let $X_1$ and $X_2$ be their fuel economies in miles per gallon.
+Their fuel use, in gallons per 100 miles, is $100 / X_1$ and $100 / X_2$.
+
+Each is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of one pick only,
+so $100 / X_1 \ind 100 / X_2$ by @thm-indpt-functions.
+That result says nothing about two quantities computed from the same pick:
+$X_1$ and $100 / X_1$ are not independent,
+because the first determines the second.
+
+<!-- no-figure: the example changes the units of two separate picks, and the mpg data say nothing about how the picks relate -->
+
+:::

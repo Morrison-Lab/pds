@@ -1,0 +1,13 @@
+::: {#exr-indpt-functions}
+
+#### An even first roll and a high second roll
+
+Roll two fair dice,
+and let $X_1$ and $X_2$ be the two rolls,
+which are [independent](#def-indpt).
+Let $Y_1$ indicate that $X_1$ is even,
+and let $Y_2$ indicate that $X_2$ is at least $5$.
+
+Are $Y_1$ and $Y_2$ independent?
+
+:::

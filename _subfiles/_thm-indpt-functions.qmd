@@ -1,0 +1,34 @@
+::: {#thm-indpt-functions}
+
+#### Functions of separate independent random variables are independent
+
+Let $\Xin$ be [independent](#def-indpt) [random variables](random-variables.qmd#def-random-variable),
+and let $g_1, \ldots, g_n$ be [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) from $\reals$ to $\reals$.
+Then the random variables $g_1(X_1), \ldots, g_n(X_n)$ are independent:
+[for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) sets of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\dsn{A}$,
+
+$$
+\Pr(g_1(X_1) \in A_1, \ldots, g_n(X_n) \in A_n) = \prodin{\Pr(g_i(X_i) \in A_i)}
+$$ {#eq-indpt-functions}
+
+:::
+
+::: proof
+
+The number $g_i(X_i)$ is in $A_i$ exactly when $X_i$ is in the [preimage](https://morrison-lab.github.io/mcs/functions.html#def-preimage) $\preimage{g_i}{A_i}$,
+the set of numbers that $g_i$ sends into $A_i$.
+Apply @def-indpt to the sets $\preimage{g_1}{A_1}, \ldots, \preimage{g_n}{A_n}$:
+
+$$
+\ba
+\Pr(g_1(X_1) \in A_1, \ldots, g_n(X_n) \in A_n)
+&= \Pr(X_1 \in \preimage{g_1}{A_1}, \ldots, X_n \in \preimage{g_n}{A_n})
+&& \text{(definition of a preimage)} \\
+&= \prodin{\Pr(X_i \in \preimage{g_i}{A_i})}
+&& \text{(independence)} \\
+&= \prodin{\Pr(g_i(X_i) \in A_i)}
+&& \text{(definition of a preimage)}
+\ea
+$$ {#eq-indpt-functions-proof}
+
+:::

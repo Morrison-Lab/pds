@@ -1,0 +1,23 @@
+::: {#exm-indpt-groups}
+
+#### Means of the first five rolls and the next five
+
+Roll a fair die ten times,
+with [independent](#def-indpt) rolls $X_1, \ldots, X_{10}$.
+Let $Y$ be the [sample mean](expectation.qmd#def-sample-mean) of the first five rolls
+and $Z$ the sample mean of the last five.
+$Y$ is a function of $X_1, \ldots, X_5$, and $Z$ is a function of $X_6, \ldots, X_{10}$.
+The two groups share no roll,
+so $Y \ind Z$ by @thm-indpt-groups:
+learning that the first five rolls were low says nothing about the next five.
+
+The groups must be separate.
+Let $W$ be the sample mean of rolls $4$ to $8$,
+which shares rolls $4$ and $5$ with $Y$.
+Low values of $Y$ make low values of rolls $4$ and $5$ more likely,
+so $Y$ and $W$ are not independent.
+@fig-indpt-groups compares the two cases.
+
+{{< include pds/_subfiles/_fig-indpt-groups.qmd >}}
+
+:::

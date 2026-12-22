@@ -16,6 +16,12 @@ format:
 
 <!-- No slidebreak here: the heading shares its slide with the def-indpt div. -->
 
+```{r}
+#| include: false
+python_packages <- c("numpy", "matplotlib")
+reticulate::py_require(python_packages)
+```
+
 {{< include pds/_subfiles/_def-indpt.qmd >}}
 
 {{< include pds/_subfiles/_rem-indpt-notation.qmd >}}
@@ -41,6 +47,40 @@ format:
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_exm-indpt-pmf-fails.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exr-indpt-functions.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_sol-indpt-functions.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-indpt-functions.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-indpt-functions.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exr-indpt-groups.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_sol-indpt-groups.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-indpt-groups.qmd >}}
+
+{{< include pds/_subfiles/_rem-indpt-groups.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-indpt-groups.qmd >}}
 
 {{< slidebreak >}}
 
