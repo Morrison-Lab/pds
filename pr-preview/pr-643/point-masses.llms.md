@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 03:43:03 (PST)
+Last modified: 2026-12-22 04:01:26 (PST)
 
 > **NOTE:**
 >
@@ -178,7 +178,7 @@ Last modified: 2026-12-22 03:43:03 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The [range](random-variables.llms.md#def-range) $\mathcal{R}(X)$ is [countable](https://morrison-lab.github.io/mcs/functions.html#def-countable-set), because $X$ is [discrete](random-variables.llms.md#def-discrete-rv). So the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X\in A\right\}\mathclose{}}$ is the [union](https://morrison-lab.github.io/mcs/sets.html#def-union) of the [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events ${\mathopen{}\left\{X= x\right\}\mathclose{}}$ for $x\in A\cap \mathcal{R}(X)$:
+> *Proof*. The [range](random-variables.llms.md#def-range) $\mathcal{R}(X)$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set), because $X$ is [discrete](random-variables.llms.md#def-discrete-rv). So the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X\in A\right\}\mathclose{}}$ is the [union](https://morrison-lab.github.io/mcs/sets.html#def-union) of the [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events ${\mathopen{}\left\{X= x\right\}\mathclose{}}$ for $x\in A\cap \mathcal{R}(X)$:
 >
 > $$\begin{aligned}
 > \Pr(X\in A)
@@ -195,7 +195,7 @@ Last modified: 2026-12-22 03:43:03 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (The number of heads as three point masses)** The [number of heads](random-variables.llms.md#exm-pmf) $X$ in two fair coin flips has the [PMF](random-variables.llms.md#def-pmf) values $\frac{1}{4}$, $\frac{1}{2}$, and $\frac{1}{4}$ at $0$, $1$, and $2$. So its [distribution](random-variables.llms.md#def-distribution) is a weighted [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [point masses](#def-point-mass) at $0$, $1$, and $2$, with those values as the weights ([Figure 3](#fig-discrete-point-masses)).
+> **Example 4 (The number of heads as three point masses)** The [number of heads](random-variables.llms.md#exm-pmf) $X$ in two fair coin flips has the [PMF](random-variables.llms.md#def-pmf) values $\frac{1}{4}$, $\frac{1}{2}$, and $\frac{1}{4}$ at $0$, $1$, and $2$. So its [distribution](random-variables.llms.md#def-distribution) is a weighted [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [point masses](#def-point-mass) at $0$, $1$, and $2$, with the PMF values as the weights ([Figure 3](#fig-discrete-point-masses)).
 >
 > Show code
 >

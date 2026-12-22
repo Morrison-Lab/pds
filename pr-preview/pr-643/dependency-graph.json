@@ -7363,10 +7363,6 @@
   ],
   [
    "pds/point-masses#thm-discrete-point-masses",
-   "mcs/functions#def-countable-set"
-  ],
-  [
-   "pds/point-masses#thm-discrete-point-masses",
    "mcs/sets#def-union"
   ],
   [
