@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 17:23:33 (PST)
+Last modified: 2026-12-21 18:29:54 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -856,7 +856,7 @@ Because the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) 
 >
 > **Proposition 2 (A prediction function’s error is its gap from the conditional mean plus the noise)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable) with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$, let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$, and let $m$ be any [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of a value of $X$. Then the error $Y- {m\mathopen{}\left(X\right)\mathclose{}}$ of $m$ is its gap ${\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}$ from the conditional mean plus the noise:
 >
-> $$Y- {m\mathopen{}\left(X\right)\mathclose{}} = \mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} + \varepsilon
+> $$Y- {m\mathopen{}\left(X\right)\mathclose{}} = {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + \varepsilon
 > \tag{4}$$
 >
 > Given $X= x$, the error has [conditional expectation](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} - {m\mathopen{}\left(x\right)\mathclose{}}$, which is zero for every value $x$ exactly when $m$ is the conditional mean $\mu$.
@@ -866,11 +866,11 @@ Because the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) 
 > *Proof*. Start from the right side of [Equation 4](#eq-prediction-error-gap). Its [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) is $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ by definition, and each later row applies one operation, named at its right end:
 >
 > $$\begin{aligned}
-> \mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} + \varepsilon
-> &= \mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} + \mathopen{}\left(Y- {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} && \text{(definition of the noise)} \\
+> {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + \varepsilon
+> &= {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + {\mathopen{}\left(Y - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} && \text{(definition of the noise)} \\
 > &= {\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}} + Y- {\mu\mathopen{}\left(X\right)\mathclose{}} && \text{(removing the parentheses)} \\
 > &= Y+ {\mu\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}} && \text{(reordering the terms)} \\
-> &= Y+ \mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} - {m\mathopen{}\left(X\right)\mathclose{}} && \text{(grouping the like terms)} \\
+> &= Y+ {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}} && \text{(grouping the like terms)} \\
 > &= Y+ 0 - {m\mathopen{}\left(X\right)\mathclose{}} && \text{(a quantity minus itself is zero)} \\
 > &= Y- {m\mathopen{}\left(X\right)\mathclose{}} && \text{(adding zero changes nothing)}
 > \end{aligned}
