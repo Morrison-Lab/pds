@@ -16,7 +16,7 @@ format:
 
 ```{r}
 #| include: false
-python_packages <- c("numpy", "pandas", "scipy")
+python_packages <- c("numpy", "pandas", "scipy", "matplotlib")
 reticulate::py_require(python_packages)
 ```
 
@@ -244,6 +244,22 @@ reticulate::py_require(python_packages)
      training data and estimation; this section keeps the plain-probability result it rests on. -->
 
 {{< include pds/_subfiles/_sec-noise-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exr-noise-distribution-shift.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_sol-noise-distribution-shift.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-noise-distribution-shift.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-noise-distribution-shift.qmd >}}
 
 {{< slidebreak >}}
 

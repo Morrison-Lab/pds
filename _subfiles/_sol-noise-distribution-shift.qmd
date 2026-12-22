@@ -1,0 +1,21 @@
+::: {#sol-noise-distribution-shift}
+
+Given $\Predvar = \predvar$, the value $\truemeanf{\Predvar}$ is the constant $\truemeanf{\predvar}$.
+Moving that constant across the inequality turns a statement about the [noise](variance-covariance.qmd#rem-conditional-marginal-noise) into one about the [outcome](#def-outcome). <!-- check-term-links: allow: "inequality" is the ordinary word for the comparison inside the event -->
+
+$$
+\begin{aligned}
+\condPr{\Noise \le \noise}{\Predvar = \predvar}
+&= \condPr{\Outvar - \truemeanf{\Predvar} \le \noise}{\Predvar = \predvar}
+&& \text{(definition of the noise)} \\
+&= \condPr{\Outvar - \truemeanf{\predvar} \le \noise}{\Predvar = \predvar}
+&& \text{(given } \Predvar = \predvar \text{, } \truemeanf{\Predvar} = \truemeanf{\predvar} \text{)} \\
+&= \condPr{\Outvar \le \truemeanf{\predvar} + \noise}{\Predvar = \predvar}
+&& \text{(add } \truemeanf{\predvar} \text{ to both sides of the inequality)}
+\end{aligned}
+$$ {#eq-noise-distribution-shift}
+
+So the noise at $\noise$ has the [probability](probability-basics.qmd#def-probability) that the [outcome](#def-outcome) has at $\truemeanf{\predvar} + \noise$:
+the noise's [conditional distribution](random-variables.qmd#def-cond-distribution) is the outcome's, moved left by $\truemeanf{\predvar}$.
+
+:::

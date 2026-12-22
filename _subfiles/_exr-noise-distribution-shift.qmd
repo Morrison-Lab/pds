@@ -1,0 +1,12 @@
+::: {#exr-noise-distribution-shift}
+
+#### The conditional distribution of the noise
+
+Let $\Outvar$ and $\Predvar$ be [random variables](random-variables.qmd#def-random-variable),
+with [conditional mean](expectation.qmd#def-cond-expectation) $\truemeanf{\predvar} = \condE{\Outvar}{\Predvar = \predvar}$ at each value $\predvar$ of $\Predvar$,
+and let $\Noise = \Outvar - \truemeanf{\Predvar}$ be the [conditional noise](variance-covariance.qmd#rem-conditional-marginal-noise) of $\Outvar$,
+and fix a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\noise$.
+
+Find $\condPr{\Noise \le \noise}{\Predvar = \predvar}$ as a [conditional probability](probability-basics.qmd#def-conditional-prob) about $\Outvar$ alone.
+
+:::

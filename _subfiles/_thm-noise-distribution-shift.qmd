@@ -1,0 +1,33 @@
+::: {#thm-noise-distribution-shift}
+
+#### The noise's conditional distribution is the outcome's, shifted by the mean
+
+Let $\Outvar$ and $\Predvar$ be [random variables](random-variables.qmd#def-random-variable)
+with [conditional mean](expectation.qmd#def-cond-expectation) $\truemeanf{\predvar} = \condE{\Outvar}{\Predvar = \predvar}$,
+and let $\Noise = \Outvar - \truemeanf{\Predvar}$ be the [conditional noise](variance-covariance.qmd#rem-conditional-marginal-noise) of $\Outvar$.
+Then, given any value $\predvar$ of $\Predvar$, the noise has the same [conditional distribution](random-variables.qmd#def-cond-distribution) as the [outcome](#def-outcome) shifted down by its conditional mean $\truemeanf{\predvar}$:
+the [probability](probability-basics.qmd#def-probability) $\condPr{\Noise \le \noise}{\Predvar = \predvar}$ that the noise is at most a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\noise$ equals <!-- check-term-links: allow: "equals" here compares probabilities, not matrices --> the probability $\condPr{\Outvar \le \truemeanf{\predvar} + \noise}{\Predvar = \predvar}$ that the outcome is at most $\truemeanf{\predvar} + \noise$,
+
+$$
+\condPr{\Noise \le \noise}{\Predvar = \predvar} = \condPr{\Outvar \le \truemeanf{\predvar} + \noise}{\Predvar = \predvar}
+$$ {#eq-noise-shift}
+
+Reading @eq-noise-shift from right to left gives the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse):
+the outcome's conditional distribution function at $\outvar$ is the noise's at $\outvar - \truemeanf{\predvar}$.
+
+:::
+
+::: proof
+
+Substituting the definition of the [noise](variance-covariance.qmd#rem-conditional-marginal-noise),
+the [event](probability-basics.qmd#def-event) $\{\Noise \le \noise\}$ is the event $\{\Outvar - \truemeanf{\Predvar} \le \noise\}$.
+Given $\Predvar = \predvar$,
+$\truemeanf{\Predvar}$ is the constant $\truemeanf{\predvar}$.
+Adding this constant to both sides turns the event into $\{\Outvar \le \truemeanf{\predvar} + \noise\}$,
+which gives @eq-noise-shift.
+Each step is an equivalence,
+so the same steps in reverse prove the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse),
+with $\outvar = \truemeanf{\predvar} + \noise$.
+These steps are the solution to @exr-noise-distribution-shift, worked in @sol-noise-distribution-shift.
+
+:::
