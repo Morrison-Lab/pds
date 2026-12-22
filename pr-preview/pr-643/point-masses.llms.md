@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 03:03:05 (PST)
+Last modified: 2026-12-22 03:43:03 (PST)
 
 > **NOTE:**
 >
@@ -98,7 +98,7 @@ Last modified: 2026-12-22 03:03:05 (PST)
 > half_widths <- c(1, 1 / 2, 1 / 4, 1 / 8)
 > x_label <- latex2exp::TeX("$x$")
 > density_label <- latex2exp::TeX("$f_X(x)$")
-> half_width_label <- latex2exp::TeX("$\\epsilon$")
+> half_width_label <- "\u03b5"
 >
 > uniform_outlines <-
 >   tibble::tibble(half_width = half_widths) |>
