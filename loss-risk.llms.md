@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 17:09:59 (PST)
+Last modified: 2026-12-21 17:22:55 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -860,38 +860,159 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 
 > **NOTE:**
 >
-> **Exercise 7 (The average squared error of pure noise)** Let $\varepsilon$ be a [random variable](random-variables.llms.md#def-random-variable) with $\mathbb{E}[\varepsilon] = 0$ and ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2$.
+> **Exercise 7 (The conditional distribution of the noise)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable), with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$ at each value $x$ of $X$, and let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$, and fix a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\varepsilon$.
+>
+> Find ${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}}$ as a [conditional probability](probability-basics.llms.md#def-conditional-prob) about $Y$ alone.
+
+> **NOTE:**
+>
+> *Solution 7*. Given $X= x$, the value ${\mu\mathopen{}\left(X\right)\mathclose{}}$ is the constant ${\mu\mathopen{}\left(x\right)\mathclose{}}$. Moving that constant across the inequality turns a statement about the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) into one about the [outcome](#def-outcome).
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}}
+> &= {{\Pr\mathopen{}\left(Y- {\mu\mathopen{}\left(X\right)\mathclose{}} \le \varepsilon \mid X= x\right)\mathclose{}}}
+> && \text{(definition of the noise)} \\
+> &= {{\Pr\mathopen{}\left(Y- {\mu\mathopen{}\left(x\right)\mathclose{}} \le \varepsilon \mid X= x\right)\mathclose{}}}
+> && \text{(given } X= x\text{, } {\mu\mathopen{}\left(X\right)\mathclose{}} = {\mu\mathopen{}\left(x\right)\mathclose{}} \text{)} \\
+> &= {{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}
+> && \text{(add } {\mu\mathopen{}\left(x\right)\mathclose{}} \text{ to both sides of the inequality)}
+> \end{aligned}
+> \tag{4}$$
+>
+> So the noise at $\varepsilon$ has the [probability](probability-basics.llms.md#def-probability) that the [outcome](#def-outcome) has at ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$: the noise’s [conditional distribution](random-variables.llms.md#def-cond-distribution) is the outcome’s, moved left by ${\mu\mathopen{}\left(x\right)\mathclose{}}$.
+
+> **NOTE:**
+>
+> **Theorem 5 (The noise’s conditional distribution is the outcome’s, shifted by the mean)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable) with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$, and let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$. Then, given any value $x$ of $X$, the noise has the same [conditional distribution](random-variables.llms.md#def-cond-distribution) as the [outcome](#def-outcome) shifted down by its conditional mean ${\mu\mathopen{}\left(x\right)\mathclose{}}$: the [probability](probability-basics.llms.md#def-probability) ${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}}$ that the noise is at most a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\varepsilon$ equals the probability ${{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}$ that the outcome is at most ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$,
+>
+> $${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}} = {{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}
+> \tag{5}$$
+>
+> Reading [Equation 5](#eq-noise-shift) from right to left gives the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse): the outcome’s conditional distribution function at $y$ is the noise’s at $y- {\mu\mathopen{}\left(x\right)\mathclose{}}$.
+
+> **NOTE:**
+>
+> *Proof*. Substituting the definition of the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise), the [event](probability-basics.llms.md#def-event) $\{\varepsilon\le \varepsilon\}$ is the event $\{Y- {\mu\mathopen{}\left(X\right)\mathclose{}} \le \varepsilon\}$. Given $X= x$, ${\mu\mathopen{}\left(X\right)\mathclose{}}$ is the constant ${\mu\mathopen{}\left(x\right)\mathclose{}}$. Adding this constant to both sides turns the event into $\{Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon\}$, which gives [Equation 5](#eq-noise-shift). Each step is an equivalence, so the same steps in reverse prove the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse), with $y= {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$. These steps are the solution to [Exercise 7](#exr-noise-distribution-shift), worked in [Solution 7](#sol-noise-distribution-shift).
+
+> **NOTE:**
+>
+> **Example 24 (A Gaussian outcome has Gaussian noise)** Let ${\mu\mathopen{}\left(x\right)\mathclose{}} = 1 + 2x$, and suppose that given $X= x$ the [outcome](#def-outcome) $Y$ has the [Gaussian distribution](random-variables.llms.md#def-normal) ${\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}$. By [Theorem 5](#thm-noise-distribution-shift), the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise)’s [conditional distribution](random-variables.llms.md#def-cond-distribution) function at $\varepsilon$ is the outcome’s at ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$, which is the [standard Gaussian distribution](random-variables.llms.md#def-normal) function at $\varepsilon$ for every $x$. So the noise has the [standard Gaussian distribution](random-variables.llms.md#def-normal) given every value of $X$. Conversely, if the noise has that [distribution](random-variables.llms.md#def-distribution) given every value of $X$, then the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) in [Theorem 5](#thm-noise-distribution-shift) says $Y= {\mu\mathopen{}\left(X\right)\mathclose{}} + \varepsilon$ has the distribution ${\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}$ given $X= x$, because adding the constant ${\mu\mathopen{}\left(x\right)\mathclose{}}$ moves the mean of a [Gaussian distribution](random-variables.llms.md#def-normal) and leaves its [variance](variance-covariance.llms.md#def-variance) unchanged.
+>
+> So each assumption implies the other. [Figure 2](#fig-noise-distribution-shift) shows the shift.
+>
+> > **NOTE:**
+> >
+> > Code: plot the density of the outcome and of the noise at three values of the input
+> >
+> > ``` python
+> > import numpy as np
+> > import matplotlib.pyplot as plt
+> >
+> > inputs = [0, 1, 2]
+> > colors = ["#1f77b4", "#ff7f0e", "#2ca02c"]
+> > values = np.linspace(-4, 8, 400)
+> >
+> >
+> > def normal_density(z):
+> >     return np.exp(-(z**2) / 2) / np.sqrt(2 * np.pi)
+> >
+> >
+> > fig, axes = plt.subplots(1, 2, figsize=(7, 3.5), sharey=True, layout="constrained")
+> > for x, color in zip(inputs, colors):
+> >     mean = 1 + 2 * x
+> >     axes[0].plot(values, normal_density(values - mean), color=color, label=f"x = {x}")
+> >     axes[1].plot(values - mean, normal_density(values - mean), color=color, linestyle="--")
+> > axes[0].set_title("outcome given x")
+> > axes[1].set_title("noise given x")
+> > axes[0].set_xlabel("outcome")
+> > axes[1].set_xlabel("noise")
+> > axes[0].set_ylabel("density")
+> > axes[0].legend()
+> > plt.show()
+> > ```
+> >
+> > Code: plot the outcome and noise densities
+> >
+> > ``` downlit
+> > input_values <- c(0, 1, 2)
+> > inputs <- dplyr::tibble(x = input_values)
+> > value_seq <- seq(-4, 8, length.out = 400)
+> > grid <- dplyr::tibble(value = value_seq)
+> > curves <- dplyr::cross_join(inputs, grid)
+> > curves <- dplyr::mutate(curves, mean = 1 + 2 * x, density = dnorm(value - mean))
+> > outcome_curves <- dplyr::transmute(
+> >   curves,
+> >   x = factor(x),
+> >   `outcome or noise` = value,
+> >   density,
+> >   quantity = "outcome given x"
+> > )
+> > noise_curves <- dplyr::transmute(
+> >   curves,
+> >   x = factor(x),
+> >   `outcome or noise` = value - mean,
+> >   density,
+> >   quantity = "noise given x"
+> > )
+> > both <- dplyr::bind_rows(outcome_curves, noise_curves)
+> > quantity_order <- c("outcome given x", "noise given x")
+> > both <- dplyr::mutate(
+> >   both,
+> >   quantity = factor(quantity, levels = quantity_order)
+> > )
+> >
+> > both |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `outcome or noise`, y = density, colour = x) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::facet_wrap(ggplot2::vars(quantity)) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > ## Python
+> >
+> > [![Two panels side by side. The left panel shows three bell curves of the outcome, centered at 1, 3 and 5, one for each input value 0, 1 and 2. The right panel shows the noise: the same three curves, each moved to be centered at 0, so that they lie exactly on top of one another.](loss-risk_files/figure-html/noise-distribution-shift-py-1.png)](loss-risk_files/figure-html/noise-distribution-shift-py-1.png "Figure 2: The conditional densities of the outcome, and of the noise, given three values of the input. Moving each outcome curve left by its conditional mean lays it exactly on the noise curve, which is the same for every value of the input.")
+> >
+> > ## R
+> >
+> > [![Two panels side by side. The left panel shows three bell curves of the outcome, centered at 1, 3 and 5, one for each input value 0, 1 and 2. The right panel shows the noise: the same three curves, each moved to be centered at 0, so that they lie exactly on top of one another.](loss-risk_files/figure-html/noise-distribution-shift-r-1.png)](loss-risk_files/figure-html/noise-distribution-shift-r-1.png "Figure 2: The conditional densities of the outcome, and of the noise, given three values of the input. Moving each outcome curve left by its conditional mean lays it exactly on the noise curve, which is the same for every value of the input.")
+> >
+> > Figure 2: The [conditional densities](random-variables.llms.md#def-cond-distribution) of the [outcome](#def-outcome), and of the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise), given three values of the [input](#def-input). Moving each outcome curve left by its [conditional mean](expectation.llms.md#def-cond-expectation) lays it exactly on the noise curve, which is the same for every value of the input.
+
+> **NOTE:**
+>
+> **Exercise 8 (The average squared error of pure noise)** Let $\varepsilon$ be a [random variable](random-variables.llms.md#def-random-variable) with $\mathbb{E}[\varepsilon] = 0$ and ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2$.
 >
 > Find $\mathbb{E}[\varepsilon^2]$ in terms of $\sigma^2$, and say which earlier result you used.
 
 > **NOTE:**
 >
-> *Solution 7*. [The simplified expression for variance](variance-covariance.llms.md#thm-variance) says ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \mathbb{E}[X^2] - (\mathbb{E}[X])^2$ for any $X$. Taking $X = \varepsilon$ and substituting $\mathbb{E}[\varepsilon] = 0$,
+> *Solution 8*. [The simplified expression for variance](variance-covariance.llms.md#thm-variance) says ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \mathbb{E}[X^2] - (\mathbb{E}[X])^2$ for any $X$. Taking $X = \varepsilon$ and substituting $\mathbb{E}[\varepsilon] = 0$,
 >
 > $$\begin{aligned}
 > \mathbb{E}[\varepsilon^2]
 > &= {\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} + 0^2 \\
 > &= \sigma^2
 > \end{aligned}
-> \tag{4}$$
+> \tag{6}$$
 >
 > so for mean-zero [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) the average squared value *is* the [variance](variance-covariance.llms.md#def-variance).
 >
-> The identity looks slight and does a lot of work. [Equation 4](#eq-noise-second-moment) is the step that produces the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) term in regression and statistical modeling: it converts a statement about the *spread* of the noise, which is what a model of the world gives you, into a statement about *squared error*, which is what the fitting objective measures.
+> The identity looks slight and does a lot of work. [Equation 6](#eq-noise-second-moment) is the step that produces the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) term in regression and statistical modeling: it converts a statement about the *spread* of the noise, which is what a model of the world gives you, into a statement about *squared error*, which is what the fitting objective measures.
 
 > **NOTE:**
 >
-> **Theorem 5 (The second moment of mean-zero noise)** Let $\varepsilon$ be a [random variable](random-variables.llms.md#def-random-variable) with $\mathbb{E}[\varepsilon] = 0$ and ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2$. Then
+> **Theorem 6 (The second moment of mean-zero noise)** Let $\varepsilon$ be a [random variable](random-variables.llms.md#def-random-variable) with $\mathbb{E}[\varepsilon] = 0$ and ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2$. Then
 >
 > $$\mathbb{E}[\varepsilon^2] = \sigma^2$$
 
 > **NOTE:**
 >
-> *Proof*. This is the solution to [Exercise 7](#exr-noise-second-moment), worked in [Solution 7](#sol-noise-second-moment). It rearranges [the simplified expression for variance](variance-covariance.llms.md#thm-variance), using $\mathbb{E}[\varepsilon] = 0$.
+> *Proof*. This is the solution to [Exercise 8](#exr-noise-second-moment), worked in [Solution 8](#sol-noise-second-moment). It rearranges [the simplified expression for variance](variance-covariance.llms.md#thm-variance), using $\mathbb{E}[\varepsilon] = 0$.
 
 > **NOTE:**
 >
-> **Theorem 6 (The second moment of independent noise plus a random variable)** Let $\varepsilon$ be a [random variable](random-variables.llms.md#def-random-variable) with ${\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}} = 0$ and ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2$. Let $X$ be a random variable with ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$ that is [independent](independence.llms.md#def-indpt) of $\varepsilon$. Then
+> **Theorem 7 (The second moment of independent noise plus a random variable)** Let $\varepsilon$ be a [random variable](random-variables.llms.md#def-random-variable) with ${\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}} = 0$ and ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2$. Let $X$ be a random variable with ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$ that is [independent](independence.llms.md#def-indpt) of $\varepsilon$. Then
 >
 > $${\mathbb{E}\mathopen{}\left[\mathopen{}\left(\varepsilon+ X\right)\mathclose{}^2\right]\mathclose{}} = \sigma^2+ {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}$$
 
@@ -911,7 +1032,7 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 >
 > Each of the three terms is evaluated in turn.
 >
-> - ${\mathbb{E}\mathopen{}\left[\varepsilon^2\right]\mathclose{}} = \sigma^2$, by [Theorem 5](#thm-noise-second-moment).
+> - ${\mathbb{E}\mathopen{}\left[\varepsilon^2\right]\mathclose{}} = \sigma^2$, by [Theorem 6](#thm-noise-second-moment).
 >
 > - Because $\varepsilon$ and $X$ are [independent](independence.llms.md#def-indpt), the expectation of the product is the product of the expectations:
 >
@@ -939,7 +1060,7 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 
 > **NOTE:**
 >
-> *Remark 9* (Link to the bias, variance, and noise decomposition). Let $\varepsilon$ be the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) in a new [outcome](#def-outcome), and let $X$ be the difference between the true mean and a [prediction](#def-prediction) of that outcome, where the prediction is [independent](independence.llms.md#def-indpt) of $\varepsilon$. Then [Theorem 6](#thm-second-moment-noise-sum) gives the [expected](expectation.llms.md#def-expectation) squared [prediction error](#def-prediction-error) as the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) plus the [variance](variance-covariance.llms.md#def-variance) of the prediction plus the squared [bias](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-bias) of the prediction. The [bias, variance, and noise decomposition](https://morrison-lab.github.io/sds/model-validation.html#thm-epe-decomposition) states this [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity) in full, with the training data that the prediction depends on.
+> *Remark 9* (Link to the bias, variance, and noise decomposition). Let $\varepsilon$ be the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) in a new [outcome](#def-outcome), and let $X$ be the difference between the true mean and a [prediction](#def-prediction) of that outcome, where the prediction is [independent](independence.llms.md#def-indpt) of $\varepsilon$. Then [Theorem 7](#thm-second-moment-noise-sum) gives the [expected](expectation.llms.md#def-expectation) squared [prediction error](#def-prediction-error) as the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) plus the [variance](variance-covariance.llms.md#def-variance) of the prediction plus the squared [bias](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-bias) of the prediction. The [bias, variance, and noise decomposition](https://morrison-lab.github.io/sds/model-validation.html#thm-epe-decomposition) states this [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity) in full, with the training data that the prediction depends on.
 
 # Definitions on this page
 

@@ -508,6 +508,16 @@
    "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-reciprocal"
   },
   {
+   "id": "mcs/proof-writing#def-converse",
+   "site": "mcs",
+   "page": "proof-writing",
+   "div": "def-converse",
+   "kind": "def",
+   "title": "converse",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-converse"
+  },
+  {
    "id": "mcs/proof-writing#def-iff",
    "site": "mcs",
    "page": "proof-writing",
@@ -2598,6 +2608,16 @@
    "position": 16
   },
   {
+   "id": "pds/loss-risk#thm-noise-distribution-shift",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "thm-noise-distribution-shift",
+   "kind": "thm",
+   "title": "The noise's conditional distribution is the outcome's, shifted by the mean",
+   "external": false,
+   "position": 24
+  },
+  {
    "id": "pds/loss-risk#thm-noise-second-moment",
    "site": "pds",
    "page": "loss-risk",
@@ -2605,7 +2625,7 @@
    "kind": "thm",
    "title": "The second moment of mean-zero noise",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "pds/loss-risk#thm-risk-decomposition",
@@ -2625,7 +2645,7 @@
    "kind": "thm",
    "title": "The second moment of independent noise plus a random variable",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "pds/multivariate-gaussian#cor-mvn-mahalanobis",
@@ -6402,6 +6422,38 @@
   [
    "pds/loss-risk#thm-irreducible-risk-cond-variance",
    "pds/variance-covariance#def-cond-variance"
+  ],
+  [
+   "pds/loss-risk#thm-noise-distribution-shift",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "pds/loss-risk#thm-noise-distribution-shift",
+   "mcs/proof-writing#def-converse"
+  ],
+  [
+   "pds/loss-risk#thm-noise-distribution-shift",
+   "pds/expectation#def-cond-expectation"
+  ],
+  [
+   "pds/loss-risk#thm-noise-distribution-shift",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "pds/loss-risk#thm-noise-distribution-shift",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/loss-risk#thm-noise-distribution-shift",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/loss-risk#thm-noise-distribution-shift",
+   "pds/random-variables#def-cond-distribution"
+  ],
+  [
+   "pds/loss-risk#thm-noise-distribution-shift",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/loss-risk#thm-noise-second-moment",
