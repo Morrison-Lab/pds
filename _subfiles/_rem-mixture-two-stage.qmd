@@ -9,5 +9,11 @@ Mixtures of multivariate densities,
 such as mixtures of [multivariate normal densities](multivariate-gaussian.qmd#def-mvn)
 (Gaussian mixture models),
 work the same way, with $p$-variable densities in place of densities on $\reals$.
+The mixture is then the density of a [random vector](random-vectors.qmd#def-random-vector).
+By the [corollary](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-corollary)
+[A marginal density is a weighted sum of conditional densities](random-vectors.qmd#cor-total-prob-density),
+with the component label as the [discrete variable](random-variables.qmd#def-discrete-rv),
+the [mixture density](#def-mixture) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the component densities,
+each multiplied by the [probability](probability-basics.qmd#def-probability) of its label.
 
 :::

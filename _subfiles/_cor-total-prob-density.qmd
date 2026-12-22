@@ -1,0 +1,93 @@
+:::{#cor-total-prob-density}
+#### A marginal density is a weighted sum of conditional densities
+<!-- check-literal-math-letters: ignore-file -->
+<!-- B is the pds letter for a set of values, and d is the differential. -->
+
+Let $\vX$ be a [random vector](#def-random-vector) with $\ncols$ entries,
+and let $\Outvar$ be a [discrete random variable](random-variables.qmd#def-discrete-rv)
+on the same [sample space](probability-basics.qmd#def-sample-space).
+Suppose that for each value $\outvar$ with positive [probability](probability-basics.qmd#def-probability) $\P(\Outvar = \outvar)$,
+$\vX$ has a [conditional density](random-variables.qmd#def-cond-density) $\p(\vX = \vx \given \Outvar = \outvar)$,
+meaning a nonnegative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) of $\vx$
+that satisfies, for every [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $B \subseteq \reals^{\ncols}$:
+
+$$
+\condPr{\vX \in B}{\Outvar = \outvar} = \int_B \p(\vX = \vx \given \Outvar = \outvar)\,d\vx
+$$ {#eq-total-prob-density-given}
+
+Then $\vX$ has a [marginal density](random-variables.qmd#def-marginal) $\p(\vX = \vx)$
+with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) on $\reals^{\ncols}$,
+which is the [product](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure)
+of $\ncols$ copies of Lebesgue measure on $\reals$.
+At every $\vx$ where the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) below is less than $\infty$,
+that [density](random-variables.qmd#def-density-measure) is:
+
+$$
+\p(\vX = \vx) = \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \p(\vX = \vx \given \Outvar = \outvar)\,\P(\Outvar = \outvar)
+$$ {#eq-total-prob-density}
+
+If $\Outvar$ has [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
+the sum is less than $\infty$ at every $\vx$.
+Otherwise, it is less than $\infty$ at every $\vx$ outside a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of Lebesgue measure $0$.
+
+:::
+
+::: proof
+
+Let $B \subseteq \reals^{\ncols}$ be a [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set).
+The [events](probability-basics.qmd#def-event) $\set{\Outvar = \outvar}$, for $\outvar \in \rangef{\Outvar}$,
+are a [partition of](probability-basics.qmd#def-partition) the [sample space](probability-basics.qmd#def-sample-space):
+$\Outvar$ takes exactly one value for each [outcome](probability-basics.qmd#def-experiment-outcome),
+and it has [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) values
+because it is [discrete](random-variables.qmd#def-discrete-rv).
+So the [law of total probability](probability-basics.qmd#thm-total-prob) applies to the event $\set{\vX \in B}$.
+In the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) that it gives,
+a term with $\P(\Outvar = \outvar) = 0$ is $0$,
+because $\Pr(\vX \in B,\, \Outvar = \outvar) \le \P(\Outvar = \outvar)$.
+The [law of conditional probability](probability-basics.qmd#thm-law-conditional-prob) applies to each remaining term.
+The sum is an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral)
+with respect to [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on the values of $\Outvar$.
+Counting measure is [$\sigma$-finite](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sigma-finite) here,
+because there are countably many values,
+and every term is nonnegative,
+so [Tonelli's theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure)
+lets the sum and the integral over $B$ trade places:
+
+$$
+\ba
+\Pr(\vX \in B)
+&= \sum_{\outvar \in \rangef{\Outvar}} \Pr(\vX \in B,\, \Outvar = \outvar)
+&& \text{(law of total probability)} \\
+&= \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \Pr(\vX \in B,\, \Outvar = \outvar)
+&& \text{(drop the terms that are } 0 \text{)} \\
+&= \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \condPr{\vX \in B}{\Outvar = \outvar}\,\P(\Outvar = \outvar)
+&& \text{(conditional probability)} \\
+&= \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \paren{\int_B \p(\vX = \vx \given \Outvar = \outvar)\,d\vx}\,\P(\Outvar = \outvar)
+&& \text{(conditional density)} \\
+&= \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \int_B \p(\vX = \vx \given \Outvar = \outvar)\,\P(\Outvar = \outvar)\,d\vx
+&& \text{(constant factor)} \\
+&= \int_B \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \p(\vX = \vx \given \Outvar = \outvar)\,\P(\Outvar = \outvar)\,d\vx
+&& \text{(Tonelli's theorem)}
+\ea
+$$ {#eq-total-prob-density-proof}
+
+Taking $B = \reals^{\ncols}$ shows that the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) in the last line,
+which is the sum in @eq-total-prob-density,
+integrates to $1$, the probability that $\vX$ is in $\reals^{\ncols}$.
+So the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of $\vx$ where that sum is $\infty$
+has [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $0$,
+and it is empty
+if $\Outvar$ has [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values.
+
+Define a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $\vx$
+that equals the sum <!-- check-term-links: allow: this is equality of numbers, and the defined term is equality of matrices -->
+where the sum is less than $\infty$,
+and equals $0$ elsewhere. <!-- check-term-links: allow: this is equality of numbers, and the defined term is equality of matrices -->
+The function is nonnegative,
+and it is [measurable](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function)
+because a sum of countably many nonnegative [measurable functions](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) is measurable.
+It differs from the sum only on a set of Lebesgue measure $0$,
+so its integral over each $B$ is also $\Pr(\vX \in B)$.
+Therefore, the function is a [density](random-variables.qmd#def-density-measure) of $\vX$.
+
+:::

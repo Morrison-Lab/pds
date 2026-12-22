@@ -24,6 +24,22 @@ format:
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/_exr-total-prob-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_sol-total-prob-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_cor-total-prob-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-total-prob-density.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/_def-random-matrix.qmd >}}
 
 {{< slidebreak >}}
