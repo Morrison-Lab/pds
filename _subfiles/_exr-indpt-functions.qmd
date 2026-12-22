@@ -3,11 +3,11 @@
 #### An even first roll and a high second roll
 
 Roll two fair dice,
-and let $X_1$ and $X_2$ be the two rolls,
+and let $\Rvar_1$ and $\Rvar_2$ be the two rolls,
 which are [independent](#def-indpt).
-Let $Y_1$ indicate that $X_1$ is even,
-and let $Y_2$ indicate that $X_2$ is at least $5$.
+Let $\fnRvar_1$ indicate that $\Rvar_1$ is even,
+and let $\fnRvar_2$ indicate that $\Rvar_2$ is at least $5$.
 
-Are $Y_1$ and $Y_2$ independent?
+Are $\fnRvar_1$ and $\fnRvar_2$ independent?
 
 :::

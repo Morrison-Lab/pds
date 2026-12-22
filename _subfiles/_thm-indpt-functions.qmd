@@ -3,30 +3,30 @@
 #### Functions of separate independent random variables are independent
 
 Let $\Xin$ be [independent](#def-indpt) [random variables](random-variables.qmd#def-random-variable),
-and let $g_1, \ldots, g_n$ be [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) from $\reals$ to $\reals$.
-Then the random variables $g_1(X_1), \ldots, g_n(X_n)$ are independent:
-[for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) sets of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\dsn{A}$,
+and let $\dsn{\genfn}$ be [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) from $\reals$ to $\reals$.
+Then the random variables $\genfn_1(\Rvar_1), \ldots, \genfn_{\nrvars}(\Rvar_{\nrvars})$ are independent:
+[for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) sets of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\dsn{\rvset}$,
 
 $$
-\Pr(g_1(X_1) \in A_1, \ldots, g_n(X_n) \in A_n) = \prodin{\Pr(g_i(X_i) \in A_i)}
+\Pr(\genfn_1(\Rvar_1) \in \rvset_1, \ldots, \genfn_{\nrvars}(\Rvar_{\nrvars}) \in \rvset_{\nrvars}) = \prodin{\Pr(\genfn_{\rvidx}(\Rvar_{\rvidx}) \in \rvset_{\rvidx})}
 $$ {#eq-indpt-functions}
 
 :::
 
 ::: proof
 
-The number $g_i(X_i)$ is in $A_i$ exactly when $X_i$ is in the [preimage](https://morrison-lab.github.io/mcs/functions.html#def-preimage) $\preimage{g_i}{A_i}$,
-the set of numbers that $g_i$ sends into $A_i$.
-Apply @def-indpt to the sets $\preimage{g_1}{A_1}, \ldots, \preimage{g_n}{A_n}$:
+The number $\genfn_{\rvidx}(\Rvar_{\rvidx})$ is in $\rvset_{\rvidx}$ exactly when $\Rvar_{\rvidx}$ is in the [preimage](https://morrison-lab.github.io/mcs/functions.html#def-preimage) $\preimage{\genfn_{\rvidx}}{\rvset_{\rvidx}}$,
+the set of numbers that $\genfn_{\rvidx}$ sends into $\rvset_{\rvidx}$.
+Apply @def-indpt to the sets $\preimage{\genfn_1}{\rvset_1}, \ldots, \preimage{\genfn_{\nrvars}}{\rvset_{\nrvars}}$:
 
 $$
 \ba
-\Pr(g_1(X_1) \in A_1, \ldots, g_n(X_n) \in A_n)
-&= \Pr(X_1 \in \preimage{g_1}{A_1}, \ldots, X_n \in \preimage{g_n}{A_n})
+\Pr(\genfn_1(\Rvar_1) \in \rvset_1, \ldots, \genfn_{\nrvars}(\Rvar_{\nrvars}) \in \rvset_{\nrvars})
+&= \Pr(\Rvar_1 \in \preimage{\genfn_1}{\rvset_1}, \ldots, \Rvar_{\nrvars} \in \preimage{\genfn_{\nrvars}}{\rvset_{\nrvars}})
 && \text{(definition of a preimage)} \\
-&= \prodin{\Pr(X_i \in \preimage{g_i}{A_i})}
+&= \prodin{\Pr(\Rvar_{\rvidx} \in \preimage{\genfn_{\rvidx}}{\rvset_{\rvidx}})}
 && \text{(independence)} \\
-&= \prodin{\Pr(g_i(X_i) \in A_i)}
+&= \prodin{\Pr(\genfn_{\rvidx}(\Rvar_{\rvidx}) \in \rvset_{\rvidx})}
 && \text{(definition of a preimage)}
 \ea
 $$ {#eq-indpt-functions-proof}

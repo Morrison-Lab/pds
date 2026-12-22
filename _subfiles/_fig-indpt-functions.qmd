@@ -21,9 +21,9 @@ dice_pairs_if <- dplyr::mutate(
   first = factor(first),
   second = factor(second)
 )
-dice_pairs_if <- labelled::set_variable_labels(
+dice_pairs_if <- dplyr::rename(
   dice_pairs_if,
-  first = "first roll", second = "second roll"
+  `first roll` = first, `second roll` = second
 )
 dice_colours_if <- c(
   "both indicators are 1" = "#D55E00",
@@ -32,7 +32,10 @@ dice_colours_if <- c(
 dice_shapes_if <- c("both indicators are 1" = 15, "other pairs" = 1)
 dice_pairs_if |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = first, y = second, colour = event, shape = event) +
+  ggplot2::aes(
+    x = `first roll`, y = `second roll`,
+    colour = event, shape = event
+  ) +
   ggplot2::geom_point(size = 4) +
   ggplot2::scale_colour_manual(values = dice_colours_if) +
   ggplot2::scale_shape_manual(values = dice_shapes_if) +

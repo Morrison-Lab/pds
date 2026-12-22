@@ -4,9 +4,9 @@
 
 Flip four fair coins,
 whose results are [independent](#def-indpt),
-and let $X_1$, $X_2$, $X_3$, and $X_4$ indicate heads.
-Let $Y = X_1 + X_2$ and $Z = X_3 + X_4$.
+and let $\Rvar_1$, $\Rvar_2$, $\Rvar_3$, and $\Rvar_4$ indicate heads.
+Let $\fnRvar_1 = \Rvar_1 + \Rvar_2$ and $\fnRvar_2 = \Rvar_3 + \Rvar_4$.
 
-Does $\P(Y = 1, Z = 2)$ equal $\P(Y = 1)\,\P(Z = 2)$?
+Does $\P(\fnRvar_1 = 1, \fnRvar_2 = 2)$ equal $\P(\fnRvar_1 = 1)\,\P(\fnRvar_2 = 2)$?
 
 :::
