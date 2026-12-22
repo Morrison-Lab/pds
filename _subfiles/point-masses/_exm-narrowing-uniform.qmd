@@ -11,7 +11,7 @@ $$
 \ba
 f(x)
 &= \frac{1}{(c + \smallconst) - (c - \smallconst)}
-&& \text{(definition of the uniform distribution)} \\
+&& \text{(uniform density)} \\
 &= \frac{1}{2 \smallconst}
 && \text{(subtract)}
 \ea
@@ -44,6 +44,7 @@ narrowing_plot <-
   ggplot2::ggplot(uniform_outlines) +
   ggplot2::aes(x = x, y = density, colour = half_width) +
   ggplot2::geom_path() +
+  ggplot2::scale_colour_viridis_d(end = 0.85) +
   ggplot2::labs(
     x = latex2exp::TeX("$x$"),
     y = latex2exp::TeX("$f(x)$"),

@@ -33,13 +33,13 @@ For the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A 
 
 $$
 \ba
-\Pr(X \in \set{1, 2})
-&= \tfrac{1}{4} \cd \indicp{0 \in \set{1, 2}}
-+ \tfrac{1}{2} \cd \indicp{1 \in \set{1, 2}}
-+ \tfrac{1}{4} \cd \indicp{2 \in \set{1, 2}}
-&& \text{(weighted sum of point masses)} \\
+\Pr(X \in A)
+&= \tfrac{1}{4} \cd \indicp{0 \in A}
++ \tfrac{1}{2} \cd \indicp{1 \in A}
++ \tfrac{1}{4} \cd \indicp{2 \in A}
+&& \text{(weighted sum)} \\
 &= \tfrac{1}{4} \cd 0 + \tfrac{1}{2} \cd 1 + \tfrac{1}{4} \cd 1
-&& \text{(} \set{1, 2} \text{ contains } 1 \text{ and } 2 \text{ but not } 0 \text{)} \\
+&& \text{(} 0 \notin A \text{)} \\
 &= \tfrac{3}{4}
 && \text{(add)}
 \ea

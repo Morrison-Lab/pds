@@ -26,7 +26,7 @@ $$
 &= f(c) \cd \lebesgue(\set{c})
 && \text{(} f \text{ is constant on } \set{c} \text{)} \\
 &= f(c) \cd 0
-&& \text{(a single point has Lebesgue measure } 0 \text{)} \\
+&& \text{(} \lebesgue(\set{c}) = 0 \text{)} \\
 &= 0
 && \text{(multiply)}
 \ea

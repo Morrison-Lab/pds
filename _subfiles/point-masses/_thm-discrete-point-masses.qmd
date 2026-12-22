@@ -27,10 +27,12 @@ $$
 &= \sum_{x \in A \cap \rangef{X}} f_X(x)
 && \text{(definition of the PMF)} \\
 &= \sum_{x \in \rangef{X}} f_X(x) \cd \indicp{x \in A}
-&& \text{(the added terms, with } x \notin A \text{, are } 0 \text{)}
+&& \text{(the added terms are } 0 \text{)}
 \ea
 $$ {#eq-discrete-point-masses-proof}
 
 The first step is [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity).
+The last step adds the terms with $x \notin A$,
+where $\indicp{x \in A} = 0$.
 
 :::

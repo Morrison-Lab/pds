@@ -13,7 +13,7 @@ By @thm-discrete-point-masses,
 a [discrete distribution](random-variables.qmd#def-discrete-rv) has one such singularity at each value of positive probability.
 
 Infinite density describes the comparison with length, [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure).
-[Counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) gives a single point the value $1$ rather than $0$,
+[Counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) gives a set with one element the value $1$ rather than $0$,
 so a discrete distribution does have a [density with respect to](random-variables.qmd#def-density-measure) counting measure:
 [its PMF](random-variables.qmd#prp-pmf-density-counting).
 
