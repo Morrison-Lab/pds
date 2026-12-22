@@ -7,8 +7,12 @@ with those values as the weights (@fig-discrete-point-masses).
 
 ```{r}
 #| label: fig-discrete-point-masses
-#| fig-cap: "The three point masses that make up the distribution of the number of heads"
-#| fig-alt: "Vertical lines at 0, 1, and 2 with heights one quarter, one half, and one quarter."
+#| fig-cap: >-
+#|   The three point masses that make up the distribution of the number of
+#|   heads
+#| fig-alt: >-
+#|   Vertical lines at 0, 1, and 2 with heights one quarter, one half, and one
+#|   quarter.
 #| code-fold: true
 
 heads_masses <- tibble::tibble(

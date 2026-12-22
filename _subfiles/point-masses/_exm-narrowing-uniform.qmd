@@ -25,7 +25,9 @@ while the area under the density stays $1$ (@fig-narrowing-uniform).
 ```{r}
 #| label: fig-narrowing-uniform
 #| fig-cap: "Uniform densities centered at 4, by half-width $\\varepsilon$"
-#| fig-alt: "Four rectangles centered at 4. Each time the half-width halves, the rectangle is half as wide and twice as tall."
+#| fig-alt: >-
+#|   Four rectangles centered at 4. Each time the half-width halves, the
+#|   rectangle is half as wide and twice as tall.
 #| code-fold: true
 
 center <- 4

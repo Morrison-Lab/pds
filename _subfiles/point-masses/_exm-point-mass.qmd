@@ -20,7 +20,9 @@ So the whole probability of $1$ arrives in one jump at $4$ (@fig-point-mass-cdf)
 ```{r}
 #| label: fig-point-mass-cdf
 #| fig-cap: "The CDF of the point mass at 4"
-#| fig-alt: "The CDF is 0 below 4, with an open dot at 4, and 1 from 4 on, starting at a closed dot."
+#| fig-alt: >-
+#|   The CDF is 0 below 4, with an open dot at 4, and 1 from 4 on, starting at
+#|   a closed dot.
 #| code-fold: true
 
 die_value <- 4
