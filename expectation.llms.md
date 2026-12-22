@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 21:27:29 (PST)
+Last modified: 2026-12-22 06:47:46 (PST)
 
 # 1 Defining expectation
 
@@ -32,7 +32,7 @@ Last modified: 2026-12-21 21:27:29 (PST)
 >
 > **Example 1 (Expectation of a constant random variable)**
 >
-> Let $c > 0$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), and let $X$ take the value $c$ on every [outcome](probability-basics.llms.md#def-outcome). Then $\Pr(X \in A) = 1$ for every [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $A$ that contains $c$, and $\Pr(X \in A) = 0$ for every set $A$ that does not.
+> Let $c > 0$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), and let $X$ take the value $c$ on every [outcome](probability-basics.llms.md#def-experiment-outcome). Then $\Pr(X \in A) = 1$ for every [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $A$ that contains $c$, and $\Pr(X \in A) = 0$ for every set $A$ that does not.
 >
 > The [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) of $x$ is $x^{+} = \max(x, 0)$. Split $\mathbb{R}$ into ${\mathopen{}\left\{c\right\}\mathclose{}}$ and the rest, ${\mathbb{R} \setminus {\mathopen{}\left\{c\right\}\mathclose{}}}$. That split gives the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation):
 >
@@ -108,7 +108,7 @@ Last modified: 2026-12-21 21:27:29 (PST)
 >
 > $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \int_{x \in \mathcal{R}(X)} x \cdot\mathbb{p}(X=x)\,dx \tag{8}$$
 >
-> In each case, the expectation is defined exactly when the sum or integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
+> In [each case](point-masses.llms.md#rem-distribution-integral-both-cases), the expectation is defined exactly when the sum or integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
 
 > **NOTE:**
 >

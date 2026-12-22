@@ -19,6 +19,10 @@
      "title": "Random variables"
     },
     {
+     "page": "point-masses",
+     "title": "Point masses"
+    },
+    {
      "page": "random-vectors",
      "title": "Random vectors and matrices"
     },
@@ -2914,6 +2918,36 @@
    "div": "def-stochastic-process",
    "kind": "def",
    "title": "Stochastic process (random process)",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/point-masses#def-point-mass",
+   "site": "pds",
+   "page": "point-masses",
+   "div": "def-point-mass",
+   "kind": "def",
+   "title": "Point mass, Dirac measure",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/point-masses#thm-discrete-point-masses",
+   "site": "pds",
+   "page": "point-masses",
+   "div": "thm-discrete-point-masses",
+   "kind": "thm",
+   "title": "A discrete distribution is a weighted sum of point masses",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/point-masses#thm-point-probability-no-density",
+   "site": "pds",
+   "page": "point-masses",
+   "div": "thm-point-probability-no-density",
+   "kind": "thm",
+   "title": "A distribution with a positive probability at one point does not have a density with respect to Lebesgue measure",
    "external": false,
    "position": 1
   },
@@ -7302,6 +7336,102 @@
   [
    "pds/multivariate-gaussian#thm-vcov-zero-indpt",
    "pds/variance-covariance#def-cov-vec-x"
+  ],
+  [
+   "pds/point-masses#def-point-mass",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "pds/point-masses#def-point-mass",
+   "mds/indicator-functions#def-indicator-function"
+  ],
+  [
+   "pds/point-masses#def-point-mass",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/point-masses#def-point-mass",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/point-masses#def-point-mass",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/point-masses#def-point-mass",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/point-masses#thm-discrete-point-masses",
+   "mcs/sets#def-union"
+  ],
+  [
+   "pds/point-masses#thm-discrete-point-masses",
+   "mds/indicator-functions#def-indicator-function"
+  ],
+  [
+   "pds/point-masses#thm-discrete-point-masses",
+   "mds/measures-additivity#def-countable-additivity"
+  ],
+  [
+   "pds/point-masses#thm-discrete-point-masses",
+   "pds/point-masses#def-point-mass"
+  ],
+  [
+   "pds/point-masses#thm-discrete-point-masses",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/point-masses#thm-discrete-point-masses",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/point-masses#thm-discrete-point-masses",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/point-masses#thm-discrete-point-masses",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/point-masses#thm-discrete-point-masses",
+   "pds/random-variables#def-range"
+  ],
+  [
+   "pds/point-masses#thm-point-probability-no-density",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "pds/point-masses#thm-point-probability-no-density",
+   "mds/measures-integrals#def-measurable-function"
+  ],
+  [
+   "pds/point-masses#thm-point-probability-no-density",
+   "mds/measures-measure-spaces#def-lebesgue-measure"
+  ],
+  [
+   "pds/point-masses#thm-point-probability-no-density",
+   "mds/measures-measure-spaces#def-measurable-set"
+  ],
+  [
+   "pds/point-masses#thm-point-probability-no-density",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/point-masses#thm-point-probability-no-density",
+   "pds/random-variables#def-density-measure"
+  ],
+  [
+   "pds/point-masses#thm-point-probability-no-density",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/point-masses#thm-point-probability-no-density",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/point-masses#thm-point-probability-no-density",
+   "pds/random-variables#def-range"
   ],
   [
    "pds/probability-basics#cor-p-neg0",
