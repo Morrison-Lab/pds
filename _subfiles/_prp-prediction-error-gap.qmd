@@ -9,7 +9,7 @@ and let $\predfn$ be any [function](https://morrison-lab.github.io/mcs/functions
 Then the error $\Outvar - \predfnf{\Predvar}$ of $\predfn$ is its gap $\truemeanf{\Predvar} - \predfnf{\Predvar}$ from the conditional mean plus the noise:
 
 $$
-\Outvar - \predfnf{\Predvar} = \paren{\truemeanf{\Predvar} - \predfnf{\Predvar}} + \Noise
+\Outvar - \predfnf{\Predvar} = \devof{\truemeanf{\Predvar}}{\predfnf{\Predvar}} + \Noise
 $$ {#eq-prediction-error-gap}
 
 Given $\Predvar = \predvar$, the error has [conditional expectation](expectation.qmd#def-cond-expectation) $\truemeanf{\predvar} - \predfnf{\predvar}$,
@@ -26,11 +26,11 @@ named at its right end:
 
 $$
 \begin{aligned}
-\paren{\truemeanf{\Predvar} - \predfnf{\Predvar}} + \Noise
-&= \paren{\truemeanf{\Predvar} - \predfnf{\Predvar}} + \paren{\Outvar - \truemeanf{\Predvar}} && \text{(definition of the noise)} \\
+\devof{\truemeanf{\Predvar}}{\predfnf{\Predvar}} + \Noise
+&= \devof{\truemeanf{\Predvar}}{\predfnf{\Predvar}} + \devof{\Outvar}{\truemeanf{\Predvar}} && \text{(definition of the noise)} \\
 &= \truemeanf{\Predvar} - \predfnf{\Predvar} + \Outvar - \truemeanf{\Predvar} && \text{(removing the parentheses)} \\
 &= \Outvar + \truemeanf{\Predvar} - \truemeanf{\Predvar} - \predfnf{\Predvar} && \text{(reordering the terms)} \\
-&= \Outvar + \paren{\truemeanf{\Predvar} - \truemeanf{\Predvar}} - \predfnf{\Predvar} && \text{(grouping the like terms)} \\
+&= \Outvar + \devof{\truemeanf{\Predvar}}{\truemeanf{\Predvar}} - \predfnf{\Predvar} && \text{(grouping the like terms)} \\
 &= \Outvar + 0 - \predfnf{\Predvar} && \text{(a quantity minus itself is zero)} \\
 &= \Outvar - \predfnf{\Predvar} && \text{(adding zero changes nothing)}
 \end{aligned}
