@@ -2,19 +2,19 @@
 #### A point mass is a singularity, like the center of a black hole
 
 In the standard model of a black hole that does not rotate,
-all of its mass sits at a single point, the singularity.
-A positive mass in a space of zero volume can be thought of as having infinite [density](https://en.wikipedia.org/wiki/Density)
+all of its mass sits at a single point, the singularity. <!-- check-term-links: allow: a location in physical space -->
+A positive mass in a region of zero volume can be thought of as having infinite [density](https://en.wikipedia.org/wiki/Density)
 [@wikipedia_gravitational_singularity].
 
 A [point mass](#def-point-mass) does the same with [probability](probability-basics.qmd#def-probability).
 It puts a probability of $1$ on a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of length $0$.
-The narrowing [densities](random-variables.qmd#def-pdf) in @exm-narrowing-uniform show the density growing without bound as their probability closes in on one point.
+The narrowing [densities](random-variables.qmd#def-pdf) in @exm-narrowing-uniform show the density [growing without bound](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-diverges-to-infinity) as their probability closes in on one point.
 By @thm-discrete-point-masses,
 a [discrete distribution](random-variables.qmd#def-discrete-rv) has one such singularity at each value of positive probability.
 
 Infinite density describes the comparison with length, [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure).
-[Counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) gives a single point measure $1$ rather than $0$,
-so a discrete distribution does have a finite density with respect to counting measure:
+[Counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) gives a single point the value $1$ rather than $0$,
+so a discrete distribution does have a [density with respect to](random-variables.qmd#def-density-measure) counting measure:
 [its PMF](random-variables.qmd#prp-pmf-density-counting).
 
 :::

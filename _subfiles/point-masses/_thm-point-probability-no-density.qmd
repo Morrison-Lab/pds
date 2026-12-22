@@ -1,9 +1,13 @@
 :::{#thm-point-probability-no-density}
-#### A distribution that gives one point positive probability has no density with respect to Lebesgue measure
+#### A distribution with a positive probability at one point does not have a density with respect to Lebesgue measure
 
-Let $X$ be a [random variable](random-variables.qmd#def-random-variable).
-If $\Pr(X = c) > 0$ for some $c \in \reals$,
-then the [distribution](random-variables.qmd#def-distribution) of $X$ has no [density with respect to](random-variables.qmd#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure).
+Let $X$ be a [random variable](random-variables.qmd#def-random-variable) that equals the [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $c$ with positive [probability](probability-basics.qmd#def-probability) $\Pr(X = c) > 0$.
+Then the [distribution](random-variables.qmd#def-distribution) of $X$ does not have a [density with respect to](random-variables.qmd#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $\lebesgue$.
+In symbols, every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $f$ fails at some [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A$:
+
+$$
+\Pr(X \in A) \ne \int_A f(x) \, d\lebesgue(x)
+$$ {#eq-no-lebesgue-density}
 
 :::
 
@@ -30,6 +34,7 @@ $$ {#eq-point-probability-no-density}
 
 The fourth step is the [measure of a single point](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure-zero).
 The result contradicts $\Pr(X = c) > 0$,
-so there is no such $f$.
+so no such $f$ exists,
+and every candidate already fails at $A = \set{c}$.
 
 :::

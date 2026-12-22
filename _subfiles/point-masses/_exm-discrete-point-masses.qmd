@@ -1,14 +1,14 @@
 :::{#exm-discrete-point-masses}
 #### The number of heads as three point masses
 
-The [number of heads](random-variables.qmd#exm-pmf) $X$ in two fair coin flips has the [PMF](random-variables.qmd#def-pmf) values $\frac{1}{4}$, $\frac{1}{2}$ and $\frac{1}{4}$ at $0$, $1$ and $2$.
-So its [distribution](random-variables.qmd#def-distribution) is a weighted sum of the [point masses](#def-point-mass) at $0$, $1$ and $2$,
+The [number of heads](random-variables.qmd#exm-pmf) $X$ in two fair coin flips has the [PMF](random-variables.qmd#def-pmf) values $\frac{1}{4}$, $\frac{1}{2}$, and $\frac{1}{4}$ at $0$, $1$, and $2$.
+So its [distribution](random-variables.qmd#def-distribution) is a weighted [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [point masses](#def-point-mass) at $0$, $1$, and $2$,
 with those values as the weights (@fig-discrete-point-masses).
 
 ```{r}
 #| label: fig-discrete-point-masses
 #| fig-cap: "The three point masses that make up the distribution of the number of heads"
-#| fig-alt: "Vertical lines at 0, 1 and 2 with heights one quarter, one half and one quarter."
+#| fig-alt: "Vertical lines at 0, 1, and 2 with heights one quarter, one half, and one quarter."
 #| code-fold: true
 
 heads_masses <- tibble::tibble(

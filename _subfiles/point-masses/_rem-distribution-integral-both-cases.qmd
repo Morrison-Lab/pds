@@ -1,0 +1,12 @@
+::: {#rem-distribution-integral-both-cases}
+#### One integral covers both discrete and continuous distributions
+
+The [integral against a distribution](random-variables.qmd#def-distribution-integral), $\int_{\reals} g(x) \, \Pr(X \in dx)$,
+uses the [distribution](random-variables.qmd#def-distribution) of $X$ itself.
+It does not need a [density with respect to](random-variables.qmd#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure),
+which a [discrete random variable](random-variables.qmd#def-discrete-rv) does not have.
+For a [point mass](#def-point-mass) at $c$,
+all of the [probability](probability-basics.qmd#def-probability) sits at $c$,
+so the integral is $g(c)$.
+
+:::

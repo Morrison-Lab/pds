@@ -19,7 +19,7 @@ $$ {#eq-narrowing-uniform-height}
 
 The interval has length $2 \smallconst$,
 so the total [probability](probability-basics.qmd#def-probability) is $2 \smallconst \cd \frac{1}{2 \smallconst} = 1$ for every $\smallconst$.
-As $\smallconst \to 0$, the height $\frac{1}{2 \smallconst}$ [grows without bound](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-diverges-to-infinity),
+As $\smallconst \to 0$, the height $\frac{1}{2 \smallconst}$ [grows without bound](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-diverges-to-infinity),
 while the area under the density stays $1$ (@fig-narrowing-uniform).
 
 ```{r}
