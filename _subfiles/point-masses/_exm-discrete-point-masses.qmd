@@ -1,7 +1,7 @@
 :::{#exm-discrete-point-masses}
 #### The number of heads as three point masses
 
-The number of heads $X$ in two fair coin flips has the [PMF](random-variables.qmd#def-pmf) values $\frac{1}{4}$, $\frac{1}{2}$ and $\frac{1}{4}$ at $0$, $1$ and $2$ (@exm-pmf).
+The [number of heads](random-variables.qmd#exm-pmf) $X$ in two fair coin flips has the [PMF](random-variables.qmd#def-pmf) values $\frac{1}{4}$, $\frac{1}{2}$ and $\frac{1}{4}$ at $0$, $1$ and $2$.
 So its [distribution](random-variables.qmd#def-distribution) is a weighted sum of the [point masses](#def-point-mass) at $0$, $1$ and $2$,
 with those values as the weights (@fig-discrete-point-masses).
 
@@ -45,7 +45,7 @@ $$
 \ea
 $$ {#eq-discrete-point-masses-heads}
 
-The first step is @thm-discrete-point-masses,
-and the total agrees with @exm-distribution.
+The first step is @thm-discrete-point-masses.
+The total agrees with [counting the outcomes with at least one head](random-variables.qmd#exm-distribution).
 
 :::

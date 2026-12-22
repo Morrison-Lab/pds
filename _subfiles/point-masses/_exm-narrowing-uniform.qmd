@@ -4,7 +4,8 @@
 Let $c$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers),
 let $\smallconst > 0$,
 and let $X \sim \text{Uniform}(c - \smallconst, c + \smallconst)$.
-By @def-uniform, the [density](random-variables.qmd#def-pdf) of $X$ on that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) is:
+By the definition of the [uniform distribution](random-variables.qmd#def-uniform),
+the [density](random-variables.qmd#def-pdf) of $X$ on that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) is:
 
 $$
 \ba

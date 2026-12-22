@@ -14,6 +14,7 @@ a [discrete distribution](random-variables.qmd#def-discrete-rv) has one such sin
 
 Infinite density describes the comparison with length, [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure).
 [Counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) gives a single point measure $1$ rather than $0$,
-so with respect to counting measure a discrete distribution does have a finite density, its [PMF](random-variables.qmd#def-pmf) (@prp-pmf-density-counting).
+so a discrete distribution does have a finite density with respect to counting measure:
+[its PMF](random-variables.qmd#prp-pmf-density-counting).
 
 :::
