@@ -1,0 +1,16 @@
+::: {#rem-mean-zero-by-definition}
+#### Mean zero holds by definition
+
+Suppose an [outcome](#def-outcome) is written as a function of the [input](#def-input) plus a [random](random-variables.qmd#def-random-variable) term whose mean given the input is not zero,
+and that mean may depend on the input.
+That term is not the [noise](variance-covariance.qmd#rem-conditional-marginal-noise).
+The data identify only the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the function and the term's mean given the input.
+That sum is the mean of the outcome given the input.
+The noise is the [deviation](variance-covariance.qmd#def-deviation) of the term from its own mean given the input.
+So requiring mean zero does not change which [distributions](random-variables.qmd#def-distribution) the data can have.
+It restricts the model for the function
+only when the function cannot take the value of the outcome's mean given the input,
+as with a regression through the origin,
+and then the restriction is on the function, not on the noise.
+
+:::
