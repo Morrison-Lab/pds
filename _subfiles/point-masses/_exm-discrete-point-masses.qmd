@@ -1,7 +1,7 @@
 :::{#exm-discrete-point-masses}
 #### The number of heads as three point masses
 
-The [number of heads](random-variables.qmd#exm-pmf) $X$ in two fair coin flips has the [PMF](random-variables.qmd#def-pmf) values $\frac{1}{4}$, $\frac{1}{2}$, and $\frac{1}{4}$ at $0$, $1$, and $2$.
+The [number of heads](random-variables.qmd#exm-pmf) $\Rvar$ in two fair coin flips has the [PMF](random-variables.qmd#def-pmf) values $\frac{1}{4}$, $\frac{1}{2}$, and $\frac{1}{4}$ at $0$, $1$, and $2$.
 So its [distribution](random-variables.qmd#def-distribution) is a weighted [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [point masses](#def-point-mass) at $0$, $1$, and $2$,
 with those values as the weights (@fig-discrete-point-masses).
 
@@ -35,21 +35,21 @@ masses_plot <-
 print(masses_plot)
 ```
 
-For the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A = \set{1, 2}$, at least one head:
+For the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $\rvset = \set{1, 2}$, at least one head:
 
 $$
 \ba
-\Pr(X \in A)
-&= \tfrac{1}{4} \cd \indicp{0 \in A}
-+ \tfrac{1}{2} \cd \indicp{1 \in A}
-+ \tfrac{1}{4} \cd \indicp{2 \in A} \\
+\Pr(\Rvar \in \rvset)
+&= \tfrac{1}{4} \cd \indicp{0 \in \rvset}
++ \tfrac{1}{2} \cd \indicp{1 \in \rvset}
++ \tfrac{1}{4} \cd \indicp{2 \in \rvset} \\
 &= \tfrac{1}{4} \cd 0 + \tfrac{1}{2} \cd 1 + \tfrac{1}{4} \cd 1 \\
 &= \tfrac{3}{4}
 \ea
 $$ {#eq-discrete-point-masses-heads}
 
 The first step is @thm-discrete-point-masses,
-and the second uses $0 \notin A$, $1 \in A$, and $2 \in A$.
+and the second uses $0 \notin \rvset$, $1 \in \rvset$, and $2 \in \rvset$.
 The total agrees with [counting the outcomes with at least one head](random-variables.qmd#exm-distribution).
 
 :::

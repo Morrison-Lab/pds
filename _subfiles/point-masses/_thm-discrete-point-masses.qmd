@@ -1,38 +1,38 @@
 :::{#thm-discrete-point-masses}
 #### A discrete distribution is a weighted sum of point masses
 
-Let $X$ be a [discrete random variable](random-variables.qmd#def-discrete-rv) with [PMF](random-variables.qmd#def-pmf) $f_X$.
-Then for every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ for which $\set{X \in A}$ is an [event](probability-basics.qmd#def-event):
+Let $\Rvar$ be a [discrete random variable](random-variables.qmd#def-discrete-rv) with [PMF](random-variables.qmd#def-pmf) $\pdf_{\Rvar}$.
+Then for every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $\rvset$ for which $\set{\Rvar \in \rvset}$ is an [event](probability-basics.qmd#def-event):
 
 $$
-\Pr(X \in A) = \sum_{x \in \rangef{X}} f_X(x) \cd \indicp{x \in A}
+\Pr(\Rvar \in \rvset) = \sum_{\rvar \in \rangef{\Rvar}} \pdf_{\Rvar}(\rvar) \cd \indicp{\rvar \in \rvset}
 $$ {#eq-discrete-point-masses}
 
-Here, the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) $\indicp{x \in A}$ is the [probability](probability-basics.qmd#def-probability) that the [point mass](#def-point-mass) at $x$ gives $A$,
-and $f_X(x)$ is the weight of that point mass.
+Here, the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) $\indicp{\rvar \in \rvset}$ is the [probability](probability-basics.qmd#def-probability) that the [point mass](#def-point-mass) at $\rvar$ gives $\rvset$,
+and $\pdf_{\Rvar}(\rvar)$ is the weight of that point mass.
 
 :::
 
 ::: proof
 
-The [range](random-variables.qmd#def-range) $\rangef{X}$ is [countable](https://morrison-lab.github.io/mcs/functions.html#def-countable-set),
-because $X$ is [discrete](random-variables.qmd#def-discrete-rv).
-So the [event](probability-basics.qmd#def-event) $\set{X \in A}$ is the [union](https://morrison-lab.github.io/mcs/sets.html#def-union) of the [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events $\set{X = x}$ for $x \in A \cap \rangef{X}$:
+The [range](random-variables.qmd#def-range) $\rangef{\Rvar}$ is [countable](https://morrison-lab.github.io/mcs/functions.html#def-countable-set),
+because $\Rvar$ is [discrete](random-variables.qmd#def-discrete-rv).
+So the [event](probability-basics.qmd#def-event) $\set{\Rvar \in \rvset}$ is the [union](https://morrison-lab.github.io/mcs/sets.html#def-union) of the [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events $\set{\Rvar = \rvar}$ for $\rvar \in \rvset \cap \rangef{\Rvar}$:
 
 $$
 \ba
-\Pr(X \in A)
-&= \sum_{x \in A \cap \rangef{X}} \Pr(X = x)
+\Pr(\Rvar \in \rvset)
+&= \sum_{\rvar \in \rvset \cap \rangef{\Rvar}} \Pr(\Rvar = \rvar)
 && \text{(countable additivity)} \\
-&= \sum_{x \in A \cap \rangef{X}} f_X(x)
+&= \sum_{\rvar \in \rvset \cap \rangef{\Rvar}} \pdf_{\Rvar}(\rvar)
 && \text{(definition of the PMF)} \\
-&= \sum_{x \in \rangef{X}} f_X(x) \cd \indicp{x \in A}
+&= \sum_{\rvar \in \rangef{\Rvar}} \pdf_{\Rvar}(\rvar) \cd \indicp{\rvar \in \rvset}
 && \text{(the added terms are } 0 \text{)}
 \ea
 $$ {#eq-discrete-point-masses-proof}
 
 The first step is [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity).
-The last step adds the terms with $x \notin A$,
-where $\indicp{x \in A} = 0$.
+The last step adds the terms with $\rvar \notin \rvset$,
+where $\indicp{\rvar \in \rvset} = 0$.
 
 :::

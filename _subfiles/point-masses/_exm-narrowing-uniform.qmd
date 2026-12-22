@@ -1,16 +1,16 @@
 :::{#exm-narrowing-uniform}
 #### Uniform densities that narrow toward a point mass
 
-Let $c$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers),
+Let $\masspt$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers),
 let $\smallconst > 0$,
-and let $X \sim \text{Uniform}(c - \smallconst, c + \smallconst)$.
+and let $\Rvar \sim \text{Uniform}(\masspt - \smallconst, \masspt + \smallconst)$.
 By the definition of the [uniform distribution](random-variables.qmd#def-uniform),
-the [density](random-variables.qmd#def-pdf) of $X$ on that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) is:
+the [density](random-variables.qmd#def-pdf) of $\Rvar$ on that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) is:
 
 $$
 \ba
-f(x)
-&= \frac{1}{(c + \smallconst) - (c - \smallconst)}
+\pdf_{\Rvar}(\rvar)
+&= \frac{1}{(\masspt + \smallconst) - (\masspt - \smallconst)}
 && \text{(uniform density)} \\
 &= \frac{1}{2 \smallconst}
 && \text{(subtract)}
@@ -34,7 +34,7 @@ while the area under it stays $1$ (@fig-narrowing-uniform).
 center <- 4
 half_widths <- c(1, 1 / 2, 1 / 4, 1 / 8)
 x_label <- latex2exp::TeX("$x$")
-density_label <- latex2exp::TeX("$f(x)$")
+density_label <- latex2exp::TeX("$f_X(x)$")
 half_width_label <- latex2exp::TeX("$\\epsilon$")
 
 uniform_outlines <-
@@ -58,14 +58,14 @@ narrowing_plot <-
 print(narrowing_plot)
 ```
 
-The [cumulative distribution function](random-variables.qmd#def-cdf) of the [point mass](#def-point-mass) at $c$ is $0$ below $c$ and $1$ from $c$ on.
+The [cumulative distribution function](random-variables.qmd#def-cdf) of the [point mass](#def-point-mass) at $\masspt$ is $0$ below $\masspt$ and $1$ from $\masspt$ on.
 As $\smallconst$ shrinks,
-the one of $X$ reaches the same value everywhere except at $c$ itself:
+the cumulative distribution function of $\Rvar$ becomes equal to that of the point mass at every number except $\masspt$ itself:
 
-- If $t < c$, then $\Pr(X \le t) = 0$ as soon as $\smallconst \le c - t$.
-- If $t > c$, then $\Pr(X \le t) = 1$ as soon as $\smallconst \le t - c$.
-- At $t = c$, $\Pr(X \le c) = \frac{1}{2}$ for every $\smallconst$,
-  because $c$ is the middle of the interval,
+- If $\rvar < \masspt$, then $\Pr(\Rvar \le \rvar) = 0$ as soon as $\smallconst \le \masspt - \rvar$.
+- If $\rvar > \masspt$, then $\Pr(\Rvar \le \rvar) = 1$ as soon as $\smallconst \le \rvar - \masspt$.
+- At $\rvar = \masspt$, $\Pr(\Rvar \le \masspt) = \frac{1}{2}$ for every $\smallconst$,
+  because $\masspt$ is the middle of the interval,
   but the point mass gives $1$ there.
 
 :::

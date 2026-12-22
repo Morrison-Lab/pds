@@ -1,19 +1,19 @@
 :::{#def-point-mass}
 #### Point mass, Dirac measure
 
-Let $c$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers).
-The **point mass** at $c$,
-or **Dirac measure** at $c$,
+Let $\masspt$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers).
+The **point mass** at $\masspt$,
+or **Dirac measure** at $\masspt$,
 is the [distribution](random-variables.qmd#def-distribution)
-that assigns [probability](probability-basics.qmd#def-probability) $1$ to every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) that contains $c$
+that assigns [probability](probability-basics.qmd#def-probability) $1$ to every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) that contains $\masspt$
 and probability $0$ to every set that does not
 [@wiktionary_point_mass; @wikipedia_dirac_measure].
-In symbols, a [random variable](random-variables.qmd#def-random-variable) $X$ has this distribution when,
-for every set $A$ for which $\set{X \in A}$ is an [event](probability-basics.qmd#def-event),
-its probability is the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $c \in A$:
+In symbols, a [random variable](random-variables.qmd#def-random-variable) $\Rvar$ has this distribution when,
+for every set $\rvset$ for which $\set{\Rvar \in \rvset}$ is an [event](probability-basics.qmd#def-event),
+its probability is the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $\masspt \in \rvset$:
 
 $$
-\Pr(X \in A) = \indicp{c \in A}
+\Pr(\Rvar \in \rvset) = \indicp{\masspt \in \rvset}
 $$ {#eq-point-mass}
 
 :::

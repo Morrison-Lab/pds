@@ -2,19 +2,19 @@
 #### A die with a 4 on every face
 
 Roll a die that has a $4$ on all six faces,
-and let $X$ be the number rolled.
-Then $X = 4$ on every [outcome](probability-basics.qmd#def-experiment-outcome),
-so the [distribution](random-variables.qmd#def-distribution) of $X$ is the [point mass](#def-point-mass) at $4$:
+and let $\Rvar$ be the number rolled.
+Then $\Rvar = 4$ on every [outcome](probability-basics.qmd#def-experiment-outcome),
+so the [distribution](random-variables.qmd#def-distribution) of $\Rvar$ is the [point mass](#def-point-mass) at $4$:
 
 $$
 \ba
-\Pr(X \in \set{4, 5, 6}) &= \indicp{4 \in \set{4, 5, 6}} = 1 \\
-\Pr(X \in \set{1, 2, 3}) &= \indicp{4 \in \set{1, 2, 3}} = 0
+\Pr(\Rvar \in \set{4, 5, 6}) &= \indicp{4 \in \set{4, 5, 6}} = 1 \\
+\Pr(\Rvar \in \set{1, 2, 3}) &= \indicp{4 \in \set{1, 2, 3}} = 0
 \ea
 $$ {#eq-point-mass-die}
 
-Its [cumulative distribution function](random-variables.qmd#def-cdf) at $t$ is the [probability](probability-basics.qmd#def-probability) of the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of numbers up to $t$,
-which contains $4$ exactly when $t \ge 4$.
+Its [cumulative distribution function](random-variables.qmd#def-cdf) at $\rvar$ is the [probability](probability-basics.qmd#def-probability) of the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of numbers up to $\rvar$,
+which contains $4$ exactly when $\rvar \ge 4$.
 So the whole probability of $1$ arrives in one jump at $4$ (@fig-point-mass-cdf).
 
 ```{r}
@@ -31,13 +31,13 @@ cdf_pieces <- tibble::tribble(
   4, 7, 1
 )
 jump_ends <- tibble::tribble(
-  ~t, ~cdf, ~included,
+  ~x, ~cdf, ~included,
   4, 0, "no",
   4, 1, "yes"
 )
 dot_shapes <- c(no = 1, yes = 16)
-t_label <- latex2exp::TeX("$t$")
-cdf_label <- latex2exp::TeX("$\\Pr(X \\leq t)$")
+x_label <- latex2exp::TeX("$x$")
+cdf_label <- latex2exp::TeX("$\\Pr(X \\leq x)$")
 
 point_mass_plot <-
   cdf_pieces |>
@@ -47,12 +47,12 @@ point_mass_plot <-
   ) +
   ggplot2::geom_point(
     data = jump_ends,
-    ggplot2::aes(x = t, y = cdf, shape = included),
+    ggplot2::aes(x = x, y = cdf, shape = included),
     size = 3,
     show.legend = FALSE
   ) +
   ggplot2::scale_shape_manual(values = dot_shapes) +
-  ggplot2::labs(x = t_label, y = cdf_label)
+  ggplot2::labs(x = x_label, y = cdf_label)
 
 print(point_mass_plot)
 ```
