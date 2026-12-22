@@ -1,0 +1,35 @@
+:::{#thm-point-probability-no-density}
+#### A distribution that gives one point positive probability has no density with respect to Lebesgue measure
+
+Let $X$ be a [random variable](random-variables.qmd#def-random-variable).
+If $\Pr(X = c) > 0$ for some $c \in \reals$,
+then the [distribution](random-variables.qmd#def-distribution) of $X$ has no [density with respect to](random-variables.qmd#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure).
+
+:::
+
+::: proof
+
+Suppose that $f$ were a [density](random-variables.qmd#def-density-measure) of the [distribution](random-variables.qmd#def-distribution) of $X$ with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $\lebesgue$.
+Then:
+
+$$
+\ba
+\Pr(X = c)
+&= \Pr(X \in \set{c})
+&& \text{(} X = c \text{ exactly when } X \in \set{c} \text{)} \\
+&= \int_{\set{c}} f(x) \, d\lebesgue(x)
+&& \text{(definition of a density)} \\
+&= f(c) \cd \lebesgue(\set{c})
+&& \text{(} f \text{ is constant on } \set{c} \text{)} \\
+&= f(c) \cd 0
+&& \text{(a single point has Lebesgue measure } 0 \text{)} \\
+&= 0
+&& \text{(multiply)}
+\ea
+$$ {#eq-point-probability-no-density}
+
+The fourth step is the [measure of a single point](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure-zero).
+The result contradicts $\Pr(X = c) > 0$,
+so there is no such $f$.
+
+:::

@@ -1,0 +1,18 @@
+:::{#def-point-mass}
+#### Point mass, Dirac measure
+
+Let $c$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers).
+The **point mass** at $c$,
+or **Dirac measure** at $c$,
+is the [distribution](random-variables.qmd#def-distribution)
+that assigns [probability](probability-basics.qmd#def-probability) $1$ to every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) that contains $c$
+and probability $0$ to every set that does not
+[@wiktionary_point_mass; @wikipedia_dirac_measure].
+In symbols, a [random variable](random-variables.qmd#def-random-variable) $X$ has this distribution when,
+for every set $A$ for which $\set{X \in A}$ is an [event](probability-basics.qmd#def-event):
+
+$$
+\Pr(X \in A) = \indicp{c \in A}
+$$ {#eq-point-mass}
+
+:::

@@ -1,0 +1,58 @@
+:::{#exm-point-mass}
+#### A die with a 4 on every face
+
+Roll a die that has a $4$ on all six faces,
+and let $X$ be the number rolled.
+Then $X = 4$ on every [outcome](probability-basics.qmd#def-outcome),
+so the [distribution](random-variables.qmd#def-distribution) of $X$ is the [point mass](#def-point-mass) at $4$:
+
+$$
+\ba
+\Pr(X \in \set{4, 5, 6}) &= \indicp{4 \in \set{4, 5, 6}} = 1 \\
+\Pr(X \in \set{1, 2, 3}) &= \indicp{4 \in \set{1, 2, 3}} = 0
+\ea
+$$ {#eq-point-mass-die}
+
+Its [cumulative distribution function](random-variables.qmd#def-cdf) at $t$ is the [probability](probability-basics.qmd#def-probability) of the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of numbers up to $t$,
+which contains $4$ exactly when $t \ge 4$.
+So the whole probability of $1$ arrives in one jump at $4$ (@fig-point-mass-cdf).
+
+```{r}
+#| label: fig-point-mass-cdf
+#| fig-cap: "The CDF of the point mass at 4"
+#| fig-alt: "The CDF is 0 below 4, with an open dot at 4, and 1 from 4 on, starting at a closed dot."
+#| code-fold: true
+
+die_value <- 4
+cdf_pieces <- tibble::tibble(
+  from = c(1, die_value),
+  to = c(die_value, 7),
+  cdf = c(0, 1)
+)
+jump_ends <- tibble::tibble(
+  t = die_value,
+  cdf = c(0, 1),
+  included = c("no", "yes")
+)
+
+point_mass_plot <-
+  ggplot2::ggplot(cdf_pieces) +
+  ggplot2::geom_segment(
+    ggplot2::aes(x = from, xend = to, y = cdf, yend = cdf)
+  ) +
+  ggplot2::geom_point(
+    data = jump_ends,
+    ggplot2::aes(x = t, y = cdf, shape = included),
+    size = 3,
+    show.legend = FALSE
+  ) +
+  ggplot2::scale_shape_manual(values = c(no = 1, yes = 16)) +
+  ggplot2::labs(
+    x = latex2exp::TeX("$t$"),
+    y = latex2exp::TeX("$\\Pr(X \\leq t)$")
+  )
+
+print(point_mass_plot)
+```
+
+:::

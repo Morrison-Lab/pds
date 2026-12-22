@@ -36,6 +36,10 @@ that is, when it is finite with $\abs{x}$ in place of $x$.
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/def-expectation/_rem-expectation-both-cases.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/def-expectation/_exm-expectation-uniform.qmd >}}
 
 {{< slidebreak >}}

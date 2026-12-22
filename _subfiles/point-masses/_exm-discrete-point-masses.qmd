@@ -1,0 +1,51 @@
+:::{#exm-discrete-point-masses}
+#### The number of heads as three point masses
+
+The number of heads $X$ in two fair coin flips has the [PMF](random-variables.qmd#def-pmf) values $\frac{1}{4}$, $\frac{1}{2}$ and $\frac{1}{4}$ at $0$, $1$ and $2$ (@exm-pmf).
+So its [distribution](random-variables.qmd#def-distribution) is a weighted sum of the [point masses](#def-point-mass) at $0$, $1$ and $2$,
+with those values as the weights (@fig-discrete-point-masses).
+
+```{r}
+#| label: fig-discrete-point-masses
+#| fig-cap: "The three point masses that make up the distribution of the number of heads"
+#| fig-alt: "Vertical lines at 0, 1 and 2 with heights one quarter, one half and one quarter."
+#| code-fold: true
+
+heads_masses <- tibble::tibble(
+  heads = factor(0:2),
+  weight = c(1, 2, 1) / 4
+)
+
+masses_plot <-
+  ggplot2::ggplot(heads_masses) +
+  ggplot2::aes(x = heads, y = weight) +
+  ggplot2::geom_segment(ggplot2::aes(xend = heads, yend = 0)) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::labs(
+    x = latex2exp::TeX("Number of heads, $x$"),
+    y = latex2exp::TeX("Weight, $f_X(x)$")
+  )
+
+print(masses_plot)
+```
+
+For the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A = \set{1, 2}$, at least one head:
+
+$$
+\ba
+\Pr(X \in \set{1, 2})
+&= \tfrac{1}{4} \cd \indicp{0 \in \set{1, 2}}
++ \tfrac{1}{2} \cd \indicp{1 \in \set{1, 2}}
++ \tfrac{1}{4} \cd \indicp{2 \in \set{1, 2}}
+&& \text{(weighted sum of point masses)} \\
+&= \tfrac{1}{4} \cd 0 + \tfrac{1}{2} \cd 1 + \tfrac{1}{4} \cd 1
+&& \text{(} \set{1, 2} \text{ contains } 1 \text{ and } 2 \text{ but not } 0 \text{)} \\
+&= \tfrac{3}{4}
+&& \text{(add)}
+\ea
+$$ {#eq-discrete-point-masses-heads}
+
+The first step is @thm-discrete-point-masses,
+and the total agrees with @exm-distribution.
+
+:::

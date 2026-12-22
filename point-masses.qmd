@@ -1,0 +1,52 @@
+---
+title: "Point masses"
+format:
+  html: default
+  revealjs:
+    output-file: point-masses-slides.html
+  pdf:
+    output-file: point-masses-handout.pdf
+  docx:
+    output-file: point-masses.docx
+---
+
+[]{#sec-point-masses}
+
+{{< include latex-macros/macros.qmd >}}
+
+<!-- No slidebreak here: the first slide after the title slide holds the def-point-mass div. -->
+
+{{< include pds/_subfiles/point-masses/_def-point-mass.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/point-masses/_exm-point-mass.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/point-masses/_exm-narrowing-uniform.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/point-masses/_thm-point-probability-no-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/point-masses/_exm-point-probability-no-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/point-masses/_thm-discrete-point-masses.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/point-masses/_exm-discrete-point-masses.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/point-masses/_rem-point-mass-singularity.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

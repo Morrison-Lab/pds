@@ -1,0 +1,36 @@
+:::{#thm-discrete-point-masses}
+#### A discrete distribution is a weighted sum of point masses
+
+Let $X$ be a [discrete random variable](random-variables.qmd#def-discrete-rv) with [PMF](random-variables.qmd#def-pmf) $f_X$.
+Then for every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ for which $\set{X \in A}$ is an [event](probability-basics.qmd#def-event):
+
+$$
+\Pr(X \in A) = \sum_{x \in \rangef{X}} f_X(x) \cd \indicp{x \in A}
+$$ {#eq-discrete-point-masses}
+
+The factor $\indicp{x \in A}$ is the [probability](probability-basics.qmd#def-probability) that the [point mass](#def-point-mass) at $x$ gives $A$,
+so $f_X(x)$ is the weight of the point mass at $x$.
+
+:::
+
+::: proof
+
+The [range](random-variables.qmd#def-range) $\rangef{X}$ is [countable](https://morrison-lab.github.io/mcs/functions.html#def-countable-set),
+because $X$ is [discrete](random-variables.qmd#def-discrete-rv).
+So the [event](probability-basics.qmd#def-event) $\set{X \in A}$ is the [union](https://morrison-lab.github.io/mcs/sets.html#def-union) of the countably many disjoint events $\set{X = x}$ for $x \in A \cap \rangef{X}$:
+
+$$
+\ba
+\Pr(X \in A)
+&= \sum_{x \in A \cap \rangef{X}} \Pr(X = x)
+&& \text{(countable additivity)} \\
+&= \sum_{x \in A \cap \rangef{X}} f_X(x)
+&& \text{(definition of the PMF)} \\
+&= \sum_{x \in \rangef{X}} f_X(x) \cd \indicp{x \in A}
+&& \text{(the added terms, with } x \notin A \text{, are } 0 \text{)}
+\ea
+$$ {#eq-discrete-point-masses-proof}
+
+The first step is [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity).
+
+:::

@@ -1,0 +1,10 @@
+::: {#rem-expectation-both-cases}
+#### One integral covers discrete and continuous distributions
+
+@eq-expectation integrates against the [distribution](random-variables.qmd#def-distribution) itself, not against a [density](random-variables.qmd#def-pdf).
+So it also covers a [discrete random variable](random-variables.qmd#def-discrete-rv),
+whose distribution has no density with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) (@thm-point-probability-no-density)
+but is a weighted [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [point masses](point-masses.qmd#def-point-mass) (@thm-discrete-point-masses).
+@cor-expectation-pmf-pdf gives the sum and the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) that the two cases reduce to.
+
+:::
