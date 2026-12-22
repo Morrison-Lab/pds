@@ -1,5 +1,5 @@
-::: {#rem-mean-zero-by-definition}
-#### Mean zero holds by definition
+::: {#rem-mean-zero-restricts-function}
+#### Requiring mean zero restricts the function, not the noise
 
 Suppose an [outcome](#def-outcome) is written as a function of the [input](#def-input) plus a [random](random-variables.qmd#def-random-variable) term whose mean given the input is not zero,
 and that mean may depend on the input.
@@ -11,6 +11,7 @@ So requiring mean zero does not change which [distributions](random-variables.qm
 It restricts the model for the function
 only when the function cannot take the value of the outcome's mean given the input,
 as with a regression through the origin,
-and then the restriction is on the function, not on the noise.
+and then the restriction is on the function, not on the noise,
+as @exm-prediction-error-gap shows.
 
 :::
