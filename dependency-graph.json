@@ -2568,6 +2568,16 @@
    "position": 11
   },
   {
+   "id": "pds/loss-risk#prp-prediction-error-gap",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "prp-prediction-error-gap",
+   "kind": "prp",
+   "title": "A prediction function's error is its gap from the conditional mean plus the noise",
+   "external": false,
+   "position": 24
+  },
+  {
    "id": "pds/loss-risk#prp-reducible-risk-zero",
    "site": "pds",
    "page": "loss-risk",
@@ -2615,7 +2625,7 @@
    "kind": "thm",
    "title": "The noise's conditional distribution is the outcome's, shifted by the mean",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "pds/loss-risk#thm-noise-second-moment",
@@ -2625,7 +2635,7 @@
    "kind": "thm",
    "title": "The second moment of mean-zero noise",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "pds/loss-risk#thm-risk-decomposition",
@@ -2645,7 +2655,7 @@
    "kind": "thm",
    "title": "The second moment of independent noise plus a random variable",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "pds/multivariate-gaussian#cor-mvn-mahalanobis",
@@ -6338,6 +6348,30 @@
   [
    "pds/loss-risk#lem-prediction-error-split",
    "pds/loss-risk#def-prediction-function"
+  ],
+  [
+   "pds/loss-risk#prp-prediction-error-gap",
+   "mcs/functions#def-function"
+  ],
+  [
+   "pds/loss-risk#prp-prediction-error-gap",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/loss-risk#prp-prediction-error-gap",
+   "pds/expectation#def-cond-expectation"
+  ],
+  [
+   "pds/loss-risk#prp-prediction-error-gap",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/loss-risk#prp-prediction-error-gap",
+   "pds/expectation#thm-cond-linearity"
+  ],
+  [
+   "pds/loss-risk#prp-prediction-error-gap",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/loss-risk#prp-reducible-risk-zero",

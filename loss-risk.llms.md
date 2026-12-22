@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 17:22:55 (PST)
+Last modified: 2026-12-21 20:25:53 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -852,11 +852,45 @@ Last modified: 2026-12-21 17:22:55 (PST)
 
 Because the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) is measured from that [conditional expectation](expectation.llms.md#def-cond-expectation), it has [mean](expectation.llms.md#def-expectation) zero given every value of $X$ by definition, as [the remark on noise given a covariate or value](variance-covariance.llms.md#rem-noise-given-covariate-or-value) shows. A model assumes something about the noise’s [variance](variance-covariance.llms.md#def-variance) or [distribution](random-variables.llms.md#def-distribution), such as a constant variance $\sigma^2$, and never about its mean.
 
+> **NOTE:**
+>
+> **Proposition 2 (A prediction function’s error is its gap from the conditional mean plus the noise)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable) with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$, let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$, and let $m$ be any [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of a value of $X$. Then the error $Y- {m\mathopen{}\left(X\right)\mathclose{}}$ of $m$ is its gap ${\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}$ from the conditional mean plus the noise:
+>
+> $$Y- {m\mathopen{}\left(X\right)\mathclose{}} = {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + \varepsilon
+> \tag{4}$$
+>
+> Given $X= x$, the error has [conditional expectation](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} - {m\mathopen{}\left(x\right)\mathclose{}}$, which is zero for every value $x$ exactly when $m$ is the conditional mean $\mu$.
+
+> **NOTE:**
+>
+> *Proof*. Start from the right side of [Equation 4](#eq-prediction-error-gap). Its [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) is $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ by definition, and each later row applies one operation, named at its right end:
+>
+> $$\begin{aligned}
+> {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + \varepsilon
+> &= {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + {\mathopen{}\left(Y - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} && \text{(definition of the noise)} \\
+> &= {\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}} + Y- {\mu\mathopen{}\left(X\right)\mathclose{}} && \text{(removing the parentheses)} \\
+> &= Y+ {\mu\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}} && \text{(reordering the terms)} \\
+> &= Y+ {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}} && \text{(grouping the like terms)} \\
+> &= Y+ 0 - {m\mathopen{}\left(X\right)\mathclose{}} && \text{(a quantity minus itself is zero)} \\
+> &= Y- {m\mathopen{}\left(X\right)\mathclose{}} && \text{(adding zero changes nothing)}
+> \end{aligned}
+> \tag{5}$$
+>
+> The last line is the left side of [Equation 4](#eq-prediction-error-gap).
+>
+> Given $X= x$, the gap ${\mu\mathopen{}\left(x\right)\mathclose{}} - {m\mathopen{}\left(x\right)\mathclose{}}$ is a constant, so its [expectation](expectation.llms.md#def-expectation) is itself. The [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) has expectation zero given $X= x$ by the remark on [noise given a covariate or value](variance-covariance.llms.md#rem-noise-given-covariate-or-value). By [linearity of conditional expectation](expectation.llms.md#thm-cond-linearity), the [expectation of](expectation.llms.md#def-expectation) the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the sum of these two expectations, which is ${\mu\mathopen{}\left(x\right)\mathclose{}} - {m\mathopen{}\left(x\right)\mathclose{}}$. The gap is zero for every $x$ exactly when ${m\mathopen{}\left(x\right)\mathclose{}} = {\mu\mathopen{}\left(x\right)\mathclose{}}$ for every $x$.
+
+> **NOTE:**
+>
+> **Example 24 (A line through the origin has error with a nonzero mean)**
+>
+> Suppose ${\mu\mathopen{}\left(x\right)\mathclose{}} = 1 + 2x$ and ${m\mathopen{}\left(x\right)\mathclose{}} = 2x$. Given $X= 3$, the [conditional mean](expectation.llms.md#def-cond-expectation) is $1 + 2 \cdot 3 = 7$ and the [prediction](#def-prediction) is $2 \cdot 3 = 6$, so the gap is $7 - 6 = 1$. An [outcome](#def-outcome) of $Y= 8$ has error $8 - 6 = 2$, which is the gap $1$ plus the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $8 - 7 = 1$, as [Equation 4](#eq-prediction-error-gap) says. The error has mean $1$ given $X= 3$ because $m$ is not the conditional mean.
+
 That the noise has mean zero gives one [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity), used repeatedly across statistical modeling and machine learning.
 
 > **NOTE:**
 >
-> *Remark 8* (Mean zero holds by definition). Suppose an [outcome](#def-outcome) is written as a function of the [input](#def-input) plus a [random](random-variables.llms.md#def-random-variable) term whose mean given the input is not zero, and that mean may depend on the input. That term is not the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise). The data identify only the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the function and the term’s mean given the input. That sum is the mean of the outcome given the input. The noise is the [deviation](variance-covariance.llms.md#def-deviation) of the term from its own mean given the input. So requiring mean zero does not change which [distributions](random-variables.llms.md#def-distribution) the data can have. It restricts the model for the function only when the function cannot take the value of the outcome’s mean given the input, as with a regression through the origin, and then the restriction is on the function, not on the noise.
+> *Remark 8* (Requiring mean zero restricts only the function). Suppose an [outcome](#def-outcome) is written as a function of the [input](#def-input) plus a [random](random-variables.llms.md#def-random-variable) term whose mean given the input is not zero, and that mean may depend on the input. That term differs from the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise). The data identify only the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the function and the term’s mean given the input. That sum is the mean of the outcome given the input. The noise is the [deviation](variance-covariance.llms.md#def-deviation) of the term from its own mean given the input. So requiring mean zero does not change which [distributions](random-variables.llms.md#def-distribution) the data can have. It restricts the model for the function only when the function cannot take the value of the outcome’s mean given the input, as with a regression through the origin, and then the restriction is on the function alone, as [Example 24](#exm-prediction-error-gap) shows.
 
 > **NOTE:**
 >
@@ -877,7 +911,7 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 > &= {{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}
 > && \text{(add } {\mu\mathopen{}\left(x\right)\mathclose{}} \text{ to both sides of the inequality)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{6}$$
 >
 > So the noise at $\varepsilon$ has the [probability](probability-basics.llms.md#def-probability) that the [outcome](#def-outcome) has at ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$: the noise’s [conditional distribution](random-variables.llms.md#def-cond-distribution) is the outcome’s, moved left by ${\mu\mathopen{}\left(x\right)\mathclose{}}$.
 
@@ -886,17 +920,17 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 > **Theorem 5 (The noise’s conditional distribution is the outcome’s, shifted by the mean)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable) with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$, and let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$. Then, given any value $x$ of $X$, the noise has the same [conditional distribution](random-variables.llms.md#def-cond-distribution) as the [outcome](#def-outcome) shifted down by its conditional mean ${\mu\mathopen{}\left(x\right)\mathclose{}}$: the [probability](probability-basics.llms.md#def-probability) ${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}}$ that the noise is at most a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\varepsilon$ equals the probability ${{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}$ that the outcome is at most ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$,
 >
 > $${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}} = {{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}
-> \tag{5}$$
+> \tag{7}$$
 >
-> Reading [Equation 5](#eq-noise-shift) from right to left gives the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse): the outcome’s conditional distribution function at $y$ is the noise’s at $y- {\mu\mathopen{}\left(x\right)\mathclose{}}$.
+> Reading [Equation 7](#eq-noise-shift) from right to left gives the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse): the outcome’s conditional distribution function at $y$ is the noise’s at $y- {\mu\mathopen{}\left(x\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> *Proof*. Substituting the definition of the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise), the [event](probability-basics.llms.md#def-event) $\{\varepsilon\le \varepsilon\}$ is the event $\{Y- {\mu\mathopen{}\left(X\right)\mathclose{}} \le \varepsilon\}$. Given $X= x$, ${\mu\mathopen{}\left(X\right)\mathclose{}}$ is the constant ${\mu\mathopen{}\left(x\right)\mathclose{}}$. Adding this constant to both sides turns the event into $\{Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon\}$, which gives [Equation 5](#eq-noise-shift). Each step is an equivalence, so the same steps in reverse prove the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse), with $y= {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$. These steps are the solution to [Exercise 7](#exr-noise-distribution-shift), worked in [Solution 7](#sol-noise-distribution-shift).
+> *Proof*. Substituting the definition of the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise), the [event](probability-basics.llms.md#def-event) $\{\varepsilon\le \varepsilon\}$ is the event $\{Y- {\mu\mathopen{}\left(X\right)\mathclose{}} \le \varepsilon\}$. Given $X= x$, ${\mu\mathopen{}\left(X\right)\mathclose{}}$ is the constant ${\mu\mathopen{}\left(x\right)\mathclose{}}$. Adding this constant to both sides turns the event into $\{Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon\}$, which gives [Equation 7](#eq-noise-shift). Each step is an equivalence, so the same steps in reverse prove the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse), with $y= {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$. These steps are the solution to [Exercise 7](#exr-noise-distribution-shift), worked in [Solution 7](#sol-noise-distribution-shift).
 
 > **NOTE:**
 >
-> **Example 24 (A Gaussian outcome has Gaussian noise)** Let ${\mu\mathopen{}\left(x\right)\mathclose{}} = 1 + 2x$, and suppose that given $X= x$ the [outcome](#def-outcome) $Y$ has the [Gaussian distribution](random-variables.llms.md#def-normal) ${\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}$. By [Theorem 5](#thm-noise-distribution-shift), the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise)’s [conditional distribution](random-variables.llms.md#def-cond-distribution) function at $\varepsilon$ is the outcome’s at ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$, which is the [standard Gaussian distribution](random-variables.llms.md#def-normal) function at $\varepsilon$ for every $x$. So the noise has the [standard Gaussian distribution](random-variables.llms.md#def-normal) given every value of $X$. Conversely, if the noise has that [distribution](random-variables.llms.md#def-distribution) given every value of $X$, then the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) in [Theorem 5](#thm-noise-distribution-shift) says $Y= {\mu\mathopen{}\left(X\right)\mathclose{}} + \varepsilon$ has the distribution ${\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}$ given $X= x$, because adding the constant ${\mu\mathopen{}\left(x\right)\mathclose{}}$ moves the mean of a [Gaussian distribution](random-variables.llms.md#def-normal) and leaves its [variance](variance-covariance.llms.md#def-variance) unchanged.
+> **Example 25 (A Gaussian outcome has Gaussian noise)** Let ${\mu\mathopen{}\left(x\right)\mathclose{}} = 1 + 2x$, and suppose that given $X= x$ the [outcome](#def-outcome) $Y$ has the [Gaussian distribution](random-variables.llms.md#def-normal) ${\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}$. By [Theorem 5](#thm-noise-distribution-shift), the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise)’s [conditional distribution](random-variables.llms.md#def-cond-distribution) function at $\varepsilon$ is the outcome’s at ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$, which is the [standard Gaussian distribution](random-variables.llms.md#def-normal) function at $\varepsilon$ for every $x$. So the noise has the [standard Gaussian distribution](random-variables.llms.md#def-normal) given every value of $X$. Conversely, if the noise has that [distribution](random-variables.llms.md#def-distribution) given every value of $X$, then the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) in [Theorem 5](#thm-noise-distribution-shift) says $Y= {\mu\mathopen{}\left(X\right)\mathclose{}} + \varepsilon$ has the distribution ${\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}$ given $X= x$, because adding the constant ${\mu\mathopen{}\left(x\right)\mathclose{}}$ moves the mean of a [Gaussian distribution](random-variables.llms.md#def-normal) and leaves its [variance](variance-covariance.llms.md#def-variance) unchanged.
 >
 > So each assumption implies the other. [Figure 2](#fig-noise-distribution-shift) shows the shift.
 >
@@ -994,11 +1028,11 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 > &= {\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} + 0^2 \\
 > &= \sigma^2
 > \end{aligned}
-> \tag{6}$$
+> \tag{8}$$
 >
 > so for mean-zero [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) the average squared value *is* the [variance](variance-covariance.llms.md#def-variance).
 >
-> The identity looks slight and does a lot of work. [Equation 6](#eq-noise-second-moment) is the step that produces the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) term in regression and statistical modeling: it converts a statement about the *spread* of the noise, which is what a model of the world gives you, into a statement about *squared error*, which is what the fitting objective measures.
+> The identity looks slight and does a lot of work. [Equation 8](#eq-noise-second-moment) is the step that produces the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) term in regression and statistical modeling: it converts a statement about the *spread* of the noise, which is what a model of the world gives you, into a statement about *squared error*, which is what the fitting objective measures.
 
 > **NOTE:**
 >
