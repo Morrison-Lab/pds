@@ -40,16 +40,14 @@ $$
 \Pr(X \in A)
 &= \tfrac{1}{4} \cd \indicp{0 \in A}
 + \tfrac{1}{2} \cd \indicp{1 \in A}
-+ \tfrac{1}{4} \cd \indicp{2 \in A}
-&& \text{(weighted sum)} \\
-&= \tfrac{1}{4} \cd 0 + \tfrac{1}{2} \cd 1 + \tfrac{1}{4} \cd 1
-&& \text{(} 0 \notin A \text{)} \\
++ \tfrac{1}{4} \cd \indicp{2 \in A} \\
+&= \tfrac{1}{4} \cd 0 + \tfrac{1}{2} \cd 1 + \tfrac{1}{4} \cd 1 \\
 &= \tfrac{3}{4}
-&& \text{(add)}
 \ea
 $$ {#eq-discrete-point-masses-heads}
 
-The first step is @thm-discrete-point-masses.
+The first step is @thm-discrete-point-masses,
+and the second uses $0 \notin A$, $1 \in A$, and $2 \in A$.
 The total agrees with [counting the outcomes with at least one head](random-variables.qmd#exm-distribution).
 
 :::
