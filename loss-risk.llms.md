@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-20 22:51:27 (PST)
+Last modified: 2026-12-21 17:09:59 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -835,15 +835,28 @@ Last modified: 2026-12-20 22:51:27 (PST)
 
 # 3 Independent noise plus a random variable
 
-## Mean-zero noise model
-
-Measurement [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) is a [random variable](random-variables.llms.md#def-random-variable) $\varepsilon$ whose [mean](expectation.llms.md#def-expectation) is zero, because it is the [deviation](variance-covariance.llms.md#def-deviation) of a measurement from its mean, and we assume that its [variance](variance-covariance.llms.md#def-variance) is $\sigma^2$.
+## Additive noise decomposition
 
 > **NOTE:**
 >
-> *Remark 8* (Mean zero is a parametrization choice). Mean zero is a parametrization choice, not a substantive assumption. In $Y = f(x) + \varepsilon$, moving a constant from $\varepsilon$ into $f(x)$ changes the split but not the distribution of $Y$, so the data identify only the sum $f(x) + {\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}}$, the mean of $Y$ at $x$. Requiring ${\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}} = 0$ picks the one split in which $f(x)$ is that mean. This loses no generality when the model for $f$ can absorb a constant, as any model with an [intercept](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-intercept) can. It restricts the model only when $f$ cannot absorb one, as in a regression through the origin.
+> **Definition 14 (Additive noise decomposition)** For [random variables](random-variables.llms.md#def-random-variable) $Y$ and $X$, the **additive noise decomposition** expresses the [outcome](#def-outcome) $Y$ as its [conditional expectation](expectation.llms.md#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ given $X$ plus the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $\varepsilon= Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ [\[6\]](#ref-wikipedia_additive_noise), [\[7\]](#ref-wiktionary_decomposition):
+>
+> $$Y= {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} + \varepsilon
+> \tag{3}$$
 
-Mean zero gives one identity, used repeatedly across statistical modeling and machine learning.
+> **NOTE:**
+>
+> **Example 23 (Additive noise decomposition for a line)**
+>
+> Suppose ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} = 1 + 2X$. Given $X= 3$, the [conditional expectation](expectation.llms.md#def-cond-expectation) is $1 + 2 \cdot 3 = 7$, so an [outcome](#def-outcome) of $Y= 8$ has [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $\varepsilon= 8 - 7 = 1$, and $8 = 7 + 1$ is [Equation 3](#eq-additive-noise-decomposition) at that outcome.
+
+Because the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) is measured from that [conditional expectation](expectation.llms.md#def-cond-expectation), it has [mean](expectation.llms.md#def-expectation) zero given every value of $X$ by definition, as [the remark on noise given a covariate or value](variance-covariance.llms.md#rem-noise-given-covariate-or-value) shows. A model assumes something about the noise’s [variance](variance-covariance.llms.md#def-variance) or [distribution](random-variables.llms.md#def-distribution), such as a constant variance $\sigma^2$, and never about its mean.
+
+That the noise has mean zero gives one [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity), used repeatedly across statistical modeling and machine learning.
+
+> **NOTE:**
+>
+> *Remark 8* (Mean zero holds by definition). Suppose an [outcome](#def-outcome) is written as a function of the [input](#def-input) plus a [random](random-variables.llms.md#def-random-variable) term whose mean given the input is not zero, and that mean may depend on the input. That term is not the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise). The data identify only the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the function and the term’s mean given the input. That sum is the mean of the outcome given the input. The noise is the [deviation](variance-covariance.llms.md#def-deviation) of the term from its own mean given the input. So requiring mean zero does not change which [distributions](random-variables.llms.md#def-distribution) the data can have. It restricts the model for the function only when the function cannot take the value of the outcome’s mean given the input, as with a regression through the origin, and then the restriction is on the function, not on the noise.
 
 > **NOTE:**
 >
@@ -860,11 +873,11 @@ Mean zero gives one identity, used repeatedly across statistical modeling and ma
 > &= {\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} + 0^2 \\
 > &= \sigma^2
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 >
 > so for mean-zero [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) the average squared value *is* the [variance](variance-covariance.llms.md#def-variance).
 >
-> The identity looks slight and does a lot of work. [Equation 3](#eq-noise-second-moment) is the step that produces the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) term in regression and statistical modeling: it converts a statement about the *spread* of the noise, which is what a model of the world gives you, into a statement about *squared error*, which is what the fitting objective measures.
+> The identity looks slight and does a lot of work. [Equation 4](#eq-noise-second-moment) is the step that produces the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) term in regression and statistical modeling: it converts a statement about the *spread* of the noise, which is what a model of the world gives you, into a statement about *squared error*, which is what the fitting objective measures.
 
 > **NOTE:**
 >
@@ -943,6 +956,7 @@ Mean zero gives one identity, used repeatedly across statistical modeling and ma
 - [Definition 11 (Squared-error risk (expected prediction error))](#def-squared-error-risk)
 - [Definition 12 (Residual risk (irreducible risk))](#def-irreducible-risk)
 - [Definition 13 (Reducible risk)](#def-reducible-risk)
+- [Definition 14 (Additive noise decomposition)](#def-additive-noise-decomposition)
 
 # References
 
@@ -965,5 +979,13 @@ Wikipedia contributors, “Risk function — Wikipedia, the free encyclopedia.�
 \[5\]
 
 G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+
+\[6\]
+
+Wikipedia contributors, “Additive noise — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Additive_noise>
+
+\[7\]
+
+Wiktionary contributors, “Decomposition — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/decomposition>
 
 Back to top

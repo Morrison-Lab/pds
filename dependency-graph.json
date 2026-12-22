@@ -2408,6 +2408,16 @@
    "position": 3
   },
   {
+   "id": "pds/loss-risk#def-additive-noise-decomposition",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-additive-noise-decomposition",
+   "kind": "def",
+   "title": "Additive noise decomposition",
+   "external": false,
+   "position": 23
+  },
+  {
    "id": "pds/loss-risk#def-input",
    "site": "pds",
    "page": "loss-risk",
@@ -2595,7 +2605,7 @@
    "kind": "thm",
    "title": "The second moment of mean-zero noise",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "pds/loss-risk#thm-risk-decomposition",
@@ -2615,7 +2625,7 @@
    "kind": "thm",
    "title": "The second moment of independent noise plus a random variable",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "pds/multivariate-gaussian#cor-mvn-mahalanobis",
@@ -6140,6 +6150,18 @@
   [
    "pds/loss-risk#def-absolute-error-loss",
    "pds/loss-risk#def-prediction"
+  ],
+  [
+   "pds/loss-risk#def-additive-noise-decomposition",
+   "pds/expectation#def-cond-expectation"
+  ],
+  [
+   "pds/loss-risk#def-additive-noise-decomposition",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "pds/loss-risk#def-additive-noise-decomposition",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/loss-risk#def-input",
