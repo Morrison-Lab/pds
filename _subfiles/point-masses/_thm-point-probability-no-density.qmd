@@ -1,0 +1,42 @@
+:::{#thm-point-probability-no-density}
+#### A distribution with a positive probability at one point does not have a density with respect to Lebesgue measure
+
+Let $\Rvar$ be a [random variable](random-variables.qmd#def-random-variable) that takes the value $\masspt$, a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), with positive [probability](probability-basics.qmd#def-probability) $\Pr(\Rvar = \masspt) > 0$.
+Then the [distribution](random-variables.qmd#def-distribution) of $\Rvar$ does not have a [density $\pdf$ with respect to](random-variables.qmd#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $\lebesgue$.
+In symbols, every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $\pdf$ on the [range](random-variables.qmd#def-range) $\rangef{\Rvar}$ fails at some [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $\rvset \subseteq \rangef{\Rvar}$:
+
+$$
+\Pr(\Rvar \in \rvset) \ne \int_\rvset \pdf(\rvar) \, \diffl\lebesgue(\rvar)
+$$ {#eq-no-lebesgue-density}
+
+:::
+
+::: proof
+
+Suppose that $\pdf$ were a [density](random-variables.qmd#def-density-measure) of the [distribution](random-variables.qmd#def-distribution) of $\Rvar$ with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $\lebesgue$.
+The value $\masspt$ is in $\rangef{\Rvar}$,
+because $\Pr(\Rvar = \masspt) > 0$,
+so $\pdf(\masspt)$ is defined and:
+
+$$
+\ba
+\Pr(\Rvar = \masspt)
+&= \Pr(\Rvar \in \set{\masspt})
+&& \text{(} \Rvar = \masspt \text{ exactly when } \Rvar \in \set{\masspt} \text{)} \\
+&= \int_{\set{\masspt}} \pdf(\rvar) \, \diffl\lebesgue(\rvar)
+&& \text{(definition of a density)} \\
+&= \pdf(\masspt) \cd \lebesgue(\set{\masspt})
+&& \text{(} \pdf \text{ is constant on } \set{\masspt} \text{)} \\
+&= \pdf(\masspt) \cd 0
+&& \text{(} \lebesgue(\set{\masspt}) = 0 \text{)} \\
+&= 0
+&& \text{(multiply)}
+\ea
+$$ {#eq-point-probability-no-density}
+
+The fourth step is the [measure of a single point](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure-zero).
+The result contradicts $\Pr(\Rvar = \masspt) > 0$,
+so there is no such $\pdf$:
+every candidate already fails at $\rvset = \set{\masspt}$.
+
+:::

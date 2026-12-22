@@ -1,0 +1,71 @@
+:::{#exm-narrowing-uniform}
+#### Uniform densities that narrow toward a point mass
+
+Let $\masspt$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers),
+let $\smallconst > 0$,
+and let $\Rvar \sim \text{Uniform}(\masspt - \smallconst, \masspt + \smallconst)$.
+By the definition of the [uniform distribution](random-variables.qmd#def-uniform),
+the [density](random-variables.qmd#def-pdf) of $\Rvar$ on that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) is:
+
+$$
+\ba
+\pdf_{\Rvar}(\rvar)
+&= \frac{1}{(\masspt + \smallconst) - (\masspt - \smallconst)}
+&& \text{(uniform density)} \\
+&= \frac{1}{2 \smallconst}
+&& \text{(subtract)}
+\ea
+$$ {#eq-narrowing-uniform-height}
+
+The interval has length $2 \smallconst$,
+so the total [probability](probability-basics.qmd#def-probability) is $2 \smallconst \cd \frac{1}{2 \smallconst} = 1$ for every $\smallconst$.
+Each time $\smallconst$ halves, the height $\frac{1}{2 \smallconst}$ doubles,
+so a small enough $\smallconst$ makes the density as high as we like,
+while the area under it stays $1$ (@fig-narrowing-uniform).
+
+```{r}
+#| label: fig-narrowing-uniform
+#| fig-cap: "Uniform densities centered at 4, by half-width $\\varepsilon$"
+#| fig-alt: >-
+#|   Four rectangles centered at 4. Each time the half-width halves, the
+#|   rectangle is half as wide and twice as tall.
+#| code-fold: true
+
+center <- 4
+half_widths <- c(1, 1 / 2, 1 / 4, 1 / 8)
+x_label <- latex2exp::TeX("$x$")
+density_label <- latex2exp::TeX("$f_X(x)$")
+half_width_label <- "\u03b5"
+
+uniform_outlines <-
+  tibble::tibble(half_width = half_widths) |>
+  dplyr::reframe(
+    .by = half_width,
+    x = center + c(-1.5, -half_width, -half_width, half_width, half_width, 1.5),
+    density = c(0, 0, 1, 1, 0, 0) / (2 * half_width)
+  ) |>
+  dplyr::mutate(half_width = factor(half_width, levels = half_widths))
+
+narrowing_plot <-
+  uniform_outlines |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = density, colour = half_width) +
+  ggplot2::geom_path() +
+  ggplot2::scale_colour_viridis_d(end = 0.85) +
+  ggplot2::labs(x = x_label, y = density_label, colour = half_width_label) +
+  ggplot2::theme(legend.position = "bottom")
+
+print(narrowing_plot)
+```
+
+The [cumulative distribution function](random-variables.qmd#def-cdf) of the [point mass](#def-point-mass) at $\masspt$ is $0$ below $\masspt$ and $1$ from $\masspt$ on.
+As $\smallconst$ shrinks,
+the cumulative distribution function of $\Rvar$ becomes equal to that of the point mass at every number except $\masspt$ itself:
+
+- If $\rvar < \masspt$, then $\Pr(\Rvar \le \rvar) = 0$ as soon as $\smallconst \le \masspt - \rvar$.
+- If $\rvar > \masspt$, then $\Pr(\Rvar \le \rvar) = 1$ as soon as $\smallconst \le \rvar - \masspt$.
+- At $\rvar = \masspt$, $\Pr(\Rvar \le \masspt) = \frac{1}{2}$ for every $\smallconst$,
+  because $\masspt$ is the middle of the interval,
+  but the point mass gives $1$ there.
+
+:::

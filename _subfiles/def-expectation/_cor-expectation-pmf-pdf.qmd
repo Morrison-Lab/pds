@@ -13,7 +13,7 @@ then its expectation is the [integral](https://morrison-lab.github.io/mds/measur
 
 $$\E{X} = \int_{x \in \rangef{X}} x \cd \p(X=x)\,dx$$ {#eq-expectation-continuous}
 
-In each case, the expectation is defined exactly when the sum or integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
+In [each case](point-masses.qmd#rem-distribution-integral-both-cases), the expectation is defined exactly when the sum or integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
 
 :::
 

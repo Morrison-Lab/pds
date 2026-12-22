@@ -1,0 +1,17 @@
+::: {#rem-distribution-integral-both-cases}
+#### One integral covers both discrete and continuous distributions
+
+The [integral of a function $\genfn$ against the distribution](random-variables.qmd#def-distribution-integral) of $\Rvar$, $\int_{\reals} \genfnf{\rvar} \, \Pr(\Rvar \in \diffl\rvar)$,
+uses the [distribution](random-variables.qmd#def-distribution) itself.
+So it does not need a [density with respect to](random-variables.qmd#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure),
+and it covers both cases:
+
+- A [discrete](random-variables.qmd#def-discrete-rv) $\Rvar$ has none,
+  by @thm-point-probability-no-density,
+  because the [probabilities](probability-basics.qmd#def-probability) $\Pr(\Rvar = \rvar)$ add up to $1$ and so cannot all be $0$.
+  Each [point mass](#def-point-mass) contributes the value of $\genfn$ there times its weight,
+  so the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) is $\sum_{\rvar \in \rangef{\Rvar}} \genfnf{\rvar} \cd \pdf_{\Rvar}(\rvar)$.
+- A [continuous](random-variables.qmd#def-continuous-rv) $\Rvar$ with [PDF](random-variables.qmd#def-pdf) $\pdf_{\Rvar}$ has $\Pr(\Rvar \in \diffl\rvar) = \pdf_{\Rvar}(\rvar) \, \diffl\rvar$,
+  so the integral is $\int_{\reals} \genfnf{\rvar} \cd \pdf_{\Rvar}(\rvar) \, \diffl\rvar$.
+
+:::

@@ -1,0 +1,11 @@
+:::{#exm-point-probability-no-density}
+#### Neither the all-4 die nor the number of heads has a density with respect to Lebesgue measure
+
+<!-- no-figure: two probabilities compared with zero; there is no data, curve or model to plot -->
+
+The die in @exm-point-mass has $\Pr(\Rvar = 4) = 1 > 0$.
+The [number of heads in two fair coin flips](random-variables.qmd#exm-pmf) has $\Pr(\Rvar = 0) = \frac{1}{4} > 0$.
+So by @thm-point-probability-no-density,
+neither [distribution](random-variables.qmd#def-distribution) has a [density with respect to](random-variables.qmd#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure).
+
+:::
