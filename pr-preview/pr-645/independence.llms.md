@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 09:05:35 (PST)
+Last modified: 2026-12-22 14:50:50 (PST)
 
 > **NOTE:**
 >
@@ -176,6 +176,26 @@ Last modified: 2026-12-22 09:05:35 (PST)
 > >
 > > Show code
 > >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > faces_if = np.arange(1, 7)
+> > first_if, second_if = np.meshgrid(faces_if, faces_if)
+> > both_if = (first_if % 2 == 0) & (second_if >= 5)
+> > fig, ax = plt.subplots(figsize=(4.5, 4), layout="constrained")
+> > ax.plot(first_if[both_if], second_if[both_if], "s", color="#D55E00",
+> >         markersize=10, label="both indicators are 1")
+> > ax.plot(first_if[~both_if], second_if[~both_if], "o", color="grey",
+> >         fillstyle="none", markersize=8, label="other pairs")
+> > ax.set_xlabel("first roll")
+> > ax.set_ylabel("second roll")
+> > fig.legend(loc="outside lower center", ncol=2)
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
 > > ``` downlit
 > > dice_pairs_if <- tidyr::expand_grid(first = 1:6, second = 1:6)
 > > dice_pairs_if <- dplyr::mutate(
@@ -207,33 +227,13 @@ Last modified: 2026-12-22 09:05:35 (PST)
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > Show code
+> > ## Python
 > >
-> > ``` python
-> > import matplotlib.pyplot as plt
-> > import numpy as np
-> >
-> > faces_if = np.arange(1, 7)
-> > first_if, second_if = np.meshgrid(faces_if, faces_if)
-> > both_if = (first_if % 2 == 0) & (second_if >= 5)
-> > fig, ax = plt.subplots(figsize=(4.5, 4), layout="constrained")
-> > ax.plot(first_if[both_if], second_if[both_if], "s", color="#D55E00",
-> >         markersize=10, label="both indicators are 1")
-> > ax.plot(first_if[~both_if], second_if[~both_if], "o", color="grey",
-> >         fillstyle="none", markersize=8, label="other pairs")
-> > ax.set_xlabel("first roll")
-> > ax.set_ylabel("second roll")
-> > fig.legend(loc="outside lower center", ncol=2)
-> > plt.show()
-> > ```
+> > [![A six by six grid of the pairs of rolls, with the first roll on the horizontal axis and the second roll on the vertical axis. The six pairs with a first roll of 2, 4 or 6 and a second roll of 5 or 6 are filled vermilion squares. The other thirty pairs are open gray circles.](independence_files/figure-html/indpt-functions-py-1.png)](independence_files/figure-html/indpt-functions-py-1.png "Figure 2: The pairs of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least 5: every one of the 3 even first rolls goes with every one of the 2 high second rolls.")
 > >
 > > ## R
 > >
-> > [![A six by six grid of the pairs of rolls, with the first roll on the horizontal axis and the second roll on the vertical axis. The six pairs with a first roll of 2, 4 or 6 and a second roll of 5 or 6 are filled vermilion squares. The other thirty pairs are open gray circles.](independence_files/figure-html/indpt-functions-r-1.png)](independence_files/figure-html/indpt-functions-r-1.png "Figure 2: The pairs of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least 5: every one of the 3 even first rolls goes with every one of the 2 high second rolls.")
-> >
-> > ## Python
-> >
-> > [![A six by six grid of the pairs of rolls, with the first roll on the horizontal axis and the second roll on the vertical axis. The six pairs with a first roll of 2, 4 or 6 and a second roll of 5 or 6 are filled vermilion squares. The other thirty pairs are open gray circles.](independence_files/figure-html/indpt-functions-python-1.png)](independence_files/figure-html/indpt-functions-python-1.png "Figure 2: The pairs of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least 5: every one of the 3 even first rolls goes with every one of the 2 high second rolls.")
+> > [![A six by six grid of the pairs of rolls, with the first roll on the horizontal axis and the second roll on the vertical axis. The six pairs with a first roll of 2, 4 or 6 and a second roll of 5 or 6 are filled vermilion squares. The other thirty pairs are open gray circles.](independence_files/figure-html/indpt-functions-r-3.png)](independence_files/figure-html/indpt-functions-r-3.png "Figure 2: The pairs of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least 5: every one of the 3 even first rolls goes with every one of the 2 high second rolls.")
 > >
 > > Figure 2: The [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least $5$: every one of the $3$ even first rolls goes with every one of the $2$ high second rolls.
 
@@ -357,6 +357,45 @@ Last modified: 2026-12-22 09:05:35 (PST)
 > >
 > > Show code
 > >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > # Entry s of each list is the probability that the rolls add to s.
+> > one_ig = np.array([0] + [1 / 6] * 6)
+> > two_ig = np.convolve(one_ig, one_ig)
+> > three_ig = np.convolve(two_ig, one_ig)
+> > five_ig = np.convolve(three_ig, two_ig)
+> >
+> >
+> > def three_sum_ig(s):
+> >     return three_ig[s] if 0 <= s <= 18 else 0
+> >
+> >
+> > def shared_ig(first, second):
+> >     total = sum(two_ig[v] * three_sum_ig(first - v) * three_sum_ig(second - v)
+> >                 for v in range(2, 13))
+> >     return total / five_ig[first]
+> >
+> >
+> > sums_ig = np.arange(5, 31)
+> > fig, axes = plt.subplots(3, 2, figsize=(6, 5), sharex=True, sharey=True,
+> >                          layout="constrained")
+> > for row, first in zip(axes, [10, 18, 25]):
+> >     row[0].bar(sums_ig / 5, five_ig[sums_ig], width=0.15, color="#0072B2")
+> >     row[1].bar(sums_ig / 5, [shared_ig(first, s) for s in sums_ig], width=0.15,
+> >                color="#0072B2")
+> >     row[1].yaxis.set_label_position("right")
+> >     row[1].set_ylabel(f"first mean {first / 5:g}", rotation=270, labelpad=12)
+> > axes[0, 0].set_title("rolls 6 to 10")
+> > axes[0, 1].set_title("rolls 4 to 8")
+> > fig.supxlabel("mean of the second group")
+> > fig.supylabel("probability")
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
 > > ``` downlit
 > > # Probabilities of the sum of 2, 3 and 5 rolls, by adding one group at a time.
 > > # The probabilities are symmetric, so convolve() needs no reversed argument.
@@ -405,52 +444,13 @@ Last modified: 2026-12-22 09:05:35 (PST)
 > >   ggplot2::facet_grid(rows = rows_ig, cols = columns_ig)
 > > ```
 > >
-> > Show code
+> > ## Python
 > >
-> > ``` python
-> > import matplotlib.pyplot as plt
-> > import numpy as np
-> >
-> > # Entry s of each list is the probability that the rolls add to s.
-> > one_ig = np.array([0] + [1 / 6] * 6)
-> > two_ig = np.convolve(one_ig, one_ig)
-> > three_ig = np.convolve(two_ig, one_ig)
-> > five_ig = np.convolve(three_ig, two_ig)
-> >
-> >
-> > def three_sum_ig(s):
-> >     return three_ig[s] if 0 <= s <= 18 else 0
-> >
-> >
-> > def shared_ig(first, second):
-> >     total = sum(two_ig[v] * three_sum_ig(first - v) * three_sum_ig(second - v)
-> >                 for v in range(2, 13))
-> >     return total / five_ig[first]
-> >
-> >
-> > sums_ig = np.arange(5, 31)
-> > fig, axes = plt.subplots(3, 2, figsize=(6, 5), sharex=True, sharey=True,
-> >                          layout="constrained")
-> > for row, first in zip(axes, [10, 18, 25]):
-> >     row[0].bar(sums_ig / 5, five_ig[sums_ig], width=0.15, color="#0072B2")
-> >     row[1].bar(sums_ig / 5, [shared_ig(first, s) for s in sums_ig], width=0.15,
-> >                color="#0072B2")
-> >     row[1].yaxis.set_label_position("right")
-> >     row[1].set_ylabel(f"first mean {first / 5:g}", rotation=270, labelpad=12)
-> > axes[0, 0].set_title("rolls 6 to 10")
-> > axes[0, 1].set_title("rolls 4 to 8")
-> > fig.supxlabel("mean of the second group")
-> > fig.supylabel("probability")
-> > plt.show()
-> > ```
+> > [![Six bar charts in three rows and two columns. The rows are for a mean of 2, 3.6 and 5 for the first five rolls. The left column shows the probabilities of each mean of the last five rolls, and its three charts are the same, centered at 3.5. The right column shows the probabilities of each mean of rolls 4 to 8, and its three charts shift to the right from the first row to the third, from a center of 2.9 to a center of 4.1.](independence_files/figure-html/indpt-groups-py-1.png)](independence_files/figure-html/indpt-groups-py-1.png "Figure 3: The probabilities of the mean of a second group of five rolls, given that the mean of rolls 1 to 5 is 2, 3.6, or 5. Rolls 6 to 10 share no roll with the first group, and their probabilities are the same whatever the first mean is. Rolls 4 to 8 share two rolls with it, and their probabilities change with the first mean.")
 > >
 > > ## R
 > >
 > > [![Six bar charts in three rows and two columns. The rows are for a mean of 2, 3.6 and 5 for the first five rolls. The left column shows the probabilities of each mean of the last five rolls, and its three charts are the same, centered at 3.5. The right column shows the probabilities of each mean of rolls 4 to 8, and its three charts shift to the right from the first row to the third, from a center of 2.9 to a center of 4.1.](independence_files/figure-html/indpt-groups-r-3.png)](independence_files/figure-html/indpt-groups-r-3.png "Figure 3: The probabilities of the mean of a second group of five rolls, given that the mean of rolls 1 to 5 is 2, 3.6, or 5. Rolls 6 to 10 share no roll with the first group, and their probabilities are the same whatever the first mean is. Rolls 4 to 8 share two rolls with it, and their probabilities change with the first mean.")
-> >
-> > ## Python
-> >
-> > [![Six bar charts in three rows and two columns. The rows are for a mean of 2, 3.6 and 5 for the first five rolls. The left column shows the probabilities of each mean of the last five rolls, and its three charts are the same, centered at 3.5. The right column shows the probabilities of each mean of rolls 4 to 8, and its three charts shift to the right from the first row to the third, from a center of 2.9 to a center of 4.1.](independence_files/figure-html/indpt-groups-python-1.png)](independence_files/figure-html/indpt-groups-python-1.png "Figure 3: The probabilities of the mean of a second group of five rolls, given that the mean of rolls 1 to 5 is 2, 3.6, or 5. Rolls 6 to 10 share no roll with the first group, and their probabilities are the same whatever the first mean is. Rolls 4 to 8 share two rolls with it, and their probabilities change with the first mean.")
 > >
 > > Figure 3: The [probabilities](probability-basics.llms.md#def-probability) of the mean of a second group of five rolls, given that the mean of rolls $1$ to $5$ is $2$, $3.6$, or $5$. Rolls $6$ to $10$ share no roll with the first group, and their probabilities are the same whatever the first mean is. Rolls $4$ to $8$ share two rolls with it, and their probabilities change with the first mean.
 
