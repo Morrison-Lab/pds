@@ -57,7 +57,8 @@ dice_pairs_if |>
 import matplotlib.pyplot as plt
 import numpy as np
 
-first_if, second_if = np.meshgrid(np.arange(1, 7), np.arange(1, 7))
+faces_if = np.arange(1, 7)
+first_if, second_if = np.meshgrid(faces_if, faces_if)
 both_if = (first_if % 2 == 0) & (second_if >= 5)
 fig, ax = plt.subplots(figsize=(4.5, 4), layout="constrained")
 ax.plot(first_if[both_if], second_if[both_if], "s", color="#D55E00",
