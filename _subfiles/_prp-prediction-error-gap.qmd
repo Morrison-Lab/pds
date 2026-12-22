@@ -1,0 +1,50 @@
+::: {#prp-prediction-error-gap}
+
+#### A prediction function's error is its gap from the conditional mean plus the noise
+
+Let $\Outvar$ and $\Predvar$ be [random variables](random-variables.qmd#def-random-variable)
+with [conditional mean](expectation.qmd#def-cond-expectation) $\truemeanf{\predvar} = \condE{\Outvar}{\Predvar = \predvar}$,
+let $\Noise = \Outvar - \truemeanf{\Predvar}$ be the [conditional noise](variance-covariance.qmd#rem-conditional-marginal-noise) of $\Outvar$,
+and let $\predfn$ be any [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of a value of $\Predvar$.
+Then the error $\Outvar - \predfnf{\Predvar}$ of $\predfn$ is its gap $\truemeanf{\Predvar} - \predfnf{\Predvar}$ from the conditional mean plus the noise:
+
+$$
+\Outvar - \predfnf{\Predvar} = \devof{\truemeanf{\Predvar}}{\predfnf{\Predvar}} + \Noise
+$$ {#eq-prediction-error-gap}
+
+Given $\Predvar = \predvar$, the error has [conditional expectation](expectation.qmd#def-cond-expectation) $\truemeanf{\predvar} - \predfnf{\predvar}$,
+which is zero for every value $\predvar$ exactly when $\predfn$ is the conditional mean $\truemean$.
+
+:::
+
+::: proof
+
+Start from the right side of @eq-prediction-error-gap.
+Its [noise](variance-covariance.qmd#rem-conditional-marginal-noise) is $\Noise = \Outvar - \truemeanf{\Predvar}$ by definition,
+and each later row <!-- check-term-links: allow: "row" here means a line of an aligned display, not a matrix row --> applies one operation,
+named at its right end:
+
+$$
+\begin{aligned}
+\devof{\truemeanf{\Predvar}}{\predfnf{\Predvar}} + \Noise
+&= \devof{\truemeanf{\Predvar}}{\predfnf{\Predvar}} + \devof{\Outvar}{\truemeanf{\Predvar}} && \text{(definition of the noise)} \\
+&= \truemeanf{\Predvar} - \predfnf{\Predvar} + \Outvar - \truemeanf{\Predvar} && \text{(removing the parentheses)} \\
+&= \Outvar + \truemeanf{\Predvar} - \truemeanf{\Predvar} - \predfnf{\Predvar} && \text{(reordering the terms)} \\
+&= \Outvar + \devof{\truemeanf{\Predvar}}{\truemeanf{\Predvar}} - \predfnf{\Predvar} && \text{(grouping the like terms)} \\
+&= \Outvar + 0 - \predfnf{\Predvar} && \text{(a quantity minus itself is zero)} \\
+&= \Outvar - \predfnf{\Predvar} && \text{(adding zero changes nothing)}
+\end{aligned}
+$$ {#eq-prediction-error-gap-proof}
+
+The last line is the left side of @eq-prediction-error-gap.
+
+Given $\Predvar = \predvar$,
+the gap $\truemeanf{\predvar} - \predfnf{\predvar}$ is a constant,
+so its [expectation](expectation.qmd#def-expectation) is itself.
+The [noise](variance-covariance.qmd#rem-conditional-marginal-noise) has expectation zero given $\Predvar = \predvar$ by the remark on [noise given a covariate or value](variance-covariance.qmd#rem-noise-given-covariate-or-value).
+By [linearity of conditional expectation](expectation.qmd#thm-cond-linearity),
+the [expectation of](expectation.qmd#def-expectation) the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the sum of these two expectations,
+which is $\truemeanf{\predvar} - \predfnf{\predvar}$.
+The gap is zero for every $\predvar$ exactly when $\predfnf{\predvar} = \truemeanf{\predvar}$ for every $\predvar$.
+
+:::
