@@ -10,8 +10,6 @@ format:
     output-file: absolute-continuity.docx
 ---
 
-[]{#sec-absolute-continuity}
-
 {{< include latex-macros/macros.qmd >}}
 
 ```{r}
@@ -22,8 +20,6 @@ reticulate::py_require(python_packages)
 
 # Absolutely continuous functions {#sec-absolutely-continuous-functions}
 
-<!-- No slidebreak here: the heading shares its slide with the first div. -->
-
 {{< include pds/_subfiles/absolute-continuity/_def-absolutely-continuous-function.qmd >}}
 
 {{< slidebreak >}}
@@ -31,8 +27,6 @@ reticulate::py_require(python_packages)
 {{< include pds/_subfiles/absolute-continuity/_exm-absolutely-continuous-function.qmd >}}
 
 # The fundamental theorem of Lebesgue integral calculus {#sec-lebesgue-ftc}
-
-<!-- No slidebreak here: the heading shares its slide with the first div. -->
 
 {{< include pds/_subfiles/absolute-continuity/_thm-lebesgue-ftc.qmd >}}
 
@@ -49,8 +43,6 @@ reticulate::py_require(python_packages)
 {{< include pds/_subfiles/absolute-continuity/_exm-lebesgue-ftc-cantor.qmd >}}
 
 # Densities from absolutely continuous CDFs {#sec-cdf-absolutely-continuous}
-
-<!-- No slidebreak here: the heading shares its slide with the first div. -->
 
 {{< include pds/_subfiles/absolute-continuity/_cor-cdf-absolutely-continuous.qmd >}}
 
