@@ -41,6 +41,7 @@ and the density is $1 / (0.6 \cd 2\pi)$, the peak value that @exm-mvn-bivariate 
 Written with the concentration matrix, the density needs no [matrix inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse),
 because $\concmat$ appears in the density as it is.
 
+@fig-mvn-density-precision draws this density in two ways.
 @fig-mvn-density-precision-contour marks $\vx = \vzero$ and $\vx = \tp{(1, 1)}$
 on contours of this density.
 @fig-mvn-density-precision-surface shows the same function as a surface.
