@@ -14,11 +14,11 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:14:10 (PST)
+Last modified: 2026-12-23 09:36:02 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Point mass, Dirac measure)** Let $c$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). The **point mass** at $c$, or **Dirac measure** at $c$, is the [distribution](random-variables.llms.md#def-distribution) that assigns [probability](probability-basics.llms.md#def-probability) $1$ to every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) that contains $c$ and probability $0$ to every set that does not [\[1\]](#ref-wiktionary_point_mass), [\[2\]](#ref-wikipedia_dirac_measure). In symbols, a [random variable](random-variables.llms.md#def-random-variable) $X$ has this distribution when, for every set $A$ for which ${\mathopen{}\left\{X\in A\right\}\mathclose{}}$ is an [event](probability-basics.llms.md#def-event), its probability is the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $c\in A$:
+> **Definition 1 (Point mass, Dirac measure)** Let $c$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). The **point mass** at $c$, or **Dirac measure** at $c$, is the [distribution](random-variables.llms.md#def-distribution) that assigns [probability](probability-basics.llms.md#def-probability) $1$ to every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) that contains $c$ and probability $0$ to every set that does not [\[1\]](#ref-wiktionary_point_mass), [\[2\]](#ref-wikipedia_dirac_measure). In symbols, a [random variable](random-variables.llms.md#def-random-variable) $X$ has this distribution when, for every set $A$ for which ${\mathopen{}\left\{X\in A\right\}\mathclose{}}$ is an [event](probability-basics.llms.md#def-event), its probability is the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $c\in A$:
 >
 > $$\Pr(X\in A) = {\mathbb{1}\mathopen{}\left(c\in A\right)\mathclose{}}
 > \tag{1}$$
@@ -78,7 +78,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Uniform densities that narrow toward a point mass)** Let $c$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), let $\varepsilon> 0$, and let $X\sim \text{Uniform}(c- \varepsilon, c+ \varepsilon)$. By the definition of the [uniform distribution](random-variables.llms.md#def-uniform), the [density](random-variables.llms.md#def-pdf) of $X$ on that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) is:
+> **Example 2 (Uniform densities that narrow toward a point mass)** Let $c$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), let $\varepsilon> 0$, and let $X\sim \text{Uniform}(c- \varepsilon, c+ \varepsilon)$. By the definition of the [uniform distribution](random-variables.llms.md#def-uniform), the [density](random-variables.llms.md#def-pdf) of $X$ on that [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is:
 >
 > $$\begin{aligned}
 > \mathbb{f}_{X}(x)
@@ -135,7 +135,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (A distribution with a positive probability at one point does not have a density with respect to Lebesgue measure)** Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) that takes the value $c$, a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), with positive [probability](probability-basics.llms.md#def-probability) $\Pr(X= c) > 0$. Then the [distribution](random-variables.llms.md#def-distribution) of $X$ does not have a [density](random-variables.llms.md#def-density-measure) $\mathbb{f}$ with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $\lambda$. In symbols, every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $\mathbb{f}$ on the [range](random-variables.llms.md#def-range) $\mathcal{R}(X)$ fails at some [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A\subseteq \mathcal{R}(X)$:
+> **Theorem 1 (A distribution with a positive probability at one point does not have a density with respect to Lebesgue measure)** Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) that takes the value $c$, a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), with positive [probability](probability-basics.llms.md#def-probability) $\Pr(X= c) > 0$. Then the [distribution](random-variables.llms.md#def-distribution) of $X$ does not have a [density](random-variables.llms.md#def-density-measure) $\mathbb{f}$ with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $\lambda$. In symbols, every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $\mathbb{f}$ on the [range](random-variables.llms.md#def-range) $\mathcal{R}(X)$ fails at some [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A\subseteq \mathcal{R}(X)$:
 >
 > $$\Pr(X\in A) \ne \int_A\mathbb{f}(x) \, d\lambda(x)
 > \tag{4}$$
@@ -178,7 +178,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The [range](random-variables.llms.md#def-range) $\mathcal{R}(X)$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set), because $X$ is [discrete](random-variables.llms.md#def-discrete-rv). So the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X\in A\right\}\mathclose{}}$ is the [union](https://morrison-lab.github.io/mcs/sets.html#def-union) of the [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events ${\mathopen{}\left\{X= x\right\}\mathclose{}}$ for $x\in A\cap \mathcal{R}(X)$:
+> *Proof*. The [range](random-variables.llms.md#def-range) $\mathcal{R}(X)$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set), because $X$ is [discrete](random-variables.llms.md#def-discrete-rv). So the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X\in A\right\}\mathclose{}}$ is the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events ${\mathopen{}\left\{X= x\right\}\mathclose{}}$ for $x\in A\cap \mathcal{R}(X)$:
 >
 > $$\begin{aligned}
 > \Pr(X\in A)

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:14:10 (PST)
+Last modified: 2026-12-23 09:36:02 (PST)
 
 # 1 Defining probabilities
 
@@ -101,7 +101,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **NOTE:**
 >
-> *Remark*. When $\Omega$ is uncountable, such as an interval of real numbers, only the subsets in a designated $\sigma$-algebra $\mathcal{S}$ on $\Omega$ count as events (some sources call a $\sigma$-algebra a **Borel field** [\[7\]](#ref-CaseBerg01), Def. 1.2.1); every set that arises in these notes is in $\mathcal{S}$. When $\Omega$ is [finite](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) or [countably infinite](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countably-infinite), every subset of $\Omega$ can be an event, because the collection of all subsets of $\Omega$ is a $\sigma$-algebra ([all subsets form a](https://morrison-lab.github.io/mds/measures.html#thm-power-set-sigma-algebra) $\sigma$-algebra), as in $\sigma$-algebras for die rolls.
+> *Remark*. When $\Omega$ is uncountable, such as an interval of real numbers, only the subsets in a designated $\sigma$-algebra $\mathcal{S}$ on $\Omega$ count as events (some sources call a $\sigma$-algebra a **Borel field** [\[7\]](#ref-CaseBerg01), Def. 1.2.1); every set that arises in these notes is in $\mathcal{S}$. When $\Omega$ is [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) or [countably infinite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countably-infinite), every subset of $\Omega$ can be an event, because the collection of all subsets of $\Omega$ is a $\sigma$-algebra ([all subsets form a](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#thm-power-set-sigma-algebra) $\sigma$-algebra), as in $\sigma$-algebras for die rolls.
 
 > **NOTE:**
 >
@@ -145,7 +145,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **NOTE:**
 >
-> **Proposition 1 (The complement of an event is a set difference)** For any [event](#def-event) $A$, its [complement](#def-complement) $\neg A$ is the [set difference](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set-difference) ${\Omega \setminus A}$:
+> **Proposition 1 (The complement of an event is a set difference)** For any [event](#def-event) $A$, its [complement](#def-complement) $\neg A$ is the [set difference](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-set-difference) ${\Omega \setminus A}$:
 >
 > $$\neg A = {\Omega \setminus A}$$
 
@@ -161,7 +161,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (A complement as a set difference)** For the fair die in [Example 8](#exm-sample-space), the [sample space](#def-sample-space) is $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$. For the [event](#def-event) $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ in [Example 9](#exm-event), the [set difference](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set-difference) is ${\Omega \setminus A} = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, which is the [complement](#def-complement) $\neg A$ in [Example 12](#exm-complement).
+> **Example 13 (A complement as a set difference)** For the fair die in [Example 8](#exm-sample-space), the [sample space](#def-sample-space) is $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$. For the [event](#def-event) $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ in [Example 9](#exm-event), the [set difference](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-set-difference) is ${\Omega \setminus A} = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, which is the [complement](#def-complement) $\neg A$ in [Example 12](#exm-complement).
 
 > **NOTE:**
 >
@@ -173,7 +173,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **NOTE:**
 >
-> *Remark*. The math notes define the same property for sets in general, as [pairwise disjoint](https://morrison-lab.github.io/mds/sets.html#def-pairwise-disjoint).
+> *Remark*. The math notes define the same property for sets in general, as [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint).
 
 > **NOTE:**
 >
@@ -204,7 +204,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The sample space $\Omega$ is an event ([Lemma 1](#lem-sample-space-event)), so a partition of it is defined. By [Proposition 1](#prp-complement-set-difference), the [complement](#def-complement) $\neg A$ is the [set difference](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set-difference) ${\Omega \setminus A}$, which is an event because the events are closed under complements in $\Omega$, by the complement requirement of a $\sigma$-algebra. The events $A$ and $\neg A$ are mutually exclusive, because $\neg A$ contains only elements not in $A$. Their union is $\Omega$, because each element of $\Omega$ is either in $A$ or not in $A$.
+> *Proof*. The sample space $\Omega$ is an event ([Lemma 1](#lem-sample-space-event)), so a partition of it is defined. By [Proposition 1](#prp-complement-set-difference), the [complement](#def-complement) $\neg A$ is the [set difference](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-set-difference) ${\Omega \setminus A}$, which is an event because the events are closed under complements in $\Omega$, by the complement requirement of a $\sigma$-algebra. The events $A$ and $\neg A$ are mutually exclusive, because $\neg A$ contains only elements not in $A$. Their union is $\Omega$, because each element of $\Omega$ is either in $A$ or not in $A$.
 
 > **NOTE:**
 >
@@ -214,17 +214,17 @@ Last modified: 2026-12-23 09:14:10 (PST)
 >
 > **Definition 12 (Probability measure (probability function))**
 >
-> A **[probability measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-probability-measure)** (also called a **probability function** [\[7\]](#ref-CaseBerg01), Definition 1.2.4) on a [sample space](#def-sample-space) $\Omega$, often denoted $\Pr()$ or $\mathbb{P}()$, is a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) on the [events](#def-event) of $\Omega$ that gives the whole sample space probability 1 [\[9\]](#ref-wikipedia_probability_space):
+> A **[probability measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-probability-measure)** (also called a **probability function** [\[7\]](#ref-CaseBerg01), Definition 1.2.4) on a [sample space](#def-sample-space) $\Omega$, often denoted $\Pr()$ or $\mathbb{P}()$, is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [events](#def-event) of $\Omega$ that gives the whole sample space probability 1 [\[9\]](#ref-wikipedia_probability_space):
 >
 > $$\Pr(\Omega) = 1$$
 
 > **NOTE:**
 >
-> *Remark 2* (The probability space). The [sample space](#def-sample-space), its [events](#def-event) and the [probability measure](#def-probability) together form a [probability space](https://morrison-lab.github.io/mds/measures.html#def-probability-space).
+> *Remark 2* (The probability space). The [sample space](#def-sample-space), its [events](#def-event) and the [probability measure](#def-probability) together form a [probability space](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-probability-space).
 
 > **NOTE:**
 >
-> **Example 17 (Probability measure for a fair die)** For the die roll in [Example 8](#exm-sample-space), define $\Pr(A) \stackrel{\text{def}}{=}\mathopen{}\left|A\right|\mathclose{} / 6$, where $\mathopen{}\left|A\right|\mathclose{}$ is the number of outcomes in $A$. This function is $1/6$ times the counting measure $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ on the die rolls ([counting elements is a measure](https://morrison-lab.github.io/mds/measures.html#exm-measure)), so it is a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) on the events of $\Omega$, and it gives
+> **Example 17 (Probability measure for a fair die)** For the die roll in [Example 8](#exm-sample-space), define $\Pr(A) \stackrel{\text{def}}{=}\mathopen{}\left|A\right|\mathclose{} / 6$, where $\mathopen{}\left|A\right|\mathclose{}$ is the number of outcomes in $A$. This function is $1/6$ times the counting measure $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ on the die rolls ([counting elements is a measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure)), so it is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the events of $\Omega$, and it gives
 >
 > $$\begin{aligned}
 > \Pr(\Omega) &= 6/6 \\
@@ -240,13 +240,13 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **NOTE:**
 >
-> **Corollary 1 (Probability measures are finitely additive)** Every [probability measure](#def-probability) is [finitely additive](https://morrison-lab.github.io/mds/measures.html#def-finite-additivity): for any [mutually exclusive](#def-mutually-exclusive) events $A_1, \ldots, A_n$,
+> **Corollary 1 (Probability measures are finitely additive)** Every [probability measure](#def-probability) is [finitely additive](https://morrison-lab.github.io/mds/measures-additivity.html#def-finite-additivity): for any [mutually exclusive](#def-mutually-exclusive) events $A_1, \ldots, A_n$,
 >
 > $$\Pr(A_1 \cup \cdots \cup A_n) = \sum_{i=1}^n\Pr(A_i)$$
 
 > **NOTE:**
 >
-> *Proof*. A probability measure is a measure ([Definition 12](#def-probability)), so [measures are finitely additive](https://morrison-lab.github.io/mds/measures.html#cor-measure-finitely-additive) applies to it.
+> *Proof*. A probability measure is a measure ([Definition 12](#def-probability)), so [measures are finitely additive](https://morrison-lab.github.io/mds/measures-measure-spaces.html#cor-measure-finitely-additive) applies to it.
 
 > **NOTE:**
 >
@@ -256,7 +256,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **NOTE:**
 >
-> *Proof*. For each $i$, let $B_i \stackrel{\text{def}}{=}A_i \setminus A_{i+1}$, the outcomes in $A_i$ but not in $A_{i+1}$. Each $B_i = A_i \cap (\Omega\setminus A_{i+1})$ is an event, by [closure properties of a](https://morrison-lab.github.io/mds/measures.html#thm-sigma-algebra-closure) $\sigma$-algebra.
+> *Proof*. For each $i$, let $B_i \stackrel{\text{def}}{=}A_i \setminus A_{i+1}$, the outcomes in $A_i$ but not in $A_{i+1}$. Each $B_i = A_i \cap (\Omega\setminus A_{i+1})$ is an event, by [closure properties of a](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#thm-sigma-algebra-closure) $\sigma$-algebra.
 >
 > *The* $B_i$ are pairwise disjoint. For $i < j$, $B_j \subseteq A_j \subseteq A_{i+1}$, while $B_i$ has no outcomes in $A_{i+1}$, so $B_i \cap B_j = \emptyset$.
 >
@@ -306,13 +306,13 @@ Last modified: 2026-12-23 09:14:10 (PST)
 >
 > 1.  For any event $A$, $\Pr(A) \ge 0$.
 > 2.  The probability of the whole sample space is 1: $$\Pr(\Omega) = 1$$
-> 3.  $\Pr$ is [countably additive](https://morrison-lab.github.io/mds/measures.html#def-countable-additivity): for any [mutually exclusive](#def-mutually-exclusive) events $A_1, A_2, \ldots$, $${\Pr\mathopen{}\left(\bigcup_{i=1}^{\infty} A_i\right)\mathclose{}} = \sum_{i=1}^{\infty} \Pr(A_i)$$
+> 3.  $\Pr$ is [countably additive](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity): for any [mutually exclusive](#def-mutually-exclusive) events $A_1, A_2, \ldots$, $${\Pr\mathopen{}\left(\bigcup_{i=1}^{\infty} A_i\right)\mathclose{}} = \sum_{i=1}^{\infty} \Pr(A_i)$$
 
 > **NOTE:**
 >
-> *Proof*. Suppose $\Pr$ is a probability measure. It is a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure), so its values lie in the [extended non-negative reals](https://morrison-lab.github.io/mds/sets.html#def-extended-nonneg-reals) $[0, \infty]$, which gives axiom 1, and it is countably additive, which is axiom 3. Axiom 2 is the condition $\Pr(\Omega) = 1$ in [Definition 12](#def-probability).
+> *Proof*. Suppose $\Pr$ is a probability measure. It is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure), so its values lie in the [extended non-negative reals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-extended-nonneg-reals) $[0, \infty]$, which gives axiom 1, and it is countably additive, which is axiom 3. Axiom 2 is the condition $\Pr(\Omega) = 1$ in [Definition 12](#def-probability).
 >
-> Conversely, suppose $\Pr$ satisfies the three axioms. By axiom 1, $\Pr$ takes values in $[0, \infty]$, so axiom 3 says $\Pr$ is countably additive in the sense of the [definition of countable additivity](https://morrison-lab.github.io/mds/measures.html#def-countable-additivity). Then, by [countable additivity and the empty set](https://morrison-lab.github.io/mds/measures.html#lem-countable-additivity-empty), $\Pr(\emptyset)$ is 0 or $\infty$; $\Pr(\emptyset)$ is a real number, so $\Pr(\emptyset) = 0$. So $\Pr$ satisfies both conditions of the [definition of a measure](https://morrison-lab.github.io/mds/measures.html#def-measure) ($\Pr(\emptyset) = 0$ and countable additivity) and is a measure on the events of $\Omega$. With axiom 2, $\Pr$ is a probability measure ([Definition 12](#def-probability)).
+> Conversely, suppose $\Pr$ satisfies the three axioms. By axiom 1, $\Pr$ takes values in $[0, \infty]$, so axiom 3 says $\Pr$ is countably additive in the sense of the [definition of countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity). Then, by [countable additivity and the empty set](https://morrison-lab.github.io/mds/measures-additivity.html#lem-countable-additivity-empty), $\Pr(\emptyset)$ is 0 or $\infty$; $\Pr(\emptyset)$ is a real number, so $\Pr(\emptyset) = 0$. So $\Pr$ satisfies both conditions of the [definition of a measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) ($\Pr(\emptyset) = 0$ and countable additivity) and is a measure on the events of $\Omega$. With axiom 2, $\Pr$ is a probability measure ([Definition 12](#def-probability)).
 
 > **NOTE:**
 >
@@ -334,7 +334,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By [Proposition 2](#prp-complement-partition), the [events](#def-event) $A$ and $\neg A$ are a [partition](#def-partition) of $\Omega$, so they are disjoint, and their [union](https://morrison-lab.github.io/mcs/sets.html#def-union) is $\Omega$.
+> *Proof*. By [Proposition 2](#prp-complement-partition), the [events](#def-event) $A$ and $\neg A$ are a [partition](#def-partition) of $\Omega$, so they are disjoint, and their [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is $\Omega$.
 >
 > $$\begin{aligned}
 > \Pr(A) + \Pr(\neg A)
@@ -377,11 +377,11 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Choosing at random)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. To **choose an element of** $S$ at random is to run a [random experiment](#def-random-experiment) whose [sample space](#def-sample-space) is $S$ and whose [probability measure](#def-probability) is the [uniform distribution](random-variables.llms.md#def-uniform-set) on $S$.
+> **Definition 13 (Choosing at random)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. To **choose an element of** $S$ at random is to run a [random experiment](#def-random-experiment) whose [sample space](#def-sample-space) is $S$ and whose [probability measure](#def-probability) is the [uniform distribution](random-variables.llms.md#def-uniform-set) on $S$.
 
 > **NOTE:**
 >
-> **Example 19 (Choosing at random from a finite set and from an interval)** For a finite set $S$, let $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ be the [counting measure](https://morrison-lab.github.io/mds/measures.html#exm-measure). Then $\Pr(A) = \mathopen{}\left|A\right|\mathclose{} / \mathopen{}\left|S\right|\mathclose{}$, so every element of $S$ has the same probability $1/\mathopen{}\left|S\right|\mathclose{}$.
+> **Example 19 (Choosing at random from a finite set and from an interval)** For a finite set $S$, let $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure). Then $\Pr(A) = \mathopen{}\left|A\right|\mathclose{} / \mathopen{}\left|S\right|\mathclose{}$, so every element of $S$ has the same probability $1/\mathopen{}\left|S\right|\mathclose{}$.
 >
 > For the interval $S = [0, 1]$, let $\mu(A)$ be the length of $A$. Then $\Pr(A)$ is the length of $A$, so the probability that the chosen number lies in $[0.2, 0.5]$ is $0.3$. The chosen number has the $\text{Uniform}(0, 1)$ distribution.
 >
@@ -564,7 +564,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 > }^{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}}
 > \eta$$
 >
-> Figure 1: The [probability](#def-probability) $\pi= \mathbb{P}(A)$, [odds](#def-odds) $\omega$, and [log-odds](#def-log-odds) $\eta$ of an [event](#def-event) $A$. The upper arrows convert each quantity into the next, and the lower arrows convert back. Composing the two upper arrows gives the [logit function](#def-log-odds), which takes $\pi$ to $\eta$. Composing the two lower arrows gives the [expit](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function), also called the logistic function, which takes $\eta$ back to $\pi$.
+> Figure 1: The [probability](#def-probability) $\pi= \mathbb{P}(A)$, [odds](#def-odds) $\omega$, and [log-odds](#def-log-odds) $\eta$ of an [event](#def-event) $A$. The upper arrows convert each quantity into the next, and the lower arrows convert back. Composing the two upper arrows gives the [logit function](#def-log-odds), which takes $\pi$ to $\eta$. Composing the two lower arrows gives the [expit](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), also called the logistic function, which takes $\eta$ back to $\pi$.
 
 # 3 Conditional probability
 
@@ -643,7 +643,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 > \end{aligned}
 > \tag{2}$$
 >
-> Each [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $A_1 \cap \dots \cap A_{i-1}$ with $i \le n - 1$ contains $B$, so its [probability](#def-probability) is at least $\Pr(B) > 0$, and the statement for $n - 1$ events expands $\Pr(B)$.
+> Each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A_1 \cap \dots \cap A_{i-1}$ with $i \le n - 1$ contains $B$, so its [probability](#def-probability) is at least $\Pr(B) > 0$, and the statement for $n - 1$ events expands $\Pr(B)$.
 
 > **NOTE:**
 >
@@ -672,7 +672,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Since $B_1, B_2, \ldots$ partition the sample space, the events $A \cap B_1, A \cap B_2, \ldots$ are mutually exclusive and their union is $A$. By [countable additivity](https://morrison-lab.github.io/mds/measures.html#def-countable-additivity):
+> *Proof*. Since $B_1, B_2, \ldots$ partition the sample space, the events $A \cap B_1, A \cap B_2, \ldots$ are mutually exclusive and their union is $A$. By [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity):
 >
 > $$\begin{aligned}
 > \Pr(A)

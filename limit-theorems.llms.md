@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:14:10 (PST)
+Last modified: 2026-12-23 09:36:02 (PST)
 
 # 1 The Central Limit Theorem
 
@@ -449,7 +449,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **NOTE:**
 >
-> *Proof*. First bound $e^{sX}$ by a line. The function $x \mapsto e^{x}$ is [convex](https://morrison-lab.github.io/mds/algebra-sums.html#def-convex-function), and for $X \in [0, 1]$ the number $sX$ is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) $(1 - X) \cdot 0 + X \cdot s$, so
+> *Proof*. First bound $e^{sX}$ by a line. The function $x \mapsto e^{x}$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function), and for $X \in [0, 1]$ the number $sX$ is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) $(1 - X) \cdot 0 + X \cdot s$, so
 >
 > $$\begin{aligned}
 > e^{sX}
@@ -533,7 +533,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **NOTE:**
 >
-> *Remark*. Hoeffding’s 1963 paper [\[10\]](#ref-hoeffding1963) controls the [moment generating function](variance-covariance.llms.md#def-mgf) ${\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}}$ in a step that the literature calls Hoeffding’s [lemma](https://morrison-lab.github.io/mcs/proof-writing.html#def-lemma).
+> *Remark*. Hoeffding’s 1963 paper [\[10\]](#ref-hoeffding1963) controls the [moment generating function](variance-covariance.llms.md#def-mgf) ${\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}}$ in a step that the literature calls Hoeffding’s [lemma](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma).
 
 > **NOTE:**
 >
@@ -738,7 +738,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 >
 > *Remark 1* (The expectation is the long-run average of repeated draws). The [weak law of large numbers](#thm-wlln) gives the [expectation](expectation.llms.md#def-expectation) a second reading. Draw $X_1, X_2, \ldots$ independently from the [distribution](random-variables.llms.md#def-cdf) of $X$, so that they are [IID](independence.llms.md#def-iid) with [population mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. The [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first $n$ draws then [converges in probability](#def-convergence-in-probability) to ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$: for a large $n$, the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the draws is very probably close to ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. So the expectation is the value that the average of many repeated draws settles near.
 >
-> For a [finite](https://morrison-lab.github.io/mcs/functions.html#def-finite-set) population, the two readings agree. [The population-mean proposition](expectation.llms.md#prp-population-mean-expectation) shows that ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is the average over the whole population when $X$ is the value of one unit [chosen at random](probability-basics.llms.md#def-random-choice). Units drawn [at random](probability-basics.llms.md#def-random-choice) with replacement are IID, so the average over many draws settles near that population average.
+> For a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) population, the two readings agree. [The population-mean proposition](expectation.llms.md#prp-population-mean-expectation) shows that ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is the average over the whole population when $X$ is the value of one unit [chosen at random](probability-basics.llms.md#def-random-choice). Units drawn [at random](probability-basics.llms.md#def-random-choice) with replacement are IID, so the average over many draws settles near that population average.
 
 # 4 Further reading
 
@@ -748,7 +748,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 
 > **TIP:**
 >
-> - [EECE 502, Random Processes](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=167016) covers [convergence](#def-convergence-in-probability) of [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of [random variables](random-variables.llms.md#def-random-variable), [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) [mean squared error](loss-risk.llms.md#def-squared-error-risk) estimation, and Markov processes.
+> - [EECE 502, Random Processes](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=167016) covers [convergence](#def-convergence-in-probability) of [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](random-variables.llms.md#def-random-variable), [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) [mean squared error](loss-risk.llms.md#def-squared-error-risk) estimation, and Markov processes.
 
 # Definitions on this page
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:14:10 (PST)
+Last modified: 2026-12-23 09:36:02 (PST)
 
 > **NOTE:**
 >
@@ -222,7 +222,7 @@ Last modified: 2026-12-23 09:14:10 (PST)
 >
 > $$\mathbb{P}(Y = y) \stackrel{\text{def}}{=}\frac{\mu^{y} \text{e}^{-\mu}}{y!} \, \text{1}_{y \in \mathbb{N}}, \quad y \in \mathbb{R} \tag{2}$$
 >
-> where $\mathbb{N}= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}$ is the [set](https://morrison-lab.github.io/mds/sets.html#def-set) of [non-negative integers](https://morrison-lab.github.io/mcs/number-systems.html#def-nonnegative-integers). The [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) makes the mass $0$ outside $\mathbb{N}$, where $y!$ is undefined.
+> where $\mathbb{N}= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}$ is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [non-negative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers). The [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) makes the mass $0$ outside $\mathbb{N}$, where $y!$ is undefined.
 
 > **NOTE:**
 >
@@ -597,7 +597,7 @@ print(plot2)
 > \cdot \frac{\Gamma(\rho+ y)}{\Gamma(\rho) \cdot (\rho+ \mu)^y}
 > \cdot \mathopen{}\left(1+\frac{\mu}{\rho}\right)\mathclose{}^{-\rho}$$
 >
-> where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-integration.html#def-gamma-function), which satisfies $\Gamma(x) = (x-1)!$ for positive integers $x$.
+> where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function), which satisfies $\Gamma(x) = (x-1)!$ for positive integers $x$.
 
 > **NOTE:**
 >
@@ -761,7 +761,7 @@ print(plot2)
 >
 > *Proof*. Write $U = Y - \mu$. By [Equation 6](#eq-laplace-pdf), $U$ has density $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
 >
-> For the [mean](expectation.llms.md#def-expectation), the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [odd function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function), so its [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over $\mathbb{R}$ is $0$, by the improper-integral form of [the theorem on integrals of odd functions over symmetric intervals](https://morrison-lab.github.io/mds/calculus-integration.html#thm-integral-odd-function). The improper-integral form applies because the integrand decays exponentially. Therefore ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$, and
+> For the [mean](expectation.llms.md#def-expectation), the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [odd function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function), so its [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over $\mathbb{R}$ is $0$, by the improper-integral form of [the theorem on integrals of odd functions over symmetric intervals](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-odd-function). The improper-integral form applies because the integrand decays exponentially. Therefore ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$, and
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} &= \mu+ {\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} \\
@@ -843,7 +843,7 @@ print(plot2)
 > 0, & t \le 0
 > \end{cases}$$
 >
-> where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-integration.html#def-gamma-function).
+> where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
 
 > **NOTE:**
 >
@@ -888,13 +888,13 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Theorem 13 (Moments of the gamma distribution)** If $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, then for every [integer](https://morrison-lab.github.io/mcs/number-systems.html#def-integers) $k \ge 0$:
+> **Theorem 13 (Moments of the gamma distribution)** If $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, then for every [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) $k \ge 0$:
 >
 > $${\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}} = \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}$$
 
 > **NOTE:**
 >
-> *Proof*. The substitution below reduces the [expectation](expectation.llms.md#def-expectation) to the [gamma function](https://morrison-lab.github.io/mds/calculus-integration.html#def-gamma-function):
+> *Proof*. The substitution below reduces the [expectation](expectation.llms.md#def-expectation) to the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}}
@@ -1292,7 +1292,7 @@ print(plot2)
 
 # 9 Distribution functions in R
 
-R names its [function](https://morrison-lab.github.io/mcs/functions.html#def-function)s by a prefix that says what the function computes, followed by a short name for the family ([Table 4](#tbl-r-prefixes) and [Table 5](#tbl-r-families)).
+R names its [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)s by a prefix that says what the function computes, followed by a short name for the family ([Table 4](#tbl-r-prefixes) and [Table 5](#tbl-r-families)).
 
 > **NOTE:**
 >
@@ -1303,7 +1303,7 @@ R names its [function](https://morrison-lab.github.io/mcs/functions.html#def-fun
 > | `q` | the [quantile function](random-variables.llms.md#def-quantile-function) | [`qnorm()`](https://rdrr.io/r/stats/Normal.html) |
 > | `r` | [random](notation.llms.md#def-random) draws | [`rnorm()`](https://rdrr.io/r/stats/Normal.html) |
 >
-> Table 4: Prefixes of R’s [function](https://morrison-lab.github.io/mcs/functions.html#def-function) names, with the [Gaussian](random-variables.llms.md#def-normal) family as the example.
+> Table 4: Prefixes of R’s [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) names, with the [Gaussian](random-variables.llms.md#def-normal) family as the example.
 
 > **NOTE:**
 >
@@ -1318,7 +1318,7 @@ R names its [function](https://morrison-lab.github.io/mcs/functions.html#def-fun
 >
 > Table 5: R names for some families in this chapter.
 
-R has no separate [Bernoulli](random-variables.llms.md#def-bernoulli) family: use the [binomial](#def-binomial) [function](https://morrison-lab.github.io/mcs/functions.html#def-function)s with `size = 1`. The next chunk evaluates each prefix for the standard [Gaussian distribution](random-variables.llms.md#def-normal) and for a [binomial distribution](#def-binomial) with three trials ([Table 6](#tbl-r-calls)).
+R has no separate [Bernoulli](random-variables.llms.md#def-bernoulli) family: use the [binomial](#def-binomial) [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)s with `size = 1`. The next chunk evaluates each prefix for the standard [Gaussian distribution](random-variables.llms.md#def-normal) and for a [binomial distribution](#def-binomial) with three trials ([Table 6](#tbl-r-calls)).
 
 ``` downlit
 set.seed(1)
