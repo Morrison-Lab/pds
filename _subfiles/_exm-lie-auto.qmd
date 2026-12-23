@@ -2,6 +2,8 @@
 
 :::{#exm-lie-auto}
 #### Fuel economy by number of cylinders
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and g are generic here; only a cross-page link changed. -->
 
 The Auto data record the number of engine cylinders and the fuel economy
 (miles per gallon) of
@@ -19,7 +21,7 @@ and both code tabs below read that file.
 Choose one car at random, each with the same probability,
 and let $X$ be its number of cylinders and $Y$ its miles per gallon.
 Then $\P(X = x)$ is the fraction of cars with $x$ cylinders,
-and $\E{Y \mid X = x}$ from [the definition of conditional expectation](expectation.qmd#def-cond-expectation) is the average
+and $\condE{Y}{X = x}$ from [the definition of conditional expectation](expectation.qmd#def-cond-expectation) is the average
 miles per gallon among those cars.
 The code below computes both for every $x$,
 then checks @thm-lie by averaging the conditional means

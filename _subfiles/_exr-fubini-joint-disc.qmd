@@ -1,6 +1,8 @@
 :::{#exr-fubini-joint-disc}
 
 #### Expectation of a sum, given a joint PMF
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and g are generic here; only a cross-page link changed. -->
 
 Let $(X, Y)$ be discrete with joint probability mass function:
 
