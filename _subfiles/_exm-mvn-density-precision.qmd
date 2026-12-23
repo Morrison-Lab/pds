@@ -1,8 +1,6 @@
 :::{#exm-mvn-density-precision}
 #### A bivariate Gaussian density from its concentration matrix
 
-<!-- no-figure: @exm-mvn-bivariate already plots this density -->
-
 Take the [Gaussian](#def-mvn) vector $\vX \sim \Normal_2\paren{\vzero, \matr{\covmat}}$ of @exm-mvn-bivariate,
 with $\matr{\covmat} = \pmat{1 & 0.8 \\ 0.8 & 1}$.
 By @exm-precision-matrix-inverse with $\rho = 0.8$, its [concentration matrix](variance-covariance.qmd#def-precision-matrix) is
@@ -42,5 +40,36 @@ At $\vx = \vzero$ the [exponent](https://morrison-lab.github.io/mds/algebra-basi
 and the density is $1 / (0.6 \cd 2\pi)$, the peak value that @exm-mvn-bivariate found from $\matr{\covmat}$.
 Written with the concentration matrix, the density needs no [matrix inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse),
 because $\concmat$ appears in the density as it is.
+
+@fig-mvn-density-precision marks $\vx = \vzero$ and $\vx = \tp{(1, 1)}$ on contours of this density.
+
+```{r}
+#| label: fig-mvn-density-precision
+#| fig-cap: "Contours of the density, with the two evaluation points"
+#| fig-alt: >-
+#|   Elliptical contours stretched along a rising diagonal, with one point
+#|   marked at the center and another at (1, 1).
+#| code-fold: true
+grid_values <- seq(-3, 3, length.out = 121)
+density_grid <-
+  tidyr::expand_grid(x1 = grid_values, x2 = grid_values) |>
+  dplyr::mutate(
+    quad_form = (x1^2 - 1.6 * x1 * x2 + x2^2) / 0.36,
+    exponent = -quad_form / 2,
+    density = exp(exponent) / (0.6 * 2 * pi)
+  )
+points_used <- dplyr::tribble(
+  ~x1, ~x2,
+  0, 0,
+  1, 1
+)
+
+density_grid |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2) +
+  ggplot2::geom_contour(mapping = ggplot2::aes(z = density)) +
+  ggplot2::geom_point(data = points_used, size = 3, color = "#D55E00") +
+  ggplot2::coord_equal()
+```
 
 :::
