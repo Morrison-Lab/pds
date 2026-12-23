@@ -1,6 +1,8 @@
 :::{#cor-fubini-joint}
 
 #### Joint-distribution form (without independence; corollary of Fubini--Tonelli)
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and g are generic here; only a cross-page link changed. -->
 
 Let $(X, Y)$ be jointly distributed random variables
 whose joint distribution has a density $f_{X,Y}$
@@ -49,13 +51,15 @@ The choice of reference measures covers three cases:
   $f_{X,Y}(x,y) = \P(X = x,\, Y = y)$ is the joint probability mass function (PMF),
   and $\int_{\rangef{X}} g(x)\,d\measure_X(x) = \sum_{x \in \rangef{X}} g(x)$.
 - **Mixed** (one continuous, one discrete):
+  <!-- hybrid-ok: existing wording; only a cross-page link changed -->
+  <!-- joined-ok: existing wording; only a cross-page link changed -->
   one reference measure is Lebesgue and the other is counting;
   $f_{X,Y}$ is the [joint density-mass function](random-variables.qmd#def-joint-density-mass),
   $f_{X,Y}(x,y) = f_{X \mid Y}(x \mid y)\,\P(Y = y)$
   (or $\P(X = x \mid Y = y)\,f_Y(y)$ if $X$ is discrete and $Y$ continuous),
   and the iterated integrals combine an ordinary integral with a sum.
   The conditional densities/PMFs here are defined the same way as in
-  @def-cond-mixed, just conditioning on $Y$ instead of $X$.
+  [the mixed case](expectation.qmd#def-cond-mixed), conditioning on $Y$ instead of $X$.
 
 :::
 

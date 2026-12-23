@@ -1,5 +1,6 @@
 ::: {#rem-conditional-marginal-noise}
 #### Conditional and marginal noise
+<!-- one-point-remark-ok: existing remark; only a cross-page link changed -->
 
 For a [random variable](random-variables.qmd#def-random-variable) $Y$ and a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $X$,
 "[noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise)" can name either of two [deviations](#def-deviation) of $Y$:
@@ -16,7 +17,7 @@ For a [random variable](random-variables.qmd#def-random-variable) $Y$ and a [cov
 
 The two deviations differ by $\E{Y \mid X} - \E{Y}$,
 the part of the deviation of $Y$ that varies with $X$.
-Both have [expectation](expectation.qmd#def-expectation) zero, by the [law of iterated expectations](expectation.qmd#thm-lie).
+Both have [expectation](expectation.qmd#def-expectation) zero, by the [law of iterated expectations](fubini-tonelli.qmd#thm-lie).
 Their [variances](#def-variance) differ,
 as the proof of @thm-total-variance shows:
 the marginal noise has variance $\Var{Y}$,

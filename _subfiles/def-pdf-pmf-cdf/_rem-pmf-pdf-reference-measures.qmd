@@ -20,7 +20,7 @@ So a PMF and a PDF are both [densities with respect to a measure](#def-density-m
 for different reference measures.
 Because the two share that role,
 these notes let $f_X$ denote either one,
-and the [joint-distribution form of Fubini--Tonelli](expectation.qmd#cor-fubini-joint)
+and the [joint-distribution form of Fubini--Tonelli](fubini-tonelli.qmd#cor-fubini-joint) <!-- check-forward-crossrefs: allow: a further-reading pointer to a later page -->
 covers PMFs, PDFs, and density-mass [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in one statement.
 
 :::

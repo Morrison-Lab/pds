@@ -37,7 +37,7 @@ $$
 \ea
 $$
 
-Then, by the [law of iterated expectations](expectation.qmd#thm-lie)
+Then, by the [law of iterated expectations](fubini-tonelli.qmd#thm-lie)
 and the [law of total variance](variance-covariance.qmd#thm-total-variance),
 using
 

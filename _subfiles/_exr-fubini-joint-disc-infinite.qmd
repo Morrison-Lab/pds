@@ -96,7 +96,7 @@ $$
 \end{aligned}
 $$
 
-by [linearity of expectation](#thm-linearity-expectation), matching.
+by [linearity of expectation](expectation.qmd#thm-linearity-expectation), matching.
 
 ```{r}
 #| code-fold: true

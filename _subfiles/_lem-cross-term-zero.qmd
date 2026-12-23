@@ -29,7 +29,7 @@ $$
 \ea
 $$
 
-By [the law of iterated expectations](expectation.qmd#thm-lie):
+By [the law of iterated expectations](fubini-tonelli.qmd#thm-lie):
 
 $$
 \ba

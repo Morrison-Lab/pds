@@ -63,6 +63,7 @@ website:
       - text: "Moments"
         menu:
           - expectation.qmd
+          - fubini-tonelli.qmd
           - entropy.qmd
           - variance-covariance.qmd
           - loss-risk.qmd
@@ -105,6 +106,7 @@ website:
       - section: "Moments"
         contents:
           - expectation.qmd
+          - fubini-tonelli.qmd
           - entropy.qmd
           - variance-covariance.qmd
           - loss-risk.qmd

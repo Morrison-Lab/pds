@@ -1,0 +1,44 @@
+---
+title: "Fubini--Tonelli for expectations"
+resources:
+  - data/auto.csv
+format:
+  html: default
+  revealjs:
+    output-file: fubini-tonelli-slides.html
+  pdf:
+    output-file: fubini-tonelli-handout.pdf
+  docx:
+    output-file: fubini-tonelli.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+[]{#fubini--tonelli-for-expectations}
+
+# Exchanging the order of integration
+
+<!-- No slidebreak here: the heading shares its slide with the exr-fubini-joint-disc div. -->
+
+{{< include pds/_subfiles/_exr-fubini-joint-disc.qmd >}}
+
+{{< include pds/_subfiles/_rem-fubini-joint-disc.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_fubini-tonelli-expectations.qmd >}}
+
+# Expectation of time-to-event variables
+
+<!-- No slidebreak here: the heading shares its slide with the thm-surv-mean div. -->
+
+{{< include pds/_subfiles/def-expectation/_thm-surv-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-expectation/_exm-fubini-survfn.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
