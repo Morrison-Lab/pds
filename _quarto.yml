@@ -32,6 +32,9 @@ filters:
   - revealjs-level1-slide-breaks.lua
   - revealjs-html-links.lua
   - latex-macros/citations/numeric-citations.lua
+  # Last, once every slide break is resolved (pds#652).
+  - path: revealjs-drop-blank-slides.lua
+    at: post-quarto
 
 format:
   pdf:
