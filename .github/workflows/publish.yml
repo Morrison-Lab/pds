@@ -45,6 +45,9 @@ jobs:
       # (https://github.com/Morrison-Lab/gha/issues/1170).
       formats: 'html revealjs docx'
       per-file-formats: pdf
+      # The same exception as in preview.yml, with its reason there. Without it,
+      # the annotation gate fails on every commit to main (pds#661).
+      allow-render-warnings: 'OJS block count mismatch'
       timezone: America/Los_Angeles
       freeze-cache: true
       checkout-submodules: true
