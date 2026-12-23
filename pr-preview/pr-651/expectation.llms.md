@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 07:32:03 (PST)
+Last modified: 2026-12-23 08:33:47 (PST)
 
 # 1 Defining expectation
 
@@ -845,33 +845,33 @@ Last modified: 2026-12-23 07:32:03 (PST)
 >
 > [Figure 1](#fig-cond-expectation-vaccine) marks the [conditional expectation](#def-cond-expectation) on the conditional PMF.
 >
-> Show code
->
-> ``` downlit
-> n_total <- sum(n_placebo)
-> score <- 1:3
-> placebo_pmf <- tibble::tibble(
->   `response score y` = score,
->   `Conditional probability, P(Y = y | placebo)` = n_placebo / n_total
-> )
-> score_total <- sum(score * n_placebo)
-> mean_score <- score_total / n_total
->
-> placebo_pmf |>
->   ggplot2::ggplot() +
->   ggplot2::aes(
->     x = `response score y`,
->     y = `Conditional probability, P(Y = y | placebo)`
->   ) +
->   ggplot2::geom_col(width = 0.6) +
->   ggplot2::geom_vline(xintercept = mean_score, linetype = "dashed")
-> ```
->
 > > **NOTE:**
 > >
-> > [![Bar chart of the placebo group's conditional PMF over scores 1 to 3, with a dashed vertical line at the mean, between scores 1 and 2.](expectation_files/figure-html/fig-cond-expectation-vaccine-1.png)](expectation_files/figure-html/fig-cond-expectation-vaccine-1.png "Figure 1: Conditional mean response score in the placebo group (dashed line)")
+> > Show code
 > >
-> > Figure 1: Conditional mean response score in the placebo group (dashed line)
+> > ``` downlit
+> > n_total <- sum(n_placebo)
+> > score <- 1:3
+> > placebo_pmf <- tibble::tibble(
+> >   `response score y` = score,
+> >   `Conditional probability, P(Y = y | placebo)` = n_placebo / n_total
+> > )
+> > score_total <- sum(score * n_placebo)
+> > mean_score <- score_total / n_total
+> >
+> > placebo_pmf |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `response score y`,
+> >     y = `Conditional probability, P(Y = y | placebo)`
+> >   ) +
+> >   ggplot2::geom_col(width = 0.6) +
+> >   ggplot2::geom_vline(xintercept = mean_score, linetype = "dashed")
+> > ```
+> >
+> > [![Bar chart of the placebo group's conditional PMF over scores 1 to 3, with a dashed vertical line at the mean, between scores 1 and 2.](expectation_files/figure-html/cond-expectation-vaccine-plot-1.png)](expectation_files/figure-html/cond-expectation-vaccine-plot-1.png "Figure 1: Conditional mean response score in the placebo group (dashed line)")
+> >
+> > Figure 1: [Conditional mean](expectation.llms.md#def-cond-expectation) response score in the placebo group (dashed line)
 >
 > **Continuous case.** Continuing the [birthweight example](random-variables.llms.md#exm-cond-pdf), $Y \mid X = 40 \sim {\operatorname{N}\mathopen{}\left(3136.15,\, 188.37^2\right)\mathclose{}}$. The mean of a normal distribution is its location parameter (Casella and Berger [\[6\]](#ref-CaseBerg01)), so integrating $y$ against this conditional density, as [the integral against the conditional density](random-variables.llms.md#thm-cond-distribution-integral) allows with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), gives:
 >
@@ -886,35 +886,35 @@ Last modified: 2026-12-23 07:32:03 (PST)
 >
 > matching the fitted regression line’s prediction at $x=40$ weeks exactly, as expected since the conditional mean of a bivariate normal *is* the linear regression of $Y$ on $X$.
 >
-> [Figure 2](#fig-cond-expectation-birthweight) marks the conditional expectation on the conditional density.
->
-> Show code
->
-> ``` downlit
-> y_min <- cond_mean - 4 * cond_sd
-> y_max <- cond_mean + 4 * cond_sd
-> y_grid <- seq(y_min, y_max, length.out = 200)
-> density_at_y <- dnorm(y_grid, mean = cond_mean, sd = cond_sd)
-> cond_curve <- tibble::tibble(
->   `birthweight y (g)` = y_grid,
->   `Conditional density, p(Y = y | X = 40)` = density_at_y
-> )
->
-> cond_curve |>
->   ggplot2::ggplot() +
->   ggplot2::aes(
->     x = `birthweight y (g)`,
->     y = `Conditional density, p(Y = y | X = 40)`
->   ) +
->   ggplot2::geom_line() +
->   ggplot2::geom_vline(xintercept = cond_mean, linetype = "dashed")
-> ```
+> [Figure 2](#fig-cond-expectation-birthweight) marks the [conditional expectation](expectation.llms.md#def-cond-expectation) on the conditional density.
 >
 > > **NOTE:**
 > >
-> > [![Bell-shaped density of birthweight at 40 weeks, with a dashed vertical line through its peak, which is the mean.](expectation_files/figure-html/fig-cond-expectation-birthweight-1.png)](expectation_files/figure-html/fig-cond-expectation-birthweight-1.png "Figure 2: Conditional mean birthweight at 40 weeks (dashed line)")
+> > Show code
 > >
-> > Figure 2: Conditional mean birthweight at 40 weeks (dashed line)
+> > ``` downlit
+> > y_min <- cond_mean - 4 * cond_sd
+> > y_max <- cond_mean + 4 * cond_sd
+> > y_grid <- seq(y_min, y_max, length.out = 200)
+> > density_at_y <- dnorm(y_grid, mean = cond_mean, sd = cond_sd)
+> > cond_curve <- tibble::tibble(
+> >   `birthweight y (g)` = y_grid,
+> >   `Conditional density, p(Y = y | X = 40)` = density_at_y
+> > )
+> >
+> > cond_curve |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `birthweight y (g)`,
+> >     y = `Conditional density, p(Y = y | X = 40)`
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_vline(xintercept = cond_mean, linetype = "dashed")
+> > ```
+> >
+> > [![Bell-shaped density of birthweight at 40 weeks, with a dashed vertical line through its peak, which is the mean.](expectation_files/figure-html/cond-expectation-birthweight-plot-1.png)](expectation_files/figure-html/cond-expectation-birthweight-plot-1.png "Figure 2: Conditional mean birthweight at 40 weeks (dashed line)")
+> >
+> > Figure 2: [Conditional mean](expectation.llms.md#def-cond-expectation) birthweight at 40 weeks (dashed line)
 
 > **NOTE:**
 >
@@ -990,50 +990,50 @@ Last modified: 2026-12-23 07:32:03 (PST)
 >
 > [Figure 3](#fig-cond-mixed-phosphate) marks each mean on its [conditional density](random-variables.llms.md#def-cond-density).
 >
-> Show code
->
-> ``` downlit
-> grid_min <- min(mean_ho - 4 * sd_ho, mean_c - 4 * sd_c)
-> grid_max <- max(mean_ho + 4 * sd_ho, mean_c + 4 * sd_c)
-> y_grid <- seq(grid_min, grid_max, length.out = 200)
-> density_ho <- dnorm(y_grid, mean = mean_ho, sd = sd_ho)
-> density_c <- dnorm(y_grid, mean = mean_c, sd = sd_c)
-> curve_ho <- tibble::tibble(
->   group = "H-O",
->   `phosphate level y (mg/dL)` = y_grid,
->   `Conditional density, p(Y = y | X = group)` = density_ho
-> )
-> curve_c <- tibble::tibble(
->   group = "C",
->   `phosphate level y (mg/dL)` = y_grid,
->   `Conditional density, p(Y = y | X = group)` = density_c
-> )
-> group_curves <- dplyr::bind_rows(curve_ho, curve_c)
-> group_means <- dplyr::tribble(
->   ~group, ~mean,
->   "H-O", mean_ho,
->   "C", mean_c
-> )
-> mean_mapping <- ggplot2::aes(xintercept = mean, color = group)
->
-> group_curves |>
->   ggplot2::ggplot() +
->   ggplot2::aes(
->     x = `phosphate level y (mg/dL)`,
->     y = `Conditional density, p(Y = y | X = group)`,
->     color = group
->   ) +
->   ggplot2::geom_line() +
->   ggplot2::geom_vline(
->     mapping = mean_mapping, data = group_means, linetype = "dashed"
->   )
-> ```
->
 > > **NOTE:**
 > >
-> > [![Two overlapping bell curves, one per group, each with a dashed vertical line at its mean. The hyperinsulinemic obese curve sits farther right.](expectation_files/figure-html/fig-cond-mixed-phosphate-1.png)](expectation_files/figure-html/fig-cond-mixed-phosphate-1.png "Figure 3: Conditional densities of phosphate level, with means (dashed)")
+> > Show code
 > >
-> > Figure 3: Conditional densities of phosphate level, with means (dashed)
+> > ``` downlit
+> > grid_min <- min(mean_ho - 4 * sd_ho, mean_c - 4 * sd_c)
+> > grid_max <- max(mean_ho + 4 * sd_ho, mean_c + 4 * sd_c)
+> > y_grid <- seq(grid_min, grid_max, length.out = 200)
+> > density_ho <- dnorm(y_grid, mean = mean_ho, sd = sd_ho)
+> > density_c <- dnorm(y_grid, mean = mean_c, sd = sd_c)
+> > curve_ho <- tibble::tibble(
+> >   group = "H-O",
+> >   `phosphate level y (mg/dL)` = y_grid,
+> >   `Conditional density, p(Y = y | X = group)` = density_ho
+> > )
+> > curve_c <- tibble::tibble(
+> >   group = "C",
+> >   `phosphate level y (mg/dL)` = y_grid,
+> >   `Conditional density, p(Y = y | X = group)` = density_c
+> > )
+> > group_curves <- dplyr::bind_rows(curve_ho, curve_c)
+> > group_means <- dplyr::tribble(
+> >   ~group, ~mean,
+> >   "H-O", mean_ho,
+> >   "C", mean_c
+> > )
+> > mean_mapping <- ggplot2::aes(xintercept = mean, color = group)
+> >
+> > group_curves |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `phosphate level y (mg/dL)`,
+> >     y = `Conditional density, p(Y = y | X = group)`,
+> >     color = group
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_vline(
+> >     mapping = mean_mapping, data = group_means, linetype = "dashed"
+> >   )
+> > ```
+> >
+> > [![Two overlapping bell curves, one per group, each with a dashed vertical line at its mean. The hyperinsulinemic obese curve sits farther right.](expectation_files/figure-html/cond-mixed-phosphate-plot-1.png)](expectation_files/figure-html/cond-mixed-phosphate-plot-1.png "Figure 3: Conditional densities of phosphate level, with means (dashed)")
+> >
+> > Figure 3: [Conditional densities](random-variables.llms.md#def-cond-density) of phosphate level, with [means](expectation.llms.md#def-expectation) (dashed)
 >
 > $X$ continuous, $Y$ discrete. The `senility` dataset in the `dobson` package (Dobson and Barnett [\[9\]](#ref-dobson4e), Table 7.8) records, for 54 elderly people, a WAIS (Wechsler Adult Intelligence Scale) score and whether symptoms of senility were present. Let $X$ be WAIS score and $Y$ indicate senility symptoms.
 >
@@ -1085,45 +1085,45 @@ Last modified: 2026-12-23 07:32:03 (PST)
 >
 > [Figure 4](#fig-cond-mixed-senility) plots this [conditional expectation](#def-cond-expectation) as a function of the WAIS score.
 >
-> Show code
->
-> ``` downlit
-> score_min <- min(dobson::senility[["x"]])
-> score_max <- max(dobson::senility[["x"]])
-> score_grid <- seq(score_min, score_max, length.out = 100)
-> wais <- tibble::tibble(x = score_grid)
-> fitted_prob <- predict(senility_fit, newdata = wais, type = "response")
-> fitted_curve <- tibble::tibble(
->   `WAIS score x` = wais[["x"]],
->   `Probability of symptoms, P(Y = 1 | X = x)` = fitted_prob
-> )
-> observed <- dplyr::rename(
->   dobson::senility,
->   `WAIS score x` = x,
->   `Probability of symptoms, P(Y = 1 | X = x)` = s
-> )
-> marked <- dplyr::tribble(
->   ~`WAIS score x`, ~`Probability of symptoms, P(Y = 1 | X = x)`,
->   10, senility_p10,
->   15, senility_p15
-> )
->
-> fitted_curve |>
->   ggplot2::ggplot() +
->   ggplot2::aes(
->     x = `WAIS score x`,
->     y = `Probability of symptoms, P(Y = 1 | X = x)`
->   ) +
->   ggplot2::geom_line() +
->   ggplot2::geom_point(data = observed, alpha = 0.3) +
->   ggplot2::geom_point(data = marked, shape = 18, size = 5, color = "#D55E00")
-> ```
->
 > > **NOTE:**
 > >
-> > [![A falling S-shaped curve over the observed responses, which sit at 0 or 1, with the points at WAIS scores 10 and 15 marked on the curve.](expectation_files/figure-html/fig-cond-mixed-senility-1.png)](expectation_files/figure-html/fig-cond-mixed-senility-1.png "Figure 4: Fitted probability of senility symptoms by WAIS score")
+> > Show code
 > >
-> > Figure 4: Fitted probability of senility symptoms by WAIS score
+> > ``` downlit
+> > score_min <- min(dobson::senility[["x"]])
+> > score_max <- max(dobson::senility[["x"]])
+> > score_grid <- seq(score_min, score_max, length.out = 100)
+> > wais <- tibble::tibble(x = score_grid)
+> > fitted_prob <- predict(senility_fit, newdata = wais, type = "response")
+> > fitted_curve <- tibble::tibble(
+> >   `WAIS score x` = wais[["x"]],
+> >   `Probability of symptoms, P(Y = 1 | X = x)` = fitted_prob
+> > )
+> > observed <- dplyr::rename(
+> >   dobson::senility,
+> >   `WAIS score x` = x,
+> >   `Probability of symptoms, P(Y = 1 | X = x)` = s
+> > )
+> > marked <- dplyr::tribble(
+> >   ~`WAIS score x`, ~`Probability of symptoms, P(Y = 1 | X = x)`,
+> >   10, senility_p10,
+> >   15, senility_p15
+> > )
+> >
+> > fitted_curve |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `WAIS score x`,
+> >     y = `Probability of symptoms, P(Y = 1 | X = x)`
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_point(data = observed, alpha = 0.3) +
+> >   ggplot2::geom_point(data = marked, shape = 18, size = 5, color = "#D55E00")
+> > ```
+> >
+> > [![A falling S-shaped curve over the observed responses, which sit at 0 or 1, with the points at WAIS scores 10 and 15 marked on the curve.](expectation_files/figure-html/cond-mixed-senility-plot-1.png)](expectation_files/figure-html/cond-mixed-senility-plot-1.png "Figure 4: Fitted probability of senility symptoms by WAIS score")
+> >
+> > Figure 4: Fitted [probability](probability-basics.llms.md#def-probability) of senility symptoms by WAIS score
 
 > **NOTE:**
 >
@@ -1144,31 +1144,31 @@ Last modified: 2026-12-23 07:32:03 (PST)
 >
 > [Figure 5](#fig-cond-expectation-function) plots this [conditional expectation function](#def-cond-expectation-function) over the data.
 >
-> Show code
->
-> ``` downlit
-> observed <- tibble::tibble(
->   `gestational age x (weeks)` = ga,
->   `birthweight y (g)` = wt
-> )
->
-> observed |>
->   ggplot2::ggplot() +
->   ggplot2::aes(x = `gestational age x (weeks)`, y = `birthweight y (g)`) +
->   ggplot2::geom_point() +
->   ggplot2::geom_abline(intercept = intercept, slope = beta, color = "#0072B2") +
->   ggplot2::annotate(
->     "point",
->     x = x0, y = cond_mean,
->     shape = 18, size = 5, color = "#D55E00"
->   )
-> ```
->
 > > **NOTE:**
 > >
-> > [![Scatter plot of birthweight against gestational age with a rising straight line through the points and one marked point on the line at 40 weeks.](expectation_files/figure-html/fig-cond-expectation-function-1.png)](expectation_files/figure-html/fig-cond-expectation-function-1.png "Figure 5: Conditional expectation function of birthweight, over the data")
+> > Show code
 > >
-> > Figure 5: Conditional expectation function of birthweight, over the data
+> > ``` downlit
+> > observed <- tibble::tibble(
+> >   `gestational age x (weeks)` = ga,
+> >   `birthweight y (g)` = wt
+> > )
+> >
+> > observed |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `gestational age x (weeks)`, y = `birthweight y (g)`) +
+> >   ggplot2::geom_point() +
+> >   ggplot2::geom_abline(intercept = intercept, slope = beta, color = "#0072B2") +
+> >   ggplot2::annotate(
+> >     "point",
+> >     x = x0, y = cond_mean,
+> >     shape = 18, size = 5, color = "#D55E00"
+> >   )
+> > ```
+> >
+> > [![Scatter plot of birthweight against gestational age with a rising straight line through the points and one marked point on the line at 40 weeks.](expectation_files/figure-html/cond-expectation-function-plot-1.png)](expectation_files/figure-html/cond-expectation-function-plot-1.png "Figure 5: Conditional expectation function of birthweight, over the data")
+> >
+> > Figure 5: [Conditional expectation function](expectation.llms.md#def-cond-expectation-function) of birthweight, over the data
 
 > **NOTE:**
 >

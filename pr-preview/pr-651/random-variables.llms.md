@@ -14,7 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-23 07:32:03 (PST)
+Last modified: 2026-12-23 08:33:47 (PST)
+
+# 1 Defining random variables
 
 > **NOTE:**
 >
@@ -160,7 +162,7 @@ Last modified: 2026-12-23 07:32:03 (PST)
 >
 > **Example 6 (Realizations of the number of heads)** In [Example 1](#exm-random-variable), let $X$ be the number of heads in two fair coin flips. Run the experiment once and suppose it produces $\omega= HT$. Then the [realization](#def-realization) of $X$ is $x = X(HT) = 1$. Running the experiment again might produce $TT$, with realization $x = 0$. The variable $X$ is the same both times; only its realization changes.
 
-# 1 Characteristics of probability distributions
+# 2 Characteristics of probability distributions
 
 > **NOTE:**
 >
@@ -1322,7 +1324,7 @@ Last modified: 2026-12-23 07:32:03 (PST)
 > &= \tfrac{1}{4}
 > \end{aligned}$$
 
-### 1.0.1 Joint distributions and marginalization
+### 2.0.1 Joint distributions and marginalization
 
 For a discrete random variable $X$ taking values in $\mathbb{X}$, a **probability mass function** (PMF) $\mathbb{P}(x) : \mathbb{X} \to [0, 1]$ gives the probability that $X$ takes the value $x$:
 
@@ -1374,7 +1376,7 @@ The resulting distributions $\mathbb{P}(x)$ and $\mathbb{P}(y)$ are the **margin
 >
 > Given that you are having a bad day, the probability of a meteorite hit is roughly 1 in 100,000. Bad days are common ($\mathbb{P}(d=0) = 0.1$), so having one is very weak evidence that an astronomical rarity occurred.
 
-### 1.0.2 Continuous distributions and densities
+### 2.0.2 Continuous distributions and densities
 
 When a random variable $X$ takes values in a continuous space $\mathcal{R}(X) \subseteq \mathbb{R}$, its behavior is described by a **probability density function** (PDF) $\mathbb{p}(x) : \mathcal{R}(X) \to \mathbb{R}_+$ satisfying:
 
@@ -1484,7 +1486,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > 5MinuteAI explains [discrete random variables](https://www.youtube.com/watch?v=STcqHZyPRI8) and [continuous random variables](https://www.youtube.com/watch?v=xP6uYaU-E0Y) in five minutes each, following the University of Washington’s CSE 312 [\[18\]](#ref-fiveminuteai_probstat).
 
-# 2 Conditional distributions
+# 3 Conditional distributions
 
 > **NOTE:**
 >
@@ -1551,33 +1553,33 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > [Figure 3](#fig-cond-pmf-vaccine) shows this conditional PMF next to the one for the vaccine group.
 >
-> Show code
->
-> ``` downlit
-> cond_pmf_table <- prop.table(vaccine_tab, margin = 1)
-> cond_pmf <-
->   cond_pmf_table |>
->   as.data.frame() |>
->   dplyr::rename(
->     `response level y` = response,
->     `Conditional probability, P(Y = y | treatment)` = Freq
->   )
->
-> cond_pmf |>
->   ggplot2::ggplot() +
->   ggplot2::aes(
->     x = `response level y`,
->     y = `Conditional probability, P(Y = y | treatment)`
->   ) +
->   ggplot2::geom_col() +
->   ggplot2::facet_wrap(~treatment, labeller = ggplot2::label_both)
-> ```
->
 > > **NOTE:**
 > >
-> > [![Two bar charts of response level. Small responses are most common under placebo, and moderate responses are most common under the vaccine.](random-variables_files/figure-html/fig-cond-pmf-vaccine-1.png)](random-variables_files/figure-html/fig-cond-pmf-vaccine-1.png "Figure 3: Conditional PMF of response level given treatment group")
+> > Show code
 > >
-> > Figure 3: Conditional PMF of response level given treatment group
+> > ``` downlit
+> > cond_pmf_table <- prop.table(vaccine_tab, margin = 1)
+> > cond_pmf <-
+> >   cond_pmf_table |>
+> >   as.data.frame() |>
+> >   dplyr::rename(
+> >     `response level y` = response,
+> >     `Conditional probability, P(Y = y | treatment)` = Freq
+> >   )
+> >
+> > cond_pmf |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `response level y`,
+> >     y = `Conditional probability, P(Y = y | treatment)`
+> >   ) +
+> >   ggplot2::geom_col() +
+> >   ggplot2::facet_wrap(~treatment, labeller = ggplot2::label_both)
+> > ```
+> >
+> > [![Two bar charts of response level. Small responses are most common under placebo, and moderate responses are most common under the vaccine.](random-variables_files/figure-html/cond-pmf-vaccine-plot-1.png)](random-variables_files/figure-html/cond-pmf-vaccine-plot-1.png "Figure 3: Conditional PMF of response level given treatment group")
+> >
+> > Figure 3: [Conditional PMF](random-variables.llms.md#def-cond-pmf) of response level given treatment group
 
 > **NOTE:**
 >
@@ -1688,40 +1690,40 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > [Figure 4](#fig-cond-pdf-birthweight) draws this [conditional PDF](random-variables.llms.md#def-cond-pdf) on its side at $x = 40$, over the data.
 >
-> Show code
->
-> ``` downlit
-> # the curve's height is rescaled to span 1.5 weeks, so that it can be seen
-> wt_min <- cond_mean - 4 * cond_sd
-> wt_max <- cond_mean + 4 * cond_sd
-> wt_grid <- seq(wt_min, wt_max, length.out = 200)
-> cond_density <- dnorm(wt_grid, mean = cond_mean, sd = cond_sd)
-> peak_density <- max(cond_density)
-> cond_curve <- tibble::tibble(
->   `gestational age (weeks)` = x0 + 1.5 * cond_density / peak_density,
->   `birthweight (g)` = wt_grid
-> )
-> observed <- tibble::tibble(
->   `gestational age (weeks)` = ga,
->   `birthweight (g)` = wt
-> )
->
-> observed |>
->   ggplot2::ggplot() +
->   ggplot2::aes(x = `gestational age (weeks)`, y = `birthweight (g)`) +
->   ggplot2::geom_point() +
->   ggplot2::geom_abline(
->     intercept = intercept, slope = beta, linetype = "dashed"
->   ) +
->   ggplot2::geom_vline(xintercept = x0, color = "grey60") +
->   ggplot2::geom_path(data = cond_curve, color = "#0072B2", linewidth = 1)
-> ```
->
 > > **NOTE:**
 > >
-> > [![Scatter plot of birthweight against gestational age with a rising line. A bell curve drawn sideways from the 40-week line reaches farthest at the height where the rising line crosses 40 weeks.](random-variables_files/figure-html/fig-cond-pdf-birthweight-1.png)](random-variables_files/figure-html/fig-cond-pdf-birthweight-1.png "Figure 4: Conditional density of birthweight at 40 weeks, over the data")
+> > Show code
 > >
-> > Figure 4: Conditional density of birthweight at 40 weeks, over the data
+> > ``` downlit
+> > # the curve's height is rescaled to span 1.5 weeks, so that it can be seen
+> > wt_min <- cond_mean - 4 * cond_sd
+> > wt_max <- cond_mean + 4 * cond_sd
+> > wt_grid <- seq(wt_min, wt_max, length.out = 200)
+> > cond_density <- dnorm(wt_grid, mean = cond_mean, sd = cond_sd)
+> > peak_density <- max(cond_density)
+> > cond_curve <- tibble::tibble(
+> >   `gestational age (weeks)` = x0 + 1.5 * cond_density / peak_density,
+> >   `birthweight (g)` = wt_grid
+> > )
+> > observed <- tibble::tibble(
+> >   `gestational age (weeks)` = ga,
+> >   `birthweight (g)` = wt
+> > )
+> >
+> > observed |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `gestational age (weeks)`, y = `birthweight (g)`) +
+> >   ggplot2::geom_point() +
+> >   ggplot2::geom_abline(
+> >     intercept = intercept, slope = beta, linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_vline(xintercept = x0, color = "grey60") +
+> >   ggplot2::geom_path(data = cond_curve, color = "#0072B2", linewidth = 1)
+> > ```
+> >
+> > [![Scatter plot of birthweight against gestational age with a rising line. A bell curve drawn sideways from the 40-week line reaches farthest at the height where the rising line crosses 40 weeks.](random-variables_files/figure-html/cond-pdf-birthweight-plot-1.png)](random-variables_files/figure-html/cond-pdf-birthweight-plot-1.png "Figure 4: Conditional PDF of birthweight at 40 weeks, over the data")
+> >
+> > Figure 4: [Conditional PDF](random-variables.llms.md#def-cond-pdf) of birthweight at 40 weeks, over the data
 
 > **NOTE:**
 >
@@ -1849,7 +1851,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > \end{aligned}
 > \tag{14}$$
 
-# 3 Survival, hazard, and cumulative hazard functions
+# 4 Survival, hazard, and cumulative hazard functions
 
 > **NOTE:**
 >
@@ -2260,7 +2262,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > \xrightarrow[{\operatorname{log}\mathopen{}\left\{{\lambda}(t)\right\}\mathclose{}}]{}
 > \eta(t)$$
 
-# 4 Further reading
+# 5 Further reading
 
 > **TIP:**
 >
