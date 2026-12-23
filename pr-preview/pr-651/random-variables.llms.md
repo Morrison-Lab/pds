@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 07:17:37 (PST)
+Last modified: 2026-12-23 07:32:03 (PST)
 
 > **NOTE:**
 >
@@ -1686,7 +1686,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > |:-----------:|:-----:|
 > |    -1485    | 115.5 |
 >
-> [Figure 4](#fig-cond-pdf-birthweight) draws this [conditional density](random-variables.llms.md#def-cond-density) on its side at $x = 40$, over the data.
+> [Figure 4](#fig-cond-pdf-birthweight) draws this [conditional PDF](random-variables.llms.md#def-cond-pdf) on its side at $x = 40$, over the data.
 >
 > Show code
 >
