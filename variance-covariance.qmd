@@ -12,6 +12,9 @@ format:
     output-file: variance-covariance.docx
 ---
 
+<!-- check-page-length: allow -->
+<!-- The page is too long; pds#664 tracks splitting it. -->
+
 # Deviation, error, and noise {#sec-deviation}
 
 {{< include latex-macros/macros.qmd >}}
