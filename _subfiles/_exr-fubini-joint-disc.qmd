@@ -17,7 +17,7 @@ Compute $\E{X + Y}$.
 
 Treating $(X, Y)$ as a single discrete random object
 taking one of the four values $(0,0)$, $(0,1)$, $(1,0)$, $(1,1)$,
-LOTUS (@thm-lotus) applied to $g(x, y) = x + y$ gives directly:
+[LOTUS](expectation.qmd#thm-lotus) applied to $g(x, y) = x + y$ gives directly:
 
 $$
 \ba
@@ -56,7 +56,7 @@ $$
 \end{aligned}
 $$
 
-by [linearity of expectation](#thm-linearity-expectation).
+by [linearity of expectation](expectation.qmd#thm-linearity-expectation).
 
 :::{#fig-fubini-joint-disc}
 

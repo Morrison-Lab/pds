@@ -9,7 +9,7 @@ $$\E{T} = \gammafn(1+1/\shape)\cdot \rate^{-1/\shape}$$
 
 ::: proof
 
-For the mean, use the [survival-function formula for the mean](expectation.qmd#thm-surv-mean)
+For the mean, use the [survival-function formula for the mean](fubini-tonelli.qmd#thm-surv-mean)
 and substitute $u = \rate t^\shape$,
 so that $t = (u/\rate)^{1/\shape}$ and $dt = \frac{1}{\shape}\rate^{-1/\shape} u^{1/\shape - 1}\,du$:
 

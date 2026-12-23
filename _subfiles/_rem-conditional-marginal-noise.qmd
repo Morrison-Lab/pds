@@ -16,7 +16,7 @@ For a [random variable](random-variables.qmd#def-random-variable) $Y$ and a [cov
 
 The two deviations differ by $\E{Y \mid X} - \E{Y}$,
 the part of the deviation of $Y$ that varies with $X$.
-Both have [expectation](expectation.qmd#def-expectation) zero, by the [law of iterated expectations](expectation.qmd#thm-lie).
+Both have [expectation](expectation.qmd#def-expectation) zero, by the [law of iterated expectations](fubini-tonelli.qmd#thm-lie).
 Their [variances](#def-variance) differ,
 as the proof of @thm-total-variance shows:
 the marginal noise has variance $\Var{Y}$,

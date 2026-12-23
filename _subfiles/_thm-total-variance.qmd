@@ -28,7 +28,7 @@ $$
 $$
 
 The three terms are handled separately,
-each using the [law of iterated expectations](expectation.qmd#thm-lie),
+each using the [law of iterated expectations](fubini-tonelli.qmd#thm-lie),
 applied to a function of $X$ and $Y$
 ([conditional expectation of a function](expectation.qmd#def-cond-expectation-general)).
 The third [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) also uses two facts about [conditional expectations](expectation.qmd#def-cond-expectation):
@@ -47,7 +47,7 @@ $$
 \ea
 $$
 
-Second term: by the [law of iterated expectations](expectation.qmd#thm-lie),
+Second term: by the [law of iterated expectations](fubini-tonelli.qmd#thm-lie),
 
 $$
 \begin{aligned}

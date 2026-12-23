@@ -12,9 +12,6 @@ format:
     output-file: expectation.docx
 ---
 
-<!-- check-page-length: allow -->
-<!-- The page is too long; pds#600 tracks splitting it. -->
-
 {{< include latex-macros/macros.qmd >}}
 
 []{#sec-expectation}
@@ -122,16 +119,6 @@ format:
 <!-- No slidebreak here: the heading shares its slide with the def-cond-expectation div. -->
 
 {{< include pds/_subfiles/_def-cond-expectation.qmd >}}
-
-# Fubini--Tonelli for expectations
-
-<!-- No slidebreak here: the heading shares its slide with the exr-fubini-joint-disc div. -->
-
-{{< include pds/_subfiles/_exr-fubini-joint-disc.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_fubini-tonelli-expectations.qmd >}}
 
 # Further reading
 
