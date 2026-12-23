@@ -98,7 +98,7 @@ matching `R`'s `lm(wt ~ ga)` fit directly:
 pander::pander(coef(lm(wt ~ ga)))
 ```
 
-@fig-cond-pdf-birthweight draws this conditional density
+@fig-cond-pdf-birthweight draws this [conditional density](random-variables.qmd#def-cond-density)
 on its side at $x = `r x0`$, over the data.
 
 ```{r}

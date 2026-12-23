@@ -37,7 +37,7 @@ $$
 \ea
 $$ {#eq-cond-expectation-vaccine}
 
-@fig-cond-expectation-vaccine marks this mean on the conditional PMF.
+@fig-cond-expectation-vaccine marks the conditional expectation on the conditional PMF.
 
 ```{r}
 #| label: fig-cond-expectation-vaccine
@@ -79,7 +79,7 @@ matching the fitted regression line's prediction at $x=`r x0`$ weeks exactly,
 as expected since the conditional mean of a bivariate normal
 *is* the linear regression of $Y$ on $X$.
 
-@fig-cond-expectation-birthweight marks this mean on the conditional density.
+@fig-cond-expectation-birthweight marks the conditional expectation on the conditional density.
 
 ```{r}
 #| label: fig-cond-expectation-birthweight
