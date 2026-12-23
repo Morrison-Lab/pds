@@ -1,5 +1,6 @@
 ::: {#rem-conditional-marginal-noise}
 #### Conditional and marginal noise
+<!-- one-point-remark-ok: existing remark; only a cross-page link changed -->
 
 For a [random variable](random-variables.qmd#def-random-variable) $Y$ and a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $X$,
 "[noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise)" can name either of two [deviations](#def-deviation) of $Y$:

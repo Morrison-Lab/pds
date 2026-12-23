@@ -1,8 +1,8 @@
 :::{#exm-cond-variance}
 #### Conditional variance of a binary outcome
 <!-- no-figure: the bar chart of this joint PMF is in the linked exercise -->
-<!-- check-equation-runs: allow: the four cells of one small joint PMF, read in a row -->
 
+<!-- check-equation-runs: allow: the four cells of one small joint PMF, read in a row -->
 Let $(X, Y)$ have the [joint PMF](random-variables.qmd#def-joint-pmf)
 $\P(X=0, Y=0) = 0.2$, $\P(X=0, Y=1) = 0.3$,
 $\P(X=1, Y=0) = 0.1$, $\P(X=1, Y=1) = 0.4$
