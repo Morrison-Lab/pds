@@ -20,80 +20,80 @@ that is, when it is finite with $\abs{x}$ in place of $x$.
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_exm-expectation-constant.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_exm-expectation-constant.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_thm-expectation-density.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_thm-expectation-density.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_exm-expectation-density.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_exm-expectation-density.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_cor-expectation-pmf-pdf.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_cor-expectation-pmf-pdf.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_exm-expectation-uniform.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_exm-expectation-uniform.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_prp-mean-expectation.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_prp-mean-expectation.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_exm-mean-expectation.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_exm-mean-expectation.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_prp-population-mean-expectation.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_prp-population-mean-expectation.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_exm-population-mean-auto.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_exm-population-mean-auto.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_rem-expectation-generalizes-population-mean.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_rem-expectation-generalizes-population-mean.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_exm-population-mean-uniform-limit.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_exm-population-mean-uniform-limit.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_rem-expectation-weighted-average.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_rem-expectation-weighted-average.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_exm-expectation-die.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_exm-expectation-die.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_exm-cauchy-no-mean.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_exm-cauchy-no-mean.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_thm-bernoulli-mean.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_thm-bernoulli-mean.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_rem-expected-value-name.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_rem-expected-value-name.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_thm-surv-mean.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_thm-surv-mean.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_exm-fubini-survfn.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_exm-fubini-survfn.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_def-expectation-matrix.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_def-expectation-matrix.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-expectation/_exm-expectation-matrix.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_exm-expectation-matrix.qmd >}}

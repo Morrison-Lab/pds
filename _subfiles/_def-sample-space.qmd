@@ -11,78 +11,78 @@ is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of a
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-sample-space.qmd >}}
+{{< include /pds/_subfiles/_exm-sample-space.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_def-event.qmd >}}
+{{< include /pds/_subfiles/_def-event.qmd >}}
 
-{{< include pds/_subfiles/_rem-event-notes.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_exm-event.qmd >}}
+{{< include /pds/_subfiles/_rem-event-notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_lem-sample-space-event.qmd >}}
+{{< include /pds/_subfiles/_exm-event.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-sample-space-event.qmd >}}
+{{< include /pds/_subfiles/_lem-sample-space-event.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_def-occurs.qmd >}}
+{{< include /pds/_subfiles/_exm-sample-space-event.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-occurs.qmd >}}
+{{< include /pds/_subfiles/_def-occurs.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_def-complement.qmd >}}
-
-{{< include pds/_subfiles/_rem-complement-notes.qmd >}}
+{{< include /pds/_subfiles/_exm-occurs.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-complement.qmd >}}
+{{< include /pds/_subfiles/_def-complement.qmd >}}
+
+{{< include /pds/_subfiles/_rem-complement-notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_prp-complement-set-difference.qmd >}}
+{{< include /pds/_subfiles/_exm-complement.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-complement-set-difference.qmd >}}
+{{< include /pds/_subfiles/_prp-complement-set-difference.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_def-mutually-exclusive.qmd >}}
-
-{{< include pds/_subfiles/_rem-mutually-exclusive-notes.qmd >}}
+{{< include /pds/_subfiles/_exm-complement-set-difference.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-mutually-exclusive.qmd >}}
+{{< include /pds/_subfiles/_def-mutually-exclusive.qmd >}}
+
+{{< include /pds/_subfiles/_rem-mutually-exclusive-notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_def-partition.qmd >}}
-
-{{< include pds/_subfiles/_rem-partition-sample-space.qmd >}}
-
-{{< include pds/_subfiles/_rem-partition-notes.qmd >}}
+{{< include /pds/_subfiles/_exm-mutually-exclusive.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-partition.qmd >}}
+{{< include /pds/_subfiles/_def-partition.qmd >}}
+
+{{< include /pds/_subfiles/_rem-partition-sample-space.qmd >}}
+
+{{< include /pds/_subfiles/_rem-partition-notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_prp-complement-partition.qmd >}}
+{{< include /pds/_subfiles/_exm-partition.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-complement-partition.qmd >}}
+{{< include /pds/_subfiles/_prp-complement-partition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/_exm-complement-partition.qmd >}}

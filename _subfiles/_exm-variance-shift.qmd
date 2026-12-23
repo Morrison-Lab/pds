@@ -15,6 +15,6 @@ The shift moves both values, and the [population mean](expectation.qmd#def-expec
 so each [deviation from the mean](#def-deviation-pop-mean) is the same as before,
 as @fig-variance-shift shows for $\prob = 0.3$.
 
-{{< include pds/_subfiles/_fig-variance-shift.qmd >}}
+{{< include /pds/_subfiles/_fig-variance-shift.qmd >}}
 
 :::
