@@ -38,7 +38,7 @@ $$
 &= \cdff{\rvar} - \cdff{\rvar - \change}
 && \text{(additivity; definition of } \cdf \text{)} \\
 &< \smallconst
-&& \text{(the interval is shorter than } \delta \text{)}
+&& \text{(shorter than } \delta \text{)}
 \ea
 $$ {#eq-cor-cdf-absolutely-continuous-point}
 
