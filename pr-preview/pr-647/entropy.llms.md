@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:23:31 (PST)
+Last modified: 2026-12-23 07:56:39 (PST)
 
 # 1 Entropy and cross-entropy
 
@@ -32,7 +32,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 >
 > **Example 1 (Surprisal of the values of a biased coin flip)**
 >
-> Let $X$ be $1$ if one flip of a coin lands heads and $0$ if it lands tails, with $\mathbb{P}(X=1) = \tfrac{1}{4}$ and $\mathbb{P}(X=0) = \tfrac{3}{4}$. Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-power-base) 2, so that [surprisal](#def-surprisal) is measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), the surprisal of the value $1$ (heads) is ${\mathbb{s}\mathopen{}\left(1\right)\mathclose{}} = -\log_2 \tfrac{1}{4} = 2$ bits, and the surprisal of the value $0$ (tails) is ${\mathbb{s}\mathopen{}\left(0\right)\mathclose{}} = -\log_2 \tfrac{3}{4} = \log_2 \tfrac{4}{3} \approx 0.415$ bits. For a fair coin, each value of $X$ has surprisal $-\log_2 \tfrac{1}{2} = 1$ bit.
+> Let $X$ be $1$ if one flip of a coin lands heads and $0$ if it lands tails, with $\mathbb{P}(X=1) = \tfrac{1}{4}$ and $\mathbb{P}(X=0) = \tfrac{3}{4}$. Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2, so that [surprisal](#def-surprisal) is measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), the surprisal of the value $1$ (heads) is ${\mathbb{s}\mathopen{}\left(1\right)\mathclose{}} = -\log_2 \tfrac{1}{4} = 2$ bits, and the surprisal of the value $0$ (tails) is ${\mathbb{s}\mathopen{}\left(0\right)\mathclose{}} = -\log_2 \tfrac{3}{4} = \log_2 \tfrac{4}{3} \approx 0.415$ bits. For a fair coin, each value of $X$ has surprisal $-\log_2 \tfrac{1}{2} = 1$ bit.
 
 > **NOTE:**
 >
@@ -165,7 +165,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Rescaling changes entropy by the log of the scale)** Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [entropy](#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, and let $a \ne 0$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). Then
+> **Theorem 4 (Rescaling changes entropy by the log of the scale)** Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [entropy](#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, and let $a \ne 0$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). Then
 >
 > $${\mathbb{H}\mathopen{}\left(aX\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + \log \mathopen{}\left|a\right|\mathclose{}.$$
 >
@@ -193,7 +193,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> **Theorem 5 (Shifting does not change entropy)** Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [entropy](#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, and let $c$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). Then
+> **Theorem 5 (Shifting does not change entropy)** Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [entropy](#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, and let $c$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). Then
 >
 > $${\mathbb{H}\mathopen{}\left(X + c\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}.$$
 >
@@ -228,7 +228,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> **Theorem 6 (Entropy of a quantized random variable)** Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) whose [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and is $0$ outside a [bounded](https://morrison-lab.github.io/mds/algebra-sums.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/sets.html#def-interval). For a bin width $\Delta > 0$, let $X^\Delta$ be the [discrete random variable](random-variables.llms.md#def-discrete-rv) that equals $i$ when $i\Delta \le X < (i+1)\Delta$. Then
+> **Theorem 6 (Entropy of a quantized random variable)** Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) whose [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and is $0$ outside a [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval). For a bin width $\Delta > 0$, let $X^\Delta$ be the [discrete random variable](random-variables.llms.md#def-discrete-rv) that equals $i$ when $i\Delta \le X < (i+1)\Delta$. Then
 >
 > $${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta \to {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \quad \text{as } \Delta \to 0.$$
 >
@@ -236,7 +236,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Only [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) bins meet the [bounded](https://morrison-lab.github.io/mds/algebra-sums.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/sets.html#def-interval), so ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}}$ is a [finite](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over those bins. Because the [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), in every bin it takes the value $\mathbb{P}(i\Delta \le X < (i+1)\Delta)/\Delta$ at some point $x_i$ of that bin. If the density is [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) on the bin, any point of the bin takes that value. Otherwise $\mathbb{P}(i\Delta \le X < (i+1)\Delta)/\Delta$ equals $\frac{1}{\Delta}\int_{i\Delta}^{(i+1)\Delta} \mathbb{p}(X=x)\,dx$, the density’s [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over the bin divided by the bin’s width, so the value lies strictly between the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) and the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the density on the closed bin, so by [continuity](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) the density takes it at a point strictly between the two, which is inside the bin. By the choice of $x_i$, the [probability mass](random-variables.llms.md#def-pmf) of $X^\Delta$ at $i$ is $\mathbb{P}(X^\Delta = i) = \mathbb{p}(X=x_i)\,\Delta$. By [Theorem 1](#thm-entropy-discrete), with each sum over the bins of positive [probability](probability-basics.llms.md#def-probability) (a bin of probability $0$ adds nothing to the [entropy](#def-entropy)),
+> *Proof*. Only [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) bins meet the [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), so ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}}$ is a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over those bins. Because the [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), in every bin it takes the value $\mathbb{P}(i\Delta \le X < (i+1)\Delta)/\Delta$ at some point $x_i$ of that bin. If the density is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) on the bin, any point of the bin takes that value. Otherwise $\mathbb{P}(i\Delta \le X < (i+1)\Delta)/\Delta$ equals $\frac{1}{\Delta}\int_{i\Delta}^{(i+1)\Delta} \mathbb{p}(X=x)\,dx$, the density’s [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over the bin divided by the bin’s width, so the value lies strictly between the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) and the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the density on the closed bin, so by [continuity](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) the density takes it at a point strictly between the two, which is inside the bin. By the choice of $x_i$, the [probability mass](random-variables.llms.md#def-pmf) of $X^\Delta$ at $i$ is $\mathbb{P}(X^\Delta = i) = \mathbb{p}(X=x_i)\,\Delta$. By [Theorem 1](#thm-entropy-discrete), with each sum over the bins of positive [probability](probability-basics.llms.md#def-probability) (a bin of probability $0$ adds nothing to the [entropy](#def-entropy)),
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}}
@@ -259,7 +259,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 >
 > $${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} = \mathopen{}\left({\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta\right)\mathclose{} - \log \Delta.$$
 >
-> The first quantity on the right tends to ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, not $\pm\infty$: the [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and $0$ outside a [bounded](https://morrison-lab.github.io/mds/algebra-sums.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/sets.html#def-interval), so $-\mathbb{p}(X=x) \log \mathbb{p}(X=x)$ is continuous there, with the convention $0 \log 0 = 0$, and a [continuous function](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) has an [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over a bounded interval. Also, $-\log \Delta \to \infty$ as $\Delta \to 0$, so ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} \to \infty$.
+> The first quantity on the right tends to ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, not $\pm\infty$: the [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and $0$ outside a [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), so $-\mathbb{p}(X=x) \log \mathbb{p}(X=x)$ is continuous there, with the convention $0 \log 0 = 0$, and a [continuous function](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) has an [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over a bounded interval. Also, $-\log \Delta \to \infty$ as $\Delta \to 0$, so ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} \to \infty$.
 
 > **NOTE:**
 >
@@ -285,7 +285,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 >
 > **Example 8 (Surprisal of a fair coin’s values under a biased coin’s mass function)**
 >
-> Let $X$ be a fair coin flip, with $X = 1$ for heads and $X = 0$ for tails, so $X$ has [mass function](random-variables.llms.md#def-pmf) $p$ with $p(1) = p(0) = \tfrac{1}{2}$. Let $q$ be the mass function of the biased coin in [Example 1](#exm-surprisal-coin), with $q(1) = \tfrac{1}{4}$ and $q(0) = \tfrac{3}{4}$. Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-power-base) 2, so that [surprisal](#def-surprisal) is measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), the [surprisal under](#def-surprisal-under) $q$ of the two values is
+> Let $X$ be a fair coin flip, with $X = 1$ for heads and $X = 0$ for tails, so $X$ has [mass function](random-variables.llms.md#def-pmf) $p$ with $p(1) = p(0) = \tfrac{1}{2}$. Let $q$ be the mass function of the biased coin in [Example 1](#exm-surprisal-coin), with $q(1) = \tfrac{1}{4}$ and $q(0) = \tfrac{3}{4}$. Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2, so that [surprisal](#def-surprisal) is measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), the [surprisal under](#def-surprisal-under) $q$ of the two values is
 >
 > $$\begin{aligned}
 > {\mathbb{s}_{q}\mathopen{}\left(1\right)\mathclose{}} &= -\log_2 \tfrac{1}{4} = 2 \text{ bits}, \\
@@ -457,7 +457,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Cross-entropy of two densities can be negative)** The proof of [Theorem 9](#thm-cross-entropy-discrete-nonnegative) uses $q(x) \le 1$, which holds for a [mass function](random-variables.llms.md#def-pmf) but not for a [density](random-variables.llms.md#def-pdf). For a [counterexample](https://morrison-lab.github.io/mcs/proof-writing.html#def-counterexample), halve the [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) in [Example 9](#exm-cross-entropy-continuous): let $p(x) = 2$ and $q(x) = 8x$ for $x \in (0, \tfrac{1}{2})$. Both $p$ and $q$ are densities, since $\int_0^{1/2} 2 \, dx = 1$ and $\int_0^{1/2} 8x \, dx = 4 \cdot\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^2 = 1$. An [antiderivative](https://morrison-lab.github.io/mds/calculus-integration.html#def-antiderivative) of $\log x$ is $x \log x - x$, so $\int_0^{1/2} \log x \, dx = \tfrac{1}{2} \log \tfrac{1}{2} - \tfrac{1}{2} = -\tfrac{1}{2} \log 2 - \tfrac{1}{2}$. By [Theorem 8](#thm-cross-entropy-continuous), using the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
+> **Example 10 (Cross-entropy of two densities can be negative)** The proof of [Theorem 9](#thm-cross-entropy-discrete-nonnegative) uses $q(x) \le 1$, which holds for a [mass function](random-variables.llms.md#def-pmf) but not for a [density](random-variables.llms.md#def-pdf). For a [counterexample](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-counterexample), halve the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) in [Example 9](#exm-cross-entropy-continuous): let $p(x) = 2$ and $q(x) = 8x$ for $x \in (0, \tfrac{1}{2})$. Both $p$ and $q$ are densities, since $\int_0^{1/2} 2 \, dx = 1$ and $\int_0^{1/2} 8x \, dx = 4 \cdot\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^2 = 1$. An [antiderivative](https://morrison-lab.github.io/mds/calculus-integration.html#def-antiderivative) of $\log x$ is $x \log x - x$, so $\int_0^{1/2} \log x \, dx = \tfrac{1}{2} \log \tfrac{1}{2} - \tfrac{1}{2} = -\tfrac{1}{2} \log 2 - \tfrac{1}{2}$. By [Theorem 8](#thm-cross-entropy-continuous), using the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
@@ -556,7 +556,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 > \end{aligned}
 > \tag{6}$$
 >
-> Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-power-base) 2, the [log-likelihood ratios](#def-log-likelihood-ratio) of $p$ to $q$ at the two values are
+> Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2, the [log-likelihood ratios](#def-log-likelihood-ratio) of $p$ to $q$ at the two values are
 >
 > $$\begin{aligned}
 > \log_2 \frac{p(1)}{q(1)} &= \log_2 \frac{1/2}{1/4} = \log_2 2 = 1 \text{ bit}, \\
@@ -576,7 +576,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Since $p(x) > 0$, ${\mathbb{s}_{p}\mathopen{}\left(x\right)\mathclose{}} = -\log p(x)$ is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). If $q(x) = 0$, both sides are $\infty$, by the convention $\log \frac{p(x)}{0} \stackrel{\text{def}}{=}\infty$ on the left and $-\log 0 \stackrel{\text{def}}{=}\infty$ on the right. If $q(x) > 0$, then
+> *Proof*. Since $p(x) > 0$, ${\mathbb{s}_{p}\mathopen{}\left(x\right)\mathclose{}} = -\log p(x)$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). If $q(x) = 0$, both sides are $\infty$, by the convention $\log \frac{p(x)}{0} \stackrel{\text{def}}{=}\infty$ on the left and $-\log 0 \stackrel{\text{def}}{=}\infty$ on the right. If $q(x) > 0$, then
 >
 > $$\begin{aligned}
 > {\mathbb{s}_{q}\mathopen{}\left(x\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(x\right)\mathclose{}}
@@ -613,7 +613,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> **Theorem 10 (KL divergence is cross-entropy minus entropy)** For $X$, $p$ and $q$ as in [Definition 5](#def-cross-entropy), suppose the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ and the [entropy](#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ are [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). Then the [KL divergence](#def-kl-divergence) is
+> **Theorem 10 (KL divergence is cross-entropy minus entropy)** For $X$, $p$ and $q$ as in [Definition 5](#def-cross-entropy), suppose the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ and the [entropy](#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ are [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). Then the [KL divergence](#def-kl-divergence) is
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}.$$
 >
@@ -640,7 +640,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Let $X$ have [mass function](random-variables.llms.md#def-pmf) $p$, and let $g(k) \stackrel{\text{def}}{=}-\log q_k + \log p_k$ for each $k$ with $p_k > 0$, so that ${\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(X\right)\mathclose{}} = g(X)$. Since $q_k > 0$ whenever $p_k > 0$, $g(k)$ is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) for every value $k$ that $X$ takes with positive [probability](probability-basics.llms.md#def-probability). By [LOTUS](expectation.llms.md#thm-lotus),
+> *Proof*. Let $X$ have [mass function](random-variables.llms.md#def-pmf) $p$, and let $g(k) \stackrel{\text{def}}{=}-\log q_k + \log p_k$ for each $k$ with $p_k > 0$, so that ${\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(X\right)\mathclose{}} = g(X)$. Since $q_k > 0$ whenever $p_k > 0$, $g(k)$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) for every value $k$ that $X$ takes with positive [probability](probability-basics.llms.md#def-probability). By [LOTUS](expectation.llms.md#thm-lotus),
 >
 > $$\begin{aligned}
 > {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
@@ -723,7 +723,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 >
 > The same steps with $q = p$ give ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = \log K$, so the [entropy](#def-entropy) of $X$ is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log K$ by [Corollary 2](#cor-cross-entropy-entropy).
 >
-> Suppose first that $q_k > 0$ for every $k$. Then each term $-p_k \log q_k$ in [Theorem 7](#thm-cross-entropy-discrete) is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), so their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ is a real number too, and [Theorem 10](#thm-kl-divergence-cross-entropy) applies:
+> Suppose first that $q_k > 0$ for every $k$. Then each term $-p_k \log q_k$ in [Theorem 7](#thm-cross-entropy-discrete) is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), so their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ is a real number too, and [Theorem 10](#thm-kl-divergence-cross-entropy) applies:
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
@@ -737,7 +737,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 >
 > Now suppose that $q_k = 0$ for some $k$. Then $p_k = \tfrac{1}{K} > 0$, so ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = \infty > \log K$ by [Theorem 7](#thm-cross-entropy-discrete).
 >
-> Whether or not $q$ has a zero entry, ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} > \log K = {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}$. So swapping the two [arguments](https://morrison-lab.github.io/mcs/functions.html#def-argument) of a [cross-entropy](#def-cross-entropy) can change its value.
+> Whether or not $q$ has a zero entry, ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} > \log K = {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}$. So swapping the two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) of a [cross-entropy](#def-cross-entropy) can change its value.
 
 > **NOTE:**
 >
@@ -754,7 +754,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 >
 > So ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} > {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}$, as [Theorem 13](#thm-cross-entropy-asymmetric) requires with $K = 2$.
 >
-> Swapping can also turn a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) into $\infty$. Let $p = (1, 0)$ be a coin that always shows its first side, and keep the fair coin, now called $q = (\tfrac{1}{2}, \tfrac{1}{2})$. By [Theorem 7](#thm-cross-entropy-discrete),
+> Swapping can also turn a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) into $\infty$. Let $p = (1, 0)$ be a coin that always shows its first side, and keep the fair coin, now called $q = (\tfrac{1}{2}, \tfrac{1}{2})$. By [Theorem 7](#thm-cross-entropy-discrete),
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} &= -1 \cdot\log_2 \tfrac{1}{2} - 0 \cdot\log_2 \tfrac{1}{2} = 1 \text{ bit}, \\
@@ -774,7 +774,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 >
 > **Definition 8 (Divergence)**
 >
-> Let ${\mathcal{P}_{K}}$ be the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$. A **[divergence](https://en.wiktionary.org/wiki/divergence)** on ${\mathcal{P}_{K}}$ [\[10\]](#ref-wikipedia_divergence_statistics) is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $D: {\mathcal{P}_{K}} \times {\mathcal{P}_{K}} \to [0, \infty]$ that is zero exactly when its two [arguments](https://morrison-lab.github.io/mcs/functions.html#def-argument) are the same [PMF](random-variables.llms.md#def-pmf): [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$,
+> Let ${\mathcal{P}_{K}}$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$. A **[divergence](https://en.wiktionary.org/wiki/divergence)** on ${\mathcal{P}_{K}}$ [\[10\]](#ref-wikipedia_divergence_statistics) is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $D: {\mathcal{P}_{K}} \times {\mathcal{P}_{K}} \to [0, \infty]$ that is zero exactly when its two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) are the same [PMF](random-variables.llms.md#def-pmf): [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$,
 >
 > $${D\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0 \iff p = q.
 > \tag{16}$$
@@ -814,15 +814,15 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> *Remark 7* (Divergences and metrics). A [divergence](#def-divergence) and a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) are both zero exactly when their two [arguments](https://morrison-lab.github.io/mcs/functions.html#def-argument) coincide. A metric must also be [symmetric](https://morrison-lab.github.io/mds/algebra-sums.html#def-commutative) and satisfy the [triangle inequality](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric), and a divergence need not do either. [Example 15](#exm-divergence-kl) and [Example 16](#exm-kl-triangle) show that the [KL divergence](#def-kl-divergence) does neither, so a divergence gauges how far one [distribution](random-variables.llms.md#def-distribution) is from another without being a distance between them.
+> *Remark 7* (Divergences and metrics). A [divergence](#def-divergence) and a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) are both zero exactly when their two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) coincide. A metric must also be [symmetric](https://morrison-lab.github.io/mds/algebra-sums.html#def-commutative) and satisfy the [triangle inequality](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric), and a divergence need not do either. [Example 15](#exm-divergence-kl) and [Example 16](#exm-kl-triangle) show that the [KL divergence](#def-kl-divergence) does neither, so a divergence gauges how far one [distribution](random-variables.llms.md#def-distribution) is from another without being a distance between them.
 
 > **NOTE:**
 >
-> *Remark 8* (Stricter definitions of a divergence). In information geometry, a [divergence](#def-divergence) must also be twice [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable), and its [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) where its two [arguments](https://morrison-lab.github.io/mcs/functions.html#def-argument) coincide must form a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) that [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) [\[10\]](#ref-wikipedia_divergence_statistics). The definition here asks only for the zero condition in [Equation 16](#eq-divergence-zero), which is all that the results on this page use.
+> *Remark 8* (Stricter definitions of a divergence). In information geometry, a [divergence](#def-divergence) must also be twice [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable), and its [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) where its two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) coincide must form a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) that [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) [\[10\]](#ref-wikipedia_divergence_statistics). The definition here asks only for the zero condition in [Equation 16](#eq-divergence-zero), which is all that the results on this page use.
 
 > **NOTE:**
 >
-> **Definition 9 (Jensen–Shannon divergence)** Let $p$ and $q$ be in ${\mathcal{P}_{K}}$, the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, and let $m \in {\mathcal{P}_{K}}$ be their [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean), with $m_k = \tfrac{1}{2} \mathopen{}\left(p_k + q_k\right)\mathclose{}$ for each $k$. The **Jensen–Shannon divergence** of $p$ and $q$ [\[11\]](#ref-lin1991divergence), [\[12\]](#ref-wikipedia_jensen_shannon) is the average of the [KL divergences](#def-kl-divergence) of $m$ from $p$ and from $q$:
+> **Definition 9 (Jensen–Shannon divergence)** Let $p$ and $q$ be in ${\mathcal{P}_{K}}$, the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, and let $m \in {\mathcal{P}_{K}}$ be their [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean), with $m_k = \tfrac{1}{2} \mathopen{}\left(p_k + q_k\right)\mathclose{}$ for each $k$. The **Jensen–Shannon divergence** of $p$ and $q$ [\[11\]](#ref-lin1991divergence), [\[12\]](#ref-wikipedia_jensen_shannon) is the average of the [KL divergences](#def-kl-divergence) of $m$ from $p$ and from $q$:
 >
 > $${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \stackrel{\text{def}}{=}\tfrac{1}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}} + \tfrac{1}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}}.
 > \tag{19}$$
@@ -863,7 +863,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 > \end{aligned}
 > \tag{21}$$
 >
-> The [Jensen–Shannon divergence](#def-js-divergence) is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), although ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = \infty$.
+> The [Jensen–Shannon divergence](#def-js-divergence) is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), although ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = \infty$.
 
 > **NOTE:**
 >
@@ -873,17 +873,17 @@ Last modified: 2026-12-23 06:23:31 (PST)
 > >
 > > Use [Theorem 11](#thm-kl-divergence-discrete) and [Theorem 12](#thm-kl-divergence-nonnegative), after checking that $m_k > 0$ wherever $p_k > 0$ or $q_k > 0$.
 >
-> Show that ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) in $[0, \infty)$ [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$, and that ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0$ exactly when $p = q$.
+> Show that ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) in $[0, \infty)$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$, and that ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0$ exactly when $p = q$.
 
 > **NOTE:**
 >
-> *Solution 13*. Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$, as in [Definition 9](#def-js-divergence). For each $k$ with $p_k > 0$, $m_k = \tfrac{1}{2} \mathopen{}\left(p_k + q_k\right)\mathclose{} \ge \tfrac{1}{2} p_k > 0$. Likewise $m_k > 0$ for each $k$ with $q_k > 0$. So [Theorem 11](#thm-kl-divergence-discrete) applies to ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}}$ and to ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}}$, and writes each as a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $K$ [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). By [Theorem 12](#thm-kl-divergence-nonnegative), each is also at least $0$. So their average, ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$, is a real number in $[0, \infty)$.
+> *Solution 13*. Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$, as in [Definition 9](#def-js-divergence). For each $k$ with $p_k > 0$, $m_k = \tfrac{1}{2} \mathopen{}\left(p_k + q_k\right)\mathclose{} \ge \tfrac{1}{2} p_k > 0$. Likewise $m_k > 0$ for each $k$ with $q_k > 0$. So [Theorem 11](#thm-kl-divergence-discrete) applies to ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}}$ and to ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}}$, and writes each as a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $K$ [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). By [Theorem 12](#thm-kl-divergence-nonnegative), each is also at least $0$. So their average, ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$, is a real number in $[0, \infty)$.
 >
 > The average of two nonnegative numbers is $0$ exactly when both are $0$. By [Theorem 12](#thm-kl-divergence-nonnegative), ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}} = 0$ exactly when $p = m$, and ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}} = 0$ exactly when $q = m$. If $p = q$, then $m = p = q$, so both [KL divergences](#def-kl-divergence) are $0$. Conversely, if $p = m$, then $p_k = \tfrac{1}{2} \mathopen{}\left(p_k + q_k\right)\mathclose{}$ for each $k$, which gives $p_k = q_k$, so $p = q$. Hence ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0$ exactly when $p = q$.
 
 > **NOTE:**
 >
-> **Theorem 14 (The Jensen–Shannon divergence is a divergence with real values)** The [Jensen–Shannon divergence](#def-js-divergence) is a [divergence](#def-divergence) on ${\mathcal{P}_{K}}$ whose values are [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers): [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$,
+> **Theorem 14 (The Jensen–Shannon divergence is a divergence with real values)** The [Jensen–Shannon divergence](#def-js-divergence) is a [divergence](#def-divergence) on ${\mathcal{P}_{K}}$ whose values are [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers): [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$,
 >
 > $${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \in [0, \infty),
 > \tag{22}$$
@@ -892,7 +892,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$. Wherever $p_k > 0$, $m_k \ge \tfrac{1}{2} p_k$, so $m_k > 0$, and wherever $q_k > 0$, $m_k \ge \tfrac{1}{2} q_k$, so $m_k > 0$ there too. So [Theorem 11](#thm-kl-divergence-discrete) writes ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}}$ and ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}}$ as [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $K$ [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) each, and [Theorem 12](#thm-kl-divergence-nonnegative) gives ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}} \ge 0$ and ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}} \ge 0$. Their average ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ is then in $[0, \infty)$.
+> *Proof*. Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$. Wherever $p_k > 0$, $m_k \ge \tfrac{1}{2} p_k$, so $m_k > 0$, and wherever $q_k > 0$, $m_k \ge \tfrac{1}{2} q_k$, so $m_k > 0$ there too. So [Theorem 11](#thm-kl-divergence-discrete) writes ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}}$ and ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}}$ as [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $K$ [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) each, and [Theorem 12](#thm-kl-divergence-nonnegative) gives ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}} \ge 0$ and ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}} \ge 0$. Their average ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ is then in $[0, \infty)$.
 >
 > The average is $0$ exactly when ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}} = 0$ and ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}} = 0$, which by [Theorem 12](#thm-kl-divergence-nonnegative) holds exactly when $p = m$ and $q = m$. Since $p_k = m_k$ holds exactly when $p_k = q_k$, both hold exactly when $p = q$.
 
@@ -908,9 +908,9 @@ Last modified: 2026-12-23 06:23:31 (PST)
 >
 > > **TIP:**
 > >
-> > Use [Theorem 11](#thm-kl-divergence-discrete) to write ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}}$ as a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the $k$ with $p_k > 0$, and [bound](https://morrison-lab.github.io/mcs/sets.html#def-bound) each [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p_k / m_k$, where $m$ is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
+> > Use [Theorem 11](#thm-kl-divergence-discrete) to write ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}}$ as a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the $k$ with $p_k > 0$, and [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) each [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p_k / m_k$, where $m$ is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
 >
-> Show that ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \le \log 2$ [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$, with equality exactly when no $k$ has both $p_k > 0$ and $q_k > 0$.
+> Show that ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \le \log 2$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$, with equality exactly when no $k$ has both $p_k > 0$ and $q_k > 0$.
 
 > **NOTE:**
 >
@@ -924,11 +924,11 @@ Last modified: 2026-12-23 06:23:31 (PST)
 > \end{aligned}
 > \tag{23}$$
 >
-> with equality exactly when $q_k = 0$ for every $k$ with $p_k > 0$. In the same way, ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}} \le \log 2$, with equality exactly when $p_k = 0$ for every $k$ with $q_k > 0$. So ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$, the average of the two, is at most $\log 2$. The average is $\log 2$ exactly when both [bounds](https://morrison-lab.github.io/mcs/sets.html#def-bound) hold with equality, which is exactly when no $k$ has both $p_k > 0$ and $q_k > 0$.
+> with equality exactly when $q_k = 0$ for every $k$ with $p_k > 0$. In the same way, ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}} \le \log 2$, with equality exactly when $p_k = 0$ for every $k$ with $q_k > 0$. So ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$, the average of the two, is at most $\log 2$. The average is $\log 2$ exactly when both [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) hold with equality, which is exactly when no $k$ has both $p_k > 0$ and $q_k > 0$.
 
 > **NOTE:**
 >
-> **Theorem 15 (The Jensen–Shannon divergence is at most one bit)** [For all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$, the [Jensen–Shannon divergence](#def-js-divergence) satisfies
+> **Theorem 15 (The Jensen–Shannon divergence is at most one bit)** [For all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$, the [Jensen–Shannon divergence](#def-js-divergence) satisfies
 >
 > $${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \le \log 2,
 > \tag{24}$$
@@ -947,7 +947,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 > \end{aligned}
 > \tag{25}$$
 >
-> with equality exactly when $q_k = 0$ for every $k$ with $p_k > 0$. Swapping $p$ and $q$ gives ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}} \le \log 2$, with equality exactly when $p_k = 0$ for every $k$ with $q_k > 0$. Averaging the two [bounds](https://morrison-lab.github.io/mcs/sets.html#def-bound) gives [Equation 24](#eq-js-divergence-bound), with equality exactly when both bounds are equalities.
+> with equality exactly when $q_k = 0$ for every $k$ with $p_k > 0$. Swapping $p$ and $q$ gives ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}} \le \log 2$, with equality exactly when $p_k = 0$ for every $k$ with $q_k > 0$. Averaging the two [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) gives [Equation 24](#eq-js-divergence-bound), with equality exactly when both bounds are equalities.
 
 > **NOTE:**
 >
@@ -973,7 +973,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> **Example 20 (Total variation distance between two coins)** Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of [Example 15](#exm-divergence-kl). The [events](probability-basics.llms.md#def-event) are the four [subsets](https://morrison-lab.github.io/mcs/sets.html#def-subset) of ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, and the difference between their [probabilities](probability-basics.llms.md#def-probability) under $p$ and under $q$ is:
+> **Example 20 (Total variation distance between two coins)** Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of [Example 15](#exm-divergence-kl). The [events](probability-basics.llms.md#def-event) are the four [subsets](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, and the difference between their [probabilities](probability-basics.llms.md#def-probability) under $p$ and under $q$ is:
 >
 > - **No [outcome](probability-basics.llms.md#def-experiment-outcome),** $A = \emptyset$: $\mathopen{}\left|0 - 0\right|\mathclose{} = 0$.
 > - **Heads,** $A = {\mathopen{}\left\{1\right\}\mathclose{}}$: $\mathopen{}\left|\tfrac{1}{2} - \tfrac{9}{10}\right|\mathclose{} = \tfrac{2}{5}$.
@@ -1017,13 +1017,13 @@ Last modified: 2026-12-23 06:23:31 (PST)
 >
 > > **TIP:**
 > >
-> > Let $B$ be the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of $k$ with $p_k > q_k$, and compare the difference for any [event](probability-basics.llms.md#def-event) $A$ with the differences for $B$ and for its [complement](probability-basics.llms.md#def-complement).
+> > Let $B$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of $k$ with $p_k > q_k$, and compare the difference for any [event](probability-basics.llms.md#def-event) $A$ with the differences for $B$ and for its [complement](probability-basics.llms.md#def-complement).
 >
-> Show that ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{1}{2} \sum_{k=1}^{K} \mathopen{}\left|p_k - q_k\right|\mathclose{}$ [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$.
+> Show that ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{1}{2} \sum_{k=1}^{K} \mathopen{}\left|p_k - q_k\right|\mathclose{}$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$.
 
 > **NOTE:**
 >
-> *Solution 15*. For each $k$, let $d_k \stackrel{\text{def}}{=}p_k - q_k$ denote the difference of the two [probabilities](probability-basics.llms.md#def-probability). Both $p$ and $q$ [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to one, so $\sum_{k=1}^{K} d_k = 0$. Let $B$ be the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of $k$ with $d_k > 0$, and let $s \stackrel{\text{def}}{=}\sum_{k \in B} d_k$. The terms outside $B$ then sum to $-s$, and each of them is at most $0$, so
+> *Solution 15*. For each $k$, let $d_k \stackrel{\text{def}}{=}p_k - q_k$ denote the difference of the two [probabilities](probability-basics.llms.md#def-probability). Both $p$ and $q$ [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to one, so $\sum_{k=1}^{K} d_k = 0$. Let $B$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of $k$ with $d_k > 0$, and let $s \stackrel{\text{def}}{=}\sum_{k \in B} d_k$. The terms outside $B$ then sum to $-s$, and each of them is at most $0$, so
 >
 > $$\sum_{k=1}^{K} \mathopen{}\left|d_k\right|\mathclose{} = \sum_{k \in B} d_k - \sum_{k \notin B} d_k = s + s = 2s.
 > \tag{28}$$
@@ -1032,7 +1032,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> **Theorem 16 (Total variation distance is half the sum of absolute differences)** [For all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$, the [total variation distance](#def-tv-distance) is half the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [absolute differences](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) between their [outcome](probability-basics.llms.md#def-experiment-outcome) [probabilities](probability-basics.llms.md#def-probability):
+> **Theorem 16 (Total variation distance is half the sum of absolute differences)** [For all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$, the [total variation distance](#def-tv-distance) is half the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [absolute differences](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) between their [outcome](probability-basics.llms.md#def-experiment-outcome) [probabilities](probability-basics.llms.md#def-probability):
 >
 > $${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{1}{2} \sum_{k=1}^{K} \mathopen{}\left|p_k - q_k\right|\mathclose{}.
 > \tag{29}$$
@@ -1077,13 +1077,13 @@ Last modified: 2026-12-23 06:23:31 (PST)
 >
 > > **TIP:**
 > >
-> > Start from [Theorem 16](#thm-tv-distance-half-sum), and apply the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) $\mathopen{}\left|a + b\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{} + \mathopen{}\left|b\right|\mathclose{}$ for [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) to each [outcome](probability-basics.llms.md#def-experiment-outcome).
+> > Start from [Theorem 16](#thm-tv-distance-half-sum), and apply the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) $\mathopen{}\left|a + b\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{} + \mathopen{}\left|b\right|\mathclose{}$ for [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) to each [outcome](probability-basics.llms.md#def-experiment-outcome).
 >
 > Show that ${d_{\mathrm{TV}}}$ is a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) on ${\mathcal{P}_{K}}$.
 
 > **NOTE:**
 >
-> *Solution 16*. Let $p$, $q$ and $r$ be in ${\mathcal{P}_{K}}$. By [Theorem 16](#thm-tv-distance-half-sum), ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{1}{2} \sum_{k=1}^{K} \mathopen{}\left|p_k - q_k\right|\mathclose{}$, which is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). The three conditions of a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) hold:
+> *Solution 16*. Let $p$, $q$ and $r$ be in ${\mathcal{P}_{K}}$. By [Theorem 16](#thm-tv-distance-half-sum), ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{1}{2} \sum_{k=1}^{K} \mathopen{}\left|p_k - q_k\right|\mathclose{}$, which is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). The three conditions of a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) hold:
 >
 > - **Zero exactly at equality:** a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of nonnegative terms is $0$ exactly when every term is $0$, so ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = 0$ exactly when $p_k = q_k$ for every $k$.
 > - **Symmetry:** $\mathopen{}\left|p_k - q_k\right|\mathclose{} = \mathopen{}\left|q_k - p_k\right|\mathclose{}$ for every $k$, so ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = {{d_{\mathrm{TV}}}\mathopen{}\left(q, p\right)\mathclose{}}$.
@@ -1093,7 +1093,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> **Theorem 17 (Total variation distance is a metric)** The [total variation distance](#def-tv-distance) ${d_{\mathrm{TV}}}$ is a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) on ${\mathcal{P}_{K}}$: [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$, $q$ and $r$ in ${\mathcal{P}_{K}}$, ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = 0$ exactly when $p = q$, ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = {{d_{\mathrm{TV}}}\mathopen{}\left(q, p\right)\mathclose{}}$, and
+> **Theorem 17 (Total variation distance is a metric)** The [total variation distance](#def-tv-distance) ${d_{\mathrm{TV}}}$ is a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) on ${\mathcal{P}_{K}}$: [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$, $q$ and $r$ in ${\mathcal{P}_{K}}$, ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = 0$ exactly when $p = q$, ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = {{d_{\mathrm{TV}}}\mathopen{}\left(q, p\right)\mathclose{}}$, and
 >
 > $${{d_{\mathrm{TV}}}\mathopen{}\left(p, r\right)\mathclose{}} \le {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} + {{d_{\mathrm{TV}}}\mathopen{}\left(q, r\right)\mathclose{}}.
 > \tag{32}$$

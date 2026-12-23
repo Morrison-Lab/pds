@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:23:31 (PST)
+Last modified: 2026-12-23 07:56:39 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -36,7 +36,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Loss function)** A **loss function** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $L$ from [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(y, \hat{y})$ of an [observed value](random-variables.llms.md#def-realization) $y\in \mathfrak{Y}$ of the [random variable](random-variables.llms.md#def-random-variable) being predicted and a [prediction](#def-prediction) $\hat{y}\in \hat{\mathfrak{Y}}$ of it, to $[0, \infty)$, where $\mathfrak{Y}$ is the set of possible values of the random variable and $\hat{\mathfrak{Y}}$ is the set of possible predictions, whose [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) ${L\mathopen{}\left(y, \hat{y}\right)\mathclose{}}$ is the cost of [predicting](#def-prediction) $\hat{y}$ when the observed value is $y$ [\[1\]](#ref-wikipedia_loss_function), [\[2\]](#ref-wiktionary_loss_function).
+> **Definition 2 (Loss function)** A **loss function** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $L$ from [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(y, \hat{y})$ of an [observed value](random-variables.llms.md#def-realization) $y\in \mathfrak{Y}$ of the [random variable](random-variables.llms.md#def-random-variable) being predicted and a [prediction](#def-prediction) $\hat{y}\in \hat{\mathfrak{Y}}$ of it, to $[0, \infty)$, where $\mathfrak{Y}$ is the set of possible values of the random variable and $\hat{\mathfrak{Y}}$ is the set of possible predictions, whose [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) ${L\mathopen{}\left(y, \hat{y}\right)\mathclose{}}$ is the cost of [predicting](#def-prediction) $\hat{y}$ when the observed value is $y$ [\[1\]](#ref-wikipedia_loss_function), [\[2\]](#ref-wiktionary_loss_function).
 
 > **NOTE:**
 >
@@ -265,11 +265,11 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> **Definition 8 (Prediction function)** A **prediction function** $m$ is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that takes a value $x$ of the [input](#def-input) and returns a [prediction](#def-prediction) ${m\mathopen{}\left(x\right)\mathclose{}}$ of the [outcome](#def-outcome).
+> **Definition 8 (Prediction function)** A **prediction function** $m$ is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that takes a value $x$ of the [input](#def-input) and returns a [prediction](#def-prediction) ${m\mathopen{}\left(x\right)\mathclose{}}$ of the [outcome](#def-outcome).
 
 > **NOTE:**
 >
-> **Example 8 (A constant prediction function)** In [Exercise 2](#exr-best-predictor), the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $m_1\mathopen{}\left(x\right)\mathclose{} = 3$ is a [prediction function](#def-prediction-function): it returns the [prediction](#def-prediction) $3$ for every value of the [input](#def-input).
+> **Example 8 (A constant prediction function)** In [Exercise 2](#exr-best-predictor), the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $m_1\mathopen{}\left(x\right)\mathclose{} = 3$ is a [prediction function](#def-prediction-function): it returns the [prediction](#def-prediction) $3$ for every value of the [input](#def-input).
 
 > **NOTE:**
 >
@@ -487,7 +487,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> **Proposition 1 (The reducible risk is zero only for the conditional mean)** The [reducible risk](#def-reducible-risk) is zero [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) the [prediction function](#def-prediction-function) $m$ equals the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) with [probability](probability-basics.llms.md#def-probability) 1:
+> **Proposition 1 (The reducible risk is zero only for the conditional mean)** The [reducible risk](#def-reducible-risk) is zero [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [prediction function](#def-prediction-function) $m$ equals the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) with [probability](probability-basics.llms.md#def-probability) 1:
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} = 0
 > \iff
@@ -601,7 +601,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 >
 > $$= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2} + 2 (Y - \mu)(\mu- c) + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\right]\mathclose{}} .$$
 >
-> Apply [linearity of expectation](expectation.llms.md#thm-linearity-expectation). The numbers $\mu$ and $c$ are [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function)s, so $2(\mu- c)$ and ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$ come outside the expectation:
+> Apply [linearity of expectation](expectation.llms.md#thm-linearity-expectation). The numbers $\mu$ and $c$ are [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function)s, so $2(\mu- c)$ and ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$ come outside the expectation:
 >
 > $$= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + 2 (\mu- c) {\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .$$
 >
@@ -673,7 +673,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 >
 > **Exercise 6 (The best single number (part 2))** Again, $Y$ is next year’s burglary count in a randomly chosen neighborhood, and $c$ is a single number predicted for every neighborhood.
 >
-> What is the smallest [expected squared error](#def-squared-error-risk) that any [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) [prediction](#def-prediction) can achieve?
+> What is the smallest [expected squared error](#def-squared-error-risk) that any [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) [prediction](#def-prediction) can achieve?
 >
 > > **TIP:**
 > >
@@ -780,7 +780,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 >
 > **Example 22 (Searching for the best constant)**
 >
-> For the `mpg` values of the Auto data of [Example 21](#exm-best-constant-auto), find the [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) $c$ that minimizes the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) [squared error](#def-squared-error-loss) by numerical search, without using the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean):
+> For the `mpg` values of the Auto data of [Example 21](#exm-best-constant-auto), find the [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) $c$ that minimizes the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) [squared error](#def-squared-error-loss) by numerical search, without using the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean):
 >
 > ## Python
 >
@@ -831,7 +831,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 > #>  23.44592  60.76274  23.44592  60.76274
 > ```
 >
-> The search ends at 23.446, the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of `mpg`, and the smallest value it finds is 60.763, the [variance](variance-covariance.llms.md#def-variance) of `mpg` over these cars. This matches [Corollary 3](#cor-best-constant): the best [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) under [squared error](#def-squared-error-loss) is the [mean](expectation.llms.md#def-expectation), and its [expected squared error](#def-squared-error-risk) is the variance.
+> The search ends at 23.446, the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of `mpg`, and the smallest value it finds is 60.763, the [variance](variance-covariance.llms.md#def-variance) of `mpg` over these cars. This matches [Corollary 3](#cor-best-constant): the best [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) under [squared error](#def-squared-error-loss) is the [mean](expectation.llms.md#def-expectation), and its [expected squared error](#def-squared-error-risk) is the variance.
 
 # 3 Independent noise plus a random variable
 
@@ -854,7 +854,7 @@ Because the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) 
 
 > **NOTE:**
 >
-> **Proposition 2 (A prediction function’s error is its gap from the conditional mean plus the noise)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable) with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$, let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$, and let $m$ be any [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of a value of $X$. Then the error $Y- {m\mathopen{}\left(X\right)\mathclose{}}$ of $m$ is its gap ${\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}$ from the conditional mean plus the noise:
+> **Proposition 2 (A prediction function’s error is its gap from the conditional mean plus the noise)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable) with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$, let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$, and let $m$ be any [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a value of $X$. Then the error $Y- {m\mathopen{}\left(X\right)\mathclose{}}$ of $m$ is its gap ${\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}$ from the conditional mean plus the noise:
 >
 > $$Y- {m\mathopen{}\left(X\right)\mathclose{}} = {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + \varepsilon
 > \tag{4}$$
@@ -894,7 +894,7 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 
 > **NOTE:**
 >
-> **Exercise 7 (The conditional distribution of the noise)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable), with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$ at each value $x$ of $X$, and let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$, and fix a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\varepsilon$.
+> **Exercise 7 (The conditional distribution of the noise)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable), with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$ at each value $x$ of $X$, and let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$, and fix a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\varepsilon$.
 >
 > Find ${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}}$ as a [conditional probability](probability-basics.llms.md#def-conditional-prob) about $Y$ alone.
 
@@ -917,20 +917,20 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 
 > **NOTE:**
 >
-> **Theorem 5 (The noise’s conditional distribution is the outcome’s, shifted by the mean)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable) with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$, and let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$. Then, given any value $x$ of $X$, the noise has the same [conditional distribution](random-variables.llms.md#def-cond-distribution) as the [outcome](#def-outcome) shifted down by its conditional mean ${\mu\mathopen{}\left(x\right)\mathclose{}}$: the [probability](probability-basics.llms.md#def-probability) ${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}}$ that the noise is at most a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\varepsilon$ equals the probability ${{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}$ that the outcome is at most ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$,
+> **Theorem 5 (The noise’s conditional distribution is the outcome’s, shifted by the mean)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable) with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$, and let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$. Then, given any value $x$ of $X$, the noise has the same [conditional distribution](random-variables.llms.md#def-cond-distribution) as the [outcome](#def-outcome) shifted down by its conditional mean ${\mu\mathopen{}\left(x\right)\mathclose{}}$: the [probability](probability-basics.llms.md#def-probability) ${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}}$ that the noise is at most a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\varepsilon$ equals the probability ${{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}$ that the outcome is at most ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$,
 >
 > $${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}} = {{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}
 > \tag{7}$$
 >
-> Reading [Equation 7](#eq-noise-shift) from right to left gives the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse): the outcome’s conditional distribution function at $y$ is the noise’s at $y- {\mu\mathopen{}\left(x\right)\mathclose{}}$.
+> Reading [Equation 7](#eq-noise-shift) from right to left gives the [converse](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse): the outcome’s conditional distribution function at $y$ is the noise’s at $y- {\mu\mathopen{}\left(x\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> *Proof*. Substituting the definition of the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise), the [event](probability-basics.llms.md#def-event) $\{\varepsilon\le \varepsilon\}$ is the event $\{Y- {\mu\mathopen{}\left(X\right)\mathclose{}} \le \varepsilon\}$. Given $X= x$, ${\mu\mathopen{}\left(X\right)\mathclose{}}$ is the constant ${\mu\mathopen{}\left(x\right)\mathclose{}}$. Adding this constant to both sides turns the event into $\{Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon\}$, which gives [Equation 7](#eq-noise-shift). Each step is an equivalence, so the same steps in reverse prove the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse), with $y= {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$. These steps are the solution to [Exercise 7](#exr-noise-distribution-shift), worked in [Solution 7](#sol-noise-distribution-shift).
+> *Proof*. Substituting the definition of the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise), the [event](probability-basics.llms.md#def-event) $\{\varepsilon\le \varepsilon\}$ is the event $\{Y- {\mu\mathopen{}\left(X\right)\mathclose{}} \le \varepsilon\}$. Given $X= x$, ${\mu\mathopen{}\left(X\right)\mathclose{}}$ is the constant ${\mu\mathopen{}\left(x\right)\mathclose{}}$. Adding this constant to both sides turns the event into $\{Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon\}$, which gives [Equation 7](#eq-noise-shift). Each step is an equivalence, so the same steps in reverse prove the [converse](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse), with $y= {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$. These steps are the solution to [Exercise 7](#exr-noise-distribution-shift), worked in [Solution 7](#sol-noise-distribution-shift).
 
 > **NOTE:**
 >
-> **Example 25 (A Gaussian outcome has Gaussian noise)** Let ${\mu\mathopen{}\left(x\right)\mathclose{}} = 1 + 2x$, and suppose that given $X= x$ the [outcome](#def-outcome) $Y$ has the [Gaussian distribution](random-variables.llms.md#def-normal) ${\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}$. By [Theorem 5](#thm-noise-distribution-shift), the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise)’s [conditional distribution](random-variables.llms.md#def-cond-distribution) function at $\varepsilon$ is the outcome’s at ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$, which is the [standard Gaussian distribution](random-variables.llms.md#def-normal) function at $\varepsilon$ for every $x$. So the noise has the [standard Gaussian distribution](random-variables.llms.md#def-normal) given every value of $X$. Conversely, if the noise has that [distribution](random-variables.llms.md#def-distribution) given every value of $X$, then the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) in [Theorem 5](#thm-noise-distribution-shift) says $Y= {\mu\mathopen{}\left(X\right)\mathclose{}} + \varepsilon$ has the distribution ${\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}$ given $X= x$, because adding the constant ${\mu\mathopen{}\left(x\right)\mathclose{}}$ moves the mean of a [Gaussian distribution](random-variables.llms.md#def-normal) and leaves its [variance](variance-covariance.llms.md#def-variance) unchanged.
+> **Example 25 (A Gaussian outcome has Gaussian noise)** Let ${\mu\mathopen{}\left(x\right)\mathclose{}} = 1 + 2x$, and suppose that given $X= x$ the [outcome](#def-outcome) $Y$ has the [Gaussian distribution](random-variables.llms.md#def-normal) ${\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}$. By [Theorem 5](#thm-noise-distribution-shift), the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise)’s [conditional distribution](random-variables.llms.md#def-cond-distribution) function at $\varepsilon$ is the outcome’s at ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$, which is the [standard Gaussian distribution](random-variables.llms.md#def-normal) function at $\varepsilon$ for every $x$. So the noise has the [standard Gaussian distribution](random-variables.llms.md#def-normal) given every value of $X$. Conversely, if the noise has that [distribution](random-variables.llms.md#def-distribution) given every value of $X$, then the [converse](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse) in [Theorem 5](#thm-noise-distribution-shift) says $Y= {\mu\mathopen{}\left(X\right)\mathclose{}} + \varepsilon$ has the distribution ${\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}$ given $X= x$, because adding the constant ${\mu\mathopen{}\left(x\right)\mathclose{}}$ moves the mean of a [Gaussian distribution](random-variables.llms.md#def-normal) and leaves its [variance](variance-covariance.llms.md#def-variance) unchanged.
 >
 > So each assumption implies the other. [Figure 2](#fig-noise-distribution-shift) shows the shift.
 >

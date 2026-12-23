@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:23:31 (PST)
+Last modified: 2026-12-23 07:56:39 (PST)
 
 > **NOTE:**
 >
@@ -70,7 +70,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Origin and cylinder count in the Auto data)** In the Auto data of [the random experiment](probability-basics.llms.md#exm-random-experiment), pick a car model [at random](probability-basics.llms.md#def-random-choice), and let $X_1$ indicate that it is American (`origin == 1` in the data) and $X_2$ indicate that it has four cylinders. By [Theorem 1](#thm-indpt-pmf), $X_1 \perp\!\!\!\perp X_2$ [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) the [joint PMF](random-variables.llms.md#def-joint-pmf) factors: $\mathbb{P}(X_1 = x_1, X_2 = x_2) = \mathbb{P}(X_1 = x_1)\,\mathbb{P}(X_2 = x_2)$ for every pair of values $(x_1, x_2)$. Here are the two sides of that equation for the pair of values $(1, 1)$, with the factors on the right being [marginal](random-variables.llms.md#def-marginal) [PMFs](random-variables.llms.md#def-pmf):
+> **Example 2 (Origin and cylinder count in the Auto data)** In the Auto data of [the random experiment](probability-basics.llms.md#exm-random-experiment), pick a car model [at random](probability-basics.llms.md#def-random-choice), and let $X_1$ indicate that it is American (`origin == 1` in the data) and $X_2$ indicate that it has four cylinders. By [Theorem 1](#thm-indpt-pmf), $X_1 \perp\!\!\!\perp X_2$ [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [joint PMF](random-variables.llms.md#def-joint-pmf) factors: $\mathbb{P}(X_1 = x_1, X_2 = x_2) = \mathbb{P}(X_1 = x_1)\,\mathbb{P}(X_2 = x_2)$ for every pair of values $(x_1, x_2)$. Here are the two sides of that equation for the pair of values $(1, 1)$, with the factors on the right being [marginal](random-variables.llms.md#def-marginal) [PMFs](random-variables.llms.md#def-pmf):
 >
 > Show code
 >
@@ -170,7 +170,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 > \end{aligned}
 > \tag{1}$$
 >
-> This [event](probability-basics.llms.md#def-event) holds $6$ of the $36$ [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) of rolls ([Figure 2](#fig-indpt-functions)). The first three steps work for the other three pairs of values too, with the set ${\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ for $Y_1 = 0$ and the set ${\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$ for $Y_2 = 0$. So the [joint PMF](random-variables.llms.md#def-joint-pmf) factors at every pair of values, and $Y_1 \perp\!\!\!\perp Y_2$ by [Theorem 1](#thm-indpt-pmf).
+> This [event](probability-basics.llms.md#def-event) holds $6$ of the $36$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls ([Figure 2](#fig-indpt-functions)). The first three steps work for the other three pairs of values too, with the set ${\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ for $Y_1 = 0$ and the set ${\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$ for $Y_2 = 0$. So the [joint PMF](random-variables.llms.md#def-joint-pmf) factors at every pair of values, and $Y_1 \perp\!\!\!\perp Y_2$ by [Theorem 1](#thm-indpt-pmf).
 >
 > > **NOTE:**
 > >
@@ -235,18 +235,18 @@ Last modified: 2026-12-23 06:23:31 (PST)
 > >
 > > [![A six by six grid of the pairs of rolls, with the first roll on the horizontal axis and the second roll on the vertical axis. The six pairs with a first roll of 2, 4 or 6 and a second roll of 5 or 6 are filled vermilion squares. The other thirty pairs are open gray circles.](independence_files/figure-html/indpt-functions-r-3.png)](independence_files/figure-html/indpt-functions-r-3.png "Figure 2: The pairs of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least 5: every one of the 3 even first rolls goes with every one of the 2 high second rolls.")
 > >
-> > Figure 2: The [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least $5$: every one of the $3$ even first rolls goes with every one of the $2$ high second rolls.
+> > Figure 2: The [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least $5$: every one of the $3$ even first rolls goes with every one of the $2$ high second rolls.
 
 > **NOTE:**
 >
-> **Theorem 3 (Functions of separate independent random variables are independent)** Let $X_1, \ldots, X_n$ be [independent](#def-indpt) [random variables](random-variables.llms.md#def-random-variable), and let $g_1, \ldots, g_n$ be [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) from $\mathbb{R}$ to $\mathbb{R}$. Then the random variables $g_1(X_1), \ldots, g_{n}(X_{n})$ are independent: [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) sets of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $A_1, \ldots, A_n$,
+> **Theorem 3 (Functions of separate independent random variables are independent)** Let $X_1, \ldots, X_n$ be [independent](#def-indpt) [random variables](random-variables.llms.md#def-random-variable), and let $g_1, \ldots, g_n$ be [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from $\mathbb{R}$ to $\mathbb{R}$. Then the random variables $g_1(X_1), \ldots, g_{n}(X_{n})$ are independent: [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) sets of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $A_1, \ldots, A_n$,
 >
 > $$\Pr(g_1(X_1) \in A_1, \ldots, g_{n}(X_{n}) \in A_{n}) = \prod_{i=1}^n{\Pr(g_{i}(X_{i}) \in A_{i})}
 > \tag{2}$$
 
 > **NOTE:**
 >
-> *Proof*. The number $g_{i}(X_{i})$ is in $A_{i}$ exactly when $X_{i}$ is in the [preimage](https://morrison-lab.github.io/mcs/functions.html#def-preimage) ${{g_{i}}^{-1}\mathopen{}\left(A_{i}\right)\mathclose{}}$, the set of numbers that $g_{i}$ sends into $A_{i}$. Apply [Definition 1](#def-indpt) to the sets ${{g_1}^{-1}\mathopen{}\left(A_1\right)\mathclose{}}, \ldots, {{g_{n}}^{-1}\mathopen{}\left(A_{n}\right)\mathclose{}}$:
+> *Proof*. The number $g_{i}(X_{i})$ is in $A_{i}$ exactly when $X_{i}$ is in the [preimage](https://morrison-lab.github.io/mcs/chapters/functions.html#def-preimage) ${{g_{i}}^{-1}\mathopen{}\left(A_{i}\right)\mathclose{}}$, the set of numbers that $g_{i}$ sends into $A_{i}$. Apply [Definition 1](#def-indpt) to the sets ${{g_1}^{-1}\mathopen{}\left(A_1\right)\mathclose{}}, \ldots, {{g_{n}}^{-1}\mathopen{}\left(A_{n}\right)\mathclose{}}$:
 >
 > $$\begin{aligned}
 > \Pr(g_1(X_1) \in A_1, \ldots, g_{n}(X_{n}) \in A_{n})
@@ -263,7 +263,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 >
 > **Example 4 (Fuel use of two randomly chosen cars)** Pick two car models from the Auto data of [the random experiment](probability-basics.llms.md#exm-random-experiment), each [at random](probability-basics.llms.md#def-random-choice) from the whole list, so that the two picks are [independent](#def-indpt). Let $X_1$ and $X_2$ be their fuel economies in miles per gallon. Their fuel use, in gallons per 100 miles, is $100 / X_1$ and $100 / X_2$.
 >
-> Each is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of one pick only, so $100 / X_1 \perp\!\!\!\perp 100 / X_2$ by [Theorem 3](#thm-indpt-functions). That result says nothing about two quantities computed from the same pick: $X_1$ and $100 / X_1$ are not independent, because the first determines the second.
+> Each is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of one pick only, so $100 / X_1 \perp\!\!\!\perp 100 / X_2$ by [Theorem 3](#thm-indpt-functions). That result says nothing about two quantities computed from the same pick: $X_1$ and $100 / X_1$ are not independent, because the first determines the second.
 
 > **NOTE:**
 >
@@ -275,15 +275,15 @@ Last modified: 2026-12-23 06:23:31 (PST)
 >
 > *Solution 2*. Yes, both are $1/8$.
 >
-> The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{Y_1 = 1, Y_2 = 2\right\}\mathclose{}}$ contains two of the $16$ equally likely [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of flips: heads, tails, heads, heads, and tails, heads, heads, heads. So $\mathbb{P}(Y_1 = 1, Y_2 = 2) = 2/16 = 1/8$.
+> The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{Y_1 = 1, Y_2 = 2\right\}\mathclose{}}$ contains two of the $16$ equally likely [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of flips: heads, tails, heads, heads, and tails, heads, heads, heads. So $\mathbb{P}(Y_1 = 1, Y_2 = 2) = 2/16 = 1/8$.
 >
-> For the first two flips, $2$ of $4$ equally likely [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) have one head, so $\mathbb{P}(Y_1 = 1) = 1/2$. For the last two flips, $1$ of $4$ equally likely pairs has two heads, so $\mathbb{P}(Y_2 = 2) = 1/4$. Together, $\mathbb{P}(Y_1 = 1)\,\mathbb{P}(Y_2 = 2) = \tfrac{1}{2} \cdot\tfrac{1}{4} = \tfrac{1}{8}$, the same as the [joint PMF](random-variables.llms.md#def-joint-pmf) at $(1, 2)$.
+> For the first two flips, $2$ of $4$ equally likely [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) have one head, so $\mathbb{P}(Y_1 = 1) = 1/2$. For the last two flips, $1$ of $4$ equally likely pairs has two heads, so $\mathbb{P}(Y_2 = 2) = 1/4$. Together, $\mathbb{P}(Y_1 = 1)\,\mathbb{P}(Y_2 = 2) = \tfrac{1}{2} \cdot\tfrac{1}{4} = \tfrac{1}{8}$, the same as the [joint PMF](random-variables.llms.md#def-joint-pmf) at $(1, 2)$.
 >
 > Each of the $2$ results with $Y_1 = 1$ goes with the $1$ result with $Y_2 = 2$, so the count for the event is $2 \cdot 1$.
 
 > **NOTE:**
 >
-> **Theorem 4 (Functions of separate groups of independent random variables are independent)** Let $X_1, \ldots, X_n$ be [independent](#def-indpt) [discrete random variables](random-variables.llms.md#def-discrete-rv), and split them into a first group $X_1, \ldots, X_{m}$ and a second group $X_{m+1}, \ldots, X_{n}$, each with at least one variable. Let $g_1$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) from $\mathbb{R}^{m}$ to $\mathbb{R}$, let $g_2$ be a function from $\mathbb{R}^{n-m}$ to $\mathbb{R}$, and let
+> **Theorem 4 (Functions of separate groups of independent random variables are independent)** Let $X_1, \ldots, X_n$ be [independent](#def-indpt) [discrete random variables](random-variables.llms.md#def-discrete-rv), and split them into a first group $X_1, \ldots, X_{m}$ and a second group $X_{m+1}, \ldots, X_{n}$, each with at least one variable. Let $g_1$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from $\mathbb{R}^{m}$ to $\mathbb{R}$, let $g_2$ be a function from $\mathbb{R}^{n-m}$ to $\mathbb{R}$, and let
 >
 > $$\begin{aligned}
 > Y_1 &\stackrel{\text{def}}{=}g_1(X_1, \ldots, X_{m}) \\
@@ -291,14 +291,14 @@ Last modified: 2026-12-23 06:23:31 (PST)
 > \end{aligned}
 > \tag{4}$$
 >
-> Then $Y_1$ and $Y_2$ are independent: [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $y_1$ and $y_2$,
+> Then $Y_1$ and $Y_2$ are independent: [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $y_1$ and $y_2$,
 >
 > $$\mathbb{P}(Y_1 = y_1, Y_2 = y_2) = \mathbb{P}(Y_1 = y_1)\,\mathbb{P}(Y_2 = y_2)
 > \tag{5}$$
 
 > **NOTE:**
 >
-> *Proof*. **Each group is [independent](#def-indpt) on its own.** Let $A_1, \ldots, A_n$ be sets of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), with $A_{i} = \mathbb{R}$ for every $i> m$. Then $\Pr(X_{i} \in A_{i}) = 1$ for every $i> m$, so [Definition 1](#def-indpt) gives
+> *Proof*. **Each group is [independent](#def-indpt) on its own.** Let $A_1, \ldots, A_n$ be sets of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), with $A_{i} = \mathbb{R}$ for every $i> m$. Then $\Pr(X_{i} \in A_{i}) = 1$ for every $i> m$, so [Definition 1](#def-indpt) gives
 >
 > $$\Pr(X_1 \in A_1, \ldots, X_{m} \in A_{m}) = \prod_{i=1}^{m} \Pr(X_{i} \in A_{i})
 > \tag{6}$$
@@ -313,7 +313,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 > \end{aligned}
 > \tag{7}$$
 >
-> Each [range](random-variables.llms.md#def-range) $\mathcal{R}(X_{i})$ is [countable](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countable-set), so $C_1$ and $C_2$ are countable. The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{Y_1 = y_1, Y_2 = y_2\right\}\mathclose{}}$ is the [union](https://morrison-lab.github.io/mcs/sets.html#def-union) of the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events ${\mathopen{}\left\{X_1=x_1, \ldots, X_n = x_n\right\}\mathclose{}}$ with $(x_1, \ldots, x_{m}) \in C_1$ and $(x_{m+1}, \ldots, x_{n}) \in C_2$, so [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity) turns its [probability](probability-basics.llms.md#def-probability) into a [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum):
+> Each [range](random-variables.llms.md#def-range) $\mathcal{R}(X_{i})$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set), so $C_1$ and $C_2$ are countable. The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{Y_1 = y_1, Y_2 = y_2\right\}\mathclose{}}$ is the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events ${\mathopen{}\left\{X_1=x_1, \ldots, X_n = x_n\right\}\mathclose{}}$ with $(x_1, \ldots, x_{m}) \in C_1$ and $(x_{m+1}, \ldots, x_{n}) \in C_2$, so [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity) turns its [probability](probability-basics.llms.md#def-probability) into a [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum):
 >
 > $$\begin{aligned}
 > &\mathbb{P}(Y_1 = y_1, Y_2 = y_2) \\

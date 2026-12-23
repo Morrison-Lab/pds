@@ -422,76 +422,6 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average"
   },
   {
-   "id": "mcs/functions#def-argument",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-argument",
-   "kind": "def",
-   "title": "argument",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-argument"
-  },
-  {
-   "id": "mcs/functions#def-countable-set",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-countable-set",
-   "kind": "def",
-   "title": "countable set",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-countable-set"
-  },
-  {
-   "id": "mcs/functions#def-function",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-function",
-   "kind": "def",
-   "title": "function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-function"
-  },
-  {
-   "id": "mcs/functions#def-inverse-function",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-inverse-function",
-   "kind": "def",
-   "title": "inverse function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-inverse-function"
-  },
-  {
-   "id": "mcs/functions#def-preimage",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-preimage",
-   "kind": "def",
-   "title": "preimage",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-preimage"
-  },
-  {
-   "id": "mcs/number-systems#def-integers",
-   "site": "mcs",
-   "page": "number-systems",
-   "div": "def-integers",
-   "kind": "def",
-   "title": "integers",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-integers"
-  },
-  {
-   "id": "mcs/number-systems#def-nonnegative-integers",
-   "site": "mcs",
-   "page": "number-systems",
-   "div": "def-nonnegative-integers",
-   "kind": "def",
-   "title": "nonnegative integers",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-nonnegative-integers"
-  },
-  {
    "id": "mcs/number-systems#def-positive-integer",
    "site": "mcs",
    "page": "number-systems",
@@ -500,36 +430,6 @@
    "title": "positive integer",
    "external": true,
    "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer"
-  },
-  {
-   "id": "mcs/number-systems#def-real-numbers",
-   "site": "mcs",
-   "page": "number-systems",
-   "div": "def-real-numbers",
-   "kind": "def",
-   "title": "real numbers",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers"
-  },
-  {
-   "id": "mcs/number-systems#def-reciprocal",
-   "site": "mcs",
-   "page": "number-systems",
-   "div": "def-reciprocal",
-   "kind": "def",
-   "title": "reciprocal",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-reciprocal"
-  },
-  {
-   "id": "mcs/proof-writing#def-converse",
-   "site": "mcs",
-   "page": "proof-writing",
-   "div": "def-converse",
-   "kind": "def",
-   "title": "converse",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-converse"
   },
   {
    "id": "mcs/proof-writing#def-iff",
@@ -542,46 +442,6 @@
    "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-iff"
   },
   {
-   "id": "mcs/proof-writing#def-universal-quantifier",
-   "site": "mcs",
-   "page": "proof-writing",
-   "div": "def-universal-quantifier",
-   "kind": "def",
-   "title": "universal quantifier",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier"
-  },
-  {
-   "id": "mcs/sets#def-bound",
-   "site": "mcs",
-   "page": "sets",
-   "div": "def-bound",
-   "kind": "def",
-   "title": "bound",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-bound"
-  },
-  {
-   "id": "mcs/sets#def-interval",
-   "site": "mcs",
-   "page": "sets",
-   "div": "def-interval",
-   "kind": "def",
-   "title": "interval",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-interval"
-  },
-  {
-   "id": "mcs/sets#def-open-interval",
-   "site": "mcs",
-   "page": "sets",
-   "div": "def-open-interval",
-   "kind": "def",
-   "title": "open interval",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-open-interval"
-  },
-  {
    "id": "mcs/sets#def-set",
    "site": "mcs",
    "page": "sets",
@@ -590,26 +450,6 @@
    "title": "set",
    "external": true,
    "url": "https://morrison-lab.github.io/mcs/sets.html#def-set"
-  },
-  {
-   "id": "mcs/sets#def-subset",
-   "site": "mcs",
-   "page": "sets",
-   "div": "def-subset",
-   "kind": "def",
-   "title": "subset",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-subset"
-  },
-  {
-   "id": "mcs/sets#def-union",
-   "site": "mcs",
-   "page": "sets",
-   "div": "def-union",
-   "kind": "def",
-   "title": "union",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-union"
   },
   {
    "id": "mds/algebra-basics#def-absolute-value",
@@ -752,14 +592,24 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root"
   },
   {
-   "id": "mds/algebra-exponentials#def-constant-function",
+   "id": "mds/algebra-convexity#def-bounded",
    "site": "mds",
-   "page": "algebra-exponentials",
-   "div": "def-constant-function",
+   "page": "algebra-convexity",
+   "div": "def-bounded",
    "kind": "def",
-   "title": "constant function",
+   "title": "bounded",
    "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function"
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded"
+  },
+  {
+   "id": "mds/algebra-convexity#def-convex-function",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-convex-function",
+   "kind": "def",
+   "title": "convex function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function"
   },
   {
    "id": "mds/algebra-exponentials#def-exponential-function",
@@ -770,16 +620,6 @@
    "title": "exponential function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function"
-  },
-  {
-   "id": "mds/algebra-exponentials#def-infinite-sum",
-   "site": "mds",
-   "page": "algebra-exponentials",
-   "div": "def-infinite-sum",
-   "kind": "def",
-   "title": "infinite sum",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-infinite-sum"
   },
   {
    "id": "mds/algebra-exponentials#def-logarithm",
@@ -800,6 +640,16 @@
    "title": "natural log",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-constant-function",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-constant-function",
+   "kind": "def",
+   "title": "constant function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function"
   },
   {
    "id": "mds/algebra-polynomials#def-even-function",
@@ -840,26 +690,6 @@
    "title": "sequence limit",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit"
-  },
-  {
-   "id": "mds/algebra-sums#def-bounded",
-   "site": "mds",
-   "page": "algebra-sums",
-   "div": "def-bounded",
-   "kind": "def",
-   "title": "bounded",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-bounded"
-  },
-  {
-   "id": "mds/algebra-sums#def-convex-function",
-   "site": "mds",
-   "page": "algebra-sums",
-   "div": "def-convex-function",
-   "kind": "def",
-   "title": "convex function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-convex-function"
   },
   {
    "id": "mds/algebra-sums#def-denominator",
@@ -962,6 +792,26 @@
    "url": "https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure"
   },
   {
+   "id": "mds/calculus-ftc#def-gamma-function",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "def-gamma-function",
+   "kind": "def",
+   "title": "gamma function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function"
+  },
+  {
+   "id": "mds/calculus-ftc#thm-integral-odd-function",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "thm-integral-odd-function",
+   "kind": "thm",
+   "title": "integral odd function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-odd-function"
+  },
+  {
    "id": "mds/calculus-integration#def-continuous",
    "site": "mds",
    "page": "calculus-integration",
@@ -970,16 +820,6 @@
    "title": "continuous",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous"
-  },
-  {
-   "id": "mds/calculus-integration#def-gamma-function",
-   "site": "mds",
-   "page": "calculus-integration",
-   "div": "def-gamma-function",
-   "kind": "def",
-   "title": "gamma function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-gamma-function"
   },
   {
    "id": "mds/calculus-integration#def-integrand",
@@ -1010,16 +850,6 @@
    "title": "riemann sum",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-sum"
-  },
-  {
-   "id": "mds/calculus-integration#thm-integral-odd-function",
-   "site": "mds",
-   "page": "calculus-integration",
-   "div": "thm-integral-odd-function",
-   "kind": "thm",
-   "title": "integral odd function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/calculus-integration.html#thm-integral-odd-function"
   },
   {
    "id": "mds/calculus-integration#thm-riemann-general",
@@ -1200,16 +1030,6 @@
    "title": "sigma algebra closure",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/measures-sigma-algebras.html#thm-sigma-algebra-closure"
-  },
-  {
-   "id": "mds/sets#def-set",
-   "site": "mds",
-   "page": "sets",
-   "div": "def-set",
-   "kind": "def",
-   "title": "set",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/sets.html#def-set"
   },
   {
    "id": "pds/distributions#cor-gamma-exponential",
@@ -4435,7 +4255,7 @@
   ],
   [
    "pds/distributions#def-gamma",
-   "mds/calculus-integration#def-gamma-function"
+   "mds/calculus-ftc#def-gamma-function"
   ],
   [
    "pds/distributions#def-gamma",
@@ -4475,7 +4295,7 @@
   ],
   [
    "pds/distributions#def-nb",
-   "mds/calculus-integration#def-gamma-function"
+   "mds/calculus-ftc#def-gamma-function"
   ],
   [
    "pds/distributions#def-nb",
@@ -4495,15 +4315,7 @@
   ],
   [
    "pds/distributions#def-poisson",
-   "mcs/number-systems#def-nonnegative-integers"
-  ],
-  [
-   "pds/distributions#def-poisson",
    "mds/indicator-functions#def-indicator-function"
-  ],
-  [
-   "pds/distributions#def-poisson",
-   "mds/sets#def-set"
   ],
   [
    "pds/distributions#def-poisson",
@@ -4559,11 +4371,7 @@
   ],
   [
    "pds/distributions#thm-gamma-moments",
-   "mcs/number-systems#def-integers"
-  ],
-  [
-   "pds/distributions#thm-gamma-moments",
-   "mds/calculus-integration#def-gamma-function"
+   "mds/calculus-ftc#def-gamma-function"
   ],
   [
    "pds/distributions#thm-gamma-moments",
@@ -4579,15 +4387,15 @@
   ],
   [
    "pds/distributions#thm-laplace-moments",
+   "mds/calculus-ftc#thm-integral-odd-function"
+  ],
+  [
+   "pds/distributions#thm-laplace-moments",
    "mds/calculus-integration#def-integrand"
   ],
   [
    "pds/distributions#thm-laplace-moments",
    "mds/calculus-integration#def-riemann-integral"
-  ],
-  [
-   "pds/distributions#thm-laplace-moments",
-   "mds/calculus-integration#thm-integral-odd-function"
   ],
   [
    "pds/distributions#thm-laplace-moments",
@@ -4727,7 +4535,7 @@
   ],
   [
    "pds/entropy#cor-entropy-quantization-diverges",
-   "mds/algebra-sums#def-bounded"
+   "mds/algebra-convexity#def-bounded"
   ],
   [
    "pds/entropy#cor-entropy-quantization-diverges",
@@ -4775,22 +4583,6 @@
   ],
   [
    "pds/entropy#def-divergence",
-   "mcs/functions#def-argument"
-  ],
-  [
-   "pds/entropy#def-divergence",
-   "mcs/functions#def-function"
-  ],
-  [
-   "pds/entropy#def-divergence",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "pds/entropy#def-divergence",
-   "mcs/sets#def-set"
-  ],
-  [
-   "pds/entropy#def-divergence",
    "pds/random-variables#def-pmf"
   ],
   [
@@ -4816,10 +4608,6 @@
   [
    "pds/entropy#def-js-divergence",
    "lads/linear-algebra-vectors#def-mean"
-  ],
-  [
-   "pds/entropy#def-js-divergence",
-   "mcs/sets#def-set"
   ],
   [
    "pds/entropy#def-js-divergence",
@@ -4955,10 +4743,6 @@
   ],
   [
    "pds/entropy#prp-log-likelihood-ratio-surprisal",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "pds/entropy#prp-log-likelihood-ratio-surprisal",
    "pds/entropy#def-cross-entropy"
   ],
   [
@@ -4976,14 +4760,6 @@
   [
    "pds/entropy#prp-log-likelihood-ratio-surprisal",
    "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/entropy#thm-cross-entropy-asymmetric",
-   "mcs/functions#def-argument"
-  ],
-  [
-   "pds/entropy#thm-cross-entropy-asymmetric",
-   "mcs/number-systems#def-real-numbers"
   ],
   [
    "pds/entropy#thm-cross-entropy-asymmetric",
@@ -5139,11 +4915,11 @@
   ],
   [
    "pds/entropy#thm-entropy-quantization",
-   "mds/algebra-exponentials#def-constant-function"
+   "mds/algebra-convexity#def-bounded"
   ],
   [
    "pds/entropy#thm-entropy-quantization",
-   "mds/algebra-sums#def-bounded"
+   "mds/algebra-polynomials#def-constant-function"
   ],
   [
    "pds/entropy#thm-entropy-quantization",
@@ -5203,10 +4979,6 @@
   ],
   [
    "pds/entropy#thm-entropy-scaling",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "pds/entropy#thm-entropy-scaling",
    "pds/entropy#def-entropy"
   ],
   [
@@ -5224,10 +4996,6 @@
   [
    "pds/entropy#thm-entropy-scaling",
    "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/entropy#thm-entropy-shift",
-   "mcs/number-systems#def-real-numbers"
   ],
   [
    "pds/entropy#thm-entropy-shift",
@@ -5252,14 +5020,6 @@
   [
    "pds/entropy#thm-js-divergence-bound",
    "lads/linear-algebra-vectors#def-mean"
-  ],
-  [
-   "pds/entropy#thm-js-divergence-bound",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "pds/entropy#thm-js-divergence-bound",
-   "mcs/sets#def-bound"
   ],
   [
    "pds/entropy#thm-js-divergence-bound",
@@ -5287,14 +5047,6 @@
   ],
   [
    "pds/entropy#thm-js-divergence-is-divergence",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "pds/entropy#thm-js-divergence-is-divergence",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "pds/entropy#thm-js-divergence-is-divergence",
    "mds/algebra-sums#def-summation"
   ],
   [
@@ -5312,10 +5064,6 @@
   [
    "pds/entropy#thm-js-divergence-is-divergence",
    "pds/entropy#thm-kl-divergence-nonnegative"
-  ],
-  [
-   "pds/entropy#thm-kl-divergence-cross-entropy",
-   "mcs/number-systems#def-real-numbers"
   ],
   [
    "pds/entropy#thm-kl-divergence-cross-entropy",
@@ -5340,10 +5088,6 @@
   [
    "pds/entropy#thm-kl-divergence-cross-entropy",
    "pds/expectation#thm-linearity-expectation"
-  ],
-  [
-   "pds/entropy#thm-kl-divergence-discrete",
-   "mcs/number-systems#def-real-numbers"
   ],
   [
    "pds/entropy#thm-kl-divergence-discrete",
@@ -5391,10 +5135,6 @@
   ],
   [
    "pds/entropy#thm-tv-distance-half-sum",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "pds/entropy#thm-tv-distance-half-sum",
    "mds/algebra-basics#def-absolute-value"
   ],
   [
@@ -5424,10 +5164,6 @@
   [
    "pds/entropy#thm-tv-distance-metric",
    "lads/linear-algebra-vectors#def-distance-metric"
-  ],
-  [
-   "pds/entropy#thm-tv-distance-metric",
-   "mcs/proof-writing#def-universal-quantifier"
   ],
   [
    "pds/entropy#thm-tv-distance-metric",
@@ -5687,10 +5423,6 @@
   ],
   [
    "pds/expectation#prp-mean-expectation",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "pds/expectation#prp-mean-expectation",
    "pds/expectation#def-expectation"
   ],
   [
@@ -5771,14 +5503,6 @@
   ],
   [
    "pds/expectation#thm-expectation-density",
-   "mcs/functions#def-function"
-  ],
-  [
-   "pds/expectation#thm-expectation-density",
-   "mcs/sets#def-set"
-  ],
-  [
-   "pds/expectation#thm-expectation-density",
    "mds/algebra-basics#def-negative-part"
   ],
   [
@@ -5832,14 +5556,6 @@
   [
    "pds/expectation#thm-linearity-expectation",
    "pds/expectation#thm-lotus"
-  ],
-  [
-   "pds/expectation#thm-lotus",
-   "mcs/functions#def-function"
-  ],
-  [
-   "pds/expectation#thm-lotus",
-   "mcs/functions#def-inverse-function"
   ],
   [
    "pds/expectation#thm-lotus",
@@ -5955,43 +5671,11 @@
   ],
   [
    "pds/independence#thm-indpt-functions",
-   "mcs/functions#def-function"
-  ],
-  [
-   "pds/independence#thm-indpt-functions",
-   "mcs/functions#def-preimage"
-  ],
-  [
-   "pds/independence#thm-indpt-functions",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "pds/independence#thm-indpt-functions",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "pds/independence#thm-indpt-functions",
    "pds/independence#def-indpt"
   ],
   [
    "pds/independence#thm-indpt-functions",
    "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/independence#thm-indpt-groups",
-   "mcs/functions#def-function"
-  ],
-  [
-   "pds/independence#thm-indpt-groups",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "pds/independence#thm-indpt-groups",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "pds/independence#thm-indpt-groups",
-   "mcs/sets#def-union"
   ],
   [
    "pds/independence#thm-indpt-groups",
@@ -6087,7 +5771,7 @@
   ],
   [
    "pds/limit-theorems#lem-hoeffding",
-   "mds/algebra-sums#def-convex-function"
+   "mds/algebra-convexity#def-convex-function"
   ],
   [
    "pds/limit-theorems#lem-hoeffding",
@@ -6387,10 +6071,6 @@
   ],
   [
    "pds/loss-risk#def-prediction-function",
-   "mcs/functions#def-function"
-  ],
-  [
-   "pds/loss-risk#def-prediction-function",
    "pds/loss-risk#def-input"
   ],
   [
@@ -6483,10 +6163,6 @@
   ],
   [
    "pds/loss-risk#prp-prediction-error-gap",
-   "mcs/functions#def-function"
-  ],
-  [
-   "pds/loss-risk#prp-prediction-error-gap",
    "mds/algebra-sums#def-summation"
   ],
   [
@@ -6504,10 +6180,6 @@
   [
    "pds/loss-risk#prp-prediction-error-gap",
    "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/loss-risk#prp-reducible-risk-zero",
-   "mcs/proof-writing#def-iff"
   ],
   [
    "pds/loss-risk#prp-reducible-risk-zero",
@@ -6588,14 +6260,6 @@
   [
    "pds/loss-risk#thm-irreducible-risk-cond-variance",
    "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/loss-risk#thm-noise-distribution-shift",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "pds/loss-risk#thm-noise-distribution-shift",
-   "mcs/proof-writing#def-converse"
   ],
   [
    "pds/loss-risk#thm-noise-distribution-shift",
@@ -7011,10 +6675,6 @@
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-conditional",
-   "mcs/functions#def-function"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-conditional",
    "pds/multivariate-gaussian#def-mvn"
   ],
   [
@@ -7048,10 +6708,6 @@
   [
    "pds/multivariate-gaussian#thm-mvn-density-precision",
    "lads/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-density-precision",
-   "mcs/number-systems#def-reciprocal"
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-density-precision",
@@ -7327,10 +6983,6 @@
   ],
   [
    "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "mcs/proof-writing#def-iff"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
    "pds/independence#def-cind-continuous"
   ],
   [
@@ -7383,10 +7035,6 @@
   ],
   [
    "pds/multivariate-gaussian#thm-vcov-zero-indpt",
-   "mcs/proof-writing#def-iff"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-vcov-zero-indpt",
    "pds/independence#def-indpt"
   ],
   [
@@ -7407,10 +7055,6 @@
   ],
   [
    "pds/point-masses#def-point-mass",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "pds/point-masses#def-point-mass",
    "mds/indicator-functions#def-indicator-function"
   ],
   [
@@ -7428,10 +7072,6 @@
   [
    "pds/point-masses#def-point-mass",
    "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/point-masses#thm-discrete-point-masses",
-   "mcs/sets#def-union"
   ],
   [
    "pds/point-masses#thm-discrete-point-masses",
@@ -7464,10 +7104,6 @@
   [
    "pds/point-masses#thm-discrete-point-masses",
    "pds/random-variables#def-range"
-  ],
-  [
-   "pds/point-masses#thm-point-probability-no-density",
-   "mcs/number-systems#def-real-numbers"
   ],
   [
    "pds/point-masses#thm-point-probability-no-density",
@@ -7747,10 +7383,6 @@
   ],
   [
    "pds/probability-basics#thm-chain-rule-events",
-   "mcs/sets#def-set"
-  ],
-  [
-   "pds/probability-basics#thm-chain-rule-events",
    "pds/probability-basics#def-conditional-prob"
   ],
   [
@@ -7816,10 +7448,6 @@
   [
    "pds/probability-basics#thm-total-prob",
    "pds/probability-basics#def-partition"
-  ],
-  [
-   "pds/probability-basics#thm-total-prob-1",
-   "mcs/sets#def-union"
   ],
   [
    "pds/probability-basics#thm-total-prob-1",
@@ -8095,10 +7723,6 @@
   ],
   [
    "pds/random-variables#def-kernel",
-   "mcs/functions#def-function"
-  ],
-  [
-   "pds/random-variables#def-kernel",
    "pds/random-variables#def-pdf"
   ],
   [
@@ -8191,10 +7815,6 @@
   ],
   [
    "pds/random-variables#def-uniform",
-   "mcs/sets#def-interval"
-  ],
-  [
-   "pds/random-variables#def-uniform",
    "pds/random-variables#def-distribution"
   ],
   [
@@ -8224,18 +7844,6 @@
   [
    "pds/random-variables#prp-density-limit-right-derivative",
    "pds/random-variables#thm-density-limit"
-  ],
-  [
-   "pds/random-variables#prp-pmf-density-counting",
-   "mcs/functions#def-countable-set"
-  ],
-  [
-   "pds/random-variables#prp-pmf-density-counting",
-   "mcs/sets#def-subset"
-  ],
-  [
-   "pds/random-variables#prp-pmf-density-counting",
-   "mcs/sets#def-union"
   ],
   [
    "pds/random-variables#prp-pmf-density-counting",
@@ -8739,19 +8347,11 @@
   ],
   [
    "pds/variance-covariance#def-cond-cov",
-   "mcs/functions#def-function"
-  ],
-  [
-   "pds/variance-covariance#def-cond-cov",
    "pds/random-variables#def-random-variable"
   ],
   [
    "pds/variance-covariance#def-cond-cov",
    "pds/variance-covariance#def-cov"
-  ],
-  [
-   "pds/variance-covariance#def-cond-variance",
-   "mcs/functions#def-function"
   ],
   [
    "pds/variance-covariance#def-cond-variance",
@@ -8828,14 +8428,6 @@
   [
    "pds/variance-covariance#def-homosked",
    "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/variance-covariance#def-mgf",
-   "mcs/functions#def-function"
-  ],
-  [
-   "pds/variance-covariance#def-mgf",
-   "mcs/number-systems#def-real-numbers"
   ],
   [
    "pds/variance-covariance#def-mgf",
@@ -8971,10 +8563,6 @@
   ],
   [
    "pds/variance-covariance#thm-indpt-uncorrelated",
-   "mcs/functions#def-function"
-  ],
-  [
-   "pds/variance-covariance#thm-indpt-uncorrelated",
    "mds/algebra-basics#def-absolute-value"
   ],
   [
@@ -9019,19 +8607,11 @@
   ],
   [
    "pds/variance-covariance#thm-mgf-moments",
-   "mcs/number-systems#def-positive-integer"
-  ],
-  [
-   "pds/variance-covariance#thm-mgf-moments",
-   "mcs/sets#def-open-interval"
-  ],
-  [
-   "pds/variance-covariance#thm-mgf-moments",
    "mds/algebra-basics#def-absolute-value"
   ],
   [
    "pds/variance-covariance#thm-mgf-moments",
-   "mds/algebra-exponentials#def-infinite-sum"
+   "mds/algebra-polynomials#def-infinite-sum"
   ],
   [
    "pds/variance-covariance#thm-mgf-moments",
@@ -9056,10 +8636,6 @@
   [
    "pds/variance-covariance#thm-mgf-moments",
    "pds/variance-covariance#def-moment"
-  ],
-  [
-   "pds/variance-covariance#thm-mgf-sum",
-   "mcs/functions#def-function"
   ],
   [
    "pds/variance-covariance#thm-mgf-sum",
@@ -9139,7 +8715,7 @@
   ],
   [
    "pds/variance-covariance#thm-variance-shift",
-   "mds/algebra-exponentials#def-constant-function"
+   "mds/algebra-polynomials#def-constant-function"
   ],
   [
    "pds/variance-covariance#thm-variance-shift",

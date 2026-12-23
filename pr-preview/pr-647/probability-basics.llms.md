@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:23:31 (PST)
+Last modified: 2026-12-23 07:56:39 (PST)
 
 # 1 Defining probabilities
 
@@ -101,7 +101,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> *Remark*. When $\Omega$ is uncountable, such as an interval of real numbers, only the subsets in a designated $\sigma$-algebra $\mathcal{S}$ on $\Omega$ count as events (some sources call a $\sigma$-algebra a **Borel field** [\[7\]](#ref-CaseBerg01), Def. 1.2.1); every set that arises in these notes is in $\mathcal{S}$. When $\Omega$ is [finite](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) or [countably infinite](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countably-infinite), every subset of $\Omega$ can be an event, because the collection of all subsets of $\Omega$ is a $\sigma$-algebra ([all subsets form a](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#thm-power-set-sigma-algebra) $\sigma$-algebra), as in $\sigma$-algebras for die rolls.
+> *Remark*. When $\Omega$ is uncountable, such as an interval of real numbers, only the subsets in a designated $\sigma$-algebra $\mathcal{S}$ on $\Omega$ count as events (some sources call a $\sigma$-algebra a **Borel field** [\[7\]](#ref-CaseBerg01), Def. 1.2.1); every set that arises in these notes is in $\mathcal{S}$. When $\Omega$ is [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) or [countably infinite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countably-infinite), every subset of $\Omega$ can be an event, because the collection of all subsets of $\Omega$ is a $\sigma$-algebra ([all subsets form a](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#thm-power-set-sigma-algebra) $\sigma$-algebra), as in $\sigma$-algebras for die rolls.
 
 > **NOTE:**
 >
@@ -145,7 +145,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> **Proposition 1 (The complement of an event is a set difference)** For any [event](#def-event) $A$, its [complement](#def-complement) $\neg A$ is the [set difference](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set-difference) ${\Omega \setminus A}$:
+> **Proposition 1 (The complement of an event is a set difference)** For any [event](#def-event) $A$, its [complement](#def-complement) $\neg A$ is the [set difference](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-set-difference) ${\Omega \setminus A}$:
 >
 > $$\neg A = {\Omega \setminus A}$$
 
@@ -161,7 +161,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (A complement as a set difference)** For the fair die in [Example 8](#exm-sample-space), the [sample space](#def-sample-space) is $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$. For the [event](#def-event) $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ in [Example 9](#exm-event), the [set difference](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set-difference) is ${\Omega \setminus A} = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, which is the [complement](#def-complement) $\neg A$ in [Example 12](#exm-complement).
+> **Example 13 (A complement as a set difference)** For the fair die in [Example 8](#exm-sample-space), the [sample space](#def-sample-space) is $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$. For the [event](#def-event) $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ in [Example 9](#exm-event), the [set difference](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-set-difference) is ${\Omega \setminus A} = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, which is the [complement](#def-complement) $\neg A$ in [Example 12](#exm-complement).
 
 > **NOTE:**
 >
@@ -173,7 +173,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> *Remark*. The math notes define the same property for sets in general, as [pairwise disjoint](https://morrison-lab.github.io/mds/sets.html#def-pairwise-disjoint).
+> *Remark*. The math notes define the same property for sets in general, as [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint).
 
 > **NOTE:**
 >
@@ -204,7 +204,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The sample space $\Omega$ is an event ([Lemma 1](#lem-sample-space-event)), so a partition of it is defined. By [Proposition 1](#prp-complement-set-difference), the [complement](#def-complement) $\neg A$ is the [set difference](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set-difference) ${\Omega \setminus A}$, which is an event because the events are closed under complements in $\Omega$, by the complement requirement of a $\sigma$-algebra. The events $A$ and $\neg A$ are mutually exclusive, because $\neg A$ contains only elements not in $A$. Their union is $\Omega$, because each element of $\Omega$ is either in $A$ or not in $A$.
+> *Proof*. The sample space $\Omega$ is an event ([Lemma 1](#lem-sample-space-event)), so a partition of it is defined. By [Proposition 1](#prp-complement-set-difference), the [complement](#def-complement) $\neg A$ is the [set difference](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-set-difference) ${\Omega \setminus A}$, which is an event because the events are closed under complements in $\Omega$, by the complement requirement of a $\sigma$-algebra. The events $A$ and $\neg A$ are mutually exclusive, because $\neg A$ contains only elements not in $A$. Their union is $\Omega$, because each element of $\Omega$ is either in $A$ or not in $A$.
 
 > **NOTE:**
 >
@@ -334,7 +334,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By [Proposition 2](#prp-complement-partition), the [events](#def-event) $A$ and $\neg A$ are a [partition](#def-partition) of $\Omega$, so they are disjoint, and their [union](https://morrison-lab.github.io/mcs/sets.html#def-union) is $\Omega$.
+> *Proof*. By [Proposition 2](#prp-complement-partition), the [events](#def-event) $A$ and $\neg A$ are a [partition](#def-partition) of $\Omega$, so they are disjoint, and their [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is $\Omega$.
 >
 > $$\begin{aligned}
 > \Pr(A) + \Pr(\neg A)
@@ -564,7 +564,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 > }^{{\operatorname{logit}\mathopen{}\left\{\mathbb{P}(A)\right\}\mathclose{}}}
 > \eta$$
 >
-> Figure 1: The [probability](#def-probability) $\mathbb{P}(A)$, [odds](#def-odds) $\omega$, and [log-odds](#def-log-odds) $\eta$ of an [event](#def-event) $A$. The upper arrows convert each quantity into the next, and the lower arrows convert back. Composing the two upper arrows gives the [logit](#def-log-odds), which takes $\mathbb{P}(A)$ to $\eta$; composing the two lower arrows gives the [expit](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function), also called the logistic function, which takes $\eta$ back to $\mathbb{P}(A)$.
+> Figure 1: The [probability](#def-probability) $\mathbb{P}(A)$, [odds](#def-odds) $\omega$, and [log-odds](#def-log-odds) $\eta$ of an [event](#def-event) $A$. The upper arrows convert each quantity into the next, and the lower arrows convert back. Composing the two upper arrows gives the [logit](#def-log-odds), which takes $\mathbb{P}(A)$ to $\eta$; composing the two lower arrows gives the [expit](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), also called the logistic function, which takes $\eta$ back to $\mathbb{P}(A)$.
 
 # 3 Conditional probability
 
@@ -643,7 +643,7 @@ Last modified: 2026-12-23 06:23:31 (PST)
 > \end{aligned}
 > \tag{2}$$
 >
-> Each [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $A_1 \cap \dots \cap A_{i-1}$ with $i \le n - 1$ contains $B$, so its [probability](#def-probability) is at least $\Pr(B) > 0$, and the statement for $n - 1$ events expands $\Pr(B)$.
+> Each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A_1 \cap \dots \cap A_{i-1}$ with $i \le n - 1$ contains $B$, so its [probability](#def-probability) is at least $\Pr(B) > 0$, and the statement for $n - 1$ events expands $\Pr(B)$.
 
 > **NOTE:**
 >
