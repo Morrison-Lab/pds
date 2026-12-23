@@ -20,6 +20,6 @@ Low values of $\fnRvar_1$ make low values of rolls $4$ and $5$ more likely,
 so $\fnRvar_1$ and $\fnRvar_3$ are not independent.
 @fig-indpt-groups compares the two cases.
 
-{{< include pds/_subfiles/_fig-indpt-groups.qmd >}}
+{{< include /pds/_subfiles/_fig-indpt-groups.qmd >}}
 
 :::

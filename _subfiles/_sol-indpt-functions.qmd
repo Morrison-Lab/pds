@@ -29,6 +29,6 @@ and the set $\set{1, 2, 3, 4}$ for $\fnRvar_2 = 0$.
 So the [joint PMF](random-variables.qmd#def-joint-pmf) factors at every pair of values,
 and $\fnRvar_1 \ind \fnRvar_2$ by @thm-indpt-pmf.
 
-{{< include pds/_subfiles/_fig-indpt-functions.qmd >}}
+{{< include /pds/_subfiles/_fig-indpt-functions.qmd >}}
 
 :::
