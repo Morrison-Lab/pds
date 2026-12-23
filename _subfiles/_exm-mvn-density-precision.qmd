@@ -41,11 +41,14 @@ and the density is $1 / (0.6 \cd 2\pi)$, the peak value that @exm-mvn-bivariate 
 Written with the concentration matrix, the density needs no [matrix inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse),
 because $\concmat$ appears in the density as it is.
 
-@fig-mvn-density-precision marks $\vx = \vzero$ and $\vx = \tp{(1, 1)}$ on contours of this density.
+@fig-mvn-density-precision marks $\vx = \vzero$ and $\vx = \tp{(1, 1)}$
+on contours of this density, beside its surface.
+
+:::{#fig-mvn-density-precision layout-ncol=2}
 
 ```{r}
-#| label: fig-mvn-density-precision
-#| fig-cap: "Contours of the density, with the two evaluation points"
+#| label: fig-mvn-density-precision-contour
+#| fig-cap: "Contours, with the two evaluation points"
 #| fig-alt: >-
 #|   Elliptical contours stretched along a rising diagonal, with one point
 #|   marked at the center and another at (1, 1).
@@ -71,5 +74,30 @@ density_grid |>
   ggplot2::geom_point(data = points_used, size = 3, color = "#D55E00") +
   ggplot2::coord_equal()
 ```
+
+```{r}
+#| label: fig-mvn-density-precision-surface
+#| fig-cap: "Surface of the same density"
+#| fig-alt: >-
+#|   Surface plot of the density: a single bell-shaped peak of height
+#|   about 0.265 at the center, stretched along the rising diagonal.
+#| code-fold: true
+x2_count <- length(grid_values)
+axis_names <- names(density_grid)
+# expand_grid() varies x2 fastest, so each matrix row holds one x1 value
+density_matrix <- matrix(density_grid$density, ncol = x2_count, byrow = TRUE)
+kept <- seq(1, x2_count, by = 3)
+persp(
+  grid_values[kept], grid_values[kept], density_matrix[kept, kept],
+  theta = -45, phi = 25,
+  col = "#9CC3E4", border = "#0072B2",
+  xlab = axis_names[[1]], ylab = axis_names[[2]], zlab = axis_names[[5]],
+  ticktype = "detailed"
+)
+```
+
+Contours and surface of the density
+
+:::
 
 :::
