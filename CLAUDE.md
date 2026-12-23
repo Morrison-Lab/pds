@@ -30,7 +30,11 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
 - `_quarto.yml`, `_quarto-website.yml` --- Quarto project + website config
 - `pds` --- a self-referential symlink (`pds -> .`), so include paths written
   as `pds/...` (the paths a host site that keeps a copy of this repo at its root would use)
-  also resolve when this repo renders standalone. This creates an unbounded
+  also resolve when this repo renders standalone.
+  An include inside a subfile starts with `/` (`{{< include /pds/_subfiles/... >}}`), which Quarto resolves against the project root.
+  Without the `/`, `quarto render` still works, but `quarto inspect` looks for the path under the subfile's own folder and fails,
+  and the CI warning about it fails the annotation gate (pds#642).
+  The symlink creates an unbounded
   `pds/pds/pds/...` path loop; `_quarto-website.yml`'s `!pds/` render
   exclusion keeps Quarto's own render-list glob from walking into it, but the
   symlink is not otherwise sandboxed --- avoid recursive/symlink-following

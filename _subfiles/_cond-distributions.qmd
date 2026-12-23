@@ -1,45 +1,45 @@
-{{< include pds/_subfiles/def-cond-expectation/_def-cond-pmf.qmd >}}
+{{< include /pds/_subfiles/def-cond-expectation/_def-cond-pmf.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cond-expectation/_exm-cond-pmf.qmd >}}
+{{< include /pds/_subfiles/def-cond-expectation/_exm-cond-pmf.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cond-expectation/_def-cond-pdf.qmd >}}
+{{< include /pds/_subfiles/def-cond-expectation/_def-cond-pdf.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cond-expectation/_exm-cond-pdf.qmd >}}
+{{< include /pds/_subfiles/def-cond-expectation/_exm-cond-pdf.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cond-expectation/_def-cond-density.qmd >}}
+{{< include /pds/_subfiles/def-cond-expectation/_def-cond-density.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cond-expectation/_exm-cond-density.qmd >}}
+{{< include /pds/_subfiles/def-cond-expectation/_exm-cond-density.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cond-expectation/_def-cond-distribution.qmd >}}
+{{< include /pds/_subfiles/def-cond-expectation/_def-cond-distribution.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cond-expectation/_exm-cond-distribution.qmd >}}
+{{< include /pds/_subfiles/def-cond-expectation/_exm-cond-distribution.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cond-expectation/_def-cond-distribution-integral.qmd >}}
+{{< include /pds/_subfiles/def-cond-expectation/_def-cond-distribution-integral.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cond-expectation/_exm-cond-distribution-integral-indicator.qmd >}}
+{{< include /pds/_subfiles/def-cond-expectation/_exm-cond-distribution-integral-indicator.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cond-expectation/_thm-cond-distribution-integral.qmd >}}
+{{< include /pds/_subfiles/def-cond-expectation/_thm-cond-distribution-integral.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cond-expectation/_exm-cond-distribution-integral.qmd >}}
+{{< include /pds/_subfiles/def-cond-expectation/_exm-cond-distribution-integral.qmd >}}

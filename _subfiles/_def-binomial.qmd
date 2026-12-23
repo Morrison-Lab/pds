@@ -1,3 +1,3 @@
-{{< include pds/_subfiles/def-binomial/_def-binomial.qmd >}}
+{{< include /pds/_subfiles/def-binomial/_def-binomial.qmd >}}
 
-{{< include pds/_subfiles/def-binomial/_def-binomial-remark-1.qmd >}}
+{{< include /pds/_subfiles/def-binomial/_def-binomial-remark-1.qmd >}}

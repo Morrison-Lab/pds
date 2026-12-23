@@ -9,48 +9,48 @@ it assigns a number to each possible [outcome](probability-basics.qmd#def-experi
 
 :::
 
-{{< include pds/_subfiles/_rem-random-variable-notes.qmd >}}
+{{< include /pds/_subfiles/_rem-random-variable-notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_rem-random-variable-practical.qmd >}}
+{{< include /pds/_subfiles/_rem-random-variable-practical.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-random-variable.qmd >}}
+{{< include /pds/_subfiles/_exm-random-variable.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_rem-random-variable-name.qmd >}}
+{{< include /pds/_subfiles/_rem-random-variable-name.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_def-range.qmd >}}
+{{< include /pds/_subfiles/_def-range.qmd >}}
 
-{{< include pds/_subfiles/_rem-range-notes.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_exm-range.qmd >}}
+{{< include /pds/_subfiles/_rem-range-notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_def-discrete-rv.qmd >}}
+{{< include /pds/_subfiles/_exm-range.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-discrete-rv.qmd >}}
+{{< include /pds/_subfiles/_def-discrete-rv.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_def-continuous-rv.qmd >}}
-
-{{< include pds/_subfiles/_rem-continuous-rv-notes.qmd >}}
+{{< include /pds/_subfiles/_exm-discrete-rv.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-continuous-rv.qmd >}}
+{{< include /pds/_subfiles/_def-continuous-rv.qmd >}}
+
+{{< include /pds/_subfiles/_rem-continuous-rv-notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-mixed-rv.qmd >}}
+{{< include /pds/_subfiles/_exm-continuous-rv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/_exm-mixed-rv.qmd >}}

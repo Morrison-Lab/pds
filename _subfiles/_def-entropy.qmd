@@ -14,56 +14,56 @@ For a [continuous random variable](random-variables.qmd#def-continuous-rv), the 
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-entropy/_thm-entropy-discrete.qmd >}}
+{{< include /pds/_subfiles/def-entropy/_thm-entropy-discrete.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-entropy/_thm-entropy-continuous.qmd >}}
+{{< include /pds/_subfiles/def-entropy/_thm-entropy-continuous.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-entropy/_exm-entropy-uniform.qmd >}}
+{{< include /pds/_subfiles/def-entropy/_exm-entropy-uniform.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-entropy/_rem-entropy-units.qmd >}}
+{{< include /pds/_subfiles/def-entropy/_rem-entropy-units.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-entropy/_exm-entropy-coin.qmd >}}
+{{< include /pds/_subfiles/def-entropy/_exm-entropy-coin.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-entropy/_thm-entropy-discrete-nonnegative.qmd >}}
+{{< include /pds/_subfiles/def-entropy/_thm-entropy-discrete-nonnegative.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-entropy/_exm-entropy-degenerate.qmd >}}
+{{< include /pds/_subfiles/def-entropy/_exm-entropy-degenerate.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-entropy/_thm-entropy-scaling.qmd >}}
+{{< include /pds/_subfiles/def-entropy/_thm-entropy-scaling.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-entropy/_thm-entropy-shift.qmd >}}
+{{< include /pds/_subfiles/def-entropy/_thm-entropy-shift.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-entropy/_exm-entropy-rescaled-uniform.qmd >}}
+{{< include /pds/_subfiles/def-entropy/_exm-entropy-rescaled-uniform.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-entropy/_thm-entropy-quantization.qmd >}}
+{{< include /pds/_subfiles/def-entropy/_thm-entropy-quantization.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-entropy/_cor-entropy-quantization-diverges.qmd >}}
+{{< include /pds/_subfiles/def-entropy/_cor-entropy-quantization-diverges.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-entropy/_exm-entropy-quantized-uniform.qmd >}}
+{{< include /pds/_subfiles/def-entropy/_exm-entropy-quantized-uniform.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-entropy/_rem-entropy-source.qmd >}}
+{{< include /pds/_subfiles/def-entropy/_rem-entropy-source.qmd >}}
