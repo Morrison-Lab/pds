@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 08:26:13 (PST)
+Last modified: 2026-12-23 08:52:29 (PST)
 
 # 1 Defining probabilities
 
@@ -554,17 +554,17 @@ Last modified: 2026-12-23 08:26:13 (PST)
 
 > **NOTE:**
 >
-> $$\mathbb{P}(A)
+> $$\pi
 > \overbrace{
 > \underbrace{
-> \underset{\xleftarrow[\frac{\omega}{1 + \omega}]{}}{\xrightarrow{\frac{\mathbb{P}(A)}{1 - \mathbb{P}(A)}}}
+> \underset{\xleftarrow[\frac{\omega}{1 + \omega}]{}}{\xrightarrow{\frac{\pi}{1 - \pi}}}
 > \omega
 > \underset{\xleftarrow[{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}]{}}{\xrightarrow{{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}}}}
 > }_{{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}}
-> }^{{\operatorname{logit}\mathopen{}\left\{\mathbb{P}(A)\right\}\mathclose{}}}
+> }^{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}}
 > \eta$$
 >
-> Figure 1: The [probability](#def-probability) $\mathbb{P}(A)$, [odds](#def-odds) $\omega$, and [log-odds](#def-log-odds) $\eta$ of an [event](#def-event) $A$. The upper arrows convert each quantity into the next, and the lower arrows convert back. Composing the two upper arrows gives the [logit](#def-log-odds), which takes $\mathbb{P}(A)$ to $\eta$; composing the two lower arrows gives the [expit](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function), also called the logistic function, which takes $\eta$ back to $\mathbb{P}(A)$.
+> Figure 1: The [probability](#def-probability) $\pi= \mathbb{P}(A)$, [odds](#def-odds) $\omega$, and [log-odds](#def-log-odds) $\eta$ of an [event](#def-event) $A$. The upper arrows convert each quantity into the next, and the lower arrows convert back. Composing the two upper arrows gives the [logit function](#def-log-odds), which takes $\pi$ to $\eta$. Composing the two lower arrows gives the [expit](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function), also called the logistic function, which takes $\eta$ back to $\pi$.
 
 # 3 Conditional probability
 

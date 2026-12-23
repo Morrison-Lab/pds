@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 08:26:13 (PST)
+Last modified: 2026-12-23 08:52:29 (PST)
 
 # 1 Absolutely continuous functions
 
@@ -159,7 +159,7 @@ Last modified: 2026-12-23 08:26:13 (PST)
 > >
 > > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
 > > ax.plot(t_cf, height_cf, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f99956002d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f5166c742d0>]
 > > ax.set_xlabel("input, t")
 > > #> Text(0.5, 0, 'input, t')
 > > ax.set_ylabel("Cantor function, C(t)")
@@ -289,7 +289,7 @@ Last modified: 2026-12-23 08:26:13 (PST)
 > {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(s\right)\mathclose{}}
 > &= \text{e}^{-{\lambda}s} - \text{e}^{-{\lambda}t}
 > && \text{(substitute } \mathbb{F}\text{)} \\
-> &= \text{e}^{-{\lambda}s} \mathopen{}\left(1 - \text{e}^{-{\lambda}(t - s)}\right)\mathclose{}
+> &= \text{e}^{-{\lambda}s} {\mathopen{}\left(1 - \text{e}^{-{\lambda}(t - s)}\right)\mathclose{}}
 > && \text{(factor out } \text{e}^{-{\lambda}s} \text{)} \\
 > &\le 1 - \text{e}^{-{\lambda}(t - s)}
 > && \text{(} \text{e}^{-{\lambda}s} \le 1 \text{)} \\
@@ -348,17 +348,17 @@ Last modified: 2026-12-23 08:26:13 (PST)
 > > fig, (top, bottom) = plt.subplots(2, 1, figsize=(5, 4.5), sharex=True,
 > >                                   layout="constrained")
 > > top.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f99955cb750>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f51668df750>]
 > > top.plot(after_ac, 1 - slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f99955cb890>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f51668df890>]
 > > top.set_ylabel("CDF, F(t)")
 > > #> Text(0, 0.5, 'CDF, F(t)')
 > > bottom.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f99955cb9d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f51668df9d0>]
 > > bottom.plot(after_ac, slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f99955cbb10>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f51668dfb10>]
 > > bottom.plot([0, 0], [0, 1], "o", color="#0072B2", markerfacecolor="white")
-> > #> [<matplotlib.lines.Line2D object at 0x7f99955cbc50>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f51668dfc50>]
 > > bottom.set_ylabel("derivative, F'(t)")
 > > #> Text(0, 0.5, "derivative, F'(t)")
 > > bottom.set_xlabel("time, t")

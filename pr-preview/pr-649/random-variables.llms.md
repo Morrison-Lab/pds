@@ -14,7 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-23 08:26:13 (PST)
+Last modified: 2026-12-23 08:52:29 (PST)
+
+# 1 Defining random variables
 
 > **NOTE:**
 >
@@ -160,7 +162,7 @@ Last modified: 2026-12-23 08:26:13 (PST)
 >
 > **Example 6 (Realizations of the number of heads)** In [Example 1](#exm-random-variable), let $X$ be the number of heads in two fair coin flips. Run the experiment once and suppose it produces $\omega= HT$. Then the [realization](#def-realization) of $X$ is $x = X(HT) = 1$. Running the experiment again might produce $TT$, with realization $x = 0$. The variable $X$ is the same both times; only its realization changes.
 
-# 1 Characteristics of probability distributions
+# 2 Characteristics of probability distributions
 
 > **NOTE:**
 >
@@ -1322,7 +1324,7 @@ Last modified: 2026-12-23 08:26:13 (PST)
 > &= \tfrac{1}{4}
 > \end{aligned}$$
 
-### 1.0.1 Joint distributions and marginalization
+### 2.0.1 Joint distributions and marginalization
 
 For a discrete random variable $X$ taking values in $\mathbb{X}$, a **probability mass function** (PMF) $\mathbb{P}(x) : \mathbb{X} \to [0, 1]$ gives the probability that $X$ takes the value $x$:
 
@@ -1374,7 +1376,7 @@ The resulting distributions $\mathbb{P}(x)$ and $\mathbb{P}(y)$ are the **margin
 >
 > Given that you are having a bad day, the probability of a meteorite hit is roughly 1 in 100,000. Bad days are common ($\mathbb{P}(d=0) = 0.1$), so having one is very weak evidence that an astronomical rarity occurred.
 
-### 1.0.2 Continuous distributions and densities
+### 2.0.2 Continuous distributions and densities
 
 When a random variable $X$ takes values in a continuous space $\mathcal{R}(X) \subseteq \mathbb{R}$, its behavior is described by a **probability density function** (PDF) $\mathbb{p}(x) : \mathcal{R}(X) \to \mathbb{R}_+$ satisfying:
 
@@ -1484,7 +1486,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > 5MinuteAI explains [discrete random variables](https://www.youtube.com/watch?v=STcqHZyPRI8) and [continuous random variables](https://www.youtube.com/watch?v=xP6uYaU-E0Y) in five minutes each, following the University of Washington’s CSE 312 [\[18\]](#ref-fiveminuteai_probstat).
 
-# 2 Conditional distributions
+# 3 Conditional distributions
 
 > **NOTE:**
 >
@@ -1786,7 +1788,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > \end{aligned}
 > \tag{14}$$
 
-# 3 Survival, hazard, and cumulative hazard functions
+# 4 Survival, hazard, and cumulative hazard functions
 
 > **NOTE:**
 >
@@ -2197,7 +2199,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > \xrightarrow[{\operatorname{log}\mathopen{}\left\{{\lambda}(t)\right\}\mathclose{}}]{}
 > \eta(t)$$
 
-# 4 Further reading
+# 5 Further reading
 
 > **TIP:**
 >
