@@ -52,7 +52,7 @@ $$ {#eq-exm-cdf-absolutely-continuous-sum}
 So $\cdf$ is [absolutely continuous](#def-absolutely-continuous-function) on every [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval).
 
 *The [density](random-variables.qmd#def-pdf).*
-The CDF has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) 0 just before time 0 and slope $\rate$ just after it,
+At time 0, the CDF has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) 0 on the left and slope $\rate$ on the right,
 so it has no [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at 0 (see @fig-cdf-absolutely-continuous).
 At every other time, differentiating each piece gives:
 

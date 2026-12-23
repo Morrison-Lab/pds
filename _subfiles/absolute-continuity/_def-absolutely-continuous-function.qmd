@@ -9,7 +9,7 @@ is **absolutely continuous** on $\sb{a, b}$
 if for every $\smallconst > 0$ there is a $\delta > 0$ such that
 all [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint) [open intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) $(s_1, t_1), \ldots, (s_n, t_n)$ in $\sb{a, b}$, for every $n$,
 satisfy <!-- check-ball-neighborhoods: allow: a sum of changes over many intervals, not a neighborhood of a point -->
-[@wikipedia_absolute_continuity]:
+[@billingsley1995probability, p. 413; @wikipedia_absolute_continuity]:
 
 $$\paren{\sumto{k}{n} \devof{t_k}{s_k} < \delta} \implies \paren{\sumto{k}{n} \abs{G(t_k) - G(s_k)} < \smallconst}$$ {#eq-absolutely-continuous-function} <!-- check-ball-neighborhoods: allow: a sum of changes over many intervals, not a neighborhood of a point -->
 

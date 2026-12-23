@@ -9,7 +9,7 @@
 Let $G(t) = t^2$ on $\sb{0, 1}$.
 Given $\smallconst > 0$, choose $\delta = \smallconst / 2$.
 For [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint) [open intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) $(s_k, t_k)$ in $\sb{0, 1}$
-with $\sumto{k}{n} \devof{t_k}{s_k} < \delta$, both factors below are non-negative:
+with $\sumto{k}{n} \devof{t_k}{s_k} < \delta$, both factors in each product are non-negative: <!-- check-term-links: allow: a product of two numbers, not a product measure or a Cartesian product -->
 
 $$
 \ba

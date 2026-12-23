@@ -17,7 +17,8 @@ $$
 \end{cases}
 $$ {#eq-cor-cdf-absolutely-continuous}
 
-Here, $\pdf$ is a density in the sense of the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral).
+Here, $\pdf$ is a density in the sense of the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral)
+[@billingsley1995probability, Theorem 31.8, p. 414].
 
 :::
 
