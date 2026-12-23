@@ -109,25 +109,29 @@ on its side at $x = `r x0`$, over the data.
 #|   A bell curve drawn sideways at 40 weeks peaks where it meets the line.
 #| code-fold: true
 # the curve's height is rescaled to span 1.5 weeks, so that it can be seen
-cond_curve <-
-  tibble::tibble(
-    wt = seq(cond_mean - 4 * cond_sd, cond_mean + 4 * cond_sd, length.out = 200)
-  ) |>
-  dplyr::mutate(
-    density = dnorm(wt, mean = cond_mean, sd = cond_sd),
-    ga = x0 + 1.5 * density / max(density)
-  )
+wt_min <- cond_mean - 4 * cond_sd
+wt_max <- cond_mean + 4 * cond_sd
+wt_grid <- seq(wt_min, wt_max, length.out = 200)
+cond_density <- dnorm(wt_grid, mean = cond_mean, sd = cond_sd)
+peak_density <- max(cond_density)
+cond_curve <- tibble::tibble(
+  `gestational age (weeks)` = x0 + 1.5 * cond_density / peak_density,
+  `birthweight (g)` = wt_grid
+)
+observed <- tibble::tibble(
+  `gestational age (weeks)` = ga,
+  `birthweight (g)` = wt
+)
 
-tibble::tibble(ga = ga, wt = wt) |>
+observed |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = ga, y = wt) +
+  ggplot2::aes(x = `gestational age (weeks)`, y = `birthweight (g)`) +
   ggplot2::geom_point() +
   ggplot2::geom_abline(
     intercept = intercept, slope = beta, linetype = "dashed"
   ) +
   ggplot2::geom_vline(xintercept = x0, color = "grey60") +
-  ggplot2::geom_path(data = cond_curve, color = "#0072B2", linewidth = 1) +
-  ggplot2::labs(x = "gestational age (weeks)", y = "birthweight (g)")
+  ggplot2::geom_path(data = cond_curve, color = "#0072B2", linewidth = 1)
 ```
 
 :::

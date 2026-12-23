@@ -61,16 +61,23 @@ next to the one for the vaccine group.
 #|   Two bar charts of response level. Small responses are most common under
 #|   placebo, and moderate responses are most common under the vaccine.
 #| code-fold: true
-prop.table(vaccine_tab, margin = 1) |>
+cond_pmf_table <- prop.table(vaccine_tab, margin = 1)
+cond_pmf <-
+  cond_pmf_table |>
   as.data.frame() |>
-  ggplot2::ggplot() +
-  ggplot2::aes(x = response, y = Freq) +
-  ggplot2::geom_col() +
-  ggplot2::facet_wrap(~treatment, labeller = ggplot2::label_both) +
-  ggplot2::labs(
-    x = "response level y",
-    y = "Conditional probability, P(Y = y | treatment)"
+  dplyr::rename(
+    `response level y` = response,
+    `Conditional probability, P(Y = y | treatment)` = Freq
   )
+
+cond_pmf |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `response level y`,
+    y = `Conditional probability, P(Y = y | treatment)`
+  ) +
+  ggplot2::geom_col() +
+  ggplot2::facet_wrap(~treatment, labeller = ggplot2::label_both)
 ```
 
 :::
