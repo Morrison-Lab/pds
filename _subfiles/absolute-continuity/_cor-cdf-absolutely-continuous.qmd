@@ -8,7 +8,7 @@ If the [CDF](random-variables.qmd#def-cdf) $\cdf$ of a [random variable](random-
 is [absolutely continuous](#def-absolutely-continuous-function) on every [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval),
 then $\Rvar$ is a [continuous random variable](random-variables.qmd#def-continuous-rv),
 $\cdf$ has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\cdf'$ [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure),
-and this $\pdf$ is a [density](random-variables.qmd#def-pdf) of $\Rvar$:
+and $\Rvar$ has a [density](random-variables.qmd#def-pdf) $\pdf$ given by:
 
 $$
 \pdf(t) = \begin{cases}
