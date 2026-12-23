@@ -110,10 +110,11 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   `.gitignore` keeps it out of commits.
   `check-term-links` reports only a few findings per run,
   so re-run it after each fix until it passes (pds#531 took five runs).
-- **Cross-page references**: pds has no `site-xrefs` filter, so `@id` resolves only to an id on the same page.
-  Reference an id on another page with a link, `[text](page.qmd#id)`,
-  and when a div moves to another page, rewrite the old page's `@id` references to it as links (pds#526).
-  A bare `[text](#id)` also breaks when the id is on another page.
+- **Cross-page references**: the [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) extension's `cross-page-refs.lua` filter
+  turns a citation (`@id`) or a link (`[text](#id)`, `[text](page.qmd#id)`) into a link to the page that holds the id,
+  so a div can move to another page without a change to the text that cites it.
+  Write `[text](page.qmd#id)` with the right page in new text all the same, because gha's checks read the source.
+  Do not edit `_extensions/Morrison-Lab/qwx/` here: fix the filter in qwx, then run `quarto update Morrison-Lab/qwx`.
   When moving a section, repoint links by id with a script, not by hand:
   map each page's ids from its include tree,
   then give every link into or out of the moved subfiles the page that holds its id.
