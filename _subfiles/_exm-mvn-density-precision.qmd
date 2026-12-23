@@ -78,7 +78,7 @@ mdp_density_grid |>
   ggplot2::coord_equal()
 ```
 
-Contours, marked at both arguments
+Contours, with both marks
 :::
 
 :::{#fig-mvn-density-precision-surface}
