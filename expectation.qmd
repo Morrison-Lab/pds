@@ -12,6 +12,9 @@ format:
     output-file: expectation.docx
 ---
 
+<!-- check-page-length: allow -->
+<!-- The page is too long; pds#600 tracks splitting it. -->
+
 {{< include latex-macros/macros.qmd >}}
 
 []{#sec-expectation}

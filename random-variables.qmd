@@ -10,6 +10,9 @@ format:
     output-file: random-variables.docx
 ---
 
+<!-- check-page-length: allow -->
+<!-- The page is too long; pds#655 tracks splitting it. -->
+
 []{#sec-random-variables}
 
 {{< include latex-macros/macros.qmd >}}
