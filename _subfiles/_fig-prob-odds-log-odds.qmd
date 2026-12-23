@@ -1,5 +1,6 @@
 ::: {#fig-prob-odds-log-odds}
 
+<!-- check-equation-labels: allow: the figure div already numbers and anchors this diagram -->
 $$
 \pi
 \overbrace{
