@@ -2,8 +2,6 @@
 
 #### Conditional PMF from a vaccine trial
 
-<!-- no-figure: the example shows the trial's data as a frequency table; bar chart tracked in pds#493 -->
-
 The `vaccine` dataset in the `dobson` package
 (@dobson4e, Table 9.6)
 records the responses in a flu vaccine trial:
@@ -52,5 +50,38 @@ $$
 && \text{(cancel } `r n_vaccine` \text{)}
 \ea
 $$
+
+@fig-cond-pmf-vaccine shows this conditional PMF
+next to the one for the vaccine group.
+
+:::{#fig-cond-pmf-vaccine}
+
+```{r}
+#| label: cond-pmf-vaccine-plot
+#| fig-alt: >-
+#|   Two bar charts of response level. Small responses are most common under
+#|   placebo, and moderate responses are most common under the vaccine.
+#| code-fold: true
+cond_pmf_table <- prop.table(vaccine_tab, margin = 1)
+cond_pmf <-
+  cond_pmf_table |>
+  as.data.frame() |>
+  dplyr::rename(
+    `response level y` = response,
+    `Conditional probability, P(Y = y | treatment)` = Freq
+  )
+
+cond_pmf |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `response level y`,
+    y = `Conditional probability, P(Y = y | treatment)`
+  ) +
+  ggplot2::geom_col() +
+  ggplot2::facet_wrap(~treatment, labeller = ggplot2::label_both)
+```
+
+[Conditional PMF](random-variables.qmd#def-cond-pmf) of response level given treatment group
+:::
 
 :::
