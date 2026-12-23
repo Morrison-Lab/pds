@@ -136,7 +136,7 @@ observed |>
   ggplot2::geom_path(data = cond_curve, color = "#0072B2", linewidth = 1)
 ```
 
-[Conditional density](random-variables.qmd#def-cond-density) of birthweight at `r x0` weeks, over the data
+[Conditional PDF](random-variables.qmd#def-cond-pdf) of birthweight at `r x0` weeks, over the data
 :::
 
 :::
