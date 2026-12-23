@@ -54,6 +54,15 @@ So $\cdf$ is [absolutely continuous](#def-absolutely-continuous-function) on eve
 *The [density](random-variables.qmd#def-pdf).*
 The CDF has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) 0 just before time 0 and slope $\rate$ just after it,
 so it has no [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at 0 (see @fig-cdf-absolutely-continuous).
+At every other time, differentiating each piece gives:
+
+$$
+\cdf'(t) = \begin{cases}
+\rate \ef{-\rate t}, & t > 0 \\
+0, & t < 0
+\end{cases}
+$$ {#eq-exm-cdf-absolutely-continuous-derivative}
+
 By @cor-cdf-absolutely-continuous, $T$ has this [density](random-variables.qmd#def-pdf):
 
 $$
@@ -63,7 +72,7 @@ $$
 \end{cases}
 $$ {#eq-exm-cdf-absolutely-continuous-density}
 
-The [exponential distribution](random-variables.qmd#def-exponential) with [rate](random-variables.qmd#def-exponential) $\rate$ is defined by a density
+The [exponential distribution](random-variables.qmd#def-exponential) with [rate](distributions.qmd#def-event-rate) $\rate$ is defined by a density <!-- check-forward-crossrefs: allow: the definition of the exponential distribution links its rate the same way -->
 that differs from this one only at $t = 0$, where it is $\rate$ instead of 0.
 [Changing a density at one number gives another density of the same random variable](random-variables.qmd#thm-density-not-unique),
 so $T$ has that exponential distribution.

@@ -43,7 +43,7 @@ $$ {#eq-exm-absolutely-continuous-step}
 
 Take $\smallconst = 1$.
 For any $\delta > 0$,
-choose a number $s$ in $\sb{0, \tfrac{1}{2}}$, other than $\tfrac{1}{2}$, with $\tfrac{1}{2} - s < \delta$.
+choose a number $s \in [0, \tfrac{1}{2})$ with $\tfrac{1}{2} - s < \delta$.
 Over the single [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $(s, \tfrac{1}{2})$, the change in $H$ is not less than $\smallconst$:
 
 $$

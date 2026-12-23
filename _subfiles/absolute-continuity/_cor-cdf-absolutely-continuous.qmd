@@ -7,7 +7,8 @@
 If the [CDF](random-variables.qmd#def-cdf) $\cdf$ of a [random variable](random-variables.qmd#def-random-variable) $\Rvar$
 is [absolutely continuous](#def-absolutely-continuous-function) on every [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval),
 then $\Rvar$ is a [continuous random variable](random-variables.qmd#def-continuous-rv),
-and the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\cdf$ is, [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), a [density](random-variables.qmd#def-pdf) $\pdf$ of $\Rvar$:
+$\cdf$ has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\cdf'$ [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure),
+and this $\pdf$ is a [density](random-variables.qmd#def-pdf) of $\Rvar$:
 
 $$
 \pdf(t) = \begin{cases}
@@ -35,7 +36,7 @@ $$
 &\le \Prf{\Rvar \in (\rvar - \change, \rvar]}
 && \text{(the interval contains } \rvar \text{)} \\
 &= \cdff{\rvar} - \cdff{\rvar - \change}
-&& \text{(definition of the CDF)} \\
+&& \text{(additivity; definition of } \cdf \text{)} \\
 &< \smallconst
 && \text{(the interval is shorter than } \delta \text{)}
 \ea
@@ -66,7 +67,7 @@ $$
 &= \Prf{\Rvar \in (a, b]}
 && \text{(} \Prf{\Rvar = a} = 0 \text{)} \\
 &= \cdff{b} - \cdff{a}
-&& \text{(definition of the CDF)} \\
+&& \text{(additivity; definition of } \cdf \text{)} \\
 &= \int_a^b \cdf'(t)\,\diffl t
 && \text{(fundamental theorem)} \\
 &= \int_a^b \pdf(t)\,\diffl t
