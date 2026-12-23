@@ -5,7 +5,7 @@
 <!-- X, Y, x, y and g are generic here; only a cross-page link changed. -->
 
 Let $(X, Y)$ be [discrete](random-variables.qmd#def-discrete-rv)
-with [joint probability mass function](random-variables.qmd#def-joint-pmf) (PMF):
+with [joint probability mass function](random-variables.qmd#def-joint-pmf) ([PMF](random-variables.qmd#def-joint-pmf)):
 
 | | $Y = 0$ | $Y = 1$ |
 |:---:|:---:|:---:|
