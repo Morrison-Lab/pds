@@ -8,7 +8,7 @@ $$
 &\neq 0.15 \\
 &= \P(X = 0)\,\P(Y = 0).
 \end{aligned}
-$$
+$$ {#eq-rem-fubini-joint-disc}
 
 LOTUS applies regardless, since it requires only the
 *actual* joint mass function, not independence.
