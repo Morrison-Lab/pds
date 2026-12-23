@@ -23,7 +23,7 @@ As a check, evaluating at $x = `r x0`$ recovers @exm-cond-expectation's result:
 
 $$g(`r x0`) = `r round(intercept, 4)` + `r round(beta, 4)` \times `r x0` = `r round(intercept + beta*x0, 2)` \text{ g}$$
 
-@fig-cond-expectation-function plots $g$ over the data.
+@fig-cond-expectation-function plots this [conditional expectation function](#def-cond-expectation-function) over the data.
 
 ```{r}
 #| label: fig-cond-expectation-function
