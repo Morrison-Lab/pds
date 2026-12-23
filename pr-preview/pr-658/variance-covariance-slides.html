@@ -357,8 +357,8 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 10:12:13 (PST)</p>
-</section><section id="sec-deviation" class="slide level2" data-number="1"><h2>
+  <p class="date">Last modified: 2026-12-23 10:43:45 (PST)</p>
+</section><section class="slide level2"><!-- check-page-length: allow --><!-- The page is too long; pds#664 tracks splitting it. --></section><section id="sec-deviation" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Deviation, error, and noise</h2>
 </section><section class="slide level2"><p><span id="sec-variance-covariance"></span></p>
 <!-- No slidebreak here: the heading shares its slide with the def-deviation div. -->
@@ -653,7 +653,10 @@ Figure&nbsp;2: The <a href="./random-variables.html#def-pmf">probability mass fu
 <p>Evaluating this <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> of <span class="math inline">\(x\)</span> at <span class="math inline">\(X\)</span> gives the <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\)</span>, just as the <a href="./expectation.html#def-cond-expectation-function">conditional expectation function</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\)</span> comes from <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-cond-variance" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Conditional variance of a binary outcome)</strong></span> Let <span class="math inline">\((X, Y)\)</span> have the <a href="./random-variables.html#def-joint-pmf">joint PMF</a> <span class="math inline">\(\mathbb{P}(X=0, Y=0) = 0.2\)</span>, <span class="math inline">\(\mathbb{P}(X=0, Y=1) = 0.3\)</span>, <span class="math inline">\(\mathbb{P}(X=1, Y=0) = 0.1\)</span>, <span class="math inline">\(\mathbb{P}(X=1, Y=1) = 0.4\)</span> (the table in the <a href="./fubini-tonelli.html#exr-fubini-joint-disc">expectation page’s exercise</a>). Given <span class="math inline">\(X = 0\)</span>, <span class="math inline">\(Y\)</span> is binary with</p>
+<p><span class="theorem-title"><strong>Example 5 (Conditional variance of a binary outcome)</strong></span> &nbsp;</p>
+<!-- no-figure: the bar chart of this joint PMF is in the linked exercise -->
+<!-- check-equation-runs: allow: the four cells of one small joint PMF, read in a row -->
+<p>Let <span class="math inline">\((X, Y)\)</span> have the <a href="./random-variables.html#def-joint-pmf">joint PMF</a> <span class="math inline">\(\mathbb{P}(X=0, Y=0) = 0.2\)</span>, <span class="math inline">\(\mathbb{P}(X=0, Y=1) = 0.3\)</span>, <span class="math inline">\(\mathbb{P}(X=1, Y=0) = 0.1\)</span>, <span class="math inline">\(\mathbb{P}(X=1, Y=1) = 0.4\)</span> (the table in the <a href="./fubini-tonelli.html#exr-fubini-joint-disc">Fubini–Tonelli page’s exercise</a>). Given <span class="math inline">\(X = 0\)</span>, <span class="math inline">\(Y\)</span> is binary with</p>
 <p><span id="eqn-489bf199" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{P}(Y = 1 \mid X = 0) &amp;= 0.3/0.5 \\
@@ -834,7 +837,9 @@ Figure&nbsp;2: The <a href="./random-variables.html#def-pmf">probability mass fu
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="rem-conditional-marginal-noise" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Conditional and marginal noise). </span>For a <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> and a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a> <span class="math inline">\(X\)</span>, “<a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a>” can name either of two <a href="#/def-deviation">deviations</a> of <span class="math inline">\(Y\)</span>:</p>
+<p><span class="proof-title"><em>Remark 1</em> (Conditional and marginal noise). </span></p>
+<!-- one-point-remark-ok: existing remark; only a cross-page link changed -->
+<p>For a <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> and a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a> <span class="math inline">\(X\)</span>, “<a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a>” can name either of two <a href="#/def-deviation">deviations</a> of <span class="math inline">\(Y\)</span>:</p>
 <ul>
 <li>
 <strong><a href="./random-variables.html#def-marginal">Marginal</a> noise:</strong> the <a href="#/def-deviation-pop-mean">deviation from the mean</a> <span class="math inline">\(Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span>, measured from <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span>, which <a href="./expectation.html#def-expectation">averages</a> over every value of <span class="math inline">\(X\)</span>.</li>
