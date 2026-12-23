@@ -5,8 +5,8 @@
 --     revealjs-level1-slide-breaks.lua adds after a heading, followed by a
 --     {{< slidebreak >}};
 --   * blocks that print nothing (macros, comments, empty anchors, speaker
---     notes) alone between two breaks, or between a break, or the start of
---     the deck, and a heading that starts a slide.
+--     notes) alone on a slide: between two breaks, or before a heading that
+--     starts a slide.
 --
 -- Run this filter `at: post-quarto`: before that, a {{< slidebreak >}} is
 -- still an unresolved shortcode, not a HorizontalRule.
@@ -53,7 +53,7 @@ end
 
 -- Quarto shifts headings down one level only after this filter, so a `#`
 -- heading here becomes a slide-level heading, and a `##` heading does not
--- start a slide.
+-- start a slide. tools/check-blank-slides.py fails the build if that changes.
 local function starts_slide(block)
   return block.t == "Header" and block.level == 1
 end
