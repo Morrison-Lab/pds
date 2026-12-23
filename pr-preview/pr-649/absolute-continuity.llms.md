@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 08:52:29 (PST)
+Last modified: 2026-12-23 09:21:35 (PST)
 
 # 1 Absolutely continuous functions
 
@@ -159,7 +159,7 @@ Last modified: 2026-12-23 08:52:29 (PST)
 > >
 > > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
 > > ax.plot(t_cf, height_cf, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f5166c742d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f09eddc42d0>]
 > > ax.set_xlabel("input, t")
 > > #> Text(0.5, 0, 'input, t')
 > > ax.set_ylabel("Cantor function, C(t)")
@@ -207,7 +207,7 @@ Last modified: 2026-12-23 08:52:29 (PST)
 > \end{aligned}
 > \tag{9}$$
 >
-> So, by [Theorem 1](#thm-lebesgue-ftc), $C$ is not [absolutely continuous](#def-absolutely-continuous-function) on $\mathopen{}\left[0, 1\right]\mathclose{}$, even though it is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). Extended by 0 below 0 and by 1 above 1, $C$ is the [CDF](random-variables.llms.md#def-cdf) of the Cantor [distribution](random-variables.llms.md#def-distribution), a [continuous distribution that has no density](random-variables.llms.md#thm-continuous-no-density).
+> So, by [Theorem 1](#thm-lebesgue-ftc), $C$ is not [absolutely continuous](#def-absolutely-continuous-function) on $\mathopen{}\left[0, 1\right]\mathclose{}$, even though it is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). Extended by 0 below 0 and by 1 above 1, $C$ is the [CDF](random-variables.llms.md#def-cdf) of the Cantor [distribution](random-variables.llms.md#def-distribution). This distribution is an example of a [continuous distribution that has no density](random-variables.llms.md#thm-continuous-no-density): if it had a [density](random-variables.llms.md#def-pdf), then $C$ would be the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of that density, and so [absolutely continuous](#def-absolutely-continuous-function).
 
 # 3 Densities from absolutely continuous CDFs
 
@@ -298,12 +298,12 @@ Last modified: 2026-12-23 08:52:29 (PST)
 > \end{aligned}
 > \tag{16}$$
 >
-> The same limit on the change holds when $s < 0$, because $\mathbb{F}$ does not change before time 0. Given $\varepsilon> 0$, choose $\delta = \varepsilon/ {\lambda}$. For [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint) intervals $(s_k, t_k)$ with $\sum_{k=1}^{n} {\mathopen{}\left(t_k - s_k\right)\mathclose{}} < \delta$:
+> When $s < 0$, the change is still at most ${\lambda}(t - s)$, because $\mathbb{F}$ does not change before time 0. Given $\varepsilon> 0$, choose $\delta = \varepsilon/ {\lambda}$. For [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint) intervals $(s_k, t_k)$ with $\sum_{k=1}^{n} {\mathopen{}\left(t_k - s_k\right)\mathclose{}} < \delta$:
 >
 > $$\begin{aligned}
 > \sum_{k=1}^{n} \mathopen{}\left|{\mathbb{F}\mathopen{}\left(t_k\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(s_k\right)\mathclose{}}\right|\mathclose{}
 > &\le \sum_{k=1}^{n} {\lambda}{\mathopen{}\left(t_k - s_k\right)\mathclose{}}
-> && \text{(limit on each change)} \\
+> && \text{(apply to each interval)} \\
 > &= {\lambda}\sum_{k=1}^{n} {\mathopen{}\left(t_k - s_k\right)\mathclose{}}
 > && \text{(factor out } {\lambda}\text{)} \\
 > &< {\lambda}\delta
@@ -348,17 +348,17 @@ Last modified: 2026-12-23 08:52:29 (PST)
 > > fig, (top, bottom) = plt.subplots(2, 1, figsize=(5, 4.5), sharex=True,
 > >                                   layout="constrained")
 > > top.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f51668df750>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f09eddef750>]
 > > top.plot(after_ac, 1 - slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f51668df890>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f09eddef890>]
 > > top.set_ylabel("CDF, F(t)")
 > > #> Text(0, 0.5, 'CDF, F(t)')
 > > bottom.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f51668df9d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f09eddef9d0>]
 > > bottom.plot(after_ac, slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f51668dfb10>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f09eddefb10>]
 > > bottom.plot([0, 0], [0, 1], "o", color="#0072B2", markerfacecolor="white")
-> > #> [<matplotlib.lines.Line2D object at 0x7f51668dfc50>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f09eddefc50>]
 > > bottom.set_ylabel("derivative, F'(t)")
 > > #> Text(0, 0.5, "derivative, F'(t)")
 > > bottom.set_xlabel("time, t")

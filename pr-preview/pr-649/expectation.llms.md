@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 08:52:29 (PST)
+Last modified: 2026-12-23 09:21:35 (PST)
 
 # 1 Defining expectation
 
@@ -818,9 +818,7 @@ Last modified: 2026-12-23 08:52:29 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (Conditional expectation from real trial and birthweight data)**
->
-> **Discrete case.** Continuing the [vaccine trial example](random-variables.llms.md#exm-cond-pmf), score the vaccine trial’s response levels $\text{small} = 1$, $\text{moderate} = 2$, $\text{large} = 3$. The [conditional PMF](random-variables.llms.md#def-cond-pmf) of $Y$ given $X = \text{placebo}$, from the [vaccine trial example](random-variables.llms.md#exm-cond-pmf), is:
+> **Example 16 (Conditional expectation from real trial and birthweight data)** **Discrete case.** Continuing the [vaccine trial example](random-variables.llms.md#exm-cond-pmf), score the vaccine trial’s response levels $\text{small} = 1$, $\text{moderate} = 2$, $\text{large} = 3$. The [conditional PMF](random-variables.llms.md#def-cond-pmf) of $Y$ given $X = \text{placebo}$, from the [vaccine trial example](random-variables.llms.md#exm-cond-pmf), is:
 >
 > $$\begin{aligned}
 > \mathbb{P}(Y = \text{small} \mid X = \text{placebo}) &= \tfrac{25}{38}
@@ -845,6 +843,36 @@ Last modified: 2026-12-23 08:52:29 (PST)
 > \end{aligned}
 > \tag{21}$$
 >
+> [Figure 1](#fig-cond-expectation-vaccine) marks the [conditional expectation](#def-cond-expectation) on the conditional PMF.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > n_total <- sum(n_placebo)
+> > score <- 1:3
+> > placebo_pmf <- tibble::tibble(
+> >   `response score y` = score,
+> >   `Conditional probability, P(Y = y | placebo)` = n_placebo / n_total
+> > )
+> > score_total <- sum(score * n_placebo)
+> > mean_score <- score_total / n_total
+> >
+> > placebo_pmf |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `response score y`,
+> >     y = `Conditional probability, P(Y = y | placebo)`
+> >   ) +
+> >   ggplot2::geom_col(width = 0.6) +
+> >   ggplot2::geom_vline(xintercept = mean_score, linetype = "dashed")
+> > ```
+> >
+> > [![Bar chart of the placebo group's conditional PMF over scores 1 to 3, with a dashed vertical line at the mean, between scores 1 and 2.](expectation_files/figure-html/cond-expectation-vaccine-plot-1.png)](expectation_files/figure-html/cond-expectation-vaccine-plot-1.png "Figure 1: Conditional mean response score in the placebo group (dashed line)")
+> >
+> > Figure 1: [Conditional mean](expectation.llms.md#def-cond-expectation) response score in the placebo group (dashed line)
+>
 > **Continuous case.** Continuing the [birthweight example](random-variables.llms.md#exm-cond-pdf), $Y \mid X = 40 \sim {\operatorname{N}\mathopen{}\left(3136.15,\, 188.37^2\right)\mathclose{}}$. The mean of a normal distribution is its location parameter (Casella and Berger [\[6\]](#ref-CaseBerg01)), so integrating $y$ against this conditional density, as [the integral against the conditional density](random-variables.llms.md#thm-cond-distribution-integral) allows with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), gives:
 >
 > $$\begin{aligned}
@@ -857,6 +885,36 @@ Last modified: 2026-12-23 08:52:29 (PST)
 > \tag{22}$$
 >
 > matching the fitted regression line’s prediction at $x=40$ weeks exactly, as expected since the conditional mean of a bivariate normal *is* the linear regression of $Y$ on $X$.
+>
+> [Figure 2](#fig-cond-expectation-birthweight) marks the [conditional expectation](expectation.llms.md#def-cond-expectation) on the conditional density.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > y_min <- cond_mean - 4 * cond_sd
+> > y_max <- cond_mean + 4 * cond_sd
+> > y_grid <- seq(y_min, y_max, length.out = 200)
+> > density_at_y <- dnorm(y_grid, mean = cond_mean, sd = cond_sd)
+> > cond_curve <- tibble::tibble(
+> >   `birthweight y (g)` = y_grid,
+> >   `Conditional density, p(Y = y | X = 40)` = density_at_y
+> > )
+> >
+> > cond_curve |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `birthweight y (g)`,
+> >     y = `Conditional density, p(Y = y | X = 40)`
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_vline(xintercept = cond_mean, linetype = "dashed")
+> > ```
+> >
+> > [![Bell-shaped density of birthweight at 40 weeks, with a dashed vertical line through its peak, which is the mean.](expectation_files/figure-html/cond-expectation-birthweight-plot-1.png)](expectation_files/figure-html/cond-expectation-birthweight-plot-1.png "Figure 2: Conditional mean birthweight at 40 weeks (dashed line)")
+> >
+> > Figure 2: [Conditional mean](expectation.llms.md#def-cond-expectation) birthweight at 40 weeks (dashed line)
 
 > **NOTE:**
 >
@@ -890,9 +948,7 @@ Last modified: 2026-12-23 08:52:29 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (Conditional expectation, one discrete variable and one continuous variable)**
->
-> $X$ discrete, $Y$ continuous. The `plasma` dataset in the `dobson` package (Dobson and Barnett [\[9\]](#ref-dobson4e), Table 6.25) records plasma inorganic phosphate levels (mg/dL) one hour after a glucose tolerance test, for hyperinsulinemic obese (`H-O`) and control (`C`) participants. Let $X$ be group and $Y$ be phosphate level.
+> **Example 17 (Conditional expectation, one discrete variable and one continuous variable)** $X$ discrete, $Y$ continuous. The `plasma` dataset in the `dobson` package (Dobson and Barnett [\[9\]](#ref-dobson4e), Table 6.25) records plasma inorganic phosphate levels (mg/dL) one hour after a glucose tolerance test, for hyperinsulinemic obese (`H-O`) and control (`C`) participants. Let $X$ be group and $Y$ be phosphate level.
 >
 > Show code
 >
@@ -931,6 +987,53 @@ Last modified: 2026-12-23 08:52:29 (PST)
 >
 > $${\mathbb{E}\mathopen{}\left[Y \mid X = \text{H-O}\right]\mathclose{}} = 3.95 \text{ mg/dL}, \qquad
 >   {\mathbb{E}\mathopen{}\left[Y \mid X = \text{C}\right]\mathclose{}} = 2.78 \text{ mg/dL}$$
+>
+> [Figure 3](#fig-cond-mixed-phosphate) marks each mean on its [conditional density](random-variables.llms.md#def-cond-density).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > grid_min <- min(mean_ho - 4 * sd_ho, mean_c - 4 * sd_c)
+> > grid_max <- max(mean_ho + 4 * sd_ho, mean_c + 4 * sd_c)
+> > y_grid <- seq(grid_min, grid_max, length.out = 200)
+> > density_ho <- dnorm(y_grid, mean = mean_ho, sd = sd_ho)
+> > density_c <- dnorm(y_grid, mean = mean_c, sd = sd_c)
+> > curve_ho <- tibble::tibble(
+> >   group = "H-O",
+> >   `phosphate level y (mg/dL)` = y_grid,
+> >   `Conditional density, p(Y = y | X = group)` = density_ho
+> > )
+> > curve_c <- tibble::tibble(
+> >   group = "C",
+> >   `phosphate level y (mg/dL)` = y_grid,
+> >   `Conditional density, p(Y = y | X = group)` = density_c
+> > )
+> > group_curves <- dplyr::bind_rows(curve_ho, curve_c)
+> > group_means <- dplyr::tribble(
+> >   ~group, ~mean,
+> >   "H-O", mean_ho,
+> >   "C", mean_c
+> > )
+> > mean_mapping <- ggplot2::aes(xintercept = mean, color = group)
+> >
+> > group_curves |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `phosphate level y (mg/dL)`,
+> >     y = `Conditional density, p(Y = y | X = group)`,
+> >     color = group
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_vline(
+> >     mapping = mean_mapping, data = group_means, linetype = "dashed"
+> >   )
+> > ```
+> >
+> > [![Two overlapping bell curves, one per group, each with a dashed vertical line at its mean. The hyperinsulinemic obese curve sits farther right.](expectation_files/figure-html/cond-mixed-phosphate-plot-1.png)](expectation_files/figure-html/cond-mixed-phosphate-plot-1.png "Figure 3: Conditional densities of phosphate level, with means (dashed)")
+> >
+> > Figure 3: [Conditional densities](random-variables.llms.md#def-cond-density) of phosphate level, with [means](expectation.llms.md#def-expectation) (dashed)
 >
 > $X$ continuous, $Y$ discrete. The `senility` dataset in the `dobson` package (Dobson and Barnett [\[9\]](#ref-dobson4e), Table 7.8) records, for 54 elderly people, a WAIS (Wechsler Adult Intelligence Scale) score and whether symptoms of senility were present. Let $X$ be WAIS score and $Y$ indicate senility symptoms.
 >
@@ -979,6 +1082,48 @@ Last modified: 2026-12-23 08:52:29 (PST)
 > ```
 >
 > At $x = 10$: ${\mathbb{E}\mathopen{}\left[Y \mid X=10\right]\mathclose{}} = 0.3$. At $x = 15$: ${\mathbb{E}\mathopen{}\left[Y \mid X=15\right]\mathclose{}} = 0.08$ — a lower WAIS score is associated with higher predicted probability of senility symptoms.
+>
+> [Figure 4](#fig-cond-mixed-senility) plots this [conditional expectation](#def-cond-expectation) as a function of the WAIS score.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > score_min <- min(dobson::senility[["x"]])
+> > score_max <- max(dobson::senility[["x"]])
+> > score_grid <- seq(score_min, score_max, length.out = 100)
+> > wais <- tibble::tibble(x = score_grid)
+> > fitted_prob <- predict(senility_fit, newdata = wais, type = "response")
+> > fitted_curve <- tibble::tibble(
+> >   `WAIS score x` = wais[["x"]],
+> >   `Probability of symptoms, P(Y = 1 | X = x)` = fitted_prob
+> > )
+> > observed <- dplyr::rename(
+> >   dobson::senility,
+> >   `WAIS score x` = x,
+> >   `Probability of symptoms, P(Y = 1 | X = x)` = s
+> > )
+> > marked <- dplyr::tribble(
+> >   ~`WAIS score x`, ~`Probability of symptoms, P(Y = 1 | X = x)`,
+> >   10, senility_p10,
+> >   15, senility_p15
+> > )
+> >
+> > fitted_curve |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `WAIS score x`,
+> >     y = `Probability of symptoms, P(Y = 1 | X = x)`
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_point(data = observed, alpha = 0.3) +
+> >   ggplot2::geom_point(data = marked, shape = 18, size = 5, color = "#D55E00")
+> > ```
+> >
+> > [![A falling S-shaped curve over the observed responses, which sit at 0 or 1, with the points at WAIS scores 10 and 15 marked on the curve.](expectation_files/figure-html/cond-mixed-senility-plot-1.png)](expectation_files/figure-html/cond-mixed-senility-plot-1.png "Figure 4: Fitted probability of senility symptoms by WAIS score")
+> >
+> > Figure 4: Fitted [probability](probability-basics.llms.md#def-probability) of senility symptoms by WAIS score
 
 > **NOTE:**
 >
@@ -986,9 +1131,7 @@ Last modified: 2026-12-23 08:52:29 (PST)
 
 > **NOTE:**
 >
-> **Example 18 (The conditional expectation function of the birthweight model)**
->
-> Continuing the [birthweight example](random-variables.llms.md#exm-cond-pdf) and [Example 16](#exm-cond-expectation), $(X, Y)$ (gestational age, birthweight) is modeled as bivariate normal. The general form of the [conditional mean](#def-cond-expectation-function) derived in the [birthweight example](random-variables.llms.md#exm-cond-pdf), evaluated at an arbitrary $x$ instead of just $x=40$, gives the conditional expectation function directly:
+> **Example 18 (The conditional expectation function of the birthweight model)** Continuing the [birthweight example](random-variables.llms.md#exm-cond-pdf) and [Example 16](#exm-cond-expectation), $(X, Y)$ (gestational age, birthweight) is modeled as bivariate normal. The general form of the [conditional mean](#def-cond-expectation-function) derived in the [birthweight example](random-variables.llms.md#exm-cond-pdf), evaluated at an arbitrary $x$ instead of just $x=40$, gives the conditional expectation function directly:
 >
 > $$\begin{aligned}
 > g(x) &= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
@@ -998,6 +1141,34 @@ Last modified: 2026-12-23 08:52:29 (PST)
 > which is exactly the fitted regression line (the general algebraic identity $\mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X) = \mathopen{}\left(\mu_Y - \rho\frac{\sigma_Y}{\sigma_X}\mu_X\right)\mathclose{} + \rho\frac{\sigma_Y}{\sigma_X}x$ is what makes the bivariate-normal conditional mean linear in $x$). As a check, evaluating at $x = 40$ recovers [Example 16](#exm-cond-expectation)’s result:
 >
 > $$g(40) = -1484.9846 + 115.5283 \times 40 = 3136.15 \text{ g}$$
+>
+> [Figure 5](#fig-cond-expectation-function) plots this [conditional expectation function](#def-cond-expectation-function) over the data.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > observed <- tibble::tibble(
+> >   `gestational age x (weeks)` = ga,
+> >   `birthweight y (g)` = wt
+> > )
+> >
+> > observed |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `gestational age x (weeks)`, y = `birthweight y (g)`) +
+> >   ggplot2::geom_point() +
+> >   ggplot2::geom_abline(intercept = intercept, slope = beta, color = "#0072B2") +
+> >   ggplot2::annotate(
+> >     "point",
+> >     x = x0, y = cond_mean,
+> >     shape = 18, size = 5, color = "#D55E00"
+> >   )
+> > ```
+> >
+> > [![Scatter plot of birthweight against gestational age with a rising straight line through the points and one marked point on the line at 40 weeks.](expectation_files/figure-html/cond-expectation-function-plot-1.png)](expectation_files/figure-html/cond-expectation-function-plot-1.png "Figure 5: Conditional expectation function of birthweight, over the data")
+> >
+> > Figure 5: [Conditional expectation function](expectation.llms.md#def-cond-expectation-function) of birthweight, over the data
 
 > **NOTE:**
 >
@@ -1297,7 +1468,7 @@ Last modified: 2026-12-23 08:52:29 (PST)
 > >   )
 > > ```
 > >
-> > Figure 1: Joint probability mass function $\mathbb{P}(X = x, Y = y)$. Marginal totals: $\mathbb{P}(X = 0) = 0.5$, $\mathbb{P}(X = 1) = 0.5$, $\mathbb{P}(Y = 0) = 0.3$, $\mathbb{P}(Y = 1) = 0.7$.
+> > Figure 6: Joint probability mass function $\mathbb{P}(X = x, Y = y)$. Marginal totals: $\mathbb{P}(X = 0) = 0.5$, $\mathbb{P}(X = 1) = 0.5$, $\mathbb{P}(Y = 0) = 0.3$, $\mathbb{P}(Y = 1) = 0.7$.
 
 > **NOTE:**
 >
@@ -1495,7 +1666,7 @@ Last modified: 2026-12-23 08:52:29 (PST)
 > >   plotly::layout(xaxis = x_axis, yaxis = y_axis, legend = legend_below)
 > > ```
 > >
-> > Figure 2: Samples from the joint distribution of $(X, X)$ (red, on the diagonal) versus an independent pair $(X_1, X_2)$ with the same marginals (gray, scattered over $[0, 1]^2$). The actual joint mass for $(X, X)$ is concentrated on a 1-dimensional diagonal — a set of Lebesgue measure zero in $\mathbb{R}^2$ — so no joint density on $[0, 1]^2$ exists, and the “$f_X(x)\,f_Y(y) = 1$” calculation integrates against the wrong measure (the gray distribution).
+> > Figure 7: Samples from the joint distribution of $(X, X)$ (red, on the diagonal) versus an independent pair $(X_1, X_2)$ with the same marginals (gray, scattered over $[0, 1]^2$). The actual joint mass for $(X, X)$ is concentrated on a 1-dimensional diagonal — a set of Lebesgue measure zero in $\mathbb{R}^2$ — so no joint density on $[0, 1]^2$ exists, and the “$f_X(x)\,f_Y(y) = 1$” calculation integrates against the wrong measure (the gray distribution).
 
 > **NOTE:**
 >
@@ -1547,7 +1718,7 @@ Last modified: 2026-12-23 08:52:29 (PST)
 > >   plotly::layout(scene = scene)
 > > ```
 > >
-> > Figure 3: Joint density $f_{X,Y}(x, y) = 2$ on the triangular support $\{(x, y) : 0 \le x \le y \le 1\}$, and zero elsewhere. The total “volume” under the density is $2 \cdot \tfrac{1}{2} = 1$, as required.
+> > Figure 8: Joint density $f_{X,Y}(x, y) = 2$ on the triangular support $\{(x, y) : 0 \le x \le y \le 1\}$, and zero elsewhere. The total “volume” under the density is $2 \cdot \tfrac{1}{2} = 1$, as required.
 
 > **NOTE:**
 >
@@ -1926,7 +2097,7 @@ Last modified: 2026-12-23 08:52:29 (PST)
 > >   )
 > > ```
 > >
-> > Figure 4: Joint density $f_{X,Y}(x, y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$ for each value of the discrete variable $Y$. The area under each component integrates to $\mathbb{P}(Y = y)$: $0.4 \cdot 1 = 0.4$ (blue) and $0.3 \cdot 2 = 0.6$ (red), summing to 1.
+> > Figure 9: Joint density $f_{X,Y}(x, y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$ for each value of the discrete variable $Y$. The area under each component integrates to $\mathbb{P}(Y = y)$: $0.4 \cdot 1 = 0.4$ (blue) and $0.3 \cdot 2 = 0.6$ (red), summing to 1.
 
 > **NOTE:**
 >

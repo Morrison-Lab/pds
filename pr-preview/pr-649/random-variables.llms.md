@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 08:52:29 (PST)
+Last modified: 2026-12-23 09:21:35 (PST)
 
 # 1 Defining random variables
 
@@ -1496,9 +1496,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Example 36 (Conditional PMF from a vaccine trial)**
->
-> The `vaccine` dataset in the `dobson` package (Dobson and Barnett [\[19\]](#ref-dobson4e), Table 9.6) records the responses in a flu vaccine trial: $X$ is treatment group (placebo or vaccine) and $Y$ is the level of response to treatment (small, moderate, or large).
+> **Example 36 (Conditional PMF from a vaccine trial)** The `vaccine` dataset in the `dobson` package (Dobson and Barnett [\[19\]](#ref-dobson4e), Table 9.6) records the responses in a flu vaccine trial: $X$ is treatment group (placebo or vaccine) and $Y$ is the level of response to treatment (small, moderate, or large).
 >
 > Show code
 >
@@ -1552,6 +1550,36 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > \\&= \frac{25}{38}
 > && \text{(cancel } 73 \text{)}
 > \end{aligned}$$
+>
+> [Figure 3](#fig-cond-pmf-vaccine) shows this conditional PMF next to the one for the vaccine group.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > cond_pmf_table <- prop.table(vaccine_tab, margin = 1)
+> > cond_pmf <-
+> >   cond_pmf_table |>
+> >   as.data.frame() |>
+> >   dplyr::rename(
+> >     `response level y` = response,
+> >     `Conditional probability, P(Y = y | treatment)` = Freq
+> >   )
+> >
+> > cond_pmf |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `response level y`,
+> >     y = `Conditional probability, P(Y = y | treatment)`
+> >   ) +
+> >   ggplot2::geom_col() +
+> >   ggplot2::facet_wrap(~treatment, labeller = ggplot2::label_both)
+> > ```
+> >
+> > [![Two bar charts of response level. Small responses are most common under placebo, and moderate responses are most common under the vaccine.](random-variables_files/figure-html/cond-pmf-vaccine-plot-1.png)](random-variables_files/figure-html/cond-pmf-vaccine-plot-1.png "Figure 3: Conditional PMF of response level given treatment group")
+> >
+> > Figure 3: [Conditional PMF](random-variables.llms.md#def-cond-pmf) of response level given treatment group
 
 > **NOTE:**
 >
@@ -1561,9 +1589,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Example 37 (Conditional PDF from a bivariate normal model of birthweight data)**
->
-> The `birthweight` dataset in the `dobson` package (Dobson and Barnett [\[19\]](#ref-dobson4e), Table 2.3) records gestational age (weeks) and birthweight (grams) for 12 boys and 12 girls. Let $X$ be gestational age and $Y$ be birthweight, pooling both sexes into $n = 24$ observations.
+> **Example 37 (Conditional PDF from a bivariate normal model of birthweight data)** The `birthweight` dataset in the `dobson` package (Dobson and Barnett [\[19\]](#ref-dobson4e), Table 2.3) records gestational age (weeks) and birthweight (grams) for 12 boys and 12 girls. Let $X$ be gestational age and $Y$ be birthweight, pooling both sexes into $n = 24$ observations.
 >
 > Show code
 >
@@ -1661,6 +1687,43 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > | (Intercept) |  ga   |
 > |:-----------:|:-----:|
 > |    -1485    | 115.5 |
+>
+> [Figure 4](#fig-cond-pdf-birthweight) draws this [conditional PDF](random-variables.llms.md#def-cond-pdf) on its side at $x = 40$, over the data.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > # the curve's height is rescaled to span 1.5 weeks, so that it can be seen
+> > wt_min <- cond_mean - 4 * cond_sd
+> > wt_max <- cond_mean + 4 * cond_sd
+> > wt_grid <- seq(wt_min, wt_max, length.out = 200)
+> > cond_density <- dnorm(wt_grid, mean = cond_mean, sd = cond_sd)
+> > peak_density <- max(cond_density)
+> > cond_curve <- tibble::tibble(
+> >   `gestational age (weeks)` = x0 + 1.5 * cond_density / peak_density,
+> >   `birthweight (g)` = wt_grid
+> > )
+> > observed <- tibble::tibble(
+> >   `gestational age (weeks)` = ga,
+> >   `birthweight (g)` = wt
+> > )
+> >
+> > observed |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `gestational age (weeks)`, y = `birthweight (g)`) +
+> >   ggplot2::geom_point() +
+> >   ggplot2::geom_abline(
+> >     intercept = intercept, slope = beta, linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_vline(xintercept = x0, color = "grey60") +
+> >   ggplot2::geom_path(data = cond_curve, color = "#0072B2", linewidth = 1)
+> > ```
+> >
+> > [![Scatter plot of birthweight against gestational age with a rising line. A bell curve drawn sideways from the 40-week line reaches farthest at the height where the rising line crosses 40 weeks.](random-variables_files/figure-html/cond-pdf-birthweight-plot-1.png)](random-variables_files/figure-html/cond-pdf-birthweight-plot-1.png "Figure 4: Conditional PDF of birthweight at 40 weeks, over the data")
+> >
+> > Figure 4: [Conditional PDF](random-variables.llms.md#def-cond-pdf) of birthweight at 40 weeks, over the data
 
 > **NOTE:**
 >

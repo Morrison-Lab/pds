@@ -365,7 +365,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 08:52:29 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 09:21:35 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-absolutely-continuous-functions" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Absolutely continuous functions</h2>
 </section><section class="slide level2"><div id="def-absolutely-continuous-function" class="theorem definition">
@@ -509,7 +509,7 @@ G(-1) + \int_{-1}^{x} G'(t)\,dt
 <span id="cb1-11"><a aria-label="11"></a></span>
 <span id="cb1-12"><a aria-label="12"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
 <span id="cb1-13"><a aria-label="13"></a>ax.plot(t_cf, height_cf, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb1-14"><a aria-label="14"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f5166c742d0&gt;]</span></span>
+<span id="cb1-14"><a aria-label="14"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f09eddc42d0&gt;]</span></span>
 <span id="cb1-15"><a aria-label="15"></a>ax.set_xlabel(<span class="st">"input, t"</span>)</span>
 <span id="cb1-16"><a aria-label="16"></a><span class="co">#&gt; Text(0.5, 0, 'input, t')</span></span>
 <span id="cb1-17"><a aria-label="17"></a>ax.set_ylabel(<span class="st">"Cantor function, C(t)"</span>)</span>
@@ -574,7 +574,7 @@ C(0) + \int_0^1 C'(t)\,dt
 &amp;&amp; \text{(} C(1) = 1 \text{)}
 \end{aligned}
 \tag{9}\]</span></span></p>
-<p>So, by <a href="#/thm-lebesgue-ftc" class="quarto-xref">Theorem&nbsp;1</a>, <span class="math inline">\(C\)</span> is not <a href="#/def-absolutely-continuous-function">absolutely continuous</a> on <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>, even though it is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous">continuous</a>. Extended by 0 below 0 and by 1 above 1, <span class="math inline">\(C\)</span> is the <a href="./random-variables.html#def-cdf">CDF</a> of the Cantor <a href="./random-variables.html#def-distribution">distribution</a>, a <a href="./random-variables.html#thm-continuous-no-density">continuous distribution that has no density</a>.</p>
+<p>So, by <a href="#/thm-lebesgue-ftc" class="quarto-xref">Theorem&nbsp;1</a>, <span class="math inline">\(C\)</span> is not <a href="#/def-absolutely-continuous-function">absolutely continuous</a> on <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>, even though it is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous">continuous</a>. Extended by 0 below 0 and by 1 above 1, <span class="math inline">\(C\)</span> is the <a href="./random-variables.html#def-cdf">CDF</a> of the Cantor <a href="./random-variables.html#def-distribution">distribution</a>. This distribution is an example of a <a href="./random-variables.html#thm-continuous-no-density">continuous distribution that has no density</a>: if it had a <a href="./random-variables.html#def-pdf">density</a>, then <span class="math inline">\(C\)</span> would be the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integral</a> of that density, and so <a href="#/def-absolutely-continuous-function">absolutely continuous</a>.</p>
 </div>
 </section><section id="sec-cdf-absolutely-continuous" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Densities from absolutely continuous CDFs</h2>
@@ -653,12 +653,12 @@ C(0) + \int_0^1 C'(t)\,dt
 &amp;&amp; \text{(} 1 - \text{e}^{-z} \le z \text{)}
 \end{aligned}
 \tag{16}\]</span></span></p>
-<p>The same limit on the change holds when <span class="math inline">\(s &lt; 0\)</span>, <!-- check-term-links: allow: limit in the everyday sense --> because <span class="math inline">\(\mathbb{F}\)</span> does not change before time 0. Given <span class="math inline">\(\varepsilon&gt; 0\)</span>, choose <span class="math inline">\(\delta = \varepsilon/ {\lambda}\)</span>. For <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint">pairwise disjoint</a> intervals <span class="math inline">\((s_k, t_k)\)</span> with <span class="math inline">\(\sum_{k=1}^{n} {\mathopen{}\left(t_k - s_k\right)\mathclose{}} &lt; \delta\)</span>:</p>
+<p>When <span class="math inline">\(s &lt; 0\)</span>, the change is still at most <span class="math inline">\({\lambda}(t - s)\)</span>, because <span class="math inline">\(\mathbb{F}\)</span> does not change before time 0. Given <span class="math inline">\(\varepsilon&gt; 0\)</span>, choose <span class="math inline">\(\delta = \varepsilon/ {\lambda}\)</span>. For <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint">pairwise disjoint</a> intervals <span class="math inline">\((s_k, t_k)\)</span> with <span class="math inline">\(\sum_{k=1}^{n} {\mathopen{}\left(t_k - s_k\right)\mathclose{}} &lt; \delta\)</span>:</p>
 <p><span id="eq-exm-cdf-absolutely-continuous-sum"><span class="math display">\[
 \begin{aligned}
 \sum_{k=1}^{n} \mathopen{}\left|{\mathbb{F}\mathopen{}\left(t_k\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(s_k\right)\mathclose{}}\right|\mathclose{}
 &amp;\le \sum_{k=1}^{n} {\lambda}{\mathopen{}\left(t_k - s_k\right)\mathclose{}}
-&amp;&amp; \text{(limit on each change)} \\
+&amp;&amp; \text{(apply to each interval)} \\
 &amp;= {\lambda}\sum_{k=1}^{n} {\mathopen{}\left(t_k - s_k\right)\mathclose{}}
 &amp;&amp; \text{(factor out } {\lambda}\text{)} \\
 &amp;&lt; {\lambda}\delta
@@ -693,17 +693,17 @@ C(0) + \int_0^1 C'(t)\,dt
 <span id="cb3-8"><a aria-label="8"></a>fig, (top, bottom) <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">4.5</span>), sharex<span class="op">=</span><span class="va">True</span>,</span>
 <span id="cb3-9"><a aria-label="9"></a>                                  layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
 <span id="cb3-10"><a aria-label="10"></a>top.plot(before_ac, [<span class="dv">0</span>, <span class="dv">0</span>], color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-11"><a aria-label="11"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f51668df750&gt;]</span></span>
+<span id="cb3-11"><a aria-label="11"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f09eddef750&gt;]</span></span>
 <span id="cb3-12"><a aria-label="12"></a>top.plot(after_ac, <span class="dv">1</span> <span class="op">-</span> slope_ac, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-13"><a aria-label="13"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f51668df890&gt;]</span></span>
+<span id="cb3-13"><a aria-label="13"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f09eddef890&gt;]</span></span>
 <span id="cb3-14"><a aria-label="14"></a>top.set_ylabel(<span class="st">"CDF, F(t)"</span>)</span>
 <span id="cb3-15"><a aria-label="15"></a><span class="co">#&gt; Text(0, 0.5, 'CDF, F(t)')</span></span>
 <span id="cb3-16"><a aria-label="16"></a>bottom.plot(before_ac, [<span class="dv">0</span>, <span class="dv">0</span>], color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-17"><a aria-label="17"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f51668df9d0&gt;]</span></span>
+<span id="cb3-17"><a aria-label="17"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f09eddef9d0&gt;]</span></span>
 <span id="cb3-18"><a aria-label="18"></a>bottom.plot(after_ac, slope_ac, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-19"><a aria-label="19"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f51668dfb10&gt;]</span></span>
+<span id="cb3-19"><a aria-label="19"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f09eddefb10&gt;]</span></span>
 <span id="cb3-20"><a aria-label="20"></a>bottom.plot([<span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">1</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, markerfacecolor<span class="op">=</span><span class="st">"white"</span>)</span>
-<span id="cb3-21"><a aria-label="21"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f51668dfc50&gt;]</span></span>
+<span id="cb3-21"><a aria-label="21"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f09eddefc50&gt;]</span></span>
 <span id="cb3-22"><a aria-label="22"></a>bottom.set_ylabel(<span class="st">"derivative, F'(t)"</span>)</span>
 <span id="cb3-23"><a aria-label="23"></a><span class="co">#&gt; Text(0, 0.5, "derivative, F'(t)")</span></span>
 <span id="cb3-24"><a aria-label="24"></a>bottom.set_xlabel(<span class="st">"time, t"</span>)</span>
