@@ -18,9 +18,13 @@ execute:
   freeze: auto
 
 filters:
-  # Turns @mcs:def-function, a label on another lab notes site, into a link
-  # to it (qwt#230); first, so later filters see links, not citations.
-  - cross-site-xrefs.lua
+  # The qwx extension (Morrison-Lab/qwx) runs three shared filters.
+  # cross-site-xrefs.lua turns @mcs:def-function, a label on another lab notes
+  # site, into a link to it.
+  # cross-page-refs.lua does the same for an id on another page of this site.
+  # a11y.lua adds the lab's accessibility fixes to the web pages.
+  # First, so later filters see links, not citations.
+  - Morrison-Lab/qwx
   - div-anchors
   - slidebreak
   - equation-anchors
@@ -48,3 +52,8 @@ knitr:
   opts_chunk:
     collapse: true
     comment: "#>"
+
+# No fallback sites: an id on another lab site is cited as @site:id, which
+# cross-site-xrefs.lua links from that site's published anchor-index.json.
+cross-page-refs:
+  fallbacks: []
