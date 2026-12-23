@@ -1,0 +1,179 @@
+:::{#exm-cdf-absolutely-continuous}
+#### The exponential density from its CDF
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the usual letter for a random time, s and t are times, z is any real number, and delta is the bound from the definition of absolute continuity. -->
+
+Let $T$ be a [random variable](random-variables.qmd#def-random-variable) with this [CDF](random-variables.qmd#def-cdf), for a number $\rate > 0$:
+
+$$
+\cdff{t} = \begin{cases}
+1 - \ef{-\rate t}, & t \ge 0 \\
+0, & t < 0
+\end{cases}
+$$ {#eq-exm-cdf-absolutely-continuous-cdf}
+
+*The CDF is [absolutely continuous](#def-absolutely-continuous-function).*
+Over the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) from $s$ to a later time $t$, with $s \ge 0$:
+
+$$
+\ba
+\cdff{t} - \cdff{s}
+&= \ef{-\rate s} - \ef{-\rate t}
+&& \text{(substitute } \cdf \text{)} \\
+&= \ef{-\rate s} \sb{1 - \ef{-\rate (t - s)}}
+&& \text{(factor out } \ef{-\rate s} \text{)} \\
+&\le 1 - \ef{-\rate (t - s)}
+&& \text{(} \ef{-\rate s} \le 1 \text{)} \\
+&\le \rate (t - s)
+&& \text{(} 1 - \ef{-z} \le z \text{)}
+\ea
+$$ {#eq-exm-cdf-absolutely-continuous-bound}
+
+The same limit on the change holds when $s < 0$, <!-- check-term-links: allow: limit in the everyday sense -->
+because $\cdf$ does not change before time 0.
+Given $\smallconst > 0$, choose $\delta = \smallconst / \rate$.
+For [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint) intervals $(s_k, t_k)$ with $\sumto{k}{n} \devof{t_k}{s_k} < \delta$:
+
+$$
+\ba
+\sumto{k}{n} \abs{\cdff{t_k} - \cdff{s_k}}
+&\le \sumto{k}{n} \rate \devof{t_k}{s_k}
+&& \text{(limit on each change)} \\
+&= \rate \sumto{k}{n} \devof{t_k}{s_k}
+&& \text{(factor out } \rate \text{)} \\
+&< \rate \delta
+&& \text{(assumption)} \\
+&= \smallconst
+&& \text{(choice of } \delta \text{)}
+\ea
+$$ {#eq-exm-cdf-absolutely-continuous-sum}
+
+So $\cdf$ is [absolutely continuous](#def-absolutely-continuous-function) on every [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval).
+
+*The [density](random-variables.qmd#def-pdf).*
+The CDF has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) 0 just before time 0 and slope $\rate$ just after it,
+so it has no [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at 0 (see @fig-cdf-absolutely-continuous).
+By @cor-cdf-absolutely-continuous, $T$ has this [density](random-variables.qmd#def-pdf):
+
+$$
+\pdf(t) = \begin{cases}
+\rate \ef{-\rate t}, & t > 0 \\
+0, & t \le 0
+\end{cases}
+$$ {#eq-exm-cdf-absolutely-continuous-density}
+
+The [exponential distribution](random-variables.qmd#def-exponential) with [rate](random-variables.qmd#def-exponential) $\rate$ is defined by a density
+that differs from this one only at $t = 0$, where it is $\rate$ instead of 0.
+[Changing a density at one number gives another density of the same random variable](random-variables.qmd#thm-density-not-unique),
+so $T$ has that exponential distribution.
+
+::: {#fig-cdf-absolutely-continuous}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: cdf-absolutely-continuous-py
+#| fig-alt: >-
+#|   Two graphs against time from minus 1 to 4, one above the other. The
+#|   upper one is the cumulative distribution function: 0 up to time 0, where
+#|   it has a corner, and then rising ever more slowly toward 1. The lower one
+#|   is its derivative: 0 for negative times, and for positive times a curve
+#|   falling from 1 toward 0. Open circles at heights 0 and 1 mark that the
+#|   derivative does not exist at time 0.
+#| fig-height: 4.5
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+before_ac = np.array([-1, 0])
+after_ac = np.linspace(0, 4, 201)
+slope_ac = np.exp(-after_ac)
+
+fig, (top, bottom) = plt.subplots(2, 1, figsize=(5, 4.5), sharex=True,
+                                  layout="constrained")
+top.plot(before_ac, [0, 0], color="#0072B2")
+top.plot(after_ac, 1 - slope_ac, color="#0072B2")
+top.set_ylabel("CDF, F(t)")
+bottom.plot(before_ac, [0, 0], color="#0072B2")
+bottom.plot(after_ac, slope_ac, color="#0072B2")
+bottom.plot([0, 0], [0, 1], "o", color="#0072B2", markerfacecolor="white")
+bottom.set_ylabel("derivative, F'(t)")
+bottom.set_xlabel("time, t")
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: cdf-absolutely-continuous-r
+#| fig-alt: >-
+#|   Two graphs against time from minus 1 to 4, one above the other. The
+#|   upper one is the cumulative distribution function: 0 up to time 0, where
+#|   it has a corner, and then rising ever more slowly toward 1. The lower one
+#|   is its derivative: 0 for negative times, and for positive times a curve
+#|   falling from 1 toward 0. Open circles at heights 0 and 1 mark that the
+#|   derivative does not exist at time 0.
+#| fig-height: 4.5
+#| fig-width: 5
+panels_ac <- c("CDF, F(t)", "derivative, F'(t)")
+before_ac <- dplyr::tribble(
+  ~panel, ~`time, t`, ~value, ~side,
+  panels_ac[1], -1, 0, "before",
+  panels_ac[1], 0, 0, "before",
+  panels_ac[2], -1, 0, "before",
+  panels_ac[2], 0, 0, "before"
+)
+after_t_ac <- seq(0, 4, length.out = 201)
+slope_ac <- exp(-after_t_ac)
+after_cdf_ac <- tibble::tibble(
+  panel = panels_ac[1],
+  `time, t` = after_t_ac,
+  value = 1 - slope_ac,
+  side = "after"
+)
+after_slope_ac <- tibble::tibble(
+  panel = panels_ac[2],
+  `time, t` = after_t_ac,
+  value = slope_ac,
+  side = "after"
+)
+open_ac <- dplyr::tribble(
+  ~panel, ~`time, t`, ~value,
+  panels_ac[2], 0, 0,
+  panels_ac[2], 0, 1
+)
+
+dplyr::bind_rows(before_ac, after_cdf_ac, after_slope_ac) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `time, t`, y = value) +
+  ggplot2::geom_line(ggplot2::aes(group = side), colour = "#0072B2") +
+  ggplot2::geom_point(
+    data = open_ac,
+    shape = 21,
+    size = 2.5,
+    colour = "#0072B2",
+    fill = "white"
+  ) +
+  ggplot2::facet_wrap(
+    ggplot2::vars(panel),
+    ncol = 1,
+    strip.position = "left"
+  ) +
+  ggplot2::ylab(NULL) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(strip.placement = "outside")
+```
+
+:::
+
+The [CDF](random-variables.qmd#def-cdf) of the [exponential distribution](random-variables.qmd#def-exponential) with $\rate = 1$ (top)
+and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) (bottom).
+The CDF has a corner at time 0,
+the only time at which the derivative does not exist.
+
+:::
+
+:::

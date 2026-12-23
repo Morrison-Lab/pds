@@ -1,0 +1,62 @@
+:::{#exm-absolutely-continuous-function}
+#### Squaring is absolutely continuous on the unit interval, and a step is not
+
+<!-- no-figure: the example is the algebra of one inequality, and a graph of a parabola or a step does not show the choice of delta -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- G and H are functions with no other role, s, s_k and t_k are endpoints of intervals, and delta is the usual bound on their lengths. -->
+
+*Squaring.*
+Let $G(t) = t^2$ on $\sb{0, 1}$.
+Given $\smallconst > 0$, choose $\delta = \smallconst / 2$.
+For [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint) [open intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) $(s_k, t_k)$ in $\sb{0, 1}$
+with $\sumto{k}{n} \devof{t_k}{s_k} < \delta$, both factors below are non-negative:
+
+$$
+\ba
+\sumto{k}{n} \abs{G(t_k) - G(s_k)}
+&= \sumto{k}{n} \abs{t_k^2 - s_k^2}
+&& \text{(definition of } G \text{)} \\
+&= \sumto{k}{n} (t_k + s_k) \devof{t_k}{s_k}
+&& \text{(factor)} \\
+&\le \sumto{k}{n} 2 \devof{t_k}{s_k}
+&& \text{(} t_k, s_k \le 1 \text{)} \\
+&= 2 \sumto{k}{n} \devof{t_k}{s_k}
+&& \text{(factor out 2)} \\
+&< 2 \delta
+&& \text{(assumption)} \\
+&= \smallconst
+&& \text{(choice of } \delta \text{)}
+\ea
+$$ {#eq-exm-absolutely-continuous-square}
+
+So $G$ is [absolutely continuous](#def-absolutely-continuous-function) on $\sb{0, 1}$.
+
+*A step.*
+Let $H$ be the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) on $\sb{0, 1}$ that jumps from 0 to 1 at $\tfrac{1}{2}$:
+
+$$
+H(t) = \begin{cases}
+0, & t < \tfrac{1}{2} \\
+1, & t \ge \tfrac{1}{2}
+\end{cases}
+$$ {#eq-exm-absolutely-continuous-step}
+
+Take $\smallconst = 1$.
+For any $\delta > 0$,
+choose a number $s$ in $\sb{0, \tfrac{1}{2}}$, other than $\tfrac{1}{2}$, with $\tfrac{1}{2} - s < \delta$.
+Over the single [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $(s, \tfrac{1}{2})$, the change in $H$ is not less than $\smallconst$:
+
+$$
+\ba
+\abs{H\paren{\tfrac{1}{2}} - H(s)}
+&= \abs{1 - 0}
+&& \text{(definition of } H \text{)} \\
+&= \smallconst
+&& \text{(} \smallconst = 1 \text{)}
+\ea
+$$ {#eq-exm-absolutely-continuous-step-change}
+
+No $\delta$ works for this $\smallconst$,
+so the step is not absolutely continuous.
+
+:::

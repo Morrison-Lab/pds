@@ -1,0 +1,101 @@
+:::{#exm-lebesgue-ftc-cantor}
+#### The Cantor function is not the integral of its derivative
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- C is the usual letter for the Cantor function, and t is a number in its domain. -->
+
+The Cantor [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $C$ on $\sb{0, 1}$, shown in @fig-cantor-function,
+has these properties [@wikipedia_cantor_function]:
+
+- It is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and [non-decreasing](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-non-decreasing).
+- It starts at $C(0) = 0$ and ends at $C(1) = 1$.
+- Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is 0 [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere).
+
+::: {#fig-cantor-function}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: cantor-function-py
+#| fig-alt: >-
+#|   Graph of the Cantor function on the interval from 0 to 1. It climbs from
+#|   0 to 1 like an uneven staircase with no jumps. Its longest flat piece is
+#|   at height one half, over the middle third of the interval. Shorter flat
+#|   pieces are at heights one quarter and three quarters, and still shorter
+#|   ones lie between those.
+#| fig-height: 3.5
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Each pass puts two half-height copies of the graph,
+# one third as wide, over the first and last thirds.
+t_cf = np.array([0, 1])
+height_cf = np.array([0, 1])
+for _ in range(8):
+    t_cf = np.concatenate([t_cf / 3, 2 / 3 + t_cf / 3])
+    height_cf = np.concatenate([height_cf / 2, 1 / 2 + height_cf / 2])
+
+fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+ax.plot(t_cf, height_cf, color="#0072B2")
+ax.set_xlabel("input, t")
+ax.set_ylabel("Cantor function, C(t)")
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: cantor-function-r
+#| fig-alt: >-
+#|   Graph of the Cantor function on the interval from 0 to 1. It climbs from
+#|   0 to 1 like an uneven staircase with no jumps. Its longest flat piece is
+#|   at height one half, over the middle third of the interval. Shorter flat
+#|   pieces are at heights one quarter and three quarters, and still shorter
+#|   ones lie between those.
+#| fig-height: 3.5
+#| fig-width: 5
+# Each pass puts two half-height copies of the graph,
+# one third as wide, over the first and last thirds.
+t_cf <- c(0, 1)
+height_cf <- c(0, 1)
+for (pass in 1:8) {
+  t_cf <- c(t_cf / 3, 2 / 3 + t_cf / 3)
+  height_cf <- c(height_cf / 2, 1 / 2 + height_cf / 2)
+}
+
+tibble::tibble(`input, t` = t_cf, `Cantor function, C(t)` = height_cf) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `input, t`, y = `Cantor function, C(t)`) +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+The Cantor [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), drawn from the eighth step of its construction.
+Its [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) is level [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere),
+and it still climbs from 0 to 1 without a jump.
+
+:::
+
+Integrating the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) does not give $C$ back:
+
+$$
+\ba
+C(0) + \int_0^1 C'(t)\,\diffl t
+&= 0 + 0
+&& \text{(} C' = 0 \text{ a.e.)} \\
+&\ne C(1)
+&& \text{(} C(1) = 1 \text{)}
+\ea
+$$ {#eq-exm-lebesgue-ftc-cantor}
+
+So, by @thm-lebesgue-ftc, $C$ is not [absolutely continuous](#def-absolutely-continuous-function) on $\sb{0, 1}$,
+even though it is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous).
+The Cantor [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) is the [CDF](random-variables.qmd#def-cdf) of the Cantor [distribution](random-variables.qmd#def-distribution),
+a [continuous distribution that has no density](random-variables.qmd#thm-continuous-no-density).
+
+:::

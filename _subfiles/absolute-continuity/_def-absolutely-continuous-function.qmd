@@ -1,0 +1,16 @@
+:::{#def-absolutely-continuous-function}
+#### Absolutely continuous function
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- G is a function with no other role, s_k and t_k are endpoints of intervals, and delta is the usual bound on their lengths. -->
+
+A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $G : \sb{a, b} \to \reals$ on a [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval) $\sb{a, b}$
+is **absolutely continuous** on $\sb{a, b}$
+if for every $\smallconst > 0$ there is a $\delta > 0$ such that
+all [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint) [open intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) $(s_1, t_1), \ldots, (s_n, t_n)$ in $\sb{a, b}$, for every $n$,
+satisfy <!-- check-ball-neighborhoods: allow: a sum of changes over many intervals, not a neighborhood of a point -->
+[@wikipedia_absolute_continuity]:
+
+$$\paren{\sumto{k}{n} \devof{t_k}{s_k} < \delta} \implies \paren{\sumto{k}{n} \abs{G(t_k) - G(s_k)} < \smallconst}$$ {#eq-absolutely-continuous-function} <!-- check-ball-neighborhoods: allow: a sum of changes over many intervals, not a neighborhood of a point -->
+
+:::

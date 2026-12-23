@@ -1,0 +1,15 @@
+::: {#rem-lebesgue-ftc}
+#### This theorem extends the Fundamental Theorem of Calculus
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- G is the function of the theorem that this remark is about. -->
+
+The proof of @thm-lebesgue-ftc needs [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) theory beyond these notes
+[@billingsley1995probability, Section 31].
+
+The [Fundamental Theorem of Calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2)
+integrates a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) that is defined and [continuous on](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval) the whole [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval).
+@thm-lebesgue-ftc also covers a derivative that is undefined or discontinuous in places,
+and it names the condition on $G$ that makes @eq-lebesgue-ftc hold.
+
+:::
