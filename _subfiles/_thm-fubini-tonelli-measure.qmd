@@ -2,17 +2,25 @@
 
 #### Fubini--Tonelli theorem, measure-theoretic form
 
-Let $\measure_1$ and $\measure_2$ be $\sigma$-finite [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure)
-on $\sigma$-algebras of subsets of sets $S_1$ and $S_2$,
-and let $f$ be a measurable function on $S_1 \times S_2$.
+Let $\measure_1$ and $\measure_2$ be
+[$\sigma$-finite](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sigma-finite)
+[measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure)
+on [$\sigma$-algebras](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#def-sigma-algebra)
+of [subsets](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset)
+of [sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $S_1$ and $S_2$,
+and let $f$ be a
+[measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function)
+on $S_1 \times S_2$.
 If either
 
 (a) $f \ge 0$ (Tonelli), or
 
 (b) $\int_{S_1 \times S_2} \abs{f}\,d(\measure_1 \otimes \measure_2) < \infty$ (Fubini),
 
-then the integral of $f$ against the product measure $\measure_1 \otimes \measure_2$
-equals both iterated integrals:
+then the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $f$
+against the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure)
+$\measure_1 \otimes \measure_2$
+equals both [iterated integrals](https://morrison-lab.github.io/mds/calculus-double-integrals.html#def-iterated-integral):
 
 $$
 \ba
@@ -23,6 +31,6 @@ $$
 $$
 
 In case (b), each inner integral is finite
-except on a set of measure $0$, which does not affect the outer integral.
+except on a [set of measure $0$](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero), which does not affect the outer integral.
 
 :::
