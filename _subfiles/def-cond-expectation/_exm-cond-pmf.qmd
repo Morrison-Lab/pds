@@ -67,7 +67,10 @@ prop.table(vaccine_tab, margin = 1) |>
   ggplot2::aes(x = response, y = Freq) +
   ggplot2::geom_col() +
   ggplot2::facet_wrap(~treatment, labeller = ggplot2::label_both) +
-  ggplot2::labs(x = "response level y", y = "Conditional probability, P(Y = y | treatment)")
+  ggplot2::labs(
+    x = "response level y",
+    y = "Conditional probability, P(Y = y | treatment)"
+  )
 ```
 
 :::

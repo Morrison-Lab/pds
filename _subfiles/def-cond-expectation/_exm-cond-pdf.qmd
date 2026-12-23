@@ -122,7 +122,9 @@ tibble::tibble(ga = ga, wt = wt) |>
   ggplot2::ggplot() +
   ggplot2::aes(x = ga, y = wt) +
   ggplot2::geom_point() +
-  ggplot2::geom_abline(intercept = intercept, slope = beta, linetype = "dashed") +
+  ggplot2::geom_abline(
+    intercept = intercept, slope = beta, linetype = "dashed"
+  ) +
   ggplot2::geom_vline(xintercept = x0, color = "grey60") +
   ggplot2::geom_path(data = cond_curve, color = "#0072B2", linewidth = 1) +
   ggplot2::labs(x = "gestational age (weeks)", y = "birthweight (g)")
