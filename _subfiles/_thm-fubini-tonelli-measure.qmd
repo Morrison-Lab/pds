@@ -34,6 +34,7 @@ $$
 $$
 
 In case (b), each inner integral is finite
-except on a [set of measure $0$](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero), which does not affect the outer integral.
+except on a [set of measure $0$](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero),
+which does not affect the outer integral.
 
 :::
