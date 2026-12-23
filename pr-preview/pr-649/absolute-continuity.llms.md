@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 07:59:05 (PST)
+Last modified: 2026-12-23 08:26:13 (PST)
 
 # 1 Absolutely continuous functions
 
@@ -135,7 +135,7 @@ Last modified: 2026-12-23 07:59:05 (PST)
 >
 > **Example 3 (The Cantor function is not the integral of its derivative)**
 >
-> The Cantor [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $C$ on $\mathopen{}\left[0, 1\right]\mathclose{}$, shown in [Figure 1](#fig-cantor-function), has these properties [\[1\]](#ref-billingsley1995probability), Problem 31.2, p. 416, [\[4\]](#ref-wikipedia_cantor_function):
+> The Cantor [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $C$ on $\mathopen{}\left[0, 1\right]\mathclose{}$, shown in [Figure 1](#fig-cantor-function), has these properties [\[1, p. 416\]](#ref-billingsley1995probability), [\[4\]](#ref-wikipedia_cantor_function):
 >
 > - It is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and [non-decreasing](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-non-decreasing).
 > - It starts at $C(0) = 0$ and ends at $C(1) = 1$.
@@ -159,7 +159,7 @@ Last modified: 2026-12-23 07:59:05 (PST)
 > >
 > > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
 > > ax.plot(t_cf, height_cf, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fd8d4b842d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f99956002d0>]
 > > ax.set_xlabel("input, t")
 > > #> Text(0.5, 0, 'input, t')
 > > ax.set_ylabel("Cantor function, C(t)")
@@ -215,7 +215,7 @@ Last modified: 2026-12-23 07:59:05 (PST)
 >
 > **Corollary 1 (An absolutely continuous CDF has its derivative as a density)**
 >
-> If the [CDF](random-variables.llms.md#def-cdf) $\mathbb{F}$ of a [random variable](random-variables.llms.md#def-random-variable) $X$ is [absolutely continuous](#def-absolutely-continuous-function) on every [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval), then $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv), $\mathbb{F}$ has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\mathbb{F}'$ [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), and this $\mathbb{f}$ is a [density](random-variables.llms.md#def-pdf) of $X$:
+> If the [CDF](random-variables.llms.md#def-cdf) $\mathbb{F}$ of a [random variable](random-variables.llms.md#def-random-variable) $X$ is [absolutely continuous](#def-absolutely-continuous-function) on every [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval), then $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv), $\mathbb{F}$ has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\mathbb{F}'$ [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), and $X$ has a [density](random-variables.llms.md#def-pdf) $\mathbb{f}$ given by:
 >
 > $$\mathbb{f}(t) = \begin{cases}
 > \mathbb{F}'(t), & \text{if } \mathbb{F}\text{ is differentiable at } t \\
@@ -223,7 +223,7 @@ Last modified: 2026-12-23 07:59:05 (PST)
 > \end{cases}
 > \tag{10}$$
 >
-> Here, $\mathbb{f}$ is a density in the sense of the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) [\[1\]](#ref-billingsley1995probability), Theorem 31.8, p. 414.
+> Here, $\mathbb{f}$ is a density in the sense of the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) [\[1, p. 414\]](#ref-billingsley1995probability).
 
 > **NOTE:**
 >
@@ -289,7 +289,7 @@ Last modified: 2026-12-23 07:59:05 (PST)
 > {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(s\right)\mathclose{}}
 > &= \text{e}^{-{\lambda}s} - \text{e}^{-{\lambda}t}
 > && \text{(substitute } \mathbb{F}\text{)} \\
-> &= \text{e}^{-{\lambda}s} \mathopen{}\left[1 - \text{e}^{-{\lambda}(t - s)}\right]\mathclose{}
+> &= \text{e}^{-{\lambda}s} \mathopen{}\left(1 - \text{e}^{-{\lambda}(t - s)}\right)\mathclose{}
 > && \text{(factor out } \text{e}^{-{\lambda}s} \text{)} \\
 > &\le 1 - \text{e}^{-{\lambda}(t - s)}
 > && \text{(} \text{e}^{-{\lambda}s} \le 1 \text{)} \\
@@ -348,17 +348,17 @@ Last modified: 2026-12-23 07:59:05 (PST)
 > > fig, (top, bottom) = plt.subplots(2, 1, figsize=(5, 4.5), sharex=True,
 > >                                   layout="constrained")
 > > top.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fd8d4baf750>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f99955cb750>]
 > > top.plot(after_ac, 1 - slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fd8d4baf890>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f99955cb890>]
 > > top.set_ylabel("CDF, F(t)")
 > > #> Text(0, 0.5, 'CDF, F(t)')
 > > bottom.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fd8d4baf9d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f99955cb9d0>]
 > > bottom.plot(after_ac, slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fd8d4bafb10>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f99955cbb10>]
 > > bottom.plot([0, 0], [0, 1], "o", color="#0072B2", markerfacecolor="white")
-> > #> [<matplotlib.lines.Line2D object at 0x7fd8d4bafc50>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f99955cbc50>]
 > > bottom.set_ylabel("derivative, F'(t)")
 > > #> Text(0, 0.5, "derivative, F'(t)")
 > > bottom.set_xlabel("time, t")
