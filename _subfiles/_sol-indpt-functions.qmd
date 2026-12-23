@@ -1,0 +1,34 @@
+::: {#sol-indpt-functions}
+
+Yes, $\fnRvar_1$ and $\fnRvar_2$ are [independent](#def-indpt).
+Each value of $\fnRvar_1$ corresponds to a set of values of $\Rvar_1$,
+and each value of $\fnRvar_2$ corresponds to a set of values of $\Rvar_2$.
+Take the first roll even and the second at least $5$:
+
+$$
+\ba
+\P(\fnRvar_1 = 1, \fnRvar_2 = 1)
+&= \Pr(\Rvar_1 \in \set{2, 4, 6}, \Rvar_2 \in \set{5, 6})
+&& \text{(definitions)} \\
+&= \Pr(\Rvar_1 \in \set{2, 4, 6})\,\Pr(\Rvar_2 \in \set{5, 6})
+&& \text{(} \Rvar_1 \ind \Rvar_2 \text{)} \\
+&= \P(\fnRvar_1 = 1)\,\P(\fnRvar_2 = 1)
+&& \text{(definitions)} \\
+&= \tfrac{1}{2} \cd \tfrac{1}{3}
+&& \text{(3 of 6 rolls, 2 of 6 rolls)} \\
+&= \tfrac{1}{6}
+&& \text{(multiply)}
+\ea
+$$ {#eq-indpt-functions-dice}
+
+This [event](probability-basics.qmd#def-event) holds $6$ of the $36$ [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) of rolls
+(@fig-indpt-functions).
+The first three steps work for the other three pairs of values too,
+with the set $\set{1, 3, 5}$ for $\fnRvar_1 = 0$
+and the set $\set{1, 2, 3, 4}$ for $\fnRvar_2 = 0$.
+So the [joint PMF](random-variables.qmd#def-joint-pmf) factors at every pair of values,
+and $\fnRvar_1 \ind \fnRvar_2$ by @thm-indpt-pmf.
+
+{{< include pds/_subfiles/_fig-indpt-functions.qmd >}}
+
+:::

@@ -1,0 +1,80 @@
+::: {#fig-indpt-functions}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: indpt-functions-py
+#| fig-alt: >-
+#|   A six by six grid of the pairs of rolls, with the first roll on the
+#|   horizontal axis and the second roll on the vertical axis. The six pairs
+#|   with a first roll of 2, 4 or 6 and a second roll of 5 or 6 are filled
+#|   vermilion squares. The other thirty pairs are open gray circles.
+#| fig-height: 4
+#| fig-width: 4.5
+import matplotlib.pyplot as plt
+import numpy as np
+
+faces_if = np.arange(1, 7)
+first_if, second_if = np.meshgrid(faces_if, faces_if)
+both_if = (first_if % 2 == 0) & (second_if >= 5)
+fig, ax = plt.subplots(figsize=(4.5, 4), layout="constrained")
+ax.plot(first_if[both_if], second_if[both_if], "s", color="#D55E00",
+        markersize=10, label="both indicators are 1")
+ax.plot(first_if[~both_if], second_if[~both_if], "o", color="grey",
+        fillstyle="none", markersize=8, label="other pairs")
+ax.set_xlabel("first roll")
+ax.set_ylabel("second roll")
+fig.legend(loc="outside lower center", ncol=2)
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: indpt-functions-r
+#| fig-alt: >-
+#|   A six by six grid of the pairs of rolls, with the first roll on the
+#|   horizontal axis and the second roll on the vertical axis. The six pairs
+#|   with a first roll of 2, 4 or 6 and a second roll of 5 or 6 are filled
+#|   vermilion squares. The other thirty pairs are open gray circles.
+#| fig-height: 4
+#| fig-width: 4.5
+dice_pairs_if <- tidyr::expand_grid(first = 1:6, second = 1:6)
+dice_pairs_if <- dplyr::mutate(
+  dice_pairs_if,
+  both = first %% 2 == 0 & second >= 5,
+  event = dplyr::if_else(both, "both indicators are 1", "other pairs"),
+  first = factor(first),
+  second = factor(second)
+)
+dice_pairs_if <- dplyr::rename(
+  dice_pairs_if,
+  `first roll` = first, `second roll` = second
+)
+dice_colours_if <- c(
+  "both indicators are 1" = "#D55E00",
+  "other pairs" = "grey40"
+)
+dice_shapes_if <- c("both indicators are 1" = 15, "other pairs" = 1)
+dice_pairs_if |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `first roll`, y = `second roll`,
+    colour = event, shape = event
+  ) +
+  ggplot2::geom_point(size = 4) +
+  ggplot2::scale_colour_manual(values = dice_colours_if) +
+  ggplot2::scale_shape_manual(values = dice_shapes_if) +
+  ggplot2::labs(colour = NULL, shape = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
+
+The [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) of rolls of two fair dice.
+The vermilion marks are the pairs with an even first roll and a second roll of at least $5$:
+every one of the $3$ even first rolls goes with every one of the $2$ high second rolls.
+
+:::

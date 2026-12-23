@@ -1,0 +1,25 @@
+::: {#exm-indpt-groups}
+
+#### Means of the first five rolls and the next five
+
+Roll a fair die ten times,
+with [independent](#def-indpt) rolls $\Rvar_1, \ldots, \Rvar_{10}$.
+Let $\fnRvar_1$ be the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first five rolls
+and $\fnRvar_2$ the mean of the last five.
+$\fnRvar_1$ is a function of $\Rvar_1, \ldots, \Rvar_5$,
+and $\fnRvar_2$ is a function of $\Rvar_6, \ldots, \Rvar_{10}$.
+The two groups share no roll,
+so $\fnRvar_1 \ind \fnRvar_2$ by @thm-indpt-groups:
+learning that the first five rolls were low
+says nothing about the next five.
+
+The groups must be separate.
+Let $\fnRvar_3$ be the mean of rolls $4$ to $8$,
+which shares rolls $4$ and $5$ with $\fnRvar_1$.
+Low values of $\fnRvar_1$ make low values of rolls $4$ and $5$ more likely,
+so $\fnRvar_1$ and $\fnRvar_3$ are not independent.
+@fig-indpt-groups compares the two cases.
+
+{{< include pds/_subfiles/_fig-indpt-groups.qmd >}}
+
+:::
