@@ -30,7 +30,7 @@ $$
 \ea
 $$ {#eq-exm-cdf-absolutely-continuous-bound}
 
-The same limit on the change holds when $s < 0$, <!-- check-term-links: allow: limit in the everyday sense -->
+When $s < 0$, the change is still at most $\rate (t - s)$,
 because $\cdf$ does not change before time 0.
 Given $\smallconst > 0$, choose $\delta = \smallconst / \rate$.
 For [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint) intervals $(s_k, t_k)$ with $\sumto{k}{n} \devof{t_k}{s_k} < \delta$:
@@ -39,7 +39,7 @@ $$
 \ba
 \sumto{k}{n} \abs{\cdff{t_k} - \cdff{s_k}}
 &\le \sumto{k}{n} \rate \devof{t_k}{s_k}
-&& \text{(limit on each change)} \\
+&& \text{(apply to each interval)} \\
 &= \rate \sumto{k}{n} \devof{t_k}{s_k}
 && \text{(factor out } \rate \text{)} \\
 &< \rate \delta

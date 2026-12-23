@@ -98,7 +98,9 @@ $$ {#eq-exm-lebesgue-ftc-cantor}
 So, by @thm-lebesgue-ftc, $C$ is not [absolutely continuous](#def-absolutely-continuous-function) on $\sb{0, 1}$,
 even though it is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous).
 Extended by 0 below 0 and by 1 above 1,
-$C$ is the [CDF](random-variables.qmd#def-cdf) of the Cantor [distribution](random-variables.qmd#def-distribution),
-a [continuous distribution that has no density](random-variables.qmd#thm-continuous-no-density).
+$C$ is the [CDF](random-variables.qmd#def-cdf) of the Cantor [distribution](random-variables.qmd#def-distribution).
+This distribution is an example of a [continuous distribution that has no density](random-variables.qmd#thm-continuous-no-density):
+if it had a [density](random-variables.qmd#def-pdf), then $C$ would be the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of that density,
+and so [absolutely continuous](#def-absolutely-continuous-function).
 
 :::
