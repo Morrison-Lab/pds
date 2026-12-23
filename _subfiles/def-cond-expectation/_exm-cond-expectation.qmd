@@ -66,7 +66,7 @@ placebo_pmf |>
   ggplot2::geom_vline(xintercept = mean_score, linetype = "dashed")
 ```
 
-[Conditional mean](expectation.qmd#def-cond-expectation-function) response score in the placebo group (dashed line)
+[Conditional mean](expectation.qmd#def-cond-expectation) response score in the placebo group (dashed line)
 :::
 
 **Continuous case.**
@@ -120,7 +120,7 @@ cond_curve |>
   ggplot2::geom_vline(xintercept = cond_mean, linetype = "dashed")
 ```
 
-[Conditional mean](expectation.qmd#def-cond-expectation-function) birthweight at 40 weeks (dashed line)
+[Conditional mean](expectation.qmd#def-cond-expectation) birthweight at `r x0` weeks (dashed line)
 :::
 
 :::
