@@ -4,7 +4,8 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X, Y, x, y and g are generic here; only a cross-page link changed. -->
 
-Let $(X, Y)$ be discrete with joint probability mass function (PMF):
+Let $(X, Y)$ be [discrete](random-variables.qmd#def-discrete-rv)
+with [joint probability mass function](random-variables.qmd#def-joint-pmf) (PMF):
 
 | | $Y = 0$ | $Y = 1$ |
 |:---:|:---:|:---:|
