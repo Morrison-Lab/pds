@@ -5716,10 +5716,6 @@
    "pds/random-variables#def-joint-density-mass"
   ],
   [
-   "pds/fubini-tonelli#thm-fubini-tonelli-measure",
-   "mds/measures-measure-spaces#def-measure"
-  ],
-  [
    "pds/fubini-tonelli#thm-surv-mean",
    "pds/random-variables#def-surv-fn"
   ],

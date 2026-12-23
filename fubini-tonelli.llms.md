@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:23:52 (PST)
+Last modified: 2026-12-23 13:46:14 (PST)
 
 # 1 Exchanging the order of integration
 
@@ -110,13 +110,15 @@ Last modified: 2026-12-23 13:23:52 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Fubini–Tonelli theorem, measure-theoretic form)** Let $\mu_1$ and $\mu_2$ be $\sigma$-finite [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on $\sigma$-algebras of subsets of sets $S_1$ and $S_2$, and let $f$ be a measurable function on $S_1 \times S_2$. If either
+> **Theorem 1 (Fubini–Tonelli theorem, measure-theoretic form)**
+>
+> Let $\mu_1$ and $\mu_2$ be $\sigma$-finite [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on $\sigma$-algebras of [subsets](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of [sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $S_1$ and $S_2$, and let $f$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $S_1 \times S_2$. If either
 >
 > 1.  $f \ge 0$ (Tonelli), or
 >
 > 2.  $\int_{S_1 \times S_2} \mathopen{}\left|f\right|\mathclose{}\,d(\mu_1 \otimes \mu_2) < \infty$ (Fubini),
 >
-> then the integral of $f$ against the product measure $\mu_1 \otimes \mu_2$ equals both iterated integrals:
+> then the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $f$ against the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure) $\mu_1 \otimes \mu_2$ equals both [iterated integrals](https://morrison-lab.github.io/mds/calculus-double-integrals.html#def-iterated-integral):
 >
 > $$\begin{aligned}
 > \int_{S_1 \times S_2} f\,d(\mu_1 \otimes \mu_2)
@@ -124,7 +126,7 @@ Last modified: 2026-12-23 13:23:52 (PST)
 > \\&= \int_{S_2}\mathopen{}\left(\int_{S_1} f(s_1, s_2)\,d\mu_1(s_1)\right)\mathclose{}\,d\mu_2(s_2).
 > \end{aligned}$$
 >
-> In case (b), each inner integral is finite except on a set of measure $0$, which does not affect the outer integral.
+> In case (b), each inner integral is finite except on a [set of measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero) $0$, which does not affect the outer integral.
 
 > **NOTE:**
 >
