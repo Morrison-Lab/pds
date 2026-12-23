@@ -30,11 +30,11 @@ $$
 \ba
 \pf{\vx}
 &= \frac{(1 / 0.36)^{1/2}}{2\pi} \ef{-\frac{1}{2} \cd \frac{10}{9}}
-&& \text{(substitute into the precision form)} \\
+&& \text{(substitute into the concentration-matrix form)} \\
 &= \frac{1}{0.6 \cd 2\pi} \ef{-\frac{5}{9}}
 && \text{(simplify)}
 \ea
-$$
+$$ {#eq-mvn-density-precision-density}
 
 which is about
 `r round(exp(-5 / 9) / (0.6 * 2 * pi), 3)`.
