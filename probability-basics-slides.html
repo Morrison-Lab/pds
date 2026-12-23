@@ -355,7 +355,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 06:00:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 08:29:45 (PST)</p>
 </section><section id="defining-probabilities" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Defining probabilities</h2>
 </section><section class="slide level2"><p><span id="sec-prob-axioms"></span></p>
@@ -860,17 +860,20 @@
 </section><section class="slide level2"><p><a href="#/fig-prob-odds-log-odds" class="quarto-xref">Figure&nbsp;1</a> shows these conversions together. Its lower left arrow is <a href="#/lem-prob-from-odds" class="quarto-xref">Lemma&nbsp;3</a>, and its lower right arrow undoes the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural logarithm</a> in <a href="#/def-log-odds" class="quarto-xref">Definition&nbsp;15</a>.</p>
 <div id="fig-prob-odds-log-odds" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-prob-odds-log-odds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The <a href="#/def-probability">probability</a> <span class="math inline">\(\mathbb{P}(A)\)</span>, <a href="#/def-odds">odds</a> <span class="math inline">\(\omega\)</span>, and <a href="#/def-log-odds">log-odds</a> <span class="math inline">\(\eta\)</span> of an <a href="#/def-event">event</a> <span class="math inline">\(A\)</span>. The upper arrows convert each quantity into the next, and the lower arrows convert back. Composing the two upper arrows gives the <a href="#/def-log-odds">logit</a>, which takes <span class="math inline">\(\mathbb{P}(A)\)</span> to <span class="math inline">\(\eta\)</span>; composing the two lower arrows gives the <a href="https://morrison-lab.github.io/mcs/functions.html#def-logistic-function">expit</a>, also called the logistic function, which takes <span class="math inline">\(\eta\)</span> back to <span class="math inline">\(\mathbb{P}(A)\)</span>.
+Figure&nbsp;1: The <a href="#/def-probability">probability</a> <span class="math inline">\(\pi= \mathbb{P}(A)\)</span>, <a href="#/def-odds">odds</a> <span class="math inline">\(\omega\)</span>, and <a href="#/def-log-odds">log-odds</a> <span class="math inline">\(\eta\)</span> of an <a href="#/def-event">event</a> <span class="math inline">\(A\)</span>. The upper arrows convert each quantity into the next, and the lower arrows convert back. Composing the two upper arrows gives the <a href="#/def-log-odds">logit function</a>, which takes <span class="math inline">\(\pi\)</span> to <span class="math inline">\(\eta\)</span>. Composing the two lower arrows gives the <a href="https://morrison-lab.github.io/mcs/functions.html#def-logistic-function">expit</a>, also called the logistic function, which takes <span class="math inline">\(\eta\)</span> back to <span class="math inline">\(\pi\)</span>.
 </figcaption><div aria-describedby="fig-prob-odds-log-odds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p><span id="eqn-ebc13e1c" class="equation-anchor-auto"><span class="math display">\[
-\mathbb{P}(A)
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The letter A names a generic event, as in the probability, odds and log-odds definitions. -->
+<!-- check-equation-labels: allow: the figure div already numbers and anchors this diagram -->
+<p><span id="eqn-b0d01785" class="equation-anchor-auto"><span class="math display">\[
+\pi
 \overbrace{
 \underbrace{
-\underset{\xleftarrow[\frac{\omega}{1 + \omega}]{}}{\xrightarrow{\frac{\mathbb{P}(A)}{1 - \mathbb{P}(A)}}}
+\underset{\xleftarrow[\frac{\omega}{1 + \omega}]{}}{\xrightarrow{\frac{\pi}{1 - \pi}}}
 \omega
 \underset{\xleftarrow[{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}]{}}{\xrightarrow{{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}}}}
 }_{{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}}
-}^{{\operatorname{logit}\mathopen{}\left\{\mathbb{P}(A)\right\}\mathclose{}}}
+}^{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}}
 \eta
 \]</span></span></p>
 </div>
