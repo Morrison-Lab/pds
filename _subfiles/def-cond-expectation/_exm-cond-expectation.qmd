@@ -2,8 +2,6 @@
 
 #### Conditional expectation from real trial and birthweight data
 
-<!-- no-figure: the example computes two single numbers from the vaccine trial and birthweight examples; figure tracked in pds#493 -->
-
 **Discrete case.**
 Continuing the [vaccine trial example](random-variables.qmd#exm-cond-pmf),
 score the vaccine trial's response levels
@@ -39,6 +37,26 @@ $$
 \ea
 $$ {#eq-cond-expectation-vaccine}
 
+@fig-cond-expectation-vaccine marks this mean on the conditional PMF.
+
+```{r}
+#| label: fig-cond-expectation-vaccine
+#| fig-cap: "Conditional mean response score in the placebo group (dashed line)"
+#| fig-alt: >-
+#|   Bar chart of the placebo group's conditional PMF over scores 1 to 3,
+#|   with a dashed vertical line at the mean, between scores 1 and 2.
+#| code-fold: true
+tibble::tibble(score = 1:3, prob = n_placebo / sum(n_placebo)) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = score, y = prob) +
+  ggplot2::geom_col(width = 0.6) +
+  ggplot2::geom_vline(
+    xintercept = sum(1:3 * n_placebo) / sum(n_placebo),
+    linetype = "dashed"
+  ) +
+  ggplot2::labs(x = "response score y", y = "P(Y = y | placebo)")
+```
+
 **Continuous case.**
 Continuing the [birthweight example](random-variables.qmd#exm-cond-pdf),
 $Y \mid X = `r x0` \sim \ndist{`r round(cond_mean, 2)`,\, `r round(cond_sd, 2)`^2}$.
@@ -60,5 +78,24 @@ $$ {#eq-cond-expectation-birthweight}
 matching the fitted regression line's prediction at $x=`r x0`$ weeks exactly,
 as expected since the conditional mean of a bivariate normal
 *is* the linear regression of $Y$ on $X$.
+
+@fig-cond-expectation-birthweight marks this mean on the conditional density.
+
+```{r}
+#| label: fig-cond-expectation-birthweight
+#| fig-cap: "Conditional mean birthweight at 40 weeks (dashed line)"
+#| fig-alt: >-
+#|   Bell-shaped density of birthweight at 40 weeks,
+#|   with a dashed vertical line through its peak, which is the mean.
+#| code-fold: true
+ggplot2::ggplot() +
+  ggplot2::xlim(cond_mean - 4 * cond_sd, cond_mean + 4 * cond_sd) +
+  ggplot2::geom_function(
+    fun = dnorm,
+    args = list(mean = cond_mean, sd = cond_sd)
+  ) +
+  ggplot2::geom_vline(xintercept = cond_mean, linetype = "dashed") +
+  ggplot2::labs(x = "birthweight y (g)", y = "p(Y = y | X = 40)")
+```
 
 :::

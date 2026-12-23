@@ -2,8 +2,6 @@
 
 #### The conditional expectation function of the birthweight model
 
-<!-- no-figure: the example evaluates a closed-form line from the birthweight example's fitted parameters; figure tracked in pds#493 -->
-
 Continuing the [birthweight example](random-variables.qmd#exm-cond-pdf) and @exm-cond-expectation,
 $(X, Y)$ (gestational age, birthweight) is modeled as bivariate normal.
 The general form of the [conditional mean](#def-cond-expectation-function) derived in the [birthweight example](random-variables.qmd#exm-cond-pdf),
@@ -24,5 +22,27 @@ is what makes the bivariate-normal conditional mean linear in $x$).
 As a check, evaluating at $x = `r x0`$ recovers @exm-cond-expectation's result:
 
 $$g(`r x0`) = `r round(intercept, 4)` + `r round(beta, 4)` \times `r x0` = `r round(intercept + beta*x0, 2)` \text{ g}$$
+
+@fig-cond-expectation-function plots $g$ over the data.
+
+```{r}
+#| label: fig-cond-expectation-function
+#| fig-cap: "Conditional expectation function of birthweight, over the data"
+#| fig-alt: >-
+#|   Scatter plot of birthweight against gestational age with a rising straight
+#|   line through the points and one marked point on the line at 40 weeks.
+#| code-fold: true
+tibble::tibble(ga = ga, wt = wt) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = ga, y = wt) +
+  ggplot2::geom_point() +
+  ggplot2::geom_abline(intercept = intercept, slope = beta, color = "#0072B2") +
+  ggplot2::annotate(
+    "point",
+    x = x0, y = cond_mean,
+    shape = 18, size = 5, color = "#D55E00"
+  ) +
+  ggplot2::labs(x = "gestational age x (weeks)", y = "birthweight y (g)")
+```
 
 :::
