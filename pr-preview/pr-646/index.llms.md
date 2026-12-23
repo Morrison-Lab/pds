@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 22:11:40 (PST)
+Last modified: 2026-12-23 10:18:42 (PST)
 
 # Welcome
 
@@ -15,6 +15,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Notation](notation.llms.md)
 - [Probability basics](probability-basics.llms.md): sample spaces and events, probability axioms, conditional probability, and Bayes’ theorem
 - [Random variables](random-variables.llms.md): PMF, PDF, CDF, quantile function, and survival, hazard, and cumulative hazard functions
+- [Absolute continuity](absolute-continuity.llms.md): the [fundamental theorem of Lebesgue integral calculus](absolute-continuity.llms.md#thm-lebesgue-ftc), and [densities from absolutely continuous CDFs](absolute-continuity.llms.md#cor-cdf-absolutely-continuous)
 - [Independence](independence.llms.md): independence, conditional independence, and (conditionally) IID random variables
 - [Expectation](expectation.llms.md): expectation, LOTUS, conditional expectation, Fubini-Tonelli, and the law of iterated expectations
 - [Entropy and divergences](entropy.llms.md): [surprisal](entropy.llms.md#def-surprisal), [entropy](entropy.llms.md#def-entropy), [cross-entropy](entropy.llms.md#def-cross-entropy), [KL divergence](entropy.llms.md#def-kl-divergence), [Jensen-Shannon divergence](entropy.llms.md#def-js-divergence), and [total variation distance](entropy.llms.md#def-tv-distance)

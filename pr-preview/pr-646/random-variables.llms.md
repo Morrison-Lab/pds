@@ -14,11 +14,13 @@ Code
 
 Published
 
-Last modified: 2026-12-22 22:11:40 (PST)
+Last modified: 2026-12-23 10:18:42 (PST)
+
+# 1 Defining random variables
 
 > **NOTE:**
 >
-> **Definition 1 (Random variable)** A **random variable** is a [function](https://morrison-lab.github.io/mcs/chapters/functional-programming.html#def-function) from a [sample space](probability-basics.llms.md#def-sample-space) $\Omega$ to the real numbers $\mathbb{R}$ [\[1\]](#ref-wikipedia_random_variable): it assigns a number to each possible [outcome](probability-basics.llms.md#def-experiment-outcome) of a [random experiment](probability-basics.llms.md#def-random-experiment).
+> **Definition 1 (Random variable)** A **random variable** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from a [sample space](probability-basics.llms.md#def-sample-space) $\Omega$ to the real numbers $\mathbb{R}$ [\[1\]](#ref-wikipedia_random_variable): it assigns a number to each possible [outcome](probability-basics.llms.md#def-experiment-outcome) of a [random experiment](probability-basics.llms.md#def-random-experiment).
 
 > **NOTE:**
 >
@@ -50,7 +52,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (The name “random variable” is misleading). A [random variable](#def-random-variable) $X$ is a fixed [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function): it gives each [outcome](probability-basics.llms.md#def-experiment-outcome) $\omega\in \Omega$ the same number $X(\omega)$ every time. Nothing about the function itself is [random](notation.llms.md#def-random), and $X$ is not a variable in the algebra sense, a letter that stands for one unknown number. What [occurs](probability-basics.llms.md#def-occurs) by chance is the outcome $\omega$ of the [random experiment](probability-basics.llms.md#def-random-experiment). The number $X(\omega)$ varies only because $\omega$ varies, so before the experiment we can describe $X(\omega)$ only through [probabilities](probability-basics.llms.md#def-probability). In [Example 1](#exm-random-variable), the rule $S$ that counts heads never changes; only the [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) of flips does.
+> *Remark 2* (The name “random variable” is misleading). A [random variable](#def-random-variable) $X$ is a fixed [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function): it gives each [outcome](probability-basics.llms.md#def-experiment-outcome) $\omega\in \Omega$ the same number $X(\omega)$ every time. Nothing about the function itself is [random](notation.llms.md#def-random), and $X$ is not a variable in the algebra sense, a letter that stands for one unknown number. What [occurs](probability-basics.llms.md#def-occurs) by chance is the outcome $\omega$ of the [random experiment](probability-basics.llms.md#def-random-experiment). The number $X(\omega)$ varies only because $\omega$ varies, so before the experiment we can describe $X(\omega)$ only through [probabilities](probability-basics.llms.md#def-probability). In [Example 1](#exm-random-variable), the rule $S$ that counts heads never changes; only the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of flips does.
 
 > **NOTE:**
 >
@@ -62,7 +64,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> *Remark*. The [range](#def-range) of $X$ is the [image](https://morrison-lab.github.io/mcs/chapters/relations.html#def-image) of $X$ as a [function](https://morrison-lab.github.io/mcs/chapters/functional-programming.html#def-function) on $\Omega$. For a general function, these notes say “image”, because some sources use “range” for the codomain instead; for a random variable, “range” is the standard term.
+> *Remark*. The [range](#def-range) of $X$ is the [image](https://morrison-lab.github.io/mcs/chapters/functions.html#def-image) of $X$ as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) on $\Omega$. For a general function, these notes say “image”, because some sources use “range” for the codomain instead; for a random variable, “range” is the standard term.
 
 > **NOTE:**
 >
@@ -70,7 +72,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Discrete random variable)** A random variable $X$ is **discrete** if its [range](#def-range) $\mathcal{R}(X)$ is [countable](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countable-set).
+> **Definition 3 (Discrete random variable)** A random variable $X$ is **discrete** if its [range](#def-range) $\mathcal{R}(X)$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set).
 
 > **NOTE:**
 >
@@ -160,11 +162,11 @@ Last modified: 2026-12-22 22:11:40 (PST)
 >
 > **Example 6 (Realizations of the number of heads)** In [Example 1](#exm-random-variable), let $X$ be the number of heads in two fair coin flips. Run the experiment once and suppose it produces $\omega= HT$. Then the [realization](#def-realization) of $X$ is $x = X(HT) = 1$. Running the experiment again might produce $TT$, with realization $x = 0$. The variable $X$ is the same both times; only its realization changes.
 
-# 1 Characteristics of probability distributions
+# 2 Characteristics of probability distributions
 
 > **NOTE:**
 >
-> **Definition 6 (Distribution, probability distribution)** The **distribution**, or **probability distribution**, of a [random variable](#def-random-variable) $X$ is the [function](https://morrison-lab.github.io/mcs/chapters/functional-programming.html#def-function) that assigns to each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A \subseteq \mathbb{R}$ for which $\{X \in A\}$ is an [event](probability-basics.llms.md#def-event) the [probability](probability-basics.llms.md#def-probability) $\Pr(X \in A)$ [\[2\]](#ref-wikipedia_probability_distribution).
+> **Definition 6 (Distribution, probability distribution)** The **distribution**, or **probability distribution**, of a [random variable](#def-random-variable) $X$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that assigns to each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A \subseteq \mathbb{R}$ for which $\{X \in A\}$ is an [event](probability-basics.llms.md#def-event) the [probability](probability-basics.llms.md#def-probability) $\Pr(X \in A)$ [\[2\]](#ref-wikipedia_probability_distribution).
 
 > **NOTE:**
 >
@@ -193,9 +195,9 @@ Last modified: 2026-12-22 22:11:40 (PST)
 >
 > **Example 8 (Integrating an indicator against the distribution of the number of heads)**
 >
-> For the number of heads $X$ in two fair coin flips, let $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$, as in [Example 7](#exm-distribution), and let $g(x) = {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}}$, the [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $A$. The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ is non-negative, so its [integral against the distribution](#def-distribution-integral) of $X$ is the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) in the [integral of a non-negative function](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg), over ways of splitting $\mathbb{R}$ into [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/sets.html#def-disjoint-sets) pieces $A_1, \ldots, A_n$.
+> For the number of heads $X$ in two fair coin flips, let $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$, as in [Example 7](#exm-distribution), and let $g(x) = {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}}$, the [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $A$. The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ is non-negative, so its [integral against the distribution](#def-distribution-integral) of $X$ is the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) in the [integral of a non-negative function](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg), over ways of splitting $\mathbb{R}$ into [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) pieces $A_1, \ldots, A_n$.
 >
-> The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of $g$ on a piece is $1$ when the piece lies inside $A$, and $0$ otherwise, so each [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in that supremum is the total [probability](probability-basics.llms.md#def-probability) of the pieces inside $A$, which is at most $\Pr(X \in A)$. The split into $A$ and the rest of $\mathbb{R}$ reaches that [bound](https://morrison-lab.github.io/mcs/chapters/sets.html#def-bound), so:
+> The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of $g$ on a piece is $1$ when the piece lies inside $A$, and $0$ otherwise, so each [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in that supremum is the total [probability](probability-basics.llms.md#def-probability) of the pieces inside $A$, which is at most $\Pr(X \in A)$. The split into $A$ and the rest of $\mathbb{R}$ reaches that [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound), so:
 >
 > $$\begin{aligned}
 > \int_{\mathbb{R}} {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}} \, \Pr(X \in dx)
@@ -275,13 +277,13 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 11 (Uniform distribution on a set)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. The **uniform [distribution](#def-distribution)** on $S$ is the [probability measure](probability-basics.llms.md#def-probability)
+> **Definition 11 (Uniform distribution on a set)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. The **uniform [distribution](#def-distribution)** on $S$ is the [probability measure](probability-basics.llms.md#def-probability)
 >
 > $$\Pr(A) \stackrel{\text{def}}{=}\frac{\mu(A)}{\mu(S)}, \quad A \subseteq S.$$
 
 > **NOTE:**
 >
-> **Definition 12 (Uniform distribution on an interval)** The **uniform [distribution](#def-distribution)** on an [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) $[\alpha, \beta]$ ([Definition 11](#def-uniform-set) with $\mu$ the length), with $\alpha< \beta$, is the distribution of a [random variable](#def-random-variable) $X$, written $X \sim \text{Uniform}(\alpha, \beta)$, that is continuous with [density](#def-pdf) [\[6\]](#ref-wikipedia_continuous_uniform_distribution):
+> **Definition 12 (Uniform distribution on an interval)** The **uniform [distribution](#def-distribution)** on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[\alpha, \beta]$ ([Definition 11](#def-uniform-set) with $\mu$ the length), with $\alpha< \beta$, is the distribution of a [random variable](#def-random-variable) $X$, written $X \sim \text{Uniform}(\alpha, \beta)$, that is continuous with [density](#def-pdf) [\[6\]](#ref-wikipedia_continuous_uniform_distribution):
 >
 > $$f(x) \stackrel{\text{def}}{=}\begin{cases}
 > \frac{1}{\beta- \alpha}, & \alpha\le x \le \beta\\
@@ -302,7 +304,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 > && \text{(integrate)}
 > \end{aligned}$$
 >
-> In particular, the probability that $X$ falls in any subinterval is proportional to that subinterval’s length. For the standard uniform distribution on $[0, 1]$, $f(x) = 1$ for $x \in [0, 1]$ and $f(x) = 0$ otherwise, giving $\Pr(a \le X \le b) = b - a$ [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $a, b \in [0, 1]$ with $a \le b$. An interval reaching outside $[\alpha, \beta]$ adds nothing to the probability, because $f = 0$ there.
+> In particular, the probability that $X$ falls in any subinterval is proportional to that subinterval’s length. For the standard uniform distribution on $[0, 1]$, $f(x) = 1$ for $x \in [0, 1]$ and $f(x) = 0$ otherwise, giving $\Pr(a \le X \le b) = b - a$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $a, b \in [0, 1]$ with $a \le b$. An interval reaching outside $[\alpha, \beta]$ adds nothing to the probability, because $f = 0$ there.
 
 > **NOTE:**
 >
@@ -316,7 +318,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 >
 > **Example 12 (A fair die roll and counting measure)**
 >
-> Let $X$ be the roll of a fair six-sided die, so $\mathcal{R}(X) = D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, and let $\mu$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $D$. The [constant function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) $f(x) = \tfrac{1}{6}$ on $D$ is a [density with respect to](#def-density-measure) $\mu$ of the [distribution](#def-cdf) of $X$. For each [subset](https://morrison-lab.github.io/mcs/sets.html#def-subset) $A \subseteq D$:
+> Let $X$ be the roll of a fair six-sided die, so $\mathcal{R}(X) = D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, and let $\mu$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $D$. The [constant function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) $f(x) = \tfrac{1}{6}$ on $D$ is a [density with respect to](#def-density-measure) $\mu$ of the [distribution](#def-cdf) of $X$. For each [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $A \subseteq D$:
 >
 > $$\begin{aligned}
 > \int_A f(x)\,d\mu(x)
@@ -332,13 +334,13 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Proposition 1 (A PMF is a density with respect to counting measure)** If $X$ is a [discrete random variable](#def-discrete-rv) with [PMF](#def-pmf) $f_X$, and $\mu$ is the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $\mathcal{R}(X)$, then $f_X$ is a [density with respect to](#def-density-measure) $\mu$ of the [distribution](#def-cdf) of $X$: for every [subset](https://morrison-lab.github.io/mcs/sets.html#def-subset) $A \subseteq \mathcal{R}(X)$,
+> **Proposition 1 (A PMF is a density with respect to counting measure)** If $X$ is a [discrete random variable](#def-discrete-rv) with [PMF](#def-pmf) $f_X$, and $\mu$ is the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $\mathcal{R}(X)$, then $f_X$ is a [density with respect to](#def-density-measure) $\mu$ of the [distribution](#def-cdf) of $X$: for every [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $A \subseteq \mathcal{R}(X)$,
 >
 > $$\Pr(X \in A) = \int_A f_X(x)\,d\mu(x)$$
 
 > **NOTE:**
 >
-> *Proof*. The [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) is defined on every [subset](https://morrison-lab.github.io/mcs/sets.html#def-subset) of $\mathcal{R}(X)$, so every function on $\mathcal{R}(X)$ is [measurable](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function), and $f_X \ge 0$, because each of its values is a [probability](probability-basics.llms.md#def-probability). The [range](#def-range) $\mathcal{R}(X)$ is [countable](https://morrison-lab.github.io/mcs/functions.html#def-countable-set), because $X$ is [discrete](#def-discrete-rv), so each $A \subseteq \mathcal{R}(X)$ is countable too, and the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X \in A\right\}\mathclose{}}$ is the [union](https://morrison-lab.github.io/mcs/sets.html#def-union) of the disjoint events ${\mathopen{}\left\{X = x\right\}\mathclose{}}$ for $x \in A$:
+> *Proof*. The [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) is defined on every [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of $\mathcal{R}(X)$, so every function on $\mathcal{R}(X)$ is [measurable](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function), and $f_X \ge 0$, because each of its values is a [probability](probability-basics.llms.md#def-probability). The [range](#def-range) $\mathcal{R}(X)$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set), because $X$ is [discrete](#def-discrete-rv), so each $A \subseteq \mathcal{R}(X)$ is countable too, and the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X \in A\right\}\mathclose{}}$ is the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the disjoint events ${\mathopen{}\left\{X = x\right\}\mathclose{}}$ for $x \in A$:
 >
 > $$\begin{aligned}
 > \Pr(X \in A)
@@ -374,7 +376,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (PMFs and PDFs differ in the reference measure). A [PDF](#def-pdf) plays the role of a [PMF](#def-pmf) with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) in place of [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure): [Definition 10](#def-pdf) integrates it with $dx$. [Definition 13](#def-density-measure) uses the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral), because the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative $f$ over $A$ adds up the values of $f$ on $A$, which is how a PMF gives $\Pr(X \in A)$. Against Lebesgue measure, the Lebesgue integral of a non-negative $f$ over $[a, b]$ agrees with its Riemann integral whenever $f$ has one ([mds](https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums)), so [Definition 10](#def-pdf) gives the same values with either one. If the [CDF](#def-cdf) $F$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity), then $F'$ is a [Radon–Nikodym derivative](#def-density-measure) of its [distribution](#def-cdf) against Lebesgue measure [\[7, p. 423\]](#ref-billingsley1995probability). So a PMF and a PDF are both [densities with respect to a measure](#def-density-measure), for different reference measures. Because the two share that role, these notes let $f_X$ denote either one, and the [joint-distribution form of Fubini–Tonelli](expectation.llms.md#cor-fubini-joint) covers PMFs, PDFs, and density-mass [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) in one statement.
+> *Remark 3* (PMFs and PDFs differ in the reference measure). A [PDF](#def-pdf) plays the role of a [PMF](#def-pmf) with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) in place of [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure): [Definition 10](#def-pdf) integrates it with $dx$. [Definition 13](#def-density-measure) uses the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral), because the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative $f$ over $A$ adds up the values of $f$ on $A$, which is how a PMF gives $\Pr(X \in A)$. Against Lebesgue measure, the Lebesgue integral of a non-negative $f$ over $[a, b]$ agrees with its Riemann integral whenever $f$ has one ([mds](https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums)), so [Definition 10](#def-pdf) gives the same values with either one. If the [CDF](#def-cdf) $F$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity), then $F'$ is a [Radon–Nikodym derivative](#def-density-measure) of its [distribution](#def-cdf) against Lebesgue measure [\[7, p. 423\]](#ref-billingsley1995probability). So a PMF and a PDF are both [densities with respect to a measure](#def-density-measure), for different reference measures. Because the two share that role, these notes let $f_X$ denote either one, and the [joint-distribution form of Fubini–Tonelli](expectation.llms.md#cor-fubini-joint) covers PMFs, PDFs, and density-mass [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in one statement.
 
 > **NOTE:**
 >
@@ -1322,7 +1324,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 > &= \tfrac{1}{4}
 > \end{aligned}$$
 
-### 1.0.1 Joint distributions and marginalization
+### 2.0.1 Joint distributions and marginalization
 
 For a discrete random variable $X$ taking values in $\mathbb{X}$, a **probability mass function** (PMF) $\mathbb{P}(x) : \mathbb{X} \to [0, 1]$ gives the probability that $X$ takes the value $x$:
 
@@ -1374,7 +1376,7 @@ The resulting distributions $\mathbb{P}(x)$ and $\mathbb{P}(y)$ are the **margin
 >
 > Given that you are having a bad day, the probability of a meteorite hit is roughly 1 in 100,000. Bad days are common ($\mathbb{P}(d=0) = 0.1$), so having one is very weak evidence that an astronomical rarity occurred.
 
-### 1.0.2 Continuous distributions and densities
+### 2.0.2 Continuous distributions and densities
 
 When a random variable $X$ takes values in a continuous space $\mathcal{R}(X) \subseteq \mathbb{R}$, its behavior is described by a **probability density function** (PDF) $\mathbb{p}(x) : \mathcal{R}(X) \to \mathbb{R}_+$ satisfying:
 
@@ -1402,7 +1404,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Definition 25 (Kernel of a density)** A **kernel** of a [density](#def-pdf) $f$ is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $g \ge 0$ such that $f(x) = c\, g(x)$ for every $x$, for some constant $c > 0$ that does not depend on $x$.
+> **Definition 25 (Kernel of a density)** A **kernel** of a [density](#def-pdf) $f$ is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g \ge 0$ such that $f(x) = c\, g(x)$ for every $x$, for some constant $c > 0$ that does not depend on $x$.
 
 > **NOTE:**
 >
@@ -1444,7 +1446,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > *Remark 4* (A mode belongs to a density, not to a random variable). A [mode](#def-mode) is a property of a [density](#def-pdf) or [mass function](#def-pmf), so “the mode of $X$” is shorthand for the mode of a chosen density of $X$.
 >
-> Two [densities](#def-pdf) of the same [random variable](#def-random-variable) can differ on a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [probability](probability-basics.llms.md#def-probability) zero, and then they can have different [modes](#def-mode). A change of variables also moves the mode, because the density of a transformed variable includes a Jacobian factor.
+> Two [densities](#def-pdf) of the same [random variable](#def-random-variable) can differ on a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [probability](probability-basics.llms.md#def-probability) zero, and then they can have different [modes](#def-mode). A change of variables also moves the mode, because the density of a transformed variable includes a Jacobian factor.
 >
 > The [expectation](expectation.llms.md#def-expectation) of $X$ is different: it depends only on the [distribution](#def-cdf) of $X$, so every density of $X$ gives the same value.
 
@@ -1484,7 +1486,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 >
 > 5MinuteAI explains [discrete random variables](https://www.youtube.com/watch?v=STcqHZyPRI8) and [continuous random variables](https://www.youtube.com/watch?v=xP6uYaU-E0Y) in five minutes each, following the University of Washington’s CSE 312 [\[18\]](#ref-fiveminuteai_probstat).
 
-# 2 Conditional distributions
+# 3 Conditional distributions
 
 > **NOTE:**
 >
@@ -1494,9 +1496,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Example 36 (Conditional PMF from a vaccine trial)**
->
-> The `vaccine` dataset in the `dobson` package (Dobson and Barnett [\[19\]](#ref-dobson4e), Table 9.6) records the responses in a flu vaccine trial: $X$ is treatment group (placebo or vaccine) and $Y$ is the level of response to treatment (small, moderate, or large).
+> **Example 36 (Conditional PMF from a vaccine trial)** The `vaccine` dataset in the `dobson` package (Dobson and Barnett [\[19\]](#ref-dobson4e), Table 9.6) records the responses in a flu vaccine trial: $X$ is treatment group (placebo or vaccine) and $Y$ is the level of response to treatment (small, moderate, or large).
 >
 > Show code
 >
@@ -1550,6 +1550,36 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > \\&= \frac{25}{38}
 > && \text{(cancel } 73 \text{)}
 > \end{aligned}$$
+>
+> [Figure 3](#fig-cond-pmf-vaccine) shows this conditional PMF next to the one for the vaccine group.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > cond_pmf_table <- prop.table(vaccine_tab, margin = 1)
+> > cond_pmf <-
+> >   cond_pmf_table |>
+> >   as.data.frame() |>
+> >   dplyr::rename(
+> >     `response level y` = response,
+> >     `Conditional probability, P(Y = y | treatment)` = Freq
+> >   )
+> >
+> > cond_pmf |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `response level y`,
+> >     y = `Conditional probability, P(Y = y | treatment)`
+> >   ) +
+> >   ggplot2::geom_col() +
+> >   ggplot2::facet_wrap(~treatment, labeller = ggplot2::label_both)
+> > ```
+> >
+> > [![Two bar charts of response level. Small responses are most common under placebo, and moderate responses are most common under the vaccine.](random-variables_files/figure-html/cond-pmf-vaccine-plot-1.png)](random-variables_files/figure-html/cond-pmf-vaccine-plot-1.png "Figure 3: Conditional PMF of response level given treatment group")
+> >
+> > Figure 3: [Conditional PMF](random-variables.llms.md#def-cond-pmf) of response level given treatment group
 
 > **NOTE:**
 >
@@ -1559,9 +1589,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Example 37 (Conditional PDF from a bivariate normal model of birthweight data)**
->
-> The `birthweight` dataset in the `dobson` package (Dobson and Barnett [\[19\]](#ref-dobson4e), Table 2.3) records gestational age (weeks) and birthweight (grams) for 12 boys and 12 girls. Let $X$ be gestational age and $Y$ be birthweight, pooling both sexes into $n = 24$ observations.
+> **Example 37 (Conditional PDF from a bivariate normal model of birthweight data)** The `birthweight` dataset in the `dobson` package (Dobson and Barnett [\[19\]](#ref-dobson4e), Table 2.3) records gestational age (weeks) and birthweight (grams) for 12 boys and 12 girls. Let $X$ be gestational age and $Y$ be birthweight, pooling both sexes into $n = 24$ observations.
 >
 > Show code
 >
@@ -1659,6 +1687,43 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > | (Intercept) |  ga   |
 > |:-----------:|:-----:|
 > |    -1485    | 115.5 |
+>
+> [Figure 4](#fig-cond-pdf-birthweight) draws this [conditional PDF](random-variables.llms.md#def-cond-pdf) on its side at $x = 40$, over the data.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > # the curve's height is rescaled to span 1.5 weeks, so that it can be seen
+> > wt_min <- cond_mean - 4 * cond_sd
+> > wt_max <- cond_mean + 4 * cond_sd
+> > wt_grid <- seq(wt_min, wt_max, length.out = 200)
+> > cond_density <- dnorm(wt_grid, mean = cond_mean, sd = cond_sd)
+> > peak_density <- max(cond_density)
+> > cond_curve <- tibble::tibble(
+> >   `gestational age (weeks)` = x0 + 1.5 * cond_density / peak_density,
+> >   `birthweight (g)` = wt_grid
+> > )
+> > observed <- tibble::tibble(
+> >   `gestational age (weeks)` = ga,
+> >   `birthweight (g)` = wt
+> > )
+> >
+> > observed |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `gestational age (weeks)`, y = `birthweight (g)`) +
+> >   ggplot2::geom_point() +
+> >   ggplot2::geom_abline(
+> >     intercept = intercept, slope = beta, linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_vline(xintercept = x0, color = "grey60") +
+> >   ggplot2::geom_path(data = cond_curve, color = "#0072B2", linewidth = 1)
+> > ```
+> >
+> > [![Scatter plot of birthweight against gestational age with a rising line. A bell curve drawn sideways from the 40-week line reaches farthest at the height where the rising line crosses 40 weeks.](random-variables_files/figure-html/cond-pdf-birthweight-plot-1.png)](random-variables_files/figure-html/cond-pdf-birthweight-plot-1.png "Figure 4: Conditional PDF of birthweight at 40 weeks, over the data")
+> >
+> > Figure 4: [Conditional PDF](random-variables.llms.md#def-cond-pdf) of birthweight at 40 weeks, over the data
 
 > **NOTE:**
 >
@@ -1786,7 +1851,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > \end{aligned}
 > \tag{14}$$
 
-# 3 Survival, hazard, and cumulative hazard functions
+# 4 Survival, hazard, and cumulative hazard functions
 
 > **NOTE:**
 >
@@ -2197,7 +2262,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 > \xrightarrow[{\operatorname{log}\mathopen{}\left\{{\lambda}(t)\right\}\mathclose{}}]{}
 > \eta(t)$$
 
-# 4 Further reading
+# 5 Further reading
 
 > **TIP:**
 >

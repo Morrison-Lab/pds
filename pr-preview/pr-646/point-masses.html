@@ -87,7 +87,7 @@ div.csl-indent {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./random-vectors.html" rel="next">
-<link href="./random-variables.html" rel="prev">
+<link href="./absolute-continuity.html" rel="prev">
 <script src="site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -220,16 +220,6 @@ cookieconsent.run({
 })();
 </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-tbl.callout {
   border-left-color: #757575;
 }
@@ -238,6 +228,16 @@ div.callout-tbl.callout-style-default .callout-header {
 }
 div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exm.callout {
@@ -250,6 +250,16 @@ div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-cor.callout {
   border-left-color: #00838F;
 }
@@ -259,16 +269,6 @@ div.callout-cor.callout-style-default .callout-header {
 div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-def.callout {
   border-left-color: #1B5E20;
@@ -290,6 +290,46 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-videos.callout {
   border-left-color: #283593;
 }
@@ -303,46 +343,6 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   font-style: normal;
   content: '\f144' !important;
   background-image: none;
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-solution.callout {
   border-left-color: #4E342E;
@@ -584,6 +584,10 @@ window.Quarto = {
  <span class="dropdown-text">Random variables</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="./absolute-continuity.html">
+ <span class="dropdown-text">Absolute continuity</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./point-masses.html">
  <span class="dropdown-text">Point masses</span></a>
   </li>  
@@ -707,6 +711,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./absolute-continuity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Absolute continuity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./point-masses.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Point masses</span></a>
   </div>
@@ -813,7 +823,7 @@ window.Quarto = {
 <main class="content" id="quarto-document-content" tabindex="-1"><!-- qwt-page-banners -->
 <div class="preview-changes-banner" style="background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; padding: 12px; margin: 16px 0;">
     <p style="margin: 0;">
-        <strong>📋 Changes in this PR:</strong> <a href="dependency-tree.html">Dependency Tree</a>, <a href="distributions.html">Key distributions</a>, <a href="entropy.html">Entropy and divergences</a>, <a href="expectation.html">Expectation</a>, <a href="independence.html">Independence</a>, <a href="index.html">Probability for Data Science</a>, <a href="limit-theorems.html">Limit theorems</a>, <a href="loss-risk.html">Loss and risk</a>, <a href="multivariate-gaussian.html">The multivariate Gaussian distribution</a>, <a href="notation.html">Notation</a>, <a href="point-masses.html">Point masses</a>, <a href="probability-basics.html">Probability basics</a>, <a href="random-variables.html">Random variables</a>, <a href="random-vectors.html">Random vectors and matrices</a>, <a href="variance-covariance.html">Variance and covariance</a>
+        <strong>📋 Changes in this PR:</strong> <a href="absolute-continuity.html">Absolute continuity</a>, <a href="dependency-tree.html">Dependency Tree</a>, <a href="distributions.html">Key distributions</a>, <a href="entropy.html">Entropy and divergences</a>, <a href="expectation.html">Expectation</a>, <a href="independence.html">Independence</a>, <a href="index.html">Probability for Data Science</a>, <a href="limit-theorems.html">Limit theorems</a>, <a href="loss-risk.html">Loss and risk</a>, <a href="multivariate-gaussian.html">The multivariate Gaussian distribution</a>, <a href="notation.html">Notation</a>, <a href="point-masses.html">Point masses</a>, <a href="probability-basics.html">Probability basics</a>, <a href="random-variables.html">Random variables</a>, <a href="random-vectors.html">Random vectors and matrices</a>, <a href="variance-covariance.html">Variance and covariance</a>
         <br>
         <strong>💡 Tip:</strong> If change highlighting is glitchy, add the <code>no-preview-highlights</code> label to this PR to disable it.
     </p>
@@ -837,7 +847,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-22 22:11:40 (PST)</p>
+      <p class="date">Last modified: 2026-12-23 10:18:42 (PST)</p>
     </div>
   </div>
   
@@ -861,7 +871,7 @@ window.Quarto = {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-point-mass" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Point mass, Dirac measure)</strong></span> Let <span class="math inline">\(c\)</span> be a <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a>. The <strong>point mass</strong> at <span class="math inline">\(c\)</span>, or <strong>Dirac measure</strong> at <span class="math inline">\(c\)</span>, is the <a href="./random-variables.html#def-distribution">distribution</a> that assigns <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(1\)</span> to every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> that contains <span class="math inline">\(c\)</span> and probability <span class="math inline">\(0\)</span> to every set that does not <span class="citation" data-cites="wiktionary_point_mass wikipedia_dirac_measure"><a href="#ref-wiktionary_point_mass" role="doc-biblioref">[1]</a>, <a href="#ref-wikipedia_dirac_measure" role="doc-biblioref">[2]</a></span>. In symbols, a <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> has this distribution when, for every set <span class="math inline">\(A\)</span> for which <span class="math inline">\({\mathopen{}\left\{X\in A\right\}\mathclose{}}\)</span> is an <a href="./probability-basics.html#def-event">event</a>, its probability is the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator</a> of <span class="math inline">\(c\in A\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Point mass, Dirac measure)</strong></span> Let <span class="math inline">\(c\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real number</a>. The <strong>point mass</strong> at <span class="math inline">\(c\)</span>, or <strong>Dirac measure</strong> at <span class="math inline">\(c\)</span>, is the <a href="./random-variables.html#def-distribution">distribution</a> that assigns <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(1\)</span> to every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> that contains <span class="math inline">\(c\)</span> and probability <span class="math inline">\(0\)</span> to every set that does not <span class="citation" data-cites="wiktionary_point_mass wikipedia_dirac_measure"><a href="#ref-wiktionary_point_mass" role="doc-biblioref">[1]</a>, <a href="#ref-wikipedia_dirac_measure" role="doc-biblioref">[2]</a></span>. In symbols, a <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> has this distribution when, for every set <span class="math inline">\(A\)</span> for which <span class="math inline">\({\mathopen{}\left\{X\in A\right\}\mathclose{}}\)</span> is an <a href="./probability-basics.html#def-event">event</a>, its probability is the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator</a> of <span class="math inline">\(c\in A\)</span>:</p>
 <p><span id="eq-point-mass"><span class="math display">\[
 \Pr(X\in A) = {\mathbb{1}\mathopen{}\left(c\in A\right)\mathclose{}}
 \tag{1}\]</span></span></p>
@@ -958,7 +968,7 @@ Figure&nbsp;1: The CDF of the point mass at 4
 <div id="callout-3" class="callout-3-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-narrowing-uniform" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Uniform densities that narrow toward a point mass)</strong></span> Let <span class="math inline">\(c\)</span> be a <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a>, let <span class="math inline">\(\varepsilon&gt; 0\)</span>, and let <span class="math inline">\(X\sim \text{Uniform}(c- \varepsilon, c+ \varepsilon)\)</span>. By the definition of the <a href="./random-variables.html#def-uniform">uniform distribution</a>, the <a href="./random-variables.html#def-pdf">density</a> of <span class="math inline">\(X\)</span> on that <a href="https://morrison-lab.github.io/mcs/sets.html#def-interval">interval</a> is:</p>
+<p><span class="theorem-title"><strong>Example 2 (Uniform densities that narrow toward a point mass)</strong></span> Let <span class="math inline">\(c\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real number</a>, let <span class="math inline">\(\varepsilon&gt; 0\)</span>, and let <span class="math inline">\(X\sim \text{Uniform}(c- \varepsilon, c+ \varepsilon)\)</span>. By the definition of the <a href="./random-variables.html#def-uniform">uniform distribution</a>, the <a href="./random-variables.html#def-pdf">density</a> of <span class="math inline">\(X\)</span> on that <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">interval</a> is:</p>
 <p><span id="eq-narrowing-uniform-height"><span class="math display">\[
 \begin{aligned}
 \mathbb{f}_{X}(x)
@@ -1038,7 +1048,7 @@ Figure&nbsp;2: Uniform densities centered at 4, by half-width <span class="math 
 <div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-point-probability-no-density" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (A distribution with a positive probability at one point does not have a density with respect to Lebesgue measure)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> that takes the value <span class="math inline">\(c\)</span>, a <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a>, with positive <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(\Pr(X= c) &gt; 0\)</span>. Then the <a href="./random-variables.html#def-distribution">distribution</a> of <span class="math inline">\(X\)</span> does not have a <a href="./random-variables.html#def-density-measure">density <span class="math inline">\(\mathbb{f}\)</span> with respect to</a> <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a> <span class="math inline">\(\lambda\)</span>. In symbols, every non-negative <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function">measurable function</a> <span class="math inline">\(\mathbb{f}\)</span> on the <a href="./random-variables.html#def-range">range</a> <span class="math inline">\(\mathcal{R}(X)\)</span> fails at some <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set">measurable set</a> <span class="math inline">\(A\subseteq \mathcal{R}(X)\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 1 (A distribution with a positive probability at one point does not have a density with respect to Lebesgue measure)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> that takes the value <span class="math inline">\(c\)</span>, a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real number</a>, with positive <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(\Pr(X= c) &gt; 0\)</span>. Then the <a href="./random-variables.html#def-distribution">distribution</a> of <span class="math inline">\(X\)</span> does not have a <a href="./random-variables.html#def-density-measure">density <span class="math inline">\(\mathbb{f}\)</span> with respect to</a> <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a> <span class="math inline">\(\lambda\)</span>. In symbols, every non-negative <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function">measurable function</a> <span class="math inline">\(\mathbb{f}\)</span> on the <a href="./random-variables.html#def-range">range</a> <span class="math inline">\(\mathcal{R}(X)\)</span> fails at some <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set">measurable set</a> <span class="math inline">\(A\subseteq \mathcal{R}(X)\)</span>:</p>
 <p><span id="eq-no-lebesgue-density"><span class="math display">\[
 \Pr(X\in A) \ne \int_A\mathbb{f}(x) \, d\lambda(x)
 \tag{4}\]</span></span></p>
@@ -1135,7 +1145,7 @@ Figure&nbsp;2: Uniform densities centered at 4, by half-width <span class="math 
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The <a href="./random-variables.html#def-range">range</a> <span class="math inline">\(\mathcal{R}(X)\)</span> is <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set">countable</a>, because <span class="math inline">\(X\)</span> is <a href="./random-variables.html#def-discrete-rv">discrete</a>. So the <a href="./probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{X\in A\right\}\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-union">union</a> of the <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set">countably many</a> <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets">disjoint</a> events <span class="math inline">\({\mathopen{}\left\{X= x\right\}\mathclose{}}\)</span> for <span class="math inline">\(x\in A\cap \mathcal{R}(X)\)</span>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="./random-variables.html#def-range">range</a> <span class="math inline">\(\mathcal{R}(X)\)</span> is <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set">countable</a>, because <span class="math inline">\(X\)</span> is <a href="./random-variables.html#def-discrete-rv">discrete</a>. So the <a href="./probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{X\in A\right\}\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union">union</a> of the <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set">countably many</a> <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets">disjoint</a> events <span class="math inline">\({\mathopen{}\left\{X= x\right\}\mathclose{}}\)</span> for <span class="math inline">\(x\in A\cap \mathcal{R}(X)\)</span>:</p>
 <p><span id="eq-discrete-point-masses-proof"><span class="math display">\[
 \begin{aligned}
 \Pr(X\in A)
@@ -2566,8 +2576,8 @@ document.querySelectorAll("main table").forEach(function (t) {
   </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
-      <a href="./random-variables.html" class="pagination-link" aria-label="Random variables">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Random variables</span>
+      <a href="./absolute-continuity.html" class="pagination-link" aria-label="Absolute continuity">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Absolute continuity</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

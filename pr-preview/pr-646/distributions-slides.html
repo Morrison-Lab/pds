@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 22:11:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 10:18:42 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-distributions"></span></p>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>Some distributions are typically used for outcome models (<a href="#/tbl-outcome-distns" class="quarto-xref">Table&nbsp;1</a>); other distributions are typically used for test statistics (<a href="#/tbl-test-stat-distns" class="quarto-xref">Table&nbsp;2</a>).</p>
 <style type="text/css">
@@ -639,7 +639,7 @@ Table&nbsp;2: Distributions typically used for test statistics
 </section><section class="slide level2"><div id="def-poisson" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Poisson distribution)</strong></span> A <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> has the <strong>Poisson <a href="./random-variables.html#def-distribution">distribution</a></strong> with <a href="./expectation.html#def-expectation">mean</a> parameter <span class="math inline">\(\mu&gt; 0\)</span>, written <span class="math inline">\(Y \sim \operatorname{Pois}(\mu)\)</span> <span class="citation" data-cites="wikipedia_poisson_distribution"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, if:</p>
 <p><span id="eq-pois-pmf"><span class="math display">\[\mathbb{P}(Y = y) \stackrel{\text{def}}{=}\frac{\mu^{y} \text{e}^{-\mu}}{y!} \, \text{1}_{y \in \mathbb{N}}, \quad y \in \mathbb{R} \tag{2}\]</span></span></p>
-<p>where <span class="math inline">\(\mathbb{N}= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mds/sets.html#def-set">set</a> of <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-nonnegative-integers">non-negative integers</a>. The <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator</a> makes the mass <span class="math inline">\(0\)</span> outside <span class="math inline">\(\mathbb{N}\)</span>, where <span class="math inline">\(y!\)</span> is undefined.</p>
+<p>where <span class="math inline">\(\mathbb{N}= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> of <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers">non-negative integers</a>. The <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator</a> makes the mass <span class="math inline">\(0\)</span> outside <span class="math inline">\(\mathbb{N}\)</span>, where <span class="math inline">\(y!\)</span> is undefined.</p>
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>(see <a href="#/fig-pois-pmf" class="quarto-xref">Figure&nbsp;1</a>)</p>
 <style type="text/css">
@@ -1073,7 +1073,7 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 \cdot \frac{\Gamma(\rho+ y)}{\Gamma(\rho) \cdot (\rho+ \mu)^y}
 \cdot \mathopen{}\left(1+\frac{\mu}{\rho}\right)\mathclose{}^{-\rho}
 \]</span></span></p>
-<p>where <span class="math inline">\(\Gamma\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-gamma-function">gamma function</a>, which satisfies <span class="math inline">\(\Gamma(x) = (x-1)!\)</span> for positive integers <span class="math inline">\(x\)</span>.</p>
+<p>where <span class="math inline">\(\Gamma\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function">gamma function</a>, which satisfies <span class="math inline">\(\Gamma(x) = (x-1)!\)</span> for positive integers <span class="math inline">\(x\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-nb-poisson-limit" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 10 (The negative binomial converges to the Poisson)</strong></span> Let the population <a href="./expectation.html#def-expectation">mean</a> be <span class="math inline">\(\mu&gt; 0\)</span>, and let <span class="math inline">\(Y_\rho\sim \operatorname{NegBin}(\mu, \rho)\)</span>. Then for each <span class="math inline">\(y \in {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}\)</span>, as <span class="math inline">\(\rho\rightarrow \infty\)</span>, the negative binomial PMF converges to the <a href="#/def-poisson">Poisson</a> PMF (<a href="#/eq-pois-pmf" class="quarto-xref">Equation&nbsp;2</a>):</p>
@@ -1230,7 +1230,7 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(U = Y - \mu\)</span>. By <a href="#/eq-laplace-pdf" class="quarto-xref">Equation&nbsp;6</a>, <span class="math inline">\(U\)</span> has density <span class="math inline">\(\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span>, which is symmetric about <span class="math inline">\(0\)</span>.</p>
-<p>For the <a href="./expectation.html#def-expectation">mean</a>, the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand">integrand</a> <span class="math inline">\(u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span> is an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function">odd function</a>, so its <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> over <span class="math inline">\(\mathbb{R}\)</span> is <span class="math inline">\(0\)</span>, by the improper-integral form of <a href="https://morrison-lab.github.io/mds/calculus-integration.html#thm-integral-odd-function">the theorem on integrals of odd functions over symmetric intervals</a>. The improper-integral form applies because the integrand decays exponentially. Therefore <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>, and</p>
+<p>For the <a href="./expectation.html#def-expectation">mean</a>, the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand">integrand</a> <span class="math inline">\(u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span> is an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function">odd function</a>, so its <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> over <span class="math inline">\(\mathbb{R}\)</span> is <span class="math inline">\(0\)</span>, by the improper-integral form of <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-odd-function">the theorem on integrals of odd functions over symmetric intervals</a>. The improper-integral form applies because the integrand decays exponentially. Therefore <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>, and</p>
 <p><span id="eqn-22685b4b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} &amp;= \mu+ {\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} \\
@@ -1309,7 +1309,7 @@ f(t) \stackrel{\text{def}}{=}\begin{cases}
 0, &amp; t \le 0
 \end{cases}
 \]</span></span></p>
-<p>where <span class="math inline">\(\Gamma\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-gamma-function">gamma function</a>.</p>
+<p>where <span class="math inline">\(\Gamma\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function">gamma function</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-gamma" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (Gamma density with shape 2)</strong></span> If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(2, {\lambda}\right)\mathclose{}}\)</span>, then <span class="math inline">\(\Gamma(2) = 1\)</span>, so the <a href="#/def-gamma">density</a> is:</p>
@@ -1353,11 +1353,11 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 </div>
 </div>
 </section><section class="slide level2"><div id="thm-gamma-moments" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 13 (Moments of the gamma distribution)</strong></span> If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}\)</span>, then for every <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-integers">integer</a> <span class="math inline">\(k \ge 0\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 13 (Moments of the gamma distribution)</strong></span> If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}\)</span>, then for every <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(k \ge 0\)</span>:</p>
 <p><span id="eqn-8938344e" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}} = \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The substitution below reduces the <a href="./expectation.html#def-expectation">expectation</a> to the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-gamma-function">gamma function</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The substitution below reduces the <a href="./expectation.html#def-expectation">expectation</a> to the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function">gamma function</a>:</p>
 <p><span id="eq-gamma-moments-proof"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}}
@@ -1776,10 +1776,10 @@ Figure&nbsp;5: Density of the two-component normal mixture with weights 0.3 on N
 </div>
 </section><section id="sec-r-distribution-functions" class="slide level2" data-number="9"><h2>
 <span class="header-section-number">9</span> Distribution functions in R</h2>
-</section><section class="slide level2"><p>R names its <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a>s by a prefix that says what the function computes, followed by a short name for the family (<a href="#/tbl-r-prefixes" class="quarto-xref">Table&nbsp;4</a> and <a href="#/tbl-r-families" class="quarto-xref">Table&nbsp;5</a>).</p>
+</section><section class="slide level2"><p>R names its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a>s by a prefix that says what the function computes, followed by a short name for the family (<a href="#/tbl-r-prefixes" class="quarto-xref">Table&nbsp;4</a> and <a href="#/tbl-r-families" class="quarto-xref">Table&nbsp;5</a>).</p>
 <div id="tbl-r-prefixes" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-r-prefixes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Prefixes of R’s <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> names, with the <a href="./random-variables.html#def-normal">Gaussian</a> family as the example.
+Table&nbsp;4: Prefixes of R’s <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> names, with the <a href="./random-variables.html#def-normal">Gaussian</a> family as the example.
 </figcaption><div aria-describedby="tbl-r-prefixes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <thead><tr class="header">
@@ -1871,7 +1871,7 @@ Table&nbsp;5: R names for some families in this chapter.
 </div>
 </figure>
 </div>
-<p>R has no separate <a href="./random-variables.html#def-bernoulli">Bernoulli</a> family: use the <a href="#/def-binomial">binomial</a> <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a>s with <code>size = 1</code>. The next chunk evaluates each prefix for the standard <a href="./random-variables.html#def-normal">Gaussian distribution</a> and for a <a href="#/def-binomial">binomial distribution</a> with three trials (<a href="#/tbl-r-calls" class="quarto-xref">Table&nbsp;6</a>).</p>
+<p>R has no separate <a href="./random-variables.html#def-bernoulli">Bernoulli</a> family: use the <a href="#/def-binomial">binomial</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a>s with <code>size = 1</code>. The next chunk evaluates each prefix for the standard <a href="./random-variables.html#def-normal">Gaussian distribution</a> and for a <a href="#/def-binomial">binomial distribution</a> with three trials (<a href="#/tbl-r-calls" class="quarto-xref">Table&nbsp;6</a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
 <span id="cb8-2"><a aria-label="2"></a>gaussian_density <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(<span class="dv">0</span>)</span>

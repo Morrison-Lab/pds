@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 22:11:40 (PST)
+Last modified: 2026-12-23 10:18:42 (PST)
 
 # 1 Defining expectation
 
@@ -32,7 +32,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 >
 > **Example 1 (Expectation of a constant random variable)**
 >
-> Let $c > 0$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), and let $X$ take the value $c$ on every [outcome](probability-basics.llms.md#def-experiment-outcome). Then $\Pr(X \in A) = 1$ for every [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $A$ that contains $c$, and $\Pr(X \in A) = 0$ for every set $A$ that does not.
+> Let $c > 0$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), and let $X$ take the value $c$ on every [outcome](probability-basics.llms.md#def-experiment-outcome). Then $\Pr(X \in A) = 1$ for every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ that contains $c$, and $\Pr(X \in A) = 0$ for every set $A$ that does not.
 >
 > The [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) of $x$ is $x^{+} = \max(x, 0)$. Split $\mathbb{R}$ into ${\mathopen{}\left\{c\right\}\mathclose{}}$ and the rest, ${\mathbb{R} \setminus {\mathopen{}\left\{c\right\}\mathclose{}}}$. That split gives the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation):
 >
@@ -66,7 +66,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Let $A$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) for which ${\mathopen{}\left\{X \in A\right\}\mathclose{}}$ is an [event](probability-basics.llms.md#def-event). The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the [distribution](random-variables.llms.md#def-distribution) is $\Pr(X \in A)$, and so is its integral against $f_X \, d\mu$, because $f_X$ is a [density](random-variables.llms.md#def-density-measure):
+> *Proof*. Let $A$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) for which ${\mathopen{}\left\{X \in A\right\}\mathclose{}}$ is an [event](probability-basics.llms.md#def-event). The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the [distribution](random-variables.llms.md#def-distribution) is $\Pr(X \in A)$, and so is its integral against $f_X \, d\mu$, because $f_X$ is a [density](random-variables.llms.md#def-density-measure):
 >
 > $$\begin{aligned}
 > \int_{\mathbb{R}} {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}} \, \Pr(X \in dx)
@@ -77,7 +77,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 > \end{aligned}
 > \tag{5}$$
 >
-> Integrals are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit), so they agree for every non-negative [function](https://morrison-lab.github.io/mcs/functions.html#def-function), and in particular for $x^{+}$ and $x^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $x$. Taking $\mathopen{}\left|x\right|\mathclose{} = x^{+} + x^{-}$ shows that one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does, and taking $x = x^{+} - x^{-}$ gives [Equation 4](#eq-expectation-density). This proof follows Billingsley [\[2, Sec. 16\]](#ref-billingsley1995probability).
+> Integrals are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit), so they agree for every non-negative [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), and in particular for $x^{+}$ and $x^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $x$. Taking $\mathopen{}\left|x\right|\mathclose{} = x^{+} + x^{-}$ shows that one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does, and taking $x = x^{+} - x^{-}$ gives [Equation 4](#eq-expectation-density). This proof follows Billingsley [\[2, Sec. 16\]](#ref-billingsley1995probability).
 
 > **NOTE:**
 >
@@ -137,11 +137,11 @@ Last modified: 2026-12-22 22:11:40 (PST)
 > \end{aligned}
 > \tag{9}$$
 >
-> The [expectation](#def-expectation) is the midpoint of the [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval). The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), because $\mathopen{}\left|x\right|\mathclose{} \le \max(\mathopen{}\left|\alpha\right|\mathclose{}, \mathopen{}\left|\beta\right|\mathclose{})$ on the interval.
+> The [expectation](#def-expectation) is the midpoint of the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval). The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), because $\mathopen{}\left|x\right|\mathclose{} \le \max(\mathopen{}\left|\alpha\right|\mathclose{}, \mathopen{}\left|\beta\right|\mathclose{})$ on the interval.
 
 > **NOTE:**
 >
-> **Proposition 1 (The mean of numbers is the expectation of one chosen at random)** Let $a_1, \ldots, a_n$ be distinct [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), and let $Y$ be one of them [chosen at random](probability-basics.llms.md#def-random-choice). Then the [expectation](#def-expectation) of $Y$ is the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the numbers:
+> **Proposition 1 (The mean of numbers is the expectation of one chosen at random)** Let $a_1, \ldots, a_n$ be distinct [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), and let $Y$ be one of them [chosen at random](probability-basics.llms.md#def-random-choice). Then the [expectation](#def-expectation) of $Y$ is the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the numbers:
 >
 > $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{1}{n}\sum_{i=1}^na_i$$
 
@@ -244,13 +244,13 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (The expectation extends the population mean to populations without a finite size). Group the units of a [finite](https://morrison-lab.github.io/mcs/functions.html#def-finite-set) population by their values, as in the proof of [Proposition 2](#prp-population-mean-expectation), so that $n_y$ of the $n$ units have value $y$. Then the [population mean](#def-expectation) is
+> *Remark 1* (The expectation extends the population mean to populations without a finite size). Group the units of a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) population by their values, as in the proof of [Proposition 2](#prp-population-mean-expectation), so that $n_y$ of the $n$ units have value $y$. Then the [population mean](#def-expectation) is
 >
 > $$\frac{1}{n}\sum_{i=1}^na_i = \sum_{y} y \cdot\frac{n_y}{n},$$
 >
 > a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the distinct values, each weighted by its relative frequency $n_y / n$. For a unit [chosen at random](probability-basics.llms.md#def-random-choice), that relative frequency is the [probability mass function](random-variables.llms.md#def-pmf) of its value: $\mathbb{P}(Y = y) = n_y / n$.
 >
-> The [expectation of a discrete random variable](#cor-expectation-pmf-pdf) keeps the [formula](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-closed-form-expression) but replaces the relative frequencies with [probabilities](probability-basics.llms.md#def-probability): ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \sum_{x} x \cdot\mathbb{P}(X = x)$. That version no longer needs a population size $n$ to divide by. So it also covers [random variables](random-variables.llms.md#def-random-variable) that no finite population produces:
+> The [expectation of a discrete random variable](#cor-expectation-pmf-pdf) keeps the [formula](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression) but replaces the relative frequencies with [probabilities](probability-basics.llms.md#def-probability): ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \sum_{x} x \cdot\mathbb{P}(X = x)$. That version no longer needs a population size $n$ to divide by. So it also covers [random variables](random-variables.llms.md#def-random-variable) that no finite population produces:
 >
 > - a [discrete random variable](random-variables.llms.md#def-discrete-rv) with infinitely many possible values, such as the number of trials before the first success, where the sum has infinitely many terms;
 > - a [continuous random variable](random-variables.llms.md#def-continuous-rv), where every single value has probability $0$. There the [density](random-variables.llms.md#def-pdf) takes the place of the relative frequencies. An [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) takes the place of the sum: ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \int x \cdot\mathbb{p}(X = x)\,dx$.
@@ -259,7 +259,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Population means of finer and finer grids approach the expectation of a uniform variable)** For a whole number $n \ge 1$, take the [finite](https://morrison-lab.github.io/mcs/functions.html#def-finite-set) population of $n$ evenly spaced values $\frac{1}{n}, \frac{2}{n}, \ldots, \frac{n}{n}$ in the [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) $(0, 1]$. By [Proposition 2](#prp-population-mean-expectation), the [expectation](#def-expectation) of one value [chosen at random](probability-basics.llms.md#def-random-choice) is the [population mean](#def-expectation):
+> **Example 6 (Population means of finer and finer grids approach the expectation of a uniform variable)** For a whole number $n \ge 1$, take the [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) population of $n$ evenly spaced values $\frac{1}{n}, \frac{2}{n}, \ldots, \frac{n}{n}$ in the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $(0, 1]$. By [Proposition 2](#prp-population-mean-expectation), the [expectation](#def-expectation) of one value [chosen at random](probability-basics.llms.md#def-random-choice) is the [population mean](#def-expectation):
 >
 > $$\begin{aligned}
 > \frac{1}{n}\sum_{i=1}^n\frac{i}{n}
@@ -482,7 +482,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 >
 > The last step regroups a possibly infinite sum, which is valid because ${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}}$ is defined only when the sum converges absolutely.
 >
-> We prove the case of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ and a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $g$ that is strictly increasing and continuously [differentiable on](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $\mathcal{R}(X)$, with [inverse function](https://morrison-lab.github.io/mcs/functions.html#def-inverse-function) $h = {\mathopen{}\left(g\right)\mathclose{}}^{-1}$. Let $Y = g(X)$. Because $g$ is strictly increasing, $\{Y \le y\} = \{X \le h(y)\}$, so the [CDF](random-variables.llms.md#def-cdf) of $Y$ is $\Pr(Y \le y) = \Pr(X \le h(y))$. Differentiating with the chain rule gives the [density](random-variables.llms.md#def-pdf) of $Y$: $\mathbb{p}(Y=y) = \mathbb{p}(X=h(y)) \cdot h'(y)$.
+> We prove the case of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ and a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ that is strictly increasing and continuously [differentiable on](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $\mathcal{R}(X)$, with [inverse function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) $h = {\mathopen{}\left(g\right)\mathclose{}}^{-1}$. Let $Y = g(X)$. Because $g$ is strictly increasing, $\{Y \le y\} = \{X \le h(y)\}$, so the [CDF](random-variables.llms.md#def-cdf) of $Y$ is $\Pr(Y \le y) = \Pr(X \le h(y))$. Differentiating with the chain rule gives the [density](random-variables.llms.md#def-pdf) of $Y$: $\mathbb{p}(Y=y) = \mathbb{p}(X=h(y)) \cdot h'(y)$.
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}}
@@ -818,9 +818,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (Conditional expectation from real trial and birthweight data)**
->
-> **Discrete case.** Continuing the [vaccine trial example](random-variables.llms.md#exm-cond-pmf), score the vaccine trial’s response levels $\text{small} = 1$, $\text{moderate} = 2$, $\text{large} = 3$. The [conditional PMF](random-variables.llms.md#def-cond-pmf) of $Y$ given $X = \text{placebo}$, from the [vaccine trial example](random-variables.llms.md#exm-cond-pmf), is:
+> **Example 16 (Conditional expectation from real trial and birthweight data)** **Discrete case.** Continuing the [vaccine trial example](random-variables.llms.md#exm-cond-pmf), score the vaccine trial’s response levels $\text{small} = 1$, $\text{moderate} = 2$, $\text{large} = 3$. The [conditional PMF](random-variables.llms.md#def-cond-pmf) of $Y$ given $X = \text{placebo}$, from the [vaccine trial example](random-variables.llms.md#exm-cond-pmf), is:
 >
 > $$\begin{aligned}
 > \mathbb{P}(Y = \text{small} \mid X = \text{placebo}) &= \tfrac{25}{38}
@@ -845,6 +843,36 @@ Last modified: 2026-12-22 22:11:40 (PST)
 > \end{aligned}
 > \tag{21}$$
 >
+> [Figure 1](#fig-cond-expectation-vaccine) marks the [conditional expectation](#def-cond-expectation) on the conditional PMF.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > n_total <- sum(n_placebo)
+> > score <- 1:3
+> > placebo_pmf <- tibble::tibble(
+> >   `response score y` = score,
+> >   `Conditional probability, P(Y = y | placebo)` = n_placebo / n_total
+> > )
+> > score_total <- sum(score * n_placebo)
+> > mean_score <- score_total / n_total
+> >
+> > placebo_pmf |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `response score y`,
+> >     y = `Conditional probability, P(Y = y | placebo)`
+> >   ) +
+> >   ggplot2::geom_col(width = 0.6) +
+> >   ggplot2::geom_vline(xintercept = mean_score, linetype = "dashed")
+> > ```
+> >
+> > [![Bar chart of the placebo group's conditional PMF over scores 1 to 3, with a dashed vertical line at the mean, between scores 1 and 2.](expectation_files/figure-html/cond-expectation-vaccine-plot-1.png)](expectation_files/figure-html/cond-expectation-vaccine-plot-1.png "Figure 1: Conditional mean response score in the placebo group (dashed line)")
+> >
+> > Figure 1: [Conditional mean](expectation.llms.md#def-cond-expectation) response score in the placebo group (dashed line)
+>
 > **Continuous case.** Continuing the [birthweight example](random-variables.llms.md#exm-cond-pdf), $Y \mid X = 40 \sim {\operatorname{N}\mathopen{}\left(3136.15,\, 188.37^2\right)\mathclose{}}$. The mean of a normal distribution is its location parameter (Casella and Berger [\[6\]](#ref-CaseBerg01)), so integrating $y$ against this conditional density, as [the integral against the conditional density](random-variables.llms.md#thm-cond-distribution-integral) allows with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), gives:
 >
 > $$\begin{aligned}
@@ -857,6 +885,36 @@ Last modified: 2026-12-22 22:11:40 (PST)
 > \tag{22}$$
 >
 > matching the fitted regression line’s prediction at $x=40$ weeks exactly, as expected since the conditional mean of a bivariate normal *is* the linear regression of $Y$ on $X$.
+>
+> [Figure 2](#fig-cond-expectation-birthweight) marks the [conditional expectation](expectation.llms.md#def-cond-expectation) on the conditional density.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > y_min <- cond_mean - 4 * cond_sd
+> > y_max <- cond_mean + 4 * cond_sd
+> > y_grid <- seq(y_min, y_max, length.out = 200)
+> > density_at_y <- dnorm(y_grid, mean = cond_mean, sd = cond_sd)
+> > cond_curve <- tibble::tibble(
+> >   `birthweight y (g)` = y_grid,
+> >   `Conditional density, p(Y = y | X = 40)` = density_at_y
+> > )
+> >
+> > cond_curve |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `birthweight y (g)`,
+> >     y = `Conditional density, p(Y = y | X = 40)`
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_vline(xintercept = cond_mean, linetype = "dashed")
+> > ```
+> >
+> > [![Bell-shaped density of birthweight at 40 weeks, with a dashed vertical line through its peak, which is the mean.](expectation_files/figure-html/cond-expectation-birthweight-plot-1.png)](expectation_files/figure-html/cond-expectation-birthweight-plot-1.png "Figure 2: Conditional mean birthweight at 40 weeks (dashed line)")
+> >
+> > Figure 2: [Conditional mean](expectation.llms.md#def-cond-expectation) birthweight at 40 weeks (dashed line)
 
 > **NOTE:**
 >
@@ -890,9 +948,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (Conditional expectation, one discrete variable and one continuous variable)**
->
-> $X$ discrete, $Y$ continuous. The `plasma` dataset in the `dobson` package (Dobson and Barnett [\[9\]](#ref-dobson4e), Table 6.25) records plasma inorganic phosphate levels (mg/dL) one hour after a glucose tolerance test, for hyperinsulinemic obese (`H-O`) and control (`C`) participants. Let $X$ be group and $Y$ be phosphate level.
+> **Example 17 (Conditional expectation, one discrete variable and one continuous variable)** $X$ discrete, $Y$ continuous. The `plasma` dataset in the `dobson` package (Dobson and Barnett [\[9\]](#ref-dobson4e), Table 6.25) records plasma inorganic phosphate levels (mg/dL) one hour after a glucose tolerance test, for hyperinsulinemic obese (`H-O`) and control (`C`) participants. Let $X$ be group and $Y$ be phosphate level.
 >
 > Show code
 >
@@ -931,6 +987,53 @@ Last modified: 2026-12-22 22:11:40 (PST)
 >
 > $${\mathbb{E}\mathopen{}\left[Y \mid X = \text{H-O}\right]\mathclose{}} = 3.95 \text{ mg/dL}, \qquad
 >   {\mathbb{E}\mathopen{}\left[Y \mid X = \text{C}\right]\mathclose{}} = 2.78 \text{ mg/dL}$$
+>
+> [Figure 3](#fig-cond-mixed-phosphate) marks each mean on its [conditional density](random-variables.llms.md#def-cond-density).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > grid_min <- min(mean_ho - 4 * sd_ho, mean_c - 4 * sd_c)
+> > grid_max <- max(mean_ho + 4 * sd_ho, mean_c + 4 * sd_c)
+> > y_grid <- seq(grid_min, grid_max, length.out = 200)
+> > density_ho <- dnorm(y_grid, mean = mean_ho, sd = sd_ho)
+> > density_c <- dnorm(y_grid, mean = mean_c, sd = sd_c)
+> > curve_ho <- tibble::tibble(
+> >   group = "H-O",
+> >   `phosphate level y (mg/dL)` = y_grid,
+> >   `Conditional density, p(Y = y | X = group)` = density_ho
+> > )
+> > curve_c <- tibble::tibble(
+> >   group = "C",
+> >   `phosphate level y (mg/dL)` = y_grid,
+> >   `Conditional density, p(Y = y | X = group)` = density_c
+> > )
+> > group_curves <- dplyr::bind_rows(curve_ho, curve_c)
+> > group_means <- dplyr::tribble(
+> >   ~group, ~mean,
+> >   "H-O", mean_ho,
+> >   "C", mean_c
+> > )
+> > mean_mapping <- ggplot2::aes(xintercept = mean, color = group)
+> >
+> > group_curves |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `phosphate level y (mg/dL)`,
+> >     y = `Conditional density, p(Y = y | X = group)`,
+> >     color = group
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_vline(
+> >     mapping = mean_mapping, data = group_means, linetype = "dashed"
+> >   )
+> > ```
+> >
+> > [![Two overlapping bell curves, one per group, each with a dashed vertical line at its mean. The hyperinsulinemic obese curve sits farther right.](expectation_files/figure-html/cond-mixed-phosphate-plot-1.png)](expectation_files/figure-html/cond-mixed-phosphate-plot-1.png "Figure 3: Conditional densities of phosphate level, with means (dashed)")
+> >
+> > Figure 3: [Conditional densities](random-variables.llms.md#def-cond-density) of phosphate level, with [means](expectation.llms.md#def-expectation) (dashed)
 >
 > $X$ continuous, $Y$ discrete. The `senility` dataset in the `dobson` package (Dobson and Barnett [\[9\]](#ref-dobson4e), Table 7.8) records, for 54 elderly people, a WAIS (Wechsler Adult Intelligence Scale) score and whether symptoms of senility were present. Let $X$ be WAIS score and $Y$ indicate senility symptoms.
 >
@@ -979,6 +1082,48 @@ Last modified: 2026-12-22 22:11:40 (PST)
 > ```
 >
 > At $x = 10$: ${\mathbb{E}\mathopen{}\left[Y \mid X=10\right]\mathclose{}} = 0.3$. At $x = 15$: ${\mathbb{E}\mathopen{}\left[Y \mid X=15\right]\mathclose{}} = 0.08$ — a lower WAIS score is associated with higher predicted probability of senility symptoms.
+>
+> [Figure 4](#fig-cond-mixed-senility) plots this [conditional expectation](#def-cond-expectation) as a function of the WAIS score.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > score_min <- min(dobson::senility[["x"]])
+> > score_max <- max(dobson::senility[["x"]])
+> > score_grid <- seq(score_min, score_max, length.out = 100)
+> > wais <- tibble::tibble(x = score_grid)
+> > fitted_prob <- predict(senility_fit, newdata = wais, type = "response")
+> > fitted_curve <- tibble::tibble(
+> >   `WAIS score x` = wais[["x"]],
+> >   `Probability of symptoms, P(Y = 1 | X = x)` = fitted_prob
+> > )
+> > observed <- dplyr::rename(
+> >   dobson::senility,
+> >   `WAIS score x` = x,
+> >   `Probability of symptoms, P(Y = 1 | X = x)` = s
+> > )
+> > marked <- dplyr::tribble(
+> >   ~`WAIS score x`, ~`Probability of symptoms, P(Y = 1 | X = x)`,
+> >   10, senility_p10,
+> >   15, senility_p15
+> > )
+> >
+> > fitted_curve |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `WAIS score x`,
+> >     y = `Probability of symptoms, P(Y = 1 | X = x)`
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_point(data = observed, alpha = 0.3) +
+> >   ggplot2::geom_point(data = marked, shape = 18, size = 5, color = "#D55E00")
+> > ```
+> >
+> > [![A falling S-shaped curve over the observed responses, which sit at 0 or 1, with the points at WAIS scores 10 and 15 marked on the curve.](expectation_files/figure-html/cond-mixed-senility-plot-1.png)](expectation_files/figure-html/cond-mixed-senility-plot-1.png "Figure 4: Fitted probability of senility symptoms by WAIS score")
+> >
+> > Figure 4: Fitted [probability](probability-basics.llms.md#def-probability) of senility symptoms by WAIS score
 
 > **NOTE:**
 >
@@ -986,9 +1131,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Example 18 (The conditional expectation function of the birthweight model)**
->
-> Continuing the [birthweight example](random-variables.llms.md#exm-cond-pdf) and [Example 16](#exm-cond-expectation), $(X, Y)$ (gestational age, birthweight) is modeled as bivariate normal. The general form of the [conditional mean](#def-cond-expectation-function) derived in the [birthweight example](random-variables.llms.md#exm-cond-pdf), evaluated at an arbitrary $x$ instead of just $x=40$, gives the conditional expectation function directly:
+> **Example 18 (The conditional expectation function of the birthweight model)** Continuing the [birthweight example](random-variables.llms.md#exm-cond-pdf) and [Example 16](#exm-cond-expectation), $(X, Y)$ (gestational age, birthweight) is modeled as bivariate normal. The general form of the [conditional mean](#def-cond-expectation-function) derived in the [birthweight example](random-variables.llms.md#exm-cond-pdf), evaluated at an arbitrary $x$ instead of just $x=40$, gives the conditional expectation function directly:
 >
 > $$\begin{aligned}
 > g(x) &= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
@@ -998,6 +1141,34 @@ Last modified: 2026-12-22 22:11:40 (PST)
 > which is exactly the fitted regression line (the general algebraic identity $\mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X) = \mathopen{}\left(\mu_Y - \rho\frac{\sigma_Y}{\sigma_X}\mu_X\right)\mathclose{} + \rho\frac{\sigma_Y}{\sigma_X}x$ is what makes the bivariate-normal conditional mean linear in $x$). As a check, evaluating at $x = 40$ recovers [Example 16](#exm-cond-expectation)’s result:
 >
 > $$g(40) = -1484.9846 + 115.5283 \times 40 = 3136.15 \text{ g}$$
+>
+> [Figure 5](#fig-cond-expectation-function) plots this [conditional expectation function](#def-cond-expectation-function) over the data.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > observed <- tibble::tibble(
+> >   `gestational age x (weeks)` = ga,
+> >   `birthweight y (g)` = wt
+> > )
+> >
+> > observed |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `gestational age x (weeks)`, y = `birthweight y (g)`) +
+> >   ggplot2::geom_point() +
+> >   ggplot2::geom_abline(intercept = intercept, slope = beta, color = "#0072B2") +
+> >   ggplot2::annotate(
+> >     "point",
+> >     x = x0, y = cond_mean,
+> >     shape = 18, size = 5, color = "#D55E00"
+> >   )
+> > ```
+> >
+> > [![Scatter plot of birthweight against gestational age with a rising straight line through the points and one marked point on the line at 40 weeks.](expectation_files/figure-html/cond-expectation-function-plot-1.png)](expectation_files/figure-html/cond-expectation-function-plot-1.png "Figure 5: Conditional expectation function of birthweight, over the data")
+> >
+> > Figure 5: [Conditional expectation function](expectation.llms.md#def-cond-expectation-function) of birthweight, over the data
 
 > **NOTE:**
 >
@@ -1047,7 +1218,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Theorem 7 (Conditional LOTUS, discrete case)** Let $X$ and $Y$ be jointly distributed discrete random variables, $h$ a function of two arguments, $W \stackrel{\text{def}}{=}h(X, Y)$, and $x$ a value that $X$ takes with positive [probability](probability-basics.llms.md#def-probability), that is, $\mathbb{P}(X = x) > 0$. Then $W$ is [discrete](random-variables.llms.md#def-discrete-rv), that is, the [range of](random-variables.llms.md#def-range) $W$ is [countable](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countable-set):
+> **Theorem 7 (Conditional LOTUS, discrete case)** Let $X$ and $Y$ be jointly distributed discrete random variables, $h$ a function of two arguments, $W \stackrel{\text{def}}{=}h(X, Y)$, and $x$ a value that $X$ takes with positive [probability](probability-basics.llms.md#def-probability), that is, $\mathbb{P}(X = x) > 0$. Then $W$ is [discrete](random-variables.llms.md#def-discrete-rv), that is, the [range of](random-variables.llms.md#def-range) $W$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set):
 >
 > $${\mathopen{}\left|\mathcal{R}(W)\right|\mathclose{}} \le {\mathopen{}\left|{\mathbb{Z}_{> 0}}\right|\mathclose{}}
 > \tag{29}$$
@@ -1297,7 +1468,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 > >   )
 > > ```
 > >
-> > Figure 1: Joint probability mass function $\mathbb{P}(X = x, Y = y)$. Marginal totals: $\mathbb{P}(X = 0) = 0.5$, $\mathbb{P}(X = 1) = 0.5$, $\mathbb{P}(Y = 0) = 0.3$, $\mathbb{P}(Y = 1) = 0.7$.
+> > Figure 6: Joint probability mass function $\mathbb{P}(X = x, Y = y)$. Marginal totals: $\mathbb{P}(X = 0) = 0.5$, $\mathbb{P}(X = 1) = 0.5$, $\mathbb{P}(Y = 0) = 0.3$, $\mathbb{P}(Y = 1) = 0.7$.
 
 > **NOTE:**
 >
@@ -1315,7 +1486,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Theorem 10 (Fubini–Tonelli theorem, measure-theoretic form)** Let $\mu_1$ and $\mu_2$ be $\sigma$-finite [measures](https://morrison-lab.github.io/mds/measures.html#def-measure) on $\sigma$-algebras of subsets of sets $S_1$ and $S_2$, and let $f$ be a measurable function on $S_1 \times S_2$. If either
+> **Theorem 10 (Fubini–Tonelli theorem, measure-theoretic form)** Let $\mu_1$ and $\mu_2$ be $\sigma$-finite [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on $\sigma$-algebras of subsets of sets $S_1$ and $S_2$, and let $f$ be a measurable function on $S_1 \times S_2$. If either
 >
 > 1.  $f \ge 0$ (Tonelli), or
 >
@@ -1333,7 +1504,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> *Remark*. For expectations, we use this measure-theoretic form of the [Fubini–Tonelli theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli), which lets us exchange the order of integration (or summation) over a [product](https://morrison-lab.github.io/mcs/sets.html#def-cartesian-product) of $\sigma$-finite [measure spaces](https://morrison-lab.github.io/mds/measures.html#def-measure-space), provided the integrand is non-negative (Tonelli) or absolutely integrable (Fubini). Its proof is beyond these notes’ scope [\[2\]](#ref-billingsley1995probability), Theorem 18.3. Lebesgue measure on the real line and [counting measure](https://morrison-lab.github.io/mds/measures.html#def-counting-measure) on a countable set are both $\sigma$-finite, which gives the theorem a form stated in terms of a joint distribution.
+> *Remark*. For expectations, we use this measure-theoretic form of the [Fubini–Tonelli theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli), which lets us exchange the order of integration (or summation) over a [product](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-cartesian-product) of $\sigma$-finite [measure spaces](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-space), provided the integrand is non-negative (Tonelli) or absolutely integrable (Fubini). Its proof is beyond these notes’ scope [\[2\]](#ref-billingsley1995probability), Theorem 18.3. Lebesgue measure on the real line and [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on a countable set are both $\sigma$-finite, which gives the theorem a form stated in terms of a joint distribution.
 
 > **NOTE:**
 >
@@ -1495,7 +1666,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 > >   plotly::layout(xaxis = x_axis, yaxis = y_axis, legend = legend_below)
 > > ```
 > >
-> > Figure 2: Samples from the joint distribution of $(X, X)$ (red, on the diagonal) versus an independent pair $(X_1, X_2)$ with the same marginals (gray, scattered over $[0, 1]^2$). The actual joint mass for $(X, X)$ is concentrated on a 1-dimensional diagonal — a set of Lebesgue measure zero in $\mathbb{R}^2$ — so no joint density on $[0, 1]^2$ exists, and the “$f_X(x)\,f_Y(y) = 1$” calculation integrates against the wrong measure (the gray distribution).
+> > Figure 7: Samples from the joint distribution of $(X, X)$ (red, on the diagonal) versus an independent pair $(X_1, X_2)$ with the same marginals (gray, scattered over $[0, 1]^2$). The actual joint mass for $(X, X)$ is concentrated on a 1-dimensional diagonal — a set of Lebesgue measure zero in $\mathbb{R}^2$ — so no joint density on $[0, 1]^2$ exists, and the “$f_X(x)\,f_Y(y) = 1$” calculation integrates against the wrong measure (the gray distribution).
 
 > **NOTE:**
 >
@@ -1547,7 +1718,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 > >   plotly::layout(scene = scene)
 > > ```
 > >
-> > Figure 3: Joint density $f_{X,Y}(x, y) = 2$ on the triangular support $\{(x, y) : 0 \le x \le y \le 1\}$, and zero elsewhere. The total “volume” under the density is $2 \cdot \tfrac{1}{2} = 1$, as required.
+> > Figure 8: Joint density $f_{X,Y}(x, y) = 2$ on the triangular support $\{(x, y) : 0 \le x \le y \le 1\}$, and zero elsewhere. The total “volume” under the density is $2 \cdot \tfrac{1}{2} = 1$, as required.
 
 > **NOTE:**
 >
@@ -1926,7 +2097,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 > >   )
 > > ```
 > >
-> > Figure 4: Joint density $f_{X,Y}(x, y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$ for each value of the discrete variable $Y$. The area under each component integrates to $\mathbb{P}(Y = y)$: $0.4 \cdot 1 = 0.4$ (blue) and $0.3 \cdot 2 = 0.6$ (red), summing to 1.
+> > Figure 9: Joint density $f_{X,Y}(x, y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$ for each value of the discrete variable $Y$. The area under each component integrates to $\mathbb{P}(Y = y)$: $0.4 \cdot 1 = 0.4$ (blue) and $0.3 \cdot 2 = 0.6$ (red), summing to 1.
 
 > **NOTE:**
 >

@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 22:11:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 10:18:42 (PST)</p>
 </section><section id="sec-clt" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The Central Limit Theorem</h2>
 </section><section class="slide level2"><div class="proof remark">
@@ -815,7 +815,7 @@ Figure&nbsp;3: Histograms of 10,000 sample means of horsepower, for samples of n
 \]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>First bound <span class="math inline">\(e^{sX}\)</span> by a line. The function <span class="math inline">\(x \mapsto e^{x}\)</span> is <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-convex-function">convex</a>, and for <span class="math inline">\(X \in [0, 1]\)</span> the number <span class="math inline">\(sX\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average">weighted average</a> <span class="math inline">\((1 - X) \cdot 0 + X \cdot s\)</span>, so</p>
+<p><span class="proof-title"><em>Proof</em>. </span>First bound <span class="math inline">\(e^{sX}\)</span> by a line. The function <span class="math inline">\(x \mapsto e^{x}\)</span> is <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function">convex</a>, and for <span class="math inline">\(X \in [0, 1]\)</span> the number <span class="math inline">\(sX\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average">weighted average</a> <span class="math inline">\((1 - X) \cdot 0 + X \cdot s\)</span>, so</p>
 <p><span id="eqn-7867ac80" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 e^{sX}
@@ -897,7 +897,7 @@ L(s)
 \]</span></span></p>
 <p>Therefore <span class="math inline">\({\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}} \le e^{L(s)} \le e^{s^2/8}\)</span>.</p>
 </div>
-<aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>Hoeffding’s 1963 paper <span class="citation" data-cites="hoeffding1963"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span> controls the <a href="./variance-covariance.html#def-mgf">moment generating function</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}}\)</span> in a step that the literature calls Hoeffding’s <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-lemma">lemma</a>.</p>
+<aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>Hoeffding’s 1963 paper <span class="citation" data-cites="hoeffding1963"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span> controls the <a href="./variance-covariance.html#def-mgf">moment generating function</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}}\)</span> in a step that the literature calls Hoeffding’s <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma">lemma</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -935,7 +935,7 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 &amp;&amp; \text{(} e^{a + b} = e^{a} e^{b} \text{)}
 \end{aligned}
 \]</span></span></p>
-<p>The factors are functions of independent random variables, so they are independent, and the expectation of a product of independent random variables is the product of their expectations (the <a href="./variance-covariance.html#thm-indpt-uncorrelated">expectation of a product of independent variables</a>, applied one factor at a time). Then apply <a href="#/lem-hoeffding" class="quarto-xref">Lemma&nbsp;1</a> to each factor:</p>
+<p>Each factor is a function of one of the <a href="./independence.html#def-indpt">independent</a> random variables, so <a href="./independence.html#thm-indpt-functions">the factors are independent</a>. The <a href="./variance-covariance.html#thm-indpt-uncorrelated">expectation of a product of two independent random variables</a> is the product of their <a href="./expectation.html#def-expectation">expectations</a>. Apply that result one factor at a time: the product of the factors so far and the next factor are <a href="./independence.html#thm-indpt-groups">functions of separate groups of independent random variables</a>, so they are independent. That result covers <a href="./independence.html#rem-indpt-groups">variables that are not discrete</a> too. Then apply <a href="#/lem-hoeffding" class="quarto-xref">Lemma&nbsp;1</a> to each factor:</p>
 <p><span id="eqn-b8139b26" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[e^{sn({{\bar{X}}_{n}} - \mu)}\right]\mathclose{}}
@@ -1133,7 +1133,7 @@ Figure&nbsp;4: Running average of the fuel economy of cars drawn at random, with
 </div>
 </section><section class="slide level2"><div id="rem-expectation-long-run-average" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (The expectation is the long-run average of repeated draws). </span>The <a href="#/thm-wlln">weak law of large numbers</a> gives the <a href="./expectation.html#def-expectation">expectation</a> a second reading. Draw <span class="math inline">\(X_1, X_2, \ldots\)</span> independently from the <a href="./random-variables.html#def-cdf">distribution</a> of <span class="math inline">\(X\)</span>, so that they are <a href="./independence.html#def-iid">IID</a> with <a href="./expectation.html#def-expectation">population mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span>. The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">sample mean</a> of the first <span class="math inline">\(n\)</span> draws then <a href="#/def-convergence-in-probability">converges in probability</a> to <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span>: for a large <span class="math inline">\(n\)</span>, the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> of the draws is very probably close to <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span>. So the expectation is the value that the average of many repeated draws settles near.</p>
-<p>For a <a href="https://morrison-lab.github.io/mcs/functions.html#def-finite-set">finite</a> population, the two readings agree. <a href="./expectation.html#prp-population-mean-expectation">The population-mean proposition</a> shows that <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> is the average over the whole population when <span class="math inline">\(X\)</span> is the value of one unit <a href="./probability-basics.html#def-random-choice">chosen at random</a>. Units drawn <a href="./probability-basics.html#def-random-choice">at random</a> with replacement are IID, so the average over many draws settles near that population average.</p>
+<p>For a <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set">finite</a> population, the two readings agree. <a href="./expectation.html#prp-population-mean-expectation">The population-mean proposition</a> shows that <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> is the average over the whole population when <span class="math inline">\(X\)</span> is the value of one unit <a href="./probability-basics.html#def-random-choice">chosen at random</a>. Units drawn <a href="./probability-basics.html#def-random-choice">at random</a> with replacement are IID, so the average over many draws settles near that population average.</p>
 </div>
 </section><section id="further-reading" class="slide level2" data-number="4"><h2>
 <span class="header-section-number">4</span> Further reading</h2>
@@ -1161,7 +1161,7 @@ Figure&nbsp;4: Running average of the fuel economy of cars drawn at random, with
 <div class="callout-content">
 <ul>
 <li>
-<a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=167016">EECE 502, Random Processes</a> covers <a href="#/def-convergence-in-probability">convergence</a> of <a href="https://morrison-lab.github.io/mcs/functions.html#def-sequence">sequences</a> of <a href="./random-variables.html#def-random-variable">random variables</a>, <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum">minimum</a> <a href="./loss-risk.html#def-squared-error-risk">mean squared error</a> estimation, <!-- check-term-links: allow: "estimation" here names the engineering method, not a defined estimator --> and Markov processes.</li>
+<a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=167016">EECE 502, Random Processes</a> covers <a href="#/def-convergence-in-probability">convergence</a> of <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence">sequences</a> of <a href="./random-variables.html#def-random-variable">random variables</a>, <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum">minimum</a> <a href="./loss-risk.html#def-squared-error-risk">mean squared error</a> estimation, <!-- check-term-links: allow: "estimation" here names the engineering method, not a defined estimator --> and Markov processes.</li>
 </ul>
 </div>
 </div>

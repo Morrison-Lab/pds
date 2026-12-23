@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 22:11:40 (PST)
+Last modified: 2026-12-23 10:18:42 (PST)
 
 > **NOTE:**
 >
@@ -70,7 +70,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Origin and cylinder count in the Auto data)** In the Auto data of [the random experiment](probability-basics.llms.md#exm-random-experiment), pick a car model [at random](probability-basics.llms.md#def-random-choice), and let $X_1$ indicate that it is American (`origin == 1` in the data) and $X_2$ indicate that it has four cylinders. By [Theorem 1](#thm-indpt-pmf), $X_1 \perp\!\!\!\perp X_2$ [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) the [joint PMF](random-variables.llms.md#def-joint-pmf) factors: $\mathbb{P}(X_1 = x_1, X_2 = x_2) = \mathbb{P}(X_1 = x_1)\,\mathbb{P}(X_2 = x_2)$ for every pair of values $(x_1, x_2)$. Here are the two sides of that equation for the pair of values $(1, 1)$, with the factors on the right being [marginal](random-variables.llms.md#def-marginal) [PMFs](random-variables.llms.md#def-pmf):
+> **Example 2 (Origin and cylinder count in the Auto data)** In the Auto data of [the random experiment](probability-basics.llms.md#exm-random-experiment), pick a car model [at random](probability-basics.llms.md#def-random-choice), and let $X_1$ indicate that it is American (`origin == 1` in the data) and $X_2$ indicate that it has four cylinders. By [Theorem 1](#thm-indpt-pmf), $X_1 \perp\!\!\!\perp X_2$ [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [joint PMF](random-variables.llms.md#def-joint-pmf) factors: $\mathbb{P}(X_1 = x_1, X_2 = x_2) = \mathbb{P}(X_1 = x_1)\,\mathbb{P}(X_2 = x_2)$ for every pair of values $(x_1, x_2)$. Here are the two sides of that equation for the pair of values $(1, 1)$, with the factors on the right being [marginal](random-variables.llms.md#def-marginal) [PMFs](random-variables.llms.md#def-pmf):
 >
 > Show code
 >
@@ -147,6 +147,315 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
+> **Exercise 1 (An even first roll and a high second roll)** Roll two fair dice, and let $X_1$ and $X_2$ be the two rolls, which are [independent](#def-indpt). Let $Y_1$ indicate that $X_1$ is even, and let $Y_2$ indicate that $X_2$ is at least $5$.
+>
+> Are $Y_1$ and $Y_2$ independent?
+
+> **NOTE:**
+>
+> *Solution 1*. Yes, $Y_1$ and $Y_2$ are [independent](#def-indpt). Each value of $Y_1$ corresponds to a set of values of $X_1$, and each value of $Y_2$ corresponds to a set of values of $X_2$. Take the first roll even and the second at least $5$:
+>
+> $$\begin{aligned}
+> \mathbb{P}(Y_1 = 1, Y_2 = 1)
+> &= \Pr(X_1 \in {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}, X_2 \in {\mathopen{}\left\{5, 6\right\}\mathclose{}})
+> && \text{(definitions)} \\
+> &= \Pr(X_1 \in {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}})\,\Pr(X_2 \in {\mathopen{}\left\{5, 6\right\}\mathclose{}})
+> && \text{(} X_1 \perp\!\!\!\perp X_2 \text{)} \\
+> &= \mathbb{P}(Y_1 = 1)\,\mathbb{P}(Y_2 = 1)
+> && \text{(definitions)} \\
+> &= \tfrac{1}{2} \cdot\tfrac{1}{3}
+> && \text{(3 of 6 rolls, 2 of 6 rolls)} \\
+> &= \tfrac{1}{6}
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{1}$$
+>
+> This [event](probability-basics.llms.md#def-event) holds $6$ of the $36$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls ([Figure 2](#fig-indpt-functions)). The first three steps work for the other three pairs of values too, with the set ${\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ for $Y_1 = 0$ and the set ${\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$ for $Y_2 = 0$. So the [joint PMF](random-variables.llms.md#def-joint-pmf) factors at every pair of values, and $Y_1 \perp\!\!\!\perp Y_2$ by [Theorem 1](#thm-indpt-pmf).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > faces_if = np.arange(1, 7)
+> > first_if, second_if = np.meshgrid(faces_if, faces_if)
+> > both_if = (first_if % 2 == 0) & (second_if >= 5)
+> > fig, ax = plt.subplots(figsize=(4.5, 4), layout="constrained")
+> > ax.plot(first_if[both_if], second_if[both_if], "s", color="#D55E00",
+> >         markersize=10, label="both indicators are 1")
+> > ax.plot(first_if[~both_if], second_if[~both_if], "o", color="grey",
+> >         fillstyle="none", markersize=8, label="other pairs")
+> > ax.set_xlabel("first roll")
+> > ax.set_ylabel("second roll")
+> > fig.legend(loc="outside lower center", ncol=2)
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > dice_pairs_if <- tidyr::expand_grid(first = 1:6, second = 1:6)
+> > dice_pairs_if <- dplyr::mutate(
+> >   dice_pairs_if,
+> >   both = first %% 2 == 0 & second >= 5,
+> >   event = dplyr::if_else(both, "both indicators are 1", "other pairs"),
+> >   first = factor(first),
+> >   second = factor(second)
+> > )
+> > dice_pairs_if <- dplyr::rename(
+> >   dice_pairs_if,
+> >   `first roll` = first, `second roll` = second
+> > )
+> > dice_colours_if <- c(
+> >   "both indicators are 1" = "#D55E00",
+> >   "other pairs" = "grey40"
+> > )
+> > dice_shapes_if <- c("both indicators are 1" = 15, "other pairs" = 1)
+> > dice_pairs_if |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `first roll`, y = `second roll`,
+> >     colour = event, shape = event
+> >   ) +
+> >   ggplot2::geom_point(size = 4) +
+> >   ggplot2::scale_colour_manual(values = dice_colours_if) +
+> >   ggplot2::scale_shape_manual(values = dice_shapes_if) +
+> >   ggplot2::labs(colour = NULL, shape = NULL) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > ## Python
+> >
+> > [![A six by six grid of the pairs of rolls, with the first roll on the horizontal axis and the second roll on the vertical axis. The six pairs with a first roll of 2, 4 or 6 and a second roll of 5 or 6 are filled vermilion squares. The other thirty pairs are open gray circles.](independence_files/figure-html/indpt-functions-py-1.png)](independence_files/figure-html/indpt-functions-py-1.png "Figure 2: The pairs of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least 5: every one of the 3 even first rolls goes with every one of the 2 high second rolls.")
+> >
+> > ## R
+> >
+> > [![A six by six grid of the pairs of rolls, with the first roll on the horizontal axis and the second roll on the vertical axis. The six pairs with a first roll of 2, 4 or 6 and a second roll of 5 or 6 are filled vermilion squares. The other thirty pairs are open gray circles.](independence_files/figure-html/indpt-functions-r-3.png)](independence_files/figure-html/indpt-functions-r-3.png "Figure 2: The pairs of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least 5: every one of the 3 even first rolls goes with every one of the 2 high second rolls.")
+> >
+> > Figure 2: The [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls of two fair dice. The vermilion marks are the pairs with an even first roll and a second roll of at least $5$: every one of the $3$ even first rolls goes with every one of the $2$ high second rolls.
+
+> **NOTE:**
+>
+> **Theorem 3 (Functions of separate independent random variables are independent)** Let $X_1, \ldots, X_n$ be [independent](#def-indpt) [random variables](random-variables.llms.md#def-random-variable), and let $g_1, \ldots, g_n$ be [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from $\mathbb{R}$ to $\mathbb{R}$. Then the random variables $g_1(X_1), \ldots, g_{n}(X_{n})$ are independent: [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) sets of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $A_1, \ldots, A_n$,
+>
+> $$\Pr(g_1(X_1) \in A_1, \ldots, g_{n}(X_{n}) \in A_{n}) = \prod_{i=1}^n{\Pr(g_{i}(X_{i}) \in A_{i})}
+> \tag{2}$$
+
+> **NOTE:**
+>
+> *Proof*. The number $g_{i}(X_{i})$ is in $A_{i}$ exactly when $X_{i}$ is in the [preimage](https://morrison-lab.github.io/mcs/chapters/functions.html#def-preimage) ${{g_{i}}^{-1}\mathopen{}\left(A_{i}\right)\mathclose{}}$, the set of numbers that $g_{i}$ sends into $A_{i}$. Apply [Definition 1](#def-indpt) to the sets ${{g_1}^{-1}\mathopen{}\left(A_1\right)\mathclose{}}, \ldots, {{g_{n}}^{-1}\mathopen{}\left(A_{n}\right)\mathclose{}}$:
+>
+> $$\begin{aligned}
+> \Pr(g_1(X_1) \in A_1, \ldots, g_{n}(X_{n}) \in A_{n})
+> &= \Pr(X_1 \in {{g_1}^{-1}\mathopen{}\left(A_1\right)\mathclose{}}, \ldots, X_{n} \in {{g_{n}}^{-1}\mathopen{}\left(A_{n}\right)\mathclose{}})
+> && \text{(definition of a preimage)} \\
+> &= \prod_{i=1}^n{\Pr(X_{i} \in {{g_{i}}^{-1}\mathopen{}\left(A_{i}\right)\mathclose{}})}
+> && \text{(independence)} \\
+> &= \prod_{i=1}^n{\Pr(g_{i}(X_{i}) \in A_{i})}
+> && \text{(definition of a preimage)}
+> \end{aligned}
+> \tag{3}$$
+
+> **NOTE:**
+>
+> **Example 4 (Fuel use of two randomly chosen cars)** Pick two car models from the Auto data of [the random experiment](probability-basics.llms.md#exm-random-experiment), each [at random](probability-basics.llms.md#def-random-choice) from the whole list, so that the two picks are [independent](#def-indpt). Let $X_1$ and $X_2$ be their fuel economies in miles per gallon. Their fuel use, in gallons per 100 miles, is $100 / X_1$ and $100 / X_2$.
+>
+> Each is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of one pick only, so $100 / X_1 \perp\!\!\!\perp 100 / X_2$ by [Theorem 3](#thm-indpt-functions). That result says nothing about two quantities computed from the same pick: $X_1$ and $100 / X_1$ are not independent, because the first determines the second.
+
+> **NOTE:**
+>
+> **Exercise 2 (Heads in the first two flips and heads in the last two)** Flip four fair coins, whose results are [independent](#def-indpt), and let $X_1$, $X_2$, $X_3$, and $X_4$ indicate heads. Let $Y_1 = X_1 + X_2$ and $Y_2 = X_3 + X_4$.
+>
+> Does $\mathbb{P}(Y_1 = 1, Y_2 = 2)$ equal $\mathbb{P}(Y_1 = 1)\,\mathbb{P}(Y_2 = 2)$?
+
+> **NOTE:**
+>
+> *Solution 2*. Yes, both are $1/8$.
+>
+> The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{Y_1 = 1, Y_2 = 2\right\}\mathclose{}}$ contains two of the $16$ equally likely [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of flips: heads, tails, heads, heads, and tails, heads, heads, heads. So $\mathbb{P}(Y_1 = 1, Y_2 = 2) = 2/16 = 1/8$.
+>
+> For the first two flips, $2$ of $4$ equally likely [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) have one head, so $\mathbb{P}(Y_1 = 1) = 1/2$. For the last two flips, $1$ of $4$ equally likely pairs has two heads, so $\mathbb{P}(Y_2 = 2) = 1/4$. Together, $\mathbb{P}(Y_1 = 1)\,\mathbb{P}(Y_2 = 2) = \tfrac{1}{2} \cdot\tfrac{1}{4} = \tfrac{1}{8}$, the same as the [joint PMF](random-variables.llms.md#def-joint-pmf) at $(1, 2)$.
+>
+> Each of the $2$ results with $Y_1 = 1$ goes with the $1$ result with $Y_2 = 2$, so the count for the event is $2 \cdot 1$.
+
+> **NOTE:**
+>
+> **Theorem 4 (Functions of separate groups of independent random variables are independent)** Let $X_1, \ldots, X_n$ be [independent](#def-indpt) [discrete random variables](random-variables.llms.md#def-discrete-rv), and split them into a first group $X_1, \ldots, X_{m}$ and a second group $X_{m+1}, \ldots, X_{n}$, each with at least one variable. Let $g_1$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from $\mathbb{R}^{m}$ to $\mathbb{R}$, let $g_2$ be a function from $\mathbb{R}^{n-m}$ to $\mathbb{R}$, and let
+>
+> $$\begin{aligned}
+> Y_1 &\stackrel{\text{def}}{=}g_1(X_1, \ldots, X_{m}) \\
+> Y_2 &\stackrel{\text{def}}{=}g_2(X_{m+1}, \ldots, X_{n})
+> \end{aligned}
+> \tag{4}$$
+>
+> Then $Y_1$ and $Y_2$ are independent: [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $y_1$ and $y_2$,
+>
+> $$\mathbb{P}(Y_1 = y_1, Y_2 = y_2) = \mathbb{P}(Y_1 = y_1)\,\mathbb{P}(Y_2 = y_2)
+> \tag{5}$$
+
+> **NOTE:**
+>
+> *Proof*. **Each group is [independent](#def-indpt) on its own.** Let $A_1, \ldots, A_n$ be sets of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), with $A_{i} = \mathbb{R}$ for every $i> m$. Then $\Pr(X_{i} \in A_{i}) = 1$ for every $i> m$, so [Definition 1](#def-indpt) gives
+>
+> $$\Pr(X_1 \in A_1, \ldots, X_{m} \in A_{m}) = \prod_{i=1}^{m} \Pr(X_{i} \in A_{i})
+> \tag{6}$$
+>
+> So $X_1, \ldots, X_{m}$ are independent, and the same reasoning with $A_{i} = \mathbb{R}$ for every $i\le m$ shows that $X_{m+1}, \ldots, X_{n}$ are independent.
+>
+> **The [joint PMF](random-variables.llms.md#def-joint-pmf) factors.** Let $C_1$ hold the possible values of the first group that give $Y_1 = y_1$, and let $C_2$ hold the possible values of the second group that give $Y_2 = y_2$:
+>
+> $$\begin{aligned}
+> C_1 &\stackrel{\text{def}}{=}{\mathopen{}\left\{(x_1, \ldots, x_{m}) : x_{i} \in \mathcal{R}(X_{i}) \text{ for each } i, \; g_1(x_1, \ldots, x_{m}) = y_1\right\}\mathclose{}} \\
+> C_2 &\stackrel{\text{def}}{=}{\mathopen{}\left\{(x_{m+1}, \ldots, x_{n}) : x_{i} \in \mathcal{R}(X_{i}) \text{ for each } i, \; g_2(x_{m+1}, \ldots, x_{n}) = y_2\right\}\mathclose{}}
+> \end{aligned}
+> \tag{7}$$
+>
+> Each [range](random-variables.llms.md#def-range) $\mathcal{R}(X_{i})$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set), so $C_1$ and $C_2$ are countable. The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{Y_1 = y_1, Y_2 = y_2\right\}\mathclose{}}$ is the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events ${\mathopen{}\left\{X_1=x_1, \ldots, X_n = x_n\right\}\mathclose{}}$ with $(x_1, \ldots, x_{m}) \in C_1$ and $(x_{m+1}, \ldots, x_{n}) \in C_2$, so [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity) turns its [probability](probability-basics.llms.md#def-probability) into a [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum):
+>
+> $$\begin{aligned}
+> &\mathbb{P}(Y_1 = y_1, Y_2 = y_2) \\
+> &= \sum_{C_1} \sum_{C_2} \mathbb{P}(X_1=x_1, \ldots, X_n = x_n)
+> && \text{(add over the events)} \\
+> &= \sum_{C_1} \sum_{C_2} \prod_{i=1}^{m} \mathbb{P}(X_{i} = x_{i}) \cdot\prod_{i=m+1}^{n} \mathbb{P}(X_{i} = x_{i})
+> && \text{(independence)} \\
+> &= \mathopen{}\left(\sum_{C_1} \prod_{i=1}^{m} \mathbb{P}(X_{i} = x_{i})\right)\mathclose{} \mathopen{}\left(\sum_{C_2} \prod_{i=m+1}^{n} \mathbb{P}(X_{i} = x_{i})\right)\mathclose{}
+> && \text{(factor)}
+> \end{aligned}
+> \tag{8}$$
+>
+> The second step is [Theorem 1](#thm-indpt-pmf) applied to $X_1, \ldots, X_n$. In the last step, the first $m$ probabilities do not depend on $(x_{m+1}, \ldots, x_{n})$, so they come out of the sum over $C_2$.
+>
+> The first factor of the last line is $\mathbb{P}(Y_1 = y_1)$:
+>
+> $$\begin{aligned}
+> \sum_{C_1} \prod_{i=1}^{m} \mathbb{P}(X_{i} = x_{i})
+> &= \sum_{C_1} \mathbb{P}(X_1 = x_1, \ldots, X_{m} = x_{m})
+> && \text{(first group independent)} \\
+> &= \mathbb{P}(Y_1 = y_1)
+> && \text{(add over the events)}
+> \end{aligned}
+> \tag{9}$$
+>
+> The first step is [Theorem 1](#thm-indpt-pmf) for the first group. The same two steps for the second group show that the second factor is $\mathbb{P}(Y_2 = y_2)$, which proves [Equation 5](#eq-indpt-groups).
+>
+> $Y_1$ and $Y_2$ are [discrete](random-variables.llms.md#def-discrete-rv), because each takes at most one value for each tuple of a countable set. So [Theorem 1](#thm-indpt-pmf) applies to the pair $Y_1$, $Y_2$, and $Y_1 \perp\!\!\!\perp Y_2$ by [Equation 5](#eq-indpt-groups).
+
+> **NOTE:**
+>
+> *Remark 1* (The result also holds for continuous variables and more groups). [Theorem 4](#thm-indpt-groups) holds for every kind of [random variable](random-variables.llms.md#def-random-variable), not only [discrete](random-variables.llms.md#def-discrete-rv) ones [\[2\]](#ref-CaseBerg01), theorem 4.6.12. Its proof covers the discrete case, because the general case needs [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) theory that these notes do not develop. With more than two groups, split off one group at a time.
+
+> **NOTE:**
+>
+> **Example 5 (Means of the first five rolls and the next five)** Roll a fair die ten times, with [independent](#def-indpt) rolls $X_1, \ldots, X_{10}$. Let $Y_1$ be the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first five rolls and $Y_2$ the mean of the last five. $Y_1$ is a function of $X_1, \ldots, X_5$, and $Y_2$ is a function of $X_6, \ldots, X_{10}$. The two groups share no roll, so $Y_1 \perp\!\!\!\perp Y_2$ by [Theorem 4](#thm-indpt-groups): learning that the first five rolls were low says nothing about the next five.
+>
+> The groups must be separate. Let $Y_3$ be the mean of rolls $4$ to $8$, which shares rolls $4$ and $5$ with $Y_1$. Low values of $Y_1$ make low values of rolls $4$ and $5$ more likely, so $Y_1$ and $Y_3$ are not independent. [Figure 3](#fig-indpt-groups) compares the two cases.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > # Entry s of each list is the probability that the rolls add to s.
+> > one_ig = np.array([0] + [1 / 6] * 6)
+> > two_ig = np.convolve(one_ig, one_ig)
+> > three_ig = np.convolve(two_ig, one_ig)
+> > five_ig = np.convolve(three_ig, two_ig)
+> >
+> >
+> > def three_sum_ig(s):
+> >     return three_ig[s] if 0 <= s <= 18 else 0
+> >
+> >
+> > def shared_ig(first, second):
+> >     total = sum(two_ig[v] * three_sum_ig(first - v) * three_sum_ig(second - v)
+> >                 for v in range(2, 13))
+> >     return total / five_ig[first]
+> >
+> >
+> > sums_ig = np.arange(5, 31)
+> > fig, axes = plt.subplots(3, 2, figsize=(6, 5), sharex=True, sharey=True,
+> >                          layout="constrained")
+> > for row, first in zip(axes, [10, 18, 25]):
+> >     row[0].bar(sums_ig / 5, five_ig[sums_ig], width=0.15, color="#0072B2")
+> >     row[1].bar(sums_ig / 5, [shared_ig(first, s) for s in sums_ig], width=0.15,
+> >                color="#0072B2")
+> >     row[1].yaxis.set_label_position("right")
+> >     row[1].set_ylabel(f"first mean {first / 5:g}", rotation=270, labelpad=12)
+> > axes[0, 0].set_title("rolls 6 to 10")
+> > axes[0, 1].set_title("rolls 4 to 8")
+> > fig.supxlabel("mean of the second group")
+> > fig.supylabel("probability")
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > # Probabilities of the sum of 2, 3 and 5 rolls, by adding one group at a time.
+> > # The probabilities are symmetric, so convolve() needs no reversed argument.
+> > one_ig <- rep(1 / 6, 6)
+> > two_ig <- convolve(one_ig, one_ig, type = "open")
+> > three_ig <- convolve(two_ig, one_ig, type = "open")
+> > five_ig <- convolve(three_ig, two_ig, type = "open")
+> > # Entry s + 8 is the probability that three rolls add to s, from s = -7 to 28.
+> > zeros_ig <- rep(0, 10)
+> > three_sum_ig <- c(zeros_ig, three_ig, zeros_ig)
+> > first_sums_ig <- c(10, 18, 25)
+> > cases_ig <- tidyr::expand_grid(first = first_sums_ig, second = 5:30)
+> > separate_ig <- dplyr::mutate(
+> >   cases_ig,
+> >   probability = five_ig[second - 4],
+> >   groups = "rolls 6 to 10"
+> > )
+> > shared_ig <- tidyr::expand_grid(cases_ig, shared = 2:12)
+> > shared_ig <- dplyr::mutate(
+> >   shared_ig,
+> >   p_shared = two_ig[shared - 1],
+> >   p_first = three_sum_ig[first - shared + 8],
+> >   p_second = three_sum_ig[second - shared + 8],
+> >   part = p_shared * p_first * p_second / five_ig[first - 4]
+> > )
+> > shared_ig <- dplyr::summarise(
+> >   shared_ig,
+> >   probability = sum(part),
+> >   .by = c(first, second)
+> > )
+> > shared_ig <- dplyr::mutate(shared_ig, groups = "rolls 4 to 8")
+> > both_ig <- dplyr::bind_rows(separate_ig, shared_ig)
+> > both_ig <- dplyr::mutate(
+> >   both_ig,
+> >   mean = second / 5,
+> >   given = paste("first mean", first / 5),
+> >   groups = factor(groups, levels = c("rolls 6 to 10", "rolls 4 to 8"))
+> > )
+> > both_ig <- dplyr::rename(both_ig, `mean of the second group` = mean)
+> > rows_ig <- ggplot2::vars(given)
+> > columns_ig <- ggplot2::vars(groups)
+> > both_ig |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `mean of the second group`, y = probability) +
+> >   ggplot2::geom_col(fill = "#0072B2", width = 0.15) +
+> >   ggplot2::facet_grid(rows = rows_ig, cols = columns_ig)
+> > ```
+> >
+> > ## Python
+> >
+> > [![Six bar charts in three rows and two columns. The rows are for a mean of 2, 3.6 and 5 for the first five rolls. The left column shows the probabilities of each mean of the last five rolls, and its three charts are the same, centered at 3.5. The right column shows the probabilities of each mean of rolls 4 to 8, and its three charts shift to the right from the first row to the third, from a center of 2.9 to a center of 4.1.](independence_files/figure-html/indpt-groups-py-1.png)](independence_files/figure-html/indpt-groups-py-1.png "Figure 3: The probabilities of the mean of a second group of five rolls, given that the mean of rolls 1 to 5 is 2, 3.6, or 5. Rolls 6 to 10 share no roll with the first group, and their probabilities are the same whatever the first mean is. Rolls 4 to 8 share two rolls with it, and their probabilities change with the first mean.")
+> >
+> > ## R
+> >
+> > [![Six bar charts in three rows and two columns. The rows are for a mean of 2, 3.6 and 5 for the first five rolls. The left column shows the probabilities of each mean of the last five rolls, and its three charts are the same, centered at 3.5. The right column shows the probabilities of each mean of rolls 4 to 8, and its three charts shift to the right from the first row to the third, from a center of 2.9 to a center of 4.1.](independence_files/figure-html/indpt-groups-r-3.png)](independence_files/figure-html/indpt-groups-r-3.png "Figure 3: The probabilities of the mean of a second group of five rolls, given that the mean of rolls 1 to 5 is 2, 3.6, or 5. Rolls 6 to 10 share no roll with the first group, and their probabilities are the same whatever the first mean is. Rolls 4 to 8 share two rolls with it, and their probabilities change with the first mean.")
+> >
+> > Figure 3: The [probabilities](probability-basics.llms.md#def-probability) of the mean of a second group of five rolls, given that the mean of rolls $1$ to $5$ is $2$, $3.6$, or $5$. Rolls $6$ to $10$ share no roll with the first group, and their probabilities are the same whatever the first mean is. Rolls $4$ to $8$ share two rolls with it, and their probabilities change with the first mean.
+
+> **NOTE:**
+>
 > **Definition 2 (Conditional independence)** Random variables $Y_1, \ldots, Y_n$ are **conditionally independent** [\[4\]](#ref-wikipedia_conditional_independence) given a discrete random variable (or vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ if, for every value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) > 0$ and all sets of real numbers $A_1, \ldots, A_n$, the conditional probability that every $Y_i$ falls in its set is the product of the individual conditional probabilities:
 >
 > $$\Pr(Y_1 \in A_1, \ldots, Y_n \in A_n \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \prod_{i=1}^n{\Pr(Y_i \in A_i \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$$
@@ -161,7 +470,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Two measurements of the same continuous quantity)**
+> **Example 6 (Two measurements of the same continuous quantity)**
 >
 > Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf) $\mathbb{p}(X = x)$, and suppose that, given $X = x$, the measurements $Y_1$ and $Y_2$ are [independent](#def-indpt), each with density $\mathbb{p}(Y_i = y_i \mid X = x)$. Then $Y_1$ and $Y_2$ are [conditionally independent given a continuous random vector](#def-cind-continuous) $X$:
 >
@@ -181,7 +490,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (Two tests of the same patient)** Let $X$ indicate whether a patient has a disease, and let $Y_1$ and $Y_2$ indicate positive results on two tests whose errors are unrelated, so that $Y_1$ and $Y_2$ are conditionally independent given $X$. Suppose $\Pr(X = 1) = 0.1$, each test is positive with probability $0.9$ if $X = 1$ and with probability $0.1$ if $X = 0$. Then, by the [law of total probability](probability-basics.llms.md#thm-total-prob-conditional):
+> **Example 7 (Two tests of the same patient)** Let $X$ indicate whether a patient has a disease, and let $Y_1$ and $Y_2$ indicate positive results on two tests whose errors are unrelated, so that $Y_1$ and $Y_2$ are conditionally independent given $X$. Suppose $\Pr(X = 1) = 0.1$, each test is positive with probability $0.9$ if $X = 1$ and with probability $0.1$ if $X = 0$. Then, by the [law of total probability](probability-basics.llms.md#thm-total-prob-conditional):
 >
 > $$\begin{aligned}
 > \Pr(Y_1 = 1, Y_2 = 1)
@@ -204,7 +513,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Two coins, given their total)** Let $Y_1$ and $Y_2$ indicate heads on two fair coin flips, which are independent ([Example 1](#exm-indpt)), and let $X = Y_1 + Y_2$ be the number of heads. Given $X = 1$, which has probability $1/2$, exactly one coin is heads, so:
+> **Example 8 (Two coins, given their total)** Let $Y_1$ and $Y_2$ indicate heads on two fair coin flips, which are independent ([Example 1](#exm-indpt)), and let $X = Y_1 + Y_2$ be the number of heads. Given $X = 1$, which has probability $1/2$, exactly one coin is heads, so:
 >
 > $$\begin{aligned}
 > \Pr(Y_1 = 1, Y_2 = 1 \mid X = 1)
@@ -238,11 +547,11 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> *Proof*. [Example 5](#exm-cind) gives the first case, and [Example 6](#exm-indpt-not-cind) gives the second.
+> *Proof*. [Example 7](#exm-cind) gives the first case, and [Example 8](#exm-indpt-not-cind) gives the second.
 
 > **NOTE:**
 >
-> **Example 7 (Wet roads, umbrellas, and rain)** Consider Brian Hutchinson’s intuitive illustration of conditional independence [\[5\]](#ref-hutchinson2024data471):
+> **Example 9 (Wet roads, umbrellas, and rain)** Consider Brian Hutchinson’s intuitive illustration of conditional independence [\[5\]](#ref-hutchinson2024data471):
 >
 > Let $w$ denote wet roads, $u$ denote people carrying umbrellas, and $r$ denote rain.
 >
@@ -285,7 +594,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (Identically distributed discrete random variables have the same PMF)** Discrete random variables $X_1, \ldots, X_n$ are [identically distributed](#def-ident) if and only if they all have the same [PMF](random-variables.llms.md#def-pmf): for every $i \in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$ and every real number $x$,
+> **Theorem 5 (Identically distributed discrete random variables have the same PMF)** Discrete random variables $X_1, \ldots, X_n$ are [identically distributed](#def-ident) if and only if they all have the same [PMF](random-variables.llms.md#def-pmf): for every $i \in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$ and every real number $x$,
 >
 > $$\mathbb{P}(X_i = x) = \mathbb{P}(X_1 = x)$$
 
@@ -345,7 +654,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Identically distributed but not independent)** In [Example 1](#exm-indpt), $X_1$ and $1 - X_1$ (the indicator of tails on the first flip) both take the values $0$ and $1$ with probability $1/2$ each, so they are identically distributed ([Theorem 3](#thm-ident-pmf)). They are not independent: knowing one determines the other.
+> **Example 10 (Identically distributed but not independent)** In [Example 1](#exm-indpt), $X_1$ and $1 - X_1$ (the indicator of tails on the first flip) both take the values $0$ and $1$ with probability $1/2$ each, so they are identically distributed ([Theorem 5](#thm-ident-pmf)). They are not independent: knowing one determines the other.
 
 > **NOTE:**
 >
@@ -357,7 +666,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (A shared regression model)** Suppose each $Y_i$ is binary, with $\Pr(Y_i = 1 \mid X_i = x) = \pi(x)$ for one function $\pi$ shared by every $i$ (for instance, $\pi(x) = x / (1 + x)$ for a dose $x \ge 0$). Then $Y_1, \ldots, Y_n$ are conditionally identically distributed given $X_1, \ldots, X_n$, with $G(y \mid x) = 1 - \pi(x)$ for $y \in [0, 1)$ (and $0$ for $y < 0$, $1$ for $y \ge 1$). Their marginal distributions can still differ: if participant 1 always receives dose $0$ and participant 2 always receives dose $1$, then $\Pr(Y_1 = 1) = 0$ but $\Pr(Y_2 = 1) = 1/2$.
+> **Example 11 (A shared regression model)** Suppose each $Y_i$ is binary, with $\Pr(Y_i = 1 \mid X_i = x) = \pi(x)$ for one function $\pi$ shared by every $i$ (for instance, $\pi(x) = x / (1 + x)$ for a dose $x \ge 0$). Then $Y_1, \ldots, Y_n$ are conditionally identically distributed given $X_1, \ldots, X_n$, with $G(y \mid x) = 1 - \pi(x)$ for $y \in [0, 1)$ (and $0$ for $y < 0$, $1$ for $y \ge 1$). Their marginal distributions can still differ: if participant 1 always receives dose $0$ and participant 2 always receives dose $1$, then $\Pr(Y_1 = 1) = 0$ but $\Pr(Y_2 = 1) = 1/2$.
 
 > **NOTE:**
 >
@@ -372,7 +681,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Repeated die rolls)** The results of $n$ rolls of the same fair die are IID: the rolls are independent, and each is uniform on ${\mathopen{}\left\{1, \ldots, 6\right\}\mathclose{}}$.
+> **Example 12 (Repeated die rolls)** The results of $n$ rolls of the same fair die are IID: the rolls are independent, and each is uniform on ${\mathopen{}\left\{1, \ldots, 6\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -384,7 +693,7 @@ Last modified: 2026-12-22 22:11:40 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (The usual regression assumption)** In [Example 9](#exm-cident), if the $Y_i$ are also conditionally independent given all the doses, and each $Y_i$ depends on the doses only through its own $X_i$, then $Y_i \mid X_i\ \operatorname{ciid}$, and the joint conditional PMF is $\prod_{i=1}^n{\pi(x_i)^{y_i}\mathopen{}\left(1 - \pi(x_i)\right)\mathclose{}^{1 - y_i}}$: one shared function evaluated at each $(x_i, y_i)$.
+> **Example 13 (The usual regression assumption)** In [Example 11](#exm-cident), if the $Y_i$ are also conditionally independent given all the doses, and each $Y_i$ depends on the doses only through its own $X_i$, then $Y_i \mid X_i\ \operatorname{ciid}$, and the joint conditional PMF is $\prod_{i=1}^n{\pi(x_i)^{y_i}\mathopen{}\left(1 - \pi(x_i)\right)\mathclose{}^{1 - y_i}}$: one shared function evaluated at each $(x_i, y_i)$.
 
 > **TIP:**
 >
