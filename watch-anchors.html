@@ -16,7 +16,7 @@
 </style>
 <script>
 // Adds a "§" link to the title bar of each Watch and Read callout, which
-// filters/watch-callouts.lua wraps in a div that carries the callout's id.
+// _extensions/Morrison-Lab/qwx/watch-callouts.lua wraps in a div that carries the callout's id.
 // The link reuses the div-anchor style of theorem divs and appears on hover.
 (function () {
   function add() {
@@ -43,7 +43,9 @@
       e.stopPropagation();
     }
   }, true);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add);
-  else add();
+  // Run now, not at DOMContentLoaded: the page loads this file after its body,
+  // and qwx's a11y.js, which runs at DOMContentLoaded, makes a title bar the
+  // fold button only when it holds no link.
+  add();
 })();
 </script>
