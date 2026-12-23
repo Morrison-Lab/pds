@@ -1,0 +1,61 @@
+:::{#exm-lebesgue-ftc-absolute-value}
+#### The absolute value is the integral of its derivative
+
+<!-- no-figure: the example is a short integral of a function with two constant pieces -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- G is a function with no other role, and t and x are numbers in its domain. -->
+
+Let $G(t) = \abs{t}$ on $\sb{-1, 1}$, the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value).
+Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $-1$ for $t < 0$ and $1$ for $t > 0$.
+Zero is the only number in $\sb{-1, 1}$ where the derivative does not exist,
+and a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) that holds one number has [measure zero](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero),
+so $G$ has a derivative [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere).
+The derivative is [integrable](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable):
+
+$$
+\ba
+\int_{-1}^{1} \abs{G'(t)}\,\diffl t
+&= \int_{-1}^{1} 1\,\diffl t
+&& \text{(} \abs{G'(t)} = 1 \text{ except at } t = 0 \text{)} \\
+&= 2
+&& \text{(integrate)}
+\ea
+$$ {#eq-exm-lebesgue-ftc-abs-integrable}
+
+Integrating $G'$ gives $G$ back.
+For $x \le 0$:
+
+$$
+\ba
+G(-1) + \int_{-1}^{x} G'(t)\,\diffl t
+&= 1 + \int_{-1}^{x} (-1)\,\diffl t
+&& \text{(substitute)} \\
+&= 1 - (x + 1)
+&& \text{(integrate)} \\
+&= -x
+&& \text{(simplify)} \\
+&= G(x)
+&& \text{(} x \le 0 \text{)}
+\ea
+$$ {#eq-exm-lebesgue-ftc-abs-negative}
+
+For $x > 0$:
+
+$$
+\ba
+G(-1) + \int_{-1}^{x} G'(t)\,\diffl t
+&= 1 + \int_{-1}^{0} (-1)\,\diffl t + \int_{0}^{x} 1\,\diffl t
+&& \text{(split at 0)} \\
+&= 1 - 1 + x
+&& \text{(integrate)} \\
+&= x
+&& \text{(simplify)} \\
+&= G(x)
+&& \text{(} x > 0 \text{)}
+\ea
+$$ {#eq-exm-lebesgue-ftc-abs-positive}
+
+All three conditions of @thm-lebesgue-ftc hold,
+so $G$ is [absolutely continuous](#def-absolutely-continuous-function) on $\sb{-1, 1}$.
+
+:::

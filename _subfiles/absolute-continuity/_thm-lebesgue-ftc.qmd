@@ -1,0 +1,18 @@
+:::{#thm-lebesgue-ftc}
+#### Fundamental theorem of Lebesgue integral calculus: a function is absolutely continuous exactly when it is the integral of its derivative
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- G is a function with no other role, and t and x are numbers in its domain. -->
+
+A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $G : \sb{a, b} \to \reals$ on a [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval) $\sb{a, b}$
+is [absolutely continuous](#def-absolutely-continuous-function) on $\sb{a, b}$
+[if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) all three of these conditions hold
+[@athreya2006measure, p. 129; @wikipedia_absolute_continuity]:
+
+- $G$ has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $G'$ [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) on $\sb{a, b}$, with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure).
+- $G'$ is [integrable](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) on $\sb{a, b}$ with respect to Lebesgue measure.
+- Adding the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $G'$ to the starting value of $G$ gives $G$ back:
+
+$$G(x) = G(a) + \int_a^x G'(t)\,\diffl t \quad \text{for every } x \in \sb{a, b}$$ {#eq-lebesgue-ftc}
+
+:::
