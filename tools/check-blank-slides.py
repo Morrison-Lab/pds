@@ -29,20 +29,14 @@ def blank_slides(html):
     return [n for n, slide in enumerate(slides, 1) if not PRINTS_NOTHING.sub("", slide)]
 
 
-def main():
-    outputs = sys.argv[1:] or os.environ.get("QUARTO_PROJECT_OUTPUT_FILES", "").splitlines()
-    decks = [Path(path) for path in outputs if path.endswith("-slides.html")]
-    blanks = {}
-    for deck in decks:
-        found = blank_slides(deck.read_text(encoding="utf-8"))
-        if found:
-            blanks[deck.name] = found
-    for name, found in blanks.items():
-        print(f"{name}: blank slide at position {', '.join(map(str, found))}", file=sys.stderr)
-    if blanks:
-        sys.exit("Blank slides found; see revealjs-drop-blank-slides.lua.")
-    print(f"No blank slides in {len(decks)} deck(s).")
-
-
-if __name__ == "__main__":
-    main()
+outputs = sys.argv[1:] or os.environ.get("QUARTO_PROJECT_OUTPUT_FILES", "").splitlines()
+decks = [Path(path) for path in outputs if path.endswith("-slides.html")]
+found_any = False
+for deck in decks:
+    found = blank_slides(deck.read_text(encoding="utf-8"))
+    if found:
+        found_any = True
+        print(f"{deck.name}: blank slide at position {', '.join(map(str, found))}", file=sys.stderr)
+if found_any:
+    sys.exit("Blank slides found; see revealjs-drop-blank-slides.lua.")
+print(f"No blank slides in {len(decks)} deck(s).")
