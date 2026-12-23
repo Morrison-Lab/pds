@@ -84,14 +84,6 @@ that is, when it is finite with $\abs{x}$ in place of $x$.
 
 {{< slidebreak >}}
 
-{{< include /pds/_subfiles/def-expectation/_thm-surv-mean.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /pds/_subfiles/def-expectation/_exm-fubini-survfn.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include /pds/_subfiles/def-expectation/_def-expectation-matrix.qmd >}}
 
 {{< slidebreak >}}
