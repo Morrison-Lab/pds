@@ -53,7 +53,7 @@ end
 
 -- Quarto shifts headings down one level only after this filter, so a `#`
 -- heading here becomes a slide-level heading, and a `##` heading does not
--- start a slide. tools/check-blank-slides.py fails the build if that changes.
+-- start a slide. tools/check_blank_slides.py fails the build if that changes.
 local function starts_slide(block)
   return block.t == "Header" and block.level == 1
 end

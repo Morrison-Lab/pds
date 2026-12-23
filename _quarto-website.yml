@@ -7,7 +7,7 @@ project:
   post-render:
     - anchor-index.py
     # Fails the build when a slide deck has a blank slide.
-    - tools/check-blank-slides.py
+    - python3 tools/check_blank_slides.py
   # Writes dependency-graph.json: the prerequisite graph of the definitions and results.
   pre-render: python3 tools/build_dependency_graph.py --pages . --site pds --out dependency-graph.json
   resources:
