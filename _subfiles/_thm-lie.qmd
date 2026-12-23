@@ -1,5 +1,8 @@
 :::{#thm-lie}
 #### Law of iterated expectations
+<!-- check-result-definition-links: allow: existing statement; this PR only moves it -->
+<!-- check-result-titles: allow-hypothesis: existing statement; this PR only moves it -->
+<!-- check-result-titles: allow-statement: existing statement; this PR only moves it -->
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X, Y, x, y and g are generic here; only a cross-page link changed. -->
 

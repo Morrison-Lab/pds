@@ -5,7 +5,7 @@
 <!-- X, Y, x, y and g are generic here; only a cross-page link changed. -->
 
 Let $(X, Y)$ be [discrete](random-variables.qmd#def-discrete-rv)
-with [joint probability mass function](random-variables.qmd#def-joint-pmf) ([PMF](random-variables.qmd#def-joint-pmf)):
+with [joint probability mass function (PMF)](random-variables.qmd#def-joint-pmf):
 
 | | $Y = 0$ | $Y = 1$ |
 |:---:|:---:|:---:|
@@ -106,29 +106,3 @@ $\P(Y = 0) = 0.3$, $\P(Y = 1) = 0.7$.
 :::
 
 ::::
-
-::: {.remark .notes}
-
-Note that $X$ and $Y$ are **not** independent here:
-
-$$
-\begin{aligned}
-\P(X = 0, Y = 0) &= 0.2 \\
-&\neq 0.15 \\
-&= \P(X = 0)\,\P(Y = 0).
-\end{aligned}
-$$
-
-LOTUS applies regardless, since it requires only the
-*actual* joint mass function, not independence.
-
-There are only four $(x,y)$ pairs here,
-so summing them in any order --- row by row, column by column,
-or any other listing --- gives the same total
-by ordinary commutativity and associativity of addition;
-no result about interchanging summation order is needed.
-Once the support is countably infinite,
-exchanging the order of summation needs a justification,
-which the Fubini--Tonelli theorem provides.
-
-:::

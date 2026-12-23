@@ -16,9 +16,13 @@ format:
 
 []{#fubini--tonelli-for-expectations}
 
-<!-- No slidebreak here: the first div shares its slide with the page title. -->
+# Exchanging the order of integration
+
+<!-- No slidebreak here: the heading shares its slide with the exr-fubini-joint-disc div. -->
 
 {{< include pds/_subfiles/_exr-fubini-joint-disc.qmd >}}
+
+{{< include pds/_subfiles/_rem-fubini-joint-disc.qmd >}}
 
 {{< slidebreak >}}
 

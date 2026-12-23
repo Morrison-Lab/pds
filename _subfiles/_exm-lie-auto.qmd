@@ -2,6 +2,7 @@
 
 :::{#exm-lie-auto}
 #### Fuel economy by number of cylinders
+<!-- no-figure: existing example, moved by this PR; its code tabs print the table of values -->
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X, Y, x, y and g are generic here; only a cross-page link changed. -->
 
