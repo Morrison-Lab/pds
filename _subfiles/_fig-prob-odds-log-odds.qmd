@@ -18,7 +18,7 @@ $$
 The [probability](#def-probability) $\prob = \P(A)$, [odds](#def-odds) $\odds$, and [log-odds](#def-log-odds) $\logodds$ of an [event](#def-event) $A$.
 The upper arrows convert each quantity into the next,
 and the lower arrows convert back.
-Composing the two upper arrows gives the [logit](#def-log-odds), which takes $\prob$ to $\logodds$.
+Composing the two upper arrows gives the [logit function](#def-log-odds), which takes $\prob$ to $\logodds$.
 Composing the two lower arrows gives the
 [expit](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function),
 also called the logistic function, which takes $\logodds$ back to $\prob$.
