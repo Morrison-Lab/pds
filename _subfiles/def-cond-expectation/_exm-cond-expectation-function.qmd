@@ -25,9 +25,10 @@ $$g(`r x0`) = `r round(intercept, 4)` + `r round(beta, 4)` \times `r x0` = `r ro
 
 @fig-cond-expectation-function plots this [conditional expectation function](#def-cond-expectation-function) over the data.
 
+:::{#fig-cond-expectation-function}
+
 ```{r}
-#| label: fig-cond-expectation-function
-#| fig-cap: "Conditional expectation function of birthweight, over the data"
+#| label: cond-expectation-function-plot
 #| fig-alt: >-
 #|   Scatter plot of birthweight against gestational age with a rising straight
 #|   line through the points and one marked point on the line at 40 weeks.
@@ -48,5 +49,8 @@ observed |>
     shape = 18, size = 5, color = "#D55E00"
   )
 ```
+
+Conditional expectation function of birthweight, over the data
+:::
 
 :::

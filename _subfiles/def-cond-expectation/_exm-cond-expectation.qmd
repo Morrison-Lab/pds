@@ -39,9 +39,10 @@ $$ {#eq-cond-expectation-vaccine}
 
 @fig-cond-expectation-vaccine marks the [conditional expectation](#def-cond-expectation) on the conditional PMF.
 
+:::{#fig-cond-expectation-vaccine}
+
 ```{r}
-#| label: fig-cond-expectation-vaccine
-#| fig-cap: "Conditional mean response score in the placebo group (dashed line)"
+#| label: cond-expectation-vaccine-plot
 #| fig-alt: >-
 #|   Bar chart of the placebo group's conditional PMF over scores 1 to 3,
 #|   with a dashed vertical line at the mean, between scores 1 and 2.
@@ -64,6 +65,9 @@ placebo_pmf |>
   ggplot2::geom_col(width = 0.6) +
   ggplot2::geom_vline(xintercept = mean_score, linetype = "dashed")
 ```
+
+Conditional mean response score in the placebo group (dashed line)
+:::
 
 **Continuous case.**
 Continuing the [birthweight example](random-variables.qmd#exm-cond-pdf),
@@ -89,9 +93,10 @@ as expected since the conditional mean of a bivariate normal
 
 @fig-cond-expectation-birthweight marks the conditional expectation on the conditional density.
 
+:::{#fig-cond-expectation-birthweight}
+
 ```{r}
-#| label: fig-cond-expectation-birthweight
-#| fig-cap: "Conditional mean birthweight at 40 weeks (dashed line)"
+#| label: cond-expectation-birthweight-plot
 #| fig-alt: >-
 #|   Bell-shaped density of birthweight at 40 weeks,
 #|   with a dashed vertical line through its peak, which is the mean.
@@ -114,5 +119,8 @@ cond_curve |>
   ggplot2::geom_line() +
   ggplot2::geom_vline(xintercept = cond_mean, linetype = "dashed")
 ```
+
+Conditional mean birthweight at 40 weeks (dashed line)
+:::
 
 :::

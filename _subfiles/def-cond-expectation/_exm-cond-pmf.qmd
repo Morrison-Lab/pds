@@ -54,9 +54,10 @@ $$
 @fig-cond-pmf-vaccine shows this conditional PMF
 next to the one for the vaccine group.
 
+:::{#fig-cond-pmf-vaccine}
+
 ```{r}
-#| label: fig-cond-pmf-vaccine
-#| fig-cap: "Conditional PMF of response level given treatment group"
+#| label: cond-pmf-vaccine-plot
 #| fig-alt: >-
 #|   Two bar charts of response level. Small responses are most common under
 #|   placebo, and moderate responses are most common under the vaccine.
@@ -79,5 +80,8 @@ cond_pmf |>
   ggplot2::geom_col() +
   ggplot2::facet_wrap(~treatment, labeller = ggplot2::label_both)
 ```
+
+Conditional PMF of response level given treatment group
+:::
 
 :::

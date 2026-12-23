@@ -101,9 +101,10 @@ pander::pander(coef(lm(wt ~ ga)))
 @fig-cond-pdf-birthweight draws this [conditional PDF](random-variables.qmd#def-cond-pdf)
 on its side at $x = `r x0`$, over the data.
 
+:::{#fig-cond-pdf-birthweight}
+
 ```{r}
-#| label: fig-cond-pdf-birthweight
-#| fig-cap: "Conditional density of birthweight at 40 weeks, over the data"
+#| label: cond-pdf-birthweight-plot
 #| fig-alt: >-
 #|   Scatter plot of birthweight against gestational age with a rising line.
 #|   A bell curve drawn sideways from the 40-week line reaches farthest
@@ -134,5 +135,8 @@ observed |>
   ggplot2::geom_vline(xintercept = x0, color = "grey60") +
   ggplot2::geom_path(data = cond_curve, color = "#0072B2", linewidth = 1)
 ```
+
+Conditional density of birthweight at 40 weeks, over the data
+:::
 
 :::
