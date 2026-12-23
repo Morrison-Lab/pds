@@ -363,7 +363,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 13:46:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 15:20:11 (PST)</p>
 </section><section class="slide level2"><!-- check-page-length: allow --><!-- The page is too long; pds#656 tracks splitting it. --><p><span id="sec-mvn"></span></p>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>On this page, <span class="math inline">\(\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> denotes the <a href="https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis">Mahalanobis distance</a> <span class="math inline">\(\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})\)</span> from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\)</span> with respect to <span class="math inline">\(\mathbf{\Sigma}\)</span>, since <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\)</span> and <span class="math inline">\(\mathbf{\Sigma}\)</span> are fixed in each result that uses it:</p>
 <p><span id="eq-mahalanobis-shorthand"><span class="math display">\[
@@ -380,7 +380,7 @@
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section class="slide level2"><div id="def-mvn" class="theorem definition">
+      }</style></aside><div id="def-mvn" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Multivariate normal distribution (multivariate Gaussian distribution))</strong></span> A <span class="math inline">\(p \times 1\)</span> random vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, \ldots, X_p)}^{\top}\)</span> has the <strong>multivariate normal <a href="./random-variables.html#def-distribution">distribution</a></strong> (or <strong>multivariate Gaussian distribution</strong>) with mean parameter <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} \in \mathbb{R}^p\)</span> and variance parameter <span class="math inline">\(\mathbf{\Sigma}\)</span>, a <span class="math inline">\(p \times p\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite">positive definite matrix</a>, written <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}\)</span>, if <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> has joint density:</p>
 <p><span id="eq-mvn-density"><span class="math display">\[
 \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}
