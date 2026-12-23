@@ -81,7 +81,7 @@ cond_pmf |>
   ggplot2::facet_wrap(~treatment, labeller = ggplot2::label_both)
 ```
 
-Conditional PMF of response level given treatment group
+[Conditional PMF](random-variables.qmd#def-cond-pmf) of response level given treatment group
 :::
 
 :::

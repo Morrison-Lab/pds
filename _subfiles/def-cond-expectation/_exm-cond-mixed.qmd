@@ -92,7 +92,7 @@ group_curves |>
   )
 ```
 
-Conditional densities of phosphate level, with means (dashed)
+[Conditional densities](random-variables.qmd#def-cond-density) of phosphate level, with [means](expectation.qmd#def-expectation) (dashed)
 :::
 
 **$X$ continuous, $Y$ discrete.**
@@ -189,7 +189,7 @@ fitted_curve |>
   ggplot2::geom_point(data = marked, shape = 18, size = 5, color = "#D55E00")
 ```
 
-Fitted probability of senility symptoms by WAIS score
+Fitted [probability](probability-basics.qmd#def-probability) of senility symptoms by WAIS score
 :::
 
 :::

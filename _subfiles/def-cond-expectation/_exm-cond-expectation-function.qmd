@@ -50,7 +50,7 @@ observed |>
   )
 ```
 
-Conditional expectation function of birthweight, over the data
+[Conditional expectation function](expectation.qmd#def-cond-expectation-function) of birthweight, over the data
 :::
 
 :::
