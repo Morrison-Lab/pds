@@ -1,4 +1,4 @@
-R names its [function](https://morrison-lab.github.io/mcs/functions.html#def-function)s by a prefix that says what the function computes,
+R names its [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)s by a prefix that says what the function computes,
 followed by a short name for the family (@tbl-r-prefixes and @tbl-r-families).
 
 | Prefix | Computes | Example |
@@ -8,7 +8,7 @@ followed by a short name for the family (@tbl-r-prefixes and @tbl-r-families).
 | `q` | the [quantile function](random-variables.qmd#def-quantile-function) | `qnorm()` |
 | `r` | [random](notation.qmd#def-random) draws | `rnorm()` |
 
-: Prefixes of R's [function](https://morrison-lab.github.io/mcs/functions.html#def-function) names, with the [Gaussian](random-variables.qmd#def-normal) family as the example. {#tbl-r-prefixes}
+: Prefixes of R's [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) names, with the [Gaussian](random-variables.qmd#def-normal) family as the example. {#tbl-r-prefixes}
 
 | Family | R name | Parameters, in R's order |
 |:--|:--|:--|
@@ -22,7 +22,7 @@ followed by a short name for the family (@tbl-r-prefixes and @tbl-r-families).
 : R names for some families in this chapter. {#tbl-r-families}
 
 R has no separate [Bernoulli](random-variables.qmd#def-bernoulli) family:
-use the [binomial](#def-binomial) [function](https://morrison-lab.github.io/mcs/functions.html#def-function)s with `size = 1`.
+use the [binomial](#def-binomial) [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)s with `size = 1`.
 The next chunk evaluates each prefix for the standard [Gaussian distribution](random-variables.qmd#def-normal)
 and for a [binomial distribution](#def-binomial) with three trials (@tbl-r-calls).
 

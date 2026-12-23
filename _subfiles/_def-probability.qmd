@@ -8,7 +8,7 @@ A **[probability measure](@mds:def-probability-measure)**
 [@CaseBerg01, Definition 1.2.4])
 on a [sample space](#def-sample-space) $\samplespace$,
 often denoted $\Pr()$ or $\P()$,
-is a [measure](https://morrison-lab.github.io/mds/measures.html#def-measure) on the [events](#def-event) of $\samplespace$
+is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [events](#def-event) of $\samplespace$
 that gives the whole sample space probability 1
 [@wikipedia_probability_space]:
 

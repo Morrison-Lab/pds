@@ -5,7 +5,7 @@
 Let $\Outvar$ and $\Predvar$ be [random variables](random-variables.qmd#def-random-variable)
 with [conditional mean](expectation.qmd#def-cond-expectation) $\truemeanf{\predvar} = \condE{\Outvar}{\Predvar = \predvar}$,
 let $\Noise = \Outvar - \truemeanf{\Predvar}$ be the [conditional noise](variance-covariance.qmd#rem-conditional-marginal-noise) of $\Outvar$,
-and let $\predfn$ be any [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of a value of $\Predvar$.
+and let $\predfn$ be any [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a value of $\Predvar$.
 Then the error $\Outvar - \predfnf{\Predvar}$ of $\predfn$ is its gap $\truemeanf{\Predvar} - \predfnf{\Predvar}$ from the conditional mean plus the noise:
 
 $$

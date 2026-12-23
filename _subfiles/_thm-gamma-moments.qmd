@@ -1,7 +1,7 @@
 :::{#thm-gamma-moments}
 #### Moments of the gamma distribution
 
-If $T \sim \dGamf{\shape, \rate}$, then for every [integer](https://morrison-lab.github.io/mcs/number-systems.html#def-integers) $k \ge 0$:
+If $T \sim \dGamf{\shape, \rate}$, then for every [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) $k \ge 0$:
 
 $$\E{T^k} = \frac{\gammafn(\shape + k)}{\gammafn(\shape) \, \rate^k}$$
 
@@ -9,7 +9,7 @@ $$\E{T^k} = \frac{\gammafn(\shape + k)}{\gammafn(\shape) \, \rate^k}$$
 
 ::: proof
 
-The substitution below reduces the [expectation](expectation.qmd#def-expectation) to the [gamma function](https://morrison-lab.github.io/mds/calculus-integration.html#def-gamma-function):
+The substitution below reduces the [expectation](expectation.qmd#def-expectation) to the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function):
 
 $$
 \ba

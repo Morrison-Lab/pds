@@ -18,7 +18,7 @@ q(0) &= \tfrac{3}{4}.
 \ea
 $$ {#eq-log-likelihood-ratio-coins-masses}
 
-Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-power-base) 2,
+Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2,
 the [log-likelihood ratios](#def-log-likelihood-ratio) of $p$ to $q$ at the two values are
 
 $$

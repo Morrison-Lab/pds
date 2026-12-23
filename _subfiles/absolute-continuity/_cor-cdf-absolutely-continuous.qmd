@@ -1,0 +1,81 @@
+:::{#cor-cdf-absolutely-continuous}
+#### An absolutely continuous CDF has its derivative as a density
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- t is a number where the CDF is evaluated, a and b are endpoints of an interval, and delta is the bound from the definition of absolute continuity. -->
+
+If the [CDF](random-variables.qmd#def-cdf) $\cdf$ of a [random variable](random-variables.qmd#def-random-variable) $\Rvar$
+is [absolutely continuous](#def-absolutely-continuous-function) on every [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval),
+then $\Rvar$ is a [continuous random variable](random-variables.qmd#def-continuous-rv),
+$\cdf$ has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\cdf'$ [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure),
+and $\Rvar$ has a [density](random-variables.qmd#def-pdf) $\pdf$ given by:
+
+$$
+\pdf(t) = \begin{cases}
+\cdf'(t), & \text{if } \cdf \text{ is differentiable at } t \\
+0, & \text{otherwise}
+\end{cases}
+$$ {#eq-cor-cdf-absolutely-continuous}
+
+Here, $\pdf$ is a density in the sense of the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral)
+[@billingsley1995probability, p. 414].
+
+:::
+
+::: proof
+
+*$\Rvar$ is a [continuous random variable](random-variables.qmd#def-continuous-rv).*
+Fix a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\rvar$ and a number $\smallconst > 0$.
+Let $\delta$ be the number that @def-absolutely-continuous-function gives
+for $\smallconst$ and $\cdf$ on $\sb{\rvar - 1, \rvar}$.
+Choose $\change > 0$ less than both $\delta$ and 1.
+Then:
+
+$$
+\ba
+\Prf{\Rvar = \rvar}
+&\le \Prf{\Rvar \in (\rvar - \change, \rvar]}
+&& \text{(the interval contains } \rvar \text{)} \\
+&= \cdff{\rvar} - \cdff{\rvar - \change}
+&& \text{(additivity; definition of } \cdf \text{)} \\
+&< \smallconst
+&& \text{(shorter than } \delta \text{)}
+\ea
+$$ {#eq-cor-cdf-absolutely-continuous-point}
+
+This bound holds for every $\smallconst > 0$, so: <!-- check-term-links: allow: the bound is the display above -->
+
+$$\Prf{\Rvar = \rvar} = 0$$ {#eq-cor-cdf-absolutely-continuous-no-atom}
+
+*The [CDF](random-variables.qmd#def-cdf) has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere).*
+For each $n = 1, 2, \ldots$,
+@thm-lebesgue-ftc says that $\cdf$ has a derivative almost everywhere on $\sb{-n, n}$.
+Every real number is inside one of these [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval),
+and a [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) [sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [measure zero](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero) has measure zero,
+so $\cdf$ has a derivative almost everywhere on $\reals$.
+
+*$\pdf$ is a [density](random-variables.qmd#def-pdf) of $\Rvar$.*
+A CDF is [non-decreasing](random-variables.qmd#thm-cdf-properties),
+so its derivative is never negative:
+
+$$\pdf(t) \ge 0 \quad \text{for every } t \in \reals$$ {#eq-cor-cdf-absolutely-continuous-nonneg}
+
+For $a \le b$, use @eq-lebesgue-ftc on $\sb{a, b}$ at its right end, $x = b$:
+
+$$
+\ba
+\Prf{\Rvar \in \sb{a, b}}
+&= \Prf{\Rvar \in (a, b]}
+&& \text{(} \Prf{\Rvar = a} = 0 \text{)} \\
+&= \cdff{b} - \cdff{a}
+&& \text{(additivity; definition of } \cdf \text{)} \\
+&= \int_a^b \cdf'(t)\,\diffl t
+&& \text{(fundamental theorem)} \\
+&= \int_a^b \pdf(t)\,\diffl t
+&& \text{(} \pdf = \cdf' \text{ almost everywhere)}
+\ea
+$$ {#eq-cor-cdf-absolutely-continuous-density}
+
+So $\pdf$ meets both conditions for a density.
+
+:::

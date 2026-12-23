@@ -10,6 +10,9 @@ format:
     output-file: multivariate-gaussian.docx
 ---
 
+<!-- check-page-length: allow -->
+<!-- The page is too long; pds#656 tracks splitting it. -->
+
 {{< include latex-macros/macros.qmd >}}
 
 []{#sec-mvn}

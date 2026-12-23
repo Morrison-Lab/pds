@@ -1,0 +1,13 @@
+::: {#rem-indpt-groups}
+
+#### The result also holds for continuous variables and more groups
+
+@thm-indpt-groups holds for every kind of [random variable](random-variables.qmd#def-random-variable),
+not only [discrete](random-variables.qmd#def-discrete-rv) ones
+[@CaseBerg01, theorem 4.6.12].
+Its proof covers the discrete case,
+because the general case needs [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) theory
+that these notes do not develop.
+With more than two groups, split off one group at a time.
+
+:::

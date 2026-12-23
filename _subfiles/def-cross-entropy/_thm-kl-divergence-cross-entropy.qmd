@@ -4,7 +4,7 @@
 For $X$, $p$ and $q$ as in @def-cross-entropy,
 suppose the [cross-entropy](#def-cross-entropy) $\crossentropyf{p}{q}$
 and the [entropy](#def-entropy) $\entropyf{X}$
-are [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers).
+are [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
 Then the [KL divergence](#def-kl-divergence) is
 
 $$\kldivf{p}{q} = \crossentropyf{p}{q} - \entropyf{X}.$$

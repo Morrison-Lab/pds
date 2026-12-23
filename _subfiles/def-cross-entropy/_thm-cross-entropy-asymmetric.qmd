@@ -27,7 +27,7 @@ The same steps with $q = p$ give $\crossentropyf{p}{p} = \log K$,
 so the [entropy](#def-entropy) of $X$ is $\entropyf{X} = \log K$ by @cor-cross-entropy-entropy.
 
 Suppose first that $q_k > 0$ for every $k$.
-Then each term $-p_k \log q_k$ in @thm-cross-entropy-discrete is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers),
+Then each term $-p_k \log q_k$ in @thm-cross-entropy-discrete is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers),
 so their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $\crossentropyf{p}{q}$ is a real number too,
 and @thm-kl-divergence-cross-entropy applies:
 
@@ -48,6 +48,6 @@ Then $p_k = \tfrac{1}{K} > 0$,
 so $\crossentropyf{p}{q} = \infty > \log K$ by @thm-cross-entropy-discrete.
 
 Whether or not $q$ has a zero entry, $\crossentropyf{p}{q} > \log K = \crossentropyf{q}{p}$.
-So swapping the two [arguments](https://morrison-lab.github.io/mcs/functions.html#def-argument) of a [cross-entropy](#def-cross-entropy) can change its value.
+So swapping the two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) of a [cross-entropy](#def-cross-entropy) can change its value.
 
 :::

@@ -2,8 +2,6 @@
 
 #### Conditional PDF from a bivariate normal model of birthweight data
 
-<!-- no-figure: the example's code and derivation are unchanged by this page move; figure of the conditional density tracked in pds#493 -->
-
 The `birthweight` dataset in the `dobson` package
 (@dobson4e, Table 2.3)
 records gestational age (weeks) and birthweight (grams)
@@ -99,5 +97,46 @@ matching `R`'s `lm(wt ~ ga)` fit directly:
 #| code-fold: true
 pander::pander(coef(lm(wt ~ ga)))
 ```
+
+@fig-cond-pdf-birthweight draws this [conditional PDF](random-variables.qmd#def-cond-pdf)
+on its side at $x = `r x0`$, over the data.
+
+:::{#fig-cond-pdf-birthweight}
+
+```{r}
+#| label: cond-pdf-birthweight-plot
+#| fig-alt: >-
+#|   Scatter plot of birthweight against gestational age with a rising line.
+#|   A bell curve drawn sideways from the 40-week line reaches farthest
+#|   at the height where the rising line crosses 40 weeks.
+#| code-fold: true
+# the curve's height is rescaled to span 1.5 weeks, so that it can be seen
+wt_min <- cond_mean - 4 * cond_sd
+wt_max <- cond_mean + 4 * cond_sd
+wt_grid <- seq(wt_min, wt_max, length.out = 200)
+cond_density <- dnorm(wt_grid, mean = cond_mean, sd = cond_sd)
+peak_density <- max(cond_density)
+cond_curve <- tibble::tibble(
+  `gestational age (weeks)` = x0 + 1.5 * cond_density / peak_density,
+  `birthweight (g)` = wt_grid
+)
+observed <- tibble::tibble(
+  `gestational age (weeks)` = ga,
+  `birthweight (g)` = wt
+)
+
+observed |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `gestational age (weeks)`, y = `birthweight (g)`) +
+  ggplot2::geom_point() +
+  ggplot2::geom_abline(
+    intercept = intercept, slope = beta, linetype = "dashed"
+  ) +
+  ggplot2::geom_vline(xintercept = x0, color = "grey60") +
+  ggplot2::geom_path(data = cond_curve, color = "#0072B2", linewidth = 1)
+```
+
+[Conditional PDF](random-variables.qmd#def-cond-pdf) of birthweight at `r x0` weeks, over the data
+:::
 
 :::

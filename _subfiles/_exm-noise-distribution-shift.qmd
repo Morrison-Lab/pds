@@ -13,7 +13,7 @@ for every $\predvar$.
 So the noise has the [standard Gaussian distribution](random-variables.qmd#def-normal)
 given every value of $\Predvar$.
 Conversely, if the noise has that [distribution](random-variables.qmd#def-distribution) given every value of $\Predvar$,
-then the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) in @thm-noise-distribution-shift says
+then the [converse](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse) in @thm-noise-distribution-shift says
 $\Outvar = \truemeanf{\Predvar} + \Noise$ has the distribution $\ndist{\truemeanf{\predvar}, 1}$
 given $\Predvar = \predvar$,
 because adding the constant $\truemeanf{\predvar}$ moves the mean of a [Gaussian distribution](random-variables.qmd#def-normal)

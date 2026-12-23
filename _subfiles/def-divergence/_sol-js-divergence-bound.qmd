@@ -22,7 +22,7 @@ with equality exactly when $q_k = 0$ for every $k$ with $p_k > 0$.
 In the same way, $\kldivf{q}{m} \le \log 2$,
 with equality exactly when $p_k = 0$ for every $k$ with $q_k > 0$.
 So $\jsdivf{p}{q}$, the average of the two, is at most $\log 2$.
-The average is $\log 2$ exactly when both [bounds](https://morrison-lab.github.io/mcs/sets.html#def-bound) hold with equality,
+The average is $\log 2$ exactly when both [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) hold with equality,
 which is exactly when no $k$ has both $p_k > 0$ and $q_k > 0$.
 
 :::

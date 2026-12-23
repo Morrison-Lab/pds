@@ -21,6 +21,6 @@ for different reference measures.
 Because the two share that role,
 these notes let $f_X$ denote either one,
 and the [joint-distribution form of Fubini--Tonelli](expectation.qmd#cor-fubini-joint)
-covers PMFs, PDFs, and density-mass [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) in one statement.
+covers PMFs, PDFs, and density-mass [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in one statement.
 
 :::

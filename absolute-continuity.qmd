@@ -1,0 +1,60 @@
+---
+title: "Absolute continuity"
+format:
+  html: default
+  revealjs:
+    output-file: absolute-continuity-slides.html
+  pdf:
+    output-file: absolute-continuity-handout.pdf
+  docx:
+    output-file: absolute-continuity.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+python_packages <- c("numpy", "matplotlib")
+reticulate::py_require(python_packages)
+```
+
+# Absolutely continuous functions {#sec-absolutely-continuous-functions}
+
+{{< include pds/_subfiles/absolute-continuity/_def-absolutely-continuous-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/absolute-continuity/_exm-absolutely-continuous-function.qmd >}}
+
+# The fundamental theorem of Lebesgue integral calculus {#sec-lebesgue-ftc}
+
+{{< include pds/_subfiles/absolute-continuity/_thm-lebesgue-ftc.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/absolute-continuity/_rem-lebesgue-ftc.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/absolute-continuity/_exm-lebesgue-ftc-absolute-value.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/absolute-continuity/_exm-lebesgue-ftc-cantor.qmd >}}
+
+# Densities from absolutely continuous CDFs {#sec-cdf-absolutely-continuous}
+
+{{< include pds/_subfiles/absolute-continuity/_cor-cdf-absolutely-continuous.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/absolute-continuity/_rem-cdf-absolutely-continuous.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/absolute-continuity/_exm-cdf-absolutely-continuous.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

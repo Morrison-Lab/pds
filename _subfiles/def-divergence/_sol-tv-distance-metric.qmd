@@ -2,7 +2,7 @@
 
 Let $p$, $q$ and $r$ be in $\pmfset{K}$.
 By @thm-tv-distance-half-sum, $\tvdistf{p}{q} = \tfrac{1}{2} \sumto{k}{K} \abs{p_k - q_k}$,
-which is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers).
+which is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
 The three conditions of a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) hold:
 
 - **Zero exactly at equality:**

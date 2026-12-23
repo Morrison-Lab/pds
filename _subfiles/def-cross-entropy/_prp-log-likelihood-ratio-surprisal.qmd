@@ -17,7 +17,7 @@ $$\log \frac{p(x)}{q(x)} = \surprisalunderf{q}{x} - \surprisalunderf{p}{x}.$$ {#
 ::: proof
 
 Since $p(x) > 0$,
-$\surprisalunderf{p}{x} = -\log p(x)$ is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers).
+$\surprisalunderf{p}{x} = -\log p(x)$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
 If $q(x) = 0$,
 both sides are $\infty$,
 by the convention $\log \frac{p(x)}{0} \eqdef \infty$ on the left

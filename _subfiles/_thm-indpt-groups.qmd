@@ -1,0 +1,98 @@
+::: {#thm-indpt-groups}
+
+#### Functions of separate groups of independent random variables are independent
+
+Let $\Xin$ be [independent](#def-indpt) [discrete random variables](random-variables.qmd#def-discrete-rv),
+and split them into a first group $\Rvar_1, \ldots, \Rvar_{\splitidx}$ and a second group $\Rvar_{\splitidx+1}, \ldots, \Rvar_{\nrvars}$,
+each with at least one variable.
+Let $\genfn_1$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from $\reals^{\splitidx}$ to $\reals$,
+let $\genfn_2$ be a function from $\reals^{\nrvars-\splitidx}$ to $\reals$,
+and let
+
+$$
+\ba
+\fnRvar_1 &\eqdef \genfn_1(\Rvar_1, \ldots, \Rvar_{\splitidx}) \\
+\fnRvar_2 &\eqdef \genfn_2(\Rvar_{\splitidx+1}, \ldots, \Rvar_{\nrvars})
+\ea
+$$ {#eq-indpt-groups-functions}
+
+Then $\fnRvar_1$ and $\fnRvar_2$ are independent:
+[for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\fnrvar_1$ and $\fnrvar_2$,
+
+$$
+\P(\fnRvar_1 = \fnrvar_1, \fnRvar_2 = \fnrvar_2) = \P(\fnRvar_1 = \fnrvar_1)\,\P(\fnRvar_2 = \fnrvar_2)
+$$ {#eq-indpt-groups}
+
+:::
+
+::: proof
+
+**Each group is [independent](#def-indpt) on its own.**
+Let $\dsn{\rvset}$ be sets of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), with $\rvset_{\rvidx} = \reals$ for every $\rvidx > \splitidx$.
+Then $\Pr(\Rvar_{\rvidx} \in \rvset_{\rvidx}) = 1$ for every $\rvidx > \splitidx$,
+so @def-indpt gives
+
+$$
+\Pr(\Rvar_1 \in \rvset_1, \ldots, \Rvar_{\splitidx} \in \rvset_{\splitidx}) = \prodto{\rvidx}{\splitidx} \Pr(\Rvar_{\rvidx} \in \rvset_{\rvidx})
+$$ {#eq-indpt-first-group}
+
+So $\Rvar_1, \ldots, \Rvar_{\splitidx}$ are independent,
+and the same reasoning with $\rvset_{\rvidx} = \reals$ for every $\rvidx \le \splitidx$ shows that $\Rvar_{\splitidx+1}, \ldots, \Rvar_{\nrvars}$ are independent.
+
+**The [joint PMF](random-variables.qmd#def-joint-pmf) factors.**
+Let $\tupset_1$ hold the possible values of the first group that give $\fnRvar_1 = \fnrvar_1$,
+and let $\tupset_2$ hold the possible values of the second group that give $\fnRvar_2 = \fnrvar_2$:
+
+$$
+\ba
+\tupset_1 &\eqdef \set{(\rvar_1, \ldots, \rvar_{\splitidx}) : \rvar_{\rvidx} \in \rangef{\Rvar_{\rvidx}} \text{ for each } \rvidx, \; \genfn_1(\rvar_1, \ldots, \rvar_{\splitidx}) = \fnrvar_1} \\
+\tupset_2 &\eqdef \set{(\rvar_{\splitidx+1}, \ldots, \rvar_{\nrvars}) : \rvar_{\rvidx} \in \rangef{\Rvar_{\rvidx}} \text{ for each } \rvidx, \; \genfn_2(\rvar_{\splitidx+1}, \ldots, \rvar_{\nrvars}) = \fnrvar_2}
+\ea
+$$ {#eq-indpt-groups-tuples}
+
+Each [range](random-variables.qmd#def-range) $\rangef{\Rvar_{\rvidx}}$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set),
+so $\tupset_1$ and $\tupset_2$ are countable.
+The [event](probability-basics.qmd#def-event) $\set{\fnRvar_1 = \fnrvar_1, \fnRvar_2 = \fnrvar_2}$
+is the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events $\set{\Xxin}$
+with $(\rvar_1, \ldots, \rvar_{\splitidx}) \in \tupset_1$ and $(\rvar_{\splitidx+1}, \ldots, \rvar_{\nrvars}) \in \tupset_2$,
+so [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity) turns its [probability](probability-basics.qmd#def-probability)
+into a [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum):
+
+$$
+\ba
+&\P(\fnRvar_1 = \fnrvar_1, \fnRvar_2 = \fnrvar_2) \\
+&= \sum_{\tupset_1} \sum_{\tupset_2} \P(\Xxin)
+&& \text{(add over the events)} \\
+&= \sum_{\tupset_1} \sum_{\tupset_2} \prodto{\rvidx}{\splitidx} \P(\Rvar_{\rvidx} = \rvar_{\rvidx}) \cd \prod_{\rvidx=\splitidx+1}^{\nrvars} \P(\Rvar_{\rvidx} = \rvar_{\rvidx})
+&& \text{(independence)} \\
+&= \paren{\sum_{\tupset_1} \prodto{\rvidx}{\splitidx} \P(\Rvar_{\rvidx} = \rvar_{\rvidx})} \paren{\sum_{\tupset_2} \prod_{\rvidx=\splitidx+1}^{\nrvars} \P(\Rvar_{\rvidx} = \rvar_{\rvidx})}
+&& \text{(factor)}
+\ea
+$$ {#eq-indpt-groups-joint}
+
+The second step is @thm-indpt-pmf applied to $\Xin$.
+In the last step, the first $\splitidx$ probabilities do not depend on $(\rvar_{\splitidx+1}, \ldots, \rvar_{\nrvars})$,
+so they come out of the sum over $\tupset_2$.
+
+The first factor of the last line is $\P(\fnRvar_1 = \fnrvar_1)$:
+
+$$
+\ba
+\sum_{\tupset_1} \prodto{\rvidx}{\splitidx} \P(\Rvar_{\rvidx} = \rvar_{\rvidx})
+&= \sum_{\tupset_1} \P(\Rvar_1 = \rvar_1, \ldots, \Rvar_{\splitidx} = \rvar_{\splitidx})
+&& \text{(first group independent)} \\
+&= \P(\fnRvar_1 = \fnrvar_1)
+&& \text{(add over the events)}
+\ea
+$$ {#eq-indpt-groups-marginal}
+
+The first step is @thm-indpt-pmf for the first group.
+The same two steps for the second group show that the second factor is $\P(\fnRvar_2 = \fnrvar_2)$,
+which proves @eq-indpt-groups.
+
+$\fnRvar_1$ and $\fnRvar_2$ are [discrete](random-variables.qmd#def-discrete-rv),
+because each takes at most one value for each tuple of a countable set.
+So @thm-indpt-pmf applies to the pair $\fnRvar_1$, $\fnRvar_2$,
+and $\fnRvar_1 \ind \fnRvar_2$ by @eq-indpt-groups.
+
+:::
