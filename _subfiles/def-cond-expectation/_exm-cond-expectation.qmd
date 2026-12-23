@@ -54,7 +54,7 @@ tibble::tibble(score = 1:3, prob = n_placebo / sum(n_placebo)) |>
     xintercept = sum(1:3 * n_placebo) / sum(n_placebo),
     linetype = "dashed"
   ) +
-  ggplot2::labs(x = "response score y", y = "P(Y = y | placebo)")
+  ggplot2::labs(x = "response score y", y = "Conditional probability, P(Y = y | placebo)")
 ```
 
 **Continuous case.**
@@ -95,7 +95,7 @@ ggplot2::ggplot() +
     args = list(mean = cond_mean, sd = cond_sd)
   ) +
   ggplot2::geom_vline(xintercept = cond_mean, linetype = "dashed") +
-  ggplot2::labs(x = "birthweight y (g)", y = "p(Y = y | X = 40)")
+  ggplot2::labs(x = "birthweight y (g)", y = "Conditional density, p(Y = y | X = 40)")
 ```
 
 :::
