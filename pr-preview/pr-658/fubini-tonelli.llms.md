@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 10:43:45 (PST)
+Last modified: 2026-12-23 11:42:59 (PST)
 
 # 1 Exchanging the order of integration
 
@@ -101,7 +101,8 @@ Last modified: 2026-12-23 10:43:45 (PST)
 > \mathbb{P}(X = 0, Y = 0) &= 0.2 \\
 > &\neq 0.15 \\
 > &= \mathbb{P}(X = 0)\,\mathbb{P}(Y = 0).
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1}$$
 >
 > LOTUS applies regardless, since it requires only the *actual* joint mass function, not independence.
 >
@@ -365,7 +366,7 @@ Last modified: 2026-12-23 10:43:45 (PST)
 > \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y) && \text{(law of total probability over } X \text{)}
 > \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} && \text{(expectation of a discrete random variable)}
 > \end{aligned}
-> \tag{1}$$
+> \tag{2}$$
 >
 > **Continuous case.** When $X$ and $Y$ are continuous:
 >
@@ -384,7 +385,7 @@ Last modified: 2026-12-23 10:43:45 (PST)
 > \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > && \text{(expectation of a continuous random variable)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{3}$$
 >
 > **Mixed case,** $X$ discrete and $Y$ continuous. With the [joint density-mass function](random-variables.llms.md#def-joint-density-mass) $\mathbb{p}(X = x,\, Y = y)$, [Corollary 1](#cor-fubini-joint) applies with $h(x, y) = y$, counting measure for $X$, and Lebesgue measure for $Y$; its condition (b) holds because ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$. The sum runs over the $x$ with $\mathbb{P}(X = x) > 0$, where [the definition of the mixed case](expectation.llms.md#def-cond-mixed) defines the [conditional density](random-variables.llms.md#def-cond-density) of $Y$ and the continuous case of [the sum-or-integral formula](expectation.llms.md#cor-cond-expectation-pmf-pdf) gives ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$:
 >
@@ -401,7 +402,7 @@ Last modified: 2026-12-23 10:43:45 (PST)
 > \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > && \text{(joint-distribution form of Fubini--Tonelli, with } h(x, y) = y \text{)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 >
 > **Mixed case,** $X$ continuous and $Y$ discrete. The same steps apply with the integral and the sum swapped, over the $x$ with $\mathbb{p}(X = x) > 0$; at any other $x$, $\mathbb{p}(X = x,\, Y = y) = 0$ for every $y$, because these non-negative terms sum to $\mathbb{p}(X = x)$:
 >
@@ -418,7 +419,7 @@ Last modified: 2026-12-23 10:43:45 (PST)
 > \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > && \text{(joint-distribution form of Fubini--Tonelli, with } h(x, y) = y \text{)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
@@ -500,7 +501,7 @@ Last modified: 2026-12-23 10:43:45 (PST)
 > \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y \mid Z=z) && \text{(law of total probability given } Z=z \text{)}
 > \\&= {\mathbb{E}\mathopen{}\left[Y \mid Z=z\right]\mathclose{}} && \text{(conditional expectation of a discrete } Y \text{ given } Z=z \text{)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{6}$$
 >
 > **Continuous case.**
 >
@@ -519,7 +520,7 @@ Last modified: 2026-12-23 10:43:45 (PST)
 > \\&= {\mathbb{E}\mathopen{}\left[Y \mid Z=z\right]\mathclose{}}
 > && \text{(conditional expectation of a continuous } Y \text{ given } Z=z \text{)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{7}$$
 >
 > Since the two sides agree at every such $z$, they agree as random variables (functions of $Z$): ${\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X,Z\right]\mathclose{}} \mid Z\right]\mathclose{}}$.
 
@@ -851,7 +852,7 @@ Last modified: 2026-12-23 10:43:45 (PST)
 > &= \int_{t=0}^{\infty}\mathbb{S}(t)\,dt
 > && \text{(definition of the survival function)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{8}$$
 >
 > Every step also holds when $\int_{u=0}^{\infty} u\,\mathbb{f}(u)\,du$ is infinite, because Tonelli’s theorem needs only a non-negative integrand; so $\int_{t=0}^{\infty} \mathbb{S}(t)\,dt$ is finite exactly when ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ is defined.
 >

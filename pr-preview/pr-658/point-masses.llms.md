@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 10:43:45 (PST)
+Last modified: 2026-12-23 11:42:59 (PST)
 
 > **NOTE:**
 >
@@ -98,7 +98,9 @@ Last modified: 2026-12-23 10:43:45 (PST)
 > half_widths <- c(1, 1 / 2, 1 / 4, 1 / 8)
 > x_label <- latex2exp::TeX("$x$")
 > density_label <- latex2exp::TeX("$f_X(x)$")
-> half_width_label <- "\u03b5"
+> # In R figures, \epsilon prints the same letter as \varepsilon in the caption;
+> # R has no \varepsilon.
+> half_width_label <- latex2exp::TeX("$\\epsilon$")
 >
 > uniform_outlines <-
 >   tibble::tibble(half_width = half_widths) |>

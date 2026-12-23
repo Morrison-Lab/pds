@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 10:43:45 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 11:42:59 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-point-masses"></span></p>
 <!-- No slidebreak here: the first slide after the title slide holds the def-point-mass div. -->
 <div id="def-point-mass" class="theorem definition">
@@ -435,27 +435,29 @@ Figure&nbsp;1: The CDF of the point mass at 4
 <span id="cb2-2"><a aria-label="2"></a>half_widths <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">8</span>)</span>
 <span id="cb2-3"><a aria-label="3"></a>x_label <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(<span class="st">"$x$"</span>)</span>
 <span id="cb2-4"><a aria-label="4"></a>density_label <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(<span class="st">"$f_X(x)$"</span>)</span>
-<span id="cb2-5"><a aria-label="5"></a>half_width_label <span class="ot">&lt;-</span> <span class="st">"\u03b5"</span></span>
-<span id="cb2-6"><a aria-label="6"></a></span>
-<span id="cb2-7"><a aria-label="7"></a>uniform_outlines <span class="ot">&lt;-</span></span>
-<span id="cb2-8"><a aria-label="8"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">half_width =</span> half_widths) <span class="sc">|&gt;</span></span>
-<span id="cb2-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">reframe</span>(</span>
-<span id="cb2-10"><a aria-label="10"></a>    <span class="at">.by =</span> half_width,</span>
-<span id="cb2-11"><a aria-label="11"></a>    <span class="at">x =</span> center <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="sc">-</span>half_width, <span class="sc">-</span>half_width, half_width, half_width, <span class="fl">1.5</span>),</span>
-<span id="cb2-12"><a aria-label="12"></a>    <span class="at">density =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> half_width)</span>
-<span id="cb2-13"><a aria-label="13"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb2-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">half_width =</span> <span class="fu">factor</span>(half_width, <span class="at">levels =</span> half_widths))</span>
-<span id="cb2-15"><a aria-label="15"></a></span>
-<span id="cb2-16"><a aria-label="16"></a>narrowing_plot <span class="ot">&lt;-</span></span>
-<span id="cb2-17"><a aria-label="17"></a>  uniform_outlines <span class="sc">|&gt;</span></span>
-<span id="cb2-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb2-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> density, <span class="at">colour =</span> half_width) <span class="sc">+</span></span>
-<span id="cb2-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>() <span class="sc">+</span></span>
-<span id="cb2-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_viridis_d</span>(<span class="at">end =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
-<span id="cb2-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> x_label, <span class="at">y =</span> density_label, <span class="at">colour =</span> half_width_label) <span class="sc">+</span></span>
-<span id="cb2-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
-<span id="cb2-24"><a aria-label="24"></a></span>
-<span id="cb2-25"><a aria-label="25"></a><span class="fu">print</span>(narrowing_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-5"><a aria-label="5"></a><span class="co"># In R figures, \epsilon prints the same letter as \varepsilon in the caption;</span></span>
+<span id="cb2-6"><a aria-label="6"></a><span class="co"># R has no \varepsilon.</span></span>
+<span id="cb2-7"><a aria-label="7"></a>half_width_label <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(<span class="st">"$</span><span class="sc">\\</span><span class="st">epsilon$"</span>)</span>
+<span id="cb2-8"><a aria-label="8"></a></span>
+<span id="cb2-9"><a aria-label="9"></a>uniform_outlines <span class="ot">&lt;-</span></span>
+<span id="cb2-10"><a aria-label="10"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">half_width =</span> half_widths) <span class="sc">|&gt;</span></span>
+<span id="cb2-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">reframe</span>(</span>
+<span id="cb2-12"><a aria-label="12"></a>    <span class="at">.by =</span> half_width,</span>
+<span id="cb2-13"><a aria-label="13"></a>    <span class="at">x =</span> center <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="sc">-</span>half_width, <span class="sc">-</span>half_width, half_width, half_width, <span class="fl">1.5</span>),</span>
+<span id="cb2-14"><a aria-label="14"></a>    <span class="at">density =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> half_width)</span>
+<span id="cb2-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">half_width =</span> <span class="fu">factor</span>(half_width, <span class="at">levels =</span> half_widths))</span>
+<span id="cb2-17"><a aria-label="17"></a></span>
+<span id="cb2-18"><a aria-label="18"></a>narrowing_plot <span class="ot">&lt;-</span></span>
+<span id="cb2-19"><a aria-label="19"></a>  uniform_outlines <span class="sc">|&gt;</span></span>
+<span id="cb2-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> density, <span class="at">colour =</span> half_width) <span class="sc">+</span></span>
+<span id="cb2-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>() <span class="sc">+</span></span>
+<span id="cb2-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_viridis_d</span>(<span class="at">end =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
+<span id="cb2-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> x_label, <span class="at">y =</span> density_label, <span class="at">colour =</span> half_width_label) <span class="sc">+</span></span>
+<span id="cb2-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
+<span id="cb2-26"><a aria-label="26"></a></span>
+<span id="cb2-27"><a aria-label="27"></a><span class="fu">print</span>(narrowing_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-narrowing-uniform" class="quarto-float quarto-figure quarto-figure-center" alt="Four rectangles centered at 4. Each time the half-width halves, the rectangle is half as wide and twice as tall.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-narrowing-uniform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
