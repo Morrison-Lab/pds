@@ -44,59 +44,73 @@ because $\concmat$ appears in the density as it is.
 @fig-mvn-density-precision draws this density in two ways.
 @fig-mvn-density-precision-contour marks $\vx = \vzero$ and $\vx = \tp{(1, 1)}$
 on contours of this density.
-@fig-mvn-density-precision-surface shows the same function as a surface.
+@fig-mvn-density-precision-surface shows the density as a surface.
 
 :::{#fig-mvn-density-precision layout-ncol=2}
 
+:::{#fig-mvn-density-precision-contour}
+
 ```{r}
-#| label: fig-mvn-density-precision-contour
-#| fig-cap: "Contours, with the two evaluation points"
+#| label: mvn-density-precision-contour-plot
 #| fig-alt: >-
 #|   Elliptical contours stretched along a rising diagonal, with one point
 #|   marked at the center and another at (1, 1).
 #| code-fold: true
-grid_values <- seq(-3, 3, length.out = 121)
-density_grid <-
-  tidyr::expand_grid(x1 = grid_values, x2 = grid_values) |>
+mdp_grid_values <- seq(-3, 3, length.out = 121)
+mdp_density_grid <-
+  tidyr::expand_grid(x1 = mdp_grid_values, x2 = mdp_grid_values) |>
   dplyr::mutate(
     quad_form = (x1^2 - 1.6 * x1 * x2 + x2^2) / 0.36,
     exponent = -quad_form / 2,
     density = exp(exponent) / (0.6 * 2 * pi)
   )
-points_used <- dplyr::tribble(
+mdp_points_used <- dplyr::tribble(
   ~x1, ~x2,
   0, 0,
   1, 1
 )
 
-density_grid |>
+mdp_density_grid |>
   ggplot2::ggplot() +
   ggplot2::aes(x = x1, y = x2) +
   ggplot2::geom_contour(mapping = ggplot2::aes(z = density)) +
-  ggplot2::geom_point(data = points_used, size = 3, color = "#D55E00") +
+  ggplot2::geom_point(data = mdp_points_used, size = 3, color = "#D55E00") +
   ggplot2::coord_equal()
 ```
 
+Contours, with the two evaluation points
+:::
+
+:::{#fig-mvn-density-precision-surface}
+
 ```{r}
-#| label: fig-mvn-density-precision-surface
-#| fig-cap: "Surface of the same density"
+#| label: mvn-density-precision-surface-plot
 #| fig-alt: >-
 #|   Surface plot of the density: a single bell-shaped peak of height
 #|   about 0.265 at the center, stretched along the rising diagonal.
 #| code-fold: true
-x2_count <- length(grid_values)
-axis_names <- names(density_grid)
+mdp_x2_count <- length(mdp_grid_values)
+mdp_axis_names <- names(mdp_density_grid)
 # expand_grid() varies x2 fastest, so each matrix row holds one x1 value
-density_matrix <- matrix(density_grid$density, ncol = x2_count, byrow = TRUE)
-kept <- seq(1, x2_count, by = 3)
+mdp_density_matrix <- matrix(
+  mdp_density_grid$density, ncol = mdp_x2_count, byrow = TRUE
+)
+mdp_kept <- seq(1, mdp_x2_count, by = 3)
+mdp_axis <- mdp_grid_values[mdp_kept]
+mdp_heights <- mdp_density_matrix[mdp_kept, mdp_kept]
+mdp_height_name <- mdp_axis_names[mdp_axis_names == "density"]
 persp(
-  grid_values[kept], grid_values[kept], density_matrix[kept, kept],
+  mdp_axis, mdp_axis, mdp_heights,
   theta = -45, phi = 25,
   col = "#9CC3E4", border = "#0072B2",
-  xlab = axis_names[[1]], ylab = axis_names[[2]], zlab = axis_names[[5]],
+  xlab = mdp_axis_names[[1]], ylab = mdp_axis_names[[2]],
+  zlab = mdp_height_name,
   ticktype = "detailed"
 )
 ```
+
+Surface of the same density
+:::
 
 Contours and surface of the [density](random-variables.qmd#def-pdf)
 
