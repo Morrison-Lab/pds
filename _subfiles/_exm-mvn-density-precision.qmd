@@ -78,7 +78,7 @@ mdp_density_grid |>
   ggplot2::coord_equal()
 ```
 
-Contours, with the two evaluation points
+Contours, marked at both arguments
 :::
 
 :::{#fig-mvn-density-precision-surface}
@@ -109,7 +109,7 @@ persp(
 )
 ```
 
-Surface of the same density
+Surface
 :::
 
 Contours and surface of the [density](random-variables.qmd#def-pdf)
