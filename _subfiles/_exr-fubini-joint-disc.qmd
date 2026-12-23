@@ -4,7 +4,7 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X, Y, x, y and g are generic here; only a cross-page link changed. -->
 
-Let $(X, Y)$ be discrete with joint probability mass function:
+Let $(X, Y)$ be discrete with joint probability mass function (PMF):
 
 | | $Y = 0$ | $Y = 1$ |
 |:---:|:---:|:---:|
