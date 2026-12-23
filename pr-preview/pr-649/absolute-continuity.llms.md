@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 07:02:38 (PST)
+Last modified: 2026-12-23 07:59:05 (PST)
 
 # 1 Absolutely continuous functions
 
@@ -12,7 +12,7 @@ Last modified: 2026-12-23 07:02:38 (PST)
 >
 > **Definition 1 (Absolutely continuous function)**
 >
-> A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $G : \mathopen{}\left[a, b\right]\mathclose{} \to \mathbb{R}$ on a [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval) $\mathopen{}\left[a, b\right]\mathclose{}$ is **absolutely continuous** on $\mathopen{}\left[a, b\right]\mathclose{}$ if for every $\varepsilon> 0$ there is a $\delta > 0$ such that all [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint) [open intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) $(s_1, t_1), \ldots, (s_n, t_n)$ in $\mathopen{}\left[a, b\right]\mathclose{}$, for every $n$, satisfy [\[1\]](#ref-wikipedia_absolute_continuity):
+> A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $G : \mathopen{}\left[a, b\right]\mathclose{} \to \mathbb{R}$ on a [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval) $\mathopen{}\left[a, b\right]\mathclose{}$ is **absolutely continuous** on $\mathopen{}\left[a, b\right]\mathclose{}$ if for every $\varepsilon> 0$ there is a $\delta > 0$ such that all [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint) [open intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) $(s_1, t_1), \ldots, (s_n, t_n)$ in $\mathopen{}\left[a, b\right]\mathclose{}$, for every $n$, satisfy [\[1, p. 413\]](#ref-billingsley1995probability), [\[2\]](#ref-wikipedia_absolute_continuity):
 >
 > $$\mathopen{}\left(\sum_{k=1}^{n} {\mathopen{}\left(t_k - s_k\right)\mathclose{}} < \delta\right)\mathclose{} \implies \mathopen{}\left(\sum_{k=1}^{n} \mathopen{}\left|G(t_k) - G(s_k)\right|\mathclose{} < \varepsilon\right)\mathclose{} \tag{1}$$
 
@@ -20,7 +20,7 @@ Last modified: 2026-12-23 07:02:38 (PST)
 >
 > **Example 1 (Squaring is absolutely continuous on the unit interval, and a step is not)**
 >
-> *Squaring.* Let $G(t) = t^2$ on $\mathopen{}\left[0, 1\right]\mathclose{}$. Given $\varepsilon> 0$, choose $\delta = \varepsilon/ 2$. For [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint) [open intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) $(s_k, t_k)$ in $\mathopen{}\left[0, 1\right]\mathclose{}$ with $\sum_{k=1}^{n} {\mathopen{}\left(t_k - s_k\right)\mathclose{}} < \delta$, both factors below are non-negative:
+> *Squaring.* Let $G(t) = t^2$ on $\mathopen{}\left[0, 1\right]\mathclose{}$. Given $\varepsilon> 0$, choose $\delta = \varepsilon/ 2$. For [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint) [open intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) $(s_k, t_k)$ in $\mathopen{}\left[0, 1\right]\mathclose{}$ with $\sum_{k=1}^{n} {\mathopen{}\left(t_k - s_k\right)\mathclose{}} < \delta$, both factors in each product are non-negative:
 >
 > $$\begin{aligned}
 > \sum_{k=1}^{n} \mathopen{}\left|G(t_k) - G(s_k)\right|\mathclose{}
@@ -68,7 +68,7 @@ Last modified: 2026-12-23 07:02:38 (PST)
 >
 > **Theorem 1 (Fundamental theorem of Lebesgue integral calculus: a function is absolutely continuous exactly when it is the integral of its derivative)**
 >
-> A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $G : \mathopen{}\left[a, b\right]\mathclose{} \to \mathbb{R}$ on a [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval) $\mathopen{}\left[a, b\right]\mathclose{}$ is [absolutely continuous](#def-absolutely-continuous-function) on $\mathopen{}\left[a, b\right]\mathclose{}$ [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) all three of these conditions hold [\[1\]](#ref-wikipedia_absolute_continuity), [\[2, p. 129\]](#ref-athreya2006measure):
+> A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $G : \mathopen{}\left[a, b\right]\mathclose{} \to \mathbb{R}$ on a [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval) $\mathopen{}\left[a, b\right]\mathclose{}$ is [absolutely continuous](#def-absolutely-continuous-function) on $\mathopen{}\left[a, b\right]\mathclose{}$ [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) all three of these conditions hold [\[2\]](#ref-wikipedia_absolute_continuity), [\[3, p. 129\]](#ref-athreya2006measure):
 >
 > - $G$ has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $G'$ [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) on $\mathopen{}\left[a, b\right]\mathclose{}$, with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure).
 > - $G'$ is [integrable](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) on $\mathopen{}\left[a, b\right]\mathclose{}$ with respect to Lebesgue measure.
@@ -80,7 +80,7 @@ Last modified: 2026-12-23 07:02:38 (PST)
 >
 > *Remark 1* (This theorem extends the Fundamental Theorem of Calculus).
 >
-> The proof of [Theorem 1](#thm-lebesgue-ftc) needs [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) theory beyond these notes [\[3, Sec. 31\]](#ref-billingsley1995probability).
+> The proof of [Theorem 1](#thm-lebesgue-ftc) needs [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) theory beyond these notes [\[1, pp. 413–416\]](#ref-billingsley1995probability).
 >
 > The [Fundamental Theorem of Calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2) integrates a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) that is defined and [continuous on](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval) the whole [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval). [Theorem 1](#thm-lebesgue-ftc) also covers a derivative that is undefined or discontinuous in places, and it names the condition on $G$ that makes [Equation 5](#eq-lebesgue-ftc) hold.
 
@@ -135,7 +135,7 @@ Last modified: 2026-12-23 07:02:38 (PST)
 >
 > **Example 3 (The Cantor function is not the integral of its derivative)**
 >
-> The Cantor [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $C$ on $\mathopen{}\left[0, 1\right]\mathclose{}$, shown in [Figure 1](#fig-cantor-function), has these properties [\[4\]](#ref-wikipedia_cantor_function):
+> The Cantor [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $C$ on $\mathopen{}\left[0, 1\right]\mathclose{}$, shown in [Figure 1](#fig-cantor-function), has these properties [\[1\]](#ref-billingsley1995probability), Problem 31.2, p. 416, [\[4\]](#ref-wikipedia_cantor_function):
 >
 > - It is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and [non-decreasing](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-non-decreasing).
 > - It starts at $C(0) = 0$ and ends at $C(1) = 1$.
@@ -159,7 +159,7 @@ Last modified: 2026-12-23 07:02:38 (PST)
 > >
 > > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
 > > ax.plot(t_cf, height_cf, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f00afb242d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fd8d4b842d0>]
 > > ax.set_xlabel("input, t")
 > > #> Text(0.5, 0, 'input, t')
 > > ax.set_ylabel("Cantor function, C(t)")
@@ -223,7 +223,7 @@ Last modified: 2026-12-23 07:02:38 (PST)
 > \end{cases}
 > \tag{10}$$
 >
-> Here, $\mathbb{f}$ is a density in the sense of the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral).
+> Here, $\mathbb{f}$ is a density in the sense of the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) [\[1\]](#ref-billingsley1995probability), Theorem 31.8, p. 414.
 
 > **NOTE:**
 >
@@ -315,7 +315,7 @@ Last modified: 2026-12-23 07:02:38 (PST)
 >
 > So $\mathbb{F}$ is [absolutely continuous](#def-absolutely-continuous-function) on every [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval).
 >
-> *The [density](random-variables.llms.md#def-pdf).* The CDF has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) 0 just before time 0 and slope ${\lambda}$ just after it, so it has no [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at 0 (see [Figure 2](#fig-cdf-absolutely-continuous)). At every other time, differentiating each piece gives:
+> *The [density](random-variables.llms.md#def-pdf).* At time 0, the CDF has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) 0 on the left and slope ${\lambda}$ on the right, so it has no [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at 0 (see [Figure 2](#fig-cdf-absolutely-continuous)). At every other time, differentiating each piece gives:
 >
 > $$\mathbb{F}'(t) = \begin{cases}
 > {\lambda}\text{e}^{-{\lambda}t}, & t > 0 \\
@@ -348,17 +348,17 @@ Last modified: 2026-12-23 07:02:38 (PST)
 > > fig, (top, bottom) = plt.subplots(2, 1, figsize=(5, 4.5), sharex=True,
 > >                                   layout="constrained")
 > > top.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f00afb5b750>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fd8d4baf750>]
 > > top.plot(after_ac, 1 - slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f00afb5b890>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fd8d4baf890>]
 > > top.set_ylabel("CDF, F(t)")
 > > #> Text(0, 0.5, 'CDF, F(t)')
 > > bottom.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f00afb5b9d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fd8d4baf9d0>]
 > > bottom.plot(after_ac, slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f00afb5bb10>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fd8d4bafb10>]
 > > bottom.plot([0, 0], [0, 1], "o", color="#0072B2", markerfacecolor="white")
-> > #> [<matplotlib.lines.Line2D object at 0x7f00afb5bc50>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fd8d4bafc50>]
 > > bottom.set_ylabel("derivative, F'(t)")
 > > #> Text(0, 0.5, "derivative, F'(t)")
 > > bottom.set_xlabel("time, t")
@@ -436,15 +436,15 @@ Last modified: 2026-12-23 07:02:38 (PST)
 
 \[1\]
 
-Wikipedia contributors, “Absolute continuity — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Absolute_continuity>
+P. Billingsley, *Probability and measure*, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.
 
 \[2\]
 
-K. B. Athreya and S. N. Lahiri, *Measure theory and probability theory*. in Springer texts in statistics. New York: Springer, 2006. doi: [10.1007/978-0-387-35434-7](https://doi.org/10.1007/978-0-387-35434-7).
+Wikipedia contributors, “Absolute continuity — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Absolute_continuity>
 
 \[3\]
 
-P. Billingsley, *Probability and measure*, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.
+K. B. Athreya and S. N. Lahiri, *Measure theory and probability theory*. in Springer texts in statistics. New York: Springer, 2006. doi: [10.1007/978-0-387-35434-7](https://doi.org/10.1007/978-0-387-35434-7).
 
 \[4\]
 

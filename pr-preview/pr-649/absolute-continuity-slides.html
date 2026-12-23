@@ -365,14 +365,14 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 07:02:38 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 07:59:05 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-absolutely-continuous-functions" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Absolutely continuous functions</h2>
 </section><section class="slide level2"><div id="def-absolutely-continuous-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Absolutely continuous function)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- G is a function with no other role, s_k and t_k are endpoints of intervals, and delta is the usual bound on their lengths. -->
-<p>A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(G : \mathopen{}\left[a, b\right]\mathclose{} \to \mathbb{R}\)</span> on a <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval">closed interval</a> <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span> is <strong>absolutely continuous</strong> on <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span> if for every <span class="math inline">\(\varepsilon&gt; 0\)</span> there is a <span class="math inline">\(\delta &gt; 0\)</span> such that all <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint">pairwise disjoint</a> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval">open intervals</a> <span class="math inline">\((s_1, t_1), \ldots, (s_n, t_n)\)</span> in <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span>, for every <span class="math inline">\(n\)</span>, satisfy <!-- check-ball-neighborhoods: allow: a sum of changes over many intervals, not a neighborhood of a point --> <span class="citation" data-cites="wikipedia_absolute_continuity"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>:</p>
+<p>A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(G : \mathopen{}\left[a, b\right]\mathclose{} \to \mathbb{R}\)</span> on a <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval">closed interval</a> <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span> is <strong>absolutely continuous</strong> on <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span> if for every <span class="math inline">\(\varepsilon&gt; 0\)</span> there is a <span class="math inline">\(\delta &gt; 0\)</span> such that all <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint">pairwise disjoint</a> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval">open intervals</a> <span class="math inline">\((s_1, t_1), \ldots, (s_n, t_n)\)</span> in <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span>, for every <span class="math inline">\(n\)</span>, satisfy <!-- check-ball-neighborhoods: allow: a sum of changes over many intervals, not a neighborhood of a point --> <span class="citation" data-cites="billingsley1995probability wikipedia_absolute_continuity"><a href="#/references" role="doc-biblioref" onclick="">[1, p. 413]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>:</p>
 <p><span id="eq-absolutely-continuous-function"><span class="math display">\[\mathopen{}\left(\sum_{k=1}^{n} {\mathopen{}\left(t_k - s_k\right)\mathclose{}} &lt; \delta\right)\mathclose{} \implies \mathopen{}\left(\sum_{k=1}^{n} \mathopen{}\left|G(t_k) - G(s_k)\right|\mathclose{} &lt; \varepsilon\right)\mathclose{} \tag{1}\]</span></span> <!-- check-ball-neighborhoods: allow: a sum of changes over many intervals, not a neighborhood of a point --></p>
 </div>
 </section><section class="slide level2"><div id="exm-absolutely-continuous-function" class="theorem example">
@@ -380,7 +380,7 @@
 <!-- no-figure: the example is the algebra of one inequality, and a graph of a parabola or a step does not show the choice of delta -->
 <!-- check-literal-math-letters: ignore-file -->
 <!-- G and H are functions with no other role, s, s_k and t_k are endpoints of intervals, and delta is the usual bound on their lengths. -->
-<p><em>Squaring.</em> Let <span class="math inline">\(G(t) = t^2\)</span> on <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>. Given <span class="math inline">\(\varepsilon&gt; 0\)</span>, choose <span class="math inline">\(\delta = \varepsilon/ 2\)</span>. For <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint">pairwise disjoint</a> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval">open intervals</a> <span class="math inline">\((s_k, t_k)\)</span> in <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span> with <span class="math inline">\(\sum_{k=1}^{n} {\mathopen{}\left(t_k - s_k\right)\mathclose{}} &lt; \delta\)</span>, both factors below are non-negative:</p>
+<p><em>Squaring.</em> Let <span class="math inline">\(G(t) = t^2\)</span> on <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>. Given <span class="math inline">\(\varepsilon&gt; 0\)</span>, choose <span class="math inline">\(\delta = \varepsilon/ 2\)</span>. For <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint">pairwise disjoint</a> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval">open intervals</a> <span class="math inline">\((s_k, t_k)\)</span> in <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span> with <span class="math inline">\(\sum_{k=1}^{n} {\mathopen{}\left(t_k - s_k\right)\mathclose{}} &lt; \delta\)</span>, both factors in each product are non-negative: <!-- check-term-links: allow: a product of two numbers, not a product measure or a Cartesian product --></p>
 <p><span id="eq-exm-absolutely-continuous-square"><span class="math display">\[
 \begin{aligned}
 \sum_{k=1}^{n} \mathopen{}\left|G(t_k) - G(s_k)\right|\mathclose{}
@@ -424,7 +424,7 @@ H(t) = \begin{cases}
 <p><span class="theorem-title"><strong>Theorem 1 (Fundamental theorem of Lebesgue integral calculus: a function is absolutely continuous exactly when it is the integral of its derivative)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- G is a function with no other role, and t and x are numbers in its domain. -->
-<p>A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(G : \mathopen{}\left[a, b\right]\mathclose{} \to \mathbb{R}\)</span> on a <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval">closed interval</a> <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span> is <a href="#/def-absolutely-continuous-function">absolutely continuous</a> on <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff">if and only if</a> all three of these conditions hold <span class="citation" data-cites="athreya2006measure wikipedia_absolute_continuity"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2, p. 129]</a></span>:</p>
+<p>A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(G : \mathopen{}\left[a, b\right]\mathclose{} \to \mathbb{R}\)</span> on a <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval">closed interval</a> <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span> is <a href="#/def-absolutely-continuous-function">absolutely continuous</a> on <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff">if and only if</a> all three of these conditions hold <span class="citation" data-cites="athreya2006measure wikipedia_absolute_continuity"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, <a href="#/references" role="doc-biblioref" onclick="">[3, p. 129]</a></span>:</p>
 <ul>
 <li>
 <span class="math inline">\(G\)</span> has a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> <span class="math inline">\(G'\)</span> <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere">almost everywhere</a> on <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span>, with respect to <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a>.</li>
@@ -438,7 +438,7 @@ H(t) = \begin{cases}
 <p><span class="proof-title"><em>Remark 1</em> (This theorem extends the Fundamental Theorem of Calculus). </span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- G is the function of the theorem that this remark is about. -->
-<p>The proof of <a href="#/thm-lebesgue-ftc" class="quarto-xref">Theorem&nbsp;1</a> needs <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measure</a> theory beyond these notes <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 31]</a></span>.</p>
+<p>The proof of <a href="#/thm-lebesgue-ftc" class="quarto-xref">Theorem&nbsp;1</a> needs <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measure</a> theory beyond these notes <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[1, pp. 413–416]</a></span>.</p>
 <p>The <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2">Fundamental Theorem of Calculus</a> integrates a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> that is defined and <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval">continuous on</a> the whole <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">interval</a>. <a href="#/thm-lebesgue-ftc" class="quarto-xref">Theorem&nbsp;1</a> also covers a derivative that is undefined or discontinuous in places, and it names the condition on <span class="math inline">\(G\)</span> that makes <a href="#/eq-lebesgue-ftc" class="quarto-xref">Equation&nbsp;5</a> hold.</p>
 </div>
 </section><section class="slide level2"><div id="exm-lebesgue-ftc-absolute-value" class="theorem example">
@@ -490,7 +490,7 @@ G(-1) + \int_{-1}^{x} G'(t)\,dt
 <p><span class="theorem-title"><strong>Example 3 (The Cantor function is not the integral of its derivative)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- C is the usual letter for the Cantor function, and t is a number in its domain. -->
-<p>The Cantor <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(C\)</span> on <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>, shown in <a href="#/fig-cantor-function" class="quarto-xref">Figure&nbsp;1</a>, has these properties <span class="citation" data-cites="wikipedia_cantor_function"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
+<p>The Cantor <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(C\)</span> on <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>, shown in <a href="#/fig-cantor-function" class="quarto-xref">Figure&nbsp;1</a>, has these properties <span class="citation" data-cites="billingsley1995probability wikipedia_cantor_function"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, Problem 31.2, p.&nbsp;416, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
 <ul>
 <li>It is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous">continuous</a> and <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-non-decreasing">non-decreasing</a>.</li>
 <li>It starts at <span class="math inline">\(C(0) = 0\)</span> and ends at <span class="math inline">\(C(1) = 1\)</span>.</li>
@@ -509,7 +509,7 @@ G(-1) + \int_{-1}^{x} G'(t)\,dt
 <span id="cb1-11"><a aria-label="11"></a></span>
 <span id="cb1-12"><a aria-label="12"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
 <span id="cb1-13"><a aria-label="13"></a>ax.plot(t_cf, height_cf, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb1-14"><a aria-label="14"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f00afb242d0&gt;]</span></span>
+<span id="cb1-14"><a aria-label="14"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fd8d4b842d0&gt;]</span></span>
 <span id="cb1-15"><a aria-label="15"></a>ax.set_xlabel(<span class="st">"input, t"</span>)</span>
 <span id="cb1-16"><a aria-label="16"></a><span class="co">#&gt; Text(0.5, 0, 'input, t')</span></span>
 <span id="cb1-17"><a aria-label="17"></a>ax.set_ylabel(<span class="st">"Cantor function, C(t)"</span>)</span>
@@ -589,7 +589,7 @@ C(0) + \int_0^1 C'(t)\,dt
 0, &amp; \text{otherwise}
 \end{cases}
 \tag{10}\]</span></span></p>
-<p>Here, <span class="math inline">\(\mathbb{f}\)</span> is a density in the sense of the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">Lebesgue integral</a>.</p>
+<p>Here, <span class="math inline">\(\mathbb{f}\)</span> is a density in the sense of the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">Lebesgue integral</a> <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, Theorem 31.8, p.&nbsp;414</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><em><span class="math inline">\(X\)</span> is a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a>.</em> Fix a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(x\)</span> and a number <span class="math inline">\(\varepsilon&gt; 0\)</span>. Let <span class="math inline">\(\delta\)</span> be the number that <a href="#/def-absolutely-continuous-function" class="quarto-xref">Definition&nbsp;1</a> gives for <span class="math inline">\(\varepsilon\)</span> and <span class="math inline">\(\mathbb{F}\)</span> on <span class="math inline">\(\mathopen{}\left[x- 1, x\right]\mathclose{}\)</span>. Choose <span class="math inline">\(\Delta&gt; 0\)</span> less than both <span class="math inline">\(\delta\)</span> and 1. Then:</p>
@@ -668,7 +668,7 @@ C(0) + \int_0^1 C'(t)\,dt
 \end{aligned}
 \tag{17}\]</span></span></p>
 <p>So <span class="math inline">\(\mathbb{F}\)</span> is <a href="#/def-absolutely-continuous-function">absolutely continuous</a> on every <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval">closed interval</a>.</p>
-<p><em>The <a href="./random-variables.html#def-pdf">density</a>.</em> The CDF has <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope">slope</a> 0 just before time 0 and slope <span class="math inline">\({\lambda}\)</span> just after it, so it has no <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> at 0 (see <a href="#/fig-cdf-absolutely-continuous" class="quarto-xref">Figure&nbsp;2</a>). At every other time, differentiating each piece gives:</p>
+<p><em>The <a href="./random-variables.html#def-pdf">density</a>.</em> At time 0, the CDF has <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope">slope</a> 0 on the left and slope <span class="math inline">\({\lambda}\)</span> on the right, so it has no <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> at 0 (see <a href="#/fig-cdf-absolutely-continuous" class="quarto-xref">Figure&nbsp;2</a>). At every other time, differentiating each piece gives:</p>
 <p><span id="eq-exm-cdf-absolutely-continuous-derivative"><span class="math display">\[
 \mathbb{F}'(t) = \begin{cases}
 {\lambda}\text{e}^{-{\lambda}t}, &amp; t &gt; 0 \\
@@ -693,17 +693,17 @@ C(0) + \int_0^1 C'(t)\,dt
 <span id="cb3-8"><a aria-label="8"></a>fig, (top, bottom) <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">4.5</span>), sharex<span class="op">=</span><span class="va">True</span>,</span>
 <span id="cb3-9"><a aria-label="9"></a>                                  layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
 <span id="cb3-10"><a aria-label="10"></a>top.plot(before_ac, [<span class="dv">0</span>, <span class="dv">0</span>], color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-11"><a aria-label="11"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f00afb5b750&gt;]</span></span>
+<span id="cb3-11"><a aria-label="11"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fd8d4baf750&gt;]</span></span>
 <span id="cb3-12"><a aria-label="12"></a>top.plot(after_ac, <span class="dv">1</span> <span class="op">-</span> slope_ac, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-13"><a aria-label="13"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f00afb5b890&gt;]</span></span>
+<span id="cb3-13"><a aria-label="13"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fd8d4baf890&gt;]</span></span>
 <span id="cb3-14"><a aria-label="14"></a>top.set_ylabel(<span class="st">"CDF, F(t)"</span>)</span>
 <span id="cb3-15"><a aria-label="15"></a><span class="co">#&gt; Text(0, 0.5, 'CDF, F(t)')</span></span>
 <span id="cb3-16"><a aria-label="16"></a>bottom.plot(before_ac, [<span class="dv">0</span>, <span class="dv">0</span>], color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-17"><a aria-label="17"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f00afb5b9d0&gt;]</span></span>
+<span id="cb3-17"><a aria-label="17"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fd8d4baf9d0&gt;]</span></span>
 <span id="cb3-18"><a aria-label="18"></a>bottom.plot(after_ac, slope_ac, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-19"><a aria-label="19"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f00afb5bb10&gt;]</span></span>
+<span id="cb3-19"><a aria-label="19"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fd8d4bafb10&gt;]</span></span>
 <span id="cb3-20"><a aria-label="20"></a>bottom.plot([<span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">1</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, markerfacecolor<span class="op">=</span><span class="st">"white"</span>)</span>
-<span id="cb3-21"><a aria-label="21"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f00afb5bc50&gt;]</span></span>
+<span id="cb3-21"><a aria-label="21"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fd8d4bafc50&gt;]</span></span>
 <span id="cb3-22"><a aria-label="22"></a>bottom.set_ylabel(<span class="st">"derivative, F'(t)"</span>)</span>
 <span id="cb3-23"><a aria-label="23"></a><span class="co">#&gt; Text(0, 0.5, "derivative, F'(t)")</span></span>
 <span id="cb3-24"><a aria-label="24"></a>bottom.set_xlabel(<span class="st">"time, t"</span>)</span>
@@ -794,18 +794,18 @@ Figure&nbsp;2: The <a href="./random-variables.html#def-cdf">CDF</a> of the <a h
 </div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
-<div id="ref-wikipedia_absolute_continuity" class="csl-entry" role="listitem">
+<div id="ref-billingsley1995probability" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">P. Billingsley, <em>Probability and measure</em>, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.</div>
+</div>
+<div id="ref-wikipedia_absolute_continuity" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Absolute continuity — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Absolute_continuity">https://en.wikipedia.org/wiki/Absolute_continuity</a>
 </div>
 </div>
 <div id="ref-athreya2006measure" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div>
-<div class="csl-right-inline">K. B. Athreya and S. N. Lahiri, <em>Measure theory and probability theory</em>. in Springer texts in statistics. New York: Springer, 2006. doi: <a href="https://doi.org/10.1007/978-0-387-35434-7">10.1007/978-0-387-35434-7</a>.</div>
-</div>
-<div id="ref-billingsley1995probability" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div>
-<div class="csl-right-inline">P. Billingsley, <em>Probability and measure</em>, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.</div>
+<div class="csl-right-inline">K. B. Athreya and S. N. Lahiri, <em>Measure theory and probability theory</em>. in Springer texts in statistics. New York: Springer, 2006. doi: <a href="https://doi.org/10.1007/978-0-387-35434-7">10.1007/978-0-387-35434-7</a>.</div>
 </div>
 <div id="ref-wikipedia_cantor_function" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[4] </div>
