@@ -21,7 +21,7 @@ $$
 \cdff{t} - \cdff{s}
 &= \ef{-\rate s} - \ef{-\rate t}
 && \text{(substitute } \cdf \text{)} \\
-&= \ef{-\rate s} \paren{1 - \ef{-\rate (t - s)}}
+&= \ef{-\rate s} \devof{1}{\ef{-\rate (t - s)}}
 && \text{(factor out } \ef{-\rate s} \text{)} \\
 &\le 1 - \ef{-\rate (t - s)}
 && \text{(} \ef{-\rate s} \le 1 \text{)} \\
