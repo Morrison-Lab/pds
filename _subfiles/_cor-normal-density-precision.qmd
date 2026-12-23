@@ -25,10 +25,10 @@ $$
 \ba
 \p(X = x)
 &= \frac{\precision^{1/2}}{(2\pi)^{1/2}} \ef{-\frac{1}{2} (x - \mean) \precision (x - \mean)}
-&& \text{(substitute into the precision form)} \\
+&& \text{(substitute into the concentration-matrix form)} \\
 &= \sqrt{\frac{\precision}{2\pi}} \ef{-\frac{\precision}{2} (x - \mean)^2}
 && \text{(simplify)}
 \ea
-$$
+$$ {#eq-normal-density-precision-derivation}
 
 :::
