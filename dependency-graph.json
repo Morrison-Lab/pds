@@ -44,6 +44,10 @@
      "title": "Expectation"
     },
     {
+     "page": "fubini-tonelli",
+     "title": "Fubini--Tonelli for expectations"
+    },
+    {
      "page": "entropy",
      "title": "Entropy and divergences"
     },
@@ -1743,7 +1747,7 @@
    "kind": "cor",
    "title": "With $h(x, y) = y$, the general definition gives ${\\E{Y \\mid X = x}}$",
    "external": false,
-   "position": 18
+   "position": 17
   },
   {
    "id": "pds/expectation#cor-cond-expectation-pmf-pdf",
@@ -1753,7 +1757,7 @@
    "kind": "cor",
    "title": "The conditional expectation of a discrete or continuous $Y$ is a sum or an integral",
    "external": false,
-   "position": 15
+   "position": 14
   },
   {
    "id": "pds/expectation#cor-expectation-pmf-pdf",
@@ -1766,16 +1770,6 @@
    "position": 2
   },
   {
-   "id": "pds/expectation#cor-fubini-joint",
-   "site": "pds",
-   "page": "expectation",
-   "div": "cor-fubini-joint",
-   "kind": "cor",
-   "title": "Joint-distribution form (without independence; corollary of Fubini--Tonelli)",
-   "external": false,
-   "position": 23
-  },
-  {
    "id": "pds/expectation#cor-linearity-affine",
    "site": "pds",
    "page": "expectation",
@@ -1783,7 +1777,7 @@
    "kind": "cor",
    "title": "Expectation of a linear function of one random variable",
    "external": false,
-   "position": 10
+   "position": 9
   },
   {
    "id": "pds/expectation#def-cond-expectation",
@@ -1793,7 +1787,7 @@
    "kind": "def",
    "title": "Conditional expectation",
    "external": false,
-   "position": 13
+   "position": 12
   },
   {
    "id": "pds/expectation#def-cond-expectation-function",
@@ -1803,7 +1797,7 @@
    "kind": "def",
    "title": "Conditional expectation function",
    "external": false,
-   "position": 16
+   "position": 15
   },
   {
    "id": "pds/expectation#def-cond-expectation-general",
@@ -1813,7 +1807,7 @@
    "kind": "def",
    "title": "Conditional expectation of a function of $X$ and $Y$",
    "external": false,
-   "position": 17
+   "position": 16
   },
   {
    "id": "pds/expectation#def-cond-mixed",
@@ -1823,7 +1817,7 @@
    "kind": "def",
    "title": "Conditional density: mixed case",
    "external": false,
-   "position": 14
+   "position": 13
   },
   {
    "id": "pds/expectation#def-expectation",
@@ -1843,7 +1837,7 @@
    "kind": "def",
    "title": "Expectation of a random matrix",
    "external": false,
-   "position": 7
+   "position": 6
   },
   {
    "id": "pds/expectation#lem-linearity-finite-sum",
@@ -1853,7 +1847,7 @@
    "kind": "lem",
    "title": "Linearity of expectation for finite sums",
    "external": false,
-   "position": 11
+   "position": 10
   },
   {
    "id": "pds/expectation#prp-mean-expectation",
@@ -1893,7 +1887,7 @@
    "kind": "thm",
    "title": "Linearity of conditional expectation",
    "external": false,
-   "position": 20
+   "position": 19
   },
   {
    "id": "pds/expectation#thm-cond-lotus",
@@ -1903,7 +1897,7 @@
    "kind": "thm",
    "title": "Conditional LOTUS, discrete case",
    "external": false,
-   "position": 19
+   "position": 18
   },
   {
    "id": "pds/expectation#thm-cond-pull-out",
@@ -1913,17 +1907,7 @@
    "kind": "thm",
    "title": "A function of $X$ factors out of a conditional expectation given $X$",
    "external": false,
-   "position": 21
-  },
-  {
-   "id": "pds/expectation#thm-conditional-lie",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-conditional-lie",
-   "kind": "thm",
-   "title": "Conditional law of iterated expectations",
-   "external": false,
-   "position": 25
+   "position": 20
   },
   {
    "id": "pds/expectation#thm-expectation-density",
@@ -1936,26 +1920,6 @@
    "position": 1
   },
   {
-   "id": "pds/expectation#thm-fubini-tonelli-measure",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-fubini-tonelli-measure",
-   "kind": "thm",
-   "title": "Fubini--Tonelli theorem, measure-theoretic form",
-   "external": false,
-   "position": 22
-  },
-  {
-   "id": "pds/expectation#thm-lie",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-lie",
-   "kind": "thm",
-   "title": "Law of iterated expectations",
-   "external": false,
-   "position": 24
-  },
-  {
    "id": "pds/expectation#thm-linearity-expectation",
    "site": "pds",
    "page": "expectation",
@@ -1963,7 +1927,7 @@
    "kind": "thm",
    "title": "Linearity of expectation",
    "external": false,
-   "position": 9
+   "position": 8
   },
   {
    "id": "pds/expectation#thm-lotus",
@@ -1973,7 +1937,7 @@
    "kind": "thm",
    "title": "Law of the Unconscious Statistician (LOTUS)",
    "external": false,
-   "position": 8
+   "position": 7
   },
   {
    "id": "pds/expectation#thm-sample-mean-expectation",
@@ -1983,17 +1947,57 @@
    "kind": "thm",
    "title": "The expectation of a sample mean",
    "external": false,
-   "position": 12
+   "position": 11
   },
   {
-   "id": "pds/expectation#thm-surv-mean",
+   "id": "pds/fubini-tonelli#cor-fubini-joint",
    "site": "pds",
-   "page": "expectation",
+   "page": "fubini-tonelli",
+   "div": "cor-fubini-joint",
+   "kind": "cor",
+   "title": "Joint-distribution form (without independence; corollary of Fubini--Tonelli)",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/fubini-tonelli#thm-conditional-lie",
+   "site": "pds",
+   "page": "fubini-tonelli",
+   "div": "thm-conditional-lie",
+   "kind": "thm",
+   "title": "Conditional law of iterated expectations",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/fubini-tonelli#thm-fubini-tonelli-measure",
+   "site": "pds",
+   "page": "fubini-tonelli",
+   "div": "thm-fubini-tonelli-measure",
+   "kind": "thm",
+   "title": "Fubini--Tonelli theorem, measure-theoretic form",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/fubini-tonelli#thm-lie",
+   "site": "pds",
+   "page": "fubini-tonelli",
+   "div": "thm-lie",
+   "kind": "thm",
+   "title": "Law of iterated expectations",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/fubini-tonelli#thm-surv-mean",
+   "site": "pds",
+   "page": "fubini-tonelli",
    "div": "thm-surv-mean",
    "kind": "thm",
    "title": "Expectation of time-to-event variables",
    "external": false,
-   "position": 6
+   "position": 4
   },
   {
    "id": "pds/independence#def-cident",
@@ -4577,7 +4581,7 @@
   ],
   [
    "pds/distributions#thm-nb",
-   "pds/expectation#thm-lie"
+   "pds/fubini-tonelli#thm-lie"
   ],
   [
    "pds/distributions#thm-nb",
@@ -4621,7 +4625,7 @@
   ],
   [
    "pds/distributions#thm-weibull-mean",
-   "pds/expectation#thm-surv-mean"
+   "pds/fubini-tonelli#thm-surv-mean"
   ],
   [
    "pds/entropy#cor-cross-entropy-entropy",
@@ -5448,18 +5452,6 @@
    "pds/random-variables#prp-pmf-density-counting"
   ],
   [
-   "pds/expectation#cor-fubini-joint",
-   "pds/expectation#def-cond-mixed"
-  ],
-  [
-   "pds/expectation#cor-fubini-joint",
-   "pds/expectation#thm-fubini-tonelli-measure"
-  ],
-  [
-   "pds/expectation#cor-fubini-joint",
-   "pds/random-variables#def-joint-density-mass"
-  ],
-  [
    "pds/expectation#cor-linearity-affine",
    "pds/expectation#thm-linearity-expectation"
   ],
@@ -5676,10 +5668,6 @@
    "pds/random-variables#def-random-variable"
   ],
   [
-   "pds/expectation#thm-fubini-tonelli-measure",
-   "mds/measures-measure-spaces#def-measure"
-  ],
-  [
    "pds/expectation#thm-linearity-expectation",
    "pds/expectation#thm-lotus"
   ],
@@ -5716,7 +5704,23 @@
    "pds/expectation#thm-linearity-expectation"
   ],
   [
-   "pds/expectation#thm-surv-mean",
+   "pds/fubini-tonelli#cor-fubini-joint",
+   "pds/expectation#def-cond-mixed"
+  ],
+  [
+   "pds/fubini-tonelli#cor-fubini-joint",
+   "pds/fubini-tonelli#thm-fubini-tonelli-measure"
+  ],
+  [
+   "pds/fubini-tonelli#cor-fubini-joint",
+   "pds/random-variables#def-joint-density-mass"
+  ],
+  [
+   "pds/fubini-tonelli#thm-fubini-tonelli-measure",
+   "mds/measures-measure-spaces#def-measure"
+  ],
+  [
+   "pds/fubini-tonelli#thm-surv-mean",
    "pds/random-variables#def-surv-fn"
   ],
   [
@@ -6265,7 +6269,7 @@
   ],
   [
    "pds/loss-risk#lem-cross-term-zero",
-   "pds/expectation#thm-lie"
+   "pds/fubini-tonelli#thm-lie"
   ],
   [
    "pds/loss-risk#lem-cross-term-zero",
@@ -8701,11 +8705,11 @@
   ],
   [
    "pds/variance-covariance#thm-indpt-uncorrelated",
-   "pds/expectation#cor-fubini-joint"
+   "pds/expectation#def-expectation"
   ],
   [
    "pds/variance-covariance#thm-indpt-uncorrelated",
-   "pds/expectation#def-expectation"
+   "pds/fubini-tonelli#cor-fubini-joint"
   ],
   [
    "pds/variance-covariance#thm-indpt-uncorrelated",

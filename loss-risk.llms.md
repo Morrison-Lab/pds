@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 11:28:50 (PST)
+Last modified: 2026-12-23 13:02:06 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -191,7 +191,7 @@ Last modified: 2026-12-23 11:28:50 (PST)
 >     {\mathbb{E}\mathopen{}\left[Y\mid X= 1\right]\mathclose{}}
 >     &= 4 \cdot 0.5 + 6 \cdot 0.5 \\
 >     &= 5
->     \end{aligned}$$ By [the law of iterated expectations](expectation.llms.md#thm-lie), the [marginal](random-variables.llms.md#def-marginal) [mean](expectation.llms.md#def-expectation) is: $$\begin{aligned}
+>     \end{aligned}$$ By [the law of iterated expectations](fubini-tonelli.llms.md#thm-lie), the [marginal](random-variables.llms.md#def-marginal) [mean](expectation.llms.md#def-expectation) is: $$\begin{aligned}
 >     {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 >     &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}\right]\mathclose{}} \\
 >     &= 1 \cdot 0.5 + 5 \cdot 0.5 \\
@@ -208,7 +208,7 @@ Last modified: 2026-12-23 11:28:50 (PST)
 >     &= {\mathopen{}\left(4 - 3\right)\mathclose{}}^{2} \cdot 0.5 + {\mathopen{}\left(6 - 3\right)\mathclose{}}^{2} \cdot 0.5 \\
 >     &= 1 \cdot 0.5 + 9 \cdot 0.5 \\
 >     &= 5
->     \end{aligned}$$ By [the law of iterated expectations](expectation.llms.md#thm-lie): $$\begin{aligned}
+>     \end{aligned}$$ By [the law of iterated expectations](fubini-tonelli.llms.md#thm-lie): $$\begin{aligned}
 >     {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- m_1\mathopen{}\left(X\right)\mathclose{}\right)\mathclose{}}^{2}\right]\mathclose{}}
 >     &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 3\right)\mathclose{}}^{2} \mid X\right]\mathclose{}}\right]\mathclose{}} \\
 >     &= 5 \cdot 0.5 + 5 \cdot 0.5 \\
@@ -225,7 +225,7 @@ Last modified: 2026-12-23 11:28:50 (PST)
 >     &= {\mathopen{}\left(4 - 4\right)\mathclose{}}^{2} \cdot 0.5 + {\mathopen{}\left(6 - 4\right)\mathclose{}}^{2} \cdot 0.5 \\
 >     &= 0 \cdot 0.5 + 4 \cdot 0.5 \\
 >     &= 2
->     \end{aligned}$$ By [the law of iterated expectations](expectation.llms.md#thm-lie): $$\begin{aligned}
+>     \end{aligned}$$ By [the law of iterated expectations](fubini-tonelli.llms.md#thm-lie): $$\begin{aligned}
 >     {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- m_2\mathopen{}\left(X\right)\mathclose{}\right)\mathclose{}}^{2}\right]\mathclose{}}
 >     &= 2 \cdot 0.5 + 2 \cdot 0.5 \\
 >     &= 2
@@ -241,7 +241,7 @@ Last modified: 2026-12-23 11:28:50 (PST)
 >     &= {\mathopen{}\left(4 - 5\right)\mathclose{}}^{2} \cdot 0.5 + {\mathopen{}\left(6 - 5\right)\mathclose{}}^{2} \cdot 0.5 \\
 >     &= 1 \cdot 0.5 + 1 \cdot 0.5 \\
 >     &= 1
->     \end{aligned}$$ By [the law of iterated expectations](expectation.llms.md#thm-lie): $$\begin{aligned}
+>     \end{aligned}$$ By [the law of iterated expectations](fubini-tonelli.llms.md#thm-lie): $$\begin{aligned}
 >     {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {m^*\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 >     &= 1 \cdot 0.5 + 1 \cdot 0.5 \\
 >     &= 1
@@ -359,7 +359,7 @@ Last modified: 2026-12-23 11:28:50 (PST)
 > && \text{(evaluate)}
 > \end{aligned}$$
 >
-> By [the law of iterated expectations](expectation.llms.md#thm-lie):
+> By [the law of iterated expectations](fubini-tonelli.llms.md#thm-lie):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}\right]\mathclose{}}

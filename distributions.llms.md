@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 11:28:50 (PST)
+Last modified: 2026-12-23 13:02:06 (PST)
 
 > **NOTE:**
 >
@@ -676,7 +676,7 @@ print(plot2)
 > && (\text{rearrange into the form of the definition})
 > \end{aligned}$$
 >
-> Then, by the [law of iterated expectations](expectation.llms.md#thm-lie) and the [law of total variance](variance-covariance.llms.md#thm-total-variance), using
+> Then, by the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie) and the [law of total variance](variance-covariance.llms.md#thm-total-variance), using
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y \mid \Lambda\right]\mathclose{}} &= \operatorname{Var}(Y \mid \Lambda) \\
@@ -1036,7 +1036,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> *Proof*. For the mean, use the [survival-function formula for the mean](expectation.llms.md#thm-surv-mean) and substitute $u = {\lambda}t^\alpha$, so that $t = (u/{\lambda})^{1/\alpha}$ and $dt = \frac{1}{\alpha}{\lambda}^{-1/\alpha} u^{1/\alpha- 1}\,du$:
+> *Proof*. For the mean, use the [survival-function formula for the mean](fubini-tonelli.llms.md#thm-surv-mean) and substitute $u = {\lambda}t^\alpha$, so that $t = (u/{\lambda})^{1/\alpha}$ and $dt = \frac{1}{\alpha}{\lambda}^{-1/\alpha} u^{1/\alpha- 1}\,du$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
