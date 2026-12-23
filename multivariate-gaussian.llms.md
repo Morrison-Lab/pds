@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 08:29:45 (PST)
+Last modified: 2026-12-23 08:50:51 (PST)
 
 > **NOTE:**
 >
@@ -565,9 +565,7 @@ Last modified: 2026-12-23 08:29:45 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (A bivariate Gaussian density from its concentration matrix)**
->
-> Take the [Gaussian](#def-mvn) vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathbf{\Sigma}\right)\mathclose{}$ of [Example 1](#exm-mvn-bivariate), with $\mathbf{\Sigma} = \begin{pmatrix}1 & 0.8 \\ 0.8 & 1\end{pmatrix}$. By [Example 8](#exm-precision-matrix-inverse) with $\rho = 0.8$, its [concentration matrix](variance-covariance.llms.md#def-precision-matrix) is
+> **Example 10 (A bivariate Gaussian density from its concentration matrix)** Take the [Gaussian](#def-mvn) vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathbf{\Sigma}\right)\mathclose{}$ of [Example 1](#exm-mvn-bivariate), with $\mathbf{\Sigma} = \begin{pmatrix}1 & 0.8 \\ 0.8 & 1\end{pmatrix}$. By [Example 8](#exm-precision-matrix-inverse) with $\rho = 0.8$, its [concentration matrix](variance-covariance.llms.md#def-precision-matrix) is
 >
 > $$\mathbf{K}= \frac{1}{0.36} \begin{pmatrix}1 & -0.8 \\ -0.8 & 1\end{pmatrix},
 > \tag{13}$$
@@ -588,12 +586,75 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > $$\begin{aligned}
 > {\mathbb{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
 > &= \frac{(1 / 0.36)^{1/2}}{2\pi} \text{e}^{-\frac{1}{2} \cdot\frac{10}{9}}
-> && \text{(substitute into the precision form)} \\
+> && \text{(substitute into the concentration-matrix form)} \\
 > &= \frac{1}{0.6 \cdot 2\pi} \text{e}^{-\frac{5}{9}}
 > && \text{(simplify)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{15}$$
 >
 > which is about 0.152. At $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ the [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) is $0$, and the density is $1 / (0.6 \cdot 2\pi)$, the peak value that [Example 1](#exm-mvn-bivariate) found from $\mathbf{\Sigma}$. Written with the concentration matrix, the density needs no [matrix inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse), because $\mathbf{K}$ appears in the density as it is.
+>
+> [Figure 3](#fig-mvn-density-precision) draws this density in two ways. [Figure 3 (a)](#fig-mvn-density-precision-contour) marks $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1)}^{\top}$ on contours of this density. [Figure 3 (b)](#fig-mvn-density-precision-surface) shows the density as a surface.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > mdp_grid_values <- seq(-3, 3, length.out = 121)
+> > mdp_density_grid <-
+> >   tidyr::expand_grid(x1 = mdp_grid_values, x2 = mdp_grid_values) |>
+> >   dplyr::mutate(
+> >     quad_form = (x1^2 - 1.6 * x1 * x2 + x2^2) / 0.36,
+> >     exponent = -quad_form / 2,
+> >     density = exp(exponent) / (0.6 * 2 * pi)
+> >   )
+> > mdp_points_used <- dplyr::tribble(
+> >   ~x1, ~x2,
+> >   0, 0,
+> >   1, 1
+> > )
+> >
+> > mdp_density_grid |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x1, y = x2) +
+> >   ggplot2::geom_contour(mapping = ggplot2::aes(z = density)) +
+> >   ggplot2::geom_point(data = mdp_points_used, size = 3, color = "#D55E00") +
+> >   ggplot2::coord_equal()
+> > ```
+> >
+> > [![Elliptical contours stretched along a rising diagonal, with one point marked at the center and another at (1, 1).](multivariate-gaussian_files/figure-html/mvn-density-precision-contour-plot-1.png)](multivariate-gaussian_files/figure-html/mvn-density-precision-contour-plot-1.png "Figure 3 (a): Contours, with both marks")
+> >
+> > \(a\) Contours, with both marks
+> >
+> > Show code
+> >
+> > ``` downlit
+> > mdp_x2_count <- length(mdp_grid_values)
+> > mdp_axis_names <- names(mdp_density_grid)
+> > # expand_grid() varies x2 fastest, so each matrix row holds one x1 value
+> > mdp_density_matrix <- matrix(
+> >   mdp_density_grid$density, ncol = mdp_x2_count, byrow = TRUE
+> > )
+> > mdp_kept <- seq(1, mdp_x2_count, by = 3)
+> > mdp_axis <- mdp_grid_values[mdp_kept]
+> > mdp_heights <- mdp_density_matrix[mdp_kept, mdp_kept]
+> > mdp_height_name <- mdp_axis_names[mdp_axis_names == "density"]
+> > persp(
+> >   mdp_axis, mdp_axis, mdp_heights,
+> >   theta = -45, phi = 25,
+> >   col = "#9CC3E4", border = "#0072B2",
+> >   xlab = mdp_axis_names[[1]], ylab = mdp_axis_names[[2]],
+> >   zlab = mdp_height_name,
+> >   ticktype = "detailed"
+> > )
+> > ```
+> >
+> > [![Surface plot of the density: a single bell-shaped peak of height about 0.265 at the center, stretched along the rising diagonal.](multivariate-gaussian_files/figure-html/mvn-density-precision-surface-plot-1.png)](multivariate-gaussian_files/figure-html/mvn-density-precision-surface-plot-1.png "Figure 3 (b): Surface")
+> >
+> > \(b\) Surface
+> >
+> > Figure 3: Contours and surface of the [density](random-variables.llms.md#def-pdf)
 
 > **NOTE:**
 >
@@ -608,10 +669,11 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > $$\begin{aligned}
 > \mathbb{p}(X = x)
 > &= \frac{\kappa^{1/2}}{(2\pi)^{1/2}} \text{e}^{-\frac{1}{2} (x - \mu) \kappa(x - \mu)}
-> && \text{(substitute into the precision form)} \\
+> && \text{(substitute into the concentration-matrix form)} \\
 > &= \sqrt{\frac{\kappa}{2\pi}} \text{e}^{-\frac{\kappa}{2} (x - \mu)^2}
 > && \text{(simplify)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{16}$$
 
 > **NOTE:**
 >
@@ -636,7 +698,7 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > $$\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ij} = 0
 > \iff
 > X_i \perp\!\!\!\perp X_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-ij}.
-> \tag{15}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -651,7 +713,7 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}$ have ${\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right]\mathclose{}} = \mathbf{0}$ and [concentration matrix](variance-covariance.llms.md#def-precision-matrix)
 >
 > $$\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \begin{pmatrix}2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2\end{pmatrix}.
-> \tag{16}$$
+> \tag{18}$$
 >
 > By [Theorem 6](#thm-precision-matrix-inverse), the [variance matrix](variance-covariance.llms.md#def-cov-vec-x) is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of this [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix),
 >
@@ -678,7 +740,7 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > The $(1, 2)$ element is 0, so by [Theorem 10](#thm-vcov-zero-indpt), $X_1$ and $X_2$ are [independent](independence.llms.md#def-indpt). By [Theorem 6](#thm-precision-matrix-inverse), the [concentration matrix](variance-covariance.llms.md#def-precision-matrix) is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of this [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix),
 >
 > $$\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \begin{pmatrix}3/2 & 1/2 & -1 \\ 1/2 & 3/2 & -1 \\ -1 & -1 & 2\end{pmatrix},
-> \tag{17}$$
+> \tag{19}$$
 >
 > which one can check by multiplying the two matrices to get $\mathbf{I}_3$. Its $(1, 2)$ element is $1/2 \ne 0$, so by [Theorem 9](#thm-precision-zero-cind), $X_1$ and $X_2$ are not [conditionally independent given](independence.llms.md#def-cind-continuous) $X_3$. So a zero in the [variance matrix](variance-covariance.llms.md#def-cov-vec-x) does not give a zero in the concentration matrix. [Example 12](#exm-precision-zero-cind) shows the reverse case: a zero in the concentration matrix, with a nonzero [covariance](variance-covariance.llms.md#def-cov).
 
@@ -694,7 +756,7 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > **Theorem 11 (The partial correlation is a scaled off-diagonal element of the concentration matrix)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}$ be a [Gaussian](#def-mvn) vector with at least two elements ($p \ge 2$), and let $i$ and $j$ be two different indices ($i \ne j$). Then the [partial correlation](#def-partial-correlation) of $X_i$ and $X_j$ given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-ij}$ is
 >
 > $$\frac{-\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ij}}{\sqrt{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii}\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{jj}}},
-> \tag{18}$$
+> \tag{20}$$
 >
 > where $\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})$ is the [concentration matrix](variance-covariance.llms.md#def-precision-matrix) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$.
 
@@ -713,7 +775,7 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > &= \frac{c_{ij}}{\sqrt{v_i v_j}},
 > && \text{(cancel } d > 0 \text{)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{21}$$
 >
 > which is the [partial correlation](#def-partial-correlation) of $X_i$ and $X_j$.
 
@@ -724,14 +786,14 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}$ be the [Gaussian](random-variables.llms.md#def-normal) vector of [Example 12](#exm-precision-zero-cind), with
 >
 > $$\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \begin{pmatrix}2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2\end{pmatrix}.
-> \tag{20}$$
+> \tag{22}$$
 >
 > By [Theorem 11](#thm-partial-correlation-precision), the [partial correlation](#def-partial-correlation) of $X_1$ and $X_2$ given $X_3$ is
 >
 > $$\frac{-\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{12}}{\sqrt{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{11}\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{22}}}
 > = \frac{1}{\sqrt{2 \cdot 2}}
 > = \frac{1}{2},
-> \tag{21}$$
+> \tag{23}$$
 >
 > and the partial correlation of $X_1$ and $X_3$ given $X_2$ is $-0 / \sqrt{2 \cdot 2} = 0$, as [Theorem 9](#thm-precision-zero-cind) says for a zero element, although their [correlation](variance-covariance.llms.md#def-correlation) is not zero.
 
@@ -741,7 +803,7 @@ Last modified: 2026-12-23 08:29:45 (PST)
 >
 > $${{\mathbb{E}\mathopen{}\left[X_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-i}\right]\mathclose{}}}
 > = \mu_i - \sum_{j \ne i} \frac{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ij}}{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii}} {\mathopen{}\left(x_j - \mu_j\right)\mathclose{}},
-> \tag{22}$$
+> \tag{24}$$
 >
 > and ${{\operatorname{Var}\mathopen{}\left(X_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-i}\right)\mathclose{}}} = 1 / \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii}$, where $\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})$ is the [concentration matrix](variance-covariance.llms.md#def-precision-matrix) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$.
 
@@ -768,12 +830,12 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > &= -\frac{\mathbf{\Omega}_{21}}{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii}}.
 > && \text{(} \mathbf{S} = 1 / \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii} \text{)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{25}$$
 >
 > The elements of $\mathbf{\Omega}_{21}$ are $\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ij}$ for $j \ne i$, so the conditional mean is
 >
 > $$\mu_i - \sum_{j \ne i} \frac{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ij}}{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii}} {\mathopen{}\left(x_j - \mu_j\right)\mathclose{}}.
-> \tag{24}$$
+> \tag{26}$$
 
 > **NOTE:**
 >
@@ -782,7 +844,7 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}$ be the [Gaussian](random-variables.llms.md#def-normal) vector of [Example 12](#exm-precision-zero-cind), with ${\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right]\mathclose{}} = \mathbf{0}$ and
 >
 > $$\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \begin{pmatrix}2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2\end{pmatrix}.
-> \tag{25}$$
+> \tag{27}$$
 >
 > By [Theorem 12](#thm-conditional-mean-precision) with $i = 2$, using the second row of the [concentration matrix](variance-covariance.llms.md#def-precision-matrix),
 >
@@ -803,7 +865,7 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > {\mathopen{}\left(2 \pi\right)\mathclose{}}^{np/ 2} {\det\mathopen{}\left(\mathbf{V}\right)\mathclose{}}^{n/ 2} {\det\mathopen{}\left(\mathbf{U}\right)\mathclose{}}^{p/ 2}
 > },
 > \quad \mathbf{x}\in \mathbb{R}^{n\times p}
-> \tag{26}$$
+> \tag{28}$$
 >
 > where:
 >
@@ -815,7 +877,7 @@ Last modified: 2026-12-23 08:29:45 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (A matrix Gaussian matrix with one column is a multivariate Gaussian vector)** Let $p= 1$, so $\mathbf{X}$, $\mathbf{x}$, and $\mathbf{M}$ are $n\times 1$ [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), that is, [column vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), and let $\mathbf{V}= \begin{pmatrix}1\end{pmatrix}$, the $1 \times 1$ [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix). Then ${\mathbf{V}^{-1}} = \begin{pmatrix}1\end{pmatrix}$ and ${\det\mathopen{}\left(\mathbf{V}\right)\mathclose{}} = 1$. The [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form) ${{\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}}^{\top} {\mathbf{U}^{-1}} {\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}$ is a $1 \times 1$ matrix. The [trace](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace) of a $1 \times 1$ matrix is its one entry. That entry is the [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) $\Delta(\mathbf{x})^2$ from $\mathbf{x}$ to $\mathbf{M}$ with respect to $\mathbf{U}$. So [Equation 26](#eq-matrix-gaussian-density) becomes:
+> **Example 16 (A matrix Gaussian matrix with one column is a multivariate Gaussian vector)** Let $p= 1$, so $\mathbf{X}$, $\mathbf{x}$, and $\mathbf{M}$ are $n\times 1$ [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), that is, [column vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), and let $\mathbf{V}= \begin{pmatrix}1\end{pmatrix}$, the $1 \times 1$ [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix). Then ${\mathbf{V}^{-1}} = \begin{pmatrix}1\end{pmatrix}$ and ${\det\mathopen{}\left(\mathbf{V}\right)\mathclose{}} = 1$. The [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form) ${{\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}}^{\top} {\mathbf{U}^{-1}} {\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}$ is a $1 \times 1$ matrix. The [trace](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace) of a $1 \times 1$ matrix is its one entry. That entry is the [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) $\Delta(\mathbf{x})^2$ from $\mathbf{x}$ to $\mathbf{M}$ with respect to $\mathbf{U}$. So [Equation 28](#eq-matrix-gaussian-density) becomes:
 >
 > $$\begin{aligned}
 > \mathbb{p}(\mathbf{X}= \mathbf{x})
@@ -847,7 +909,7 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > \text{e}^{-\frac{\Delta(\mathbf{x})^2}{2}}
 > && \text{(squared Mahalanobis distance)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{29}$$
 >
 > which is the [multivariate Gaussian density](#def-mvn) of [Equation 5](#eq-mvn-density-expanded) with $n$ entries, mean $\mathbf{M}$, and [variance](variance-covariance.llms.md#def-cov-vec-x) $\mathbf{U}$. So $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbf{U}, \begin{pmatrix}1\end{pmatrix}\right)\mathclose{}}$ exactly when $\mathbf{X}$ has the [multivariate Gaussian distribution](#def-mvn) $\operatorname{N}_{n}\mathopen{}\left(\mathbf{M}, \mathbf{U}\right)\mathclose{}$.
 >
@@ -858,9 +920,9 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > \mathbf{M}&= \begin{pmatrix}0 \\ 0\end{pmatrix} \\
 > \mathbf{U}&= \begin{pmatrix}1 & 0.5 \\ 0.5 & 2\end{pmatrix}
 > \end{aligned}
-> \tag{28}$$
+> \tag{30}$$
 >
-> Each draw of $\mathbf{X}$ is then a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) in the plane. [Figure 3](#fig-matrix-gaussian-one-column) plots 500 draws. The cloud is centered at the origin, spreads more along the vertical axis, where the variance is 2, than along the horizontal axis, where it is 1, and tilts upward, because the [covariance](variance-covariance.llms.md#def-cov) $0.5$ of the two entries is positive.
+> Each draw of $\mathbf{X}$ is then a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) in the plane. [Figure 4](#fig-matrix-gaussian-one-column) plots 500 draws. The cloud is centered at the origin, spreads more along the vertical axis, where the variance is 2, than along the horizontal axis, where it is 1, and tilts upward, because the [covariance](variance-covariance.llms.md#def-cov) $0.5$ of the two entries is positive.
 >
 > Show code
 >
@@ -889,13 +951,13 @@ Last modified: 2026-12-23 08:29:45 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A scatter plot of 500 points centered at the origin, taller than wide, and tilted so that points with a larger first entry tend to have a larger second entry.](multivariate-gaussian_files/figure-html/fig-matrix-gaussian-one-column-1.png)](multivariate-gaussian_files/figure-html/fig-matrix-gaussian-one-column-1.png "Figure 3: 500 draws of a 2 by 1 matrix Gaussian matrix with one column")
+> > [![A scatter plot of 500 points centered at the origin, taller than wide, and tilted so that points with a larger first entry tend to have a larger second entry.](multivariate-gaussian_files/figure-html/fig-matrix-gaussian-one-column-1.png)](multivariate-gaussian_files/figure-html/fig-matrix-gaussian-one-column-1.png "Figure 4: 500 draws of a 2 by 1 matrix Gaussian matrix with one column")
 > >
-> > Figure 3: 500 draws of a 2 by 1 matrix Gaussian matrix with one column
+> > Figure 4: 500 draws of a 2 by 1 matrix Gaussian matrix with one column
 
 > **NOTE:**
 >
-> **Exercise 1 (The trace in the matrix Gaussian density splits by rows)** Let $\mathbf{x}$ and $\mathbf{M}$ be $n\times p$ [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), let ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1}^{\top}, \ldots, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_{n}}^{\top}$ be the [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of $\mathbf{x}- \mathbf{M}$, and let $\mathbf{V}$ be a $p\times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). Take the [row covariance](#def-matrix-gaussian) to be the $n\times n$ [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix) $\mathbb{I}_{n}$, so that the [trace](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace) in [Equation 26](#eq-matrix-gaussian-density) is ${\operatorname{tr}\mathopen{}\left({\mathbf{V}^{-1}} {{\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}}^{\top} {\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}\right)\mathclose{}}$.
+> **Exercise 1 (The trace in the matrix Gaussian density splits by rows)** Let $\mathbf{x}$ and $\mathbf{M}$ be $n\times p$ [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), let ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1}^{\top}, \ldots, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_{n}}^{\top}$ be the [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of $\mathbf{x}- \mathbf{M}$, and let $\mathbf{V}$ be a $p\times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). Take the [row covariance](#def-matrix-gaussian) to be the $n\times n$ [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix) $\mathbb{I}_{n}$, so that the [trace](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace) in [Equation 28](#eq-matrix-gaussian-density) is ${\operatorname{tr}\mathopen{}\left({\mathbf{V}^{-1}} {{\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}}^{\top} {\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}\right)\mathclose{}}$.
 >
 > Show that this trace equals ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1}^{\top} {\mathbf{V}^{-1}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1 + \cdots + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_{n}}^{\top} {\mathbf{V}^{-1}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_{n}$, the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of one [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form) for each row.
 >
@@ -909,9 +971,9 @@ Last modified: 2026-12-23 08:29:45 (PST)
 >
 > $${{\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}}^{\top} {\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}
 > = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1}^{\top} + \cdots + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_{n} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_{n}}^{\top}
-> \tag{29}$$
+> \tag{31}$$
 >
-> Substituting [Equation 29](#eq-matrix-gaussian-cross-product-rows) in the first step:
+> Substituting [Equation 31](#eq-matrix-gaussian-cross-product-rows) in the first step:
 >
 > $$\begin{aligned}
 > {\operatorname{tr}\mathopen{}\left({\mathbf{V}^{-1}} {{\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}}^{\top} {\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}\right)\mathclose{}}
@@ -928,7 +990,7 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1}^{\top} {\mathbf{V}^{-1}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1 + \cdots + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_{n}}^{\top} {\mathbf{V}^{-1}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_{n}
 > && \text{(quadratic form)}
 > \end{aligned}
-> \tag{30}$$
+> \tag{32}$$
 >
 > The step marked “distribute” [distributes](https://morrison-lab.github.io/mds/algebra-sums.html#def-distributive) the [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) over the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation). The step marked “trace of a sum” rests on the entries: each [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of a sum of [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) is the sum of their diagonal entries. So the sum of the diagonal entries of a sum is the sum of the [traces](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace). The step marked “trace of an outer product” applies [the trace of an outer product](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-outer-product-trace) to the outer product of ${\mathbf{V}^{-1}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1$, and likewise for each other row. The step marked “symmetry” swaps the two [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of each [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product). The step marked “quadratic form” writes each dot product as a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form).
 
@@ -939,13 +1001,13 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_1 \sim \operatorname{N}_{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1, \mathbf{V}\right)\mathclose{},
 > \quad \ldots, \quad
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{n} \sim \operatorname{N}_{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_{n}, \mathbf{V}\right)\mathclose{}
-> \tag{31}$$
+> \tag{33}$$
 
 > **NOTE:**
 >
 > *Proof*. Let $\mathbf{x}$ be an $n\times p$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1}^{\top}, \ldots, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{n}}^{\top}$. Then the rows of $\mathbf{x}- \mathbf{M}$ are the [transposes](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose) of ${\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right)\mathclose{}}, \ldots, {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{n} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_{n}\right)\mathclose{}}$. For each row, let $\Delta_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1), \ldots, \Delta_{n}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{n})$ be the [Mahalanobis distances](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1$, and so on, with respect to $\mathbf{V}$. Then $\Delta_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)^2 = {{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right)\mathclose{}}}^{\top} {\mathbf{V}^{-1}} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right)\mathclose{}}$, and so on.
 >
-> The [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix) is diagonal with [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) 1. So [the determinant of a diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-diagonal) gives ${\det\mathopen{}\left(\mathbb{I}_{n}\right)\mathclose{}} = 1$, and ${\mathbb{I}_{n}^{-1}} = \mathbb{I}_{n}$. Substitute the determinant and the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) into [Equation 26](#eq-matrix-gaussian-density) with $\mathbf{U}= \mathbb{I}_{n}$. Substitute also the [trace](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace) that [Exercise 1](#exr-matrix-gaussian-rows) computes in [Equation 30](#eq-matrix-gaussian-trace-rows). The step marked “power of a power” writes each [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) with [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) $n/ 2$ or $np/ 2$ as $n$ equal factors: ${\mathopen{}\left(2 \pi\right)\mathclose{}}^{np/ 2} = {\mathopen{}\left(2 \pi\right)\mathclose{}}^{p/ 2} \cdots {\mathopen{}\left(2 \pi\right)\mathclose{}}^{p/ 2}$, and likewise for ${\det\mathopen{}\left(\mathbf{V}\right)\mathclose{}}^{n/ 2}$. The step marked “product of fractions” matches each factor of the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) with one of the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator):
+> The [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix) is diagonal with [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) 1. So [the determinant of a diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-diagonal) gives ${\det\mathopen{}\left(\mathbb{I}_{n}\right)\mathclose{}} = 1$, and ${\mathbb{I}_{n}^{-1}} = \mathbb{I}_{n}$. Substitute the determinant and the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) into [Equation 28](#eq-matrix-gaussian-density) with $\mathbf{U}= \mathbb{I}_{n}$. Substitute also the [trace](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-trace) that [Exercise 1](#exr-matrix-gaussian-rows) computes in [Equation 32](#eq-matrix-gaussian-trace-rows). The step marked “power of a power” writes each [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) with [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) $n/ 2$ or $np/ 2$ as $n$ equal factors: ${\mathopen{}\left(2 \pi\right)\mathclose{}}^{np/ 2} = {\mathopen{}\left(2 \pi\right)\mathclose{}}^{p/ 2} \cdots {\mathopen{}\left(2 \pi\right)\mathclose{}}^{p/ 2}$, and likewise for ${\det\mathopen{}\left(\mathbf{V}\right)\mathclose{}}^{n/ 2}$. The step marked “product of fractions” matches each factor of the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) with one of the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator):
 >
 > $$\begin{aligned}
 > \mathbb{p}(\mathbf{X}= \mathbf{x})
@@ -972,13 +1034,13 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > \frac{\text{e}^{-\frac{1}{2} \Delta_{n}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{n})^2}}{{\mathopen{}\left(2 \pi\right)\mathclose{}}^{p/ 2} {\det\mathopen{}\left(\mathbf{V}\right)\mathclose{}}^{1 / 2}}
 > && \text{(product of fractions)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{34}$$
 >
-> By [Equation 5](#eq-mvn-density-expanded), the first factor is the [density](random-variables.llms.md#def-pdf) of $\operatorname{N}_{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1, \mathbf{V}\right)\mathclose{}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1$, and so on for each row. So the density of ${\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{n}, \mathbf{V}\right)\mathclose{}}$ is the product of the densities in [Equation 31](#eq-matrix-gaussian-indpt-rows).
+> By [Equation 5](#eq-mvn-density-expanded), the first factor is the [density](random-variables.llms.md#def-pdf) of $\operatorname{N}_{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1, \mathbf{V}\right)\mathclose{}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1$, and so on for each row. So the density of ${\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{n}, \mathbf{V}\right)\mathclose{}}$ is the product of the densities in [Equation 33](#eq-matrix-gaussian-indpt-rows).
 >
-> Suppose $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{n}, \mathbf{V}\right)\mathclose{}}$. Then the [joint density](random-variables.llms.md#def-joint-pdf) of the rows factors into those densities. Apply [the factorization theorem for densities](independence.llms.md#thm-indpt-density) to the $n$ rows as [random vectors](random-vectors.llms.md#def-random-vector). It shows that the rows are [independent](independence.llms.md#def-indpt) with the [distributions](random-variables.llms.md#def-distribution) in [Equation 31](#eq-matrix-gaussian-indpt-rows).
+> Suppose $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{n}, \mathbf{V}\right)\mathclose{}}$. Then the [joint density](random-variables.llms.md#def-joint-pdf) of the rows factors into those densities. Apply [the factorization theorem for densities](independence.llms.md#thm-indpt-density) to the $n$ rows as [random vectors](random-vectors.llms.md#def-random-vector). It shows that the rows are [independent](independence.llms.md#def-indpt) with the [distributions](random-variables.llms.md#def-distribution) in [Equation 33](#eq-matrix-gaussian-indpt-rows).
 >
-> Conversely, suppose the rows are independent with those distributions. By the same theorem, their joint density is the product of their densities. By [Equation 32](#eq-matrix-gaussian-product-of-rows), that product is the [matrix Gaussian density](#def-matrix-gaussian).
+> Conversely, suppose the rows are independent with those distributions. By the same theorem, their joint density is the product of their densities. By [Equation 34](#eq-matrix-gaussian-product-of-rows), that product is the [matrix Gaussian density](#def-matrix-gaussian).
 
 > **NOTE:**
 >
@@ -990,9 +1052,9 @@ Last modified: 2026-12-23 08:29:45 (PST)
 > \mathbf{M}&= \mathbf{0}_{300 \times 2} \\
 > \mathbf{V}&= \begin{pmatrix}1 & -0.6 \\ -0.6 & 1\end{pmatrix}
 > \end{aligned}
-> \tag{33}$$
+> \tag{35}$$
 >
-> By [Theorem 13](#thm-matrix-gaussian-indpt-rows), one draw of $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{300}, \mathbf{V}\right)\mathclose{}}$ is 300 [independent](independence.llms.md#def-indpt) rows, each from $\operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathbf{V}\right)\mathclose{}$. [Figure 4](#fig-matrix-gaussian-indpt-rows) plots the rows of one draw, one [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) per row. Unlike [Figure 3](#fig-matrix-gaussian-one-column), where each point is a whole draw of a matrix, here the whole cloud is one draw. The cloud tilts downward, because the [covariance](variance-covariance.llms.md#def-cov) $-0.6$ of the two columns is negative.
+> By [Theorem 13](#thm-matrix-gaussian-indpt-rows), one draw of $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{300}, \mathbf{V}\right)\mathclose{}}$ is 300 [independent](independence.llms.md#def-indpt) rows, each from $\operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathbf{V}\right)\mathclose{}$. [Figure 5](#fig-matrix-gaussian-indpt-rows) plots the rows of one draw, one [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) per row. Unlike [Figure 4](#fig-matrix-gaussian-one-column), where each point is a whole draw of a matrix, here the whole cloud is one draw. The cloud tilts downward, because the [covariance](variance-covariance.llms.md#def-cov) $-0.6$ of the two columns is negative.
 >
 > Show code
 >
@@ -1021,9 +1083,9 @@ Last modified: 2026-12-23 08:29:45 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A scatter plot of 300 points centered at the origin, about as tall as wide, and tilted so that points with a larger first column entry tend to have a smaller second column entry.](multivariate-gaussian_files/figure-html/fig-matrix-gaussian-indpt-rows-1.png)](multivariate-gaussian_files/figure-html/fig-matrix-gaussian-indpt-rows-1.png "Figure 4: The 300 rows of one draw of a 300 by 2 matrix Gaussian matrix with identity row covariance")
+> > [![A scatter plot of 300 points centered at the origin, about as tall as wide, and tilted so that points with a larger first column entry tend to have a smaller second column entry.](multivariate-gaussian_files/figure-html/fig-matrix-gaussian-indpt-rows-1.png)](multivariate-gaussian_files/figure-html/fig-matrix-gaussian-indpt-rows-1.png "Figure 5: The 300 rows of one draw of a 300 by 2 matrix Gaussian matrix with identity row covariance")
 > >
-> > Figure 4: The 300 rows of one draw of a 300 by 2 matrix Gaussian matrix with identity row covariance
+> > Figure 5: The 300 rows of one draw of a 300 by 2 matrix Gaussian matrix with identity row covariance
 >
 > [Multivariate linear regression](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-multivariate-regression) assumes this [distribution](random-variables.llms.md#def-distribution), with [identity](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix) [row covariance](#def-matrix-gaussian), for the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) matrix, one row per [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
 
