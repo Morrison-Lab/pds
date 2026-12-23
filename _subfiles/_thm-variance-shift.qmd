@@ -2,7 +2,7 @@
 #### The variance of a random variable is unchanged by adding a constant
 
 Let $X$ be a [random variable](random-variables.qmd#def-random-variable) whose [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has an [expected value](expectation.qmd#def-expectation) less than $\infty$ ($\E{X^2} < \infty$),
-and let $c$ be a [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function).
+and let $c$ be a [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function).
 Then the [variance](#def-variance) of $X + c$ equals the variance of $X$: <!-- check-term-links: allow: equality of two real numbers, which no notes repo defines, since mds defines only matrix equality -->
 
 $$\Var{X + c} = \Var{X}$$ {#eq-variance-shift}
@@ -13,7 +13,7 @@ $$\Var{X + c} = \Var{X}$$ {#eq-variance-shift}
 
 The [population mean](expectation.qmd#def-expectation) of $X + c$ is $\E{X} + c$,
 by [linearity of expectation](expectation.qmd#cor-linearity-affine) with $a = 1$,
-so the [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) cancels from the [deviation from the mean](#def-deviation-pop-mean):
+so the [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) cancels from the [deviation from the mean](#def-deviation-pop-mean):
 
 $$
 \ba

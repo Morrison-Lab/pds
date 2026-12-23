@@ -12,6 +12,6 @@ $$
 \ea
 $$ {#eq-js-divergence-one-sided}
 
-The [Jensen--Shannon divergence](#def-js-divergence) is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), although $\kldivf{p}{q} = \infty$.
+The [Jensen--Shannon divergence](#def-js-divergence) is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), although $\kldivf{p}{q} = \infty$.
 
 :::

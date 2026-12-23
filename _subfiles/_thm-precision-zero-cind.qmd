@@ -4,7 +4,7 @@
 Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ be a [Gaussian](#def-mvn) vector with at least two elements ($p \ge 2$),
 and let $i$ and $j$ be two different indices ($i \ne j$).
 The $(i, j)$ element of the [concentration matrix](variance-covariance.qmd#def-precision-matrix) $\concmat(\vX)$ is zero
-[if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) $X_i$ and $X_j$ are [conditionally independent given the continuous random vector](independence.qmd#def-cind-continuous) $\vX_{-ij}$,
+[if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $X_i$ and $X_j$ are [conditionally independent given the continuous random vector](independence.qmd#def-cind-continuous) $\vX_{-ij}$,
 that is, $\vX$ without its $i$th and $j$th elements:
 
 $$

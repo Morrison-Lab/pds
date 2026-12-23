@@ -38,9 +38,9 @@ The last step regroups a possibly infinite sum,
 which is valid because $\E{g(X)}$ is defined only when the sum converges absolutely.
 
 We prove the case of a [continuous random variable](random-variables.qmd#def-continuous-rv) $X$
-and a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $g$ that is strictly increasing
+and a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ that is strictly increasing
 and continuously [differentiable on](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $\rangef{X}$,
-with [inverse function](https://morrison-lab.github.io/mcs/functions.html#def-inverse-function) $h = \inv{g}$.
+with [inverse function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) $h = \inv{g}$.
 Let $Y = g(X)$.
 Because $g$ is strictly increasing,
 $\{Y \le y\} = \{X \le h(y)\}$,

@@ -15,7 +15,7 @@ $$ {#eq-expectation-density}
 
 ::: proof
 
-Let $A$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) for which $\set{X \in A}$ is an [event](probability-basics.qmd#def-event).
+Let $A$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) for which $\set{X \in A}$ is an [event](probability-basics.qmd#def-event).
 The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the [distribution](random-variables.qmd#def-distribution) is $\Pr(X \in A)$,
 and so is its integral against $f_X \, d\measure$,
 because $f_X$ is a [density](random-variables.qmd#def-density-measure):
@@ -31,7 +31,7 @@ $$
 $$ {#eq-expectation-density-indicator}
 
 Integrals are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit),
-so they agree for every non-negative [function](https://morrison-lab.github.io/mcs/functions.html#def-function),
+so they agree for every non-negative [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function),
 and in particular for $x^{+}$ and $x^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $x$.
 Taking $\abs{x} = x^{+} + x^{-}$ shows that one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does,
 and taking $x = x^{+} - x^{-}$ gives @eq-expectation-density.

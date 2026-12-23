@@ -21,7 +21,7 @@ $$
 \ea
 $$ {#eq-indpt-functions-dice}
 
-This [event](probability-basics.qmd#def-event) holds $6$ of the $36$ [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) of rolls
+This [event](probability-basics.qmd#def-event) holds $6$ of the $36$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls
 (@fig-indpt-functions).
 The first three steps work for the other three pairs of values too,
 with the set $\set{1, 3, 5}$ for $\fnRvar_1 = 0$

@@ -8,7 +8,7 @@ and let $X_1$ indicate that it is American
 and $X_2$ indicate that it has four cylinders.
 By @thm-indpt-pmf,
 $X_1 \ind X_2$
-[if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff)
+[if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff)
 the [joint PMF](random-variables.qmd#def-joint-pmf) factors:
 $\P(X_1 = x_1, X_2 = x_2) = \P(X_1 = x_1)\,\P(X_2 = x_2)$
 for every pair of values $(x_1, x_2)$.

@@ -1,7 +1,7 @@
 ::: {#rem-expectation-generalizes-population-mean}
 #### The expectation extends the population mean to populations without a finite size
 
-Group the units of a [finite](https://morrison-lab.github.io/mcs/functions.html#def-finite-set) population by their values,
+Group the units of a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) population by their values,
 as in the proof of @prp-population-mean-expectation,
 so that $n_y$ of the $n$ units have value $y$.
 Then the [population mean](#def-expectation) is
@@ -17,7 +17,7 @@ that relative frequency is the [probability mass function](random-variables.qmd#
 $\P(Y = y) = n_y / n$.
 
 The [expectation of a discrete random variable](#cor-expectation-pmf-pdf)
-keeps the [formula](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-closed-form-expression)
+keeps the [formula](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression)
 but replaces the relative frequencies with [probabilities](probability-basics.qmd#def-probability):
 $\E{X} = \sum_{x} x \cd \P(X = x)$.
 That version no longer needs a population size $n$ to divide by.

@@ -1,14 +1,14 @@
 ::: {.remark .notes}
 
 When $\samplespace$ is uncountable, such as an interval of real numbers,
-only the subsets in a designated [$\sigma$-algebra](https://morrison-lab.github.io/mds/measures.html#def-sigma-algebra) $\mathscr{S}$ on $\samplespace$
+only the subsets in a designated [$\sigma$-algebra](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#def-sigma-algebra) $\mathscr{S}$ on $\samplespace$
 count as events
 (some sources call a $\sigma$-algebra a **Borel field** [@CaseBerg01, Def. 1.2.1]);
 every set that arises in these notes is in $\mathscr{S}$.
-When $\samplespace$ is [finite](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) or [countably infinite](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countably-infinite),
+When $\samplespace$ is [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) or [countably infinite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countably-infinite),
 every subset of $\samplespace$ can be an event,
 because the collection of all subsets of $\samplespace$ is a $\sigma$-algebra
-([all subsets form a $\sigma$-algebra](https://morrison-lab.github.io/mds/measures.html#thm-power-set-sigma-algebra)),
-as in [$\sigma$-algebras for die rolls](https://morrison-lab.github.io/mds/measures.html#exm-sigma-algebra).
+([all subsets form a $\sigma$-algebra](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#thm-power-set-sigma-algebra)),
+as in [$\sigma$-algebras for die rolls](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#exm-sigma-algebra).
 
 :::

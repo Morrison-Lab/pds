@@ -2,7 +2,7 @@
 #### Jensen--Shannon divergence
 
 Let $p$ and $q$ be in $\pmfset{K}$,
-the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [probability mass functions](random-variables.qmd#def-pmf) on $\set{1, \ldots, K}$,
+the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [probability mass functions](random-variables.qmd#def-pmf) on $\set{1, \ldots, K}$,
 and let $m \in \pmfset{K}$ be their [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean),
 with $m_k = \tfrac{1}{2} \paren{p_k + q_k}$ for each $k$.
 The **Jensen--Shannon divergence** of $p$ and $q$

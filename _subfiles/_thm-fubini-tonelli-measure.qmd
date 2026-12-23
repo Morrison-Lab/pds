@@ -2,7 +2,7 @@
 
 #### Fubini--Tonelli theorem, measure-theoretic form
 
-Let $\measure_1$ and $\measure_2$ be $\sigma$-finite [measures](https://morrison-lab.github.io/mds/measures.html#def-measure)
+Let $\measure_1$ and $\measure_2$ be $\sigma$-finite [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure)
 on $\sigma$-algebras of subsets of sets $S_1$ and $S_2$,
 and let $f$ be a measurable function on $S_1 \times S_2$.
 If either

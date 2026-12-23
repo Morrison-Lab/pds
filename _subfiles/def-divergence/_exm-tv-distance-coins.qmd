@@ -2,7 +2,7 @@
 #### Total variation distance between two coins
 
 Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of @exm-divergence-kl.
-The [events](probability-basics.qmd#def-event) are the four [subsets](https://morrison-lab.github.io/mcs/sets.html#def-subset) of $\set{1, 2}$,
+The [events](probability-basics.qmd#def-event) are the four [subsets](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of $\set{1, 2}$,
 and the difference between their [probabilities](probability-basics.qmd#def-probability) under $p$ and under $q$ is:
 
 - **No [outcome](probability-basics.qmd#def-experiment-outcome), $A = \emptyset$:** $\abs{0 - 0} = 0$.

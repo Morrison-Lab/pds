@@ -2,7 +2,7 @@
 #### Loss function
 
 A **loss function** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\loss$
-from [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(\outvar, \eoutvar)$
+from [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(\outvar, \eoutvar)$
 of an [observed value](random-variables.qmd#def-realization) $\outvar \in \Outspace$ of the [random variable](random-variables.qmd#def-random-variable) being predicted
 and a [prediction](#def-prediction) $\eoutvar \in \Predspace$ of it,
 to $[0, \infty)$,

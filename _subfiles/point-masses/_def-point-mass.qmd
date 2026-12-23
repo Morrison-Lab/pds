@@ -1,7 +1,7 @@
 :::{#def-point-mass}
 #### Point mass, Dirac measure
 
-Let $\masspt$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers).
+Let $\masspt$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
 The **point mass** at $\masspt$,
 or **Dirac measure** at $\masspt$,
 is the [distribution](random-variables.qmd#def-distribution)

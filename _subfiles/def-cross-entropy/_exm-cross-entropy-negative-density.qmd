@@ -3,8 +3,8 @@
 
 The proof of @thm-cross-entropy-discrete-nonnegative uses $q(x) \le 1$,
 which holds for a [mass function](random-variables.qmd#def-pmf) but not for a [density](random-variables.qmd#def-pdf).
-For a [counterexample](https://morrison-lab.github.io/mcs/proof-writing.html#def-counterexample),
-halve the [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) in @exm-cross-entropy-continuous:
+For a [counterexample](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-counterexample),
+halve the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) in @exm-cross-entropy-continuous:
 let $p(x) = 2$ and $q(x) = 8x$ for $x \in (0, \tfrac{1}{2})$.
 Both $p$ and $q$ are densities,
 since $\int_0^{1/2} 2 \, dx = 1$ and $\int_0^{1/2} 8x \, dx = 4 \cd \paren{\tfrac{1}{2}}^2 = 1$.
