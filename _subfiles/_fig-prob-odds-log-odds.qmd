@@ -1,24 +1,26 @@
 ::: {#fig-prob-odds-log-odds}
 
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The letter A names a generic event, as in the probability, odds and log-odds definitions. -->
 <!-- check-equation-labels: allow: the figure div already numbers and anchors this diagram -->
 $$
-\pi
+\prob
 \overbrace{
 \underbrace{
-\underset{\xleftarrow[\frac{\odds}{1 + \odds}]{}}{\xrightarrow{\frac{\pi}{1 - \pi}}}
+\underset{\xleftarrow[\frac{\odds}{1 + \odds}]{}}{\xrightarrow{\frac{\prob}{1 - \prob}}}
 \odds
 \underset{\xleftarrow[\expf{\logodds}]{}}{\xrightarrow{\logf{\odds}}}
 }_{\expitf{\logodds}}
-}^{\logitf{\pi}}
+}^{\logitf{\prob}}
 \logodds
 $$
 
-The [probability](#def-probability) $\pi = \P(A)$, [odds](#def-odds) $\odds$, and [log-odds](#def-log-odds) $\logodds$ of an [event](#def-event) $A$.
+The [probability](#def-probability) $\prob = \P(A)$, [odds](#def-odds) $\odds$, and [log-odds](#def-log-odds) $\logodds$ of an [event](#def-event) $A$.
 The upper arrows convert each quantity into the next,
 and the lower arrows convert back.
-Composing the two upper arrows gives the [logit](#def-log-odds), which takes $\pi$ to $\logodds$;
-composing the two lower arrows gives the
+Composing the two upper arrows gives the [logit](#def-log-odds), which takes $\prob$ to $\logodds$.
+Composing the two lower arrows gives the
 [expit](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function),
-also called the logistic function, which takes $\logodds$ back to $\pi$.
+also called the logistic function, which takes $\logodds$ back to $\prob$.
 
 :::
