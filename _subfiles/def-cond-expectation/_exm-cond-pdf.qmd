@@ -106,7 +106,8 @@ on its side at $x = `r x0`$, over the data.
 #| fig-cap: "Conditional density of birthweight at 40 weeks, over the data"
 #| fig-alt: >-
 #|   Scatter plot of birthweight against gestational age with a rising line.
-#|   A bell curve drawn sideways at 40 weeks peaks where it meets the line.
+#|   A bell curve drawn sideways from the 40-week line reaches farthest
+#|   at the height where the rising line crosses 40 weeks.
 #| code-fold: true
 # the curve's height is rescaled to span 1.5 weeks, so that it can be seen
 wt_min <- cond_mean - 4 * cond_sd
