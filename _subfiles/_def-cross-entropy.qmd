@@ -20,168 +20,168 @@ the cross-entropy is infinite when $\P(q(X) = 0) > 0$.
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exr-cross-entropy-numeric-pmf.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exr-cross-entropy-numeric-pmf.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_sol-cross-entropy-numeric-pmf.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_sol-cross-entropy-numeric-pmf.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exr-cross-entropy-numeric-expectation.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exr-cross-entropy-numeric-expectation.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_sol-cross-entropy-numeric-expectation.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_sol-cross-entropy-numeric-expectation.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exr-cross-entropy-numeric-definition.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exr-cross-entropy-numeric-definition.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_sol-cross-entropy-numeric-definition.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_sol-cross-entropy-numeric-definition.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exr-cross-entropy-numeric-definition-compare.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exr-cross-entropy-numeric-definition-compare.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_sol-cross-entropy-numeric-definition-compare.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_sol-cross-entropy-numeric-definition-compare.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exr-cross-entropy-general-sum.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exr-cross-entropy-general-sum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_sol-cross-entropy-general-sum.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_sol-cross-entropy-general-sum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exr-cross-entropy-infinite-expectation.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exr-cross-entropy-infinite-expectation.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_sol-cross-entropy-infinite-expectation.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_sol-cross-entropy-infinite-expectation.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exr-cross-entropy-infinite-expectation-mean.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exr-cross-entropy-infinite-expectation-mean.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_sol-cross-entropy-infinite-expectation-mean.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_sol-cross-entropy-infinite-expectation-mean.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_thm-cross-entropy-discrete.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_thm-cross-entropy-discrete.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_thm-cross-entropy-continuous.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_thm-cross-entropy-continuous.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exm-cross-entropy-continuous.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exm-cross-entropy-continuous.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_thm-cross-entropy-discrete-nonnegative.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_thm-cross-entropy-discrete-nonnegative.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exm-cross-entropy-negative-density.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exm-cross-entropy-negative-density.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exr-cross-entropy-numeric-self.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exr-cross-entropy-numeric-self.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_sol-cross-entropy-numeric-self.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_sol-cross-entropy-numeric-self.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exr-cross-entropy-numeric-entropy.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exr-cross-entropy-numeric-entropy.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_sol-cross-entropy-numeric-entropy.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_sol-cross-entropy-numeric-entropy.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exr-cross-entropy-numeric-entropy-compare.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exr-cross-entropy-numeric-entropy-compare.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_sol-cross-entropy-numeric-entropy-compare.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_sol-cross-entropy-numeric-entropy-compare.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exr-cross-entropy-general-self.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exr-cross-entropy-general-self.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_sol-cross-entropy-general-self.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_sol-cross-entropy-general-self.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_cor-cross-entropy-entropy.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_cor-cross-entropy-entropy.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_rem-cross-entropy-expected-surprisal.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_rem-cross-entropy-expected-surprisal.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_def-log-likelihood-ratio.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_def-log-likelihood-ratio.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exm-log-likelihood-ratio-coins.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exm-log-likelihood-ratio-coins.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_prp-log-likelihood-ratio-surprisal.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_prp-log-likelihood-ratio-surprisal.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exm-log-likelihood-ratio-surprisal-coins.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exm-log-likelihood-ratio-surprisal-coins.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_def-kl-divergence.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_def-kl-divergence.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_thm-kl-divergence-cross-entropy.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_thm-kl-divergence-cross-entropy.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_thm-kl-divergence-discrete.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_thm-kl-divergence-discrete.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_thm-kl-divergence-nonnegative.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_thm-kl-divergence-nonnegative.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_rem-kl-asymmetric.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_rem-kl-asymmetric.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exm-cross-entropy.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exm-cross-entropy.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_thm-cross-entropy-asymmetric.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_thm-cross-entropy-asymmetric.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_exm-cross-entropy-asymmetric.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_exm-cross-entropy-asymmetric.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-cross-entropy/_rem-cross-entropy-source.qmd >}}
+{{< include /pds/_subfiles/def-cross-entropy/_rem-cross-entropy-source.qmd >}}

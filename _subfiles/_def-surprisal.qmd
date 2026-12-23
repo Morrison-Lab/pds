@@ -22,16 +22,16 @@ The notation leaves the [probability mass function](random-variables.qmd#def-pmf
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-surprisal/_exm-surprisal-coin.qmd >}}
+{{< include /pds/_subfiles/def-surprisal/_exm-surprisal-coin.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-surprisal/_rem-surprisal-rarity.qmd >}}
+{{< include /pds/_subfiles/def-surprisal/_rem-surprisal-rarity.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-surprisal/_def-surprisal-continuous.qmd >}}
+{{< include /pds/_subfiles/def-surprisal/_def-surprisal-continuous.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/def-surprisal/_exm-surprisal-uniform.qmd >}}
+{{< include /pds/_subfiles/def-surprisal/_exm-surprisal-uniform.qmd >}}

@@ -10,7 +10,7 @@ divided by the width of that interval,
 as that width shrinks to 0
 [@wikipedia_failure_rate]:
 
-{{< include pds/_subfiles/_eq-def-hazard.qmd >}}
+{{< include /pds/_subfiles/_eq-def-hazard.qmd >}}
 
 :::
 

@@ -28,6 +28,9 @@ Some key results are listed here, organized by topic:
 - [Random variables](random-variables.qmd):
   PMF, PDF, CDF, quantile function,
   and survival, hazard, and cumulative hazard functions
+- [Absolute continuity](absolute-continuity.qmd): <!-- check-title-references: allow -->
+  the [fundamental theorem of Lebesgue integral calculus](absolute-continuity.qmd#thm-lebesgue-ftc),
+  and [densities from absolutely continuous CDFs](absolute-continuity.qmd#cor-cdf-absolutely-continuous)
 - [Independence](independence.qmd):
   independence, conditional independence, and (conditionally) IID random variables
 - [Expectation](expectation.qmd):

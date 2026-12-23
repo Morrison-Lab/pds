@@ -35,6 +35,6 @@ The density is a bell-shaped surface over the $(x_1, x_2)$ plane (@fig-mvn-bivar
 Because $\matr{\covmat}_{12} = 0.8 > 0$,
 the surface is stretched along the line $x_2 = x_1$.
 
-{{< include pds/_subfiles/_fig-mvn-bivariate-3d.qmd >}}
+{{< include /pds/_subfiles/_fig-mvn-bivariate-3d.qmd >}}
 
 :::

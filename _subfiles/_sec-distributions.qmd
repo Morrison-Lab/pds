@@ -1,72 +1,72 @@
-{{< include pds/_subfiles/_rem-distribution-tables-notes.qmd >}}
+{{< include /pds/_subfiles/_rem-distribution-tables-notes.qmd >}}
 
-{{< include pds/_subfiles/_tbl-outcome-distns.qmd >}}
+{{< include /pds/_subfiles/_tbl-outcome-distns.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_tbl-test-stat-distns.qmd >}}
+{{< include /pds/_subfiles/_tbl-test-stat-distns.qmd >}}
 
 {{< slidebreak >}}
 
 # The Bernoulli distribution {#sec-bern-dist}
 
-{{< include pds/_subfiles/_exm-bernoulli.qmd >}}
+{{< include /pds/_subfiles/_exm-bernoulli.qmd >}}
 
 {{< slidebreak >}}
 
 # The binomial distribution {#sec-binomial-dist}
 
-{{< include pds/_subfiles/_def-binomial.qmd >}}
+{{< include /pds/_subfiles/_def-binomial.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-binomial-pmf.qmd >}}
+{{< include /pds/_subfiles/_exm-binomial-pmf.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-binomial-not.qmd >}}
+{{< include /pds/_subfiles/_exm-binomial-not.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-binomial-sum-bernoulli.qmd >}}
+{{< include /pds/_subfiles/_thm-binomial-sum-bernoulli.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-binomial-sum-bernoulli.qmd >}}
+{{< include /pds/_subfiles/_exm-binomial-sum-bernoulli.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-binomial-moments.qmd >}}
+{{< include /pds/_subfiles/_thm-binomial-moments.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-binomial-moments.qmd >}}
+{{< include /pds/_subfiles/_exm-binomial-moments.qmd >}}
 
 {{< slidebreak >}}
 
 # The Poisson distribution {#sec-poisson-dist}
 
-{{< include pds/_subfiles/_def-poisson.qmd >}}
+{{< include /pds/_subfiles/_def-poisson.qmd >}}
 
-{{< include pds/_subfiles/_rem-poisson-notes.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_exr-range-poisson.qmd >}}
+{{< include /pds/_subfiles/_rem-poisson-notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_sol-range-poisson.qmd >}}
+{{< include /pds/_subfiles/_exr-range-poisson.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-cdf-pois.qmd >}}
+{{< include /pds/_subfiles/_sol-range-poisson.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-cdf-pois.qmd >}}
+{{< include /pds/_subfiles/_thm-cdf-pois.qmd >}}
 
-{{< include pds/_subfiles/_rem-cdf-pois-notes.qmd >}}
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/_exm-cdf-pois.qmd >}}
+
+{{< include /pds/_subfiles/_rem-cdf-pois-notes.qmd >}}
 
 {{< slidebreak >}}
 
@@ -127,182 +127,182 @@ print(plot2)
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exr-pois-dist-funs.qmd >}}
+{{< include /pds/_subfiles/_exr-pois-dist-funs.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_sol-pois-dist-funs.qmd >}}
+{{< include /pds/_subfiles/_sol-pois-dist-funs.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-poisson-properties.qmd >}}
+{{< include /pds/_subfiles/_thm-poisson-properties.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-poisson-mode.qmd >}}
+{{< include /pds/_subfiles/_thm-poisson-mode.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-poisson-properties.qmd >}}
+{{< include /pds/_subfiles/_exm-poisson-properties.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_def-exposure.qmd >}}
+{{< include /pds/_subfiles/_def-exposure.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exr-exposure-magnitude.qmd >}}
+{{< include /pds/_subfiles/_exr-exposure-magnitude.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_sol-exposure-magnitude.qmd >}}
+{{< include /pds/_subfiles/_sol-exposure-magnitude.qmd >}}
 
-{{< include pds/_subfiles/_rem-exposure-notes.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_def-event-rate.qmd >}}
-
-{{< include pds/_subfiles/_rem-event-rate-notes.qmd >}}
+{{< include /pds/_subfiles/_rem-exposure-notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-mean-vs-event-rate.qmd >}}
+{{< include /pds/_subfiles/_def-event-rate.qmd >}}
+
+{{< include /pds/_subfiles/_rem-event-rate-notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-mean-vs-event-rate.qmd >}}
+{{< include /pds/_subfiles/_thm-mean-vs-event-rate.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-non-exposed.qmd >}}
-
-{{< include pds/_subfiles/_rem-non-exposed-notes.qmd >}}
+{{< include /pds/_subfiles/_exm-mean-vs-event-rate.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-non-exposed.qmd >}}
+{{< include /pds/_subfiles/_thm-non-exposed.qmd >}}
+
+{{< include /pds/_subfiles/_rem-non-exposed-notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_callout-zero-exposure.qmd >}}
+{{< include /pds/_subfiles/_exm-non-exposed.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-exposure-log-scale.qmd >}}
+{{< include /pds/_subfiles/_callout-zero-exposure.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-exposure-log-scale.qmd >}}
+{{< include /pds/_subfiles/_thm-exposure-log-scale.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_def-offset.qmd >}}
-
-{{< include pds/_subfiles/_rem-offset-notes.qmd >}}
+{{< include /pds/_subfiles/_exm-exposure-log-scale.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-offset.qmd >}}
+{{< include /pds/_subfiles/_def-offset.qmd >}}
+
+{{< include /pds/_subfiles/_rem-offset-notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-sum-pois.qmd >}}
+{{< include /pds/_subfiles/_exm-offset.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-sum-pois.qmd >}}
+{{< include /pds/_subfiles/_thm-sum-pois.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/_exm-sum-pois.qmd >}}
 
 {{< slidebreak >}}
 
 # The Negative-Binomial distribution {#sec-nb-dist}
 
-{{< include pds/_subfiles/_def-nb.qmd >}}
+{{< include /pds/_subfiles/_def-nb.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-nb-poisson-limit.qmd >}}
+{{< include /pds/_subfiles/_thm-nb-poisson-limit.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-nb.qmd >}}
+{{< include /pds/_subfiles/_thm-nb.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-nb.qmd >}}
+{{< include /pds/_subfiles/_exm-nb.qmd >}}
 
 {{< slidebreak >}}
 
 # The Laplace distribution {#sec-laplace}
 
-{{< include pds/_subfiles/_def-laplace.qmd >}}
+{{< include /pds/_subfiles/_def-laplace.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-laplace-density.qmd >}}
+{{< include /pds/_subfiles/_exm-laplace-density.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-laplace-moments.qmd >}}
+{{< include /pds/_subfiles/_thm-laplace-moments.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-laplace-vs-normal.qmd >}}
+{{< include /pds/_subfiles/_exm-laplace-vs-normal.qmd >}}
 
 {{< slidebreak >}}
 
 # The gamma distribution {#sec-gamma-dist}
 
-{{< include pds/_subfiles/_def-gamma.qmd >}}
+{{< include /pds/_subfiles/_def-gamma.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-gamma.qmd >}}
+{{< include /pds/_subfiles/_exm-gamma.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-gamma-moments.qmd >}}
+{{< include /pds/_subfiles/_thm-gamma-moments.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_cor-gamma-mean.qmd >}}
+{{< include /pds/_subfiles/_cor-gamma-mean.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_cor-gamma-variance.qmd >}}
+{{< include /pds/_subfiles/_cor-gamma-variance.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_cor-gamma-exponential.qmd >}}
+{{< include /pds/_subfiles/_cor-gamma-exponential.qmd >}}
 
 {{< slidebreak >}}
 
 # Weibull distribution {#sec-weibull}
 
-{{< include pds/_subfiles/_def-weibull.qmd >}}
+{{< include /pds/_subfiles/_def-weibull.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-weibull.qmd >}}
+{{< include /pds/_subfiles/_thm-weibull.qmd >}}
 
-{{< include pds/_subfiles/_rem-weibull-notes.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_thm-weibull-mean.qmd >}}
+{{< include /pds/_subfiles/_rem-weibull-notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_cor-weibull-exponential.qmd >}}
+{{< include /pds/_subfiles/_thm-weibull-mean.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_cor-weibull-hazard-monotone.qmd >}}
-
-{{< include pds/_subfiles/_rem-weibull-hazard-notes.qmd >}}
+{{< include /pds/_subfiles/_cor-weibull-exponential.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-weibull.qmd >}}
+{{< include /pds/_subfiles/_cor-weibull-hazard-monotone.qmd >}}
+
+{{< include /pds/_subfiles/_rem-weibull-hazard-notes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/_exm-weibull.qmd >}}
 
 {{< slidebreak >}}

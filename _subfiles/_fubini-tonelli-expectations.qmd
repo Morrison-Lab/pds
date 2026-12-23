@@ -1,54 +1,54 @@
-{{< include pds/_subfiles/_thm-fubini-tonelli-measure.qmd >}}
+{{< include /pds/_subfiles/_thm-fubini-tonelli-measure.qmd >}}
 
-{{< include pds/_subfiles/_rem-fubini-tonelli-measure.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_cor-fubini-joint.qmd >}}
+{{< include /pds/_subfiles/_rem-fubini-tonelli-measure.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-fubini-prob.qmd >}}
+{{< include /pds/_subfiles/_cor-fubini-joint.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-fubini-prob-fail.qmd >}}
+{{< include /pds/_subfiles/_exm-fubini-prob.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exm-fubini-joint.qmd >}}
+{{< include /pds/_subfiles/_exm-fubini-prob-fail.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-lie.qmd >}}
+{{< include /pds/_subfiles/_exm-fubini-joint.qmd >}}
 
-{{< include pds/_subfiles/_rem-lie-notes.qmd >}}
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/_thm-lie.qmd >}}
+
+{{< include /pds/_subfiles/_rem-lie-notes.qmd >}}
 
 ```{r}
 #| include: false
 reticulate::py_require(c("numpy", "pandas"))
 ```
 
-{{< include pds/_subfiles/_exm-lie-auto.qmd >}}
+{{< include /pds/_subfiles/_exm-lie-auto.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_thm-conditional-lie.qmd >}}
+{{< include /pds/_subfiles/_thm-conditional-lie.qmd >}}
 
-{{< include pds/_subfiles/_rem-conditional-lie-notes.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_exm-lie.qmd >}}
+{{< include /pds/_subfiles/_rem-conditional-lie-notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exr-fubini-joint-disc-infinite.qmd >}}
+{{< include /pds/_subfiles/_exm-lie.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exr-fubini-joint-mixed.qmd >}}
+{{< include /pds/_subfiles/_exr-fubini-joint-disc-infinite.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_exr-fubini-joint-mixed-infinite.qmd >}}
+{{< include /pds/_subfiles/_exr-fubini-joint-mixed.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/_exr-fubini-joint-mixed-infinite.qmd >}}

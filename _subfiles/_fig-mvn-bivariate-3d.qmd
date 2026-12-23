@@ -1,6 +1,6 @@
 :::{#fig-mvn-bivariate-3d}
 
-{{< include pds/_subfiles/_fig-mvn-bivariate-3d-widget.qmd >}}
+{{< include /pds/_subfiles/_fig-mvn-bivariate-3d-widget.qmd >}}
 
 ```{r}
 #| label: mvn-bivariate-3d-static
