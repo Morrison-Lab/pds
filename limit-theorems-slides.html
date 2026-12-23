@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 06:47:46 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 06:00:18 (PST)</p>
 </section><section id="sec-clt" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The Central Limit Theorem</h2>
 </section><section class="slide level2"><div class="proof remark">
@@ -935,7 +935,7 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 &amp;&amp; \text{(} e^{a + b} = e^{a} e^{b} \text{)}
 \end{aligned}
 \]</span></span></p>
-<p>The factors are functions of independent random variables, so they are independent, and the expectation of a product of independent random variables is the product of their expectations (the <a href="./variance-covariance.html#thm-indpt-uncorrelated">expectation of a product of independent variables</a>, applied one factor at a time). Then apply <a href="#/lem-hoeffding" class="quarto-xref">Lemma&nbsp;1</a> to each factor:</p>
+<p>Each factor is a function of one of the <a href="./independence.html#def-indpt">independent</a> random variables, so <a href="./independence.html#thm-indpt-functions">the factors are independent</a>. The <a href="./variance-covariance.html#thm-indpt-uncorrelated">expectation of a product of two independent random variables</a> is the product of their <a href="./expectation.html#def-expectation">expectations</a>. Apply that result one factor at a time: the product of the factors so far and the next factor are <a href="./independence.html#thm-indpt-groups">functions of separate groups of independent random variables</a>, so they are independent. That result covers <a href="./independence.html#rem-indpt-groups">variables that are not discrete</a> too. Then apply <a href="#/lem-hoeffding" class="quarto-xref">Lemma&nbsp;1</a> to each factor:</p>
 <p><span id="eqn-b8139b26" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[e^{sn({{\bar{X}}_{n}} - \mu)}\right]\mathclose{}}

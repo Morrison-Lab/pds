@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 06:47:46 (PST)
+Last modified: 2026-12-23 06:00:18 (PST)
 
 # 1 The Central Limit Theorem
 
@@ -564,7 +564,7 @@ Last modified: 2026-12-22 06:47:46 (PST)
 > && \text{(} e^{a + b} = e^{a} e^{b} \text{)}
 > \end{aligned}$$
 >
-> The factors are functions of independent random variables, so they are independent, and the expectation of a product of independent random variables is the product of their expectations (the [expectation of a product of independent variables](variance-covariance.llms.md#thm-indpt-uncorrelated), applied one factor at a time). Then apply [Lemma 1](#lem-hoeffding) to each factor:
+> Each factor is a function of one of the [independent](independence.llms.md#def-indpt) random variables, so [the factors are independent](independence.llms.md#thm-indpt-functions). The [expectation of a product of two independent random variables](variance-covariance.llms.md#thm-indpt-uncorrelated) is the product of their [expectations](expectation.llms.md#def-expectation). Apply that result one factor at a time: the product of the factors so far and the next factor are [functions of separate groups of independent random variables](independence.llms.md#thm-indpt-groups), so they are independent. That result covers [variables that are not discrete](independence.llms.md#rem-indpt-groups) too. Then apply [Lemma 1](#lem-hoeffding) to each factor:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[e^{sn({{\bar{X}}_{n}} - \mu)}\right]\mathclose{}}
