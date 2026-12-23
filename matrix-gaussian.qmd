@@ -36,6 +36,22 @@ format:
 
 {{< include pds/_subfiles/_exm-matrix-gaussian-indpt-rows.qmd >}}
 
+# Vectorization {#sec-matrix-gaussian-vec}
+
+{{< include pds/_subfiles/_exr-matrix-gaussian-vec.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_sol-matrix-gaussian-vec.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-matrix-gaussian-vec.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-matrix-gaussian-vec.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

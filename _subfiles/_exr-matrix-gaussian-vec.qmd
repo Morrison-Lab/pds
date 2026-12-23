@@ -1,0 +1,9 @@
+:::{#exr-matrix-gaussian-vec}
+#### The exponent of the matrix Gaussian density as a squared Mahalanobis distance
+
+The [matrix Gaussian density](#def-matrix-gaussian), @eq-matrix-gaussian-density, has a [trace](@lads:def-trace) in its [exponent](@mds:def-power-exponent).
+The [multivariate Gaussian density](#def-mvn), in @cor-mvn-mahalanobis, has a [squared Mahalanobis distance](@lads:def-mahalanobis-squared) there instead.
+
+Show that the trace is the squared [Mahalanobis distance](@lads:def-mahalanobis) from $\vctf{\rmat}$ to $\vctf{\meanmat}$ with respect to the [Kronecker product](@lads:def-kronecker-product) $\colcov \otimes \rowcov$.
+
+:::

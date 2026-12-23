@@ -1,0 +1,41 @@
+:::{#sol-matrix-gaussian-vec}
+
+Let $\mahalf{\vctf{\rmat}}$ [denote](@mcs:def-denotes) the [Mahalanobis distance](@lads:def-mahalanobis) from $\vctf{\rmat}$ to $\vctf{\meanmat}$ with respect to $\colcov \otimes \rowcov$.
+Let $\genmatd$ denote the [deviation](#def-deviation) of $\rmat$ from its mean:
+
+$$
+\genmatd \eqdef \rmat - \meanmat
+$$ {#eq-matrix-gaussian-vec-deviation}
+
+Vectorizing takes the entries one by one, so $\vctf{\rmat} - \vctf{\meanmat} = \vctf{\genmatd}$.
+The [square](@mds:def-square) of the [distance](@lads:def-mahalanobis) is
+
+$$
+\ba
+\mahalf{\vctf{\rmat}}^2
+&= \qform{\inv{\colcov \otimes \rowcov}}{\vctf{\genmatd}}
+&& \text{(definition)} \\
+&= \qform{\paren{\invn{\colcov} \otimes \invn{\rowcov}}}{\vctf{\genmatd}}
+&& \text{(inverse)} \\
+&= \tp{\vctf{\genmatd}} \vctf{\invn{\rowcov} \genmatd \tp{\paren{\invn{\colcov}}}}
+&& \text{(product)} \\
+&= \tprod{\vctf{\genmatd}}{\vctf{\invn{\rowcov} \genmatd \invn{\colcov}}}
+&& \text{(symmetry)} \\
+&= \trf{\qform{\invn{\rowcov}}{\genmatd} \invn{\colcov}}
+&& \text{(entries)} \\
+&= \trf{\invn{\colcov} \qform{\invn{\rowcov}}{\genmatd}}
+&& \text{(cycle)}
+\ea
+$$ {#eq-matrix-gaussian-vec-mahalanobis}
+
+which is the [trace](@lads:def-trace) in @eq-matrix-gaussian-density.
+
+The step marked "symmetry" uses that $\invn{\colcov}$ is [symmetric](@lads:def-symmetric-matrix).
+The other steps use four results about [matrices](@lads:def-matrix):
+
+- "[inverse](@lads:def-matrix-inverse)": [the inverse of a Kronecker product](@lads:thm-kronecker-inverse)
+- "product": [the vectorization of a product of three matrices](@lads:thm-vec-triple-product)
+- "entries": [the trace of a product as a sum of products of matching entries](@lads:thm-matrix-inner-product-entries)
+- "cycle": [the cyclic property of the trace](@lads:thm-trace-cyclic)
+
+:::
