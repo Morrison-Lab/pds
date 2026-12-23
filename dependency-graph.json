@@ -19,6 +19,10 @@
      "title": "Random variables"
     },
     {
+     "page": "absolute-continuity",
+     "title": "Absolute continuity"
+    },
+    {
      "page": "point-masses",
      "title": "Point masses"
     },
@@ -952,6 +956,16 @@
    "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#cor-measure-finitely-additive"
   },
   {
+   "id": "mds/measures-measure-spaces#def-almost-everywhere",
+   "site": "mds",
+   "page": "measures-measure-spaces",
+   "div": "def-almost-everywhere",
+   "kind": "def",
+   "title": "almost everywhere",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere"
+  },
+  {
    "id": "mds/measures-measure-spaces#def-counting-measure",
    "site": "mds",
    "page": "measures-measure-spaces",
@@ -992,6 +1006,16 @@
    "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure"
   },
   {
+   "id": "mds/measures-measure-spaces#def-measure-zero",
+   "site": "mds",
+   "page": "measures-measure-spaces",
+   "div": "def-measure-zero",
+   "kind": "def",
+   "title": "measure zero",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero"
+  },
+  {
    "id": "mds/measures-measure-spaces#def-sigma-finite",
    "site": "mds",
    "page": "measures-measure-spaces",
@@ -1030,6 +1054,36 @@
    "title": "sigma algebra closure",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/measures-sigma-algebras.html#thm-sigma-algebra-closure"
+  },
+  {
+   "id": "pds/absolute-continuity#cor-cdf-absolutely-continuous",
+   "site": "pds",
+   "page": "absolute-continuity",
+   "div": "cor-cdf-absolutely-continuous",
+   "kind": "cor",
+   "title": "An absolutely continuous CDF has its derivative as a density",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/absolute-continuity#def-absolutely-continuous-function",
+   "site": "pds",
+   "page": "absolute-continuity",
+   "div": "def-absolutely-continuous-function",
+   "kind": "def",
+   "title": "Absolutely continuous function",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/absolute-continuity#thm-lebesgue-ftc",
+   "site": "pds",
+   "page": "absolute-continuity",
+   "div": "thm-lebesgue-ftc",
+   "kind": "thm",
+   "title": "Fundamental theorem of Lebesgue integral calculus: a function is absolutely continuous exactly when it is the integral of its derivative",
+   "external": false,
+   "position": 1
   },
   {
    "id": "pds/distributions#cor-gamma-exponential",
@@ -4193,6 +4247,78 @@
   }
  ],
  "edges": [
+  [
+   "pds/absolute-continuity#cor-cdf-absolutely-continuous",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "pds/absolute-continuity#cor-cdf-absolutely-continuous",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/absolute-continuity#cor-cdf-absolutely-continuous",
+   "mds/measures-measure-spaces#def-almost-everywhere"
+  ],
+  [
+   "pds/absolute-continuity#cor-cdf-absolutely-continuous",
+   "mds/measures-measure-spaces#def-lebesgue-measure"
+  ],
+  [
+   "pds/absolute-continuity#cor-cdf-absolutely-continuous",
+   "mds/measures-measure-spaces#def-measure-zero"
+  ],
+  [
+   "pds/absolute-continuity#cor-cdf-absolutely-continuous",
+   "pds/absolute-continuity#def-absolutely-continuous-function"
+  ],
+  [
+   "pds/absolute-continuity#cor-cdf-absolutely-continuous",
+   "pds/absolute-continuity#thm-lebesgue-ftc"
+  ],
+  [
+   "pds/absolute-continuity#cor-cdf-absolutely-continuous",
+   "pds/random-variables#def-cdf"
+  ],
+  [
+   "pds/absolute-continuity#cor-cdf-absolutely-continuous",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/absolute-continuity#cor-cdf-absolutely-continuous",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/absolute-continuity#cor-cdf-absolutely-continuous",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/absolute-continuity#cor-cdf-absolutely-continuous",
+   "pds/random-variables#thm-cdf-properties"
+  ],
+  [
+   "pds/absolute-continuity#thm-lebesgue-ftc",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "pds/absolute-continuity#thm-lebesgue-ftc",
+   "mds/measures-integrals#def-absolutely-integrable"
+  ],
+  [
+   "pds/absolute-continuity#thm-lebesgue-ftc",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/absolute-continuity#thm-lebesgue-ftc",
+   "mds/measures-measure-spaces#def-almost-everywhere"
+  ],
+  [
+   "pds/absolute-continuity#thm-lebesgue-ftc",
+   "mds/measures-measure-spaces#def-lebesgue-measure"
+  ],
+  [
+   "pds/absolute-continuity#thm-lebesgue-ftc",
+   "pds/absolute-continuity#def-absolutely-continuous-function"
+  ],
   [
    "pds/distributions#cor-gamma-exponential",
    "pds/distributions#def-event-rate"
