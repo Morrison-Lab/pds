@@ -60,7 +60,7 @@ row_plot <-
 print(row_plot)
 ```
 
-[Multivariate linear regression](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-multivariate-regression)
+[Multivariate linear regression](https://morrison-lab.github.io/lds/chapters/multivariate-regression.html#def-multivariate-regression)
 assumes this [distribution](random-variables.qmd#def-distribution),
 with [identity](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix) [row covariance](#def-matrix-gaussian),
 for the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) matrix,

@@ -5,7 +5,7 @@
 Let $\Xin$ be [independent](#def-indpt) [discrete random variables](random-variables.qmd#def-discrete-rv),
 and split them into a first group $\Rvar_1, \ldots, \Rvar_{\splitidx}$ and a second group $\Rvar_{\splitidx+1}, \ldots, \Rvar_{\nrvars}$,
 each with at least one variable.
-Let $\genfn_1$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) from $\reals^{\splitidx}$ to $\reals$,
+Let $\genfn_1$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from $\reals^{\splitidx}$ to $\reals$,
 let $\genfn_2$ be a function from $\reals^{\nrvars-\splitidx}$ to $\reals$,
 and let
 
@@ -17,7 +17,7 @@ $$
 $$ {#eq-indpt-groups-functions}
 
 Then $\fnRvar_1$ and $\fnRvar_2$ are independent:
-[for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\fnrvar_1$ and $\fnrvar_2$,
+[for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\fnrvar_1$ and $\fnrvar_2$,
 
 $$
 \P(\fnRvar_1 = \fnrvar_1, \fnRvar_2 = \fnrvar_2) = \P(\fnRvar_1 = \fnrvar_1)\,\P(\fnRvar_2 = \fnrvar_2)
@@ -28,7 +28,7 @@ $$ {#eq-indpt-groups}
 ::: proof
 
 **Each group is [independent](#def-indpt) on its own.**
-Let $\dsn{\rvset}$ be sets of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), with $\rvset_{\rvidx} = \reals$ for every $\rvidx > \splitidx$.
+Let $\dsn{\rvset}$ be sets of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), with $\rvset_{\rvidx} = \reals$ for every $\rvidx > \splitidx$.
 Then $\Pr(\Rvar_{\rvidx} \in \rvset_{\rvidx}) = 1$ for every $\rvidx > \splitidx$,
 so @def-indpt gives
 
@@ -50,10 +50,10 @@ $$
 \ea
 $$ {#eq-indpt-groups-tuples}
 
-Each [range](random-variables.qmd#def-range) $\rangef{\Rvar_{\rvidx}}$ is [countable](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countable-set),
+Each [range](random-variables.qmd#def-range) $\rangef{\Rvar_{\rvidx}}$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set),
 so $\tupset_1$ and $\tupset_2$ are countable.
 The [event](probability-basics.qmd#def-event) $\set{\fnRvar_1 = \fnrvar_1, \fnRvar_2 = \fnrvar_2}$
-is the [union](https://morrison-lab.github.io/mcs/sets.html#def-union) of the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events $\set{\Xxin}$
+is the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events $\set{\Xxin}$
 with $(\rvar_1, \ldots, \rvar_{\splitidx}) \in \tupset_1$ and $(\rvar_{\splitidx+1}, \ldots, \rvar_{\nrvars}) \in \tupset_2$,
 so [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity) turns its [probability](probability-basics.qmd#def-probability)
 into a [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum):

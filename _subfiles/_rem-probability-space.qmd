@@ -2,6 +2,6 @@
 #### The probability space
 
 The [sample space](#def-sample-space), its [events](#def-event) and the [probability measure](#def-probability) together form a
-[probability space](https://morrison-lab.github.io/mds/measures.html#def-probability-space).
+[probability space](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-probability-space).
 
 :::

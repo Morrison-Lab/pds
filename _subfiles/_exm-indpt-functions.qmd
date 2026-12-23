@@ -8,7 +8,7 @@ so that the two picks are [independent](#def-indpt).
 Let $\Rvar_1$ and $\Rvar_2$ be their fuel economies in miles per gallon.
 Their fuel use, in gallons per 100 miles, is $100 / \Rvar_1$ and $100 / \Rvar_2$.
 
-Each is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of one pick only,
+Each is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of one pick only,
 so $100 / \Rvar_1 \ind 100 / \Rvar_2$ by @thm-indpt-functions.
 That result says nothing about two quantities computed from the same pick:
 $\Rvar_1$ and $100 / \Rvar_1$ are not independent,

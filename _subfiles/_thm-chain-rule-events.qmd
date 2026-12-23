@@ -32,7 +32,7 @@ $$
 \ea
 $$ {#eq-chain-rule-events-step}
 
-Each [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $A_1 \cap \dots \cap A_{i-1}$ with $i \le n - 1$ contains $B$,
+Each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A_1 \cap \dots \cap A_{i-1}$ with $i \le n - 1$ contains $B$,
 so its [probability](#def-probability) is at least $\Pr(B) > 0$,
 and the statement for $n - 1$ events expands $\Pr(B)$.
 

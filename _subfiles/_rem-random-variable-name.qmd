@@ -10,6 +10,6 @@ What [occurs](probability-basics.qmd#def-occurs) by chance is the outcome $\outc
 The number $X(\outcome)$ varies only because $\outcome$ varies,
 so before the experiment we can describe $X(\outcome)$ only through [probabilities](probability-basics.qmd#def-probability).
 In @exm-random-variable, the rule $\Sumsym$ that counts heads never changes;
-only the [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) of flips does.
+only the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of flips does.
 
 :::

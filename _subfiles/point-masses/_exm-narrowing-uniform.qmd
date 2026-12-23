@@ -1,11 +1,11 @@
 :::{#exm-narrowing-uniform}
 #### Uniform densities that narrow toward a point mass
 
-Let $\masspt$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers),
+Let $\masspt$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers),
 let $\smallconst > 0$,
 and let $\Rvar \sim \text{Uniform}(\masspt - \smallconst, \masspt + \smallconst)$.
 By the definition of the [uniform distribution](random-variables.qmd#def-uniform),
-the [density](random-variables.qmd#def-pdf) of $\Rvar$ on that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) is:
+the [density](random-variables.qmd#def-pdf) of $\Rvar$ on that [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is:
 
 $$
 \ba

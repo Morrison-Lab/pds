@@ -14,7 +14,7 @@ $$\lim_{n \to \infty} \Pr(A_n) = 0$$
 For each $i$, let $B_i \eqdef A_i \setminus A_{i+1}$,
 the outcomes in $A_i$ but not in $A_{i+1}$.
 Each $B_i = A_i \cap (\samplespace \setminus A_{i+1})$ is an event,
-by [closure properties of a $\sigma$-algebra](https://morrison-lab.github.io/mds/measures.html#thm-sigma-algebra-closure).
+by [closure properties of a $\sigma$-algebra](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#thm-sigma-algebra-closure).
 
 *The $B_i$ are pairwise disjoint.*
 For $i < j$,

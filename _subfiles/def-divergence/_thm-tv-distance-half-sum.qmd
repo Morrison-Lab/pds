@@ -1,7 +1,7 @@
 :::{#thm-tv-distance-half-sum}
 #### Total variation distance is half the sum of absolute differences
 
-[For all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$ and $q$ in $\pmfset{K}$,
+[For all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in $\pmfset{K}$,
 the [total variation distance](#def-tv-distance) is half the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [absolute differences](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) between their [outcome](probability-basics.qmd#def-experiment-outcome) [probabilities](probability-basics.qmd#def-probability):
 
 $$

@@ -73,7 +73,7 @@ dice_pairs_if |>
 
 :::
 
-The [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) of rolls of two fair dice.
+The [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls of two fair dice.
 The vermilion marks are the pairs with an even first roll and a second roll of at least $5$:
 every one of the $3$ even first rolls goes with every one of the $2$ high second rolls.
 

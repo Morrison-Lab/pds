@@ -1,7 +1,7 @@
 :::{#thm-js-divergence-bound}
 #### The Jensen--Shannon divergence is at most one bit
 
-[For all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $p$ and $q$ in $\pmfset{K}$, the [Jensen--Shannon divergence](#def-js-divergence) satisfies
+[For all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in $\pmfset{K}$, the [Jensen--Shannon divergence](#def-js-divergence) satisfies
 
 $$
 \jsdivf{p}{q} \le \log 2,
@@ -33,7 +33,7 @@ $$ {#eq-js-divergence-bound-proof}
 with equality exactly when $q_k = 0$ for every $k$ with $p_k > 0$.
 Swapping $p$ and $q$ gives $\kldivf{q}{m} \le \log 2$,
 with equality exactly when $p_k = 0$ for every $k$ with $q_k > 0$.
-Averaging the two [bounds](https://morrison-lab.github.io/mcs/sets.html#def-bound) gives @eq-js-divergence-bound,
+Averaging the two [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) gives @eq-js-divergence-bound,
 with equality exactly when both bounds are equalities.
 
 :::

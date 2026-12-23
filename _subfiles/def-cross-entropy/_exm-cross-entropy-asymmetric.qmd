@@ -18,7 +18,7 @@ $$ {#eq-cross-entropy-asymmetric-coins}
 So $\crossentropyf{p}{q} > \crossentropyf{q}{p}$,
 as @thm-cross-entropy-asymmetric requires with $K = 2$.
 
-Swapping can also turn a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) into $\infty$.
+Swapping can also turn a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) into $\infty$.
 Let $p = (1, 0)$ be a coin that always shows its first side,
 and keep the fair coin, now called $q = (\tfrac{1}{2}, \tfrac{1}{2})$.
 By @thm-cross-entropy-discrete,

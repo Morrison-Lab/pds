@@ -6,6 +6,6 @@ is their [covariance](#def-cov) under their conditional distribution given $X = 
 
 $$\Cov{Y,Z \mid X = x} \eqdef \E{\paren{Y-\E{Y \mid X = x}}\paren{Z-\E{Z \mid X = x}} \mid X = x}$$
 
-Evaluating this [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of $x$ at $X$ gives the [random variable](random-variables.qmd#def-random-variable) $\Cov{Y,Z \mid X}$.
+Evaluating this [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $x$ at $X$ gives the [random variable](random-variables.qmd#def-random-variable) $\Cov{Y,Z \mid X}$.
 
 :::

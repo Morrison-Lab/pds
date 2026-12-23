@@ -15,7 +15,7 @@ is very probably close to $\E{X}$.
 So the expectation is the value
 that the average of many repeated draws settles near.
 
-For a [finite](https://morrison-lab.github.io/mcs/functions.html#def-finite-set) population,
+For a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) population,
 the two readings agree.
 [The population-mean proposition](expectation.qmd#prp-population-mean-expectation)
 shows that $\E{X}$ is the average over the whole population
