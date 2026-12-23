@@ -6,7 +6,7 @@
 
 The Cantor [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $C$ on $\sb{0, 1}$, shown in @fig-cantor-function,
 has these properties
-[@billingsley1995probability, Problem 31.2, p. 416;
+[@billingsley1995probability, p. 416;
 @wikipedia_cantor_function]:
 
 - It is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and [non-decreasing](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-non-decreasing).
