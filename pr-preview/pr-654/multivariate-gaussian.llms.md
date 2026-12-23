@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 07:40:56 (PST)
+Last modified: 2026-12-23 08:18:53 (PST)
 
 > **NOTE:**
 >
@@ -594,54 +594,65 @@ Last modified: 2026-12-23 07:40:56 (PST)
 >
 > which is about 0.152. At $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ the [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) is $0$, and the density is $1 / (0.6 \cdot 2\pi)$, the peak value that [Example 1](#exm-mvn-bivariate) found from $\mathbf{\Sigma}$. Written with the concentration matrix, the density needs no [matrix inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse), because $\mathbf{K}$ appears in the density as it is.
 >
-> [Figure 3](#fig-mvn-density-precision) draws this density in two ways. [Figure 3 (a)](#fig-mvn-density-precision-contour) marks $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1)}^{\top}$ on contours of this density. [Figure 3 (b)](#fig-mvn-density-precision-surface) shows the same function as a surface.
+> [Figure 3](#fig-mvn-density-precision) draws this density in two ways. [Figure 3 (a)](#fig-mvn-density-precision-contour) marks $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1)}^{\top}$ on contours of this density. [Figure 3 (b)](#fig-mvn-density-precision-surface) shows the density as a surface.
 >
 > > **NOTE:**
 > >
 > > Show code
 > >
 > > ``` downlit
-> > grid_values <- seq(-3, 3, length.out = 121)
-> > density_grid <-
-> >   tidyr::expand_grid(x1 = grid_values, x2 = grid_values) |>
+> > mdp_grid_values <- seq(-3, 3, length.out = 121)
+> > mdp_density_grid <-
+> >   tidyr::expand_grid(x1 = mdp_grid_values, x2 = mdp_grid_values) |>
 > >   dplyr::mutate(
 > >     quad_form = (x1^2 - 1.6 * x1 * x2 + x2^2) / 0.36,
 > >     exponent = -quad_form / 2,
 > >     density = exp(exponent) / (0.6 * 2 * pi)
 > >   )
-> > points_used <- dplyr::tribble(
+> > mdp_points_used <- dplyr::tribble(
 > >   ~x1, ~x2,
 > >   0, 0,
 > >   1, 1
 > > )
 > >
-> > density_grid |>
+> > mdp_density_grid |>
 > >   ggplot2::ggplot() +
 > >   ggplot2::aes(x = x1, y = x2) +
 > >   ggplot2::geom_contour(mapping = ggplot2::aes(z = density)) +
-> >   ggplot2::geom_point(data = points_used, size = 3, color = "#D55E00") +
+> >   ggplot2::geom_point(data = mdp_points_used, size = 3, color = "#D55E00") +
 > >   ggplot2::coord_equal()
-> > x2_count <- length(grid_values)
-> > axis_names <- names(density_grid)
+> > ```
+> >
+> > [![Elliptical contours stretched along a rising diagonal, with one point marked at the center and another at (1, 1).](multivariate-gaussian_files/figure-html/mvn-density-precision-contour-plot-1.png)](multivariate-gaussian_files/figure-html/mvn-density-precision-contour-plot-1.png "Figure 3 (a): Contours, with both marks")
+> >
+> > \(a\) Contours, with both marks
+> >
+> > Show code
+> >
+> > ``` downlit
+> > mdp_x2_count <- length(mdp_grid_values)
+> > mdp_axis_names <- names(mdp_density_grid)
 > > # expand_grid() varies x2 fastest, so each matrix row holds one x1 value
-> > density_matrix <- matrix(density_grid$density, ncol = x2_count, byrow = TRUE)
-> > kept <- seq(1, x2_count, by = 3)
+> > mdp_density_matrix <- matrix(
+> >   mdp_density_grid$density, ncol = mdp_x2_count, byrow = TRUE
+> > )
+> > mdp_kept <- seq(1, mdp_x2_count, by = 3)
+> > mdp_axis <- mdp_grid_values[mdp_kept]
+> > mdp_heights <- mdp_density_matrix[mdp_kept, mdp_kept]
+> > mdp_height_name <- mdp_axis_names[mdp_axis_names == "density"]
 > > persp(
-> >   grid_values[kept], grid_values[kept], density_matrix[kept, kept],
+> >   mdp_axis, mdp_axis, mdp_heights,
 > >   theta = -45, phi = 25,
 > >   col = "#9CC3E4", border = "#0072B2",
-> >   xlab = axis_names[[1]], ylab = axis_names[[2]], zlab = axis_names[[5]],
+> >   xlab = mdp_axis_names[[1]], ylab = mdp_axis_names[[2]],
+> >   zlab = mdp_height_name,
 > >   ticktype = "detailed"
 > > )
 > > ```
 > >
-> > [![Elliptical contours stretched along a rising diagonal, with one point marked at the center and another at (1, 1).](multivariate-gaussian_files/figure-html/fig-mvn-density-precision-contour-1.png)](multivariate-gaussian_files/figure-html/fig-mvn-density-precision-contour-1.png "Figure 3 (a): Contours, with the two evaluation points")
+> > [![Surface plot of the density: a single bell-shaped peak of height about 0.265 at the center, stretched along the rising diagonal.](multivariate-gaussian_files/figure-html/mvn-density-precision-surface-plot-1.png)](multivariate-gaussian_files/figure-html/mvn-density-precision-surface-plot-1.png "Figure 3 (b): Surface")
 > >
-> > \(a\) Contours, with the two evaluation points
-> >
-> > [![Surface plot of the density: a single bell-shaped peak of height about 0.265 at the center, stretched along the rising diagonal.](multivariate-gaussian_files/figure-html/fig-mvn-density-precision-surface-1.png)](multivariate-gaussian_files/figure-html/fig-mvn-density-precision-surface-1.png "Figure 3 (b): Surface of the same density")
-> >
-> > \(b\) Surface of the same density
+> > \(b\) Surface
 > >
 > > Figure 3: Contours and surface of the [density](random-variables.llms.md#def-pdf)
 
