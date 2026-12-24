@@ -55,7 +55,7 @@ $$
 \ea
 $$
 
-The [marginal density](joint-conditional.qmd#def-marginal) of $\vX_1$ is the joint density [integrated](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over $\vx_2$.
+The [marginal density](joint-conditional.qmd#def-marginal) of $\vX_1$ is the joint density [integrated](@mds:def-riemann-integral) over $\vx_2$.
 The first summand does not involve $\vx_2$,
 and $\matr{S}$ [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
 so by @thm-mvn-density-integral integrating the factor from the second summand over $\vx_2$ gives a number that does not depend on $\vx_1$.

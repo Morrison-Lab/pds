@@ -3,7 +3,7 @@
 
 An [earlier theorem](cumulative-distributions.qmd#thm-cdf-derivative-density)
 gets a [density](random-variables.qmd#def-pdf) from the ordinary [Fundamental Theorem of Calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2),
-for a [CDF](cumulative-distributions.qmd#def-cdf) that is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) everywhere
+for a [CDF](cumulative-distributions.qmd#def-cdf) that is [continuous](@mds:def-continuous) everywhere
 and has a continuous [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at all but [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) numbers.
 @cor-cdf-absolutely-continuous needs only [absolute continuity](#def-absolutely-continuous-function) on every [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval).
 

@@ -13,7 +13,7 @@ $$
 \ea
 $$ {#eq-point-mass-die}
 
-Its [cumulative distribution function](cumulative-distributions.qmd#def-cdf) at $\rvar$ is the [probability](probability-basics.qmd#def-probability) of the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of numbers up to $\rvar$,
+Its [cumulative distribution function](cumulative-distributions.qmd#def-cdf) at $\rvar$ is the [probability](probability-basics.qmd#def-probability) of the [set](@mcs:def-set) of numbers up to $\rvar$,
 which contains $4$ exactly when $\rvar \ge 4$.
 So the whole probability of $1$ arrives in one jump at $4$ (@fig-point-mass-cdf).
 
