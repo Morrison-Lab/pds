@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 15:20:11 (PST)
+Last modified: 2026-12-23 19:19:19 (PST)
 
 # 1 Defining random variables
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 15:20:11 (PST)
+Last modified: 2026-12-23 19:19:19 (PST)
 
 # Welcome
 
@@ -23,7 +23,9 @@ These notes collect the probability that data science courses assume. Some key r
 - [Variance and covariance](variance-covariance.llms.md): deviation, variance, conditional variance, homoskedasticity, and covariance
 - [Loss and risk](loss-risk.llms.md): [loss functions](loss-risk.llms.md#def-loss-function), [risk](loss-risk.llms.md#def-risk), the [best predictor](loss-risk.llms.md#thm-best-predictor), and [irreducible risk](loss-risk.llms.md#def-irreducible-risk)
 - [Key distributions](distributions.llms.md): Bernoulli, binomial, Poisson, negative binomial, and Weibull distributions
-- [Multivariate Gaussian distribution](multivariate-gaussian.llms.md): [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis), conditional and [marginal distributions](random-variables.llms.md#def-marginal), the [concentration matrix](variance-covariance.llms.md#def-precision-matrix), and [partial correlation](multivariate-gaussian.llms.md#def-partial-correlation)
+- [Multivariate Gaussian distribution](multivariate-gaussian.llms.md): [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis), and [conditional](random-variables.llms.md#def-cond-density) and [marginal distributions](random-variables.llms.md#def-marginal)
+- [Concentration matrices of Gaussian vectors](gaussian-concentration.llms.md): the [concentration matrix](variance-covariance.llms.md#def-precision-matrix) and [partial correlation](gaussian-concentration.llms.md#def-partial-correlation)
+- [Matrix Gaussian distribution](matrix-gaussian.llms.md): the [definition](matrix-gaussian.llms.md#def-matrix-gaussian) and [when its rows are independent](matrix-gaussian.llms.md#thm-matrix-gaussian-indpt-rows)
 - [Limit theorems](limit-theorems.llms.md): the Central Limit Theorem
 
 Most of this material should be review from an introductory probability or mathematical statistics course (e.g., UC Davis’s Epi 202). These notes began as the probability chapter of the Morrison Lab’s [*Regression Models for Epidemiology*](https://morrison-lab.github.io/rme/), which applies them to regression and survival models (see [Additional resources](#sec-additional-resources)).

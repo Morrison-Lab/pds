@@ -73,6 +73,14 @@
      "title": "The multivariate Gaussian distribution"
     },
     {
+     "page": "gaussian-concentration",
+     "title": "Concentration matrices of Gaussian vectors"
+    },
+    {
+     "page": "matrix-gaussian",
+     "title": "The matrix Gaussian distribution"
+    },
+    {
      "page": "limit-theorems",
      "title": "Limit theorems"
     }
@@ -2000,6 +2008,116 @@
    "position": 4
   },
   {
+   "id": "pds/gaussian-concentration#cor-normal-density-precision",
+   "site": "pds",
+   "page": "gaussian-concentration",
+   "div": "cor-normal-density-precision",
+   "kind": "cor",
+   "title": "The Gaussian density in terms of the precision",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/gaussian-concentration#def-conditional-precision",
+   "site": "pds",
+   "page": "gaussian-concentration",
+   "div": "def-conditional-precision",
+   "kind": "def",
+   "title": "Conditional precision",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/gaussian-concentration#def-coprecision",
+   "site": "pds",
+   "page": "gaussian-concentration",
+   "div": "def-coprecision",
+   "kind": "def",
+   "title": "Coprecision",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/gaussian-concentration#def-partial-correlation",
+   "site": "pds",
+   "page": "gaussian-concentration",
+   "div": "def-partial-correlation",
+   "kind": "def",
+   "title": "Partial correlation",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "pds/gaussian-concentration#thm-conditional-mean-precision",
+   "site": "pds",
+   "page": "gaussian-concentration",
+   "div": "thm-conditional-mean-precision",
+   "kind": "thm",
+   "title": "The conditional mean of one element is linear in the others, with coefficients from the concentration matrix",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "pds/gaussian-concentration#thm-mvn-density-precision",
+   "site": "pds",
+   "page": "gaussian-concentration",
+   "div": "thm-mvn-density-precision",
+   "kind": "thm",
+   "title": "The concentration matrix gives the multivariate Gaussian density without a matrix inverse",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "site": "pds",
+   "page": "gaussian-concentration",
+   "div": "thm-partial-correlation-precision",
+   "kind": "thm",
+   "title": "The partial correlation is a scaled off-diagonal element of the concentration matrix",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "pds/gaussian-concentration#thm-precision-matrix-entries",
+   "site": "pds",
+   "page": "gaussian-concentration",
+   "div": "thm-precision-matrix-entries",
+   "kind": "thm",
+   "title": "A Gaussian vector's concentration matrix holds its conditional precisions and coprecisions",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/gaussian-concentration#thm-precision-matrix-inverse",
+   "site": "pds",
+   "page": "gaussian-concentration",
+   "div": "thm-precision-matrix-inverse",
+   "kind": "thm",
+   "title": "A Gaussian vector's concentration matrix is the inverse of its variance parameter",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/gaussian-concentration#thm-precision-zero-cind",
+   "site": "pds",
+   "page": "gaussian-concentration",
+   "div": "thm-precision-zero-cind",
+   "kind": "thm",
+   "title": "An off-diagonal element of the concentration matrix is zero exactly when two elements are conditionally independent",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "pds/gaussian-concentration#thm-vcov-zero-indpt",
+   "site": "pds",
+   "page": "gaussian-concentration",
+   "div": "thm-vcov-zero-indpt",
+   "kind": "thm",
+   "title": "A zero off-diagonal element of the variance matrix means independence",
+   "external": false,
+   "position": 7
+  },
+  {
    "id": "pds/independence#def-cident",
    "site": "pds",
    "page": "independence",
@@ -2540,6 +2658,26 @@
    "position": 27
   },
   {
+   "id": "pds/matrix-gaussian#def-matrix-gaussian",
+   "site": "pds",
+   "page": "matrix-gaussian",
+   "div": "def-matrix-gaussian",
+   "kind": "def",
+   "title": "Matrix Gaussian distribution, matrix normal distribution <!-- check-avoided-words: allow -->",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "site": "pds",
+   "page": "matrix-gaussian",
+   "div": "thm-matrix-gaussian-indpt-rows",
+   "kind": "thm",
+   "title": "A matrix Gaussian matrix with identity row covariance has independent multivariate Gaussian rows",
+   "external": false,
+   "position": 1
+  },
+  {
    "id": "pds/multivariate-gaussian#cor-mvn-mahalanobis",
    "site": "pds",
    "page": "multivariate-gaussian",
@@ -2560,46 +2698,6 @@
    "position": 5
   },
   {
-   "id": "pds/multivariate-gaussian#cor-normal-density-precision",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "cor-normal-density-precision",
-   "kind": "cor",
-   "title": "The Gaussian density in terms of the precision",
-   "external": false,
-   "position": 13
-  },
-  {
-   "id": "pds/multivariate-gaussian#def-conditional-precision",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "def-conditional-precision",
-   "kind": "def",
-   "title": "Conditional precision",
-   "external": false,
-   "position": 8
-  },
-  {
-   "id": "pds/multivariate-gaussian#def-coprecision",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "def-coprecision",
-   "kind": "def",
-   "title": "Coprecision",
-   "external": false,
-   "position": 9
-  },
-  {
-   "id": "pds/multivariate-gaussian#def-matrix-gaussian",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "def-matrix-gaussian",
-   "kind": "def",
-   "title": "Matrix Gaussian distribution, matrix normal distribution <!-- check-avoided-words: allow -->",
-   "external": false,
-   "position": 19
-  },
-  {
    "id": "pds/multivariate-gaussian#def-mvn",
    "site": "pds",
    "page": "multivariate-gaussian",
@@ -2608,36 +2706,6 @@
    "title": "Multivariate normal distribution (multivariate Gaussian distribution)",
    "external": false,
    "position": 0
-  },
-  {
-   "id": "pds/multivariate-gaussian#def-partial-correlation",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "def-partial-correlation",
-   "kind": "def",
-   "title": "Partial correlation",
-   "external": false,
-   "position": 16
-  },
-  {
-   "id": "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "thm-conditional-mean-precision",
-   "kind": "thm",
-   "title": "The conditional mean of one element is linear in the others, with coefficients from the concentration matrix",
-   "external": false,
-   "position": 18
-  },
-  {
-   "id": "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "thm-matrix-gaussian-indpt-rows",
-   "kind": "thm",
-   "title": "A matrix Gaussian matrix with identity row covariance has independent multivariate Gaussian rows",
-   "external": false,
-   "position": 20
   },
   {
    "id": "pds/multivariate-gaussian#thm-mvn-conditional",
@@ -2658,16 +2726,6 @@
    "title": "The multivariate normal density integrates to 1",
    "external": false,
    "position": 1
-  },
-  {
-   "id": "pds/multivariate-gaussian#thm-mvn-density-precision",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "thm-mvn-density-precision",
-   "kind": "thm",
-   "title": "The concentration matrix gives the multivariate Gaussian density without a matrix inverse",
-   "external": false,
-   "position": 12
   },
   {
    "id": "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
@@ -2698,56 +2756,6 @@
    "title": "The mean and variance of the multivariate normal distribution",
    "external": false,
    "position": 2
-  },
-  {
-   "id": "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "thm-partial-correlation-precision",
-   "kind": "thm",
-   "title": "The partial correlation is a scaled off-diagonal element of the concentration matrix",
-   "external": false,
-   "position": 17
-  },
-  {
-   "id": "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "thm-precision-matrix-entries",
-   "kind": "thm",
-   "title": "A Gaussian vector's concentration matrix holds its conditional precisions and coprecisions",
-   "external": false,
-   "position": 11
-  },
-  {
-   "id": "pds/multivariate-gaussian#thm-precision-matrix-inverse",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "thm-precision-matrix-inverse",
-   "kind": "thm",
-   "title": "A Gaussian vector's concentration matrix is the inverse of its variance parameter",
-   "external": false,
-   "position": 10
-  },
-  {
-   "id": "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "thm-precision-zero-cind",
-   "kind": "thm",
-   "title": "An off-diagonal element of the concentration matrix is zero exactly when two elements are conditionally independent",
-   "external": false,
-   "position": 14
-  },
-  {
-   "id": "pds/multivariate-gaussian#thm-vcov-zero-indpt",
-   "site": "pds",
-   "page": "multivariate-gaussian",
-   "div": "thm-vcov-zero-indpt",
-   "kind": "thm",
-   "title": "A zero off-diagonal element of the variance matrix means independence",
-   "external": false,
-   "position": 15
   },
   {
    "id": "pds/notation#def-probabilistic",
@@ -5720,6 +5728,350 @@
    "pds/random-variables#def-surv-fn"
   ],
   [
+   "pds/gaussian-concentration#cor-normal-density-precision",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "pds/gaussian-concentration#cor-normal-density-precision",
+   "pds/gaussian-concentration#thm-mvn-density-precision"
+  ],
+  [
+   "pds/gaussian-concentration#cor-normal-density-precision",
+   "pds/gaussian-concentration#thm-precision-matrix-inverse"
+  ],
+  [
+   "pds/gaussian-concentration#cor-normal-density-precision",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/gaussian-concentration#cor-normal-density-precision",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "pds/gaussian-concentration#cor-normal-density-precision",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/gaussian-concentration#cor-normal-density-precision",
+   "pds/random-variables#thm-normal-moments"
+  ],
+  [
+   "pds/gaussian-concentration#cor-normal-density-precision",
+   "pds/variance-covariance#def-precision"
+  ],
+  [
+   "pds/gaussian-concentration#cor-normal-density-precision",
+   "pds/variance-covariance#def-precision-matrix"
+  ],
+  [
+   "pds/gaussian-concentration#def-conditional-precision",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/gaussian-concentration#def-conditional-precision",
+   "pds/variance-covariance#def-cond-variance"
+  ],
+  [
+   "pds/gaussian-concentration#def-conditional-precision",
+   "pds/variance-covariance#def-precision"
+  ],
+  [
+   "pds/gaussian-concentration#def-coprecision",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/gaussian-concentration#def-coprecision",
+   "pds/variance-covariance#def-cond-cov"
+  ],
+  [
+   "pds/gaussian-concentration#def-coprecision",
+   "pds/variance-covariance#def-cond-variance"
+  ],
+  [
+   "pds/gaussian-concentration#def-partial-correlation",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "pds/gaussian-concentration#def-partial-correlation",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/gaussian-concentration#def-partial-correlation",
+   "pds/variance-covariance#def-cond-cov"
+  ],
+  [
+   "pds/gaussian-concentration#def-partial-correlation",
+   "pds/variance-covariance#def-cond-variance"
+  ],
+  [
+   "pds/gaussian-concentration#thm-conditional-mean-precision",
+   "lads/linear-algebra-cholesky#def-block-matrix"
+  ],
+  [
+   "pds/gaussian-concentration#thm-conditional-mean-precision",
+   "lads/linear-algebra-cholesky#thm-block-inverse"
+  ],
+  [
+   "pds/gaussian-concentration#thm-conditional-mean-precision",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "pds/gaussian-concentration#thm-conditional-mean-precision",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "pds/gaussian-concentration#thm-conditional-mean-precision",
+   "lads/linear-algebra-vectors#def-scalar"
+  ],
+  [
+   "pds/gaussian-concentration#thm-conditional-mean-precision",
+   "pds/expectation#def-cond-expectation-function"
+  ],
+  [
+   "pds/gaussian-concentration#thm-conditional-mean-precision",
+   "pds/gaussian-concentration#thm-precision-matrix-inverse"
+  ],
+  [
+   "pds/gaussian-concentration#thm-conditional-mean-precision",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/gaussian-concentration#thm-conditional-mean-precision",
+   "pds/variance-covariance#def-cond-variance"
+  ],
+  [
+   "pds/gaussian-concentration#thm-conditional-mean-precision",
+   "pds/variance-covariance#def-precision-matrix"
+  ],
+  [
+   "pds/gaussian-concentration#thm-mvn-density-precision",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "pds/gaussian-concentration#thm-mvn-density-precision",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "pds/gaussian-concentration#thm-mvn-density-precision",
+   "pds/gaussian-concentration#thm-precision-matrix-inverse"
+  ],
+  [
+   "pds/gaussian-concentration#thm-mvn-density-precision",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/gaussian-concentration#thm-mvn-density-precision",
+   "pds/random-variables#def-joint-pdf"
+  ],
+  [
+   "pds/gaussian-concentration#thm-mvn-density-precision",
+   "pds/variance-covariance#def-precision-matrix"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "lads/linear-algebra-cholesky#def-block-matrix"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "lads/linear-algebra-cholesky#def-schur-complement"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "lads/linear-algebra-cholesky#thm-block-inverse"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "pds/gaussian-concentration#def-partial-correlation"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "pds/gaussian-concentration#thm-precision-matrix-inverse"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "pds/variance-covariance#def-cond-cov"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "pds/variance-covariance#def-cond-variance"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "pds/variance-covariance#def-cov-vec-x"
+  ],
+  [
+   "pds/gaussian-concentration#thm-partial-correlation-precision",
+   "pds/variance-covariance#def-precision-matrix"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-entries",
+   "lads/linear-algebra-cholesky#def-block-matrix"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-entries",
+   "lads/linear-algebra-cholesky#def-schur-complement"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-entries",
+   "lads/linear-algebra-cholesky#thm-block-inverse"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-entries",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-entries",
+   "lads/linear-algebra-matrix-multiplication#def-diagonal-entry"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-entries",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-entries",
+   "pds/gaussian-concentration#def-conditional-precision"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-entries",
+   "pds/gaussian-concentration#def-coprecision"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-entries",
+   "pds/gaussian-concentration#thm-precision-matrix-inverse"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-entries",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-entries",
+   "pds/variance-covariance#def-cond-cov"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-entries",
+   "pds/variance-covariance#def-cond-variance"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-entries",
+   "pds/variance-covariance#def-cov-vec-x"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-entries",
+   "pds/variance-covariance#def-precision-matrix"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-inverse",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-inverse",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-inverse",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-inverse",
+   "pds/variance-covariance#def-cov-vec-x"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-matrix-inverse",
+   "pds/variance-covariance#def-precision-matrix"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-zero-cind",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-zero-cind",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-zero-cind",
+   "pds/gaussian-concentration#def-coprecision"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-zero-cind",
+   "pds/gaussian-concentration#thm-precision-matrix-entries"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-zero-cind",
+   "pds/independence#def-cind-continuous"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-zero-cind",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-zero-cind",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-zero-cind",
+   "pds/random-variables#def-cond-pdf"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-zero-cind",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-zero-cind",
+   "pds/variance-covariance#def-cond-cov"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-zero-cind",
+   "pds/variance-covariance#def-cond-variance"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-zero-cind",
+   "pds/variance-covariance#def-cov-vec-x"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-zero-cind",
+   "pds/variance-covariance#def-precision-matrix"
+  ],
+  [
+   "pds/gaussian-concentration#thm-vcov-zero-indpt",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/gaussian-concentration#thm-vcov-zero-indpt",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "pds/gaussian-concentration#thm-vcov-zero-indpt",
+   "pds/variance-covariance#def-cov-vec-x"
+  ],
+  [
    "pds/independence#def-ciid",
    "pds/independence#def-cident"
   ],
@@ -6472,6 +6824,126 @@
    "pds/variance-covariance#thm-variance"
   ],
   [
+   "pds/matrix-gaussian#def-matrix-gaussian",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "pds/matrix-gaussian#def-matrix-gaussian",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "pds/matrix-gaussian#def-matrix-gaussian",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "pds/matrix-gaussian#def-matrix-gaussian",
+   "lads/linear-algebra-special-matrices#def-trace"
+  ],
+  [
+   "pds/matrix-gaussian#def-matrix-gaussian",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/matrix-gaussian#def-matrix-gaussian",
+   "pds/random-variables#def-joint-pdf"
+  ],
+  [
+   "pds/matrix-gaussian#def-matrix-gaussian",
+   "pds/random-vectors#def-random-matrix"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-determinants#thm-det-diagonal"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-mahalanobis#def-mahalanobis"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-matrix-multiplication#def-diagonal-entry"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-matrix-multiplication#def-identity-matrix"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-special-matrices#def-trace"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "lads/linear-algebra-vectors#def-transpose"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "mds/algebra-basics#def-power-exponent"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "mds/algebra-sums#def-denominator"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "mds/algebra-sums#def-numerator"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/independence#thm-indpt-density"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/matrix-gaussian#def-matrix-gaussian"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/random-variables#def-joint-pdf"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/random-vectors#def-random-matrix"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/random-vectors#def-random-vector"
+  ],
+  [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
    "lads/linear-algebra-determinants#thm-det-product"
   ],
@@ -6528,94 +7000,6 @@
    "pds/variance-covariance#def-variance"
   ],
   [
-   "pds/multivariate-gaussian#cor-normal-density-precision",
-   "lads/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#cor-normal-density-precision",
-   "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/multivariate-gaussian#cor-normal-density-precision",
-   "pds/multivariate-gaussian#thm-mvn-density-precision"
-  ],
-  [
-   "pds/multivariate-gaussian#cor-normal-density-precision",
-   "pds/multivariate-gaussian#thm-precision-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#cor-normal-density-precision",
-   "pds/random-variables#def-normal"
-  ],
-  [
-   "pds/multivariate-gaussian#cor-normal-density-precision",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/multivariate-gaussian#cor-normal-density-precision",
-   "pds/random-variables#thm-normal-moments"
-  ],
-  [
-   "pds/multivariate-gaussian#cor-normal-density-precision",
-   "pds/variance-covariance#def-precision"
-  ],
-  [
-   "pds/multivariate-gaussian#cor-normal-density-precision",
-   "pds/variance-covariance#def-precision-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#def-conditional-precision",
-   "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/multivariate-gaussian#def-conditional-precision",
-   "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/multivariate-gaussian#def-conditional-precision",
-   "pds/variance-covariance#def-precision"
-  ],
-  [
-   "pds/multivariate-gaussian#def-coprecision",
-   "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/multivariate-gaussian#def-coprecision",
-   "pds/variance-covariance#def-cond-cov"
-  ],
-  [
-   "pds/multivariate-gaussian#def-coprecision",
-   "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/multivariate-gaussian#def-matrix-gaussian",
-   "lads/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "pds/multivariate-gaussian#def-matrix-gaussian",
-   "lads/linear-algebra-determinants#def-determinant"
-  ],
-  [
-   "pds/multivariate-gaussian#def-matrix-gaussian",
-   "lads/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#def-matrix-gaussian",
-   "lads/linear-algebra-special-matrices#def-trace"
-  ],
-  [
-   "pds/multivariate-gaussian#def-matrix-gaussian",
-   "pds/random-variables#def-distribution"
-  ],
-  [
-   "pds/multivariate-gaussian#def-matrix-gaussian",
-   "pds/random-variables#def-joint-pdf"
-  ],
-  [
-   "pds/multivariate-gaussian#def-matrix-gaussian",
-   "pds/random-vectors#def-random-matrix"
-  ],
-  [
    "pds/multivariate-gaussian#def-mvn",
    "lads/linear-algebra-definite-matrices#def-positive-definite"
   ],
@@ -6638,158 +7022,6 @@
   [
    "pds/multivariate-gaussian#def-mvn",
    "pds/random-variables#def-distribution"
-  ],
-  [
-   "pds/multivariate-gaussian#def-partial-correlation",
-   "mds/algebra-basics#def-square-root"
-  ],
-  [
-   "pds/multivariate-gaussian#def-partial-correlation",
-   "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/multivariate-gaussian#def-partial-correlation",
-   "pds/variance-covariance#def-cond-cov"
-  ],
-  [
-   "pds/multivariate-gaussian#def-partial-correlation",
-   "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "lads/linear-algebra-cholesky#def-block-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "lads/linear-algebra-cholesky#thm-block-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "lads/linear-algebra-matrices#def-matrix-column"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "lads/linear-algebra-matrices#def-matrix-row"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "lads/linear-algebra-vectors#def-scalar"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "pds/expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "pds/multivariate-gaussian#thm-mvn-conditional"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "pds/multivariate-gaussian#thm-precision-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-conditional-mean-precision",
-   "pds/variance-covariance#def-precision-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "lads/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "lads/linear-algebra-determinants#thm-det-diagonal"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "lads/linear-algebra-mahalanobis#def-mahalanobis"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "lads/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "lads/linear-algebra-matrices#def-matrix-row"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "lads/linear-algebra-matrix-multiplication#def-diagonal-entry"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "lads/linear-algebra-matrix-multiplication#def-identity-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "lads/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "lads/linear-algebra-special-matrices#def-trace"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "lads/linear-algebra-vectors#def-transpose"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "mds/algebra-basics#def-power"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "mds/algebra-basics#def-power-exponent"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "mds/algebra-sums#def-denominator"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "mds/algebra-sums#def-numerator"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "pds/independence#thm-indpt-density"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "pds/multivariate-gaussian#def-matrix-gaussian"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "pds/random-variables#def-distribution"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "pds/random-variables#def-joint-pdf"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "pds/random-vectors#def-random-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-matrix-gaussian-indpt-rows",
-   "pds/random-vectors#def-random-vector"
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-conditional",
@@ -6822,38 +7054,6 @@
   [
    "pds/multivariate-gaussian#thm-mvn-density-integral",
    "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-density-precision",
-   "lads/linear-algebra-determinants#def-determinant"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-density-precision",
-   "lads/linear-algebra-mahalanobis#def-mahalanobis"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-density-precision",
-   "lads/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-density-precision",
-   "pds/multivariate-gaussian#cor-mvn-mahalanobis"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-density-precision",
-   "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-density-precision",
-   "pds/multivariate-gaussian#thm-precision-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-density-precision",
-   "pds/random-variables#def-joint-pdf"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-density-precision",
-   "pds/variance-covariance#def-precision-matrix"
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
@@ -6945,238 +7145,6 @@
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-moments",
-   "pds/variance-covariance#def-cov-vec-x"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "lads/linear-algebra-cholesky#def-block-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "lads/linear-algebra-cholesky#def-schur-complement"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "lads/linear-algebra-cholesky#thm-block-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "lads/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "lads/linear-algebra-determinants#def-determinant"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "lads/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "lads/linear-algebra-matrices#def-matrix-column"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "lads/linear-algebra-matrices#def-matrix-row"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "lads/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "pds/multivariate-gaussian#def-partial-correlation"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "pds/multivariate-gaussian#thm-mvn-conditional"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "pds/multivariate-gaussian#thm-precision-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "pds/variance-covariance#def-cond-cov"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "pds/variance-covariance#def-cov-vec-x"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-partial-correlation-precision",
-   "pds/variance-covariance#def-precision-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "lads/linear-algebra-cholesky#def-block-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "lads/linear-algebra-cholesky#def-schur-complement"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "lads/linear-algebra-cholesky#thm-block-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "lads/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "lads/linear-algebra-matrix-multiplication#def-diagonal-entry"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "lads/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "pds/multivariate-gaussian#def-conditional-precision"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "pds/multivariate-gaussian#def-coprecision"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "pds/multivariate-gaussian#thm-mvn-conditional"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "pds/multivariate-gaussian#thm-precision-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "pds/variance-covariance#def-cond-cov"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "pds/variance-covariance#def-cov-vec-x"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-entries",
-   "pds/variance-covariance#def-precision-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-inverse",
-   "lads/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-inverse",
-   "lads/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-inverse",
-   "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-inverse",
-   "pds/multivariate-gaussian#thm-mvn-moments"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-inverse",
-   "pds/variance-covariance#def-cov-vec-x"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-matrix-inverse",
-   "pds/variance-covariance#def-precision-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "lads/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "lads/linear-algebra-determinants#def-determinant"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "pds/independence#def-cind-continuous"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "pds/multivariate-gaussian#cor-mvn-uncorrelated-indpt"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "pds/multivariate-gaussian#def-coprecision"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "pds/multivariate-gaussian#thm-mvn-conditional"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "pds/multivariate-gaussian#thm-precision-matrix-entries"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "pds/random-variables#def-cond-pdf"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "pds/random-variables#def-normal"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "pds/variance-covariance#def-cond-cov"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "pds/variance-covariance#def-cov-vec-x"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-precision-zero-cind",
-   "pds/variance-covariance#def-precision-matrix"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-vcov-zero-indpt",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-vcov-zero-indpt",
-   "pds/multivariate-gaussian#cor-mvn-uncorrelated-indpt"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-vcov-zero-indpt",
-   "pds/multivariate-gaussian#thm-mvn-marginal"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-vcov-zero-indpt",
-   "pds/random-variables#def-normal"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-vcov-zero-indpt",
    "pds/variance-covariance#def-cov-vec-x"
   ],
   [
