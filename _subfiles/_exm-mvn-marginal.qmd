@@ -1,9 +1,9 @@
 :::{#exm-mvn-marginal}
-#### The marginal distribution of the two end elements of a chain of three Gaussian variables
+#### The marginal distribution of the first and last elements of a Gaussian vector
 
 <!-- no-figure: reading off a sub-block of one 3 x 3 matrix; nothing to plot -->
 
-Let $\vX = \tp{(X_1, X_2, X_3)}$ be the [Gaussian](random-variables.qmd#def-normal) vector of @exm-precision-zero-cind,
+Let $\vX = \tp{(X_1, X_2, X_3)}$ have the [multivariate Gaussian distribution](#def-mvn)
 with $\E{\vX} = \matr{0}$ and
 
 $$
@@ -18,7 +18,6 @@ $$
 $$
 
 So $X_1$ and $X_3$ each have [variance](variance-covariance.qmd#def-variance) $3/4$ and [covariance](variance-covariance.qmd#def-cov) $1/4$,
-and they are not [independent](independence.qmd#def-indpt),
-although they are [conditionally independent given](independence.qmd#def-cind-continuous) $X_2$.
+and they are not [independent](independence.qmd#def-indpt).
 
 :::

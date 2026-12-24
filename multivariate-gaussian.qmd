@@ -32,17 +32,17 @@ format:
 
 {{< include pds/_subfiles/_thm-mvn-density-integral.qmd >}}
 
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_exm-mvn-univariate.qmd >}}
-
-# Mean and variance {#sec-mvn-moments}
+# Mean, variance, and the univariate case {#sec-mvn-moments}
 
 {{< include pds/_subfiles/_thm-mvn-moments.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_rem-mvn-moments-notes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-mvn-univariate.qmd >}}
 
 # Density contours {#sec-mvn-contours}
 
