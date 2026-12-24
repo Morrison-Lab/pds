@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 09:57:48 (PST)
+Last modified: 2026-12-24 10:52:45 (PST)
 
 > **NOTE:**
 >
@@ -1028,10 +1028,6 @@ print(plot2)
 > &= \alpha{\lambda}t^{\alpha-1}
 > && (\text{cancel})
 > \end{aligned}$$
-
-> **NOTE:**
->
-> *Remark*. The hazard is written $\mathbb{h}(t)$ here, rather than ${\lambda}(t)$, because the Weibull rate parameter is also called ${\lambda}$.
 
 > **NOTE:**
 >
