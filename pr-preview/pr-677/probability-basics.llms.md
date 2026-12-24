@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 06:46:09 (PST)
+Last modified: 2026-12-24 07:05:42 (PST)
 
 # 1 Defining probabilities
 
@@ -392,7 +392,7 @@ Last modified: 2026-12-24 06:46:09 (PST)
 >
 > **Definition 13 (Choosing at random)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. To **choose an element of** $S$ at random is to run a [random experiment](#def-random-experiment) whose [sample space](#def-sample-space) is $S$ and whose [probability measure](#def-probability) is the [uniform distribution](random-variables.llms.md#def-uniform-set) on $S$:
 >
-> $$\Pr(\text{the chosen element is in } A) = \frac{\mu(A)}{\mu(S)}, \quad A \subseteq S.
+> $${\Pr\mathopen{}\left(\text{the chosen element is in } A\right)\mathclose{}} = \frac{\mu(A)}{\mu(S)}, \quad A \subseteq S.
 > \tag{5}$$
 
 > **NOTE:**

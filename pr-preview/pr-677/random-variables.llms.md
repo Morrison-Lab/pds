@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 06:46:09 (PST)
+Last modified: 2026-12-24 07:05:42 (PST)
 
 # 1 Random variables and their realizations
 
@@ -88,7 +88,7 @@ Last modified: 2026-12-24 06:46:09 (PST)
 >
 > **Definition 4 (Continuous random variable)** A [random variable](#def-random-variable) $X$ is **continuous** if each single value has [probability](probability-basics.llms.md#def-probability) 0:
 >
-> $$\Pr(X = x) = 0 \quad \text{for every } x \in \mathbb{R}.
+> $${\Pr\mathopen{}\left(X = x\right)\mathclose{}} = 0 \quad \text{for every } x \in \mathbb{R}.
 > \tag{3}$$
 
 > **NOTE:**
@@ -578,7 +578,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Definition 15 (Standard normal distribution)** The **standard normal distribution** is the [normal distribution](#def-normal) with mean parameter 0 and [variance](variance-covariance.llms.md#def-variance) parameter 1 [\[14\]](#ref-wiktionary_standard_normal_distribution). A [random variable](#def-random-variable) $Z$ that follows it is written:
+> **Definition 15 (Standard normal distribution)** The **standard normal distribution** is the [normal distribution](#def-normal) with mean parameter 0 and [variance](variance-covariance.llms.md#def-variance) parameter 1 [\[14\]](#ref-wiktionary_standard_normal_distribution). We [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) that a [random variable](#def-random-variable) $Z$ follows it by:
 >
 > $$Z \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}.
 > \tag{10}$$
@@ -665,9 +665,9 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two curves against x from -0.5 to 1.5. Both are 0 outside the interval from 0 to 1. Inside it, the density, a solid blue line, rises in a straight line from 0 to 2, and the kernel, a dashed orange line, rises in a straight line from 0 to 1.](random-variables_files/figure-html/kernel-linear-plot-1.png)](random-variables_files/figure-html/kernel-linear-plot-1.png "Figure 2: The density f(x) = 2x on [0, 1] and its kernel g(x) = x")
+> > [![Two curves against x from -0.5 to 1.5. Both are 0 outside the interval from 0 to 1. Inside it, the density, a solid blue line, rises in a straight line from 0 to 2, and the kernel, a dashed orange line, rises in a straight line from 0 to 1.](random-variables_files/figure-html/kernel-linear-plot-1.png)](random-variables_files/figure-html/kernel-linear-plot-1.png "Figure 2: The density f(x) = 2x on [0, 1] is twice as high as its kernel g(x) = x everywhere.")
 > >
-> > Figure 2: The [density](#def-pdf) $f(x) = 2x$ on $[0, 1]$ and its [kernel](#def-kernel) $g(x) = x$
+> > Figure 2: The [density](#def-pdf) $f(x) = 2x$ on $[0, 1]$ is twice as high as its [kernel](#def-kernel) $g(x) = x$ everywhere.
 
 > **NOTE:**
 >

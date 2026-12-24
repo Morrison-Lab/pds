@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 06:46:09 (PST)
+Last modified: 2026-12-24 07:05:42 (PST)
 
 > **NOTE:**
 >
@@ -1237,7 +1237,7 @@ print(plot2)
 >
 > **Definition 12 (Responsibility of a mixture component)** In the setting of [Theorem 18](#thm-mixture-posterior), the **responsibility** of component $c$ for $x$, a name from machine learning, is the [conditional probability mass](expectation.llms.md#def-cond-mixed) of that component given $x$:
 >
-> $$\text{responsibility of } c \text{ for } x \stackrel{\text{def}}{=}\mathbb{P}(C = c \mid X = x).
+> $$\text{responsibility of } c \text{ for } x \stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(C = c \mid X = x\right)\mathclose{}}.
 > \tag{12}$$
 
 > **NOTE:**

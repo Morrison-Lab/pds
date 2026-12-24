@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 06:46:09 (PST)
+Last modified: 2026-12-24 07:05:42 (PST)
 
 # 1 Defining expectation
 
@@ -1078,7 +1078,9 @@ Last modified: 2026-12-24 06:46:09 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Conditional expectation function)** The **conditional expectation function** ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ is the function (and hence [random variable](random-variables.llms.md#def-random-variable)) of $X$ obtained by evaluating $g(x) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$ at $X$ [\[7\]](#ref-wikipedia_conditional_expectation):
+> **Definition 5 (Conditional expectation function)**
+>
+> The **conditional expectation function** ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ is the function (and hence [random variable](random-variables.llms.md#def-random-variable)) of $X$ obtained by evaluating $g(x) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$ at $X$ [\[7\]](#ref-wikipedia_conditional_expectation):
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \stackrel{\text{def}}{=}g(X).
 > \tag{25}$$
