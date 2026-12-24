@@ -18,7 +18,7 @@ $$
 $$
 
 and $\cuhaz(t) = 0$ for $t < 0$.
-@fig-exp-cumhaz [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) this function for $\rate = 0.5$.
+@fig-exp-cumhaz [graphs](@mcs:def-graph) this function for $\rate = 0.5$.
 
 :::{#fig-exp-cumhaz}
 
@@ -39,8 +39,8 @@ ggplot() +
 
 [Cumulative hazard function](#def-cuhaz)
 of an [exponential distribution](random-variables.qmd#def-exponential)
-with [rate](distributions.qmd#def-event-rate) $0.5$.
-The function is $0$ until time $0$ and then increases at a constant [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of $0.5$.
+with $\rate = 0.5$.
+The function is $0$ until time $0$ and then increases at a constant [slope](@mds:def-slope) of $0.5$.
 
 :::
 
