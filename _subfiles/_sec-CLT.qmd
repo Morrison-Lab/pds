@@ -223,7 +223,6 @@ $$
 ```{r}
 #| label: fig-clt-1d6
 #| fig-cap: "Distribution of the outcome of one die"
-#| fig-alt: "Bar chart of the probability of each outcome of one die: six bars of equal height, 1/6 each, at the values 1 through 6."
 #| code-fold: true
 dice_sum_pmf <- function(n_dice) {
   totals <- rowSums(expand.grid(rep(list(1:6), n_dice)))
@@ -246,7 +245,6 @@ The sum of five independent rolls, $S_5$, is already close to bell-shaped
 ```{r}
 #| label: fig-clt-5d6
 #| fig-cap: "Distribution of the sum of five dice"
-#| fig-alt: "Bar chart of the probability of each sum of five dice, from 5 to 30: the bars rise to a peak at 17 and 18 and fall symmetrically, in a roughly bell-shaped pattern."
 #| code-fold: true
 pmf_five_dice <- dice_sum_pmf(5)
 dice_plot + ggplot2::geom_col(data = pmf_five_dice)
