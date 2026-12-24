@@ -1,7 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor -->
 :::{#def-discrete-rv}
 #### Discrete random variable
 
-A random variable $X$ is **discrete**
-if its [range](#def-range) $\rangef{X}$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set).
+A [random variable](#def-random-variable) $X$ is **discrete**
+if its [range](#def-range) $\rangef{X}$ is [countable](@mcs:def-countable-set),
+so its values can be numbered (the numbering may stop):
+
+$$
+\rangef{X} = \set{x_1, x_2, \ldots}.
+$$ {#eq-def-discrete-rv}
 
 :::

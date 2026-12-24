@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: the X_i are any random variables, and A a set of their values -->
 :::{#def-joint-distribution}
 #### Joint distribution
 
@@ -5,7 +6,11 @@ The **joint distribution** of
 [jointly distributed](#def-jointly-distributed) random variables $\Xin$
 is the function that assigns to each set $A \subseteq \reals^n$
 for which $\{(\Xin) \in A\}$ is an [event](probability-basics.qmd#def-event)
-the probability $\Pr((\Xin) \in A)$
-[@wikipedia_joint_probability_distribution].
+the [probability](probability-basics.qmd#def-probability) $\Prf{(\Xin) \in A}$ of that event
+[@wikipedia_joint_probability_distribution]:
+
+$$
+\P_{\Xin}(A) \eqdef \Prf{(\Xin) \in A}.
+$$ {#eq-def-joint-distribution}
 
 :::

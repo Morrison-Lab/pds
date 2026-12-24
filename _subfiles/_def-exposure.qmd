@@ -1,6 +1,8 @@
+<!-- check-literal-math-letters: ignore-file: Y is a count and t its exposure -->
 :::{#def-exposure}
 #### Exposure magnitude
 
+<!-- wiktionary-link: allow: the phrase has no entry, and the entries for its two words do not cover this use -->
 For many count outcomes,
 there is some sense of
 an **exposure magnitude**,
@@ -8,6 +10,12 @@ such as
 population size or
 duration of observation,
 which multiplicatively rescales
-the expected (mean) count.
+the [expected](expectation.qmd#def-expectation) (mean) count.
+For a count $Y$ with exposure magnitude $t$,
+the expected count is $t$ times a factor $\rate$ that does not depend on $t$:
+
+$$
+\E{Y} = \rate \, t.
+$$ {#eq-def-exposure}
 
 :::

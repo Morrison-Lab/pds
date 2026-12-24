@@ -1,11 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: A is an event and the A_i are its parts -->
 :::{#def-partition}
 #### Partition of an event
 
+<!-- local-definition-ok: a partition of an event; the definition on the mds site splits an interval of the real line -->
+
 A **partition** of an [event](#def-event) $A$
 is a finite or countably infinite collection of events $A_1, A_2, \ldots$
-that satisfies:
+that are [mutually exclusive](#def-mutually-exclusive) and whose [union](@mcs:def-union) is $A$:
 
-- The events $A_1, A_2, \ldots$ are [mutually exclusive](#def-mutually-exclusive).
-- Their union is $A$: $\bigcup_{i} A_i = A$.
+$$
+A_i \cap A_j = \emptyset \text{ for all } i \ne j,
+\quad \text{and} \quad
+\bigcup_{i} A_i = A.
+$$ {#eq-def-partition}
 
 :::

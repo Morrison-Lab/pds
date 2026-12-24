@@ -1,10 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: g is the function that the definition builds -->
 :::{#def-cond-expectation-function}
 
 #### Conditional expectation function
 
-The **conditional expectation function** $\E{Y \mid X}$ is the function
-(and hence random variable) of $X$ obtained by evaluating
-$\E{Y \mid X = x}$ at $X$; specifically,
-$\E{Y \mid X} = g(X)$ where $g(x) \eqdef \E{Y \mid X = x}$.
+<!-- wiktionary-link: allow: the article cited here defines this function; the entry for a function in general does not -->
+
+The **conditional expectation function** $\condE{Y}{X}$ is the function
+(and hence [random variable](random-variables.qmd#def-random-variable)) of $X$ obtained by evaluating
+$g(x) \eqdef \condE{Y}{X = x}$ at $X$ [@wikipedia_conditional_expectation]:
+
+$$
+\condE{Y}{X} \eqdef g(X).
+$$ {#eq-def-cond-expectation-function}
 
 :::

@@ -1,9 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: the letters are those of the mixture theorem it cites -->
 :::{#def-responsibility}
 #### Responsibility of a mixture component
 
 In the setting of @thm-mixture-posterior,
-the conditional probability $\P(C = c \mid X = x)$ is called,
-in machine learning,
-the **responsibility** of component $c$ for $x$.
+the **responsibility** of component $c$ for $x$, a name from machine learning,
+is the [conditional probability mass](expectation.qmd#def-cond-mixed) of that component given $x$: <!-- check-prose-symbols: allow: the display that follows gives the symbol -->
+
+$$
+\text{responsibility of } c \text{ for } x \eqdef \Pf{C = c \given X = x}.
+$$ {#eq-def-responsibility}
 
 :::

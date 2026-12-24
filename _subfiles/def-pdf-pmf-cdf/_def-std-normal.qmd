@@ -1,7 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: Z is the usual name for a standard normal variable -->
 :::{#def-std-normal}
 #### Standard normal distribution
 
 The **standard normal distribution** is the [normal distribution](#def-normal)
-with mean parameter 0 and variance parameter 1, $\ndist{0, 1}$.
+with mean parameter 0 and [variance](variance-covariance.qmd#def-variance) parameter 1 <!-- check-forward-crossrefs: allow: names the second parameter of the normal density, already defined on this page -->
+[@wiktionary_standard_normal_distribution].
+We [denote](@mcs:def-denotes) that a [random variable](#def-random-variable) $Z$ follows it by:
+
+$$
+Z \sim \ndist{0, 1}.
+$$ {#eq-def-std-normal}
 
 :::

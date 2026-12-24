@@ -1,9 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: f is a density, g its kernel and c a constant -->
 :::{#def-kernel}
 #### Kernel of a density
 
 A **kernel** of a [density](#def-pdf) $f$
 is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g \ge 0$
-such that $f(x) = c\, g(x)$ for every $x$,
-for some constant $c > 0$ that does not depend on $x$.
+that equals the density up to a constant factor $c > 0$ that does not depend on $x$:
+
+$$
+f(x) = c \, g(x) \quad \text{for every } x.
+$$ {#eq-def-kernel}
 
 :::
