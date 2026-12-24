@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:40:30 (PST)
+Last modified: 2026-12-24 09:07:04 (PST)
 
 > **NOTE:**
 >
@@ -69,7 +69,7 @@ Last modified: 2026-12-24 08:40:30 (PST)
 >
 > **Exercise 1 (Combining two conditional densities)**
 >
-> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ be a [random vector](#def-random-vector) with $p$ entries, and let $Y$ be a [random variable](random-variables.llms.md#def-random-variable) that equals $0$ or $1$, each with positive [probability](probability-basics.llms.md#def-probability). Suppose that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has a [conditional density](random-variables.llms.md#def-cond-density) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= y)$ for each $y\in {\mathopen{}\left\{0, 1\right\}\mathclose{}}$.
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ be a [random vector](#def-random-vector) with $p$ entries, and let $Y$ be a [random variable](random-variables.llms.md#def-random-variable) that equals $0$ or $1$, each with positive [probability](probability-basics.llms.md#def-probability). Suppose that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has a [conditional density](joint-conditional.llms.md#def-cond-density) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= y)$ for each $y\in {\mathopen{}\left\{0, 1\right\}\mathclose{}}$.
 >
 > Write $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B)$, for a [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $B \subseteq \mathbb{R}^{p}$, as one [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $B$. What is the [density](random-variables.llms.md#def-density-measure) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$?
 
@@ -94,7 +94,7 @@ Last modified: 2026-12-24 08:40:30 (PST)
 > \end{aligned}
 > \tag{3}$$
 >
-> The last [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is nonnegative and [measurable](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function), and its integral over each $B$ is $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B)$, so it is a [density](random-variables.llms.md#def-density-measure) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$: the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the two [conditional densities](random-variables.llms.md#def-cond-density), with the [probabilities](probability-basics.llms.md#def-probability) of the two values of $Y$ as the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average).
+> The last [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is nonnegative and [measurable](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function), and its integral over each $B$ is $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B)$, so it is a [density](random-variables.llms.md#def-density-measure) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$: the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the two [conditional densities](joint-conditional.llms.md#def-cond-density), with the [probabilities](probability-basics.llms.md#def-probability) of the two values of $Y$ as the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average).
 
 > **NOTE:**
 >
@@ -144,7 +144,7 @@ Last modified: 2026-12-24 08:40:30 (PST)
 > - if $Y= 0$, the square $[0, 1] \times [0, 1]$, which has area $1$, and
 > - if $Y= 1$, the square $[0, 2] \times [0, 2]$, which has area $4$.
 >
-> Inside its square, each [conditional density](random-variables.llms.md#def-cond-density) is $1$ divided by the square’s area. Outside its square, it is $0$:
+> Inside its square, each [conditional density](joint-conditional.llms.md#def-cond-density) is $1$ divided by the square’s area. Outside its square, it is $0$:
 >
 > $$\begin{aligned}
 > \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= 0) &= 1, && \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in [0, 1] \times [0, 1] \\

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:40:30 (PST)
+Last modified: 2026-12-24 09:07:04 (PST)
 
 # 1 Exchanging the order of integration
 
@@ -22,7 +22,7 @@ Last modified: 2026-12-24 08:40:30 (PST)
 >
 > **Exercise 1 (Expectation of a sum, given a joint PMF)**
 >
-> Let $(X, Y)$ be [discrete](random-variables.llms.md#def-discrete-rv) with [joint probability mass function (PMF)](random-variables.llms.md#def-joint-pmf):
+> Let $(X, Y)$ be [discrete](random-variables.llms.md#def-discrete-rv) with [joint probability mass function (PMF)](joint-conditional.llms.md#def-joint-pmf):
 >
 > |         | $Y = 0$ | $Y = 1$ |
 > |:-------:|:-------:|:-------:|
@@ -170,7 +170,7 @@ Last modified: 2026-12-24 08:40:30 (PST)
 >
 >   $f_{X,Y}(x,y) = \mathbb{P}(X = x,\, Y = y)$ is the joint probability mass function (PMF), and $\int_{\mathcal{R}(X)} g(x)\,d\mu_X(x) = \sum_{x \in \mathcal{R}(X)} g(x)$.
 >
-> - **Mixed** (one continuous, one discrete): one reference measure is Lebesgue and the other is counting; $f_{X,Y}$ is the [joint density-mass function](random-variables.llms.md#def-joint-density-mass), $f_{X,Y}(x,y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$ (or $\mathbb{P}(X = x \mid Y = y)\,f_Y(y)$ if $X$ is discrete and $Y$ continuous), and the iterated integrals combine an ordinary integral with a sum. The conditional densities/PMFs here are defined the same way as in [the mixed case](expectation.llms.md#def-cond-mixed), conditioning on $Y$ instead of $X$.
+> - **Mixed** (one continuous, one discrete): one reference measure is Lebesgue and the other is counting; $f_{X,Y}$ is the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass), $f_{X,Y}(x,y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$ (or $\mathbb{P}(X = x \mid Y = y)\,f_Y(y)$ if $X$ is discrete and $Y$ continuous), and the iterated integrals combine an ordinary integral with a sum. The conditional densities/PMFs here are defined the same way as in [the mixed case](expectation.llms.md#def-cond-mixed), conditioning on $Y$ instead of $X$.
 
 > **NOTE:**
 >
@@ -831,7 +831,7 @@ Last modified: 2026-12-24 08:40:30 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Expectation of time-to-event variables)** If $T$ is a non-negative random variable with [survival function](random-variables.llms.md#def-surv-fn) $\mathbb{S}(t)$ and a defined expectation, then:
+> **Theorem 4 (Expectation of time-to-event variables)** If $T$ is a non-negative random variable with [survival function](survival-hazard.llms.md#def-surv-fn) $\mathbb{S}(t)$ and a defined expectation, then:
 >
 > $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \int_{t=0}^{\infty} \mathbb{S}(t)\,dt$$
 
@@ -862,7 +862,7 @@ Last modified: 2026-12-24 08:40:30 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Mean of an exponential random variable via survival function)** Let $T$ be [exponential](random-variables.llms.md#def-exponential) with rate ${\lambda}> 0$, so $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, as computed on the [random variables page](random-variables.llms.md#exm-exp-survfn). By [Theorem 4](#thm-surv-mean):
+> **Example 6 (Mean of an exponential random variable via survival function)** Let $T$ be [exponential](random-variables.llms.md#def-exponential) with rate ${\lambda}> 0$, so $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, as computed on the [random variables page](survival-hazard.llms.md#exm-exp-survfn). By [Theorem 4](#thm-surv-mean):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}

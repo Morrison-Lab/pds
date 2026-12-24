@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 08:40:30 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 09:07:04 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-point-masses"></span></p>
 <!-- No slidebreak here: the first slide after the title slide holds the def-point-mass div. -->
 <div id="def-point-mass" class="theorem definition">
@@ -376,7 +376,7 @@
 \Pr(X\in {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}) &amp;= {\mathbb{1}\mathopen{}\left(4 \in {\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\right)\mathclose{}} = 0
 \end{aligned}
 \tag{2}\]</span></span></p>
-<p>Its <a href="./random-variables.html#def-cdf">cumulative distribution function</a> at <span class="math inline">\(x\)</span> is the <a href="./probability-basics.html#def-probability">probability</a> of the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> of numbers up to <span class="math inline">\(x\)</span>, which contains <span class="math inline">\(4\)</span> exactly when <span class="math inline">\(x\ge 4\)</span>. So the whole probability of <span class="math inline">\(1\)</span> arrives in one jump at <span class="math inline">\(4\)</span> (<a href="#/fig-point-mass-cdf" class="quarto-xref">Figure&nbsp;1</a>).</p>
+<p>Its <a href="./cumulative-distributions.html#def-cdf">cumulative distribution function</a> at <span class="math inline">\(x\)</span> is the <a href="./probability-basics.html#def-probability">probability</a> of the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> of numbers up to <span class="math inline">\(x\)</span>, which contains <span class="math inline">\(4\)</span> exactly when <span class="math inline">\(x\ge 4\)</span>. So the whole probability of <span class="math inline">\(1\)</span> arrives in one jump at <span class="math inline">\(4\)</span> (<a href="#/fig-point-mass-cdf" class="quarto-xref">Figure&nbsp;1</a>).</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>cdf_pieces <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
 <span id="cb1-2"><a aria-label="2"></a>  <span class="sc">~</span>from, <span class="sc">~</span>to, <span class="sc">~</span>cdf,</span>
@@ -471,7 +471,7 @@ Figure&nbsp;2: Uniform densities centered at 4, by half-width <span class="math 
 </div>
 </div>
 </div>
-<p>The <a href="./random-variables.html#def-cdf">cumulative distribution function</a> of the <a href="#/def-point-mass">point mass</a> at <span class="math inline">\(c\)</span> is <span class="math inline">\(0\)</span> below <span class="math inline">\(c\)</span> and <span class="math inline">\(1\)</span> from <span class="math inline">\(c\)</span> on. As <span class="math inline">\(\varepsilon\)</span> shrinks, the cumulative distribution function of <span class="math inline">\(X\)</span> becomes equal to that of the point mass at every number except <span class="math inline">\(c\)</span> itself:</p>
+<p>The <a href="./cumulative-distributions.html#def-cdf">cumulative distribution function</a> of the <a href="#/def-point-mass">point mass</a> at <span class="math inline">\(c\)</span> is <span class="math inline">\(0\)</span> below <span class="math inline">\(c\)</span> and <span class="math inline">\(1\)</span> from <span class="math inline">\(c\)</span> on. As <span class="math inline">\(\varepsilon\)</span> shrinks, the cumulative distribution function of <span class="math inline">\(X\)</span> becomes equal to that of the point mass at every number except <span class="math inline">\(c\)</span> itself:</p>
 <ul>
 <li>If <span class="math inline">\(x&lt; c\)</span>, then <span class="math inline">\(\Pr(X\le x) = 0\)</span> as soon as <span class="math inline">\(\varepsilon\le c- x\)</span>.</li>
 <li>If <span class="math inline">\(x&gt; c\)</span>, then <span class="math inline">\(\Pr(X\le x) = 1\)</span> as soon as <span class="math inline">\(\varepsilon\le x- c\)</span>.</li>

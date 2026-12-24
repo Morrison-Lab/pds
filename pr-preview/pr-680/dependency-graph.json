@@ -4579,6 +4579,10 @@
    "pds/random-variables#def-random-variable"
   ],
   [
+   "pds/distributions#def-weibull",
+   "pds/survival-hazard#def-surv-fn"
+  ],
+  [
    "pds/distributions#thm-binomial-moments",
    "pds/distributions#thm-binomial-sum-bernoulli"
   ],
@@ -4800,6 +4804,10 @@
   ],
   [
    "pds/entropy#def-cross-entropy",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/entropy#def-cross-entropy",
    "pds/random-variables#def-pdf"
   ],
   [
@@ -4867,8 +4875,16 @@
    "pds/expectation#def-expectation"
   ],
   [
+   "pds/entropy#def-kl-divergence",
+   "pds/random-variables#def-distribution"
+  ],
+  [
    "pds/entropy#def-log-likelihood-ratio",
    "pds/entropy#def-cross-entropy"
+  ],
+  [
+   "pds/entropy#def-log-likelihood-ratio",
+   "pds/random-variables#def-distribution"
   ],
   [
    "pds/entropy#def-log-likelihood-ratio",
@@ -5591,6 +5607,10 @@
    "pds/joint-conditional#def-jointly-distributed"
   ],
   [
+   "pds/expectation#def-cond-mixed",
+   "pds/joint-conditional#def-joint-density-mass"
+  ],
+  [
    "pds/expectation#def-expectation",
    "mds/measures-integrals#def-absolutely-integrable"
   ],
@@ -5703,6 +5723,14 @@
    "pds/random-variables#def-range"
   ],
   [
+   "pds/expectation#thm-cond-pull-out",
+   "pds/joint-conditional#def-joint-density-mass"
+  ],
+  [
+   "pds/expectation#thm-cond-pull-out",
+   "pds/joint-conditional#thm-marginal-density"
+  ],
+  [
    "pds/expectation#thm-expectation-density",
    "mds/algebra-basics#def-negative-part"
   ],
@@ -5764,6 +5792,10 @@
   ],
   [
    "pds/expectation#thm-lotus",
+   "pds/cumulative-distributions#def-cdf"
+  ],
+  [
+   "pds/expectation#thm-lotus",
    "pds/random-variables#def-continuous-rv"
   ],
   [
@@ -5789,6 +5821,14 @@
   [
    "pds/fubini-tonelli#cor-fubini-joint",
    "pds/fubini-tonelli#thm-fubini-tonelli-measure"
+  ],
+  [
+   "pds/fubini-tonelli#cor-fubini-joint",
+   "pds/joint-conditional#def-joint-density-mass"
+  ],
+  [
+   "pds/fubini-tonelli#thm-surv-mean",
+   "pds/survival-hazard#def-surv-fn"
   ],
   [
    "pds/gaussian-concentration#cor-normal-density-precision",
@@ -6096,6 +6136,10 @@
   ],
   [
    "pds/gaussian-concentration#thm-precision-zero-cind",
+   "pds/joint-conditional#def-cond-pdf"
+  ],
+  [
+   "pds/gaussian-concentration#thm-precision-zero-cind",
    "pds/multivariate-gaussian#def-mvn"
   ],
   [
@@ -6153,6 +6197,10 @@
   [
    "pds/independence#def-cind-continuous",
    "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/independence#def-ident",
+   "pds/cumulative-distributions#def-cdf"
   ],
   [
    "pds/independence#def-iid",
@@ -6228,6 +6276,10 @@
   ],
   [
    "pds/independence#thm-indpt-groups",
+   "pds/joint-conditional#def-joint-pmf"
+  ],
+  [
+   "pds/independence#thm-indpt-groups",
    "pds/probability-basics#def-event"
   ],
   [
@@ -6245,6 +6297,10 @@
   [
    "pds/independence#thm-indpt-pmf",
    "pds/independence#def-indpt"
+  ],
+  [
+   "pds/independence#thm-indpt-pmf",
+   "pds/joint-conditional#def-joint-pmf"
   ],
   [
    "pds/independence#thm-indpt-pmf",
@@ -6668,6 +6724,10 @@
   ],
   [
    "pds/loss-risk#cor-best-predictor-argmin",
+   "pds/joint-conditional#def-jointly-distributed"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-argmin",
    "pds/loss-risk#def-prediction-function"
   ],
   [
@@ -6685,6 +6745,10 @@
   [
    "pds/loss-risk#cor-best-predictor-unique",
    "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "pds/loss-risk#cor-best-predictor-unique",
+   "pds/joint-conditional#def-jointly-distributed"
   ],
   [
    "pds/loss-risk#cor-best-predictor-unique",
@@ -6761,6 +6825,10 @@
   [
    "pds/loss-risk#def-new-observation",
    "pds/independence#def-indpt"
+  ],
+  [
+   "pds/loss-risk#def-new-observation",
+   "pds/joint-conditional#def-joint-distribution"
   ],
   [
    "pds/loss-risk#def-new-observation",
@@ -6928,6 +6996,10 @@
   ],
   [
    "pds/loss-risk#thm-best-predictor",
+   "pds/joint-conditional#def-jointly-distributed"
+  ],
+  [
+   "pds/loss-risk#thm-best-predictor",
    "pds/loss-risk#def-prediction-function"
   ],
   [
@@ -6973,6 +7045,10 @@
   [
    "pds/loss-risk#thm-noise-distribution-shift",
    "pds/expectation#def-cond-expectation"
+  ],
+  [
+   "pds/loss-risk#thm-noise-distribution-shift",
+   "pds/joint-conditional#def-cond-distribution"
   ],
   [
    "pds/loss-risk#thm-noise-distribution-shift",
@@ -7068,6 +7144,10 @@
   ],
   [
    "pds/matrix-gaussian#def-matrix-gaussian",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/matrix-gaussian#def-matrix-gaussian",
    "pds/random-variables#def-distribution"
   ],
   [
@@ -7140,6 +7220,10 @@
   ],
   [
    "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
    "pds/matrix-gaussian#def-matrix-gaussian"
   ],
   [
@@ -7188,7 +7272,15 @@
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/multivariate-gaussian#cor-mvn-mahalanobis",
    "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/multivariate-gaussian#cor-mvn-uncorrelated-indpt",
+   "pds/joint-conditional#thm-marginal-density"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-uncorrelated-indpt",
@@ -7288,6 +7380,10 @@
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
+   "pds/joint-conditional#thm-marginal-density"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-diagonal-indpt",
    "pds/multivariate-gaussian#cor-mvn-mahalanobis"
   ],
   [
@@ -7316,7 +7412,11 @@
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-marginal",
-   "mds/calculus-integration#def-riemann-integral"
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-marginal",
+   "pds/joint-conditional#def-marginal"
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-marginal",
@@ -8605,6 +8705,10 @@
   [
    "pds/variance-covariance#thm-indpt-uncorrelated",
    "pds/independence#def-indpt"
+  ],
+  [
+   "pds/variance-covariance#thm-indpt-uncorrelated",
+   "pds/joint-conditional#def-joint-pmf"
   ],
   [
    "pds/variance-covariance#thm-indpt-uncorrelated",

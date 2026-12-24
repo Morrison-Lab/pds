@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:40:30 (PST)
+Last modified: 2026-12-24 09:07:04 (PST)
 
 > **NOTE:**
 >
@@ -992,7 +992,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 9 (Weibull distribution)** A non-negative [random variable](random-variables.llms.md#def-random-variable) $T$ has the **Weibull [distribution](random-variables.llms.md#def-distribution)** with shape $\alpha> 0$ and rate ${\lambda}> 0$ [\[6\]](#ref-wikipedia_weibull_distribution) if its [survival function](random-variables.llms.md#def-surv-fn) is:
+> **Definition 9 (Weibull distribution)** A non-negative [random variable](random-variables.llms.md#def-random-variable) $T$ has the **Weibull [distribution](random-variables.llms.md#def-distribution)** with shape $\alpha> 0$ and rate ${\lambda}> 0$ [\[6\]](#ref-wikipedia_weibull_distribution) if its [survival function](survival-hazard.llms.md#def-surv-fn) is:
 >
 > $$\mathbb{S}(t) \stackrel{\text{def}}{=}\text{e}^{-{\lambda}t^\alpha}, \quad t \ge 0$$
 

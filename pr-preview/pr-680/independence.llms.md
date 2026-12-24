@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:40:30 (PST)
+Last modified: 2026-12-24 09:07:04 (PST)
 
 > **NOTE:**
 >
@@ -28,7 +28,7 @@ Last modified: 2026-12-24 08:40:30 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Independence of discrete random variables: the joint PMF factors)** Discrete random variables $X_1, \ldots, X_n$ are [statistically independent](#def-indpt) if and only if their [joint PMF](random-variables.llms.md#def-joint-pmf) factors into the product of their PMFs: for all real numbers $x_1, \ldots, x_n$,
+> **Theorem 1 (Independence of discrete random variables: the joint PMF factors)** Discrete random variables $X_1, \ldots, X_n$ are [statistically independent](#def-indpt) if and only if their [joint PMF](joint-conditional.llms.md#def-joint-pmf) factors into the product of their PMFs: for all real numbers $x_1, \ldots, x_n$,
 >
 > $$\mathbb{P}(X_1=x_1, \ldots, X_n = x_n) = \prod_{i=1}^n{\mathbb{P}(X_i=x_i)}$$
 
@@ -170,7 +170,7 @@ Last modified: 2026-12-24 08:40:30 (PST)
 > \end{aligned}
 > \tag{1}$$
 >
-> This [event](probability-basics.llms.md#def-event) holds $6$ of the $36$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls ([Figure 2](#fig-indpt-functions)). The first three steps work for the other three pairs of values too, with the set ${\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ for $Y_1 = 0$ and the set ${\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$ for $Y_2 = 0$. So the [joint PMF](random-variables.llms.md#def-joint-pmf) factors at every pair of values, and $Y_1 \perp\!\!\!\perp Y_2$ by [Theorem 1](#thm-indpt-pmf).
+> This [event](probability-basics.llms.md#def-event) holds $6$ of the $36$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls ([Figure 2](#fig-indpt-functions)). The first three steps work for the other three pairs of values too, with the set ${\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ for $Y_1 = 0$ and the set ${\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$ for $Y_2 = 0$. So the [joint PMF](joint-conditional.llms.md#def-joint-pmf) factors at every pair of values, and $Y_1 \perp\!\!\!\perp Y_2$ by [Theorem 1](#thm-indpt-pmf).
 >
 > > **NOTE:**
 > >
@@ -277,7 +277,7 @@ Last modified: 2026-12-24 08:40:30 (PST)
 >
 > The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{Y_1 = 1, Y_2 = 2\right\}\mathclose{}}$ contains two of the $16$ equally likely [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of flips: heads, tails, heads, heads, and tails, heads, heads, heads. So $\mathbb{P}(Y_1 = 1, Y_2 = 2) = 2/16 = 1/8$.
 >
-> For the first two flips, $2$ of $4$ equally likely [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) have one head, so $\mathbb{P}(Y_1 = 1) = 1/2$. For the last two flips, $1$ of $4$ equally likely pairs has two heads, so $\mathbb{P}(Y_2 = 2) = 1/4$. Together, $\mathbb{P}(Y_1 = 1)\,\mathbb{P}(Y_2 = 2) = \tfrac{1}{2} \cdot\tfrac{1}{4} = \tfrac{1}{8}$, the same as the [joint PMF](random-variables.llms.md#def-joint-pmf) at $(1, 2)$.
+> For the first two flips, $2$ of $4$ equally likely [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) have one head, so $\mathbb{P}(Y_1 = 1) = 1/2$. For the last two flips, $1$ of $4$ equally likely pairs has two heads, so $\mathbb{P}(Y_2 = 2) = 1/4$. Together, $\mathbb{P}(Y_1 = 1)\,\mathbb{P}(Y_2 = 2) = \tfrac{1}{2} \cdot\tfrac{1}{4} = \tfrac{1}{8}$, the same as the [joint PMF](joint-conditional.llms.md#def-joint-pmf) at $(1, 2)$.
 >
 > Each of the $2$ results with $Y_1 = 1$ goes with the $1$ result with $Y_2 = 2$, so the count for the event is $2 \cdot 1$.
 
@@ -305,7 +305,7 @@ Last modified: 2026-12-24 08:40:30 (PST)
 >
 > So $X_1, \ldots, X_{m}$ are independent, and the same reasoning with $A_{i} = \mathbb{R}$ for every $i\le m$ shows that $X_{m+1}, \ldots, X_{n}$ are independent.
 >
-> **The [joint PMF](random-variables.llms.md#def-joint-pmf) factors.** Let $C_1$ hold the possible values of the first group that give $Y_1 = y_1$, and let $C_2$ hold the possible values of the second group that give $Y_2 = y_2$:
+> **The [joint PMF](joint-conditional.llms.md#def-joint-pmf) factors.** Let $C_1$ hold the possible values of the first group that give $Y_1 = y_1$, and let $C_2$ hold the possible values of the second group that give $Y_2 = y_2$:
 >
 > $$\begin{aligned}
 > C_1 &\stackrel{\text{def}}{=}{\mathopen{}\left\{(x_1, \ldots, x_{m}) : x_{i} \in \mathcal{R}(X_{i}) \text{ for each } i, \; g_1(x_1, \ldots, x_{m}) = y_1\right\}\mathclose{}} \\
@@ -588,7 +588,7 @@ Last modified: 2026-12-24 08:40:30 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Identically distributed)** Random variables $X_1, \ldots, X_n$ are **identically distributed** if they all have the same [CDF](random-variables.llms.md#def-cdf):
+> **Definition 4 (Identically distributed)** Random variables $X_1, \ldots, X_n$ are **identically distributed** if they all have the same [CDF](cumulative-distributions.llms.md#def-cdf):
 >
 > $$\forall i\in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}, \forall x \in \mathbb{R}: \Pr(X_i \le x) = \Pr(X_1 \le x)$$
 
