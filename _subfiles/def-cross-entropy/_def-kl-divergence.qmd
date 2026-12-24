@@ -6,7 +6,7 @@
 For $X$, $p$ and $q$ as in @def-cross-entropy,
 the **Kullback--Leibler divergence** (**KL divergence**, or **relative entropy**)
 of $q$ from $p$ is the [expectation](expectation.qmd#def-expectation),
-when $X$ has [distribution](random-variables.qmd#def-cdf) $p$,
+when $X$ has [distribution](random-variables.qmd#def-distribution) $p$,
 of the [log-likelihood ratio](#def-log-likelihood-ratio) of $p$ to $q$ at $X$,
 which, as @prp-log-likelihood-ratio-surprisal shows,
 is the amount by which the [surprisal under $q$](#def-surprisal-under) of $X$ exceeds its surprisal under $p$:

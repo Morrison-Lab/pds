@@ -4,7 +4,7 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- T is the usual letter for a random time, s and t are times, z is any real number, and delta is the bound from the definition of absolute continuity. -->
 
-Let $T$ be a [random variable](random-variables.qmd#def-random-variable) with this [CDF](random-variables.qmd#def-cdf), for a number $\rate > 0$:
+Let $T$ be a [random variable](random-variables.qmd#def-random-variable) with this [CDF](cumulative-distributions.qmd#def-cdf), for a number $\rate > 0$:
 
 $$
 \cdff{t} = \begin{cases}
@@ -179,7 +179,7 @@ dplyr::bind_rows(before_ac, after_cdf_ac, after_slope_ac) |>
 
 :::
 
-The [CDF](random-variables.qmd#def-cdf) of the [exponential distribution](random-variables.qmd#def-exponential) with $\rate = 1$ (top)
+The [CDF](cumulative-distributions.qmd#def-cdf) of the [exponential distribution](random-variables.qmd#def-exponential) with $\rate = 1$ (top)
 and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) (bottom).
 The CDF has a corner at time 0,
 the only time at which the derivative does not exist.

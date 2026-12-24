@@ -4,7 +4,7 @@
 
 Let $T$ be [exponential](random-variables.qmd#def-exponential) with rate $\rate > 0$, so $\surv(t) = \ef{-\rate t}$
 for $t \ge 0$,
-as computed on the [random variables page](random-variables.qmd#exm-exp-survfn).
+as computed on the [random variables page](survival-hazard.qmd#exm-exp-survfn).
 By @thm-surv-mean:
 
 $$

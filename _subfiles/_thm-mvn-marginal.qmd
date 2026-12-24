@@ -37,7 +37,7 @@ $$
 $$
 
 Write $\vecf{d}_1 = \vx_1 - \vecf{\mean}_1$, $\vecf{d}_2 = \vx_2 - \vecf{\mean}_2$ and $\vecf{c} = \matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}\vecf{d}_1$.
-The [joint density](random-variables.qmd#def-joint-pdf) in @def-mvn is a normalizing factor times $e$ raised to $-1/2$ times
+The [joint density](joint-conditional.qmd#def-joint-pdf) in @def-mvn is a normalizing factor times $e$ raised to $-1/2$ times
 
 $$
 \ba
@@ -55,7 +55,7 @@ $$
 \ea
 $$
 
-The [marginal density](random-variables.qmd#def-marginal) of $\vX_1$ is the joint density [integrated](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over $\vx_2$.
+The [marginal density](joint-conditional.qmd#def-marginal) of $\vX_1$ is the joint density [integrated](@mds:def-riemann-integral) over $\vx_2$.
 The first summand does not involve $\vx_2$,
 and $\matr{S}$ [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
 so by @thm-mvn-density-integral integrating the factor from the second summand over $\vx_2$ gives a number that does not depend on $\vx_1$.

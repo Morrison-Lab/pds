@@ -2,7 +2,7 @@
 #### Independence of discrete random variables: the joint PMF factors
 
 Discrete random variables $\Xin$ are [statistically independent](#def-indpt)
-if and only if their [joint PMF](random-variables.qmd#def-joint-pmf) factors
+if and only if their [joint PMF](joint-conditional.qmd#def-joint-pmf) factors
 into the product of their PMFs:
 for all real numbers $\dsn{x}$,
 

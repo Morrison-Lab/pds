@@ -44,7 +44,7 @@ with [inverse function](https://morrison-lab.github.io/mcs/chapters/functions.ht
 Let $Y = g(X)$.
 Because $g$ is strictly increasing,
 $\{Y \le y\} = \{X \le h(y)\}$,
-so the [CDF](random-variables.qmd#def-cdf) of $Y$ is $\Pr(Y \le y) = \Pr(X \le h(y))$.
+so the [CDF](cumulative-distributions.qmd#def-cdf) of $Y$ is $\Pr(Y \le y) = \Pr(X \le h(y))$.
 Differentiating with the chain rule gives the [density](random-variables.qmd#def-pdf) of $Y$:
 $\p(Y=y) = \p(X=h(y)) \cd h'(y)$.
 

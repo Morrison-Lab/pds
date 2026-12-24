@@ -60,7 +60,7 @@ narrowing_plot <-
 print(narrowing_plot)
 ```
 
-The [cumulative distribution function](random-variables.qmd#def-cdf) of the [point mass](#def-point-mass) at $\masspt$ is $0$ below $\masspt$ and $1$ from $\masspt$ on.
+The [cumulative distribution function](cumulative-distributions.qmd#def-cdf) of the [point mass](#def-point-mass) at $\masspt$ is $0$ below $\masspt$ and $1$ from $\masspt$ on.
 As $\smallconst$ shrinks,
 the cumulative distribution function of $\Rvar$ becomes equal to that of the point mass at every number except $\masspt$ itself:
 

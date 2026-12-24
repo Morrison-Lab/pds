@@ -20,7 +20,7 @@ the [joint-distribution form of Fubini--Tonelli](fubini-tonelli.qmd#cor-fubini-j
 ([counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) for a [discrete variable](random-variables.qmd#def-discrete-rv),
 [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) for a [continuous](random-variables.qmd#def-continuous-rv) one).
 Because $X$ and $Y$ are [independent](independence.qmd#def-indpt),
-$f_{X,Y}(x, y) = f_X(x)\,f_Y(y)$ is their [joint PMF](random-variables.qmd#def-joint-pmf), [density](random-variables.qmd#def-pdf), or density-mass [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)
+$f_{X,Y}(x, y) = f_X(x)\,f_Y(y)$ is their [joint PMF](joint-conditional.qmd#def-joint-pmf), [density](random-variables.qmd#def-pdf), or density-mass [function](@mcs:def-function)
 (the factorization in the notes to the [definition of independence](independence.qmd#def-indpt)).
 First, with $h(x, y) = \abs{x}\abs{y} \ge 0$ (condition (a)):
 
