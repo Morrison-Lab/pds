@@ -2,8 +2,6 @@
 
 #### Fubini--Tonelli theorem, measure-theoretic form
 
-<!-- check-result-definition-links: allow: its definitions are on mds and mcs, linked as @mds:def-... and @mcs:def-..., which this check does not count -->
-
 <!-- check-literal-math-letters: ignore-file -->
 <!-- S_1, S_2 and s_1, s_2 are generic sets and points, f is a generic function, and sigma names sigma-finite and sigma-algebra. -->
 
