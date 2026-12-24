@@ -7,9 +7,11 @@ The `senility` dataset in the `dobson` package
 records, for 54 elderly people,
 a WAIS (Wechsler Adult Intelligence Scale) score
 and whether symptoms of senility were present.
-Let $X$ be WAIS score and $Y$ indicate senility symptoms.
+Let $\Predvar$ be WAIS score and $\Outvar$ indicate senility symptoms.
 
 ```{r}
+#| label: tbl-senility-coefs
+#| tbl-cap: Fitted logistic regression coefficients for senility symptoms by WAIS score
 #| code-fold: true
 senility_fit <- glm(s ~ x, data = dobson::senility, family = binomial)
 senility_coefs <- coef(senility_fit)
@@ -18,19 +20,19 @@ b1 <- senility_coefs[["x"]]
 pander::pander(senility_coefs)
 ```
 
-Modeling $\condPr{Y = 1}{X = x}$ with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression):
+Modeling $\condPr{\Outvar = 1}{\Predvar = \predvar}$ with the [fitted](@sds:def-fitted-model) [logistic regression](@sds:def-logistic-regression):
 
-$$\logit \condPr{Y = 1}{X = x} = `r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, x$$ {#eq-cond-mixed-senility-logit}
+$$\logit \condPr{\Outvar = 1}{\Predvar = \predvar} = `r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, \predvar$$ {#eq-cond-mixed-senility-logit}
 
-By the [discrete](random-variables.qmd#def-discrete-rv) case of @cor-cond-expectation-pmf-pdf, since $Y$ given $X = x$ is [Bernoulli](random-variables.qmd#def-bernoulli):
+By the [discrete](random-variables.qmd#def-discrete-rv) case of @cor-cond-expectation-pmf-pdf, since $\Outvar$ given $\Predvar = \predvar$ is [Bernoulli](random-variables.qmd#def-bernoulli):
 
 $$
 \ba
-\condE{Y}{X = x} &= 0 \cd \condPr{Y = 0}{X = x} + 1 \cd \condPr{Y = 1}{X = x}
-&& \text{(conditional expectation of a discrete } Y \text{)}
-\\&= \condPr{Y = 1}{X = x}
+\condE{\Outvar}{\Predvar = \predvar} &= 0 \cd \condPr{\Outvar = 0}{\Predvar = \predvar} + 1 \cd \condPr{\Outvar = 1}{\Predvar = \predvar}
+&& \text{(conditional expectation of a discrete } \Outvar \text{)}
+\\&= \condPr{\Outvar = 1}{\Predvar = \predvar}
 && \text{(simplify)}
-\\&= \frac{1}{1 + \e{-(`r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, x)}}
+\\&= \frac{1}{1 + \e{-(`r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, \predvar)}}
 && \text{(invert the logit)}
 \ea
 $$ {#eq-cond-mixed-senility}
@@ -47,8 +49,8 @@ senility_p10 <- marked_probs[[1]]
 senility_p15 <- marked_probs[[2]]
 ```
 
-At $x = 10$: $\condE{Y}{X = 10} = `r round(senility_p10, 2)`$.
-At $x = 15$: $\condE{Y}{X = 15} = `r round(senility_p15, 2)`$ ---
+At $\predvar = 10$: $\condE{\Outvar}{\Predvar = 10} = `r round(senility_p10, 2)`$.
+At $\predvar = 15$: $\condE{\Outvar}{\Predvar = 15} = `r round(senility_p15, 2)`$ ---
 a lower WAIS score is associated with higher predicted probability
 of senility symptoms.
 
