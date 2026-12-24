@@ -14,7 +14,7 @@ Against Lebesgue measure, the Lebesgue integral of a non-negative $f$ over $[a, 
 so @def-pdf gives the same values with either one.
 If the [CDF](#def-cdf) $F$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity),
 then $F'$ is a [Radon--Nikodym derivative](#def-density-measure)
-of its [distribution](#def-cdf) against Lebesgue measure
+of its [distribution](#def-distribution) against Lebesgue measure
 [@billingsley1995probability, p. 423].
 So a PMF and a PDF are both [densities with respect to a measure](#def-density-measure),
 for different reference measures.

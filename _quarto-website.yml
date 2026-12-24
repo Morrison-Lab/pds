@@ -58,7 +58,10 @@ website:
           - notation.qmd
           - probability-basics.qmd
           - random-variables.qmd
+          - cumulative-distributions.qmd
           - absolute-continuity.qmd
+          - joint-conditional.qmd
+          - survival-hazard.qmd
           - point-masses.qmd
           - random-vectors.qmd
           - independence.qmd
@@ -103,7 +106,10 @@ website:
           - notation.qmd
           - probability-basics.qmd
           - random-variables.qmd
+          - cumulative-distributions.qmd
           - absolute-continuity.qmd
+          - joint-conditional.qmd
+          - survival-hazard.qmd
           - point-masses.qmd
           - random-vectors.qmd
           - independence.qmd

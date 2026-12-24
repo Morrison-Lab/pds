@@ -1,0 +1,122 @@
+---
+title: "Cumulative distributions and quantiles"
+format:
+  html: default
+  revealjs:
+    output-file: cumulative-distributions-slides.html
+  pdf:
+    output-file: cumulative-distributions-handout.pdf
+  docx:
+    output-file: cumulative-distributions.docx
+---
+
+[]{#sec-cumulative-distributions}
+
+{{< include latex-macros/macros.qmd >}}
+
+# Cumulative distribution functions
+
+<!-- No slidebreak here: the heading shares its slide with the def-cdf div. -->
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_def-cdf.qmd >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_rem-cdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-cdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_thm-cdf-properties.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_thm-cdf-characterizes.qmd >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_rem-cdf-characterizes.qmd >}}
+
+# Quantile functions
+
+<!-- No slidebreak here: the heading shares its slide with the def-quantile-function div. -->
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_def-quantile-function.qmd >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_rem-quantile-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-quantile-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_rem-quantile-function-2.qmd >}}
+
+{{< include pds/_subfiles/_fig-pmf-cdf-quantile.qmd >}}
+
+# Densities from cumulative distribution functions
+
+<!-- No slidebreak here: the heading shares its slide with the thm-density-vs-CDF div. -->
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_thm-density-vs-CDF.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_thm-cdf-derivative-is-density.qmd >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_cor-cdf-derivative-density-ae.qmd >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_rem-cdf-derivative-density-ae.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-density-vs-CDF.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_thm-cdf-derivative-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-cdf-derivative-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_thm-density-limit.qmd >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_rem-density-limit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-density-limit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_prp-density-limit-right-derivative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-density-limit-jump.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_thm-density-sums-to-one.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-density-sums-to-one.qmd >}}
+
+# Linear functions of a Gaussian random variable
+
+<!-- No slidebreak here: the heading shares its slide with the thm-normal-affine div. -->
+
+{{< include pds/_subfiles/_thm-normal-affine.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-normal-affine.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

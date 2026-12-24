@@ -4,7 +4,7 @@
 If $X$ is a [discrete random variable](#def-discrete-rv) with [PMF](#def-pmf) $f_X$,
 and $\measure$ is the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $\rangef{X}$,
 then $f_X$ is a [density with respect to](#def-density-measure) $\measure$
-of the [distribution](#def-cdf) of $X$:
+of the [distribution](#def-distribution) of $X$:
 for every [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $A \subseteq \rangef{X}$,
 
 $$\Pr(X \in A) = \int_A f_X(x)\,d\measure(x)$$
