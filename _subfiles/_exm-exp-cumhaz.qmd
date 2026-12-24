@@ -24,17 +24,19 @@ and $\cuhaz(t) = 0$ for $t < 0$.
 
 ```{r}
 #| code-fold: true
-#| fig-alt: "Line graph of the cumulative hazard against time from -2 to 6. The line is flat at 0 until time 0, then rises in a straight line to 3 at time 6."
-library(ggplot2)
+#| fig-alt: >
+#|   Line graph of the cumulative hazard against time from -2 to 6.
+#|   The line is flat at 0 until time 0,
+#|   then rises in a straight line to 3 at time 6.
 rate <- 0.5
-ggplot() +
-  geom_function(
+ggplot2::ggplot() +
+  ggplot2::geom_function(
     fun = \(t) rate * pmax(t, 0),
     n = 401
   ) +
-  xlim(-2, 6) +
-  labs(x = "Time, t", y = "Cumulative hazard, H(t)") +
-  theme_bw()
+  ggplot2::xlim(-2, 6) +
+  ggplot2::labs(x = "Time, t", y = "Cumulative hazard, H(t)") +
+  ggplot2::theme_bw()
 ```
 
 [Cumulative hazard function](#def-cuhaz)
