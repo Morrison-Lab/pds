@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 06:09:26 (PST)
+Last modified: 2026-12-24 08:19:48 (PST)
 
 # 1 Defining probabilities
 
@@ -87,7 +87,10 @@ Last modified: 2026-12-24 06:09:26 (PST)
 >
 > **Definition 6 (Sample space)**
 >
-> The **[sample space](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sample-space)** of a [random experiment](#def-random-experiment), denoted $\Omega$, is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of all of its possible [outcomes](#def-experiment-outcome) [\[3\]](#ref-wikipedia_sample_space), [\[4\]](#ref-wiktionary_sample_space).
+> The **[sample space](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sample-space)** of a [random experiment](#def-random-experiment), denoted $\Omega$, is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of all of its possible [outcomes](#def-experiment-outcome) [\[3\]](#ref-wikipedia_sample_space), [\[4\]](#ref-wiktionary_sample_space):
+>
+> $$\Omega\stackrel{\text{def}}{=}{{\mathopen{}\left\{\omega : \omega\text{ is a possible outcome of the experiment}\right\}\mathclose{}}}.
+> \tag{1}$$
 
 > **NOTE:**
 >
@@ -97,7 +100,10 @@ Last modified: 2026-12-24 06:09:26 (PST)
 >
 > **Definition 7 (Event)**
 >
-> An **[event](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-event)** is a [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of the [sample space](#def-sample-space) $\Omega$ [\[5\]](#ref-wikipedia_event_probability_theory), [\[6\]](#ref-wiktionary_event): a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [outcomes](#def-experiment-outcome).
+> An **[event](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-event)** is a [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of the [sample space](#def-sample-space) $\Omega$ [\[5\]](#ref-wikipedia_event_probability_theory), [\[6\]](#ref-wiktionary_event): a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ of [outcomes](#def-experiment-outcome), with
+>
+> $$A \subseteq \Omega.
+> \tag{2}$$
 
 > **NOTE:**
 >
@@ -121,7 +127,10 @@ Last modified: 2026-12-24 06:09:26 (PST)
 
 > **NOTE:**
 >
-> **Definition 8 (Occurrence of an event)** An [event](#def-event) $A$ **occurs** when the outcome of the experiment is in $A$, and does not occur when the outcome is not in $A$.
+> **Definition 8 (Occurrence of an event)** An [event](#def-event) $A$ **occurs** when the [outcome](#def-experiment-outcome) $\omega$ of the experiment is in $A$, and does not occur when $\omega$ is not in $A$:
+>
+> $$A \text{ occurs} \quad \Longleftrightarrow \quad \omega\in A.
+> \tag{3}$$
 
 > **NOTE:**
 >
@@ -181,10 +190,14 @@ Last modified: 2026-12-24 06:09:26 (PST)
 
 > **NOTE:**
 >
-> **Definition 11 (Partition of an event)** A **partition** of an [event](#def-event) $A$ is a finite or countably infinite collection of events $A_1, A_2, \ldots$ that satisfies:
+> **Definition 11 (Partition of an event)**
 >
-> - The events $A_1, A_2, \ldots$ are [mutually exclusive](#def-mutually-exclusive).
-> - Their union is $A$: $\bigcup_{i} A_i = A$.
+> A **partition** of an [event](#def-event) $A$ is a finite or countably infinite collection of events $A_1, A_2, \ldots$ that are [mutually exclusive](#def-mutually-exclusive) and whose [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is $A$:
+>
+> $$A_i \cap A_j = \emptyset \text{ for all } i \ne j,
+> \quad \text{and} \quad
+> \bigcup_{i} A_i = A.
+> \tag{4}$$
 
 > **NOTE:**
 >
@@ -377,7 +390,10 @@ Last modified: 2026-12-24 06:09:26 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Choosing at random)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. To **choose an element of** $S$ at random is to run a [random experiment](#def-random-experiment) whose [sample space](#def-sample-space) is $S$ and whose [probability measure](#def-probability) is the [uniform distribution](random-variables.llms.md#def-uniform-set) on $S$.
+> **Definition 13 (Choosing at random)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. To **choose an element of** $S$ at random is to run a [random experiment](#def-random-experiment) whose [sample space](#def-sample-space) is $S$ and whose [probability measure](#def-probability) is the [uniform distribution](random-variables.llms.md#def-uniform-set) on $S$:
+>
+> $${\Pr\mathopen{}\left(\text{the chosen element is in } A\right)\mathclose{}} = \frac{\mu(A)}{\mu(S)}, \quad A \subseteq S.
+> \tag{5}$$
 
 > **NOTE:**
 >
@@ -628,7 +644,7 @@ Last modified: 2026-12-24 06:09:26 (PST)
 >
 > $$\Pr(A_1 \cap \dots \cap A_n)
 > = \Pr(A_1) \prod_{i=2}^{n} \Pr(A_i \mid A_1 \cap \dots \cap A_{i-1})
-> \tag{1}$$
+> \tag{6}$$
 
 > **NOTE:**
 >
@@ -641,7 +657,7 @@ Last modified: 2026-12-24 06:09:26 (PST)
 > \\ &= \Pr(A_n \mid B) \cdot\Pr(B)
 > && \text{(law of conditional probability)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{7}$$
 >
 > Each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A_1 \cap \dots \cap A_{i-1}$ with $i \le n - 1$ contains $B$, so its [probability](#def-probability) is at least $\Pr(B) > 0$, and the statement for $n - 1$ events expands $\Pr(B)$.
 
@@ -662,7 +678,7 @@ Last modified: 2026-12-24 06:09:26 (PST)
 > \\ &\approx 0.0129
 > && \text{(divide)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{8}$$
 
 > **NOTE:**
 >
@@ -775,7 +791,7 @@ Last modified: 2026-12-24 06:09:26 (PST)
 >
 > Dividing both sides by $\Pr(B)$ gives [Bayes’ rule](#thm-bayes):
 >
-> $$\Pr(A \mid B) = \frac{\Pr(B \mid A) \cdot\Pr(A)}{\Pr(B)} \tag{4}$$
+> $$\Pr(A \mid B) = \frac{\Pr(B \mid A) \cdot\Pr(A)}{\Pr(B)} \tag{9}$$
 >
 > Nothing was assumed beyond $\Pr(A) > 0$ and $\Pr(B) > 0$, which the two conditionals need in order to be defined at all.
 >
@@ -792,7 +808,7 @@ Last modified: 2026-12-24 06:09:26 (PST)
 >
 > **Exercise 2 (A test that is right 99% of the time)** A screening test for a disease is positive for $99\%$ of people who have it and negative for $99\%$ of people who do not. One person in a thousand has the disease.
 >
-> A randomly screened person tests positive. What is the probability that they have the disease? Guess first, then compute it with [Equation 4](#eq-bayes).
+> A randomly screened person tests positive. What is the probability that they have the disease? Guess first, then compute it with [Equation 9](#eq-bayes).
 
 > **NOTE:**
 >
@@ -800,7 +816,7 @@ Last modified: 2026-12-24 06:09:26 (PST)
 >
 > $$\Pr({+}\mid S) = 0.99, \qquad \Pr({+}\mid \text{not } S) = 0.01, \qquad \Pr(S) = 0.001$$
 >
-> [Equation 4](#eq-bayes) needs $\Pr({+})$, the overall chance of a positive result. Assemble it with [Theorem 8](#thm-total-prob-conditional), splitting on whether the person is sick:
+> [Equation 9](#eq-bayes) needs $\Pr({+})$, the overall chance of a positive result. Assemble it with [Theorem 8](#thm-total-prob-conditional), splitting on whether the person is sick:
 >
 > $$\begin{aligned}
 > \Pr({+}) &= \Pr({+}\mid S)\Pr(S) + \Pr({+}\mid \text{not } S)\Pr(\text{not } S) \\

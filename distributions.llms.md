@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 06:09:26 (PST)
+Last modified: 2026-12-24 08:19:48 (PST)
 
 > **NOTE:**
 >
@@ -426,7 +426,12 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 3 (Exposure magnitude)** For many count outcomes, there is some sense of an **exposure magnitude**, such as population size or duration of observation, which multiplicatively rescales the expected (mean) count.
+> **Definition 3 (Exposure magnitude)**
+>
+> For many count outcomes, there is some sense of an **exposure magnitude**, such as population size or duration of observation, which multiplicatively rescales the [expected](expectation.llms.md#def-expectation) (mean) count. For a count $Y$ with exposure magnitude $t$, the expected count is $t$ times a factor ${\lambda}$ that does not depend on $t$:
+>
+> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\lambda}\, t.
+> \tag{4}$$
 
 > **NOTE:**
 >
@@ -457,7 +462,7 @@ print(plot2)
 >
 > **Definition 4 (Event rate)** For a count $Y$ observed over a fixed, known [exposure magnitude](#def-exposure) $t > 0$, the **event rate**, denoted ${\lambda}$, is the mean of $Y$ divided by the exposure magnitude:
 >
-> $${\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{4}$$
+> $${\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{5}$$
 
 > **NOTE:**
 >
@@ -467,7 +472,7 @@ print(plot2)
 >
 > **Theorem 6 (Transformation function from event rate to mean)** If a count $Y$ is observed over exposure magnitude $t > 0$ with event rate ${\lambda}$, then its mean $\mu\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is:
 >
-> $$\mu= {\lambda}\cdot t \tag{5}$$
+> $$\mu= {\lambda}\cdot t \tag{6}$$
 
 > **NOTE:**
 >
@@ -721,7 +726,7 @@ print(plot2)
 >
 > **Definition 7 (Laplace distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **Laplace [distribution](random-variables.llms.md#def-distribution)** with location parameter $\mu\in \mathbb{R}$ and scale parameter $b > 0$, written $Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$ [\[5\]](#ref-wikipedia_laplace_distribution), if $Y$ is continuous with [density](random-variables.llms.md#def-pdf):
 >
-> $$\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{6}$$
+> $$\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{7}$$
 
 > **NOTE:**
 >
@@ -755,11 +760,11 @@ print(plot2)
 >
 > **Theorem 12 (Mean and variance of the Laplace distribution)** If $Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$ ([Definition 7](#def-laplace)), then
 >
-> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{7}$$
+> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{8}$$
 
 > **NOTE:**
 >
-> *Proof*. Write $U = Y - \mu$. By [Equation 6](#eq-laplace-pdf), $U$ has density $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
+> *Proof*. Write $U = Y - \mu$. By [Equation 7](#eq-laplace-pdf), $U$ has density $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
 >
 > For the [mean](expectation.llms.md#def-expectation), the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [odd function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function), so its [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over $\mathbb{R}$ is $0$, by the improper-integral form of [the theorem on integrals of odd functions over symmetric intervals](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-odd-function). The improper-integral form applies because the integrand decays exponentially. Therefore ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$, and
 >
@@ -818,7 +823,7 @@ print(plot2)
 > >
 > > Figure 3: Laplace and standard normal densities with the same mean (0) and variance (1)
 >
-> The probability of landing more than $3$ standard deviations from the mean shows the difference in the tails. For the Laplace distribution, $\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} > t) = \text{e}^{-t/b}$, because each tail has probability $\frac{1}{2}\text{e}^{-t/b}$ by integrating [Equation 6](#eq-laplace-pdf).
+> The probability of landing more than $3$ standard deviations from the mean shows the difference in the tails. For the Laplace distribution, $\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} > t) = \text{e}^{-t/b}$, because each tail has probability $\frac{1}{2}\text{e}^{-t/b}$ by integrating [Equation 7](#eq-laplace-pdf).
 >
 > ``` downlit
 > t <- 3
@@ -909,7 +914,7 @@ print(plot2)
 > &= \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}
 > && ({\lambda}^{\alpha} / {\lambda}^{\alpha+ k} = {\lambda}^{-k})
 > \end{aligned}
-> \tag{8}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
@@ -1128,7 +1133,10 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 11 (Mixture component)** The densities ${\mathbb{p}_1}, \ldots, {\mathbb{p}_K}$ in a mixture ([Definition 10](#def-mixture)) are its **components**.
+> **Definition 11 (Mixture component)** The **components** of a [mixture](#def-mixture) ${\mathbb{p}_{\text{mix}}}$ are the [densities](random-variables.llms.md#def-pdf) that it combines:
+>
+> $$\text{components of } {\mathbb{p}_{\text{mix}}} \stackrel{\text{def}}{=}{\mathopen{}\left\{{\mathbb{p}_1}, \ldots, {\mathbb{p}_K}\right\}\mathclose{}}.
+> \tag{10}$$
 
 > **NOTE:**
 >
@@ -1199,7 +1207,7 @@ print(plot2)
 > &= \sum_{c=1}^{K} w_c \, \mu_c
 > && \text{(definition of } \mu_c \text{)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{11}$$
 >
 > The first step is the [expectation of a continuous random variable](expectation.llms.md#cor-expectation-pmf-pdf).
 
@@ -1227,7 +1235,10 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 12 (Responsibility of a mixture component)** In the setting of [Theorem 18](#thm-mixture-posterior), the conditional probability $\mathbb{P}(C = c \mid X = x)$ is called, in machine learning, the **responsibility** of component $c$ for $x$.
+> **Definition 12 (Responsibility of a mixture component)** In the setting of [Theorem 18](#thm-mixture-posterior), the **responsibility** of component $c$ for $x$, a name from machine learning, is the [conditional probability mass](expectation.llms.md#def-cond-mixed) of that component given $x$:
+>
+> $$\text{responsibility of } c \text{ for } x \stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(C = c \mid X = x\right)\mathclose{}}.
+> \tag{12}$$
 
 > **NOTE:**
 >

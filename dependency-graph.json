@@ -4479,6 +4479,10 @@
    "pds/distributions#def-exposure"
   ],
   [
+   "pds/distributions#def-exposure",
+   "pds/expectation#def-expectation"
+  ],
+  [
    "pds/distributions#def-gamma",
    "mds/calculus-ftc#def-gamma-function"
   ],
@@ -4519,6 +4523,10 @@
    "pds/distributions#def-mixture"
   ],
   [
+   "pds/distributions#def-mixture-component",
+   "pds/random-variables#def-pdf"
+  ],
+  [
    "pds/distributions#def-nb",
    "mds/calculus-ftc#def-gamma-function"
   ],
@@ -4557,6 +4565,10 @@
   [
    "pds/distributions#def-responsibility",
    "pds/distributions#thm-mixture-posterior"
+  ],
+  [
+   "pds/distributions#def-responsibility",
+   "pds/expectation#def-cond-mixed"
   ],
   [
    "pds/distributions#def-weibull",
@@ -5555,6 +5567,10 @@
    "pds/probability-basics#def-probability"
   ],
   [
+   "pds/expectation#def-cond-expectation-function",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
    "pds/expectation#def-cond-expectation-general",
    "mds/measures-integrals#def-absolutely-integrable"
   ],
@@ -6323,6 +6339,10 @@
    "pds/probability-basics#def-event"
   ],
   [
+   "pds/joint-conditional#def-joint-distribution",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "pds/joint-conditional#def-joint-pdf",
    "pds/joint-conditional#def-jointly-distributed"
   ],
@@ -6332,11 +6352,35 @@
   ],
   [
    "pds/joint-conditional#def-jointly-distributed",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/joint-conditional#def-jointly-distributed",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/joint-conditional#def-jointly-distributed",
    "pds/probability-basics#def-sample-space"
   ],
   [
    "pds/joint-conditional#def-marginal",
    "pds/joint-conditional#def-jointly-distributed"
+  ],
+  [
+   "pds/joint-conditional#def-marginal",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/joint-conditional#def-marginal",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/joint-conditional#def-marginal",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/joint-conditional#def-marginal",
+   "pds/random-variables#def-pmf"
   ],
   [
    "pds/joint-conditional#thm-cond-distribution-integral",
@@ -7447,6 +7491,10 @@
    "pds/probability-basics#def-event"
   ],
   [
+   "pds/probability-basics#def-occurs",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
    "pds/probability-basics#def-odds",
    "pds/probability-basics#def-event"
   ],
@@ -7739,6 +7787,14 @@
    "pds/random-variables#def-distribution"
   ],
   [
+   "pds/random-variables#def-continuous-rv",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/random-variables#def-continuous-rv",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
    "pds/random-variables#def-density-measure",
    "mds/calculus-integration#def-riemann-integral"
   ],
@@ -7769,6 +7825,10 @@
   [
    "pds/random-variables#def-density-measure",
    "pds/random-variables#def-range"
+  ],
+  [
+   "pds/random-variables#def-discrete-rv",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/random-variables#def-discrete-rv",
@@ -7896,11 +7956,11 @@
   ],
   [
    "pds/random-variables#def-realization",
-   "pds/probability-basics#def-random-experiment"
+   "pds/probability-basics#def-experiment-outcome"
   ],
   [
    "pds/random-variables#def-realization",
-   "pds/probability-basics#def-sample-space"
+   "pds/probability-basics#def-random-experiment"
   ],
   [
    "pds/random-variables#def-realization",
@@ -7909,6 +7969,14 @@
   [
    "pds/random-variables#def-std-normal",
    "pds/random-variables#def-normal"
+  ],
+  [
+   "pds/random-variables#def-std-normal",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/random-variables#def-std-normal",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "pds/random-variables#def-uniform",
@@ -8361,6 +8429,10 @@
   [
    "pds/variance-covariance#def-heterosked",
    "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/variance-covariance#def-heterosked",
+   "pds/variance-covariance#def-cond-variance"
   ],
   [
    "pds/variance-covariance#def-heterosked",

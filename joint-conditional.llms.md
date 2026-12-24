@@ -14,13 +14,18 @@ Code
 
 Published
 
-Last modified: 2026-12-24 06:09:26 (PST)
+Last modified: 2026-12-24 08:19:48 (PST)
 
 # 1 Joint distributions and marginalization
 
 > **NOTE:**
 >
-> **Definition 1 (Jointly distributed random variables)** Random variables $X_1, \ldots, X_n$ are **jointly distributed** when they are defined on the same [sample space](probability-basics.llms.md#def-sample-space) $\Omega$, so that an event about several of them at once, such as $\{X_1 \le x_1\} \cap \{X_2 \le x_2\}$, has a probability.
+> **Definition 1 (Jointly distributed random variables)** Random variables $X_1, \ldots, X_n$ are **jointly distributed** when they are defined on the same [sample space](probability-basics.llms.md#def-sample-space) $\Omega$:
+>
+> $$X_i : \Omega\to \mathbb{R}\quad \text{for every } i \in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}.
+> \tag{1}$$
+>
+> Then an [event](probability-basics.llms.md#def-event) about several of them at once, such as $\{X_1 \le x_1\} \cap \{X_2 \le x_2\}$, has a [probability](probability-basics.llms.md#def-probability).
 
 > **NOTE:**
 >
@@ -39,7 +44,10 @@ Last modified: 2026-12-24 06:09:26 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Joint distribution)** The **joint distribution** of [jointly distributed](#def-jointly-distributed) random variables $X_1, \ldots, X_n$ is the function that assigns to each set $A \subseteq \mathbb{R}^n$ for which $\{(X_1, \ldots, X_n) \in A\}$ is an [event](probability-basics.llms.md#def-event) the probability $\Pr((X_1, \ldots, X_n) \in A)$ [\[1\]](#ref-wikipedia_joint_probability_distribution).
+> **Definition 2 (Joint distribution)** The **joint distribution** of [jointly distributed](#def-jointly-distributed) random variables $X_1, \ldots, X_n$ is the function that assigns to each set $A \subseteq \mathbb{R}^n$ for which $\{(X_1, \ldots, X_n) \in A\}$ is an [event](probability-basics.llms.md#def-event) the [probability](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left((X_1, \ldots, X_n) \in A\right)\mathclose{}}$ of that event [\[1\]](#ref-wikipedia_joint_probability_distribution):
+>
+> $$\mathbb{P}_{X_1, \ldots, X_n}(A) \stackrel{\text{def}}{=}{\Pr\mathopen{}\left((X_1, \ldots, X_n) \in A\right)\mathclose{}}.
+> \tag{2}$$
 
 > **NOTE:**
 >
@@ -82,7 +90,10 @@ Last modified: 2026-12-24 06:09:26 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Marginal distribution)** When a random variable $X$ is one of several [jointly distributed](#def-jointly-distributed) random variables, the distribution of $X$ by itself (its CDF, and its PMF or density) is called the **marginal distribution** of $X$ [\[3\]](#ref-wikipedia_marginal_distribution).
+> **Definition 4 (Marginal distribution)** The **marginal distribution** of one of several [jointly distributed](#def-jointly-distributed) random variables $X_1, \ldots, X_n$ is the [distribution](random-variables.llms.md#def-distribution) of that variable by itself (its [CDF](random-variables.llms.md#def-cdf), and its [PMF](random-variables.llms.md#def-pmf) or [density](random-variables.llms.md#def-pdf)), whatever values the others take [\[3\]](#ref-wikipedia_marginal_distribution), [\[4\]](#ref-wiktionary_marginal_distribution). For $X_i$ and each set $A \subseteq \mathbb{R}$ for which $\{X_i \in A\}$ is an [event](probability-basics.llms.md#def-event):
+>
+> $$\mathbb{P}_{X_i}(A) = {\Pr\mathopen{}\left(X_i \in A \text{ and } X_j \in \mathbb{R}\text{ for every } j \ne i\right)\mathclose{}}.
+> \tag{3}$$
 
 > **NOTE:**
 >
@@ -278,7 +289,7 @@ The resulting distributions $\mathbb{P}(x)$ and $\mathbb{P}(y)$ are the **margin
 
 > **NOTE:**
 >
-> **Example 9 (Joint probabilities and marginalization)** Consider an example adapted from Brian Hutchinson’s notes [\[4\]](#ref-hutchinson2024data471). Let $m \in \{0, 1\}$ indicate whether a meteorite hits your house on a given day ($m = 1$), and let $d \in \{0, 1\}$ indicate whether you have a good day ($d = 1$). In this distribution, 9 out of 10 days are good days ($\mathbb{P}(d=1) = 0.9$), and the probability of a meteorite strike is 1 in a million ($\mathbb{P}(m=1) = 10^{-6}$):
+> **Example 9 (Joint probabilities and marginalization)** Consider an example adapted from Brian Hutchinson’s notes [\[5\]](#ref-hutchinson2024data471). Let $m \in \{0, 1\}$ indicate whether a meteorite hits your house on a given day ($m = 1$), and let $d \in \{0, 1\}$ indicate whether you have a good day ($d = 1$). In this distribution, 9 out of 10 days are good days ($\mathbb{P}(d=1) = 0.9$), and the probability of a meteorite strike is 1 in a million ($\mathbb{P}(m=1) = 10^{-6}$):
 >
 > > **NOTE:**
 > >
@@ -312,7 +323,7 @@ The resulting distributions $\mathbb{P}(x)$ and $\mathbb{P}(y)$ are the **margin
 
 Every rule developed for [discrete variables](random-variables.llms.md#def-discrete-rv) carries over to [continuous variables](random-variables.llms.md#def-continuous-rv) by replacing [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $\sum_{x \in \mathcal{R}(X)}$ with [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) $\int_{\mathcal{R}(X)} \mathrm{d}x$. For example, marginalizing out $X$ from a [joint density](#def-joint-pdf) $\mathbb{p}(x, y)$ to find the [marginal density](#def-marginal) $\mathbb{p}(y)$ becomes:
 
-$$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
+$$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{4}$$
 
 # 2 Conditional distributions
 
@@ -324,7 +335,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
 
 > **NOTE:**
 >
-> **Example 10 (Conditional PMF from a vaccine trial)** The `vaccine` dataset in the `dobson` package (Dobson and Barnett [\[5\]](#ref-dobson4e), Table 9.6) records the responses in a flu vaccine trial: $X$ is treatment group (placebo or vaccine) and $Y$ is the level of response to treatment (small, moderate, or large).
+> **Example 10 (Conditional PMF from a vaccine trial)** The `vaccine` dataset in the `dobson` package (Dobson and Barnett [\[6\]](#ref-dobson4e), Table 9.6) records the responses in a flu vaccine trial: $X$ is treatment group (placebo or vaccine) and $Y$ is the level of response to treatment (small, moderate, or large).
 >
 > Show code
 >
@@ -417,7 +428,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
 
 > **NOTE:**
 >
-> **Example 11 (Conditional PDF from a bivariate normal model of birthweight data)** The `birthweight` dataset in the `dobson` package (Dobson and Barnett [\[5\]](#ref-dobson4e), Table 2.3) records gestational age (weeks) and birthweight (grams) for 12 boys and 12 girls. Let $X$ be gestational age and $Y$ be birthweight, pooling both sexes into $n = 24$ observations.
+> **Example 11 (Conditional PDF from a bivariate normal model of birthweight data)** The `birthweight` dataset in the `dobson` package (Dobson and Barnett [\[6\]](#ref-dobson4e), Table 2.3) records gestational age (weeks) and birthweight (grams) for 12 boys and 12 girls. Let $X$ be gestational age and $Y$ be birthweight, pooling both sexes into $n = 24$ observations.
 >
 > Show code
 >
@@ -455,7 +466,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
 > |  sigma_y  | 282.1  |
 > |    rho    | 0.7443 |
 >
-> Modeling $(X, Y)$ as bivariate normal with parameters set equal to these values computed from the data (they stand in for the parameters here): $\mu_X$ and $\mu_Y$ are the means of $X$ and $Y$, $\sigma^2_X$ and $\sigma^2_Y$ their [variances](variance-covariance.llms.md#def-variance), and $\rho$ their [correlation](variance-covariance.llms.md#def-correlation) (the next page defines the last two). The joint density is (a standard result; e.g. Casella and Berger [\[6\]](#ref-CaseBerg01)):
+> Modeling $(X, Y)$ as bivariate normal with parameters set equal to these values computed from the data (they stand in for the parameters here): $\mu_X$ and $\mu_Y$ are the means of $X$ and $Y$, $\sigma^2_X$ and $\sigma^2_Y$ their [variances](variance-covariance.llms.md#def-variance), and $\rho$ their [correlation](variance-covariance.llms.md#def-correlation) (the next page defines the last two). The joint density is (a standard result; e.g. Casella and Berger [\[7\]](#ref-CaseBerg01)):
 >
 > $$\mathbb{p}(X=x,\,Y=y) = \frac{1}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}}
 > \text{e}^{-\frac{1}{2(1-\rho^2)}
@@ -463,7 +474,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
 > - \frac{2\rho(x-\mu_X)(y-\mu_Y)}{\sigma_X\sigma_Y}
 > + \frac{(y-\mu_Y)^2}{\sigma^2_Y}\right]\mathclose{}}$$
 >
-> A further standard fact about the bivariate normal (Casella and Berger [\[6\]](#ref-CaseBerg01)) is that the marginal distribution of $X$ is [normal](random-variables.llms.md#def-normal), $X \sim {\operatorname{N}\mathopen{}\left(\mu_X, \sigma^2_X\right)\mathclose{}}$. At $x = 40$ weeks (a full-term pregnancy), $\mu_X = 38.5417$ and $\sigma_X = 1.8173$, so:
+> A further standard fact about the bivariate normal (Casella and Berger [\[7\]](#ref-CaseBerg01)) is that the marginal distribution of $X$ is [normal](random-variables.llms.md#def-normal), $X \sim {\operatorname{N}\mathopen{}\left(\mu_X, \sigma^2_X\right)\mathclose{}}$. At $x = 40$ weeks (a full-term pregnancy), $\mu_X = 38.5417$ and $\sigma_X = 1.8173$, so:
 >
 > $$\begin{aligned}
 > \mathbb{p}(X=40) &= \frac{1}{\sigma_X\sqrt{2\pi}}
@@ -476,7 +487,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
 > && \text{(evaluate)}
 > \end{aligned}$$
 >
-> By [Definition 8](#def-cond-pdf), dividing the joint density by this marginal density and simplifying the exponent (completing the square in $y$; Casella and Berger [\[6\]](#ref-CaseBerg01)) gives the conditional PDF of $Y$ given $X = 40$, which is itself normal with mean shifted along the regression line and variance reduced by a factor of $1-\rho^2$:
+> By [Definition 8](#def-cond-pdf), dividing the joint density by this marginal density and simplifying the exponent (completing the square in $y$; Casella and Berger [\[7\]](#ref-CaseBerg01)) gives the conditional PDF of $Y$ given $X = 40$, which is itself normal with mean shifted along the regression line and variance reduced by a factor of $1-\rho^2$:
 >
 > $$\begin{aligned}
 > \mathbb{p}(Y=y \mid X=40) &= \frac{\mathbb{p}(X=40,\,Y=y)}{\mathbb{p}(X=40)}
@@ -559,7 +570,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
 >
 > Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed), let $\mu$ and $\nu$ be $\sigma$-finite [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [ranges](random-variables.llms.md#def-range) $\mathcal{R}(X)$ and $\mathcal{R}(Y)$, and let $\mathbb{p}(X = x,\, Y = y)$ be a [density](random-variables.llms.md#def-density-measure) of the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $X$ and $Y$ with respect to the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure) $\mu\otimes \nu$. Let $\mathbb{p}(X = x)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $\mathbb{p}(X = x,\, Y = v)$ over $v$, $\int_{\mathcal{R}(Y)} \mathbb{p}(X = x,\, Y = v)\,d\nu(v)$. For each $x$ at which $\mathbb{p}(X = x)$ is positive and less than $\infty$, the **conditional density** of $Y$ given $X = x$ with respect to $\nu$ is the density of the joint distribution divided by $\mathbb{p}(X = x)$:
 >
-> $$\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)} \tag{2}$$
+> $$\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)} \tag{5}$$
 
 > **NOTE:**
 >
@@ -576,7 +587,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
 > &= \tfrac{1}{2}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{6}$$
 >
 > So, by [Definition 9](#def-cond-density), the [conditional density](#def-cond-density) of $Y$ given $X = 1$ is:
 >
@@ -587,7 +598,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
 > &= \tfrac{1}{2}
 > && \text{(divide)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{7}$$
 >
 > for $y \in [0, 2]$, and $0$ elsewhere: given $X = 1$, $Y$ is uniform on $[0, 2]$. The same steps at $x = 0$ give the [density](random-variables.llms.md#def-density-measure) $1$ on $[0, 1]$.
 
@@ -595,7 +606,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
 >
 > **Definition 10 (Conditional distribution)** Let $X$, $Y$, $\nu$ and $x$ be as in [Definition 9](#def-cond-density). The **conditional distribution** of $Y$ given $X = x$ is the [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) that gives each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \mathcal{R}(Y)$ the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of the [conditional density](#def-cond-density) over $A$:
 >
-> $$\Pr(Y \in A \mid X = x) \stackrel{\text{def}}{=}\int_{A} \mathbb{p}(Y = y \mid X = x)\,d\nu(y) \tag{5}$$
+> $$\Pr(Y \in A \mid X = x) \stackrel{\text{def}}{=}\int_{A} \mathbb{p}(Y = y \mid X = x)\,d\nu(y) \tag{8}$$
 
 > **NOTE:**
 >
@@ -610,7 +621,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
 > &= \tfrac{1}{2}
 > && \text{(integral of a constant over an interval)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
@@ -618,7 +629,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
 >
 > Let $X$, $Y$, $\nu$ and $x$ be as in [Definition 9](#def-cond-density), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathcal{R}(Y)$. The **integral of** $g$ against the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$, and is denoted by:
 >
-> $$\int_{\mathcal{R}(Y)} g(y) \, \Pr(Y \in dy \mid X = x) \tag{7}$$
+> $$\int_{\mathcal{R}(Y)} g(y) \, \Pr(Y \in dy \mid X = x) \tag{10}$$
 >
 > As in the [integral against a distribution](random-variables.llms.md#def-distribution-integral), $dy$ stands for a small [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) around $y$, and $\Pr(Y \in dy \mid X = x)$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [probability](probability-basics.llms.md#def-probability) that $Y$ lands in that set, given $X = x$.
 
@@ -635,7 +646,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
 > &= \tfrac{1}{2}
 > && \text{(the probability computed in the conditional distribution example)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{11}$$
 
 > **NOTE:**
 >
@@ -643,7 +654,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
 >
 > $$\int_{\mathcal{R}(Y)} g(y) \, \Pr(Y \in dy \mid X = x)
 > = \int_{\mathcal{R}(Y)} g(y) \, \mathbb{p}(Y = y \mid X = x) \, d\nu(y)
-> \tag{9}$$
+> \tag{12}$$
 
 > **NOTE:**
 >
@@ -656,9 +667,9 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
 > &= \int_{\mathcal{R}(Y)} {\mathbb{1}\mathopen{}\left(y \in A\right)\mathclose{}} \, \mathbb{p}(Y = y \mid X = x) \, d\nu(y)
 > && \text{(conditional distribution)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{13}$$
 >
-> Integrals are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit), so they agree for every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function), and in particular for $g^{+}$ and $g^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $g$. Taking $\mathopen{}\left|g\right|\mathclose{} = g^{+} + g^{-}$ shows that one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does, and taking $g = g^{+} - g^{-}$ gives [Equation 9](#eq-cond-distribution-integral). This proof follows the proof of [the density form of the expectation](expectation.llms.md#thm-expectation-density).
+> Integrals are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit), so they agree for every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function), and in particular for $g^{+}$ and $g^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $g$. Taking $\mathopen{}\left|g\right|\mathclose{} = g^{+} + g^{-}$ shows that one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does, and taking $g = g^{+} - g^{-}$ gives [Equation 12](#eq-cond-distribution-integral). This proof follows the proof of [the density form of the expectation](expectation.llms.md#thm-expectation-density).
 
 > **NOTE:**
 >
@@ -677,7 +688,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{1}$$
 > &= 1
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{14}$$
 
 # Definitions on this page
 
@@ -709,13 +720,17 @@ Wikipedia contributors, “Marginal distribution — Wikipedia, the free encyclo
 
 \[4\]
 
-B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
+Wiktionary contributors, “Marginal distribution — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/marginal_distribution>
 
 \[5\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
+B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
 
 \[6\]
+
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
+
+\[7\]
 
 G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
 

@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 06:09:26 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 08:19:48 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-distributions"></span></p>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>Some distributions are typically used for outcome models (<a href="#/tbl-outcome-distns" class="quarto-xref">Table&nbsp;1</a>); other distributions are typically used for test statistics (<a href="#/tbl-test-stat-distns" class="quarto-xref">Table&nbsp;2</a>).</p>
 <style type="text/css">
@@ -859,8 +859,13 @@ Figure&nbsp;2: Poisson CDFs
 </section><section class="slide level2"><div id="exm-poisson-properties" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Mode of a Poisson distribution)</strong></span> For <span class="math inline">\(X \sim \operatorname{Pois}(2.5)\)</span>, <span class="math inline">\(\mathbb{P}(X = 2) = \frac{2.5}{2}\mathbb{P}(X = 1) &gt; \mathbb{P}(X = 1)\)</span> and <span class="math inline">\(\mathbb{P}(X = 3) = \frac{2.5}{3}\mathbb{P}(X = 2) &lt; \mathbb{P}(X = 2)\)</span>, so the mode is <span class="math inline">\(\mathopen{}\left\lfloor 2.5\right\rfloor\mathclose{} = 2\)</span>. For <span class="math inline">\(X \sim \operatorname{Pois}(2)\)</span>, <span class="math inline">\(\mathbb{P}(X = 2) = \frac{2}{2}\mathbb{P}(X = 1)\)</span>, so <span class="math inline">\(1\)</span> and <span class="math inline">\(2\)</span> are both modes, each with probability <span class="math inline">\(2 e^{-2} \approx 0.271\)</span>.</p>
 </div>
-</section><section class="slide level2"><div id="def-exposure" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Exposure magnitude)</strong></span> For many count outcomes, there is some sense of an <strong>exposure magnitude</strong>, such as population size or duration of observation, which multiplicatively rescales the expected (mean) count.</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: Y is a count and t its exposure --><div id="def-exposure" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Exposure magnitude)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: the phrase has no entry, and the entries for its two words do not cover this use -->
+<p>For many count outcomes, there is some sense of an <strong>exposure magnitude</strong>, such as population size or duration of observation, which multiplicatively rescales the <a href="./expectation.html#def-expectation">expected</a> (mean) count. For a count <span class="math inline">\(Y\)</span> with exposure magnitude <span class="math inline">\(t\)</span>, the expected count is <span class="math inline">\(t\)</span> times a factor <span class="math inline">\({\lambda}\)</span> that does not depend on <span class="math inline">\(t\)</span>:</p>
+<p><span id="eq-def-exposure"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\lambda}\, t.
+\tag{4}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-exposure-magnitude" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3</strong></span> What are some examples of exposure magnitudes?</p>
@@ -917,7 +922,7 @@ Table&nbsp;3: Examples of exposure units
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="def-event-rate" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Event rate)</strong></span> For a count <span class="math inline">\(Y\)</span> observed over a fixed, known <a href="#/def-exposure">exposure magnitude</a> <span class="math inline">\(t &gt; 0\)</span>, the <strong>event rate</strong>, denoted <span class="math inline">\({\lambda}\)</span>, is the mean of <span class="math inline">\(Y\)</span> divided by the exposure magnitude:</p>
-<p><span id="eq-def-event-rate"><span class="math display">\[{\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{4}\]</span></span></p>
+<p><span id="eq-def-event-rate"><span class="math display">\[{\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{5}\]</span></span></p>
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>The event rate is a transformation of the mean: it removes the exposure magnitude from the mean, so counts observed over different exposures can be compared on one scale. Regression models for counts use the same decomposition, with the rate depending on covariates and the exposure magnitude known (see <a href="https://morrison-lab.github.io/rme/chapters/count-regression.html">rme’s count-regression chapter</a>).</p>
 <style type="text/css">
@@ -932,7 +937,7 @@ Table&nbsp;3: Examples of exposure units
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="thm-mean-vs-event-rate" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Transformation function from event rate to mean)</strong></span> If a count <span class="math inline">\(Y\)</span> is observed over exposure magnitude <span class="math inline">\(t &gt; 0\)</span> with event rate <span class="math inline">\({\lambda}\)</span>, then its mean <span class="math inline">\(\mu\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> is:</p>
-<p><span id="eq-lambda-to-mu"><span class="math display">\[\mu= {\lambda}\cdot t \tag{5}\]</span></span></p>
+<p><span id="eq-lambda-to-mu"><span class="math display">\[\mu= {\lambda}\cdot t \tag{6}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/def-event-rate" class="quarto-xref">Definition&nbsp;4</a>:</p>
@@ -1192,7 +1197,7 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 <span class="header-section-number">5</span> The Laplace distribution</h2>
 </section><section class="slide level2"><div id="def-laplace" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Laplace distribution)</strong></span> A <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> has the <strong>Laplace <a href="./random-variables.html#def-distribution">distribution</a></strong> with location parameter <span class="math inline">\(\mu\in \mathbb{R}\)</span> and scale parameter <span class="math inline">\(b &gt; 0\)</span>, written <span class="math inline">\(Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}\)</span> <span class="citation" data-cites="wikipedia_laplace_distribution"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>, if <span class="math inline">\(Y\)</span> is continuous with <a href="./random-variables.html#def-pdf">density</a>:</p>
-<p><span id="eq-laplace-pdf"><span class="math display">\[\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{6}\]</span></span></p>
+<p><span id="eq-laplace-pdf"><span class="math display">\[\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{7}\]</span></span></p>
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>The <a href="./random-variables.html#def-normal">normal density</a> has the squared distance <span class="math inline">\((y - \mu)^2\)</span> in its exponent. The Laplace density has the absolute distance <span class="math inline">\(\mathopen{}\left|y - \mu\right|\mathclose{}\)</span> instead. Both densities are symmetric about <span class="math inline">\(\mu\)</span>, but the Laplace density has a sharp peak at <span class="math inline">\(\mu\)</span> and decays more slowly in the tails.</p>
 <style type="text/css">
@@ -1228,10 +1233,10 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 </div>
 </section><section class="slide level2"><div id="thm-laplace-moments" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 12 (Mean and variance of the Laplace distribution)</strong></span> If <span class="math inline">\(Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}\)</span> (<a href="#/def-laplace" class="quarto-xref">Definition&nbsp;7</a>), then</p>
-<p><span id="eq-laplace-moments"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{7}\]</span></span></p>
+<p><span id="eq-laplace-moments"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{8}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(U = Y - \mu\)</span>. By <a href="#/eq-laplace-pdf" class="quarto-xref">Equation&nbsp;6</a>, <span class="math inline">\(U\)</span> has density <span class="math inline">\(\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span>, which is symmetric about <span class="math inline">\(0\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(U = Y - \mu\)</span>. By <a href="#/eq-laplace-pdf" class="quarto-xref">Equation&nbsp;7</a>, <span class="math inline">\(U\)</span> has density <span class="math inline">\(\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span>, which is symmetric about <span class="math inline">\(0\)</span>.</p>
 <p>For the <a href="./expectation.html#def-expectation">mean</a>, the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand">integrand</a> <span class="math inline">\(u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span> is an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function">odd function</a>, so its <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> over <span class="math inline">\(\mathbb{R}\)</span> is <span class="math inline">\(0\)</span>, by the improper-integral form of <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-odd-function">the theorem on integrals of odd functions over symmetric intervals</a>. The improper-integral form applies because the integrand decays exponentially. Therefore <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>, and</p>
 <p><span id="eqn-22685b4b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1289,7 +1294,7 @@ Figure&nbsp;3: Laplace and standard normal densities with the same mean (0) and 
 </div>
 </div>
 </div>
-<p>The probability of landing more than <span class="math inline">\(3\)</span> standard deviations from the mean shows the difference in the tails. For the Laplace distribution, <span class="math inline">\(\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} &gt; t) = \text{e}^{-t/b}\)</span>, because each tail has probability <span class="math inline">\(\frac{1}{2}\text{e}^{-t/b}\)</span> by integrating <a href="#/eq-laplace-pdf" class="quarto-xref">Equation&nbsp;6</a>.</p>
+<p>The probability of landing more than <span class="math inline">\(3\)</span> standard deviations from the mean shows the difference in the tails. For the Laplace distribution, <span class="math inline">\(\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} &gt; t) = \text{e}^{-t/b}\)</span>, because each tail has probability <span class="math inline">\(\frac{1}{2}\text{e}^{-t/b}\)</span> by integrating <a href="#/eq-laplace-pdf" class="quarto-xref">Equation&nbsp;7</a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>t <span class="ot">&lt;-</span> <span class="dv">3</span></span>
 <span id="cb5-2"><a aria-label="2"></a><span class="fu">c</span>(</span>
@@ -1374,7 +1379,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 &amp;= \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}
 &amp;&amp; ({\lambda}^{\alpha} / {\lambda}^{\alpha+ k} = {\lambda}^{-k})
 \end{aligned}
-\tag{8}\]</span></span></p>
+\tag{9}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-gamma-mean" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Mean of the gamma distribution)</strong></span> If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}\)</span>, then <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \alpha/ {\lambda}\)</span>.</p>
@@ -1599,8 +1604,11 @@ f(t)
 {\mathbb{p}_{\text{mix}}}(x) \stackrel{\text{def}}{=}\sum_{c=1}^{K} w_c \, {\mathbb{p}_c}(x), \quad x \in \mathbb{R}
 \]</span></span></p>
 </div>
-</section><section class="slide level2"><div id="def-mixture-component" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 11 (Mixture component)</strong></span> The densities <span class="math inline">\({\mathbb{p}_1}, \ldots, {\mathbb{p}_K}\)</span> in a mixture (<a href="#/def-mixture" class="quarto-xref">Definition&nbsp;10</a>) are its <strong>components</strong>.</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters are those of the mixture definition --><div id="def-mixture-component" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 11 (Mixture component)</strong></span> The <strong>components</strong> of a <a href="#/def-mixture">mixture</a> <span class="math inline">\({\mathbb{p}_{\text{mix}}}\)</span> are the <a href="./random-variables.html#def-pdf">densities</a> that it combines:</p>
+<p><span id="eq-def-mixture-component"><span class="math display">\[
+\text{components of } {\mathbb{p}_{\text{mix}}} \stackrel{\text{def}}{=}{\mathopen{}\left\{{\mathbb{p}_1}, \ldots, {\mathbb{p}_K}\right\}\mathclose{}}.
+\tag{10}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-mixture-two-stage" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 16 (A mixture is the density of a two-stage random variable)</strong></span> Let <span class="math inline">\(C\)</span> be a discrete random variable and <span class="math inline">\(X\)</span> a continuous random variable with <a href="./joint-conditional.html#def-joint-density-mass">joint density-mass function</a></p>
@@ -1673,7 +1681,7 @@ f(t)
 &amp;= \sum_{c=1}^{K} w_c \, \mu_c
 &amp;&amp; \text{(definition of } \mu_c \text{)}
 \end{aligned}
-\tag{9}\]</span></span></p>
+\tag{11}\]</span></span></p>
 <p>The first step is the <a href="./expectation.html#cor-expectation-pmf-pdf">expectation of a continuous random variable</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-mixture-posterior" class="theorem">
@@ -1705,8 +1713,11 @@ f(t)
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section class="slide level2"><div id="def-responsibility" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 12 (Responsibility of a mixture component)</strong></span> In the setting of <a href="#/thm-mixture-posterior" class="quarto-xref">Theorem&nbsp;18</a>, the conditional probability <span class="math inline">\(\mathbb{P}(C = c \mid X = x)\)</span> is called, in machine learning, the <strong>responsibility</strong> of component <span class="math inline">\(c\)</span> for <span class="math inline">\(x\)</span>.</p>
+      }</style></aside></section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters are those of the mixture theorem it cites --><div id="def-responsibility" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 12 (Responsibility of a mixture component)</strong></span> In the setting of <a href="#/thm-mixture-posterior" class="quarto-xref">Theorem&nbsp;18</a>, the <strong>responsibility</strong> of component <span class="math inline">\(c\)</span> for <span class="math inline">\(x\)</span>, a name from machine learning, is the <a href="./expectation.html#def-cond-mixed">conditional probability mass</a> of that component given <span class="math inline">\(x\)</span>: <!-- check-prose-symbols: allow: the display that follows gives the symbol --></p>
+<p><span id="eq-def-responsibility"><span class="math display">\[
+\text{responsibility of } c \text{ for } x \stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(C = c \mid X = x\right)\mathclose{}}.
+\tag{12}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-mixture-gaussian" class="theorem example">
 <p><span class="theorem-title"><strong>Example 18 (A two-component normal mixture)</strong></span> Let <span class="math inline">\({\mathbb{p}_1}\)</span> be the <span class="math inline">\({\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}\)</span> density and <span class="math inline">\({\mathbb{p}_2}\)</span> the <span class="math inline">\({\operatorname{N}\mathopen{}\left(6, 1\right)\mathclose{}}\)</span> density, with mixing weights <span class="math inline">\(w_1 = 0.3\)</span> and <span class="math inline">\(w_2 = 0.7\)</span>, and let <span class="math inline">\(X\)</span> have density <span class="math inline">\({\mathbb{p}_{\text{mix}}} = 0.3\,{\mathbb{p}_1} + 0.7\,{\mathbb{p}_2}\)</span>. <a href="#/fig-mixture-gaussian" class="quarto-xref">Figure&nbsp;5</a> plots <span class="math inline">\({\mathbb{p}_{\text{mix}}}\)</span>.</p>

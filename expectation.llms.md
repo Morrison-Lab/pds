@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 06:09:26 (PST)
+Last modified: 2026-12-24 08:19:48 (PST)
 
 # 1 Defining expectation
 
@@ -1078,7 +1078,12 @@ Last modified: 2026-12-24 06:09:26 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Conditional expectation function)** The **conditional expectation function** ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$ is the function (and hence random variable) of $X$ obtained by evaluating ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$ at $X$; specifically, ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} = g(X)$ where $g(x) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$.
+> **Definition 5 (Conditional expectation function)**
+>
+> The **conditional expectation function** ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ is the function (and hence [random variable](random-variables.llms.md#def-random-variable)) of $X$ obtained by evaluating $g(x) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$ at $X$ [\[7\]](#ref-wikipedia_conditional_expectation):
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \stackrel{\text{def}}{=}g(X).
+> \tag{25}$$
 
 > **NOTE:**
 >
@@ -1127,7 +1132,7 @@ Last modified: 2026-12-24 06:09:26 (PST)
 >
 > Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed), $h$ a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), and $x$ a value at which the [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $Y$ given $X = x$ is defined. The **conditional expectation** of $h(X, Y)$ given $X = x$ is the [integral of](joint-conditional.llms.md#def-cond-distribution-integral) $h(x, y)$ against the conditional distribution of $Y$ given $X = x$:
 >
-> $${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} h(x, y) \, \Pr(Y \in dy \mid X = x) \tag{25}$$
+> $${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} h(x, y) \, \Pr(Y \in dy \mid X = x) \tag{26}$$
 >
 > when this integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable). Evaluating this function of $x$ at $X$ gives the random variable ${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}$.
 
@@ -1146,7 +1151,7 @@ Last modified: 2026-12-24 06:09:26 (PST)
 > &= \tfrac{1}{2}
 > && \text{(add)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{27}$$
 
 > **NOTE:**
 >
@@ -1165,27 +1170,27 @@ Last modified: 2026-12-24 06:09:26 (PST)
 > &= {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}
 > && \text{(conditional expectation)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{28}$$
 
 > **NOTE:**
 >
 > **Theorem 6 (Conditional LOTUS, discrete case)** Let $X$ and $Y$ be jointly distributed discrete random variables, $h$ a function of two arguments, $W \stackrel{\text{def}}{=}h(X, Y)$, and $x$ a value that $X$ takes with positive [probability](probability-basics.llms.md#def-probability), that is, $\mathbb{P}(X = x) > 0$. Then $W$ is [discrete](random-variables.llms.md#def-discrete-rv), that is, the [range of](random-variables.llms.md#def-range) $W$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set):
 >
 > $${\mathopen{}\left|\mathcal{R}(W)\right|\mathclose{}} \le {\mathopen{}\left|{\mathbb{Z}_{> 0}}\right|\mathclose{}}
-> \tag{28}$$
+> \tag{29}$$
 >
 > The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) for ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ in the discrete case of [Corollary 3](#cor-cond-expectation-pmf-pdf) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the sum for ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ that [Definition 6](#def-cond-expectation-general) gives, with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) for $Y$, converges absolutely:
 >
 > $$\sum_{w \in \mathcal{R}(W)} \mathopen{}\left|w\right|\mathclose{} \cdot\mathbb{P}(W = w \mid X = x) < \infty
 > \iff
 > \sum_{y \in \mathcal{R}(Y)} \mathopen{}\left|h(x, y)\right|\mathclose{} \cdot\mathbb{P}(Y = y \mid X = x) < \infty
-> \tag{29}$$
+> \tag{30}$$
 >
 > When both sums [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ from [Definition 6](#def-cond-expectation-general) equals ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ from [Definition 3](#def-cond-expectation):
 >
 > $$\sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
 > = \sum_{w \in \mathcal{R}(W)} w \cdot\mathbb{P}(W = w \mid X = x)
-> \tag{30}$$
+> \tag{31}$$
 
 > **NOTE:**
 >
@@ -1218,7 +1223,7 @@ Last modified: 2026-12-24 06:09:26 (PST)
 > &= {\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
 > && \text{(conditional expectation of a function, as a sum against counting measure)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{32}$$
 >
 > The same steps with $\mathopen{}\left|w\right|\mathclose{}$ and $\mathopen{}\left|h(x, y)\right|\mathclose{}$ in place of $w$ and $h(x, y)$ regroup a sum of non-negative terms, which is valid whether or not it converges, so one sum converges absolutely exactly when the other does, and then the regrouping above is valid too.
 
@@ -1247,7 +1252,7 @@ Last modified: 2026-12-24 06:09:26 (PST)
 > &= a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X = x\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X = x\right]\mathclose{}}
 > && \text{(conditional expectation of a function; an integral against counting measure is a sum)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{33}$$
 >
 > Splitting the sum is valid because both sums converge absolutely. For continuous $Y$, the same steps hold with integrals over $y$ in place of the sums, by linearity of the integral: unlike [Theorem 4](#thm-linearity-expectation), only one variable, $y$, is integrated, against one conditional density.
 
@@ -1305,7 +1310,7 @@ Last modified: 2026-12-24 06:09:26 (PST)
 > &= g(x) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
 > && \text{(conditional expectation of a function; an integral against counting measure is a sum)}
 > \end{aligned}
-> \tag{33}$$
+> \tag{34}$$
 >
 > For $h = 1$, the remaining sum is $\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(Y = y \mid X = x) = 1$:
 >

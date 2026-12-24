@@ -359,12 +359,15 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 06:09:26 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 08:19:48 (PST)</p>
 </section><section id="defining-random-variables" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Random variables and their realizations</h2>
 <p><span id="sec-random-variables"></span></p>
-</section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-random-variable div. --><div id="def-random-variable" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Random variable)</strong></span> A <strong>random variable</strong> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> from a <a href="./probability-basics.html#def-sample-space">sample space</a> <span class="math inline">\(\Omega\)</span> to the real numbers <span class="math inline">\(\mathbb{R}\)</span> <span class="citation" data-cites="wikipedia_random_variable"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>: it assigns a number to each possible <a href="./probability-basics.html#def-experiment-outcome">outcome</a> of a <a href="./probability-basics.html#def-random-experiment">random experiment</a>.</p>
+</section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-random-variable div. --><!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor --><div id="def-random-variable" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Random variable)</strong></span> A <strong>random variable</strong> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> from a <a href="./probability-basics.html#def-sample-space">sample space</a> <span class="math inline">\(\Omega\)</span> to the real numbers <span class="math inline">\(\mathbb{R}\)</span> <span class="citation" data-cites="wikipedia_random_variable wiktionary_random_variable"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>: it assigns a number to each possible <a href="./probability-basics.html#def-experiment-outcome">outcome</a> of a <a href="./probability-basics.html#def-random-experiment">random experiment</a>, or in symbols:</p>
+<p><span id="eq-def-random-variable"><span class="math display">\[
+X : \Omega\to \mathbb{R}.
+\tag{1}\]</span></span></p>
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>We use uppercase letters (<span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, <span class="math inline">\(Z\)</span>, …) for random variables, and lowercase letters (<span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, <span class="math inline">\(z\)</span>, …) for their realized (observed) values. We write <span class="math inline">\(\{X = x\}\)</span> for the event <span class="math inline">\(\{\omega\in \Omega: X(\omega) = x\}\)</span>, and similarly for <span class="math inline">\(\{X \le x\}\)</span> and other conditions on <span class="math inline">\(X\)</span>. A fully rigorous definition also requires the function to be <em>measurable</em>, so that every such set is an event with a probability; that requirement never binds in these notes.</p>
 <style type="text/css">
@@ -423,14 +426,20 @@ S(TT) &amp;= 0
       }</style></aside></section><section class="slide level2"><div id="exm-range" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Range of the number of heads)</strong></span> In <a href="#/exm-random-variable" class="quarto-xref">Example&nbsp;1</a>, <span class="math inline">\(\mathcal{R}(X) = {\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}\)</span>.</p>
 </div>
-</section><section class="slide level2"><div id="def-discrete-rv" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Discrete random variable)</strong></span> A random variable <span class="math inline">\(X\)</span> is <strong>discrete</strong> if its <a href="#/def-range">range</a> <span class="math inline">\(\mathcal{R}(X)\)</span> is <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set">countable</a>.</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor --><div id="def-discrete-rv" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Discrete random variable)</strong></span> A <a href="#/def-random-variable">random variable</a> <span class="math inline">\(X\)</span> is <strong>discrete</strong> if its <a href="#/def-range">range</a> <span class="math inline">\(\mathcal{R}(X)\)</span> is <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set" class="cross-site-xref">countable</a>, so its values can be numbered (the numbering may stop):</p>
+<p><span id="eq-def-discrete-rv"><span class="math display">\[
+\mathcal{R}(X) = {\mathopen{}\left\{x_1, x_2, \ldots\right\}\mathclose{}}.
+\tag{2}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-discrete-rv" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Discrete random variables)</strong></span> The number of heads in <a href="#/exm-random-variable" class="quarto-xref">Example&nbsp;1</a> is discrete, with a finite range. A count with no upper bound, such as the number of emergency-department visits in a day, is discrete with a countably infinite range, <span class="math inline">\({\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}\)</span>.</p>
 </div>
-</section><section class="slide level2"><div id="def-continuous-rv" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Continuous random variable)</strong></span> A random variable <span class="math inline">\(X\)</span> is <strong>continuous</strong> if <span class="math inline">\(\Pr(X = x) = 0\)</span> for every <span class="math inline">\(x \in \mathbb{R}\)</span>.</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor --><div id="def-continuous-rv" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Continuous random variable)</strong></span> A <a href="#/def-random-variable">random variable</a> <span class="math inline">\(X\)</span> is <strong>continuous</strong> if each single value has <a href="./probability-basics.html#def-probability">probability</a> 0:</p>
+<p><span id="eq-def-continuous-rv"><span class="math display">\[
+{\Pr\mathopen{}\left(X = x\right)\mathclose{}} = 0 \quad \text{for every } x \in \mathbb{R}.
+\tag{3}\]</span></span></p>
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>Every continuous random variable in these notes also has a <a href="#/def-pdf">probability density function</a>. Continuous random variables without a density exist, but they do not arise in applications.</p>
 <style type="text/css">
@@ -504,8 +513,11 @@ a &amp;= b \\
 \]</span></span></p>
 <p>which contradicts <span class="math inline">\(\Pr(T &gt; 0) = 1/2\)</span>.</p>
 </div>
-</section><section class="slide level2"><div id="def-realization" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Realization (observed value))</strong></span> A <strong>realization</strong> of a <a href="#/def-random-variable">random variable</a> <span class="math inline">\(X\)</span> is the value <span class="math inline">\(x = X(\omega)\)</span> it takes at the point <span class="math inline">\(\omega\)</span> of the <a href="./probability-basics.html#def-sample-space">sample space</a> that the <a href="./probability-basics.html#def-random-experiment">random experiment</a> produced.</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor --><div id="def-realization" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Realization (observed value))</strong></span> A <strong>realization</strong> of a <a href="#/def-random-variable">random variable</a> <span class="math inline">\(X\)</span> is the value <span class="math inline">\(x\)</span> it takes at the <a href="./probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(\omega\)</span> that the <a href="./probability-basics.html#def-random-experiment">random experiment</a> produced:</p>
+<p><span id="eq-def-realization"><span class="math display">\[
+x = X(\omega).
+\tag{4}\]</span></span></p>
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>The <a href="#/def-random-variable">random variable</a> <span class="math inline">\(X\)</span> is the rule, before the experiment is run; the realization <span class="math inline">\(x\)</span> is one number, after it is run. Probabilities such as <span class="math inline">\(\Pr(X = x)\)</span> describe the rule, and a realization is a fixed number.</p>
 <style type="text/css">
@@ -523,8 +535,11 @@ a &amp;= b \\
 </div>
 </section><section id="characteristics-of-probability-distributions" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Distributions of random variables</h2>
-</section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-distribution div. --><div id="def-distribution" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Distribution, probability distribution)</strong></span> The <strong>distribution</strong>, or <strong>probability distribution</strong>, of a <a href="#/def-random-variable">random variable</a> <span class="math inline">\(X\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> that assigns to each <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> <span class="math inline">\(A \subseteq \mathbb{R}\)</span> for which <span class="math inline">\(\{X \in A\}\)</span> is an <a href="./probability-basics.html#def-event">event</a> the <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(\Pr(X \in A)\)</span> <span class="citation" data-cites="wikipedia_probability_distribution"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
+</section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-distribution div. --><!-- check-literal-math-letters: ignore-file: X is any random variable, and A a set of its values --><div id="def-distribution" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Distribution, probability distribution)</strong></span> The <strong>distribution</strong>, or <strong>probability distribution</strong>, of a <a href="#/def-random-variable">random variable</a> <span class="math inline">\(X\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> that assigns to each <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> <span class="math inline">\(A \subseteq \mathbb{R}\)</span> for which <span class="math inline">\(\{X \in A\}\)</span> is an <a href="./probability-basics.html#def-event">event</a> the <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(\Pr(X \in A)\)</span> that <span class="math inline">\(X\)</span> is in <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_probability_distribution wiktionary_probability_distribution wiktionary_distribution"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>:</p>
+<p><span id="eq-def-distribution"><span class="math display">\[
+\mathbb{P}_X(A) \stackrel{\text{def}}{=}\Pr(X \in A).
+\tag{5}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-distribution" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Distribution of the number of heads)</strong></span> For the number of heads <span class="math inline">\(X\)</span> in two fair coin flips (<a href="#/exm-random-variable" class="quarto-xref">Example&nbsp;1</a>), the <a href="#/def-distribution">distribution</a> of <span class="math inline">\(X\)</span> assigns to the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> <span class="math inline">\(A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}\)</span> the <a href="./probability-basics.html#def-probability">probability</a></p>
@@ -534,7 +549,7 @@ a &amp;= b \\
 &amp;= \Pr({\mathopen{}\left\{HH, HT, TH\right\}\mathclose{}}) \\
 &amp;= \tfrac{3}{4}
 \end{aligned}
-\tag{1}\]</span></span></p>
+\tag{6}\]</span></span></p>
 <p>since exactly the <a href="./probability-basics.html#def-experiment-outcome">outcomes</a> <span class="math inline">\(HH\)</span>, <span class="math inline">\(HT\)</span> and <span class="math inline">\(TH\)</span> have at least one head.</p>
 <!-- no-figure: the example computes one probability of one set, so there is nothing to plot -->
 </div>
@@ -543,7 +558,7 @@ a &amp;= b \\
 <!-- check-definition-expectation: allow -->
 <!-- This notation is what the expectation is defined from, so it cannot be expressed as one. -->
 <p>Let <span class="math inline">\(X\)</span> be a <a href="#/def-random-variable">random variable</a>, and let <span class="math inline">\(g\)</span> be a <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function">measurable function</a> on <span class="math inline">\(\mathbb{R}\)</span>. The <a href="#/def-distribution">distribution</a> of <span class="math inline">\(X\)</span> is a <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measure</a> on <span class="math inline">\(\mathbb{R}\)</span>. The <strong>integral of <span class="math inline">\(g\)</span> against the distribution of <span class="math inline">\(X\)</span></strong> is the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integral</a> of <span class="math inline">\(g\)</span> with respect to that measure, and is denoted by:</p>
-<p><span id="eq-distribution-integral"><span class="math display">\[\int_{\mathbb{R}} g(x) \, \Pr(X \in dx) \tag{2}\]</span></span></p>
+<p><span id="eq-distribution-integral"><span class="math display">\[\int_{\mathbb{R}} g(x) \, \Pr(X \in dx) \tag{7}\]</span></span></p>
 <p>In this notation, <span class="math inline">\(dx\)</span> stands for a small <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> around <span class="math inline">\(x\)</span>, so <span class="math inline">\(\Pr(X \in dx)\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes">denotes</a> the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X\)</span> lands in that set, and the integral adds up <span class="math inline">\(g(x)\)</span> times these probabilities.</p>
 </div>
 </section><section class="slide level2"><div id="exm-distribution-integral" class="theorem example">
@@ -559,12 +574,12 @@ a &amp;= b \\
 &amp;= \tfrac{3}{4}
 &amp;&amp; \text{(the probability computed in the distribution example)}
 \end{aligned}
-\tag{3}\]</span></span></p>
+\tag{8}\]</span></span></p>
 </div>
 </section><section id="probability-mass-functions" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Probability mass functions</h2>
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-pmf div. --><div id="def-pmf" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Probability mass function (PMF))</strong></span> If <span class="math inline">\(X\)</span> is a <a href="#/def-discrete-rv">discrete random variable</a>, the <strong>probability mass function</strong> of <span class="math inline">\(X\)</span> at value <span class="math inline">\(x\)</span>, denoted <span class="math inline">\(f(x)\)</span>, <span class="math inline">\(f_X(x)\)</span>, <span class="math inline">\(\mathbb{P}(x)\)</span>, <span class="math inline">\(\mathbb{P}_X(x)\)</span>, or <span class="math inline">\(\mathbb{P}(X=x)\)</span>, is the probability that <span class="math inline">\(X\)</span> takes exactly the value <span class="math inline">\(x\)</span> <span class="citation" data-cites="wikipedia_probability_mass_function"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 8 (Probability mass function (PMF))</strong></span> If <span class="math inline">\(X\)</span> is a <a href="#/def-discrete-rv">discrete random variable</a>, the <strong>probability mass function</strong> of <span class="math inline">\(X\)</span> at value <span class="math inline">\(x\)</span>, denoted <span class="math inline">\(f(x)\)</span>, <span class="math inline">\(f_X(x)\)</span>, <span class="math inline">\(\mathbb{P}(x)\)</span>, <span class="math inline">\(\mathbb{P}_X(x)\)</span>, or <span class="math inline">\(\mathbb{P}(X=x)\)</span>, is the probability that <span class="math inline">\(X\)</span> takes exactly the value <span class="math inline">\(x\)</span> <span class="citation" data-cites="wikipedia_probability_mass_function"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
 <p><span id="eqn-25781629" class="equation-anchor-auto"><span class="math display">\[\mathbb{P}(X=x) \stackrel{\text{def}}{=}\Pr(\{X=x\})\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-pmf" class="theorem example">
@@ -574,7 +589,7 @@ a &amp;= b \\
 </section><section class="slide level2"><div id="def-bernoulli" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Bernoulli distribution)</strong></span> &nbsp;</p>
 <!-- def-equiv-ok: moved unchanged from _def-pdf-pmf-cdf.qmd by a mechanical split -->
-<p>A <a href="#/def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> has the <strong>Bernoulli <a href="#/def-distribution">distribution</a></strong> with parameter <span class="math inline">\(\pi\in [0, 1]\)</span>, written <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span> <span class="citation" data-cites="wikipedia_bernoulli_distribution"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, if:</p>
+<p>A <a href="#/def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> has the <strong>Bernoulli <a href="#/def-distribution">distribution</a></strong> with parameter <span class="math inline">\(\pi\in [0, 1]\)</span>, written <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span> <span class="citation" data-cites="wikipedia_bernoulli_distribution"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, if:</p>
 <p><span id="eqn-931c4047" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \Pr(X=x) &amp;\stackrel{\text{def}}{=}\text{1}_{x\in {\mathopen{}\left\{0,1\right\}\mathclose{}}}\pi^x(1-\pi)^{1-x}\\
@@ -622,11 +637,11 @@ X_1(TH) &amp;= X_1(TT) \\
 <p><span class="theorem-title"><strong>Definition 10 (Probability density function (PDF))</strong></span> &nbsp;</p>
 <!-- check-definition-expectation: allow -->
 <!-- check-literal-math-letters: ignore-file -->
-<p>If <span class="math inline">\(X\)</span> is a <a href="#/def-continuous-rv">continuous random variable</a>, a <strong>probability density function</strong> of <span class="math inline">\(X\)</span>, denoted <span class="math inline">\(f(x)\)</span>, <span class="math inline">\(f_X(x)\)</span>, <span class="math inline">\(\mathbb{p}(x)\)</span>, <span class="math inline">\(\mathbb{p}_X(x)\)</span>, or <span class="math inline">\(\mathbb{p}(X=x)\)</span>, is a function <span class="math inline">\(f\)</span> that satisfies <span class="citation" data-cites="wikipedia_probability_density_function"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>:</p>
+<p>If <span class="math inline">\(X\)</span> is a <a href="#/def-continuous-rv">continuous random variable</a>, a <strong>probability density function</strong> of <span class="math inline">\(X\)</span>, denoted <span class="math inline">\(f(x)\)</span>, <span class="math inline">\(f_X(x)\)</span>, <span class="math inline">\(\mathbb{p}(x)\)</span>, <span class="math inline">\(\mathbb{p}_X(x)\)</span>, or <span class="math inline">\(\mathbb{p}(X=x)\)</span>, is a function <span class="math inline">\(f\)</span> that satisfies <span class="citation" data-cites="wikipedia_probability_density_function"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>:</p>
 <ul>
 <li>
 <span class="math inline">\(f(x) \ge 0\)</span> for every <span class="math inline">\(x\)</span>.</li>
-<li>The integral of <span class="math inline">\(f\)</span> over any interval is the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X\)</span> falls in that interval: <!-- check-prose-symbols: allow: the display below gives the probability its symbol --> <span id="eq-pdf-interval-probability"><span class="math display">\[{\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} = \int_a^b f(x)\,dx \quad \text{for all } a \le b \tag{4}\]</span></span>
+<li>The integral of <span class="math inline">\(f\)</span> over any interval is the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X\)</span> falls in that interval: <!-- check-prose-symbols: allow: the display below gives the probability its symbol --> <span id="eq-pdf-interval-probability"><span class="math display">\[{\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} = \int_a^b f(x)\,dx \quad \text{for all } a \le b \tag{9}\]</span></span>
 </li>
 </ul>
 </div>
@@ -635,7 +650,7 @@ X_1(TH) &amp;= X_1(TT) \\
 <p><span id="eqn-fca0613c" class="equation-anchor-auto"><span class="math display">\[\Pr(A) \stackrel{\text{def}}{=}\frac{\mu(A)}{\mu(S)}, \quad A \subseteq S.\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-uniform" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 12 (Uniform distribution on an interval)</strong></span> The <strong>uniform <a href="#/def-distribution">distribution</a></strong> on an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">interval</a> <span class="math inline">\([\alpha, \beta]\)</span> (<a href="#/def-uniform-set" class="quarto-xref">Definition&nbsp;11</a> with <span class="math inline">\(\mu\)</span> the length), with <span class="math inline">\(\alpha&lt; \beta\)</span>, is the distribution of a <a href="#/def-random-variable">random variable</a> <span class="math inline">\(X\)</span>, written <span class="math inline">\(X \sim \text{Uniform}(\alpha, \beta)\)</span>, that is continuous with <a href="#/def-pdf">density</a> <span class="citation" data-cites="wikipedia_continuous_uniform_distribution"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 12 (Uniform distribution on an interval)</strong></span> The <strong>uniform <a href="#/def-distribution">distribution</a></strong> on an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">interval</a> <span class="math inline">\([\alpha, \beta]\)</span> (<a href="#/def-uniform-set" class="quarto-xref">Definition&nbsp;11</a> with <span class="math inline">\(\mu\)</span> the length), with <span class="math inline">\(\alpha&lt; \beta\)</span>, is the distribution of a <a href="#/def-random-variable">random variable</a> <span class="math inline">\(X\)</span>, written <span class="math inline">\(X \sim \text{Uniform}(\alpha, \beta)\)</span>, that is continuous with <a href="#/def-pdf">density</a> <span class="citation" data-cites="wikipedia_continuous_uniform_distribution"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>:</p>
 <p><span id="eqn-674fb111" class="equation-anchor-auto"><span class="math display">\[
 f(x) \stackrel{\text{def}}{=}\begin{cases}
 \frac{1}{\beta- \alpha}, &amp; \alpha\le x \le \beta\\
@@ -666,14 +681,14 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 <p><span class="theorem-title"><strong>Theorem 1 (Points have zero probability in continuous distributions)</strong></span> For any continuous random variable and any specific value <span class="math inline">\(a \in \mathbb{R}\)</span>:</p>
 <p><span id="eqn-c61018fc" class="equation-anchor-auto"><span class="math display">\[\Pr(X = a) = 0\]</span></span></p>
 </div>
-<p>Why? As Brian Hutchinson notes <span class="citation" data-cites="hutchinson2024data471"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, what is the probability that someone’s height is <em>exactly</em> <span class="math inline">\(6.0000000000\dots\)</span> feet? Zero. A single real point has width zero, so the integral over a single point is zero.</p>
+<p>Why? As Brian Hutchinson notes <span class="citation" data-cites="hutchinson2024data471"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>, what is the probability that someone’s height is <em>exactly</em> <span class="math inline">\(6.0000000000\dots\)</span> feet? Zero. A single real point has width zero, so the integral over a single point is zero.</p>
 <p>Non-zero probabilities attach to intervals or regions of non-zero width:</p>
 <p><span id="eqn-329e4ca5" class="equation-anchor-auto"><span class="math display">\[\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varepsilon} \mathbb{p}(x)\,\mathrm{d}x &gt; 0 \qquad (\text{for } \varepsilon&gt; 0)\]</span></span></p>
 </section><section class="slide level2"><div id="def-density-measure" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 13 (Density with respect to a measure, Radon–Nikodym derivative)</strong></span> &nbsp;</p>
 <!-- check-definition-expectation: allow -->
 <!-- The integral is the density's own defining property, Pr(X in A), not a probability-weighted average of another function, so no expectation fits. -->
-<p>Let <span class="math inline">\(\mu\)</span> be a <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measure</a> on the <a href="#/def-range">range of a random variable</a> <span class="math inline">\(X\)</span>, written <span class="math inline">\(\mathcal{R}(X)\)</span>. A <strong>density with respect to a measure</strong> <span class="math inline">\(\mu\)</span>, or <strong>Radon–Nikodym derivative</strong>, of the <a href="#/def-distribution">distribution</a> of <span class="math inline">\(X\)</span> is a non-negative <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function">measurable function</a> <span class="math inline">\(f\)</span> on <span class="math inline">\(\mathcal{R}(X)\)</span> whose <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">Lebesgue integral</a> against <span class="math inline">\(\mu\)</span>, not its <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">Riemann integral</a>, over each <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set">measurable set</a> <span class="math inline">\(A \subseteq \mathcal{R}(X)\)</span> is the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X\)</span> falls in <span class="math inline">\(A\)</span> <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[8, pp. 213, 423]</a></span>:</p>
+<p>Let <span class="math inline">\(\mu\)</span> be a <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measure</a> on the <a href="#/def-range">range of a random variable</a> <span class="math inline">\(X\)</span>, written <span class="math inline">\(\mathcal{R}(X)\)</span>. A <strong>density with respect to a measure</strong> <span class="math inline">\(\mu\)</span>, or <strong>Radon–Nikodym derivative</strong>, of the <a href="#/def-distribution">distribution</a> of <span class="math inline">\(X\)</span> is a non-negative <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function">measurable function</a> <span class="math inline">\(f\)</span> on <span class="math inline">\(\mathcal{R}(X)\)</span> whose <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">Lebesgue integral</a> against <span class="math inline">\(\mu\)</span>, not its <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">Riemann integral</a>, over each <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set">measurable set</a> <span class="math inline">\(A \subseteq \mathcal{R}(X)\)</span> is the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X\)</span> falls in <span class="math inline">\(A\)</span> <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[11, pp. 213, 423]</a></span>:</p>
 <p><span id="eqn-dff62092" class="equation-anchor-auto"><span class="math display">\[\Pr(X \in A) = \int_A f(x)\,d\mu(x)\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-density-measure" class="theorem example">
@@ -732,7 +747,7 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 <p>The first step is <a href="#/prp-pmf-density-counting" class="quarto-xref">Proposition&nbsp;1</a>, and the third uses the PMF values in <a href="#/exm-pmf" class="quarto-xref">Example&nbsp;9</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-pmf-pdf-reference-measures" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (PMFs and PDFs differ in the reference measure). </span>A <a href="#/def-pdf">PDF</a> plays the role of a <a href="#/def-pmf">PMF</a> with <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a> in place of <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a>: <a href="#/def-pdf" class="quarto-xref">Definition&nbsp;10</a> integrates it with <span class="math inline">\(dx\)</span>. <a href="#/def-density-measure" class="quarto-xref">Definition&nbsp;13</a> uses the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">Lebesgue integral</a>, because the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">Riemann integral</a> has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative <span class="math inline">\(f\)</span> over <span class="math inline">\(A\)</span> adds up the values of <span class="math inline">\(f\)</span> on <span class="math inline">\(A\)</span>, which is how a PMF gives <span class="math inline">\(\Pr(X \in A)\)</span>. Against Lebesgue measure, the Lebesgue integral of a non-negative <span class="math inline">\(f\)</span> over <span class="math inline">\([a, b]\)</span> agrees with its Riemann integral whenever <span class="math inline">\(f\)</span> has one (<a href="https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums">mds</a>), so <a href="#/def-pdf" class="quarto-xref">Definition&nbsp;10</a> gives the same values with either one. If the <a href="./cumulative-distributions.html#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}\)</span> of a <a href="#/def-random-variable">random variable</a> is <a href="https://en.wikipedia.org/wiki/Absolute_continuity">absolutely continuous</a>, <!-- check-forward-crossrefs: allow: a side remark that points to the next page --> then <span class="math inline">\(\mathbb{F}'\)</span> is a <a href="#/def-density-measure">Radon–Nikodym derivative</a> of its <a href="#/def-distribution">distribution</a> against Lebesgue measure <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[8, p. 423]</a></span>. So a PMF and a PDF are both <a href="#/def-density-measure">densities with respect to a measure</a>, for different reference measures. Because the two share that role, these notes let <span class="math inline">\(f_X\)</span> denote either one, and the <a href="./fubini-tonelli.html#cor-fubini-joint">joint-distribution form of Fubini–Tonelli</a> <!-- check-forward-crossrefs: allow: a further-reading pointer to a later page --> covers PMFs, PDFs, and density-mass <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">functions</a> in one statement.</p>
+<p><span class="proof-title"><em>Remark 3</em> (PMFs and PDFs differ in the reference measure). </span>A <a href="#/def-pdf">PDF</a> plays the role of a <a href="#/def-pmf">PMF</a> with <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a> in place of <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a>: <a href="#/def-pdf" class="quarto-xref">Definition&nbsp;10</a> integrates it with <span class="math inline">\(dx\)</span>. <a href="#/def-density-measure" class="quarto-xref">Definition&nbsp;13</a> uses the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">Lebesgue integral</a>, because the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">Riemann integral</a> has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative <span class="math inline">\(f\)</span> over <span class="math inline">\(A\)</span> adds up the values of <span class="math inline">\(f\)</span> on <span class="math inline">\(A\)</span>, which is how a PMF gives <span class="math inline">\(\Pr(X \in A)\)</span>. Against Lebesgue measure, the Lebesgue integral of a non-negative <span class="math inline">\(f\)</span> over <span class="math inline">\([a, b]\)</span> agrees with its Riemann integral whenever <span class="math inline">\(f\)</span> has one (<a href="https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums">mds</a>), so <a href="#/def-pdf" class="quarto-xref">Definition&nbsp;10</a> gives the same values with either one. If the <a href="./cumulative-distributions.html#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}\)</span> of a <a href="#/def-random-variable">random variable</a> is <a href="https://en.wikipedia.org/wiki/Absolute_continuity">absolutely continuous</a>, <!-- check-forward-crossrefs: allow: a side remark that points to the next page --> then <span class="math inline">\(\mathbb{F}'\)</span> is a <a href="#/def-density-measure">Radon–Nikodym derivative</a> of its <a href="#/def-distribution">distribution</a> against Lebesgue measure <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[11, p. 423]</a></span>. So a PMF and a PDF are both <a href="#/def-density-measure">densities with respect to a measure</a>, for different reference measures. Because the two share that role, these notes let <span class="math inline">\(f_X\)</span> denote either one, and the <a href="./fubini-tonelli.html#cor-fubini-joint">joint-distribution form of Fubini–Tonelli</a> <!-- check-forward-crossrefs: allow: a further-reading pointer to a later page --> covers PMFs, PDFs, and density-mass <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">functions</a> in one statement.</p>
 </div>
 </section><section class="slide level2"><div id="thm-density-not-unique" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (A density is not unique)</strong></span> If <span class="math inline">\(f\)</span> is a <a href="#/def-pdf">density</a> of a continuous random variable <span class="math inline">\(X\)</span>, and <span class="math inline">\(g \ge 0\)</span> differs from <span class="math inline">\(f\)</span> at only finitely many points, then <span class="math inline">\(g\)</span> is also a density of <span class="math inline">\(X\)</span>.</p>
@@ -781,7 +796,7 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
       }</style></aside></section><section id="gaussian-and-exponential-distributions" class="slide level2" data-number="5"><h2>
 <span class="header-section-number">5</span> Gaussian and exponential distributions</h2>
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-normal div. --><div id="def-normal" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 14 (Normal distribution (Gaussian distribution))</strong></span> A <a href="#/def-random-variable">random variable</a> <span class="math inline">\(X\)</span> has the <strong>normal <a href="#/def-distribution">distribution</a></strong> (or <strong>Gaussian distribution</strong>) with mean parameter <span class="math inline">\(\mu\in \mathbb{R}\)</span> and variance parameter <span class="math inline">\(\sigma^2&gt; 0\)</span>, written <span class="math inline">\(X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span> <span class="citation" data-cites="wikipedia_normal_distribution"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>, if <span class="math inline">\(X\)</span> is continuous with <a href="#/def-pdf">density</a>:</p>
+<p><span class="theorem-title"><strong>Definition 14 (Normal distribution (Gaussian distribution))</strong></span> A <a href="#/def-random-variable">random variable</a> <span class="math inline">\(X\)</span> has the <strong>normal <a href="#/def-distribution">distribution</a></strong> (or <strong>Gaussian distribution</strong>) with mean parameter <span class="math inline">\(\mu\in \mathbb{R}\)</span> and variance parameter <span class="math inline">\(\sigma^2&gt; 0\)</span>, written <span class="math inline">\(X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span> <span class="citation" data-cites="wikipedia_normal_distribution"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>, if <span class="math inline">\(X\)</span> is continuous with <a href="#/def-pdf">density</a>:</p>
 <p><span id="eqn-afe1ed7b" class="equation-anchor-auto"><span class="math display">\[\mathbb{p}(X=x) \stackrel{\text{def}}{=}\frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{(x-\mu)^2}{2\sigma^2}}, \quad x \in \mathbb{R}\]</span></span></p>
 </div>
 <div id="exm-normal" class="theorem example">
@@ -817,7 +832,7 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 </section><section class="slide level2"><div id="thm-normal-moments" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (The mean and variance of the normal distribution)</strong></span> If <span class="math inline">\(X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span> (<a href="#/def-normal" class="quarto-xref">Definition&nbsp;14</a>), then <span class="math inline">\(X\)</span> has <a href="./expectation.html#def-expectation">mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \mu\)</span> and <a href="./variance-covariance.html#def-variance">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \sigma^2\)</span>.</p>
 </div>
-<aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>The proofs of these two theorems evaluate three integrals by calculus: the total of the density, the mean integral and the variance integral. The total is the Gaussian integral. This page omits the proofs <span class="citation" data-cites="CaseBerg01"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>. These facts are where the parameters’ names come from.</p>
+<aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>The proofs of these two theorems evaluate three integrals by calculus: the total of the density, the mean integral and the variance integral. The total is the Gaussian integral. This page omits the proofs <span class="citation" data-cites="CaseBerg01"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>. These facts are where the parameters’ names come from.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -907,14 +922,17 @@ Figure&nbsp;1: Gaussian densities, with each peak marked
 </div>
 <p>As <span class="math inline">\(\sigma \to 0\)</span>, the peak <span class="math inline">\(1 / (\sigma\sqrt{2\pi})\)</span> grows indefinitely, so a density can exceed <span class="math inline">\(1\)</span>.</p>
 </div>
-</section><section class="slide level2"><div id="def-std-normal" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 15 (Standard normal distribution)</strong></span> The <strong>standard normal distribution</strong> is the <a href="#/def-normal">normal distribution</a> with mean parameter 0 and variance parameter 1, <span class="math inline">\({\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}\)</span>.</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: Z is the usual name for a standard normal variable --><div id="def-std-normal" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 15 (Standard normal distribution)</strong></span> The <strong>standard normal distribution</strong> is the <a href="#/def-normal">normal distribution</a> with mean parameter 0 and <a href="./variance-covariance.html#def-variance">variance</a> parameter 1 <!-- check-forward-crossrefs: allow: names the second parameter of the normal density, already defined on this page --> <span class="citation" data-cites="wiktionary_standard_normal_distribution"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>. We <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> that a <a href="#/def-random-variable">random variable</a> <span class="math inline">\(Z\)</span> follows it by:</p>
+<p><span id="eq-def-std-normal"><span class="math display">\[
+Z \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}.
+\tag{10}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-std-normal" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (Half of a standard normal lies below 0)</strong></span> If <span class="math inline">\(Z\)</span> has the standard normal distribution, its density <span class="math inline">\(\mathbb{p}(Z=z) = \frac{1}{\sqrt{2\pi}} \text{e}^{-z^2/2}\)</span> takes the same value at <span class="math inline">\(z\)</span> and <span class="math inline">\(-z\)</span>, so <span class="math inline">\(\Pr(Z \le 0) = \Pr(Z \ge 0)\)</span>. Those two probabilities sum to 1, because <span class="math inline">\(\Pr(Z = 0) = 0\)</span> for a continuous <span class="math inline">\(Z\)</span>, so each is <span class="math inline">\(\tfrac{1}{2}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-exponential" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 16 (Exponential distribution)</strong></span> A <a href="#/def-random-variable">random variable</a> <span class="math inline">\(T\)</span> has the <strong>exponential <a href="#/def-distribution">distribution</a></strong> with <a href="./distributions.html#def-event-rate">rate</a> <span class="math inline">\({\lambda}&gt; 0\)</span> <span class="citation" data-cites="wikipedia_exponential_distribution"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span> if <span class="math inline">\(T\)</span> is continuous with <a href="#/def-pdf">density</a>:</p>
+<p><span class="theorem-title"><strong>Definition 16 (Exponential distribution)</strong></span> A <a href="#/def-random-variable">random variable</a> <span class="math inline">\(T\)</span> has the <strong>exponential <a href="#/def-distribution">distribution</a></strong> with <a href="./distributions.html#def-event-rate">rate</a> <span class="math inline">\({\lambda}&gt; 0\)</span> <span class="citation" data-cites="wikipedia_exponential_distribution"><a href="#/references" role="doc-biblioref" onclick="">[15]</a></span> if <span class="math inline">\(T\)</span> is continuous with <a href="#/def-pdf">density</a>:</p>
 <p><span id="eqn-5efcc329" class="equation-anchor-auto"><span class="math display">\[
 f(t) \stackrel{\text{def}}{=}\begin{cases}
 {\lambda}\text{e}^{-{\lambda}t}, &amp; t \ge 0 \\
@@ -939,8 +957,61 @@ f(t) \stackrel{\text{def}}{=}\begin{cases}
 </div>
 </section><section id="kernels-normalizing-constants-and-modes" class="slide level2" data-number="6"><h2>
 <span class="header-section-number">6</span> Kernels, normalizing constants, and modes</h2>
-</section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-kernel div. --><div id="def-kernel" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 17 (Kernel of a density)</strong></span> A <strong>kernel</strong> of a <a href="#/def-pdf">density</a> <span class="math inline">\(f\)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(g \ge 0\)</span> such that <span class="math inline">\(f(x) = c\, g(x)\)</span> for every <span class="math inline">\(x\)</span>, for some constant <span class="math inline">\(c &gt; 0\)</span> that does not depend on <span class="math inline">\(x\)</span>.</p>
+</section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-kernel div. --><!-- check-literal-math-letters: ignore-file: f is a density, g its kernel and c a constant --><div id="def-kernel" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17 (Kernel of a density)</strong></span> A <strong>kernel</strong> of a <a href="#/def-pdf">density</a> <span class="math inline">\(f\)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(g \ge 0\)</span> that equals the density up to a constant factor <span class="math inline">\(c &gt; 0\)</span> that does not depend on <span class="math inline">\(x\)</span>:</p>
+<p><span id="eq-def-kernel"><span class="math display">\[
+f(x) = c \, g(x) \quad \text{for every } x.
+\tag{11}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: f is a density and g its kernel --><div id="exm-kernel-linear" class="theorem example">
+<p><span class="theorem-title"><strong>Example 18 (A kernel of a density that rises in a straight line)</strong></span> Let <span class="math inline">\(f(x) = 2x\)</span> for <span class="math inline">\(x \in [0, 1]\)</span>, and <span class="math inline">\(f(x) = 0\)</span> otherwise. The function <span class="math inline">\(f\)</span> is a <a href="#/def-pdf">density</a>, because the triangle under it has area <span class="math inline">\(\frac{1}{2} \cdot 1 \cdot 2 = 1\)</span>. Let <span class="math inline">\(g(x) = x\)</span> for <span class="math inline">\(x \in [0, 1]\)</span>, and <span class="math inline">\(g(x) = 0\)</span> otherwise. Then <span class="math inline">\(g\)</span> is a <a href="#/def-kernel">kernel</a> of <span class="math inline">\(f\)</span>, with <span class="math inline">\(c = 2\)</span>:</p>
+<p><span id="eq-exm-kernel-linear"><span class="math display">\[
+f(x) = 2 \, g(x) \quad \text{for every } x.
+\tag{12}\]</span></span></p>
+<p><a href="#/fig-kernel-linear" class="quarto-xref">Figure&nbsp;2</a> shows both. The kernel has the shape of the density, but the area under it is <span class="math inline">\(\frac{1}{2}\)</span>, not <span class="math inline">\(1\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>curves <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb2-2"><a aria-label="2"></a>  <span class="sc">~</span><span class="st">`</span><span class="at">Function</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Value of x</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Height of the function</span><span class="st">`</span>,</span>
+<span id="cb2-3"><a aria-label="3"></a>  <span class="st">"Density f"</span>, <span class="sc">-</span><span class="fl">0.5</span>, <span class="dv">0</span>,</span>
+<span id="cb2-4"><a aria-label="4"></a>  <span class="st">"Density f"</span>, <span class="dv">0</span>, <span class="dv">0</span>,</span>
+<span id="cb2-5"><a aria-label="5"></a>  <span class="st">"Density f"</span>, <span class="dv">1</span>, <span class="dv">2</span>,</span>
+<span id="cb2-6"><a aria-label="6"></a>  <span class="st">"Density f"</span>, <span class="dv">1</span>, <span class="dv">0</span>,</span>
+<span id="cb2-7"><a aria-label="7"></a>  <span class="st">"Density f"</span>, <span class="fl">1.5</span>, <span class="dv">0</span>,</span>
+<span id="cb2-8"><a aria-label="8"></a>  <span class="st">"Kernel g"</span>, <span class="sc">-</span><span class="fl">0.5</span>, <span class="dv">0</span>,</span>
+<span id="cb2-9"><a aria-label="9"></a>  <span class="st">"Kernel g"</span>, <span class="dv">0</span>, <span class="dv">0</span>,</span>
+<span id="cb2-10"><a aria-label="10"></a>  <span class="st">"Kernel g"</span>, <span class="dv">1</span>, <span class="dv">1</span>,</span>
+<span id="cb2-11"><a aria-label="11"></a>  <span class="st">"Kernel g"</span>, <span class="dv">1</span>, <span class="dv">0</span>,</span>
+<span id="cb2-12"><a aria-label="12"></a>  <span class="st">"Kernel g"</span>, <span class="fl">1.5</span>, <span class="dv">0</span></span>
+<span id="cb2-13"><a aria-label="13"></a>)</span>
+<span id="cb2-14"><a aria-label="14"></a>curve_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Density f"</span> <span class="ot">=</span> <span class="st">"#0072B2"</span>, <span class="st">"Kernel g"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb2-15"><a aria-label="15"></a>curve_types <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Density f"</span> <span class="ot">=</span> <span class="st">"solid"</span>, <span class="st">"Kernel g"</span> <span class="ot">=</span> <span class="st">"dashed"</span>)</span>
+<span id="cb2-16"><a aria-label="16"></a>curves <span class="sc">|&gt;</span></span>
+<span id="cb2-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb2-19"><a aria-label="19"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">Value of x</span><span class="st">`</span>,</span>
+<span id="cb2-20"><a aria-label="20"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">Height of the function</span><span class="st">`</span>,</span>
+<span id="cb2-21"><a aria-label="21"></a>    <span class="at">color =</span> <span class="st">`</span><span class="at">Function</span><span class="st">`</span>,</span>
+<span id="cb2-22"><a aria-label="22"></a>    <span class="at">linetype =</span> <span class="st">`</span><span class="at">Function</span><span class="st">`</span></span>
+<span id="cb2-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb2-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(<span class="at">values =</span> curve_colors) <span class="sc">+</span></span>
+<span id="cb2-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> curve_types) <span class="sc">+</span></span>
+<span id="cb2-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb2-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-kernel-linear" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-kernel-linear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The <a href="#/def-pdf">density</a> <span class="math inline">\(f(x) = 2x\)</span> on <span class="math inline">\([0, 1]\)</span> is twice as high as its <a href="#/def-kernel">kernel</a> <span class="math inline">\(g(x) = x\)</span> everywhere.
+</figcaption><div aria-describedby="fig-kernel-linear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="random-variables_files/figure-html/kernel-linear-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The density f(x) = 2x on [0, 1] is twice as high as its kernel g(x) = x everywhere."><img data-src="random-variables_files/figure-html/kernel-linear-plot-1.png" alt="Two curves against x from -0.5 to 1.5. Both are 0 outside the interval from 0 to 1. Inside it, the density, a solid blue line, rises in a straight line from 0 to 2, and the kernel, a dashed orange line, rises in a straight line from 0 to 1." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="def-normalizing-constant" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 18 (Normalizing constant of a density)</strong></span> Let <span class="math inline">\(g\)</span> be a <a href="#/def-kernel">kernel of a density</a> <span class="math inline">\(f\)</span>. The <strong>normalizing constant</strong> of <span class="math inline">\(g\)</span> is the constant <span class="math inline">\(c &gt; 0\)</span> with</p>
@@ -970,7 +1041,7 @@ f(t) \stackrel{\text{def}}{=}\begin{cases}
 <p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(f(x) = c\, g(x)\)</span> with <span class="math inline">\(c &gt; 0\)</span> (<a href="#/def-kernel" class="quarto-xref">Definition&nbsp;17</a>). By <a href="https://morrison-lab.github.io/mds/algebra-basics.html#thm-argmax-positive-multiple">the theorem that a positive multiple has the same argmax</a>, <span class="math inline">\(\arg \max_{x \in \mathcal{R}(X)} f(x) = \arg \max_{x \in \mathcal{R}(X)} g(x)\)</span>. The left side is <span class="math inline">\({\operatorname{mode}\mathopen{}\left(f\right)\mathclose{}}\)</span> by <a href="#/def-mode" class="quarto-xref">Definition&nbsp;19</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-kernel-exponential" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (The kernel, normalizing constant, and mode of an exponential density)</strong></span> The <a href="#/def-exponential">exponential density</a> with rate <span class="math inline">\({\lambda}\)</span> is <span class="math inline">\(f(t) = {\lambda}\text{e}^{-{\lambda}t}\)</span> for <span class="math inline">\(t \ge 0\)</span>, and <span class="math inline">\(f(t) = 0\)</span> for <span class="math inline">\(t &lt; 0\)</span>. Its <a href="#/def-kernel">kernel</a> is <span class="math inline">\(g(t) = \text{e}^{-{\lambda}t}\)</span> for <span class="math inline">\(t \ge 0\)</span>, and <span class="math inline">\(g(t) = 0\)</span> for <span class="math inline">\(t &lt; 0\)</span>, and the <a href="#/def-normalizing-constant">normalizing constant</a> is</p>
+<p><span class="theorem-title"><strong>Example 19 (The kernel, normalizing constant, and mode of an exponential density)</strong></span> The <a href="#/def-exponential">exponential density</a> with rate <span class="math inline">\({\lambda}\)</span> is <span class="math inline">\(f(t) = {\lambda}\text{e}^{-{\lambda}t}\)</span> for <span class="math inline">\(t \ge 0\)</span>, and <span class="math inline">\(f(t) = 0\)</span> for <span class="math inline">\(t &lt; 0\)</span>. Its <a href="#/def-kernel">kernel</a> is <span class="math inline">\(g(t) = \text{e}^{-{\lambda}t}\)</span> for <span class="math inline">\(t \ge 0\)</span>, and <span class="math inline">\(g(t) = 0\)</span> for <span class="math inline">\(t &lt; 0\)</span>, and the <a href="#/def-normalizing-constant">normalizing constant</a> is</p>
 <p><span id="eqn-44a69c2d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 c
@@ -995,12 +1066,12 @@ c
 <p><strong>Video lecture</strong></p>
 </div>
 <div class="callout-content">
-<p>Hutchinson’s <a href="https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher">Probability Refresher</a> (27 min) covers probability mass functions and probability density functions <span class="citation" data-cites="hutchinson_wwu_ml_videos"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>. The login for the video site is posted <a href="https://wwu.instructure.com/courses/1906010/modules#module_3922392">on Canvas</a>.</p>
+<p>Hutchinson’s <a href="https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher">Probability Refresher</a> (27 min) covers probability mass functions and probability density functions <span class="citation" data-cites="hutchinson_wwu_ml_videos"><a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>. The login for the video site is posted <a href="https://wwu.instructure.com/courses/1906010/modules#module_3922392">on Canvas</a>.</p>
 </div>
 </div>
 </div>
 <div class="videos">
-<p>5MinuteAI explains <a href="https://www.youtube.com/watch?v=STcqHZyPRI8">discrete random variables</a> and <a href="https://www.youtube.com/watch?v=xP6uYaU-E0Y">continuous random variables</a> in five minutes each, following the University of Washington’s CSE 312 <span class="citation" data-cites="fiveminuteai_probstat"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
+<p>5MinuteAI explains <a href="https://www.youtube.com/watch?v=STcqHZyPRI8">discrete random variables</a> and <a href="https://www.youtube.com/watch?v=xP6uYaU-E0Y">continuous random variables</a> in five minutes each, following the University of Washington’s CSE 312 <span class="citation" data-cites="fiveminuteai_probstat"><a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>.</p>
 </div>
 </section><section id="further-reading" class="slide level2" data-number="7"><h2>
 <span class="header-section-number">7</span> Further reading</h2>
@@ -1013,7 +1084,7 @@ c
 <p><strong>Another explanation</strong></p>
 </div>
 <div class="callout-content">
-<p>Evans and Rosenthal’s free textbook <span class="citation" data-cites="evans2010probability"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> covers <a href="#/def-random-variable">random variables</a> in Chapter 2.</p>
+<p>Evans and Rosenthal’s free textbook <span class="citation" data-cites="evans2010probability"><a href="#/references" role="doc-biblioref" onclick="">[18]</a></span> covers <a href="#/def-random-variable">random variables</a> in Chapter 2.</p>
 </div>
 </div>
 </div>
@@ -1040,66 +1111,86 @@ c
 <div class="csl-right-inline">Wikipedia contributors, <span>“Random variable — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Random_variable">https://en.wikipedia.org/wiki/Random_variable</a>
 </div>
 </div>
-<div id="ref-wikipedia_probability_distribution" class="csl-entry" role="listitem">
+<div id="ref-wiktionary_random_variable" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Random variable — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/random_variable">https://en.wiktionary.org/wiki/random_variable</a>
+</div>
+</div>
+<div id="ref-wikipedia_probability_distribution" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Probability distribution — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Probability_distribution">https://en.wikipedia.org/wiki/Probability_distribution</a>
 </div>
 </div>
+<div id="ref-wiktionary_probability_distribution" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Probability distribution — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/probability_distribution">https://en.wiktionary.org/wiki/probability_distribution</a>
+</div>
+</div>
+<div id="ref-wiktionary_distribution" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Distribution — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/distribution">https://en.wiktionary.org/wiki/distribution</a>
+</div>
+</div>
 <div id="ref-wikipedia_probability_mass_function" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Probability mass function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Probability_mass_function">https://en.wikipedia.org/wiki/Probability_mass_function</a>
 </div>
 </div>
 <div id="ref-wikipedia_bernoulli_distribution" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Bernoulli distribution — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Bernoulli_distribution">https://en.wikipedia.org/wiki/Bernoulli_distribution</a>
 </div>
 </div>
 <div id="ref-wikipedia_probability_density_function" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Probability density function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Probability_density_function">https://en.wikipedia.org/wiki/Probability_density_function</a>
 </div>
 </div>
 <div id="ref-wikipedia_continuous_uniform_distribution" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Continuous uniform distribution — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Continuous_uniform_distribution">https://en.wikipedia.org/wiki/Continuous_uniform_distribution</a>
 </div>
 </div>
 <div id="ref-hutchinson2024data471" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">B. Hutchinson, <span>“<span>DATA</span> 471/571: Machine learning.”</span> Western Washington University, 2024.</div>
 </div>
 <div id="ref-billingsley1995probability" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[11] </div>
 <div class="csl-right-inline">P. Billingsley, <em>Probability and measure</em>, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.</div>
 </div>
 <div id="ref-wikipedia_normal_distribution" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[12] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Normal distribution — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Normal_distribution">https://en.wikipedia.org/wiki/Normal_distribution</a>
 </div>
 </div>
 <div id="ref-CaseBerg01" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
+<div class="csl-left-margin">[13] </div>
 <div class="csl-right-inline">G. Casella and R. Berger, <em>Statistical inference</em>, 2nd ed. Cengage Learning, 2002. Available: <a href="https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/">https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/</a>
 </div>
 </div>
+<div id="ref-wiktionary_standard_normal_distribution" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Standard normal distribution — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/standard_normal_distribution">https://en.wiktionary.org/wiki/standard_normal_distribution</a>
+</div>
+</div>
 <div id="ref-wikipedia_exponential_distribution" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
+<div class="csl-left-margin">[15] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Exponential distribution — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Exponential_distribution">https://en.wikipedia.org/wiki/Exponential_distribution</a>
 </div>
 </div>
 <div id="ref-hutchinson_wwu_ml_videos" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[12] </div>
+<div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">B. Hutchinson, <span>“<span>DATA</span> 471/571 (machine learning) and <span>CSCI</span> 481/581 (deep learning) video lectures.”</span> Western Washington University. Accessed: Sep. 28, 2026. [Online]. Available: <a href="https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/">https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/</a>
 </div>
 </div>
 <div id="ref-fiveminuteai_probstat" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[13] </div>
+<div class="csl-left-margin">[17] </div>
 <div class="csl-right-inline">5MinuteAI, <span>“Probability &amp; statistics.”</span> Video playlist on YouTube. Accessed: Oct. 12, 2026. [Online]. Available: <a href="https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK">https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK</a>
 </div>
 </div>
 <div id="ref-evans2010probability" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[14] </div>
+<div class="csl-left-margin">[18] </div>
 <div class="csl-right-inline">M. J. Evans and J. S. Rosenthal, <em>Probability and statistics: The science of uncertainty</em>, 2nd ed. Freeman, 2010. Available: <a href="https://utstat.utoronto.ca/mikevans/jeffrosenthal/">https://utstat.utoronto.ca/mikevans/jeffrosenthal/</a>
 </div>
 </div>
