@@ -1,7 +1,7 @@
 :::{#def-partial-correlation}
 #### Partial correlation
 
-Let $\vX$ be a $p \times 1$ [multivariate Gaussian](#def-mvn) vector with $p \ge 2$,
+Let $\vX$ be a $p \times 1$ [multivariate Gaussian](multivariate-gaussian.qmd#def-mvn) vector with $p \ge 2$,
 let $i \ne j$,
 and let $\vX_{-ij}$ be $\vX$ without its $i$th and $j$th elements.
 The **partial correlation** of $X_i$ and $X_j$ given $\vX_{-ij}$

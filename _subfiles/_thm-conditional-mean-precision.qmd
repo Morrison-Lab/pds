@@ -1,7 +1,7 @@
 :::{#thm-conditional-mean-precision}
 #### The conditional mean of one element is linear in the others, with coefficients from the concentration matrix
 
-Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ be a [Gaussian](#def-mvn) vector with at least two elements ($p \ge 2$),
+Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ be a [Gaussian](multivariate-gaussian.qmd#def-mvn) vector with at least two elements ($p \ge 2$),
 let $\vX_{-i}$ be $\vX$ without its $i$th element,
 and let $\vx_{-i}$ be a fixed value of $\vX_{-i}$.
 Then

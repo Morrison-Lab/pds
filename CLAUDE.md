@@ -19,7 +19,8 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
     `random-variables.qmd`, `absolute-continuity.qmd`, `independence.qmd`
   - Moments: `expectation.qmd`, `fubini-tonelli.qmd`, `entropy.qmd`, `variance-covariance.qmd`,
     `loss-risk.qmd`
-  - Distributions: `distributions.qmd`, `multivariate-gaussian.qmd`, `limit-theorems.qmd`
+  - Distributions: `distributions.qmd`, `multivariate-gaussian.qmd`,
+    `gaussian-concentration.qmd`, `matrix-gaussian.qmd`, `limit-theorems.qmd`
 
   The navbar's `left` menus mirror the sidebar's `contents` one-for-one, so
   a page added, renamed, or moved must be edited in both.

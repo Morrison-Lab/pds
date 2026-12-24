@@ -48,12 +48,12 @@ $$
 \ea
 $$ {#eq-matrix-gaussian-one-column}
 
-which is the [multivariate Gaussian density](#def-mvn) of @eq-mvn-density-expanded
+which is the [multivariate Gaussian density](multivariate-gaussian.qmd#def-mvn) in @cor-mvn-mahalanobis
 with $\nrows$ entries,
 mean $\meanmat$,
 and [variance](variance-covariance.qmd#def-cov-vec-x) $\rowcov$.
 So $\Rmat \sim \dMNf{\meanmat, \rowcov, \pmat{1}}$
-exactly when $\Rmat$ has the [multivariate Gaussian distribution](#def-mvn) $\Normal_{\nrows}\paren{\meanmat, \rowcov}$.
+exactly when $\Rmat$ has the [multivariate Gaussian distribution](multivariate-gaussian.qmd#def-mvn) $\Normal_{\nrows}\paren{\meanmat, \rowcov}$.
 
 For instance, take two [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row),
 mean zero,

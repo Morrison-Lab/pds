@@ -1,7 +1,7 @@
 :::{#thm-mvn-density-precision}
 #### The concentration matrix gives the multivariate Gaussian density without a matrix inverse
 
-If $\vX$ has the [multivariate Gaussian distribution](#def-mvn) $\Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
+If $\vX$ has the [multivariate Gaussian distribution](multivariate-gaussian.qmd#def-mvn) $\Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
 and $\concmat(\vX)$, or $\concmat$ for short, is its [concentration matrix](variance-covariance.qmd#def-precision-matrix),
 then $\vX$ has [joint density](random-variables.qmd#def-joint-pdf):
 
@@ -20,7 +20,7 @@ By @thm-precision-matrix-inverse, $\concmat = \inv{\matr{\covmat}}$,
 so $\detf{\concmat} = 1 / \detf{\matr{\covmat}}$
 (the [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) of an [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the determinant).
 Substituting both into the [joint density](random-variables.qmd#def-joint-pdf) of @cor-mvn-mahalanobis,
-with the [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) written out by @eq-mahalanobis-shorthand:
+with the [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) written out:
 
 $$
 \ba
