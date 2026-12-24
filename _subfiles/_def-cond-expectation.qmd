@@ -18,6 +18,10 @@
 
 {{< slidebreak >}}
 
+{{< include /pds/_subfiles/def-cond-expectation/_exm-cond-mixed-senility.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /pds/_subfiles/def-cond-expectation/_def-cond-expectation-function.qmd >}}
 
 {{< slidebreak >}}
