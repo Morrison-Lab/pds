@@ -24,7 +24,7 @@ while the observed birthweights run from `r min(wt)` g to `r max(wt)` g.
 #|   Scatter plot of birthweight in grams against gestational age in weeks.
 #|   Each baby has two points at its gestational age: its observed birthweight,
 #|   and the conditional mean birthweight, which lies on a rising straight line.
-#|   A grey vertical segment joins each pair.
+#|   A gray vertical segment joins each pair.
 #| code-fold: true
 baby <- seq_along(ga)
 cond_means <- tibble::tibble(
@@ -50,14 +50,14 @@ values |>
     color = quantity,
     group = baby
   ) +
-  ggplot2::geom_line(color = "grey70") +
+  ggplot2::geom_line(color = "gray70") +
   ggplot2::geom_point() +
   ggplot2::scale_color_manual(values = quantity_colors) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
 [Realizations](random-variables.qmd#def-realization) of the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv), and the observed birthweights, against gestational age.
-A grey segment joins each baby's birthweight to the realization at its gestational age.
+A gray segment joins each baby's birthweight to the realization at its gestational age.
 :::
 
 :::
