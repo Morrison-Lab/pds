@@ -13,7 +13,7 @@ $$
 g(x) \eqdef \condE{Y}{X = x}.
 $$ {#eq-cond-expectation-function}
 
-$\condE{Y}{X}$ denotes the [random variable](random-variables.qmd#def-random-variable) obtained by evaluating $g$ at $X$:
+$\condE{Y}{X}$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [random variable](random-variables.qmd#def-random-variable) obtained by evaluating $g$ at $X$:
 
 $$
 \condE{Y}{X} \eqdef \evalAt{\condE{Y}{X = x}}{x = X}.
