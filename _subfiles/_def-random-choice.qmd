@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: S is a set and A a subset of it -->
 :::{#def-random-choice}
 #### Choosing at random
 
@@ -7,5 +8,9 @@ such that $\measure(S) \in (0, \infty)$.
 To **choose an element of $S$ at random** is to run a
 [random experiment](#def-random-experiment) whose [sample space](#def-sample-space) is $S$
 and whose [probability measure](#def-probability) is the
-[uniform distribution](random-variables.qmd#def-uniform-set) on $S$.
+[uniform distribution](random-variables.qmd#def-uniform-set) on $S$: <!-- check-forward-crossrefs: allow: the display that follows gives the formula, and the link is for more detail -->
+
+$$
+\Pr(\text{the chosen element is in } A) = \frac{\measure(A)}{\measure(S)}, \quad A \subseteq S.
+$$ {#eq-def-random-choice}
 :::

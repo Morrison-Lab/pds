@@ -1,6 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: the letters are those of the mixture definition -->
 :::{#def-mixture-component}
 #### Mixture component
 
-The densities ${\p_1}, \ldots, {\p_K}$ in a mixture (@def-mixture) are its **components**.
+The **components** of a [mixture](#def-mixture) ${\p_{\text{mix}}}$ are the [densities](random-variables.qmd#def-pdf) that it combines:
+
+$$
+\text{components of } {\p_{\text{mix}}} \eqdef \set{{\p_1}, \ldots, {\p_K}}.
+$$ {#eq-def-mixture-component}
 
 :::

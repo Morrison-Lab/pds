@@ -1,8 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: A is an event -->
 :::{#def-occurs}
 #### Occurrence of an event
 
 An [event](#def-event) $A$ **occurs**
-when the outcome of the experiment is in $A$,
-and does not occur when the outcome is not in $A$.
+when the [outcome](#def-experiment-outcome) $\outcome$ of the experiment is in $A$,
+and does not occur when $\outcome$ is not in $A$:
+
+$$
+A \text{ occurs} \quad \Longleftrightarrow \quad \outcome \in A.
+$$ {#eq-def-occurs}
 
 :::

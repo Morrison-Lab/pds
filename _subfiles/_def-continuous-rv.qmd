@@ -1,7 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor -->
 :::{#def-continuous-rv}
 #### Continuous random variable
 
-A random variable $X$ is **continuous**
-if $\Pr(X = x) = 0$ for every $x \in \reals$.
+A [random variable](#def-random-variable) $X$ is **continuous**
+if each single value has [probability](probability-basics.qmd#def-probability) 0:
+
+$$
+\Pr(X = x) = 0 \quad \text{for every } x \in \reals.
+$$ {#eq-def-continuous-rv}
 
 :::

@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: A is an event -->
 :::{#def-event}
 #### Event
 
@@ -5,6 +6,10 @@
 
 An **[event](@mds:def-event)** is a [subset](@mcs:def-subset) of the [sample space](#def-sample-space) $\samplespace$
 [@wikipedia_event_probability_theory; @wiktionary_event]:
-a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [outcomes](#def-experiment-outcome).
+a [set](@mcs:def-set) $A$ of [outcomes](#def-experiment-outcome), with
+
+$$
+A \subseteq \samplespace.
+$$ {#eq-def-event}
 
 :::
