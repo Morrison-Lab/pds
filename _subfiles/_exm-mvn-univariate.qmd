@@ -14,7 +14,7 @@ $$
 \p(\vX = \vx)
 &= \powf{\frac{1}{\tau \ss}}{1/2}
 \ef{-\frac{1}{2} \cd \frac{(x - \mean)^2}{\ss}}
-&& \text{(substitute into the multivariate normal density)} \\
+&& \text{(substitute into the density)} \\
 &= \frac{1}{\sdpar\sqrt{\tau}} \ef{-\frac{(x - \mean)^2}{2\ss}}
 && \text{(simplify)} \\
 &= \frac{1}{\sdpar\sqrt{2\pi}} \ef{-\frac{(x - \mean)^2}{2\ss}}
