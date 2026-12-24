@@ -1,0 +1,9 @@
+::: {.remark .notes}
+
+This version is the Lindeberg--L&eacute;vy CLT;
+its proof is beyond these notes' scope
+[@billingsley1995probability, Theorem 27.1].
+Other versions relax the IID assumption,
+which is why the informal statement asks only that no summand dominate.
+
+:::

@@ -1,0 +1,27 @@
+:::{#cor-clt-sum}
+#### Central Limit Theorem for a sum
+
+Let $X_1, X_2, \ldots$ be [IID](independence.qmd#def-iid) random variables
+with population mean $\mean$ and finite variance $\ss > 0$,
+and let $S_n \eqdef \sumin X_i$.
+Then for every real number $z$:
+
+$$
+\lim_{n \to \infty} \Prf{\frac{S_n - n\mean}{\sdpar\sqrt{n}} \le z} = \normcdf(z)
+$$
+
+:::
+
+::: proof
+
+Since $S_n = n\samplemean{X}{n}$,
+
+$$
+\frac{S_n - n\mean}{\sdpar\sqrt{n}}
+= \frac{n(\samplemean{X}{n} - \mean)}{\sdpar\sqrt{n}}
+= \frac{\sqrt{n}\,(\samplemean{X}{n} - \mean)}{\sdpar},
+$$
+
+so the event in this corollary is the event in @thm-clt, and the limits agree.
+
+:::

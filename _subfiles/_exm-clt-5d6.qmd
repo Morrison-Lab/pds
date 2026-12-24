@@ -1,0 +1,59 @@
+:::{#exm-clt-5d6}
+#### The sum of five dice
+
+A single fair die roll has the discrete uniform distribution on $\set{1, \ldots, 6}$,
+which is flat, not bell-shaped (@fig-clt-1d6).
+Its mean is $\mean = 3.5$,
+and its variance is
+
+$$
+\begin{aligned}
+\ss &= \sumto{x}{6} (x - 3.5)^2 / 6 \\
+&= 35/12.
+\end{aligned}
+$$
+
+```{r}
+#| label: fig-clt-1d6
+#| fig-cap: "Distribution of the outcome of one die"
+#| code-fold: true
+dice_sum_pmf <- function(n_dice) {
+  totals <- rowSums(expand.grid(rep(list(1:6), n_dice)))
+  probs <- prop.table(table(totals))
+  tibble::tibble(total = as.numeric(names(probs)), p = as.vector(probs))
+}
+
+dice_plot <-
+  ggplot2::ggplot(mapping = ggplot2::aes(x = total, y = p)) +
+  ggplot2::xlab("sum of dice (x)") +
+  ggplot2::ylab("Probability of outcome, Pr(X=x)") +
+  ggplot2::expand_limits(y = 0)
+
+dice_plot + ggplot2::geom_col(data = dice_sum_pmf(1))
+```
+
+The sum of five independent rolls, $S_5$, is already close to bell-shaped
+(@fig-clt-5d6).
+
+```{r}
+#| label: fig-clt-5d6
+#| fig-cap: "Distribution of the sum of five dice"
+#| code-fold: true
+pmf_five_dice <- dice_sum_pmf(5)
+dice_plot + ggplot2::geom_col(data = pmf_five_dice)
+```
+
+```{r}
+#| include: false
+p_exact <- sum(pmf_five_dice$p[pmf_five_dice$total <= 15])
+p_normal <- pnorm(15.5, mean = 5 * 3.5, sd = sqrt(5 * 35 / 12))
+```
+
+For example, the exact probability that five dice total at most 15 is
+$\Pr(S_5 \le 15) = `r round(p_exact, 4)`$.
+The normal approximation that @cor-clt-sum suggests,
+with mean $5 \cd 3.5 = 17.5$ and variance $5 \cd 35/12 \approx 14.58$,
+evaluated at $15.5$ to account for $S_5$ taking only integer values,
+gives $\normcdf\paren{(15.5 - 17.5)/\sqrt{14.58}} \approx `r round(p_normal, 4)`$.
+
+:::
