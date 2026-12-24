@@ -17,11 +17,11 @@ b1 <- coef(senility_fit)[["x"]]
 pander::pander(coef(senility_fit))
 ```
 
-Modeling $\condPr{Y = 1}{X = x}$ with the fitted logistic regression:
+Modeling $\condPr{Y = 1}{X = x}$ with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression):
 
-$$\logit \condPr{Y = 1}{X = x} = `r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, x$$
+$$\logit \condPr{Y = 1}{X = x} = `r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, x$$ {#eq-cond-mixed-senility-logit}
 
-By the discrete case of @cor-cond-expectation-pmf-pdf, since $Y$ given $X = x$ is [Bernoulli](random-variables.qmd#def-bernoulli):
+By the [discrete](random-variables.qmd#def-discrete-rv) case of @cor-cond-expectation-pmf-pdf, since $Y$ given $X = x$ is [Bernoulli](random-variables.qmd#def-bernoulli):
 
 $$
 \ba
