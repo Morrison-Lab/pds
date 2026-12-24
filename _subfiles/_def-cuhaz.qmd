@@ -4,7 +4,10 @@
 The **cumulative hazard function** of a continuous random variable $T$,
 <!-- check-literal-math-letters: allow: this sentence names the symbols that sources use -->
 often denoted $\cuhaz(t)$ or $\Lambda(t)$,
-is the integral of its [hazard function](#def-hazard) up to $t$
+is the [integral](@mds:def-riemann-integral)
+of its [hazard function](#def-hazard) up to
+<!-- check-literal-math-letters: allow: t is the time at which the function is evaluated -->
+$t$
 [@wikipedia_failure_rate; @wiktionary_cumulative]:
 
 $$\cuhaz(t) \eqdef \int_{u=-\infty}^{t} \haz(u)\,du$$
