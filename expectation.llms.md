@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 14:32:37 (PST)
+Last modified: 2026-12-24 15:35:48 (PST)
 
 # 1 Defining expectation
 
@@ -899,7 +899,7 @@ Last modified: 2026-12-24 14:32:37 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (Conditional expectation, one discrete variable and one continuous variable)** $X$ discrete, $Y$ continuous. The `plasma` dataset in the `dobson` package (Dobson and Barnett [\[8\]](#ref-dobson4e), Table 6.25) records plasma inorganic phosphate levels (mg/dL) one hour after a glucose tolerance test, for hyperinsulinemic obese (`H-O`) and control (`C`) participants. Let $X$ be group and $Y$ be phosphate level.
+> **Example 16 (Conditional expectation of a continuous variable given a discrete one)** The `plasma` dataset in the `dobson` package (Dobson and Barnett [\[8\]](#ref-dobson4e), Table 6.25) records plasma inorganic phosphate levels (mg/dL) one hour after a glucose tolerance test, for hyperinsulinemic obese (`H-O`) and control (`C`) participants. Let $X$ be group and $Y$ be phosphate level.
 >
 > Show code
 >
@@ -985,54 +985,59 @@ Last modified: 2026-12-24 14:32:37 (PST)
 > > [![Two overlapping bell curves, one per group, each with a dashed vertical line at its mean. The hyperinsulinemic obese curve sits farther right.](expectation_files/figure-html/cond-mixed-phosphate-plot-1.png)](expectation_files/figure-html/cond-mixed-phosphate-plot-1.png "Figure 3: Conditional densities of phosphate level, with means (dashed)")
 > >
 > > Figure 3: [Conditional densities](joint-conditional.llms.md#def-cond-density) of phosphate level, with [means](expectation.llms.md#def-expectation) (dashed)
+
+> **NOTE:**
 >
-> $X$ continuous, $Y$ discrete. The `senility` dataset in the `dobson` package (Dobson and Barnett [\[8\]](#ref-dobson4e), Table 7.8) records, for 54 elderly people, a WAIS (Wechsler Adult Intelligence Scale) score and whether symptoms of senility were present. Let $X$ be WAIS score and $Y$ indicate senility symptoms.
+> **Example 17 (Conditional expectation of a discrete variable given a continuous one)** The `senility` dataset in the `dobson` package (Dobson and Barnett [\[8\]](#ref-dobson4e), Table 7.8) records, for 54 elderly people, a WAIS (Wechsler Adult Intelligence Scale) score and whether symptoms of senility were present. Let $X$ be WAIS score and $Y$ indicate senility symptoms.
 >
 > Show code
 >
 > ``` downlit
 > senility_fit <- glm(s ~ x, data = dobson::senility, family = binomial)
-> b0 <- coef(senility_fit)[["(Intercept)"]]
-> b1 <- coef(senility_fit)[["x"]]
-> pander::pander(coef(senility_fit))
+> senility_coefs <- coef(senility_fit)
+> b0 <- senility_coefs[["(Intercept)"]]
+> b1 <- senility_coefs[["x"]]
+> pander::pander(senility_coefs)
 > ```
 >
-> | (Intercept) |    x    |
-> |:-----------:|:-------:|
-> |    2.404    | -0.3235 |
+> > **NOTE:**
+> >
+> > | (Intercept) |    x    |
+> > |:-----------:|:-------:|
+> > |    2.404    | -0.3235 |
+> >
+> > Table 1: Fitted coefficients for senility symptoms by WAIS score
 >
-> Modeling $\mathbb{P}(Y = 1 \mid X = x)$ with the fitted logistic regression:
+> Modeling ${{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}}$ with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression):
 >
-> $$\operatorname{logit}\mathbb{P}(Y = 1 \mid X = x) = 2.4040 - 0.3235\, x$$
+> $$\operatorname{logit}{{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}} = 2.4040 - 0.3235\, x \tag{24}$$
 >
-> By the discrete case of [Corollary 3](#cor-cond-expectation-pmf-pdf), since $Y \mid X=x$ is [Bernoulli](random-variables.llms.md#def-bernoulli):
+> By the [discrete](random-variables.llms.md#def-discrete-rv) case of [Corollary 3](#cor-cond-expectation-pmf-pdf), since $Y$ given $X= x$ is [Bernoulli](random-variables.llms.md#def-bernoulli):
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} &= 0 \cdot\mathbb{P}(Y=0 \mid X=x) + 1 \cdot\mathbb{P}(Y=1 \mid X=x)
-> && \text{(conditional expectation of a discrete } Y \text{)}
-> \\&= \mathbb{P}(Y=1 \mid X=x)
+> {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}} &= 0 \cdot{{\Pr\mathopen{}\left(Y= 0 \mid X= x\right)\mathclose{}}} + 1 \cdot{{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}}
+> && \text{(conditional expectation of a discrete } Y\text{)}
+> \\&= {{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}}
 > && \text{(simplify)}
 > \\&= \frac{1}{1 + \text{e}^{-(2.4040 - 0.3235\, x)}}
 > && \text{(invert the logit)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{25}$$
 >
 > Show code
 >
 > ``` downlit
-> senility_p10 <- predict(
+> marked_scores <- tibble::tribble(~x, 10, 15)
+> marked_probs <- predict(
 >   senility_fit,
->   newdata = tibble::tibble(x = 10),
+>   newdata = marked_scores,
 >   type = "response"
 > )
-> senility_p15 <- predict(
->   senility_fit,
->   newdata = tibble::tibble(x = 15),
->   type = "response"
-> )
+> senility_p10 <- marked_probs[[1]]
+> senility_p15 <- marked_probs[[2]]
 > ```
 >
-> At $x = 10$: ${\mathbb{E}\mathopen{}\left[Y \mid X=10\right]\mathclose{}} = 0.3$. At $x = 15$: ${\mathbb{E}\mathopen{}\left[Y \mid X=15\right]\mathclose{}} = 0.08$ — a lower WAIS score is associated with higher predicted probability of senility symptoms.
+> At $x= 10$: ${{\mathbb{E}\mathopen{}\left[Y \mid X= 10\right]\mathclose{}}} = 0.3$. At $x= 15$: ${{\mathbb{E}\mathopen{}\left[Y \mid X= 15\right]\mathclose{}}} = 0.08$ — a lower WAIS score is associated with higher predicted probability of senility symptoms.
 >
 > [Figure 4](#fig-cond-mixed-senility) plots this [conditional expectation](#def-cond-expectation) as a function of the WAIS score.
 >
@@ -1083,22 +1088,22 @@ Last modified: 2026-12-24 14:32:37 (PST)
 > The **conditional expectation function** of $Y$ given $X$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\mu_{Y \mid X}$ whose value at each $x$ is the [conditional expectation of](#def-cond-expectation) $Y$ given $X = x$ [\[7\]](#ref-wikipedia_conditional_expectation):
 >
 > $${\mu_{Y \mid X}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}.
-> \tag{25}$$
+> \tag{26}$$
 
 > **NOTE:**
 >
-> **Example 17 (The conditional expectation function of the birthweight model)** Continuing the [birthweight example](joint-conditional.llms.md#exm-cond-pdf) and [Example 15](#exm-cond-expectation), $(X, Y)$ (gestational age, birthweight) is modeled as bivariate normal. The general form of the [conditional mean](#def-cond-expectation-function) derived in the [birthweight example](joint-conditional.llms.md#exm-cond-pdf), evaluated at an arbitrary $x$ instead of just $x=40$, gives the conditional expectation function directly:
+> **Example 18 (The conditional expectation function of the birthweight model)** Continuing the [birthweight example](joint-conditional.llms.md#exm-cond-pdf) and [Example 15](#exm-cond-expectation), $(X, Y)$ (gestational age, birthweight) is modeled as bivariate normal. The general form of the [conditional mean](#def-cond-expectation-function) derived in the [birthweight example](joint-conditional.llms.md#exm-cond-pdf), evaluated at an arbitrary $x$ instead of just $x=40$, gives the conditional expectation function directly:
 >
 > $$\begin{aligned}
 > {\mu_{Y \mid X}\mathopen{}\left(x\right)\mathclose{}} &= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 > \\&= -1484.9846 + 115.5283\, x
 > \end{aligned}
-> \tag{26}$$
+> \tag{27}$$
 >
 > which is exactly the fitted regression line (the general algebraic identity $\mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X) = \mathopen{}\left(\mu_Y - \rho\frac{\sigma_Y}{\sigma_X}\mu_X\right)\mathclose{} + \rho\frac{\sigma_Y}{\sigma_X}x$ is what makes the bivariate-normal conditional mean linear in $x$). As a check, evaluating at $x = 40$ recovers [Example 15](#exm-cond-expectation)’s result:
 >
 > $${\mu_{Y \mid X}\mathopen{}\left(40\right)\mathclose{}} = -1484.9846 + 115.5283 \times 40 = 3136.15 \text{ g}
-> \tag{27}$$
+> \tag{28}$$
 >
 > [Figure 5](#fig-cond-expectation-function) plots this [conditional expectation function](#def-cond-expectation-function) over the data.
 >
@@ -1133,14 +1138,14 @@ Last modified: 2026-12-24 14:32:37 (PST)
 > **Definition 6 (Conditional expectation of** $Y$ given $X$) The **conditional expectation of** $Y$ given $X$ is the [random variable](random-variables.llms.md#def-random-variable) obtained by evaluating the [conditional expectation function](#def-cond-expectation-function) $\mu_{Y \mid X}$ at $X$ [\[7\]](#ref-wikipedia_conditional_expectation). ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) this random variable:
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \stackrel{\text{def}}{=}{\mu_{Y \mid X}\mathopen{}\left(X\right)\mathclose{}}.
-> \tag{28}$$
+> \tag{29}$$
 
 > **NOTE:**
 >
-> **Example 18 (The conditional expectation of birthweight given gestational age)** Evaluating the [conditional expectation function](#def-cond-expectation-function) of [Example 17](#exm-cond-expectation-function) at the gestational age $X$ gives the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv):
+> **Example 19 (The conditional expectation of birthweight given gestational age)** Evaluating the [conditional expectation function](#def-cond-expectation-function) of [Example 18](#exm-cond-expectation-function) at the gestational age $X$ gives the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv):
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} = -1484.9846 + 115.5283\, X,
-> \tag{29}$$
+> \tag{30}$$
 >
 > a [random variable](random-variables.llms.md#def-random-variable) whose value depends on which baby’s gestational age we observe. At the 24 observed gestational ages, its [realizations](random-variables.llms.md#def-realization) run from 2559 g to 3367 g, while the observed birthweights run from 2412 g to 3473 g. [Figure 6](#fig-cond-expectation-rv) plots both.
 >
@@ -1189,13 +1194,13 @@ Last modified: 2026-12-24 14:32:37 (PST)
 >
 > Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed), $h$ a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), and $x$ a value at which the [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $Y$ given $X = x$ is defined. The **conditional expectation** of $h(X, Y)$ given $X = x$ is the [integral of](joint-conditional.llms.md#def-cond-distribution-integral) $h(x, y)$ against the conditional distribution of $Y$ given $X = x$:
 >
-> $${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} h(x, y) \, \Pr(Y \in dy \mid X = x) \tag{30}$$
+> $${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} h(x, y) \, \Pr(Y \in dy \mid X = x) \tag{31}$$
 >
 > when this integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable). Evaluating this function of $x$ at $X$ gives the random variable ${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 19 (The second flip, given the first)**
+> **Example 20 (The second flip, given the first)**
 >
 > In the [joint PMF of two coin flips](joint-conditional.llms.md#exm-joint-pmf), write $X$ for the first flip and $Y$ for the total number of heads. Given $X = 1$, $Y$ is $1$ or $2$ with conditional probability $1/2$ each, and $Y - X$ is the second flip. With $h(x, y) = (y - x)^2$, [Definition 7](#def-cond-expectation-general) and [the integral against the conditional density](joint-conditional.llms.md#thm-cond-distribution-integral), with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure), under which an integral is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), give:
 >
@@ -1208,7 +1213,7 @@ Last modified: 2026-12-24 14:32:37 (PST)
 > &= \tfrac{1}{2}
 > && \text{(add)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{32}$$
 
 > **NOTE:**
 >
@@ -1227,27 +1232,27 @@ Last modified: 2026-12-24 14:32:37 (PST)
 > &= {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}
 > && \text{(conditional expectation)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{33}$$
 
 > **NOTE:**
 >
 > **Theorem 6 (Conditional LOTUS, discrete case)** Let $X$ and $Y$ be jointly distributed discrete random variables, $h$ a function of two arguments, $W \stackrel{\text{def}}{=}h(X, Y)$, and $x$ a value that $X$ takes with positive [probability](probability-basics.llms.md#def-probability), that is, $\mathbb{P}(X = x) > 0$. Then $W$ is [discrete](random-variables.llms.md#def-discrete-rv), that is, the [range of](random-variables.llms.md#def-range) $W$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set):
 >
 > $${\mathopen{}\left|\mathcal{R}(W)\right|\mathclose{}} \le {\mathopen{}\left|{\mathbb{Z}_{> 0}}\right|\mathclose{}}
-> \tag{33}$$
+> \tag{34}$$
 >
 > The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) for ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ in the discrete case of [Corollary 3](#cor-cond-expectation-pmf-pdf) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the sum for ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ that [Definition 7](#def-cond-expectation-general) gives, with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) for $Y$, converges absolutely:
 >
 > $$\sum_{w \in \mathcal{R}(W)} \mathopen{}\left|w\right|\mathclose{} \cdot\mathbb{P}(W = w \mid X = x) < \infty
 > \iff
 > \sum_{y \in \mathcal{R}(Y)} \mathopen{}\left|h(x, y)\right|\mathclose{} \cdot\mathbb{P}(Y = y \mid X = x) < \infty
-> \tag{34}$$
+> \tag{35}$$
 >
 > When both sums [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ from [Definition 7](#def-cond-expectation-general) equals ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ from [Definition 3](#def-cond-expectation):
 >
 > $$\sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
 > = \sum_{w \in \mathcal{R}(W)} w \cdot\mathbb{P}(W = w \mid X = x)
-> \tag{35}$$
+> \tag{36}$$
 
 > **NOTE:**
 >
@@ -1280,7 +1285,7 @@ Last modified: 2026-12-24 14:32:37 (PST)
 > &= {\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
 > && \text{(conditional expectation of a function, as a sum against counting measure)}
 > \end{aligned}
-> \tag{36}$$
+> \tag{37}$$
 >
 > The same steps with $\mathopen{}\left|w\right|\mathclose{}$ and $\mathopen{}\left|h(x, y)\right|\mathclose{}$ in place of $w$ and $h(x, y)$ regroup a sum of non-negative terms, which is valid whether or not it converges, so one sum converges absolutely exactly when the other does, and then the regrouping above is valid too.
 
@@ -1309,13 +1314,13 @@ Last modified: 2026-12-24 14:32:37 (PST)
 > &= a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X = x\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X = x\right]\mathclose{}}
 > && \text{(conditional expectation of a function; an integral against counting measure is a sum)}
 > \end{aligned}
-> \tag{37}$$
+> \tag{38}$$
 >
 > Splitting the sum is valid because both sums converge absolutely. For continuous $Y$, the same steps hold with integrals over $y$ in place of the sums, by linearity of the integral: unlike [Theorem 4](#thm-linearity-expectation), only one variable, $y$, is integrated, against one conditional density.
 
 > **NOTE:**
 >
-> **Example 20 (Linearity, given the first flip)** Continuing [Example 19](#exm-cond-expectation-general), given $X = 1$, $Y$ is $1$ or $2$ with probability $1/2$ each, so ${\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 3/2$ and
+> **Example 21 (Linearity, given the first flip)** Continuing [Example 20](#exm-cond-expectation-general), given $X = 1$, $Y$ is $1$ or $2$ with probability $1/2$ each, so ${\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 3/2$ and
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y^2 \mid X = 1\right]\mathclose{}} &= (1 + 4)/2 \\
@@ -1367,7 +1372,7 @@ Last modified: 2026-12-24 14:32:37 (PST)
 > &= g(x) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
 > && \text{(conditional expectation of a function; an integral against counting measure is a sum)}
 > \end{aligned}
-> \tag{38}$$
+> \tag{39}$$
 >
 > For $h = 1$, the remaining sum is $\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(Y = y \mid X = x) = 1$:
 >
@@ -1389,7 +1394,7 @@ Last modified: 2026-12-24 14:32:37 (PST)
 
 > **NOTE:**
 >
-> **Example 21 (Taking out the first flip)** Continuing [Example 20](#exm-cond-linearity), with $g(x) = x$ and $h(x, y) = y$:
+> **Example 22 (Taking out the first flip)** Continuing [Example 21](#exm-cond-linearity), with $g(x) = x$ and $h(x, y) = y$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[XY \mid X = 1\right]\mathclose{}}
