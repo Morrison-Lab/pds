@@ -1,10 +1,10 @@
-<!-- check-literal-math-letters: ignore-file: g is the conditional expectation function that the definition evaluates -->
+<!-- check-literal-math-letters: ignore-file: X and Y are the general random variables this definition is stated for -->
 :::{#def-cond-expectation-rv}
 
 #### Conditional expectation of $Y$ given $X$
 
 The **conditional expectation of $Y$ given $X$** is the [random variable](random-variables.qmd#def-random-variable)
-obtained by evaluating the [conditional expectation function](#def-cond-expectation-function) $g$ at $X$
+obtained by evaluating the [conditional expectation function](#def-cond-expectation-function) $\truemean$ at $X$
 [@wikipedia_conditional_expectation].
 $\condE{Y}{X}$ [denotes](@mcs:def-denotes) this random variable:
 
