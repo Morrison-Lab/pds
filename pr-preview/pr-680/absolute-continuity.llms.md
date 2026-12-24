@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 12:59:25 (PST)
+Last modified: 2026-12-24 13:16:05 (PST)
 
 # 1 Absolutely continuous functions
 
@@ -159,7 +159,7 @@ Last modified: 2026-12-24 12:59:25 (PST)
 > >
 > > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
 > > ax.plot(t_cf, height_cf, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f610d6102d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f657decc2d0>]
 > > ax.set_xlabel("input, t")
 > > #> Text(0.5, 0, 'input, t')
 > > ax.set_ylabel("Cantor function, C(t)")
@@ -348,17 +348,17 @@ Last modified: 2026-12-24 12:59:25 (PST)
 > > fig, (top, bottom) = plt.subplots(2, 1, figsize=(5, 4.5), sharex=True,
 > >                                   layout="constrained")
 > > top.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f610d66f750>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f657def7750>]
 > > top.plot(after_ac, 1 - slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f610d66f890>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f657def7890>]
 > > top.set_ylabel("CDF, F(t)")
 > > #> Text(0, 0.5, 'CDF, F(t)')
 > > bottom.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f610d66f9d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f657def79d0>]
 > > bottom.plot(after_ac, slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f610d66fb10>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f657def7b10>]
 > > bottom.plot([0, 0], [0, 1], "o", color="#0072B2", markerfacecolor="white")
-> > #> [<matplotlib.lines.Line2D object at 0x7f610d66fc50>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f657def7c50>]
 > > bottom.set_ylabel("derivative, F'(t)")
 > > #> Text(0, 0.5, "derivative, F'(t)")
 > > bottom.set_xlabel("time, t")

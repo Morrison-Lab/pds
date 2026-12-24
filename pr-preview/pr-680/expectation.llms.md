@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 12:59:25 (PST)
+Last modified: 2026-12-24 13:16:05 (PST)
 
 # 1 Defining expectation
 
@@ -1173,15 +1173,15 @@ Last modified: 2026-12-24 12:59:25 (PST)
 > >     color = quantity,
 > >     group = baby
 > >   ) +
-> >   ggplot2::geom_line(color = "grey70") +
+> >   ggplot2::geom_line(color = "gray70") +
 > >   ggplot2::geom_point() +
 > >   ggplot2::scale_color_manual(values = quantity_colors) +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Scatter plot of birthweight in grams against gestational age in weeks. Each baby has two points at its gestational age: its observed birthweight, and the conditional mean birthweight, which lies on a rising straight line. A grey vertical segment joins each pair.](expectation_files/figure-html/cond-expectation-rv-plot-1.png)](expectation_files/figure-html/cond-expectation-rv-plot-1.png "Figure 6: Realizations of the conditional expectation of birthweight given gestational age, and the observed birthweights, against gestational age. A grey segment joins each baby’s birthweight to the realization at its gestational age.")
+> > [![Scatter plot of birthweight in grams against gestational age in weeks. Each baby has two points at its gestational age: its observed birthweight, and the conditional mean birthweight, which lies on a rising straight line. A gray vertical segment joins each pair.](expectation_files/figure-html/cond-expectation-rv-plot-1.png)](expectation_files/figure-html/cond-expectation-rv-plot-1.png "Figure 6: Realizations of the conditional expectation of birthweight given gestational age, and the observed birthweights, against gestational age. A gray segment joins each baby’s birthweight to the realization at its gestational age.")
 > >
-> > Figure 6: [Realizations](random-variables.llms.md#def-realization) of the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv), and the observed birthweights, against gestational age. A grey segment joins each baby’s birthweight to the realization at its gestational age.
+> > Figure 6: [Realizations](random-variables.llms.md#def-realization) of the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv), and the observed birthweights, against gestational age. A gray segment joins each baby’s birthweight to the realization at its gestational age.
 
 > **NOTE:**
 >
