@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 09:07:04 (PST)
+Last modified: 2026-12-24 09:50:01 (PST)
 
 # 1 Defining expectation
 
@@ -1080,15 +1080,10 @@ Last modified: 2026-12-24 09:07:04 (PST)
 >
 > **Definition 5 (Conditional expectation function)**
 >
-> The **conditional expectation function** of $Y$ given $X$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ whose value at each $x$ is the [conditional expectation](#def-cond-expectation) of $Y$ given $X = x$ [\[7\]](#ref-wikipedia_conditional_expectation):
+> The **conditional expectation function** of $Y$ given $X$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ whose value at each $x$ is the [conditional expectation of](#def-cond-expectation) $Y$ given $X = x$ [\[7\]](#ref-wikipedia_conditional_expectation):
 >
 > $$g(x) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}.
 > \tag{25}$$
->
-> ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [random variable](random-variables.llms.md#def-random-variable) obtained by evaluating $g$ at $X$:
->
-> $${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \stackrel{\text{def}}{=}\left.{{{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}}\right|_{x = X}.
-> \tag{26}$$
 
 > **NOTE:**
 >
@@ -1133,19 +1128,59 @@ Last modified: 2026-12-24 09:07:04 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Conditional expectation of a function of** $X$ and $Y$)
+> **Definition 6 (Conditional expectation of** $Y$ given $X$) The **conditional expectation of** $Y$ given $X$ is the [random variable](random-variables.llms.md#def-random-variable) obtained by evaluating the [conditional expectation function](#def-cond-expectation-function) $g$ at $X$ [\[7\]](#ref-wikipedia_conditional_expectation). ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) this random variable:
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \stackrel{\text{def}}{=}\left.{{{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}}\right|_{x = X}.
+> \tag{26}$$
+
+> **NOTE:**
+>
+> **Example 18 (The conditional expectation of birthweight given gestational age)** Evaluating the [conditional expectation function](#def-cond-expectation-function) of [Example 17](#exm-cond-expectation-function) at the gestational age $X$ gives the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv):
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} = -1484.9846 + 115.5283\, X,
+> \tag{27}$$
+>
+> a [random variable](random-variables.llms.md#def-random-variable) whose value depends on which baby’s gestational age we observe. At the 24 observed gestational ages, its [realizations](random-variables.llms.md#def-realization) run from 2559 g to 3367 g, while the observed birthweights run from 2412 g to 3473 g. [Figure 6](#fig-cond-expectation-rv) plots both.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > cond_means <- tibble::tibble(
+> >   quantity = "E[Y | X]",
+> >   `birthweight (g)` = cond_mean_obs
+> > )
+> > birthweights <- tibble::tibble(quantity = "Y", `birthweight (g)` = wt)
+> > values <- dplyr::bind_rows(cond_means, birthweights)
+> >
+> > values |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `birthweight (g)`, y = quantity) +
+> >   ggplot2::geom_count(color = "#0072B2") +
+> >   ggplot2::labs(y = NULL) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two rows of dots on a birthweight axis in grams. The top row, the observed birthweights, spreads wider than the bottom row, the conditional mean birthweight at each observed gestational age; larger dots mark values shared by more babies.](expectation_files/figure-html/cond-expectation-rv-plot-1.png)](expectation_files/figure-html/cond-expectation-rv-plot-1.png "Figure 6: Realizations of the conditional expectation of birthweight given gestational age, and the observed birthweights. The size of each dot shows how many babies share its value.")
+> >
+> > Figure 6: [Realizations](random-variables.llms.md#def-realization) of the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv), and the observed birthweights. The size of each dot shows how many babies share its value.
+
+> **NOTE:**
+>
+> **Definition 7 (Conditional expectation of a function of** $X$ and $Y$)
 >
 > Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed), $h$ a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), and $x$ a value at which the [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $Y$ given $X = x$ is defined. The **conditional expectation** of $h(X, Y)$ given $X = x$ is the [integral of](joint-conditional.llms.md#def-cond-distribution-integral) $h(x, y)$ against the conditional distribution of $Y$ given $X = x$:
 >
-> $${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} h(x, y) \, \Pr(Y \in dy \mid X = x) \tag{27}$$
+> $${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} h(x, y) \, \Pr(Y \in dy \mid X = x) \tag{28}$$
 >
 > when this integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable). Evaluating this function of $x$ at $X$ gives the random variable ${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 18 (The second flip, given the first)**
+> **Example 19 (The second flip, given the first)**
 >
-> In the [joint PMF of two coin flips](joint-conditional.llms.md#exm-joint-pmf), write $X$ for the first flip and $Y$ for the total number of heads. Given $X = 1$, $Y$ is $1$ or $2$ with conditional probability $1/2$ each, and $Y - X$ is the second flip. With $h(x, y) = (y - x)^2$, [Definition 6](#def-cond-expectation-general) and [the integral against the conditional density](joint-conditional.llms.md#thm-cond-distribution-integral), with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure), under which an integral is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), give:
+> In the [joint PMF of two coin flips](joint-conditional.llms.md#exm-joint-pmf), write $X$ for the first flip and $Y$ for the total number of heads. Given $X = 1$, $Y$ is $1$ or $2$ with conditional probability $1/2$ each, and $Y - X$ is the second flip. With $h(x, y) = (y - x)^2$, [Definition 7](#def-cond-expectation-general) and [the integral against the conditional density](joint-conditional.llms.md#thm-cond-distribution-integral), with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure), under which an integral is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), give:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[(Y - X)^2 \mid X = 1\right]\mathclose{}}
@@ -1156,11 +1191,11 @@ Last modified: 2026-12-24 09:07:04 (PST)
 > &= \tfrac{1}{2}
 > && \text{(add)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{29}$$
 
 > **NOTE:**
 >
-> **Corollary 4 (With** $h(x, y) = y$, the general definition gives ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$) For jointly distributed $X$ and $Y$ and $h(x, y) = y$, [Definition 6](#def-cond-expectation-general) gives the conditional expectation of $Y$ given $X = x$ from [Definition 3](#def-cond-expectation):
+> **Corollary 4 (With** $h(x, y) = y$, the general definition gives ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$) For jointly distributed $X$ and $Y$ and $h(x, y) = y$, [Definition 7](#def-cond-expectation-general) gives the conditional expectation of $Y$ given $X = x$ from [Definition 3](#def-cond-expectation):
 >
 > $${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$$
 
@@ -1175,27 +1210,27 @@ Last modified: 2026-12-24 09:07:04 (PST)
 > &= {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}
 > && \text{(conditional expectation)}
 > \end{aligned}
-> \tag{29}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
 > **Theorem 6 (Conditional LOTUS, discrete case)** Let $X$ and $Y$ be jointly distributed discrete random variables, $h$ a function of two arguments, $W \stackrel{\text{def}}{=}h(X, Y)$, and $x$ a value that $X$ takes with positive [probability](probability-basics.llms.md#def-probability), that is, $\mathbb{P}(X = x) > 0$. Then $W$ is [discrete](random-variables.llms.md#def-discrete-rv), that is, the [range of](random-variables.llms.md#def-range) $W$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set):
 >
 > $${\mathopen{}\left|\mathcal{R}(W)\right|\mathclose{}} \le {\mathopen{}\left|{\mathbb{Z}_{> 0}}\right|\mathclose{}}
-> \tag{30}$$
+> \tag{31}$$
 >
-> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) for ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ in the discrete case of [Corollary 3](#cor-cond-expectation-pmf-pdf) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the sum for ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ that [Definition 6](#def-cond-expectation-general) gives, with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) for $Y$, converges absolutely:
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) for ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ in the discrete case of [Corollary 3](#cor-cond-expectation-pmf-pdf) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the sum for ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ that [Definition 7](#def-cond-expectation-general) gives, with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) for $Y$, converges absolutely:
 >
 > $$\sum_{w \in \mathcal{R}(W)} \mathopen{}\left|w\right|\mathclose{} \cdot\mathbb{P}(W = w \mid X = x) < \infty
 > \iff
 > \sum_{y \in \mathcal{R}(Y)} \mathopen{}\left|h(x, y)\right|\mathclose{} \cdot\mathbb{P}(Y = y \mid X = x) < \infty
-> \tag{31}$$
+> \tag{32}$$
 >
-> When both sums [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ from [Definition 6](#def-cond-expectation-general) equals ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ from [Definition 3](#def-cond-expectation):
+> When both sums [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ from [Definition 7](#def-cond-expectation-general) equals ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ from [Definition 3](#def-cond-expectation):
 >
 > $$\sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
 > = \sum_{w \in \mathcal{R}(W)} w \cdot\mathbb{P}(W = w \mid X = x)
-> \tag{32}$$
+> \tag{33}$$
 
 > **NOTE:**
 >
@@ -1228,13 +1263,13 @@ Last modified: 2026-12-24 09:07:04 (PST)
 > &= {\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
 > && \text{(conditional expectation of a function, as a sum against counting measure)}
 > \end{aligned}
-> \tag{33}$$
+> \tag{34}$$
 >
 > The same steps with $\mathopen{}\left|w\right|\mathclose{}$ and $\mathopen{}\left|h(x, y)\right|\mathclose{}$ in place of $w$ and $h(x, y)$ regroup a sum of non-negative terms, which is valid whether or not it converges, so one sum converges absolutely exactly when the other does, and then the regrouping above is valid too.
 
 > **NOTE:**
 >
-> *Remark*. [Definition 6](#def-cond-expectation-general) is the conditional version of [LOTUS](#thm-lotus): for discrete $X$, it is LOTUS applied under the probability measure $\Pr(\cdot \mid X = x)$, and by [Theorem 6](#thm-cond-lotus), results about ${\mathbb{E}\mathopen{}\left[W \mid X\right]\mathclose{}}$ apply to it. $Y$ can also be a pair $(Y, Z)$, with the sum or integral taken over both.
+> *Remark*. [Definition 7](#def-cond-expectation-general) is the conditional version of [LOTUS](#thm-lotus): for discrete $X$, it is LOTUS applied under the probability measure $\Pr(\cdot \mid X = x)$, and by [Theorem 6](#thm-cond-lotus), results about ${\mathbb{E}\mathopen{}\left[W \mid X\right]\mathclose{}}$ apply to it. $Y$ can also be a pair $(Y, Z)$, with the sum or integral taken over both.
 
 > **NOTE:**
 >
@@ -1257,13 +1292,13 @@ Last modified: 2026-12-24 09:07:04 (PST)
 > &= a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X = x\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X = x\right]\mathclose{}}
 > && \text{(conditional expectation of a function; an integral against counting measure is a sum)}
 > \end{aligned}
-> \tag{34}$$
+> \tag{35}$$
 >
 > Splitting the sum is valid because both sums converge absolutely. For continuous $Y$, the same steps hold with integrals over $y$ in place of the sums, by linearity of the integral: unlike [Theorem 4](#thm-linearity-expectation), only one variable, $y$, is integrated, against one conditional density.
 
 > **NOTE:**
 >
-> **Example 19 (Linearity, given the first flip)** Continuing [Example 18](#exm-cond-expectation-general), given $X = 1$, $Y$ is $1$ or $2$ with probability $1/2$ each, so ${\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 3/2$ and
+> **Example 20 (Linearity, given the first flip)** Continuing [Example 19](#exm-cond-expectation-general), given $X = 1$, $Y$ is $1$ or $2$ with probability $1/2$ each, so ${\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 3/2$ and
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y^2 \mid X = 1\right]\mathclose{}} &= (1 + 4)/2 \\
@@ -1315,7 +1350,7 @@ Last modified: 2026-12-24 09:07:04 (PST)
 > &= g(x) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
 > && \text{(conditional expectation of a function; an integral against counting measure is a sum)}
 > \end{aligned}
-> \tag{35}$$
+> \tag{36}$$
 >
 > For $h = 1$, the remaining sum is $\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(Y = y \mid X = x) = 1$:
 >
@@ -1337,7 +1372,7 @@ Last modified: 2026-12-24 09:07:04 (PST)
 
 > **NOTE:**
 >
-> **Example 20 (Taking out the first flip)** Continuing [Example 19](#exm-cond-linearity), with $g(x) = x$ and $h(x, y) = y$:
+> **Example 21 (Taking out the first flip)** Continuing [Example 20](#exm-cond-linearity), with $g(x) = x$ and $h(x, y) = y$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[XY \mid X = 1\right]\mathclose{}}
@@ -1373,7 +1408,8 @@ Last modified: 2026-12-24 09:07:04 (PST)
 - [Definition 3 (Conditional expectation)](#def-cond-expectation)
 - [Definition 4 (Conditional density: mixed case)](#def-cond-mixed)
 - [Definition 5 (Conditional expectation function)](#def-cond-expectation-function)
-- [Definition 6 (Conditional expectation of a function of](#def-cond-expectation-general) $X$ and $Y$)
+- [Definition 6 (Conditional expectation of](#def-cond-expectation-rv) $Y$ given $X$)
+- [Definition 7 (Conditional expectation of a function of](#def-cond-expectation-general) $X$ and $Y$)
 
 # References
 

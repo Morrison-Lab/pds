@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 09:07:04 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 09:50:01 (PST)</p>
 </section><section id="defining-expectation" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Defining expectation</h2>
 <p><span id="sec-expectation"></span></p>
@@ -1383,14 +1383,10 @@ Figure&nbsp;4: Fitted <a href="./probability-basics.html#def-probability">probab
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: g is the function that the definition builds --><div id="def-cond-expectation-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Conditional expectation function)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: allow: the article cited here defines this function; the entry for a function in general does not -->
-<p>The <strong>conditional expectation function</strong> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(g\)</span> whose value at each <span class="math inline">\(x\)</span> is the <a href="#/def-cond-expectation">conditional expectation</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> <span class="citation" data-cites="wikipedia_conditional_expectation"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>:</p>
+<p>The <strong>conditional expectation function</strong> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(g\)</span> whose value at each <span class="math inline">\(x\)</span> is the <a href="#/def-cond-expectation">conditional expectation of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span></a> <span class="citation" data-cites="wikipedia_conditional_expectation"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>:</p>
 <p><span id="eq-cond-expectation-function"><span class="math display">\[
 g(x) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}.
 \tag{25}\]</span></span></p>
-<p><span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denotes</a> the <a href="./random-variables.html#def-random-variable">random variable</a> obtained by evaluating <span class="math inline">\(g\)</span> at <span class="math inline">\(X\)</span>:</p>
-<p><span id="eq-def-cond-expectation-function"><span class="math display">\[
-{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \stackrel{\text{def}}{=}\left.{{{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}}\right|_{x = X}.
-\tag{26}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-cond-expectation-function" class="theorem example">
 <p><span class="theorem-title"><strong>Example 17 (The conditional expectation function of the birthweight model)</strong></span> Continuing the <a href="./joint-conditional.html#exm-cond-pdf">birthweight example</a> and <a href="#/exm-cond-expectation" class="quarto-xref">Example&nbsp;15</a>, <span class="math inline">\((X, Y)\)</span> (gestational age, birthweight) is modeled as bivariate normal. The general form of the <a href="#/def-cond-expectation-function">conditional mean</a> derived in the <a href="./joint-conditional.html#exm-cond-pdf">birthweight example</a>, evaluated at an arbitrary <span class="math inline">\(x\)</span> instead of just <span class="math inline">\(x=40\)</span>, gives the conditional expectation function directly:</p>
@@ -1434,17 +1430,58 @@ Figure&nbsp;5: <a href="./expectation.html#def-cond-expectation-function">Condit
 </figure>
 </div>
 </div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: g is the conditional expectation function that the definition evaluates --><div id="def-cond-expectation-rv" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Conditional expectation of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span>)</strong></span> The <strong>conditional expectation of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span></strong> is the <a href="./random-variables.html#def-random-variable">random variable</a> obtained by evaluating the <a href="#/def-cond-expectation-function">conditional expectation function</a> <span class="math inline">\(g\)</span> at <span class="math inline">\(X\)</span> <span class="citation" data-cites="wikipedia_conditional_expectation"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denotes</a> this random variable:</p>
+<p><span id="eq-def-cond-expectation-rv"><span class="math display">\[
+{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \stackrel{\text{def}}{=}\left.{{{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}}\right|_{x = X}.
+\tag{26}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X and Y are the gestational age and birthweight that the birthweight example names --><div id="exm-cond-expectation-rv" class="theorem example">
+<p><span class="theorem-title"><strong>Example 18 (The conditional expectation of birthweight given gestational age)</strong></span> Evaluating the <a href="#/def-cond-expectation-function">conditional expectation function</a> of <a href="#/exm-cond-expectation-function" class="quarto-xref">Example&nbsp;17</a> at the gestational age <span class="math inline">\(X\)</span> gives the <a href="#/def-cond-expectation-rv">conditional expectation of birthweight given gestational age</a>:</p>
+<p><span id="eq-exm-cond-expectation-rv"><span class="math display">\[
+{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} = -1484.9846 + 115.5283\, X,
+\tag{27}\]</span></span></p>
+<p>a <a href="./random-variables.html#def-random-variable">random variable</a> whose value depends on which baby’s gestational age we observe. At the 24 observed gestational ages, its <a href="./random-variables.html#def-realization">realizations</a> run from 2559 g to 3367 g, while the observed birthweights run from 2412 g to 3473 g. <a href="#/fig-cond-expectation-rv" class="quarto-xref">Figure&nbsp;6</a> plots both.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>cond_means <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb11-2"><a aria-label="2"></a>  <span class="at">quantity =</span> <span class="st">"E[Y | X]"</span>,</span>
+<span id="cb11-3"><a aria-label="3"></a>  <span class="st">`</span><span class="at">birthweight (g)</span><span class="st">`</span> <span class="ot">=</span> cond_mean_obs</span>
+<span id="cb11-4"><a aria-label="4"></a>)</span>
+<span id="cb11-5"><a aria-label="5"></a>birthweights <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">quantity =</span> <span class="st">"Y"</span>, <span class="st">`</span><span class="at">birthweight (g)</span><span class="st">`</span> <span class="ot">=</span> wt)</span>
+<span id="cb11-6"><a aria-label="6"></a>values <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(cond_means, birthweights)</span>
+<span id="cb11-7"><a aria-label="7"></a></span>
+<span id="cb11-8"><a aria-label="8"></a>values <span class="sc">|&gt;</span></span>
+<span id="cb11-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb11-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">birthweight (g)</span><span class="st">`</span>, <span class="at">y =</span> quantity) <span class="sc">+</span></span>
+<span id="cb11-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_count</span>(<span class="at">color =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb11-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb11-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-cond-expectation-rv" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cond-expectation-rv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: <a href="./random-variables.html#def-realization">Realizations</a> of the <a href="#/def-cond-expectation-rv">conditional expectation of birthweight given gestational age</a>, and the observed birthweights. The size of each dot shows how many babies share its value.
+</figcaption><div aria-describedby="fig-cond-expectation-rv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="expectation_files/figure-html/cond-expectation-rv-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Realizations of the conditional expectation of birthweight given gestational age, and the observed birthweights. The size of each dot shows how many babies share its value."><img data-src="expectation_files/figure-html/cond-expectation-rv-plot-1.png" alt="Two rows of dots on a birthweight axis in grams. The top row, the observed birthweights, spreads wider than the bottom row, the conditional mean birthweight at each observed gestational age; larger dots mark values shared by more babies." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section class="slide level2"><div id="def-cond-expectation-general" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Conditional expectation of a function of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 7 (Conditional expectation of a function of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: the conditional expectation of a function h(X, Y); def-cond-expectation is the case h(x, y) = y -->
 <p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be <a href="./joint-conditional.html#def-jointly-distributed">jointly distributed random variables</a>, <span class="math inline">\(h\)</span> a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> of two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument">arguments</a>, and <span class="math inline">\(x\)</span> a value at which the <a href="./joint-conditional.html#def-cond-distribution">conditional distribution</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is defined. The <strong>conditional expectation</strong> of <span class="math inline">\(h(X, Y)\)</span> given <span class="math inline">\(X = x\)</span> is the <a href="./joint-conditional.html#def-cond-distribution-integral">integral of <span class="math inline">\(h(x, y)\)</span> against the conditional distribution</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span>:</p>
-<p><span id="eq-cond-expectation-general"><span class="math display">\[{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} h(x, y) \, \Pr(Y \in dy \mid X = x) \tag{27}\]</span></span></p>
+<p><span id="eq-cond-expectation-general"><span class="math display">\[{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} h(x, y) \, \Pr(Y \in dy \mid X = x) \tag{28}\]</span></span></p>
 <p>when this integral <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable">converges absolutely</a>. Evaluating this function of <span class="math inline">\(x\)</span> at <span class="math inline">\(X\)</span> gives the random variable <span class="math inline">\({\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-cond-expectation-general" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (The second flip, given the first)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 19 (The second flip, given the first)</strong></span> &nbsp;</p>
 <!-- no-figure: one conditional expectation of a two-valued variable -->
-<p>In the <a href="./joint-conditional.html#exm-joint-pmf">joint PMF of two coin flips</a>, write <span class="math inline">\(X\)</span> for the first flip and <span class="math inline">\(Y\)</span> for the total number of heads. Given <span class="math inline">\(X = 1\)</span>, <span class="math inline">\(Y\)</span> is <span class="math inline">\(1\)</span> or <span class="math inline">\(2\)</span> with conditional probability <span class="math inline">\(1/2\)</span> each, and <span class="math inline">\(Y - X\)</span> is the second flip. With <span class="math inline">\(h(x, y) = (y - x)^2\)</span>, <a href="#/def-cond-expectation-general" class="quarto-xref">Definition&nbsp;6</a> and <a href="./joint-conditional.html#thm-cond-distribution-integral">the integral against the conditional density</a>, with <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a>, under which an integral is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a>, give:</p>
+<p>In the <a href="./joint-conditional.html#exm-joint-pmf">joint PMF of two coin flips</a>, write <span class="math inline">\(X\)</span> for the first flip and <span class="math inline">\(Y\)</span> for the total number of heads. Given <span class="math inline">\(X = 1\)</span>, <span class="math inline">\(Y\)</span> is <span class="math inline">\(1\)</span> or <span class="math inline">\(2\)</span> with conditional probability <span class="math inline">\(1/2\)</span> each, and <span class="math inline">\(Y - X\)</span> is the second flip. With <span class="math inline">\(h(x, y) = (y - x)^2\)</span>, <a href="#/def-cond-expectation-general" class="quarto-xref">Definition&nbsp;7</a> and <a href="./joint-conditional.html#thm-cond-distribution-integral">the integral against the conditional density</a>, with <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a>, under which an integral is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a>, give:</p>
 <p><span id="eq-cond-expectation-general-coins"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[(Y - X)^2 \mid X = 1\right]\mathclose{}}
@@ -1455,10 +1492,10 @@ Figure&nbsp;5: <a href="./expectation.html#def-cond-expectation-function">Condit
 &amp;= \tfrac{1}{2}
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{28}\]</span></span></p>
+\tag{29}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-cond-expectation-general-y" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 4 (With <span class="math inline">\(h(x, y) = y\)</span>, the general definition gives <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}\)</span>)</strong></span> For jointly distributed <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> and <span class="math inline">\(h(x, y) = y\)</span>, <a href="#/def-cond-expectation-general" class="quarto-xref">Definition&nbsp;6</a> gives the conditional expectation of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> from <a href="#/def-cond-expectation" class="quarto-xref">Definition&nbsp;3</a>:</p>
+<p><span class="theorem-title"><strong>Corollary 4 (With <span class="math inline">\(h(x, y) = y\)</span>, the general definition gives <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}\)</span>)</strong></span> For jointly distributed <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> and <span class="math inline">\(h(x, y) = y\)</span>, <a href="#/def-cond-expectation-general" class="quarto-xref">Definition&nbsp;7</a> gives the conditional expectation of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> from <a href="#/def-cond-expectation" class="quarto-xref">Definition&nbsp;3</a>:</p>
 <p><span id="eqn-ca9ee0ca" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}\]</span></span></p>
 </div>
 <div class="proof">
@@ -1472,24 +1509,24 @@ Figure&nbsp;5: <a href="./expectation.html#def-cond-expectation-function">Condit
 &amp;= {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}
 &amp;&amp; \text{(conditional expectation)}
 \end{aligned}
-\tag{29}\]</span></span></p>
+\tag{30}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-cond-lotus" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Conditional LOTUS, discrete case)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be jointly distributed discrete random variables, <span class="math inline">\(h\)</span> a function of two arguments, <span class="math inline">\(W \stackrel{\text{def}}{=}h(X, Y)\)</span>, and <span class="math inline">\(x\)</span> a value that <span class="math inline">\(X\)</span> takes with positive <a href="./probability-basics.html#def-probability">probability</a>, that is, <span class="math inline">\(\mathbb{P}(X = x) &gt; 0\)</span>. Then <span class="math inline">\(W\)</span> is <a href="./random-variables.html#def-discrete-rv">discrete</a>, that is, the <a href="./random-variables.html#def-range">range of</a> <span class="math inline">\(W\)</span> is <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set">countable</a>:</p>
 <p><span id="eq-cond-lotus-discrete"><span class="math display">\[
 {\mathopen{}\left|\mathcal{R}(W)\right|\mathclose{}} \le {\mathopen{}\left|{\mathbb{Z}_{&gt; 0}}\right|\mathclose{}}
-\tag{30}\]</span></span></p>
-<p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> for <span class="math inline">\({{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}\)</span> in the discrete case of <a href="#/cor-cond-expectation-pmf-pdf" class="quarto-xref">Corollary&nbsp;3</a> <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable">converges absolutely</a> exactly when the sum for <span class="math inline">\({{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}\)</span> that <a href="#/def-cond-expectation-general" class="quarto-xref">Definition&nbsp;6</a> gives, with <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a> as the reference <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measure</a> for <span class="math inline">\(Y\)</span>, converges absolutely:</p>
+\tag{31}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> for <span class="math inline">\({{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}\)</span> in the discrete case of <a href="#/cor-cond-expectation-pmf-pdf" class="quarto-xref">Corollary&nbsp;3</a> <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable">converges absolutely</a> exactly when the sum for <span class="math inline">\({{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}\)</span> that <a href="#/def-cond-expectation-general" class="quarto-xref">Definition&nbsp;7</a> gives, with <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a> as the reference <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measure</a> for <span class="math inline">\(Y\)</span>, converges absolutely:</p>
 <p><span id="eq-cond-lotus-abs-conv"><span class="math display">\[
 \sum_{w \in \mathcal{R}(W)} \mathopen{}\left|w\right|\mathclose{} \cdot\mathbb{P}(W = w \mid X = x) &lt; \infty
 \iff
 \sum_{y \in \mathcal{R}(Y)} \mathopen{}\left|h(x, y)\right|\mathclose{} \cdot\mathbb{P}(Y = y \mid X = x) &lt; \infty
-\tag{31}\]</span></span></p>
-<p>When both sums <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable">converge absolutely</a>, <span class="math inline">\({{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}\)</span> from <a href="#/def-cond-expectation-general" class="quarto-xref">Definition&nbsp;6</a> equals <span class="math inline">\({{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}\)</span> from <a href="#/def-cond-expectation" class="quarto-xref">Definition&nbsp;3</a>: <!-- check-term-links: allow: equality of numbers, not the matrix-equality term --></p>
+\tag{32}\]</span></span></p>
+<p>When both sums <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable">converge absolutely</a>, <span class="math inline">\({{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}\)</span> from <a href="#/def-cond-expectation-general" class="quarto-xref">Definition&nbsp;7</a> equals <span class="math inline">\({{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}\)</span> from <a href="#/def-cond-expectation" class="quarto-xref">Definition&nbsp;3</a>: <!-- check-term-links: allow: equality of numbers, not the matrix-equality term --></p>
 <p><span id="eq-cond-lotus"><span class="math display">\[
 \sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
 = \sum_{w \in \mathcal{R}(W)} w \cdot\mathbb{P}(W = w \mid X = x)
-\tag{32}\]</span></span></p>
+\tag{33}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(W\)</span> is discrete because its range is contained in <span class="math inline">\({\mathopen{}\left\{h(u, y) : u \in \mathcal{R}(X),\, y \in \mathcal{R}(Y)\right\}\mathclose{}}\)</span>, which is countable. For each <span class="math inline">\(w \in \mathcal{R}(W)\)</span>, the event <span class="math inline">\({\mathopen{}\left\{X = x,\, W = w\right\}\mathclose{}}\)</span> is the disjoint union of the events <span class="math inline">\({\mathopen{}\left\{X = x,\, Y = y\right\}\mathclose{}}\)</span> over the values <span class="math inline">\(y \in \mathcal{R}(Y)\)</span> with <span class="math inline">\(h(x, y) = w\)</span>, so:</p>
@@ -1521,10 +1558,10 @@ Figure&nbsp;5: <a href="./expectation.html#def-cond-expectation-function">Condit
 &amp;= {\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
 &amp;&amp; \text{(conditional expectation of a function, as a sum against counting measure)}
 \end{aligned}
-\tag{33}\]</span></span></p>
+\tag{34}\]</span></span></p>
 <p>The same steps with <span class="math inline">\(\mathopen{}\left|w\right|\mathclose{}\)</span> and <span class="math inline">\(\mathopen{}\left|h(x, y)\right|\mathclose{}\)</span> in place of <span class="math inline">\(w\)</span> and <span class="math inline">\(h(x, y)\)</span> regroup a sum of non-negative terms, which is valid whether or not it converges, so one sum converges absolutely exactly when the other does, and then the regrouping above is valid too.</p>
 </div>
-<aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span><a href="#/def-cond-expectation-general" class="quarto-xref">Definition&nbsp;6</a> is the conditional version of <a href="#/thm-lotus">LOTUS</a>: for discrete <span class="math inline">\(X\)</span>, it is LOTUS applied under the probability measure <span class="math inline">\(\Pr(\cdot \mid X = x)\)</span>, and by <a href="#/thm-cond-lotus" class="quarto-xref">Theorem&nbsp;6</a>, results about <span class="math inline">\({\mathbb{E}\mathopen{}\left[W \mid X\right]\mathclose{}}\)</span> apply to it. <span class="math inline">\(Y\)</span> can also be a pair <span class="math inline">\((Y, Z)\)</span>, with the sum or integral taken over both.</p>
+<aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span><a href="#/def-cond-expectation-general" class="quarto-xref">Definition&nbsp;7</a> is the conditional version of <a href="#/thm-lotus">LOTUS</a>: for discrete <span class="math inline">\(X\)</span>, it is LOTUS applied under the probability measure <span class="math inline">\(\Pr(\cdot \mid X = x)\)</span>, and by <a href="#/thm-cond-lotus" class="quarto-xref">Theorem&nbsp;6</a>, results about <span class="math inline">\({\mathbb{E}\mathopen{}\left[W \mid X\right]\mathclose{}}\)</span> apply to it. <span class="math inline">\(Y\)</span> can also be a pair <span class="math inline">\((Y, Z)\)</span>, with the sum or integral taken over both.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1552,11 +1589,11 @@ Figure&nbsp;5: <a href="./expectation.html#def-cond-expectation-function">Condit
 &amp;= a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X = x\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X = x\right]\mathclose{}}
 &amp;&amp; \text{(conditional expectation of a function; an integral against counting measure is a sum)}
 \end{aligned}
-\tag{34}\]</span></span></p>
+\tag{35}\]</span></span></p>
 <p>Splitting the sum is valid because both sums converge absolutely. For continuous <span class="math inline">\(Y\)</span>, the same steps hold with integrals over <span class="math inline">\(y\)</span> in place of the sums, by linearity of the integral: unlike <a href="#/thm-linearity-expectation" class="quarto-xref">Theorem&nbsp;4</a>, only one variable, <span class="math inline">\(y\)</span>, is integrated, against one conditional density.</p>
 </div>
 </section><section class="slide level2"><div id="exm-cond-linearity" class="theorem example">
-<p><span class="theorem-title"><strong>Example 19 (Linearity, given the first flip)</strong></span> Continuing <a href="#/exm-cond-expectation-general" class="quarto-xref">Example&nbsp;18</a>, given <span class="math inline">\(X = 1\)</span>, <span class="math inline">\(Y\)</span> is <span class="math inline">\(1\)</span> or <span class="math inline">\(2\)</span> with probability <span class="math inline">\(1/2\)</span> each, so <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 3/2\)</span> and</p>
+<p><span class="theorem-title"><strong>Example 20 (Linearity, given the first flip)</strong></span> Continuing <a href="#/exm-cond-expectation-general" class="quarto-xref">Example&nbsp;19</a>, given <span class="math inline">\(X = 1\)</span>, <span class="math inline">\(Y\)</span> is <span class="math inline">\(1\)</span> or <span class="math inline">\(2\)</span> with probability <span class="math inline">\(1/2\)</span> each, so <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 3/2\)</span> and</p>
 <p><span id="eqn-709fe687" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y^2 \mid X = 1\right]\mathclose{}} &amp;= (1 + 4)/2 \\
@@ -1606,7 +1643,7 @@ a &amp;= b \\
 &amp;= g(x) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
 &amp;&amp; \text{(conditional expectation of a function; an integral against counting measure is a sum)}
 \end{aligned}
-\tag{35}\]</span></span></p>
+\tag{36}\]</span></span></p>
 <p>For <span class="math inline">\(h = 1\)</span>, the remaining sum is <span class="math inline">\(\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(Y = y \mid X = x) = 1\)</span>:</p>
 <p><span id="eqn-0fdaed5c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1633,7 +1670,7 @@ a &amp;= b \\
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-cond-pull-out" class="theorem example">
-<p><span class="theorem-title"><strong>Example 20 (Taking out the first flip)</strong></span> Continuing <a href="#/exm-cond-linearity" class="quarto-xref">Example&nbsp;19</a>, with <span class="math inline">\(g(x) = x\)</span> and <span class="math inline">\(h(x, y) = y\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 21 (Taking out the first flip)</strong></span> Continuing <a href="#/exm-cond-linearity" class="quarto-xref">Example&nbsp;20</a>, with <span class="math inline">\(g(x) = x\)</span> and <span class="math inline">\(h(x, y) = y\)</span>:</p>
 <p><span id="eqn-1a2a5834" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[XY \mid X = 1\right]\mathclose{}}
