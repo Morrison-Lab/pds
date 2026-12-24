@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 05:46:42 (PST)
+Last modified: 2026-12-24 06:09:26 (PST)
 
 > **NOTE:**
 >
@@ -70,7 +70,7 @@ Last modified: 2026-12-24 05:46:42 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Origin and cylinder count in the Auto data)** In the Auto data of [the random experiment](probability-basics.llms.md#exm-random-experiment), pick a car model [at random](probability-basics.llms.md#def-random-choice), and let $X_1$ indicate that it is American (`origin == 1` in the data) and $X_2$ indicate that it has four cylinders. By [Theorem 1](#thm-indpt-pmf), $X_1 \perp\!\!\!\perp X_2$ [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [joint PMF](random-variables.llms.md#def-joint-pmf) factors: $\mathbb{P}(X_1 = x_1, X_2 = x_2) = \mathbb{P}(X_1 = x_1)\,\mathbb{P}(X_2 = x_2)$ for every pair of values $(x_1, x_2)$. Here are the two sides of that equation for the pair of values $(1, 1)$, with the factors on the right being [marginal](random-variables.llms.md#def-marginal) [PMFs](random-variables.llms.md#def-pmf):
+> **Example 2 (Origin and cylinder count in the Auto data)** In the Auto data of [the random experiment](probability-basics.llms.md#exm-random-experiment), pick a car model [at random](probability-basics.llms.md#def-random-choice), and let $X_1$ indicate that it is American (`origin == 1` in the data) and $X_2$ indicate that it has four cylinders. By [Theorem 1](#thm-indpt-pmf), $X_1 \perp\!\!\!\perp X_2$ [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [joint PMF](joint-conditional.llms.md#def-joint-pmf) factors: $\mathbb{P}(X_1 = x_1, X_2 = x_2) = \mathbb{P}(X_1 = x_1)\,\mathbb{P}(X_2 = x_2)$ for every pair of values $(x_1, x_2)$. Here are the two sides of that equation for the pair of values $(1, 1)$, with the factors on the right being [marginal](joint-conditional.llms.md#def-marginal) [PMFs](random-variables.llms.md#def-pmf):
 >
 > Show code
 >
@@ -109,9 +109,9 @@ Last modified: 2026-12-24 05:46:42 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Independence with densities: the joint density factors)** **Continuous case.** Continuous random variables $X$ and $Y$ with [densities](random-variables.llms.md#def-pdf) $\mathbb{p}(X = x)$ and $\mathbb{p}(Y = y)$ are [statistically independent](#def-indpt) if and only if the product $\mathbb{p}(X = x)\,\mathbb{p}(Y = y)$ is a [joint density](random-variables.llms.md#def-joint-pdf) of $X$ and $Y$.
+> **Theorem 2 (Independence with densities: the joint density factors)** **Continuous case.** Continuous random variables $X$ and $Y$ with [densities](random-variables.llms.md#def-pdf) $\mathbb{p}(X = x)$ and $\mathbb{p}(Y = y)$ are [statistically independent](#def-indpt) if and only if the product $\mathbb{p}(X = x)\,\mathbb{p}(Y = y)$ is a [joint density](joint-conditional.llms.md#def-joint-pdf) of $X$ and $Y$.
 >
-> **Mixed case.** A discrete random variable $X$ and a continuous random variable $Y$ with density $\mathbb{p}(Y = y)$ are statistically independent if and only if the product $\mathbb{P}(X = x)\,\mathbb{p}(Y = y)$ is a [joint density-mass function](random-variables.llms.md#def-joint-density-mass) of $X$ and $Y$.
+> **Mixed case.** A discrete random variable $X$ and a continuous random variable $Y$ with density $\mathbb{p}(Y = y)$ are statistically independent if and only if the product $\mathbb{P}(X = x)\,\mathbb{p}(Y = y)$ is a [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) of $X$ and $Y$.
 
 > **NOTE:**
 >
@@ -466,7 +466,7 @@ Last modified: 2026-12-24 05:46:42 (PST)
 >
 > $$\frac{\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, Y_1 = y_1, \ldots, Y_n = y_n)}{\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} = \prod_{i=1}^n{\frac{\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, Y_i = y_i)}{\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}$$
 >
-> where each $\mathbb{p}(\cdot)$ is a [joint density](random-variables.llms.md#def-joint-pdf) (with probability masses in place of densities for any discrete $Y_i$, as in a [joint density-mass function](random-variables.llms.md#def-joint-density-mass)).
+> where each $\mathbb{p}(\cdot)$ is a [joint density](joint-conditional.llms.md#def-joint-pdf) (with probability masses in place of densities for any discrete $Y_i$, as in a [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass)).
 
 > **NOTE:**
 >

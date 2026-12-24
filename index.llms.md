@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 05:46:42 (PST)
+Last modified: 2026-12-24 06:09:26 (PST)
 
 # Welcome
 
@@ -14,8 +14,11 @@ These notes collect the probability that data science courses assume. Some key r
 
 - [Notation](notation.llms.md)
 - [Probability basics](probability-basics.llms.md): sample spaces and events, probability axioms, conditional probability, and Bayes’ theorem
-- [Random variables](random-variables.llms.md): PMF, PDF, CDF, quantile function, and survival, hazard, and cumulative hazard functions
+- [Random variables](random-variables.llms.md): [probability mass functions](random-variables.llms.md#def-pmf), [probability density functions](random-variables.llms.md#def-pdf), and the [Gaussian](random-variables.llms.md#def-normal) and [exponential distributions](random-variables.llms.md#def-exponential)
+- [Cumulative distributions and quantiles](cumulative-distributions.llms.md): [CDFs](cumulative-distributions.llms.md#def-cdf), [quantile functions](cumulative-distributions.llms.md#def-quantile-function), and [densities](random-variables.llms.md#def-pdf) from CDFs
 - [Absolute continuity](absolute-continuity.llms.md): the [fundamental theorem of Lebesgue integral calculus](absolute-continuity.llms.md#thm-lebesgue-ftc), and [densities from absolutely continuous CDFs](absolute-continuity.llms.md#cor-cdf-absolutely-continuous)
+- [Joint and conditional distributions](joint-conditional.llms.md): [joint](joint-conditional.llms.md#def-joint-distribution), [marginal](joint-conditional.llms.md#def-marginal), and [conditional](joint-conditional.llms.md#def-cond-distribution) distributions
+- [Survival and hazard functions](survival-hazard.llms.md): [survival](survival-hazard.llms.md#def-surv-fn), [hazard](survival-hazard.llms.md#def-hazard), and [cumulative hazard functions](survival-hazard.llms.md#def-cuhaz)
 - [Independence](independence.llms.md): independence, conditional independence, and (conditionally) IID random variables
 - [Expectation](expectation.llms.md): expectation, LOTUS, linearity, and [conditional expectation](expectation.llms.md#def-cond-expectation)
 - [Fubini–Tonelli for expectations](fubini-tonelli.llms.md): the Fubini–Tonelli theorem, the law of iterated expectations, and expectations of time-to-event variables
@@ -23,7 +26,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Variance and covariance](variance-covariance.llms.md): deviation, variance, conditional variance, homoskedasticity, and covariance
 - [Loss and risk](loss-risk.llms.md): [loss functions](loss-risk.llms.md#def-loss-function), [risk](loss-risk.llms.md#def-risk), the [best predictor](loss-risk.llms.md#thm-best-predictor), and [irreducible risk](loss-risk.llms.md#def-irreducible-risk)
 - [Key distributions](distributions.llms.md): Bernoulli, binomial, Poisson, negative binomial, and Weibull distributions
-- [Multivariate Gaussian distribution](multivariate-gaussian.llms.md): [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis), and [conditional](random-variables.llms.md#def-cond-density) and [marginal distributions](random-variables.llms.md#def-marginal)
+- [Multivariate Gaussian distribution](multivariate-gaussian.llms.md): [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis), and [conditional](joint-conditional.llms.md#def-cond-density) and [marginal distributions](joint-conditional.llms.md#def-marginal)
 - [Concentration matrices of Gaussian vectors](gaussian-concentration.llms.md): the [concentration matrix](variance-covariance.llms.md#def-precision-matrix) and [partial correlation](gaussian-concentration.llms.md#def-partial-correlation)
 - [Matrix Gaussian distribution](matrix-gaussian.llms.md): the [definition](matrix-gaussian.llms.md#def-matrix-gaussian) and [when its rows are independent](matrix-gaussian.llms.md#thm-matrix-gaussian-indpt-rows)
 - [Limit theorems](limit-theorems.llms.md): the Central Limit Theorem

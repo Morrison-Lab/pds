@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 05:46:42 (PST)
+Last modified: 2026-12-24 06:09:26 (PST)
 
 # 1 Exchanging the order of integration
 
@@ -389,7 +389,7 @@ Last modified: 2026-12-24 05:46:42 (PST)
 > \end{aligned}
 > \tag{3}$$
 >
-> **Mixed case,** $X$ discrete and $Y$ continuous. With the [joint density-mass function](random-variables.llms.md#def-joint-density-mass) $\mathbb{p}(X = x,\, Y = y)$, [Corollary 1](#cor-fubini-joint) applies with $h(x, y) = y$, counting measure for $X$, and Lebesgue measure for $Y$; its condition (b) holds because ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$. The sum runs over the $x$ with $\mathbb{P}(X = x) > 0$, where [the definition of the mixed case](expectation.llms.md#def-cond-mixed) defines the [conditional density](random-variables.llms.md#def-cond-density) of $Y$ and the continuous case of [the sum-or-integral formula](expectation.llms.md#cor-cond-expectation-pmf-pdf) gives ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$:
+> **Mixed case,** $X$ discrete and $Y$ continuous. With the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) $\mathbb{p}(X = x,\, Y = y)$, [Corollary 1](#cor-fubini-joint) applies with $h(x, y) = y$, counting measure for $X$, and Lebesgue measure for $Y$; its condition (b) holds because ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$. The sum runs over the $x$ with $\mathbb{P}(X = x) > 0$, where [the definition of the mixed case](expectation.llms.md#def-cond-mixed) defines the [conditional density](joint-conditional.llms.md#def-cond-density) of $Y$ and the continuous case of [the sum-or-integral formula](expectation.llms.md#cor-cond-expectation-pmf-pdf) gives ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
