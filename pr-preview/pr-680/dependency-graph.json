@@ -6389,6 +6389,10 @@
    "pds/probability-basics#def-probability"
   ],
   [
+   "pds/joint-conditional#def-cond-distribution-integral",
+   "pds/random-variables#def-distribution-integral"
+  ],
+  [
    "pds/joint-conditional#def-cond-pdf",
    "pds/joint-conditional#def-joint-pdf"
   ],
@@ -8357,12 +8361,20 @@
    "pds/probability-basics#def-conditional-prob"
   ],
   [
+   "pds/survival-hazard#def-discrete-hazard",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
    "pds/survival-hazard#def-hazard",
    "pds/probability-basics#def-conditional-prob"
   ],
   [
    "pds/survival-hazard#thm-hazard-dens-surv",
    "pds/probability-basics#thm-prob-subset"
+  ],
+  [
+   "pds/survival-hazard#thm-hazard-dens-surv",
+   "pds/random-variables#def-pdf"
   ],
   [
    "pds/survival-hazard#thm-hazard-dens-surv",
@@ -8374,11 +8386,23 @@
   ],
   [
    "pds/survival-hazard#thm-hazard-nonnegative",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/survival-hazard#thm-hazard-nonnegative",
    "pds/survival-hazard#def-hazard"
   ],
   [
    "pds/survival-hazard#thm-survival-expressions-1",
+   "pds/cumulative-distributions#def-cdf"
+  ],
+  [
+   "pds/survival-hazard#thm-survival-expressions-1",
    "pds/probability-basics#cor-p-neg0"
+  ],
+  [
+   "pds/survival-hazard#thm-survival-expressions-1",
+   "pds/random-variables#def-pdf"
   ],
   [
    "pds/variance-covariance#cor-uncorrelated-cor-zero",

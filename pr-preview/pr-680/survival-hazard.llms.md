@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 09:50:01 (PST)
+Last modified: 2026-12-24 10:52:56 (PST)
 
 # 1 Survival functions
 
@@ -81,17 +81,17 @@ Last modified: 2026-12-24 09:50:01 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Hazard function (hazard rate, hazard rate function))** The **hazard function** (also called the **hazard rate** or **hazard rate function**) of a continuous random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$, typically denoted ${\lambda}(t)$ or $\mathbb{h}(t)$, is the limit of the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ falls in an interval starting at $t$, given $T \ge t$, divided by the width of that interval, as that width shrinks to 0 [\[2\]](#ref-wikipedia_failure_rate):
+> **Definition 2 (Hazard function (hazard rate, hazard rate function))** The **hazard function** (also called the **hazard rate** or **hazard rate function**) of a continuous random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$, typically denoted ${\mathbb{h}}(t)$ or $\lambda(t)$, is the limit of the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ falls in an interval starting at $t$, given $T \ge t$, divided by the width of that interval, as that width shrinks to 0 [\[2\]](#ref-wikipedia_failure_rate):
 >
-> $${\lambda}(t) \stackrel{\text{def}}{=}\lim_{\Delta\downarrow 0} \frac{\Pr(t \le T < t + \Delta\mid T \ge t)}{\Delta}$$
+> $${\mathbb{h}}(t) \stackrel{\text{def}}{=}\lim_{\Delta\downarrow 0} \frac{\Pr(t \le T < t + \Delta\mid T \ge t)}{\Delta}$$
 
 > **NOTE:**
 >
 > *Remark*. Sources differ on the symbol: $\mathbb{h}(t)$ appears in Dobson and Barnett [\[3\]](#ref-dobson4e), Vittinghoff et al. [\[4\]](#ref-vittinghoff2e), Klein and Moeschberger [\[5\]](#ref-klein2003survival), and Kleinbaum and Klein [\[6\]](#ref-kleinbaum2012survival), while $\lambda(t)$ appears in Rothman et al. [\[7\]](#ref-me4) and Kalbfleisch and Prentice [\[8\]](#ref-kalbfleisch2011statistical).
 >
-> If $T$ is the time at which an event occurs, then ${\lambda}(t)$ is a rate, not a probability: for a small interval width $\Delta> 0$, ${\lambda}(t) \cdot\Delta$ is approximately the probability that the event occurs in $[t, t + \Delta)$, given that it has not occurred before $t$. Many sources write the hazard as ${\lambda}(t) = \mathbb{p}(T = t \mid T \ge t)$, reading it as the density of $T$ at $t$, conditional on the event $T \ge t$; that notation abbreviates the limit in [Definition 2](#def-hazard). For a discrete $T$, the analogous quantity is the [discrete-time hazard](#def-discrete-hazard).
+> If $T$ is the time at which an event occurs, then ${\mathbb{h}}(t)$ is a rate, not a probability: for a small interval width $\Delta> 0$, ${\mathbb{h}}(t) \cdot\Delta$ is approximately the probability that the event occurs in $[t, t + \Delta)$, given that it has not occurred before $t$. Many sources write the hazard as ${\mathbb{h}}(t) = \mathbb{p}(T = t \mid T \ge t)$, reading it as the density of $T$ at $t$, conditional on the event $T \ge t$; that notation abbreviates the limit in [Definition 2](#def-hazard). For a discrete $T$, the analogous quantity is the [discrete-time hazard](#def-discrete-hazard).
 >
-> The name “hazard” carries a connotation that the event is undesirable — death, relapse, equipment failure, and so on. When the event in question is neutral or desirable (recovery, conception, graduation, response to treatment), the same quantity ${\lambda}(t)$ is often called the **event incidence rate** instead. This terminology parallels the convention that conditional probabilities of undesirable events are called **risks**, while the same conditional probabilities for neutral or desirable events are simply called **probabilities**. The math is identical; only the name changes with the valence of the event.
+> The name “hazard” carries a connotation that the event is undesirable — death, relapse, equipment failure, and so on. When the event in question is neutral or desirable (recovery, conception, graduation, response to treatment), the same quantity ${\mathbb{h}}(t)$ is often called the **event incidence rate** instead. This terminology parallels the convention that conditional probabilities of undesirable events are called **risks**, while the same conditional probabilities for neutral or desirable events are simply called **probabilities**. The math is identical; only the name changes with the valence of the event.
 
 > **NOTE:**
 >
@@ -123,7 +123,7 @@ Last modified: 2026-12-24 09:50:01 (PST)
 > The [subset property](probability-basics.llms.md#thm-prob-subset) applies because $\{t \le T < t + \Delta\} \subseteq \{T \ge t\}$. Then:
 >
 > $$\begin{aligned}
-> {\lambda}(t)
+> {\mathbb{h}}(t)
 > &= \lim_{\Delta\downarrow 0} \frac{1 - \text{e}^{-2\Delta}}{\Delta}
 > && \text{(definition of the hazard function)} \\
 > &= \left.{\frac{\partial}{\partial \Delta} \mathopen{}\left(1 - \text{e}^{-2\Delta}\right)\mathclose{}}\right|_{\Delta= 0}
@@ -134,7 +134,7 @@ Last modified: 2026-12-24 09:50:01 (PST)
 > && \text{(} \text{e}^{0} = 1 \text{)}
 > \end{aligned}$$
 >
-> So ${\lambda}(t) = 2 > 1$ at every $t \ge 0$: a hazard is a rate, not a probability.
+> So ${\mathbb{h}}(t) = 2 > 1$ at every $t \ge 0$: a hazard is a rate, not a probability.
 
 > **NOTE:**
 >
@@ -186,9 +186,9 @@ Last modified: 2026-12-24 09:50:01 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (A hazard is non-negative)** If ${\lambda}(t)$ is the [hazard function](#def-hazard) of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $T$ at a value $t$ with $\Pr(T \ge t) > 0$, then:
+> **Theorem 2 (A hazard is non-negative)** If ${\mathbb{h}}(t)$ is the [hazard function](#def-hazard) of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $T$ at a value $t$ with $\Pr(T \ge t) > 0$, then:
 >
-> $${\lambda}(t) \ge 0$$
+> $${\mathbb{h}}(t) \ge 0$$
 
 > **NOTE:**
 >
@@ -200,17 +200,17 @@ Last modified: 2026-12-24 09:50:01 (PST)
 > && \text{(a conditional probability is non-negative, and } \Delta> 0 \text{)}
 > \end{aligned}$$
 >
-> A [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of non-negative values is non-negative, so ${\lambda}(t) \ge 0$.
+> A [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of non-negative values is non-negative, so ${\mathbb{h}}(t) \ge 0$.
 
 > **NOTE:**
 >
-> *Remark 1* (The range of a hazard). A hazard can exceed $1$: [Example 2](#exm-hazard-exceeds-one) has ${\lambda}(t) = 2$. Together with [Theorem 2](#thm-hazard-nonnegative), the hazards of a [continuous random variable](random-variables.llms.md#def-continuous-rv) take values in $[0, \infty)$. The [discrete-time hazard](#def-discrete-hazard) differs: it lies in $[0, 1]$ by [Corollary 1](#cor-discrete-hazard-unit-interval).
+> *Remark 1* (The range of a hazard). A hazard can exceed $1$: [Example 2](#exm-hazard-exceeds-one) has ${\mathbb{h}}(t) = 2$. Together with [Theorem 2](#thm-hazard-nonnegative), the hazards of a [continuous random variable](random-variables.llms.md#def-continuous-rv) take values in $[0, \infty)$. The [discrete-time hazard](#def-discrete-hazard) differs: it lies in $[0, 1]$ by [Corollary 1](#cor-discrete-hazard-unit-interval).
 
 > **NOTE:**
 >
 > **Theorem 3 (Hazard equals density over survival)** If $T$ is a continuous random variable with [density](random-variables.llms.md#def-pdf) $f(t)$ and [survival function](#def-surv-fn) $\mathbb{S}(t)$, then for every $t$ with $\mathbb{S}(t) > 0$ at which $f$ is continuous:
 >
-> $${\lambda}(t) = \frac{f(t)}{\mathbb{S}(t)}$$
+> $${\mathbb{h}}(t) = \frac{f(t)}{\mathbb{S}(t)}$$
 
 > **NOTE:**
 >
@@ -224,7 +224,7 @@ Last modified: 2026-12-24 09:50:01 (PST)
 > which is positive. Third, because $f$ is continuous at $t$, [Theorem: A density as a limit of interval probabilities](cumulative-distributions.llms.md#thm-density-limit) gives $f(t)$ as the limit of $\Pr(t \le T < t + \Delta) / \Delta$.
 >
 > $$\begin{aligned}
-> {\lambda}(t)
+> {\mathbb{h}}(t)
 > &\stackrel{\text{def}}{=}\lim_{\Delta\downarrow 0} \frac{\Pr(t \le T < t + \Delta\mid T \ge t)}{\Delta}
 > && \text{(definition of the hazard function)} \\
 > &= \lim_{\Delta\downarrow 0} \frac{1}{\Delta} \cdot\frac{\Pr(\{t \le T < t + \Delta\} \cap \{T \ge t\})}{\Pr(T \ge t)}
@@ -244,7 +244,7 @@ Last modified: 2026-12-24 09:50:01 (PST)
 > **Example 4 (Hazard function of an exponential distribution)** Continuing [Example 1](#exm-exp-survfn), for $t > 0$, where $f$ is continuous:
 >
 > $$\begin{aligned}
-> {\lambda}(t)
+> {\mathbb{h}}(t)
 > &= \frac{f(t)}{\mathbb{S}(t)}
 > && \text{(hazard equals density over survival)} \\
 > &= \frac{{\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}
@@ -253,22 +253,22 @@ Last modified: 2026-12-24 09:50:01 (PST)
 > && \text{(cancel } \text{e}^{-{\lambda}t} \text{)}
 > \end{aligned}$$
 >
-> At $t = 0$, where $f$ jumps from $0$ to ${\lambda}$, [Definition 2](#def-hazard) gives the same value directly: $\Pr(0 \le T < \Delta\mid T \ge 0) / \Delta= \mathopen{}\left(1 - \text{e}^{-{\lambda}\Delta}\right)\mathclose{} / \Delta\to {\lambda}$ as $\Delta\downarrow 0$. So the exponential distribution has a constant hazard for $t \ge 0$, equal to its rate parameter; for $t < 0$, $f(t) = 0$, so ${\lambda}(t) = 0$.
+> At $t = 0$, where $f$ jumps from $0$ to ${\lambda}$, [Definition 2](#def-hazard) gives the same value directly: $\Pr(0 \le T < \Delta\mid T \ge 0) / \Delta= \mathopen{}\left(1 - \text{e}^{-{\lambda}\Delta}\right)\mathclose{} / \Delta\to {\lambda}$ as $\Delta\downarrow 0$. So the exponential distribution has a constant hazard for $t \ge 0$, equal to its rate parameter; for $t < 0$, $f(t) = 0$, so ${\mathbb{h}}(t) = 0$.
 
 # 3 Cumulative hazard functions
 
 > **NOTE:**
 >
-> **Definition 4 (Cumulative hazard function)** The **cumulative hazard function** of a continuous random variable $T$, often denoted ${\Lambda}(t)$ or $\mathbb{H}(t)$, is the integral of its [hazard function](#def-hazard) up to $t$:
+> **Definition 4 (Cumulative hazard function)** The **cumulative hazard function** of a continuous random variable $T$, often denoted ${\mathbb{H}}(t)$ or $\Lambda(t)$, is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of its [hazard function](#def-hazard) up to $t$ [\[2\]](#ref-wikipedia_failure_rate), [\[9\]](#ref-wiktionary_cumulative):
 >
-> $${\Lambda}(t) \stackrel{\text{def}}{=}\int_{u=-\infty}^{t} {\lambda}(u)\,du$$
+> $${\mathbb{H}}(t) \stackrel{\text{def}}{=}\int_{u=-\infty}^{t} {\mathbb{h}}(u)\,du$$
 
 > **NOTE:**
 >
-> **Example 5 (Cumulative hazard function of an exponential distribution)** Continuing [Example 4](#exm-exp-haz), the hazard is ${\lambda}(u) = {\lambda}$ for $u \ge 0$ and $0$ for $u < 0$, so for $t \ge 0$:
+> **Example 5 (Cumulative hazard function of an exponential distribution)** Continuing [Example 4](#exm-exp-haz), the hazard is ${\mathbb{h}}(u) = {\lambda}$ for $u \ge 0$ and $0$ for $u < 0$, so for $t \ge 0$:
 >
 > $$\begin{aligned}
-> {\Lambda}(t)
+> {\mathbb{H}}(t)
 > &= \int_{u=-\infty}^{0} 0\,du + \int_{u=0}^{t} {\lambda}\,du
 > && \text{(split the integral at } 0 \text{)} \\
 > &= 0 + {\lambda}t
@@ -277,20 +277,42 @@ Last modified: 2026-12-24 09:50:01 (PST)
 > && \text{(simplify)}
 > \end{aligned}$$
 >
-> and ${\Lambda}(t) = 0$ for $t < 0$.
+> and ${\mathbb{H}}(t) = 0$ for $t < 0$. [Figure 1](#fig-exp-cumhaz) [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) this function for ${\lambda}= 0.5$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > rate <- 0.5
+> > time <- seq(-2, 6, by = 0.02)
+> > cumhaz <- rate * pmax(time, 0)
+> > attr(time, "label") <- "Time, t"
+> > attr(cumhaz, "label") <- "Cumulative hazard, H(t)"
+> > cumhaz_data <- tibble::tibble(time, cumhaz)
+> > cumhaz_data |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = time, y = cumhaz) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Line graph of the cumulative hazard against time from -2 to 6. The line is flat at 0 until time 0, then rises in a straight line to 3 at time 6.](survival-hazard_files/figure-html/unnamed-chunk-1-1.png)](survival-hazard_files/figure-html/unnamed-chunk-1-1.png "Figure 1: Cumulative hazard function of an exponential distribution with {\lambda}= 0.5. The function is 0 until time 0 and then increases at a constant slope of 0.5.")
+> >
+> > Figure 1: [Cumulative hazard function](#def-cuhaz) of an [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 0.5$. The function is $0$ until time $0$ and then increases at a constant [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of $0.5$.
 
 > **NOTE:**
 >
-> **Corollary 2 (Cumulative hazard of a non-negative random variable)** If $T$ is a continuous random variable with $T \ge 0$, such as a time to event, then ${\lambda}(u) = 0$ for every $u < 0$, and for every $t \ge 0$:
+> **Corollary 2 (Cumulative hazard of a non-negative random variable)** If $T$ is a continuous random variable with $T \ge 0$, such as a time to event, then ${\mathbb{h}}(u) = 0$ for every $u < 0$, and for every $t \ge 0$:
 >
-> $${\Lambda}(t) = \int_{u=0}^{t} {\lambda}(u)\,du$$
+> $${\mathbb{H}}(t) = \int_{u=0}^{t} {\mathbb{h}}(u)\,du$$
 
 > **NOTE:**
 >
-> *Proof*. Let $u < 0$. Every outcome has $T(\omega) \ge 0 > u$, so $\{T \ge u\} = \Omega$, which has probability $1 > 0$, and ${\lambda}(u)$ is defined. For $0 < \Delta\le -u$, the event $\{u \le T < u + \Delta\}$ is empty, because $u + \Delta\le 0$, so:
+> *Proof*. Let $u < 0$. Every outcome has $T(\omega) \ge 0 > u$, so $\{T \ge u\} = \Omega$, which has probability $1 > 0$, and ${\mathbb{h}}(u)$ is defined. For $0 < \Delta\le -u$, the event $\{u \le T < u + \Delta\}$ is empty, because $u + \Delta\le 0$, so:
 >
 > $$\begin{aligned}
-> {\lambda}(u)
+> {\mathbb{h}}(u)
 > &= \lim_{\Delta\downarrow 0} \frac{\Pr(u \le T < u + \Delta\mid T \ge u)}{\Delta}
 > && \text{(definition of the hazard function)} \\
 > &= \lim_{\Delta\downarrow 0} \frac{\Pr(\{u \le T < u + \Delta\} \cap \{T \ge u\})}{\Delta\cdot\Pr(T \ge u)}
@@ -306,14 +328,14 @@ Last modified: 2026-12-24 09:50:01 (PST)
 > Then, for $t \ge 0$:
 >
 > $$\begin{aligned}
-> {\Lambda}(t)
-> &= \int_{u=-\infty}^{t} {\lambda}(u)\,du
+> {\mathbb{H}}(t)
+> &= \int_{u=-\infty}^{t} {\mathbb{h}}(u)\,du
 > && \text{(definition of the cumulative hazard)} \\
-> &= \int_{u=-\infty}^{0} {\lambda}(u)\,du + \int_{u=0}^{t} {\lambda}(u)\,du
+> &= \int_{u=-\infty}^{0} {\mathbb{h}}(u)\,du + \int_{u=0}^{t} {\mathbb{h}}(u)\,du
 > && \text{(split the integral at } 0 \text{)} \\
-> &= \int_{u=-\infty}^{0} 0\,du + \int_{u=0}^{t} {\lambda}(u)\,du
-> && \text{(} {\lambda}(u) = 0 \text{ for } u < 0 \text{)} \\
-> &= \int_{u=0}^{t} {\lambda}(u)\,du
+> &= \int_{u=-\infty}^{0} 0\,du + \int_{u=0}^{t} {\mathbb{h}}(u)\,du
+> && \text{(} {\mathbb{h}}(u) = 0 \text{ for } u < 0 \text{)} \\
+> &= \int_{u=0}^{t} {\mathbb{h}}(u)\,du
 > && \text{(integrate)}
 > \end{aligned}$$
 
@@ -325,11 +347,11 @@ Last modified: 2026-12-24 09:50:01 (PST)
 >
 > **Corollary 3 (Survival function from the cumulative hazard)** If $T$ is a continuous random variable whose density $f$ is continuous at all but finitely many points, then for every $t$ with $\mathbb{S}(t) > 0$:
 >
-> $${\Lambda}(t) = -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$$
+> $${\mathbb{H}}(t) = -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$$
 >
 > and therefore:
 >
-> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}} \tag{1}$$
+> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}} \tag{1}$$
 
 > **NOTE:**
 >
@@ -343,25 +365,25 @@ Last modified: 2026-12-24 09:50:01 (PST)
 > && \text{(} \mathbb{S}' = -f \text{)} \\
 > &= \frac{f(u)}{\mathbb{S}(u)}
 > && \text{(simplify)} \\
-> &= {\lambda}(u)
+> &= {\mathbb{h}}(u)
 > && \text{(hazard equals density over survival)}
 > \end{aligned}$$
 >
-> The function $-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}$ is continuous, because $\mathbb{S}$ is continuous for a continuous $T$, and it has derivative ${\lambda}(u)$ at all but finitely many points, so it is an antiderivative of ${\lambda}$ for the fundamental theorem of calculus. As $u \to -\infty$, $\mathbb{S}(u) \to 1$, so $-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}} \to 0$. Therefore:
+> The function $-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}$ is continuous, because $\mathbb{S}$ is continuous for a continuous $T$, and it has derivative ${\mathbb{h}}(u)$ at all but finitely many points, so it is an antiderivative of ${\mathbb{h}}$ for the fundamental theorem of calculus. As $u \to -\infty$, $\mathbb{S}(u) \to 1$, so $-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}} \to 0$. Therefore:
 >
 > $$\begin{aligned}
-> {\Lambda}(t)
-> &\stackrel{\text{def}}{=}\int_{u=-\infty}^{t} {\lambda}(u)\,du
+> {\mathbb{H}}(t)
+> &\stackrel{\text{def}}{=}\int_{u=-\infty}^{t} {\mathbb{h}}(u)\,du
 > && \text{(definition of the cumulative hazard)} \\
 > &= \mathopen{}\left[-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}\right]\mathclose{}_{u=-\infty}^{t}
-> && \text{(} -\log \mathbb{S}\text{ is an antiderivative of } {\lambda}\text{)} \\
+> && \text{(} -\log \mathbb{S}\text{ is an antiderivative of } {\mathbb{h}}\text{)} \\
 > &= -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}} - 0
 > && \text{(evaluate at the bounds)} \\
 > &= -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}
 > && \text{(simplify)}
 > \end{aligned}$$
 >
-> Exponentiating both sides of $-{\Lambda}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$ gives [Equation 1](#eq-surv-int-haz).
+> Exponentiating both sides of $-{\mathbb{H}}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$ gives [Equation 1](#eq-surv-int-haz).
 
 > **NOTE:**
 >
@@ -369,10 +391,10 @@ Last modified: 2026-12-24 09:50:01 (PST)
 >
 > $$\begin{aligned}
 > \mathbb{S}(t)
-> &= {\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}
+> &= {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}}
 > && \text{(survival function from the cumulative hazard)} \\
 > &= {\operatorname{exp}\mathopen{}\left\{-{\lambda}t\right\}\mathclose{}}
-> && \text{(substitute } {\Lambda}(t) = {\lambda}t \text{)}
+> && \text{(substitute } {\mathbb{H}}(t) = {\lambda}t \text{)}
 > \end{aligned}$$
 >
 > which matches the survival function computed directly in [Example 1](#exm-exp-survfn).
@@ -386,9 +408,9 @@ Last modified: 2026-12-24 09:50:01 (PST)
 > | [Probability density function (PDF)](random-variables.llms.md#def-pdf) | $f(t), \mathbb{p}(t)$ | $f \ge 0$ with $\int_a^b f(u)\,du = \Pr(a \le T \le b)$ |
 > | [Cumulative distribution function (CDF)](cumulative-distributions.llms.md#def-cdf) | $F(t)$ | $\Pr(T\leq t)$ |
 > | [Survival function](#def-surv-fn) | $\mathbb{S}(t), \bar{F}(t)$ | $\Pr(T > t)$ |
-> | [Hazard function](#def-hazard) | ${\lambda}(t), \mathbb{h}(t)$ | $\lim_{\Delta\downarrow 0} \Pr(t \le T < t + \Delta\mid T \ge t) / \Delta$ |
-> | [Cumulative hazard function](#def-cuhaz) | ${\Lambda}(t), \mathbb{H}(t)$ | $\int_{u=-\infty}^t {\lambda}(u)\,du$ |
-> | Log-hazard function | $\eta(t)$ | ${\operatorname{log}\mathopen{}\left\{{\lambda}(t)\right\}\mathclose{}}$ |
+> | [Hazard function](#def-hazard) | ${\mathbb{h}}(t), \lambda(t)$ | $\lim_{\Delta\downarrow 0} \Pr(t \le T < t + \Delta\mid T \ge t) / \Delta$ |
+> | [Cumulative hazard function](#def-cuhaz) | ${\mathbb{H}}(t), \Lambda(t)$ | $\int_{u=-\infty}^t {\mathbb{h}}(u)\,du$ |
+> | Log-hazard function | $\eta(t)$ | ${\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}}$ |
 >
 > Table 1: Probability distribution functions of a continuous random variable $T$
 
@@ -404,23 +426,23 @@ Last modified: 2026-12-24 09:50:01 (PST)
 > Each arrow in the following diagram converts one function into the next:
 >
 > $$f(t)
-> \xleftarrow[\mathbb{S}(t){\lambda}(t)]{-\mathbb{S}'(t)}
+> \xleftarrow[\mathbb{S}(t){\mathbb{h}}(t)]{-\mathbb{S}'(t)}
 > \mathbb{S}(t)
-> \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{-{\Lambda}(t)\right\}\mathclose{}}}
-> {\Lambda}(t)
-> \xleftarrow[]{\int_{u=0}^t {\lambda}(u)\,du}
-> {\lambda}(t)
+> \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}}}
+> {\mathbb{H}}(t)
+> \xleftarrow[]{\int_{u=0}^t {\mathbb{h}}(u)\,du}
+> {\mathbb{h}}(t)
 > \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{\eta(t)\right\}\mathclose{}}}
 > \eta(t)$$
 >
 > $$f(t)
-> \xrightarrow[\int_{u=t}^\infty f(u)\,du]{f(t)/{\lambda}(t)}
+> \xrightarrow[\int_{u=t}^\infty f(u)\,du]{f(t)/{\mathbb{h}}(t)}
 > \mathbb{S}(t)
 > \xrightarrow[-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}]{}
-> {\Lambda}(t)
-> \xrightarrow[{\Lambda}'(t)]{}
-> {\lambda}(t)
-> \xrightarrow[{\operatorname{log}\mathopen{}\left\{{\lambda}(t)\right\}\mathclose{}}]{}
+> {\mathbb{H}}(t)
+> \xrightarrow[{\mathbb{H}}'(t)]{}
+> {\mathbb{h}}(t)
+> \xrightarrow[{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}}]{}
 > \eta(t)$$
 
 # Definitions on this page
@@ -463,5 +485,9 @@ K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiolo
 \[8\]
 
 J. D. Kalbfleisch and R. L. Prentice, *The statistical analysis of failure time data*. John Wiley & Sons, 2011.
+
+\[9\]
+
+Wiktionary contributors, “Cumulative — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cumulative>
 
 Back to top
