@@ -25,11 +25,11 @@ The definition itself applies to any random variable.
 :::{#thm-survival-expressions-1}
 #### Survival function and CDF
 
-For any random variable $T$ with [CDF](#def-cdf) $F(t)$:
+For any random variable $T$ with [CDF](cumulative-distributions.qmd#def-cdf) $F(t)$:
 
 $$\surv(t) = 1 - F(t)$$
 
-If $T$ is continuous with [density](#def-pdf) $f(t)$, then also:
+If $T$ is continuous with [density](random-variables.qmd#def-pdf) $f(t)$, then also:
 
 $$\surv(t) = \int_{u=t}^{\infty} f(u)\,du$$
 

@@ -13,7 +13,7 @@ and is denoted by:
 
 $$\int_{\rangef{Y}} g(y) \, \Pr(Y \in dy \given X = x)$$ {#eq-cond-distribution-integral-notation}
 
-As in the [integral against a distribution](#def-distribution-integral),
+As in the [integral against a distribution](random-variables.qmd#def-distribution-integral),
 $dy$ stands for a small [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) around $y$,
 and $\Pr(Y \in dy \given X = x)$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [probability](probability-basics.qmd#def-probability) that $Y$ lands in that set, given $X = x$.
 
