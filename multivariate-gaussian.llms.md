@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:19:48 (PST)
+Last modified: 2026-12-24 08:51:13 (PST)
 
 # 1 Definition and density
 
@@ -130,7 +130,7 @@ Last modified: 2026-12-24 08:19:48 (PST)
 
 > **NOTE:**
 >
-> *Remark*. A joint density of $p$ random variables is the $p$-variable analogue of a [joint density](random-variables.llms.md#def-joint-pdf) of two: a non-negative function on $\mathbb{R}^p$ whose integral over any region $A \subseteq \mathbb{R}^p$ is $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in A)$.
+> *Remark*. A joint density of $p$ random variables is the $p$-variable analogue of a [joint density](joint-conditional.llms.md#def-joint-pdf) of two: a non-negative function on $\mathbb{R}^p$ whose integral over any region $A \subseteq \mathbb{R}^p$ is $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in A)$.
 >
 > The density is well defined because $\mathbf{\Sigma}$ is positive definite:
 >
@@ -197,7 +197,7 @@ Last modified: 2026-12-24 08:19:48 (PST)
 > \end{aligned}
 > \tag{6}$$
 >
-> Substituting this factor into [Definition 1](#def-mvn) gives the displayed [joint density](random-variables.llms.md#def-joint-pdf). The function $\delta\mapsto \text{e}^{-\delta^2/2}$ decreases on $\delta\ge 0$, and $\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0$ only at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$, because the [quadratic form under the square root is zero only there](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#lem-mahalanobis-nonneg).
+> Substituting this factor into [Definition 1](#def-mvn) gives the displayed [joint density](joint-conditional.llms.md#def-joint-pdf). The function $\delta\mapsto \text{e}^{-\delta^2/2}$ decreases on $\delta\ge 0$, and $\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0$ only at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$, because the [quadratic form under the square root is zero only there](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#lem-mahalanobis-nonneg).
 
 > **NOTE:**
 >
@@ -312,7 +312,7 @@ Last modified: 2026-12-24 08:19:48 (PST)
 > *Proof*. By [Theorem 2](#thm-mvn-moments), ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = \mathbf{\Sigma}$, whose $(i,j)$-th element is ${\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}}$ (by the [definition of the variance matrix](variance-covariance.llms.md#def-cov-vec-x)). If $\mathbf{\Sigma}$ is diagonal, the components are independent by [Theorem 3](#thm-mvn-diagonal-indpt). If the components are independent, then:
 >
 > - each pair $X_i, X_j$ with $i \neq j$ is independent,
-> - each $X_i$ is continuous, with the density left after integrating out the other coordinates of the joint density ([marginal density from a joint density](random-variables.llms.md#thm-marginal-density), with $p$ variables), and
+> - each $X_i$ is continuous, with the density left after integrating out the other coordinates of the joint density ([marginal density from a joint density](joint-conditional.llms.md#thm-marginal-density), with $p$ variables), and
 > - ${\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} < \infty$, because ${\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}}$, the $(i,i)$-th element of $\mathbf{\Sigma}$, is defined, and a [variance](variance-covariance.llms.md#def-variance) is defined only when ${\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} < \infty$.
 >
 > So $\mathbf{\Sigma}$ is diagonal by [independent components give a diagonal variance matrix](variance-covariance.llms.md#cor-vcov-indpt-diagonal).
@@ -389,7 +389,7 @@ Last modified: 2026-12-24 08:19:48 (PST)
 >
 > $$X_2 \mid X_1 = x_1 \sim {\operatorname{N}\mathopen{}\left(\rho x_1, 1 - \rho^2\right)\mathclose{}}.$$
 >
-> At $\rho = 0$ the conditional law of $X_2$ is ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$ for every $x_1$, which is the [marginal distribution](random-variables.llms.md#def-marginal) of $X_2$, as it must be for [independent](independence.llms.md#def-indpt) elements ([Theorem 3](#thm-mvn-diagonal-indpt)).
+> At $\rho = 0$ the conditional law of $X_2$ is ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$ for every $x_1$, which is the [marginal distribution](joint-conditional.llms.md#def-marginal) of $X_2$, as it must be for [independent](independence.llms.md#def-indpt) elements ([Theorem 3](#thm-mvn-diagonal-indpt)).
 
 > **NOTE:**
 >

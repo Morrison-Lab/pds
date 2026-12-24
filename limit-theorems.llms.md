@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:19:48 (PST)
+Last modified: 2026-12-24 08:51:13 (PST)
 
 # 1 The Central Limit Theorem
 
@@ -736,7 +736,7 @@ Last modified: 2026-12-24 08:19:48 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (The expectation is the long-run average of repeated draws). The [weak law of large numbers](#thm-wlln) gives the [expectation](expectation.llms.md#def-expectation) a second reading. Draw $X_1, X_2, \ldots$ independently from the [distribution](random-variables.llms.md#def-cdf) of $X$, so that they are [IID](independence.llms.md#def-iid) with [population mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. The [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first $n$ draws then [converges in probability](#def-convergence-in-probability) to ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$: for a large $n$, the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the draws is very probably close to ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. So the expectation is the value that the average of many repeated draws settles near.
+> *Remark 1* (The expectation is the long-run average of repeated draws). The [weak law of large numbers](#thm-wlln) gives the [expectation](expectation.llms.md#def-expectation) a second reading. Draw $X_1, X_2, \ldots$ independently from the [distribution](random-variables.llms.md#def-distribution) of $X$, so that they are [IID](independence.llms.md#def-iid) with [population mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. The [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first $n$ draws then [converges in probability](#def-convergence-in-probability) to ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$: for a large $n$, the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the draws is very probably close to ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. So the expectation is the value that the average of many repeated draws settles near.
 >
 > For a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) population, the two readings agree. [The population-mean proposition](expectation.llms.md#prp-population-mean-expectation) shows that ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is the average over the whole population when $X$ is the value of one unit [chosen at random](probability-basics.llms.md#def-random-choice). Units drawn [at random](probability-basics.llms.md#def-random-choice) with replacement are IID, so the average over many draws settles near that population average.
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:19:48 (PST)
+Last modified: 2026-12-24 08:51:13 (PST)
 
 # 1 Exchanging the order of integration
 
@@ -22,7 +22,7 @@ Last modified: 2026-12-24 08:19:48 (PST)
 >
 > **Exercise 1 (Expectation of a sum, given a joint PMF)**
 >
-> Let $(X, Y)$ be [discrete](random-variables.llms.md#def-discrete-rv) with [joint probability mass function (PMF)](random-variables.llms.md#def-joint-pmf):
+> Let $(X, Y)$ be [discrete](random-variables.llms.md#def-discrete-rv) with [joint probability mass function (PMF)](joint-conditional.llms.md#def-joint-pmf):
 >
 > |         | $Y = 0$ | $Y = 1$ |
 > |:-------:|:-------:|:-------:|
@@ -170,7 +170,7 @@ Last modified: 2026-12-24 08:19:48 (PST)
 >
 >   $f_{X,Y}(x,y) = \mathbb{P}(X = x,\, Y = y)$ is the joint probability mass function (PMF), and $\int_{\mathcal{R}(X)} g(x)\,d\mu_X(x) = \sum_{x \in \mathcal{R}(X)} g(x)$.
 >
-> - **Mixed** (one continuous, one discrete): one reference measure is Lebesgue and the other is counting; $f_{X,Y}$ is the [joint density-mass function](random-variables.llms.md#def-joint-density-mass), $f_{X,Y}(x,y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$ (or $\mathbb{P}(X = x \mid Y = y)\,f_Y(y)$ if $X$ is discrete and $Y$ continuous), and the iterated integrals combine an ordinary integral with a sum. The conditional densities/PMFs here are defined the same way as in [the mixed case](expectation.llms.md#def-cond-mixed), conditioning on $Y$ instead of $X$.
+> - **Mixed** (one continuous, one discrete): one reference measure is Lebesgue and the other is counting; $f_{X,Y}$ is the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass), $f_{X,Y}(x,y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$ (or $\mathbb{P}(X = x \mid Y = y)\,f_Y(y)$ if $X$ is discrete and $Y$ continuous), and the iterated integrals combine an ordinary integral with a sum. The conditional densities/PMFs here are defined the same way as in [the mixed case](expectation.llms.md#def-cond-mixed), conditioning on $Y$ instead of $X$.
 
 > **NOTE:**
 >

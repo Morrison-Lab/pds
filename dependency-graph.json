@@ -4579,6 +4579,10 @@
    "pds/random-variables#def-random-variable"
   ],
   [
+   "pds/distributions#def-weibull",
+   "pds/survival-hazard#def-surv-fn"
+  ],
+  [
    "pds/distributions#thm-binomial-moments",
    "pds/distributions#thm-binomial-sum-bernoulli"
   ],
@@ -4797,6 +4801,10 @@
   [
    "pds/entropy#def-cross-entropy",
    "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/entropy#def-cross-entropy",
+   "pds/random-variables#def-distribution"
   ],
   [
    "pds/entropy#def-cross-entropy",
@@ -5787,6 +5795,10 @@
    "pds/fubini-tonelli#thm-fubini-tonelli-measure"
   ],
   [
+   "pds/fubini-tonelli#cor-fubini-joint",
+   "pds/joint-conditional#def-joint-density-mass"
+  ],
+  [
    "pds/gaussian-concentration#cor-normal-density-precision",
    "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
@@ -6149,6 +6161,10 @@
   [
    "pds/independence#def-cind-continuous",
    "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/independence#def-ident",
+   "pds/cumulative-distributions#def-cdf"
   ],
   [
    "pds/independence#def-iid",
@@ -6760,6 +6776,10 @@
   ],
   [
    "pds/loss-risk#def-new-observation",
+   "pds/joint-conditional#def-joint-distribution"
+  ],
+  [
+   "pds/loss-risk#def-new-observation",
    "pds/loss-risk#def-input"
   ],
   [
@@ -6924,6 +6944,10 @@
   ],
   [
    "pds/loss-risk#thm-best-predictor",
+   "pds/joint-conditional#def-jointly-distributed"
+  ],
+  [
+   "pds/loss-risk#thm-best-predictor",
    "pds/loss-risk#def-prediction-function"
   ],
   [
@@ -7064,6 +7088,10 @@
   ],
   [
    "pds/matrix-gaussian#def-matrix-gaussian",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/matrix-gaussian#def-matrix-gaussian",
    "pds/random-variables#def-distribution"
   ],
   [
@@ -7184,7 +7212,15 @@
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/multivariate-gaussian#cor-mvn-mahalanobis",
    "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/multivariate-gaussian#cor-mvn-uncorrelated-indpt",
+   "pds/joint-conditional#thm-marginal-density"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-uncorrelated-indpt",

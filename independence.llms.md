@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:19:48 (PST)
+Last modified: 2026-12-24 08:51:13 (PST)
 
 > **NOTE:**
 >
@@ -170,7 +170,7 @@ Last modified: 2026-12-24 08:19:48 (PST)
 > \end{aligned}
 > \tag{1}$$
 >
-> This [event](probability-basics.llms.md#def-event) holds $6$ of the $36$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls ([Figure 2](#fig-indpt-functions)). The first three steps work for the other three pairs of values too, with the set ${\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ for $Y_1 = 0$ and the set ${\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$ for $Y_2 = 0$. So the [joint PMF](random-variables.llms.md#def-joint-pmf) factors at every pair of values, and $Y_1 \perp\!\!\!\perp Y_2$ by [Theorem 1](#thm-indpt-pmf).
+> This [event](probability-basics.llms.md#def-event) holds $6$ of the $36$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of rolls ([Figure 2](#fig-indpt-functions)). The first three steps work for the other three pairs of values too, with the set ${\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ for $Y_1 = 0$ and the set ${\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$ for $Y_2 = 0$. So the [joint PMF](joint-conditional.llms.md#def-joint-pmf) factors at every pair of values, and $Y_1 \perp\!\!\!\perp Y_2$ by [Theorem 1](#thm-indpt-pmf).
 >
 > > **NOTE:**
 > >
@@ -277,7 +277,7 @@ Last modified: 2026-12-24 08:19:48 (PST)
 >
 > The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{Y_1 = 1, Y_2 = 2\right\}\mathclose{}}$ contains two of the $16$ equally likely [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of flips: heads, tails, heads, heads, and tails, heads, heads, heads. So $\mathbb{P}(Y_1 = 1, Y_2 = 2) = 2/16 = 1/8$.
 >
-> For the first two flips, $2$ of $4$ equally likely [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) have one head, so $\mathbb{P}(Y_1 = 1) = 1/2$. For the last two flips, $1$ of $4$ equally likely pairs has two heads, so $\mathbb{P}(Y_2 = 2) = 1/4$. Together, $\mathbb{P}(Y_1 = 1)\,\mathbb{P}(Y_2 = 2) = \tfrac{1}{2} \cdot\tfrac{1}{4} = \tfrac{1}{8}$, the same as the [joint PMF](random-variables.llms.md#def-joint-pmf) at $(1, 2)$.
+> For the first two flips, $2$ of $4$ equally likely [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) have one head, so $\mathbb{P}(Y_1 = 1) = 1/2$. For the last two flips, $1$ of $4$ equally likely pairs has two heads, so $\mathbb{P}(Y_2 = 2) = 1/4$. Together, $\mathbb{P}(Y_1 = 1)\,\mathbb{P}(Y_2 = 2) = \tfrac{1}{2} \cdot\tfrac{1}{4} = \tfrac{1}{8}$, the same as the [joint PMF](joint-conditional.llms.md#def-joint-pmf) at $(1, 2)$.
 >
 > Each of the $2$ results with $Y_1 = 1$ goes with the $1$ result with $Y_2 = 2$, so the count for the event is $2 \cdot 1$.
 
@@ -588,7 +588,7 @@ Last modified: 2026-12-24 08:19:48 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Identically distributed)** Random variables $X_1, \ldots, X_n$ are **identically distributed** if they all have the same [CDF](random-variables.llms.md#def-cdf):
+> **Definition 4 (Identically distributed)** Random variables $X_1, \ldots, X_n$ are **identically distributed** if they all have the same [CDF](cumulative-distributions.llms.md#def-cdf):
 >
 > $$\forall i\in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}, \forall x \in \mathbb{R}: \Pr(X_i \le x) = \Pr(X_1 \le x)$$
 
