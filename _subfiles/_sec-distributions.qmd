@@ -285,8 +285,6 @@ print(plot2)
 
 {{< include /pds/_subfiles/_thm-weibull.qmd >}}
 
-{{< include /pds/_subfiles/_rem-weibull-notes.qmd >}}
-
 {{< slidebreak >}}
 
 {{< include /pds/_subfiles/_thm-weibull-mean.qmd >}}
