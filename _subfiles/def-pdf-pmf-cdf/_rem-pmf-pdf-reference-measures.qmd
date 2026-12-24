@@ -12,8 +12,8 @@ which is how a PMF gives $\Pr(X \in A)$.
 Against Lebesgue measure, the Lebesgue integral of a non-negative $f$ over $[a, b]$ agrees with its Riemann integral whenever $f$ has one
 ([mds](https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums)),
 so @def-pdf gives the same values with either one.
-If the [CDF](#def-cdf) $F$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity), <!-- check-forward-crossrefs: allow: a side remark that points to the next page -->
-then $F'$ is a [Radon--Nikodym derivative](#def-density-measure)
+If the [CDF](#def-cdf) $\cdf$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity), <!-- check-forward-crossrefs: allow: a side remark that points to the next page -->
+then $\cdf'$ is a [Radon--Nikodym derivative](#def-density-measure)
 of its [distribution](#def-distribution) against Lebesgue measure
 [@billingsley1995probability, p. 423].
 So a PMF and a PDF are both [densities with respect to a measure](#def-density-measure),
