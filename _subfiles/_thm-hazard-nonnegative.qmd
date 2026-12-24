@@ -1,7 +1,7 @@
 :::{#thm-hazard-nonnegative}
 #### A hazard is non-negative
 
-If $\haz(t)$ is the [hazard function](#def-hazard) of a [continuous random variable](#def-continuous-rv) $T$ at a value $t$ with $\Pr(T \ge t) > 0$,
+If $\haz(t)$ is the [hazard function](#def-hazard) of a [continuous random variable](random-variables.qmd#def-continuous-rv) $T$ at a value $t$ with $\Pr(T \ge t) > 0$,
 then:
 
 $$\haz(t) \ge 0$$
