@@ -1,0 +1,171 @@
+:::{#exm-exp-cumhaz}
+#### Cumulative hazard function of an exponential distribution
+
+Continuing @exm-exp-haz,
+the hazard is $\haz(u) = \rate$ for $u \ge 0$ and $0$ for $u < 0$,
+so for $t \ge 0$:
+
+$$
+\ba
+\cuhaz(t)
+&= \int_{u=-\infty}^{0} 0\,du + \int_{u=0}^{t} \rate\,du
+&& \text{(split the integral at } 0 \text{)} \\
+&= 0 + \rate t
+&& \text{(integrate each piece)} \\
+&= \rate t
+&& \text{(simplify)}
+\ea
+$$
+
+and $\cuhaz(t) = 0$ for $t < 0$.
+
+:::
+
+{{< slidebreak >}}
+
+:::{#cor-cuhaz-nonneg}
+#### Cumulative hazard of a non-negative random variable
+
+If $T$ is a continuous random variable with $T \ge 0$, such as a time to event,
+then $\haz(u) = 0$ for every $u < 0$,
+and for every $t \ge 0$:
+
+$$\cuhaz(t) = \int_{u=0}^{t} \haz(u)\,du$$
+
+:::
+
+::: proof
+
+Let $u < 0$.
+Every outcome has $T(\outcome) \ge 0 > u$, so $\{T \ge u\} = \samplespace$,
+which has probability $1 > 0$, and $\haz(u)$ is defined.
+For $0 < \change \le -u$, the event $\{u \le T < u + \change\}$ is empty,
+because $u + \change \le 0$, so:
+
+$$
+\ba
+\haz(u)
+&= \lim_{\change \downarrow 0} \frac{\Pr(u \le T < u + \change \mid T \ge u)}{\change}
+&& \text{(definition of the hazard function)} \\
+&= \lim_{\change \downarrow 0} \frac{\Pr(\{u \le T < u + \change\} \cap \{T \ge u\})}{\change \cd \Pr(T \ge u)}
+&& \text{(definition of conditional probability)} \\
+&= \lim_{\change \downarrow 0} \frac{\Pr(\emptyset \cap \samplespace)}{\change \cd \Pr(\samplespace)}
+&& \text{(the two events found above)} \\
+&= \lim_{\change \downarrow 0} \frac{0}{\change \cd 1}
+&& \text{(} \emptyset \cap \samplespace = \emptyset \text{; } \Pr(\emptyset) = 0 \text{; } \Pr(\samplespace) = 1 \text{)} \\
+&= 0
+&& \text{(simplify)}
+\ea
+$$
+
+Then, for $t \ge 0$:
+
+$$
+\ba
+\cuhaz(t)
+&= \int_{u=-\infty}^{t} \haz(u)\,du
+&& \text{(definition of the cumulative hazard)} \\
+&= \int_{u=-\infty}^{0} \haz(u)\,du + \int_{u=0}^{t} \haz(u)\,du
+&& \text{(split the integral at } 0 \text{)} \\
+&= \int_{u=-\infty}^{0} 0\,du + \int_{u=0}^{t} \haz(u)\,du
+&& \text{(} \haz(u) = 0 \text{ for } u < 0 \text{)} \\
+&= \int_{u=0}^{t} \haz(u)\,du
+&& \text{(integrate)}
+\ea
+$$
+
+:::
+
+::: {.remark .notes}
+
+The form in @cor-cuhaz-nonneg, with lower limit $0$,
+is the form most survival-analysis texts use.
+
+:::
+
+{{< slidebreak >}}
+
+:::{#cor-surv-int-haz}
+#### Survival function from the cumulative hazard
+
+If $T$ is a continuous random variable
+whose density $f$ is continuous at all but finitely many points,
+then for every $t$ with $\surv(t) > 0$:
+
+$$\cuhaz(t) = -\logf{\surv(t)}$$
+
+and therefore:
+
+$$\surv(t) = \expf{-\cuhaz(t)}$$ {#eq-surv-int-haz}
+
+:::
+
+::: proof
+
+Since $\surv(t) = 1 - F(t)$ (@thm-survival-expressions-1)
+and $F$ has derivative $f$ wherever $f$ is continuous (@thm-cdf-derivative-is-density),
+$\surv$ has derivative $-f$ at those points.
+At each such $u$ with $\surv(u) > 0$:
+
+$$
+\ba
+\frac{d}{du}\paren{-\logf{\surv(u)}}
+&= -\frac{1}{\surv(u)} \cd \frac{d}{du}\surv(u)
+&& \text{(chain rule)} \\
+&= -\frac{1}{\surv(u)} \cd \paren{-f(u)}
+&& \text{(} \surv' = -f \text{)} \\
+&= \frac{f(u)}{\surv(u)}
+&& \text{(simplify)} \\
+&= \haz(u)
+&& \text{(hazard equals density over survival)}
+\ea
+$$
+
+The function $-\logf{\surv(u)}$ is continuous,
+because $\surv$ is continuous for a continuous $T$,
+and it has derivative $\haz(u)$ at all but finitely many points,
+so it is an antiderivative of $\haz$
+for the fundamental theorem of calculus.
+As $u \to -\infty$, $\surv(u) \to 1$, so $-\logf{\surv(u)} \to 0$.
+Therefore:
+
+$$
+\ba
+\cuhaz(t)
+&\eqdef \int_{u=-\infty}^{t} \haz(u)\,du
+&& \text{(definition of the cumulative hazard)} \\
+&= \sb{-\logf{\surv(u)}}_{u=-\infty}^{t}
+&& \text{(} -\log \surv \text{ is an antiderivative of } \haz \text{)} \\
+&= -\logf{\surv(t)} - 0
+&& \text{(evaluate at the bounds)} \\
+&= -\logf{\surv(t)}
+&& \text{(simplify)}
+\ea
+$$
+
+Exponentiating both sides of $-\cuhaz(t) = \logf{\surv(t)}$
+gives @eq-surv-int-haz.
+
+:::
+
+{{< slidebreak >}}
+
+:::{#exm-exp-surv-int-haz}
+#### Recovering the exponential survival function from its cumulative hazard
+
+Continuing @exm-exp-cumhaz, for $t \ge 0$:
+
+$$
+\ba
+\surv(t)
+&= \expf{-\cuhaz(t)}
+&& \text{(survival function from the cumulative hazard)} \\
+&= \expf{-\rate t}
+&& \text{(substitute } \cuhaz(t) = \rate t \text{)}
+\ea
+$$
+
+which matches the survival function computed directly
+in @exm-exp-survfn.
+
+:::
