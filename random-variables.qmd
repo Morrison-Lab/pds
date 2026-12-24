@@ -214,7 +214,7 @@ Evans and Rosenthal's free textbook [@evans2010probability] covers [random varia
 - [MATH 441, Probability](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164374)
   covers [discrete](#def-discrete-rv) and [continuous random variables](#def-continuous-rv),
   [moment generating functions](variance-covariance.qmd#def-mgf),
-  [joint distributions](joint-conditional.qmd#def-joint-distribution),
+  [joint distributions](joint-conditional.qmd#def-joint-distribution), <!-- check-forward-crossrefs: allow: a list of course topics, not a prerequisite -->
   and the [normal](#def-normal), chi-square, [gamma](distributions.qmd#def-gamma), t, and F [distributions](#def-distribution),
   with an emphasis on theory.
 :::

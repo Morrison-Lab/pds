@@ -11,7 +11,7 @@ A change of variables also moves the mode,
 because the density of a transformed variable includes a Jacobian factor.
 
 The [expectation](expectation.qmd#def-expectation) of $X$ is different:
-it depends only on the [distribution](#def-cdf) of $X$,
+it depends only on the [distribution](#def-distribution) of $X$,
 so every density of $X$ gives the same value.
 
 :::
