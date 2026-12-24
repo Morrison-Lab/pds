@@ -192,6 +192,15 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   Put that comment below the `####` title line, never above it: above it, the div renders with no title.
   Touching a subfile re-checks its old text, so expect `check-term-links` and `check-definition-equations` to flag lines you only moved.
   `check-result-definition-links` re-checks a moved result div the same way: exempt it with `<!-- check-result-definition-links: allow: reason -->` below the title line, and list it in the body.
+  Moving text into a new subfile makes every line of it new, so gha's `content-checks` workflow re-checks all of it (pds#616, pds#690).
+  In pds#690 that meant a `tbl-` label and `tbl-cap` on a table chunk (`check-table-captions`),
+  `\Predvar`, `\Outvar` and `\predvar` for X, Y and x (`check-literal-math-letters`),
+  `[text](@sds:def-id)` labels for sds links (`check-cross-site-links`),
+  a `removed-content-ok: reason` line in the PR body (`check-removed-content`),
+  and chunk options within lint-project's 80 characters.
+  `content-checks` bundles checks that no pds workflow names,
+  so before the first push run every `check-*` script in a gha clone with its `*_BASE_REF=origin/main`,
+  not only the checks the pds workflows list.
 - **A small edit to a multi-div subfile starts with a split.**
   `check-one-div-per-subfile` fails any PR that adds a line to a subfile with more than one top-level div (a proof stays with its claim).
   So a small edit to such a file goes as two stacked PRs, the mechanical split first and the edit on the split files second
