@@ -42,7 +42,8 @@ values |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-[Realizations](random-variables.qmd#def-realization) of the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv), and the observed birthweights; the dot size n counts the babies at each value
+[Realizations](random-variables.qmd#def-realization) of the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv), and the observed birthweights.
+The size of each dot shows how many babies share its value.
 :::
 
 :::
