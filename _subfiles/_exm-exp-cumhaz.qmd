@@ -34,7 +34,8 @@ cumhaz <- rate * pmax(time, 0)
 attr(time, "label") <- "Time, t"
 attr(cumhaz, "label") <- "Cumulative hazard, H(t)"
 cumhaz_data <- tibble::tibble(time, cumhaz)
-ggplot2::ggplot(cumhaz_data) +
+cumhaz_data |>
+  ggplot2::ggplot() +
   ggplot2::aes(x = time, y = cumhaz) +
   ggplot2::geom_line() +
   ggplot2::theme_bw()
