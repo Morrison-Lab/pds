@@ -2,9 +2,12 @@
 ::: {#exm-kernel-linear}
 #### A kernel of a density that rises in a straight line
 
-Let $f(x) = 2x$ for $x \in [0, 1]$, and $f(x) = 0$ otherwise.
-The function $f$ is a [density](#def-pdf), because the triangle under it has area $\frac{1}{2} \cd 1 \cd 2 = 1$.
-Let $g(x) = x$ for $x \in [0, 1]$, and $g(x) = 0$ otherwise.
+Let $f(x) = 2x$ for $x \in [0, 1]$,
+and $f(x) = 0$ otherwise.
+The function $f$ is a [density](#def-pdf),
+because the triangle under it has area $\frac{1}{2} \cd 1 \cd 2 = 1$.
+Let $g(x) = x$ for $x \in [0, 1]$,
+and $g(x) = 0$ otherwise.
 Then $g$ is a [kernel](#def-kernel) of $f$, with $c = 2$:
 
 $$
@@ -12,7 +15,8 @@ f(x) = 2 \, g(x) \quad \text{for every } x.
 $$ {#eq-exm-kernel-linear}
 
 @fig-kernel-linear shows both.
-The kernel has the shape of the density, but the area under it is $\frac{1}{2}$, not $1$.
+The kernel has the shape of the density,
+but the area under it is $\frac{1}{2}$, not $1$.
 
 ::: {#fig-kernel-linear}
 
@@ -56,6 +60,6 @@ curves |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-The [density](#def-pdf) $f(x) = 2x$ on $[0, 1]$ and its [kernel](#def-kernel) $g(x) = x$
+The [density](#def-pdf) $f(x) = 2x$ on $[0, 1]$ is twice as high as its [kernel](#def-kernel) $g(x) = x$ everywhere.
 :::
 :::

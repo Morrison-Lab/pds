@@ -3,6 +3,8 @@
 
 #### Conditional expectation function
 
+<!-- wiktionary-link: allow: the article cited here defines this function; the entry for a function in general does not -->
+
 The **conditional expectation function** $\condE{Y}{X}$ is the function
 (and hence [random variable](random-variables.qmd#def-random-variable)) of $X$ obtained by evaluating
 $g(x) \eqdef \condE{Y}{X = x}$ at $X$ [@wikipedia_conditional_expectation]:

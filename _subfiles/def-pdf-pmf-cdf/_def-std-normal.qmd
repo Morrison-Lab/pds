@@ -5,7 +5,7 @@
 The **standard normal distribution** is the [normal distribution](#def-normal)
 with mean parameter 0 and [variance](variance-covariance.qmd#def-variance) parameter 1 <!-- check-forward-crossrefs: allow: names the second parameter of the normal density, already defined on this page -->
 [@wiktionary_standard_normal_distribution].
-A [random variable](#def-random-variable) $Z$ that follows it is written:
+We denote that a [random variable](#def-random-variable) $Z$ follows it by:
 
 $$
 Z \sim \ndist{0, 1}.

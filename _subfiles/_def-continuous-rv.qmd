@@ -6,7 +6,7 @@ A [random variable](#def-random-variable) $X$ is **continuous**
 if each single value has [probability](probability-basics.qmd#def-probability) 0:
 
 $$
-\Pr(X = x) = 0 \quad \text{for every } x \in \reals.
+\Prf{X = x} = 0 \quad \text{for every } x \in \reals.
 $$ {#eq-def-continuous-rv}
 
 :::

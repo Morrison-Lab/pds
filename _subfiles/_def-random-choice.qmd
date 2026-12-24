@@ -11,6 +11,6 @@ and whose [probability measure](#def-probability) is the
 [uniform distribution](random-variables.qmd#def-uniform-set) on $S$: <!-- check-forward-crossrefs: allow: the display that follows gives the formula, and the link is for more detail -->
 
 $$
-\Pr(\text{the chosen element is in } A) = \frac{\measure(A)}{\measure(S)}, \quad A \subseteq S.
+\Prf{\text{the chosen element is in } A} = \frac{\measure(A)}{\measure(S)}, \quad A \subseteq S.
 $$ {#eq-def-random-choice}
 :::
