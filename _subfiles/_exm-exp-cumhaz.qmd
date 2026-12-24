@@ -1,0 +1,45 @@
+:::{#exm-exp-cumhaz}
+#### Cumulative hazard function of an exponential distribution
+
+Continuing @exm-exp-haz,
+the hazard is $\haz(u) = \rate$ for $u \ge 0$ and $0$ for $u < 0$,
+so for $t \ge 0$:
+
+$$
+\ba
+\cuhaz(t)
+&= \int_{u=-\infty}^{0} 0\,du + \int_{u=0}^{t} \rate\,du
+&& \text{(split the integral at } 0 \text{)} \\
+&= 0 + \rate t
+&& \text{(integrate each piece)} \\
+&= \rate t
+&& \text{(simplify)}
+\ea
+$$
+
+and $\cuhaz(t) = 0$ for $t < 0$.
+@fig-exp-cumhaz graphs this function for $\rate = 0.5$.
+
+:::{#fig-exp-cumhaz}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Line graph of the cumulative hazard against time from -2 to 6. The line is flat at 0 until time 0, then rises in a straight line to 3 at time 6."
+library(ggplot2)
+rate <- 0.5
+ggplot() +
+  geom_function(
+    fun = \(t) rate * pmax(t, 0),
+    n = 401
+  ) +
+  xlim(-2, 6) +
+  labs(x = "Time, t", y = "Cumulative hazard, H(t)") +
+  theme_bw()
+```
+
+Cumulative hazard function of an exponential distribution with rate 0.5.
+The function is $0$ until time $0$ and then increases at a constant slope of $0.5$.
+
+:::
+
+:::

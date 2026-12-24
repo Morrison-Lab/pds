@@ -48,6 +48,10 @@ format:
 
 {{< include pds/_subfiles/_def-cuhaz.qmd >}}
 
+{{< include pds/_subfiles/_exm-exp-cumhaz.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/_sec-cuhaz-after-def.qmd >}}
 
 # Conversions between the functions

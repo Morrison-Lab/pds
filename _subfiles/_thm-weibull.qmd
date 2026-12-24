@@ -6,7 +6,7 @@ If $T$ has the Weibull distribution with shape $\shape$ and rate $\rate$, then f
 $$
 \begin{aligned}
 f(t) &= \shape\rate t^{\shape-1}\text{e}^{-\rate t^\shape}\\
-\h(t) &= \shape\rate t^{\shape-1}
+\haz(t) &= \shape\rate t^{\shape-1}
 \end{aligned}
 $$
 
@@ -41,7 +41,7 @@ f(t)
 && (f = -\surv') \\
 &= \shape\rate t^{\shape-1}\text{e}^{-\rate t^\shape}
 && (\text{chain rule}) \\
-\h(t)
+\haz(t)
 &= \frac{\shape\rate t^{\shape-1}\text{e}^{-\rate t^\shape}}{\text{e}^{-\rate t^\shape}}
 && (\text{hazard is density over survival}) \\
 &= \shape\rate t^{\shape-1}

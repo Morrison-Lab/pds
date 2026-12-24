@@ -1,7 +1,7 @@
 :::{#exm-weibull}
 #### Exponential as a special case
 
-With $\shape = 1$, @thm-weibull gives $\h(t) = \rate$ and
+With $\shape = 1$, @thm-weibull gives $\haz(t) = \rate$ and
 
 $$
 \begin{aligned}
@@ -13,7 +13,7 @@ $$
 matching the exponential distribution's constant hazard
 and mean.
 With $\shape = 2$ and $\rate = 1$,
-$\h(t) = 2t$ increases with $t$,
+$\haz(t) = 2t$ increases with $t$,
 and
 
 $$

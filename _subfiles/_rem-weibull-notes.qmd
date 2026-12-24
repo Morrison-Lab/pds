@@ -1,9 +1,0 @@
-::: {.remark .notes}
-
-<!-- check-literal-math-letters: allow: this sentence names the symbols that sources use -->
-In @thm-weibull, the [hazard](survival-hazard.qmd#def-hazard) is $\haz(t)$ and the rate parameter is $\rate$.
-<!-- check-literal-math-letters: allow: this sentence names the symbols that sources use -->
-Some sources denote the hazard by $\lambda(t)$,
-so they need another symbol for one of the two.
-
-:::

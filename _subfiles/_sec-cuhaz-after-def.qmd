@@ -1,28 +1,3 @@
-:::{#exm-exp-cumhaz}
-#### Cumulative hazard function of an exponential distribution
-
-Continuing @exm-exp-haz,
-the hazard is $\haz(u) = \rate$ for $u \ge 0$ and $0$ for $u < 0$,
-so for $t \ge 0$:
-
-$$
-\ba
-\cuhaz(t)
-&= \int_{u=-\infty}^{0} 0\,du + \int_{u=0}^{t} \rate\,du
-&& \text{(split the integral at } 0 \text{)} \\
-&= 0 + \rate t
-&& \text{(integrate each piece)} \\
-&= \rate t
-&& \text{(simplify)}
-\ea
-$$
-
-and $\cuhaz(t) = 0$ for $t < 0$.
-
-:::
-
-{{< slidebreak >}}
-
 :::{#cor-cuhaz-nonneg}
 #### Cumulative hazard of a non-negative random variable
 
