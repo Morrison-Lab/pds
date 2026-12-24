@@ -1,0 +1,63 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are the gestational age and birthweight that the birthweight example names -->
+:::{#exm-cond-expectation-rv}
+
+#### The conditional expectation of birthweight given gestational age
+
+Evaluating the [conditional expectation function](#def-cond-expectation-function) of @exm-cond-expectation-function at the gestational age $X$
+gives the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv):
+
+$$
+\condE{Y}{X} = `r round(intercept, 4)` + `r round(beta, 4)`\, X,
+$$ {#eq-exm-cond-expectation-rv}
+
+a [random variable](random-variables.qmd#def-random-variable) whose value depends on which baby's gestational age we observe.
+At the `r length(ga)` observed gestational ages,
+its [realizations](random-variables.qmd#def-realization) run from `r round(min(cond_mean_obs))` g to `r round(max(cond_mean_obs))` g,
+while the observed birthweights run from `r min(wt)` g to `r max(wt)` g.
+@fig-cond-expectation-rv plots both.
+
+:::{#fig-cond-expectation-rv}
+
+```{r}
+#| label: cond-expectation-rv-plot
+#| fig-alt: >-
+#|   Scatter plot of birthweight in grams against gestational age in weeks.
+#|   Each baby has two points at its gestational age: its observed birthweight,
+#|   and the conditional mean birthweight, which lies on a rising straight line.
+#|   A gray vertical segment joins each pair.
+#| code-fold: true
+baby <- seq_along(ga)
+cond_means <- tibble::tibble(
+  baby = baby,
+  `gestational age (weeks)` = ga,
+  `birthweight (g)` = cond_mean_obs,
+  quantity = "E[Y | X]"
+)
+birthweights <- tibble::tibble(
+  baby = baby,
+  `gestational age (weeks)` = ga,
+  `birthweight (g)` = wt,
+  quantity = "Y"
+)
+values <- dplyr::bind_rows(cond_means, birthweights)
+quantity_colors <- c(`E[Y | X]` = "#0072B2", Y = "#D55E00")
+
+values |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `gestational age (weeks)`,
+    y = `birthweight (g)`,
+    color = quantity,
+    group = baby
+  ) +
+  ggplot2::geom_line(color = "gray70") +
+  ggplot2::geom_point() +
+  ggplot2::scale_color_manual(values = quantity_colors) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Realizations](random-variables.qmd#def-realization) of the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv), and the observed birthweights, against gestational age.
+A gray segment joins each baby's birthweight to the realization at its gestational age.
+:::
+
+:::
