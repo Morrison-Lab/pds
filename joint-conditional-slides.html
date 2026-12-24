@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 11:13:29 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 13:41:20 (PST)</p>
 </section><section id="sec-joint-marginal" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Joint distributions and marginalization</h2>
 <p><span id="sec-joint-conditional"></span></p>
@@ -864,13 +864,14 @@ Figure&nbsp;1: <a href="./joint-conditional.html#def-cond-pmf">Conditional PMF</
 <span id="cb4-14"><a aria-label="14"></a>x0 <span class="ot">&lt;-</span> <span class="dv">40</span></span>
 <span id="cb4-15"><a aria-label="15"></a>marg_dens_x0 <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(x0, <span class="at">mean =</span> mu_x, <span class="at">sd =</span> sigma_x)</span>
 <span id="cb4-16"><a aria-label="16"></a>cond_mean <span class="ot">&lt;-</span> intercept <span class="sc">+</span> beta <span class="sc">*</span> x0</span>
-<span id="cb4-17"><a aria-label="17"></a>cond_sd <span class="ot">&lt;-</span> sigma_y <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> rho<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb4-18"><a aria-label="18"></a>parameter_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"mu_x"</span>, <span class="st">"sigma_x"</span>, <span class="st">"mu_y"</span>, <span class="st">"sigma_y"</span>, <span class="st">"rho"</span>)</span>
-<span id="cb4-19"><a aria-label="19"></a>parameter_values <span class="ot">&lt;-</span> <span class="fu">c</span>(mu_x, sigma_x, mu_y, sigma_y, rho)</span>
-<span id="cb4-20"><a aria-label="20"></a>parameter_values <span class="sc">|&gt;</span></span>
-<span id="cb4-21"><a aria-label="21"></a>  <span class="fu">round</span>(<span class="dv">4</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-22"><a aria-label="22"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">parameter =</span> parameter_names, <span class="at">value =</span> _) <span class="sc">|&gt;</span></span>
-<span id="cb4-23"><a aria-label="23"></a>  pander<span class="sc">::</span><span class="fu">pander</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-17"><a aria-label="17"></a>cond_mean_obs <span class="ot">&lt;-</span> intercept <span class="sc">+</span> beta <span class="sc">*</span> ga</span>
+<span id="cb4-18"><a aria-label="18"></a>cond_sd <span class="ot">&lt;-</span> sigma_y <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> rho<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb4-19"><a aria-label="19"></a>parameter_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"mu_x"</span>, <span class="st">"sigma_x"</span>, <span class="st">"mu_y"</span>, <span class="st">"sigma_y"</span>, <span class="st">"rho"</span>)</span>
+<span id="cb4-20"><a aria-label="20"></a>parameter_values <span class="ot">&lt;-</span> <span class="fu">c</span>(mu_x, sigma_x, mu_y, sigma_y, rho)</span>
+<span id="cb4-21"><a aria-label="21"></a>parameter_values <span class="sc">|&gt;</span></span>
+<span id="cb4-22"><a aria-label="22"></a>  <span class="fu">round</span>(<span class="dv">4</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-23"><a aria-label="23"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">parameter =</span> parameter_names, <span class="at">value =</span> _) <span class="sc">|&gt;</span></span>
+<span id="cb4-24"><a aria-label="24"></a>  pander<span class="sc">::</span><span class="fu">pander</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <table class="caption-top" style="width:29%;">
 <colgroup>

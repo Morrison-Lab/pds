@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 11:13:29 (PST)
+Last modified: 2026-12-24 13:41:20 (PST)
 
 # 1 Joint distributions and marginalization
 
@@ -449,6 +449,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{4}$$
 > x0 <- 40
 > marg_dens_x0 <- dnorm(x0, mean = mu_x, sd = sigma_x)
 > cond_mean <- intercept + beta * x0
+> cond_mean_obs <- intercept + beta * ga
 > cond_sd <- sigma_y * sqrt(1 - rho^2)
 > parameter_names <- c("mu_x", "sigma_x", "mu_y", "sigma_y", "rho")
 > parameter_values <- c(mu_x, sigma_x, mu_y, sigma_y, rho)

@@ -1878,7 +1878,7 @@
    "kind": "cor",
    "title": "With $h(x, y) = y$, the general definition gives ${\\E{Y \\mid X = x}}$",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "pds/expectation#cor-cond-expectation-pmf-pdf",
@@ -1937,6 +1937,16 @@
    "div": "def-cond-expectation-general",
    "kind": "def",
    "title": "Conditional expectation of a function of $X$ and $Y$",
+   "external": false,
+   "position": 17
+  },
+  {
+   "id": "pds/expectation#def-cond-expectation-rv",
+   "site": "pds",
+   "page": "expectation",
+   "div": "def-cond-expectation-rv",
+   "kind": "def",
+   "title": "Conditional expectation of $Y$ given $X$",
    "external": false,
    "position": 16
   },
@@ -2018,7 +2028,7 @@
    "kind": "thm",
    "title": "Linearity of conditional expectation",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "pds/expectation#thm-cond-lotus",
@@ -2028,7 +2038,7 @@
    "kind": "thm",
    "title": "Conditional LOTUS, discrete case",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "pds/expectation#thm-cond-pull-out",
@@ -2038,7 +2048,7 @@
    "kind": "thm",
    "title": "A function of $X$ factors out of a conditional expectation given $X$",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "pds/expectation#thm-expectation-density",
@@ -5584,7 +5594,7 @@
   ],
   [
    "pds/expectation#def-cond-expectation-function",
-   "pds/random-variables#def-random-variable"
+   "pds/expectation#def-cond-expectation"
   ],
   [
    "pds/expectation#def-cond-expectation-general",
@@ -5601,6 +5611,14 @@
   [
    "pds/expectation#def-cond-expectation-general",
    "pds/joint-conditional#def-jointly-distributed"
+  ],
+  [
+   "pds/expectation#def-cond-expectation-rv",
+   "pds/expectation#def-cond-expectation-function"
+  ],
+  [
+   "pds/expectation#def-cond-expectation-rv",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/expectation#def-cond-mixed",
