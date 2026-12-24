@@ -47,7 +47,7 @@ This bound holds for every $\smallconst > 0$, so: <!-- check-term-links: allow: 
 
 $$\Prf{\Rvar = \rvar} = 0$$ {#eq-cor-cdf-absolutely-continuous-no-atom}
 
-*The [CDF](cumulative-distributions.qmd#def-cdf) has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere).*
+*The [CDF](cumulative-distributions.qmd#def-cdf) has a [derivative](@mds:def-derivative) [almost everywhere](@mds:def-almost-everywhere).*
 For each $n = 1, 2, \ldots$,
 @thm-lebesgue-ftc says that $\cdf$ has a derivative almost everywhere on $\sb{-n, n}$.
 Every real number is inside one of these [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval),

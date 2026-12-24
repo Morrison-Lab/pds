@@ -19,7 +19,7 @@ $$
 \ea
 $$
 
-The conditional PMF is a [conditional density](joint-conditional.qmd#def-cond-density) with respect to [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure),
+The conditional PMF is a [conditional density](joint-conditional.qmd#def-cond-density) with respect to [counting measure](@mds:def-counting-measure),
 and an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) against counting measure is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation),
 so @def-cond-expectation and [the integral against the conditional density](joint-conditional.qmd#thm-cond-distribution-integral) give:
 
@@ -75,7 +75,7 @@ $Y \mid X = `r x0` \sim \ndist{`r round(cond_mean, 2)`,\, `r round(cond_sd, 2)`^
 The mean of a normal distribution is its location parameter
 (@CaseBerg01),
 so integrating $y$ against this conditional density,
-as [the integral against the conditional density](joint-conditional.qmd#thm-cond-distribution-integral) allows with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), gives:
+as [the integral against the conditional density](joint-conditional.qmd#thm-cond-distribution-integral) allows with [Lebesgue measure](@mds:def-lebesgue-measure), gives:
 
 $$
 \ba
