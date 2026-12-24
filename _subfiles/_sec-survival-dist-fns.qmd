@@ -5,7 +5,7 @@ Name | Symbols | Definition
 [Probability density function (PDF)](random-variables.qmd#def-pdf) | $f(t), \p(t)$ | $f \ge 0$ with $\int_a^b f(u)\,du = \Pr(a \le T \le b)$
 [Cumulative distribution function (CDF)](cumulative-distributions.qmd#def-cdf) | $F(t)$ | $\Pr(T\leq t)$
 [Survival function](#def-surv-fn) | $\surv(t), \bar{F}(t)$ | $\Pr(T > t)$
-[Hazard function](#def-hazard) | $\haz(t), \lambda(t)$ | $\lim_{\change \downarrow 0} \condPr{t \le T < t + \change}{T \ge t} / \change$
+[Hazard function](#def-hazard) | $\haz(t), \lambda(t)$ | $\lim_{\change \downarrow 0} \condPr{t \le T < t + \change}{T \ge t} / \change$ <!-- check-double-inequalities: allow: matches the event as written in the definition of the hazard (#def-hazard) -->
 [Cumulative hazard function](#def-cuhaz) | $\cuhaz(t), \Lambda(t)$ | $\int_{u=-\infty}^t \haz(u)\,du$
 Log-hazard function | $\loghaz(t)$ | $\logf{\haz(t)}$
 
