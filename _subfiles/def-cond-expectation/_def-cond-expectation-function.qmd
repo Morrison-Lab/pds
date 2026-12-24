@@ -5,7 +5,7 @@
 
 <!-- wiktionary-link: allow: the article cited here defines this function; the entry for a function in general does not -->
 
-The **conditional expectation function** of $Y$ given $X$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$
+The **conditional expectation function** of $Y$ given $X$ is the [function](@mcs:def-function) $g$
 whose value at each $x$ is the [conditional expectation](#def-cond-expectation) of $Y$ given $X = x$
 [@wikipedia_conditional_expectation]:
 
@@ -13,7 +13,7 @@ $$
 g(x) \eqdef \condE{Y}{X = x}.
 $$ {#eq-cond-expectation-function}
 
-$\condE{Y}{X}$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [random variable](random-variables.qmd#def-random-variable) obtained by evaluating $g$ at $X$:
+$\condE{Y}{X}$ [denotes](@mcs:def-denotes) the [random variable](random-variables.qmd#def-random-variable) obtained by evaluating $g$ at $X$:
 
 $$
 \condE{Y}{X} \eqdef \evalAt{\condE{Y}{X = x}}{x = X}.
