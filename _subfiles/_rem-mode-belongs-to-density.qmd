@@ -1,6 +1,8 @@
 :::{#rem-mode-density}
 #### A mode belongs to a density, not to a random variable
 
+<!-- one-point-remark-ok: the three paragraphs make the one point in the title -->
+
 A [mode](#def-mode) is a property of a [density](#def-pdf) or [mass function](#def-pmf),
 so "the mode of $X$" is shorthand for the mode of a chosen density of $X$.
 
@@ -11,7 +13,7 @@ A change of variables also moves the mode,
 because the density of a transformed variable includes a Jacobian factor.
 
 The [expectation](expectation.qmd#def-expectation) of $X$ is different:
-it depends only on the [distribution](#def-cdf) of $X$,
+it depends only on the [distribution](#def-distribution) of $X$,
 so every density of $X$ gives the same value.
 
 :::

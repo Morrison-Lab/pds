@@ -1,0 +1,7 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome -->
+
+Every rule developed for [discrete variables](random-variables.qmd#def-discrete-rv) carries over to [continuous variables](random-variables.qmd#def-continuous-rv)
+by replacing [sums](@mds:def-summation) $\sum_{x \in \rangef{X}}$ with [integrals](@mds:def-integral) $\int_{\rangef{X}} \mathrm{d}x$.
+For example, marginalizing out $X$ from a [joint density](#def-joint-pdf) $\p(x, y)$ to find the [marginal density](#def-marginal) $\p(y)$ becomes:
+
+$$\p(y) = \int_{\rangef{X}} \p(x, y)\,\mathrm{d}x$$ {#eq-marginal-density}

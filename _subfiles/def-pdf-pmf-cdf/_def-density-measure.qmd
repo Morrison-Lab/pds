@@ -8,7 +8,7 @@ Let $\measure$ be a [measure](https://morrison-lab.github.io/mds/measures-measur
 on the [range of a random variable](#def-range) $X$, written $\rangef{X}$.
 A **density with respect to a measure** $\measure$,
 or **Radon--Nikodym derivative**,
-of the [distribution](#def-cdf) of $X$
+of the [distribution](#def-distribution) of $X$
 is a non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $f$ on $\rangef{X}$
 whose [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) against $\measure$,
 not its [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral),

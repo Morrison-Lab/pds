@@ -10,14 +10,11 @@ format:
     output-file: random-variables.docx
 ---
 
-<!-- check-page-length: allow -->
-<!-- The page is too long; pds#655 tracks splitting it. -->
-
 []{#sec-random-variables}
 
 {{< include latex-macros/macros.qmd >}}
 
-# Defining random variables
+# Random variables and their realizations {#defining-random-variables}
 
 <!-- No slidebreak here: the heading shares its slide with the def-random-variable div. -->
 
@@ -31,21 +28,143 @@ format:
 
 {{< include pds/_subfiles/_exm-realization.qmd >}}
 
-# Characteristics of probability distributions
+# Distributions of random variables {#characteristics-of-probability-distributions}
 
-<!-- No slidebreak here: the heading shares its slide with the def-pmf div. -->
+<!-- No slidebreak here: the heading shares its slide with the def-distribution div. -->
 
-{{< include pds/_subfiles/_def-pdf-pmf-cdf.qmd >}}
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_def-distribution.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_sec-joint-marginal.qmd >}}
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_def-distribution-integral.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-distribution-integral.qmd >}}
+
+# Probability mass functions
+
+<!-- No slidebreak here: the heading shares its slide with the def-pmf div. -->
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_def-pmf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-pmf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_def-bernoulli.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-bernoulli-pmf.qmd >}}
+
+# Continuous distributions and densities {#sec-continuous-distributions}
+
+<!-- No slidebreak here: the heading shares its slide with the def-pdf div. -->
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_def-pdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_def-uniform-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_def-uniform.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-pdf.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_sec-continuous-distributions.qmd >}}
 
 {{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_def-density-measure.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-density-measure.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_prp-pmf-density-counting.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-pmf-density-counting.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_rem-pmf-pdf-reference-measures.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_thm-density-not-unique.qmd >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_rem-density-not-unique.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_thm-continuous-no-density.qmd >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_rem-continuous-no-density.qmd >}}
+
+# Gaussian and exponential distributions
+
+<!-- No slidebreak here: the heading shares its slide with the def-normal div. -->
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_def-normal.qmd >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-normal.qmd >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_rem-normal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_thm-normal-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_thm-normal-moments.qmd >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_rem-normal-moments.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-normal-density-max.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-normal-density-max.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_def-std-normal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-std-normal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_def-exponential.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-exponential.qmd >}}
+
+# Kernels, normalizing constants, and modes
+
+<!-- No slidebreak here: the heading shares its slide with the def-kernel div. -->
 
 {{< include pds/_subfiles/_def-kernel.qmd >}}
 
@@ -73,7 +192,6 @@ format:
 
 {{< include pds/_subfiles/_exm-kernel-exponential.qmd >}}
 
-
 ::: {.callout-tip title="Video lecture"}
 Hutchinson's [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min)
 covers probability mass functions and probability density functions [@hutchinson_wwu_ml_videos].
@@ -86,62 +204,6 @@ and [continuous random variables](https://www.youtube.com/watch?v=xP6uYaU-E0Y) i
 following the University of Washington's CSE 312 [@fiveminuteai_probstat].
 :::
 
-# Conditional distributions
-
-<!-- No slidebreak here: the heading shares its slide with the def-cond-pmf div. -->
-
-{{< include pds/_subfiles/_cond-distributions.qmd >}}
-
-# Survival, hazard, and cumulative hazard functions {#sec-prob-haz}
-
-<!-- No slidebreak here: the heading shares its slide with the def-surv-fn div. -->
-
-{{< include pds/_subfiles/_def-surv-fn.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_def-hazard.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_thm-hazard-nonnegative.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_rem-hazard-range.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_thm-hazard-dens-surv.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_def-cuhaz.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_sec-survival-dist-fns.qmd >}}
-
-{{< slidebreak >}}
-
-::: remark
-
-For a continuous random variable $T \ge 0$
-whose density is continuous at all but finitely many points,
-the following results connect the functions in @tbl-prob-dist-fns:
-
-- @thm-survival-expressions-1
-- @thm-hazard-dens-surv
-- @cor-cuhaz-nonneg
-- @cor-surv-int-haz
-
-Each arrow in the following diagram converts one function into the next:
-
-{{< include pds/_subfiles/_surv-diagram.qmd >}}
-
-:::
-
-
 # Further reading
 
 ::: {.callout-tip title="Another explanation"}
@@ -152,7 +214,7 @@ Evans and Rosenthal's free textbook [@evans2010probability] covers [random varia
 - [MATH 441, Probability](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164374)
   covers [discrete](#def-discrete-rv) and [continuous random variables](#def-continuous-rv),
   [moment generating functions](variance-covariance.qmd#def-mgf),
-  [joint distributions](#def-joint-distribution),
+  [joint distributions](joint-conditional.qmd#def-joint-distribution), <!-- check-forward-crossrefs: allow: a list of course topics, not a prerequisite -->
   and the [normal](#def-normal), chi-square, [gamma](distributions.qmd#def-gamma), t, and F [distributions](#def-distribution),
   with an emphasis on theory.
 :::

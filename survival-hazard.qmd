@@ -1,0 +1,77 @@
+---
+title: "Survival and hazard functions"
+format:
+  html: default
+  revealjs:
+    output-file: survival-hazard-slides.html
+  pdf:
+    output-file: survival-hazard-handout.pdf
+  docx:
+    output-file: survival-hazard.docx
+---
+
+[]{#sec-survival-hazard}
+
+{{< include latex-macros/macros.qmd >}}
+
+<!-- check-page-figures: allow: the page only gathers existing divs; figures for them are tracked in pds#444 -->
+
+# Survival functions {#sec-prob-haz}
+
+<!-- No slidebreak here: the heading shares its slide with the def-surv-fn div. -->
+
+{{< include pds/_subfiles/_def-surv-fn.qmd >}}
+
+# Hazard functions
+
+<!-- No slidebreak here: the heading shares its slide with the def-hazard div. -->
+
+{{< include pds/_subfiles/_def-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-hazard-nonnegative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_rem-hazard-range.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-hazard-dens-surv.qmd >}}
+
+# Cumulative hazard functions
+
+<!-- No slidebreak here: the heading shares its slide with the def-cuhaz div. -->
+
+{{< include pds/_subfiles/_def-cuhaz.qmd >}}
+
+# Conversions between the functions
+
+<!-- No slidebreak here: the heading shares its slide with the tbl-prob-dist-fns table. -->
+
+{{< include pds/_subfiles/_sec-survival-dist-fns.qmd >}}
+
+{{< slidebreak >}}
+
+::: remark
+
+For a continuous random variable $T \ge 0$
+whose density is continuous at all but finitely many points,
+the following results connect the functions in @tbl-prob-dist-fns:
+
+- @thm-survival-expressions-1
+- @thm-hazard-dens-surv
+- @cor-cuhaz-nonneg
+- @cor-surv-int-haz
+
+Each arrow in the following diagram converts one function into the next:
+
+{{< include pds/_subfiles/_surv-diagram.qmd >}}
+
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

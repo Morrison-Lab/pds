@@ -7,7 +7,7 @@ Let $\vX$ be a [random vector](#def-random-vector) with $\ncols$ entries,
 and let $\Outvar$ be a [discrete random variable](random-variables.qmd#def-discrete-rv)
 on the same [sample space](probability-basics.qmd#def-sample-space).
 Suppose that for each value $\outvar$ with positive [probability](probability-basics.qmd#def-probability) $\P(\Outvar = \outvar)$,
-$\vX$ has a [conditional density](random-variables.qmd#def-cond-density) $\p(\vX = \vx \given \Outvar = \outvar)$,
+$\vX$ has a [conditional density](joint-conditional.qmd#def-cond-density) $\p(\vX = \vx \given \Outvar = \outvar)$,
 meaning a nonnegative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) of $\vx$
 that satisfies, for every [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $B \subseteq \reals^{\ncols}$:
 
@@ -15,7 +15,7 @@ $$
 \condPr{\vX \in B}{\Outvar = \outvar} = \int_B \p(\vX = \vx \given \Outvar = \outvar)\,d\vx
 $$ {#eq-total-prob-density-given}
 
-Then $\vX$ has a [marginal density](random-variables.qmd#def-marginal) $\p(\vX = \vx)$
+Then $\vX$ has a [marginal density](joint-conditional.qmd#def-marginal) $\p(\vX = \vx)$
 with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) on $\reals^{\ncols}$,
 which is the [product](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure)
 of $\ncols$ copies of Lebesgue measure on $\reals$.
