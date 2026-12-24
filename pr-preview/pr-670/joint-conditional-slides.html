@@ -367,7 +367,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 19:40:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 20:40:45 (PST)</p>
 </section><section id="sec-joint-marginal" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Joint distributions and marginalization</h2>
 <p><span id="sec-joint-conditional"></span></p>
@@ -724,7 +724,7 @@ Table&nbsp;1: Joint distribution of a meteorite strike (<span class="math inline
 \]</span></span></p>
 <p>Given that you are having a bad day, the probability of a meteorite hit is roughly 1 in 100,000. Bad days are common (<span class="math inline">\(\mathbb{P}(d=0) = 0.1\)</span>), so having one is very weak evidence that an astronomical rarity occurred.</p>
 </div>
-</section><section class="slide level2"><p>Every rule developed for discrete variables carries over to continuous variables by replacing sums <span class="math inline">\(\sum_{x \in \mathcal{R}(X)}\)</span> with integrals <span class="math inline">\(\int_{\mathcal{R}(X)} \mathrm{d}x\)</span>. For example, marginalizing out <span class="math inline">\(X\)</span> from a joint density <span class="math inline">\(\mathbb{p}(x, y)\)</span> to find the marginal density <span class="math inline">\(\mathbb{p}(y)\)</span> becomes:</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome --><p>Every rule developed for <a href="./random-variables.html#def-discrete-rv">discrete variables</a> carries over to <a href="./random-variables.html#def-continuous-rv">continuous variables</a> by replacing <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sums</a> <span class="math inline">\(\sum_{x \in \mathcal{R}(X)}\)</span> with <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integrals</a> <span class="math inline">\(\int_{\mathcal{R}(X)} \mathrm{d}x\)</span>. For example, marginalizing out <span class="math inline">\(X\)</span> from a <a href="#/def-joint-pdf">joint density</a> <span class="math inline">\(\mathbb{p}(x, y)\)</span> to find the <a href="#/def-marginal">marginal density</a> <span class="math inline">\(\mathbb{p}(y)\)</span> becomes:</p>
 <p><span id="eqn-136d5ff8" class="equation-anchor-auto"><span class="math display">\[\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x\]</span></span></p>
 </section><section id="conditional-distributions" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Conditional distributions</h2>

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 19:40:23 (PST)
+Last modified: 2026-12-23 20:40:45 (PST)
 
 # 1 Joint distributions and marginalization
 
@@ -310,7 +310,7 @@ The resulting distributions $\mathbb{P}(x)$ and $\mathbb{P}(y)$ are the **margin
 >
 > Given that you are having a bad day, the probability of a meteorite hit is roughly 1 in 100,000. Bad days are common ($\mathbb{P}(d=0) = 0.1$), so having one is very weak evidence that an astronomical rarity occurred.
 
-Every rule developed for discrete variables carries over to continuous variables by replacing sums $\sum_{x \in \mathcal{R}(X)}$ with integrals $\int_{\mathcal{R}(X)} \mathrm{d}x$. For example, marginalizing out $X$ from a joint density $\mathbb{p}(x, y)$ to find the marginal density $\mathbb{p}(y)$ becomes:
+Every rule developed for [discrete variables](random-variables.llms.md#def-discrete-rv) carries over to [continuous variables](random-variables.llms.md#def-continuous-rv) by replacing [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $\sum_{x \in \mathcal{R}(X)}$ with [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) $\int_{\mathcal{R}(X)} \mathrm{d}x$. For example, marginalizing out $X$ from a [joint density](#def-joint-pdf) $\mathbb{p}(x, y)$ to find the [marginal density](#def-marginal) $\mathbb{p}(y)$ becomes:
 
 $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x$$
 
