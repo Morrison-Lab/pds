@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 13:41:20 (PST)
+Last modified: 2026-12-24 14:32:37 (PST)
 
 # 1 Survival functions
 
@@ -408,7 +408,7 @@ Last modified: 2026-12-24 13:41:20 (PST)
 > | [Probability density function (PDF)](random-variables.llms.md#def-pdf) | $f(t), \mathbb{p}(t)$ | $f \ge 0$ with $\int_a^b f(u)\,du = \Pr(a \le T \le b)$ |
 > | [Cumulative distribution function (CDF)](cumulative-distributions.llms.md#def-cdf) | $F(t)$ | $\Pr(T\leq t)$ |
 > | [Survival function](#def-surv-fn) | $\mathbb{S}(t), \bar{F}(t)$ | $\Pr(T > t)$ |
-> | [Hazard function](#def-hazard) | ${\mathbb{h}}(t), \lambda(t)$ | $\lim_{\Delta\downarrow 0} \Pr(t \le T < t + \Delta\mid T \ge t) / \Delta$ |
+> | [Hazard function](#def-hazard) | ${\mathbb{h}}(t), \lambda(t)$ | $\lim_{\Delta\downarrow 0} {{\Pr\mathopen{}\left(t \le T < t + \Delta \mid T \ge t\right)\mathclose{}}} / \Delta$ |
 > | [Cumulative hazard function](#def-cuhaz) | ${\mathbb{H}}(t), \Lambda(t)$ | $\int_{u=-\infty}^t {\mathbb{h}}(u)\,du$ |
 > | Log-hazard function | $\eta(t)$ | ${\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}}$ |
 >

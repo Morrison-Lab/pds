@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 13:41:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 14:32:37 (PST)</p>
 </section><section id="sec-prob-haz" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Survival functions</h2>
 <p><span id="sec-survival-hazard"></span></p>
@@ -785,7 +785,9 @@ Table&nbsp;1: Probability distribution functions of a continuous random variable
 <tr class="even">
 <td style="text-align: left;"><a href="#/def-hazard">Hazard function</a></td>
 <td><span class="math inline">\({\mathbb{h}}(t), \lambda(t)\)</span></td>
-<td><span class="math inline">\(\lim_{\Delta\downarrow 0} \Pr(t \le T &lt; t + \Delta\mid T \ge t) / \Delta\)</span></td>
+<td>
+<span class="math inline">\(\lim_{\Delta\downarrow 0} {{\Pr\mathopen{}\left(t \le T &lt; t + \Delta \mid T \ge t\right)\mathclose{}}} / \Delta\)</span> <!-- check-double-inequalities: allow: matches the event as written in the definition of the hazard (#def-hazard) -->
+</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="#/def-cuhaz">Cumulative hazard function</a></td>
