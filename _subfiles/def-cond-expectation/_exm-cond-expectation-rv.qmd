@@ -20,30 +20,44 @@ while the observed birthweights run from `r min(wt)` g to `r max(wt)` g.
 
 ```{r}
 #| label: cond-expectation-rv-plot
-#| fig-height: 3
 #| fig-alt: >-
-#|   Two rows of dots on a birthweight axis in grams. The top row, the observed
-#|   birthweights, spreads wider than the bottom row, the conditional mean
-#|   birthweight at each observed gestational age; larger dots mark values
-#|   shared by more babies.
+#|   Scatter plot of birthweight in grams against gestational age in weeks.
+#|   Each baby has two points at its gestational age: its observed birthweight,
+#|   and the conditional mean birthweight, which lies on a rising straight line.
+#|   A grey vertical segment joins each pair.
 #| code-fold: true
+baby <- seq_along(ga)
 cond_means <- tibble::tibble(
-  quantity = "E[Y | X]",
-  `birthweight (g)` = cond_mean_obs
+  baby = baby,
+  `gestational age (weeks)` = ga,
+  `birthweight (g)` = cond_mean_obs,
+  quantity = "E[Y | X]"
 )
-birthweights <- tibble::tibble(quantity = "Y", `birthweight (g)` = wt)
+birthweights <- tibble::tibble(
+  baby = baby,
+  `gestational age (weeks)` = ga,
+  `birthweight (g)` = wt,
+  quantity = "Y"
+)
 values <- dplyr::bind_rows(cond_means, birthweights)
+quantity_colors <- c(`E[Y | X]` = "#0072B2", Y = "#D55E00")
 
 values |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = `birthweight (g)`, y = quantity) +
-  ggplot2::geom_count(color = "#0072B2") +
-  ggplot2::labs(y = NULL) +
+  ggplot2::aes(
+    x = `gestational age (weeks)`,
+    y = `birthweight (g)`,
+    color = quantity,
+    group = baby
+  ) +
+  ggplot2::geom_line(color = "grey70") +
+  ggplot2::geom_point() +
+  ggplot2::scale_color_manual(values = quantity_colors) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-[Realizations](random-variables.qmd#def-realization) of the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv), and the observed birthweights.
-The size of each dot shows how many babies share its value.
+[Realizations](random-variables.qmd#def-realization) of the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv), and the observed birthweights, against gestational age.
+A grey segment joins each baby's birthweight to the realization at its gestational age.
 :::
 
 :::

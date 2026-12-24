@@ -5,12 +5,12 @@
 
 <!-- wiktionary-link: allow: the article cited here defines this function; the entry for a function in general does not -->
 
-The **conditional expectation function** of $Y$ given $X$ is the [function](@mcs:def-function) $\truemean$
+The **conditional expectation function** of $Y$ given $X$ is the [function](@mcs:def-function) $\truemean_{Y \given X}$
 whose value at each $x$ is the [conditional expectation of $Y$ given $X = x$](#def-cond-expectation)
 [@wikipedia_conditional_expectation]:
 
 $$
-\truemeanf{x} \eqdef \condE{Y}{X = x}.
+\truemeansubf{Y \given X}{x} \eqdef \condE{Y}{X = x}.
 $$ {#eq-cond-expectation-function}
 
 :::

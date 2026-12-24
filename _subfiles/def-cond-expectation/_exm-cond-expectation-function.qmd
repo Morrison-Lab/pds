@@ -11,7 +11,7 @@ gives the conditional expectation function directly:
 
 $$
 \ba
-\truemeanf{x} &= \mean_Y + \corpar\frac{\sdpar_Y}{\sdpar_X}(x-\mean_X)
+\truemeansubf{Y \given X}{x} &= \mean_Y + \corpar\frac{\sdpar_Y}{\sdpar_X}(x-\mean_X)
 \\&= `r round(intercept, 4)` + `r round(beta, 4)`\, x
 \ea
 $$ {#eq-exm-cond-expectation-function}
@@ -23,7 +23,7 @@ is what makes the bivariate-normal conditional mean linear in $x$).
 As a check, evaluating at $x = `r x0`$ recovers @exm-cond-expectation's result:
 
 $$
-\truemeanf{`r x0`} = `r round(intercept, 4)` + `r round(beta, 4)` \times `r x0` = `r round(intercept + beta*x0, 2)` \text{ g}
+\truemeansubf{Y \given X}{`r x0`} = `r round(intercept, 4)` + `r round(beta, 4)` \times `r x0` = `r round(intercept + beta*x0, 2)` \text{ g}
 $$ {#eq-exm-cond-expectation-function-check}
 
 @fig-cond-expectation-function plots this [conditional expectation function](#def-cond-expectation-function) over the data.

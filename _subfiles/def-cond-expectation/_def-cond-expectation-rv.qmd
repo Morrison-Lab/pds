@@ -4,12 +4,12 @@
 #### Conditional expectation of $Y$ given $X$
 
 The **conditional expectation of $Y$ given $X$** is the [random variable](random-variables.qmd#def-random-variable)
-obtained by evaluating the [conditional expectation function](#def-cond-expectation-function) $\truemean$ at $X$
+obtained by evaluating the [conditional expectation function](#def-cond-expectation-function) $\truemean_{Y \given X}$ at $X$
 [@wikipedia_conditional_expectation].
 $\condE{Y}{X}$ [denotes](@mcs:def-denotes) this random variable:
 
 $$
-\condE{Y}{X} \eqdef \evalAt{\condE{Y}{X = x}}{x = X}.
+\condE{Y}{X} \eqdef \truemeansubf{Y \given X}{X}.
 $$ {#eq-def-cond-expectation-rv}
 
 :::
