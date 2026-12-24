@@ -26,6 +26,14 @@
 
 {{< slidebreak >}}
 
+{{< include /pds/_subfiles/def-cond-expectation/_def-cond-expectation-rv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-cond-expectation/_exm-cond-expectation-rv.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /pds/_subfiles/def-cond-expectation/_def-cond-expectation-general.qmd >}}
 
 {{< slidebreak >}}

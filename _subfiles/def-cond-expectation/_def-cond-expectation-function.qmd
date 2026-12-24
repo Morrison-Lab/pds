@@ -13,10 +13,4 @@ $$
 g(x) \eqdef \condE{Y}{X = x}.
 $$ {#eq-cond-expectation-function}
 
-$\condE{Y}{X}$ [denotes](@mcs:def-denotes) the [random variable](random-variables.qmd#def-random-variable) obtained by evaluating $g$ at $X$:
-
-$$
-\condE{Y}{X} \eqdef \evalAt{\condE{Y}{X = x}}{x = X}.
-$$ {#eq-def-cond-expectation-function}
-
 :::

@@ -1,0 +1,48 @@
+:::{#exm-cond-expectation-rv}
+
+#### The conditional expectation of birthweight given gestational age
+
+In the birthweight model of @exm-cond-expectation-function,
+the [conditional expectation function](#def-cond-expectation-function) is $g(x) = `r round(intercept, 4)` + `r round(beta, 4)`\, x$.
+Evaluating $g$ at the gestational age $X$ gives the [conditional expectation of $Y$ given $X$](#def-cond-expectation-rv):
+
+$$
+\condE{Y}{X} = `r round(intercept, 4)` + `r round(beta, 4)`\, X,
+$$ {#eq-exm-cond-expectation-rv}
+
+a [random variable](random-variables.qmd#def-random-variable) whose value depends on which baby's gestational age we observe.
+At the `r length(ga)` observed gestational ages,
+its [realizations](random-variables.qmd#def-realization) run from `r round(min(cond_mean_obs))` g to `r round(max(cond_mean_obs))` g,
+while the observed birthweights run from `r min(wt)` g to `r max(wt)` g.
+@fig-cond-expectation-rv shows both sets of values.
+
+:::{#fig-cond-expectation-rv}
+
+```{r}
+#| label: cond-expectation-rv-plot
+#| fig-height: 3
+#| fig-alt: >-
+#|   Two rows of dots on a birthweight axis in grams. The top row, the observed
+#|   birthweights, spreads wider than the bottom row, the conditional mean
+#|   birthweight at each observed gestational age; larger dots mark values
+#|   shared by more babies.
+#| code-fold: true
+cond_means <- tibble::tibble(
+  quantity = "E[Y | X]",
+  `birthweight (g)` = cond_mean_obs
+)
+birthweights <- tibble::tibble(quantity = "Y", `birthweight (g)` = wt)
+values <- dplyr::bind_rows(cond_means, birthweights)
+
+values |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `birthweight (g)`, y = quantity) +
+  ggplot2::geom_count(color = "#0072B2") +
+  ggplot2::labs(y = NULL, size = "babies") +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Realizations of the conditional expectation of birthweight given gestational age, and the observed birthweights
+:::
+
+:::
