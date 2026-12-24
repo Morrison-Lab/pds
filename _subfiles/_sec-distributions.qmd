@@ -73,6 +73,7 @@
 ```{r}
 #| label: fig-pois-pmf
 #| fig-cap: "Poisson PMFs, by mean parameter $\\mu$"
+#| fig-alt: "Six panels, one for each mean 0.5, 1, 2, 5, 10 and 20, each with vertical segments giving the probability of each count x from 0 to 30. For small means the mass sits at the lowest counts; as the mean grows, the peak moves right and the distribution spreads out and flattens."
 #| code-fold: true
 
 pois_dists <-
@@ -114,6 +115,7 @@ print(plot1)
 ```{r}
 #| label: fig-pois-cdfs
 #| fig-cap: "Poisson CDFs"
+#| fig-alt: "Six step functions on one set of axes, one for each mean 0.5, 1, 2, 5, 10 and 20, each rising to 1 as x goes from 0 to 30. The larger the mean, the lower its step function starts at x = 0 and the farther right and more gradually it rises."
 #| code-fold: true
 
 plot2 <-
