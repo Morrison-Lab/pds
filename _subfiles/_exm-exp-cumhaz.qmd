@@ -29,13 +29,17 @@ and $\cuhaz(t) = 0$ for $t < 0$.
 #|   The line is flat at 0 until time 0,
 #|   then rises in a straight line to 3 at time 6.
 rate <- 0.5
-ggplot2::ggplot() +
-  ggplot2::geom_function(
-    fun = \(t) rate * pmax(t, 0),
-    n = 401
-  ) +
-  ggplot2::xlim(-2, 6) +
-  ggplot2::labs(x = "Time, t", y = "Cumulative hazard, H(t)") +
+times <- seq(-2, 6, by = 0.02)
+cumhaz_data <- data.frame(
+  time = structure(times, label = "Time, t"),
+  cumhaz = structure(
+    rate * pmax(times, 0),
+    label = "Cumulative hazard, H(t)"
+  )
+)
+ggplot2::ggplot(cumhaz_data) +
+  ggplot2::aes(x = time, y = cumhaz) +
+  ggplot2::geom_line() +
   ggplot2::theme_bw()
 ```
 
