@@ -3,6 +3,7 @@
 
 <!-- no-figure: reading off a sub-block of one 3 x 3 matrix; nothing to plot -->
 
+<!-- check-literal-math-letters: allow: X is a generic random vector here, not a predictor -->
 Let $\vX = \tp{(X_1, X_2, X_3)}$ have the [multivariate Gaussian distribution](#def-mvn)
 with $\E{\vX} = \matr{0}$ and
 

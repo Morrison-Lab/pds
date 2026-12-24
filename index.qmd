@@ -59,7 +59,7 @@ Some key results are listed here, organized by topic:
   the [concentration matrix](variance-covariance.qmd#def-precision-matrix)
   and [partial correlation](gaussian-concentration.qmd#def-partial-correlation)
 - [Matrix Gaussian distribution](matrix-gaussian.qmd): <!-- check-title-references: allow -->
-  the [definition](matrix-gaussian.qmd#def-matrix-gaussian) and [independent](independence.qmd#def-indpt) rows
+  the [definition](matrix-gaussian.qmd#def-matrix-gaussian) and [when its rows are independent](matrix-gaussian.qmd#thm-matrix-gaussian-indpt-rows)
 - [Limit theorems](limit-theorems.qmd):
   the Central Limit Theorem
 
