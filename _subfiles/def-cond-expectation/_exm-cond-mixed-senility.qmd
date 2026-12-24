@@ -1,0 +1,103 @@
+:::{#exm-cond-mixed-senility}
+
+#### Conditional expectation of a discrete variable given a continuous one
+
+The `senility` dataset in the `dobson` package
+(@dobson4e, Table 7.8)
+records, for 54 elderly people,
+a WAIS (Wechsler Adult Intelligence Scale) score
+and whether symptoms of senility were present.
+Let $\Predvar$ be WAIS score and $\Outvar$ indicate senility symptoms.
+
+```{r}
+#| label: tbl-senility-coefs
+#| tbl-cap: Fitted coefficients for senility symptoms by WAIS score
+#| code-fold: true
+senility_fit <- glm(s ~ x, data = dobson::senility, family = binomial)
+senility_coefs <- coef(senility_fit)
+b0 <- senility_coefs[["(Intercept)"]]
+b1 <- senility_coefs[["x"]]
+pander::pander(senility_coefs)
+```
+
+Modeling $\condPr{\Outvar = 1}{\Predvar = \predvar}$ with the [fitted](@sds:def-fitted-model) [logistic regression](@sds:def-logistic-regression):
+
+$$\logit \condPr{\Outvar = 1}{\Predvar = \predvar} = `r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, \predvar$$ {#eq-cond-mixed-senility-logit}
+
+By the [discrete](random-variables.qmd#def-discrete-rv) case of @cor-cond-expectation-pmf-pdf,
+since $\Outvar$ given $\Predvar = \predvar$ is [Bernoulli](random-variables.qmd#def-bernoulli):
+
+$$
+\ba
+\condE{\Outvar}{\Predvar = \predvar} &= 0 \cd \condPr{\Outvar = 0}{\Predvar = \predvar} + 1 \cd \condPr{\Outvar = 1}{\Predvar = \predvar}
+&& \text{(conditional expectation of a discrete } \Outvar \text{)}
+\\&= \condPr{\Outvar = 1}{\Predvar = \predvar}
+&& \text{(simplify)}
+\\&= \frac{1}{1 + \e{-(`r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, \predvar)}}
+&& \text{(invert the logit)}
+\ea
+$$ {#eq-cond-mixed-senility}
+
+```{r}
+#| code-fold: true
+marked_scores <- tibble::tribble(~x, 10, 15)
+marked_probs <- predict(
+  senility_fit,
+  newdata = marked_scores,
+  type = "response"
+)
+senility_p10 <- marked_probs[[1]]
+senility_p15 <- marked_probs[[2]]
+```
+
+At $\predvar = 10$: $\condE{\Outvar}{\Predvar = 10} = `r round(senility_p10, 2)`$.
+At $\predvar = 15$: $\condE{\Outvar}{\Predvar = 15} = `r round(senility_p15, 2)`$ ---
+a lower WAIS score is associated with higher predicted probability
+of senility symptoms.
+
+@fig-cond-mixed-senility plots this [conditional expectation](#def-cond-expectation)
+as a function of the WAIS score.
+
+:::{#fig-cond-mixed-senility}
+
+```{r}
+#| label: cond-mixed-senility-plot
+#| fig-alt: >-
+#|   A falling S-shaped curve over the observed responses, which sit at 0 or 1,
+#|   with the points at WAIS scores 10 and 15 marked on the curve.
+#| code-fold: true
+score_min <- min(dobson::senility[["x"]])
+score_max <- max(dobson::senility[["x"]])
+score_grid <- seq(score_min, score_max, length.out = 100)
+wais <- tibble::tibble(x = score_grid)
+fitted_prob <- predict(senility_fit, newdata = wais, type = "response")
+fitted_curve <- tibble::tibble(
+  `WAIS score x` = wais[["x"]],
+  `Probability of symptoms, P(Y = 1 | X = x)` = fitted_prob
+)
+observed <- dplyr::rename(
+  dobson::senility,
+  `WAIS score x` = x,
+  `Probability of symptoms, P(Y = 1 | X = x)` = s
+)
+marked <- dplyr::tribble(
+  ~`WAIS score x`, ~`Probability of symptoms, P(Y = 1 | X = x)`,
+  10, senility_p10,
+  15, senility_p15
+)
+
+fitted_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `WAIS score x`,
+    y = `Probability of symptoms, P(Y = 1 | X = x)`
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(data = observed, alpha = 0.3) +
+  ggplot2::geom_point(data = marked, shape = 18, size = 5, color = "#D55E00")
+```
+
+Fitted [probability](probability-basics.qmd#def-probability) of senility symptoms by WAIS score
+:::
+
+:::
