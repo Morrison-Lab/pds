@@ -38,11 +38,11 @@ values |>
   ggplot2::ggplot() +
   ggplot2::aes(x = `birthweight (g)`, y = quantity) +
   ggplot2::geom_count(color = "#0072B2") +
-  ggplot2::labs(y = NULL, size = "babies") +
+  ggplot2::labs(y = NULL) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-[Realizations](random-variables.qmd#def-realization) of the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv), and the observed birthweights
+[Realizations](random-variables.qmd#def-realization) of the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv), and the observed birthweights; the dot size n counts the babies at each value
 :::
 
 :::
