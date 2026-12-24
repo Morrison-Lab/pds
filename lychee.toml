@@ -45,11 +45,6 @@ exclude = [
   # YouTube refuses CI runners' requests with an HTTP/2 protocol error on
   # some runs (pds#545, twice on 2026-11-30); the links work in a browser.
   "https://www.youtube.com/.*",
-  # Temporary (pds#458): courses.cs.washington.edu has returned HTTP 503
-  # for 9+ hours, so the host is down, not the link.
-  # The Internet Archive has a 2026-10-14 snapshot of the page.
-  # Remove this exclusion when the host is back.
-  "https://courses.cs.washington.edu/courses/cse312/20su/.*",
   # Not a link: the data-json attribute of the joined tree in dependency-tree.qmd,
   # a comma-separated list of graph files that lychee reads as one URL (as in mds).
   "^https://morrison-lab\\.github\\.io/mcs/dependency-graph\\.json,https://morrison-lab\\.github\\.io/mds/dependency-graph\\.json,dependency-graph\\.json$",
