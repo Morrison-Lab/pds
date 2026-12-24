@@ -7,7 +7,7 @@ and let $\colcov$ be a $\ncols \times \ncols$
 [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
 Then $\Rmat \sim \dMNf{\meanmat, \idmat_{\nrows}, \colcov}$
 exactly when $\vX_1, \ldots, \vX_{\nrows}$ are [independent](independence.qmd#def-indpt)
-and each row has a [multivariate Gaussian distribution](#def-mvn), with the parameters below:
+and each row has a [multivariate Gaussian distribution](multivariate-gaussian.qmd#def-mvn), with the parameters below:
 
 $$
 \vX_1 \sim \Normal_{\ncols}\paren{\vecf{\mean}_1, \colcov},
@@ -77,7 +77,7 @@ $$
 \ea
 $$ {#eq-matrix-gaussian-product-of-rows}
 
-By @eq-mvn-density-expanded,
+By @cor-mvn-mahalanobis,
 the first factor is the [density](random-variables.qmd#def-pdf) of $\Normal_{\ncols}\paren{\vecf{\mean}_1, \colcov}$ at $\vx_1$,
 and so on for each row.
 So the density of $\dMNf{\meanmat, \idmat_{\nrows}, \colcov}$

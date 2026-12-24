@@ -1,7 +1,7 @@
 :::{#def-conditional-precision}
 #### Conditional precision
 
-Let $\vX$ be a $p \times 1$ [multivariate Gaussian](#def-mvn) vector,
+Let $\vX$ be a $p \times 1$ [multivariate Gaussian](multivariate-gaussian.qmd#def-mvn) vector,
 and let $\vX_{-i}$ be $\vX$ without its $i$th element.
 The **conditional precision** of $X_i$ given $\vX_{-i} = \vx_{-i}$
 is the [precision](variance-covariance.qmd#def-precision) computed from the [conditional variance](variance-covariance.qmd#def-cond-variance) of $X_i$ given $\vX_{-i} = \vx_{-i}$:

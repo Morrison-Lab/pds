@@ -10,14 +10,75 @@ format:
     output-file: multivariate-gaussian.docx
 ---
 
-<!-- check-page-length: allow -->
-<!-- The page is too long; pds#656 tracks splitting it. -->
-
 {{< include latex-macros/macros.qmd >}}
 
-[]{#sec-mvn}
+# Definition and density {#sec-mvn}
 
-{{< include pds/_subfiles/_sec-mvn.qmd >}}
+{{< include pds/_subfiles/_rem-mahalanobis-notes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_def-mvn.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-mvn-bivariate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_rem-mvn-notes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-mvn-density-integral.qmd >}}
+
+# Mean, variance, and the univariate case {#sec-mvn-moments}
+
+{{< include pds/_subfiles/_thm-mvn-moments.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_rem-mvn-moments-notes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-mvn-univariate.qmd >}}
+
+# Density contours {#sec-mvn-contours}
+
+{{< include pds/_subfiles/_cor-mvn-mahalanobis.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-mvn-density-mahalanobis.qmd >}}
+
+# Independence of uncorrelated components {#sec-mvn-independence}
+
+{{< include pds/_subfiles/_thm-mvn-diagonal-indpt.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_cor-mvn-uncorrelated-indpt.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_rem-mvn-uncorrelated-notes.qmd >}}
+
+# Conditional and marginal distributions {#sec-mvn-conditional}
+
+{{< include pds/_subfiles/_thm-mvn-conditional.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-mvn-conditional.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-mvn-marginal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-mvn-marginal.qmd >}}
 
 # References {.unnumbered}
 

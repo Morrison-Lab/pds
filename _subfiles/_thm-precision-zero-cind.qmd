@@ -1,7 +1,7 @@
 :::{#thm-precision-zero-cind}
 #### An off-diagonal element of the concentration matrix is zero exactly when two elements are conditionally independent
 
-Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ be a [Gaussian](#def-mvn) vector with at least two elements ($p \ge 2$),
+Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ be a [Gaussian](multivariate-gaussian.qmd#def-mvn) vector with at least two elements ($p \ge 2$),
 and let $i$ and $j$ be two different indices ($i \ne j$).
 The $(i, j)$ element of the [concentration matrix](variance-covariance.qmd#def-precision-matrix) $\concmat(\vX)$ is zero
 [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $X_i$ and $X_j$ are [conditionally independent given the continuous random vector](independence.qmd#def-cind-continuous) $\vX_{-ij}$,

@@ -21,7 +21,7 @@ $$
 \pf{\vzero}
 &= \powf{\frac{1}{0.36 \tau^2}}{1/2}
 \ef{0}
-&& \text{(substitute into the multivariate normal density)} \\
+&& \text{(multivariate Gaussian density)} \\
 &= \frac{1}{0.6 \tau}
 && \text{(simplify)} \\
 &= \frac{1}{0.6 \cd 2\pi}

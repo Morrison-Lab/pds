@@ -1,0 +1,42 @@
+---
+title: "The matrix Gaussian distribution"
+format:
+  html: default
+  revealjs:
+    output-file: matrix-gaussian-slides.html
+  pdf:
+    output-file: matrix-gaussian-handout.pdf
+  docx:
+    output-file: matrix-gaussian.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Definition {#sec-matrix-gaussian}
+
+{{< include pds/_subfiles/_def-matrix-gaussian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-matrix-gaussian-one-column.qmd >}}
+
+# Independent rows {#sec-matrix-gaussian-rows}
+
+{{< include pds/_subfiles/_exr-matrix-gaussian-rows.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_sol-matrix-gaussian-rows.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-matrix-gaussian-indpt-rows.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-matrix-gaussian-indpt-rows.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

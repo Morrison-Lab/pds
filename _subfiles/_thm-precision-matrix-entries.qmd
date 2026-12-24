@@ -1,7 +1,7 @@
 :::{#thm-precision-matrix-entries}
 #### A Gaussian vector's concentration matrix holds its conditional precisions and coprecisions
 
-If $\vX$ has the [multivariate Gaussian distribution](#def-mvn) $\Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
+If $\vX$ has the [multivariate Gaussian distribution](multivariate-gaussian.qmd#def-mvn) $\Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
 then the $i$th [diagonal](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) element of its [concentration matrix](variance-covariance.qmd#def-precision-matrix) $\concmat(\vX)$ is the [conditional precision](#def-conditional-precision) of $X_i$ given $\vX_{-i}$,
 
 $$

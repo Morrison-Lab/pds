@@ -73,6 +73,8 @@ website:
         menu:
           - distributions.qmd
           - multivariate-gaussian.qmd
+          - gaussian-concentration.qmd
+          - matrix-gaussian.qmd
           - limit-theorems.qmd
       - text: "Overview"
         menu:
@@ -116,6 +118,8 @@ website:
         contents:
           - distributions.qmd
           - multivariate-gaussian.qmd
+          - gaussian-concentration.qmd
+          - matrix-gaussian.qmd
           - limit-theorems.qmd
       - section: "Overview"
         contents:

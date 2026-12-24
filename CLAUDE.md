@@ -19,7 +19,8 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
     `random-variables.qmd`, `absolute-continuity.qmd`, `independence.qmd`
   - Moments: `expectation.qmd`, `fubini-tonelli.qmd`, `entropy.qmd`, `variance-covariance.qmd`,
     `loss-risk.qmd`
-  - Distributions: `distributions.qmd`, `multivariate-gaussian.qmd`, `limit-theorems.qmd`
+  - Distributions: `distributions.qmd`, `multivariate-gaussian.qmd`,
+    `gaussian-concentration.qmd`, `matrix-gaussian.qmd`, `limit-theorems.qmd`
 
   The navbar's `left` menus mirror the sidebar's `contents` one-for-one, so
   a page added, renamed, or moved must be edited in both.
@@ -118,6 +119,9 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   turns a citation (`@id`) or a link (`[text](#id)`, `[text](page.qmd#id)`) into a link to the page that holds the id,
   so a div can move to another page without a change to the text that cites it.
   Write `[text](page.qmd#id)` with the right page in new text all the same, because gha's checks read the source.
+  Its `cross-site-xrefs.lua` filter does the same for another lab site:
+  it turns `[text](@lads:def-mahalanobis)` into a link to the page of lads that holds the id.
+  `check-cross-site-links` refuses the full address of such a page in a new line, so write the label.
   Do not edit `_extensions/Morrison-Lab/qwx/` here: fix the filter in qwx, then run `quarto update Morrison-Lab/qwx`.
   When moving a section, repoint links by id with a script, not by hand:
   map each page's ids from its include tree,
