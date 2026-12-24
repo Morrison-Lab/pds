@@ -11,7 +11,7 @@ Let $\Predvar$ be WAIS score and $\Outvar$ indicate senility symptoms.
 
 ```{r}
 #| label: tbl-senility-coefs
-#| tbl-cap: Fitted logistic regression coefficients for senility symptoms by WAIS score
+#| tbl-cap: Fitted coefficients for senility symptoms by WAIS score
 #| code-fold: true
 senility_fit <- glm(s ~ x, data = dobson::senility, family = binomial)
 senility_coefs <- coef(senility_fit)
