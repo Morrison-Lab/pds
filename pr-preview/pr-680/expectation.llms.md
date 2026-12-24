@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 10:52:56 (PST)
+Last modified: 2026-12-24 12:59:25 (PST)
 
 # 1 Defining expectation
 
@@ -1080,9 +1080,9 @@ Last modified: 2026-12-24 10:52:56 (PST)
 >
 > **Definition 5 (Conditional expectation function)**
 >
-> The **conditional expectation function** of $Y$ given $X$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\mu$ whose value at each $x$ is the [conditional expectation of](#def-cond-expectation) $Y$ given $X = x$ [\[7\]](#ref-wikipedia_conditional_expectation):
+> The **conditional expectation function** of $Y$ given $X$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\mu_{Y \mid X}$ whose value at each $x$ is the [conditional expectation of](#def-cond-expectation) $Y$ given $X = x$ [\[7\]](#ref-wikipedia_conditional_expectation):
 >
-> $${\mu\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}.
+> $${\mu_{Y \mid X}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}.
 > \tag{25}$$
 
 > **NOTE:**
@@ -1090,14 +1090,14 @@ Last modified: 2026-12-24 10:52:56 (PST)
 > **Example 17 (The conditional expectation function of the birthweight model)** Continuing the [birthweight example](joint-conditional.llms.md#exm-cond-pdf) and [Example 15](#exm-cond-expectation), $(X, Y)$ (gestational age, birthweight) is modeled as bivariate normal. The general form of the [conditional mean](#def-cond-expectation-function) derived in the [birthweight example](joint-conditional.llms.md#exm-cond-pdf), evaluated at an arbitrary $x$ instead of just $x=40$, gives the conditional expectation function directly:
 >
 > $$\begin{aligned}
-> {\mu\mathopen{}\left(x\right)\mathclose{}} &= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
+> {\mu_{Y \mid X}\mathopen{}\left(x\right)\mathclose{}} &= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 > \\&= -1484.9846 + 115.5283\, x
 > \end{aligned}
 > \tag{26}$$
 >
 > which is exactly the fitted regression line (the general algebraic identity $\mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X) = \mathopen{}\left(\mu_Y - \rho\frac{\sigma_Y}{\sigma_X}\mu_X\right)\mathclose{} + \rho\frac{\sigma_Y}{\sigma_X}x$ is what makes the bivariate-normal conditional mean linear in $x$). As a check, evaluating at $x = 40$ recovers [Example 15](#exm-cond-expectation)’s result:
 >
-> $${\mu\mathopen{}\left(40\right)\mathclose{}} = -1484.9846 + 115.5283 \times 40 = 3136.15 \text{ g}
+> $${\mu_{Y \mid X}\mathopen{}\left(40\right)\mathclose{}} = -1484.9846 + 115.5283 \times 40 = 3136.15 \text{ g}
 > \tag{27}$$
 >
 > [Figure 5](#fig-cond-expectation-function) plots this [conditional expectation function](#def-cond-expectation-function) over the data.
@@ -1130,9 +1130,9 @@ Last modified: 2026-12-24 10:52:56 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Conditional expectation of** $Y$ given $X$) The **conditional expectation of** $Y$ given $X$ is the [random variable](random-variables.llms.md#def-random-variable) obtained by evaluating the [conditional expectation function](#def-cond-expectation-function) $\mu$ at $X$ [\[7\]](#ref-wikipedia_conditional_expectation). ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) this random variable:
+> **Definition 6 (Conditional expectation of** $Y$ given $X$) The **conditional expectation of** $Y$ given $X$ is the [random variable](random-variables.llms.md#def-random-variable) obtained by evaluating the [conditional expectation function](#def-cond-expectation-function) $\mu_{Y \mid X}$ at $X$ [\[7\]](#ref-wikipedia_conditional_expectation). ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) this random variable:
 >
-> $${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \stackrel{\text{def}}{=}\left.{{{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}}\right|_{x = X}.
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \stackrel{\text{def}}{=}{\mu_{Y \mid X}\mathopen{}\left(X\right)\mathclose{}}.
 > \tag{28}$$
 
 > **NOTE:**
@@ -1149,24 +1149,39 @@ Last modified: 2026-12-24 10:52:56 (PST)
 > > Show code
 > >
 > > ``` downlit
+> > baby <- seq_along(ga)
 > > cond_means <- tibble::tibble(
-> >   quantity = "E[Y | X]",
-> >   `birthweight (g)` = cond_mean_obs
+> >   baby = baby,
+> >   `gestational age (weeks)` = ga,
+> >   `birthweight (g)` = cond_mean_obs,
+> >   quantity = "E[Y | X]"
 > > )
-> > birthweights <- tibble::tibble(quantity = "Y", `birthweight (g)` = wt)
+> > birthweights <- tibble::tibble(
+> >   baby = baby,
+> >   `gestational age (weeks)` = ga,
+> >   `birthweight (g)` = wt,
+> >   quantity = "Y"
+> > )
 > > values <- dplyr::bind_rows(cond_means, birthweights)
+> > quantity_colors <- c(`E[Y | X]` = "#0072B2", Y = "#D55E00")
 > >
 > > values |>
 > >   ggplot2::ggplot() +
-> >   ggplot2::aes(x = `birthweight (g)`, y = quantity) +
-> >   ggplot2::geom_count(color = "#0072B2") +
-> >   ggplot2::labs(y = NULL) +
+> >   ggplot2::aes(
+> >     x = `gestational age (weeks)`,
+> >     y = `birthweight (g)`,
+> >     color = quantity,
+> >     group = baby
+> >   ) +
+> >   ggplot2::geom_line(color = "grey70") +
+> >   ggplot2::geom_point() +
+> >   ggplot2::scale_color_manual(values = quantity_colors) +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two rows of dots on a birthweight axis in grams. The top row, the observed birthweights, spreads wider than the bottom row, the conditional mean birthweight at each observed gestational age; larger dots mark values shared by more babies.](expectation_files/figure-html/cond-expectation-rv-plot-1.png)](expectation_files/figure-html/cond-expectation-rv-plot-1.png "Figure 6: Realizations of the conditional expectation of birthweight given gestational age, and the observed birthweights. The size of each dot shows how many babies share its value.")
+> > [![Scatter plot of birthweight in grams against gestational age in weeks. Each baby has two points at its gestational age: its observed birthweight, and the conditional mean birthweight, which lies on a rising straight line. A grey vertical segment joins each pair.](expectation_files/figure-html/cond-expectation-rv-plot-1.png)](expectation_files/figure-html/cond-expectation-rv-plot-1.png "Figure 6: Realizations of the conditional expectation of birthweight given gestational age, and the observed birthweights, against gestational age. A grey segment joins each baby’s birthweight to the realization at its gestational age.")
 > >
-> > Figure 6: [Realizations](random-variables.llms.md#def-realization) of the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv), and the observed birthweights. The size of each dot shows how many babies share its value.
+> > Figure 6: [Realizations](random-variables.llms.md#def-realization) of the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv), and the observed birthweights, against gestational age. A grey segment joins each baby’s birthweight to the realization at its gestational age.
 
 > **NOTE:**
 >
