@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:51:13 (PST)
+Last modified: 2026-12-24 09:07:54 (PST)
 
 # 1 Entropy and cross-entropy
 
@@ -535,7 +535,7 @@ Last modified: 2026-12-24 08:51:13 (PST)
 >
 > **Definition 6 (Log-likelihood ratio)**
 >
-> Let $X$, $p$, and $q$ be as in [Definition 5](#def-cross-entropy), and let $x$ be a possible value of $X$ with $p(x) > 0$. The **log-likelihood ratio** of $p$ to $q$ at $x$ is $\log \frac{p(x)}{q(x)}$, with $\log \frac{p(x)}{0} \stackrel{\text{def}}{=}\infty$ [\[8\]](#ref-wikipedia_log_likelihood_ratio). Its sign compares how probable $x$ is under the two [distributions](random-variables.llms.md#def-cdf):
+> Let $X$, $p$, and $q$ be as in [Definition 5](#def-cross-entropy), and let $x$ be a possible value of $X$ with $p(x) > 0$. The **log-likelihood ratio** of $p$ to $q$ at $x$ is $\log \frac{p(x)}{q(x)}$, with $\log \frac{p(x)}{0} \stackrel{\text{def}}{=}\infty$ [\[8\]](#ref-wikipedia_log_likelihood_ratio). Its sign compares how probable $x$ is under the two [distributions](random-variables.llms.md#def-distribution):
 >
 > - **Positive:** $x$ is more probable under $p$ than under $q$.
 > - **Negative:** $x$ is less probable under $p$ than under $q$.
@@ -603,7 +603,7 @@ Last modified: 2026-12-24 08:51:13 (PST)
 >
 > **Definition 7 (Kullback–Leibler divergence (KL divergence, relative entropy))**
 >
-> For $X$, $p$ and $q$ as in [Definition 5](#def-cross-entropy), the **Kullback–Leibler divergence** (**KL divergence**, or **relative entropy**) of $q$ from $p$ is the [expectation](expectation.llms.md#def-expectation), when $X$ has [distribution](random-variables.llms.md#def-cdf) $p$, of the [log-likelihood ratio](#def-log-likelihood-ratio) of $p$ to $q$ at $X$, which, as [Proposition 1](#prp-log-likelihood-ratio-surprisal) shows, is the amount by which the [surprisal under](#def-surprisal-under) $q$ of $X$ exceeds its surprisal under $p$:
+> For $X$, $p$ and $q$ as in [Definition 5](#def-cross-entropy), the **Kullback–Leibler divergence** (**KL divergence**, or **relative entropy**) of $q$ from $p$ is the [expectation](expectation.llms.md#def-expectation), when $X$ has [distribution](random-variables.llms.md#def-distribution) $p$, of the [log-likelihood ratio](#def-log-likelihood-ratio) of $p$ to $q$ at $X$, which, as [Proposition 1](#prp-log-likelihood-ratio-surprisal) shows, is the amount by which the [surprisal under](#def-surprisal-under) $q$ of $X$ exceeds its surprisal under $p$:
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{X \sim p}\mathopen{}\left[{\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}.$$
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:51:13 (PST)
+Last modified: 2026-12-24 09:07:54 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -536,7 +536,7 @@ Last modified: 2026-12-24 08:51:13 (PST)
 
 > **NOTE:**
 >
-> **Corollary 1 (Conditional mean as the minimizer of squared-error risk)** Let $X$ and $Y$ be [jointly distributed](random-variables.llms.md#def-jointly-distributed) random variables with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$. Among [prediction functions](#def-prediction-function) $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$, the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the [squared-error risk](#def-squared-error-risk):
+> **Corollary 1 (Conditional mean as the minimizer of squared-error risk)** Let $X$ and $Y$ be [jointly distributed](joint-conditional.llms.md#def-jointly-distributed) random variables with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$. Among [prediction functions](#def-prediction-function) $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$, the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the [squared-error risk](#def-squared-error-risk):
 >
 > $${\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}} \in \arg \min_{m} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}},$$
 >
@@ -552,7 +552,7 @@ Last modified: 2026-12-24 08:51:13 (PST)
 
 > **NOTE:**
 >
-> **Corollary 2 (The minimizer of squared-error risk is unique up to probability-1 equality)** Let $X$ and $Y$ be [jointly distributed](random-variables.llms.md#def-jointly-distributed) random variables with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$. Every [prediction function](#def-prediction-function) $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$ that is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the [squared-error risk](#def-squared-error-risk) (see [Corollary 1](#cor-best-predictor-argmin)) satisfies:
+> **Corollary 2 (The minimizer of squared-error risk is unique up to probability-1 equality)** Let $X$ and $Y$ be [jointly distributed](joint-conditional.llms.md#def-jointly-distributed) random variables with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$. Every [prediction function](#def-prediction-function) $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$ that is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the [squared-error risk](#def-squared-error-risk) (see [Corollary 1](#cor-best-predictor-argmin)) satisfies:
 >
 > $$\mathbb{P}({m\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}) = 1$$
 
@@ -917,7 +917,7 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 
 > **NOTE:**
 >
-> **Theorem 5 (The noise’s conditional distribution is the outcome’s, shifted by the mean)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable) with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$, and let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$. Then, given any value $x$ of $X$, the noise has the same [conditional distribution](random-variables.llms.md#def-cond-distribution) as the [outcome](#def-outcome) shifted down by its conditional mean ${\mu\mathopen{}\left(x\right)\mathclose{}}$: the [probability](probability-basics.llms.md#def-probability) ${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}}$ that the noise is at most a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\varepsilon$ equals the probability ${{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}$ that the outcome is at most ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$,
+> **Theorem 5 (The noise’s conditional distribution is the outcome’s, shifted by the mean)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable) with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$, and let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$. Then, given any value $x$ of $X$, the noise has the same [conditional distribution](joint-conditional.llms.md#def-cond-distribution) as the [outcome](#def-outcome) shifted down by its conditional mean ${\mu\mathopen{}\left(x\right)\mathclose{}}$: the [probability](probability-basics.llms.md#def-probability) ${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}}$ that the noise is at most a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\varepsilon$ equals the probability ${{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}$ that the outcome is at most ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$,
 >
 > $${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}} = {{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}
 > \tag{7}$$

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:51:13 (PST)
+Last modified: 2026-12-24 09:07:54 (PST)
 
 # 1 Random variables and their realizations
 

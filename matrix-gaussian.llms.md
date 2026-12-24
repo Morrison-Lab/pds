@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:51:13 (PST)
+Last modified: 2026-12-24 09:07:54 (PST)
 
 # 1 Definition
 
@@ -204,7 +204,7 @@ Last modified: 2026-12-24 08:51:13 (PST)
 >
 > By [Corollary: The multivariate normal density decreases with Mahalanobis distance](multivariate-gaussian.llms.md#cor-mvn-mahalanobis), the first factor is the [density](random-variables.llms.md#def-pdf) of $\operatorname{N}_{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1, \mathbf{V}\right)\mathclose{}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1$, and so on for each row. So the density of ${\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{n}, \mathbf{V}\right)\mathclose{}}$ is the product of the densities in [Equation 6](#eq-matrix-gaussian-indpt-rows).
 >
-> Suppose $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{n}, \mathbf{V}\right)\mathclose{}}$. Then the [joint density](random-variables.llms.md#def-joint-pdf) of the rows factors into those densities. Apply [the factorization theorem for densities](independence.llms.md#thm-indpt-density) to the $n$ rows as [random vectors](random-vectors.llms.md#def-random-vector). It shows that the rows are [independent](independence.llms.md#def-indpt) with the [distributions](random-variables.llms.md#def-distribution) in [Equation 6](#eq-matrix-gaussian-indpt-rows).
+> Suppose $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{n}, \mathbf{V}\right)\mathclose{}}$. Then the [joint density](joint-conditional.llms.md#def-joint-pdf) of the rows factors into those densities. Apply [the factorization theorem for densities](independence.llms.md#thm-indpt-density) to the $n$ rows as [random vectors](random-vectors.llms.md#def-random-vector). It shows that the rows are [independent](independence.llms.md#def-indpt) with the [distributions](random-variables.llms.md#def-distribution) in [Equation 6](#eq-matrix-gaussian-indpt-rows).
 >
 > Conversely, suppose the rows are independent with those distributions. By the same theorem, their joint density is the product of their densities. By [Equation 7](#eq-matrix-gaussian-product-of-rows), that product is the [matrix Gaussian density](#def-matrix-gaussian).
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:51:13 (PST)
+Last modified: 2026-12-24 09:07:54 (PST)
 
 # 1 Absolutely continuous functions
 
@@ -159,7 +159,7 @@ Last modified: 2026-12-24 08:51:13 (PST)
 > >
 > > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
 > > ax.plot(t_cf, height_cf, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fdd59e00190>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f42e592c190>]
 > > ax.set_xlabel("input, t")
 > > #> Text(0.5, 0, 'input, t')
 > > ax.set_ylabel("Cantor function, C(t)")
@@ -207,7 +207,7 @@ Last modified: 2026-12-24 08:51:13 (PST)
 > \end{aligned}
 > \tag{9}$$
 >
-> So, by [Theorem 1](#thm-lebesgue-ftc), $C$ is not [absolutely continuous](#def-absolutely-continuous-function) on $\mathopen{}\left[0, 1\right]\mathclose{}$, even though it is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). Extended by 0 below 0 and by 1 above 1, $C$ is the [CDF](random-variables.llms.md#def-cdf) of the Cantor [distribution](random-variables.llms.md#def-distribution). This distribution is an example of a [continuous distribution that has no density](random-variables.llms.md#thm-continuous-no-density): if it had a [density](random-variables.llms.md#def-pdf), then $C$ would be the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of that density, and so [absolutely continuous](#def-absolutely-continuous-function).
+> So, by [Theorem 1](#thm-lebesgue-ftc), $C$ is not [absolutely continuous](#def-absolutely-continuous-function) on $\mathopen{}\left[0, 1\right]\mathclose{}$, even though it is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). Extended by 0 below 0 and by 1 above 1, $C$ is the [CDF](cumulative-distributions.llms.md#def-cdf) of the Cantor [distribution](random-variables.llms.md#def-distribution). This distribution is an example of a [continuous distribution that has no density](random-variables.llms.md#thm-continuous-no-density): if it had a [density](random-variables.llms.md#def-pdf), then $C$ would be the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of that density, and so [absolutely continuous](#def-absolutely-continuous-function).
 
 # 3 Densities from absolutely continuous CDFs
 
@@ -269,13 +269,13 @@ Last modified: 2026-12-24 08:51:13 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Piecewise-smooth CDFs do not need the Lebesgue integral). An [earlier theorem](random-variables.llms.md#thm-cdf-derivative-density) gets a [density](random-variables.llms.md#def-pdf) from the ordinary [Fundamental Theorem of Calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2), for a [CDF](random-variables.llms.md#def-cdf) that is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) everywhere and has a continuous [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at all but [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) numbers. [Corollary 1](#cor-cdf-absolutely-continuous) needs only [absolute continuity](#def-absolutely-continuous-function) on every [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval).
+> *Remark 2* (Piecewise-smooth CDFs do not need the Lebesgue integral). An [earlier theorem](cumulative-distributions.llms.md#thm-cdf-derivative-density) gets a [density](random-variables.llms.md#def-pdf) from the ordinary [Fundamental Theorem of Calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2), for a [CDF](cumulative-distributions.llms.md#def-cdf) that is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) everywhere and has a continuous [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at all but [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) numbers. [Corollary 1](#cor-cdf-absolutely-continuous) needs only [absolute continuity](#def-absolutely-continuous-function) on every [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval).
 
 > **NOTE:**
 >
 > **Example 4 (The exponential density from its CDF)**
 >
-> Let $T$ be a [random variable](random-variables.llms.md#def-random-variable) with this [CDF](random-variables.llms.md#def-cdf), for a number ${\lambda}> 0$:
+> Let $T$ be a [random variable](random-variables.llms.md#def-random-variable) with this [CDF](cumulative-distributions.llms.md#def-cdf), for a number ${\lambda}> 0$:
 >
 > $${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \begin{cases}
 > 1 - \text{e}^{-{\lambda}t}, & t \ge 0 \\
@@ -348,17 +348,17 @@ Last modified: 2026-12-24 08:51:13 (PST)
 > > fig, (top, bottom) = plt.subplots(2, 1, figsize=(5, 4.5), sharex=True,
 > >                                   layout="constrained")
 > > top.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fdd59dcf610>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f42e594b610>]
 > > top.plot(after_ac, 1 - slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fdd59dcf750>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f42e594b750>]
 > > top.set_ylabel("CDF, F(t)")
 > > #> Text(0, 0.5, 'CDF, F(t)')
 > > bottom.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fdd59dcf890>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f42e594b890>]
 > > bottom.plot(after_ac, slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fdd59dcf9d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f42e594b9d0>]
 > > bottom.plot([0, 0], [0, 1], "o", color="#0072B2", markerfacecolor="white")
-> > #> [<matplotlib.lines.Line2D object at 0x7fdd59dcfb10>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f42e594bb10>]
 > > bottom.set_ylabel("derivative, F'(t)")
 > > #> Text(0, 0.5, "derivative, F'(t)")
 > > bottom.set_xlabel("time, t")
@@ -426,7 +426,7 @@ Last modified: 2026-12-24 08:51:13 (PST)
 > >
 > > [![Two graphs against time from minus 1 to 4, one above the other. The upper one is the cumulative distribution function: 0 up to time 0, where it has a corner, and then rising ever more slowly toward 1. The lower one is its derivative: 0 for negative times, and for positive times a curve falling from 1 toward 0. Open circles at heights 0 and 1 mark that the derivative does not exist at time 0.](absolute-continuity_files/figure-html/cdf-absolutely-continuous-r-3.png)](absolute-continuity_files/figure-html/cdf-absolutely-continuous-r-3.png "Figure 2: The CDF of the exponential distribution with {\lambda}= 1 (top) and its derivative (bottom). The CDF has a corner at time 0, the only time at which the derivative does not exist.")
 > >
-> > Figure 2: The [CDF](random-variables.llms.md#def-cdf) of the [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 1$ (top) and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) (bottom). The CDF has a corner at time 0, the only time at which the derivative does not exist.
+> > Figure 2: The [CDF](cumulative-distributions.llms.md#def-cdf) of the [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 1$ (top) and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) (bottom). The CDF has a corner at time 0, the only time at which the derivative does not exist.
 
 # Definitions on this page
 

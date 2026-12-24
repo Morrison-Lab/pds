@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:51:13 (PST)
+Last modified: 2026-12-24 09:07:54 (PST)
 
 # 1 Exchanging the order of integration
 
@@ -831,7 +831,7 @@ Last modified: 2026-12-24 08:51:13 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Expectation of time-to-event variables)** If $T$ is a non-negative random variable with [survival function](random-variables.llms.md#def-surv-fn) $\mathbb{S}(t)$ and a defined expectation, then:
+> **Theorem 4 (Expectation of time-to-event variables)** If $T$ is a non-negative random variable with [survival function](survival-hazard.llms.md#def-surv-fn) $\mathbb{S}(t)$ and a defined expectation, then:
 >
 > $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \int_{t=0}^{\infty} \mathbb{S}(t)\,dt$$
 
@@ -862,7 +862,7 @@ Last modified: 2026-12-24 08:51:13 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Mean of an exponential random variable via survival function)** Let $T$ be [exponential](random-variables.llms.md#def-exponential) with rate ${\lambda}> 0$, so $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, as computed on the [random variables page](random-variables.llms.md#exm-exp-survfn). By [Theorem 4](#thm-surv-mean):
+> **Example 6 (Mean of an exponential random variable via survival function)** Let $T$ be [exponential](random-variables.llms.md#def-exponential) with rate ${\lambda}> 0$, so $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, as computed on the [random variables page](survival-hazard.llms.md#exm-exp-survfn). By [Theorem 4](#thm-surv-mean):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}

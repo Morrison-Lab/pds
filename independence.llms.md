@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:51:13 (PST)
+Last modified: 2026-12-24 09:07:54 (PST)
 
 > **NOTE:**
 >
@@ -28,7 +28,7 @@ Last modified: 2026-12-24 08:51:13 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Independence of discrete random variables: the joint PMF factors)** Discrete random variables $X_1, \ldots, X_n$ are [statistically independent](#def-indpt) if and only if their [joint PMF](random-variables.llms.md#def-joint-pmf) factors into the product of their PMFs: for all real numbers $x_1, \ldots, x_n$,
+> **Theorem 1 (Independence of discrete random variables: the joint PMF factors)** Discrete random variables $X_1, \ldots, X_n$ are [statistically independent](#def-indpt) if and only if their [joint PMF](joint-conditional.llms.md#def-joint-pmf) factors into the product of their PMFs: for all real numbers $x_1, \ldots, x_n$,
 >
 > $$\mathbb{P}(X_1=x_1, \ldots, X_n = x_n) = \prod_{i=1}^n{\mathbb{P}(X_i=x_i)}$$
 
@@ -305,7 +305,7 @@ Last modified: 2026-12-24 08:51:13 (PST)
 >
 > So $X_1, \ldots, X_{m}$ are independent, and the same reasoning with $A_{i} = \mathbb{R}$ for every $i\le m$ shows that $X_{m+1}, \ldots, X_{n}$ are independent.
 >
-> **The [joint PMF](random-variables.llms.md#def-joint-pmf) factors.** Let $C_1$ hold the possible values of the first group that give $Y_1 = y_1$, and let $C_2$ hold the possible values of the second group that give $Y_2 = y_2$:
+> **The [joint PMF](joint-conditional.llms.md#def-joint-pmf) factors.** Let $C_1$ hold the possible values of the first group that give $Y_1 = y_1$, and let $C_2$ hold the possible values of the second group that give $Y_2 = y_2$:
 >
 > $$\begin{aligned}
 > C_1 &\stackrel{\text{def}}{=}{\mathopen{}\left\{(x_1, \ldots, x_{m}) : x_{i} \in \mathcal{R}(X_{i}) \text{ for each } i, \; g_1(x_1, \ldots, x_{m}) = y_1\right\}\mathclose{}} \\

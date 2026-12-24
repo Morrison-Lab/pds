@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:51:13 (PST)
+Last modified: 2026-12-24 09:07:54 (PST)
 
 > **NOTE:**
 >
@@ -33,7 +33,7 @@ Last modified: 2026-12-24 08:51:13 (PST)
 > \end{aligned}
 > \tag{2}$$
 >
-> Its [cumulative distribution function](random-variables.llms.md#def-cdf) at $x$ is the [probability](probability-basics.llms.md#def-probability) of the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of numbers up to $x$, which contains $4$ exactly when $x\ge 4$. So the whole probability of $1$ arrives in one jump at $4$ ([Figure 1](#fig-point-mass-cdf)).
+> Its [cumulative distribution function](cumulative-distributions.llms.md#def-cdf) at $x$ is the [probability](probability-basics.llms.md#def-probability) of the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of numbers up to $x$, which contains $4$ exactly when $x\ge 4$. So the whole probability of $1$ arrives in one jump at $4$ ([Figure 1](#fig-point-mass-cdf)).
 >
 > Show code
 >
@@ -129,7 +129,7 @@ Last modified: 2026-12-24 08:51:13 (PST)
 > >
 > > Figure 2: Uniform densities centered at 4, by half-width $\varepsilon$
 >
-> The [cumulative distribution function](random-variables.llms.md#def-cdf) of the [point mass](#def-point-mass) at $c$ is $0$ below $c$ and $1$ from $c$ on. As $\varepsilon$ shrinks, the cumulative distribution function of $X$ becomes equal to that of the point mass at every number except $c$ itself:
+> The [cumulative distribution function](cumulative-distributions.llms.md#def-cdf) of the [point mass](#def-point-mass) at $c$ is $0$ below $c$ and $1$ from $c$ on. As $\varepsilon$ shrinks, the cumulative distribution function of $X$ becomes equal to that of the point mass at every number except $c$ itself:
 >
 > - If $x< c$, then $\Pr(X\le x) = 0$ as soon as $\varepsilon\le c- x$.
 > - If $x> c$, then $\Pr(X\le x) = 1$ as soon as $\varepsilon\le x- c$.

@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 08:51:13 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 09:07:54 (PST)</p>
 </section><section id="sec-matrix-gaussian" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Definition</h2>
 
@@ -546,7 +546,7 @@ Figure&nbsp;1: 500 draws of a 2 by 1 matrix Gaussian matrix with one column
 \end{aligned}
 \tag{7}\]</span></span></p>
 <p>By <a href="multivariate-gaussian.html#cor-mvn-mahalanobis">Corollary: The multivariate normal density decreases with Mahalanobis distance</a>, the first factor is the <a href="./random-variables.html#def-pdf">density</a> of <span class="math inline">\(\operatorname{N}_{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1, \mathbf{V}\right)\mathclose{}\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1\)</span>, and so on for each row. So the density of <span class="math inline">\({\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{n}, \mathbf{V}\right)\mathclose{}}\)</span> is the product of the densities in <a href="#/eq-matrix-gaussian-indpt-rows" class="quarto-xref">Equation&nbsp;6</a>. <!-- check-term-links: allow: product means multiplying numbers here, not the Cartesian product --></p>
-<p>Suppose <span class="math inline">\(\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{n}, \mathbf{V}\right)\mathclose{}}\)</span>. Then the <a href="./random-variables.html#def-joint-pdf">joint density</a> of the rows factors into those densities. Apply <a href="./independence.html#thm-indpt-density">the factorization theorem for densities</a> to the <span class="math inline">\(n\)</span> rows as <a href="./random-vectors.html#def-random-vector">random vectors</a>. It shows that the rows are <a href="./independence.html#def-indpt">independent</a> with the <a href="./random-variables.html#def-distribution">distributions</a> in <a href="#/eq-matrix-gaussian-indpt-rows" class="quarto-xref">Equation&nbsp;6</a>.</p>
+<p>Suppose <span class="math inline">\(\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{n}, \mathbf{V}\right)\mathclose{}}\)</span>. Then the <a href="./joint-conditional.html#def-joint-pdf">joint density</a> of the rows factors into those densities. Apply <a href="./independence.html#thm-indpt-density">the factorization theorem for densities</a> to the <span class="math inline">\(n\)</span> rows as <a href="./random-vectors.html#def-random-vector">random vectors</a>. It shows that the rows are <a href="./independence.html#def-indpt">independent</a> with the <a href="./random-variables.html#def-distribution">distributions</a> in <a href="#/eq-matrix-gaussian-indpt-rows" class="quarto-xref">Equation&nbsp;6</a>.</p>
 <p>Conversely, suppose the rows are independent with those distributions. By the same theorem, their joint density is the product of their densities. <!-- check-term-links: allow: product means multiplying numbers here, not the Cartesian product --> By <a href="#/eq-matrix-gaussian-product-of-rows" class="quarto-xref">Equation&nbsp;7</a>, that product is the <a href="#/def-matrix-gaussian">matrix Gaussian density</a>. <!-- check-term-links: allow: product means multiplying numbers here, not the Cartesian product --></p>
 </div>
 </section><section class="slide level2"><div id="exm-matrix-gaussian-indpt-rows" class="theorem example">
