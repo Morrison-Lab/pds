@@ -6,7 +6,7 @@ Let $\truemeanf{\predvar} = 1 + 2\predvar$,
 and suppose that given $\Predvar = \predvar$
 the [outcome](#def-outcome) $\Outvar$ has the [Gaussian distribution](random-variables.qmd#def-normal) $\ndist{\truemeanf{\predvar}, 1}$.
 By @thm-noise-distribution-shift,
-the [noise](variance-covariance.qmd#rem-conditional-marginal-noise)'s [conditional distribution](random-variables.qmd#def-cond-distribution) function at $\noise$
+the [noise](variance-covariance.qmd#rem-conditional-marginal-noise)'s [conditional distribution](joint-conditional.qmd#def-cond-distribution) function at $\noise$
 is the outcome's at $\truemeanf{\predvar} + \noise$,
 which is the [standard Gaussian distribution](random-variables.qmd#def-normal) function at $\noise$
 for every $\predvar$.
@@ -118,7 +118,7 @@ both |>
 
 :::
 
-The [conditional densities](random-variables.qmd#def-cond-distribution) of the [outcome](#def-outcome), and of the [noise](variance-covariance.qmd#rem-conditional-marginal-noise), given three values of the [input](#def-input).
+The [conditional densities](joint-conditional.qmd#def-cond-distribution) of the [outcome](#def-outcome), and of the [noise](variance-covariance.qmd#rem-conditional-marginal-noise), given three values of the [input](#def-input).
 Moving each outcome curve left by its [conditional mean](expectation.qmd#def-cond-expectation) lays it exactly on the noise curve,
 which is the same for every value of the input.
 :::

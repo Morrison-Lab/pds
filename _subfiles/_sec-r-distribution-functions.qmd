@@ -4,8 +4,8 @@ followed by a short name for the family (@tbl-r-prefixes and @tbl-r-families).
 | Prefix | Computes | Example |
 |:--|:--|:--|
 | `d` | the [mass function](random-variables.qmd#def-pmf) or [density](random-variables.qmd#def-pdf) | `dnorm()` |
-| `p` | the [cumulative distribution function](random-variables.qmd#def-cdf) | `pnorm()` |
-| `q` | the [quantile function](random-variables.qmd#def-quantile-function) | `qnorm()` |
+| `p` | the [cumulative distribution function](cumulative-distributions.qmd#def-cdf) | `pnorm()` |
+| `q` | the [quantile function](cumulative-distributions.qmd#def-quantile-function) | `qnorm()` |
 | `r` | [random](notation.qmd#def-random) draws | `rnorm()` |
 
 : Prefixes of R's [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) names, with the [Gaussian](random-variables.qmd#def-normal) family as the example. {#tbl-r-prefixes}

@@ -98,7 +98,7 @@ matching `R`'s `lm(wt ~ ga)` fit directly:
 pander::pander(coef(lm(wt ~ ga)))
 ```
 
-@fig-cond-pdf-birthweight draws this [conditional PDF](random-variables.qmd#def-cond-pdf)
+@fig-cond-pdf-birthweight draws this [conditional PDF](joint-conditional.qmd#def-cond-pdf)
 on its side at $x = `r x0`$, over the data.
 
 :::{#fig-cond-pdf-birthweight}
@@ -136,7 +136,7 @@ observed |>
   ggplot2::geom_path(data = cond_curve, color = "#0072B2", linewidth = 1)
 ```
 
-[Conditional PDF](random-variables.qmd#def-cond-pdf) of birthweight at `r x0` weeks, over the data
+[Conditional PDF](joint-conditional.qmd#def-cond-pdf) of birthweight at `r x0` weeks, over the data
 :::
 
 :::

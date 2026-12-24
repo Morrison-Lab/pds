@@ -3,7 +3,7 @@
 
 Let $C$ be a discrete random variable
 and $X$ a continuous random variable
-with [joint density-mass function](random-variables.qmd#def-joint-density-mass)
+with [joint density-mass function](joint-conditional.qmd#def-joint-density-mass)
 
 $$\p(C = c,\, X = x) = w_c \, {\p_c}(x), \quad c \in \set{1, \ldots, K},$$
 
@@ -19,7 +19,7 @@ Then:
 
 ::: proof
 
-By the [marginal PMF from a joint density-mass function](random-variables.qmd#cor-joint-density-mass-marginal),
+By the [marginal PMF from a joint density-mass function](joint-conditional.qmd#cor-joint-density-mass-marginal),
 
 $$
 \begin{aligned}

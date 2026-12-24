@@ -2,7 +2,7 @@
 
 #### Conditional probability mass function
 
-Let $X$ and $Y$ be [jointly distributed](random-variables.qmd#def-jointly-distributed) discrete random variables.
+Let $X$ and $Y$ be [jointly distributed](joint-conditional.qmd#def-jointly-distributed) discrete random variables.
 The **conditional probability mass function** of $Y$ given $X = x$
 (for values of $x$ with $\P(X = x) > 0$) is:
 

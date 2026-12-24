@@ -16,10 +16,10 @@ and $Y$ is the level of response to treatment (small, moderate, or large).
 Choose one of the $n = `r n_vaccine`$ trial participants at random
 (a [random choice](probability-basics.qmd#def-random-choice)),
 and let $(X, Y)$ be that participant's treatment and response.
-The [joint PMF](random-variables.qmd#def-joint-pmf) of $(X, Y)$ is then the table of frequencies divided by the total
+The [joint PMF](joint-conditional.qmd#def-joint-pmf) of $(X, Y)$ is then the table of frequencies divided by the total
 $n$ trial participants.
-By the [marginal PMF theorem](random-variables.qmd#thm-marginal-pmf),
-the [marginal](random-variables.qmd#def-marginal) probability $\P(X = \text{placebo})$ is:
+By the [marginal PMF theorem](joint-conditional.qmd#thm-marginal-pmf),
+the [marginal](joint-conditional.qmd#def-marginal) probability $\P(X = \text{placebo})$ is:
 
 $$
 \ba
@@ -81,7 +81,7 @@ cond_pmf |>
   ggplot2::facet_wrap(~treatment, labeller = ggplot2::label_both)
 ```
 
-[Conditional PMF](random-variables.qmd#def-cond-pmf) of response level given treatment group
+[Conditional PMF](joint-conditional.qmd#def-cond-pmf) of response level given treatment group
 :::
 
 :::

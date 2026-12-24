@@ -10,7 +10,7 @@ If $X \sim \ndist{\mean, \ss}$ and $a \ne 0$, then $aX + b \sim \ndist{a\mean + 
 
 Let $Y = aX + b$.
 Let $f$ be the [density](random-variables.qmd#def-pdf) of $X$.
-The [CDF](random-variables.qmd#def-cdf) of $Y$ is
+The [CDF](cumulative-distributions.qmd#def-cdf) of $Y$ is
 $\cdf_Y\paren{y} = \Pr(aX + b \le y)$.
 The density $f$ is
 [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous)
@@ -18,7 +18,7 @@ everywhere.
 So at every $y$,
 the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative)
 of $\cdf_Y\paren{y}$ is the density of $Y$,
-by [the derivative of the CDF is the density](random-variables.qmd#thm-cdf-derivative-is-density).
+by [the derivative of the CDF is the density](cumulative-distributions.qmd#thm-cdf-derivative-is-density).
 To differentiate $\cdf_Y\paren{y}$, write it through the CDF $\cdf_X$ of $X$.
 There are two cases, by the sign of $a$.
 
