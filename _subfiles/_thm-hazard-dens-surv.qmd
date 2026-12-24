@@ -1,7 +1,7 @@
 :::{#thm-hazard-dens-surv}
 #### Hazard equals density over survival
 
-If $T$ is a continuous random variable with [density](#def-pdf) $f(t)$
+If $T$ is a continuous random variable with [density](random-variables.qmd#def-pdf) $f(t)$
 and [survival function](#def-surv-fn) $\surv(t)$,
 then for every $t$ with $\surv(t) > 0$ at which $f$ is continuous:
 
