@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 20:40:45 (PST)
+Last modified: 2026-12-23 20:57:58 (PST)
 
 # 1 Absolutely continuous functions
 
@@ -159,7 +159,7 @@ Last modified: 2026-12-23 20:40:45 (PST)
 > >
 > > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
 > > ax.plot(t_cf, height_cf, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fc941bd0190>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f7d30ecc2d0>]
 > > ax.set_xlabel("input, t")
 > > #> Text(0.5, 0, 'input, t')
 > > ax.set_ylabel("Cantor function, C(t)")
@@ -215,7 +215,7 @@ Last modified: 2026-12-23 20:40:45 (PST)
 >
 > **Corollary 1 (An absolutely continuous CDF has its derivative as a density)**
 >
-> If the [CDF](random-variables.llms.md#def-cdf) $\mathbb{F}$ of a [random variable](random-variables.llms.md#def-random-variable) $X$ is [absolutely continuous](#def-absolutely-continuous-function) on every [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval), then $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv), $\mathbb{F}$ has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\mathbb{F}'$ [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), and $X$ has a [density](random-variables.llms.md#def-pdf) $\mathbb{f}$ given by:
+> If the [CDF](cumulative-distributions.llms.md#def-cdf) $\mathbb{F}$ of a [random variable](random-variables.llms.md#def-random-variable) $X$ is [absolutely continuous](#def-absolutely-continuous-function) on every [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval), then $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv), $\mathbb{F}$ has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\mathbb{F}'$ [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), and $X$ has a [density](random-variables.llms.md#def-pdf) $\mathbb{f}$ given by:
 >
 > $$\mathbb{f}(t) = \begin{cases}
 > \mathbb{F}'(t), & \text{if } \mathbb{F}\text{ is differentiable at } t \\
@@ -244,9 +244,9 @@ Last modified: 2026-12-23 20:40:45 (PST)
 >
 > $${\Pr\mathopen{}\left(X= x\right)\mathclose{}} = 0 \tag{12}$$
 >
-> *The [CDF](random-variables.llms.md#def-cdf) has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere).* For each $n = 1, 2, \ldots$, [Theorem 1](#thm-lebesgue-ftc) says that $\mathbb{F}$ has a derivative almost everywhere on $\mathopen{}\left[-n, n\right]\mathclose{}$. Every real number is inside one of these [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), and a [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) [sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [measure zero](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero) has measure zero, so $\mathbb{F}$ has a derivative almost everywhere on $\mathbb{R}$.
+> *The [CDF](cumulative-distributions.llms.md#def-cdf) has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere).* For each $n = 1, 2, \ldots$, [Theorem 1](#thm-lebesgue-ftc) says that $\mathbb{F}$ has a derivative almost everywhere on $\mathopen{}\left[-n, n\right]\mathclose{}$. Every real number is inside one of these [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), and a [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) [sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [measure zero](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero) has measure zero, so $\mathbb{F}$ has a derivative almost everywhere on $\mathbb{R}$.
 >
-> $\mathbb{f}$ is a [density](random-variables.llms.md#def-pdf) of $X$. A CDF is [non-decreasing](random-variables.llms.md#thm-cdf-properties), so its derivative is never negative:
+> $\mathbb{f}$ is a [density](random-variables.llms.md#def-pdf) of $X$. A CDF is [non-decreasing](cumulative-distributions.llms.md#thm-cdf-properties), so its derivative is never negative:
 >
 > $$\mathbb{f}(t) \ge 0 \quad \text{for every } t \in \mathbb{R} \tag{13}$$
 >
@@ -348,17 +348,17 @@ Last modified: 2026-12-23 20:40:45 (PST)
 > > fig, (top, bottom) = plt.subplots(2, 1, figsize=(5, 4.5), sharex=True,
 > >                                   layout="constrained")
 > > top.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fc941b9b610>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f7d30eff750>]
 > > top.plot(after_ac, 1 - slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fc941b9b750>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f7d30eff890>]
 > > top.set_ylabel("CDF, F(t)")
 > > #> Text(0, 0.5, 'CDF, F(t)')
 > > bottom.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fc941b9b890>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f7d30eff9d0>]
 > > bottom.plot(after_ac, slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7fc941b9b9d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f7d30effb10>]
 > > bottom.plot([0, 0], [0, 1], "o", color="#0072B2", markerfacecolor="white")
-> > #> [<matplotlib.lines.Line2D object at 0x7fc941b9bb10>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f7d30effc50>]
 > > bottom.set_ylabel("derivative, F'(t)")
 > > #> Text(0, 0.5, "derivative, F'(t)")
 > > bottom.set_xlabel("time, t")

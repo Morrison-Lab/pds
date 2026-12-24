@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 20:40:45 (PST)
+Last modified: 2026-12-23 20:57:58 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -169,9 +169,9 @@ Last modified: 2026-12-23 20:40:45 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (Comparing prediction functions under squared-error loss)** Let $(X, Y)$ be [jointly distributed](random-variables.llms.md#def-jointly-distributed) [discrete random variables](random-variables.llms.md#def-discrete-rv). $X$ takes values in $\{0, 1\}$ with $\mathbb{P}(X= 0) = 0.5$ and $\mathbb{P}(X= 1) = 0.5$. Given $X= 0$, $Y$ takes values in $\{0, 2\}$ with conditional probabilities $\mathbb{P}(Y= 0 \mid X= 0) = 0.5$ and $\mathbb{P}(Y= 2 \mid X= 0) = 0.5$. Given $X= 1$, $Y$ takes values in $\{4, 6\}$ with conditional probabilities $\mathbb{P}(Y= 4 \mid X= 1) = 0.5$ and $\mathbb{P}(Y= 6 \mid X= 1) = 0.5$.
+> **Exercise 2 (Comparing prediction functions under squared-error loss)** Let $(X, Y)$ be [jointly distributed](joint-conditional.llms.md#def-jointly-distributed) [discrete random variables](random-variables.llms.md#def-discrete-rv). $X$ takes values in $\{0, 1\}$ with $\mathbb{P}(X= 0) = 0.5$ and $\mathbb{P}(X= 1) = 0.5$. Given $X= 0$, $Y$ takes values in $\{0, 2\}$ with conditional probabilities $\mathbb{P}(Y= 0 \mid X= 0) = 0.5$ and $\mathbb{P}(Y= 2 \mid X= 0) = 0.5$. Given $X= 1$, $Y$ takes values in $\{4, 6\}$ with conditional probabilities $\mathbb{P}(Y= 4 \mid X= 1) = 0.5$ and $\mathbb{P}(Y= 6 \mid X= 1) = 0.5$.
 >
-> 1.  Compute the [marginal](random-variables.llms.md#def-marginal) [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ and the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) ${m^*\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$.
+> 1.  Compute the [marginal](joint-conditional.llms.md#def-marginal) [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ and the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) ${m^*\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$.
 >
 > 2.  Consider the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 3$, which ignores $X$. Compute its [squared-error risk](#def-risk) ${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- m_1\mathopen{}\left(X\right)\mathclose{}\right)\mathclose{}}^{2}\right]\mathclose{}}$.
 >
@@ -930,7 +930,7 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 
 > **NOTE:**
 >
-> **Example 25 (A Gaussian outcome has Gaussian noise)** Let ${\mu\mathopen{}\left(x\right)\mathclose{}} = 1 + 2x$, and suppose that given $X= x$ the [outcome](#def-outcome) $Y$ has the [Gaussian distribution](random-variables.llms.md#def-normal) ${\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}$. By [Theorem 5](#thm-noise-distribution-shift), the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise)’s [conditional distribution](random-variables.llms.md#def-cond-distribution) function at $\varepsilon$ is the outcome’s at ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$, which is the [standard Gaussian distribution](random-variables.llms.md#def-normal) function at $\varepsilon$ for every $x$. So the noise has the [standard Gaussian distribution](random-variables.llms.md#def-normal) given every value of $X$. Conversely, if the noise has that [distribution](random-variables.llms.md#def-distribution) given every value of $X$, then the [converse](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse) in [Theorem 5](#thm-noise-distribution-shift) says $Y= {\mu\mathopen{}\left(X\right)\mathclose{}} + \varepsilon$ has the distribution ${\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}$ given $X= x$, because adding the constant ${\mu\mathopen{}\left(x\right)\mathclose{}}$ moves the mean of a [Gaussian distribution](random-variables.llms.md#def-normal) and leaves its [variance](variance-covariance.llms.md#def-variance) unchanged.
+> **Example 25 (A Gaussian outcome has Gaussian noise)** Let ${\mu\mathopen{}\left(x\right)\mathclose{}} = 1 + 2x$, and suppose that given $X= x$ the [outcome](#def-outcome) $Y$ has the [Gaussian distribution](random-variables.llms.md#def-normal) ${\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}$. By [Theorem 5](#thm-noise-distribution-shift), the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise)’s [conditional distribution](joint-conditional.llms.md#def-cond-distribution) function at $\varepsilon$ is the outcome’s at ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$, which is the [standard Gaussian distribution](random-variables.llms.md#def-normal) function at $\varepsilon$ for every $x$. So the noise has the [standard Gaussian distribution](random-variables.llms.md#def-normal) given every value of $X$. Conversely, if the noise has that [distribution](random-variables.llms.md#def-distribution) given every value of $X$, then the [converse](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse) in [Theorem 5](#thm-noise-distribution-shift) says $Y= {\mu\mathopen{}\left(X\right)\mathclose{}} + \varepsilon$ has the distribution ${\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}$ given $X= x$, because adding the constant ${\mu\mathopen{}\left(x\right)\mathclose{}}$ moves the mean of a [Gaussian distribution](random-variables.llms.md#def-normal) and leaves its [variance](variance-covariance.llms.md#def-variance) unchanged.
 >
 > So each assumption implies the other. [Figure 2](#fig-noise-distribution-shift) shows the shift.
 >
@@ -1011,7 +1011,7 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 > >
 > > [![Two panels side by side. The left panel shows three bell curves of the outcome, centered at 1, 3 and 5, one for each input value 0, 1 and 2. The right panel shows the noise: the same three curves, each moved to be centered at 0, so that they lie exactly on top of one another.](loss-risk_files/figure-html/noise-distribution-shift-r-1.png)](loss-risk_files/figure-html/noise-distribution-shift-r-1.png "Figure 2: The conditional densities of the outcome, and of the noise, given three values of the input. Moving each outcome curve left by its conditional mean lays it exactly on the noise curve, which is the same for every value of the input.")
 > >
-> > Figure 2: The [conditional densities](random-variables.llms.md#def-cond-distribution) of the [outcome](#def-outcome), and of the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise), given three values of the [input](#def-input). Moving each outcome curve left by its [conditional mean](expectation.llms.md#def-cond-expectation) lays it exactly on the noise curve, which is the same for every value of the input.
+> > Figure 2: The [conditional densities](joint-conditional.llms.md#def-cond-distribution) of the [outcome](#def-outcome), and of the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise), given three values of the [input](#def-input). Moving each outcome curve left by its [conditional mean](expectation.llms.md#def-cond-expectation) lays it exactly on the noise curve, which is the same for every value of the input.
 
 > **NOTE:**
 >

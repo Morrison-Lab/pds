@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 20:40:45 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 20:57:58 (PST)</p>
 </section><section id="sec-absolutely-continuous-functions" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Absolutely continuous functions</h2>
 
@@ -504,7 +504,7 @@ G(-1) + \int_{-1}^{x} G'(t)\,dt
 <span id="cb1-11"><a aria-label="11"></a></span>
 <span id="cb1-12"><a aria-label="12"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
 <span id="cb1-13"><a aria-label="13"></a>ax.plot(t_cf, height_cf, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb1-14"><a aria-label="14"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc941bd0190&gt;]</span></span>
+<span id="cb1-14"><a aria-label="14"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f7d30ecc2d0&gt;]</span></span>
 <span id="cb1-15"><a aria-label="15"></a>ax.set_xlabel(<span class="st">"input, t"</span>)</span>
 <span id="cb1-16"><a aria-label="16"></a><span class="co">#&gt; Text(0.5, 0, 'input, t')</span></span>
 <span id="cb1-17"><a aria-label="17"></a>ax.set_ylabel(<span class="st">"Cantor function, C(t)"</span>)</span>
@@ -577,7 +577,7 @@ C(0) + \int_0^1 C'(t)\,dt
 <p><span class="theorem-title"><strong>Corollary 1 (An absolutely continuous CDF has its derivative as a density)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- t is a number where the CDF is evaluated, a and b are endpoints of an interval, and delta is the bound from the definition of absolute continuity. -->
-<p>If the <a href="./random-variables.html#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}\)</span> of a <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> is <a href="#/def-absolutely-continuous-function">absolutely continuous</a> on every <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval">closed interval</a>, then <span class="math inline">\(X\)</span> is a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a>, <span class="math inline">\(\mathbb{F}\)</span> has a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> <span class="math inline">\(\mathbb{F}'\)</span> <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere">almost everywhere</a> with respect to <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a>, and <span class="math inline">\(X\)</span> has a <a href="./random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> given by:</p>
+<p>If the <a href="./cumulative-distributions.html#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}\)</span> of a <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> is <a href="#/def-absolutely-continuous-function">absolutely continuous</a> on every <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval">closed interval</a>, then <span class="math inline">\(X\)</span> is a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a>, <span class="math inline">\(\mathbb{F}\)</span> has a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> <span class="math inline">\(\mathbb{F}'\)</span> <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere">almost everywhere</a> with respect to <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a>, and <span class="math inline">\(X\)</span> has a <a href="./random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> given by:</p>
 <p><span id="eq-cor-cdf-absolutely-continuous"><span class="math display">\[
 \mathbb{f}(t) = \begin{cases}
 \mathbb{F}'(t), &amp; \text{if } \mathbb{F}\text{ is differentiable at } t \\
@@ -601,8 +601,8 @@ C(0) + \int_0^1 C'(t)\,dt
 \tag{11}\]</span></span></p>
 <p>This bound holds for every <span class="math inline">\(\varepsilon&gt; 0\)</span>, so: <!-- check-term-links: allow: the bound is the display above --></p>
 <p><span id="eq-cor-cdf-absolutely-continuous-no-atom"><span class="math display">\[{\Pr\mathopen{}\left(X= x\right)\mathclose{}} = 0 \tag{12}\]</span></span></p>
-<p><em>The <a href="./random-variables.html#def-cdf">CDF</a> has a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere">almost everywhere</a>.</em> For each <span class="math inline">\(n = 1, 2, \ldots\)</span>, <a href="#/thm-lebesgue-ftc" class="quarto-xref">Theorem&nbsp;1</a> says that <span class="math inline">\(\mathbb{F}\)</span> has a derivative almost everywhere on <span class="math inline">\(\mathopen{}\left[-n, n\right]\mathclose{}\)</span>. Every real number is inside one of these <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">intervals</a>, and a <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union">union</a> of <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set">countably many</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">sets</a> of <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero">measure zero</a> has measure zero, so <span class="math inline">\(\mathbb{F}\)</span> has a derivative almost everywhere on <span class="math inline">\(\mathbb{R}\)</span>.</p>
-<p><em><span class="math inline">\(\mathbb{f}\)</span> is a <a href="./random-variables.html#def-pdf">density</a> of <span class="math inline">\(X\)</span>.</em> A CDF is <a href="./random-variables.html#thm-cdf-properties">non-decreasing</a>, so its derivative is never negative:</p>
+<p><em>The <a href="./cumulative-distributions.html#def-cdf">CDF</a> has a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere" class="cross-site-xref">almost everywhere</a>.</em> For each <span class="math inline">\(n = 1, 2, \ldots\)</span>, <a href="#/thm-lebesgue-ftc" class="quarto-xref">Theorem&nbsp;1</a> says that <span class="math inline">\(\mathbb{F}\)</span> has a derivative almost everywhere on <span class="math inline">\(\mathopen{}\left[-n, n\right]\mathclose{}\)</span>. Every real number is inside one of these <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">intervals</a>, and a <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union">union</a> of <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set">countably many</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">sets</a> of <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero">measure zero</a> has measure zero, so <span class="math inline">\(\mathbb{F}\)</span> has a derivative almost everywhere on <span class="math inline">\(\mathbb{R}\)</span>.</p>
+<p><em><span class="math inline">\(\mathbb{f}\)</span> is a <a href="./random-variables.html#def-pdf">density</a> of <span class="math inline">\(X\)</span>.</em> A CDF is <a href="./cumulative-distributions.html#thm-cdf-properties">non-decreasing</a>, so its derivative is never negative:</p>
 <p><span id="eq-cor-cdf-absolutely-continuous-nonneg"><span class="math display">\[\mathbb{f}(t) \ge 0 \quad \text{for every } t \in \mathbb{R} \tag{13}\]</span></span></p>
 <p>For <span class="math inline">\(a \le b\)</span>, use <a href="#/eq-lebesgue-ftc" class="quarto-xref">Equation&nbsp;5</a> on <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span> at its right end, <span class="math inline">\(x = b\)</span>:</p>
 <p><span id="eq-cor-cdf-absolutely-continuous-density"><span class="math display">\[
@@ -688,17 +688,17 @@ C(0) + \int_0^1 C'(t)\,dt
 <span id="cb3-8"><a aria-label="8"></a>fig, (top, bottom) <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">4.5</span>), sharex<span class="op">=</span><span class="va">True</span>,</span>
 <span id="cb3-9"><a aria-label="9"></a>                                  layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
 <span id="cb3-10"><a aria-label="10"></a>top.plot(before_ac, [<span class="dv">0</span>, <span class="dv">0</span>], color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-11"><a aria-label="11"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc941b9b610&gt;]</span></span>
+<span id="cb3-11"><a aria-label="11"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f7d30eff750&gt;]</span></span>
 <span id="cb3-12"><a aria-label="12"></a>top.plot(after_ac, <span class="dv">1</span> <span class="op">-</span> slope_ac, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-13"><a aria-label="13"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc941b9b750&gt;]</span></span>
+<span id="cb3-13"><a aria-label="13"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f7d30eff890&gt;]</span></span>
 <span id="cb3-14"><a aria-label="14"></a>top.set_ylabel(<span class="st">"CDF, F(t)"</span>)</span>
 <span id="cb3-15"><a aria-label="15"></a><span class="co">#&gt; Text(0, 0.5, 'CDF, F(t)')</span></span>
 <span id="cb3-16"><a aria-label="16"></a>bottom.plot(before_ac, [<span class="dv">0</span>, <span class="dv">0</span>], color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-17"><a aria-label="17"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc941b9b890&gt;]</span></span>
+<span id="cb3-17"><a aria-label="17"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f7d30eff9d0&gt;]</span></span>
 <span id="cb3-18"><a aria-label="18"></a>bottom.plot(after_ac, slope_ac, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-19"><a aria-label="19"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc941b9b9d0&gt;]</span></span>
+<span id="cb3-19"><a aria-label="19"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f7d30effb10&gt;]</span></span>
 <span id="cb3-20"><a aria-label="20"></a>bottom.plot([<span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">1</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, markerfacecolor<span class="op">=</span><span class="st">"white"</span>)</span>
-<span id="cb3-21"><a aria-label="21"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc941b9bb10&gt;]</span></span>
+<span id="cb3-21"><a aria-label="21"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f7d30effc50&gt;]</span></span>
 <span id="cb3-22"><a aria-label="22"></a>bottom.set_ylabel(<span class="st">"derivative, F'(t)"</span>)</span>
 <span id="cb3-23"><a aria-label="23"></a><span class="co">#&gt; Text(0, 0.5, "derivative, F'(t)")</span></span>
 <span id="cb3-24"><a aria-label="24"></a>bottom.set_xlabel(<span class="st">"time, t"</span>)</span>

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 20:40:45 (PST)
+Last modified: 2026-12-23 20:57:58 (PST)
 
 > **NOTE:**
 >
@@ -1002,14 +1002,14 @@ print(plot2)
 
 > **NOTE:**
 >
-> *Proof*. The CDF of $T$ is $F(t) = 1 - \mathbb{S}(t)$ ([survival function and CDF](random-variables.llms.md#thm-survival-expressions-1)), which is $0$ for $t < 0$ and $1 - \text{e}^{-{\lambda}t^\alpha}$ for $t \ge 0$. This $F$ is continuous everywhere, with a continuous derivative everywhere except possibly $t = 0$, so
+> *Proof*. The CDF of $T$ is $F(t) = 1 - \mathbb{S}(t)$ ([survival function and CDF](survival-hazard.llms.md#thm-survival-expressions-1)), which is $0$ for $t < 0$ and $1 - \text{e}^{-{\lambda}t^\alpha}$ for $t \ge 0$. This $F$ is continuous everywhere, with a continuous derivative everywhere except possibly $t = 0$, so
 >
 > $$\begin{aligned}
 > f &= F' \\
 > &= -\mathbb{S}'
 > \end{aligned}$$
 >
-> is a density of $T$ ([a piecewise-smooth CDF has its derivative as a density](random-variables.llms.md#thm-cdf-derivative-density)). This density is continuous at every $t > 0$, so there the hazard is $f(t)/\mathbb{S}(t)$ ([hazard equals density over survival](random-variables.llms.md#thm-hazard-dens-surv)):
+> is a density of $T$ ([a piecewise-smooth CDF has its derivative as a density](cumulative-distributions.llms.md#thm-cdf-derivative-density)). This density is continuous at every $t > 0$, so there the hazard is $f(t)/\mathbb{S}(t)$ ([hazard equals density over survival](survival-hazard.llms.md#thm-hazard-dens-surv)):
 >
 > $$\begin{aligned}
 > f(t)
@@ -1132,7 +1132,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Theorem 16 (A mixture is the density of a two-stage random variable)** Let $C$ be a discrete random variable and $X$ a continuous random variable with [joint density-mass function](random-variables.llms.md#def-joint-density-mass)
+> **Theorem 16 (A mixture is the density of a two-stage random variable)** Let $C$ be a discrete random variable and $X$ a continuous random variable with [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass)
 >
 > $$\mathbb{p}(C = c,\, X = x) = w_c \, {\mathbb{p}_c}(x), \quad c \in {\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}},$$
 >
@@ -1144,7 +1144,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> *Proof*. By the [marginal PMF from a joint density-mass function](random-variables.llms.md#cor-joint-density-mass-marginal),
+> *Proof*. By the [marginal PMF from a joint density-mass function](joint-conditional.llms.md#cor-joint-density-mass-marginal),
 >
 > $$\begin{aligned}
 > \mathbb{P}(C = c) &= \int_{-\infty}^{\infty} w_c \, {\mathbb{p}_c}(x)\,dx \\
@@ -1299,8 +1299,8 @@ R names its [function](https://morrison-lab.github.io/mcs/chapters/functions.htm
 > | Prefix | Computes | Example |
 > |:---|:---|:---|
 > | `d` | the [mass function](random-variables.llms.md#def-pmf) or [density](random-variables.llms.md#def-pdf) | [`dnorm()`](https://rdrr.io/r/stats/Normal.html) |
-> | `p` | the [cumulative distribution function](random-variables.llms.md#def-cdf) | [`pnorm()`](https://rdrr.io/r/stats/Normal.html) |
-> | `q` | the [quantile function](random-variables.llms.md#def-quantile-function) | [`qnorm()`](https://rdrr.io/r/stats/Normal.html) |
+> | `p` | the [cumulative distribution function](cumulative-distributions.llms.md#def-cdf) | [`pnorm()`](https://rdrr.io/r/stats/Normal.html) |
+> | `q` | the [quantile function](cumulative-distributions.llms.md#def-quantile-function) | [`qnorm()`](https://rdrr.io/r/stats/Normal.html) |
 > | `r` | [random](notation.llms.md#def-random) draws | [`rnorm()`](https://rdrr.io/r/stats/Normal.html) |
 >
 > Table 4: Prefixes of R’s [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) names, with the [Gaussian](random-variables.llms.md#def-normal) family as the example.

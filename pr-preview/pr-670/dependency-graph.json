@@ -4301,6 +4301,14 @@
   ],
   [
    "pds/absolute-continuity#cor-cdf-absolutely-continuous",
+   "pds/cumulative-distributions#def-cdf"
+  ],
+  [
+   "pds/absolute-continuity#cor-cdf-absolutely-continuous",
+   "pds/cumulative-distributions#thm-cdf-properties"
+  ],
+  [
+   "pds/absolute-continuity#cor-cdf-absolutely-continuous",
    "pds/random-variables#def-continuous-rv"
   ],
   [
@@ -4398,6 +4406,14 @@
   [
    "pds/cumulative-distributions#thm-normal-affine",
    "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "pds/cumulative-distributions#thm-normal-affine",
+   "pds/cumulative-distributions#def-cdf"
+  ],
+  [
+   "pds/cumulative-distributions#thm-normal-affine",
+   "pds/cumulative-distributions#thm-cdf-derivative-is-density"
   ],
   [
    "pds/cumulative-distributions#thm-normal-affine",
@@ -4649,6 +4665,14 @@
   ],
   [
    "pds/distributions#thm-mixture-two-stage",
+   "pds/joint-conditional#cor-joint-density-mass-marginal"
+  ],
+  [
+   "pds/distributions#thm-mixture-two-stage",
+   "pds/joint-conditional#def-joint-density-mass"
+  ],
+  [
+   "pds/distributions#thm-mixture-two-stage",
    "pds/random-variables#def-pdf"
   ],
   [
@@ -4686,6 +4710,18 @@
   [
    "pds/distributions#thm-sum-pois",
    "pds/independence#def-indpt"
+  ],
+  [
+   "pds/distributions#thm-weibull",
+   "pds/cumulative-distributions#thm-cdf-derivative-density"
+  ],
+  [
+   "pds/distributions#thm-weibull",
+   "pds/survival-hazard#thm-hazard-dens-surv"
+  ],
+  [
+   "pds/distributions#thm-weibull",
+   "pds/survival-hazard#thm-survival-expressions-1"
   ],
   [
    "pds/distributions#thm-weibull-mean",
@@ -5393,15 +5429,47 @@
   ],
   [
    "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-product#def-product-measure"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
    "pds/expectation#def-cond-expectation"
   ],
   [
    "pds/expectation#cor-cond-expectation-pmf-pdf",
    "pds/expectation#def-cond-mixed"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-cond-density"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-cond-pdf"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-cond-pmf"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-joint-density-mass"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-joint-distribution"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-joint-pmf"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-jointly-distributed"
+  ],
+  [
+   "pds/expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#thm-cond-distribution-integral"
   ],
   [
    "pds/expectation#cor-cond-expectation-pmf-pdf",
@@ -5481,11 +5549,35 @@
   ],
   [
    "pds/expectation#def-cond-expectation",
+   "pds/joint-conditional#def-cond-distribution"
+  ],
+  [
+   "pds/expectation#def-cond-expectation",
+   "pds/joint-conditional#def-cond-distribution-integral"
+  ],
+  [
+   "pds/expectation#def-cond-expectation",
+   "pds/joint-conditional#def-jointly-distributed"
+  ],
+  [
+   "pds/expectation#def-cond-expectation",
    "pds/probability-basics#def-probability"
   ],
   [
    "pds/expectation#def-cond-expectation-general",
    "mds/measures-integrals#def-absolutely-integrable"
+  ],
+  [
+   "pds/expectation#def-cond-expectation-general",
+   "pds/joint-conditional#def-cond-distribution"
+  ],
+  [
+   "pds/expectation#def-cond-expectation-general",
+   "pds/joint-conditional#def-cond-distribution-integral"
+  ],
+  [
+   "pds/expectation#def-cond-expectation-general",
+   "pds/joint-conditional#def-jointly-distributed"
   ],
   [
    "pds/expectation#def-expectation",
@@ -5817,6 +5909,10 @@
   ],
   [
    "pds/gaussian-concentration#thm-mvn-density-precision",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/gaussian-concentration#thm-mvn-density-precision",
    "pds/multivariate-gaussian#def-mvn"
   ],
   [
@@ -6037,6 +6133,14 @@
   ],
   [
    "pds/independence#def-cind-continuous",
+   "pds/joint-conditional#def-joint-density-mass"
+  ],
+  [
+   "pds/independence#def-cind-continuous",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/independence#def-cind-continuous",
    "pds/random-variables#def-random-variable"
   ],
   [
@@ -6074,6 +6178,14 @@
   [
    "pds/independence#thm-indpt-density",
    "pds/independence#def-indpt"
+  ],
+  [
+   "pds/independence#thm-indpt-density",
+   "pds/joint-conditional#def-joint-density-mass"
+  ],
+  [
+   "pds/independence#thm-indpt-density",
+   "pds/joint-conditional#def-joint-pdf"
   ],
   [
    "pds/independence#thm-indpt-density",
@@ -6145,6 +6257,14 @@
   ],
   [
    "pds/joint-conditional#def-cond-density",
+   "pds/joint-conditional#def-joint-distribution"
+  ],
+  [
+   "pds/joint-conditional#def-cond-density",
+   "pds/joint-conditional#def-jointly-distributed"
+  ],
+  [
+   "pds/joint-conditional#def-cond-density",
    "pds/random-variables#def-density-measure"
   ],
   [
@@ -6186,6 +6306,18 @@
   [
    "pds/joint-conditional#def-cond-distribution-integral",
    "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/joint-conditional#def-cond-pdf",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/joint-conditional#def-cond-pdf",
+   "pds/joint-conditional#thm-marginal-density"
+  ],
+  [
+   "pds/joint-conditional#def-cond-pmf",
+   "pds/joint-conditional#def-jointly-distributed"
   ],
   [
    "pds/joint-conditional#def-joint-density-mass",
@@ -7073,6 +7205,18 @@
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-conditional",
+   "pds/joint-conditional#def-cond-pdf"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-conditional",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-conditional",
+   "pds/joint-conditional#def-marginal"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-mvn-conditional",
    "pds/multivariate-gaussian#def-mvn"
   ],
   [
@@ -7942,6 +8086,14 @@
   [
    "pds/random-vectors#cor-total-prob-density",
    "mds/measures-product#def-product-measure"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "pds/joint-conditional#def-cond-density"
+  ],
+  [
+   "pds/random-vectors#cor-total-prob-density",
+   "pds/joint-conditional#def-marginal"
   ],
   [
    "pds/random-vectors#cor-total-prob-density",
