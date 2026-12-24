@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 10:52:45 (PST)
+Last modified: 2026-12-24 11:13:29 (PST)
 
 > **NOTE:**
 >
@@ -312,7 +312,7 @@ print(plot1)
 
 > **NOTE:**
 >
-> [![](distributions_files/figure-html/fig-pois-pmf-1.png)](distributions_files/figure-html/fig-pois-pmf-1.png "Figure 1: Poisson PMFs, by mean parameter \mu")
+> [![Six panels, one for each mean 0.5, 1, 2, 5, 10 and 20, each with vertical segments giving the probability of each count x from 0 to 30. For small means the mass sits at the lowest counts; as the mean grows, the peak moves right and the distribution spreads out and flattens.](distributions_files/figure-html/fig-pois-pmf-1.png)](distributions_files/figure-html/fig-pois-pmf-1.png "Figure 1: Poisson PMFs, by mean parameter \mu")
 >
 > Figure 1: Poisson PMFs, by mean parameter $\mu$
 
@@ -330,7 +330,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> [![](distributions_files/figure-html/fig-pois-cdfs-1.png)](distributions_files/figure-html/fig-pois-cdfs-1.png "Figure 2: Poisson CDFs")
+> [![Six step functions on one set of axes, one for each mean 0.5, 1, 2, 5, 10 and 20, each rising to 1 as x goes from 0 to 30. The larger the mean, the lower its step function starts at x = 0 and the farther right and more gradually it rises.](distributions_files/figure-html/fig-pois-cdfs-1.png)](distributions_files/figure-html/fig-pois-cdfs-1.png "Figure 2: Poisson CDFs")
 >
 > Figure 2: Poisson CDFs
 
