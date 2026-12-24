@@ -6,7 +6,7 @@
 <!-- wiktionary-link: allow: the article cited here defines this function; the entry for a function in general does not -->
 
 The **conditional expectation function** of $Y$ given $X$ is the [function](@mcs:def-function) $g$
-whose value at each $x$ is the [conditional expectation](#def-cond-expectation) of $Y$ given $X = x$
+whose value at each $x$ is the [conditional expectation of $Y$ given $X = x$](#def-cond-expectation)
 [@wikipedia_conditional_expectation]:
 
 $$

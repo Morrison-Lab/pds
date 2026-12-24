@@ -3,8 +3,8 @@
 
 #### Conditional expectation given a random variable
 
-Let $g$ be the [conditional expectation function](#def-cond-expectation-function) of $Y$ given $X$.
-The **conditional expectation of $Y$ given $X$** is the [random variable](random-variables.qmd#def-random-variable) obtained by evaluating $g$ at $X$
+The **conditional expectation of $Y$ given $X$** is the [random variable](random-variables.qmd#def-random-variable)
+obtained by evaluating the [conditional expectation function](#def-cond-expectation-function) $g$ at $X$
 [@wikipedia_conditional_expectation].
 $\condE{Y}{X}$ [denotes](@mcs:def-denotes) this random variable:
 

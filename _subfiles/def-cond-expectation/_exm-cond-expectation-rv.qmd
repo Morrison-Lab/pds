@@ -1,10 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are the gestational age and birthweight that the birthweight example names -->
 :::{#exm-cond-expectation-rv}
 
 #### The conditional expectation of birthweight given gestational age
 
-In the birthweight model of @exm-cond-expectation-function,
-the [conditional expectation function](#def-cond-expectation-function) is $g(x) = `r round(intercept, 4)` + `r round(beta, 4)`\, x$.
-Evaluating $g$ at the gestational age $X$ gives the [conditional expectation of $Y$ given $X$](#def-cond-expectation-rv):
+Evaluating the [conditional expectation function](#def-cond-expectation-function) of @exm-cond-expectation-function at the gestational age $X$
+gives the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv):
 
 $$
 \condE{Y}{X} = `r round(intercept, 4)` + `r round(beta, 4)`\, X,
@@ -14,7 +14,7 @@ a [random variable](random-variables.qmd#def-random-variable) whose value depend
 At the `r length(ga)` observed gestational ages,
 its [realizations](random-variables.qmd#def-realization) run from `r round(min(cond_mean_obs))` g to `r round(max(cond_mean_obs))` g,
 while the observed birthweights run from `r min(wt)` g to `r max(wt)` g.
-@fig-cond-expectation-rv shows both sets of values.
+@fig-cond-expectation-rv plots both.
 
 :::{#fig-cond-expectation-rv}
 
@@ -42,7 +42,7 @@ values |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Realizations of the conditional expectation of birthweight given gestational age, and the observed birthweights
+[Realizations](random-variables.qmd#def-realization) of the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv), and the observed birthweights
 :::
 
 :::
