@@ -12,9 +12,10 @@ Let $X$ be WAIS score and $Y$ indicate senility symptoms.
 ```{r}
 #| code-fold: true
 senility_fit <- glm(s ~ x, data = dobson::senility, family = binomial)
-b0 <- coef(senility_fit)[["(Intercept)"]]
-b1 <- coef(senility_fit)[["x"]]
-pander::pander(coef(senility_fit))
+senility_coefs <- coef(senility_fit)
+b0 <- senility_coefs[["(Intercept)"]]
+b1 <- senility_coefs[["x"]]
+pander::pander(senility_coefs)
 ```
 
 Modeling $\condPr{Y = 1}{X = x}$ with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression):
@@ -36,16 +37,14 @@ $$ {#eq-cond-mixed-senility}
 
 ```{r}
 #| code-fold: true
-senility_p10 <- predict(
+marked_scores <- tibble::tribble(~x, 10, 15)
+marked_probs <- predict(
   senility_fit,
-  newdata = tibble::tibble(x = 10),
+  newdata = marked_scores,
   type = "response"
 )
-senility_p15 <- predict(
-  senility_fit,
-  newdata = tibble::tibble(x = 15),
-  type = "response"
-)
+senility_p10 <- marked_probs[[1]]
+senility_p15 <- marked_probs[[2]]
 ```
 
 At $x = 10$: $\condE{Y}{X = 10} = `r round(senility_p10, 2)`$.
