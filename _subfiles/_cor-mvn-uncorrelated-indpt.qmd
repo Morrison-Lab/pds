@@ -20,7 +20,7 @@ If the components are independent, then:
 - each pair $X_i, X_j$ with $i \neq j$ is independent,
 - each $X_i$ is continuous, with the density left
   after integrating out the other coordinates of the joint density
-  ([marginal density from a joint density](random-variables.qmd#thm-marginal-density),
+  ([marginal density from a joint density](joint-conditional.qmd#thm-marginal-density),
   with $p$ variables), and
 - $\E{X_i^2} < \infty$,
   because $\Var{X_i}$, the $(i,i)$-th element of $\matr{\covmat}$, is defined,

@@ -10,7 +10,7 @@ from the [uniform distribution](random-variables.qmd#def-uniform-set) on a [squa
 - if $\Outvar = 0$, the square $[0, 1] \times [0, 1]$, which has area $1$, and
 - if $\Outvar = 1$, the square $[0, 2] \times [0, 2]$, which has area $4$.
 
-Inside its square, each [conditional density](random-variables.qmd#def-cond-density) is $1$ divided by the square's area.
+Inside its square, each [conditional density](joint-conditional.qmd#def-cond-density) is $1$ divided by the square's area.
 Outside its square, it is $0$:
 
 $$

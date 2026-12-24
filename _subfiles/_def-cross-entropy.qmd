@@ -7,7 +7,7 @@ and let $q$ be a [mass function](random-variables.qmd#def-pmf) or density on the
 The **cross-entropy** of $q$ relative to $p$
 [@wikipedia_cross_entropy]
 is the [expectation](expectation.qmd#def-expectation),
-when $X$ has [distribution](random-variables.qmd#def-cdf) $p$,
+when $X$ has [distribution](cumulative-distributions.qmd#def-cdf) $p$,
 of the [surprisal under $q$](#def-surprisal-under) of $X$:
 
 $$\crossentropyf{p}{q} \eqdef \Expfc{X \sim p}{\surprisalunderf{q}{X}}.$$

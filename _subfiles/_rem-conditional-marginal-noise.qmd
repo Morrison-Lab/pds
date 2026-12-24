@@ -5,7 +5,7 @@
 For a [random variable](random-variables.qmd#def-random-variable) $Y$ and a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $X$,
 "[noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise)" can name either of two [deviations](#def-deviation) of $Y$:
 
-- **[Marginal](random-variables.qmd#def-marginal) noise:**
+- **[Marginal](joint-conditional.qmd#def-marginal) noise:**
   the [deviation from the mean](#def-deviation-pop-mean) $Y - \E{Y}$,
   measured from $\E{Y}$,
   which [averages](expectation.qmd#def-expectation) over every value of $X$.

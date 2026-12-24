@@ -25,7 +25,7 @@ The last [integrand](https://morrison-lab.github.io/mds/calculus-integration.htm
 and its integral over each $B$ is $\Pr(\vX \in B)$,
 so it is a [density](random-variables.qmd#def-density-measure) of $\vX$:
 the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average)
-of the two [conditional densities](random-variables.qmd#def-cond-density),
+of the two [conditional densities](joint-conditional.qmd#def-cond-density),
 with the [probabilities](probability-basics.qmd#def-probability) of the two values of $\Outvar$ as the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average).
 
 :::

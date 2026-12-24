@@ -1,7 +1,7 @@
 ::: {.remark .notes}
 
 A joint density of $p$ random variables is the $p$-variable analogue of a
-[joint density](random-variables.qmd#def-joint-pdf) of two:
+[joint density](joint-conditional.qmd#def-joint-pdf) of two:
 a non-negative function on $\reals^p$
 whose integral over any region $A \subseteq \reals^p$
 is $\Pr(\vX \in A)$.

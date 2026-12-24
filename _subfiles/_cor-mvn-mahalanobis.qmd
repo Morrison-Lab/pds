@@ -39,7 +39,7 @@ $$
 \ea
 $$ {#eq-mvn-normalizing-factor}
 
-Substituting this factor into @def-mvn gives the displayed [joint density](random-variables.qmd#def-joint-pdf).
+Substituting this factor into @def-mvn gives the displayed [joint density](joint-conditional.qmd#def-joint-pdf).
 The function $\mahaldist \mapsto \ef{-\mahaldist^2/2}$ decreases on $\mahaldist \ge 0$,
 and $\mahal(\vx) = 0$ only at $\vx = \vecf{\mean}$,
 because the [quadratic form under the square root is zero only there](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#lem-mahalanobis-nonneg).
