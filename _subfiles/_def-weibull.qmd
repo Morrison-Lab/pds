@@ -5,7 +5,7 @@ A non-negative [random variable](random-variables.qmd#def-random-variable) $T$ h
 with shape $\shape > 0$ and rate $\rate > 0$
 [@wikipedia_weibull_distribution]
 if its
-[survival function](random-variables.qmd#def-surv-fn) is:
+[survival function](survival-hazard.qmd#def-surv-fn) is:
 
 $$\surv(t) \eqdef \text{e}^{-\rate t^\shape}, \quad t \ge 0$$
 

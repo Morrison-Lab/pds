@@ -12,7 +12,7 @@ so $\P(\fnRvar_1 = 1) = 1/2$.
 For the last two flips, $1$ of $4$ equally likely pairs has two heads,
 so $\P(\fnRvar_2 = 2) = 1/4$.
 Together, $\P(\fnRvar_1 = 1)\,\P(\fnRvar_2 = 2) = \tfrac{1}{2} \cd \tfrac{1}{4} = \tfrac{1}{8}$,
-the same as the [joint PMF](random-variables.qmd#def-joint-pmf) at $(1, 2)$.
+the same as the [joint PMF](joint-conditional.qmd#def-joint-pmf) at $(1, 2)$.
 
 Each of the $2$ results with $\fnRvar_1 = 1$ goes with the $1$ result with $\fnRvar_2 = 2$,
 so the count for the event is $2 \cd 1$.
