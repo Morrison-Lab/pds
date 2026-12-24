@@ -2,6 +2,11 @@
 title: "Dependency Tree"
 format:
   html: default
+  # publish.yml renders the whole site once per format (`formats: 'html revealjs docx'`),
+  # so this page gets a deck even though it lists only html (pds#668).
+  # Name the deck for the page, as the other pages do.
+  revealjs:
+    output-file: dependency-tree-slides.html
 ---
 
 # How to read the tree {.unnumbered}
