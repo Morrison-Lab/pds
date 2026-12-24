@@ -47,7 +47,7 @@ $$
 
 For continuous $Y$, the same steps hold with integrals over $y$ in place of the sums;
 the conditional density integrates to 1 by
-[the marginal density theorem](random-variables.qmd#thm-marginal-density)
-(or, in the mixed case, by [the joint density-mass function's](random-variables.qmd#def-joint-density-mass) marginal identity).
+[the marginal density theorem](joint-conditional.qmd#thm-marginal-density)
+(or, in the mixed case, by [the joint density-mass function's](joint-conditional.qmd#def-joint-density-mass) marginal identity).
 
 :::

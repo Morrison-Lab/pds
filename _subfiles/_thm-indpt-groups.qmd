@@ -39,7 +39,7 @@ $$ {#eq-indpt-first-group}
 So $\Rvar_1, \ldots, \Rvar_{\splitidx}$ are independent,
 and the same reasoning with $\rvset_{\rvidx} = \reals$ for every $\rvidx \le \splitidx$ shows that $\Rvar_{\splitidx+1}, \ldots, \Rvar_{\nrvars}$ are independent.
 
-**The [joint PMF](random-variables.qmd#def-joint-pmf) factors.**
+**The [joint PMF](joint-conditional.qmd#def-joint-pmf) factors.**
 Let $\tupset_1$ hold the possible values of the first group that give $\fnRvar_1 = \fnrvar_1$,
 and let $\tupset_2$ hold the possible values of the second group that give $\fnRvar_2 = \fnrvar_2$:
 

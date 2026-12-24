@@ -38,7 +38,7 @@ Integrating out every coordinate except $x_i$,
 each other factor integrates to 1
 ([the normal density integrates to 1](random-variables.qmd#thm-normal-density)),
 leaving the $\ndist{\mean_i, \varpar_i}$ density as the density of $X_i$
-([marginal density from a joint density](random-variables.qmd#thm-marginal-density),
+([marginal density from a joint density](joint-conditional.qmd#thm-marginal-density),
 with $p$ variables).
 So the joint density is the product of the marginal densities,
 and the components are independent by

@@ -46,7 +46,7 @@ is its location parameter:
 $$\E{Y \mid X = \text{H-O}} = `r round(mean_ho, 2)` \text{ mg/dL}, \qquad
   \E{Y \mid X = \text{C}} = `r round(mean_c, 2)` \text{ mg/dL}$$
 
-@fig-cond-mixed-phosphate marks each mean on its [conditional density](random-variables.qmd#def-cond-density).
+@fig-cond-mixed-phosphate marks each mean on its [conditional density](joint-conditional.qmd#def-cond-density).
 
 :::{#fig-cond-mixed-phosphate}
 
@@ -92,7 +92,7 @@ group_curves |>
   )
 ```
 
-[Conditional densities](random-variables.qmd#def-cond-density) of phosphate level, with [means](expectation.qmd#def-expectation) (dashed)
+[Conditional densities](joint-conditional.qmd#def-cond-density) of phosphate level, with [means](expectation.qmd#def-expectation) (dashed)
 :::
 
 **$X$ continuous, $Y$ discrete.**

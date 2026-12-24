@@ -84,7 +84,7 @@ So the density of $\dMNf{\meanmat, \idmat_{\nrows}, \colcov}$
 is the product of the densities in @eq-matrix-gaussian-indpt-rows. <!-- check-term-links: allow: product means multiplying numbers here, not the Cartesian product -->
 
 Suppose $\Rmat \sim \dMNf{\meanmat, \idmat_{\nrows}, \colcov}$.
-Then the [joint density](random-variables.qmd#def-joint-pdf) of the rows factors into those densities.
+Then the [joint density](joint-conditional.qmd#def-joint-pdf) of the rows factors into those densities.
 Apply [the factorization theorem for densities](independence.qmd#thm-indpt-density)
 to the $\nrows$ rows as [random vectors](random-vectors.qmd#def-random-vector).
 It shows that the rows are [independent](independence.qmd#def-indpt)

@@ -35,6 +35,6 @@ that no finite population produces:
 
 So the [expectation](#def-expectation) is the population mean
 of a population that may be infinite,
-described by its [distribution](random-variables.qmd#def-cdf) rather than by a list of its units.
+described by its [distribution](cumulative-distributions.qmd#def-cdf) rather than by a list of its units.
 
 :::

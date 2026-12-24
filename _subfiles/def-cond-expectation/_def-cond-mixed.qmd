@@ -3,7 +3,7 @@
 #### Conditional density: mixed case
 
 Suppose exactly one of $X, Y$ is discrete and the other is continuous,
-with [joint density-mass function](random-variables.qmd#def-joint-density-mass) $\p(X = x,\, Y = y)$.
+with [joint density-mass function](joint-conditional.qmd#def-joint-density-mass) $\p(X = x,\, Y = y)$.
 
 **$X$ discrete, $Y$ continuous.**
 Here $\p(X=x,\,Y=y)$ is, for each fixed $x$,
