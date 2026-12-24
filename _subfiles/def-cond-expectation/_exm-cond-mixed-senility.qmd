@@ -24,7 +24,8 @@ Modeling $\condPr{\Outvar = 1}{\Predvar = \predvar}$ with the [fitted](@sds:def-
 
 $$\logit \condPr{\Outvar = 1}{\Predvar = \predvar} = `r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, \predvar$$ {#eq-cond-mixed-senility-logit}
 
-By the [discrete](random-variables.qmd#def-discrete-rv) case of @cor-cond-expectation-pmf-pdf, since $\Outvar$ given $\Predvar = \predvar$ is [Bernoulli](random-variables.qmd#def-bernoulli):
+By the [discrete](random-variables.qmd#def-discrete-rv) case of @cor-cond-expectation-pmf-pdf,
+since $\Outvar$ given $\Predvar = \predvar$ is [Bernoulli](random-variables.qmd#def-bernoulli):
 
 $$
 \ba
