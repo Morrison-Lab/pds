@@ -54,7 +54,8 @@ Finally, $\cdf' \ge 0$ wherever it exists, because $\cdf$ is non-decreasing (@th
 
 In detail, let $a = t_0 < t_1 < \cdots < t_m = b$ be $a$, $b$, and the exceptional points between them.
 The [derivative](@mds:def-derivative) $\cdf'$ can have no [upper bound](@mds:def-upper-bound) next to an exceptional point,
-as for $\cdff{t} = \sqrt{t}$ on $[0, 1]$, whose derivative $1 / (2 \sqrt{t})$ has no upper bound near $0$.
+as for $\cdff{t} = \sqrt{t}$ on $[0, 1]$,
+whose derivative $1 / (2 \sqrt{t})$ has no upper bound near $0$.
 So the [fundamental theorem of calculus](@mds:thm-ftc-part2) is applied on a slightly smaller piece $[t_{j - 1} + \change, t_j - \change]$,
 where $\cdf'$ is continuous,
 for $\change \in (0, (t_j - t_{j - 1}) / 2)$:
@@ -71,7 +72,8 @@ $$
 \ea
 $$ {#eq-cdf-derivative-density-piece}
 
-The integral on a piece is finite, because it equals $\cdff{t_j} - \cdff{t_{j - 1}}$. <!-- check-term-links: allow: finite here describes a number, not a set, and pds defines no finite number -->
+The integral on a piece is finite, <!-- check-term-links: allow: finite here describes a number, not a set, and pds defines no finite number -->
+because it equals $\cdff{t_j} - \cdff{t_{j - 1}}$.
 
 Summing over the pieces gives the last step:
 
