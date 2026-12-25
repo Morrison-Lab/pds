@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: X is any discrete random variable and x one of its values -->
 :::{#thm-entropy-discrete-nonnegative}
 #### Entropy of a discrete random variable is nonnegative
 
