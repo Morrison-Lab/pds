@@ -85,13 +85,13 @@ mdp_density_grid |>
   ggplot2::geom_point(data = mdp_points_used, size = 3, color = "#D55E00") +
   ggplot2::scale_colour_gradientn(
     colours = mdp_palette, limits = mdp_contour_range,
-    name = "density", n.breaks = 3
+    name = NULL, n.breaks = 3
   ) +
   ggplot2::coord_equal() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Contours, with both marks
+Contours colored by density, with both marks
 :::
 
 :::{#fig-mvn-density-precision-surface}
