@@ -91,7 +91,7 @@ mdp_density_grid |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Contours colored by density, with both marks
+Contours colored by [density](random-variables.qmd#def-pdf), with both marks
 :::
 
 :::{#fig-mvn-density-precision-surface}
