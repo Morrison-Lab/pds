@@ -127,6 +127,10 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   Its `cross-site-xrefs.lua` filter does the same for another lab site:
   it turns `[text](@lads:def-mahalanobis)` into a link to the page of lads that holds the id.
   `check-cross-site-links` refuses the full address of such a page in a new line, so write the label.
+  Its `math-xrefs.lua` filter links an `@id` inside a formula, such as `\text{(@thm-spectral)}`:
+  a theorem-type div or an equation on the same page prints its number,
+  and a theorem-type div on another page of pds prints its short title or "Theorem on another page".
+  Any other id, such as a label on another lab site, stays as raw text in a formula.
   Do not edit `_extensions/Morrison-Lab/qwx/` here: fix the filter in qwx, then run `quarto update Morrison-Lab/qwx`.
   When moving a section, repoint links by id with a script, not by hand:
   map each page's ids from its include tree,
