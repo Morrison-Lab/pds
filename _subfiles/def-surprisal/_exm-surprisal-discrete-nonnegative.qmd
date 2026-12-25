@@ -10,7 +10,9 @@ and the surprisal of tails is $\surprisalf{0} = \log_2 \tfrac{4}{3} \approx 0.41
 Both are nonnegative, as @cor-surprisal-discrete-nonnegative requires,
 and both are positive,
 because neither value has [probability](probability-basics.qmd#def-probability) $1$.
-If the coin instead always lands heads, then $\P(X=1) = 1$,
-and the surprisal of heads is $\surprisalf{1} = -\log_2 1 = 0$ bits, the case of equality.
+If the coin instead always lands heads,
+then $\P(X=1) = 1$,
+and the surprisal of heads is $\surprisalf{1} = -\log_2 1 = 0$ bits,
+the case of equality.
 
 :::
