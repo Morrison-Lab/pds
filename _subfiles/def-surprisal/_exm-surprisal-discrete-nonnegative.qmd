@@ -1,13 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: X is the result of the coin flip of the earlier example, and 0 and 1 are its two values -->
 :::{#exm-surprisal-discrete-nonnegative}
 #### The surprisal of each value of a biased coin flip is nonnegative
 
 <!-- no-figure: the example checks two numbers against zero -->
 
 For the biased coin flip of @exm-surprisal-coin,
-the surprisal of heads is $\surprisalf{1} = 2$ bits
+the [surprisal](#def-surprisal) of heads is $\surprisalf{1} = 2$ [bits](@itds:def-bit)
 and the surprisal of tails is $\surprisalf{0} = \log_2 \tfrac{4}{3} \approx 0.415$ bits.
 Both are nonnegative, as @cor-surprisal-discrete-nonnegative requires,
-and both are positive, because neither value has probability $1$.
+and both are positive, because neither value has [probability](probability-basics.qmd#def-probability) $1$.
 If the coin instead always lands heads, then $\P(X=1) = 1$,
 and the surprisal of heads is $\surprisalf{1} = -\log_2 1 = 0$ bits, the case of equality.
 

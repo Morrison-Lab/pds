@@ -1,9 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: X is any discrete random variable and x one of its values -->
 :::{#cor-surprisal-discrete-nonnegative}
-#### The surprisal of a discrete value is nonnegative
+#### The surprisal of a discrete value with positive probability is nonnegative
 
 Let $X$ be a [discrete random variable](random-variables.qmd#def-discrete-rv),
 and let $x$ be a possible value of $X$ with $\P(X=x) > 0$.
-Then the [surprisal](#def-surprisal) of $x$ is nonnegative:
+Then, by @def-surprisal, the [surprisal](#def-surprisal) of $x$ is nonnegative:
 
 $$\surprisalf{x} \ge 0.$$ {#eq-surprisal-discrete-nonnegative}
 
