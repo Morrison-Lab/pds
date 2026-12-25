@@ -45,10 +45,40 @@ $$
 \ea
 $$
 
-The last step applies the fundamental theorem of calculus
-on each piece of $[a, b]$ between exceptional points,
+First, $\cdf' \ge 0$ wherever it exists, because $\cdf$ is non-decreasing (@thm-cdf-properties).
+The last step splits $[a, b]$ at the exceptional points.
+Let $a = t_0 < t_1 < \cdots < t_m = b$ be $a$, $b$ and the exceptional points between them.
+The derivative $\cdf'$ can be unbounded next to an exceptional point,
+as it is for $\cdff{t} = \sqrt{t}$ on $[0, 1]$, whose derivative $1 / (2 \sqrt{t})$ grows without bound near $0$.
+So the fundamental theorem of calculus is applied on a slightly smaller piece $[t_{j - 1} + \change, t_j - \change]$,
 where $\cdf'$ is continuous,
-and joins the pieces using the continuity of $\cdf$ at the exceptional points.
-Finally, $\cdf' \ge 0$ wherever it exists, because $\cdf$ is non-decreasing (@thm-cdf-properties).
+for $0 < \change < (t_j - t_{j - 1}) / 2$:
+
+$$
+\ba
+\cdff{t_j} - \cdff{t_{j - 1}}
+&= \lim_{\change \downarrow 0} \sb{\cdff{t_j - \change} - \cdff{t_{j - 1} + \change}}
+&& \text{(} \cdf \text{ is continuous at } t_{j - 1} \text{ and } t_j \text{)} \\
+&= \lim_{\change \downarrow 0} \int_{t_{j - 1} + \change}^{t_j - \change} \cdf'(x)\,dx
+&& \text{(fundamental theorem of calculus)} \\
+&= \int_{t_{j - 1}}^{t_j} \cdf'(x)\,dx
+&& \text{(monotone convergence, since } \cdf' \ge 0 \text{)}
+\ea
+$$ {#eq-cdf-derivative-density-piece}
+
+The integral on a piece is finite, because it equals $\cdff{t_j} - \cdff{t_{j - 1}}$.
+Summing over the pieces gives the last step:
+
+$$
+\ba
+\cdff{b} - \cdff{a}
+&= \sum_{j = 1}^{m} \sb{\cdff{t_j} - \cdff{t_{j - 1}}}
+&& \text{(the sum telescopes)} \\
+&= \sum_{j = 1}^{m} \int_{t_{j - 1}}^{t_j} \cdf'(x)\,dx
+&& \text{(the result for each piece)} \\
+&= \int_a^b \cdf'(x)\,dx
+&& \text{(additivity of the integral over adjacent intervals)}
+\ea
+$$ {#eq-cdf-derivative-density-sum}
 
 :::
