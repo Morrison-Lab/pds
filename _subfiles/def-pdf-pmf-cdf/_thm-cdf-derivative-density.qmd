@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: a and b are the ends of an interval, the t_j are the points that split it, j and m index them, and t and x are function arguments -->
 :::{#thm-cdf-derivative-density}
 #### A piecewise-smooth CDF has its derivative as a density
 
@@ -50,5 +51,42 @@ on each piece of $[a, b]$ between exceptional points,
 where $\cdf'$ is continuous,
 and joins the pieces using the continuity of $\cdf$ at the exceptional points.
 Finally, $\cdf' \ge 0$ wherever it exists, because $\cdf$ is non-decreasing (@thm-cdf-properties).
+
+In detail, let $a = t_0 < t_1 < \cdots < t_m = b$ be $a$, $b$, and the exceptional points between them.
+The [derivative](@mds:def-derivative) $\cdf'$ can have no [upper bound](@mds:def-upper-bound) next to an exceptional point,
+as for $\cdff{t} = \sqrt{t}$ on $[0, 1]$,
+whose derivative $1 / (2 \sqrt{t})$ has no upper bound near $0$.
+So the [fundamental theorem of calculus](@mds:thm-ftc-part2) is applied on a slightly smaller piece $[t_{j - 1} + \change, t_j - \change]$,
+where $\cdf'$ is continuous,
+for $\change \in (0, (t_j - t_{j - 1}) / 2)$:
+
+$$
+\ba
+\cdff{t_j} - \cdff{t_{j - 1}}
+&= \lim_{\change \downarrow 0} \sb{\cdff{t_j - \change} - \cdff{t_{j - 1} + \change}}
+&& \text{(} \cdf \text{ is continuous at } t_{j - 1} \text{ and } t_j \text{)} \\
+&= \lim_{\change \downarrow 0} \int_{t_{j - 1} + \change}^{t_j - \change} \cdf'(x)\,dx
+&& \text{(fundamental theorem of calculus)} \\
+&= \int_{t_{j - 1}}^{t_j} \cdf'(x)\,dx
+&& \text{(monotone convergence, since } \cdf' \ge 0 \text{)}
+\ea
+$$ {#eq-cdf-derivative-density-piece}
+
+The integral on a piece is finite, <!-- check-term-links: allow: finite here describes a number, not a set, and pds defines no finite number -->
+because it equals $\cdff{t_j} - \cdff{t_{j - 1}}$.
+
+Summing over the pieces gives the last step:
+
+$$
+\ba
+\cdff{b} - \cdff{a}
+&= \sumto{j}{m} \sb{\cdff{t_j} - \cdff{t_{j - 1}}}
+&& \text{(the sum telescopes)} \\
+&= \sumto{j}{m} \int_{t_{j - 1}}^{t_j} \cdf'(x)\,dx
+&& \text{(the result for each piece)} \\
+&= \int_a^b \cdf'(x)\,dx
+&& \text{(additivity of the integral over adjacent intervals)}
+\ea
+$$ {#eq-cdf-derivative-density-sum}
 
 :::
