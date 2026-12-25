@@ -1,5 +1,5 @@
 ---
-title: "Entropy and divergences"
+title: "Surprisal and entropy"
 format:
   html: default
   revealjs:
@@ -12,32 +12,15 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-# Entropy and cross-entropy {#sec-entropy}
+# Surprisal {#sec-surprisal}
 
 <!-- No slidebreak here: the heading shares its slide with the def-surprisal div. -->
 
 {{< include pds/_subfiles/_def-surprisal.qmd >}}
 
-{{< slidebreak >}}
+# Entropy {#sec-entropy}
 
 {{< include pds/_subfiles/_def-entropy.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/def-cross-entropy/_def-surprisal-under.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/def-cross-entropy/_exm-surprisal-under-coin.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_def-cross-entropy.qmd >}}
-
-# Divergences {#sec-divergences}
-
-{{< include pds/_subfiles/_def-divergence.qmd >}}
-
 
 # References {.unnumbered}
 

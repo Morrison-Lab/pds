@@ -1,0 +1,41 @@
+{{< include /pds/_subfiles/def-divergence/_def-tv-distance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_exm-tv-distance-coins.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_exr-tv-distance-half-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_sol-tv-distance-half-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_thm-tv-distance-half-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_exm-tv-distance-three-outcomes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_exr-tv-distance-metric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_sol-tv-distance-metric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_thm-tv-distance-metric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_exm-tv-distance-triangle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_rem-f-divergences.qmd >}}

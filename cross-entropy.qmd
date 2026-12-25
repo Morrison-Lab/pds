@@ -1,0 +1,30 @@
+---
+title: "Cross-entropy and Kullback-Leibler divergence"
+format:
+  html: default
+  revealjs:
+    output-file: cross-entropy-slides.html
+  pdf:
+    output-file: cross-entropy-handout.pdf
+  docx:
+    output-file: cross-entropy.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Surprisal under another distribution {#sec-surprisal-under}
+
+{{< include pds/_subfiles/def-cross-entropy/_def-surprisal-under.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cross-entropy/_exm-surprisal-under-coin.qmd >}}
+
+# Cross-entropy {#sec-cross-entropy}
+
+{{< include pds/_subfiles/_def-cross-entropy.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
