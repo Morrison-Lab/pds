@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 17:24:59 (PST)
+Last modified: 2026-12-24 19:40:50 (PST)
 
 # 1 Cumulative distribution functions
 
@@ -345,6 +345,34 @@ Last modified: 2026-12-24 17:24:59 (PST)
 > \end{aligned}$$
 >
 > The last step applies the fundamental theorem of calculus on each piece of $[a, b]$ between exceptional points, where $\mathbb{F}'$ is continuous, and joins the pieces using the continuity of $\mathbb{F}$ at the exceptional points. Finally, $\mathbb{F}' \ge 0$ wherever it exists, because $\mathbb{F}$ is non-decreasing ([Theorem 1](#thm-cdf-properties)).
+>
+> In detail, let $a = t_0 < t_1 < \cdots < t_m = b$ be $a$, $b$, and the exceptional points between them. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\mathbb{F}'$ can have no [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) next to an exceptional point, as for ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \sqrt{t}$ on $[0, 1]$, whose derivative $1 / (2 \sqrt{t})$ has no upper bound near $0$. So the [fundamental theorem of calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2) is applied on a slightly smaller piece $[t_{j - 1} + \Delta, t_j - \Delta]$, where $\mathbb{F}'$ is continuous, for $\Delta\in (0, (t_j - t_{j - 1}) / 2)$:
+>
+> $$\begin{aligned}
+> {\mathbb{F}\mathopen{}\left(t_j\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(t_{j - 1}\right)\mathclose{}}
+> &= \lim_{\Delta\downarrow 0} \mathopen{}\left[{\mathbb{F}\mathopen{}\left(t_j - \Delta\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(t_{j - 1} + \Delta\right)\mathclose{}}\right]\mathclose{}
+> && \text{(} \mathbb{F}\text{ is continuous at } t_{j - 1} \text{ and } t_j \text{)} \\
+> &= \lim_{\Delta\downarrow 0} \int_{t_{j - 1} + \Delta}^{t_j - \Delta} \mathbb{F}'(x)\,dx
+> && \text{(fundamental theorem of calculus)} \\
+> &= \int_{t_{j - 1}}^{t_j} \mathbb{F}'(x)\,dx
+> && \text{(monotone convergence, since } \mathbb{F}' \ge 0 \text{)}
+> \end{aligned}
+> \tag{1}$$
+>
+> The integral on a piece is finite, because it equals ${\mathbb{F}\mathopen{}\left(t_j\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(t_{j - 1}\right)\mathclose{}}$.
+>
+> Summing over the pieces gives the last step:
+>
+> $$\begin{aligned}
+> {\mathbb{F}\mathopen{}\left(b\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(a\right)\mathclose{}}
+> &= \sum_{j=1}^{m} \mathopen{}\left[{\mathbb{F}\mathopen{}\left(t_j\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(t_{j - 1}\right)\mathclose{}}\right]\mathclose{}
+> && \text{(the sum telescopes)} \\
+> &= \sum_{j=1}^{m} \int_{t_{j - 1}}^{t_j} \mathbb{F}'(x)\,dx
+> && \text{(the result for each piece)} \\
+> &= \int_a^b \mathbb{F}'(x)\,dx
+> && \text{(additivity of the integral over adjacent intervals)}
+> \end{aligned}
+> \tag{2}$$
 
 > **NOTE:**
 >
