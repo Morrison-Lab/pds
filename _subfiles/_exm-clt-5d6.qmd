@@ -1,0 +1,86 @@
+:::{#exm-clt-5d6}
+#### The sum of five dice
+
+A single fair die roll has the discrete uniform distribution on $\set{1, \ldots, 6}$,
+which is flat, not bell-shaped (@fig-clt-1d6).
+Its mean is $\mean = 3.5$,
+and its variance is
+
+$$
+\begin{aligned}
+\ss &= \sumto{x}{6} (x - 3.5)^2 / 6 \\
+&= 35/12.
+\end{aligned}
+$$
+
+```{r}
+#| label: fig-clt-1d6
+#| fig-cap: "Distribution of the outcome of one die"
+#| fig-alt: >
+#|   Bar chart of the probability of each outcome of one die:
+#|   six bars of equal height, 1/6 each, at the values 1 through 6.
+#| code-fold: true
+pmf_one_die <- tibble::tibble(
+  `sum of dice (x)` = 1:6,
+  `probability of outcome, Pr(X = x)` = 1 / 6
+)
+
+pmf_one_die |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `sum of dice (x)`,
+    y = `probability of outcome, Pr(X = x)`
+  ) +
+  ggplot2::geom_col()
+```
+
+The sum of five independent rolls, $S_5$, is already close to bell-shaped
+(@fig-clt-5d6).
+
+```{r}
+#| label: fig-clt-5d6
+#| fig-cap: "Distribution of the sum of five dice"
+#| fig-alt: >
+#|   Bar chart of the probability of each sum of five dice, from 5 to 30:
+#|   the bars rise to a peak at 17 and 18 and fall symmetrically,
+#|   in a roughly bell-shaped pattern.
+#| code-fold: true
+# all 6^5 equally likely rolls of five dice, and the share with each total
+pmf_five_dice <-
+  tidyr::expand_grid(d1 = 1:6, d2 = 1:6, d3 = 1:6, d4 = 1:6, d5 = 1:6) |>
+  dplyr::mutate(total = d1 + d2 + d3 + d4 + d5) |>
+  dplyr::count(total) |>
+  dplyr::mutate(p = n / sum(n))
+
+pmf_five_dice |>
+  dplyr::select(
+    `sum of dice (x)` = total,
+    `probability of outcome, Pr(X = x)` = p
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `sum of dice (x)`,
+    y = `probability of outcome, Pr(X = x)`
+  ) +
+  ggplot2::geom_col()
+```
+
+```{r}
+#| include: false
+p_exact <-
+  pmf_five_dice |>
+  dplyr::filter(total <= 15) |>
+  dplyr::pull(p) |>
+  sum()
+five_dice_sd <- sqrt(5 * 35 / 12)
+p_normal <- pnorm(15.5, mean = 5 * 3.5, sd = five_dice_sd)
+```
+
+For example, the exact probability that five dice total at most 15 is
+$\Pr(S_5 \le 15) = `r round(p_exact, 4)`$.
+The normal approximation that @cor-clt-sum suggests,
+with mean $5 \cd 3.5 = 17.5$ and variance $5 \cd 35/12 \approx 14.58$,
+evaluated at $15.5$ to account for $S_5$ taking only integer values,
+gives $\normcdf\paren{(15.5 - 17.5)/\sqrt{14.58}} \approx `r round(p_normal, 4)`$.
+
+:::

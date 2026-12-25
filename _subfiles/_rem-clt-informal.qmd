@@ -1,0 +1,9 @@
+::: remark
+
+The sample mean of many independent random variables,
+none of which dominates the others,
+has a distribution that is approximately bell-shaped,
+whatever the distributions of the individual variables.
+@thm-clt makes this precise.
+
+:::
