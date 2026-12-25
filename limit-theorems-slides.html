@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 19:40:50 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 20:03:08 (PST)</p>
 </section><section id="sec-clt" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The Central Limit Theorem</h2>
 </section><section class="slide level2"><div class="proof remark">
@@ -491,25 +491,24 @@
 \end{aligned}
 \]</span></span></p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>dice_sum_pmf <span class="ot">&lt;-</span> <span class="cf">function</span>(n_dice) {</span>
-<span id="cb1-2"><a aria-label="2"></a>  totals <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(<span class="fu">expand.grid</span>(<span class="fu">rep</span>(<span class="fu">list</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>), n_dice)))</span>
-<span id="cb1-3"><a aria-label="3"></a>  probs <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(<span class="fu">table</span>(totals))</span>
-<span id="cb1-4"><a aria-label="4"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">total =</span> <span class="fu">as.numeric</span>(<span class="fu">names</span>(probs)), <span class="at">p =</span> <span class="fu">as.vector</span>(probs))</span>
-<span id="cb1-5"><a aria-label="5"></a>}</span>
-<span id="cb1-6"><a aria-label="6"></a></span>
-<span id="cb1-7"><a aria-label="7"></a>dice_plot <span class="ot">&lt;-</span></span>
-<span id="cb1-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(<span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> total, <span class="at">y =</span> p)) <span class="sc">+</span></span>
-<span id="cb1-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">xlab</span>(<span class="st">"sum of dice (x)"</span>) <span class="sc">+</span></span>
-<span id="cb1-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(<span class="st">"Probability of outcome, Pr(X=x)"</span>) <span class="sc">+</span></span>
-<span id="cb1-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>)</span>
-<span id="cb1-12"><a aria-label="12"></a></span>
-<span id="cb1-13"><a aria-label="13"></a>dice_plot <span class="sc">+</span> ggplot2<span class="sc">::</span><span class="fu">geom_col</span>(<span class="at">data =</span> <span class="fu">dice_sum_pmf</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>pmf_one_die <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb1-2"><a aria-label="2"></a>  <span class="st">`</span><span class="at">sum of dice (x)</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>,</span>
+<span id="cb1-3"><a aria-label="3"></a>  <span class="st">`</span><span class="at">probability of outcome, Pr(X = x)</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">6</span></span>
+<span id="cb1-4"><a aria-label="4"></a>)</span>
+<span id="cb1-5"><a aria-label="5"></a></span>
+<span id="cb1-6"><a aria-label="6"></a>pmf_one_die <span class="sc">|&gt;</span></span>
+<span id="cb1-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb1-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">sum of dice (x)</span><span class="st">`</span>,</span>
+<span id="cb1-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">probability of outcome, Pr(X = x)</span><span class="st">`</span></span>
+<span id="cb1-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div id="fig-clt-1d6" class="quarto-float quarto-figure quarto-figure-center">
+<div id="fig-clt-1d6" class="quarto-float quarto-figure quarto-figure-center" alt="Bar chart of the probability of each outcome of one die: six bars of equal height, 1/6 each, at the values 1 through 6. ">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-clt-1d6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Distribution of the outcome of one die
 </figcaption><div aria-describedby="fig-clt-1d6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="limit-theorems_files/figure-html/fig-clt-1d6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Distribution of the outcome of one die"><img data-src="limit-theorems_files/figure-html/fig-clt-1d6-1.png" width="672"></a>
+<a href="limit-theorems_files/figure-html/fig-clt-1d6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Distribution of the outcome of one die"><img data-src="limit-theorems_files/figure-html/fig-clt-1d6-1.png" alt="Bar chart of the probability of each outcome of one die: six bars of equal height, 1/6 each, at the values 1 through 6. " width="672"></a>
 </div>
 </figure>
 </div>
@@ -517,14 +516,30 @@ Figure&nbsp;1: Distribution of the outcome of one die
 </div>
 <p>The sum of five independent rolls, <span class="math inline">\(S_5\)</span>, is already close to bell-shaped (<a href="#/fig-clt-5d6" class="quarto-xref">Figure&nbsp;2</a>).</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>pmf_five_dice <span class="ot">&lt;-</span> <span class="fu">dice_sum_pmf</span>(<span class="dv">5</span>)</span>
-<span id="cb2-2"><a aria-label="2"></a>dice_plot <span class="sc">+</span> ggplot2<span class="sc">::</span><span class="fu">geom_col</span>(<span class="at">data =</span> pmf_five_dice)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># all 6^5 equally likely rolls of five dice, and the share with each total</span></span>
+<span id="cb2-2"><a aria-label="2"></a>pmf_five_dice <span class="ot">&lt;-</span></span>
+<span id="cb2-3"><a aria-label="3"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">d1 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">d2 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">d3 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">d4 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">d5 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">total =</span> d1 <span class="sc">+</span> d2 <span class="sc">+</span> d3 <span class="sc">+</span> d4 <span class="sc">+</span> d5) <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">count</span>(total) <span class="sc">|&gt;</span></span>
+<span id="cb2-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">p =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n))</span>
+<span id="cb2-7"><a aria-label="7"></a></span>
+<span id="cb2-8"><a aria-label="8"></a>pmf_five_dice <span class="sc">|&gt;</span></span>
+<span id="cb2-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(</span>
+<span id="cb2-10"><a aria-label="10"></a>    <span class="st">`</span><span class="at">sum of dice (x)</span><span class="st">`</span> <span class="ot">=</span> total,</span>
+<span id="cb2-11"><a aria-label="11"></a>    <span class="st">`</span><span class="at">probability of outcome, Pr(X = x)</span><span class="st">`</span> <span class="ot">=</span> p</span>
+<span id="cb2-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb2-15"><a aria-label="15"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">sum of dice (x)</span><span class="st">`</span>,</span>
+<span id="cb2-16"><a aria-label="16"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">probability of outcome, Pr(X = x)</span><span class="st">`</span></span>
+<span id="cb2-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div id="fig-clt-5d6" class="quarto-float quarto-figure quarto-figure-center">
+<div id="fig-clt-5d6" class="quarto-float quarto-figure quarto-figure-center" alt="Bar chart of the probability of each sum of five dice, from 5 to 30: the bars rise to a peak at 17 and 18 and fall symmetrically, in a roughly bell-shaped pattern. ">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-clt-5d6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Distribution of the sum of five dice
 </figcaption><div aria-describedby="fig-clt-5d6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="limit-theorems_files/figure-html/fig-clt-5d6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Distribution of the sum of five dice"><img data-src="limit-theorems_files/figure-html/fig-clt-5d6-1.png" width="672"></a>
+<a href="limit-theorems_files/figure-html/fig-clt-5d6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Distribution of the sum of five dice"><img data-src="limit-theorems_files/figure-html/fig-clt-5d6-1.png" alt="Bar chart of the probability of each sum of five dice, from 5 to 30: the bars rise to a peak at 17 and 18 and fall symmetrically, in a roughly bell-shaped pattern. " width="672"></a>
 </div>
 </figure>
 </div>

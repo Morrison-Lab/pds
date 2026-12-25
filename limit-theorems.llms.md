@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:40:50 (PST)
+Last modified: 2026-12-24 20:03:08 (PST)
 
 # 1 The Central Limit Theorem
 
@@ -139,24 +139,23 @@ Last modified: 2026-12-24 19:40:50 (PST)
 > Show code
 >
 > ``` downlit
-> dice_sum_pmf <- function(n_dice) {
->   totals <- rowSums(expand.grid(rep(list(1:6), n_dice)))
->   probs <- prop.table(table(totals))
->   tibble::tibble(total = as.numeric(names(probs)), p = as.vector(probs))
-> }
+> pmf_one_die <- tibble::tibble(
+>   `sum of dice (x)` = 1:6,
+>   `probability of outcome, Pr(X = x)` = 1 / 6
+> )
 >
-> dice_plot <-
->   ggplot2::ggplot(mapping = ggplot2::aes(x = total, y = p)) +
->   ggplot2::xlab("sum of dice (x)") +
->   ggplot2::ylab("Probability of outcome, Pr(X=x)") +
->   ggplot2::expand_limits(y = 0)
->
-> dice_plot + ggplot2::geom_col(data = dice_sum_pmf(1))
+> pmf_one_die |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(
+>     x = `sum of dice (x)`,
+>     y = `probability of outcome, Pr(X = x)`
+>   ) +
+>   ggplot2::geom_col()
 > ```
 >
 > > **NOTE:**
 > >
-> > [![](limit-theorems_files/figure-html/fig-clt-1d6-1.png)](limit-theorems_files/figure-html/fig-clt-1d6-1.png "Figure 1: Distribution of the outcome of one die")
+> > [![Bar chart of the probability of each outcome of one die: six bars of equal height, 1/6 each, at the values 1 through 6. ](limit-theorems_files/figure-html/fig-clt-1d6-1.png)](limit-theorems_files/figure-html/fig-clt-1d6-1.png "Figure 1: Distribution of the outcome of one die")
 > >
 > > Figure 1: Distribution of the outcome of one die
 >
@@ -165,13 +164,29 @@ Last modified: 2026-12-24 19:40:50 (PST)
 > Show code
 >
 > ``` downlit
-> pmf_five_dice <- dice_sum_pmf(5)
-> dice_plot + ggplot2::geom_col(data = pmf_five_dice)
+> # all 6^5 equally likely rolls of five dice, and the share with each total
+> pmf_five_dice <-
+>   tidyr::expand_grid(d1 = 1:6, d2 = 1:6, d3 = 1:6, d4 = 1:6, d5 = 1:6) |>
+>   dplyr::mutate(total = d1 + d2 + d3 + d4 + d5) |>
+>   dplyr::count(total) |>
+>   dplyr::mutate(p = n / sum(n))
+>
+> pmf_five_dice |>
+>   dplyr::select(
+>     `sum of dice (x)` = total,
+>     `probability of outcome, Pr(X = x)` = p
+>   ) |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(
+>     x = `sum of dice (x)`,
+>     y = `probability of outcome, Pr(X = x)`
+>   ) +
+>   ggplot2::geom_col()
 > ```
 >
 > > **NOTE:**
 > >
-> > [![](limit-theorems_files/figure-html/fig-clt-5d6-1.png)](limit-theorems_files/figure-html/fig-clt-5d6-1.png "Figure 2: Distribution of the sum of five dice")
+> > [![Bar chart of the probability of each sum of five dice, from 5 to 30: the bars rise to a peak at 17 and 18 and fall symmetrically, in a roughly bell-shaped pattern. ](limit-theorems_files/figure-html/fig-clt-5d6-1.png)](limit-theorems_files/figure-html/fig-clt-5d6-1.png "Figure 2: Distribution of the sum of five dice")
 > >
 > > Figure 2: Distribution of the sum of five dice
 >

@@ -358,7 +358,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 19:40:50 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 20:03:08 (PST)</p>
 </section><section id="sec-conditional-precision" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Conditional precision and coprecision</h2>
 
@@ -497,7 +497,7 @@
 \end{aligned}
 \tag{9}\]</span></span></p>
 <p>which is about 0.152. At <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent">exponent</a> is <span class="math inline">\(0\)</span>, and the density is <span class="math inline">\(1 / (0.6 \cdot 2\pi)\)</span>, the peak value that <a href="multivariate-gaussian.html#exm-mvn-bivariate">Example: A bivariate Gaussian density</a> found from <span class="math inline">\(\mathbf{\Sigma}\)</span>. Written with the concentration matrix, the density needs no <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse">matrix inverse</a>, because <span class="math inline">\(\mathbf{K}\)</span> appears in the density as it is.</p>
-<p><a href="#/fig-mvn-density-precision" class="quarto-xref">Figure&nbsp;1</a> draws this density in two ways. <a href="#/fig-mvn-density-precision-contour" class="quarto-xref">Figure&nbsp;1 (a)</a> marks <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1)}^{\top}\)</span> on contours of this density. <a href="#/fig-mvn-density-precision-surface" class="quarto-xref">Figure&nbsp;1 (b)</a> shows the density as a surface.</p>
+<p><a href="#/fig-mvn-density-precision" class="quarto-xref">Figure&nbsp;1</a> draws this density in two ways. <a href="#/fig-mvn-density-precision-contour" class="quarto-xref">Figure&nbsp;1 (a)</a> marks <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1)}^{\top}\)</span> on contours of this density. <a href="#/fig-mvn-density-precision-surface" class="quarto-xref">Figure&nbsp;1 (b)</a> shows the density as a surface, with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1)}^{\top}\)</span> marked on it too, and its facets colored by height on the same scale as the contours.</p>
 <div id="fig-mvn-density-precision" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mvn-density-precision-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Contours and surface of the <a href="./random-variables.html#def-pdf">density</a>
@@ -517,21 +517,31 @@ Figure&nbsp;1: Contours and surface of the <a href="./random-variables.html#def-
 <span id="cb1-11"><a aria-label="11"></a>  <span class="dv">0</span>, <span class="dv">0</span>,</span>
 <span id="cb1-12"><a aria-label="12"></a>  <span class="dv">1</span>, <span class="dv">1</span></span>
 <span id="cb1-13"><a aria-label="13"></a>)</span>
-<span id="cb1-14"><a aria-label="14"></a></span>
-<span id="cb1-15"><a aria-label="15"></a>mdp_density_grid <span class="sc">|&gt;</span></span>
-<span id="cb1-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb1-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
-<span id="cb1-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_contour</span>(<span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">z =</span> density)) <span class="sc">+</span></span>
-<span id="cb1-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> mdp_points_used, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"#D55E00"</span>) <span class="sc">+</span></span>
-<span id="cb1-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-14"><a aria-label="14"></a><span class="co"># one palette for both panels, so a color means the same height in each</span></span>
+<span id="cb1-15"><a aria-label="15"></a>mdp_palette <span class="ot">&lt;-</span> grDevices<span class="sc">::</span><span class="fu">hcl.colors</span>(<span class="dv">100</span>, <span class="st">"viridis"</span>)</span>
+<span id="cb1-16"><a aria-label="16"></a>mdp_contour_range <span class="ot">&lt;-</span> <span class="fu">range</span>(mdp_density_grid<span class="sc">$</span>density)</span>
+<span id="cb1-17"><a aria-label="17"></a></span>
+<span id="cb1-18"><a aria-label="18"></a>mdp_density_grid <span class="sc">|&gt;</span></span>
+<span id="cb1-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
+<span id="cb1-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_contour</span>(</span>
+<span id="cb1-22"><a aria-label="22"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">z =</span> density, <span class="at">colour =</span> ggplot2<span class="sc">::</span><span class="fu">after_stat</span>(level))</span>
+<span id="cb1-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> mdp_points_used, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"#D55E00"</span>) <span class="sc">+</span></span>
+<span id="cb1-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_gradientn</span>(</span>
+<span id="cb1-26"><a aria-label="26"></a>    <span class="at">colours =</span> mdp_palette, <span class="at">limits =</span> mdp_contour_range,</span>
+<span id="cb1-27"><a aria-label="27"></a>    <span class="at">name =</span> <span class="cn">NULL</span>, <span class="at">n.breaks =</span> <span class="dv">3</span></span>
+<span id="cb1-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>() <span class="sc">+</span></span>
+<span id="cb1-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-mvn-density-precision-contour" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-mvn-density-precision-contour-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) Contours, with both marks
+(a) Contours colored by <a href="./random-variables.html#def-pdf">density</a>, with both marks
 </figcaption><div aria-describedby="fig-mvn-density-precision-contour-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="gaussian-concentration_files/figure-html/mvn-density-precision-contour-plot-1.png" class="lightbox" data-gallery="fig-mvn-density-precision" title="Figure&nbsp;1&nbsp;(a): Contours, with both marks"><img data-src="gaussian-concentration_files/figure-html/mvn-density-precision-contour-plot-1.png" data-ref-parent="fig-mvn-density-precision" alt="Elliptical contours stretched along a rising diagonal, with one point marked at the center and another at (1, 1)." width="672"></a></p>
+<figure><p><a href="gaussian-concentration_files/figure-html/mvn-density-precision-contour-plot-1.png" class="lightbox" data-gallery="fig-mvn-density-precision" title="Figure&nbsp;1&nbsp;(a): Contours colored by density, with both marks"><img data-src="gaussian-concentration_files/figure-html/mvn-density-precision-contour-plot-1.png" data-ref-parent="fig-mvn-density-precision" alt="Elliptical contours stretched along a rising diagonal, colored from dark purple at low density to yellow at the peak, with one point marked at the center and another at (1, 1)." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -551,14 +561,42 @@ Figure&nbsp;1: Contours and surface of the <a href="./random-variables.html#def-
 <span id="cb2-8"><a aria-label="8"></a>mdp_axis <span class="ot">&lt;-</span> mdp_grid_values[mdp_kept]</span>
 <span id="cb2-9"><a aria-label="9"></a>mdp_heights <span class="ot">&lt;-</span> mdp_density_matrix[mdp_kept, mdp_kept]</span>
 <span id="cb2-10"><a aria-label="10"></a>mdp_height_name <span class="ot">&lt;-</span> mdp_axis_names[mdp_axis_names <span class="sc">==</span> <span class="st">"density"</span>]</span>
-<span id="cb2-11"><a aria-label="11"></a><span class="fu">persp</span>(</span>
-<span id="cb2-12"><a aria-label="12"></a>  mdp_axis, mdp_axis, mdp_heights,</span>
-<span id="cb2-13"><a aria-label="13"></a>  <span class="at">theta =</span> <span class="sc">-</span><span class="dv">45</span>, <span class="at">phi =</span> <span class="dv">25</span>,</span>
-<span id="cb2-14"><a aria-label="14"></a>  <span class="at">col =</span> <span class="st">"#9CC3E4"</span>, <span class="at">border =</span> <span class="st">"#0072B2"</span>,</span>
-<span id="cb2-15"><a aria-label="15"></a>  <span class="at">xlab =</span> mdp_axis_names[[<span class="dv">1</span>]], <span class="at">ylab =</span> mdp_axis_names[[<span class="dv">2</span>]],</span>
-<span id="cb2-16"><a aria-label="16"></a>  <span class="at">zlab =</span> mdp_height_name,</span>
-<span id="cb2-17"><a aria-label="17"></a>  <span class="at">ticktype =</span> <span class="st">"detailed"</span></span>
-<span id="cb2-18"><a aria-label="18"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-11"><a aria-label="11"></a><span class="co"># each facet's height is the mean of its four corners</span></span>
+<span id="cb2-12"><a aria-label="12"></a>mdp_rows <span class="ot">&lt;-</span> <span class="fu">nrow</span>(mdp_heights)</span>
+<span id="cb2-13"><a aria-label="13"></a>mdp_cols <span class="ot">&lt;-</span> <span class="fu">ncol</span>(mdp_heights)</span>
+<span id="cb2-14"><a aria-label="14"></a>mdp_facet_heights <span class="ot">&lt;-</span> (</span>
+<span id="cb2-15"><a aria-label="15"></a>  mdp_heights[<span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>] <span class="sc">+</span> mdp_heights[<span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span>mdp_cols] <span class="sc">+</span></span>
+<span id="cb2-16"><a aria-label="16"></a>    mdp_heights[<span class="sc">-</span>mdp_rows, <span class="sc">-</span><span class="dv">1</span>] <span class="sc">+</span> mdp_heights[<span class="sc">-</span>mdp_rows, <span class="sc">-</span>mdp_cols]</span>
+<span id="cb2-17"><a aria-label="17"></a>) <span class="sc">/</span> <span class="dv">4</span></span>
+<span id="cb2-18"><a aria-label="18"></a>mdp_breaks <span class="ot">&lt;-</span> <span class="fu">seq</span>(</span>
+<span id="cb2-19"><a aria-label="19"></a>  mdp_contour_range[[<span class="dv">1</span>]], mdp_contour_range[[<span class="dv">2</span>]],</span>
+<span id="cb2-20"><a aria-label="20"></a>  <span class="at">length.out =</span> <span class="dv">101</span></span>
+<span id="cb2-21"><a aria-label="21"></a>)</span>
+<span id="cb2-22"><a aria-label="22"></a>mdp_facet_bins <span class="ot">&lt;-</span> <span class="fu">cut</span>(</span>
+<span id="cb2-23"><a aria-label="23"></a>  mdp_facet_heights,</span>
+<span id="cb2-24"><a aria-label="24"></a>  <span class="at">breaks =</span> mdp_breaks, <span class="at">include.lowest =</span> <span class="cn">TRUE</span>, <span class="at">labels =</span> <span class="cn">FALSE</span></span>
+<span id="cb2-25"><a aria-label="25"></a>)</span>
+<span id="cb2-26"><a aria-label="26"></a>mdp_facet_colors <span class="ot">&lt;-</span> mdp_palette[mdp_facet_bins]</span>
+<span id="cb2-27"><a aria-label="27"></a>mdp_view <span class="ot">&lt;-</span> <span class="fu">persp</span>(</span>
+<span id="cb2-28"><a aria-label="28"></a>  mdp_axis, mdp_axis, mdp_heights,</span>
+<span id="cb2-29"><a aria-label="29"></a>  <span class="at">theta =</span> <span class="sc">-</span><span class="dv">45</span>, <span class="at">phi =</span> <span class="dv">25</span>,</span>
+<span id="cb2-30"><a aria-label="30"></a>  <span class="at">col =</span> mdp_facet_colors, <span class="at">border =</span> <span class="cn">NA</span>,</span>
+<span id="cb2-31"><a aria-label="31"></a>  <span class="at">xlab =</span> mdp_axis_names[[<span class="dv">1</span>]], <span class="at">ylab =</span> mdp_axis_names[[<span class="dv">2</span>]],</span>
+<span id="cb2-32"><a aria-label="32"></a>  <span class="at">zlab =</span> mdp_height_name,</span>
+<span id="cb2-33"><a aria-label="33"></a>  <span class="at">ticktype =</span> <span class="st">"detailed"</span></span>
+<span id="cb2-34"><a aria-label="34"></a>)</span>
+<span id="cb2-35"><a aria-label="35"></a><span class="co"># the two points of the contour panel, at their density heights</span></span>
+<span id="cb2-36"><a aria-label="36"></a>mdp_marked <span class="ot">&lt;-</span></span>
+<span id="cb2-37"><a aria-label="37"></a>  mdp_points_used <span class="sc">|&gt;</span></span>
+<span id="cb2-38"><a aria-label="38"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb2-39"><a aria-label="39"></a>    <span class="at">quad_form =</span> (x1<span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> <span class="fl">1.6</span> <span class="sc">*</span> x1 <span class="sc">*</span> x2 <span class="sc">+</span> x2<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="fl">0.36</span>,</span>
+<span id="cb2-40"><a aria-label="40"></a>    <span class="at">exponent =</span> <span class="sc">-</span>quad_form <span class="sc">/</span> <span class="dv">2</span>,</span>
+<span id="cb2-41"><a aria-label="41"></a>    <span class="at">density =</span> <span class="fu">exp</span>(exponent) <span class="sc">/</span> (<span class="fl">0.6</span> <span class="sc">*</span> <span class="dv">2</span> <span class="sc">*</span> pi)</span>
+<span id="cb2-42"><a aria-label="42"></a>  )</span>
+<span id="cb2-43"><a aria-label="43"></a>mdp_marked_screen <span class="ot">&lt;-</span> grDevices<span class="sc">::</span><span class="fu">trans3d</span>(</span>
+<span id="cb2-44"><a aria-label="44"></a>  mdp_marked<span class="sc">$</span>x1, mdp_marked<span class="sc">$</span>x2, mdp_marked<span class="sc">$</span>density, mdp_view</span>
+<span id="cb2-45"><a aria-label="45"></a>)</span>
+<span id="cb2-46"><a aria-label="46"></a>graphics<span class="sc">::</span><span class="fu">points</span>(mdp_marked_screen, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">1.5</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-mvn-density-precision-surface" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-mvn-density-precision-surface-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) Surface
@@ -566,7 +604,7 @@ Figure&nbsp;1: Contours and surface of the <a href="./random-variables.html#def-
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="gaussian-concentration_files/figure-html/mvn-density-precision-surface-plot-1.png" class="lightbox" data-gallery="fig-mvn-density-precision" title="Figure&nbsp;1&nbsp;(b): Surface"><img data-src="gaussian-concentration_files/figure-html/mvn-density-precision-surface-plot-1.png" data-ref-parent="fig-mvn-density-precision" alt="Surface plot of the density: a single bell-shaped peak of height about 0.265 at the center, stretched along the rising diagonal." width="672"></a></p>
+<figure><p><a href="gaussian-concentration_files/figure-html/mvn-density-precision-surface-plot-1.png" class="lightbox" data-gallery="fig-mvn-density-precision" title="Figure&nbsp;1&nbsp;(b): Surface"><img data-src="gaussian-concentration_files/figure-html/mvn-density-precision-surface-plot-1.png" data-ref-parent="fig-mvn-density-precision" alt="Surface plot of the density: a single bell-shaped peak of height about 0.265 at the center, stretched along the rising diagonal, colored from dark purple on the low flanks to yellow at the peak. Two points are marked on the surface: one at the peak, above (0, 0), and one lower on its flank, above (1, 1)." width="672"></a></p>
 </figure>
 </div>
 </div>

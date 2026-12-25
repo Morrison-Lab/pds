@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:40:50 (PST)
+Last modified: 2026-12-24 20:03:08 (PST)
 
 # 1 Conditional precision and coprecision
 
@@ -159,7 +159,7 @@ Last modified: 2026-12-24 19:40:50 (PST)
 >
 > which is about 0.152. At $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ the [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) is $0$, and the density is $1 / (0.6 \cdot 2\pi)$, the peak value that [Example: A bivariate Gaussian density](multivariate-gaussian.llms.md#exm-mvn-bivariate) found from $\mathbf{\Sigma}$. Written with the concentration matrix, the density needs no [matrix inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse), because $\mathbf{K}$ appears in the density as it is.
 >
-> [Figure 1](#fig-mvn-density-precision) draws this density in two ways. [Figure 1 (a)](#fig-mvn-density-precision-contour) marks $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1)}^{\top}$ on contours of this density. [Figure 1 (b)](#fig-mvn-density-precision-surface) shows the density as a surface.
+> [Figure 1](#fig-mvn-density-precision) draws this density in two ways. [Figure 1 (a)](#fig-mvn-density-precision-contour) marks $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1)}^{\top}$ on contours of this density. [Figure 1 (b)](#fig-mvn-density-precision-surface) shows the density as a surface, with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1)}^{\top}$ marked on it too, and its facets colored by height on the same scale as the contours.
 >
 > > **NOTE:**
 > >
@@ -179,18 +179,28 @@ Last modified: 2026-12-24 19:40:50 (PST)
 > >   0, 0,
 > >   1, 1
 > > )
+> > # one palette for both panels, so a color means the same height in each
+> > mdp_palette <- grDevices::hcl.colors(100, "viridis")
+> > mdp_contour_range <- range(mdp_density_grid$density)
 > >
 > > mdp_density_grid |>
 > >   ggplot2::ggplot() +
 > >   ggplot2::aes(x = x1, y = x2) +
-> >   ggplot2::geom_contour(mapping = ggplot2::aes(z = density)) +
+> >   ggplot2::geom_contour(
+> >     mapping = ggplot2::aes(z = density, colour = ggplot2::after_stat(level))
+> >   ) +
 > >   ggplot2::geom_point(data = mdp_points_used, size = 3, color = "#D55E00") +
-> >   ggplot2::coord_equal()
+> >   ggplot2::scale_colour_gradientn(
+> >     colours = mdp_palette, limits = mdp_contour_range,
+> >     name = NULL, n.breaks = 3
+> >   ) +
+> >   ggplot2::coord_equal() +
+> >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Elliptical contours stretched along a rising diagonal, with one point marked at the center and another at (1, 1).](gaussian-concentration_files/figure-html/mvn-density-precision-contour-plot-1.png)](gaussian-concentration_files/figure-html/mvn-density-precision-contour-plot-1.png "Figure 1 (a): Contours, with both marks")
+> > [![Elliptical contours stretched along a rising diagonal, colored from dark purple at low density to yellow at the peak, with one point marked at the center and another at (1, 1).](gaussian-concentration_files/figure-html/mvn-density-precision-contour-plot-1.png)](gaussian-concentration_files/figure-html/mvn-density-precision-contour-plot-1.png "Figure 1 (a): Contours colored by density, with both marks")
 > >
-> > \(a\) Contours, with both marks
+> > \(a\) Contours colored by [density](random-variables.llms.md#def-pdf), with both marks
 > >
 > > Show code
 > >
@@ -205,17 +215,45 @@ Last modified: 2026-12-24 19:40:50 (PST)
 > > mdp_axis <- mdp_grid_values[mdp_kept]
 > > mdp_heights <- mdp_density_matrix[mdp_kept, mdp_kept]
 > > mdp_height_name <- mdp_axis_names[mdp_axis_names == "density"]
-> > persp(
+> > # each facet's height is the mean of its four corners
+> > mdp_rows <- nrow(mdp_heights)
+> > mdp_cols <- ncol(mdp_heights)
+> > mdp_facet_heights <- (
+> >   mdp_heights[-1, -1] + mdp_heights[-1, -mdp_cols] +
+> >     mdp_heights[-mdp_rows, -1] + mdp_heights[-mdp_rows, -mdp_cols]
+> > ) / 4
+> > mdp_breaks <- seq(
+> >   mdp_contour_range[[1]], mdp_contour_range[[2]],
+> >   length.out = 101
+> > )
+> > mdp_facet_bins <- cut(
+> >   mdp_facet_heights,
+> >   breaks = mdp_breaks, include.lowest = TRUE, labels = FALSE
+> > )
+> > mdp_facet_colors <- mdp_palette[mdp_facet_bins]
+> > mdp_view <- persp(
 > >   mdp_axis, mdp_axis, mdp_heights,
 > >   theta = -45, phi = 25,
-> >   col = "#9CC3E4", border = "#0072B2",
+> >   col = mdp_facet_colors, border = NA,
 > >   xlab = mdp_axis_names[[1]], ylab = mdp_axis_names[[2]],
 > >   zlab = mdp_height_name,
 > >   ticktype = "detailed"
 > > )
+> > # the two points of the contour panel, at their density heights
+> > mdp_marked <-
+> >   mdp_points_used |>
+> >   dplyr::mutate(
+> >     quad_form = (x1^2 - 1.6 * x1 * x2 + x2^2) / 0.36,
+> >     exponent = -quad_form / 2,
+> >     density = exp(exponent) / (0.6 * 2 * pi)
+> >   )
+> > mdp_marked_screen <- grDevices::trans3d(
+> >   mdp_marked$x1, mdp_marked$x2, mdp_marked$density, mdp_view
+> > )
+> > graphics::points(mdp_marked_screen, pch = 19, cex = 1.5, col = "#D55E00")
 > > ```
 > >
-> > [![Surface plot of the density: a single bell-shaped peak of height about 0.265 at the center, stretched along the rising diagonal.](gaussian-concentration_files/figure-html/mvn-density-precision-surface-plot-1.png)](gaussian-concentration_files/figure-html/mvn-density-precision-surface-plot-1.png "Figure 1 (b): Surface")
+> > [![Surface plot of the density: a single bell-shaped peak of height about 0.265 at the center, stretched along the rising diagonal, colored from dark purple on the low flanks to yellow at the peak. Two points are marked on the surface: one at the peak, above (0, 0), and one lower on its flank, above (1, 1).](gaussian-concentration_files/figure-html/mvn-density-precision-surface-plot-1.png)](gaussian-concentration_files/figure-html/mvn-density-precision-surface-plot-1.png "Figure 1 (b): Surface")
 > >
 > > \(b\) Surface
 > >
