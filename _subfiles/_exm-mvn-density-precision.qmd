@@ -45,7 +45,8 @@ because $\concmat$ appears in the density as it is.
 @fig-mvn-density-precision-contour marks $\vx = \vzero$ and $\vx = \tp{(1, 1)}$
 on contours of this density.
 @fig-mvn-density-precision-surface shows the density as a surface,
-with the same two points marked, and its facets colored by height on the same scale as the contours.
+with $\vx = \vzero$ and $\vx = \tp{(1, 1)}$ marked on it too,
+and its facets colored by height on the same scale as the contours.
 
 :::{#fig-mvn-density-precision layout-ncol=2}
 
