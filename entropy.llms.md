@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 20:03:08 (PST)
+Last modified: 2026-12-24 20:28:46 (PST)
 
 # 1 Surprisal
 
@@ -36,6 +36,39 @@ Last modified: 2026-12-24 20:03:08 (PST)
 
 > **NOTE:**
 >
+> **Corollary 1 (The surprisal of a discrete value with positive probability is nonnegative)**
+>
+> Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv), and let $x$ be a value of $X$ with positive [probability](probability-basics.llms.md#def-probability), $\mathbb{P}(X=x) > 0$. Then, by [Definition 1](#def-surprisal), the [surprisal](#def-surprisal) of $x$ is nonnegative:
+>
+> $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \ge 0. \tag{2}$$
+>
+> Equality holds exactly when $\mathbb{P}(X=x) = 1$.
+
+> **NOTE:**
+>
+> *Proof*. By [Definition 1](#def-surprisal), and since a [probability](probability-basics.llms.md#def-probability) is at most $1$:
+>
+> $$\begin{aligned}
+> {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}}
+> &= -\log \mathbb{P}(X=x)
+> && \text{(definition of the surprisal)} \\
+> &\ge -\log 1
+> && \text{(} \mathbb{P}(X=x) \le 1 \text{, and } -\log \text{ is decreasing)} \\
+> &= 0
+> && \text{(} \log 1 = 0 \text{)}
+> \end{aligned}
+> \tag{3}$$
+>
+> Since $-\log$ is strictly decreasing, the middle step is an equality exactly when $\mathbb{P}(X=x) = 1$.
+
+> **NOTE:**
+>
+> **Example 2 (The surprisal of each value of a biased coin flip is nonnegative)**
+>
+> For the biased coin flip of [Example 1](#exm-surprisal-coin), the [surprisal](#def-surprisal) of heads is ${\mathbb{s}\mathopen{}\left(1\right)\mathclose{}} = 2$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) and the surprisal of tails is ${\mathbb{s}\mathopen{}\left(0\right)\mathclose{}} = \log_2 \tfrac{4}{3} \approx 0.415$ bits. Both are nonnegative, as [Corollary 1](#cor-surprisal-discrete-nonnegative) requires, and both are positive, because neither value has [probability](probability-basics.llms.md#def-probability) $1$. If the coin instead always lands heads, then $\mathbb{P}(X=1) = 1$, and the surprisal of heads is ${\mathbb{s}\mathopen{}\left(1\right)\mathclose{}} = -\log_2 1 = 0$ bits, the case of equality.
+
+> **NOTE:**
+>
 > *Remark 1* (Rarer values are more surprising). A possible value $x$ with [probability](probability-basics.llms.md#def-probability) $\mathbb{P}(X=x) = 1$ has [surprisal](#def-surprisal) $0$, and the surprisal grows without bound as $\mathbb{P}(X=x) \to 0$.
 
 > **NOTE:**
@@ -50,7 +83,7 @@ Last modified: 2026-12-24 20:03:08 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Surprisal of a value of a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) on the interval from $0$ to $a > 0$, so that its [density](random-variables.llms.md#def-pdf) is $\mathbb{p}(X=x) = 1/a$ for $x \in (0, a)$. Every value in the interval has [surprisal](#def-surprisal-continuous)
+> **Example 3 (Surprisal of a value of a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) on the interval from $0$ to $a > 0$, so that its [density](random-variables.llms.md#def-pdf) is $\mathbb{p}(X=x) = 1/a$ for $x \in (0, a)$. Every value in the interval has [surprisal](#def-surprisal-continuous)
 >
 > $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log \tfrac{1}{a} = \log a.$$
 >
@@ -62,7 +95,7 @@ Last modified: 2026-12-24 20:03:08 (PST)
 >
 > **Definition 3 (Entropy (differential entropy, for continuous random variables))** The **entropy** of a [discrete](random-variables.llms.md#def-discrete-rv) or [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ is the [expectation of](expectation.llms.md#def-expectation) its [surprisal](#def-surprisal) ([discrete](random-variables.llms.md#def-discrete-rv) or [continuous](#def-surprisal-continuous)) [\[4\]](#ref-wikipedia_entropy_information_theory), [\[5, Sec. 8.1\]](#ref-cover2006elements), when that expectation exists:
 >
-> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}. \tag{2}$$
+> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}. \tag{4}$$
 >
 > For a [continuous random variable](random-variables.llms.md#def-continuous-rv), the entropy is also called the **differential entropy**.
 
@@ -85,7 +118,7 @@ Last modified: 2026-12-24 20:03:08 (PST)
 > &= \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x) && \text{(LOTUS)} \\
 > &= -\sum_{x \in \mathcal{R}(X)} \mathbb{P}(X=x) \log \mathbb{P}(X=x). && \text{(definition of } g \text{)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
@@ -109,7 +142,7 @@ Last modified: 2026-12-24 20:03:08 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Entropy of a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) on the interval from $0$ to $a > 0$, as in [Example 2](#exm-surprisal-uniform). By [Theorem 2](#thm-entropy-continuous),
+> **Example 4 (Entropy of a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) on the interval from $0$ to $a > 0$, as in [Example 3](#exm-surprisal-uniform). By [Theorem 2](#thm-entropy-continuous),
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}
@@ -125,11 +158,11 @@ Last modified: 2026-12-24 20:03:08 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Entropy of a coin flip)** Let $X$ be the result of one flip of a coin with $\mathbb{P}(X=1) = \pi$ and $\mathbb{P}(X=0) = 1 - \pi$ ([Bernoulli distribution](random-variables.llms.md#def-bernoulli)). By [Theorem 1](#thm-entropy-discrete), using logarithms to base 2,
+> **Example 5 (Entropy of a coin flip)** Let $X$ be the result of one flip of a coin with $\mathbb{P}(X=1) = \pi$ and $\mathbb{P}(X=0) = 1 - \pi$ ([Bernoulli distribution](random-variables.llms.md#def-bernoulli)). By [Theorem 1](#thm-entropy-discrete), using logarithms to base 2,
 >
-> $$H(X) = -\pi\log_2 \pi- (1 - \pi) \log_2 (1 - \pi). \tag{4}$$
+> $$H(X) = -\pi\log_2 \pi- (1 - \pi) \log_2 (1 - \pi). \tag{6}$$
 >
-> [Figure 1](#fig-entropy-coin) plots [Equation 4](#eq-entropy-coin) against $\pi$.
+> [Figure 1](#fig-entropy-coin) plots [Equation 6](#eq-entropy-coin) against $\pi$.
 >
 > Show code
 >
@@ -195,15 +228,15 @@ Last modified: 2026-12-24 20:03:08 (PST)
 
 > **NOTE:**
 >
-> *Proof*. For each value $x$ with $\mathbb{P}(X=x) > 0$, the [probability](probability-basics.llms.md#def-probability) satisfies $\mathbb{P}(X=x) \le 1$, so $\log \mathbb{P}(X=x) \le 0$. Hence the [surprisal](#def-surprisal) ${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log \mathbb{P}(X=x)$ is nonnegative. The [expectation of](expectation.llms.md#def-expectation) a nonnegative [random variable](random-variables.llms.md#def-random-variable) is nonnegative, so ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} \ge 0$.
+> *Proof*. For each value $x$ with $\mathbb{P}(X=x) > 0$, the [surprisal](#def-surprisal) ${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log \mathbb{P}(X=x)$ is nonnegative, by [Corollary 1](#cor-surprisal-discrete-nonnegative). The [expectation of](expectation.llms.md#def-expectation) a nonnegative [random variable](random-variables.llms.md#def-random-variable) is nonnegative, so ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} \ge 0$.
 
 > **NOTE:**
 >
-> **Example 5 (Entropy of a random variable that is not random)** Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv) that takes one value $x_0$ with [probability](probability-basics.llms.md#def-probability) $1$. By [Theorem 1](#thm-entropy-discrete), the [entropy](#def-entropy) of $X$ is
+> **Example 6 (Entropy of a random variable that is not random)** Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv) that takes one value $x_0$ with [probability](probability-basics.llms.md#def-probability) $1$. By [Theorem 1](#thm-entropy-discrete), the [entropy](#def-entropy) of $X$ is
 >
 > $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = -1 \cdot \log 1 = 0.$$
 >
-> The value $0$ is the smallest that [Theorem 3](#thm-entropy-discrete-nonnegative) allows, and the fair coin in [Example 4](#exm-entropy-coin) has a larger entropy.
+> The value $0$ is the smallest that [Theorem 3](#thm-entropy-discrete-nonnegative) allows, and the fair coin in [Example 5](#exm-entropy-coin) has a larger entropy.
 
 > **NOTE:**
 >
@@ -262,9 +295,9 @@ Last modified: 2026-12-24 20:03:08 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Rescaling and shifting a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) between $0$ and $1$. By [Example 3](#exm-entropy-uniform) with $a = 1$, the [entropy](#def-entropy) of $X$ is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log 1 = 0$.
+> **Example 7 (Rescaling and shifting a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) between $0$ and $1$. By [Example 4](#exm-entropy-uniform) with $a = 1$, the [entropy](#def-entropy) of $X$ is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log 1 = 0$.
 >
-> For a number $a > 0$, the [random variable](random-variables.llms.md#def-random-variable) $aX$ is uniformly distributed between $0$ and $a$, so [Example 3](#exm-entropy-uniform) gives ${\mathbb{H}\mathopen{}\left(aX\right)\mathclose{}} = \log a$. That value matches [Theorem 4](#thm-entropy-scaling), which gives ${\mathbb{H}\mathopen{}\left(aX\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + \log a = 0 + \log a$.
+> For a number $a > 0$, the [random variable](random-variables.llms.md#def-random-variable) $aX$ is uniformly distributed between $0$ and $a$, so [Example 4](#exm-entropy-uniform) gives ${\mathbb{H}\mathopen{}\left(aX\right)\mathclose{}} = \log a$. That value matches [Theorem 4](#thm-entropy-scaling), which gives ${\mathbb{H}\mathopen{}\left(aX\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + \log a = 0 + \log a$.
 >
 > For a number $c$, the random variable $X + c$ is uniformly distributed between $c$ and $c + 1$. Its [density](random-variables.llms.md#def-pdf) is $1$ between $c$ and $c + 1$, so by [Theorem 2](#thm-entropy-continuous), its entropy is $-\int_c^{c+1} 1 \cdot \log 1 \, dx = 0 = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, as [Theorem 5](#thm-entropy-shift) states.
 
@@ -291,7 +324,7 @@ Last modified: 2026-12-24 20:03:08 (PST)
 
 > **NOTE:**
 >
-> **Corollary 1 (Entropy of a quantized random variable grows without bound)** In the setting of [Theorem 6](#thm-entropy-quantization), the [entropy](#def-entropy) of the quantized variable tends to $\infty$ as the bin width shrinks:
+> **Corollary 2 (Entropy of a quantized random variable grows without bound)** In the setting of [Theorem 6](#thm-entropy-quantization), the [entropy](#def-entropy) of the quantized variable tends to $\infty$ as the bin width shrinks:
 >
 > $${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} \to \infty \quad \text{as } \Delta \to 0.$$
 
@@ -305,11 +338,11 @@ Last modified: 2026-12-24 20:03:08 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Quantizing a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) between $0$ and $1$, and let the bin width be $\Delta = 1/n$ for a positive whole number $n$. Then $X^\Delta$ takes each of $n$ values with [probability](probability-basics.llms.md#def-probability) $1/n$, so by [Theorem 1](#thm-entropy-discrete), its [entropy](#def-entropy) is
+> **Example 8 (Quantizing a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) between $0$ and $1$, and let the bin width be $\Delta = 1/n$ for a positive whole number $n$. Then $X^\Delta$ takes each of $n$ values with [probability](probability-basics.llms.md#def-probability) $1/n$, so by [Theorem 1](#thm-entropy-discrete), its [entropy](#def-entropy) is
 >
 > $${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} = -n \cdot \tfrac{1}{n} \log \tfrac{1}{n} = \log n = -\log \Delta.$$
 >
-> Hence ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta = 0$, which equals ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 0$. The [density](random-variables.llms.md#def-pdf) of $X$ jumps at $0$ and $1$, so it is not [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), and [Theorem 6](#thm-entropy-quantization) does not apply as stated. Its conclusion still holds here, because the density takes one value on every bin. Measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), with $n = 2^k$, the entropy is $k$. It tends to $\infty$ as $k$ grows [\[5\]](#ref-cover2006elements), Example 8.3.1, which agrees with [Corollary 1](#cor-entropy-quantization-diverges).
+> Hence ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta = 0$, which equals ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 0$. The [density](random-variables.llms.md#def-pdf) of $X$ jumps at $0$ and $1$, so it is not [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), and [Theorem 6](#thm-entropy-quantization) does not apply as stated. Its conclusion still holds here, because the density takes one value on every bin. Measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), with $n = 2^k$, the entropy is $k$. It tends to $\infty$ as $k$ grows [\[5\]](#ref-cover2006elements), Example 8.3.1, which agrees with [Corollary 2](#cor-entropy-quantization-diverges).
 
 > **NOTE:**
 >
