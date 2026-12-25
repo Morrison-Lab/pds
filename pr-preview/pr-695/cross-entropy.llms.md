@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 17:49:04 (PST)
+Last modified: 2026-12-24 18:44:58 (PST)
 
 # 1 Surprisal under another distribution
 
@@ -462,24 +462,29 @@ Last modified: 2026-12-24 17:49:04 (PST)
 >     first_log = log2(q1),
 >     second_log = log2(1 - q1),
 >     cross_entropy = -0.5 * first_log - 0.5 * second_log
+>   ) |>
+>   dplyr::select(
+>     `probability that q puts on the first outcome` = q1,
+>     `cross-entropy (bits)` = cross_entropy
 >   )
 >
 > # the biased coin q = (1/4, 3/4) of this example
 > example_coin <-
 >   fair_cross_entropy |>
->   dplyr::filter(abs(q1 - 0.25) < 1e-9)
+>   dplyr::filter(
+>     abs(`probability that q puts on the first outcome` - 0.25) < 1e-9
+>   )
 >
 > fair_cross_entropy_plot <-
 >   fair_cross_entropy |>
 >   ggplot2::ggplot() +
->   ggplot2::aes(x = q1, y = cross_entropy) +
+>   ggplot2::aes(
+>     x = `probability that q puts on the first outcome`,
+>     y = `cross-entropy (bits)`
+>   ) +
 >   ggplot2::geom_line() +
 >   ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
->   ggplot2::geom_point(data = example_coin, size = 3) +
->   ggplot2::labs(
->     x = "probability that q puts on the first outcome",
->     y = "cross-entropy (bits)"
->   )
+>   ggplot2::geom_point(data = example_coin, size = 3)
 >
 > fair_cross_entropy_plot
 > ```

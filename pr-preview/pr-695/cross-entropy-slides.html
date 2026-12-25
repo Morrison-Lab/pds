@@ -367,7 +367,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 17:49:04 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 18:44:58 (PST)</p>
 </section><section id="sec-surprisal-under" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Surprisal under another distribution</h2>
 
@@ -744,26 +744,31 @@ q(0) &amp;= \tfrac{3}{4}.
 <span id="cb1-7"><a aria-label="7"></a>    <span class="at">first_log =</span> <span class="fu">log2</span>(q1),</span>
 <span id="cb1-8"><a aria-label="8"></a>    <span class="at">second_log =</span> <span class="fu">log2</span>(<span class="dv">1</span> <span class="sc">-</span> q1),</span>
 <span id="cb1-9"><a aria-label="9"></a>    <span class="at">cross_entropy =</span> <span class="sc">-</span><span class="fl">0.5</span> <span class="sc">*</span> first_log <span class="sc">-</span> <span class="fl">0.5</span> <span class="sc">*</span> second_log</span>
-<span id="cb1-10"><a aria-label="10"></a>  )</span>
-<span id="cb1-11"><a aria-label="11"></a></span>
-<span id="cb1-12"><a aria-label="12"></a><span class="co"># the biased coin q = (1/4, 3/4) of this example</span></span>
-<span id="cb1-13"><a aria-label="13"></a>example_coin <span class="ot">&lt;-</span></span>
-<span id="cb1-14"><a aria-label="14"></a>  fair_cross_entropy <span class="sc">|&gt;</span></span>
-<span id="cb1-15"><a aria-label="15"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="fu">abs</span>(q1 <span class="sc">-</span> <span class="fl">0.25</span>) <span class="sc">&lt;</span> <span class="fl">1e-9</span>)</span>
-<span id="cb1-16"><a aria-label="16"></a></span>
-<span id="cb1-17"><a aria-label="17"></a>fair_cross_entropy_plot <span class="ot">&lt;-</span></span>
+<span id="cb1-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(</span>
+<span id="cb1-12"><a aria-label="12"></a>    <span class="st">`</span><span class="at">probability that q puts on the first outcome</span><span class="st">`</span> <span class="ot">=</span> q1,</span>
+<span id="cb1-13"><a aria-label="13"></a>    <span class="st">`</span><span class="at">cross-entropy (bits)</span><span class="st">`</span> <span class="ot">=</span> cross_entropy</span>
+<span id="cb1-14"><a aria-label="14"></a>  )</span>
+<span id="cb1-15"><a aria-label="15"></a></span>
+<span id="cb1-16"><a aria-label="16"></a><span class="co"># the biased coin q = (1/4, 3/4) of this example</span></span>
+<span id="cb1-17"><a aria-label="17"></a>example_coin <span class="ot">&lt;-</span></span>
 <span id="cb1-18"><a aria-label="18"></a>  fair_cross_entropy <span class="sc">|&gt;</span></span>
-<span id="cb1-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb1-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> q1, <span class="at">y =</span> cross_entropy) <span class="sc">+</span></span>
-<span id="cb1-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb1-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb1-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> example_coin, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb1-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb1-25"><a aria-label="25"></a>    <span class="at">x =</span> <span class="st">"probability that q puts on the first outcome"</span>,</span>
-<span id="cb1-26"><a aria-label="26"></a>    <span class="at">y =</span> <span class="st">"cross-entropy (bits)"</span></span>
-<span id="cb1-27"><a aria-label="27"></a>  )</span>
-<span id="cb1-28"><a aria-label="28"></a></span>
-<span id="cb1-29"><a aria-label="29"></a>fair_cross_entropy_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-19"><a aria-label="19"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(</span>
+<span id="cb1-20"><a aria-label="20"></a>    <span class="fu">abs</span>(<span class="st">`</span><span class="at">probability that q puts on the first outcome</span><span class="st">`</span> <span class="sc">-</span> <span class="fl">0.25</span>) <span class="sc">&lt;</span> <span class="fl">1e-9</span></span>
+<span id="cb1-21"><a aria-label="21"></a>  )</span>
+<span id="cb1-22"><a aria-label="22"></a></span>
+<span id="cb1-23"><a aria-label="23"></a>fair_cross_entropy_plot <span class="ot">&lt;-</span></span>
+<span id="cb1-24"><a aria-label="24"></a>  fair_cross_entropy <span class="sc">|&gt;</span></span>
+<span id="cb1-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb1-27"><a aria-label="27"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">probability that q puts on the first outcome</span><span class="st">`</span>,</span>
+<span id="cb1-28"><a aria-label="28"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">cross-entropy (bits)</span><span class="st">`</span></span>
+<span id="cb1-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb1-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb1-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> example_coin, <span class="at">size =</span> <span class="dv">3</span>)</span>
+<span id="cb1-33"><a aria-label="33"></a></span>
+<span id="cb1-34"><a aria-label="34"></a>fair_cross_entropy_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-cross-entropy-coins" class="quarto-float quarto-figure quarto-figure-center" alt="A U-shaped curve over probabilities from 0.02 to 0.98, high near both ends, with its lowest value of 1 bit at probability 0.5, shown by a dashed horizontal line at 1. A point marks the biased coin of this example, at probability 0.25 and about 1.21 bits. ">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cross-entropy-coins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

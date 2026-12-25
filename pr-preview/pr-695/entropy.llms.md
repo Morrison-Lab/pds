@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 17:49:04 (PST)
+Last modified: 2026-12-24 18:44:58 (PST)
 
 # 1 Surprisal
 
@@ -148,14 +148,17 @@ Last modified: 2026-12-24 17:49:04 (PST)
 >     heads_term = tidyr::replace_na(heads_term, 0),
 >     tails_term = tidyr::replace_na(tails_term, 0),
 >     entropy = -heads_term - tails_term
+>   ) |>
+>   dplyr::select(
+>     `probability of heads` = probability,
+>     `entropy (bits)` = entropy
 >   )
 >
 > coin_entropy_plot <-
 >   coin_entropy |>
 >   ggplot2::ggplot() +
->   ggplot2::aes(x = probability, y = entropy) +
->   ggplot2::geom_line() +
->   ggplot2::labs(x = "probability of heads", y = "entropy (bits)")
+>   ggplot2::aes(x = `probability of heads`, y = `entropy (bits)`) +
+>   ggplot2::geom_line()
 >
 > coin_entropy_plot
 > ```

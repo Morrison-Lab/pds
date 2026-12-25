@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 17:49:04 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 18:44:58 (PST)</p>
 </section><section id="sec-surprisal" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Surprisal</h2>
 
@@ -466,16 +466,19 @@
 <span id="cb1-12"><a aria-label="12"></a>    <span class="at">heads_term =</span> tidyr<span class="sc">::</span><span class="fu">replace_na</span>(heads_term, <span class="dv">0</span>),</span>
 <span id="cb1-13"><a aria-label="13"></a>    <span class="at">tails_term =</span> tidyr<span class="sc">::</span><span class="fu">replace_na</span>(tails_term, <span class="dv">0</span>),</span>
 <span id="cb1-14"><a aria-label="14"></a>    <span class="at">entropy =</span> <span class="sc">-</span>heads_term <span class="sc">-</span> tails_term</span>
-<span id="cb1-15"><a aria-label="15"></a>  )</span>
-<span id="cb1-16"><a aria-label="16"></a></span>
-<span id="cb1-17"><a aria-label="17"></a>coin_entropy_plot <span class="ot">&lt;-</span></span>
-<span id="cb1-18"><a aria-label="18"></a>  coin_entropy <span class="sc">|&gt;</span></span>
-<span id="cb1-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb1-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> probability, <span class="at">y =</span> entropy) <span class="sc">+</span></span>
-<span id="cb1-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb1-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"probability of heads"</span>, <span class="at">y =</span> <span class="st">"entropy (bits)"</span>)</span>
-<span id="cb1-23"><a aria-label="23"></a></span>
-<span id="cb1-24"><a aria-label="24"></a>coin_entropy_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(</span>
+<span id="cb1-17"><a aria-label="17"></a>    <span class="st">`</span><span class="at">probability of heads</span><span class="st">`</span> <span class="ot">=</span> probability,</span>
+<span id="cb1-18"><a aria-label="18"></a>    <span class="st">`</span><span class="at">entropy (bits)</span><span class="st">`</span> <span class="ot">=</span> entropy</span>
+<span id="cb1-19"><a aria-label="19"></a>  )</span>
+<span id="cb1-20"><a aria-label="20"></a></span>
+<span id="cb1-21"><a aria-label="21"></a>coin_entropy_plot <span class="ot">&lt;-</span></span>
+<span id="cb1-22"><a aria-label="22"></a>  coin_entropy <span class="sc">|&gt;</span></span>
+<span id="cb1-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">probability of heads</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">entropy (bits)</span><span class="st">`</span>) <span class="sc">+</span></span>
+<span id="cb1-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>()</span>
+<span id="cb1-26"><a aria-label="26"></a></span>
+<span id="cb1-27"><a aria-label="27"></a>coin_entropy_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-entropy-coin" class="quarto-float quarto-figure quarto-figure-center" alt="A curve that rises from 0 at probability 0 to a peak of 1 bit at probability 0.5, then falls back to 0 at probability 1, symmetric about 0.5. ">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-entropy-coin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
