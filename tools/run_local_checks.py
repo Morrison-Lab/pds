@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# check-one-function-per-file: allow-multiple
 """Run the pull-request checks of Morrison-Lab/gha locally, before a push.
 
 pds#553, pds#485: CI runs gha's diff-scoped checks on every pull request,
@@ -192,7 +193,12 @@ def run_bundle(args):
     proc = subprocess.run(command, capture_output=True, text=True)
     output = (proc.stdout + proc.stderr).strip()
     flagged = proc.returncode != 0 or "::warning" in output or "::error" in output
-    return ("FAIL" if flagged else "ok"), output
+    # The bundle prints a group per check; keep only its findings.
+    findings = [
+        line for line in output.splitlines()
+        if line.startswith(("::error", "::warning")) or "| FAIL |" in line
+    ]
+    return ("FAIL" if flagged else "ok"), "\n".join(findings) or output
 
 
 def parse_args(argv):

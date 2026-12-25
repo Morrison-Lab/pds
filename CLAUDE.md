@@ -114,7 +114,7 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   Commit first, because the checks diff `HEAD`.
   Check out the submodule first (`git submodule update --init --depth 1 latex-macros`):
   without it, `check-fform-paren`, `check-macro-expansions` and `check-tautological-equations` skip with a warning instead of running (pds#530).
-  `check-links` fails in such a loop only because its lychee step is not a Python step;
+  The runner skips `check-links`, whose lychee step is not a Python step;
   check new links instead by fetching each published page and searching it for `id="<anchor>"` (pds#535).
   To run lds's lines unchanged, make `.terms-from/Morrison-Lab/` hold clones of mds, sds and mcs and a link to this checkout;
   `.gitignore` keeps it out of commits.
