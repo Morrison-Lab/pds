@@ -70,6 +70,7 @@ website:
           - expectation.qmd
           - fubini-tonelli.qmd
           - entropy.qmd
+          - cross-entropy.qmd
           - divergences.qmd
           - variance-covariance.qmd
           - loss-risk.qmd
@@ -118,6 +119,7 @@ website:
           - expectation.qmd
           - fubini-tonelli.qmd
           - entropy.qmd
+          - cross-entropy.qmd
           - divergences.qmd
           - variance-covariance.qmd
           - loss-risk.qmd

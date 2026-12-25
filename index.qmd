@@ -51,7 +51,7 @@ Some key results are listed here, organized by topic:
   and expectations of time-to-event variables
 - [Entropy and divergences](entropy.qmd): <!-- check-title-references: allow -->
   [surprisal](entropy.qmd#def-surprisal), [entropy](entropy.qmd#def-entropy),
-  [cross-entropy](entropy.qmd#def-cross-entropy), [KL divergence](entropy.qmd#def-kl-divergence),
+  [cross-entropy](cross-entropy.qmd#def-cross-entropy), [KL divergence](cross-entropy.qmd#def-kl-divergence),
   [Jensen-Shannon divergence](divergences.qmd#def-js-divergence),
   and [total variation distance](divergences.qmd#def-tv-distance)
 - [Variance and covariance](variance-covariance.qmd):
