@@ -102,12 +102,15 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   Put the shared code in an `_*.R` file under `_subfiles/`,
   show it in the example with `#| file: pds/_subfiles/<path>.R`,
   and rerun it on the other page in an `#| include: false` chunk with the same `file` option (pds#495).
-- **Running the gha checks locally**: pds has no local runner.
-  lds's `.github/workflows/cluster-checks.yml` has one `run-check.sh <check> <ENV>=... -- python3 ...` line per gha check,
-  which gives each check's environment variables;
-  set the base ref to `origin/main` and run them in a full (not shallow) clone.
-  Each check's `action.yml` also names its variables (`*_BASE_REF`, `*_GLOBS`, `*_FAIL`, and `TERM_LINKS_TERMS_DIRS` pointing at an mds clone),
-  so a short loop over a gha clone's `check-*/action.yml` that sets them can run every check in one pass (pds#526).
+- **Running the gha checks locally**: run `python3 tools/run_local_checks.py` from the repository root, in a full (not shallow) clone,
+  with clones of `Morrison-Lab/gha` and `Morrison-Lab/mds` beside this checkout (`../gha`, `../mds`) (pds#553, pds#485).
+  It runs gha's `content-checks` bundle with `.github/content-checks.yml`,
+  then every other `check-*` caller in `.github/workflows/`, each with its action's input defaults and the caller's `with:` values, against `origin/main`.
+  `check-term-links` gets the terms of the reusable workflow's default `terms-from` sites (mds for pds) when the caller names none.
+  It names the checks that need CI (links, DOIs, rendered pages, secrets) and skips them,
+  and it exits 1 on a failure or a warning annotation, as the annotation gate does.
+  `--only NAME` runs only the named checks, `--base REF` diffs against another base, and `--gha DIR` and `--terms-dirs "DIR DIR"` point at other clones.
+  Its self-test is `python3 tools/tests/test_run_local_checks.py`.
   Commit first, because the checks diff `HEAD`.
   Check out the submodule first (`git submodule update --init --depth 1 latex-macros`):
   without it, `check-fform-paren`, `check-macro-expansions` and `check-tautological-equations` skip with a warning instead of running (pds#530).
