@@ -11,9 +11,8 @@ $$\entropyf{X} \ge 0.$$
 ::: proof
 
 For each value $x$ with $\P(X=x) > 0$,
-the [probability](probability-basics.qmd#def-probability) satisfies $\P(X=x) \le 1$,
-so $\log \P(X=x) \le 0$.
-Hence the [surprisal](#def-surprisal) $\surprisalf{x} = -\log \P(X=x)$ is nonnegative.
+the [surprisal](#def-surprisal) $\surprisalf{x} = -\log \P(X=x)$ is nonnegative,
+by @cor-surprisal-discrete-nonnegative.
 The [expectation of](expectation.qmd#def-expectation) a nonnegative [random variable](random-variables.qmd#def-random-variable) is nonnegative,
 so $\entropyf{X} = \E{\surprisalf{X}} \ge 0$.
 

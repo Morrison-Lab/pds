@@ -1,0 +1,32 @@
+:::{#cor-surprisal-discrete-nonnegative}
+#### The surprisal of a discrete value is nonnegative
+
+Let $X$ be a [discrete random variable](random-variables.qmd#def-discrete-rv),
+and let $x$ be a possible value of $X$ with $\P(X=x) > 0$.
+Then the [surprisal](#def-surprisal) of $x$ is nonnegative:
+
+$$\surprisalf{x} \ge 0.$$ {#eq-surprisal-discrete-nonnegative}
+
+Equality holds exactly when $\P(X=x) = 1$.
+
+:::
+
+::: proof
+
+By @def-surprisal, and since a [probability](probability-basics.qmd#def-probability) is at most $1$:
+
+$$
+\ba
+\surprisalf{x}
+&= -\log \P(X=x)
+&& \text{(definition of the surprisal)} \\
+&\ge -\log 1
+&& \text{(} \P(X=x) \le 1 \text{, and } -\log \text{ is decreasing)} \\
+&= 0
+&& \text{(} \log 1 = 0 \text{)}
+\ea
+$$ {#eq-surprisal-discrete-nonnegative-proof}
+
+Since $-\log$ is strictly decreasing, the middle step is an equality exactly when $\P(X=x) = 1$.
+
+:::
