@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:44:58 (PST)
+Last modified: 2026-12-24 19:06:49 (PST)
 
 # Welcome
 
@@ -22,7 +22,9 @@ These notes collect the probability that data science courses assume. Some key r
 - [Independence](independence.llms.md): independence, conditional independence, and (conditionally) IID random variables
 - [Expectation](expectation.llms.md): expectation, LOTUS, linearity, and [conditional expectation](expectation.llms.md#def-cond-expectation)
 - [Fubini–Tonelli for expectations](fubini-tonelli.llms.md): the Fubini–Tonelli theorem, the law of iterated expectations, and expectations of time-to-event variables
-- [Entropy and divergences](entropy.llms.md): [surprisal](entropy.llms.md#def-surprisal), [entropy](entropy.llms.md#def-entropy), [cross-entropy](cross-entropy.llms.md#def-cross-entropy), [KL divergence](cross-entropy.llms.md#def-kl-divergence), [Jensen-Shannon divergence](divergences.llms.md#def-js-divergence), and [total variation distance](divergences.llms.md#def-tv-distance)
+- [Surprisal and entropy](entropy.llms.md): [surprisal](entropy.llms.md#def-surprisal) and [entropy](entropy.llms.md#def-entropy)
+- [Cross-entropy and Kullback-Leibler divergence](cross-entropy.llms.md): [cross-entropy](cross-entropy.llms.md#def-cross-entropy) and [KL divergence](cross-entropy.llms.md#def-kl-divergence)
+- [Divergences](divergences.llms.md): [Jensen-Shannon divergence](divergences.llms.md#def-js-divergence) and [total variation distance](divergences.llms.md#def-tv-distance)
 - [Variance and covariance](variance-covariance.llms.md): deviation, variance, conditional variance, homoskedasticity, and covariance
 - [Loss and risk](loss-risk.llms.md): [loss functions](loss-risk.llms.md#def-loss-function), [risk](loss-risk.llms.md#def-risk), the [best predictor](loss-risk.llms.md#thm-best-predictor), and [irreducible risk](loss-risk.llms.md#def-irreducible-risk)
 - [Key distributions](distributions.llms.md): Bernoulli, binomial, Poisson, negative binomial, and Weibull distributions
