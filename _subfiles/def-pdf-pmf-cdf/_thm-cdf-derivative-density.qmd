@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: a and b are the ends of an interval, the t_j are the points that split it, j and m index them, and t and x are function arguments -->
 :::{#thm-cdf-derivative-density}
 #### A piecewise-smooth CDF has its derivative as a density
 
@@ -45,14 +46,15 @@ $$
 \ea
 $$
 
-First, $\cdf' \ge 0$ wherever it exists, because $\cdf$ is non-decreasing (@thm-cdf-properties).
+As @thm-cdf-properties shows, $\cdf$ is [non-decreasing](@mds:def-non-decreasing),
+so $\cdf' \ge 0$ at every [point](@lads:def-real-coordinate-space) where the [derivative](@mds:def-derivative) [exists](@mcs:def-existential-quantifier).
 The last step splits $[a, b]$ at the exceptional points.
 Let $a = t_0 < t_1 < \cdots < t_m = b$ be $a$, $b$ and the exceptional points between them.
-The derivative $\cdf'$ can be unbounded next to an exceptional point,
-as it is for $\cdff{t} = \sqrt{t}$ on $[0, 1]$, whose derivative $1 / (2 \sqrt{t})$ grows without bound near $0$.
+The derivative $\cdf'$ can have no upper [bound](@mcs:def-bound) next to an exceptional point,
+as for $\cdff{t} = \sqrt{t}$ on $[0, 1]$, whose derivative $1 / (2 \sqrt{t})$ has no upper bound near $0$.
 So the fundamental theorem of calculus is applied on a slightly smaller piece $[t_{j - 1} + \change, t_j - \change]$,
 where $\cdf'$ is continuous,
-for $0 < \change < (t_j - t_{j - 1}) / 2$:
+for $\change \in (0, (t_j - t_{j - 1}) / 2)$:
 
 $$
 \ba
@@ -72,9 +74,9 @@ Summing over the pieces gives the last step:
 $$
 \ba
 \cdff{b} - \cdff{a}
-&= \sum_{j = 1}^{m} \sb{\cdff{t_j} - \cdff{t_{j - 1}}}
+&= \sumto{j}{m} \sb{\cdff{t_j} - \cdff{t_{j - 1}}}
 && \text{(the sum telescopes)} \\
-&= \sum_{j = 1}^{m} \int_{t_{j - 1}}^{t_j} \cdf'(x)\,dx
+&= \sumto{j}{m} \int_{t_{j - 1}}^{t_j} \cdf'(x)\,dx
 && \text{(the result for each piece)} \\
 &= \int_a^b \cdf'(x)\,dx
 && \text{(additivity of the integral over adjacent intervals)}
