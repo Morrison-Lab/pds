@@ -16,20 +16,22 @@ $$
 ```{r}
 #| label: fig-clt-1d6
 #| fig-cap: "Distribution of the outcome of one die"
+#| fig-alt: >
+#|   Bar chart of the probability of each outcome of one die:
+#|   six bars of equal height, 1/6 each, at the values 1 through 6.
 #| code-fold: true
-dice_sum_pmf <- function(n_dice) {
-  totals <- rowSums(expand.grid(rep(list(1:6), n_dice)))
-  probs <- prop.table(table(totals))
-  tibble::tibble(total = as.numeric(names(probs)), p = as.vector(probs))
-}
+pmf_one_die <- tibble::tibble(
+  `sum of dice (x)` = 1:6,
+  `probability of outcome, Pr(X = x)` = 1 / 6
+)
 
-dice_plot <-
-  ggplot2::ggplot(mapping = ggplot2::aes(x = total, y = p)) +
-  ggplot2::xlab("sum of dice (x)") +
-  ggplot2::ylab("Probability of outcome, Pr(X=x)") +
-  ggplot2::expand_limits(y = 0)
-
-dice_plot + ggplot2::geom_col(data = dice_sum_pmf(1))
+pmf_one_die |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `sum of dice (x)`,
+    y = `probability of outcome, Pr(X = x)`
+  ) +
+  ggplot2::geom_col()
 ```
 
 The sum of five independent rolls, $S_5$, is already close to bell-shaped
@@ -38,15 +40,40 @@ The sum of five independent rolls, $S_5$, is already close to bell-shaped
 ```{r}
 #| label: fig-clt-5d6
 #| fig-cap: "Distribution of the sum of five dice"
+#| fig-alt: >
+#|   Bar chart of the probability of each sum of five dice, from 5 to 30:
+#|   the bars rise to a peak at 17 and 18 and fall symmetrically,
+#|   in a roughly bell-shaped pattern.
 #| code-fold: true
-pmf_five_dice <- dice_sum_pmf(5)
-dice_plot + ggplot2::geom_col(data = pmf_five_dice)
+# all 6^5 equally likely rolls of five dice, and the share with each total
+pmf_five_dice <-
+  tidyr::expand_grid(d1 = 1:6, d2 = 1:6, d3 = 1:6, d4 = 1:6, d5 = 1:6) |>
+  dplyr::mutate(total = d1 + d2 + d3 + d4 + d5) |>
+  dplyr::count(total) |>
+  dplyr::mutate(p = n / sum(n))
+
+pmf_five_dice |>
+  dplyr::select(
+    `sum of dice (x)` = total,
+    `probability of outcome, Pr(X = x)` = p
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `sum of dice (x)`,
+    y = `probability of outcome, Pr(X = x)`
+  ) +
+  ggplot2::geom_col()
 ```
 
 ```{r}
 #| include: false
-p_exact <- sum(pmf_five_dice$p[pmf_five_dice$total <= 15])
-p_normal <- pnorm(15.5, mean = 5 * 3.5, sd = sqrt(5 * 35 / 12))
+p_exact <-
+  pmf_five_dice |>
+  dplyr::filter(total <= 15) |>
+  dplyr::pull(p) |>
+  sum()
+five_dice_sd <- sqrt(5 * 35 / 12)
+p_normal <- pnorm(15.5, mean = 5 * 3.5, sd = five_dice_sd)
 ```
 
 For example, the exact probability that five dice total at most 15 is
