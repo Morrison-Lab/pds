@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: X is the result of one coin flip and H(X) its entropy, as on the rest of this page -->
 :::{#exm-entropy-coin}
 #### Entropy of a coin flip
 
@@ -8,7 +9,7 @@ By @thm-entropy-discrete, using logarithms to base 2,
 
 $$H(X) = -\prob \log_2 \prob - (1 - \prob) \log_2 (1 - \prob).$$ {#eq-entropy-coin}
 
-@fig-entropy-coin graphs @eq-entropy-coin against $\prob$.
+@fig-entropy-coin plots @eq-entropy-coin against $\prob$.
 
 ```{r}
 #| label: fig-entropy-coin

@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: p and q name the two coins of this example, and q_1 is the probability that q puts on its first outcome -->
 :::{#exm-cross-entropy}
 #### Cross-entropy and divergence for two coins
 
@@ -24,9 +25,9 @@ It is positive,
 as @thm-kl-divergence-nonnegative requires for $p \ne q$.
 
 @fig-cross-entropy-coins lets the second coin vary:
-it graphs $\crossentropyf{p}{q}$ against the probability $q_1$ that $q$ puts on the first outcome.
-The curve is lowest, at $\crossentropyf{p}{p} = 1$ bit, where $q = p$,
-and the gap above that level is $\kldivf{p}{q}$.
+it plots $\crossentropyf{p}{q}$ against the [probability](probability-basics.qmd#def-probability) $q_1$ that $q$ puts on the first outcome.
+The curve reaches its lowest value, $\crossentropyf{p}{p} = 1$ bit, at $q_1 = \tfrac{1}{2}$.
+At each $q_1$, the curve's height above that value is $\kldivf{p}{q}$.
 
 ```{r}
 #| label: fig-cross-entropy-coins
