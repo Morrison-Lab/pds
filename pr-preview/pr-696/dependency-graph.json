@@ -449,36 +449,6 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average"
   },
   {
-   "id": "mcs/number-systems#def-positive-integer",
-   "site": "mcs",
-   "page": "number-systems",
-   "div": "def-positive-integer",
-   "kind": "def",
-   "title": "positive integer",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer"
-  },
-  {
-   "id": "mcs/proof-writing#def-iff",
-   "site": "mcs",
-   "page": "proof-writing",
-   "div": "def-iff",
-   "kind": "def",
-   "title": "iff",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-iff"
-  },
-  {
-   "id": "mcs/sets#def-set",
-   "site": "mcs",
-   "page": "sets",
-   "div": "def-set",
-   "kind": "def",
-   "title": "set",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-set"
-  },
-  {
    "id": "mds/algebra-basics#def-absolute-value",
    "site": "mds",
    "page": "algebra-basics",
@@ -5052,10 +5022,6 @@
   ],
   [
    "pds/divergences#def-tv-distance",
-   "mcs/sets#def-set"
-  ],
-  [
-   "pds/divergences#def-tv-distance",
    "pds/probability-basics#def-event"
   ],
   [
@@ -8388,10 +8354,6 @@
   ],
   [
    "pds/variance-covariance#cor-uncorrelated-cor-zero",
-   "mcs/proof-writing#def-iff"
-  ],
-  [
-   "pds/variance-covariance#cor-uncorrelated-cor-zero",
    "pds/variance-covariance#def-correlation"
   ],
   [
@@ -8465,10 +8427,6 @@
   [
    "pds/variance-covariance#cor-vcov-indpt-diagonal",
    "pds/variance-covariance#thm-indpt-uncorrelated"
-  ],
-  [
-   "pds/variance-covariance#def-central-moment",
-   "mcs/number-systems#def-positive-integer"
   ],
   [
    "pds/variance-covariance#def-central-moment",
@@ -8581,10 +8539,6 @@
   [
    "pds/variance-covariance#def-mgf",
    "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#def-moment",
-   "mcs/number-systems#def-positive-integer"
   ],
   [
    "pds/variance-covariance#def-moment",
