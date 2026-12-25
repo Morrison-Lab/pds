@@ -49,10 +49,12 @@ Some key results are listed here, organized by topic:
 - [Fubini--Tonelli for expectations](fubini-tonelli.qmd): <!-- check-title-references: allow -->
   the Fubini--Tonelli theorem, the law of iterated expectations,
   and expectations of time-to-event variables
-- [Entropy and divergences](entropy.qmd): <!-- check-title-references: allow -->
-  [surprisal](entropy.qmd#def-surprisal), [entropy](entropy.qmd#def-entropy),
-  [cross-entropy](cross-entropy.qmd#def-cross-entropy), [KL divergence](cross-entropy.qmd#def-kl-divergence),
-  [Jensen-Shannon divergence](divergences.qmd#def-js-divergence),
+- [Surprisal and entropy](entropy.qmd): <!-- check-title-references: allow -->
+  [surprisal](entropy.qmd#def-surprisal) and [entropy](entropy.qmd#def-entropy)
+- [Cross-entropy and Kullback-Leibler divergence](cross-entropy.qmd): <!-- check-title-references: allow -->
+  [cross-entropy](cross-entropy.qmd#def-cross-entropy) and [KL divergence](cross-entropy.qmd#def-kl-divergence)
+- [Divergences](divergences.qmd): <!-- check-title-references: allow -->
+  [Jensen-Shannon divergence](divergences.qmd#def-js-divergence)
   and [total variation distance](divergences.qmd#def-tv-distance)
 - [Variance and covariance](variance-covariance.qmd):
   deviation, variance, conditional variance, homoskedasticity, and covariance
