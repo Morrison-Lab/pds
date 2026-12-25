@@ -2,7 +2,8 @@
 """Self-test for run_local_checks.py.
 
 Pins how a caller's ``with:`` values become a check's inputs, which terms
-directories check-term-links gets, and which composite steps the runner runs,
+directories check-term-links gets, which composite steps the runner runs,
+and how the report ends,
 since a wrong mapping would pass a check locally that CI then fails
 (pds#485: a runner that ignored the default ``terms-from`` passed
 check-term-links, and CI failed it on three terms).
@@ -19,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from run_local_checks import (  # noqa: E402
     check_inputs,
     expression_value,
+    report,
     script_steps,
     step_env,
     terms_dirs,
@@ -84,6 +86,23 @@ def test_step_env_and_script_steps():
     assert script_steps(action) == [step]
     env = step_env(step, {"base-ref": "origin/main"})
     assert env == {"CX_BASE_REF": "origin/main", "CX_FIXED": "1"}
+
+
+def test_report():
+    results = [
+        ("check-a", "ok", ""),
+        ("check-b", "FAIL", "::warning::x"),
+        ("check-c", "SKIPPED", "needs lychee"),
+    ]
+    lines, code = report(results)
+    assert code == 1
+    # A failing run ends by naming its failures, not with the ok line.
+    assert lines[-1] == "FAILED (1): check-b"
+    assert "ok (1): check-a" in lines
+    assert "skipped check-c: needs lychee; CI runs it" in lines
+    lines, code = report([("check-a", "ok", "")])
+    assert code == 0
+    assert lines == ["ok (1): check-a"]
 
 
 def main():

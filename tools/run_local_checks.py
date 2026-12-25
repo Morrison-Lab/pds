@@ -231,17 +231,26 @@ def main(argv=None):
         results.append((name,) + run_caller(name, with_values, args))
     if args.only and not results:
         sys.exit(f"no check matches --only {' '.join(args.only)}")
+    lines, code = report(results)
+    print("\n".join(lines))
+    return code
+
+
+def report(results):
+    """Return the report lines and the exit code; a failure is named last."""
+    lines = []
     for name, status, output in results:
         if status not in ("ok", "SKIPPED"):
-            print(f"=== {name}: {status}")
-            print(output)
+            lines += [f"=== {name}: {status}", output]
     for name, status, reason in results:
         if status == "SKIPPED":
-            print(f"skipped {name}: {reason}; CI runs it")
+            lines.append(f"skipped {name}: {reason}; CI runs it")
     passed = [name for name, status, _ in results if status == "ok"]
-    print(f"ok ({len(passed)}): {', '.join(passed)}")
+    lines.append(f"ok ({len(passed)}): {', '.join(passed)}")
     failed = [name for name, status, _ in results if status not in ("ok", "SKIPPED")]
-    return 1 if failed else 0
+    if failed:
+        lines.append(f"FAILED ({len(failed)}): {', '.join(failed)}")
+    return lines, 1 if failed else 0
 
 
 if __name__ == "__main__":
