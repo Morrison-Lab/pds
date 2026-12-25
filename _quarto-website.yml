@@ -70,6 +70,7 @@ website:
           - expectation.qmd
           - fubini-tonelli.qmd
           - entropy.qmd
+          - divergences.qmd
           - variance-covariance.qmd
           - loss-risk.qmd
       - text: "Distributions"
@@ -117,6 +118,7 @@ website:
           - expectation.qmd
           - fubini-tonelli.qmd
           - entropy.qmd
+          - divergences.qmd
           - variance-covariance.qmd
           - loss-risk.qmd
       - section: "Distributions"

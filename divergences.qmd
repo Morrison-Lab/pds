@@ -1,0 +1,31 @@
+---
+title: "Divergences"
+format:
+  html: default
+  revealjs:
+    output-file: divergences-slides.html
+  pdf:
+    output-file: divergences-handout.pdf
+  docx:
+    output-file: divergences.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Divergences in general {#sec-divergences}
+
+{{< include pds/_subfiles/_def-divergence.qmd >}}
+
+# Jensen-Shannon divergence {#sec-js-divergence}
+
+{{< include pds/_subfiles/_sec-js-divergence.qmd >}}
+
+# Total variation distance {#sec-tv-distance}
+
+{{< include pds/_subfiles/_sec-tv-distance.qmd >}}
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

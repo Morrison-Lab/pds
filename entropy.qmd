@@ -1,5 +1,5 @@
 ---
-title: "Entropy and divergences"
+title: "Entropy and cross-entropy"
 format:
   html: default
   revealjs:
@@ -33,11 +33,6 @@ format:
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_def-cross-entropy.qmd >}}
-
-# Divergences {#sec-divergences}
-
-{{< include pds/_subfiles/_def-divergence.qmd >}}
-
 
 # References {.unnumbered}
 
