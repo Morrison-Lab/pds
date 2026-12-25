@@ -30,6 +30,7 @@ $$
 \ea
 $$ {#eq-surprisal-discrete-nonnegative-proof}
 
-Since $-\log$ is strictly decreasing, the middle step is an equality exactly when $\P(X=x) = 1$.
+Since $-\log$ is strictly decreasing,
+the middle step is an equality exactly when $\P(X=x) = 1$.
 
 :::
