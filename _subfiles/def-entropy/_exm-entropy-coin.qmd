@@ -6,7 +6,45 @@ with $\P(X=1) = \prob$ and $\P(X=0) = 1 - \prob$
 ([Bernoulli distribution](random-variables.qmd#def-bernoulli)).
 By @thm-entropy-discrete, using logarithms to base 2,
 
-$$H(X) = -\prob \log_2 \prob - (1 - \prob) \log_2 (1 - \prob).$$
+$$H(X) = -\prob \log_2 \prob - (1 - \prob) \log_2 (1 - \prob).$$ {#eq-entropy-coin}
+
+@fig-entropy-coin graphs @eq-entropy-coin against $\prob$.
+
+```{r}
+#| label: fig-entropy-coin
+#| fig-cap: "Entropy of a coin flip, in bits, against the probability of heads"
+#| fig-alt: >
+#|   A curve that rises from 0 at probability 0
+#|   to a peak of 1 bit at probability 0.5,
+#|   then falls back to 0 at probability 1,
+#|   symmetric about 0.5.
+#| code-fold: true
+
+# entropy in bits on a grid of heads probabilities; 0 log 0 is 0 at the ends
+heads_probabilities <- seq(0, 1, by = 0.005)
+
+coin_entropy <-
+  tibble::tibble(probability = heads_probabilities) |>
+  dplyr::mutate(
+    tails = 1 - probability,
+    heads_log = log2(probability),
+    tails_log = log2(tails),
+    heads_term = probability * heads_log,
+    tails_term = tails * tails_log,
+    heads_term = tidyr::replace_na(heads_term, 0),
+    tails_term = tidyr::replace_na(tails_term, 0),
+    entropy = -heads_term - tails_term
+  )
+
+coin_entropy_plot <-
+  coin_entropy |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = probability, y = entropy) +
+  ggplot2::geom_line() +
+  ggplot2::labs(x = "probability of heads", y = "entropy (bits)")
+
+coin_entropy_plot
+```
 
 For a fair coin, $\prob = 1/2$, and
 

@@ -1,8 +1,6 @@
 :::{#exm-cross-entropy}
 #### Cross-entropy and divergence for two coins
 
-<!-- no-figure: the example computes three numbers -->
-
 Let $p = (\tfrac{1}{2}, \tfrac{1}{2})$ be a fair coin
 and $q = (\tfrac{1}{4}, \tfrac{3}{4})$ a coin biased toward the second outcome.
 Using logarithms to base 2, $\log_2 \tfrac{1}{4} = -2$
@@ -24,5 +22,55 @@ Here the cross-entropy is larger than the entropy of $p$,
 and by @thm-kl-divergence-cross-entropy the divergence is the difference.
 It is positive,
 as @thm-kl-divergence-nonnegative requires for $p \ne q$.
+
+@fig-cross-entropy-coins lets the second coin vary:
+it graphs $\crossentropyf{p}{q}$ against the probability $q_1$ that $q$ puts on the first outcome.
+The curve is lowest, at $\crossentropyf{p}{p} = 1$ bit, where $q = p$,
+and the gap above that level is $\kldivf{p}{q}$.
+
+```{r}
+#| label: fig-cross-entropy-coins
+#| fig-cap: >
+#|   Cross-entropy, in bits, of a fair coin p against a coin q,
+#|   by the probability that q puts on the first outcome
+#| fig-alt: >
+#|   A U-shaped curve over probabilities from 0.02 to 0.98,
+#|   high near both ends,
+#|   with its lowest value of 1 bit at probability 0.5,
+#|   shown by a dashed horizontal line at 1.
+#|   A point marks the biased coin of this example,
+#|   at probability 0.25 and about 1.21 bits.
+#| code-fold: true
+
+# cross-entropy of the fair coin against coins q = (q1, 1 - q1)
+first_probabilities <- seq(0.02, 0.98, by = 0.005)
+
+fair_cross_entropy <-
+  tibble::tibble(q1 = first_probabilities) |>
+  dplyr::mutate(
+    first_log = log2(q1),
+    second_log = log2(1 - q1),
+    cross_entropy = -0.5 * first_log - 0.5 * second_log
+  )
+
+# the biased coin q = (1/4, 3/4) of this example
+example_coin <-
+  fair_cross_entropy |>
+  dplyr::filter(abs(q1 - 0.25) < 1e-9)
+
+fair_cross_entropy_plot <-
+  fair_cross_entropy |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = q1, y = cross_entropy) +
+  ggplot2::geom_line() +
+  ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
+  ggplot2::geom_point(data = example_coin, size = 3) +
+  ggplot2::labs(
+    x = "probability that q puts on the first outcome",
+    y = "cross-entropy (bits)"
+  )
+
+fair_cross_entropy_plot
+```
 
 :::

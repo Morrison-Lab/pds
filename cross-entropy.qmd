@@ -1,5 +1,5 @@
 ---
-title: "Cross-entropy"
+title: "Cross-entropy and Kullback-Leibler divergence"
 format:
   html: default
   revealjs:
