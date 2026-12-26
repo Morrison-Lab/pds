@@ -15,24 +15,20 @@
 #| echo: !expr knitr::is_html_output()
 #| fig-width: 5.5
 #| fig-height: 4.2
-md_entries <- c(2, 1, 1, 2)
-md_covmat <- matrix(md_entries, nrow = 2)
-md_root <- chol(md_covmat)
-md_angle <- seq(0, 2 * pi, length.out = 200)
-md_cos <- cos(md_angle)
-md_sin <- sin(md_angle)
-md_circle <- cbind(md_cos, md_sin)
-md_unit_ellipse <- md_circle %*% md_root
+# The points at squared Mahalanobis distance 1 from the origin.
+# Both coordinates have variance 2, and their covariance is 1.
+md_outline <- tibble::tibble(
+  angle = seq(0, 2 * pi, length.out = 200)
+) |>
+  dplyr::mutate(
+    unit_1 = sqrt(2) * cos(angle),
+    unit_2 = cos(angle) / sqrt(2) + sqrt(3 / 2) * sin(angle)
+  )
 
-md_point <- c(0, 1)
 md_means <- tibble::tribble(
   ~`Squared distance`, ~mean_1, ~mean_2, ~squared_distance,
   "2/3", 0, 0, 2 / 3,
   "14/3", 1, -1, 14 / 3
-)
-md_outline <- tibble::tibble(
-  unit_1 = md_unit_ellipse[, 1],
-  unit_2 = md_unit_ellipse[, 2]
 )
 md_ellipses <- md_means |>
   tidyr::expand_grid(md_outline) |>
@@ -51,6 +47,6 @@ md_ellipses |>
   ) +
   ggplot2::geom_path() +
   ggplot2::geom_point(md_mean_aes, data = md_means, shape = 4, size = 3) +
-  ggplot2::annotate("point", x = md_point[1], y = md_point[2], size = 2.5) +
+  ggplot2::annotate("point", x = 0, y = 1, size = 2.5) +
   ggplot2::coord_equal()
 ```

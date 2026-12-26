@@ -17,19 +17,18 @@
 #| echo: !expr knitr::is_html_output()
 #| fig-width: 7
 #| fig-height: 3.8
-kg_entries <- c(2, 1, 1, 2)
-kg_covmat <- matrix(kg_entries, nrow = 2)
-
 # Half of the probability of a bivariate Gaussian lies within this
 # Mahalanobis distance of its mean.
 kg_radius_squared <- qchisq(0.5, df = 2)
 kg_radius <- sqrt(kg_radius_squared)
-kg_angle <- seq(0, 2 * pi, length.out = 200)
-kg_cos <- cos(kg_angle)
-kg_sin <- sin(kg_angle)
-kg_circle <- cbind(kg_cos, kg_sin)
-kg_root <- chol(kg_covmat)
-kg_ellipse <- kg_radius * kg_circle %*% kg_root
+# Both coordinates have variance 2, and their covariance is 1.
+kg_outline <- tibble::tibble(
+  angle = seq(0, 2 * pi, length.out = 200)
+) |>
+  dplyr::mutate(
+    ellipse_1 = kg_radius * sqrt(2) * cos(angle),
+    ellipse_2 = kg_radius * (cos(angle) / sqrt(2) + sqrt(3 / 2) * sin(angle))
+  )
 
 kg_shifts <- tibble::tribble(
   ~panel_name, ~mean_1, ~mean_2,
@@ -41,10 +40,6 @@ kg_versions <- tibble::tribble(
   ~Distribution, ~is_shifted,
   "original", 0,
   "shifted", 1
-)
-kg_outline <- tibble::tibble(
-  ellipse_1 = kg_ellipse[, 1],
-  ellipse_2 = kg_ellipse[, 2]
 )
 kg_points <- kg_shifts |>
   tidyr::expand_grid(kg_outline) |>
