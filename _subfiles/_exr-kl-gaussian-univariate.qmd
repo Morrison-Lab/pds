@@ -1,0 +1,18 @@
+::: {#exr-kl-gaussian-univariate}
+#### KL divergence between two Gaussians with the same variance
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $f_1$ be the [density](#def-pdf) of the [Gaussian distribution](#def-normal) $\Normal\paren{\mean_1, \ss}$,
+and let $f_2$ be the density of $\Normal\paren{\mean_2, \ss}$.
+
+Find the [KL divergence](#def-kl-divergence) $\kldivf{f_1}{f_2}$, in [nats](@itds:def-nat).
+
+::: {.callout-tip collapse="true"}
+##### Hint
+
+Let $X$ have the [density](#def-pdf) $f_1$.
+Then $X - \mean_2 = (X - \mean_1) + (\mean_1 - \mean_2)$.
+:::
+
+:::

@@ -1,0 +1,25 @@
+::: {#cor-kl-gaussian-univariate}
+#### KL divergence between two Gaussians grows with the square of the difference between their means
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $f_1$ be the [density](#def-pdf) of the [Gaussian distribution](#def-normal) $\Normal\paren{\mean_1, \ss}$,
+and let $f_2$ be the density of $\Normal\paren{\mean_2, \ss}$,
+with the same [variance](#def-variance) $\ss$.
+The [KL divergence](#def-kl-divergence) of $f_2$ from $f_1$, in [nats](@itds:def-nat), is:
+
+$$
+\kldivf{f_1}{f_2} = \frac{(\mean_1 - \mean_2)^2}{2\ss}
+$$ {#eq-kl-gaussian-univariate-result}
+
+:::
+
+::: proof
+
+Take $p = 1$ in @thm-kl-gaussian-mahalanobis.
+The [variance matrix](#def-cov-vec-x) is then the $1 \times 1$ [matrix](@lads:def-matrix) with entry $\ss$,
+so its [inverse](@lads:def-matrix-inverse) has entry $1/\ss$,
+and the [squared Mahalanobis distance](@lads:def-mahalanobis-squared) between the [means](#def-expectation) is $(\mean_1 - \mean_2)^2 / \ss$.
+Half of it is @eq-kl-gaussian-univariate-result.
+
+:::

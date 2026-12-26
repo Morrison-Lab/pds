@@ -1,0 +1,24 @@
+::: {#exm-kl-gaussian-univariate}
+#### Doubling the difference between two means
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $f_0$, $f_1$, and $f_2$ be the [densities](#def-pdf) of $\Normal\paren{0, 9}$, $\Normal\paren{3, 9}$, and $\Normal\paren{6, 9}$.
+Their [standard deviation](#def-sd) is $3$,
+so the [mean](#def-expectation) of $f_1$ is one standard deviation above the mean of $f_0$, and the mean of $f_2$ is two above it.
+By @cor-kl-gaussian-univariate, the [KL divergences](#def-kl-divergence), in [nats](@itds:def-nat), are:
+
+$$
+\ba
+\kldivf{f_0}{f_1} &= \frac{(0 - 3)^2}{2 \cd 9} = \frac{9}{18} = \frac{1}{2}
+\\
+\kldivf{f_0}{f_2} &= \frac{(0 - 6)^2}{2 \cd 9} = \frac{36}{18} = 2
+\ea
+$$ {#eq-kl-gaussian-univariate-example}
+
+Doubling the difference between the [means](#def-expectation) multiplies the KL divergence by four.
+@fig-kl-gaussian-univariate shows the three densities.
+
+{{< include /pds/_subfiles/_fig-kl-gaussian-univariate.qmd >}}
+
+:::

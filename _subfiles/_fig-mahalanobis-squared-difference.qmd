@@ -1,0 +1,51 @@
+```{r}
+#| label: fig-mahalanobis-squared-difference
+#| fig-cap: >-
+#|   One point and two means.
+#|   Every point of an ellipse has the same squared Mahalanobis distance
+#|   from the mean at its center, and both ellipses pass through the point.
+#| fig-alt: >-
+#|   Two ellipses of the same shape, stretched along the line where the
+#|   coordinates are equal, that meet at the point (0, 1).
+#|   The small one is centered at (0, 0),
+#|   with squared Mahalanobis distance 2/3.
+#|   The large one is centered at (1, -1),
+#|   with squared Mahalanobis distance 14/3.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| fig-width: 5.5
+#| fig-height: 4.2
+# The points at squared Mahalanobis distance 1 from the origin.
+# Both coordinates have variance 2, and their covariance is 1.
+md_angles <- seq(0, 2 * pi, length.out = 200)
+md_outline <- tibble::tibble(angle = md_angles) |>
+  dplyr::mutate(
+    unit_1 = sqrt(2) * cos(angle),
+    unit_2 = cos(angle) / sqrt(2) + sqrt(3 / 2) * sin(angle)
+  )
+
+md_means <- tibble::tribble(
+  ~`Squared distance`, ~mean_1, ~mean_2, ~squared_distance,
+  "2/3", 0, 0, 2 / 3,
+  "14/3", 1, -1, 14 / 3
+)
+md_ellipses <- md_means |>
+  tidyr::expand_grid(md_outline) |>
+  dplyr::mutate(
+    `First coordinate` = mean_1 + sqrt(squared_distance) * unit_1,
+    `Second coordinate` = mean_2 + sqrt(squared_distance) * unit_2
+  )
+md_mean_aes <- ggplot2::aes(x = mean_1, y = mean_2)
+
+md_ellipses |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `First coordinate`,
+    y = `Second coordinate`,
+    color = `Squared distance`
+  ) +
+  ggplot2::geom_path() +
+  ggplot2::geom_point(md_mean_aes, data = md_means, shape = 4, size = 3) +
+  ggplot2::annotate("point", x = 0, y = 1, size = 2.5) +
+  ggplot2::coord_equal()
+```
