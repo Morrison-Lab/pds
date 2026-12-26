@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: p and q are the letters of the theorem this solution applies -->
 :::{#sol-cross-entropy-numeric-self}
 
 By @thm-cross-entropy-discrete with $q = p$,
