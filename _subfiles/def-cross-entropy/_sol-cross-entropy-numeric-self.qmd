@@ -1,5 +1,7 @@
 :::{#sol-cross-entropy-numeric-self}
 
+By @thm-cross-entropy-discrete with $q = p$,
+
 $$
 \ba
 \crossentropyf{p}{p}
@@ -7,6 +9,6 @@ $$
 &= \tfrac{1}{2} \cd 1 + \tfrac{1}{4} \cd 2 + \tfrac{1}{4} \cd 2 \\
 &= \tfrac{3}{2} \text{ bits}.
 \ea
-$$
+$$ {#eq-sol-cross-entropy-numeric-self}
 
 :::
