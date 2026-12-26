@@ -3,7 +3,7 @@ $$
 \begin{aligned}
 \rangef{Y}
 &= \set{0, 1, 2, \dots} \\
-&= \Nat
+&= \nonnegints
 \end{aligned}
-$$
+$$ {#eq-range-poisson}
 :::
