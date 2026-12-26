@@ -22,9 +22,8 @@
 kg_radius_squared <- qchisq(0.5, df = 2)
 kg_radius <- sqrt(kg_radius_squared)
 # Both coordinates have variance 2, and their covariance is 1.
-kg_outline <- tibble::tibble(
-  angle = seq(0, 2 * pi, length.out = 200)
-) |>
+kg_angles <- seq(0, 2 * pi, length.out = 200)
+kg_outline <- tibble::tibble(angle = kg_angles) |>
   dplyr::mutate(
     ellipse_1 = kg_radius * sqrt(2) * cos(angle),
     ellipse_2 = kg_radius * (cos(angle) / sqrt(2) + sqrt(3 / 2) * sin(angle))

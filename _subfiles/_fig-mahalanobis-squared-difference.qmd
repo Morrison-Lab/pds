@@ -17,9 +17,8 @@
 #| fig-height: 4.2
 # The points at squared Mahalanobis distance 1 from the origin.
 # Both coordinates have variance 2, and their covariance is 1.
-md_outline <- tibble::tibble(
-  angle = seq(0, 2 * pi, length.out = 200)
-) |>
+md_angles <- seq(0, 2 * pi, length.out = 200)
+md_outline <- tibble::tibble(angle = md_angles) |>
   dplyr::mutate(
     unit_1 = sqrt(2) * cos(angle),
     unit_2 = cos(angle) / sqrt(2) + sqrt(3 / 2) * sin(angle)
