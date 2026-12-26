@@ -3,7 +3,7 @@
 #### The noise's conditional distribution is the outcome's, shifted by the mean
 
 Let $\Outvar$ and $\Predvar$ be [random variables](random-variables.qmd#def-random-variable)
-with [conditional mean](expectation.qmd#def-cond-expectation) $\truemeanf{\predvar} = \condE{\Outvar}{\Predvar = \predvar}$,
+with [conditional mean](conditional-expectation.qmd#def-cond-expectation) $\truemeanf{\predvar} = \condE{\Outvar}{\Predvar = \predvar}$,
 and let $\Noise = \Outvar - \truemeanf{\Predvar}$ be the [conditional noise](variance-covariance.qmd#rem-conditional-marginal-noise) of $\Outvar$.
 Then, given any value $\predvar$ of $\Predvar$, the noise has the same [conditional distribution](joint-conditional.qmd#def-cond-distribution) as the [outcome](#def-outcome) shifted down by its conditional mean $\truemeanf{\predvar}$:
 the [probability](probability-basics.qmd#def-probability) $\condPr{\Noise \le \noise}{\Predvar = \predvar}$ that the noise is at most a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\noise$ equals <!-- check-term-links: allow: "equals" here compares probabilities, not matrices --> the probability $\condPr{\Outvar \le \truemeanf{\predvar} + \noise}{\Predvar = \predvar}$ that the outcome is at most $\truemeanf{\predvar} + \noise$,

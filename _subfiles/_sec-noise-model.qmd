@@ -4,7 +4,7 @@
 
 {{< include /pds/_subfiles/_exm-additive-noise-decomposition.qmd >}}
 
-Because the [noise](variance-covariance.qmd#rem-conditional-marginal-noise) is measured from that [conditional expectation](expectation.qmd#def-cond-expectation),
+Because the [noise](variance-covariance.qmd#rem-conditional-marginal-noise) is measured from that [conditional expectation](conditional-expectation.qmd#def-cond-expectation),
 it has [mean](expectation.qmd#def-expectation) zero given every value of $\Predvar$ by definition,
 as [the remark on noise given a covariate or value](variance-covariance.qmd#rem-noise-given-covariate-or-value) shows.
 A model assumes something about the noise's [variance](variance-covariance.qmd#def-variance) or [distribution](random-variables.qmd#def-distribution),

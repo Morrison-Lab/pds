@@ -8,6 +8,6 @@ the best [prediction](#def-prediction) made without any [input](#def-input) is t
 and what remains is the [variance](variance-covariance.qmd#def-variance).
 A prediction that uses an input $X$ can improve on $\Var{Y}$
 only through how the mean of $Y$ changes with $X$.
-The [conditional expectation function](expectation.qmd#def-cond-expectation-function) describes that change.
+The [conditional expectation function](conditional-expectation.qmd#def-cond-expectation-function) describes that change.
 
 :::
