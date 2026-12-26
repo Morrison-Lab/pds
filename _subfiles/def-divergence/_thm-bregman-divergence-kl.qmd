@@ -16,7 +16,9 @@ $$ {#eq-bregman-divergence-kl}
 ::: proof
 
 First, $\genfn$ is [strictly convex](@mds:def-strictly-convex).
-The function $u \log u$ of a positive number $u$ has the [second derivative](@mds:def-second-derivative) $1 / u$, which is positive, so it is strictly convex.
+The function $u \log u$ of a positive number $u$ has the [second derivative](@mds:def-second-derivative) $1 / u$,
+which is positive,
+so it is strictly convex.
 Two different [vectors](@lads:def-real-coordinate-space) differ in some entry $k$,
 where the [inequality that defines convexity](@mds:def-strictly-convex) is strict for $p_k \log p_k$,
 so the inequality for the [sum](@mds:def-summation) is strict too.

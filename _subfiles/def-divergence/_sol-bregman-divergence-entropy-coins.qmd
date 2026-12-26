@@ -2,7 +2,8 @@
 
 <!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
 
-The values of $\genfn$ at the two coins are:
+By the definition of the [Bregman divergence](#def-bregman-divergence), we need $\genfn$ and its [gradient](@vcods:def-vector-derivative) at the coins.
+At the two coins, $\genfn$ is:
 
 $$
 \ba
@@ -16,7 +17,7 @@ $$
 \ea
 $$ {#eq-bregman-divergence-entropy-coins-values}
 
-The last term of the definition is:
+The term with the gradient is:
 
 $$
 \ba

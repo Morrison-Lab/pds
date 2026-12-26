@@ -3,7 +3,7 @@
 
 <!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
 
-Let $\genfnf{\vx} = \tp{\vx} \vx$ for every [vector](@lads:def-real-coordinate-space) $\vx$ in $\reals^d$.
+Let $\genfnf{\vx} = \tprod{\vx}{\vx}$ for every [vector](@lads:def-real-coordinate-space) $\vx$ in $\reals^d$.
 The [Bregman divergence](#def-bregman-divergence) that $\genfn$ generates is the squared [Euclidean distance](@lads:def-euclidean-distance):
 
 $$
@@ -22,11 +22,11 @@ $$
 \ba
 &t \, \genfnf{\vx} + (1 - t) \, \genfnf{\vy} - \genfnf{\vz}
 && \\
-&= t \, \tp{\vx} \vx + (1 - t) \, \tp{\vy} \vy - \tp{\vz} \vz
+&= t \, \tprod{\vx}{\vx} + (1 - t) \, \tprod{\vy}{\vy} - \tprod{\vz}{\vz}
 && \text{(definition of } \genfn \text{)} \\
-&= (t - t^2) \, \tp{\vx} \vx - 2t(1 - t) \, \tp{\vx} \vy + (1 - t - (1 - t)^2) \, \tp{\vy} \vy
-&& \text{(multiply out } \tp{\vz} \vz \text{)} \\
-&= t(1 - t) \paren{\tp{\vx} \vx - 2 \tp{\vx} \vy + \tp{\vy} \vy}
+&= (t - t^2) \, \tprod{\vx}{\vx} - 2t(1 - t) \, \tprod{\vx}{\vy} + (1 - t - (1 - t)^2) \, \tprod{\vy}{\vy}
+&& \text{(multiply out } \tprod{\vz}{\vz} \text{)} \\
+&= t(1 - t) \paren{\tprod{\vx}{\vx} - 2 \tprod{\vx}{\vy} + \tprod{\vy}{\vy}}
 && \text{(factor out } t(1 - t) \text{)} \\
 &= t(1 - t) \, \tp{(\vx - \vy)} (\vx - \vy)
 && \text{(factor)} \\
@@ -40,12 +40,12 @@ Second, the [gradient](@vcods:def-vector-derivative) of $\genfn$ at $\vy$ is $2\
 $$
 \ba
 \bregdivf{\genfn}{\vx}{\vy}
-&= \tp{\vx} \vx - \tp{\vy} \vy - \tp{(\vx - \vy)} (2\vy)
+&= \tprod{\vx}{\vx} - \tprod{\vy}{\vy} - \tp{(\vx - \vy)} (2\vy)
 && \text{(@def-bregman-divergence)} \\
-&= \tp{\vx} \vx - \tp{\vy} \vy - 2 \tp{\vx} \vy + 2 \tp{\vy} \vy
+&= \tprod{\vx}{\vx} - \tprod{\vy}{\vy} - 2 \tprod{\vx}{\vy} + 2 \tprod{\vy}{\vy}
 && \text{(multiply out)} \\
-&= \tp{\vx} \vx - 2 \tp{\vx} \vy + \tp{\vy} \vy
-&& \text{(add the } \tp{\vy} \vy \text{ terms)} \\
+&= \tprod{\vx}{\vx} - 2 \tprod{\vx}{\vy} + \tprod{\vy}{\vy}
+&& \text{(add the } \tprod{\vy}{\vy} \text{ terms)} \\
 &= \tp{(\vx - \vy)} (\vx - \vy)
 && \text{(factor)}
 \ea
