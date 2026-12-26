@@ -1,8 +1,9 @@
+<!-- check-literal-math-letters: ignore-file: X, p, q and k are the letters of the exercise this solution answers -->
 :::{#sol-cross-entropy-numeric-definition}
 
 Let $X$ have [mass function](random-variables.qmd#def-pmf) $p$.
 The definition gives the [cross-entropy](#def-cross-entropy) as an [expectation](expectation.qmd#def-expectation),
-and [LOTUS](expectation.qmd#thm-lotus) writes that expectation as a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the three [outcomes](probability-basics.qmd#def-experiment-outcome):
+and [LOTUS](expectation.qmd#thm-lotus) writes that expectation as a [sum](@mds:def-summation) over the three [outcomes](probability-basics.qmd#def-experiment-outcome):
 
 $$
 \ba
