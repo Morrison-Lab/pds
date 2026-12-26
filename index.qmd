@@ -44,8 +44,11 @@ Some key results are listed here, organized by topic:
 - [Independence](independence.qmd):
   independence, conditional independence, and (conditionally) IID random variables
 - [Expectation](expectation.qmd):
-  expectation, LOTUS, linearity, and
-  [conditional expectation](expectation.qmd#def-cond-expectation)
+  expectation, LOTUS, and linearity
+- [Conditional expectation](conditional-expectation.qmd): <!-- check-title-references: allow: this list names pages -->
+  the [conditional expectation](conditional-expectation.qmd#def-cond-expectation) given a value,
+  the [conditional expectation function](conditional-expectation.qmd#def-cond-expectation-function),
+  and their properties
 - [Fubini--Tonelli for expectations](fubini-tonelli.qmd): <!-- check-title-references: allow -->
   the Fubini--Tonelli theorem, the law of iterated expectations,
   and expectations of time-to-event variables

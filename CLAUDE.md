@@ -19,7 +19,8 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
     `random-variables.qmd`, `cumulative-distributions.qmd`,
     `absolute-continuity.qmd`, `joint-conditional.qmd`, `survival-hazard.qmd`,
     `independence.qmd`
-  - Moments: `expectation.qmd`, `fubini-tonelli.qmd`, `entropy.qmd`, `variance-covariance.qmd`,
+  - Moments: `expectation.qmd`, `conditional-expectation.qmd`,
+    `fubini-tonelli.qmd`, `entropy.qmd`, `variance-covariance.qmd`,
     `loss-risk.qmd`
   - Distributions: `distributions.qmd`, `multivariate-gaussian.qmd`,
     `gaussian-concentration.qmd`, `matrix-gaussian.qmd`, `limit-theorems.qmd`
