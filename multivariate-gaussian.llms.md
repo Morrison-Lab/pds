@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-26 00:51:09 (PST)
+Last modified: 2026-12-26 06:45:40 (PST)
 
 # 1 Definition and density
 
@@ -446,6 +456,342 @@ Last modified: 2026-12-26 00:51:09 (PST)
 > $${(X_1, X_3)}^{\top} \sim \operatorname{N}_2\mathopen{}\left(\mathbf{0}, \frac{1}{4}\begin{pmatrix}3 & 1 \\ 1 & 3\end{pmatrix}\right)\mathclose{}.$$
 >
 > So $X_1$ and $X_3$ each have [variance](variance-covariance.llms.md#def-variance) $3/4$ and [covariance](variance-covariance.llms.md#def-cov) $1/4$, and they are not [independent](independence.llms.md#def-indpt).
+
+# 6 KL divergence between two Gaussians
+
+> **NOTE:**
+>
+> **Exercise 1 (KL divergence between two Gaussians with the same variance)**
+>
+> Let $f_1$ be the [density](random-variables.llms.md#def-pdf) of the [Gaussian distribution](random-variables.llms.md#def-normal) $\operatorname{N}\mathopen{}\left(\mu_1, \sigma^2\right)\mathclose{}$, and let $f_2$ be the density of $\operatorname{N}\mathopen{}\left(\mu_2, \sigma^2\right)\mathclose{}$.
+>
+> Find the [KL divergence](cross-entropy.llms.md#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(f_1 \,\Vert\, f_2\right)\mathclose{}}$, in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat).
+>
+> > **TIP:**
+> >
+> > Let $X$ have the [density](random-variables.llms.md#def-pdf) $f_1$. Then $X - \mu_2 = (X - \mu_1) + (\mu_1 - \mu_2)$.
+
+> **NOTE:**
+>
+> *Solution 1*.
+>
+> The two [densities](random-variables.llms.md#def-pdf) have the same normalizing factor. At a value $x$, the [log-likelihood ratio](cross-entropy.llms.md#def-log-likelihood-ratio) is:
+>
+> $$\begin{aligned}
+> \log \frac{f_1(x)}{f_2(x)}
+> &= \log \frac{\text{e}^{-\frac{(x - \mu_1)^2}{2\sigma^2}}}{\text{e}^{-\frac{(x - \mu_2)^2}{2\sigma^2}}}
+> && \text{(divide out the normalizing factor)} \\
+> &= \log \text{e}^{-\frac{(x - \mu_1)^2}{2\sigma^2}} - \log \text{e}^{-\frac{(x - \mu_2)^2}{2\sigma^2}}
+> && \text{(log of a quotient)} \\
+> &= -\frac{(x - \mu_1)^2}{2\sigma^2} + \frac{(x - \mu_2)^2}{2\sigma^2}
+> && \text{(log of an exponential)} \\
+> &= \frac{(x - \mu_2)^2 - (x - \mu_1)^2}{2\sigma^2}
+> && \text{(common denominator)}
+> \end{aligned}
+> \tag{7}$$
+>
+> Its [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) is:
+>
+> $$\begin{aligned}
+> &(x - \mu_2)^2 - (x - \mu_1)^2 \\
+> &\quad = \mathopen{}\left((x - \mu_1) + (\mu_1 - \mu_2)\right)\mathclose{}^2 - (x - \mu_1)^2
+> && \text{(split } x - \mu_2 \text{)} \\
+> &\quad = (x - \mu_1)^2 + 2 (\mu_1 - \mu_2)(x - \mu_1) + (\mu_1 - \mu_2)^2 - (x - \mu_1)^2
+> && \text{(square of a sum)} \\
+> &\quad = 2 (\mu_1 - \mu_2)(x - \mu_1) + (\mu_1 - \mu_2)^2
+> && \text{(subtract } (x - \mu_1)^2 \text{)}
+> \end{aligned}
+> \tag{8}$$
+>
+> The [KL divergence](cross-entropy.llms.md#def-kl-divergence) is the [expected](expectation.llms.md#def-expectation) log-likelihood ratio when $X$ has density $f_1$, so $X$ has mean $\mu_1$. By [linearity of expectation](expectation.llms.md#thm-linearity-expectation), with the [means](expectation.llms.md#def-expectation) and the [variance](variance-covariance.llms.md#def-variance) as constants:
+>
+> $$\begin{aligned}
+> {{D_{\mathrm{KL}}}\mathopen{}\left(f_1 \,\Vert\, f_2\right)\mathclose{}}
+> &= {\mathbb{E}_{X \sim f_1}\mathopen{}\left[\log \frac{f_1(X)}{f_2(X)}\right]\mathclose{}}
+> && \text{(definition of KL divergence)} \\
+> &= {\mathbb{E}_{X \sim f_1}\mathopen{}\left[\frac{2 (\mu_1 - \mu_2)(X - \mu_1) + (\mu_1 - \mu_2)^2}{2\sigma^2}\right]\mathclose{}}
+> && \text{(the log-likelihood ratio and its numerator)} \\
+> &= \frac{2 (\mu_1 - \mu_2) \, {\mathbb{E}_{X \sim f_1}\mathopen{}\left[X - \mu_1\right]\mathclose{}} + (\mu_1 - \mu_2)^2}{2\sigma^2}
+> && \text{(linearity of expectation)} \\
+> &= \frac{2 (\mu_1 - \mu_2) \cdot 0 + (\mu_1 - \mu_2)^2}{2\sigma^2}
+> && \text{(} X \text{ has mean } \mu_1 \text{)} \\
+> &= \frac{(\mu_1 - \mu_2)^2}{2\sigma^2}
+> && \text{(multiply and add)}
+> \end{aligned}
+> \tag{9}$$
+
+> **NOTE:**
+>
+> **Lemma 1 (Two squared Mahalanobis distances differ by a linear term and a constant)**
+>
+> Let $\mathbf{\Sigma}$ be a $p \times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) with [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) $\mathbf{K}$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2$ be [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) in $\mathbb{R}^p$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2$. Then the difference of the two [squared Mahalanobis distances](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) is:
+>
+> $$\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2 - \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1)^2
+> = 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1) + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}},
+> \quad \forall\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p
+> \tag{10}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1$, so that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$. Then:
+>
+> $$\begin{aligned}
+> &\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2 - \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1)^2 \\
+> &\quad = {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}})}^{\top} \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}) - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(squared distance)} \\
+> &\quad = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(multiply out)} \\
+> &\quad = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> && \text{(subtract } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \text{)} \\
+> &\quad = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> && \text{(} \mathbf{K}\text{ is symmetric)} \\
+> &\quad = 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> && \text{(add the two equal terms)} \\
+> &\quad = 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1) + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1 \text{)}
+> \end{aligned}
+> \tag{11}$$
+
+> **NOTE:**
+>
+> **Example 6 (Two squared Mahalanobis distances from one point)**
+>
+> Let $\mathbf{\Sigma} = \begin{pmatrix}2 & 1 \\ 1 & 2\end{pmatrix}$. Its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) is $\mathbf{K}= \frac{1}{3} \begin{pmatrix}2 & -1 \\ -1 & 2\end{pmatrix}$. Put one mean at the origin, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, and the other at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 = {(1, -1)}^{\top}$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 = {(-1, 1)}^{\top}$. The [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 1)}^{\top}$. The two [squared Mahalanobis distances](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) are $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1)^2 = 2/3$ and $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2 = 14/3$, which differ by $4$. [Figure 3](#fig-mahalanobis-squared-difference) shows both. [Lemma 1](#lem-mahalanobis-squared-difference) gives the same difference:
+>
+> $$\begin{aligned}
+> 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1) + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> &= 2 \cdot 1 + 2
+> && \text{(multiply the matrices)} \\
+> &= 4
+> && \text{(multiply and add)}
+> \end{aligned}
+> \tag{12}$$
+>
+> Show code
+>
+> ``` downlit
+> # The points at squared Mahalanobis distance 1 from the origin.
+> # Both coordinates have variance 2, and their covariance is 1.
+> md_angles <- seq(0, 2 * pi, length.out = 200)
+> md_outline <- tibble::tibble(angle = md_angles) |>
+>   dplyr::mutate(
+>     unit_1 = sqrt(2) * cos(angle),
+>     unit_2 = cos(angle) / sqrt(2) + sqrt(3 / 2) * sin(angle)
+>   )
+>
+> md_means <- tibble::tribble(
+>   ~`Squared distance`, ~mean_1, ~mean_2, ~squared_distance,
+>   "2/3", 0, 0, 2 / 3,
+>   "14/3", 1, -1, 14 / 3
+> )
+> md_ellipses <- md_means |>
+>   tidyr::expand_grid(md_outline) |>
+>   dplyr::mutate(
+>     `First coordinate` = mean_1 + sqrt(squared_distance) * unit_1,
+>     `Second coordinate` = mean_2 + sqrt(squared_distance) * unit_2
+>   )
+> md_mean_aes <- ggplot2::aes(x = mean_1, y = mean_2)
+>
+> md_ellipses |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(
+>     x = `First coordinate`,
+>     y = `Second coordinate`,
+>     color = `Squared distance`
+>   ) +
+>   ggplot2::geom_path() +
+>   ggplot2::geom_point(md_mean_aes, data = md_means, shape = 4, size = 3) +
+>   ggplot2::annotate("point", x = 0, y = 1, size = 2.5) +
+>   ggplot2::coord_equal()
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Two ellipses of the same shape, stretched along the line where the coordinates are equal, that meet at the point (0, 1). The small one is centered at (0, 0), with squared Mahalanobis distance 2/3. The large one is centered at (1, -1), with squared Mahalanobis distance 14/3.](multivariate-gaussian_files/figure-html/fig-mahalanobis-squared-difference-1.png)](multivariate-gaussian_files/figure-html/fig-mahalanobis-squared-difference-1.png "Figure 3: One point and two means. Every point of an ellipse has the same squared Mahalanobis distance from the mean at its center, and both ellipses pass through the point.")
+> >
+> > Figure 3: One point and two means. Every point of an ellipse has the same squared Mahalanobis distance from the mean at its center, and both ellipses pass through the point.
+
+> **NOTE:**
+>
+> **Theorem 6 (KL divergence between Gaussians with the same variance matrix is half the squared Mahalanobis distance)**
+>
+> Let $f_1$ be the [density](random-variables.llms.md#def-pdf) of the [multivariate Gaussian distribution](#def-mvn) $\operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1, \mathbf{\Sigma}\right)\mathclose{}$, and let $f_2$ be the density of $\operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2, \mathbf{\Sigma}\right)\mathclose{}$, with the same variance parameter $\mathbf{\Sigma}$. The [KL divergence](cross-entropy.llms.md#def-kl-divergence) of $f_2$ from $f_1$, in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat), is half the [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) between the two mean parameters:
+>
+> $${{D_{\mathrm{KL}}}\mathopen{}\left(f_1 \,\Vert\, f_2\right)\mathclose{}} = \frac{1}{2} \, \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2
+> \tag{13}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\mathbf{K}$ be the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of $\mathbf{\Sigma}$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2$. By [Definition 1](#def-mvn), the two [densities](random-variables.llms.md#def-pdf) have the same normalizing factor. At a value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, the [log-likelihood ratio](cross-entropy.llms.md#def-log-likelihood-ratio) is:
+>
+> $$\begin{aligned}
+> \log \frac{f_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{f_2(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}
+> &= \log \frac{\text{e}^{-\frac{1}{2} \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1)^2}}{\text{e}^{-\frac{1}{2} \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2}}
+> && \text{(divide out the normalizing factor)} \\
+> &= \log \text{e}^{-\frac{1}{2} \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1)^2} - \log \text{e}^{-\frac{1}{2} \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2}
+> && \text{(log of a quotient)} \\
+> &= -\frac{1}{2} \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1)^2 + \frac{1}{2} \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2
+> && \text{(log of an exponential)} \\
+> &= \frac{1}{2} \mathopen{}\left(\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2 - \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1)^2\right)\mathclose{}
+> && \text{(factor out } \tfrac{1}{2} \text{)} \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1) + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> && \text{(}\href{#lem-mahalanobis-squared-difference}{\text{Lemma~1}}\text{)}
+> \end{aligned}
+> \tag{14}$$
+>
+> The [KL divergence](cross-entropy.llms.md#def-kl-divergence) is the [expected](expectation.llms.md#def-expectation) log-likelihood ratio when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has density $f_1$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has mean $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1$. By [linearity of expectation](expectation.llms.md#thm-linearity-expectation), with the [means](expectation.llms.md#def-expectation) and the [variance matrix](variance-covariance.llms.md#def-cov-vec-x) as constants:
+>
+> $$\begin{aligned}
+> {{D_{\mathrm{KL}}}\mathopen{}\left(f_1 \,\Vert\, f_2\right)\mathclose{}}
+> &= {\mathbb{E}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim f_1}\mathopen{}\left[\log \frac{f_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})}{f_2(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})}\right]\mathclose{}}
+> && \text{(definition of KL divergence)} \\
+> &= {\mathbb{E}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim f_1}\mathopen{}\left[{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1) + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right]\mathclose{}}
+> && \text{(}\href{#eq-kl-gaussian-log-ratio}{\text{Equation~14}}\text{)} \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} {\mathbb{E}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim f_1}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right]\mathclose{}} + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> && \text{(linearity of expectation)} \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> && \text{(}\href{#thm-mvn-moments}{\text{Theorem~2}}\text{)} \\
+> &= \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> && \text{(the first term is } 0 \text{)} \\
+> &= \frac{1}{2} \, \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2
+> && \text{(squared distance)}
+> \end{aligned}
+> \tag{15}$$
+
+> **NOTE:**
+>
+> **Example 7 (Two shifts of the same length with different KL divergences)**
+>
+> Let $\mathbf{\Sigma} = \begin{pmatrix}2 & 1 \\ 1 & 2\end{pmatrix}$. Let $f_0$ be the [density](random-variables.llms.md#def-pdf) of the [multivariate Gaussian distribution](#def-mvn) $\operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathbf{\Sigma}\right)\mathclose{}$. Shift the mean from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= {(1, 1)}^{\top}$, or to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= {(1, -1)}^{\top}$. Both shifts cover a [Euclidean distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) $\sqrt{2}$. [Their squared Mahalanobis distances differ](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#exm-mahalanobis): $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})^2 = 2/3$ and $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})^2 = 2$. Let $f_1$ be the density of $\operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathbf{\Sigma}\right)\mathclose{}$, and let $f_2$ be the density of $\operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}, \mathbf{\Sigma}\right)\mathclose{}$. By [Theorem 6](#thm-kl-gaussian-mahalanobis), the [KL divergences](cross-entropy.llms.md#def-kl-divergence), in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat), are:
+>
+> $$\begin{aligned}
+> {{D_{\mathrm{KL}}}\mathopen{}\left(f_0 \,\Vert\, f_1\right)\mathclose{}} &= \frac{1}{2} \cdot\frac{2}{3} = \frac{1}{3}
+> \\
+> {{D_{\mathrm{KL}}}\mathopen{}\left(f_0 \,\Vert\, f_2\right)\mathclose{}} &= \frac{1}{2} \cdot 2 = 1
+> \end{aligned}
+> \tag{16}$$
+>
+> The two coordinates have positive [covariance](variance-covariance.llms.md#def-cov), so $f_0$ is spread out along the line $x_2 = x_1$. [Figure 4](#fig-kl-gaussian-mahalanobis) shows both shifts. The shift to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ is along that line, where the squared Mahalanobis distance is smaller, so its KL divergence is smaller. In the picture, its two [ellipses](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-ellipse) overlap more.
+>
+> Show code
+>
+> ``` downlit
+> # Half of the probability of a bivariate Gaussian lies within this
+> # Mahalanobis distance of its mean.
+> kg_radius_squared <- qchisq(0.5, df = 2)
+> kg_radius <- sqrt(kg_radius_squared)
+> # Both coordinates have variance 2, and their covariance is 1.
+> kg_angles <- seq(0, 2 * pi, length.out = 200)
+> kg_outline <- tibble::tibble(angle = kg_angles) |>
+>   dplyr::mutate(
+>     ellipse_1 = kg_radius * sqrt(2) * cos(angle),
+>     ellipse_2 = kg_radius * (cos(angle) / sqrt(2) + sqrt(3 / 2) * sin(angle))
+>   )
+>
+> kg_shifts <- tibble::tribble(
+>   ~panel_name, ~mean_1, ~mean_2,
+>   "KL divergence 1/3", 1, 1,
+>   "KL divergence 1", 1, -1
+> ) |>
+>   dplyr::mutate(panel = factor(panel_name, levels = panel_name))
+> kg_versions <- tibble::tribble(
+>   ~Distribution, ~is_shifted,
+>   "original", 0,
+>   "shifted", 1
+> )
+> kg_points <- kg_shifts |>
+>   tidyr::expand_grid(kg_outline) |>
+>   tidyr::expand_grid(kg_versions) |>
+>   dplyr::mutate(
+>     `First coordinate` = ellipse_1 + is_shifted * mean_1,
+>     `Second coordinate` = ellipse_2 + is_shifted * mean_2
+>   )
+>
+> kg_ellipse_aes <- ggplot2::aes(fill = Distribution, color = Distribution)
+> kg_arrow_aes <- ggplot2::aes(x = 0, y = 0, xend = mean_1, yend = mean_2)
+> kg_arrow_size <- ggplot2::unit(0.1, "inches")
+> kg_arrow <- ggplot2::arrow(length = kg_arrow_size)
+> kg_facets <- ggplot2::vars(panel)
+>
+> kg_points |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = `First coordinate`, y = `Second coordinate`) +
+>   ggplot2::geom_polygon(kg_ellipse_aes, alpha = 0.25) +
+>   ggplot2::geom_segment(kg_arrow_aes, data = kg_shifts, arrow = kg_arrow) +
+>   ggplot2::facet_wrap(kg_facets) +
+>   ggplot2::coord_equal() +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Two panels, each with two ellipses of the same shape, stretched along the line where the coordinates are equal, and an arrow from the center of one to the center of the other. On the left, KL divergence one third, the arrow points along the long axis and the ellipses share 57 percent of their area. On the right, KL divergence 1, the arrow points across the long axis and the ellipses share 28 percent of their area.](multivariate-gaussian_files/figure-html/fig-kl-gaussian-mahalanobis-1.png)](multivariate-gaussian_files/figure-html/fig-kl-gaussian-mahalanobis-1.png "Figure 4: A bivariate Gaussian distribution, and the same distribution with its mean shifted by the arrow. Each ellipse holds half of the probability of its distribution. Both arrows have length 1.41.")
+> >
+> > Figure 4: A bivariate Gaussian distribution, and the same distribution with its mean shifted by the arrow. Each ellipse holds half of the probability of its distribution. Both arrows have length 1.41.
+
+> **NOTE:**
+>
+> **Corollary 3 (KL divergence between two Gaussians grows with the square of the difference between their means)**
+>
+> Let $f_1$ be the [density](random-variables.llms.md#def-pdf) of the [Gaussian distribution](random-variables.llms.md#def-normal) $\operatorname{N}\mathopen{}\left(\mu_1, \sigma^2\right)\mathclose{}$, and let $f_2$ be the density of $\operatorname{N}\mathopen{}\left(\mu_2, \sigma^2\right)\mathclose{}$, with the same [variance](variance-covariance.llms.md#def-variance) $\sigma^2$. The [KL divergence](cross-entropy.llms.md#def-kl-divergence) of $f_2$ from $f_1$, in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat), is:
+>
+> $${{D_{\mathrm{KL}}}\mathopen{}\left(f_1 \,\Vert\, f_2\right)\mathclose{}} = \frac{(\mu_1 - \mu_2)^2}{2\sigma^2}
+> \tag{17}$$
+
+> **NOTE:**
+>
+> *Proof*. Take $p = 1$ in [Theorem 6](#thm-kl-gaussian-mahalanobis). The [variance matrix](variance-covariance.llms.md#def-cov-vec-x) is then the $1 \times 1$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with entry $\sigma^2$, so its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) has entry $1/\sigma^2$, and the [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) between the [means](expectation.llms.md#def-expectation) is $(\mu_1 - \mu_2)^2 / \sigma^2$. Half of it is [Equation 17](#eq-kl-gaussian-univariate-result).
+
+> **NOTE:**
+>
+> **Example 8 (Doubling the difference between two means)**
+>
+> Let $f_0$, $f_1$, and $f_2$ be the [densities](random-variables.llms.md#def-pdf) of $\operatorname{N}\mathopen{}\left(0, 9\right)\mathclose{}$, $\operatorname{N}\mathopen{}\left(3, 9\right)\mathclose{}$, and $\operatorname{N}\mathopen{}\left(6, 9\right)\mathclose{}$. Their [standard deviation](variance-covariance.llms.md#def-sd) is $3$, so the [mean](expectation.llms.md#def-expectation) of $f_1$ is one standard deviation above the mean of $f_0$, and the mean of $f_2$ is two above it. By [Corollary 3](#cor-kl-gaussian-univariate), the [KL divergences](cross-entropy.llms.md#def-kl-divergence), in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat), are:
+>
+> $$\begin{aligned}
+> {{D_{\mathrm{KL}}}\mathopen{}\left(f_0 \,\Vert\, f_1\right)\mathclose{}} &= \frac{(0 - 3)^2}{2 \cdot 9} = \frac{9}{18} = \frac{1}{2}
+> \\
+> {{D_{\mathrm{KL}}}\mathopen{}\left(f_0 \,\Vert\, f_2\right)\mathclose{}} &= \frac{(0 - 6)^2}{2 \cdot 9} = \frac{36}{18} = 2
+> \end{aligned}
+> \tag{18}$$
+>
+> Doubling the difference between the [means](expectation.llms.md#def-expectation) multiplies the KL divergence by four. [Figure 5](#fig-kl-gaussian-univariate) shows the three densities.
+>
+> Show code
+>
+> ``` downlit
+> ku_sd <- 3
+> ku_densities <- tibble::tribble(
+>   ~Density, ~mean_value,
+>   "Mean 0", 0,
+>   "Mean 3", 3,
+>   "Mean 6", 6
+> )
+> ku_values <- seq(-10, 16, length.out = 400)
+> ku_grid <- tibble::tibble(Value = ku_values)
+> ku_curves <- ku_densities |>
+>   tidyr::expand_grid(ku_grid) |>
+>   dplyr::mutate(`Probability density` = dnorm(Value, mean_value, ku_sd))
+> ku_line_aes <- ggplot2::aes(xintercept = mean_value, color = Density)
+>
+> ku_curves |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = Value, y = `Probability density`, color = Density) +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_vline(
+>     ku_line_aes,
+>     data = ku_densities,
+>     linetype = "dashed",
+>     show.legend = FALSE
+>   ) +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Three bell curves of the same width and height, centered at 0, 3, and 6. The curves centered at 0 and 3 overlap more than the curves centered at 0 and 6.](multivariate-gaussian_files/figure-html/fig-kl-gaussian-univariate-1.png)](multivariate-gaussian_files/figure-html/fig-kl-gaussian-univariate-1.png "Figure 5: Three Gaussian densities with standard deviation 3. The dashed lines are at their means.")
+> >
+> > Figure 5: Three Gaussian densities with standard deviation 3. The dashed lines are at their means.
 
 # Definitions on this page
 

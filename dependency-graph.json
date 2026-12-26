@@ -2973,6 +2973,16 @@
    "position": 1
   },
   {
+   "id": "pds/multivariate-gaussian#cor-kl-gaussian-univariate",
+   "site": "pds",
+   "page": "multivariate-gaussian",
+   "div": "cor-kl-gaussian-univariate",
+   "kind": "cor",
+   "title": "KL divergence between two Gaussians grows with the square of the difference between their means",
+   "external": false,
+   "position": 10
+  },
+  {
    "id": "pds/multivariate-gaussian#cor-mvn-mahalanobis",
    "site": "pds",
    "page": "multivariate-gaussian",
@@ -3001,6 +3011,26 @@
    "title": "Multivariate normal distribution (multivariate Gaussian distribution)",
    "external": false,
    "position": 0
+  },
+  {
+   "id": "pds/multivariate-gaussian#lem-mahalanobis-squared-difference",
+   "site": "pds",
+   "page": "multivariate-gaussian",
+   "div": "lem-mahalanobis-squared-difference",
+   "kind": "lem",
+   "title": "Two squared Mahalanobis distances differ by a linear term and a constant",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "pds/multivariate-gaussian#thm-kl-gaussian-mahalanobis",
+   "site": "pds",
+   "page": "multivariate-gaussian",
+   "div": "thm-kl-gaussian-mahalanobis",
+   "kind": "thm",
+   "title": "KL divergence between Gaussians with the same variance matrix is half the squared Mahalanobis distance",
+   "external": false,
+   "position": 9
   },
   {
    "id": "pds/multivariate-gaussian#thm-mvn-conditional",
@@ -7137,6 +7167,10 @@
    "pds/random-vectors#def-random-vector"
   ],
   [
+   "pds/multivariate-gaussian#cor-kl-gaussian-univariate",
+   "pds/multivariate-gaussian#thm-kl-gaussian-mahalanobis"
+  ],
+  [
    "pds/multivariate-gaussian#cor-mvn-mahalanobis",
    "lads/linear-algebra-determinants#thm-det-product"
   ],
@@ -7215,6 +7249,18 @@
   [
    "pds/multivariate-gaussian#def-mvn",
    "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-kl-gaussian-mahalanobis",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-kl-gaussian-mahalanobis",
+   "pds/multivariate-gaussian#lem-mahalanobis-squared-difference"
+  ],
+  [
+   "pds/multivariate-gaussian#thm-kl-gaussian-mahalanobis",
+   "pds/multivariate-gaussian#thm-mvn-moments"
   ],
   [
    "pds/multivariate-gaussian#thm-mvn-conditional",
