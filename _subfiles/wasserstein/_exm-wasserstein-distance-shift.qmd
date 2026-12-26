@@ -1,0 +1,19 @@
+::: {#exm-wasserstein-distance-shift}
+#### Two point masses that move apart
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
+
+Let $p$ be the [point mass](#def-point-mass) at 1,
+and let $q$ be the point mass at $k$, for $k$ from 1 to 10.
+Since $k = 1 + (k - 1)$,
+@thm-wasserstein-distance-shift gives $\wassdistf{1}{p}{q} = k - 1$,
+which grows as the point masses move apart.
+
+For every $k \ne 1$, the [event](#def-event) $\set{1}$ has [probability](#def-probability) 1 under $p$ and 0 under $q$,
+so the [total variation distance](#def-tv-distance) is $\tvdistf{p}{q} = 1$,
+however far apart the point masses are.
+@fig-wasserstein-distance-shift draws both.
+
+{{< include /pds/_subfiles/wasserstein/_fig-wasserstein-distance-shift.qmd >}}
+
+:::

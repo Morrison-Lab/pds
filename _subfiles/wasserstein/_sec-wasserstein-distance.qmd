@@ -1,0 +1,21 @@
+{{< include /pds/_subfiles/wasserstein/_def-wasserstein-distance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_exm-wasserstein-distance-coins.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_exr-wasserstein-distance-shift.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_sol-wasserstein-distance-shift.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_thm-wasserstein-distance-shift.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_exm-wasserstein-distance-shift.qmd >}}

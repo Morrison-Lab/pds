@@ -1,6 +1,8 @@
 :::{#rem-f-divergences}
 #### Families of divergences
 
+<!-- one-point-remark-ok: it sorts this page's divergences into families -->
+
 The [KL divergence](#def-kl-divergence), the [Jensen--Shannon divergence](#def-js-divergence), and the [total variation distance](#def-tv-distance)
 all belong to one family, the $f$-divergences
 [@wikipedia_f_divergence].
@@ -13,6 +15,6 @@ although the Jensen--Shannon divergence itself is not.
 
 Other families of divergences that machine learning uses include the [Rényi divergences](#def-renyi-divergence), which contain the KL divergence as a [limit](#thm-renyi-divergence-limit),
 and the [Bregman divergences](#def-bregman-divergence), which contain the squared [Euclidean distance](@lads:def-euclidean-distance).
-The Wasserstein distance, a metric used to train some generative models, is not an $f$-divergence.
+The [Wasserstein distance](#def-wasserstein-distance), which the next page defines, is a metric that belongs to none of these families. <!-- check-forward-crossrefs: allow: the sentence says that the next page defines it -->
 
 :::

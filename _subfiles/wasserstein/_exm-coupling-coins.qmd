@@ -1,0 +1,21 @@
+::: {#exm-coupling-coins}
+#### Two couplings of a fair coin and a biased coin
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
+
+Count heads as 1 and tails as 0.
+Let $p$ be the [distribution](#def-distribution) of one flip of a fair coin,
+and let $q$ be the distribution of one flip of a coin that lands heads with [probability](#def-probability) $\tfrac{9}{10}$.
+@fig-coupling-coins shows two [couplings](#def-coupling) of $p$ and $q$:
+
+- **[Independent](#def-indpt):** each [joint probability](#def-joint-pmf) is a [product](@mds:def-product) of the two coins' probabilities.
+- **Most overlap:** $X$ and $Y$ agree as often as the two coins allow.
+
+In both, each [row](@lads:def-matrix-row) [sums](@mds:def-summation) to $\tfrac{1}{2}$,
+as $p$ requires,
+and the [columns](@lads:def-matrix-column) sum to $\tfrac{1}{10}$ and $\tfrac{9}{10}$,
+as $q$ requires.
+
+{{< include /pds/_subfiles/wasserstein/_fig-coupling-coins.qmd >}}
+
+:::

@@ -1,0 +1,50 @@
+::: {#thm-wasserstein-distance-shift}
+#### Adding a constant to a random variable moves its distribution by the size of the constant
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
+
+Let $X$ be a [random variable](#def-random-variable) whose [absolute value](@mds:def-absolute-value) has a finite mean, $\E{\abs{X}} < \infty$. <!-- check-term-links: allow: "finite" here describes a number, not a set -->
+Let $c$ be a [real number](@mcs:def-real-numbers).
+The [Wasserstein distance](#def-wasserstein-distance) between the [distribution](#def-distribution) of $X$ and the distribution of $X + c$ is the absolute value of $c$:
+
+$$
+\wassdistf{1}{\P_X}{\P_{X + c}} = \abs{c}
+$$ {#eq-wasserstein-distance-shift}
+
+:::
+
+::: proof
+
+*At most $\abs{c}$.*
+The [joint distribution](#def-joint-distribution) of $X$ and $X + c$ is a [coupling](#def-coupling) of the two [distributions](#def-distribution),
+and its [expected](#def-expectation) [distance](@lads:def-euclidean-distance) is $\E{\abs{X - (X + c)}} = \abs{c}$.
+
+*At least $\abs{c}$.*
+Let $(X', Y')$ have any coupling of the two distributions as its joint distribution.
+Every number $z$ satisfies $z \le \abs{z}$ and $-z \le \abs{z}$,
+so every [random variable](#def-random-variable) $Z$ with $\E{\abs{Z}} < \infty$ satisfies $\E{Z} \le \E{\abs{Z}}$ and $-\E{Z} \le \E{\abs{Z}}$.
+One of $\E{Z}$ and $-\E{Z}$ is $\abs{\E{Z}}$, so:
+
+$$
+\abs{\E{Z}} \le \E{\abs{Z}}
+$$ {#eq-abs-expectation}
+
+Then:
+
+$$
+\ba
+\E{\abs{X' - Y'}}
+&\ge \abs{\E{X' - Y'}}
+&& \text{(@eq-abs-expectation with } Z = X' - Y' \text{)} \\
+&= \abs{\E{X'} - \E{Y'}}
+&& \text{(@thm-linearity-expectation)} \\
+&= \abs{\E{X} - \E{X + c}}
+&& \text{(} X' \text{ and } Y' \text{ have these two distributions)} \\
+&= \abs{\E{X} - \paren{\E{X} + c}}
+&& \text{(@thm-linearity-expectation)} \\
+&= \abs{c}
+&& \text{(subtract)}
+\ea
+$$ {#eq-wasserstein-distance-shift-proof}
+
+:::

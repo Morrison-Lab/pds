@@ -1,0 +1,11 @@
+::: {#rem-wasserstein-distance-uses}
+#### Uses of the Wasserstein distance
+
+The [Wasserstein distance](#def-wasserstein-distance) is a [metric](@lads:def-distance-metric) on the [distributions](#def-distribution) with a finite mean [absolute value](@mds:def-absolute-value) <!-- check-term-links: allow: "finite" here describes a number, not a set -->
+[@peyre2019computational, Proposition 2.3].
+Some generative models are trained to make the Wasserstein distance between their output and the training data small,
+because it still changes when the two distributions share no values
+[@arjovsky2017wasserstein].
+@peyre2019computational cover higher dimensions, other orders, and algorithms.
+
+:::
