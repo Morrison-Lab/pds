@@ -1,7 +1,7 @@
 ::: {#prp-reducible-risk-zero}
 #### The reducible risk is zero only for the conditional mean
 
-The [reducible risk](#def-reducible-risk) is zero [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [prediction function](#def-prediction-function) $\predfn$ equals the [conditional expectation function](conditional-expectation.qmd#def-cond-expectation-function) with [probability](probability-basics.qmd#def-probability) 1: <!-- check-term-links: allow: "equals" is everyday equality of two functions -->
+The [reducible risk](#def-reducible-risk) is zero [if and only if](@mcs:def-iff) the [prediction function](#def-prediction-function) $\predfn$ equals the [conditional expectation function](conditional-expectation.qmd#def-cond-expectation-function) with [probability](probability-basics.qmd#def-probability) 1: <!-- check-term-links: allow: "equals" is everyday equality of two functions -->
 
 $$
 \E{\sqf{\E{\Outvar \mid \Predvar} - \predfnf{\Predvar}}} = 0
