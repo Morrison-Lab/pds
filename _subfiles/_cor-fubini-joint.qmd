@@ -59,7 +59,7 @@ The choice of reference measures covers three cases:
   (or $\P(X = x \mid Y = y)\,f_Y(y)$ if $X$ is discrete and $Y$ continuous),
   and the iterated integrals combine an ordinary integral with a sum.
   The conditional densities/PMFs here are defined the same way as in
-  [the mixed case](expectation.qmd#def-cond-mixed), conditioning on $Y$ instead of $X$.
+  [the mixed case](#def-cond-mixed), conditioning on $Y$ instead of $X$.
 
 :::
 

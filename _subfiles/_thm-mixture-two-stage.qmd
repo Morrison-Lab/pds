@@ -12,7 +12,7 @@ Then:
 
 - $\P(C = c) = w_c$,
 - for each $c$ with $w_c > 0$,
-  the [conditional density](expectation.qmd#def-cond-mixed) of $X$ given $C = c$ is ${\p_c}$, and
+  the [conditional density](#def-cond-mixed) of $X$ given $C = c$ is ${\p_c}$, and
 - the mixture ${\p_{\text{mix}}}$ is a density of $X$.
 
 :::
@@ -29,7 +29,7 @@ $$
 $$
 
 because ${\p_c}$ is a density and so integrates to 1.
-Then, by the [definition of the conditional density](expectation.qmd#def-cond-mixed),
+Then, by the [definition of the conditional density](#def-cond-mixed),
 
 $$
 \begin{aligned}

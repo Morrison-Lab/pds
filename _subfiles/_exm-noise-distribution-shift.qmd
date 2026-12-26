@@ -119,7 +119,7 @@ both |>
 :::
 
 The [conditional densities](joint-conditional.qmd#def-cond-distribution) of the [outcome](#def-outcome), and of the [noise](variance-covariance.qmd#rem-conditional-marginal-noise), given three values of the [input](#def-input).
-Moving each outcome curve left by its [conditional mean](expectation.qmd#def-cond-expectation) lays it exactly on the noise curve,
+Moving each outcome curve left by its [conditional mean](#def-cond-expectation) lays it exactly on the noise curve,
 which is the same for every value of the input.
 :::
 
