@@ -1,0 +1,40 @@
+```{r}
+#| label: fig-coupling-coins
+#| fig-cap: >-
+#|   Two couplings of the fair coin and the biased coin.
+#|   Each cell shows the joint probability of a pair of flips.
+#|   The two flips agree in the cells where both are tails or both are heads.
+#| fig-alt: >-
+#|   Two tables of four shaded cells.
+#|   Independent: 0.05 and 0.45 in the top row, 0.05 and 0.45 in the bottom row.
+#|   Most overlap: 0.1 and 0.4 in the top row, 0 and 0.5 in the bottom row.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| fig-height: 3.2
+wc_flips <- c("tails (0)", "heads (1)")
+wc_couplings <- tibble::tribble(
+  ~coupling, ~`fair coin X`, ~`biased coin Y`, ~probability,
+  "independent", "tails (0)", "tails (0)", 0.05,
+  "independent", "tails (0)", "heads (1)", 0.45,
+  "independent", "heads (1)", "tails (0)", 0.05,
+  "independent", "heads (1)", "heads (1)", 0.45,
+  "most overlap", "tails (0)", "tails (0)", 0.1,
+  "most overlap", "tails (0)", "heads (1)", 0.4,
+  "most overlap", "heads (1)", "tails (0)", 0,
+  "most overlap", "heads (1)", "heads (1)", 0.5
+) |>
+  dplyr::mutate(
+    `biased coin Y` = factor(`biased coin Y`, levels = wc_flips),
+    `fair coin X` = factor(`fair coin X`, levels = wc_flips)
+  )
+
+wc_couplings |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `biased coin Y`, y = `fair coin X`, fill = probability) +
+  ggplot2::geom_tile(color = "white", linewidth = 1) +
+  ggplot2::geom_text(ggplot2::aes(label = probability), size = 5) +
+  ggplot2::facet_wrap(~coupling) +
+  ggplot2::scale_y_discrete(limits = rev) +
+  ggplot2::scale_fill_gradient(low = "white", high = "skyblue3") +
+  ggplot2::theme(legend.position = "none")
+```

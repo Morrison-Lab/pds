@@ -1,0 +1,21 @@
+::: {#sol-wasserstein-distance-cdf}
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
+
+For $t < 0$, both [CDFs](#def-cdf) are 0, and for $t \ge 1$, both are 1.
+In between, each CDF is the [probability](#def-probability) of tails: $F(t) = \tfrac{1}{2}$ and $G(t) = \tfrac{1}{10}$.
+So:
+
+$$
+\ba
+\int_{\reals} \abs{F(t) - G(t)} \, dt
+&= \int_0^1 \abs{\tfrac{1}{2} - \tfrac{1}{10}} \, dt
+&& \text{(the CDFs differ only on } [0, 1) \text{)} \\
+&= 0.4
+&& \text{(integral of a constant)}
+\ea
+$$ {#eq-wasserstein-distance-cdf-coins}
+
+This area equals the [Wasserstein distance](#def-wasserstein-distance) that @exm-wasserstein-distance-coins found.
+
+:::

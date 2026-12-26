@@ -1,0 +1,12 @@
+::: {#exr-wasserstein-distance-cdf}
+#### Area between the CDFs of two coins
+
+<!-- no-figure: the CDFs of two coins are steps at 0 and 1, and the next example draws a pair of CDFs -->
+<!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
+
+Take the two coins of @exm-coupling-coins,
+and let $F$ and $G$ be the [CDFs](#def-cdf) of $p$ and $q$.
+
+Calculate the area between them, $\int_{\reals} \abs{F(t) - G(t)} \, dt$.
+
+:::

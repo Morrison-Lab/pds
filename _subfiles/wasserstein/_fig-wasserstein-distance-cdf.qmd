@@ -1,0 +1,57 @@
+```{r}
+#| label: fig-wasserstein-distance-cdf
+#| fig-cap: >-
+#|   The CDFs of two distributions on 0, 1, and 2.
+#|   The two shaded rectangles have area 1/4 each,
+#|   and their total area, 1/2, is the Wasserstein distance.
+#| fig-alt: >-
+#|   Two rising step functions against t.
+#|   The CDF of p steps to 0.5 at 0, 0.75 at 1, and 1 at 2.
+#|   The CDF of q steps to 0.25 at 0, 0.5 at 1, and 1 at 2.
+#|   The gaps between them on 0 to 1 and on 1 to 2 are shaded.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+wa_steps <- tibble::tribble(
+  ~distribution, ~`value, t`, ~`probability of at most t`,
+  "p", -1, 0,
+  "p", 0, 0.5,
+  "p", 1, 0.75,
+  "p", 2, 1,
+  "p", 3, 1,
+  "q", -1, 0,
+  "q", 0, 0.25,
+  "q", 1, 0.5,
+  "q", 2, 1,
+  "q", 3, 1
+)
+wa_gaps <- tibble::tribble(
+  ~left, ~right, ~low, ~high,
+  0, 1, 0.25, 0.5,
+  1, 2, 0.5, 0.75
+)
+wa_gap_aes <- ggplot2::aes(
+  xmin = left,
+  xmax = right,
+  ymin = low,
+  ymax = high
+)
+wa_line_aes <- ggplot2::aes(
+  x = `value, t`,
+  y = `probability of at most t`,
+  color = distribution,
+  linetype = distribution
+)
+
+wa_steps |>
+  ggplot2::ggplot() +
+  wa_line_aes +
+  ggplot2::geom_rect(
+    wa_gap_aes,
+    data = wa_gaps,
+    fill = "gray80",
+    inherit.aes = FALSE
+  ) +
+  ggplot2::geom_step(linewidth = 1) +
+  ggplot2::labs(color = NULL, linetype = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```

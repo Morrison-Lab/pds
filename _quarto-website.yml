@@ -73,6 +73,7 @@ website:
           - entropy.qmd
           - cross-entropy.qmd
           - divergences.qmd
+          - wasserstein-distance.qmd
           - variance-covariance.qmd
           - loss-risk.qmd
       - text: "Distributions"
@@ -123,6 +124,7 @@ website:
           - entropy.qmd
           - cross-entropy.qmd
           - divergences.qmd
+          - wasserstein-distance.qmd
           - variance-covariance.qmd
           - loss-risk.qmd
       - section: "Distributions"

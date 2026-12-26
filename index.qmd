@@ -59,6 +59,8 @@ Some key results are listed here, organized by topic:
 - [Divergences](divergences.qmd): <!-- check-title-references: allow -->
   [Jensen-Shannon divergence](divergences.qmd#def-js-divergence)
   and [total variation distance](divergences.qmd#def-tv-distance)
+- [Couplings and the Wasserstein distance](wasserstein-distance.qmd): <!-- check-title-references: allow -->
+  [couplings](#def-coupling) and the [Wasserstein distance](#def-wasserstein-distance)
 - [Variance and covariance](variance-covariance.qmd):
   deviation, variance, conditional variance, homoskedasticity, and covariance
 - [Loss and risk](loss-risk.qmd): <!-- check-title-references: allow -->

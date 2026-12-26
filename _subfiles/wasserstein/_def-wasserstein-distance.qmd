@@ -1,0 +1,19 @@
+::: {#def-wasserstein-distance}
+#### Wasserstein distance of order 1, earth mover's distance
+
+<!-- wiktionary-link: allow: the two cited Wikipedia articles define both names -->
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
+
+Let $p$ and $q$ be the [distributions](#def-distribution) of two [random variables](#def-random-variable) $X$ and $Y$ with $\E{\abs{X}} < \infty$ and $\E{\abs{Y}} < \infty$.
+The **Wasserstein distance of order 1**, or **earth mover's distance**, between $p$ and $q$
+is the [infimum](@mds:def-infimum), over their [couplings](#def-coupling), of the [expected](#def-expectation) [distance](@lads:def-euclidean-distance) between $X$ and $Y$
+[@wikipedia_wasserstein_metric;
+@wikipedia_earth_movers_distance;
+@arjovsky2017wasserstein, section 2]:
+
+$$
+\wassdistf{1}{p}{q} \eqdef \inf_{\P_{X, Y} \in \couplingsetf{p}{q}} \E{\abs{X - Y}}
+$$ {#eq-wasserstein-distance}
+
+:::

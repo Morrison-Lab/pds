@@ -1,0 +1,38 @@
+```{r}
+#| label: fig-wasserstein-distance-shift
+#| fig-cap: >-
+#|   Two distances between a point mass at 1 and a point mass at k.
+#|   The Wasserstein distance grows with the gap between the point masses.
+#|   The total variation distance jumps to 1 and stays there.
+#| fig-alt: >-
+#|   Two sets of points against k from 1 to 10, both 0 at k = 1.
+#|   The Wasserstein distance rises along a straight line to 9.
+#|   The total variation distance is 1 from k = 2 on.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+wd_places <- tibble::tibble(`place of the second point mass, k` = 1:10) |>
+  dplyr::mutate(
+    Wasserstein = `place of the second point mass, k` - 1,
+    `total variation` = pmin(Wasserstein, 1)
+  ) |>
+  tidyr::pivot_longer(
+    -`place of the second point mass, k`,
+    names_to = "Distance",
+    values_to = "distance"
+  )
+
+wd_places |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `place of the second point mass, k`,
+    y = distance,
+    color = Distance,
+    shape = Distance
+  ) +
+  ggplot2::geom_point(size = 3) +
+  # every k and every distance is a whole number, so are the ticks
+  ggplot2::scale_x_continuous(breaks = 1:10) + # check-unexplained-choices: allow
+  ggplot2::scale_y_continuous(breaks = 0:9) + # check-unexplained-choices: allow
+  ggplot2::labs(color = NULL, shape = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```

@@ -1,0 +1,18 @@
+::: {#thm-wasserstein-distance-cdf}
+#### The Wasserstein distance is the area between the two CDFs
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
+
+Let $X$ and $Y$ be two [random variables](#def-random-variable)
+whose [absolute values](@mds:def-absolute-value) have finite means ($\E{\abs{X}} < \infty$ and $\E{\abs{Y}} < \infty$). <!-- check-term-links: allow: "finite" here describes a number, not a set -->
+Let $p$ and $q$ be their [distributions](#def-distribution), and let $F$ and $G$ be their [CDFs](#def-cdf).
+The [Wasserstein distance](#def-wasserstein-distance) between $p$ and $q$ is the area between $F$ and $G$
+[@peyre2019computational, Remark 2.30]:
+
+$$
+\wassdistf{1}{p}{q} = \int_{\reals} \abs{F(t) - G(t)} \, dt
+$$ {#eq-wasserstein-distance-cdf}
+
+:::
+
+{{< include /pds/_subfiles/wasserstein/_prf-wasserstein-distance-cdf.qmd >}}

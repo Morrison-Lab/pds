@@ -1,0 +1,20 @@
+The [infimum](@mds:def-infimum) over all [couplings](#def-coupling) is hard to compute from its definition.
+For [distributions](#def-distribution) on $\reals$, the two [CDFs](#def-cdf) give it directly.
+
+{{< include /pds/_subfiles/wasserstein/_exr-wasserstein-distance-cdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_sol-wasserstein-distance-cdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_thm-wasserstein-distance-cdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_exm-wasserstein-distance-cdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_rem-wasserstein-distance-uses.qmd >}}
