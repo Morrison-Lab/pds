@@ -1,0 +1,43 @@
+```{r}
+#| label: fig-renyi-divergence-coins
+#| fig-cap: >-
+#|   The Rényi divergence of a coin that lands heads with probability 0.9
+#|   from a fair coin, at each order.
+#|   The two filled points are orders 1/2 and 2.
+#|   The open circle at order 1 is the KL divergence, 0.737.
+#| fig-alt: >-
+#|   A curve that rises from near 0 at order 0.05 to about 2 at order 4,
+#|   steeply at first and then more slowly.
+#|   Filled points mark 0.32 at order one half and 1.47 at order 2,
+#|   and an open circle on the curve marks 0.74 at order 1.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+rd_orders <- seq(0.05, 4, by = 0.01)
+rd_curve <- tibble::tibble(Order = rd_orders) |>
+  dplyr::filter(abs(Order - 1) > 0.001) |>
+  dplyr::mutate(
+    heads_term = 0.5^Order * 0.9^(1 - Order),
+    tails_term = 0.5^Order * 0.1^(1 - Order),
+    `Divergence (bits)` = log2(heads_term + tails_term) / (Order - 1)
+  )
+rd_examples <- rd_curve |>
+  dplyr::filter(abs(Order - 0.5) < 0.001 | abs(Order - 2) < 0.001)
+rd_kl_value <- 0.5 * log2(0.5 / 0.9) + 0.5 * log2(0.5 / 0.1)
+rd_kl <- tibble::tribble(
+  ~Order, ~`Divergence (bits)`,
+  1, rd_kl_value
+)
+
+rd_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = Order, y = `Divergence (bits)`) +
+  ggplot2::geom_line(color = "steelblue", linewidth = 1) +
+  ggplot2::geom_point(data = rd_examples, color = "firebrick", size = 3) +
+  ggplot2::geom_point(
+    data = rd_kl,
+    shape = "circle filled",
+    fill = "white",
+    color = "firebrick",
+    size = 3
+  )
+```

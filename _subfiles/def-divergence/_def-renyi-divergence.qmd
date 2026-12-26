@@ -1,0 +1,17 @@
+::: {#def-renyi-divergence}
+#### Rényi divergence
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
+
+Let $p$ and $q$ be [probability mass functions](#def-pmf) on $\set{1, \ldots, K}$, all of whose values $p_k$ and $q_k$ are positive.
+Let $\alpha$ be a positive number other than $1$.
+The **Rényi divergence** of order $\alpha$ of $q$ from $p$
+is a multiple of the [logarithm](@mds:def-logarithm) of a [sum](@mds:def-summation),
+whose terms mix the two probabilities of each outcome <!-- check-term-links: allow: linked in the mass-function definition -->
+[@vanerven2014renyi; @wikipedia_r_nyi_divergence]:
+
+$$
+\renyidivf{\alpha}{p}{q} \eqdef \frac{1}{\alpha - 1} \log \sumto{k}{K} p_k^{\alpha} \, q_k^{1 - \alpha}
+$$ {#eq-renyi-divergence}
+
+:::

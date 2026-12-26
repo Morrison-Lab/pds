@@ -1,0 +1,20 @@
+::: {#exm-renyi-divergence-limit}
+#### Rényi divergences of two coins at orders near one
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
+
+For the two coins of @exm-renyi-divergence-coins, in [bits](@itds:def-bit),
+the [Rényi divergences](#def-renyi-divergence) at two orders near $1$ are:
+
+$$
+\ba
+\renyidivf{0.99}{p}{q} &\approx 0.728
+\\
+\renyidivf{1.01}{p}{q} &\approx 0.746
+\ea
+$$ {#eq-renyi-divergence-limit-example}
+
+The [KL divergence](#def-kl-divergence) of the same coins, $\kldivf{p}{q} \approx 0.737$, is between them,
+as @thm-renyi-divergence-limit leads us to expect.
+In @fig-renyi-divergence-coins, it is the open circle on the curve.
+:::

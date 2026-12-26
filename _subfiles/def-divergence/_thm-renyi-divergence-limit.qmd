@@ -1,0 +1,74 @@
+::: {#thm-renyi-divergence-limit}
+#### The Rényi divergence approaches the KL divergence as its order approaches one
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
+
+Let $p$ and $q$ be [probability mass functions](#def-pmf) on $\set{1, \ldots, K}$, all of whose values $p_k$ and $q_k$ are positive.
+The [limit](@mds:def-limit) of the [Rényi divergence](#def-renyi-divergence) of $q$ from $p$, as its order approaches $1$, is the [KL divergence](#def-kl-divergence):
+
+$$
+\lim_{\alpha \to 1} \renyidivf{\alpha}{p}{q} = \kldivf{p}{q}
+$$ {#eq-renyi-divergence-limit}
+
+:::
+
+::: proof
+
+Changing the [base](@mds:def-power-base) of the [logarithm](@mds:def-logarithm) multiplies both sides of @eq-renyi-divergence-limit by the same number,
+so take [natural logarithms](@mds:def-natural-log).
+Let $s(\alpha) = \sumto{k}{K} p_k^{\alpha} \, q_k^{1 - \alpha}$, and let $g(\alpha) = \log s(\alpha)$.
+At $\alpha = 1$, each factor $q_k^{1 - \alpha}$ is $1$, so:
+
+$$
+\ba
+s(1)
+&= \sumto{k}{K} p_k
+&& \text{(substitute } \alpha = 1 \text{)} \\
+&= 1
+&& \text{(} p \text{ sums to one)}
+\ea
+$$ {#eq-renyi-divergence-limit-one}
+
+Therefore:
+
+$$
+g(1) = \log 1 = 0
+$$ {#eq-renyi-divergence-limit-zero}
+
+The [derivative](@mds:def-derivative) of $g$ is:
+
+$$
+\ba
+g'(\alpha)
+&= \frac{s'(\alpha)}{s(\alpha)}
+&& \text{(chain rule)} \\
+&= \frac{1}{s(\alpha)} \sumto{k}{K} \derivf{}{\alpha} \paren{p_k^{\alpha} \, q_k^{1 - \alpha}}
+&& \text{(derivative of a sum)} \\
+&= \frac{1}{s(\alpha)} \sumto{k}{K} p_k^{\alpha} \, q_k^{1 - \alpha} \paren{\log p_k - \log q_k}
+&& \text{(product rule)} \\
+&= \frac{1}{s(\alpha)} \sumto{k}{K} p_k^{\alpha} \, q_k^{1 - \alpha} \log \frac{p_k}{q_k}
+&& \text{(difference of logarithms)}
+\ea
+$$ {#eq-renyi-divergence-limit-derivative}
+
+So:
+
+$$
+\ba
+\lim_{\alpha \to 1} \renyidivf{\alpha}{p}{q}
+&= \lim_{\alpha \to 1} \frac{g(\alpha)}{\alpha - 1}
+&& \text{(@def-renyi-divergence)} \\
+&= \lim_{\alpha \to 1} \frac{g(\alpha) - g(1)}{\alpha - 1}
+&& \text{(@eq-renyi-divergence-limit-zero)} \\
+&= g'(1)
+&& \text{(definition of the derivative)} \\
+&= \sumto{k}{K} p_k \log \frac{p_k}{q_k}
+&& \text{(@eq-renyi-divergence-limit-derivative, with } s(1) = 1 \text{)} \\
+&= \kldivf{p}{q}
+&& \text{(KL divergence of two mass functions)}
+\ea
+$$ {#eq-renyi-divergence-limit-proof}
+
+The last step is @thm-kl-divergence-discrete.
+
+:::
