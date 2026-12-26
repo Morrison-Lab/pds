@@ -1,0 +1,25 @@
+::: {#exm-bregman-divergence-norm-coins}
+#### Squared distance between two coins
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+
+Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of @exm-divergence-kl as [vectors](@lads:def-real-coordinate-space).
+With $\genfnf{\vx} = \tp{\vx} \vx$, their [Bregman divergence](#def-bregman-divergence) is:
+
+$$
+\ba
+\bregdivf{\genfn}{p}{q}
+&= \paren{\tfrac{1}{2} - \tfrac{9}{10}}^2 + \paren{\tfrac{1}{2} - \tfrac{1}{10}}^2
+&& \text{(@thm-bregman-divergence-norm)} \\
+&= 0.16 + 0.16
+&& \text{(square each difference)} \\
+&= 0.32
+&& \text{(add)}
+\ea
+$$ {#eq-bregman-divergence-norm-coins}
+
+@fig-bregman-divergence-norm-coins draws the two coins as points.
+
+{{< include /pds/_subfiles/def-divergence/_fig-bregman-divergence-norm-coins.qmd >}}
+
+:::

@@ -28,6 +28,10 @@ format:
 
 {{< include pds/_subfiles/_sec-renyi-divergence.qmd >}}
 
+# Bregman divergence {#sec-bregman-divergence}
+
+{{< include pds/_subfiles/_sec-bregman-divergence.qmd >}}
+
 # Families of divergences {#sec-f-divergences}
 
 {{< include pds/_subfiles/def-divergence/_rem-f-divergences.qmd >}}

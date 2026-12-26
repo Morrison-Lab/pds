@@ -1,0 +1,13 @@
+::: {#exm-bregman-divergence-kl-coins}
+#### KL divergence of two coins as a gap below a curve
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+
+A coin that lands heads with [probability](#def-probability) $u$ has the negative [entropy](#def-entropy) $u \log u + (1 - u) \log (1 - u)$.
+@fig-bregman-divergence-kl-coins draws this function of $u$, with its [tangent line](@mds:def-tangent-line) at the biased coin of @exm-divergence-kl, $u = 0.9$.
+At the fair coin, $u = 0.5$, the curve is about $0.511$ above the line.
+By @thm-bregman-divergence-kl, this gap is $\kldivf{p}{q}$, the [KL divergence](#def-kl-divergence) of the biased coin $q$ from the fair coin $p$, in [nats](@itds:def-nat).
+
+{{< include /pds/_subfiles/def-divergence/_fig-bregman-divergence-kl-coins.qmd >}}
+
+:::
