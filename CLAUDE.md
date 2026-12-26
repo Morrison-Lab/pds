@@ -124,7 +124,10 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Cross-page references**: the [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) extension's `cross-page-refs.lua` filter
   turns a citation (`@id`) or a link (`[text](#id)`, `[text](page.qmd#id)`) into a link to the page that holds the id,
   so a div can move to another page without a change to the text that cites it.
-  Write `[text](page.qmd#id)` with the right page in new text all the same, because gha's checks read the source.
+  In new text, link by the id alone, `[text](#id)`, with no page name (Ezra, 2026-12-26, pds#707).
+  gha's checks pass on that form.
+  Name the page only for an id that the filter does not index:
+  an equation's, a chunk figure's, or a heading's automatic id.
   Its `cross-site-xrefs.lua` filter does the same for another lab site:
   it turns `[text](@lads:def-mahalanobis)` into a link to the page of lads that holds the id.
   `check-cross-site-links` refuses the full address of such a page in a new line, so write the label.
