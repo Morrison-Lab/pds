@@ -12,7 +12,7 @@ The [square root](@mds:def-square-root) of the Jensen--Shannon divergence is a [
 although the Jensen--Shannon divergence itself is not.
 
 Other families of divergences that machine learning uses include the [Rényi divergences](#def-renyi-divergence), which contain the KL divergence as a [limit](#thm-renyi-divergence-limit),
-and the Bregman divergences, which contain the squared [Euclidean distance](@lads:def-euclidean-distance).
+and the [Bregman divergences](#def-bregman-divergence), which contain the squared [Euclidean distance](@lads:def-euclidean-distance).
 The Wasserstein distance, a metric used to train some generative models, is not an $f$-divergence.
 
 :::

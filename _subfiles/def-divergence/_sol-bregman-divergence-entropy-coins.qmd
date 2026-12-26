@@ -1,0 +1,48 @@
+::: {#sol-bregman-divergence-entropy-coins}
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+
+By the definition of the [Bregman divergence](#def-bregman-divergence), we need $\genfn$ and its [gradient](@vcods:def-vector-derivative) at the coins.
+At the two coins, $\genfn$ is:
+
+$$
+\ba
+\genfnf{p}
+&= \tfrac{1}{2} \log \tfrac{1}{2} + \tfrac{1}{2} \log \tfrac{1}{2}
+\approx -0.6931
+\\
+\genfnf{q}
+&= \tfrac{9}{10} \log \tfrac{9}{10} + \tfrac{1}{10} \log \tfrac{1}{10}
+\approx -0.3251
+\ea
+$$ {#eq-bregman-divergence-entropy-coins-values}
+
+The term with the gradient is:
+
+$$
+\ba
+\tp{(p - q)} \gradf{\genfn}\paren{q}
+&= -\tfrac{4}{10} \paren{\log \tfrac{9}{10} + 1} + \tfrac{4}{10} \paren{\log \tfrac{1}{10} + 1}
+&& \text{(substitute)} \\
+&= -\tfrac{4}{10} \log 9
+&& \text{(difference of logarithms)} \\
+&\approx -0.8789
+&& \text{(evaluate)}
+\ea
+$$ {#eq-bregman-divergence-entropy-coins-slope}
+
+So:
+
+$$
+\ba
+\bregdivf{\genfn}{p}{q}
+&\approx -0.6931 - (-0.3251) - (-0.8789)
+&& \text{(@def-bregman-divergence)} \\
+&\approx 0.511
+&& \text{(add)}
+\ea
+$$ {#eq-bregman-divergence-entropy-coins}
+
+This number is the [KL divergence](#def-kl-divergence) of the two coins in [nats](@itds:def-nat), from @sol-renyi-divergence-order-one.
+
+:::

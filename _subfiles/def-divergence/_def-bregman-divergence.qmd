@@ -1,0 +1,17 @@
+::: {#def-bregman-divergence}
+#### Bregman divergence
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+
+Let $\genfn$ be a [differentiable](@mds:def-differentiable), [strictly convex function](@mds:def-strictly-convex) on a [convex set](@vcods:def-convex-set) of [vectors](@lads:def-real-coordinate-space),
+and let $\vx$ and $\vy$ be two vectors in that set.
+The **Bregman divergence** of $\vy$ from $\vx$ that $\genfn$ generates
+is the height of $\genfn$ at $\vx$ above its [linear approximation](@vcods:def-linear-approximation-vector) around $\vy$
+[@banerjee2005clustering; @wikipedia_bregman_divergence]:
+
+$$
+\bregdivf{\genfn}{\vx}{\vy} \eqdef \genfnf{\vx} - \genfnf{\vy} - \tp{(\vx - \vy)} \gradf{\genfn}\paren{\vy}
+$$ {#eq-bregman-divergence}
+
+where $\gradf{\genfn}\paren{\vy}$ is the [gradient](@vcods:def-vector-derivative) of $\genfn$ at $\vy$.
+:::

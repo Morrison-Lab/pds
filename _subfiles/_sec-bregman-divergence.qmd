@@ -1,0 +1,37 @@
+{{< include /pds/_subfiles/def-divergence/_def-bregman-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_exm-bregman-divergence-square.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_exr-bregman-divergence-square-any.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_sol-bregman-divergence-square-any.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_thm-bregman-divergence-norm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_exm-bregman-divergence-norm-coins.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_exr-bregman-divergence-entropy-coins.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_sol-bregman-divergence-entropy-coins.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_thm-bregman-divergence-kl.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_exm-bregman-divergence-kl-coins.qmd >}}

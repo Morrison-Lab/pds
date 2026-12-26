@@ -1,0 +1,54 @@
+::: {#thm-bregman-divergence-norm}
+#### The squared Euclidean distance is a Bregman divergence
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+
+Let $\genfnf{\vx} = \tprod{\vx}{\vx}$ for every [vector](@lads:def-real-coordinate-space) $\vx$ in $\reals^d$.
+The [Bregman divergence](#def-bregman-divergence) that $\genfn$ generates is the squared [Euclidean distance](@lads:def-euclidean-distance):
+
+$$
+\bregdivf{\genfn}{\vx}{\vy} = \tp{(\vx - \vy)} (\vx - \vy)
+$$ {#eq-bregman-divergence-norm-result}
+
+:::
+
+::: proof
+
+First, $\genfn$ is [strictly convex](@mds:def-strictly-convex).
+For two different [vectors](@lads:def-real-coordinate-space) $\vx$ and $\vy$ and a number $t$ [strictly](@mds:def-strict-inequality) between $0$ and $1$, let $\vz = t \vx + (1 - t) \vy$.
+Then:
+
+$$
+\ba
+&t \, \genfnf{\vx} + (1 - t) \, \genfnf{\vy} - \genfnf{\vz}
+&& \\
+&= t \, \tprod{\vx}{\vx} + (1 - t) \, \tprod{\vy}{\vy} - \tprod{\vz}{\vz}
+&& \text{(definition of } \genfn \text{)} \\
+&= (t - t^2) \, \tprod{\vx}{\vx} - 2t(1 - t) \, \tprod{\vx}{\vy} + (1 - t - (1 - t)^2) \, \tprod{\vy}{\vy}
+&& \text{(multiply out } \tprod{\vz}{\vz} \text{)} \\
+&= t(1 - t) \paren{\tprod{\vx}{\vx} - 2 \tprod{\vx}{\vy} + \tprod{\vy}{\vy}}
+&& \text{(factor out } t(1 - t) \text{)} \\
+&= t(1 - t) \, \tp{(\vx - \vy)} (\vx - \vy)
+&& \text{(factor)} \\
+&> 0
+&& \text{(} \vx \ne \vy \text{)}
+\ea
+$$ {#eq-bregman-divergence-norm-convex}
+
+Second, the [gradient](@vcods:def-vector-derivative) of $\genfn$ at $\vy$ is $2\vy$, so:
+
+$$
+\ba
+\bregdivf{\genfn}{\vx}{\vy}
+&= \tprod{\vx}{\vx} - \tprod{\vy}{\vy} - \tp{(\vx - \vy)} (2\vy)
+&& \text{(@def-bregman-divergence)} \\
+&= \tprod{\vx}{\vx} - \tprod{\vy}{\vy} - 2 \tprod{\vx}{\vy} + 2 \tprod{\vy}{\vy}
+&& \text{(multiply out)} \\
+&= \tprod{\vx}{\vx} - 2 \tprod{\vx}{\vy} + \tprod{\vy}{\vy}
+&& \text{(add the } \tprod{\vy}{\vy} \text{ terms)} \\
+&= \tp{(\vx - \vy)} (\vx - \vy)
+&& \text{(factor)}
+\ea
+$$ {#eq-bregman-divergence-norm-proof}
+
+:::

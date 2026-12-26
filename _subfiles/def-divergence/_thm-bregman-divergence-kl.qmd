@@ -1,0 +1,54 @@
+::: {#thm-bregman-divergence-kl}
+#### The KL divergence is the Bregman divergence that the negative entropy generates
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+
+For [vectors](@lads:def-real-coordinate-space) $p$ with $K$ positive entries, let $\genfnf{p} = \sumto{k}{K} p_k \log p_k$, with the [natural logarithm](@mds:def-natural-log).
+When $p$ is a [probability mass function](#def-pmf), $\genfnf{p}$ is its negative [entropy](#def-entropy).
+For two such [mass functions](#def-pmf) $p$ and $q$, the [Bregman divergence](#def-bregman-divergence) that $\genfn$ generates is the [KL divergence](#def-kl-divergence):
+
+$$
+\bregdivf{\genfn}{p}{q} = \kldivf{p}{q}
+$$ {#eq-bregman-divergence-kl}
+
+:::
+
+::: proof
+
+First, $\genfn$ is [strictly convex](@mds:def-strictly-convex).
+The function $u \log u$ of a positive number $u$ has the [second derivative](@mds:def-second-derivative) $1 / u$,
+which is positive,
+so it is strictly convex.
+Two different [vectors](@lads:def-real-coordinate-space) differ in some entry $k$,
+where the [inequality that defines convexity](@mds:def-strictly-convex) is strict for $p_k \log p_k$,
+so the [inequality](@mcs:def-inequality) for the [sum](@mds:def-summation) is strict too.
+
+Second, by the [product rule](@mds:thm-product-rule),
+the [partial derivative](@vcods:def-partial-derivative) of $\genfn$ at $q$ with respect to entry $k$ is $\log q_k + 1$.
+So:
+
+$$
+\ba
+\bregdivf{\genfn}{p}{q}
+&= \sumto{k}{K} p_k \log p_k - \sumto{k}{K} q_k \log q_k - \sumto{k}{K} (p_k - q_k) (\log q_k + 1)
+&& \text{(@def-bregman-divergence)} \\
+&= \sumtof{k}{K}{p_k \log p_k - q_k \log q_k - (p_k - q_k) (\log q_k + 1)}
+&& \text{(sum of sums)} \\
+&= \sumtof{k}{K}{p_k \log p_k - p_k \log q_k - p_k + q_k}
+&& \text{(multiply out)} \\
+&= \sumtof{k}{K}{p_k \log p_k - p_k \log q_k} - \sumto{k}{K} p_k + \sumto{k}{K} q_k
+&& \text{(split the sum)} \\
+&= \sumtof{k}{K}{p_k \log p_k - p_k \log q_k} - 1 + 1
+&& \text{(} p \text{ and } q \text{ sum to one)} \\
+&= \sumtof{k}{K}{p_k \log p_k - p_k \log q_k}
+&& \text{(add)} \\
+&= \sumto{k}{K} p_k \log \frac{p_k}{q_k}
+&& \text{(log of a ratio)} \\
+&= \kldivf{p}{q}
+&& \text{(KL divergence)}
+\ea
+$$ {#eq-bregman-divergence-kl-proof}
+
+The last step is @thm-kl-divergence-discrete.
+
+:::

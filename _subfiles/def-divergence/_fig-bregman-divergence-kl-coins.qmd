@@ -1,0 +1,56 @@
+```{r}
+#| label: fig-bregman-divergence-kl-coins
+#| fig-cap: >-
+#|   The negative entropy of a coin and its tangent line at the biased coin.
+#|   The dashed segment at the fair coin has length 0.511,
+#|   the KL divergence of the biased coin from the fair coin.
+#| fig-alt: >-
+#|   A U-shaped curve, lowest at 0.5,
+#|   with a rising straight line that touches it at 0.9.
+#|   A dashed vertical segment joins the lowest point of the curve
+#|   to the line far below it.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+bk_height <- 0.9 * log(0.9) + 0.1 * log(0.1)
+bk_slope <- log(0.9 / 0.1)
+bk_heads <- seq(0.005, 0.995, by = 0.005)
+bk_curves <- tibble::tibble(`Probability of heads` = bk_heads) |>
+  dplyr::mutate(
+    `negative entropy` = `Probability of heads` * log(`Probability of heads`) +
+      (1 - `Probability of heads`) * log(1 - `Probability of heads`),
+    `tangent line at 0.9` = bk_height +
+      bk_slope * (`Probability of heads` - 0.9)
+  ) |>
+  tidyr::pivot_longer(
+    -`Probability of heads`,
+    names_to = "Curve",
+    values_to = "Negative entropy (nats)"
+  ) |>
+  dplyr::filter(`Negative entropy (nats)` > -1.4)
+bk_top <- log(0.5)
+bk_bottom <- bk_height - 0.4 * bk_slope
+bk_points <- tibble::tribble(
+  ~`Probability of heads`, ~`Negative entropy (nats)`,
+  0.9, bk_height,
+  0.5, bk_top,
+  0.5, bk_bottom
+)
+bk_curve_aes <- ggplot2::aes(color = Curve)
+
+bk_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `Probability of heads`, y = `Negative entropy (nats)`) +
+  ggplot2::geom_line(bk_curve_aes, linewidth = 1) +
+  ggplot2::geom_point(data = bk_points, size = 2.5) +
+  ggplot2::annotate(
+    "segment",
+    x = 0.5,
+    xend = 0.5,
+    y = bk_bottom,
+    yend = bk_top,
+    linetype = "dashed"
+  ) +
+  ggplot2::annotate("text", x = 0.44, y = -0.95, label = "0.511") +
+  ggplot2::labs(color = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```

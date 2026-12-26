@@ -1,0 +1,39 @@
+```{r}
+#| label: fig-bregman-divergence-norm-coins
+#| fig-cap: >-
+#|   Two coins as points, with each coin's two probabilities as coordinates.
+#|   Each dashed leg has length 0.4,
+#|   so the squared length of the solid segment is 0.16 + 0.16 = 0.32.
+#| fig-alt: >-
+#|   A right triangle.
+#|   Its long side joins the fair coin, at (0.5, 0.5),
+#|   to the biased coin, at (0.9, 0.1), below and to the right.
+#|   One leg is vertical and the other horizontal, both labeled 0.4.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+bn_coins <- tibble::tribble(
+  ~`Probability of heads`, ~`Probability of tails`, ~Coin,
+  0.5, 0.5, "fair coin p",
+  0.9, 0.1, "biased coin q"
+)
+bn_corner <- tibble::tribble(
+  ~`Probability of heads`, ~`Probability of tails`,
+  0.5, 0.5,
+  0.5, 0.1,
+  0.9, 0.1
+)
+bn_label_aes <- ggplot2::aes(label = Coin)
+
+bn_coins |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `Probability of heads`, y = `Probability of tails`) +
+  ggplot2::geom_path(data = bn_corner, linetype = "dashed") +
+  ggplot2::geom_line(linewidth = 1, color = "steelblue") +
+  ggplot2::geom_point(size = 3, color = "firebrick") +
+  ggplot2::geom_text(bn_label_aes, vjust = -1, hjust = 0) +
+  ggplot2::annotate("text", x = 0.42, y = 0.3, label = "0.4") +
+  ggplot2::annotate("text", x = 0.7, y = 0.06, label = "0.4") +
+  ggplot2::expand_limits(x = 0, y = 0) +
+  ggplot2::expand_limits(x = 1.2, y = 1) +
+  ggplot2::coord_equal()
+```

@@ -25,6 +25,8 @@ jobs:
       # Book entries copied from rme's references.bib without a DOI field
       # (older or non-DOI'd books), and 19th-century journal articles that
       # have no DOI (cited by their Numdam URL).
+      # banerjee2005clustering is in the Journal of Machine Learning Research,
+      # and CrossRef lists no DOI for it (searched 2026-12-26).
       # Move a key out of this list when a DOI is found and verified
       # against CrossRef.
       exclude-keys: >-
@@ -34,4 +36,4 @@ jobs:
         ross2019first bienayme1853 tchebichef1867
         evans2010probability baron2019probability johnson2003probability
         lehman2017mathematics downey2025think mitzenmacher2017probability silver2012signal
-        mackay2003information
+        mackay2003information banerjee2005clustering
