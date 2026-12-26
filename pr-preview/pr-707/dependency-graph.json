@@ -5030,10 +5030,6 @@
   ],
   [
    "pds/distributions#def-responsibility",
-   "pds/conditional-expectation#def-cond-mixed"
-  ],
-  [
-   "pds/distributions#def-responsibility",
    "pds/distributions#thm-mixture-posterior"
   ],
   [
@@ -5122,15 +5118,7 @@
   ],
   [
    "pds/distributions#thm-mixture-posterior",
-   "pds/conditional-expectation#def-cond-mixed"
-  ],
-  [
-   "pds/distributions#thm-mixture-posterior",
    "pds/distributions#thm-mixture-two-stage"
-  ],
-  [
-   "pds/distributions#thm-mixture-two-stage",
-   "pds/conditional-expectation#def-cond-mixed"
   ],
   [
    "pds/distributions#thm-mixture-two-stage",
@@ -5778,10 +5766,6 @@
   ],
   [
    "pds/fubini-tonelli#cor-fubini-joint",
-   "pds/conditional-expectation#def-cond-mixed"
-  ],
-  [
-   "pds/fubini-tonelli#cor-fubini-joint",
    "pds/fubini-tonelli#thm-fubini-tonelli-measure"
   ],
   [
@@ -5890,19 +5874,11 @@
   ],
   [
    "pds/gaussian-concentration#thm-conditional-mean-precision",
-   "pds/conditional-expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/gaussian-concentration#thm-conditional-mean-precision",
    "pds/gaussian-concentration#thm-precision-matrix-inverse"
   ],
   [
    "pds/gaussian-concentration#thm-conditional-mean-precision",
    "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/gaussian-concentration#thm-conditional-mean-precision",
-   "pds/variance-covariance#def-cond-variance"
   ],
   [
    "pds/gaussian-concentration#thm-conditional-mean-precision",
@@ -6690,10 +6666,6 @@
   ],
   [
    "pds/loss-risk#cor-best-predictor-argmin",
-   "pds/conditional-expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/loss-risk#cor-best-predictor-argmin",
    "pds/joint-conditional#def-jointly-distributed"
   ],
   [
@@ -6750,10 +6722,6 @@
   ],
   [
    "pds/loss-risk#def-additive-noise-decomposition",
-   "pds/conditional-expectation#def-cond-expectation"
-  ],
-  [
-   "pds/loss-risk#def-additive-noise-decomposition",
    "pds/loss-risk#def-outcome"
   ],
   [
@@ -6767,10 +6735,6 @@
   [
    "pds/loss-risk#def-input",
    "pds/loss-risk#def-prediction"
-  ],
-  [
-   "pds/loss-risk#def-irreducible-risk",
-   "pds/conditional-expectation#def-cond-expectation-function"
   ],
   [
    "pds/loss-risk#def-irreducible-risk",
@@ -6834,10 +6798,6 @@
   ],
   [
    "pds/loss-risk#def-reducible-risk",
-   "pds/conditional-expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/loss-risk#def-reducible-risk",
    "pds/expectation#def-expectation"
   ],
   [
@@ -6878,27 +6838,11 @@
   ],
   [
    "pds/loss-risk#lem-cross-term-zero",
-   "pds/conditional-expectation#def-cond-expectation"
-  ],
-  [
-   "pds/loss-risk#lem-cross-term-zero",
-   "pds/conditional-expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/loss-risk#lem-cross-term-zero",
-   "pds/conditional-expectation#thm-cond-pull-out"
-  ],
-  [
-   "pds/loss-risk#lem-cross-term-zero",
    "pds/fubini-tonelli#thm-lie"
   ],
   [
    "pds/loss-risk#lem-cross-term-zero",
    "pds/loss-risk#def-prediction-function"
-  ],
-  [
-   "pds/loss-risk#lem-prediction-error-split",
-   "pds/conditional-expectation#def-cond-expectation-function"
   ],
   [
    "pds/loss-risk#lem-prediction-error-split",
@@ -6918,23 +6862,11 @@
   ],
   [
    "pds/loss-risk#prp-prediction-error-gap",
-   "pds/conditional-expectation#def-cond-expectation"
-  ],
-  [
-   "pds/loss-risk#prp-prediction-error-gap",
-   "pds/conditional-expectation#thm-cond-linearity"
-  ],
-  [
-   "pds/loss-risk#prp-prediction-error-gap",
    "pds/expectation#def-expectation"
   ],
   [
    "pds/loss-risk#prp-prediction-error-gap",
    "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/loss-risk#prp-reducible-risk-zero",
-   "pds/conditional-expectation#def-cond-expectation-function"
   ],
   [
    "pds/loss-risk#prp-reducible-risk-zero",
@@ -6959,10 +6891,6 @@
   [
    "pds/loss-risk#prp-reducible-risk-zero",
    "pds/probability-basics#thm-continuity-probability"
-  ],
-  [
-   "pds/loss-risk#thm-best-predictor",
-   "pds/conditional-expectation#def-cond-expectation-function"
   ],
   [
    "pds/loss-risk#thm-best-predictor",
@@ -7014,10 +6942,6 @@
   ],
   [
    "pds/loss-risk#thm-noise-distribution-shift",
-   "pds/conditional-expectation#def-cond-expectation"
-  ],
-  [
-   "pds/loss-risk#thm-noise-distribution-shift",
    "pds/joint-conditional#def-cond-distribution"
   ],
   [
@@ -7043,10 +6967,6 @@
   [
    "pds/loss-risk#thm-noise-second-moment",
    "pds/variance-covariance#thm-variance"
-  ],
-  [
-   "pds/loss-risk#thm-risk-decomposition",
-   "pds/conditional-expectation#def-cond-expectation-function"
   ],
   [
    "pds/loss-risk#thm-risk-decomposition",
@@ -8451,10 +8371,6 @@
   [
    "pds/variance-covariance#def-cond-cov",
    "pds/variance-covariance#def-cov"
-  ],
-  [
-   "pds/variance-covariance#def-cond-variance",
-   "pds/conditional-expectation#def-cond-expectation-function"
   ],
   [
    "pds/variance-covariance#def-cond-variance",
