@@ -16,5 +16,5 @@ $$ {#eq-renyi-divergence-limit-example}
 
 The [KL divergence](#def-kl-divergence) of the same coins, $\kldivf{p}{q} \approx 0.737$, is between them,
 as @thm-renyi-divergence-limit leads us to expect.
-In @fig-renyi-divergence-coins, it is the open circle on the curve.
+In @fig-renyi-divergence-coins, it is the open [circle](@lads:def-circle) on the curve.
 :::

@@ -11,7 +11,7 @@ Find the [limit](@mds:def-limit) of their Rényi divergence as the order $\alpha
 ::: {.callout-tip collapse="true"}
 ##### Hint
 
-Show that the limit is the [derivative](@mds:def-derivative), at $\alpha = 1$, of the logarithm in the definition.
+Show that the [limit](@mds:def-limit) is the [derivative](@mds:def-derivative), at $\alpha = 1$, of the [logarithm](@mds:def-natural-log) in the definition.
 :::
 
 :::
