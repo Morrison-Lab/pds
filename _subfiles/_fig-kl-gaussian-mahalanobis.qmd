@@ -1,0 +1,71 @@
+```{r}
+#| label: fig-kl-gaussian-mahalanobis
+#| fig-cap: >-
+#|   A bivariate Gaussian distribution, and the same distribution with its mean
+#|   shifted by the arrow.
+#|   Each ellipse holds half of the probability of its distribution.
+#|   Both arrows have length 1.41.
+#| fig-alt: >-
+#|   Two panels, each with two ellipses of the same shape, stretched along the
+#|   line where the coordinates are equal,
+#|   and an arrow from the center of one to the center of the other.
+#|   On the left, KL divergence one third, the arrow points along the long axis
+#|   and more than half of each ellipse's area is shared.
+#|   On the right, KL divergence 1, the arrow points across the long axis
+#|   and less than a third of each ellipse's area is shared.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| fig-width: 7
+#| fig-height: 3.8
+kg_entries <- c(2, 1, 1, 2)
+kg_covmat <- matrix(kg_entries, nrow = 2)
+
+# Half of the probability of a bivariate Gaussian lies within this
+# Mahalanobis distance of its mean.
+kg_radius_squared <- qchisq(0.5, df = 2)
+kg_radius <- sqrt(kg_radius_squared)
+kg_angle <- seq(0, 2 * pi, length.out = 200)
+kg_cos <- cos(kg_angle)
+kg_sin <- sin(kg_angle)
+kg_circle <- cbind(kg_cos, kg_sin)
+kg_root <- chol(kg_covmat)
+kg_ellipse <- kg_radius * kg_circle %*% kg_root
+
+kg_shifts <- tibble::tribble(
+  ~panel_name, ~mean_1, ~mean_2,
+  "KL divergence 1/3", 1, 1,
+  "KL divergence 1", 1, -1
+) |>
+  dplyr::mutate(panel = factor(panel_name, levels = panel_name))
+kg_versions <- tibble::tribble(
+  ~Distribution, ~is_shifted,
+  "original", 0,
+  "shifted", 1
+)
+kg_outline <- tibble::tibble(
+  ellipse_1 = kg_ellipse[, 1],
+  ellipse_2 = kg_ellipse[, 2]
+)
+kg_points <- kg_shifts |>
+  tidyr::expand_grid(kg_outline) |>
+  tidyr::expand_grid(kg_versions) |>
+  dplyr::mutate(
+    `First coordinate` = ellipse_1 + is_shifted * mean_1,
+    `Second coordinate` = ellipse_2 + is_shifted * mean_2
+  )
+
+kg_ellipse_aes <- ggplot2::aes(fill = Distribution, color = Distribution)
+kg_arrow_aes <- ggplot2::aes(x = 0, y = 0, xend = mean_1, yend = mean_2)
+kg_arrow_size <- ggplot2::unit(0.1, "inches")
+kg_arrow <- ggplot2::arrow(length = kg_arrow_size)
+kg_facets <- ggplot2::vars(panel)
+
+kg_points |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `First coordinate`, y = `Second coordinate`) +
+  ggplot2::geom_polygon(kg_ellipse_aes, alpha = 0.25) +
+  ggplot2::geom_segment(kg_arrow_aes, data = kg_shifts, arrow = kg_arrow) +
+  ggplot2::facet_wrap(kg_facets) +
+  ggplot2::coord_equal() +
+  ggplot2::theme(legend.position = "bottom")
+```

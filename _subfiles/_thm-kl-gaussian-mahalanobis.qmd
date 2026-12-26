@@ -1,0 +1,62 @@
+::: {#thm-kl-gaussian-mahalanobis}
+#### KL divergence between Gaussians with the same variance matrix is half the squared Mahalanobis distance
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $f_1$ be the [density](#def-pdf) of the [multivariate Gaussian distribution](#def-mvn) $\Normal_p\paren{\vecf{\mean}_1, \matr{\covmat}}$,
+and let $f_2$ be the density of $\Normal_p\paren{\vecf{\mean}_2, \matr{\covmat}}$,
+with the same variance parameter $\matr{\covmat}$. <!-- check-term-links: allow: the parameter's name, defined with the multivariate Gaussian -->
+The [KL divergence](#def-kl-divergence) of $f_2$ from $f_1$, in [nats](@itds:def-nat), is half the [squared Mahalanobis distance](@lads:def-mahalanobis-squared) between the two mean parameters:
+
+$$
+\kldivf{f_1}{f_2} = \frac{1}{2} \, \mahal_{\matr{\covmat}}(\vecf{\mean}_1, \vecf{\mean}_2)^2
+$$ {#eq-kl-gaussian-mahalanobis}
+
+:::
+
+::: proof
+
+Let $\concmat$ be the [inverse](@lads:def-matrix-inverse) of $\matr{\covmat}$,
+and let $\vecf{d} = \vecf{\mean}_1 - \vecf{\mean}_2$.
+By @def-mvn, the two [densities](#def-pdf) have the same normalizing factor.
+At a value $\vx$, the [log-likelihood ratio](#def-log-likelihood-ratio) is:
+
+$$
+\ba
+\log \frac{f_1(\vx)}{f_2(\vx)}
+&= \log \frac{\ef{-\frac{1}{2} \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_1)^2}}{\ef{-\frac{1}{2} \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_2)^2}}
+&& \text{(divide out the normalizing factor)} \\
+&= \log \ef{-\frac{1}{2} \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_1)^2} - \log \ef{-\frac{1}{2} \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_2)^2}
+&& \text{(log of a quotient)} \\
+&= -\frac{1}{2} \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_1)^2 + \frac{1}{2} \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_2)^2
+&& \text{(log of an exponential)} \\
+&= \frac{1}{2} \paren{\mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_2)^2 - \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_1)^2}
+&& \text{(factor out } \tfrac{1}{2} \text{)} \\
+&= \bform{\concmat}{\vecf{d}}{(\vx - \vecf{\mean}_1)} + \frac{1}{2} \qform{\concmat}{\vecf{d}}
+&& \text{(@lem-mahalanobis-squared-difference)}
+\ea
+$$ {#eq-kl-gaussian-log-ratio}
+
+The [KL divergence](#def-kl-divergence) is the [expected](#def-expectation) log-likelihood ratio when $\vX$ has density $f_1$.
+Then $\vX$ has mean $\vecf{\mean}_1$.
+By [linearity of expectation](#thm-linearity-expectation), with the [means](#def-expectation) and the [variance matrix](#def-cov-vec-x) as constants:
+
+$$
+\ba
+\kldivf{f_1}{f_2}
+&= \Expfc{\vX \sim f_1}{\log \frac{f_1(\vX)}{f_2(\vX)}}
+&& \text{(definition of KL divergence)} \\
+&= \Expfc{\vX \sim f_1}{\bform{\concmat}{\vecf{d}}{(\vX - \vecf{\mean}_1)} + \frac{1}{2} \qform{\concmat}{\vecf{d}}}
+&& \text{(@eq-kl-gaussian-log-ratio)} \\
+&= \tp{\vecf{d}} \concmat \, \Expfc{\vX \sim f_1}{\vX - \vecf{\mean}_1} + \frac{1}{2} \qform{\concmat}{\vecf{d}}
+&& \text{(linearity of expectation)} \\
+&= \tp{\vecf{d}} \concmat \, \vzero + \frac{1}{2} \qform{\concmat}{\vecf{d}}
+&& \text{(@thm-mvn-moments)} \\
+&= \frac{1}{2} \qform{\concmat}{\vecf{d}}
+&& \text{(the first term is } 0 \text{)} \\
+&= \frac{1}{2} \, \mahal_{\matr{\covmat}}(\vecf{\mean}_1, \vecf{\mean}_2)^2
+&& \text{(squared distance)}
+\ea
+$$ {#eq-kl-gaussian-mahalanobis-proof}
+
+:::

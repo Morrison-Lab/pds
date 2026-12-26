@@ -1,0 +1,56 @@
+::: {#sol-kl-gaussian-univariate}
+
+<!-- check-literal-math-letters: ignore-file: X is any random variable and x its value, not a predictor -->
+
+The two [densities](#def-pdf) have the same normalizing factor.
+At a value $x$, the [log-likelihood ratio](#def-log-likelihood-ratio) is:
+
+$$
+\ba
+\log \frac{f_1(x)}{f_2(x)}
+&= \log \frac{\ef{-\frac{(x - \mean_1)^2}{2\ss}}}{\ef{-\frac{(x - \mean_2)^2}{2\ss}}}
+&& \text{(divide out the normalizing factor)} \\
+&= \log \ef{-\frac{(x - \mean_1)^2}{2\ss}} - \log \ef{-\frac{(x - \mean_2)^2}{2\ss}}
+&& \text{(log of a quotient)} \\
+&= -\frac{(x - \mean_1)^2}{2\ss} + \frac{(x - \mean_2)^2}{2\ss}
+&& \text{(log of an exponential)} \\
+&= \frac{(x - \mean_2)^2 - (x - \mean_1)^2}{2\ss}
+&& \text{(common denominator)}
+\ea
+$$ {#eq-kl-gaussian-univariate-log-ratio}
+
+Its [numerator](@mds:def-numerator) is:
+
+$$
+\ba
+&(x - \mean_2)^2 - (x - \mean_1)^2 \\
+&\quad = \paren{(x - \mean_1) + (\mean_1 - \mean_2)}^2 - (x - \mean_1)^2
+&& \text{(split } x - \mean_2 \text{)} \\
+&\quad = (x - \mean_1)^2 + 2 (\mean_1 - \mean_2)(x - \mean_1) + (\mean_1 - \mean_2)^2 - (x - \mean_1)^2
+&& \text{(square of a sum)} \\
+&\quad = 2 (\mean_1 - \mean_2)(x - \mean_1) + (\mean_1 - \mean_2)^2
+&& \text{(subtract } (x - \mean_1)^2 \text{)}
+\ea
+$$ {#eq-kl-gaussian-univariate-numerator}
+
+The [KL divergence](#def-kl-divergence) is the [expected](#def-expectation) log-likelihood ratio when $X$ has density $f_1$,
+so $X$ has mean $\mean_1$.
+By [linearity of expectation](#thm-linearity-expectation), with the [means](#def-expectation) and the [variance](#def-variance) as constants:
+
+$$
+\ba
+\kldivf{f_1}{f_2}
+&= \Expfc{X \sim f_1}{\log \frac{f_1(X)}{f_2(X)}}
+&& \text{(definition of KL divergence)} \\
+&= \Expfc{X \sim f_1}{\frac{2 (\mean_1 - \mean_2)(X - \mean_1) + (\mean_1 - \mean_2)^2}{2\ss}}
+&& \text{(the two displays above)} \\
+&= \frac{2 (\mean_1 - \mean_2) \, \Expfc{X \sim f_1}{X - \mean_1} + (\mean_1 - \mean_2)^2}{2\ss}
+&& \text{(linearity of expectation)} \\
+&= \frac{2 (\mean_1 - \mean_2) \cd 0 + (\mean_1 - \mean_2)^2}{2\ss}
+&& \text{(} X \text{ has mean } \mean_1 \text{)} \\
+&= \frac{(\mean_1 - \mean_2)^2}{2\ss}
+&& \text{(multiply and add)}
+\ea
+$$ {#eq-kl-gaussian-univariate}
+
+:::

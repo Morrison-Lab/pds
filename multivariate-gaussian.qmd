@@ -80,6 +80,38 @@ format:
 
 {{< include pds/_subfiles/_exm-mvn-marginal.qmd >}}
 
+# KL divergence between two Gaussians {#sec-kl-gaussian}
+
+{{< include pds/_subfiles/_exr-kl-gaussian-univariate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_sol-kl-gaussian-univariate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_lem-mahalanobis-squared-difference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-mahalanobis-squared-difference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-kl-gaussian-mahalanobis.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-kl-gaussian-mahalanobis.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_cor-kl-gaussian-univariate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-kl-gaussian-univariate.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

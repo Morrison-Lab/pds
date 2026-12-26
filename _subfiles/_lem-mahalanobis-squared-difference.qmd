@@ -1,0 +1,42 @@
+::: {#lem-mahalanobis-squared-difference}
+#### Two squared Mahalanobis distances differ by a linear term and a constant
+
+<!-- check-literal-math-letters: ignore-file: p is a dimension, and y and d are differences of vectors -->
+
+Let $\matr{\covmat}$ be a $p \times p$ [positive definite matrix](@lads:def-positive-definite) with [inverse](@lads:def-matrix-inverse) $\concmat$.
+Let $\vecf{\mean}_1$ and $\vecf{\mean}_2$ be [vectors](@lads:def-real-coordinate-space) in $\reals^p$,
+and let $\vecf{d} = \vecf{\mean}_1 - \vecf{\mean}_2$.
+Then the difference of the two [squared Mahalanobis distances](@lads:def-mahalanobis-squared) is:
+
+$$
+\mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_2)^2 - \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_1)^2
+= 2 \bform{\concmat}{\vecf{d}}{(\vx - \vecf{\mean}_1)} + \qform{\concmat}{\vecf{d}},
+\quad \all \vx \in \reals^p
+$$ {#eq-mahalanobis-squared-difference}
+
+:::
+
+::: proof
+
+Let $\vecf{y} = \vx - \vecf{\mean}_1$, so that $\vx - \vecf{\mean}_2 = \vecf{y} + \vecf{d}$.
+Then:
+
+$$
+\ba
+&\mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_2)^2 - \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_1)^2 \\
+&\quad = \tp{(\vecf{y} + \vecf{d})} \concmat (\vecf{y} + \vecf{d}) - \qform{\concmat}{\vecf{y}}
+&& \text{(squared distance)} \\
+&\quad = \qform{\concmat}{\vecf{y}} + \bform{\concmat}{\vecf{y}}{\vecf{d}} + \bform{\concmat}{\vecf{d}}{\vecf{y}} + \qform{\concmat}{\vecf{d}} - \qform{\concmat}{\vecf{y}}
+&& \text{(multiply out)} \\
+&\quad = \bform{\concmat}{\vecf{y}}{\vecf{d}} + \bform{\concmat}{\vecf{d}}{\vecf{y}} + \qform{\concmat}{\vecf{d}}
+&& \text{(subtract } \qform{\concmat}{\vecf{y}} \text{)} \\
+&\quad = \bform{\concmat}{\vecf{d}}{\vecf{y}} + \bform{\concmat}{\vecf{d}}{\vecf{y}} + \qform{\concmat}{\vecf{d}}
+&& \text{(} \concmat \text{ is symmetric)} \\
+&\quad = 2 \bform{\concmat}{\vecf{d}}{\vecf{y}} + \qform{\concmat}{\vecf{d}}
+&& \text{(add the two equal terms)} \\
+&\quad = 2 \bform{\concmat}{\vecf{d}}{(\vx - \vecf{\mean}_1)} + \qform{\concmat}{\vecf{d}}
+&& \text{(} \vecf{y} = \vx - \vecf{\mean}_1 \text{)}
+\ea
+$$ {#eq-mahalanobis-squared-difference-proof}
+
+:::
