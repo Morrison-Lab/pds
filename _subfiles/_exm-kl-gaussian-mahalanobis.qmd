@@ -24,7 +24,8 @@ $$ {#eq-kl-gaussian-mahalanobis-example}
 The two coordinates have positive [covariance](#def-cov),
 so $f_0$ is spread out along the line $x_2 = x_1$.
 @fig-kl-gaussian-mahalanobis shows both shifts.
-The shift to $\vu$ is along that line, where the squared Mahalanobis distance is smaller,
+The shift to $\vu$ is along that line,
+where the squared Mahalanobis distance is smaller,
 so its KL divergence is smaller.
 In the picture, its two [ellipses](@lads:def-ellipse) overlap more.
 
