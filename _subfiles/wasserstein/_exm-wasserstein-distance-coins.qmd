@@ -6,7 +6,8 @@
 
 Continue @exm-coupling-coins.
 Both flips are 0 or 1,
-so $\abs{X - Y}$ is 1 when the flips differ and 0 when they agree,
+so $\abs{X - Y}$ is 1 when the flips differ
+and 0 when they agree,
 and its [expectation](#def-expectation) is the [probability](#def-probability) that they differ.
 From @fig-coupling-coins, that probability is:
 

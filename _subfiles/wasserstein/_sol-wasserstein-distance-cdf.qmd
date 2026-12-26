@@ -2,7 +2,8 @@
 
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
 
-For $t < 0$, both [CDFs](#def-cdf) are 0, and for $t \ge 1$, both are 1.
+For $t < 0$, both [CDFs](#def-cdf) are 0,
+and for $t \ge 1$, both are 1.
 In between, each CDF is the [probability](#def-probability) of tails: $F(t) = \tfrac{1}{2}$ and $G(t) = \tfrac{1}{10}$.
 So:
 

@@ -31,8 +31,12 @@ wd_places |>
   ) +
   ggplot2::geom_point(size = 3) +
   # every k and every distance is a whole number, so are the ticks
-  ggplot2::scale_x_continuous(breaks = 1:10) + # check-unexplained-choices: allow
-  ggplot2::scale_y_continuous(breaks = 0:9) + # check-unexplained-choices: allow
+  ggplot2::scale_x_continuous(
+    breaks = 1:10 # check-unexplained-choices: allow
+  ) +
+  ggplot2::scale_y_continuous(
+    breaks = 0:9 # check-unexplained-choices: allow
+  ) +
   ggplot2::labs(color = NULL, shape = NULL) +
   ggplot2::theme(legend.position = "bottom")
 ```

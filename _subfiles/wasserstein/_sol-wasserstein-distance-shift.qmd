@@ -6,7 +6,8 @@ One [coupling](#def-coupling) moves each value of $X$ up by 3: $Y = X + 3$.
 Its [expected](#def-expectation) [distance](@lads:def-euclidean-distance) is $\E{\abs{X - Y}} = 3$,
 so the [Wasserstein distance](#def-wasserstein-distance) is at most 3.
 
-The distance is also at least 3, because every coupling satisfies:
+The distance is also at least 3,
+because every coupling satisfies:
 
 $$
 \ba
