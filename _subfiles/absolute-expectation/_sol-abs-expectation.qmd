@@ -1,0 +1,38 @@
+::: {#sol-abs-expectation}
+
+<!-- check-literal-math-letters: ignore-file: Z is any random variable, and the Wasserstein page applies the theorem to the difference Z of its X and Y -->
+
+Each result has [probability](#def-probability) $\frac{1}{2}$.
+The [absolute value](@mds:def-absolute-value) of the [expectation](#def-expectation) is:
+
+$$
+\ba
+\abs{\E{Z}}
+&= \abs{\tfrac{1}{2} \cd 3 + \tfrac{1}{2} \cd (-1)}
+&& \text{(weight each value by its probability)} \\
+&= \abs{1}
+&& \text{(add)} \\
+&= 1
+&& \text{(1 is positive)}
+\ea
+$$ {#eq-abs-expectation-coin-outside}
+
+The [expectation of](#def-expectation) the absolute value is:
+
+$$
+\ba
+\E{\abs{Z}}
+&= \tfrac{1}{2} \cd \abs{3} + \tfrac{1}{2} \cd \abs{-1}
+&& \text{(@thm-lotus)} \\
+&= \tfrac{1}{2} \cd 3 + \tfrac{1}{2} \cd 1
+&& \text{(absolute values)} \\
+&= 2
+&& \text{(add)}
+\ea
+$$ {#eq-abs-expectation-coin-inside}
+
+The second is larger,
+because the loss is subtracted from the win in $\E{Z}$
+and added to it in $\E{\abs{Z}}$.
+
+:::

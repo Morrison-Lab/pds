@@ -24,7 +24,7 @@ $$
 &= \int_{\reals} \E{\abs{\indicp{X \le t} - \indicp{Y \le t}}} \, dt
 && \text{(@thm-fubini-tonelli-measure)} \\
 &\ge \int_{\reals} \abs{\E{\indicp{X \le t} - \indicp{Y \le t}}} \, dt
-&& \text{(@eq-abs-expectation)} \\
+&& \text{(@thm-abs-expectation)} \\
 &= \int_{\reals} \abs{\P(X \le t) - \P(Y \le t)} \, dt
 && \text{(an indicator's mean is a probability)} \\
 &= \int_{\reals} \abs{F(t) - G(t)} \, dt

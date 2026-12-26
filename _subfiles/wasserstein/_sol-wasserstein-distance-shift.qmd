@@ -13,7 +13,7 @@ $$
 \ba
 \E{\abs{X - Y}}
 &\ge \abs{\E{X - Y}}
-&& \text{(the hint, with } Z = X - Y \text{)} \\
+&& \text{(@thm-abs-expectation with } Z = X - Y \text{)} \\
 &= \abs{\E{X} - \E{Y}}
 && \text{(linearity)} \\
 &= \abs{\tfrac{1}{2} - \tfrac{7}{2}}

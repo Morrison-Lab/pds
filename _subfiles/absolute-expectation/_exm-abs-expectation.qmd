@@ -1,0 +1,30 @@
+::: {#exm-abs-expectation}
+#### A 1-dollar bet on red
+
+<!-- check-literal-math-letters: ignore-file: Z is any random variable, and the Wasserstein page applies the theorem to the difference Z of its X and Y -->
+
+An American roulette wheel has 38 pockets,
+and 18 of them are red [@wikipedia_roulette].
+A 1-dollar bet on red wins 1 dollar if the ball lands in a red pocket,
+and loses 1 dollar otherwise.
+Let $Z$ be the amount won.
+Its [expectation](#def-expectation) is:
+
+$$
+\ba
+\E{Z}
+&= \tfrac{18}{38} \cd 1 + \tfrac{20}{38} \cd (-1)
+&& \text{(18 red pockets, 20 others)} \\
+&= -\tfrac{1}{19}
+&& \text{(add)}
+\ea
+$$ {#eq-abs-expectation-roulette}
+
+The bet loses about 5 cents on average, so $\abs{\E{Z}} = \frac{1}{19}$.
+But every spin moves exactly 1 dollar, so $\E{\abs{Z}} = 1$.
+The [absolute value](@mds:def-absolute-value) of the mean is the smaller of the two, as @thm-abs-expectation says.
+@fig-abs-expectation draws both.
+
+{{< include /pds/_subfiles/absolute-expectation/_fig-abs-expectation.qmd >}}
+
+:::
