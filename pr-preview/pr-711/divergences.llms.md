@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 08:55:34 (PST)
+Last modified: 2026-12-26 09:26:04 (PST)
 
 # 1 Divergences in general
 
@@ -856,7 +856,7 @@ Last modified: 2026-12-26 08:55:34 (PST)
 
 > **NOTE:**
 >
-> *Proof*. First, $g$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex). The function $u \log u$ of a positive number $u$ has the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $1 / u$, which is positive, so it is strictly convex. Two different [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) differ in some entry $k$, where the [inequality that defines convexity](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) is strict for $p_k \log p_k$, so the inequality for the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is strict too.
+> *Proof*. First, $g$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex). The function $u \log u$ of a positive number $u$ has the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $1 / u$, which is positive, so it is strictly convex. Two different [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) differ in some entry $k$, where the [inequality that defines convexity](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) is strict for $p_k \log p_k$, so the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) for the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is strict too.
 >
 > Second, by the [product rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-product-rule), the [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) of $g$ at $q$ with respect to entry $k$ is $\log q_k + 1$. So:
 >
