@@ -22,7 +22,7 @@ and both code tabs below read that file.
 Choose one car at random, each with the same probability,
 and let $X$ be its number of cylinders and $Y$ its miles per gallon.
 Then $\P(X = x)$ is the fraction of cars with $x$ cylinders,
-and $\condE{Y}{X = x}$ from [the definition of conditional expectation](conditional-expectation.qmd#def-cond-expectation) is the average
+and $\condE{Y}{X = x}$ from [the definition of conditional expectation](#def-cond-expectation) is the average
 miles per gallon among those cars.
 The code below computes both for every $x$,
 then checks @thm-lie by averaging the conditional means
@@ -88,7 +88,7 @@ stopifnot(
 ```
 
 The conditional mean $\E{Y \mid X = x}$ is the function $g(x)$ of
-[the conditional expectation function](conditional-expectation.qmd#def-cond-expectation-function).
+[the conditional expectation function](#def-cond-expectation-function).
 Four-cylinder cars average
 `{r} sprintf("%.1f", by_cyl["4", "E(Y | X = x)"])`
 miles per gallon, and eight-cylinder cars average

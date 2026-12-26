@@ -13,7 +13,7 @@ $$
 ::: proof
 
 By @thm-mixture-two-stage, ${\p_{\text{mix}}}$ is a density of $X$.
-By the [definition of the conditional PMF](conditional-expectation.qmd#def-cond-mixed)
+By the [definition of the conditional PMF](#def-cond-mixed)
 (the case $X$ continuous, $C$ discrete):
 
 $$

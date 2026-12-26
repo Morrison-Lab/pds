@@ -4,7 +4,7 @@
 
 For [random variables](random-variables.qmd#def-random-variable) $\Outvar$ and $\Predvar$,
 the **additive noise decomposition** expresses the [outcome](#def-outcome) $\Outvar$
-as its [conditional expectation](conditional-expectation.qmd#def-cond-expectation) $\condE{\Outvar}{\Predvar}$ given $\Predvar$
+as its [conditional expectation](#def-cond-expectation) $\condE{\Outvar}{\Predvar}$ given $\Predvar$
 plus the [conditional noise](variance-covariance.qmd#rem-conditional-marginal-noise) $\Noise = \Outvar - \condE{\Outvar}{\Predvar}$
 [@wikipedia_additive_noise; @wiktionary_decomposition]:
 
