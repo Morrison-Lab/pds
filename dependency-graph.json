@@ -5882,10 +5882,6 @@
   ],
   [
    "pds/gaussian-concentration#thm-conditional-mean-precision",
-   "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/gaussian-concentration#thm-conditional-mean-precision",
    "pds/variance-covariance#def-precision-matrix"
   ],
   [
