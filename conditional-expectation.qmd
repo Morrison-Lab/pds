@@ -1,0 +1,113 @@
+---
+title: "Conditional expectation"
+format:
+  html: default
+  revealjs:
+    output-file: conditional-expectation-slides.html
+  pdf:
+    output-file: conditional-expectation-handout.pdf
+  docx:
+    output-file: conditional-expectation.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Conditioning on a value {#conditional-expectations}
+
+<!-- Keeps links to the former combined section's anchor working (rme appendix-redirects.html). -->
+[]{#conditional-distributions-and-expectations}
+
+```{r}
+#| include: false
+#| file: pds/_subfiles/def-cond-expectation/_vaccine-tab.R
+```
+
+```{r}
+#| include: false
+#| file: pds/_subfiles/def-cond-expectation/_birthweight-bvn.R
+```
+
+<!-- No slidebreak here: the heading shares its slide with the def-cond-expectation div. -->
+
+{{< include pds/_subfiles/def-cond-expectation/_def-cond-expectation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_exm-cond-expectation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_def-cond-mixed.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_cor-cond-expectation-pmf-pdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_exm-cond-mixed.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_exm-cond-mixed-senility.qmd >}}
+
+# The conditional expectation function
+
+<!-- No slidebreak here: the heading shares its slide with the def-cond-expectation-function div. -->
+
+{{< include pds/_subfiles/def-cond-expectation/_def-cond-expectation-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_exm-cond-expectation-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_def-cond-expectation-rv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_exm-cond-expectation-rv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_def-cond-expectation-general.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_exm-cond-expectation-general.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_cor-cond-expectation-general-y.qmd >}}
+
+# Properties of conditional expectation
+
+<!-- No slidebreak here: the heading shares its slide with the thm-cond-lotus div. -->
+
+{{< include pds/_subfiles/def-cond-expectation/_thm-cond-lotus.qmd >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_def-cond-expectation-remark-1.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_thm-cond-linearity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_exm-cond-linearity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_thm-cond-pull-out.qmd >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_def-cond-expectation-remark-2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_exm-cond-pull-out.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

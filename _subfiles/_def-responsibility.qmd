@@ -4,7 +4,7 @@
 
 In the setting of @thm-mixture-posterior,
 the **responsibility** of component $c$ for $x$, a name from machine learning,
-is the [conditional probability mass](expectation.qmd#def-cond-mixed) of that component given $x$: <!-- check-prose-symbols: allow: the display that follows gives the symbol -->
+is the [conditional probability mass](conditional-expectation.qmd#def-cond-mixed) of that component given $x$: <!-- check-prose-symbols: allow: the display that follows gives the symbol -->
 
 $$
 \text{responsibility of } c \text{ for } x \eqdef \Pf{C = c \given X = x}.

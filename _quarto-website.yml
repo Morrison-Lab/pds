@@ -68,6 +68,7 @@ website:
       - text: "Moments"
         menu:
           - expectation.qmd
+          - conditional-expectation.qmd
           - fubini-tonelli.qmd
           - entropy.qmd
           - cross-entropy.qmd
@@ -117,6 +118,7 @@ website:
       - section: "Moments"
         contents:
           - expectation.qmd
+          - conditional-expectation.qmd
           - fubini-tonelli.qmd
           - entropy.qmd
           - cross-entropy.qmd

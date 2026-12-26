@@ -30,10 +30,10 @@ $$
 The three terms are handled separately,
 each using the [law of iterated expectations](fubini-tonelli.qmd#thm-lie),
 applied to a function of $X$ and $Y$
-([conditional expectation of a function](expectation.qmd#def-cond-expectation-general)).
-The third [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) also uses two facts about [conditional expectations](expectation.qmd#def-cond-expectation):
-a [function of $X$ factors out of a conditional expectation given $X$](expectation.qmd#thm-cond-pull-out),
-and [conditional expectation is linear](expectation.qmd#thm-cond-linearity).
+([conditional expectation of a function](conditional-expectation.qmd#def-cond-expectation-general)).
+The third [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) also uses two facts about [conditional expectations](conditional-expectation.qmd#def-cond-expectation):
+a [function of $X$ factors out of a conditional expectation given $X$](conditional-expectation.qmd#thm-cond-pull-out),
+and [conditional expectation is linear](conditional-expectation.qmd#thm-cond-linearity).
 
 First term:
 
