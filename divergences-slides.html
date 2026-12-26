@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-26 08:19:44 (PST)</p>
+  <p class="date">Last modified: 2026-12-26 10:10:08 (PST)</p>
 </section><section id="sec-divergences" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Divergences in general</h2>
 
@@ -931,11 +931,339 @@ g'(\alpha)
 \tag{32}\]</span></span></p>
 <p>The <a href="cross-entropy.html#def-kl-divergence">KL divergence</a> of the same coins, <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \approx 0.737\)</span>, is between them, as <a href="#/thm-renyi-divergence-limit" class="quarto-xref">Theorem&nbsp;5</a> leads us to expect. In <a href="#/fig-renyi-divergence-coins" class="quarto-xref">Figure&nbsp;2</a>, it is the open <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle" class="cross-site-xref">circle</a> on the curve.</p>
 </div>
-</section><section id="sec-f-divergences" class="slide level2" data-number="5"><h2>
-<span class="header-section-number">5</span> Families of divergences</h2>
+</section><section id="sec-bregman-divergence" class="slide level2" data-number="5"><h2>
+<span class="header-section-number">5</span> Bregman divergence</h2>
+</section><section class="slide level2"><div id="def-bregman-divergence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Bregman divergence)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+<p>Let <span class="math inline">\(g\)</span> be a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable" class="cross-site-xref">differentiable</a>, <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex" class="cross-site-xref">strictly convex function</a> on a <a href="https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-set" class="cross-site-xref">convex set</a> of <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">vectors</a>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> be two vectors in that set. The <strong>Bregman divergence</strong> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> that <span class="math inline">\(g\)</span> generates is the height of <span class="math inline">\(g\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> above its <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-linear-approximation-vector" class="cross-site-xref">linear approximation</a> around <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> <span class="citation" data-cites="banerjee2005clustering wikipedia_bregman_divergence"><a href="#/references" role="doc-biblioref" onclick="">[7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>:</p>
+<p><span id="eq-bregman-divergence"><span class="math display">\[
+{D_{g}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}} \stackrel{\text{def}}{=}{g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} - {g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}} - {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} \nabla g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}
+\tag{33}\]</span></span></p>
+<p>where <span class="math inline">\(\nabla g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}\)</span> is the <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative" class="cross-site-xref">gradient</a> of <span class="math inline">\(g\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-bregman-divergence-square" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Bregman divergence generated by the square of a number)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+<p>Let <span class="math inline">\({g\mathopen{}\left(x\right)\mathclose{}} = x^2\)</span>, a function of one number. Its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> at <span class="math inline">\(y\)</span> is <span class="math inline">\(2y\)</span>. The <a href="#/def-bregman-divergence">Bregman divergence</a> of <span class="math inline">\(y = 1\)</span> from <span class="math inline">\(x = 3\)</span> is:</p>
+<p><span id="eq-bregman-divergence-square"><span class="math display">\[
+\begin{aligned}
+{D_{g}\mathopen{}\left(3, 1\right)\mathclose{}}
+&amp;= 3^2 - 1^2 - (3 - 1) \cdot 2 \cdot 1
+&amp;&amp; \text{(}\href{#def-bregman-divergence}{\text{Definition~5}}\text{)} \\
+&amp;= 9 - 1 - 4
+&amp;&amp; \text{(multiply)} \\
+&amp;= 4
+&amp;&amp; \text{(subtract)}
+\end{aligned}
+\tag{34}\]</span></span></p>
+<p><a href="#/fig-bregman-divergence-square" class="quarto-xref">Figure&nbsp;3</a> draws it as the gap between the curve and its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line" class="cross-site-xref">tangent line</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>bs_inputs <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="fl">3.5</span>, <span class="at">length.out =</span> <span class="dv">200</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a>bs_curves <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">Input =</span> bs_inputs) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-4"><a aria-label="4"></a>    <span class="st">`</span><span class="at">square function</span><span class="st">`</span> <span class="ot">=</span> Input<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb3-5"><a aria-label="5"></a>    <span class="st">`</span><span class="at">tangent line at 1</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> (Input <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb3-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a aria-label="7"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="sc">-</span>Input, <span class="at">names_to =</span> <span class="st">"Curve"</span>, <span class="at">values_to =</span> <span class="st">"Height"</span>)</span>
+<span id="cb3-8"><a aria-label="8"></a>bs_points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb3-9"><a aria-label="9"></a>  <span class="sc">~</span>Input, <span class="sc">~</span>Height,</span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="dv">1</span>, <span class="dv">1</span>,</span>
+<span id="cb3-11"><a aria-label="11"></a>  <span class="dv">3</span>, <span class="dv">5</span>,</span>
+<span id="cb3-12"><a aria-label="12"></a>  <span class="dv">3</span>, <span class="dv">9</span></span>
+<span id="cb3-13"><a aria-label="13"></a>)</span>
+<span id="cb3-14"><a aria-label="14"></a>bs_curve_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">color =</span> Curve)</span>
+<span id="cb3-15"><a aria-label="15"></a></span>
+<span id="cb3-16"><a aria-label="16"></a>bs_curves <span class="sc">|&gt;</span></span>
+<span id="cb3-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> Input, <span class="at">y =</span> Height) <span class="sc">+</span></span>
+<span id="cb3-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(bs_curve_aes, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb3-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> bs_points, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb3-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(</span>
+<span id="cb3-22"><a aria-label="22"></a>    <span class="st">"segment"</span>,</span>
+<span id="cb3-23"><a aria-label="23"></a>    <span class="at">x =</span> <span class="dv">3</span>,</span>
+<span id="cb3-24"><a aria-label="24"></a>    <span class="at">xend =</span> <span class="dv">3</span>,</span>
+<span id="cb3-25"><a aria-label="25"></a>    <span class="at">y =</span> <span class="dv">5</span>,</span>
+<span id="cb3-26"><a aria-label="26"></a>    <span class="at">yend =</span> <span class="dv">9</span>,</span>
+<span id="cb3-27"><a aria-label="27"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb3-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">3.15</span>, <span class="at">y =</span> <span class="dv">7</span>, <span class="at">label =</span> <span class="st">"4"</span>) <span class="sc">+</span></span>
+<span id="cb3-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">color =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb3-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-bregman-divergence-square" class="quarto-float quarto-figure quarto-figure-center" alt="A parabola with a straight line that touches it at the point (1, 1). Farther right, where the input is 3, a dashed vertical segment runs from the line, at height 5, up to the parabola, at height 9.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bregman-divergence-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The square function and its tangent line at 1. The dashed segment at 3 has length 4, the Bregman divergence of 1 from 3.
+</figcaption><div aria-describedby="fig-bregman-divergence-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="divergences_files/figure-html/fig-bregman-divergence-square-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The square function and its tangent line at 1. The dashed segment at 3 has length 4, the Bregman divergence of 1 from 3."><img data-src="divergences_files/figure-html/fig-bregman-divergence-square-1.png" alt="A parabola with a straight line that touches it at the point (1, 1). Farther right, where the input is 3, a dashed vertical segment runs from the line, at height 5, up to the parabola, at height 9." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-bregman-divergence-square-any" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7 (Bregman divergence generated by the square, between any two numbers)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+<p>Let <span class="math inline">\({g\mathopen{}\left(x\right)\mathclose{}} = x^2\)</span>, as in <a href="#/exm-bregman-divergence-square" class="quarto-xref">Example&nbsp;11</a>, and let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be any two numbers.</p>
+<p>Express the <a href="#/def-bregman-divergence">Bregman divergence</a> <span class="math inline">\({D_{g}\mathopen{}\left(x, y\right)\mathclose{}}\)</span> in terms of <span class="math inline">\(x - y\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-bregman-divergence-square-any" class="proof solution">
+<p><span class="proof-title"><em>Solution 7</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+<p><span id="eq-bregman-divergence-square-any"><span class="math display">\[
+\begin{aligned}
+{D_{g}\mathopen{}\left(x, y\right)\mathclose{}}
+&amp;= x^2 - y^2 - (x - y) \cdot 2y
+&amp;&amp; \text{(}\href{#def-bregman-divergence}{\text{Definition~5}}\text{)} \\
+&amp;= x^2 - y^2 - 2xy + 2y^2
+&amp;&amp; \text{(multiply out)} \\
+&amp;= x^2 - 2xy + y^2
+&amp;&amp; \text{(add the } y^2 \text{ terms)} \\
+&amp;= (x - y)^2
+&amp;&amp; \text{(factor)}
+\end{aligned}
+\tag{35}\]</span></span></p>
+<p>In <a href="#/exm-bregman-divergence-square" class="quarto-xref">Example&nbsp;11</a>, <span class="math inline">\(x - y\)</span> is <span class="math inline">\(2\)</span>, and its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> is the <span class="math inline">\(4\)</span> found there.</p>
+</div>
+</section><section class="slide level2"><div id="thm-bregman-divergence-norm" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (The squared Euclidean distance is a Bregman divergence)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+<p>Let <span class="math inline">\({g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> for every <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> in <span class="math inline">\(\mathbb{R}^d\)</span>. The <a href="#/def-bregman-divergence">Bregman divergence</a> that <span class="math inline">\(g\)</span> generates is the squared <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">Euclidean distance</a>:</p>
+<p><span id="eq-bregman-divergence-norm-result"><span class="math display">\[
+{D_{g}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}} = {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
+\tag{36}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>First, <span class="math inline">\(g\)</span> is <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex" class="cross-site-xref">strictly convex</a>. For two different <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">vectors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and a number <span class="math inline">\(t\)</span> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality" class="cross-site-xref">strictly</a> between <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>. Then:</p>
+<p><span id="eq-bregman-divergence-norm-convex"><span class="math display">\[
+\begin{aligned}
+&amp;t \, {g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} + (1 - t) \, {g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}} - {g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right)\mathclose{}}
+&amp;&amp; \\
+&amp;= t \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + (1 - t) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
+&amp;&amp; \text{(definition of } g\text{)} \\
+&amp;= (t - t^2) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - 2t(1 - t) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + (1 - t - (1 - t)^2) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+&amp;&amp; \text{(multiply out } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \text{)} \\
+&amp;= t(1 - t) \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}
+&amp;&amp; \text{(factor out } t(1 - t) \text{)} \\
+&amp;= t(1 - t) \, {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
+&amp;&amp; \text{(factor)} \\
+&amp;&gt; 0
+&amp;&amp; \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\text{)}
+\end{aligned}
+\tag{37}\]</span></span></p>
+<p>Second, the <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative" class="cross-site-xref">gradient</a> of <span class="math inline">\(g\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is <span class="math inline">\(2\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>, so:</p>
+<p><span id="eq-bregman-divergence-norm-proof"><span class="math display">\[
+\begin{aligned}
+{D_{g}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}
+&amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} (2\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
+&amp;&amp; \text{(}\href{#def-bregman-divergence}{\text{Definition~5}}\text{)} \\
+&amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+&amp;&amp; \text{(multiply out)} \\
+&amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+&amp;&amp; \text{(add the } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \text{ terms)} \\
+&amp;= {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
+&amp;&amp; \text{(factor)}
+\end{aligned}
+\tag{38}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-bregman-divergence-norm-coins" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (Squared distance between two coins)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+<p>Take the fair coin <span class="math inline">\(p = (\tfrac{1}{2}, \tfrac{1}{2})\)</span> and the biased coin <span class="math inline">\(q = (\tfrac{9}{10}, \tfrac{1}{10})\)</span> of <a href="#/exm-divergence-kl" class="quarto-xref">Example&nbsp;1</a> as <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">vectors</a>. With <span class="math inline">\({g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, their <a href="#/def-bregman-divergence">Bregman divergence</a> is:</p>
+<p><span id="eq-bregman-divergence-norm-coins"><span class="math display">\[
+\begin{aligned}
+{D_{g}\mathopen{}\left(p, q\right)\mathclose{}}
+&amp;= \mathopen{}\left(\tfrac{1}{2} - \tfrac{9}{10}\right)\mathclose{}^2 + \mathopen{}\left(\tfrac{1}{2} - \tfrac{1}{10}\right)\mathclose{}^2
+&amp;&amp; \text{(}\href{#thm-bregman-divergence-norm}{\text{Theorem~6}}\text{)} \\
+&amp;= 0.16 + 0.16
+&amp;&amp; \text{(square each difference)} \\
+&amp;= 0.32
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{39}\]</span></span></p>
+<p><a href="#/fig-bregman-divergence-norm-coins" class="quarto-xref">Figure&nbsp;4</a> draws the two coins as <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>bn_coins <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb4-2"><a aria-label="2"></a>  <span class="sc">~</span><span class="st">`</span><span class="at">Probability of heads</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Probability of tails</span><span class="st">`</span>, <span class="sc">~</span>Coin,</span>
+<span id="cb4-3"><a aria-label="3"></a>  <span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="st">"fair coin p"</span>,</span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="fl">0.9</span>, <span class="fl">0.1</span>, <span class="st">"biased coin q"</span></span>
+<span id="cb4-5"><a aria-label="5"></a>)</span>
+<span id="cb4-6"><a aria-label="6"></a>bn_corner <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb4-7"><a aria-label="7"></a>  <span class="sc">~</span><span class="st">`</span><span class="at">Probability of heads</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Probability of tails</span><span class="st">`</span>,</span>
+<span id="cb4-8"><a aria-label="8"></a>  <span class="fl">0.5</span>, <span class="fl">0.5</span>,</span>
+<span id="cb4-9"><a aria-label="9"></a>  <span class="fl">0.5</span>, <span class="fl">0.1</span>,</span>
+<span id="cb4-10"><a aria-label="10"></a>  <span class="fl">0.9</span>, <span class="fl">0.1</span></span>
+<span id="cb4-11"><a aria-label="11"></a>)</span>
+<span id="cb4-12"><a aria-label="12"></a>bn_label_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> Coin)</span>
+<span id="cb4-13"><a aria-label="13"></a></span>
+<span id="cb4-14"><a aria-label="14"></a>bn_coins <span class="sc">|&gt;</span></span>
+<span id="cb4-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb4-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">Probability of heads</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">Probability of tails</span><span class="st">`</span>) <span class="sc">+</span></span>
+<span id="cb4-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">data =</span> bn_corner, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb4-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb4-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"firebrick"</span>) <span class="sc">+</span></span>
+<span id="cb4-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(bn_label_aes, <span class="at">vjust =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">hjust =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb4-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">0.42</span>, <span class="at">y =</span> <span class="fl">0.3</span>, <span class="at">label =</span> <span class="st">"0.4"</span>) <span class="sc">+</span></span>
+<span id="cb4-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">0.7</span>, <span class="at">y =</span> <span class="fl">0.06</span>, <span class="at">label =</span> <span class="st">"0.4"</span>) <span class="sc">+</span></span>
+<span id="cb4-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb4-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">x =</span> <span class="fl">1.2</span>, <span class="at">y =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb4-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-bregman-divergence-norm-coins" class="quarto-float quarto-figure quarto-figure-center" alt="A right triangle. Its long side joins the fair coin, at (0.5, 0.5), to the biased coin, at (0.9, 0.1), below and to the right. One leg is vertical and the other horizontal, both labeled 0.4.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bregman-divergence-norm-coins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Two coins as points, with each coin’s two probabilities as coordinates. Each dashed leg has length 0.4, so the squared length of the solid segment is 0.16 + 0.16 = 0.32.
+</figcaption><div aria-describedby="fig-bregman-divergence-norm-coins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="divergences_files/figure-html/fig-bregman-divergence-norm-coins-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Two coins as points, with each coin’s two probabilities as coordinates. Each dashed leg has length 0.4, so the squared length of the solid segment is 0.16 + 0.16 = 0.32."><img data-src="divergences_files/figure-html/fig-bregman-divergence-norm-coins-1.png" alt="A right triangle. Its long side joins the fair coin, at (0.5, 0.5), to the biased coin, at (0.9, 0.1), below and to the right. One leg is vertical and the other horizontal, both labeled 0.4." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-bregman-divergence-entropy-coins" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8 (Bregman divergence of two coins, generated by the negative entropy)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+<p>For a <a href="random-variables.html#def-pmf">mass function</a> <span class="math inline">\(p\)</span> with two positive values, let <span class="math inline">\({g\mathopen{}\left(p\right)\mathclose{}} = p_1 \log p_1 + p_2 \log p_2\)</span>, the negative <a href="entropy.html#def-entropy">entropy</a> of <span class="math inline">\(p\)</span>, with the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithm</a>. Its <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative" class="cross-site-xref">partial derivative</a> with respect to <span class="math inline">\(p_k\)</span> is <span class="math inline">\(\log p_k + 1\)</span>. Take the two coins of <a href="#/exm-bregman-divergence-norm-coins" class="quarto-xref">Example&nbsp;12</a>.</p>
+<p>Calculate the <a href="#/def-bregman-divergence">Bregman divergence</a> <span class="math inline">\({D_{g}\mathopen{}\left(p, q\right)\mathclose{}}\)</span> from its definition.</p>
+</div>
+</section><section class="slide level2"><div id="sol-bregman-divergence-entropy-coins" class="proof solution">
+<p><span class="proof-title"><em>Solution 8</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+<p>By the definition of the <a href="#/def-bregman-divergence">Bregman divergence</a>, we need <span class="math inline">\(g\)</span> and its <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative" class="cross-site-xref">gradient</a> at the coins. At the two coins, <span class="math inline">\(g\)</span> is:</p>
+<p><span id="eq-bregman-divergence-entropy-coins-values"><span class="math display">\[
+\begin{aligned}
+{g\mathopen{}\left(p\right)\mathclose{}}
+&amp;= \tfrac{1}{2} \log \tfrac{1}{2} + \tfrac{1}{2} \log \tfrac{1}{2}
+\approx -0.6931
+\\
+{g\mathopen{}\left(q\right)\mathclose{}}
+&amp;= \tfrac{9}{10} \log \tfrac{9}{10} + \tfrac{1}{10} \log \tfrac{1}{10}
+\approx -0.3251
+\end{aligned}
+\tag{40}\]</span></span></p>
+<p>The term with the gradient is:</p>
+<p><span id="eq-bregman-divergence-entropy-coins-slope"><span class="math display">\[
+\begin{aligned}
+{(p - q)}^{\top} \nabla g\mathopen{}\left(q\right)\mathclose{}
+&amp;= -\tfrac{4}{10} \mathopen{}\left(\log \tfrac{9}{10} + 1\right)\mathclose{} + \tfrac{4}{10} \mathopen{}\left(\log \tfrac{1}{10} + 1\right)\mathclose{}
+&amp;&amp; \text{(substitute)} \\
+&amp;= -\tfrac{4}{10} \log 9
+&amp;&amp; \text{(difference of logarithms)} \\
+&amp;\approx -0.8789
+&amp;&amp; \text{(evaluate)}
+\end{aligned}
+\tag{41}\]</span></span></p>
+<p>So:</p>
+<p><span id="eq-bregman-divergence-entropy-coins"><span class="math display">\[
+\begin{aligned}
+{D_{g}\mathopen{}\left(p, q\right)\mathclose{}}
+&amp;\approx -0.6931 - (-0.3251) - (-0.8789)
+&amp;&amp; \text{(}\href{#def-bregman-divergence}{\text{Definition~5}}\text{)} \\
+&amp;\approx 0.511
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{42}\]</span></span></p>
+<p>This number is the <a href="cross-entropy.html#def-kl-divergence">KL divergence</a> of the two coins in <a href="https://morrison-lab.github.io/itds/entropy.html#def-nat" class="cross-site-xref">nats</a>, from <a href="#/sol-renyi-divergence-order-one" class="quarto-xref">Solution&nbsp;6</a>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-bregman-divergence-kl" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7 (The KL divergence is the Bregman divergence that the negative entropy generates)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+<p>For <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">vectors</a> <span class="math inline">\(p\)</span> with <span class="math inline">\(K\)</span> positive entries, let <span class="math inline">\({g\mathopen{}\left(p\right)\mathclose{}} = \sum_{k=1}^{K} p_k \log p_k\)</span>, with the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithm</a>. When <span class="math inline">\(p\)</span> is a <a href="random-variables.html#def-pmf">probability mass function</a>, <span class="math inline">\({g\mathopen{}\left(p\right)\mathclose{}}\)</span> is its negative <a href="entropy.html#def-entropy">entropy</a>. For two such <a href="random-variables.html#def-pmf">mass functions</a> <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>, the <a href="#/def-bregman-divergence">Bregman divergence</a> that <span class="math inline">\(g\)</span> generates is the <a href="cross-entropy.html#def-kl-divergence">KL divergence</a>:</p>
+<p><span id="eq-bregman-divergence-kl"><span class="math display">\[
+{D_{g}\mathopen{}\left(p, q\right)\mathclose{}} = {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+\tag{43}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>First, <span class="math inline">\(g\)</span> is <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex" class="cross-site-xref">strictly convex</a>. The function <span class="math inline">\(u \log u\)</span> of a positive number <span class="math inline">\(u\)</span> has the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> <span class="math inline">\(1 / u\)</span>, which is positive, so it is strictly convex. Two different <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">vectors</a> differ in some entry <span class="math inline">\(k\)</span>, where the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex" class="cross-site-xref">inequality that defines convexity</a> is strict for <span class="math inline">\(p_k \log p_k\)</span>, so the <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality" class="cross-site-xref">inequality</a> for the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is strict too.</p>
+<p>Second, by the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-product-rule" class="cross-site-xref">product rule</a>, the <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative" class="cross-site-xref">partial derivative</a> of <span class="math inline">\(g\)</span> at <span class="math inline">\(q\)</span> with respect to entry <span class="math inline">\(k\)</span> is <span class="math inline">\(\log q_k + 1\)</span>. So:</p>
+<p><span id="eq-bregman-divergence-kl-proof"><span class="math display">\[
+\begin{aligned}
+{D_{g}\mathopen{}\left(p, q\right)\mathclose{}}
+&amp;= \sum_{k=1}^{K} p_k \log p_k - \sum_{k=1}^{K} q_k \log q_k - \sum_{k=1}^{K} (p_k - q_k) (\log q_k + 1)
+&amp;&amp; \text{(}\href{#def-bregman-divergence}{\text{Definition~5}}\text{)} \\
+&amp;= {\sum_{k=1}^{K} \mathopen{}\left(p_k \log p_k - q_k \log q_k - (p_k - q_k) (\log q_k + 1)\right)\mathclose{}}
+&amp;&amp; \text{(sum of sums)} \\
+&amp;= {\sum_{k=1}^{K} \mathopen{}\left(p_k \log p_k - p_k \log q_k - p_k + q_k\right)\mathclose{}}
+&amp;&amp; \text{(multiply out)} \\
+&amp;= {\sum_{k=1}^{K} \mathopen{}\left(p_k \log p_k - p_k \log q_k\right)\mathclose{}} - \sum_{k=1}^{K} p_k + \sum_{k=1}^{K} q_k
+&amp;&amp; \text{(split the sum)} \\
+&amp;= {\sum_{k=1}^{K} \mathopen{}\left(p_k \log p_k - p_k \log q_k\right)\mathclose{}} - 1 + 1
+&amp;&amp; \text{(} p \text{ and } q \text{ sum to one)} \\
+&amp;= {\sum_{k=1}^{K} \mathopen{}\left(p_k \log p_k - p_k \log q_k\right)\mathclose{}}
+&amp;&amp; \text{(add)} \\
+&amp;= \sum_{k=1}^{K} p_k \log \frac{p_k}{q_k}
+&amp;&amp; \text{(log of a ratio)} \\
+&amp;= {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+&amp;&amp; \text{(KL divergence)}
+\end{aligned}
+\tag{44}\]</span></span></p>
+<p>The last step is <a href="cross-entropy.html#thm-kl-divergence-discrete">Theorem: KL divergence of two mass functions</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-bregman-divergence-kl-coins" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (KL divergence of two coins as a gap below a curve)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
+<p>A coin that lands heads with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(u\)</span> has the negative <a href="entropy.html#def-entropy">entropy</a> <span class="math inline">\(u \log u + (1 - u) \log (1 - u)\)</span>. <a href="#/fig-bregman-divergence-kl-coins" class="quarto-xref">Figure&nbsp;5</a> draws this function of <span class="math inline">\(u\)</span>, with its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line" class="cross-site-xref">tangent line</a> at the biased coin of <a href="#/exm-divergence-kl" class="quarto-xref">Example&nbsp;1</a>, <span class="math inline">\(u = 0.9\)</span>. At the fair coin, <span class="math inline">\(u = 0.5\)</span>, the curve is about <span class="math inline">\(0.511\)</span> above the line. By <a href="#/thm-bregman-divergence-kl" class="quarto-xref">Theorem&nbsp;7</a>, this gap is <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span>, the <a href="cross-entropy.html#def-kl-divergence">KL divergence</a> of the biased coin <span class="math inline">\(q\)</span> from the fair coin <span class="math inline">\(p\)</span>, in <a href="https://morrison-lab.github.io/itds/entropy.html#def-nat" class="cross-site-xref">nats</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>bk_height <span class="ot">&lt;-</span> <span class="fl">0.9</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.9</span>) <span class="sc">+</span> <span class="fl">0.1</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.1</span>)</span>
+<span id="cb5-2"><a aria-label="2"></a>bk_slope <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="fl">0.9</span> <span class="sc">/</span> <span class="fl">0.1</span>)</span>
+<span id="cb5-3"><a aria-label="3"></a>bk_heads <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.005</span>, <span class="fl">0.995</span>, <span class="at">by =</span> <span class="fl">0.005</span>)</span>
+<span id="cb5-4"><a aria-label="4"></a>bk_curves <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="st">`</span><span class="at">Probability of heads</span><span class="st">`</span> <span class="ot">=</span> bk_heads) <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb5-6"><a aria-label="6"></a>    <span class="st">`</span><span class="at">negative entropy</span><span class="st">`</span> <span class="ot">=</span> <span class="st">`</span><span class="at">Probability of heads</span><span class="st">`</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="st">`</span><span class="at">Probability of heads</span><span class="st">`</span>) <span class="sc">+</span></span>
+<span id="cb5-7"><a aria-label="7"></a>      (<span class="dv">1</span> <span class="sc">-</span> <span class="st">`</span><span class="at">Probability of heads</span><span class="st">`</span>) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="st">`</span><span class="at">Probability of heads</span><span class="st">`</span>),</span>
+<span id="cb5-8"><a aria-label="8"></a>    <span class="st">`</span><span class="at">tangent line at 0.9</span><span class="st">`</span> <span class="ot">=</span> bk_height <span class="sc">+</span></span>
+<span id="cb5-9"><a aria-label="9"></a>      bk_slope <span class="sc">*</span> (<span class="st">`</span><span class="at">Probability of heads</span><span class="st">`</span> <span class="sc">-</span> <span class="fl">0.9</span>)</span>
+<span id="cb5-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-11"><a aria-label="11"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb5-12"><a aria-label="12"></a>    <span class="sc">-</span><span class="st">`</span><span class="at">Probability of heads</span><span class="st">`</span>,</span>
+<span id="cb5-13"><a aria-label="13"></a>    <span class="at">names_to =</span> <span class="st">"Curve"</span>,</span>
+<span id="cb5-14"><a aria-label="14"></a>    <span class="at">values_to =</span> <span class="st">"Negative entropy (nats)"</span></span>
+<span id="cb5-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="st">`</span><span class="at">Negative entropy (nats)</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="sc">-</span><span class="fl">1.4</span>)</span>
+<span id="cb5-17"><a aria-label="17"></a>bk_top <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="fl">0.5</span>)</span>
+<span id="cb5-18"><a aria-label="18"></a>bk_bottom <span class="ot">&lt;-</span> bk_height <span class="sc">-</span> <span class="fl">0.4</span> <span class="sc">*</span> bk_slope</span>
+<span id="cb5-19"><a aria-label="19"></a>bk_points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb5-20"><a aria-label="20"></a>  <span class="sc">~</span><span class="st">`</span><span class="at">Probability of heads</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Negative entropy (nats)</span><span class="st">`</span>,</span>
+<span id="cb5-21"><a aria-label="21"></a>  <span class="fl">0.9</span>, bk_height,</span>
+<span id="cb5-22"><a aria-label="22"></a>  <span class="fl">0.5</span>, bk_top,</span>
+<span id="cb5-23"><a aria-label="23"></a>  <span class="fl">0.5</span>, bk_bottom</span>
+<span id="cb5-24"><a aria-label="24"></a>)</span>
+<span id="cb5-25"><a aria-label="25"></a>bk_curve_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">color =</span> Curve)</span>
+<span id="cb5-26"><a aria-label="26"></a></span>
+<span id="cb5-27"><a aria-label="27"></a>bk_curves <span class="sc">|&gt;</span></span>
+<span id="cb5-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">Probability of heads</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">Negative entropy (nats)</span><span class="st">`</span>) <span class="sc">+</span></span>
+<span id="cb5-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(bk_curve_aes, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb5-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> bk_points, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb5-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(</span>
+<span id="cb5-33"><a aria-label="33"></a>    <span class="st">"segment"</span>,</span>
+<span id="cb5-34"><a aria-label="34"></a>    <span class="at">x =</span> <span class="fl">0.5</span>,</span>
+<span id="cb5-35"><a aria-label="35"></a>    <span class="at">xend =</span> <span class="fl">0.5</span>,</span>
+<span id="cb5-36"><a aria-label="36"></a>    <span class="at">y =</span> bk_bottom,</span>
+<span id="cb5-37"><a aria-label="37"></a>    <span class="at">yend =</span> bk_top,</span>
+<span id="cb5-38"><a aria-label="38"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb5-39"><a aria-label="39"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">0.44</span>, <span class="at">y =</span> <span class="sc">-</span><span class="fl">0.95</span>, <span class="at">label =</span> <span class="st">"0.511"</span>) <span class="sc">+</span></span>
+<span id="cb5-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">color =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb5-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-bregman-divergence-kl-coins" class="quarto-float quarto-figure quarto-figure-center" alt="A U-shaped curve, lowest at 0.5, with a rising straight line that touches it at 0.9. A dashed vertical segment joins the lowest point of the curve to the line far below it.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bregman-divergence-kl-coins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: The negative entropy of a coin and its tangent line at the biased coin. The dashed segment at the fair coin has length 0.511, the KL divergence of the biased coin from the fair coin.
+</figcaption><div aria-describedby="fig-bregman-divergence-kl-coins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="divergences_files/figure-html/fig-bregman-divergence-kl-coins-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: The negative entropy of a coin and its tangent line at the biased coin. The dashed segment at the fair coin has length 0.511, the KL divergence of the biased coin from the fair coin."><img data-src="divergences_files/figure-html/fig-bregman-divergence-kl-coins-1.png" alt="A U-shaped curve, lowest at 0.5, with a rising straight line that touches it at 0.9. A dashed vertical segment joins the lowest point of the curve to the line far below it." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section id="sec-f-divergences" class="slide level2" data-number="6"><h2>
+<span class="header-section-number">6</span> Families of divergences</h2>
 </section><section class="slide level2"><div id="rem-f-divergences" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Families of divergences). </span>The <a href="cross-entropy.html#def-kl-divergence">KL divergence</a>, the <a href="#/def-js-divergence">Jensen–Shannon divergence</a>, and the <a href="#/def-tv-distance">total variation distance</a> all belong to one family, the <span class="math inline">\(f\)</span>-divergences <span class="citation" data-cites="wikipedia_f_divergence"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. Each <span class="math inline">\(f\)</span>-divergence <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">averages</a>, under <span class="math inline">\(q\)</span>, a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function" class="cross-site-xref">convex function</a> <span class="math inline">\(f\)</span> of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> <span class="math inline">\(p_k / q_k\)</span>, with <span class="math inline">\(f(1) = 0\)</span>, and each choice of <span class="math inline">\(f\)</span> gives a different member. Other members include the squared Hellinger distance and the chi-squared <a href="#/def-divergence">divergence</a>. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> of the Jensen–Shannon divergence is a <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-distance-metric" class="cross-site-xref">metric</a> <span class="citation" data-cites="endres2003metric"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>, although the Jensen–Shannon divergence itself is not.</p>
-<p>Other families of divergences that machine learning uses include the <a href="#/def-renyi-divergence">Rényi divergences</a>, which contain the KL divergence as a <a href="#/thm-renyi-divergence-limit">limit</a>, and the Bregman divergences, which contain the squared <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">Euclidean distance</a>. The Wasserstein distance, a metric used to train some generative models, is not an <span class="math inline">\(f\)</span>-divergence.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Families of divergences). </span>The <a href="cross-entropy.html#def-kl-divergence">KL divergence</a>, the <a href="#/def-js-divergence">Jensen–Shannon divergence</a>, and the <a href="#/def-tv-distance">total variation distance</a> all belong to one family, the <span class="math inline">\(f\)</span>-divergences <span class="citation" data-cites="wikipedia_f_divergence"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>. Each <span class="math inline">\(f\)</span>-divergence <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">averages</a>, under <span class="math inline">\(q\)</span>, a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function" class="cross-site-xref">convex function</a> <span class="math inline">\(f\)</span> of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> <span class="math inline">\(p_k / q_k\)</span>, with <span class="math inline">\(f(1) = 0\)</span>, and each choice of <span class="math inline">\(f\)</span> gives a different member. Other members include the squared Hellinger distance and the chi-squared <a href="#/def-divergence">divergence</a>. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> of the Jensen–Shannon divergence is a <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-distance-metric" class="cross-site-xref">metric</a> <span class="citation" data-cites="endres2003metric"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>, although the Jensen–Shannon divergence itself is not.</p>
+<p>Other families of divergences that machine learning uses include the <a href="#/def-renyi-divergence">Rényi divergences</a>, which contain the KL divergence as a <a href="#/thm-renyi-divergence-limit">limit</a>, and the <a href="#/def-bregman-divergence">Bregman divergences</a>, which contain the squared <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">Euclidean distance</a>. The Wasserstein distance, a metric used to train some generative models, is not an <span class="math inline">\(f\)</span>-divergence.</p>
 </div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
@@ -967,13 +1295,23 @@ g'(\alpha)
 <div class="csl-right-inline">Wikipedia contributors, <span>“R<span>é</span>nyi entropy — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/R%C3%A9nyi_entropy#R%C3%A9nyi_divergence">https://en.wikipedia.org/wiki/R%C3%A9nyi_entropy#R%C3%A9nyi_divergence</a>
 </div>
 </div>
-<div id="ref-wikipedia_f_divergence" class="csl-entry" role="listitem">
+<div id="ref-banerjee2005clustering" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">A. Banerjee, S. Merugu, I. S. Dhillon, and J. Ghosh, <span>“Clustering with <span>Bregman</span> divergences,”</span> <em>Journal of Machine Learning Research</em>, vol. 6, pp. 1705–1749, 2005, Available: <a href="https://www.jmlr.org/papers/v6/banerjee05b.html">https://www.jmlr.org/papers/v6/banerjee05b.html</a>
+</div>
+</div>
+<div id="ref-wikipedia_bregman_divergence" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Bregman divergence — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Bregman_divergence">https://en.wikipedia.org/wiki/Bregman_divergence</a>
+</div>
+</div>
+<div id="ref-wikipedia_f_divergence" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“F-divergence — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/F-divergence">https://en.wikipedia.org/wiki/F-divergence</a>
 </div>
 </div>
 <div id="ref-endres2003metric" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">D. M. Endres and J. E. Schindelin, <span>“A new metric for probability distributions,”</span> <em>IEEE Transactions on Information Theory</em>, vol. 49, no. 7, pp. 1858–1860, 2003, doi: <a href="https://doi.org/10.1109/TIT.2003.813506">10.1109/TIT.2003.813506</a>.</div>
 </div>
 </div>

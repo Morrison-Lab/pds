@@ -1783,6 +1783,16 @@
    "position": 26
   },
   {
+   "id": "pds/divergences#def-bregman-divergence",
+   "site": "pds",
+   "page": "divergences",
+   "div": "def-bregman-divergence",
+   "kind": "def",
+   "title": "Bregman divergence",
+   "external": false,
+   "position": 9
+  },
+  {
    "id": "pds/divergences#def-divergence",
    "site": "pds",
    "page": "divergences",
@@ -1821,6 +1831,26 @@
    "title": "Total variation distance, statistical distance, variational distance",
    "external": false,
    "position": 4
+  },
+  {
+   "id": "pds/divergences#thm-bregman-divergence-kl",
+   "site": "pds",
+   "page": "divergences",
+   "div": "thm-bregman-divergence-kl",
+   "kind": "thm",
+   "title": "The KL divergence is the Bregman divergence that the negative entropy generates",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "pds/divergences#thm-bregman-divergence-norm",
+   "site": "pds",
+   "page": "divergences",
+   "div": "thm-bregman-divergence-norm",
+   "kind": "thm",
+   "title": "The squared Euclidean distance is a Bregman divergence",
+   "external": false,
+   "position": 10
   },
   {
    "id": "pds/divergences#thm-js-divergence-bound",
@@ -5261,6 +5291,14 @@
   [
    "pds/divergences#def-tv-distance",
    "pds/random-variables#def-pmf"
+  ],
+  [
+   "pds/divergences#thm-bregman-divergence-kl",
+   "pds/divergences#def-bregman-divergence"
+  ],
+  [
+   "pds/divergences#thm-bregman-divergence-norm",
+   "pds/divergences#def-bregman-divergence"
   ],
   [
    "pds/divergences#thm-js-divergence-bound",
