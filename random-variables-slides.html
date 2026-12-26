@@ -9,8 +9,8 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="site_libs/quarto-contrib/qwx-a11y-0.5.1/a11y.js"></script>
-<link href="site_libs/quarto-contrib/qwx-a11y-0.5.1/a11y.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/qwx-a11y-0.9.0/a11y.js"></script>
+<link href="site_libs/quarto-contrib/qwx-a11y-0.9.0/a11y.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 09:45:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 16:08:33 (PST)</p>
 </section><section id="defining-random-variables" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Random variables and their realizations</h2>
 <p><span id="sec-random-variables"></span></p>
@@ -1042,11 +1042,11 @@ Figure&nbsp;2: The <a href="#/def-pdf">density</a> <span class="math inline">\(f
 </div>
 </section><section class="slide level2"><div id="exm-kernel-exponential" class="theorem example">
 <p><span class="theorem-title"><strong>Example 19 (The kernel, normalizing constant, and mode of an exponential density)</strong></span> The <a href="#/def-exponential">exponential density</a> with rate <span class="math inline">\({\lambda}\)</span> is <span class="math inline">\(f(t) = {\lambda}\text{e}^{-{\lambda}t}\)</span> for <span class="math inline">\(t \ge 0\)</span>, and <span class="math inline">\(f(t) = 0\)</span> for <span class="math inline">\(t &lt; 0\)</span>. Its <a href="#/def-kernel">kernel</a> is <span class="math inline">\(g(t) = \text{e}^{-{\lambda}t}\)</span> for <span class="math inline">\(t \ge 0\)</span>, and <span class="math inline">\(g(t) = 0\)</span> for <span class="math inline">\(t &lt; 0\)</span>, and the <a href="#/def-normalizing-constant">normalizing constant</a> is</p>
-<p><span id="eqn-44a69c2d" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eqn-831a86db" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 c
 &amp;= \frac{1}{\int_0^{\infty} \text{e}^{-{\lambda}t}\,dt}
-&amp;&amp; \text{(@thm-normalizing-constant-formula)} \\
+&amp;&amp; \text{(}\href{#thm-normalizing-constant-formula}{\text{Theorem~7}}\text{)} \\
 &amp;= \frac{1}{\mathopen{}\left[-\text{e}^{-{\lambda}t}/{\lambda}\right]\mathclose{}_0^{\infty}}
 &amp;&amp; \text{(antiderivative of } \text{e}^{-{\lambda}t} \text{)} \\
 &amp;= \frac{1}{1/{\lambda}}

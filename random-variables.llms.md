@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 09:45:23 (PST)
+Last modified: 2026-12-25 16:08:33 (PST)
 
 # 1 Random variables and their realizations
 
@@ -690,7 +690,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= \int_{-\infty}^{\infty} f(x)\,dx
 > && \text{(a density integrates to 1)} \\
 > &= \int_{-\infty}^{\infty} c\, g(x)\,dx
-> && \text{(@def-normalizing-constant)} \\
+> && \text{(}\href{#def-normalizing-constant}{\text{Definition~18}}\text{)} \\
 > &= c \int_{-\infty}^{\infty} g(x)\,dx.
 > && \text{(constant factor out of the integral)}
 > \end{aligned}$$
@@ -732,7 +732,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > $$\begin{aligned}
 > c
 > &= \frac{1}{\int_0^{\infty} \text{e}^{-{\lambda}t}\,dt}
-> && \text{(@thm-normalizing-constant-formula)} \\
+> && \text{(}\href{#thm-normalizing-constant-formula}{\text{Theorem~7}}\text{)} \\
 > &= \frac{1}{\mathopen{}\left[-\text{e}^{-{\lambda}t}/{\lambda}\right]\mathclose{}_0^{\infty}}
 > && \text{(antiderivative of } \text{e}^{-{\lambda}t} \text{)} \\
 > &= \frac{1}{1/{\lambda}}

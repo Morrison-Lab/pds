@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 09:45:23 (PST)
+Last modified: 2026-12-25 16:08:33 (PST)
 
 # 1 Divergences in general
 
@@ -311,7 +311,7 @@ Last modified: 2026-12-25 09:45:23 (PST)
 >
 > **Example 7 (Total variation distance between two mass functions on three outcomes)**
 >
-> Let $p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})$ and $q = (\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{1}{4})$, the [mass functions](random-variables.llms.md#def-pmf) of [Exercise](cross-entropy.llms.md#exr-cross-entropy-numeric-definition). By [Theorem 3](#thm-tv-distance-half-sum),
+> Let $p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})$ and $q = (\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{1}{4})$, the [mass functions](random-variables.llms.md#def-pmf) of [Exercise: Cross-entropy of two mass functions from the definition](cross-entropy.llms.md#exr-cross-entropy-numeric-definition). By [Theorem 3](#thm-tv-distance-half-sum),
 >
 > $$\begin{aligned}
 > {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}
