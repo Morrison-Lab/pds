@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 16:46:22 (PST)
+Last modified: 2026-12-25 17:52:50 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -171,7 +171,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 >
 > **Exercise 2 (Comparing prediction functions under squared-error loss)** Let $(X, Y)$ be [jointly distributed](joint-conditional.llms.md#def-jointly-distributed) [discrete random variables](random-variables.llms.md#def-discrete-rv). $X$ takes values in $\{0, 1\}$ with $\mathbb{P}(X= 0) = 0.5$ and $\mathbb{P}(X= 1) = 0.5$. Given $X= 0$, $Y$ takes values in $\{0, 2\}$ with conditional probabilities $\mathbb{P}(Y= 0 \mid X= 0) = 0.5$ and $\mathbb{P}(Y= 2 \mid X= 0) = 0.5$. Given $X= 1$, $Y$ takes values in $\{4, 6\}$ with conditional probabilities $\mathbb{P}(Y= 4 \mid X= 1) = 0.5$ and $\mathbb{P}(Y= 6 \mid X= 1) = 0.5$.
 >
-> 1.  Compute the [marginal](joint-conditional.llms.md#def-marginal) [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ and the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) ${m^*\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$.
+> 1.  Compute the [marginal](joint-conditional.llms.md#def-marginal) [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ and the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) ${m^*\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$.
 >
 > 2.  Consider the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 3$, which ignores $X$. Compute its [squared-error risk](#def-risk) ${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- m_1\mathopen{}\left(X\right)\mathclose{}\right)\mathclose{}}^{2}\right]\mathclose{}}$.
 >
@@ -295,7 +295,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 >
 > $${\mathbb{e}\mathopen{}\left(m\right)\mathclose{}} = {m\mathopen{}\left(X\right)\mathclose{}} - Y$$
 >
-> The reference value in a prediction error is the observed outcome $Y$, not the [conditional mean](expectation.llms.md#def-cond-expectation-function) of that outcome.
+> The reference value in a prediction error is the observed outcome $Y$, not the [conditional mean](conditional-expectation.llms.md#def-cond-expectation-function) of that outcome.
 
 > **NOTE:**
 >
@@ -313,7 +313,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 
 > **NOTE:**
 >
-> **Lemma 1 (Prediction error splits at the conditional mean)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. For any [prediction function](#def-prediction-function) $m$, the [prediction error](#def-prediction-error) of $m$ is the prediction error of $\mu$ plus the difference ${\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ between the [prediction](#def-prediction) ${m\mathopen{}\left(X\right)\mathclose{}}$ and ${\mu\mathopen{}\left(X\right)\mathclose{}}$:
+> **Lemma 1 (Prediction error splits at the conditional mean)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. For any [prediction function](#def-prediction-function) $m$, the [prediction error](#def-prediction-error) of $m$ is the prediction error of $\mu$ plus the difference ${\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ between the [prediction](#def-prediction) ${m\mathopen{}\left(X\right)\mathclose{}}$ and ${\mu\mathopen{}\left(X\right)\mathclose{}}$:
 >
 > $${\mathbb{e}\mathopen{}\left(m\right)\mathclose{}} = {\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} + {\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$$
 
@@ -337,13 +337,13 @@ Last modified: 2026-12-25 16:46:22 (PST)
 
 > **NOTE:**
 >
-> **Lemma 2 (The conditional mean’s error is uncorrelated with any function of the input)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. For any [prediction function](#def-prediction-function) $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$:
+> **Lemma 2 (The conditional mean’s error is uncorrelated with any function of the input)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. For any [prediction function](#def-prediction-function) $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$:
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} \cdot\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}\right]\mathclose{}} = 0$$
 
 > **NOTE:**
 >
-> *Proof*. Because ${m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}$ is a function of $X$, by [the pull-out property](expectation.llms.md#thm-cond-pull-out) it factors out of the [conditional expectation](expectation.llms.md#def-cond-expectation):
+> *Proof*. Because ${m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}$ is a function of $X$, by [the pull-out property](conditional-expectation.llms.md#thm-cond-pull-out) it factors out of the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \mid X\right]\mathclose{}}
@@ -379,7 +379,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Squared-error risk decomposition)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. For any [prediction function](#def-prediction-function) $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$:
+> **Theorem 1 (Squared-error risk decomposition)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. For any [prediction function](#def-prediction-function) $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$:
 >
 > $${R\mathopen{}\left(m\right)\mathclose{}} = {R\mathopen{}\left(\mu\right)\mathclose{}} + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
 
@@ -408,11 +408,11 @@ Last modified: 2026-12-25 16:46:22 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (The risk decomposition in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$ has [squared-error risk](#def-squared-error-risk) ${R\mathopen{}\left(m_1\right)\mathclose{}} = 5$, which [Theorem 1](#thm-risk-decomposition) splits as $5 = 1 + 4$: the [risk](#def-risk) $1$ of the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) plus the excess $4$ from using $m_1$.
+> **Example 14 (The risk decomposition in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$ has [squared-error risk](#def-squared-error-risk) ${R\mathopen{}\left(m_1\right)\mathclose{}} = 5$, which [Theorem 1](#thm-risk-decomposition) splits as $5 = 1 + 4$: the [risk](#def-risk) $1$ of the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) plus the excess $4$ from using $m_1$.
 
 > **NOTE:**
 >
-> **Theorem 2 (Conditional mean minimizes squared-error risk)** Let $X$ and $Y$ be [jointly distributed](joint-conditional.llms.md#def-jointly-distributed) random variables with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$. Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. Write $m^*\stackrel{\text{def}}{=}\mu$ for the [prediction function](#def-prediction-function) that uses it. Then for any prediction function $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$:
+> **Theorem 2 (Conditional mean minimizes squared-error risk)** Let $X$ and $Y$ be [jointly distributed](joint-conditional.llms.md#def-jointly-distributed) random variables with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$. Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. Write $m^*\stackrel{\text{def}}{=}\mu$ for the [prediction function](#def-prediction-function) that uses it. Then for any prediction function $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$:
 >
 > $${R\mathopen{}\left(m\right)\mathclose{}} \ge {R\mathopen{}\left(m^*\right)\mathclose{}}$$
 >
@@ -438,7 +438,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 
 > **NOTE:**
 >
-> **Definition 12 (Residual risk (irreducible risk))** The **residual risk** (also called the **irreducible risk**) is the [squared-error risk](#def-squared-error-risk) of the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) $\mu$ of [Theorem 1](#thm-risk-decomposition):
+> **Definition 12 (Residual risk (irreducible risk))** The **residual risk** (also called the **irreducible risk**) is the [squared-error risk](#def-squared-error-risk) of the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) $\mu$ of [Theorem 1](#thm-risk-decomposition):
 >
 > $${R\mathopen{}\left(\mu\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
 
@@ -481,13 +481,13 @@ Last modified: 2026-12-25 16:46:22 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Reducible risk)** The **reducible risk** of a [prediction function](#def-prediction-function) $m$ is the [expectation of](expectation.llms.md#def-expectation) the squared difference between ${m\mathopen{}\left(X\right)\mathclose{}}$ and the [conditional mean](expectation.llms.md#def-cond-expectation-function) ${\mu\mathopen{}\left(X\right)\mathclose{}}$ of the [outcome](#def-outcome):
+> **Definition 13 (Reducible risk)** The **reducible risk** of a [prediction function](#def-prediction-function) $m$ is the [expectation of](expectation.llms.md#def-expectation) the squared difference between ${m\mathopen{}\left(X\right)\mathclose{}}$ and the [conditional mean](conditional-expectation.llms.md#def-cond-expectation-function) ${\mu\mathopen{}\left(X\right)\mathclose{}}$ of the [outcome](#def-outcome):
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
 
 > **NOTE:**
 >
-> **Proposition 1 (The reducible risk is zero only for the conditional mean)** The [reducible risk](#def-reducible-risk) is zero [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [prediction function](#def-prediction-function) $m$ equals the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) with [probability](probability-basics.llms.md#def-probability) 1:
+> **Proposition 1 (The reducible risk is zero only for the conditional mean)** The [reducible risk](#def-reducible-risk) is zero [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [prediction function](#def-prediction-function) $m$ equals the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) with [probability](probability-basics.llms.md#def-probability) 1:
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} = 0
 > \iff
@@ -532,11 +532,11 @@ Last modified: 2026-12-25 16:46:22 (PST)
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
 >
-> shows that the total squared-error risk is the sum of the residual risk ([Definition 12](#def-irreducible-risk)) and the reducible risk ([Definition 13](#def-reducible-risk)). James et al. [\[5, Sec. 2.1.1\]](#ref-james2021islr2e), pp. 18–19 calls the squared difference between a [prediction function](#def-prediction-function) and the [conditional mean](expectation.llms.md#def-cond-expectation-function) the “reducible error”.
+> shows that the total squared-error risk is the sum of the residual risk ([Definition 12](#def-irreducible-risk)) and the reducible risk ([Definition 13](#def-reducible-risk)). James et al. [\[5, Sec. 2.1.1\]](#ref-james2021islr2e), pp. 18–19 calls the squared difference between a [prediction function](#def-prediction-function) and the [conditional mean](conditional-expectation.llms.md#def-cond-expectation-function) the “reducible error”.
 
 > **NOTE:**
 >
-> **Corollary 1 (Conditional mean as the minimizer of squared-error risk)** Let $X$ and $Y$ be [jointly distributed](joint-conditional.llms.md#def-jointly-distributed) random variables with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$. Among [prediction functions](#def-prediction-function) $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$, the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the [squared-error risk](#def-squared-error-risk):
+> **Corollary 1 (Conditional mean as the minimizer of squared-error risk)** Let $X$ and $Y$ be [jointly distributed](joint-conditional.llms.md#def-jointly-distributed) random variables with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$. Among [prediction functions](#def-prediction-function) $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$, the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the [squared-error risk](#def-squared-error-risk):
 >
 > $${\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}} \in \arg \min_{m} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}},$$
 >
@@ -548,7 +548,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 
 > **NOTE:**
 >
-> **Example 19 (The minimizer in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) ${m^*\mathopen{}\left(X\right)\mathclose{}}$ has [risk](#def-risk) $1$. The constant [prediction function](#def-prediction-function) $m_1$, with $m_1\mathopen{}\left(X\right)\mathclose{} = 3$, has risk $5$ and $m_2\mathopen{}\left(X\right)\mathclose{} = 4X$ has risk $2$, both larger than $1$. So $m^*$ is the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) among the three.
+> **Example 19 (The minimizer in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) ${m^*\mathopen{}\left(X\right)\mathclose{}}$ has [risk](#def-risk) $1$. The constant [prediction function](#def-prediction-function) $m_1$, with $m_1\mathopen{}\left(X\right)\mathclose{} = 3$, has risk $5$ and $m_2\mathopen{}\left(X\right)\mathclose{} = 4X$ has risk $2$, both larger than $1$. So $m^*$ is the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) among the three.
 
 > **NOTE:**
 >
@@ -683,7 +683,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 >
 > *Solution 6*. At $c = \mu$, the second term is zero, so the smallest [expected squared error](#def-squared-error-risk) is ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$.
 >
-> Under [squared error](#def-squared-error-loss), the best [prediction](#def-prediction) made without any [input](#def-input) is the [mean](expectation.llms.md#def-expectation), and what remains is the [variance](variance-covariance.llms.md#def-variance). A prediction that uses an input $X$ can improve on ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$ only through how the mean of $Y$ changes with $X$. The [conditional expectation function](expectation.llms.md#def-cond-expectation-function) describes that change.
+> Under [squared error](#def-squared-error-loss), the best [prediction](#def-prediction) made without any [input](#def-input) is the [mean](expectation.llms.md#def-expectation), and what remains is the [variance](variance-covariance.llms.md#def-variance). A prediction that uses an input $X$ can improve on ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$ only through how the mean of $Y$ changes with $X$. The [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) describes that change.
 
 > **NOTE:**
 >
@@ -839,7 +839,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 
 > **NOTE:**
 >
-> **Definition 14 (Additive noise decomposition)** For [random variables](random-variables.llms.md#def-random-variable) $Y$ and $X$, the **additive noise decomposition** expresses the [outcome](#def-outcome) $Y$ as its [conditional expectation](expectation.llms.md#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ given $X$ plus the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $\varepsilon= Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ [\[6\]](#ref-wikipedia_additive_noise), [\[7\]](#ref-wiktionary_decomposition):
+> **Definition 14 (Additive noise decomposition)** For [random variables](random-variables.llms.md#def-random-variable) $Y$ and $X$, the **additive noise decomposition** expresses the [outcome](#def-outcome) $Y$ as its [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ given $X$ plus the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $\varepsilon= Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ [\[6\]](#ref-wikipedia_additive_noise), [\[7\]](#ref-wiktionary_decomposition):
 >
 > $$Y= {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} + \varepsilon
 > \tag{3}$$
@@ -848,18 +848,18 @@ Last modified: 2026-12-25 16:46:22 (PST)
 >
 > **Example 23 (Additive noise decomposition for a line)**
 >
-> Suppose ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} = 1 + 2X$. Given $X= 3$, the [conditional expectation](expectation.llms.md#def-cond-expectation) is $1 + 2 \cdot 3 = 7$, so an [outcome](#def-outcome) of $Y= 8$ has [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $\varepsilon= 8 - 7 = 1$, and $8 = 7 + 1$ is [Equation 3](#eq-additive-noise-decomposition) at that outcome.
+> Suppose ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} = 1 + 2X$. Given $X= 3$, the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) is $1 + 2 \cdot 3 = 7$, so an [outcome](#def-outcome) of $Y= 8$ has [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $\varepsilon= 8 - 7 = 1$, and $8 = 7 + 1$ is [Equation 3](#eq-additive-noise-decomposition) at that outcome.
 
-Because the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) is measured from that [conditional expectation](expectation.llms.md#def-cond-expectation), it has [mean](expectation.llms.md#def-expectation) zero given every value of $X$ by definition, as [the remark on noise given a covariate or value](variance-covariance.llms.md#rem-noise-given-covariate-or-value) shows. A model assumes something about the noise’s [variance](variance-covariance.llms.md#def-variance) or [distribution](random-variables.llms.md#def-distribution), such as a constant variance $\sigma^2$, and never about its mean.
+Because the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) is measured from that [conditional expectation](conditional-expectation.llms.md#def-cond-expectation), it has [mean](expectation.llms.md#def-expectation) zero given every value of $X$ by definition, as [the remark on noise given a covariate or value](variance-covariance.llms.md#rem-noise-given-covariate-or-value) shows. A model assumes something about the noise’s [variance](variance-covariance.llms.md#def-variance) or [distribution](random-variables.llms.md#def-distribution), such as a constant variance $\sigma^2$, and never about its mean.
 
 > **NOTE:**
 >
-> **Proposition 2 (A prediction function’s error is its gap from the conditional mean plus the noise)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable) with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$, let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$, and let $m$ be any [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a value of $X$. Then the error $Y- {m\mathopen{}\left(X\right)\mathclose{}}$ of $m$ is its gap ${\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}$ from the conditional mean plus the noise:
+> **Proposition 2 (A prediction function’s error is its gap from the conditional mean plus the noise)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable) with [conditional mean](conditional-expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$, let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$, and let $m$ be any [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a value of $X$. Then the error $Y- {m\mathopen{}\left(X\right)\mathclose{}}$ of $m$ is its gap ${\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}$ from the conditional mean plus the noise:
 >
 > $$Y- {m\mathopen{}\left(X\right)\mathclose{}} = {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + \varepsilon
 > \tag{4}$$
 >
-> Given $X= x$, the error has [conditional expectation](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} - {m\mathopen{}\left(x\right)\mathclose{}}$, which is zero for every value $x$ exactly when $m$ is the conditional mean $\mu$.
+> Given $X= x$, the error has [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} - {m\mathopen{}\left(x\right)\mathclose{}}$, which is zero for every value $x$ exactly when $m$ is the conditional mean $\mu$.
 
 > **NOTE:**
 >
@@ -878,13 +878,13 @@ Because the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) 
 >
 > The last line is the left side of [Equation 4](#eq-prediction-error-gap).
 >
-> Given $X= x$, the gap ${\mu\mathopen{}\left(x\right)\mathclose{}} - {m\mathopen{}\left(x\right)\mathclose{}}$ is a constant, so its [expectation](expectation.llms.md#def-expectation) is itself. The [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) has expectation zero given $X= x$ by the remark on [noise given a covariate or value](variance-covariance.llms.md#rem-noise-given-covariate-or-value). By [linearity of conditional expectation](expectation.llms.md#thm-cond-linearity), the [expectation of](expectation.llms.md#def-expectation) the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the sum of these two expectations, which is ${\mu\mathopen{}\left(x\right)\mathclose{}} - {m\mathopen{}\left(x\right)\mathclose{}}$. The gap is zero for every $x$ exactly when ${m\mathopen{}\left(x\right)\mathclose{}} = {\mu\mathopen{}\left(x\right)\mathclose{}}$ for every $x$.
+> Given $X= x$, the gap ${\mu\mathopen{}\left(x\right)\mathclose{}} - {m\mathopen{}\left(x\right)\mathclose{}}$ is a constant, so its [expectation](expectation.llms.md#def-expectation) is itself. The [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) has expectation zero given $X= x$ by the remark on [noise given a covariate or value](variance-covariance.llms.md#rem-noise-given-covariate-or-value). By [linearity of conditional expectation](conditional-expectation.llms.md#thm-cond-linearity), the [expectation of](expectation.llms.md#def-expectation) the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the sum of these two expectations, which is ${\mu\mathopen{}\left(x\right)\mathclose{}} - {m\mathopen{}\left(x\right)\mathclose{}}$. The gap is zero for every $x$ exactly when ${m\mathopen{}\left(x\right)\mathclose{}} = {\mu\mathopen{}\left(x\right)\mathclose{}}$ for every $x$.
 
 > **NOTE:**
 >
 > **Example 24 (A line through the origin has error with a nonzero mean)**
 >
-> Suppose ${\mu\mathopen{}\left(x\right)\mathclose{}} = 1 + 2x$ and ${m\mathopen{}\left(x\right)\mathclose{}} = 2x$. Given $X= 3$, the [conditional mean](expectation.llms.md#def-cond-expectation) is $1 + 2 \cdot 3 = 7$ and the [prediction](#def-prediction) is $2 \cdot 3 = 6$, so the gap is $7 - 6 = 1$. An [outcome](#def-outcome) of $Y= 8$ has error $8 - 6 = 2$, which is the gap $1$ plus the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $8 - 7 = 1$, as [Equation 4](#eq-prediction-error-gap) says. The error has mean $1$ given $X= 3$ because $m$ is not the conditional mean.
+> Suppose ${\mu\mathopen{}\left(x\right)\mathclose{}} = 1 + 2x$ and ${m\mathopen{}\left(x\right)\mathclose{}} = 2x$. Given $X= 3$, the [conditional mean](conditional-expectation.llms.md#def-cond-expectation) is $1 + 2 \cdot 3 = 7$ and the [prediction](#def-prediction) is $2 \cdot 3 = 6$, so the gap is $7 - 6 = 1$. An [outcome](#def-outcome) of $Y= 8$ has error $8 - 6 = 2$, which is the gap $1$ plus the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) $8 - 7 = 1$, as [Equation 4](#eq-prediction-error-gap) says. The error has mean $1$ given $X= 3$ because $m$ is not the conditional mean.
 
 That the noise has mean zero gives one [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity), used repeatedly across statistical modeling and machine learning.
 
@@ -894,7 +894,7 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 
 > **NOTE:**
 >
-> **Exercise 7 (The conditional distribution of the noise)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable), with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$ at each value $x$ of $X$, and let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$, and fix a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\varepsilon$.
+> **Exercise 7 (The conditional distribution of the noise)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable), with [conditional mean](conditional-expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$ at each value $x$ of $X$, and let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$, and fix a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\varepsilon$.
 >
 > Find ${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}}$ as a [conditional probability](probability-basics.llms.md#def-conditional-prob) about $Y$ alone.
 
@@ -917,7 +917,7 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 
 > **NOTE:**
 >
-> **Theorem 5 (The noise’s conditional distribution is the outcome’s, shifted by the mean)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable) with [conditional mean](expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$, and let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$. Then, given any value $x$ of $X$, the noise has the same [conditional distribution](joint-conditional.llms.md#def-cond-distribution) as the [outcome](#def-outcome) shifted down by its conditional mean ${\mu\mathopen{}\left(x\right)\mathclose{}}$: the [probability](probability-basics.llms.md#def-probability) ${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}}$ that the noise is at most a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\varepsilon$ equals the probability ${{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}$ that the outcome is at most ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$,
+> **Theorem 5 (The noise’s conditional distribution is the outcome’s, shifted by the mean)** Let $Y$ and $X$ be [random variables](random-variables.llms.md#def-random-variable) with [conditional mean](conditional-expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$, and let $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [conditional noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of $Y$. Then, given any value $x$ of $X$, the noise has the same [conditional distribution](joint-conditional.llms.md#def-cond-distribution) as the [outcome](#def-outcome) shifted down by its conditional mean ${\mu\mathopen{}\left(x\right)\mathclose{}}$: the [probability](probability-basics.llms.md#def-probability) ${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}}$ that the noise is at most a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\varepsilon$ equals the probability ${{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}$ that the outcome is at most ${\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon$,
 >
 > $${{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}} = {{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}
 > \tag{7}$$
@@ -1011,7 +1011,7 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 > >
 > > [![Two panels side by side. The left panel shows three bell curves of the outcome, centered at 1, 3 and 5, one for each input value 0, 1 and 2. The right panel shows the noise: the same three curves, each moved to be centered at 0, so that they lie exactly on top of one another.](loss-risk_files/figure-html/noise-distribution-shift-r-1.png)](loss-risk_files/figure-html/noise-distribution-shift-r-1.png "Figure 2: The conditional densities of the outcome, and of the noise, given three values of the input. Moving each outcome curve left by its conditional mean lays it exactly on the noise curve, which is the same for every value of the input.")
 > >
-> > Figure 2: The [conditional densities](joint-conditional.llms.md#def-cond-distribution) of the [outcome](#def-outcome), and of the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise), given three values of the [input](#def-input). Moving each outcome curve left by its [conditional mean](expectation.llms.md#def-cond-expectation) lays it exactly on the noise curve, which is the same for every value of the input.
+> > Figure 2: The [conditional densities](joint-conditional.llms.md#def-cond-distribution) of the [outcome](#def-outcome), and of the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise), given three values of the [input](#def-input). Moving each outcome curve left by its [conditional mean](conditional-expectation.llms.md#def-cond-expectation) lays it exactly on the noise curve, which is the same for every value of the input.
 
 > **NOTE:**
 >

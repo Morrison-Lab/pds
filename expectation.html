@@ -86,7 +86,7 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./fubini-tonelli.html" rel="next">
+<link href="./conditional-expectation.html" rel="next">
 <link href="./independence.html" rel="prev">
 <script src="site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
@@ -114,10 +114,7 @@ div.csl-indent {
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/callouty-theorem-1.9.1/callouty-theorem.js"></script>
 <link href="site_libs/quarto-contrib/callouty-theorem-1.9.1/callouty-theorem.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
-<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -226,26 +223,6 @@ cookieconsent.run({
 })();
 </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-proof.callout {
   border-left-color: #37474F;
 }
@@ -256,15 +233,15 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-tbl.callout {
+  border-left-color: #757575;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-lem.callout {
   border-left-color: #1565C0;
@@ -275,16 +252,6 @@ div.callout-lem.callout-style-default .callout-header {
 div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-videos.callout {
   border-left-color: #283593;
@@ -300,15 +267,15 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   content: '\f144' !important;
   background-image: none;
 }
-div.callout-cor.callout {
-  border-left-color: #00838F;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-remark.callout {
   border-left-color: #AD1457;
@@ -320,6 +287,16 @@ div.callout-remark .callout-toggle::before {  background-image: url('data:image/
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-exr.callout {
   border-left-color: #FFA500;
 }
@@ -329,6 +306,26 @@ div.callout-exr.callout-style-default .callout-header {
 div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-prp.callout {
   border-left-color: #827717;
@@ -350,15 +347,15 @@ div.callout-solution .callout-toggle::before {  background-image: url('data:imag
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-tbl.callout {
-  border-left-color: #757575;
+div.callout-cor.callout {
+  border-left-color: #00838F;
 }
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
 }
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -629,6 +626,10 @@ window.Quarto = {
  <span class="dropdown-text">Expectation</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="./conditional-expectation.html">
+ <span class="dropdown-text">Conditional expectation</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./fubini-tonelli.html">
  <span class="dropdown-text">Fubini–Tonelli for expectations</span></a>
   </li>  
@@ -798,6 +799,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./conditional-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conditional expectation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./fubini-tonelli.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Fubini–Tonelli for expectations</span></a>
   </div>
@@ -889,15 +896,14 @@ window.Quarto = {
 <li><a href="#defining-expectation" id="toc-defining-expectation" class="nav-link active" data-scroll-target="#defining-expectation"><span class="header-section-number">1</span> Defining expectation</a></li>
   <li><a href="#the-law-of-the-unconscious-statistician" id="toc-the-law-of-the-unconscious-statistician" class="nav-link" data-scroll-target="#the-law-of-the-unconscious-statistician"><span class="header-section-number">2</span> The law of the unconscious statistician</a></li>
   <li><a href="#linearity-of-expectation" id="toc-linearity-of-expectation" class="nav-link" data-scroll-target="#linearity-of-expectation"><span class="header-section-number">3</span> Linearity of expectation</a></li>
-  <li><a href="#conditional-expectations" id="toc-conditional-expectations" class="nav-link" data-scroll-target="#conditional-expectations"><span class="header-section-number">4</span> Conditional expectations</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">5</span> Further reading</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">4</span> Further reading</a></li>
   <li><a href="#def-list-section" id="toc-def-list-section" class="nav-link" data-scroll-target="#def-list-section">Definitions on this page</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/pds/edit/main/expectation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/pds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/pds/blob/main/expectation.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="expectation-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="expectation-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="expectation.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./expectation.html">Moments</a></li><li class="breadcrumb-item"><a href="./expectation.html">Expectation</a></li></ol></nav><div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Expectation</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<div class="quarto-title-block"><div><h1 class="title">Expectation</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
 
@@ -908,7 +914,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-25 16:46:22 (PST)</p>
+      <p class="date">Last modified: 2026-12-25 17:52:50 (PST)</p>
     </div>
   </div>
   
@@ -2323,1105 +2329,8 @@ window.Quarto = {
 </div>
 </div>
 </div>
-</section><section id="conditional-expectations" class="level1" data-number="4"><h1 data-number="4">
-<span class="header-section-number">4</span> Conditional expectations</h1>
-<!-- Keeps links to the former combined section's anchor working (rme appendix-redirects.html). -->
-<p><span id="conditional-distributions-and-expectations"></span></p>
-<!-- No slidebreak here: the heading shares its slide with the def-cond-expectation div. -->
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-50-contents" aria-controls="callout-50" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-cond-expectation" class="quarto-xref">Definition&nbsp;3</a> (Conditional expectation)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-50" class="callout-50-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-cond-expectation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Conditional expectation)</strong></span> <span class="callouty-title-only"></span></p>
-<!-- local-definition-ok: the conditional expectation of Y itself; def-cond-expectation-general extends it to a function h(X, Y) -->
-<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be <a href="./joint-conditional.html#def-jointly-distributed">jointly distributed random variables</a>, and <span class="math inline">\(x\)</span> a value at which the <a href="./joint-conditional.html#def-cond-distribution">conditional distribution</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is defined. The <strong>conditional expectation</strong> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is the mean of <span class="math inline">\(Y\)</span>’s possible values, each weighted by its <a href="./probability-basics.html#def-probability">probability</a> given <span class="math inline">\(X = x\)</span> <span class="citation" data-cites="wikipedia_conditional_expectation"><a href="#ref-wikipedia_conditional_expectation" role="doc-biblioref">[7]</a></span>. It is the <a href="./joint-conditional.html#def-cond-distribution-integral">integral of <span class="math inline">\(y\)</span> against the conditional distribution</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span>:</p>
-<p><span id="eq-cond-expectation"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} y \, \Pr(Y \in dy \mid X = x) \tag{19}\]</span></span></p>
-<p>The conditional expectation is defined only when this integral <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable">converges absolutely</a>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-51-contents" aria-controls="callout-51" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-cond-expectation" class="quarto-xref">Example&nbsp;15</a> (Conditional expectation from real trial and birthweight data)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-51" class="callout-51-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-cond-expectation" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (Conditional expectation from real trial and birthweight data)</strong></span> <strong>Discrete case.</strong> Continuing the <a href="./joint-conditional.html#exm-cond-pmf">vaccine trial example</a>, score the vaccine trial’s response levels <span class="math inline">\(\text{small} = 1\)</span>, <span class="math inline">\(\text{moderate} = 2\)</span>, <span class="math inline">\(\text{large} = 3\)</span>. The <a href="./joint-conditional.html#def-cond-pmf">conditional PMF</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = \text{placebo}\)</span>, from the <a href="./joint-conditional.html#exm-cond-pmf">vaccine trial example</a>, is:</p>
-<p><span id="eqn-c7b3c4d2" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbb{P}(Y = \text{small} \mid X = \text{placebo}) &amp;= \tfrac{25}{38}
-\\
-\mathbb{P}(Y = \text{moderate} \mid X = \text{placebo}) &amp;= \tfrac{8}{38}
-\\
-\mathbb{P}(Y = \text{large} \mid X = \text{placebo}) &amp;= \tfrac{5}{38}
-\end{aligned}
-\]</span></span></p>
-<p>The conditional PMF is a <a href="./joint-conditional.html#def-cond-density">conditional density</a> with respect to <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure" class="cross-site-xref">counting measure</a>, and an <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integral</a> against counting measure is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a>, so <a href="#def-cond-expectation" class="quarto-xref">Definition&nbsp;3</a> and <a href="./joint-conditional.html#thm-cond-distribution-integral">the integral against the conditional density</a> give:</p>
-<p><span id="eq-cond-expectation-vaccine"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[Y \mid X = \text{placebo}\right]\mathclose{}}
-&amp;= 1 \cdot\tfrac{25}{38}
-+ 2 \cdot\tfrac{8}{38}
-+ 3 \cdot\tfrac{5}{38}
-&amp;&amp; \text{(conditional expectation as a sum against the conditional PMF)}
-\\&amp;= \frac{56}{38}
-&amp;&amp; \text{(common denominator)}
-\\&amp;\approx 1.47
-&amp;&amp; \text{(divide)}
-\end{aligned}
-\tag{20}\]</span></span></p>
-<p><a href="#fig-cond-expectation-vaccine" class="quarto-xref">Figure&nbsp;1</a> marks the <a href="#def-cond-expectation">conditional expectation</a> on the conditional PMF.</p>
-<div class="callout callout-style-simple callout-fig no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">n_total</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">n_placebo</span><span class="op">)</span></span>
-<span><span class="va">score</span> <span class="op">&lt;-</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span></span>
-<span><span class="va">placebo_pmf</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  `response score y` <span class="op">=</span> <span class="va">score</span>,</span>
-<span>  `Conditional probability, P(Y = y | placebo)` <span class="op">=</span> <span class="va">n_placebo</span> <span class="op">/</span> <span class="va">n_total</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">score_total</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">score</span> <span class="op">*</span> <span class="va">n_placebo</span><span class="op">)</span></span>
-<span><span class="va">mean_score</span> <span class="op">&lt;-</span> <span class="va">score_total</span> <span class="op">/</span> <span class="va">n_total</span></span>
-<span></span>
-<span><span class="va">placebo_pmf</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
-<span>    x <span class="op">=</span> <span class="va">`response score y`</span>,</span>
-<span>    y <span class="op">=</span> <span class="va">`Conditional probability, P(Y = y | placebo)`</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_col</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="va">mean_score</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-cond-expectation-vaccine" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cond-expectation-vaccine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: <a href="./expectation.html#def-cond-expectation">Conditional mean</a> response score in the placebo group (dashed line)
-</figcaption><div aria-describedby="fig-cond-expectation-vaccine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="expectation_files/figure-html/cond-expectation-vaccine-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Conditional mean response score in the placebo group (dashed line)"><img src="expectation_files/figure-html/cond-expectation-vaccine-plot-1.png" class="img-fluid figure-img" alt="Bar chart of the placebo group's conditional PMF over scores 1 to 3, with a dashed vertical line at the mean, between scores 1 and 2." width="672"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</div>
-</div>
-<p><strong>Continuous case.</strong> Continuing the <a href="./joint-conditional.html#exm-cond-pdf">birthweight example</a>, <span class="math inline">\(Y \mid X = 40 \sim {\operatorname{N}\mathopen{}\left(3136.15,\, 188.37^2\right)\mathclose{}}\)</span>. The mean of a normal distribution is its location parameter (<span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#ref-CaseBerg01" role="doc-biblioref">[5]</a></span>), so integrating <span class="math inline">\(y\)</span> against this conditional density, as <a href="./joint-conditional.html#thm-cond-distribution-integral">the integral against the conditional density</a> allows with <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure" class="cross-site-xref">Lebesgue measure</a>, gives:</p>
-<p><span id="eq-cond-expectation-birthweight"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[Y \mid X = 40\right]\mathclose{}}
-&amp;= \int_{-\infty}^{\infty} y \cdot\mathbb{p}(Y=y \mid X=40)\,dy
-&amp;&amp; \text{(conditional expectation as an integral against the conditional PDF)}
-\\&amp;= 3136.15 \text{ g}
-&amp;&amp; \text{(the mean of a normal distribution is its location parameter)}
-\end{aligned}
-\tag{21}\]</span></span></p>
-<p>matching the fitted regression line’s prediction at <span class="math inline">\(x=40\)</span> weeks exactly, as expected since the conditional mean of a bivariate normal <em>is</em> the linear regression of <span class="math inline">\(Y\)</span> on <span class="math inline">\(X\)</span>.</p>
-<p><a href="#fig-cond-expectation-birthweight" class="quarto-xref">Figure&nbsp;2</a> marks the <a href="./expectation.html#def-cond-expectation">conditional expectation</a> on the conditional density.</p>
-<div class="callout callout-style-simple callout-fig no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">y_min</span> <span class="op">&lt;-</span> <span class="va">cond_mean</span> <span class="op">-</span> <span class="fl">4</span> <span class="op">*</span> <span class="va">cond_sd</span></span>
-<span><span class="va">y_max</span> <span class="op">&lt;-</span> <span class="va">cond_mean</span> <span class="op">+</span> <span class="fl">4</span> <span class="op">*</span> <span class="va">cond_sd</span></span>
-<span><span class="va">y_grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="va">y_min</span>, <span class="va">y_max</span>, length.out <span class="op">=</span> <span class="fl">200</span><span class="op">)</span></span>
-<span><span class="va">density_at_y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">dnorm</a></span><span class="op">(</span><span class="va">y_grid</span>, mean <span class="op">=</span> <span class="va">cond_mean</span>, sd <span class="op">=</span> <span class="va">cond_sd</span><span class="op">)</span></span>
-<span><span class="va">cond_curve</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  `birthweight y (g)` <span class="op">=</span> <span class="va">y_grid</span>,</span>
-<span>  `Conditional density, p(Y = y | X = 40)` <span class="op">=</span> <span class="va">density_at_y</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">cond_curve</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
-<span>    x <span class="op">=</span> <span class="va">`birthweight y (g)`</span>,</span>
-<span>    y <span class="op">=</span> <span class="va">`Conditional density, p(Y = y | X = 40)`</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="va">cond_mean</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-cond-expectation-birthweight" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cond-expectation-birthweight-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: <a href="./expectation.html#def-cond-expectation">Conditional mean</a> birthweight at 40 weeks (dashed line)
-</figcaption><div aria-describedby="fig-cond-expectation-birthweight-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="expectation_files/figure-html/cond-expectation-birthweight-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Conditional mean birthweight at 40 weeks (dashed line)"><img src="expectation_files/figure-html/cond-expectation-birthweight-plot-1.png" class="img-fluid figure-img" alt="Bell-shaped density of birthweight at 40 weeks, with a dashed vertical line through its peak, which is the mean." width="672"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-52-contents" aria-controls="callout-52" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-cond-mixed" class="quarto-xref">Definition&nbsp;4</a> (Conditional density: mixed case)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-52" class="callout-52-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-cond-mixed" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Conditional density: mixed case)</strong></span> Suppose exactly one of <span class="math inline">\(X, Y\)</span> is discrete and the other is continuous, with <a href="./joint-conditional.html#def-joint-density-mass">joint density-mass function</a> <span class="math inline">\(\mathbb{p}(X = x,\, Y = y)\)</span>.</p>
-<p><strong><span class="math inline">\(X\)</span> discrete, <span class="math inline">\(Y\)</span> continuous.</strong> Here <span class="math inline">\(\mathbb{p}(X=x,\,Y=y)\)</span> is, for each fixed <span class="math inline">\(x\)</span>, a probability density in <span class="math inline">\(y\)</span>, with <span class="math inline">\(\int_{y \in \mathcal{R}(Y)} \mathbb{p}(X=x,\,Y=y)\,dy = \mathbb{P}(X=x)\)</span>. The conditional PDF of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> (for values of <span class="math inline">\(x\)</span> with <span class="math inline">\(\mathbb{P}(X = x) &gt; 0\)</span>) is:</p>
-<p><span id="eqn-18014648" class="equation-anchor-auto"><span class="math display">\[\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{P}(X = x)}\]</span></span></p>
-<p><strong><span class="math inline">\(X\)</span> continuous, <span class="math inline">\(Y\)</span> discrete.</strong> Here <span class="math inline">\(\mathbb{p}(X=x,\,Y=y)\)</span> is, for each fixed <span class="math inline">\(y\)</span>, a probability density in <span class="math inline">\(x\)</span>, and <span class="math inline">\(\sum_{y \in \mathcal{R}(Y)} \mathbb{p}(X=x,\,Y=y) = \mathbb{p}(X=x)\)</span> is a density of <span class="math inline">\(X\)</span>. The conditional PMF of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> (for values of <span class="math inline">\(x\)</span> with <span class="math inline">\(\mathbb{p}(X = x) &gt; 0\)</span>) is:</p>
-<p><span id="eqn-6feaabff" class="equation-anchor-auto"><span class="math display">\[\mathbb{P}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-cor callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-53-contents" aria-controls="callout-53" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Cor</span><a href="#cor-cond-expectation-pmf-pdf" class="quarto-xref">Corollary&nbsp;3</a> (The conditional expectation of a discrete or continuous <span class="math inline">\(Y\)</span> is a sum or an integral)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-53" class="callout-53-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="cor-cond-expectation-pmf-pdf" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 3 (The conditional expectation of a discrete or continuous <span class="math inline">\(Y\)</span> is a sum or an integral)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be <a href="./joint-conditional.html#def-jointly-distributed">jointly distributed random variables</a>, each <a href="./random-variables.html#def-discrete-rv">discrete</a> or <a href="./random-variables.html#def-continuous-rv">continuous</a>, and <span class="math inline">\(x\)</span> a value at which the <a href="./joint-conditional.html#def-cond-pmf">conditional PMF</a> or <a href="./joint-conditional.html#def-cond-pdf">PDF</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is defined. When exactly one of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is discrete, <a href="#def-cond-mixed" class="quarto-xref">Definition&nbsp;4</a> defines them.</p>
-<p><strong>Discrete <span class="math inline">\(Y\)</span>.</strong> The <a href="#def-cond-expectation">conditional expectation</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the values of <span class="math inline">\(Y\)</span>, each weighted by its conditional PMF:</p>
-<p><span id="eq-cond-expectation-discrete"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} = \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y = y \mid X = x) \tag{22}\]</span></span></p>
-<p><strong>Continuous <span class="math inline">\(Y\)</span>.</strong> The conditional expectation of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> of the values of <span class="math inline">\(Y\)</span>, each weighted by its <a href="./joint-conditional.html#def-cond-pdf">conditional PDF</a>:</p>
-<p><span id="eq-cond-expectation-continuous"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} = \int_{\mathcal{R}(Y)} y \cdot\mathbb{p}(Y = y \mid X = x)\,dy \tag{23}\]</span></span></p>
-<p>In each case, the conditional expectation is defined exactly when the sum or integral <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable">converges absolutely</a>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-54-contents" aria-controls="callout-54" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-54" class="callout-54-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Take <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a> as the reference <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measure</a> for <span class="math inline">\(X\)</span> or <span class="math inline">\(Y\)</span> when it is <a href="./random-variables.html#def-discrete-rv">discrete</a>, and <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a> when it is <a href="./random-variables.html#def-continuous-rv">continuous</a>. The <a href="./joint-conditional.html#def-joint-pmf">joint PMF</a>, <a href="./joint-conditional.html#def-joint-pdf">joint PDF</a> or <a href="./joint-conditional.html#def-joint-density-mass">joint density-mass function</a> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is then a <a href="./random-variables.html#def-density-measure">density</a> of their <a href="./joint-conditional.html#def-joint-distribution">joint distribution</a> with respect to the <a href="https://morrison-lab.github.io/mds/measures-product.html#def-product-measure" class="cross-site-xref">product measure</a>, and its <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integral</a> over <span class="math inline">\(y\)</span> is <span class="math inline">\(\mathbb{P}(X = x)\)</span> or <span class="math inline">\(\mathbb{p}(X = x)\)</span>. So the <a href="./joint-conditional.html#def-cond-pmf">conditional PMF</a> or <a href="./joint-conditional.html#def-cond-pdf">PDF</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is its <a href="./joint-conditional.html#def-cond-density">conditional density</a>. With <span class="math inline">\(g(y) = y\)</span>, <a href="./joint-conditional.html#thm-cond-distribution-integral">the integral against the conditional density</a> turns <a href="#eq-cond-expectation" class="quarto-xref">Equation&nbsp;19</a> into an integral of <span class="math inline">\(y\)</span> times that conditional density, and one integral <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable">converges absolutely</a> exactly when the other does. That integral is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> against counting measure, which gives <a href="#eq-cond-expectation-discrete" class="quarto-xref">Equation&nbsp;22</a>, and an ordinary integral against Lebesgue measure, which gives <a href="#eq-cond-expectation-continuous" class="quarto-xref">Equation&nbsp;23</a>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-55-contents" aria-controls="callout-55" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-cond-mixed" class="quarto-xref">Example&nbsp;16</a> (Conditional expectation of a continuous variable given a discrete one)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-55" class="callout-55-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-cond-mixed" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (Conditional expectation of a continuous variable given a discrete one)</strong></span> The <code>plasma</code> dataset in the <code>dobson</code> package (<span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[8]</a></span>, Table 6.25) records plasma inorganic phosphate levels (mg/dL) one hour after a glucose tolerance test, for hyperinsulinemic obese (<code>H-O</code>) and control (<code>C</code>) participants. Let <span class="math inline">\(X\)</span> be group and <span class="math inline">\(Y\)</span> be phosphate level.</p>
-<div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plasma_summary</span> <span class="op">&lt;-</span></span>
-<span>  <span class="fu">dobson</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/dobson/man/plasma.html">plasma</a></span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">Group</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"H-O"</span>, <span class="st">"C"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarise</a></span><span class="op">(</span></span>
-<span>    .by <span class="op">=</span> <span class="va">Group</span>,</span>
-<span>    n <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>    mean <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">phosphate</span><span class="op">)</span>,</span>
-<span>    sd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">phosphate</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="va">group_stat</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">group</span>, <span class="va">stat</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">plasma_summary</span><span class="op">[[</span><span class="va">stat</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="va">plasma_summary</span><span class="op">[[</span><span class="st">"Group"</span><span class="op">]</span><span class="op">]</span> <span class="op">==</span> <span class="va">group</span><span class="op">]</span></span>
-<span><span class="op">}</span></span>
-<span><span class="va">n_ho</span> <span class="op">&lt;-</span> <span class="fu">group_stat</span><span class="op">(</span><span class="st">"H-O"</span>, <span class="st">"n"</span><span class="op">)</span></span>
-<span><span class="va">n_c</span> <span class="op">&lt;-</span> <span class="fu">group_stat</span><span class="op">(</span><span class="st">"C"</span>, <span class="st">"n"</span><span class="op">)</span></span>
-<span><span class="va">mean_ho</span> <span class="op">&lt;-</span> <span class="fu">group_stat</span><span class="op">(</span><span class="st">"H-O"</span>, <span class="st">"mean"</span><span class="op">)</span></span>
-<span><span class="va">sd_ho</span> <span class="op">&lt;-</span> <span class="fu">group_stat</span><span class="op">(</span><span class="st">"H-O"</span>, <span class="st">"sd"</span><span class="op">)</span></span>
-<span><span class="va">mean_c</span> <span class="op">&lt;-</span> <span class="fu">group_stat</span><span class="op">(</span><span class="st">"C"</span>, <span class="st">"mean"</span><span class="op">)</span></span>
-<span><span class="va">sd_c</span> <span class="op">&lt;-</span> <span class="fu">group_stat</span><span class="op">(</span><span class="st">"C"</span>, <span class="st">"sd"</span><span class="op">)</span></span>
-<span><span class="fu">pander</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/pander/man/pander.html">pander</a></span><span class="op">(</span><span class="va">plasma_summary</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 11%">
-<col style="width: 6%">
-<col style="width: 11%">
-<col style="width: 12%">
-</colgroup>
-<thead><tr class="header">
-<th style="text-align: center;">Group</th>
-<th style="text-align: center;">n</th>
-<th style="text-align: center;">mean</th>
-<th style="text-align: center;">sd</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">H-O</td>
-<td style="text-align: center;">11</td>
-<td style="text-align: center;">3.945</td>
-<td style="text-align: center;">0.7776</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">C</td>
-<td style="text-align: center;">12</td>
-<td style="text-align: center;">2.783</td>
-<td style="text-align: center;">0.4086</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>Modeling phosphate as approximately normal within each group, with parameters set equal to each group’s sample mean and SD, and <span class="math inline">\(\mathbb{P}(X = \text{H-O}) = 11/23\)</span>:</p>
-<p><span id="eqn-80d8ec04" class="equation-anchor-auto"><span class="math display">\[Y \mid X = \text{H-O} \sim {\operatorname{N}\mathopen{}\left(3.95,\, 0.78^2\right)\mathclose{}}\]</span></span> <span id="eqn-68977946" class="equation-anchor-auto"><span class="math display">\[Y \mid X = \text{C} \sim {\operatorname{N}\mathopen{}\left(2.78,\, 0.41^2\right)\mathclose{}}\]</span></span></p>
-<p>By the continuous case of <a href="#cor-cond-expectation-pmf-pdf" class="quarto-xref">Corollary&nbsp;3</a>, since the mean of a <a href="./random-variables.html#def-normal">Gaussian distribution</a> is its location parameter:</p>
-<p><span id="eqn-9304888c" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y \mid X = \text{H-O}\right]\mathclose{}} = 3.95 \text{ mg/dL}, \qquad
-  {\mathbb{E}\mathopen{}\left[Y \mid X = \text{C}\right]\mathclose{}} = 2.78 \text{ mg/dL}\]</span></span></p>
-<p><a href="#fig-cond-mixed-phosphate" class="quarto-xref">Figure&nbsp;3</a> marks each mean on its <a href="./joint-conditional.html#def-cond-density">conditional density</a>.</p>
-<div class="callout callout-style-simple callout-fig no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">grid_min</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">mean_ho</span> <span class="op">-</span> <span class="fl">4</span> <span class="op">*</span> <span class="va">sd_ho</span>, <span class="va">mean_c</span> <span class="op">-</span> <span class="fl">4</span> <span class="op">*</span> <span class="va">sd_c</span><span class="op">)</span></span>
-<span><span class="va">grid_max</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">mean_ho</span> <span class="op">+</span> <span class="fl">4</span> <span class="op">*</span> <span class="va">sd_ho</span>, <span class="va">mean_c</span> <span class="op">+</span> <span class="fl">4</span> <span class="op">*</span> <span class="va">sd_c</span><span class="op">)</span></span>
-<span><span class="va">y_grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="va">grid_min</span>, <span class="va">grid_max</span>, length.out <span class="op">=</span> <span class="fl">200</span><span class="op">)</span></span>
-<span><span class="va">density_ho</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">dnorm</a></span><span class="op">(</span><span class="va">y_grid</span>, mean <span class="op">=</span> <span class="va">mean_ho</span>, sd <span class="op">=</span> <span class="va">sd_ho</span><span class="op">)</span></span>
-<span><span class="va">density_c</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">dnorm</a></span><span class="op">(</span><span class="va">y_grid</span>, mean <span class="op">=</span> <span class="va">mean_c</span>, sd <span class="op">=</span> <span class="va">sd_c</span><span class="op">)</span></span>
-<span><span class="va">curve_ho</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  group <span class="op">=</span> <span class="st">"H-O"</span>,</span>
-<span>  `phosphate level y (mg/dL)` <span class="op">=</span> <span class="va">y_grid</span>,</span>
-<span>  `Conditional density, p(Y = y | X = group)` <span class="op">=</span> <span class="va">density_ho</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">curve_c</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  group <span class="op">=</span> <span class="st">"C"</span>,</span>
-<span>  `phosphate level y (mg/dL)` <span class="op">=</span> <span class="va">y_grid</span>,</span>
-<span>  `Conditional density, p(Y = y | X = group)` <span class="op">=</span> <span class="va">density_c</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">group_curves</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="va">curve_ho</span>, <span class="va">curve_c</span><span class="op">)</span></span>
-<span><span class="va">group_means</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">group</span>, <span class="op">~</span><span class="va">mean</span>,</span>
-<span>  <span class="st">"H-O"</span>, <span class="va">mean_ho</span>,</span>
-<span>  <span class="st">"C"</span>, <span class="va">mean_c</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">mean_mapping</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="va">mean</span>, color <span class="op">=</span> <span class="va">group</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">group_curves</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
-<span>    x <span class="op">=</span> <span class="va">`phosphate level y (mg/dL)`</span>,</span>
-<span>    y <span class="op">=</span> <span class="va">`Conditional density, p(Y = y | X = group)`</span>,</span>
-<span>    color <span class="op">=</span> <span class="va">group</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_vline</a></span><span class="op">(</span></span>
-<span>    mapping <span class="op">=</span> <span class="va">mean_mapping</span>, data <span class="op">=</span> <span class="va">group_means</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-cond-mixed-phosphate" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cond-mixed-phosphate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: <a href="./joint-conditional.html#def-cond-density">Conditional densities</a> of phosphate level, with <a href="./expectation.html#def-expectation">means</a> (dashed)
-</figcaption><div aria-describedby="fig-cond-mixed-phosphate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="expectation_files/figure-html/cond-mixed-phosphate-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Conditional densities of phosphate level, with means (dashed)"><img src="expectation_files/figure-html/cond-mixed-phosphate-plot-1.png" class="img-fluid figure-img" alt="Two overlapping bell curves, one per group, each with a dashed vertical line at its mean. The hyperinsulinemic obese curve sits farther right." width="672"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-56-contents" aria-controls="callout-56" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-cond-mixed-senility" class="quarto-xref">Example&nbsp;17</a> (Conditional expectation of a discrete variable given a continuous one)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-56" class="callout-56-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-cond-mixed-senility" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (Conditional expectation of a discrete variable given a continuous one)</strong></span> The <code>senility</code> dataset in the <code>dobson</code> package (<span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[8]</a></span>, Table 7.8) records, for 54 elderly people, a WAIS (Wechsler Adult Intelligence Scale) score and whether symptoms of senility were present. Let <span class="math inline">\(X\)</span> be WAIS score and <span class="math inline">\(Y\)</span> indicate senility symptoms.</p>
-<div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">senility_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">s</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="fu">dobson</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/dobson/man/senility.html">senility</a></span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
-<span><span class="va">senility_coefs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">senility_fit</span><span class="op">)</span></span>
-<span><span class="va">b0</span> <span class="op">&lt;-</span> <span class="va">senility_coefs</span><span class="op">[[</span><span class="st">"(Intercept)"</span><span class="op">]</span><span class="op">]</span></span>
-<span><span class="va">b1</span> <span class="op">&lt;-</span> <span class="va">senility_coefs</span><span class="op">[[</span><span class="st">"x"</span><span class="op">]</span><span class="op">]</span></span>
-<span><span class="fu">pander</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/pander/man/pander.html">pander</a></span><span class="op">(</span><span class="va">senility_coefs</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="callout callout-style-simple callout-tbl no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<div id="tbl-senility-coefs" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-senility-coefs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Fitted coefficients for senility symptoms by WAIS score
-</figcaption><div aria-describedby="tbl-senility-coefs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output-display">
-<table class="cell caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 19%">
-<col style="width: 13%">
-</colgroup>
-<thead><tr class="header">
-<th style="text-align: center;">(Intercept)</th>
-<th style="text-align: center;">x</th>
-</tr></thead>
-<tbody><tr class="odd">
-<td style="text-align: center;">2.404</td>
-<td style="text-align: center;">-0.3235</td>
-</tr></tbody>
-</table>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-<p>Modeling <span class="math inline">\({{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}}\)</span> with the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression" class="cross-site-xref">logistic regression</a>:</p>
-<p><span id="eq-cond-mixed-senility-logit"><span class="math display">\[\operatorname{logit}{{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}} = 2.4040 - 0.3235\, x \tag{24}\]</span></span></p>
-<p>By the <a href="./random-variables.html#def-discrete-rv">discrete</a> case of <a href="#cor-cond-expectation-pmf-pdf" class="quarto-xref">Corollary&nbsp;3</a>, since <span class="math inline">\(Y\)</span> given <span class="math inline">\(X= x\)</span> is <a href="./random-variables.html#def-bernoulli">Bernoulli</a>:</p>
-<p><span id="eq-cond-mixed-senility"><span class="math display">\[
-\begin{aligned}
-{{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}} &amp;= 0 \cdot{{\Pr\mathopen{}\left(Y= 0 \mid X= x\right)\mathclose{}}} + 1 \cdot{{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}}
-&amp;&amp; \text{(conditional expectation of a discrete } Y\text{)}
-\\&amp;= {{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}}
-&amp;&amp; \text{(simplify)}
-\\&amp;= \frac{1}{1 + \text{e}^{-(2.4040 - 0.3235\, x)}}
-&amp;&amp; \text{(invert the logit)}
-\end{aligned}
-\tag{25}\]</span></span></p>
-<div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">marked_scores</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span><span class="op">~</span><span class="va">x</span>, <span class="fl">10</span>, <span class="fl">15</span><span class="op">)</span></span>
-<span><span class="va">marked_probs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span></span>
-<span>  <span class="va">senility_fit</span>,</span>
-<span>  newdata <span class="op">=</span> <span class="va">marked_scores</span>,</span>
-<span>  type <span class="op">=</span> <span class="st">"response"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">senility_p10</span> <span class="op">&lt;-</span> <span class="va">marked_probs</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
-<span><span class="va">senility_p15</span> <span class="op">&lt;-</span> <span class="va">marked_probs</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<p>At <span class="math inline">\(x= 10\)</span>: <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X= 10\right]\mathclose{}}} = 0.3\)</span>. At <span class="math inline">\(x= 15\)</span>: <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X= 15\right]\mathclose{}}} = 0.08\)</span> — a lower WAIS score is associated with higher predicted probability of senility symptoms.</p>
-<p><a href="#fig-cond-mixed-senility" class="quarto-xref">Figure&nbsp;4</a> plots this <a href="#def-cond-expectation">conditional expectation</a> as a function of the WAIS score.</p>
-<div class="callout callout-style-simple callout-fig no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">score_min</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="fu">dobson</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/dobson/man/senility.html">senility</a></span><span class="op">[[</span><span class="st">"x"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="va">score_max</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu">dobson</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/dobson/man/senility.html">senility</a></span><span class="op">[[</span><span class="st">"x"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="va">score_grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="va">score_min</span>, <span class="va">score_max</span>, length.out <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
-<span><span class="va">wais</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">score_grid</span><span class="op">)</span></span>
-<span><span class="va">fitted_prob</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">senility_fit</span>, newdata <span class="op">=</span> <span class="va">wais</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span>
-<span><span class="va">fitted_curve</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  `WAIS score x` <span class="op">=</span> <span class="va">wais</span><span class="op">[[</span><span class="st">"x"</span><span class="op">]</span><span class="op">]</span>,</span>
-<span>  `Probability of symptoms, P(Y = 1 | X = x)` <span class="op">=</span> <span class="va">fitted_prob</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">observed</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span></span>
-<span>  <span class="fu">dobson</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/dobson/man/senility.html">senility</a></span>,</span>
-<span>  `WAIS score x` <span class="op">=</span> <span class="va">x</span>,</span>
-<span>  `Probability of symptoms, P(Y = 1 | X = x)` <span class="op">=</span> <span class="va">s</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">marked</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">`WAIS score x`</span>, <span class="op">~</span><span class="va">`Probability of symptoms, P(Y = 1 | X = x)`</span>,</span>
-<span>  <span class="fl">10</span>, <span class="va">senility_p10</span>,</span>
-<span>  <span class="fl">15</span>, <span class="va">senility_p15</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">fitted_curve</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
-<span>    x <span class="op">=</span> <span class="va">`WAIS score x`</span>,</span>
-<span>    y <span class="op">=</span> <span class="va">`Probability of symptoms, P(Y = 1 | X = x)`</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">observed</span>, alpha <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">marked</span>, shape <span class="op">=</span> <span class="fl">18</span>, size <span class="op">=</span> <span class="fl">5</span>, color <span class="op">=</span> <span class="st">"#D55E00"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-cond-mixed-senility" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cond-mixed-senility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Fitted <a href="./probability-basics.html#def-probability">probability</a> of senility symptoms by WAIS score
-</figcaption><div aria-describedby="fig-cond-mixed-senility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="expectation_files/figure-html/cond-mixed-senility-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Fitted probability of senility symptoms by WAIS score"><img src="expectation_files/figure-html/cond-mixed-senility-plot-1.png" class="img-fluid figure-img" alt="A falling S-shaped curve over the observed responses, which sit at 0 or 1, with the points at WAIS scores 10 and 15 marked on the curve." width="672"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- check-literal-math-letters: ignore-file: X and Y are the general random variables this definition is stated for -->
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-57-contents" aria-controls="callout-57" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-cond-expectation-function" class="quarto-xref">Definition&nbsp;5</a> (Conditional expectation function)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-57" class="callout-57-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-cond-expectation-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Conditional expectation function)</strong></span> <span class="callouty-title-only"></span></p>
-<!-- wiktionary-link: allow: the article cited here defines this function; the entry for a function in general does not -->
-<p>The <strong>conditional expectation function</strong> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(\mu_{Y \mid X}\)</span> whose value at each <span class="math inline">\(x\)</span> is the <a href="#def-cond-expectation">conditional expectation of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span></a> <span class="citation" data-cites="wikipedia_conditional_expectation"><a href="#ref-wikipedia_conditional_expectation" role="doc-biblioref">[7]</a></span>:</p>
-<p><span id="eq-cond-expectation-function"><span class="math display">\[
-{\mu_{Y \mid X}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}.
-\tag{26}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<!-- check-literal-math-letters: ignore-file: X and Y are the gestational age and birthweight that the birthweight example names, and x is a value of X -->
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-58-contents" aria-controls="callout-58" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-cond-expectation-function" class="quarto-xref">Example&nbsp;18</a> (The conditional expectation function of the birthweight model)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-58" class="callout-58-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-cond-expectation-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (The conditional expectation function of the birthweight model)</strong></span> Continuing the <a href="./joint-conditional.html#exm-cond-pdf">birthweight example</a> and <a href="#exm-cond-expectation" class="quarto-xref">Example&nbsp;15</a>, <span class="math inline">\((X, Y)\)</span> (gestational age, birthweight) is modeled as bivariate normal. The general form of the <a href="#def-cond-expectation-function">conditional mean</a> derived in the <a href="./joint-conditional.html#exm-cond-pdf">birthweight example</a>, evaluated at an arbitrary <span class="math inline">\(x\)</span> instead of just <span class="math inline">\(x=40\)</span>, gives the conditional expectation function directly:</p>
-<p><span id="eq-exm-cond-expectation-function"><span class="math display">\[
-\begin{aligned}
-{\mu_{Y \mid X}\mathopen{}\left(x\right)\mathclose{}} &amp;= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
-\\&amp;= -1484.9846 + 115.5283\, x
-\end{aligned}
-\tag{27}\]</span></span></p>
-<p>which is exactly the fitted regression line (the general algebraic identity <span class="math inline">\(\mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X) = \mathopen{}\left(\mu_Y - \rho\frac{\sigma_Y}{\sigma_X}\mu_X\right)\mathclose{} + \rho\frac{\sigma_Y}{\sigma_X}x\)</span> is what makes the bivariate-normal conditional mean linear in <span class="math inline">\(x\)</span>). As a check, evaluating at <span class="math inline">\(x = 40\)</span> recovers <a href="#exm-cond-expectation" class="quarto-xref">Example&nbsp;15</a>’s result:</p>
-<p><span id="eq-exm-cond-expectation-function-check"><span class="math display">\[
-{\mu_{Y \mid X}\mathopen{}\left(40\right)\mathclose{}} = -1484.9846 + 115.5283 \times 40 = 3136.15 \text{ g}
-\tag{28}\]</span></span></p>
-<p><a href="#fig-cond-expectation-function" class="quarto-xref">Figure&nbsp;5</a> plots this <a href="#def-cond-expectation-function">conditional expectation function</a> over the data.</p>
-<div class="callout callout-style-simple callout-fig no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">observed</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  `gestational age x (weeks)` <span class="op">=</span> <span class="va">ga</span>,</span>
-<span>  `birthweight y (g)` <span class="op">=</span> <span class="va">wt</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">observed</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">`gestational age x (weeks)`</span>, y <span class="op">=</span> <span class="va">`birthweight y (g)`</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_abline</a></span><span class="op">(</span>intercept <span class="op">=</span> <span class="va">intercept</span>, slope <span class="op">=</span> <span class="va">beta</span>, color <span class="op">=</span> <span class="st">"#0072B2"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/annotate.html">annotate</a></span><span class="op">(</span></span>
-<span>    <span class="st">"point"</span>,</span>
-<span>    x <span class="op">=</span> <span class="va">x0</span>, y <span class="op">=</span> <span class="va">cond_mean</span>,</span>
-<span>    shape <span class="op">=</span> <span class="fl">18</span>, size <span class="op">=</span> <span class="fl">5</span>, color <span class="op">=</span> <span class="st">"#D55E00"</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-cond-expectation-function" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cond-expectation-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: <a href="./expectation.html#def-cond-expectation-function">Conditional expectation function</a> of birthweight, over the data
-</figcaption><div aria-describedby="fig-cond-expectation-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="expectation_files/figure-html/cond-expectation-function-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Conditional expectation function of birthweight, over the data"><img src="expectation_files/figure-html/cond-expectation-function-plot-1.png" class="img-fluid figure-img" alt="Scatter plot of birthweight against gestational age with a rising straight line through the points and one marked point on the line at 40 weeks." width="672"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- check-literal-math-letters: ignore-file: X and Y are the general random variables this definition is stated for -->
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-59-contents" aria-controls="callout-59" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-cond-expectation-rv" class="quarto-xref">Definition&nbsp;6</a> (Conditional expectation of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span>)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-59" class="callout-59-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-cond-expectation-rv" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Conditional expectation of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span>)</strong></span> The <strong>conditional expectation of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span></strong> is the <a href="./random-variables.html#def-random-variable">random variable</a> obtained by evaluating the <a href="#def-cond-expectation-function">conditional expectation function</a> <span class="math inline">\(\mu_{Y \mid X}\)</span> at <span class="math inline">\(X\)</span> <span class="citation" data-cites="wikipedia_conditional_expectation"><a href="#ref-wikipedia_conditional_expectation" role="doc-biblioref">[7]</a></span>. <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denotes</a> this random variable:</p>
-<p><span id="eq-def-cond-expectation-rv"><span class="math display">\[
-{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \stackrel{\text{def}}{=}{\mu_{Y \mid X}\mathopen{}\left(X\right)\mathclose{}}.
-\tag{29}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<!-- check-literal-math-letters: ignore-file: X and Y are the gestational age and birthweight that the birthweight example names -->
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-60-contents" aria-controls="callout-60" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-cond-expectation-rv" class="quarto-xref">Example&nbsp;19</a> (The conditional expectation of birthweight given gestational age)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-60" class="callout-60-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-cond-expectation-rv" class="theorem example">
-<p><span class="theorem-title"><strong>Example 19 (The conditional expectation of birthweight given gestational age)</strong></span> Evaluating the <a href="#def-cond-expectation-function">conditional expectation function</a> of <a href="#exm-cond-expectation-function" class="quarto-xref">Example&nbsp;18</a> at the gestational age <span class="math inline">\(X\)</span> gives the <a href="#def-cond-expectation-rv">conditional expectation of birthweight given gestational age</a>:</p>
-<p><span id="eq-exm-cond-expectation-rv"><span class="math display">\[
-{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} = -1484.9846 + 115.5283\, X,
-\tag{30}\]</span></span></p>
-<p>a <a href="./random-variables.html#def-random-variable">random variable</a> whose value depends on which baby’s gestational age we observe. At the 24 observed gestational ages, its <a href="./random-variables.html#def-realization">realizations</a> run from 2559 g to 3367 g, while the observed birthweights run from 2412 g to 3473 g. <a href="#fig-cond-expectation-rv" class="quarto-xref">Figure&nbsp;6</a> plots both.</p>
-<div class="callout callout-style-simple callout-fig no-icon">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">baby</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_along</a></span><span class="op">(</span><span class="va">ga</span><span class="op">)</span></span>
-<span><span class="va">cond_means</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  baby <span class="op">=</span> <span class="va">baby</span>,</span>
-<span>  `gestational age (weeks)` <span class="op">=</span> <span class="va">ga</span>,</span>
-<span>  `birthweight (g)` <span class="op">=</span> <span class="va">cond_mean_obs</span>,</span>
-<span>  quantity <span class="op">=</span> <span class="st">"E[Y | X]"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">birthweights</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  baby <span class="op">=</span> <span class="va">baby</span>,</span>
-<span>  `gestational age (weeks)` <span class="op">=</span> <span class="va">ga</span>,</span>
-<span>  `birthweight (g)` <span class="op">=</span> <span class="va">wt</span>,</span>
-<span>  quantity <span class="op">=</span> <span class="st">"Y"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">values</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="va">cond_means</span>, <span class="va">birthweights</span><span class="op">)</span></span>
-<span><span class="va">quantity_colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>`E[Y | X]` <span class="op">=</span> <span class="st">"#0072B2"</span>, Y <span class="op">=</span> <span class="st">"#D55E00"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">values</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
-<span>    x <span class="op">=</span> <span class="va">`gestational age (weeks)`</span>,</span>
-<span>    y <span class="op">=</span> <span class="va">`birthweight (g)`</span>,</span>
-<span>    color <span class="op">=</span> <span class="va">quantity</span>,</span>
-<span>    group <span class="op">=</span> <span class="va">baby</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"gray70"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_color_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">quantity_colors</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-cond-expectation-rv" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cond-expectation-rv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: <a href="./random-variables.html#def-realization">Realizations</a> of the <a href="#def-cond-expectation-rv">conditional expectation of birthweight given gestational age</a>, and the observed birthweights, against gestational age. A gray segment joins each baby’s birthweight to the realization at its gestational age.
-</figcaption><div aria-describedby="fig-cond-expectation-rv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="expectation_files/figure-html/cond-expectation-rv-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Realizations of the conditional expectation of birthweight given gestational age, and the observed birthweights, against gestational age. A gray segment joins each baby’s birthweight to the realization at its gestational age."><img src="expectation_files/figure-html/cond-expectation-rv-plot-1.png" class="img-fluid figure-img" alt="Scatter plot of birthweight in grams against gestational age in weeks. Each baby has two points at its gestational age: its observed birthweight, and the conditional mean birthweight, which lies on a rising straight line. A gray vertical segment joins each pair." width="672"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-61-contents" aria-controls="callout-61" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-cond-expectation-general" class="quarto-xref">Definition&nbsp;7</a> (Conditional expectation of a function of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-61" class="callout-61-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-cond-expectation-general" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Conditional expectation of a function of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>)</strong></span> <span class="callouty-title-only"></span></p>
-<!-- local-definition-ok: the conditional expectation of a function h(X, Y); def-cond-expectation is the case h(x, y) = y -->
-<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be <a href="./joint-conditional.html#def-jointly-distributed">jointly distributed random variables</a>, <span class="math inline">\(h\)</span> a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> of two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument">arguments</a>, and <span class="math inline">\(x\)</span> a value at which the <a href="./joint-conditional.html#def-cond-distribution">conditional distribution</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is defined. The <strong>conditional expectation</strong> of <span class="math inline">\(h(X, Y)\)</span> given <span class="math inline">\(X = x\)</span> is the <a href="./joint-conditional.html#def-cond-distribution-integral">integral of <span class="math inline">\(h(x, y)\)</span> against the conditional distribution</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span>:</p>
-<p><span id="eq-cond-expectation-general"><span class="math display">\[{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} h(x, y) \, \Pr(Y \in dy \mid X = x) \tag{31}\]</span></span></p>
-<p>when this integral <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable">converges absolutely</a>. Evaluating this function of <span class="math inline">\(x\)</span> at <span class="math inline">\(X\)</span> gives the random variable <span class="math inline">\({\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-62-contents" aria-controls="callout-62" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-cond-expectation-general" class="quarto-xref">Example&nbsp;20</a> (The second flip, given the first)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-62" class="callout-62-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-cond-expectation-general" class="theorem example">
-<p><span class="theorem-title"><strong>Example 20 (The second flip, given the first)</strong></span> <span class="callouty-title-only"></span></p>
-<!-- no-figure: one conditional expectation of a two-valued variable -->
-<p>In the <a href="./joint-conditional.html#exm-joint-pmf">joint PMF of two coin flips</a>, write <span class="math inline">\(X\)</span> for the first flip and <span class="math inline">\(Y\)</span> for the total number of heads. Given <span class="math inline">\(X = 1\)</span>, <span class="math inline">\(Y\)</span> is <span class="math inline">\(1\)</span> or <span class="math inline">\(2\)</span> with conditional probability <span class="math inline">\(1/2\)</span> each, and <span class="math inline">\(Y - X\)</span> is the second flip. With <span class="math inline">\(h(x, y) = (y - x)^2\)</span>, <a href="#def-cond-expectation-general" class="quarto-xref">Definition&nbsp;7</a> and <a href="./joint-conditional.html#thm-cond-distribution-integral">the integral against the conditional density</a>, with <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a>, under which an integral is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a>, give:</p>
-<p><span id="eq-cond-expectation-general-coins"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[(Y - X)^2 \mid X = 1\right]\mathclose{}}
-&amp;= (1 - 1)^2 \cdot\tfrac{1}{2} + (2 - 1)^2 \cdot\tfrac{1}{2}
-&amp;&amp; \text{(conditional expectation of a function, as a sum, with } x = 1 \text{)} \\
-&amp;= 0 + \tfrac{1}{2}
-&amp;&amp; \text{(evaluate each term)} \\
-&amp;= \tfrac{1}{2}
-&amp;&amp; \text{(add)}
-\end{aligned}
-\tag{32}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-cor callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-63-contents" aria-controls="callout-63" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Cor</span><a href="#cor-cond-expectation-general-y" class="quarto-xref">Corollary&nbsp;4</a> (With <span class="math inline">\(h(x, y) = y\)</span>, the general definition gives <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}\)</span>)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-63" class="callout-63-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="cor-cond-expectation-general-y" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 4 (With <span class="math inline">\(h(x, y) = y\)</span>, the general definition gives <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}\)</span>)</strong></span> For jointly distributed <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> and <span class="math inline">\(h(x, y) = y\)</span>, <a href="#def-cond-expectation-general" class="quarto-xref">Definition&nbsp;7</a> gives the conditional expectation of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> from <a href="#def-cond-expectation" class="quarto-xref">Definition&nbsp;3</a>:</p>
-<p><span id="eqn-ca9ee0ca" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-64-contents" aria-controls="callout-64" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-64" class="callout-64-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span id="eq-cond-expectation-general-y-proof"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
-&amp;= \int_{\mathcal{R}(Y)} h(x, y) \, \Pr(Y \in dy \mid X = x)
-&amp;&amp; \text{(conditional expectation of a function)} \\
-&amp;= \int_{\mathcal{R}(Y)} y \, \Pr(Y \in dy \mid X = x)
-&amp;&amp; \text{(} h(x, y) = y \text{)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}
-&amp;&amp; \text{(conditional expectation)}
-\end{aligned}
-\tag{33}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-65-contents" aria-controls="callout-65" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-cond-lotus" class="quarto-xref">Theorem&nbsp;6</a> (Conditional LOTUS, discrete case)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-65" class="callout-65-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-cond-lotus" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (Conditional LOTUS, discrete case)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be jointly distributed discrete random variables, <span class="math inline">\(h\)</span> a function of two arguments, <span class="math inline">\(W \stackrel{\text{def}}{=}h(X, Y)\)</span>, and <span class="math inline">\(x\)</span> a value that <span class="math inline">\(X\)</span> takes with positive <a href="./probability-basics.html#def-probability">probability</a>, that is, <span class="math inline">\(\mathbb{P}(X = x) &gt; 0\)</span>. Then <span class="math inline">\(W\)</span> is <a href="./random-variables.html#def-discrete-rv">discrete</a>, that is, the <a href="./random-variables.html#def-range">range of</a> <span class="math inline">\(W\)</span> is <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set">countable</a>:</p>
-<p><span id="eq-cond-lotus-discrete"><span class="math display">\[
-{\mathopen{}\left|\mathcal{R}(W)\right|\mathclose{}} \le {\mathopen{}\left|{\mathbb{Z}_{&gt; 0}}\right|\mathclose{}}
-\tag{34}\]</span></span></p>
-<p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> for <span class="math inline">\({{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}\)</span> in the discrete case of <a href="#cor-cond-expectation-pmf-pdf" class="quarto-xref">Corollary&nbsp;3</a> <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable">converges absolutely</a> exactly when the sum for <span class="math inline">\({{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}\)</span> that <a href="#def-cond-expectation-general" class="quarto-xref">Definition&nbsp;7</a> gives, with <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a> as the reference <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measure</a> for <span class="math inline">\(Y\)</span>, converges absolutely:</p>
-<p><span id="eq-cond-lotus-abs-conv"><span class="math display">\[
-\sum_{w \in \mathcal{R}(W)} \mathopen{}\left|w\right|\mathclose{} \cdot\mathbb{P}(W = w \mid X = x) &lt; \infty
-\iff
-\sum_{y \in \mathcal{R}(Y)} \mathopen{}\left|h(x, y)\right|\mathclose{} \cdot\mathbb{P}(Y = y \mid X = x) &lt; \infty
-\tag{35}\]</span></span></p>
-<p>When both sums <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable">converge absolutely</a>, <span class="math inline">\({{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}\)</span> from <a href="#def-cond-expectation-general" class="quarto-xref">Definition&nbsp;7</a> equals <span class="math inline">\({{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}\)</span> from <a href="#def-cond-expectation" class="quarto-xref">Definition&nbsp;3</a>: <!-- check-term-links: allow: equality of numbers, not the matrix-equality term --></p>
-<p><span id="eq-cond-lotus"><span class="math display">\[
-\sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
-= \sum_{w \in \mathcal{R}(W)} w \cdot\mathbb{P}(W = w \mid X = x)
-\tag{36}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-66-contents" aria-controls="callout-66" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-66" class="callout-66-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(W\)</span> is discrete because its range is contained in <span class="math inline">\({\mathopen{}\left\{h(u, y) : u \in \mathcal{R}(X),\, y \in \mathcal{R}(Y)\right\}\mathclose{}}\)</span>, which is countable. For each <span class="math inline">\(w \in \mathcal{R}(W)\)</span>, the event <span class="math inline">\({\mathopen{}\left\{X = x,\, W = w\right\}\mathclose{}}\)</span> is the disjoint union of the events <span class="math inline">\({\mathopen{}\left\{X = x,\, Y = y\right\}\mathclose{}}\)</span> over the values <span class="math inline">\(y \in \mathcal{R}(Y)\)</span> with <span class="math inline">\(h(x, y) = w\)</span>, so:</p>
-<p><span id="eqn-8e95f880" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbb{P}(W = w \mid X = x)
-&amp;= \frac{\mathbb{P}(X = x,\, W = w)}{\mathbb{P}(X = x)}
-&amp;&amp; \text{(conditional PMF of } W \text{)} \\
-&amp;= \frac{1}{\mathbb{P}(X = x)} \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} \mathbb{P}(X = x,\, Y = y)
-&amp;&amp; \text{(countable additivity over the disjoint events } {\mathopen{}\left\{X = x,\, Y = y\right\}\mathclose{}} \text{)} \\
-&amp;= \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} \mathbb{P}(Y = y \mid X = x)
-&amp;&amp; \text{(divide each term; conditional PMF of } Y \text{)}
-\end{aligned}
-\]</span></span></p>
-<p>Every <span class="math inline">\(y \in \mathcal{R}(Y)\)</span> with <span class="math inline">\(\mathbb{P}(Y = y \mid X = x) &gt; 0\)</span> has <span class="math inline">\(h(x, y) \in \mathcal{R}(W)\)</span>, because some outcome has <span class="math inline">\(X = x\)</span> and <span class="math inline">\(Y = y\)</span>, and <span class="math inline">\(W = h(x, y)\)</span> there; the other values of <span class="math inline">\(y\)</span> contribute terms equal to <span class="math inline">\(0\)</span>. So the groups <span class="math inline">\({\mathopen{}\left\{y \in \mathcal{R}(Y) : h(x, y) = w\right\}\mathclose{}}\)</span>, over <span class="math inline">\(w \in \mathcal{R}(W)\)</span>, contain every <span class="math inline">\(y\)</span> with a non-zero term, each exactly once:</p>
-<p><span id="eq-cond-lotus-proof"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}
-&amp;= \sum_{w \in \mathcal{R}(W)} w \cdot\mathbb{P}(W = w \mid X = x)
-&amp;&amp; \text{(conditional expectation of a discrete } W \text{)} \\
-&amp;= \sum_{w \in \mathcal{R}(W)} w \cdot\sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} \mathbb{P}(Y = y \mid X = x)
-&amp;&amp; \text{(the display above)} \\
-&amp;= \sum_{w \in \mathcal{R}(W)} \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} w \cdot\mathbb{P}(Y = y \mid X = x)
-&amp;&amp; \text{(distribute } w \text{ into the inner sum)} \\
-&amp;= \sum_{w \in \mathcal{R}(W)} \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
-&amp;&amp; \text{(} w = h(x, y) \text{ for every term of the inner sum)} \\
-&amp;= \sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
-&amp;&amp; \text{(the groups contain every non-zero term once)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
-&amp;&amp; \text{(conditional expectation of a function, as a sum against counting measure)}
-\end{aligned}
-\tag{37}\]</span></span></p>
-<p>The same steps with <span class="math inline">\(\mathopen{}\left|w\right|\mathclose{}\)</span> and <span class="math inline">\(\mathopen{}\left|h(x, y)\right|\mathclose{}\)</span> in place of <span class="math inline">\(w\)</span> and <span class="math inline">\(h(x, y)\)</span> regroup a sum of non-negative terms, which is valid whether or not it converges, so one sum converges absolutely exactly when the other does, and then the regrouping above is valid too.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-67-contents" aria-controls="callout-67" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Remark</span>Remark
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-67" class="callout-67-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div class="proof remark">
-<p><span class="proof-title"><em>Remark</em>. </span><a href="#def-cond-expectation-general" class="quarto-xref">Definition&nbsp;7</a> is the conditional version of <a href="#thm-lotus">LOTUS</a>: for discrete <span class="math inline">\(X\)</span>, it is LOTUS applied under the probability measure <span class="math inline">\(\Pr(\cdot \mid X = x)\)</span>, and by <a href="#thm-cond-lotus" class="quarto-xref">Theorem&nbsp;6</a>, results about <span class="math inline">\({\mathbb{E}\mathopen{}\left[W \mid X\right]\mathclose{}}\)</span> apply to it. <span class="math inline">\(Y\)</span> can also be a pair <span class="math inline">\((Y, Z)\)</span>, with the sum or integral taken over both.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-68-contents" aria-controls="callout-68" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-cond-linearity" class="quarto-xref">Theorem&nbsp;7</a> (Linearity of conditional expectation)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-68" class="callout-68-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-cond-linearity" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (Linearity of conditional expectation)</strong></span> For jointly distributed <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, functions <span class="math inline">\(h_1\)</span> and <span class="math inline">\(h_2\)</span> whose conditional expectations given <span class="math inline">\(X = x\)</span> are defined, and constants <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>:</p>
-<p><span id="eqn-de3fce33" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[a h_1(X, Y) + b h_2(X, Y) \mid X = x\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X = x\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X = x\right]\mathclose{}}\]</span></span></p>
-<p>Evaluating both sides at <span class="math inline">\(X\)</span> gives <span class="math inline">\({\mathbb{E}\mathopen{}\left[a h_1(X, Y) + b h_2(X, Y) \mid X\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X\right]\mathclose{}}\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-69-contents" aria-controls="callout-69" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-69" class="callout-69-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>For discrete <span class="math inline">\(Y\)</span>:</p>
-<p><span id="eq-cond-linearity-proof"><span class="math display">\[
-\begin{aligned}
-&amp;{\mathbb{E}\mathopen{}\left[a h_1(X, Y) + b h_2(X, Y) \mid X = x\right]\mathclose{}}
-\\&amp;= \sum_{y \in \mathcal{R}(Y)} \mathopen{}\left(a h_1(x, y) + b h_2(x, y)\right)\mathclose{} \cdot\mathbb{P}(Y = y \mid X = x)
-&amp;&amp; \text{(conditional expectation of a function; an integral against counting measure is a sum)} \\
-&amp;= a \sum_{y \in \mathcal{R}(Y)} h_1(x, y) \cdot\mathbb{P}(Y = y \mid X = x) + b \sum_{y \in \mathcal{R}(Y)} h_2(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
-&amp;&amp; \text{(distribute the sum over the terms; factor out the constants)} \\
-&amp;= a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X = x\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X = x\right]\mathclose{}}
-&amp;&amp; \text{(conditional expectation of a function; an integral against counting measure is a sum)}
-\end{aligned}
-\tag{38}\]</span></span></p>
-<p>Splitting the sum is valid because both sums converge absolutely. For continuous <span class="math inline">\(Y\)</span>, the same steps hold with integrals over <span class="math inline">\(y\)</span> in place of the sums, by linearity of the integral: unlike <a href="#thm-linearity-expectation" class="quarto-xref">Theorem&nbsp;4</a>, only one variable, <span class="math inline">\(y\)</span>, is integrated, against one conditional density.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-70-contents" aria-controls="callout-70" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-cond-linearity" class="quarto-xref">Example&nbsp;21</a> (Linearity, given the first flip)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-70" class="callout-70-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-cond-linearity" class="theorem example">
-<p><span class="theorem-title"><strong>Example 21 (Linearity, given the first flip)</strong></span> Continuing <a href="#exm-cond-expectation-general" class="quarto-xref">Example&nbsp;20</a>, given <span class="math inline">\(X = 1\)</span>, <span class="math inline">\(Y\)</span> is <span class="math inline">\(1\)</span> or <span class="math inline">\(2\)</span> with probability <span class="math inline">\(1/2\)</span> each, so <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 3/2\)</span> and</p>
-<p><span id="eqn-709fe687" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[Y^2 \mid X = 1\right]\mathclose{}} &amp;= (1 + 4)/2 \\
-&amp;= 5/2.
-\end{aligned}
-\]</span></span></p>
-<p>By <a href="#thm-cond-linearity" class="quarto-xref">Theorem&nbsp;7</a> with</p>
-<p><span id="eqn-3bf20bf3" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-a &amp;= b \\
-&amp;= 1:
-\end{aligned}
-\]</span></span></p>
-<p><span id="eqn-01ae7d4b" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[Y + Y^2 \mid X = 1\right]\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[Y^2 \mid X = 1\right]\mathclose{}}
-&amp;&amp; \text{(linearity of conditional expectation)} \\
-&amp;= \tfrac{3}{2} + \tfrac{5}{2}
-&amp;&amp; \text{(substitute)} \\
-&amp;= 4
-&amp;&amp; \text{(add)}
-\end{aligned}
-\]</span></span></p>
-<p>As a check, directly:</p>
-<p><span id="eqn-8838fa89" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-(1 + 1) \cdot\tfrac{1}{2} + (2 + 4) \cdot\tfrac{1}{2} &amp;= 1 + 3 \\
-&amp;= 4.
-\end{aligned}
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-71-contents" aria-controls="callout-71" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-cond-pull-out" class="quarto-xref">Theorem&nbsp;8</a> (A function of <span class="math inline">\(X\)</span> factors out of a conditional expectation given <span class="math inline">\(X\)</span>)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-71" class="callout-71-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-cond-pull-out" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 8 (A function of <span class="math inline">\(X\)</span> factors out of a conditional expectation given <span class="math inline">\(X\)</span>)</strong></span> For jointly distributed <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, a function <span class="math inline">\(g\)</span> of one argument, and a function <span class="math inline">\(h\)</span> of two arguments whose conditional expectation given <span class="math inline">\(X = x\)</span> is defined:</p>
-<p><span id="eqn-15407fb8" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[g(X)\,h(X, Y) \mid X = x\right]\mathclose{}} = g(x) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}\]</span></span></p>
-<p>Evaluating both sides at <span class="math inline">\(X\)</span> gives <span class="math inline">\({\mathbb{E}\mathopen{}\left[g(X)\,h(X, Y) \mid X\right]\mathclose{}} = g(X) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}\)</span>. In particular, taking <span class="math inline">\(h = 1\)</span> gives <span class="math inline">\({\mathbb{E}\mathopen{}\left[g(X) \mid X\right]\mathclose{}} = g(X)\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-72-contents" aria-controls="callout-72" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-72" class="callout-72-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>For discrete <span class="math inline">\(Y\)</span>:</p>
-<p><span id="eq-cond-pull-out-proof"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[g(X)\,h(X, Y) \mid X = x\right]\mathclose{}}
-&amp;= \sum_{y \in \mathcal{R}(Y)} g(x)\,h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
-&amp;&amp; \text{(conditional expectation of a function; an integral against counting measure is a sum)} \\
-&amp;= g(x) \sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
-&amp;&amp; \text{(} g(x) \text{ does not depend on } y \text{)} \\
-&amp;= g(x) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
-&amp;&amp; \text{(conditional expectation of a function; an integral against counting measure is a sum)}
-\end{aligned}
-\tag{39}\]</span></span></p>
-<p>For <span class="math inline">\(h = 1\)</span>, the remaining sum is <span class="math inline">\(\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(Y = y \mid X = x) = 1\)</span>:</p>
-<p><span id="eqn-0fdaed5c" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(Y = y \mid X = x)
-&amp;= \sum_{y \in \mathcal{R}(Y)} \frac{\mathbb{P}(X = x,\, Y = y)}{\mathbb{P}(X = x)}
-&amp;&amp; \text{(definition of the conditional PMF)} \\
-&amp;= \frac{\mathbb{P}(X = x)}{\mathbb{P}(X = x)}
-&amp;&amp; \text{(marginal PMF from a joint PMF)} \\
-&amp;= 1
-&amp;&amp; \text{(divide)}
-\end{aligned}
-\]</span></span></p>
-<p>For continuous <span class="math inline">\(Y\)</span>, the same steps hold with integrals over <span class="math inline">\(y\)</span> in place of the sums; the conditional density integrates to 1 by <a href="./joint-conditional.html#thm-marginal-density">the marginal density theorem</a> (or, in the mixed case, by <a href="./joint-conditional.html#def-joint-density-mass">the joint density-mass function’s</a> marginal identity).</p>
-</div>
-</div>
-</div>
-</div>
-<div class="notes callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-73-contents" aria-controls="callout-73" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Remark</span>Remark
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-73" class="callout-73-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div class="proof remark">
-<p><span class="proof-title"><em>Remark</em>. </span>This result is often summarized as “taking out what is known” (e.g., <span class="citation" data-cites="ross-probsim">Ross <a href="#ref-ross-probsim" role="doc-biblioref">[9]</a></span>, Section 5.6.4): given <span class="math inline">\(X = x\)</span>, any function of <span class="math inline">\(X\)</span> is the known constant <span class="math inline">\(g(x)\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-74-contents" aria-controls="callout-74" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-cond-pull-out" class="quarto-xref">Example&nbsp;22</a> (Taking out the first flip)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-74" class="callout-74-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-cond-pull-out" class="theorem example">
-<p><span class="theorem-title"><strong>Example 22 (Taking out the first flip)</strong></span> Continuing <a href="#exm-cond-linearity" class="quarto-xref">Example&nbsp;21</a>, with <span class="math inline">\(g(x) = x\)</span> and <span class="math inline">\(h(x, y) = y\)</span>:</p>
-<p><span id="eqn-1a2a5834" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[XY \mid X = 1\right]\mathclose{}}
-&amp;= 1 \cdot{\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}}
-&amp;&amp; \text{(a function of } X \text{ factors out)} \\
-&amp;= \tfrac{3}{2}
-&amp;&amp; \text{(substitute } {\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = \tfrac{3}{2} \text{)}
-\end{aligned}
-\]</span></span></p>
-<p>and</p>
-<p><span id="eqn-f07a29f2" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[XY \mid X = 0\right]\mathclose{}} &amp;= 0 \cdot{\mathbb{E}\mathopen{}\left[Y \mid X = 0\right]\mathclose{}} \\
-&amp;= 0.
-\end{aligned}
-\]</span></span></p>
-<p>As a check, given <span class="math inline">\(X = 1\)</span> the product <span class="math inline">\(XY\)</span> equals <span class="math inline">\(Y\)</span>, which is <span class="math inline">\(1\)</span> or <span class="math inline">\(2\)</span> with probability <span class="math inline">\(1/2\)</span> each.</p>
-</div>
-</div>
-</div>
-</div>
-</section><section id="further-reading" class="level1" data-number="5"><h1 data-number="5">
-<span class="header-section-number">5</span> Further reading</h1>
+</section><section id="further-reading" class="level1" data-number="4"><h1 data-number="4">
+<span class="header-section-number">4</span> Further reading</h1>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -3432,7 +2341,7 @@ a &amp;= b \\
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Lange’s textbook <span class="citation" data-cites="lange2024applied"><a href="#ref-lange2024applied" role="doc-biblioref">[10]</a></span> covers conditioning as a tool for computing <a href="#def-expectation">expectations</a> in Section 2.3 and tail <a href="./probability-basics.html#def-probability">probability</a> methods in Section 2.5. Evans and Rosenthal’s free textbook <span class="citation" data-cites="evans2010probability"><a href="#ref-evans2010probability" role="doc-biblioref">[11]</a></span> covers expectation in Chapter 3.</p>
+<p>Lange’s textbook <span class="citation" data-cites="lange2024applied"><a href="#ref-lange2024applied" role="doc-biblioref">[7]</a></span> covers conditioning as a tool for computing <a href="#def-expectation">expectations</a> in Section 2.3 and tail <a href="./probability-basics.html#def-probability">probability</a> methods in Section 2.5. Evans and Rosenthal’s free textbook <span class="citation" data-cites="evans2010probability"><a href="#ref-evans2010probability" role="doc-biblioref">[8]</a></span> covers expectation in Chapter 3.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -3452,11 +2361,6 @@ a &amp;= b \\
 <ul>
 <li><a href="#def-expectation"><span class="quarto-xref">Definition&nbsp;1</span> (Expectation, expected value, population mean)</a></li>
 <li><a href="#def-expectation-matrix"><span class="quarto-xref">Definition&nbsp;2</span> (Expectation of a random matrix)</a></li>
-<li><a href="#def-cond-expectation"><span class="quarto-xref">Definition&nbsp;3</span> (Conditional expectation)</a></li>
-<li><a href="#def-cond-mixed"><span class="quarto-xref">Definition&nbsp;4</span> (Conditional density: mixed case)</a></li>
-<li><a href="#def-cond-expectation-function"><span class="quarto-xref">Definition&nbsp;5</span> (Conditional expectation function)</a></li>
-<li><a href="#def-cond-expectation-rv"><span class="quarto-xref">Definition&nbsp;6</span> (Conditional expectation of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span>)</a></li>
-<li><a href="#def-cond-expectation-general"><span class="quarto-xref">Definition&nbsp;7</span> (Conditional expectation of a function of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>)</a></li>
 </ul></section><section id="references" class="level1 unnumbered"><h1 class="unnumbered">References</h1>
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-wikipedia_expected_value" class="csl-entry" role="listitem">
@@ -3487,26 +2391,12 @@ a &amp;= b \\
 <div class="csl-right-inline">Wikipedia contributors, <span>“Law of the unconscious statistician — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Law_of_the_unconscious_statistician">https://en.wikipedia.org/wiki/Law_of_the_unconscious_statistician</a>
 </div>
 </div>
-<div id="ref-wikipedia_conditional_expectation" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Conditional expectation — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Conditional_expectation">https://en.wikipedia.org/wiki/Conditional_expectation</a>
-</div>
-</div>
-<div id="ref-dobson4e" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
-<div class="csl-right-inline">A. J. Dobson and A. G. Barnett, <em>An introduction to generalized linear models</em>, 4th ed. CRC press, 2018. doi: <a href="https://doi.org/10.1201/9781315182780">10.1201/9781315182780</a>.</div>
-</div>
-<div id="ref-ross-probsim" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
-<div class="csl-right-inline">K. Ross, <span>“An introduction to probability and simulation.”</span> Bookdown, 2022. Available: <a href="https://bookdown.org/kevin_davisross/probsim-book/">https://bookdown.org/kevin_davisross/probsim-book/</a>
-</div>
-</div>
 <div id="ref-lange2024applied" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">K. Lange, <em>Applied probability</em>, 3rd ed. in Springer texts in statistics. Springer, 2024. doi: <a href="https://doi.org/10.1007/978-1-0716-4172-9">10.1007/978-1-0716-4172-9</a>.</div>
 </div>
 <div id="ref-evans2010probability" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">M. J. Evans and J. S. Rosenthal, <em>Probability and statistics: The science of uncertainty</em>, 2nd ed. Freeman, 2010. Available: <a href="https://utstat.utoronto.ca/mikevans/jeffrosenthal/">https://utstat.utoronto.ca/mikevans/jeffrosenthal/</a>
 </div>
 </div>
@@ -4800,159 +3690,138 @@ document.querySelectorAll("main table").forEach(function (t) {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./fubini-tonelli.html" class="pagination-link" aria-label="Fubini--Tonelli for expectations">
-        <span class="nav-page-text">Fubini–Tonelli for expectations</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./conditional-expectation.html" class="pagination-link" aria-label="Conditional expectation">
+        <span class="nav-page-text">Conditional expectation</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Expectation"</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="an">resources:</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">  - data/auto.csv</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: expectation-slides.html</span></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: expectation-handout.pdf</span></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: expectation.docx</span></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>[]{#sec-expectation}</span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="fu"># Defining expectation</span></span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the def-expectation div. --&gt;</span></span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_def-expectation.qmd &gt;}}</span>
-<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a><span class="fu"># The law of the unconscious statistician</span></span>
-<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the thm-lotus div. --&gt;</span></span>
-<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_thm-lotus.qmd &gt;}}</span>
-<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_rem-lotus.qmd &gt;}}</span>
-<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exm-lotus.qmd &gt;}}</span>
-<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exm-lotus-continuous.qmd &gt;}}</span>
-<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exr-expected-density.qmd &gt;}}</span>
-<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-47"><a href="#cb12-47" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sol-expected-density.qmd &gt;}}</span>
-<span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-49"><a href="#cb12-49" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-50"><a href="#cb12-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-51"><a href="#cb12-51" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exr-expected-density-uniform.qmd &gt;}}</span>
-<span id="cb12-52"><a href="#cb12-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-53"><a href="#cb12-53" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-54"><a href="#cb12-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-55"><a href="#cb12-55" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sol-expected-density-uniform.qmd &gt;}}</span>
-<span id="cb12-56"><a href="#cb12-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-57"><a href="#cb12-57" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-58"><a href="#cb12-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-59"><a href="#cb12-59" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exr-expected-density-normal.qmd &gt;}}</span>
-<span id="cb12-60"><a href="#cb12-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-61"><a href="#cb12-61" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-62"><a href="#cb12-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-63"><a href="#cb12-63" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sol-expected-density-normal.qmd &gt;}}</span>
-<span id="cb12-64"><a href="#cb12-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-65"><a href="#cb12-65" aria-hidden="true" tabindex="-1"></a><span class="fu"># Linearity of expectation</span></span>
-<span id="cb12-66"><a href="#cb12-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-67"><a href="#cb12-67" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the thm-linearity-expectation div. --&gt;</span></span>
-<span id="cb12-68"><a href="#cb12-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-69"><a href="#cb12-69" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_thm-linearity-expectation.qmd &gt;}}</span>
-<span id="cb12-70"><a href="#cb12-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-71"><a href="#cb12-71" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-72"><a href="#cb12-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-73"><a href="#cb12-73" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exm-linearity-expectation.qmd &gt;}}</span>
-<span id="cb12-74"><a href="#cb12-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-75"><a href="#cb12-75" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-76"><a href="#cb12-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-77"><a href="#cb12-77" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_cor-linearity-affine.qmd &gt;}}</span>
-<span id="cb12-78"><a href="#cb12-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-79"><a href="#cb12-79" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-80"><a href="#cb12-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-81"><a href="#cb12-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exm-linearity-affine.qmd &gt;}}</span>
-<span id="cb12-82"><a href="#cb12-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-83"><a href="#cb12-83" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-84"><a href="#cb12-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-85"><a href="#cb12-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_lem-linearity-finite-sum.qmd &gt;}}</span>
-<span id="cb12-86"><a href="#cb12-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-87"><a href="#cb12-87" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-88"><a href="#cb12-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-89"><a href="#cb12-89" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exm-linearity-finite-sum.qmd &gt;}}</span>
-<span id="cb12-90"><a href="#cb12-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-91"><a href="#cb12-91" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-92"><a href="#cb12-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-93"><a href="#cb12-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exr-linearity-use.qmd &gt;}}</span>
-<span id="cb12-94"><a href="#cb12-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-95"><a href="#cb12-95" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-96"><a href="#cb12-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-97"><a href="#cb12-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sol-linearity-use.qmd &gt;}}</span>
-<span id="cb12-98"><a href="#cb12-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-99"><a href="#cb12-99" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb12-100"><a href="#cb12-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-101"><a href="#cb12-101" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_thm-sample-mean-expectation.qmd &gt;}}</span>
-<span id="cb12-102"><a href="#cb12-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-103"><a href="#cb12-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-104"><a href="#cb12-104" aria-hidden="true" tabindex="-1"></a><span class="fu"># Conditional expectations</span></span>
-<span id="cb12-105"><a href="#cb12-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-106"><a href="#cb12-106" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- Keeps links to the former combined section's anchor working (rme appendix-redirects.html). --&gt;</span></span>
-<span id="cb12-107"><a href="#cb12-107" aria-hidden="true" tabindex="-1"></a>[]{#conditional-distributions-and-expectations}</span>
-<span id="cb12-108"><a href="#cb12-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-111"><a href="#cb12-111" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb12-112"><a href="#cb12-112" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb12-113"><a href="#cb12-113" aria-hidden="true" tabindex="-1"></a><span class="co">#| file: pds/_subfiles/def-cond-expectation/_vaccine-tab.R</span></span>
-<span id="cb12-114"><a href="#cb12-114" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-115"><a href="#cb12-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-118"><a href="#cb12-118" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb12-119"><a href="#cb12-119" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb12-120"><a href="#cb12-120" aria-hidden="true" tabindex="-1"></a><span class="co">#| file: pds/_subfiles/def-cond-expectation/_birthweight-bvn.R</span></span>
-<span id="cb12-121"><a href="#cb12-121" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-122"><a href="#cb12-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-123"><a href="#cb12-123" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the def-cond-expectation div. --&gt;</span></span>
-<span id="cb12-124"><a href="#cb12-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-125"><a href="#cb12-125" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_def-cond-expectation.qmd &gt;}}</span>
-<span id="cb12-126"><a href="#cb12-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-127"><a href="#cb12-127" aria-hidden="true" tabindex="-1"></a><span class="fu"># Further reading</span></span>
-<span id="cb12-128"><a href="#cb12-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-129"><a href="#cb12-129" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Another explanation"}</span>
-<span id="cb12-130"><a href="#cb12-130" aria-hidden="true" tabindex="-1"></a>Lange's textbook <span class="co">[</span><span class="ot">@lange2024applied</span><span class="co">]</span> covers conditioning as a tool for computing <span class="co">[</span><span class="ot">expectations</span><span class="co">](#def-expectation)</span></span>
-<span id="cb12-131"><a href="#cb12-131" aria-hidden="true" tabindex="-1"></a>in Section 2.3 and tail <span class="co">[</span><span class="ot">probability</span><span class="co">](probability-basics.qmd#def-probability)</span> methods in Section 2.5.</span>
-<span id="cb12-132"><a href="#cb12-132" aria-hidden="true" tabindex="-1"></a>Evans and Rosenthal's free textbook <span class="co">[</span><span class="ot">@evans2010probability</span><span class="co">]</span> covers expectation in Chapter 3.</span>
-<span id="cb12-133"><a href="#cb12-133" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb12-134"><a href="#cb12-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-135"><a href="#cb12-135" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Formal proofs"}</span>
-<span id="cb12-136"><a href="#cb12-136" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Mathlib</span><span class="co">](https://leanprover-community.github.io/)</span>,</span>
-<span id="cb12-137"><a href="#cb12-137" aria-hidden="true" tabindex="-1"></a>the library of formalized mathematics for the proof assistant <span class="co">[</span><span class="ot">Lean</span><span class="co">](https://lean-lang.org)</span>,</span>
-<span id="cb12-138"><a href="#cb12-138" aria-hidden="true" tabindex="-1"></a>states and proves results about <span class="co">[</span><span class="ot">expectation</span><span class="co">](#def-expectation)</span>,</span>
-<span id="cb12-139"><a href="#cb12-139" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">variance</span><span class="co">](variance-covariance.qmd#def-variance)</span></span>
-<span id="cb12-140"><a href="#cb12-140" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">independence</span><span class="co">](independence.qmd#def-indpt)</span>,</span>
-<span id="cb12-141"><a href="#cb12-141" aria-hidden="true" tabindex="-1"></a>and a computer checks every step.</span>
-<span id="cb12-142"><a href="#cb12-142" aria-hidden="true" tabindex="-1"></a>Its documentation lists them by topic,</span>
-<span id="cb12-143"><a href="#cb12-143" aria-hidden="true" tabindex="-1"></a>such as <span class="co">[</span><span class="ot">variance</span><span class="co">](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/Variance.html)</span></span>
-<span id="cb12-144"><a href="#cb12-144" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">independence</span><span class="co">](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Basic.html)</span>.</span>
-<span id="cb12-145"><a href="#cb12-145" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb12-146"><a href="#cb12-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-147"><a href="#cb12-147" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-148"><a href="#cb12-148" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
-<span id="cb12-149"><a href="#cb12-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-150"><a href="#cb12-150" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb12-151"><a href="#cb12-151" aria-hidden="true" tabindex="-1"></a>:::</span>
-</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Expectation"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="an">resources:</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">  - data/auto.csv</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: expectation-slides.html</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: expectation-handout.pdf</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: expectation.docx</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>[]{#sec-expectation}</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="fu"># Defining expectation</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the def-expectation div. --&gt;</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_def-expectation.qmd &gt;}}</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="fu"># The law of the unconscious statistician</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the thm-lotus div. --&gt;</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_thm-lotus.qmd &gt;}}</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_rem-lotus.qmd &gt;}}</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exm-lotus.qmd &gt;}}</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exm-lotus-continuous.qmd &gt;}}</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exr-expected-density.qmd &gt;}}</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sol-expected-density.qmd &gt;}}</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exr-expected-density-uniform.qmd &gt;}}</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sol-expected-density-uniform.qmd &gt;}}</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exr-expected-density-normal.qmd &gt;}}</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sol-expected-density-normal.qmd &gt;}}</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a><span class="fu"># Linearity of expectation</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the thm-linearity-expectation div. --&gt;</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_thm-linearity-expectation.qmd &gt;}}</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exm-linearity-expectation.qmd &gt;}}</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_cor-linearity-affine.qmd &gt;}}</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exm-linearity-affine.qmd &gt;}}</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_lem-linearity-finite-sum.qmd &gt;}}</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exm-linearity-finite-sum.qmd &gt;}}</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_exr-linearity-use.qmd &gt;}}</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sol-linearity-use.qmd &gt;}}</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_thm-sample-mean-expectation.qmd &gt;}}</span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a><span class="fu"># Further reading</span></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Another explanation"}</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>Lange's textbook <span class="co">[</span><span class="ot">@lange2024applied</span><span class="co">]</span> covers conditioning as a tool for computing <span class="co">[</span><span class="ot">expectations</span><span class="co">](#def-expectation)</span></span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>in Section 2.3 and tail <span class="co">[</span><span class="ot">probability</span><span class="co">](probability-basics.qmd#def-probability)</span> methods in Section 2.5.</span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>Evans and Rosenthal's free textbook <span class="co">[</span><span class="ot">@evans2010probability</span><span class="co">]</span> covers expectation in Chapter 3.</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Formal proofs"}</span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Mathlib</span><span class="co">](https://leanprover-community.github.io/)</span>,</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>the library of formalized mathematics for the proof assistant <span class="co">[</span><span class="ot">Lean</span><span class="co">](https://lean-lang.org)</span>,</span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>states and proves results about <span class="co">[</span><span class="ot">expectation</span><span class="co">](#def-expectation)</span>,</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">variance</span><span class="co">](variance-covariance.qmd#def-variance)</span></span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">independence</span><span class="co">](independence.qmd#def-indpt)</span>,</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>and a computer checks every step.</span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>Its documentation lists them by topic,</span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>such as <span class="co">[</span><span class="ot">variance</span><span class="co">](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/Variance.html)</span></span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">independence</span><span class="co">](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Basic.html)</span>.</span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">
@@ -4966,38 +3835,7 @@ document.querySelectorAll("main table").forEach(function (t) {
       &nbsp;
     </div>
   </div>
-</footer><script src="dependency-graph.js" defer=""></script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
+</footer><script src="dependency-graph.js" defer=""></script>
 
 
 </body></html>

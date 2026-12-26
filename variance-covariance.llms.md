@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 16:46:22 (PST)
+Last modified: 2026-12-25 17:52:50 (PST)
 
 # 1 Deviation, error, and noise
 
@@ -51,7 +51,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 > These notes prefer “[deviation](#def-deviation)” for the [deviation from the mean](#def-deviation-pop-mean), and keep “error” and “noise” for two narrower deviations:
 >
 > - An [estimation error](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error) is the deviation of an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from its [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand).
-> - The [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) is the deviation of an outcome from its mean given the covariates, the deviation from the [conditional expectation](expectation.llms.md#def-cond-expectation) in [Remark 1](#rem-conditional-marginal-noise).
+> - The [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) is the deviation of an outcome from its mean given the covariates, the deviation from the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) in [Remark 1](#rem-conditional-marginal-noise).
 >
 > The Morrison Lab’s regression notes use “residual” (defined in their [Linear regression chapter](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#def-resid-fitted)) for deviations from fitted values, write $\mathbb{d}(\cdot)$ for these model/data deviations, and reserve ${\mathbb{e}\mathopen{}\left(\cdot\right)\mathclose{}}$ for estimator-to-estimand deviations (see [Estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error)).
 >
@@ -278,7 +278,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 >
 > $${\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\mathopen{}\left(Y - {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}\right)\mathclose{}^2 \mid X = x\right]\mathclose{}}$$
 >
-> Evaluating this [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $x$ at $X$ gives the [random variable](random-variables.llms.md#def-random-variable) ${\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}$, just as the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$ comes from ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$.
+> Evaluating this [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $x$ at $X$ gives the [random variable](random-variables.llms.md#def-random-variable) ${\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}$, just as the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$ comes from ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -376,7 +376,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 > && \text{(expand the square; linearity of expectation)}
 > \end{aligned}$$
 >
-> The three terms are handled separately, each using the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie), applied to a function of $X$ and $Y$ ([conditional expectation of a function](expectation.llms.md#def-cond-expectation-general)). The third [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) also uses two facts about [conditional expectations](expectation.llms.md#def-cond-expectation): a [function of](expectation.llms.md#thm-cond-pull-out) $X$ factors out of a conditional expectation given $X$, and [conditional expectation is linear](expectation.llms.md#thm-cond-linearity).
+> The three terms are handled separately, each using the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie), applied to a function of $X$ and $Y$ ([conditional expectation of a function](conditional-expectation.llms.md#def-cond-expectation-general)). The third [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) also uses two facts about [conditional expectations](conditional-expectation.llms.md#def-cond-expectation): a [function of](conditional-expectation.llms.md#thm-cond-pull-out) $X$ factors out of a conditional expectation given $X$, and [conditional expectation is linear](conditional-expectation.llms.md#thm-cond-linearity).
 >
 > First term:
 >
@@ -482,15 +482,15 @@ Last modified: 2026-12-25 16:46:22 (PST)
 > For a [random variable](random-variables.llms.md#def-random-variable) $Y$ and a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $X$, “[noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise)” can name either of two [deviations](#def-deviation) of $Y$:
 >
 > - **[Marginal](joint-conditional.llms.md#def-marginal) noise:** the [deviation from the mean](#def-deviation-pop-mean) $Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, measured from ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, which [averages](expectation.llms.md#def-expectation) over every value of $X$.
-> - **[Conditional](expectation.llms.md#def-cond-expectation) noise:** the deviation $Y - {\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$, measured from the [conditional expectation](expectation.llms.md#def-cond-expectation) of $Y$ given $X$. The [statistics notes](https://morrison-lab.github.io/sds/model-validation.html#def-noise) use “noise” for this deviation.
+> - **[Conditional](conditional-expectation.llms.md#def-cond-expectation) noise:** the deviation $Y - {\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$, measured from the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) of $Y$ given $X$. The [statistics notes](https://morrison-lab.github.io/sds/model-validation.html#def-noise) use “noise” for this deviation.
 >
 > The two deviations differ by ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, the part of the deviation of $Y$ that varies with $X$. Both have [expectation](expectation.llms.md#def-expectation) zero, by the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie). Their [variances](#def-variance) differ, as the proof of [Theorem 4](#thm-total-variance) shows: the marginal noise has variance ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, and the conditional noise has variance ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}$, which is smaller by ${\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}$. In [Example 8](#exm-total-variance), those variances are $0.21$ and $0.20$.
 
 > **NOTE:**
 >
-> *Remark 2* (Noise given the covariate and given an observed value of it). Let $\varepsilon= Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ denote the [conditional](expectation.llms.md#def-cond-expectation) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) of [Remark 1](#rem-conditional-marginal-noise). It can be conditioned on $X$ in two ways, as a [conditional expectation](expectation.llms.md#def-cond-expectation) can:
+> *Remark 2* (Noise given the covariate and given an observed value of it). Let $\varepsilon= Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ denote the [conditional](conditional-expectation.llms.md#def-cond-expectation) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) of [Remark 1](#rem-conditional-marginal-noise). It can be conditioned on $X$ in two ways, as a [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) can:
 >
-> - **Given the [random variable](random-variables.llms.md#def-random-variable)** $X$: $\varepsilon$ is measured from the [conditional expectation function](expectation.llms.md#def-cond-expectation-function) evaluated at $X$. Its conditional expectation given $X$ is the random variable ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$, which is $0$ for every value of $X$, by [linearity of conditional expectation](expectation.llms.md#thm-cond-linearity) and the [pull-out property](expectation.llms.md#thm-cond-pull-out). Its [conditional variance](#def-cond-variance) given $X$ is ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$, which is also a random variable.
+> - **Given the [random variable](random-variables.llms.md#def-random-variable)** $X$: $\varepsilon$ is measured from the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) evaluated at $X$. Its conditional expectation given $X$ is the random variable ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$, which is $0$ for every value of $X$, by [linearity of conditional expectation](conditional-expectation.llms.md#thm-cond-linearity) and the [pull-out property](conditional-expectation.llms.md#thm-cond-pull-out). Its [conditional variance](#def-cond-variance) given $X$ is ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$, which is also a random variable.
 > - **Given an [observed value](random-variables.llms.md#def-realization)** $x$ of $X$: $\varepsilon$ is $Y - {{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$, measured from the number ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$. Given $X = x$, its [expectation](expectation.llms.md#def-expectation) is the number $0$, and its [variance](#def-variance) is the number ${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}}$.
 >
 > The first version is the one that [averages](expectation.llms.md#def-expectation) over $X$. The variance of $\varepsilon$ is ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}}$, taken over $X$ as well as $Y$. By the [law of total variance](#thm-total-variance), it is ${\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}$, the [expectation of](expectation.llms.md#def-expectation) the random variable ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$, plus the variance of ${{\mathbb{E}\mathopen{}\left[\varepsilon \mid X\right]\mathclose{}}}$. That conditional expectation is $0$ for every value of $X$, so its variance is $0$. The second version describes the noise of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) whose value of $X$ is known. When $Y$ is [heteroskedastic](#def-heterosked) with respect to $X$, ${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}}$ differs between values of $x$, so that noise has a different variance for different observed values of $X$.
@@ -793,7 +793,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 > && \text{(expand the product; linearity of expectation)}
 > \end{aligned}$$
 >
-> The two middle terms are 0, by the same steps as the cross term in the proof of [Theorem 4](#thm-total-variance): condition on $X$ by the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie), factor out the function of $X$ ([pull-out property](expectation.llms.md#thm-cond-pull-out)), and use ${\mathbb{E}\mathopen{}\left[Y - m_Y(X) \mid X\right]\mathclose{}} = 0$ (or ${\mathbb{E}\mathopen{}\left[Z - m_Z(X) \mid X\right]\mathclose{}} = 0$), which follows from [linearity of conditional expectation](expectation.llms.md#thm-cond-linearity). For the first term:
+> The two middle terms are 0, by the same steps as the cross term in the proof of [Theorem 4](#thm-total-variance): condition on $X$ by the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie), factor out the function of $X$ ([pull-out property](conditional-expectation.llms.md#thm-cond-pull-out)), and use ${\mathbb{E}\mathopen{}\left[Y - m_Y(X) \mid X\right]\mathclose{}} = 0$ (or ${\mathbb{E}\mathopen{}\left[Z - m_Z(X) \mid X\right]\mathclose{}} = 0$), which follows from [linearity of conditional expectation](conditional-expectation.llms.md#thm-cond-linearity). For the first term:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m_Y(X)\right]\mathclose{}\mathopen{}\left[Z - m_Z(X)\right]\mathclose{}\right]\mathclose{}}

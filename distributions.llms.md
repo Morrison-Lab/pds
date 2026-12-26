@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 16:46:22 (PST)
+Last modified: 2026-12-25 17:52:50 (PST)
 
 > **NOTE:**
 >
@@ -1143,7 +1143,7 @@ print(plot2)
 > with ${\mathbb{p}_c}$ and $w_c$ as in [Definition 10](#def-mixture). Then:
 >
 > - $\mathbb{P}(C = c) = w_c$,
-> - for each $c$ with $w_c > 0$, the [conditional density](expectation.llms.md#def-cond-mixed) of $X$ given $C = c$ is ${\mathbb{p}_c}$, and
+> - for each $c$ with $w_c > 0$, the [conditional density](conditional-expectation.llms.md#def-cond-mixed) of $X$ given $C = c$ is ${\mathbb{p}_c}$, and
 > - the mixture ${\mathbb{p}_{\text{mix}}}$ is a density of $X$.
 
 > **NOTE:**
@@ -1155,7 +1155,7 @@ print(plot2)
 > &= w_c,
 > \end{aligned}$$
 >
-> because ${\mathbb{p}_c}$ is a density and so integrates to 1. Then, by the [definition of the conditional density](expectation.llms.md#def-cond-mixed),
+> because ${\mathbb{p}_c}$ is a density and so integrates to 1. Then, by the [definition of the conditional density](conditional-expectation.llms.md#def-cond-mixed),
 >
 > $$\begin{aligned}
 > \mathbb{p}(X = x \mid C = c) &= w_c \, {\mathbb{p}_c}(x) / w_c \\
@@ -1215,7 +1215,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 16](#thm-mixture-two-stage), ${\mathbb{p}_{\text{mix}}}$ is a density of $X$. By the [definition of the conditional PMF](expectation.llms.md#def-cond-mixed) (the case $X$ continuous, $C$ discrete):
+> *Proof*. By [Theorem 16](#thm-mixture-two-stage), ${\mathbb{p}_{\text{mix}}}$ is a density of $X$. By the [definition of the conditional PMF](conditional-expectation.llms.md#def-cond-mixed) (the case $X$ continuous, $C$ discrete):
 >
 > $$\begin{aligned}
 > \mathbb{P}(C = c \mid X = x)
@@ -1231,7 +1231,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 12 (Responsibility of a mixture component)** In the setting of [Theorem 18](#thm-mixture-posterior), the **responsibility** of component $c$ for $x$, a name from machine learning, is the [conditional probability mass](expectation.llms.md#def-cond-mixed) of that component given $x$:
+> **Definition 12 (Responsibility of a mixture component)** In the setting of [Theorem 18](#thm-mixture-posterior), the **responsibility** of component $c$ for $x$, a name from machine learning, is the [conditional probability mass](conditional-expectation.llms.md#def-cond-mixed) of that component given $x$:
 >
 > $$\text{responsibility of } c \text{ for } x \stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(C = c \mid X = x\right)\mathclose{}}.
 > \tag{12}$$

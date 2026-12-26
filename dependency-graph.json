@@ -56,6 +56,10 @@
      "title": "Expectation"
     },
     {
+     "page": "conditional-expectation",
+     "title": "Conditional expectation"
+    },
+    {
      "page": "fubini-tonelli",
      "title": "Fubini--Tonelli for expectations"
     },
@@ -1079,6 +1083,106 @@
    "position": 1
   },
   {
+   "id": "pds/conditional-expectation#cor-cond-expectation-general-y",
+   "site": "pds",
+   "page": "conditional-expectation",
+   "div": "cor-cond-expectation-general-y",
+   "kind": "cor",
+   "title": "With $h(x, y) = y$, the general definition gives ${\\E{Y \\mid X = x}}$",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "site": "pds",
+   "page": "conditional-expectation",
+   "div": "cor-cond-expectation-pmf-pdf",
+   "kind": "cor",
+   "title": "The conditional expectation of a discrete or continuous $Y$ is a sum or an integral",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/conditional-expectation#def-cond-expectation",
+   "site": "pds",
+   "page": "conditional-expectation",
+   "div": "def-cond-expectation",
+   "kind": "def",
+   "title": "Conditional expectation",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/conditional-expectation#def-cond-expectation-function",
+   "site": "pds",
+   "page": "conditional-expectation",
+   "div": "def-cond-expectation-function",
+   "kind": "def",
+   "title": "Conditional expectation function",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/conditional-expectation#def-cond-expectation-general",
+   "site": "pds",
+   "page": "conditional-expectation",
+   "div": "def-cond-expectation-general",
+   "kind": "def",
+   "title": "Conditional expectation of a function of $X$ and $Y$",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/conditional-expectation#def-cond-expectation-rv",
+   "site": "pds",
+   "page": "conditional-expectation",
+   "div": "def-cond-expectation-rv",
+   "kind": "def",
+   "title": "Conditional expectation of $Y$ given $X$",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/conditional-expectation#def-cond-mixed",
+   "site": "pds",
+   "page": "conditional-expectation",
+   "div": "def-cond-mixed",
+   "kind": "def",
+   "title": "Conditional density: mixed case",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/conditional-expectation#thm-cond-linearity",
+   "site": "pds",
+   "page": "conditional-expectation",
+   "div": "thm-cond-linearity",
+   "kind": "thm",
+   "title": "Linearity of conditional expectation",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "pds/conditional-expectation#thm-cond-lotus",
+   "site": "pds",
+   "page": "conditional-expectation",
+   "div": "thm-cond-lotus",
+   "kind": "thm",
+   "title": "Conditional LOTUS, discrete case",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "pds/conditional-expectation#thm-cond-pull-out",
+   "site": "pds",
+   "page": "conditional-expectation",
+   "div": "thm-cond-pull-out",
+   "kind": "thm",
+   "title": "A function of $X$ factors out of a conditional expectation given $X$",
+   "external": false,
+   "position": 9
+  },
+  {
    "id": "pds/cross-entropy#cor-cross-entropy-entropy",
    "site": "pds",
    "page": "cross-entropy",
@@ -1859,26 +1963,6 @@
    "position": 8
   },
   {
-   "id": "pds/expectation#cor-cond-expectation-general-y",
-   "site": "pds",
-   "page": "expectation",
-   "div": "cor-cond-expectation-general-y",
-   "kind": "cor",
-   "title": "With $h(x, y) = y$, the general definition gives ${\\E{Y \\mid X = x}}$",
-   "external": false,
-   "position": 18
-  },
-  {
-   "id": "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "site": "pds",
-   "page": "expectation",
-   "div": "cor-cond-expectation-pmf-pdf",
-   "kind": "cor",
-   "title": "The conditional expectation of a discrete or continuous $Y$ is a sum or an integral",
-   "external": false,
-   "position": 14
-  },
-  {
    "id": "pds/expectation#cor-expectation-pmf-pdf",
    "site": "pds",
    "page": "expectation",
@@ -1897,56 +1981,6 @@
    "title": "Expectation of a linear function of one random variable",
    "external": false,
    "position": 9
-  },
-  {
-   "id": "pds/expectation#def-cond-expectation",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-cond-expectation",
-   "kind": "def",
-   "title": "Conditional expectation",
-   "external": false,
-   "position": 12
-  },
-  {
-   "id": "pds/expectation#def-cond-expectation-function",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-cond-expectation-function",
-   "kind": "def",
-   "title": "Conditional expectation function",
-   "external": false,
-   "position": 15
-  },
-  {
-   "id": "pds/expectation#def-cond-expectation-general",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-cond-expectation-general",
-   "kind": "def",
-   "title": "Conditional expectation of a function of $X$ and $Y$",
-   "external": false,
-   "position": 17
-  },
-  {
-   "id": "pds/expectation#def-cond-expectation-rv",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-cond-expectation-rv",
-   "kind": "def",
-   "title": "Conditional expectation of $Y$ given $X$",
-   "external": false,
-   "position": 16
-  },
-  {
-   "id": "pds/expectation#def-cond-mixed",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-cond-mixed",
-   "kind": "def",
-   "title": "Conditional density: mixed case",
-   "external": false,
-   "position": 13
   },
   {
    "id": "pds/expectation#def-expectation",
@@ -2007,36 +2041,6 @@
    "title": "Expectation of the Bernoulli distribution",
    "external": false,
    "position": 5
-  },
-  {
-   "id": "pds/expectation#thm-cond-linearity",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-cond-linearity",
-   "kind": "thm",
-   "title": "Linearity of conditional expectation",
-   "external": false,
-   "position": 20
-  },
-  {
-   "id": "pds/expectation#thm-cond-lotus",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-cond-lotus",
-   "kind": "thm",
-   "title": "Conditional LOTUS, discrete case",
-   "external": false,
-   "position": 19
-  },
-  {
-   "id": "pds/expectation#thm-cond-pull-out",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-cond-pull-out",
-   "kind": "thm",
-   "title": "A function of $X$ factors out of a conditional expectation given $X$",
-   "external": false,
-   "position": 21
   },
   {
    "id": "pds/expectation#thm-expectation-density",
@@ -4333,6 +4337,194 @@
    "pds/absolute-continuity#def-absolutely-continuous-function"
   ],
   [
+   "pds/conditional-expectation#cor-cond-expectation-general-y",
+   "pds/conditional-expectation#def-cond-expectation"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-general-y",
+   "pds/conditional-expectation#def-cond-expectation-general"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "mds/measures-integrals#def-absolutely-integrable"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "mds/measures-measure-spaces#def-counting-measure"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "mds/measures-measure-spaces#def-lebesgue-measure"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "mds/measures-measure-spaces#def-measure"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "pds/conditional-expectation#def-cond-expectation"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "pds/conditional-expectation#def-cond-mixed"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-cond-density"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-cond-pdf"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-cond-pmf"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-joint-density-mass"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-joint-distribution"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-joint-pmf"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#def-jointly-distributed"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "pds/joint-conditional#thm-cond-distribution-integral"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "pds/random-variables#def-density-measure"
+  ],
+  [
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/conditional-expectation#def-cond-expectation",
+   "mds/measures-integrals#def-absolutely-integrable"
+  ],
+  [
+   "pds/conditional-expectation#def-cond-expectation",
+   "pds/joint-conditional#def-cond-distribution"
+  ],
+  [
+   "pds/conditional-expectation#def-cond-expectation",
+   "pds/joint-conditional#def-cond-distribution-integral"
+  ],
+  [
+   "pds/conditional-expectation#def-cond-expectation",
+   "pds/joint-conditional#def-jointly-distributed"
+  ],
+  [
+   "pds/conditional-expectation#def-cond-expectation",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/conditional-expectation#def-cond-expectation-function",
+   "pds/conditional-expectation#def-cond-expectation"
+  ],
+  [
+   "pds/conditional-expectation#def-cond-expectation-general",
+   "mds/measures-integrals#def-absolutely-integrable"
+  ],
+  [
+   "pds/conditional-expectation#def-cond-expectation-general",
+   "pds/joint-conditional#def-cond-distribution"
+  ],
+  [
+   "pds/conditional-expectation#def-cond-expectation-general",
+   "pds/joint-conditional#def-cond-distribution-integral"
+  ],
+  [
+   "pds/conditional-expectation#def-cond-expectation-general",
+   "pds/joint-conditional#def-jointly-distributed"
+  ],
+  [
+   "pds/conditional-expectation#def-cond-expectation-rv",
+   "pds/conditional-expectation#def-cond-expectation-function"
+  ],
+  [
+   "pds/conditional-expectation#def-cond-expectation-rv",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/conditional-expectation#def-cond-mixed",
+   "pds/joint-conditional#def-joint-density-mass"
+  ],
+  [
+   "pds/conditional-expectation#thm-cond-lotus",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/conditional-expectation#thm-cond-lotus",
+   "mds/measures-integrals#def-absolutely-integrable"
+  ],
+  [
+   "pds/conditional-expectation#thm-cond-lotus",
+   "mds/measures-measure-spaces#def-counting-measure"
+  ],
+  [
+   "pds/conditional-expectation#thm-cond-lotus",
+   "mds/measures-measure-spaces#def-measure"
+  ],
+  [
+   "pds/conditional-expectation#thm-cond-lotus",
+   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf"
+  ],
+  [
+   "pds/conditional-expectation#thm-cond-lotus",
+   "pds/conditional-expectation#def-cond-expectation"
+  ],
+  [
+   "pds/conditional-expectation#thm-cond-lotus",
+   "pds/conditional-expectation#def-cond-expectation-general"
+  ],
+  [
+   "pds/conditional-expectation#thm-cond-lotus",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/conditional-expectation#thm-cond-lotus",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/conditional-expectation#thm-cond-lotus",
+   "pds/random-variables#def-range"
+  ],
+  [
+   "pds/conditional-expectation#thm-cond-pull-out",
+   "pds/joint-conditional#def-joint-density-mass"
+  ],
+  [
+   "pds/conditional-expectation#thm-cond-pull-out",
+   "pds/joint-conditional#thm-marginal-density"
+  ],
+  [
    "pds/cross-entropy#cor-cross-entropy-entropy",
    "pds/cross-entropy#def-cross-entropy"
   ],
@@ -4841,10 +5033,6 @@
    "pds/distributions#thm-mixture-posterior"
   ],
   [
-   "pds/distributions#def-responsibility",
-   "pds/expectation#def-cond-mixed"
-  ],
-  [
    "pds/distributions#def-weibull",
    "pds/random-variables#def-distribution"
   ],
@@ -4933,16 +5121,8 @@
    "pds/distributions#thm-mixture-two-stage"
   ],
   [
-   "pds/distributions#thm-mixture-posterior",
-   "pds/expectation#def-cond-mixed"
-  ],
-  [
    "pds/distributions#thm-mixture-two-stage",
    "pds/distributions#def-mixture"
-  ],
-  [
-   "pds/distributions#thm-mixture-two-stage",
-   "pds/expectation#def-cond-mixed"
   ],
   [
    "pds/distributions#thm-mixture-two-stage",
@@ -5373,94 +5553,6 @@
    "pds/random-variables#def-random-variable"
   ],
   [
-   "pds/expectation#cor-cond-expectation-general-y",
-   "pds/expectation#def-cond-expectation"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-general-y",
-   "pds/expectation#def-cond-expectation-general"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-integrals#def-absolutely-integrable"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-integrals#def-integral"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-measure-spaces#def-counting-measure"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-measure-spaces#def-lebesgue-measure"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-measure-spaces#def-measure"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "pds/expectation#def-cond-expectation"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "pds/expectation#def-cond-mixed"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-cond-density"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-cond-pdf"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-cond-pmf"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-joint-density-mass"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-joint-distribution"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-joint-pdf"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-joint-pmf"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-jointly-distributed"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#thm-cond-distribution-integral"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "pds/random-variables#def-density-measure"
-  ],
-  [
-   "pds/expectation#cor-cond-expectation-pmf-pdf",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
    "pds/expectation#cor-expectation-pmf-pdf",
    "mds/algebra-sums#def-summation"
   ],
@@ -5519,58 +5611,6 @@
   [
    "pds/expectation#cor-linearity-affine",
    "pds/expectation#thm-lotus"
-  ],
-  [
-   "pds/expectation#def-cond-expectation",
-   "mds/measures-integrals#def-absolutely-integrable"
-  ],
-  [
-   "pds/expectation#def-cond-expectation",
-   "pds/joint-conditional#def-cond-distribution"
-  ],
-  [
-   "pds/expectation#def-cond-expectation",
-   "pds/joint-conditional#def-cond-distribution-integral"
-  ],
-  [
-   "pds/expectation#def-cond-expectation",
-   "pds/joint-conditional#def-jointly-distributed"
-  ],
-  [
-   "pds/expectation#def-cond-expectation",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/expectation#def-cond-expectation-function",
-   "pds/expectation#def-cond-expectation"
-  ],
-  [
-   "pds/expectation#def-cond-expectation-general",
-   "mds/measures-integrals#def-absolutely-integrable"
-  ],
-  [
-   "pds/expectation#def-cond-expectation-general",
-   "pds/joint-conditional#def-cond-distribution"
-  ],
-  [
-   "pds/expectation#def-cond-expectation-general",
-   "pds/joint-conditional#def-cond-distribution-integral"
-  ],
-  [
-   "pds/expectation#def-cond-expectation-general",
-   "pds/joint-conditional#def-jointly-distributed"
-  ],
-  [
-   "pds/expectation#def-cond-expectation-rv",
-   "pds/expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/expectation#def-cond-expectation-rv",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/expectation#def-cond-mixed",
-   "pds/joint-conditional#def-joint-density-mass"
   ],
   [
    "pds/expectation#def-expectation",
@@ -5639,58 +5679,6 @@
   [
    "pds/expectation#thm-bernoulli-mean",
    "pds/random-variables#def-bernoulli"
-  ],
-  [
-   "pds/expectation#thm-cond-linearity",
-   "pds/expectation#thm-linearity-expectation"
-  ],
-  [
-   "pds/expectation#thm-cond-lotus",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/expectation#thm-cond-lotus",
-   "mds/measures-integrals#def-absolutely-integrable"
-  ],
-  [
-   "pds/expectation#thm-cond-lotus",
-   "mds/measures-measure-spaces#def-counting-measure"
-  ],
-  [
-   "pds/expectation#thm-cond-lotus",
-   "mds/measures-measure-spaces#def-measure"
-  ],
-  [
-   "pds/expectation#thm-cond-lotus",
-   "pds/expectation#cor-cond-expectation-pmf-pdf"
-  ],
-  [
-   "pds/expectation#thm-cond-lotus",
-   "pds/expectation#def-cond-expectation"
-  ],
-  [
-   "pds/expectation#thm-cond-lotus",
-   "pds/expectation#def-cond-expectation-general"
-  ],
-  [
-   "pds/expectation#thm-cond-lotus",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/expectation#thm-cond-lotus",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/expectation#thm-cond-lotus",
-   "pds/random-variables#def-range"
-  ],
-  [
-   "pds/expectation#thm-cond-pull-out",
-   "pds/joint-conditional#def-joint-density-mass"
-  ],
-  [
-   "pds/expectation#thm-cond-pull-out",
-   "pds/joint-conditional#thm-marginal-density"
   ],
   [
    "pds/expectation#thm-expectation-density",
@@ -5775,10 +5763,6 @@
   [
    "pds/expectation#thm-sample-mean-expectation",
    "pds/expectation#thm-linearity-expectation"
-  ],
-  [
-   "pds/fubini-tonelli#cor-fubini-joint",
-   "pds/expectation#def-cond-mixed"
   ],
   [
    "pds/fubini-tonelli#cor-fubini-joint",
@@ -5887,10 +5871,6 @@
   [
    "pds/gaussian-concentration#thm-conditional-mean-precision",
    "lads/linear-algebra-vectors#def-scalar"
-  ],
-  [
-   "pds/gaussian-concentration#thm-conditional-mean-precision",
-   "pds/expectation#def-cond-expectation-function"
   ],
   [
    "pds/gaussian-concentration#thm-conditional-mean-precision",
@@ -6690,10 +6670,6 @@
   ],
   [
    "pds/loss-risk#cor-best-predictor-argmin",
-   "pds/expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/loss-risk#cor-best-predictor-argmin",
    "pds/joint-conditional#def-jointly-distributed"
   ],
   [
@@ -6750,10 +6726,6 @@
   ],
   [
    "pds/loss-risk#def-additive-noise-decomposition",
-   "pds/expectation#def-cond-expectation"
-  ],
-  [
-   "pds/loss-risk#def-additive-noise-decomposition",
    "pds/loss-risk#def-outcome"
   ],
   [
@@ -6767,10 +6739,6 @@
   [
    "pds/loss-risk#def-input",
    "pds/loss-risk#def-prediction"
-  ],
-  [
-   "pds/loss-risk#def-irreducible-risk",
-   "pds/expectation#def-cond-expectation-function"
   ],
   [
    "pds/loss-risk#def-irreducible-risk",
@@ -6834,10 +6802,6 @@
   ],
   [
    "pds/loss-risk#def-reducible-risk",
-   "pds/expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/loss-risk#def-reducible-risk",
    "pds/expectation#def-expectation"
   ],
   [
@@ -6878,27 +6842,11 @@
   ],
   [
    "pds/loss-risk#lem-cross-term-zero",
-   "pds/expectation#def-cond-expectation"
-  ],
-  [
-   "pds/loss-risk#lem-cross-term-zero",
-   "pds/expectation#def-cond-expectation-function"
-  ],
-  [
-   "pds/loss-risk#lem-cross-term-zero",
-   "pds/expectation#thm-cond-pull-out"
-  ],
-  [
-   "pds/loss-risk#lem-cross-term-zero",
    "pds/fubini-tonelli#thm-lie"
   ],
   [
    "pds/loss-risk#lem-cross-term-zero",
    "pds/loss-risk#def-prediction-function"
-  ],
-  [
-   "pds/loss-risk#lem-prediction-error-split",
-   "pds/expectation#def-cond-expectation-function"
   ],
   [
    "pds/loss-risk#lem-prediction-error-split",
@@ -6918,23 +6866,11 @@
   ],
   [
    "pds/loss-risk#prp-prediction-error-gap",
-   "pds/expectation#def-cond-expectation"
-  ],
-  [
-   "pds/loss-risk#prp-prediction-error-gap",
    "pds/expectation#def-expectation"
   ],
   [
    "pds/loss-risk#prp-prediction-error-gap",
-   "pds/expectation#thm-cond-linearity"
-  ],
-  [
-   "pds/loss-risk#prp-prediction-error-gap",
    "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/loss-risk#prp-reducible-risk-zero",
-   "pds/expectation#def-cond-expectation-function"
   ],
   [
    "pds/loss-risk#prp-reducible-risk-zero",
@@ -6959,10 +6895,6 @@
   [
    "pds/loss-risk#prp-reducible-risk-zero",
    "pds/probability-basics#thm-continuity-probability"
-  ],
-  [
-   "pds/loss-risk#thm-best-predictor",
-   "pds/expectation#def-cond-expectation-function"
   ],
   [
    "pds/loss-risk#thm-best-predictor",
@@ -7014,10 +6946,6 @@
   ],
   [
    "pds/loss-risk#thm-noise-distribution-shift",
-   "pds/expectation#def-cond-expectation"
-  ],
-  [
-   "pds/loss-risk#thm-noise-distribution-shift",
    "pds/joint-conditional#def-cond-distribution"
   ],
   [
@@ -7043,10 +6971,6 @@
   [
    "pds/loss-risk#thm-noise-second-moment",
    "pds/variance-covariance#thm-variance"
-  ],
-  [
-   "pds/loss-risk#thm-risk-decomposition",
-   "pds/expectation#def-cond-expectation-function"
   ],
   [
    "pds/loss-risk#thm-risk-decomposition",
@@ -8451,10 +8375,6 @@
   [
    "pds/variance-covariance#def-cond-cov",
    "pds/variance-covariance#def-cov"
-  ],
-  [
-   "pds/variance-covariance#def-cond-variance",
-   "pds/expectation#def-cond-expectation-function"
   ],
   [
    "pds/variance-covariance#def-cond-variance",

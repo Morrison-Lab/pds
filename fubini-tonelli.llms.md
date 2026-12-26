@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 16:46:22 (PST)
+Last modified: 2026-12-25 17:52:50 (PST)
 
 # 1 Exchanging the order of integration
 
@@ -170,7 +170,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 >
 >   $f_{X,Y}(x,y) = \mathbb{P}(X = x,\, Y = y)$ is the joint probability mass function (PMF), and $\int_{\mathcal{R}(X)} g(x)\,d\mu_X(x) = \sum_{x \in \mathcal{R}(X)} g(x)$.
 >
-> - **Mixed** (one continuous, one discrete): one reference measure is Lebesgue and the other is counting; $f_{X,Y}$ is the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass), $f_{X,Y}(x,y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$ (or $\mathbb{P}(X = x \mid Y = y)\,f_Y(y)$ if $X$ is discrete and $Y$ continuous), and the iterated integrals combine an ordinary integral with a sum. The conditional densities/PMFs here are defined the same way as in [the mixed case](expectation.llms.md#def-cond-mixed), conditioning on $Y$ instead of $X$.
+> - **Mixed** (one continuous, one discrete): one reference measure is Lebesgue and the other is counting; $f_{X,Y}$ is the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass), $f_{X,Y}(x,y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$ (or $\mathbb{P}(X = x \mid Y = y)\,f_Y(y)$ if $X$ is discrete and $Y$ continuous), and the iterated integrals combine an ordinary integral with a sum. The conditional densities/PMFs here are defined the same way as in [the mixed case](conditional-expectation.llms.md#def-cond-mixed), conditioning on $Y$ instead of $X$.
 
 > **NOTE:**
 >
@@ -389,7 +389,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 > \end{aligned}
 > \tag{3}$$
 >
-> **Mixed case,** $X$ discrete and $Y$ continuous. With the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) $\mathbb{p}(X = x,\, Y = y)$, [Corollary 1](#cor-fubini-joint) applies with $h(x, y) = y$, counting measure for $X$, and Lebesgue measure for $Y$; its condition (b) holds because ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$. The sum runs over the $x$ with $\mathbb{P}(X = x) > 0$, where [the definition of the mixed case](expectation.llms.md#def-cond-mixed) defines the [conditional density](joint-conditional.llms.md#def-cond-density) of $Y$ and the continuous case of [the sum-or-integral formula](expectation.llms.md#cor-cond-expectation-pmf-pdf) gives ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$:
+> **Mixed case,** $X$ discrete and $Y$ continuous. With the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) $\mathbb{p}(X = x,\, Y = y)$, [Corollary 1](#cor-fubini-joint) applies with $h(x, y) = y$, counting measure for $X$, and Lebesgue measure for $Y$; its condition (b) holds because ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$. The sum runs over the $x$ with $\mathbb{P}(X = x) > 0$, where [the definition of the mixed case](conditional-expectation.llms.md#def-cond-mixed) defines the [conditional density](joint-conditional.llms.md#def-cond-density) of $Y$ and the continuous case of [the sum-or-integral formula](conditional-expectation.llms.md#cor-cond-expectation-pmf-pdf) gives ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
@@ -433,7 +433,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 >
 > The Auto data record the number of engine cylinders and the fuel economy (miles per gallon) of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning*, in the Python package [`ISLP`](https://islp.readthedocs.io/) (`ISLP.load_data("Auto")`) and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv), and both code tabs below read that file.
 >
-> Choose one car at random, each with the same probability, and let $X$ be its number of cylinders and $Y$ its miles per gallon. Then $\mathbb{P}(X = x)$ is the fraction of cars with $x$ cylinders, and ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$ from [the definition of conditional expectation](expectation.llms.md#def-cond-expectation) is the average miles per gallon among those cars. The code below computes both for every $x$, then checks [Theorem 2](#thm-lie) by averaging the conditional means with weights $\mathbb{P}(X = x)$.
+> Choose one car at random, each with the same probability, and let $X$ be its number of cylinders and $Y$ its miles per gallon. Then $\mathbb{P}(X = x)$ is the fraction of cars with $x$ cylinders, and ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$ from [the definition of conditional expectation](conditional-expectation.llms.md#def-cond-expectation) is the average miles per gallon among those cars. The code below computes both for every $x$, then checks [Theorem 2](#thm-lie) by averaging the conditional means with weights $\mathbb{P}(X = x)$.
 >
 > ## Python
 >
@@ -481,7 +481,7 @@ Last modified: 2026-12-25 16:46:22 (PST)
 > by_cyl
 > ```
 >
-> The conditional mean ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$ is the function $g(x)$ of [the conditional expectation function](expectation.llms.md#def-cond-expectation-function). Four-cylinder cars average 29.3 miles per gallon, and eight-cylinder cars average 15.0. Weighting the 5 conditional means by $\mathbb{P}(X = x)$ gives 23.446, which equals the overall average miles per gallon, 23.446, as [Theorem 2](#thm-lie) states: ${\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$.
+> The conditional mean ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$ is the function $g(x)$ of [the conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function). Four-cylinder cars average 29.3 miles per gallon, and eight-cylinder cars average 15.0. Weighting the 5 conditional means by $\mathbb{P}(X = x)$ gives 23.446, which equals the overall average miles per gallon, 23.446, as [Theorem 2](#thm-lie) states: ${\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$.
 
 > **NOTE:**
 >
