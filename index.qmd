@@ -61,6 +61,7 @@ Some key results are listed here, organized by topic:
   and [total variation distance](divergences.qmd#def-tv-distance)
 - [Couplings and the Wasserstein distance](wasserstein-distance.qmd): <!-- check-title-references: allow -->
   [couplings](#def-coupling) and the [Wasserstein distance](#def-wasserstein-distance)
+  <!-- links by id alone (CLAUDE.md, "Cross-page references"): the qwx filter adds the page, wasserstein-distance.html, when the site renders -->
 - [Variance and covariance](variance-covariance.qmd):
   deviation, variance, conditional variance, homoskedasticity, and covariance
 - [Loss and risk](loss-risk.qmd): <!-- check-title-references: allow -->
