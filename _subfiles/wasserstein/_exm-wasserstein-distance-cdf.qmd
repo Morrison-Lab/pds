@@ -1,0 +1,28 @@
+::: {#exm-wasserstein-distance-cdf}
+#### Wasserstein distance between two distributions on three values
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
+
+Let $p$ give the values 0, 1, and 2 the [probabilities](#def-probability) $\tfrac{1}{2}$, $\tfrac{1}{4}$, and $\tfrac{1}{4}$,
+and let $q$ give them the probabilities $\tfrac{1}{4}$, $\tfrac{1}{4}$, and $\tfrac{1}{2}$.
+@fig-wasserstein-distance-cdf shades the area between their [CDFs](#def-cdf).
+On $[0, 1)$ the CDFs are $\tfrac{1}{2}$ and $\tfrac{1}{4}$,
+and on $[1, 2)$ they are $\tfrac{3}{4}$ and $\tfrac{1}{2}$.
+By @thm-wasserstein-distance-cdf:
+
+$$
+\ba
+\wassdistf{1}{p}{q}
+&= \abs{\tfrac{1}{2} - \tfrac{1}{4}} + \abs{\tfrac{3}{4} - \tfrac{1}{2}}
+&& \text{(two rectangles of width 1)} \\
+&= \tfrac{1}{2}
+&& \text{(add)}
+\ea
+$$ {#eq-wasserstein-distance-cdf-three}
+
+Moving probability $\tfrac{1}{4}$ from 0 to 2, a [distance](@lads:def-euclidean-distance) of 2, turns $p$ into $q$,
+and $\tfrac{1}{4} \times 2 = \tfrac{1}{2}$ too.
+
+{{< include /pds/_subfiles/wasserstein/_fig-wasserstein-distance-cdf.qmd >}}
+
+:::

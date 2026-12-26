@@ -1,0 +1,18 @@
+::: {#def-coupling}
+#### Coupling
+
+<!-- wiktionary-link: allow: the Wiktionary entry has no probability sense -->
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
+
+Let $p$ and $q$ be two [distributions](#def-distribution) on $\reals$.
+A **coupling** of $p$ and $q$ is a [joint distribution](#def-joint-distribution) of two [random variables](#def-random-variable) $X$ and $Y$
+whose [marginal distributions](#def-marginal) are $p$ and $q$
+[@wikipedia_coupling].
+The [set](@mcs:def-set) of all of them is:
+
+$$
+\couplingsetf{p}{q} \eqdef \setbuild{\P_{X, Y}}{\P_X = p \text{ and } \P_Y = q}
+$$ {#eq-coupling}
+
+:::

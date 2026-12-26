@@ -1,0 +1,10 @@
+The [total variation distance](#def-tv-distance) and the [KL divergence](#def-kl-divergence) compare the [probabilities](#def-probability) that two [distributions](#def-distribution) give to the same values.
+Neither uses how far apart the values are.
+A [coupling](#def-coupling) matches the values of one distribution with the values of the other,
+so that the [distance](@lads:def-euclidean-distance) between matched values can be measured.
+
+{{< include /pds/_subfiles/wasserstein/_def-coupling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_exm-coupling-coins.qmd >}}

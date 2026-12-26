@@ -1,0 +1,30 @@
+---
+title: "Couplings and the Wasserstein Distance"
+format:
+  html: default
+  revealjs:
+    output-file: wasserstein-distance-slides.html
+  pdf:
+    output-file: wasserstein-distance-handout.pdf
+  docx:
+    output-file: wasserstein-distance.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Couplings {#sec-couplings}
+
+{{< include pds/_subfiles/wasserstein/_sec-couplings.qmd >}}
+
+# The Wasserstein distance of order 1 {#sec-wasserstein-distance}
+
+{{< include pds/_subfiles/wasserstein/_sec-wasserstein-distance.qmd >}}
+
+# Computing the distance from the CDFs {#sec-wasserstein-distance-cdf}
+
+{{< include pds/_subfiles/wasserstein/_sec-wasserstein-distance-cdf.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

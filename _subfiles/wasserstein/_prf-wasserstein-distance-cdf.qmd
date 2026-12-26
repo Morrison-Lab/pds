@@ -1,0 +1,66 @@
+::: proof
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
+
+Let $\indicp{X \le t}$ [denote](@mcs:def-denotes) the [indicator](@mds:def-indicator-function) that $X \le t$.
+
+*The [distance](@lads:def-euclidean-distance) as an [integral](@mds:def-integral).*
+The indicators of $x \le t$ and $y \le t$ differ exactly
+when $t$ is at least the smaller of $x$ and $y$ and less than the larger,
+an [interval](@mcs:def-interval) of length $\abs{x - y}$, so:
+
+$$
+\abs{x - y} = \int_{\reals} \abs{\indicp{x \le t} - \indicp{y \le t}} \, dt
+$$ {#eq-wasserstein-distance-cdf-indicators}
+
+*At least the area.*
+For every [coupling](#def-coupling) of $p$ and $q$:
+
+$$
+\ba
+\E{\abs{X - Y}}
+&= \E{\int_{\reals} \abs{\indicp{X \le t} - \indicp{Y \le t}} \, dt}
+&& \text{(@eq-wasserstein-distance-cdf-indicators)} \\
+&= \int_{\reals} \E{\abs{\indicp{X \le t} - \indicp{Y \le t}}} \, dt
+&& \text{(@thm-fubini-tonelli-measure)} \\
+&\ge \int_{\reals} \abs{\E{\indicp{X \le t} - \indicp{Y \le t}}} \, dt
+&& \text{(@eq-abs-expectation)} \\
+&= \int_{\reals} \abs{\P(X \le t) - \P(Y \le t)} \, dt
+&& \text{(an indicator's mean is a probability)} \\
+&= \int_{\reals} \abs{F(t) - G(t)} \, dt
+&& \text{(@def-cdf)}
+\ea
+$$ {#eq-wasserstein-distance-cdf-lower}
+
+*A coupling that attains the area.*
+Let $U$ be [uniform](#def-uniform) on $(0, 1)$,
+and let $X = \inf \setbuild{s}{F(s) \ge U}$ and $Y = \inf \setbuild{s}{G(s) \ge U}$,
+the [quantile functions](#def-quantile-function) of $p$ and $q$ at the same $U$.
+
+First, the [event](#def-event) $X \le t$ is the event $U \le F(t)$.
+The [CDF](#def-cdf) $F$ is [non-decreasing](#thm-cdf-properties),
+so $\setbuild{s}{F(s) \ge U}$ is an interval that extends to $\infty$.
+It contains its left end $X$,
+because at every $s$, $F(s + 1/n)$ decreases to $F(s)$
+as $n$ grows:
+their difference is the [probability](#def-probability) of $(s, s + 1/n]$,
+and these intervals decrease to the [empty set](@mcs:def-empty-set),
+so @thm-continuity-probability applies.
+Hence $t$ is in the interval
+exactly when $X \le t$.
+
+It follows that $\P(X \le t) = \P(U \le F(t)) = F(t)$,
+so $X$ has the [distribution](#def-distribution) $p$ by @thm-cdf-characterizes.
+The same steps with $G$ in place of $F$ show that $Y$ has the distribution $q$.
+The pair is therefore a [coupling](#def-coupling).
+
+For a fixed $t$, suppose $F(t) \ge G(t)$.
+Then $U \le G(t)$ implies $U \le F(t)$,
+so $\indicp{X \le t} - \indicp{Y \le t} \ge 0$ for every value of $U$.
+If $F(t) < G(t)$,
+the difference is $\le 0$ for every value of $U$.
+Either way the difference never changes sign,
+so its mean [absolute value](@mds:def-absolute-value) equals the absolute value of its mean,
+and the [inequality](@mcs:def-inequality) in @eq-wasserstein-distance-cdf-lower is an equality.
+
+:::

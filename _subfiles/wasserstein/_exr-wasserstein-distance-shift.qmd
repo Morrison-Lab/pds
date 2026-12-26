@@ -1,0 +1,15 @@
+::: {#exr-wasserstein-distance-shift}
+#### Wasserstein distance between a coin and the same coin moved by 3
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
+
+Let $p$ be the [distribution](#def-distribution) that gives [probability](#def-probability) $\tfrac{1}{2}$ to each of 0 and 1,
+and let $q$ be the distribution that gives probability $\tfrac{1}{2}$ to each of 3 and 4.
+
+::: {.callout-tip title="Hint"}
+Every [random variable](#def-random-variable) $Z$ with $\E{\abs{Z}} < \infty$ satisfies $\E{\abs{Z}} \ge \abs{\E{Z}}$.
+:::
+
+Find the [Wasserstein distance](#def-wasserstein-distance) $\wassdistf{1}{p}{q}$.
+
+:::
