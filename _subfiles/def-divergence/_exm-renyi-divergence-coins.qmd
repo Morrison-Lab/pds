@@ -1,0 +1,42 @@
+::: {#exm-renyi-divergence-coins}
+#### Rényi divergences of two coins
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
+
+Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of @exm-divergence-kl.
+With [logarithms](@mds:def-logarithm) to [base](@mds:def-power-base) 2,
+the [Rényi divergence](#def-renyi-divergence) of order $2$ is:
+
+$$
+\ba
+\renyidivf{2}{p}{q}
+&= \frac{1}{2 - 1} \log_2 \paren{\frac{(1/2)^2}{9/10} + \frac{(1/2)^2}{1/10}}
+&& \text{(@def-renyi-divergence)} \\
+&= \log_2 \frac{25}{9}
+&& \text{(add the fractions)} \\
+&\approx 1.474
+&& \text{(evaluate)}
+\ea
+$$ {#eq-renyi-divergence-coins-two}
+
+The Rényi divergence of order $\tfrac{1}{2}$ is:
+
+$$
+\ba
+\renyidivf{1/2}{p}{q}
+&= \frac{1}{1/2 - 1} \log_2 \paren{\sqrt{\frac{1}{2} \cd \frac{9}{10}} + \sqrt{\frac{1}{2} \cd \frac{1}{10}}}
+&& \text{(@def-renyi-divergence)} \\
+&= -2 \log_2 \paren{\sqrt{0.45} + \sqrt{0.05}}
+&& \text{(multiply)} \\
+&\approx 0.322
+&& \text{(evaluate)}
+\ea
+$$ {#eq-renyi-divergence-coins-half}
+
+@fig-renyi-divergence-coins shows the Rényi divergence of the two coins at every order from $0.05$ to $4$.
+Near order $1$, where the definition divides by zero,
+the curve passes close to $0.737$, the [KL divergence](#def-kl-divergence) $\kldivf{p}{q}$ of the same coins.
+
+{{< include /pds/_subfiles/def-divergence/_fig-renyi-divergence-coins.qmd >}}
+
+:::

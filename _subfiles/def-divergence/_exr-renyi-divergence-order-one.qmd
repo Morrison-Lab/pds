@@ -1,0 +1,17 @@
+::: {#exr-renyi-divergence-order-one}
+#### Rényi divergence of two coins as its order approaches one
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
+
+The [Rényi divergence](#def-renyi-divergence) divides by $\alpha - 1$, so it has no value at order $1$.
+Take the two coins of @exm-renyi-divergence-coins, and use the [natural logarithm](@mds:def-natural-log).
+
+Find the [limit](@mds:def-limit) of their Rényi divergence as the order $\alpha$ approaches $1$.
+
+::: {.callout-tip collapse="true"}
+##### Hint
+
+Show that the [limit](@mds:def-limit) is the [derivative](@mds:def-derivative), at $\alpha = 1$, of the [logarithm](@mds:def-natural-log) in the definition.
+:::
+
+:::

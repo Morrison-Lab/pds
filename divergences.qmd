@@ -24,6 +24,13 @@ format:
 
 {{< include pds/_subfiles/_sec-tv-distance.qmd >}}
 
+# Rényi divergence {#sec-renyi-divergence}
+
+{{< include pds/_subfiles/_sec-renyi-divergence.qmd >}}
+
+# Families of divergences {#sec-f-divergences}
+
+{{< include pds/_subfiles/def-divergence/_rem-f-divergences.qmd >}}
 
 # References {.unnumbered}
 

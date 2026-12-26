@@ -1,0 +1,21 @@
+{{< include /pds/_subfiles/def-divergence/_def-renyi-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_exm-renyi-divergence-coins.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_exr-renyi-divergence-order-one.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_sol-renyi-divergence-order-one.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_thm-renyi-divergence-limit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_exm-renyi-divergence-limit.qmd >}}

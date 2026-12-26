@@ -1,0 +1,53 @@
+::: {#sol-renyi-divergence-order-one}
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
+
+Let $s(\alpha)$ be the [sum](@mds:def-summation) inside the [logarithm](@mds:def-natural-log) in the [Rényi divergence](#def-renyi-divergence) of the two coins,
+and let $g(\alpha) = \log s(\alpha)$:
+
+$$
+s(\alpha) = \paren{\tfrac{1}{2}}^{\alpha} \paren{\tfrac{9}{10}}^{1 - \alpha} + \paren{\tfrac{1}{2}}^{\alpha} \paren{\tfrac{1}{10}}^{1 - \alpha}
+$$ {#eq-renyi-divergence-order-one-sum}
+
+At $\alpha = 1$, the [exponents](@mds:def-power-exponent) $1 - \alpha$ are $0$, so:
+
+$$
+\ba
+g(1)
+&= \log \paren{\tfrac{1}{2} + \tfrac{1}{2}}
+&& \text{(substitute } \alpha = 1 \text{)} \\
+&= 0
+&& \text{(logarithm of one)}
+\ea
+$$ {#eq-renyi-divergence-order-one-zero}
+
+A product $u^{\alpha} v^{1 - \alpha}$ of [powers](@mds:def-power) of two positive numbers has the [derivative](@mds:def-derivative) $u^{\alpha} v^{1 - \alpha} \log \frac{u}{v}$, so:
+
+$$
+s'(\alpha) = \paren{\tfrac{1}{2}}^{\alpha} \paren{\tfrac{9}{10}}^{1 - \alpha} \log \tfrac{5}{9} + \paren{\tfrac{1}{2}}^{\alpha} \paren{\tfrac{1}{10}}^{1 - \alpha} \log 5
+$$ {#eq-renyi-divergence-order-one-derivative}
+
+Then:
+
+$$
+\ba
+\lim_{\alpha \to 1} \renyidivf{\alpha}{p}{q}
+&= \lim_{\alpha \to 1} \frac{g(\alpha)}{\alpha - 1}
+&& \text{(@def-renyi-divergence)} \\
+&= \lim_{\alpha \to 1} \frac{g(\alpha) - g(1)}{\alpha - 1}
+&& \text{(@eq-renyi-divergence-order-one-zero)} \\
+&= g'(1)
+&& \text{(definition of the derivative)} \\
+&= \frac{s'(1)}{s(1)}
+&& \text{(chain rule)} \\
+&= \frac{\frac{1}{2} \log \frac{5}{9} + \frac{1}{2} \log 5}{1}
+&& \text{(@eq-renyi-divergence-order-one-derivative)} \\
+&\approx 0.511
+&& \text{(evaluate)}
+\ea
+$$ {#eq-renyi-divergence-order-one-limit}
+
+Dividing by $\log 2$ changes $0.511$ [nats](@itds:def-nat) to $0.737$ [bits](@itds:def-bit),
+the height of the open [circle](@lads:def-circle) in @fig-renyi-divergence-coins.
+
+:::
