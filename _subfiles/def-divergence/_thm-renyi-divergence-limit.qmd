@@ -16,7 +16,9 @@ $$ {#eq-renyi-divergence-limit}
 
 Changing the [base](@mds:def-power-base) of the [logarithm](@mds:def-logarithm) multiplies both sides of @eq-renyi-divergence-limit by the same number,
 so take [natural logarithms](@mds:def-natural-log).
-Let $s(\alpha) = \sumto{k}{K} p_k^{\alpha} \, q_k^{1 - \alpha}$, and let $g(\alpha) = \log s(\alpha)$.
+Let $t_k(\alpha) = p_k^{\alpha} \, q_k^{1 - \alpha}$ be the term of outcome $k$,
+let $s(\alpha) = \sumto{k}{K} t_k(\alpha)$ be the sum of the terms,
+and let $g(\alpha) = \log s(\alpha)$.
 At $\alpha = 1$, each factor $q_k^{1 - \alpha}$ is $1$, so:
 
 $$
@@ -42,7 +44,7 @@ $$
 g'(\alpha)
 &= \frac{s'(\alpha)}{s(\alpha)}
 && \text{(chain rule)} \\
-&= \frac{1}{s(\alpha)} \sumto{k}{K} \derivf{}{\alpha} \paren{p_k^{\alpha} \, q_k^{1 - \alpha}}
+&= \frac{1}{s(\alpha)} \sumto{k}{K} t_k'(\alpha)
 && \text{(derivative of a sum)} \\
 &= \frac{1}{s(\alpha)} \sumto{k}{K} p_k^{\alpha} \, q_k^{1 - \alpha} \paren{\log p_k - \log q_k}
 && \text{(product rule)} \\

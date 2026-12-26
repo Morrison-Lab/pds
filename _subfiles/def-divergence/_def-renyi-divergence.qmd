@@ -3,7 +3,9 @@
 
 <!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
 
-Let $p$ and $q$ be [probability mass functions](#def-pmf) on $\set{1, \ldots, K}$, all of whose values $p_k$ and $q_k$ are positive.
+Let $p$ and $q$ be [probability mass functions](#def-pmf) on $\set{1, \ldots, K}$,
+all of whose values $p_k$ and $q_k$ are positive,
+so that the [powers](@mds:def-power) $p_k^{\alpha}$ and $q_k^{1 - \alpha}$ have values at every order $\alpha$.
 Let $\alpha$ be a positive number other than $1$.
 The **Rényi divergence** of order $\alpha$ of $q$ from $p$
 is a multiple of the [logarithm](@mds:def-logarithm) of a [sum](@mds:def-summation),

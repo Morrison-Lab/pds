@@ -2,7 +2,8 @@
 
 <!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
 
-Let $s(\alpha)$ be the [sum](@mds:def-summation) inside the [logarithm](@mds:def-natural-log), and let $g(\alpha) = \log s(\alpha)$:
+Let $s(\alpha)$ be the [sum](@mds:def-summation) inside the [logarithm](@mds:def-natural-log) in the [Rényi divergence](#def-renyi-divergence) of the two coins,
+and let $g(\alpha) = \log s(\alpha)$:
 
 $$
 s(\alpha) = \paren{\tfrac{1}{2}}^{\alpha} \paren{\tfrac{9}{10}}^{1 - \alpha} + \paren{\tfrac{1}{2}}^{\alpha} \paren{\tfrac{1}{10}}^{1 - \alpha}
