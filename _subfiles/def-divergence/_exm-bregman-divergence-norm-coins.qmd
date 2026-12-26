@@ -18,7 +18,7 @@ $$
 \ea
 $$ {#eq-bregman-divergence-norm-coins}
 
-@fig-bregman-divergence-norm-coins draws the two coins as points.
+@fig-bregman-divergence-norm-coins draws the two coins as [points](@lads:def-real-coordinate-space).
 
 {{< include /pds/_subfiles/def-divergence/_fig-bregman-divergence-norm-coins.qmd >}}
 

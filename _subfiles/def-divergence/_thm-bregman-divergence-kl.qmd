@@ -5,7 +5,7 @@
 
 For [vectors](@lads:def-real-coordinate-space) $p$ with $K$ positive entries, let $\genfnf{p} = \sumto{k}{K} p_k \log p_k$, with the [natural logarithm](@mds:def-natural-log).
 When $p$ is a [probability mass function](#def-pmf), $\genfnf{p}$ is its negative [entropy](#def-entropy).
-For two such mass functions $p$ and $q$, the [Bregman divergence](#def-bregman-divergence) that $\genfn$ generates is the [KL divergence](#def-kl-divergence):
+For two such [mass functions](#def-pmf) $p$ and $q$, the [Bregman divergence](#def-bregman-divergence) that $\genfn$ generates is the [KL divergence](#def-kl-divergence):
 
 $$
 \bregdivf{\genfn}{p}{q} = \kldivf{p}{q}
@@ -17,7 +17,8 @@ $$ {#eq-bregman-divergence-kl}
 
 First, $\genfn$ is [strictly convex](@mds:def-strictly-convex).
 The function $u \log u$ of a positive number $u$ has the [second derivative](@mds:def-second-derivative) $1 / u$, which is positive, so it is strictly convex.
-Two different vectors differ in some entry $k$, where the inequality for $p_k \log p_k$ is strict,
+Two different [vectors](@lads:def-real-coordinate-space) differ in some entry $k$,
+where the [inequality that defines convexity](@mds:def-strictly-convex) is strict for $p_k \log p_k$,
 so the inequality for the [sum](@mds:def-summation) is strict too.
 
 Second, by the [product rule](@mds:thm-product-rule),

@@ -15,7 +15,7 @@ $$ {#eq-bregman-divergence-norm-result}
 ::: proof
 
 First, $\genfn$ is [strictly convex](@mds:def-strictly-convex).
-For two different vectors $\vx$ and $\vy$ and a number $t$ [strictly](@mds:def-strict-inequality) between $0$ and $1$, let $\vz = t \vx + (1 - t) \vy$.
+For two different [vectors](@lads:def-real-coordinate-space) $\vx$ and $\vy$ and a number $t$ [strictly](@mds:def-strict-inequality) between $0$ and $1$, let $\vz = t \vx + (1 - t) \vy$.
 Then:
 
 $$
