@@ -19,6 +19,6 @@ $$ {#eq-kl-gaussian-univariate-example}
 Doubling the difference between the [means](#def-expectation) multiplies the KL divergence by four.
 @fig-kl-gaussian-univariate shows the three densities.
 
-{{< include pds/_subfiles/_fig-kl-gaussian-univariate.qmd >}}
+{{< include /pds/_subfiles/_fig-kl-gaussian-univariate.qmd >}}
 
 :::

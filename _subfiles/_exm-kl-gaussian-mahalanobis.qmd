@@ -28,6 +28,6 @@ The shift to $\vu$ is along that line, where the squared Mahalanobis distance is
 so its KL divergence is smaller.
 In the picture, its two [ellipses](@lads:def-ellipse) overlap more.
 
-{{< include pds/_subfiles/_fig-kl-gaussian-mahalanobis.qmd >}}
+{{< include /pds/_subfiles/_fig-kl-gaussian-mahalanobis.qmd >}}
 
 :::
