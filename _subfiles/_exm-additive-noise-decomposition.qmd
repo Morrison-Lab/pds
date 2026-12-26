@@ -5,7 +5,7 @@
 <!-- no-figure: one arithmetic check at a single input value -->
 Suppose $\condE{\Outvar}{\Predvar} = 1 + 2\Predvar$.
 Given $\Predvar = 3$,
-the [conditional expectation](conditional-expectation.qmd#def-cond-expectation) is $1 + 2 \cdot 3 = 7$,
+the [conditional expectation](expectation.qmd#def-cond-expectation) is $1 + 2 \cdot 3 = 7$,
 so an [outcome](#def-outcome) of $\Outvar = 8$ has [noise](variance-covariance.qmd#rem-conditional-marginal-noise) $\Noise = 8 - 7 = 1$,
 and $8 = 7 + 1$ is @eq-additive-noise-decomposition at that outcome.
 

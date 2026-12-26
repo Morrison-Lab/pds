@@ -62,8 +62,8 @@ $\p(X = x,\, Y = y)$,
 counting measure for $X$, and Lebesgue measure for $Y$;
 its condition (b) holds because $\E{\abs{Y}} < \infty$.
 The sum runs over the $x$ with $\P(X = x) > 0$,
-where [the definition of the mixed case](conditional-expectation.qmd#def-cond-mixed) defines the [conditional density](joint-conditional.qmd#def-cond-density) of $Y$
-and the continuous case of [the sum-or-integral formula](conditional-expectation.qmd#cor-cond-expectation-pmf-pdf) gives $\condE{Y}{X = x}$:
+where [the definition of the mixed case](expectation.qmd#def-cond-mixed) defines the [conditional density](joint-conditional.qmd#def-cond-density) of $Y$
+and the continuous case of [the sum-or-integral formula](expectation.qmd#cor-cond-expectation-pmf-pdf) gives $\condE{Y}{X = x}$:
 
 $$
 \ba

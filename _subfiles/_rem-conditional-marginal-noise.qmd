@@ -9,9 +9,9 @@ For a [random variable](random-variables.qmd#def-random-variable) $Y$ and a [cov
   the [deviation from the mean](#def-deviation-pop-mean) $Y - \E{Y}$,
   measured from $\E{Y}$,
   which [averages](expectation.qmd#def-expectation) over every value of $X$.
-- **[Conditional](conditional-expectation.qmd#def-cond-expectation) noise:**
+- **[Conditional](expectation.qmd#def-cond-expectation) noise:**
   the deviation $Y - \E{Y \mid X}$,
-  measured from the [conditional expectation](conditional-expectation.qmd#def-cond-expectation) of $Y$ given $X$.
+  measured from the [conditional expectation](expectation.qmd#def-cond-expectation) of $Y$ given $X$.
   The [statistics notes](https://morrison-lab.github.io/sds/model-validation.html#def-noise)
   use "noise" for this deviation.
 

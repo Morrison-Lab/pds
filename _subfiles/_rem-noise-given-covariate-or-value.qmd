@@ -1,16 +1,16 @@
 ::: {#rem-noise-given-covariate-or-value}
 #### Noise given the covariate and given an observed value of it
 
-Let $\noise = Y - \condE{Y}{X}$ denote the [conditional](conditional-expectation.qmd#def-cond-expectation) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) of @rem-conditional-marginal-noise.
+Let $\noise = Y - \condE{Y}{X}$ denote the [conditional](expectation.qmd#def-cond-expectation) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) of @rem-conditional-marginal-noise.
 It can be conditioned on $X$ in two ways,
-as a [conditional expectation](conditional-expectation.qmd#def-cond-expectation) can:
+as a [conditional expectation](expectation.qmd#def-cond-expectation) can:
 
 - **Given the [random variable](random-variables.qmd#def-random-variable) $X$:**
-  $\noise$ is measured from the [conditional expectation function](conditional-expectation.qmd#def-cond-expectation-function) evaluated at $X$.
+  $\noise$ is measured from the [conditional expectation function](expectation.qmd#def-cond-expectation-function) evaluated at $X$.
   Its conditional expectation given $X$ is the random variable $\condE{Y}{X} - \condE{Y}{X}$,
   which is $0$ for every value of $X$,
-  by [linearity of conditional expectation](conditional-expectation.qmd#thm-cond-linearity)
-  and the [pull-out property](conditional-expectation.qmd#thm-cond-pull-out).
+  by [linearity of conditional expectation](expectation.qmd#thm-cond-linearity)
+  and the [pull-out property](expectation.qmd#thm-cond-pull-out).
   Its [conditional variance](#def-cond-variance) given $X$ is $\condVar{Y}{X}$,
   which is also a random variable.
 - **Given an [observed value](random-variables.qmd#def-realization) $x$ of $X$:**

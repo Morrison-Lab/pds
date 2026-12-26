@@ -3,7 +3,7 @@
 #### A prediction function's error is its gap from the conditional mean plus the noise
 
 Let $\Outvar$ and $\Predvar$ be [random variables](random-variables.qmd#def-random-variable)
-with [conditional mean](conditional-expectation.qmd#def-cond-expectation) $\truemeanf{\predvar} = \condE{\Outvar}{\Predvar = \predvar}$,
+with [conditional mean](expectation.qmd#def-cond-expectation) $\truemeanf{\predvar} = \condE{\Outvar}{\Predvar = \predvar}$,
 let $\Noise = \Outvar - \truemeanf{\Predvar}$ be the [conditional noise](variance-covariance.qmd#rem-conditional-marginal-noise) of $\Outvar$,
 and let $\predfn$ be any [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a value of $\Predvar$.
 Then the error $\Outvar - \predfnf{\Predvar}$ of $\predfn$ is its gap $\truemeanf{\Predvar} - \predfnf{\Predvar}$ from the conditional mean plus the noise:
@@ -12,7 +12,7 @@ $$
 \Outvar - \predfnf{\Predvar} = \devof{\truemeanf{\Predvar}}{\predfnf{\Predvar}} + \Noise
 $$ {#eq-prediction-error-gap}
 
-Given $\Predvar = \predvar$, the error has [conditional expectation](conditional-expectation.qmd#def-cond-expectation) $\truemeanf{\predvar} - \predfnf{\predvar}$,
+Given $\Predvar = \predvar$, the error has [conditional expectation](expectation.qmd#def-cond-expectation) $\truemeanf{\predvar} - \predfnf{\predvar}$,
 which is zero for every value $\predvar$ exactly when $\predfn$ is the conditional mean $\truemean$.
 
 :::
@@ -42,7 +42,7 @@ Given $\Predvar = \predvar$,
 the gap $\truemeanf{\predvar} - \predfnf{\predvar}$ is a constant,
 so its [expectation](expectation.qmd#def-expectation) is itself.
 The [noise](variance-covariance.qmd#rem-conditional-marginal-noise) has expectation zero given $\Predvar = \predvar$ by the remark on [noise given a covariate or value](variance-covariance.qmd#rem-noise-given-covariate-or-value).
-By [linearity of conditional expectation](conditional-expectation.qmd#thm-cond-linearity),
+By [linearity of conditional expectation](expectation.qmd#thm-cond-linearity),
 the [expectation of](expectation.qmd#def-expectation) the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the sum of these two expectations,
 which is $\truemeanf{\predvar} - \predfnf{\predvar}$.
 The gap is zero for every $\predvar$ exactly when $\predfnf{\predvar} = \truemeanf{\predvar}$ for every $\predvar$.
