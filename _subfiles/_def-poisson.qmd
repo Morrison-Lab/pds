@@ -6,7 +6,7 @@ written $Y \sim \Pois(\mean)$
 [@wikipedia_poisson_distribution; @wiktionary_poisson_distribution],
 if:
 
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: Y is the random variable this definition names, and y a value it takes -->
 $$\P(Y = y) \eqdef \frac{\mean^{y} \euler^{-\mean}}{y!} \, \1{y \in \nonnegints}, \quad y \in \reals$$ {#eq-pois-pmf}
 
 where $\nonnegints = \set{0, 1, 2, \dots}$ is the [set](@mcs:def-set) of [non-negative integers](@mcs:def-nonnegative-integers).
