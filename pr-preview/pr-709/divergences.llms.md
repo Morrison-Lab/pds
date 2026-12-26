@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 01:07:18 (PST)
+Last modified: 2026-12-26 02:00:17 (PST)
 
 # 1 Divergences in general
 

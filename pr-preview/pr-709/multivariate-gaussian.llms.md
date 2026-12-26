@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 01:07:18 (PST)
+Last modified: 2026-12-26 02:00:17 (PST)
 
 # 1 Definition and density
 
@@ -469,7 +469,7 @@ Last modified: 2026-12-26 01:07:18 (PST)
 >
 > > **TIP:**
 > >
-> > Write $X - \mu_2$ as $(X - \mu_1) + (\mu_1 - \mu_2)$.
+> > Let $X$ have the [density](random-variables.llms.md#def-pdf) $f_1$. Then $X - \mu_2 = (X - \mu_1) + (\mu_1 - \mu_2)$.
 
 > **NOTE:**
 >
@@ -510,7 +510,7 @@ Last modified: 2026-12-26 01:07:18 (PST)
 > &= {\mathbb{E}_{X \sim f_1}\mathopen{}\left[\log \frac{f_1(X)}{f_2(X)}\right]\mathclose{}}
 > && \text{(definition of KL divergence)} \\
 > &= {\mathbb{E}_{X \sim f_1}\mathopen{}\left[\frac{2 (\mu_1 - \mu_2)(X - \mu_1) + (\mu_1 - \mu_2)^2}{2\sigma^2}\right]\mathclose{}}
-> && \text{(the two displays above)} \\
+> && \text{(the log-likelihood ratio and its numerator)} \\
 > &= \frac{2 (\mu_1 - \mu_2) \, {\mathbb{E}_{X \sim f_1}\mathopen{}\left[X - \mu_1\right]\mathclose{}} + (\mu_1 - \mu_2)^2}{2\sigma^2}
 > && \text{(linearity of expectation)} \\
 > &= \frac{2 (\mu_1 - \mu_2) \cdot 0 + (\mu_1 - \mu_2)^2}{2\sigma^2}
@@ -556,7 +556,7 @@ Last modified: 2026-12-26 01:07:18 (PST)
 >
 > **Example 6 (Two squared Mahalanobis distances from one point)**
 >
-> Let $\mathbf{\Sigma} = \begin{pmatrix}2 & 1 \\ 1 & 2\end{pmatrix}$, whose [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) is $\mathbf{K}= \frac{1}{3} \begin{pmatrix}2 & -1 \\ -1 & 2\end{pmatrix}$. Put one mean at the origin, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, and the other at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 = {(1, -1)}^{\top}$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 = {(-1, 1)}^{\top}$. The [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 1)}^{\top}$. The two [squared Mahalanobis distances](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) are $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1)^2 = 2/3$ and $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2 = 14/3$, which differ by $4$. [Lemma 1](#lem-mahalanobis-squared-difference) gives the same difference:
+> Let $\mathbf{\Sigma} = \begin{pmatrix}2 & 1 \\ 1 & 2\end{pmatrix}$. Its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) is $\mathbf{K}= \frac{1}{3} \begin{pmatrix}2 & -1 \\ -1 & 2\end{pmatrix}$. Put one mean at the origin, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, and the other at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 = {(1, -1)}^{\top}$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 = {(-1, 1)}^{\top}$. The [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 1)}^{\top}$. The two [squared Mahalanobis distances](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) are $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1)^2 = 2/3$ and $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2 = 14/3$, which differ by $4$. [Figure 3](#fig-mahalanobis-squared-difference) shows both. [Lemma 1](#lem-mahalanobis-squared-difference) gives the same difference:
 >
 > $$\begin{aligned}
 > 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1) + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
@@ -566,6 +566,50 @@ Last modified: 2026-12-26 01:07:18 (PST)
 > && \text{(multiply and add)}
 > \end{aligned}
 > \tag{12}$$
+>
+> Show code
+>
+> ``` downlit
+> # The points at squared Mahalanobis distance 1 from the origin.
+> # Both coordinates have variance 2, and their covariance is 1.
+> md_angles <- seq(0, 2 * pi, length.out = 200)
+> md_outline <- tibble::tibble(angle = md_angles) |>
+>   dplyr::mutate(
+>     unit_1 = sqrt(2) * cos(angle),
+>     unit_2 = cos(angle) / sqrt(2) + sqrt(3 / 2) * sin(angle)
+>   )
+>
+> md_means <- tibble::tribble(
+>   ~`Squared distance`, ~mean_1, ~mean_2, ~squared_distance,
+>   "2/3", 0, 0, 2 / 3,
+>   "14/3", 1, -1, 14 / 3
+> )
+> md_ellipses <- md_means |>
+>   tidyr::expand_grid(md_outline) |>
+>   dplyr::mutate(
+>     `First coordinate` = mean_1 + sqrt(squared_distance) * unit_1,
+>     `Second coordinate` = mean_2 + sqrt(squared_distance) * unit_2
+>   )
+> md_mean_aes <- ggplot2::aes(x = mean_1, y = mean_2)
+>
+> md_ellipses |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(
+>     x = `First coordinate`,
+>     y = `Second coordinate`,
+>     color = `Squared distance`
+>   ) +
+>   ggplot2::geom_path() +
+>   ggplot2::geom_point(md_mean_aes, data = md_means, shape = 4, size = 3) +
+>   ggplot2::annotate("point", x = 0, y = 1, size = 2.5) +
+>   ggplot2::coord_equal()
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Two ellipses of the same shape, stretched along the line where the coordinates are equal, that meet at the point (0, 1). The small one is centered at (0, 0), with squared Mahalanobis distance 2/3. The large one is centered at (1, -1), with squared Mahalanobis distance 14/3.](multivariate-gaussian_files/figure-html/fig-mahalanobis-squared-difference-1.png)](multivariate-gaussian_files/figure-html/fig-mahalanobis-squared-difference-1.png "Figure 3: One point and two means. Every point of an ellipse has the same squared Mahalanobis distance from the mean at its center, and both ellipses pass through the point.")
+> >
+> > Figure 3: One point and two means. Every point of an ellipse has the same squared Mahalanobis distance from the mean at its center, and both ellipses pass through the point.
 
 > **NOTE:**
 >
@@ -603,9 +647,9 @@ Last modified: 2026-12-26 01:07:18 (PST)
 > && \text{(definition of KL divergence)} \\
 > &= {\mathbb{E}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim f_1}\mathopen{}\left[{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1) + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right]\mathclose{}}
 > && \text{(}\href{#eq-kl-gaussian-log-ratio}{\text{Equation~14}}\text{)} \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K}\, {\mathbb{E}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim f_1}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right]\mathclose{}} + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} {\mathbb{E}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim f_1}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right]\mathclose{}} + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
 > && \text{(linearity of expectation)} \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K}\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}+ \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
 > && \text{(}\href{#thm-mvn-moments}{\text{Theorem~2}}\text{)} \\
 > &= \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
 > && \text{(the first term is } 0 \text{)} \\
@@ -627,24 +671,22 @@ Last modified: 2026-12-26 01:07:18 (PST)
 > \end{aligned}
 > \tag{16}$$
 >
-> The two coordinates have positive [covariance](variance-covariance.llms.md#def-cov), so $f_0$ is spread out along the line $x_2 = x_1$. [Figure 3](#fig-kl-gaussian-mahalanobis) shows both shifts. The shift to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ is along that line and leaves more overlap, so its KL divergence is smaller.
+> The two coordinates have positive [covariance](variance-covariance.llms.md#def-cov), so $f_0$ is spread out along the line $x_2 = x_1$. [Figure 4](#fig-kl-gaussian-mahalanobis) shows both shifts. The shift to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ is along that line, where the squared Mahalanobis distance is smaller, so its KL divergence is smaller. In the picture, its two [ellipses](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-ellipse) overlap more.
 >
 > Show code
 >
 > ``` downlit
-> kg_entries <- c(2, 1, 1, 2)
-> kg_covmat <- matrix(kg_entries, nrow = 2)
->
 > # Half of the probability of a bivariate Gaussian lies within this
 > # Mahalanobis distance of its mean.
 > kg_radius_squared <- qchisq(0.5, df = 2)
 > kg_radius <- sqrt(kg_radius_squared)
-> kg_angle <- seq(0, 2 * pi, length.out = 200)
-> kg_cos <- cos(kg_angle)
-> kg_sin <- sin(kg_angle)
-> kg_circle <- cbind(kg_cos, kg_sin)
-> kg_root <- chol(kg_covmat)
-> kg_ellipse <- kg_radius * kg_circle %*% kg_root
+> # Both coordinates have variance 2, and their covariance is 1.
+> kg_angles <- seq(0, 2 * pi, length.out = 200)
+> kg_outline <- tibble::tibble(angle = kg_angles) |>
+>   dplyr::mutate(
+>     ellipse_1 = kg_radius * sqrt(2) * cos(angle),
+>     ellipse_2 = kg_radius * (cos(angle) / sqrt(2) + sqrt(3 / 2) * sin(angle))
+>   )
 >
 > kg_shifts <- tibble::tribble(
 >   ~panel_name, ~mean_1, ~mean_2,
@@ -656,10 +698,6 @@ Last modified: 2026-12-26 01:07:18 (PST)
 >   ~Distribution, ~is_shifted,
 >   "original", 0,
 >   "shifted", 1
-> )
-> kg_outline <- tibble::tibble(
->   ellipse_1 = kg_ellipse[, 1],
->   ellipse_2 = kg_ellipse[, 2]
 > )
 > kg_points <- kg_shifts |>
 >   tidyr::expand_grid(kg_outline) |>
@@ -687,9 +725,9 @@ Last modified: 2026-12-26 01:07:18 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Two panels, each with two ellipses of the same shape, stretched along the line where the coordinates are equal, and an arrow from the center of one to the center of the other. On the left, KL divergence one third, the arrow points along the long axis and more than half of each ellipse's area is shared. On the right, KL divergence 1, the arrow points across the long axis and less than a third of each ellipse's area is shared.](multivariate-gaussian_files/figure-html/fig-kl-gaussian-mahalanobis-1.png)](multivariate-gaussian_files/figure-html/fig-kl-gaussian-mahalanobis-1.png "Figure 3: A bivariate Gaussian distribution, and the same distribution with its mean shifted by the arrow. Each ellipse holds half of the probability of its distribution. Both arrows have length 1.41.")
+> > [![Two panels, each with two ellipses of the same shape, stretched along the line where the coordinates are equal, and an arrow from the center of one to the center of the other. On the left, KL divergence one third, the arrow points along the long axis and the ellipses share 57 percent of their area. On the right, KL divergence 1, the arrow points across the long axis and the ellipses share 28 percent of their area.](multivariate-gaussian_files/figure-html/fig-kl-gaussian-mahalanobis-1.png)](multivariate-gaussian_files/figure-html/fig-kl-gaussian-mahalanobis-1.png "Figure 4: A bivariate Gaussian distribution, and the same distribution with its mean shifted by the arrow. Each ellipse holds half of the probability of its distribution. Both arrows have length 1.41.")
 > >
-> > Figure 3: A bivariate Gaussian distribution, and the same distribution with its mean shifted by the arrow. Each ellipse holds half of the probability of its distribution. Both arrows have length 1.41.
+> > Figure 4: A bivariate Gaussian distribution, and the same distribution with its mean shifted by the arrow. Each ellipse holds half of the probability of its distribution. Both arrows have length 1.41.
 
 > **NOTE:**
 >
@@ -717,7 +755,43 @@ Last modified: 2026-12-26 01:07:18 (PST)
 > \end{aligned}
 > \tag{18}$$
 >
-> Doubling the difference between the [means](expectation.llms.md#def-expectation) multiplies the KL divergence by four.
+> Doubling the difference between the [means](expectation.llms.md#def-expectation) multiplies the KL divergence by four. [Figure 5](#fig-kl-gaussian-univariate) shows the three densities.
+>
+> Show code
+>
+> ``` downlit
+> ku_sd <- 3
+> ku_densities <- tibble::tribble(
+>   ~Density, ~mean_value,
+>   "Mean 0", 0,
+>   "Mean 3", 3,
+>   "Mean 6", 6
+> )
+> ku_values <- seq(-10, 16, length.out = 400)
+> ku_grid <- tibble::tibble(Value = ku_values)
+> ku_curves <- ku_densities |>
+>   tidyr::expand_grid(ku_grid) |>
+>   dplyr::mutate(`Probability density` = dnorm(Value, mean_value, ku_sd))
+> ku_line_aes <- ggplot2::aes(xintercept = mean_value, color = Density)
+>
+> ku_curves |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = Value, y = `Probability density`, color = Density) +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_vline(
+>     ku_line_aes,
+>     data = ku_densities,
+>     linetype = "dashed",
+>     show.legend = FALSE
+>   ) +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Three bell curves of the same width and height, centered at 0, 3, and 6. The curves centered at 0 and 3 overlap more than the curves centered at 0 and 6.](multivariate-gaussian_files/figure-html/fig-kl-gaussian-univariate-1.png)](multivariate-gaussian_files/figure-html/fig-kl-gaussian-univariate-1.png "Figure 5: Three Gaussian densities with standard deviation 3. The dashed lines are at their means.")
+> >
+> > Figure 5: Three Gaussian densities with standard deviation 3. The dashed lines are at their means.
 
 # Definitions on this page
 
