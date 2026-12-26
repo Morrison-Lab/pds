@@ -11,7 +11,8 @@ Find the [KL divergence](#def-kl-divergence) $\kldivf{f_1}{f_2}$, in [nats](@itd
 ::: {.callout-tip collapse="true"}
 ##### Hint
 
-Write $X - \mean_2$ as $(X - \mean_1) + (\mean_1 - \mean_2)$.
+Let $X$ have the [density](#def-pdf) $f_1$.
+Then $X - \mean_2 = (X - \mean_1) + (\mean_1 - \mean_2)$.
 :::
 
 :::

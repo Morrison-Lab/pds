@@ -48,9 +48,9 @@ $$
 && \text{(definition of KL divergence)} \\
 &= \Expfc{\vX \sim f_1}{\bform{\concmat}{\vecf{d}}{(\vX - \vecf{\mean}_1)} + \frac{1}{2} \qform{\concmat}{\vecf{d}}}
 && \text{(@eq-kl-gaussian-log-ratio)} \\
-&= \tp{\vecf{d}} \concmat \, \Expfc{\vX \sim f_1}{\vX - \vecf{\mean}_1} + \frac{1}{2} \qform{\concmat}{\vecf{d}}
+&= \bform{\concmat}{\vecf{d}}{\Expfc{\vX \sim f_1}{\vX - \vecf{\mean}_1}} + \frac{1}{2} \qform{\concmat}{\vecf{d}}
 && \text{(linearity of expectation)} \\
-&= \tp{\vecf{d}} \concmat \, \vzero + \frac{1}{2} \qform{\concmat}{\vecf{d}}
+&= \bform{\concmat}{\vecf{d}}{\vzero} + \frac{1}{2} \qform{\concmat}{\vecf{d}}
 && \text{(@thm-mvn-moments)} \\
 &= \frac{1}{2} \qform{\concmat}{\vecf{d}}
 && \text{(the first term is } 0 \text{)} \\

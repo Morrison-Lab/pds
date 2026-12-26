@@ -43,7 +43,7 @@ $$
 &= \Expfc{X \sim f_1}{\log \frac{f_1(X)}{f_2(X)}}
 && \text{(definition of KL divergence)} \\
 &= \Expfc{X \sim f_1}{\frac{2 (\mean_1 - \mean_2)(X - \mean_1) + (\mean_1 - \mean_2)^2}{2\ss}}
-&& \text{(the two displays above)} \\
+&& \text{(the log-likelihood ratio and its numerator)} \\
 &= \frac{2 (\mean_1 - \mean_2) \, \Expfc{X \sim f_1}{X - \mean_1} + (\mean_1 - \mean_2)^2}{2\ss}
 && \text{(linearity of expectation)} \\
 &= \frac{2 (\mean_1 - \mean_2) \cd 0 + (\mean_1 - \mean_2)^2}{2\ss}

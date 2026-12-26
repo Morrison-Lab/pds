@@ -1,0 +1,40 @@
+```{r}
+#| label: fig-kl-gaussian-univariate
+#| fig-cap: >-
+#|   Three Gaussian densities with standard deviation 3.
+#|   The dashed lines are at their means.
+#| fig-alt: >-
+#|   Three bell curves of the same width and height,
+#|   centered at 0, 3, and 6.
+#|   The curves centered at 0 and 3 overlap more
+#|   than the curves centered at 0 and 6.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| fig-width: 6
+#| fig-height: 3.2
+ku_sd <- 3
+ku_densities <- tibble::tribble(
+  ~Density, ~mean_value,
+  "Mean 0", 0,
+  "Mean 3", 3,
+  "Mean 6", 6
+)
+ku_values <- seq(-10, 16, length.out = 400)
+ku_grid <- tibble::tibble(Value = ku_values)
+ku_curves <- ku_densities |>
+  tidyr::expand_grid(ku_grid) |>
+  dplyr::mutate(`Probability density` = dnorm(Value, mean_value, ku_sd))
+ku_line_aes <- ggplot2::aes(xintercept = mean_value, color = Density)
+
+ku_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = Value, y = `Probability density`, color = Density) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(
+    ku_line_aes,
+    data = ku_densities,
+    linetype = "dashed",
+    show.legend = FALSE
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```

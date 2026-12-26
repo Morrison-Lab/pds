@@ -10,9 +10,9 @@
 #|   line where the coordinates are equal,
 #|   and an arrow from the center of one to the center of the other.
 #|   On the left, KL divergence one third, the arrow points along the long axis
-#|   and more than half of each ellipse's area is shared.
+#|   and the ellipses share 57 percent of their area.
 #|   On the right, KL divergence 1, the arrow points across the long axis
-#|   and less than a third of each ellipse's area is shared.
+#|   and the ellipses share 28 percent of their area.
 #| code-fold: true
 #| echo: !expr knitr::is_html_output()
 #| fig-width: 7
