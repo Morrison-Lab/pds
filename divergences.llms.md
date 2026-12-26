@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 06:45:40 (PST)
+Last modified: 2026-12-26 08:19:44 (PST)
 
 # 1 Divergences in general
 
@@ -378,17 +378,236 @@ Last modified: 2026-12-26 06:45:40 (PST)
 >
 > So ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} \le {{d_{\mathrm{TV}}}\mathopen{}\left(p, r\right)\mathclose{}} + {{d_{\mathrm{TV}}}\mathopen{}\left(r, q\right)\mathclose{}}$, with equality, as [Theorem 4](#thm-tv-distance-metric) requires. For the same three coins, the [KL divergence](cross-entropy.llms.md#def-kl-divergence) from $p$ to $q$ is more than twice the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [divergences](#def-divergence) through $r$.
 
+# 4 Rényi divergence
+
 > **NOTE:**
 >
-> *Remark 3* (Families of divergences). The [KL divergence](cross-entropy.llms.md#def-kl-divergence), the [Jensen–Shannon divergence](#def-js-divergence), and the [total variation distance](#def-tv-distance) all belong to one family, the $f$-divergences [\[5\]](#ref-wikipedia_f_divergence). Each $f$-divergence [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean), under $q$, a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) $f$ of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p_k / q_k$, with $f(1) = 0$, and each choice of $f$ gives a different member. Other members include the squared Hellinger distance and the chi-squared [divergence](#def-divergence). The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the Jensen–Shannon divergence is a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) [\[6\]](#ref-endres2003metric), although the Jensen–Shannon divergence itself is not.
+> **Definition 4 (Rényi divergence)**
 >
-> Other families of divergences that machine learning uses include the Rényi divergences, which contain the KL divergence as a [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit), and the Bregman divergences, which contain the squared [Euclidean distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance). The Wasserstein distance, a metric used to train some generative models, is not an $f$-divergence.
+> Let $\alpha$ be a positive number other than $1$. Let $p$ and $q$ be [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, all of whose values $p_k$ and $q_k$ are positive, so that the [powers](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $p_k^{\alpha}$ and $q_k^{1 - \alpha}$ have values. The **Rényi divergence** of order $\alpha$ of $q$ from $p$ is a multiple of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), whose terms mix the two probabilities of each outcome [\[5\]](#ref-vanerven2014renyi), [\[6\]](#ref-wikipedia_r_nyi_divergence):
+>
+> $${D_{\alpha}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{\alpha - 1} \log \sum_{k=1}^{K} p_k^{\alpha} \, q_k^{1 - \alpha}
+> \tag{20}$$
+
+> **NOTE:**
+>
+> **Example 9 (Rényi divergences of two coins)**
+>
+> Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of [Example 1](#exm-divergence-kl). With [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2, the [Rényi divergence](#def-renyi-divergence) of order $2$ is:
+>
+> $$\begin{aligned}
+> {D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+> &= \frac{1}{2 - 1} \log_2 \mathopen{}\left(\frac{(1/2)^2}{9/10} + \frac{(1/2)^2}{1/10}\right)\mathclose{}
+> && \text{(}\href{#def-renyi-divergence}{\text{Definition~4}}\text{)} \\
+> &= \log_2 \frac{25}{9}
+> && \text{(add the fractions)} \\
+> &\approx 1.474
+> && \text{(evaluate)}
+> \end{aligned}
+> \tag{21}$$
+>
+> The Rényi divergence of order $\tfrac{1}{2}$ is:
+>
+> $$\begin{aligned}
+> {D_{1/2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+> &= \frac{1}{1/2 - 1} \log_2 \mathopen{}\left(\sqrt{\frac{1}{2} \cdot\frac{9}{10}} + \sqrt{\frac{1}{2} \cdot\frac{1}{10}}\right)\mathclose{}
+> && \text{(}\href{#def-renyi-divergence}{\text{Definition~4}}\text{)} \\
+> &= -2 \log_2 \mathopen{}\left(\sqrt{0.45} + \sqrt{0.05}\right)\mathclose{}
+> && \text{(multiply)} \\
+> &\approx 0.322
+> && \text{(evaluate)}
+> \end{aligned}
+> \tag{22}$$
+>
+> [Figure 2](#fig-renyi-divergence-coins) shows the Rényi divergence of the two coins at every order from $0.05$ to $4$. Near order $1$, where the definition divides by zero, the curve passes close to $0.737$, the [KL divergence](cross-entropy.llms.md#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ of the same coins.
+>
+> Show code
+>
+> ``` downlit
+> rd_orders <- seq(0.05, 4, by = 0.01)
+> rd_curve <- tibble::tibble(Order = rd_orders) |>
+>   dplyr::filter(abs(Order - 1) > 0.001) |>
+>   dplyr::mutate(
+>     heads_term = 0.5^Order * 0.9^(1 - Order),
+>     tails_term = 0.5^Order * 0.1^(1 - Order),
+>     `Divergence (bits)` = log2(heads_term + tails_term) / (Order - 1)
+>   )
+> rd_examples <- rd_curve |>
+>   dplyr::filter(abs(Order - 0.5) < 0.001 | abs(Order - 2) < 0.001)
+> rd_kl_value <- 0.5 * log2(0.5 / 0.9) + 0.5 * log2(0.5 / 0.1)
+> rd_kl <- tibble::tribble(
+>   ~Order, ~`Divergence (bits)`,
+>   1, rd_kl_value
+> )
+>
+> rd_curve |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = Order, y = `Divergence (bits)`) +
+>   ggplot2::geom_line(color = "steelblue", linewidth = 1) +
+>   ggplot2::geom_point(data = rd_examples, color = "firebrick", size = 3) +
+>   ggplot2::geom_point(
+>     data = rd_kl,
+>     shape = "circle filled",
+>     fill = "white",
+>     color = "firebrick",
+>     size = 3
+>   )
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A curve that rises from near 0 at order 0.05 to about 2 at order 4, steeply at first and then more slowly. Filled points mark 0.32 at order one half and 1.47 at order 2, and an open circle on the curve marks 0.74 at order 1.](divergences_files/figure-html/fig-renyi-divergence-coins-1.png)](divergences_files/figure-html/fig-renyi-divergence-coins-1.png "Figure 2: The Rényi divergence of a coin that lands heads with probability 0.9 from a fair coin, at each order. The two filled points are orders 1/2 and 2. The open circle at order 1 is the KL divergence, 0.737.")
+> >
+> > Figure 2: The Rényi divergence of a coin that lands heads with probability 0.9 from a fair coin, at each order. The two filled points are orders 1/2 and 2. The open circle at order 1 is the KL divergence, 0.737.
+
+> **NOTE:**
+>
+> **Exercise 6 (Rényi divergence of two coins as its order approaches one)**
+>
+> The [Rényi divergence](#def-renyi-divergence) divides by $\alpha - 1$, so it has no value at order $1$. Take the two coins of [Example 9](#exm-renyi-divergence-coins), and use the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
+>
+> Find the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of their Rényi divergence as the order $\alpha$ approaches $1$.
+>
+> > **TIP:**
+> >
+> > Show that the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), at $\alpha = 1$, of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in the definition.
+
+> **NOTE:**
+>
+> *Solution 6*.
+>
+> Let $s(\alpha)$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) inside the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in the [Rényi divergence](#def-renyi-divergence) of the two coins, and let $g(\alpha) = \log s(\alpha)$:
+>
+> $$s(\alpha) = \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen{}\left(\tfrac{9}{10}\right)\mathclose{}^{1 - \alpha} + \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen{}\left(\tfrac{1}{10}\right)\mathclose{}^{1 - \alpha}
+> \tag{23}$$
+>
+> At $\alpha = 1$, the [exponents](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) $1 - \alpha$ are $0$, so:
+>
+> $$\begin{aligned}
+> g(1)
+> &= \log \mathopen{}\left(\tfrac{1}{2} + \tfrac{1}{2}\right)\mathclose{}
+> && \text{(substitute } \alpha = 1 \text{)} \\
+> &= 0
+> && \text{(logarithm of one)}
+> \end{aligned}
+> \tag{24}$$
+>
+> A product $u^{\alpha} v^{1 - \alpha}$ of [powers](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of two positive numbers has the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $u^{\alpha} v^{1 - \alpha} \log \frac{u}{v}$, so:
+>
+> $$s'(\alpha) = \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen{}\left(\tfrac{9}{10}\right)\mathclose{}^{1 - \alpha} \log \tfrac{5}{9} + \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen{}\left(\tfrac{1}{10}\right)\mathclose{}^{1 - \alpha} \log 5
+> \tag{25}$$
+>
+> Then:
+>
+> $$\begin{aligned}
+> \lim_{\alpha \to 1} {D_{\alpha}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+> &= \lim_{\alpha \to 1} \frac{g(\alpha)}{\alpha - 1}
+> && \text{(}\href{#def-renyi-divergence}{\text{Definition~4}}\text{)} \\
+> &= \lim_{\alpha \to 1} \frac{g(\alpha) - g(1)}{\alpha - 1}
+> && \text{(}\href{#eq-renyi-divergence-order-one-zero}{\text{Equation~24}}\text{)} \\
+> &= g'(1)
+> && \text{(definition of the derivative)} \\
+> &= \frac{s'(1)}{s(1)}
+> && \text{(chain rule)} \\
+> &= \frac{\frac{1}{2} \log \frac{5}{9} + \frac{1}{2} \log 5}{1}
+> && \text{(}\href{#eq-renyi-divergence-order-one-derivative}{\text{Equation~25}}\text{)} \\
+> &\approx 0.511
+> && \text{(evaluate)}
+> \end{aligned}
+> \tag{26}$$
+>
+> Dividing by $\log 2$ changes $0.511$ [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat) to $0.737$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), the height of the open [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) in [Figure 2](#fig-renyi-divergence-coins).
+
+> **NOTE:**
+>
+> **Theorem 5 (The Rényi divergence approaches the KL divergence as its order approaches one)**
+>
+> Let $p$ and $q$ be [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, all of whose values $p_k$ and $q_k$ are positive. The [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of the [Rényi divergence](#def-renyi-divergence) of $q$ from $p$, as its order approaches $1$, is the [KL divergence](cross-entropy.llms.md#def-kl-divergence):
+>
+> $$\lim_{\alpha \to 1} {D_{\alpha}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+> \tag{27}$$
+
+> **NOTE:**
+>
+> *Proof*. Changing the [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) multiplies both sides of [Equation 27](#eq-renyi-divergence-limit) by the same number, so take [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). Let $t_k(\alpha) = p_k^{\alpha} \, q_k^{1 - \alpha}$ be the term of [outcome](probability-basics.llms.md#def-experiment-outcome) $k$, let $s(\alpha) = \sum_{k=1}^{K} t_k(\alpha)$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the terms, and let $g(\alpha) = \log s(\alpha)$. At $\alpha = 1$, each factor $q_k^{1 - \alpha}$ is $1$, so:
+>
+> $$\begin{aligned}
+> s(1)
+> &= \sum_{k=1}^{K} p_k
+> && \text{(substitute } \alpha = 1 \text{)} \\
+> &= 1
+> && \text{(} p \text{ sums to one)}
+> \end{aligned}
+> \tag{28}$$
+>
+> Therefore:
+>
+> $$g(1) = \log 1 = 0
+> \tag{29}$$
+>
+> The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $g$ is:
+>
+> $$\begin{aligned}
+> g'(\alpha)
+> &= \frac{s'(\alpha)}{s(\alpha)}
+> && \text{(chain rule)} \\
+> &= \frac{1}{s(\alpha)} \sum_{k=1}^{K} t_k'(\alpha)
+> && \text{(derivative of a sum)} \\
+> &= \frac{1}{s(\alpha)} \sum_{k=1}^{K} p_k^{\alpha} \, q_k^{1 - \alpha} \mathopen{}\left(\log p_k - \log q_k\right)\mathclose{}
+> && \text{(product rule)} \\
+> &= \frac{1}{s(\alpha)} \sum_{k=1}^{K} p_k^{\alpha} \, q_k^{1 - \alpha} \log \frac{p_k}{q_k}
+> && \text{(difference of logarithms)}
+> \end{aligned}
+> \tag{30}$$
+>
+> So:
+>
+> $$\begin{aligned}
+> \lim_{\alpha \to 1} {D_{\alpha}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+> &= \lim_{\alpha \to 1} \frac{g(\alpha)}{\alpha - 1}
+> && \text{(}\href{#def-renyi-divergence}{\text{Definition~4}}\text{)} \\
+> &= \lim_{\alpha \to 1} \frac{g(\alpha) - g(1)}{\alpha - 1}
+> && \text{(}\href{#eq-renyi-divergence-limit-zero}{\text{Equation~29}}\text{)} \\
+> &= g'(1)
+> && \text{(definition of the derivative)} \\
+> &= \sum_{k=1}^{K} p_k \log \frac{p_k}{q_k}
+> && \text{(}\href{#eq-renyi-divergence-limit-derivative}{\text{Equation~30}}\text{, with } s(1) = 1 \text{)} \\
+> &= {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+> && \text{(KL divergence of two mass functions)}
+> \end{aligned}
+> \tag{31}$$
+>
+> The last step is [Theorem: KL divergence of two mass functions](cross-entropy.llms.md#thm-kl-divergence-discrete).
+
+> **NOTE:**
+>
+> **Example 10 (Rényi divergences of two coins at orders near one)**
+>
+> For the two coins of [Example 9](#exm-renyi-divergence-coins), in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), the [Rényi divergences](#def-renyi-divergence) at two orders near $1$ are:
+>
+> $$\begin{aligned}
+> {D_{0.99}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} &\approx 0.728
+> \\
+> {D_{1.01}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} &\approx 0.746
+> \end{aligned}
+> \tag{32}$$
+>
+> The [KL divergence](cross-entropy.llms.md#def-kl-divergence) of the same coins, ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \approx 0.737$, is between them, as [Theorem 5](#thm-renyi-divergence-limit) leads us to expect. In [Figure 2](#fig-renyi-divergence-coins), it is the open [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) on the curve.
+
+# 5 Families of divergences
+
+> **NOTE:**
+>
+> *Remark 3* (Families of divergences). The [KL divergence](cross-entropy.llms.md#def-kl-divergence), the [Jensen–Shannon divergence](#def-js-divergence), and the [total variation distance](#def-tv-distance) all belong to one family, the $f$-divergences [\[7\]](#ref-wikipedia_f_divergence). Each $f$-divergence [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean), under $q$, a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) $f$ of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p_k / q_k$, with $f(1) = 0$, and each choice of $f$ gives a different member. Other members include the squared Hellinger distance and the chi-squared [divergence](#def-divergence). The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the Jensen–Shannon divergence is a [metric](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-distance-metric) [\[8\]](#ref-endres2003metric), although the Jensen–Shannon divergence itself is not.
+>
+> Other families of divergences that machine learning uses include the [Rényi divergences](#def-renyi-divergence), which contain the KL divergence as a [limit](#thm-renyi-divergence-limit), and the Bregman divergences, which contain the squared [Euclidean distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance). The Wasserstein distance, a metric used to train some generative models, is not an $f$-divergence.
 
 # Definitions on this page
 
 - [Definition 1 (Divergence)](#def-divergence)
 - [Definition 2 (Jensen–Shannon divergence)](#def-js-divergence)
 - [Definition 3 (Total variation distance, statistical distance, variational distance)](#def-tv-distance)
+- [Definition 4 (Rényi divergence)](#def-renyi-divergence)
 
 # References
 
@@ -410,9 +629,17 @@ Wikipedia contributors, “Total variation distance of probability measures — 
 
 \[5\]
 
-Wikipedia contributors, “F-divergence — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/F-divergence>
+T. van Erven and P. Harremoës, “Rényi divergence and Kullback–Leibler divergence,” *IEEE Transactions on Information Theory*, vol. 60, no. 7, pp. 3797–3820, 2014, doi: [10.1109/TIT.2014.2320500](https://doi.org/10.1109/TIT.2014.2320500).
 
 \[6\]
+
+Wikipedia contributors, “Rényi entropy — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/R%C3%A9nyi_entropy#R%C3%A9nyi_divergence>
+
+\[7\]
+
+Wikipedia contributors, “F-divergence — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/F-divergence>
+
+\[8\]
 
 D. M. Endres and J. E. Schindelin, “A new metric for probability distributions,” *IEEE Transactions on Information Theory*, vol. 49, no. 7, pp. 1858–1860, 2003, doi: [10.1109/TIT.2003.813506](https://doi.org/10.1109/TIT.2003.813506).
 

@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-26 06:45:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-26 08:19:44 (PST)</p>
 </section><section id="sec-divergences" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Divergences in general</h2>
 
@@ -724,9 +724,218 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 \tag{19}\]</span></span></p>
 <p>So <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} \le {{d_{\mathrm{TV}}}\mathopen{}\left(p, r\right)\mathclose{}} + {{d_{\mathrm{TV}}}\mathopen{}\left(r, q\right)\mathclose{}}\)</span>, with equality, as <a href="#/thm-tv-distance-metric" class="quarto-xref">Theorem&nbsp;4</a> requires. For the same three coins, the <a href="cross-entropy.html#def-kl-divergence">KL divergence</a> from <span class="math inline">\(p\)</span> to <span class="math inline">\(q\)</span> is more than twice the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the <a href="#/def-divergence">divergences</a> through <span class="math inline">\(r\)</span>.</p>
 </div>
+</section><section id="sec-renyi-divergence" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Rényi divergence</h2>
+</section><section class="slide level2"><div id="def-renyi-divergence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Rényi divergence)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
+<p>Let <span class="math inline">\(\alpha\)</span> be a positive number other than <span class="math inline">\(1\)</span>. Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, all of whose values <span class="math inline">\(p_k\)</span> and <span class="math inline">\(q_k\)</span> are positive, so that the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">powers</a> <span class="math inline">\(p_k^{\alpha}\)</span> and <span class="math inline">\(q_k^{1 - \alpha}\)</span> have values. The <strong>Rényi divergence</strong> of order <span class="math inline">\(\alpha\)</span> of <span class="math inline">\(q\)</span> from <span class="math inline">\(p\)</span> is a multiple of the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithm</a> of a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a>, whose terms mix the two probabilities of each outcome <!-- check-term-links: allow: linked in the mass-function definition --> <span class="citation" data-cites="vanerven2014renyi wikipedia_r_nyi_divergence"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
+<p><span id="eq-renyi-divergence"><span class="math display">\[
+{D_{\alpha}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{\alpha - 1} \log \sum_{k=1}^{K} p_k^{\alpha} \, q_k^{1 - \alpha}
+\tag{20}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-renyi-divergence-coins" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Rényi divergences of two coins)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
+<p>Take the fair coin <span class="math inline">\(p = (\tfrac{1}{2}, \tfrac{1}{2})\)</span> and the biased coin <span class="math inline">\(q = (\tfrac{9}{10}, \tfrac{1}{10})\)</span> of <a href="#/exm-divergence-kl" class="quarto-xref">Example&nbsp;1</a>. With <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithms</a> to <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base" class="cross-site-xref">base</a> 2, the <a href="#/def-renyi-divergence">Rényi divergence</a> of order <span class="math inline">\(2\)</span> is:</p>
+<p><span id="eq-renyi-divergence-coins-two"><span class="math display">\[
+\begin{aligned}
+{D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+&amp;= \frac{1}{2 - 1} \log_2 \mathopen{}\left(\frac{(1/2)^2}{9/10} + \frac{(1/2)^2}{1/10}\right)\mathclose{}
+&amp;&amp; \text{(}\href{#def-renyi-divergence}{\text{Definition~4}}\text{)} \\
+&amp;= \log_2 \frac{25}{9}
+&amp;&amp; \text{(add the fractions)} \\
+&amp;\approx 1.474
+&amp;&amp; \text{(evaluate)}
+\end{aligned}
+\tag{21}\]</span></span></p>
+<p>The Rényi divergence of order <span class="math inline">\(\tfrac{1}{2}\)</span> is:</p>
+<p><span id="eq-renyi-divergence-coins-half"><span class="math display">\[
+\begin{aligned}
+{D_{1/2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+&amp;= \frac{1}{1/2 - 1} \log_2 \mathopen{}\left(\sqrt{\frac{1}{2} \cdot\frac{9}{10}} + \sqrt{\frac{1}{2} \cdot\frac{1}{10}}\right)\mathclose{}
+&amp;&amp; \text{(}\href{#def-renyi-divergence}{\text{Definition~4}}\text{)} \\
+&amp;= -2 \log_2 \mathopen{}\left(\sqrt{0.45} + \sqrt{0.05}\right)\mathclose{}
+&amp;&amp; \text{(multiply)} \\
+&amp;\approx 0.322
+&amp;&amp; \text{(evaluate)}
+\end{aligned}
+\tag{22}\]</span></span></p>
+<p><a href="#/fig-renyi-divergence-coins" class="quarto-xref">Figure&nbsp;2</a> shows the Rényi divergence of the two coins at every order from <span class="math inline">\(0.05\)</span> to <span class="math inline">\(4\)</span>. Near order <span class="math inline">\(1\)</span>, where the definition divides by zero, the curve passes close to <span class="math inline">\(0.737\)</span>, the <a href="cross-entropy.html#def-kl-divergence">KL divergence</a> <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span> of the same coins.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>rd_orders <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.05</span>, <span class="dv">4</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a>rd_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">Order =</span> rd_orders) <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="fu">abs</span>(Order <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">&gt;</span> <span class="fl">0.001</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb2-5"><a aria-label="5"></a>    <span class="at">heads_term =</span> <span class="fl">0.5</span><span class="sc">^</span>Order <span class="sc">*</span> <span class="fl">0.9</span><span class="sc">^</span>(<span class="dv">1</span> <span class="sc">-</span> Order),</span>
+<span id="cb2-6"><a aria-label="6"></a>    <span class="at">tails_term =</span> <span class="fl">0.5</span><span class="sc">^</span>Order <span class="sc">*</span> <span class="fl">0.1</span><span class="sc">^</span>(<span class="dv">1</span> <span class="sc">-</span> Order),</span>
+<span id="cb2-7"><a aria-label="7"></a>    <span class="st">`</span><span class="at">Divergence (bits)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">log2</span>(heads_term <span class="sc">+</span> tails_term) <span class="sc">/</span> (Order <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb2-8"><a aria-label="8"></a>  )</span>
+<span id="cb2-9"><a aria-label="9"></a>rd_examples <span class="ot">&lt;-</span> rd_curve <span class="sc">|&gt;</span></span>
+<span id="cb2-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="fu">abs</span>(Order <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">&lt;</span> <span class="fl">0.001</span> <span class="sc">|</span> <span class="fu">abs</span>(Order <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">&lt;</span> <span class="fl">0.001</span>)</span>
+<span id="cb2-11"><a aria-label="11"></a>rd_kl_value <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log2</span>(<span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.9</span>) <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log2</span>(<span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.1</span>)</span>
+<span id="cb2-12"><a aria-label="12"></a>rd_kl <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb2-13"><a aria-label="13"></a>  <span class="sc">~</span>Order, <span class="sc">~</span><span class="st">`</span><span class="at">Divergence (bits)</span><span class="st">`</span>,</span>
+<span id="cb2-14"><a aria-label="14"></a>  <span class="dv">1</span>, rd_kl_value</span>
+<span id="cb2-15"><a aria-label="15"></a>)</span>
+<span id="cb2-16"><a aria-label="16"></a></span>
+<span id="cb2-17"><a aria-label="17"></a>rd_curve <span class="sc">|&gt;</span></span>
+<span id="cb2-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> Order, <span class="at">y =</span> <span class="st">`</span><span class="at">Divergence (bits)</span><span class="st">`</span>) <span class="sc">+</span></span>
+<span id="cb2-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb2-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> rd_examples, <span class="at">color =</span> <span class="st">"firebrick"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb2-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb2-23"><a aria-label="23"></a>    <span class="at">data =</span> rd_kl,</span>
+<span id="cb2-24"><a aria-label="24"></a>    <span class="at">shape =</span> <span class="st">"circle filled"</span>,</span>
+<span id="cb2-25"><a aria-label="25"></a>    <span class="at">fill =</span> <span class="st">"white"</span>,</span>
+<span id="cb2-26"><a aria-label="26"></a>    <span class="at">color =</span> <span class="st">"firebrick"</span>,</span>
+<span id="cb2-27"><a aria-label="27"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb2-28"><a aria-label="28"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-renyi-divergence-coins" class="quarto-float quarto-figure quarto-figure-center" alt="A curve that rises from near 0 at order 0.05 to about 2 at order 4, steeply at first and then more slowly. Filled points mark 0.32 at order one half and 1.47 at order 2, and an open circle on the curve marks 0.74 at order 1.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-renyi-divergence-coins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The Rényi divergence of a coin that lands heads with probability 0.9 from a fair coin, at each order. The two filled points are orders 1/2 and 2. The open circle at order 1 is the KL divergence, 0.737.
+</figcaption><div aria-describedby="fig-renyi-divergence-coins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="divergences_files/figure-html/fig-renyi-divergence-coins-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The Rényi divergence of a coin that lands heads with probability 0.9 from a fair coin, at each order. The two filled points are orders 1/2 and 2. The open circle at order 1 is the KL divergence, 0.737."><img data-src="divergences_files/figure-html/fig-renyi-divergence-coins-1.png" alt="A curve that rises from near 0 at order 0.05 to about 2 at order 4, steeply at first and then more slowly. Filled points mark 0.32 at order one half and 1.47 at order 2, and an open circle on the curve marks 0.74 at order 1." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-renyi-divergence-order-one" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (Rényi divergence of two coins as its order approaches one)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
+<p>The <a href="#/def-renyi-divergence">Rényi divergence</a> divides by <span class="math inline">\(\alpha - 1\)</span>, so it has no value at order <span class="math inline">\(1\)</span>. Take the two coins of <a href="#/exm-renyi-divergence-coins" class="quarto-xref">Example&nbsp;9</a>, and use the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithm</a>.</p>
+<p>Find the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> of their Rényi divergence as the order <span class="math inline">\(\alpha\)</span> approaches <span class="math inline">\(1\)</span>.</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Hint</strong></p>
+</div>
+<div class="callout-content">
+<p>Show that the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a>, at <span class="math inline">\(\alpha = 1\)</span>, of the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> in the definition.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="sol-renyi-divergence-order-one" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
+<p>Let <span class="math inline">\(s(\alpha)\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> inside the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> in the <a href="#/def-renyi-divergence">Rényi divergence</a> of the two coins, and let <span class="math inline">\(g(\alpha) = \log s(\alpha)\)</span>:</p>
+<p><span id="eq-renyi-divergence-order-one-sum"><span class="math display">\[
+s(\alpha) = \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen{}\left(\tfrac{9}{10}\right)\mathclose{}^{1 - \alpha} + \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen{}\left(\tfrac{1}{10}\right)\mathclose{}^{1 - \alpha}
+\tag{23}\]</span></span></p>
+<p>At <span class="math inline">\(\alpha = 1\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent" class="cross-site-xref">exponents</a> <span class="math inline">\(1 - \alpha\)</span> are <span class="math inline">\(0\)</span>, so:</p>
+<p><span id="eq-renyi-divergence-order-one-zero"><span class="math display">\[
+\begin{aligned}
+g(1)
+&amp;= \log \mathopen{}\left(\tfrac{1}{2} + \tfrac{1}{2}\right)\mathclose{}
+&amp;&amp; \text{(substitute } \alpha = 1 \text{)} \\
+&amp;= 0
+&amp;&amp; \text{(logarithm of one)}
+\end{aligned}
+\tag{24}\]</span></span></p>
+<p>A product <span class="math inline">\(u^{\alpha} v^{1 - \alpha}\)</span> of <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">powers</a> of two positive numbers has the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(u^{\alpha} v^{1 - \alpha} \log \frac{u}{v}\)</span>, so:</p>
+<p><span id="eq-renyi-divergence-order-one-derivative"><span class="math display">\[
+s'(\alpha) = \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen{}\left(\tfrac{9}{10}\right)\mathclose{}^{1 - \alpha} \log \tfrac{5}{9} + \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen{}\left(\tfrac{1}{10}\right)\mathclose{}^{1 - \alpha} \log 5
+\tag{25}\]</span></span></p>
+<p>Then:</p>
+<p><span id="eq-renyi-divergence-order-one-limit"><span class="math display">\[
+\begin{aligned}
+\lim_{\alpha \to 1} {D_{\alpha}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+&amp;= \lim_{\alpha \to 1} \frac{g(\alpha)}{\alpha - 1}
+&amp;&amp; \text{(}\href{#def-renyi-divergence}{\text{Definition~4}}\text{)} \\
+&amp;= \lim_{\alpha \to 1} \frac{g(\alpha) - g(1)}{\alpha - 1}
+&amp;&amp; \text{(}\href{#eq-renyi-divergence-order-one-zero}{\text{Equation~24}}\text{)} \\
+&amp;= g'(1)
+&amp;&amp; \text{(definition of the derivative)} \\
+&amp;= \frac{s'(1)}{s(1)}
+&amp;&amp; \text{(chain rule)} \\
+&amp;= \frac{\frac{1}{2} \log \frac{5}{9} + \frac{1}{2} \log 5}{1}
+&amp;&amp; \text{(}\href{#eq-renyi-divergence-order-one-derivative}{\text{Equation~25}}\text{)} \\
+&amp;\approx 0.511
+&amp;&amp; \text{(evaluate)}
+\end{aligned}
+\tag{26}\]</span></span></p>
+<p>Dividing by <span class="math inline">\(\log 2\)</span> changes <span class="math inline">\(0.511\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-nat" class="cross-site-xref">nats</a> to <span class="math inline">\(0.737\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a>, the height of the open <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle" class="cross-site-xref">circle</a> in <a href="#/fig-renyi-divergence-coins" class="quarto-xref">Figure&nbsp;2</a>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-renyi-divergence-limit" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (The Rényi divergence approaches the KL divergence as its order approaches one)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, all of whose values <span class="math inline">\(p_k\)</span> and <span class="math inline">\(q_k\)</span> are positive. The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> of the <a href="#/def-renyi-divergence">Rényi divergence</a> of <span class="math inline">\(q\)</span> from <span class="math inline">\(p\)</span>, as its order approaches <span class="math inline">\(1\)</span>, is the <a href="cross-entropy.html#def-kl-divergence">KL divergence</a>:</p>
+<p><span id="eq-renyi-divergence-limit"><span class="math display">\[
+\lim_{\alpha \to 1} {D_{\alpha}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+\tag{27}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Changing the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base" class="cross-site-xref">base</a> of the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithm</a> multiplies both sides of <a href="#/eq-renyi-divergence-limit" class="quarto-xref">Equation&nbsp;27</a> by the same number, so take <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithms</a>. Let <span class="math inline">\(t_k(\alpha) = p_k^{\alpha} \, q_k^{1 - \alpha}\)</span> be the term of <a href="probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(k\)</span>, let <span class="math inline">\(s(\alpha) = \sum_{k=1}^{K} t_k(\alpha)\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the terms, and let <span class="math inline">\(g(\alpha) = \log s(\alpha)\)</span>. At <span class="math inline">\(\alpha = 1\)</span>, each factor <span class="math inline">\(q_k^{1 - \alpha}\)</span> is <span class="math inline">\(1\)</span>, so:</p>
+<p><span id="eq-renyi-divergence-limit-one"><span class="math display">\[
+\begin{aligned}
+s(1)
+&amp;= \sum_{k=1}^{K} p_k
+&amp;&amp; \text{(substitute } \alpha = 1 \text{)} \\
+&amp;= 1
+&amp;&amp; \text{(} p \text{ sums to one)}
+\end{aligned}
+\tag{28}\]</span></span></p>
+<p>Therefore:</p>
+<p><span id="eq-renyi-divergence-limit-zero"><span class="math display">\[
+g(1) = \log 1 = 0
+\tag{29}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of <span class="math inline">\(g\)</span> is:</p>
+<p><span id="eq-renyi-divergence-limit-derivative"><span class="math display">\[
+\begin{aligned}
+g'(\alpha)
+&amp;= \frac{s'(\alpha)}{s(\alpha)}
+&amp;&amp; \text{(chain rule)} \\
+&amp;= \frac{1}{s(\alpha)} \sum_{k=1}^{K} t_k'(\alpha)
+&amp;&amp; \text{(derivative of a sum)} \\
+&amp;= \frac{1}{s(\alpha)} \sum_{k=1}^{K} p_k^{\alpha} \, q_k^{1 - \alpha} \mathopen{}\left(\log p_k - \log q_k\right)\mathclose{}
+&amp;&amp; \text{(product rule)} \\
+&amp;= \frac{1}{s(\alpha)} \sum_{k=1}^{K} p_k^{\alpha} \, q_k^{1 - \alpha} \log \frac{p_k}{q_k}
+&amp;&amp; \text{(difference of logarithms)}
+\end{aligned}
+\tag{30}\]</span></span></p>
+<p>So:</p>
+<p><span id="eq-renyi-divergence-limit-proof"><span class="math display">\[
+\begin{aligned}
+\lim_{\alpha \to 1} {D_{\alpha}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+&amp;= \lim_{\alpha \to 1} \frac{g(\alpha)}{\alpha - 1}
+&amp;&amp; \text{(}\href{#def-renyi-divergence}{\text{Definition~4}}\text{)} \\
+&amp;= \lim_{\alpha \to 1} \frac{g(\alpha) - g(1)}{\alpha - 1}
+&amp;&amp; \text{(}\href{#eq-renyi-divergence-limit-zero}{\text{Equation~29}}\text{)} \\
+&amp;= g'(1)
+&amp;&amp; \text{(definition of the derivative)} \\
+&amp;= \sum_{k=1}^{K} p_k \log \frac{p_k}{q_k}
+&amp;&amp; \text{(}\href{#eq-renyi-divergence-limit-derivative}{\text{Equation~30}}\text{, with } s(1) = 1 \text{)} \\
+&amp;= {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+&amp;&amp; \text{(KL divergence of two mass functions)}
+\end{aligned}
+\tag{31}\]</span></span></p>
+<p>The last step is <a href="cross-entropy.html#thm-kl-divergence-discrete">Theorem: KL divergence of two mass functions</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-renyi-divergence-limit" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Rényi divergences of two coins at orders near one)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
+<p>For the two coins of <a href="#/exm-renyi-divergence-coins" class="quarto-xref">Example&nbsp;9</a>, in <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a>, the <a href="#/def-renyi-divergence">Rényi divergences</a> at two orders near <span class="math inline">\(1\)</span> are:</p>
+<p><span id="eq-renyi-divergence-limit-example"><span class="math display">\[
+\begin{aligned}
+{D_{0.99}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} &amp;\approx 0.728
+\\
+{D_{1.01}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} &amp;\approx 0.746
+\end{aligned}
+\tag{32}\]</span></span></p>
+<p>The <a href="cross-entropy.html#def-kl-divergence">KL divergence</a> of the same coins, <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \approx 0.737\)</span>, is between them, as <a href="#/thm-renyi-divergence-limit" class="quarto-xref">Theorem&nbsp;5</a> leads us to expect. In <a href="#/fig-renyi-divergence-coins" class="quarto-xref">Figure&nbsp;2</a>, it is the open <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle" class="cross-site-xref">circle</a> on the curve.</p>
+</div>
+</section><section id="sec-f-divergences" class="slide level2" data-number="5"><h2>
+<span class="header-section-number">5</span> Families of divergences</h2>
 </section><section class="slide level2"><div id="rem-f-divergences" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Families of divergences). </span>The <a href="cross-entropy.html#def-kl-divergence">KL divergence</a>, the <a href="#/def-js-divergence">Jensen–Shannon divergence</a>, and the <a href="#/def-tv-distance">total variation distance</a> all belong to one family, the <span class="math inline">\(f\)</span>-divergences <span class="citation" data-cites="wikipedia_f_divergence"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. Each <span class="math inline">\(f\)</span>-divergence <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">averages</a>, under <span class="math inline">\(q\)</span>, a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function">convex function</a> <span class="math inline">\(f\)</span> of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> <span class="math inline">\(p_k / q_k\)</span>, with <span class="math inline">\(f(1) = 0\)</span>, and each choice of <span class="math inline">\(f\)</span> gives a different member. Other members include the squared Hellinger distance and the chi-squared <a href="#/def-divergence">divergence</a>. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> of the Jensen–Shannon divergence is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric">metric</a> <span class="citation" data-cites="endres2003metric"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, although the Jensen–Shannon divergence itself is not.</p>
-<p>Other families of divergences that machine learning uses include the Rényi divergences, which contain the KL divergence as a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit">limit</a>, and the Bregman divergences, which contain the squared <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance">Euclidean distance</a>. The Wasserstein distance, a metric used to train some generative models, is not an <span class="math inline">\(f\)</span>-divergence.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Families of divergences). </span>The <a href="cross-entropy.html#def-kl-divergence">KL divergence</a>, the <a href="#/def-js-divergence">Jensen–Shannon divergence</a>, and the <a href="#/def-tv-distance">total variation distance</a> all belong to one family, the <span class="math inline">\(f\)</span>-divergences <span class="citation" data-cites="wikipedia_f_divergence"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. Each <span class="math inline">\(f\)</span>-divergence <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">averages</a>, under <span class="math inline">\(q\)</span>, a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function" class="cross-site-xref">convex function</a> <span class="math inline">\(f\)</span> of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> <span class="math inline">\(p_k / q_k\)</span>, with <span class="math inline">\(f(1) = 0\)</span>, and each choice of <span class="math inline">\(f\)</span> gives a different member. Other members include the squared Hellinger distance and the chi-squared <a href="#/def-divergence">divergence</a>. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> of the Jensen–Shannon divergence is a <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-distance-metric" class="cross-site-xref">metric</a> <span class="citation" data-cites="endres2003metric"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>, although the Jensen–Shannon divergence itself is not.</p>
+<p>Other families of divergences that machine learning uses include the <a href="#/def-renyi-divergence">Rényi divergences</a>, which contain the KL divergence as a <a href="#/thm-renyi-divergence-limit">limit</a>, and the Bregman divergences, which contain the squared <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">Euclidean distance</a>. The Wasserstein distance, a metric used to train some generative models, is not an <span class="math inline">\(f\)</span>-divergence.</p>
 </div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
@@ -749,13 +958,22 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 <div class="csl-right-inline">Wikipedia contributors, <span>“Total variation distance of probability measures — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Total_variation_distance_of_probability_measures">https://en.wikipedia.org/wiki/Total_variation_distance_of_probability_measures</a>
 </div>
 </div>
-<div id="ref-wikipedia_f_divergence" class="csl-entry" role="listitem">
+<div id="ref-vanerven2014renyi" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">T. van Erven and P. Harremoës, <span>“R<span>é</span>nyi divergence and <span>Kullback–Leibler</span> divergence,”</span> <em>IEEE Transactions on Information Theory</em>, vol. 60, no. 7, pp. 3797–3820, 2014, doi: <a href="https://doi.org/10.1109/TIT.2014.2320500">10.1109/TIT.2014.2320500</a>.</div>
+</div>
+<div id="ref-wikipedia_r_nyi_divergence" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“R<span>é</span>nyi entropy — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/R%C3%A9nyi_entropy#R%C3%A9nyi_divergence">https://en.wikipedia.org/wiki/R%C3%A9nyi_entropy#R%C3%A9nyi_divergence</a>
+</div>
+</div>
+<div id="ref-wikipedia_f_divergence" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“F-divergence — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/F-divergence">https://en.wikipedia.org/wiki/F-divergence</a>
 </div>
 </div>
 <div id="ref-endres2003metric" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">D. M. Endres and J. E. Schindelin, <span>“A new metric for probability distributions,”</span> <em>IEEE Transactions on Information Theory</em>, vol. 49, no. 7, pp. 1858–1860, 2003, doi: <a href="https://doi.org/10.1109/TIT.2003.813506">10.1109/TIT.2003.813506</a>.</div>
 </div>
 </div>

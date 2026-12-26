@@ -1803,6 +1803,16 @@
    "position": 1
   },
   {
+   "id": "pds/divergences#def-renyi-divergence",
+   "site": "pds",
+   "page": "divergences",
+   "div": "def-renyi-divergence",
+   "kind": "def",
+   "title": "R\u00e9nyi divergence",
+   "external": false,
+   "position": 7
+  },
+  {
    "id": "pds/divergences#def-tv-distance",
    "site": "pds",
    "page": "divergences",
@@ -1831,6 +1841,16 @@
    "title": "The Jensen--Shannon divergence is a divergence with real values",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "pds/divergences#thm-renyi-divergence-limit",
+   "site": "pds",
+   "page": "divergences",
+   "div": "thm-renyi-divergence-limit",
+   "kind": "thm",
+   "title": "The R\u00e9nyi divergence approaches the KL divergence as its order approaches one",
+   "external": false,
+   "position": 8
   },
   {
    "id": "pds/divergences#thm-tv-distance-half-sum",
@@ -5277,6 +5297,10 @@
   [
    "pds/divergences#thm-js-divergence-is-divergence",
    "pds/divergences#def-js-divergence"
+  ],
+  [
+   "pds/divergences#thm-renyi-divergence-limit",
+   "pds/divergences#def-renyi-divergence"
   ],
   [
    "pds/divergences#thm-tv-distance-half-sum",
