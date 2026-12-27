@@ -2,7 +2,8 @@
 
 <!-- check-literal-math-letters: ignore-file: Z is any random variable, and the Wasserstein page applies the theorem to the difference Z of its X and Y -->
 
-Each result has [probability](#def-probability) $\frac{1}{2}$.
+A fair coin lands heads or tails,
+each with [probability](#def-probability) $\frac{1}{2}$.
 The [absolute value](@mds:def-absolute-value) of the [expectation](#def-expectation) is:
 
 $$

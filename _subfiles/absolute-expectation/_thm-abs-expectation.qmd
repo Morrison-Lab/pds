@@ -3,7 +3,8 @@
 
 <!-- check-literal-math-letters: ignore-file: Z is any random variable, and the Wasserstein page applies the theorem to the difference Z of its X and Y -->
 
-Let $Z$ be a [random variable](#def-random-variable) whose [absolute value](@mds:def-absolute-value) has a finite mean, $\E{\abs{Z}} < \infty$. <!-- check-term-links: allow: "finite" here describes a number, not a set -->
+Let $Z$ be a [random variable](#def-random-variable)
+whose [absolute value](@mds:def-absolute-value) has a mean $\E{\abs{Z}}$ that is less than $\infty$.
 The absolute value of the [expectation of](#def-expectation) $Z$ is at most the expectation of its absolute value:
 
 $$

@@ -9,7 +9,7 @@ and tails loses 1 dollar.
 Let $Z$ be the amount won,
 a [random variable](#def-random-variable) that is 3 or $-1$.
 
-Find the [absolute value](@mds:def-absolute-value) of its [expectation](#def-expectation), $\abs{\E{Z}}$,
-and the [expectation of](#def-expectation) its absolute value, $\E{\abs{Z}}$.
+Compare the [absolute value](@mds:def-absolute-value) of its [expectation](#def-expectation), $\abs{\E{Z}}$,
+with the [expectation of](#def-expectation) its absolute value, $\E{\abs{Z}}$.
 
 :::
