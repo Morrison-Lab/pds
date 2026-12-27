@@ -14,6 +14,13 @@ name: Quarto Preview Build
 on:
   pull_request:
     types: [opened, reopened, synchronize, labeled, unlabeled, closed]
+  # pr-ci-watchdog.yml starts a preview that GitHub never started (gha#2987).
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request to build, on whose branch the run must be
+        required: true
+        type: string
 
 jobs:
   build:
@@ -21,6 +28,8 @@ jobs:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/preview.yml@v3
     with:
+      # Empty in a `pull_request` run.
+      pr_number: ${{ inputs.pr_number }}
       # Non-renv repo: install the packages the pages' chunks load.
       use-renv: false
       r-packages: |
