@@ -1,0 +1,9 @@
+::: {#exr-zero-one-risk}
+
+#### The risk under zero-one loss
+
+A [random variable](#def-random-variable) $\Outvar$ has a [prediction](#def-prediction) $\eoutvar$.
+
+Find the [risk](#def-risk) of the prediction under [zero-one loss](#def-zero-one-loss), as a [probability](#def-probability).
+
+:::

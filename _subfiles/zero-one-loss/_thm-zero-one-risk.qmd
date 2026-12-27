@@ -1,0 +1,17 @@
+::: {#thm-zero-one-risk}
+
+#### Risk under zero-one loss is the probability of a wrong prediction
+
+Let $\Outvar$ be a [random variable](#def-random-variable) with a [prediction](#def-prediction) $\eoutvar$.
+The [risk](#def-risk) of $\eoutvar$ under [zero-one loss](#def-zero-one-loss)
+equals the [probability](#def-probability) $\Prf{\Outvar \neq \eoutvar}$ that the prediction is wrong:
+
+$$\E{\indicp{\Outvar \neq \eoutvar}} = \Prf{\Outvar \neq \eoutvar}$$ {#eq-zero-one-risk}
+
+:::
+
+::: {.proof}
+
+@eq-zero-one-risk-derivation in @sol-zero-one-risk derives the equation.
+
+:::

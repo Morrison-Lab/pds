@@ -1,0 +1,17 @@
+::: {#exm-zero-one-loss}
+
+#### Zero-one loss for two wrong predictions
+
+Suppose a car has $\outvar = 4$ cylinders.
+The [prediction](#def-prediction) $\eoutvar = 6$ is wrong,
+and its [zero-one loss](#def-zero-one-loss) is
+
+$$\indicp{4 \neq 6} = 1.$$ {#eq-zero-one-loss-four-six}
+
+The prediction $\eoutvar = 8$ is further from the true value,
+but its zero-one loss is also 1.
+Under [squared error loss](#def-squared-error-loss) the two predictions cost 4 and 16.
+
+<!-- no-figure: the example compares four numbers -->
+
+:::

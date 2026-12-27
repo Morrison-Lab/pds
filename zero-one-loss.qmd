@@ -1,0 +1,56 @@
+---
+title: "Zero-one loss"
+resources:
+  - data/auto.csv
+format:
+  html: default
+  revealjs:
+    output-file: zero-one-loss-slides.html
+  pdf:
+    output-file: zero-one-loss-handout.pdf
+  docx:
+    output-file: zero-one-loss.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+[Squared error loss](#def-squared-error-loss) and [absolute error loss](#def-absolute-error-loss) charge more for a [prediction](#def-prediction) that is further from the true value.
+When the values are categories, such as species or numbers of cylinders,
+a prediction is either right or wrong.
+
+# The cost of being wrong {#sec-zero-one-loss}
+
+{{< include pds/_subfiles/zero-one-loss/_exr-zero-one-loss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/zero-one-loss/_sol-zero-one-loss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/zero-one-loss/_def-zero-one-loss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/zero-one-loss/_exm-zero-one-loss.qmd >}}
+
+# The probability of being wrong {#sec-zero-one-risk}
+
+{{< include pds/_subfiles/zero-one-loss/_exr-zero-one-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/zero-one-loss/_sol-zero-one-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/zero-one-loss/_thm-zero-one-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/zero-one-loss/_exm-zero-one-risk-auto.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

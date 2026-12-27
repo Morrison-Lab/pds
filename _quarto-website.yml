@@ -76,6 +76,7 @@ website:
           - wasserstein-distance.qmd
           - variance-covariance.qmd
           - loss-risk.qmd
+          - zero-one-loss.qmd
       - text: "Distributions"
         menu:
           - distributions.qmd
@@ -127,6 +128,7 @@ website:
           - wasserstein-distance.qmd
           - variance-covariance.qmd
           - loss-risk.qmd
+          - zero-one-loss.qmd
       - section: "Distributions"
         contents:
           - distributions.qmd

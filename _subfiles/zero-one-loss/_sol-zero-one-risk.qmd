@@ -1,0 +1,18 @@
+::: {#sol-zero-one-risk}
+
+The [zero-one loss](#def-zero-one-loss) $\indicp{\Outvar \neq \eoutvar}$ is a [random variable](#def-random-variable)
+whose only possible values are 1 and 0.
+It is 1 when the [prediction](#def-prediction) is wrong, which has [probability](#def-probability) $\Prf{\Outvar \neq \eoutvar}$.
+By @cor-expectation-pmf-pdf, its [expectation](#def-expectation) is the [sum](@mds:def-summation) of the two values,
+each multiplied by its probability:
+
+$$
+\begin{aligned}
+\E{\indicp{\Outvar \neq \eoutvar}}
+&= 1 \cd \Prf{\Outvar \neq \eoutvar} \\
+&\quad + 0 \cd \Prf{\Outvar = \eoutvar} \\
+&= \Prf{\Outvar \neq \eoutvar}.
+\end{aligned}
+$$ {#eq-zero-one-risk-derivation}
+
+:::

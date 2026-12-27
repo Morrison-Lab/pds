@@ -1,0 +1,61 @@
+::: {#exm-zero-one-risk-auto}
+
+#### Predicting the number of cylinders
+
+Pick one of the 392 cars in the Auto data [at random](#def-random-choice),
+and let $\Outvar$ [denote](@mcs:def-denotes) its number of cylinders.
+[Predict](#def-prediction) $\Outvar$ with a constant $\eoutvar$.
+By @thm-zero-one-risk, the [risk](#def-risk) of $\eoutvar$ under [zero-one loss](#def-zero-one-loss) is $\Prf{\Outvar \neq \eoutvar}$,
+the [proportion](@mds:def-proportion) of the cars that do not have $\eoutvar$ cylinders.
+
+```{r}
+#| label: zero-one-risk-auto
+#| code-fold: show
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+cylinder_risk <- auto |>
+  dplyr::count(cylinders, name = "cars") |>
+  dplyr::mutate(risk = 1 - cars / sum(cars))
+cylinder_risk
+```
+
+```{r}
+#| include: false
+# The prose claims 392 cars and that 4 has the smallest risk.
+best <- dplyr::slice_min(cylinder_risk, risk)
+stopifnot(
+  nrow(auto) == 392L,
+  best$cylinders == 4
+)
+```
+
+@fig-zero-one-risk-auto draws the risk of each constant.
+The [prediction](#def-prediction) $\eoutvar = 4$ has the smallest risk, `{r} round(best$risk, 2)`,
+because four is the most common number of cylinders.
+So under zero-one loss the best constant is the [mode](#def-mode) of $\Outvar$,
+while under [squared error loss](#def-squared-error-loss) it is the [mean](#def-expectation).
+
+```{r}
+#| label: fig-zero-one-risk-auto
+#| fig-cap: >-
+#|   The risk under zero-one loss of predicting the same number of cylinders for every car,
+#|   for a car picked at random from the Auto data.
+#| fig-alt: >-
+#|   Bar chart of risk against the predicted number of cylinders.
+#|   The bars for 3 and 5 reach almost to 1, the bars for 6 and 8 reach about three quarters,
+#|   and the bar for 4 is the lowest, at about one half.
+#| fig-height: 3
+#| fig-width: 6
+#| code-fold: true
+cylinder_risk |>
+  dplyr::mutate(prediction = factor(cylinders)) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = prediction, y = risk) +
+  ggplot2::geom_col(fill = "#1f77b4") +
+  ggplot2::labs(
+    x = "predicted number of cylinders",
+    y = "risk under zero-one loss"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::
