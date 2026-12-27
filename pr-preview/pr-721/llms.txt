@@ -1,6 +1,0 @@
-# Probability for Data Science
-
-> Probability prerequisites for data science courses
-
-## Pages
-
