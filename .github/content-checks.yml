@@ -12,6 +12,10 @@ checks:
   check-avoided-words: false
   check-ball-neighborhoods: false
   check-citation-authors: false
+  # Citations here print as numbers, so locator text that is not in braces can
+  # land after the closing bracket (gha#2686).
+  check-citation-locators:
+    whole-locator: true
   check-code-messages: false
   check-contour-3d: false
   check-def-commentary: false
@@ -25,6 +29,9 @@ checks:
   check-equation-labels: false
   check-exm-figures: false
   check-fform-paren: false
+  # The sites after this one in the course sequence (gha#2608).
+  check-forward-crossrefs:
+    later-sites: 'sds lds rme'
   check-function-graphs: false
   check-geometric-figures: false
   check-gradient-lhs: false
