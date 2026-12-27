@@ -4,9 +4,8 @@
 #
 # `workflows` lists only workflows that run on every pull request with no
 # path filter and accept a `pr_number` dispatch input that checks the PR as
-# its `pull_request` run does. In pds that is claude-code-review.yml alone:
-# gha's reusable preview.yml takes no `pr_number` input, so preview.yml
-# cannot be dispatched for a PR (pds#567).
+# its `pull_request` run does. In pds those are claude-code-review.yml and
+# preview.yml (gha#2987).
 name: PR CI watchdog
 
 on:
@@ -30,4 +29,4 @@ jobs:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/pr-ci-watchdog.yml@v3
     with:
-      workflows: claude-code-review.yml
+      workflows: claude-code-review.yml preview.yml
