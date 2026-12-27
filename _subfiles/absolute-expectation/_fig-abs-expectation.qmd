@@ -21,10 +21,11 @@ red_curve <- tibble::tribble(
 )
 red_chord <- red_curve |>
   dplyr::filter(`amount won, z` != 0)
+abs_red_mean <- abs(red_mean)
 red_dots <- tibble::tribble(
   ~`amount won, z`, ~`absolute value of z`, ~quantity,
   red_mean, 1, "mean of the absolute value",
-  red_mean, abs(red_mean), "absolute value of the mean"
+  red_mean, abs_red_mean, "absolute value of the mean"
 )
 
 red_curve |>
