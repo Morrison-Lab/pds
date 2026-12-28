@@ -2238,12 +2238,22 @@
    "position": 8
   },
   {
-   "id": "pds/expectation#cor-expectation-pmf-pdf",
+   "id": "pds/expectation#cor-expectation-continuous",
    "site": "pds",
    "page": "expectation",
-   "div": "cor-expectation-pmf-pdf",
+   "div": "cor-expectation-continuous",
    "kind": "cor",
-   "title": "The expectation of a discrete or continuous random variable is a sum or an integral",
+   "title": "The expectation of a continuous random variable is an integral",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/expectation#cor-expectation-discrete",
+   "site": "pds",
+   "page": "expectation",
+   "div": "cor-expectation-discrete",
+   "kind": "cor",
+   "title": "The expectation of a discrete random variable is a sum",
    "external": false,
    "position": 2
   },
@@ -2255,7 +2265,7 @@
    "kind": "cor",
    "title": "Expectation of a linear function of one random variable",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "pds/expectation#def-expectation",
@@ -2275,7 +2285,7 @@
    "kind": "def",
    "title": "Expectation of a random matrix",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "pds/expectation#lem-linearity-finite-sum",
@@ -2285,7 +2295,7 @@
    "kind": "lem",
    "title": "Linearity of expectation for finite sums",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "pds/expectation#prp-mean-expectation",
@@ -2295,7 +2305,7 @@
    "kind": "prp",
    "title": "The mean of numbers is the expectation of one chosen at random",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "pds/expectation#prp-population-mean-expectation",
@@ -2305,7 +2315,7 @@
    "kind": "prp",
    "title": "The expectation of a randomly chosen unit's value is the average over the population",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "pds/expectation#thm-abs-expectation",
@@ -2315,7 +2325,7 @@
    "kind": "thm",
    "title": "The absolute value of an expectation is at most the expectation of the absolute value",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "pds/expectation#thm-bernoulli-mean",
@@ -2325,7 +2335,7 @@
    "kind": "thm",
    "title": "Expectation of the Bernoulli distribution",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "pds/expectation#thm-expectation-density",
@@ -2345,7 +2355,7 @@
    "kind": "thm",
    "title": "Linearity of expectation",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "pds/expectation#thm-lotus",
@@ -2355,7 +2365,7 @@
    "kind": "thm",
    "title": "Law of the Unconscious Statistician (LOTUS)",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "pds/expectation#thm-sample-mean-expectation",
@@ -2365,7 +2375,7 @@
    "kind": "thm",
    "title": "The expectation of a sample mean",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "pds/fubini-tonelli#cor-fubini-joint",
@@ -4975,19 +4985,7 @@
   ],
   [
    "pds/covariance-matrix#thm-vcov-psd",
-   "pds/expectation#cor-expectation-pmf-pdf"
-  ],
-  [
-   "pds/covariance-matrix#thm-vcov-psd",
    "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/covariance-matrix#thm-vcov-psd",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/covariance-matrix#thm-vcov-psd",
-   "pds/random-variables#def-discrete-rv"
   ],
   [
    "pds/covariance-matrix#thm-vcov-psd",
@@ -5586,10 +5584,6 @@
    "pds/distributions#def-mixture"
   ],
   [
-   "pds/distributions#thm-mixture-mean",
-   "pds/expectation#cor-expectation-pmf-pdf"
-  ],
-  [
    "pds/distributions#thm-mixture-posterior",
    "pds/distributions#thm-mixture-two-stage"
   ],
@@ -6038,56 +6032,20 @@
    "pds/random-variables#def-random-variable"
   ],
   [
-   "pds/expectation#cor-expectation-pmf-pdf",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/expectation#cor-expectation-pmf-pdf",
-   "mds/calculus-integration#def-riemann-integral"
-  ],
-  [
-   "pds/expectation#cor-expectation-pmf-pdf",
-   "mds/measures-integrals#def-absolutely-integrable"
-  ],
-  [
-   "pds/expectation#cor-expectation-pmf-pdf",
-   "mds/measures-integrals#def-integral"
-  ],
-  [
-   "pds/expectation#cor-expectation-pmf-pdf",
-   "mds/measures-measure-spaces#def-lebesgue-measure"
-  ],
-  [
-   "pds/expectation#cor-expectation-pmf-pdf",
+   "pds/expectation#cor-expectation-continuous",
    "pds/expectation#def-expectation"
   ],
   [
-   "pds/expectation#cor-expectation-pmf-pdf",
+   "pds/expectation#cor-expectation-continuous",
    "pds/expectation#thm-expectation-density"
   ],
   [
-   "pds/expectation#cor-expectation-pmf-pdf",
-   "pds/random-variables#def-continuous-rv"
+   "pds/expectation#cor-expectation-discrete",
+   "pds/expectation#def-expectation"
   ],
   [
-   "pds/expectation#cor-expectation-pmf-pdf",
-   "pds/random-variables#def-density-measure"
-  ],
-  [
-   "pds/expectation#cor-expectation-pmf-pdf",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/expectation#cor-expectation-pmf-pdf",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/expectation#cor-expectation-pmf-pdf",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "pds/expectation#cor-expectation-pmf-pdf",
-   "pds/random-variables#prp-pmf-density-counting"
+   "pds/expectation#cor-expectation-discrete",
+   "pds/expectation#thm-expectation-density"
   ],
   [
    "pds/expectation#cor-linearity-affine",

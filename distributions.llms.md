@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 20:36:58 (PST)
+Last modified: 2026-12-27 21:47:58 (PST)
 
 > **NOTE:**
 >
@@ -1206,7 +1206,7 @@ print(plot2)
 > \end{aligned}
 > \tag{12}$$
 >
-> The first step is the [expectation of a continuous random variable](expectation.llms.md#cor-expectation-pmf-pdf).
+> The first step is the [expectation of a continuous random variable](expectation.llms.md#cor-expectation-continuous).
 
 > **NOTE:**
 >

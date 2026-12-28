@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 20:36:58 (PST)
+Last modified: 2026-12-27 21:47:58 (PST)
 
 # 1 Exchanging the order of integration
 
@@ -358,7 +358,7 @@ Last modified: 2026-12-27 20:36:58 (PST)
 
 > **NOTE:**
 >
-> *Proof*. **Discrete case.** When $X$ and $Y$ are discrete, applying the discrete case of [the formula for the expectation](expectation.llms.md#cor-expectation-pmf-pdf) to ${\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}$ and then the [law of total probability](probability-basics.llms.md#thm-total-prob-conditional) applied to the countable partition $\{X = x : x \in \mathcal{R}(X)\}$:
+> *Proof*. **Discrete case.** When $X$ and $Y$ are discrete, applying [the formula for a discrete expectation](expectation.llms.md#cor-expectation-discrete) to ${\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}$ and then the [law of total probability](probability-basics.llms.md#thm-total-prob-conditional) applied to the countable partition $\{X = x : x \in \mathcal{R}(X)\}$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}

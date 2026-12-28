@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 20:36:58 (PST)
+Last modified: 2026-12-27 21:47:58 (PST)
 
 [Squared error loss](loss-risk.llms.md#def-squared-error-loss) and [absolute error loss](loss-risk.llms.md#def-absolute-error-loss) charge more for a [prediction](loss-risk.llms.md#def-prediction) that is further from the true value. When the values are categories, such as species or numbers of cylinders, a prediction is either right or wrong.
 
@@ -87,7 +87,7 @@ Last modified: 2026-12-27 20:36:58 (PST)
 
 > **NOTE:**
 >
-> *Solution 2*. The [zero-one loss](#def-zero-one-loss) ${\mathbb{1}\mathopen{}\left(Y\neq \hat{y}\right)\mathclose{}}$ is a [random variable](random-variables.llms.md#def-random-variable) whose only possible values are 1 and 0. It is 1 when the [prediction](loss-risk.llms.md#def-prediction) is wrong, which has [probability](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left(Y\neq \hat{y}\right)\mathclose{}}$. By [Corollary: The expectation of a discrete or continuous random variable is a sum or an integral](expectation.llms.md#cor-expectation-pmf-pdf), its [expectation](expectation.llms.md#def-expectation) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the two values, each multiplied by its probability:
+> *Solution 2*. The [zero-one loss](#def-zero-one-loss) ${\mathbb{1}\mathopen{}\left(Y\neq \hat{y}\right)\mathclose{}}$ is a [random variable](random-variables.llms.md#def-random-variable) whose only possible values are 1 and 0. It is 1 when the [prediction](loss-risk.llms.md#def-prediction) is wrong, which has [probability](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left(Y\neq \hat{y}\right)\mathclose{}}$. [Corollary: The expectation of a discrete random variable is a sum](expectation.llms.md#cor-expectation-discrete) writes its [expectation](expectation.llms.md#def-expectation) as the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the two values, each multiplied by its probability:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(Y\neq \hat{y}\right)\mathclose{}}\right]\mathclose{}}

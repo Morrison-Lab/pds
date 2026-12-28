@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 20:36:58 (PST)
+Last modified: 2026-12-27 21:47:58 (PST)
 
 # 1 Covariances of a random vector
 
@@ -306,7 +306,7 @@ Last modified: 2026-12-27 20:36:58 (PST)
 > && \text{(} (Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}})^2 \ge 0 \text{)}
 > \end{aligned}$$
 >
-> The first step is [Theorem 3](#thm-var-lincom). The last step holds because a [random variable](random-variables.llms.md#def-random-variable) that is never negative has a non-negative [expectation](expectation.llms.md#def-expectation): in the [discrete](random-variables.llms.md#def-discrete-rv) and [continuous](random-variables.llms.md#def-continuous-rv) cases of the [formula for the expectation](expectation.llms.md#cor-expectation-pmf-pdf), every term of the sum, or the integrand, is non-negative (for the general case, see Billingsley [\[1\]](#ref-billingsley1995probability)).
+> The first step is [Theorem 3](#thm-var-lincom). The last step holds because a [random variable](random-variables.llms.md#def-random-variable) that is never negative has a non-negative [expectation](expectation.llms.md#def-expectation): every term of the [sum for a discrete variable](expectation.llms.md#cor-expectation-discrete) and the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) of the [integral for a continuous variable](expectation.llms.md#cor-expectation-continuous) are non-negative (for the general case, see Billingsley [\[1\]](#ref-billingsley1995probability)).
 
 > **NOTE:**
 >
