@@ -26,7 +26,8 @@ $$
 \ea
 $$ {#eq-exm-matrix-gaussian-vec}
 
-The first line is the definition of the [Kronecker product](@lads:def-kronecker-product), and the second multiplies out each [block](@lads:def-block-matrix).
+The first line is the definition of the [Kronecker product](@lads:def-kronecker-product).
+The second multiplies out each [block](@lads:def-block-matrix).
 
 @fig-matrix-gaussian-vec shows these numbers.
 Each block on the diagonal holds the [covariances](#def-cov) within one [column](@lads:def-matrix-column) of $\Rmat$,

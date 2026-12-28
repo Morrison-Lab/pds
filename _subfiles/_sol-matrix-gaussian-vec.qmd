@@ -7,7 +7,8 @@ $$
 \genmatd \eqdef \rmat - \meanmat
 $$ {#eq-matrix-gaussian-vec-deviation}
 
-Vectorizing takes the entries one by one, so $\vctf{\rmat} - \vctf{\meanmat} = \vctf{\genmatd}$.
+Vectorizing takes the entries one by one,
+so $\vctf{\rmat} - \vctf{\meanmat} = \vctf{\genmatd}$.
 The [square](@mds:def-square) of the [distance](@lads:def-mahalanobis) is
 
 $$
