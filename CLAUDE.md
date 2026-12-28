@@ -21,7 +21,7 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
     `independence.qmd`
   - Moments: `expectation.qmd`, `conditional-expectation.qmd`,
     `fubini-tonelli.qmd`, `entropy.qmd`, `variance-covariance.qmd`,
-    `loss-risk.qmd`
+    `loss-risk.qmd`, `zero-one-loss.qmd`
   - Distributions: `distributions.qmd`, `multivariate-gaussian.qmd`,
     `gaussian-concentration.qmd`, `matrix-gaussian.qmd`, `limit-theorems.qmd`
 
