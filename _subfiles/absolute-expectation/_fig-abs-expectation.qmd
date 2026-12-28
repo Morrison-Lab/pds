@@ -1,0 +1,43 @@
+```{r}
+#| label: fig-abs-expectation
+#| fig-cap: >-
+#|   The V is the absolute value of the amount won, and the dashed line
+#|   joins its two possible values. Above the mean amount, -1/19,
+#|   the dashed line is at the mean absolute value, 1,
+#|   and the V is at the absolute value of the mean, 1/19.
+#| fig-alt: >-
+#|   A V-shaped curve with its point at (0, 0), and a dashed horizontal line
+#|   at height 1 between its ends at -1 and 1.
+#|   Just left of 0, one dot is on the dashed line and one is near
+#|   the bottom of the V.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+red_mean <- 18 / 38 - 20 / 38
+red_curve <- tibble::tribble(
+  ~`amount won, z`, ~`absolute value of z`,
+  -1, 1,
+  0, 0,
+  1, 1
+)
+red_chord <- red_curve |>
+  dplyr::filter(`amount won, z` != 0)
+abs_red_mean <- abs(red_mean)
+red_dots <- tibble::tribble(
+  ~`amount won, z`, ~`absolute value of z`, ~quantity,
+  red_mean, 1, "mean of the absolute value",
+  red_mean, abs_red_mean, "absolute value of the mean"
+)
+
+red_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `amount won, z`, y = `absolute value of z`) +
+  ggplot2::geom_line() +
+  ggplot2::geom_line(data = red_chord, linetype = "dashed") +
+  ggplot2::geom_point(
+    ggplot2::aes(color = quantity, shape = quantity),
+    data = red_dots,
+    size = 3
+  ) +
+  ggplot2::labs(color = NULL, shape = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```

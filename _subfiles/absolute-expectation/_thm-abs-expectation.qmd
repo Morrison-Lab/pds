@@ -1,0 +1,35 @@
+::: {#thm-abs-expectation}
+#### The absolute value of an expectation is at most the expectation of the absolute value
+
+<!-- check-literal-math-letters: ignore-file: Z is any random variable, and the Wasserstein page applies the theorem to the difference Z of its X and Y -->
+
+Let $Z$ be a [random variable](#def-random-variable)
+whose [absolute value](@mds:def-absolute-value) has a mean $\E{\abs{Z}}$ that is less than $\infty$.
+The absolute value of the [expectation of](#def-expectation) $Z$ is at most the expectation of its absolute value:
+
+$$
+\abs{\E{Z}} \le \E{\abs{Z}}
+$$ {#eq-abs-expectation}
+
+:::
+
+::: proof
+
+Every value of $Z$ satisfies $Z \le \abs{Z}$ and $-Z \le \abs{Z}$,
+so the [random variables](#def-random-variable) $\abs{Z} - Z$ and $\abs{Z} + Z$ are never negative.
+A mean of values that are never negative is never negative,
+so @thm-linearity-expectation gives two [inequalities](@mcs:def-inequality):
+
+$$
+\ba
+\E{\abs{Z}} - \E{Z} &= \E{\abs{Z} - Z} \ge 0 \\
+\E{\abs{Z}} + \E{Z} &= \E{\abs{Z} + Z} \ge 0
+\ea
+$$ {#eq-abs-expectation-two-sides}
+
+The first says that $\E{Z}$ is at most $\E{\abs{Z}}$.
+The second says that $-\E{Z}$ is at most $\E{\abs{Z}}$.
+One of $\E{Z}$ and $-\E{Z}$ is $\abs{\E{Z}}$,
+so $\abs{\E{Z}}$ is at most $\E{\abs{Z}}$ too.
+
+:::

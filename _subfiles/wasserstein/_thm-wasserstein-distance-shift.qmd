@@ -21,21 +21,13 @@ and its [expected](#def-expectation) [distance](@lads:def-euclidean-distance) is
 
 *At least $\abs{c}$.*
 Let $(X', Y')$ have any coupling of the two distributions as its joint distribution.
-Every number $z$ satisfies $z \le \abs{z}$ and $-z \le \abs{z}$,
-so every [random variable](#def-random-variable) $Z$ with $\E{\abs{Z}} < \infty$ satisfies $\E{Z} \le \E{\abs{Z}}$ and $-\E{Z} \le \E{\abs{Z}}$.
-One of $\E{Z}$ and $-\E{Z}$ is $\abs{\E{Z}}$, so:
-
-$$
-\abs{\E{Z}} \le \E{\abs{Z}}
-$$ {#eq-abs-expectation}
-
 Then:
 
 $$
 \ba
 \E{\abs{X' - Y'}}
 &\ge \abs{\E{X' - Y'}}
-&& \text{(@eq-abs-expectation with } Z = X' - Y' \text{)} \\
+&& \text{(@thm-abs-expectation with } Z = X' - Y' \text{)} \\
 &= \abs{\E{X'} - \E{Y'}}
 && \text{(@thm-linearity-expectation)} \\
 &= \abs{\E{X} - \E{X + c}}
