@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 14:33:42 (PST)
+Last modified: 2026-12-27 16:43:26 (PST)
 
 # 1 Surprisal under another distribution
 

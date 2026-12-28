@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-27 14:33:42 (PST)
+Last modified: 2026-12-27 16:43:26 (PST)
 
 # 1 Defining expectation
 
@@ -745,11 +755,130 @@ Last modified: 2026-12-27 14:33:42 (PST)
 >
 > *Proof*. This is the solution to [Exercise 4](#exr-linearity-use), worked in [Solution 4](#sol-linearity-use). It follows from [Theorem 4](#thm-linearity-expectation), which needs no independence and applies because each $\mathbb{E}[X_i] = \mu$ is finite.
 
-# 4 Further reading
+# 4 The absolute value of an expectation
+
+> **NOTE:**
+>
+> **Exercise 5 (Absolute value of an expectation, and expectation of an absolute value)**
+>
+> A fair coin decides a bet: heads wins 3 dollars, and tails loses 1 dollar. Let $Z$ be the amount won, a [random variable](random-variables.llms.md#def-random-variable) that is 3 or $-1$.
+>
+> Compare the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of its [expectation](#def-expectation), $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}$, with the [expectation of](#def-expectation) its absolute value, ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$.
+
+> **NOTE:**
+>
+> *Solution 5*.
+>
+> A fair coin lands heads or tails, each with [probability](probability-basics.llms.md#def-probability) $\frac{1}{2}$. The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the [expectation](#def-expectation) is:
+>
+> $$\begin{aligned}
+> \mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}
+> &= \mathopen{}\left|\tfrac{1}{2} \cdot 3 + \tfrac{1}{2} \cdot(-1)\right|\mathclose{}
+> && \text{(weight each value by its probability)} \\
+> &= \mathopen{}\left|1\right|\mathclose{}
+> && \text{(add)} \\
+> &= 1
+> && \text{(1 is positive)}
+> \end{aligned}
+> \tag{19}$$
+>
+> The [expectation of](#def-expectation) the absolute value is:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}
+> &= \tfrac{1}{2} \cdot\mathopen{}\left|3\right|\mathclose{} + \tfrac{1}{2} \cdot\mathopen{}\left|-1\right|\mathclose{}
+> && \text{(}\href{#thm-lotus}{\text{Theorem~3}}\text{)} \\
+> &= \tfrac{1}{2} \cdot 3 + \tfrac{1}{2} \cdot 1
+> && \text{(absolute values)} \\
+> &= 2
+> && \text{(add)}
+> \end{aligned}
+> \tag{20}$$
+>
+> The second is larger, because the loss is subtracted from the win in ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ and added to it in ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$.
+
+> **NOTE:**
+>
+> **Theorem 6 (The absolute value of an expectation is at most the expectation of the absolute value)**
+>
+> Let $Z$ be a [random variable](random-variables.llms.md#def-random-variable) whose [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) has a mean ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$ that is less than $\infty$. The absolute value of the [expectation of](#def-expectation) $Z$ is at most the expectation of its absolute value:
+>
+> $$\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{} \le {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}
+> \tag{21}$$
+
+> **NOTE:**
+>
+> *Proof*. Every value of $Z$ satisfies $Z \le \mathopen{}\left|Z\right|\mathclose{}$ and $-Z \le \mathopen{}\left|Z\right|\mathclose{}$, so the [random variables](random-variables.llms.md#def-random-variable) $\mathopen{}\left|Z\right|\mathclose{} - Z$ and $\mathopen{}\left|Z\right|\mathclose{} + Z$ are never negative. A mean of values that are never negative is never negative, so [Theorem 4](#thm-linearity-expectation) gives two [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{} - Z\right]\mathclose{}} \ge 0 \\
+> {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{} + Z\right]\mathclose{}} \ge 0
+> \end{aligned}
+> \tag{22}$$
+>
+> The first says that ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$. The second says that $-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$. One of ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ and $-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}$, so $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$ too.
+
+> **NOTE:**
+>
+> **Example 15 (A 1-dollar bet on red)**
+>
+> An American roulette wheel has 38 pockets, and 18 of them are red [\[7\]](#ref-wikipedia_roulette). A 1-dollar bet on red wins 1 dollar if the ball lands in a red pocket, and loses 1 dollar otherwise. Let $Z$ be the amount won. Its [expectation](#def-expectation) is:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
+> &= \tfrac{18}{38} \cdot 1 + \tfrac{20}{38} \cdot(-1)
+> && \text{(18 red pockets, 20 others)} \\
+> &= -\tfrac{1}{19}
+> && \text{(add)}
+> \end{aligned}
+> \tag{23}$$
+>
+> The bet loses about 5 cents on average, so $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{} = \frac{1}{19}$. But every spin moves exactly 1 dollar, so ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} = 1$. The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the mean is the smaller of the two, as [Theorem 6](#thm-abs-expectation) says. [Figure 1](#fig-abs-expectation) draws both.
+>
+> Show code
+>
+> ``` downlit
+> red_mean <- 18 / 38 - 20 / 38
+> red_curve <- tibble::tribble(
+>   ~`amount won, z`, ~`absolute value of z`,
+>   -1, 1,
+>   0, 0,
+>   1, 1
+> )
+> red_chord <- red_curve |>
+>   dplyr::filter(`amount won, z` != 0)
+> abs_red_mean <- abs(red_mean)
+> red_dots <- tibble::tribble(
+>   ~`amount won, z`, ~`absolute value of z`, ~quantity,
+>   red_mean, 1, "mean of the absolute value",
+>   red_mean, abs_red_mean, "absolute value of the mean"
+> )
+>
+> red_curve |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = `amount won, z`, y = `absolute value of z`) +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_line(data = red_chord, linetype = "dashed") +
+>   ggplot2::geom_point(
+>     ggplot2::aes(color = quantity, shape = quantity),
+>     data = red_dots,
+>     size = 3
+>   ) +
+>   ggplot2::labs(color = NULL, shape = NULL) +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A V-shaped curve with its point at (0, 0), and a dashed horizontal line at height 1 between its ends at -1 and 1. Just left of 0, one dot is on the dashed line and one is near the bottom of the V.](expectation_files/figure-html/fig-abs-expectation-1.png)](expectation_files/figure-html/fig-abs-expectation-1.png "Figure 1: The V is the absolute value of the amount won, and the dashed line joins its two possible values. Above the mean amount, -1/19, the dashed line is at the mean absolute value, 1, and the V is at the absolute value of the mean, 1/19.")
+> >
+> > Figure 1: The V is the absolute value of the amount won, and the dashed line joins its two possible values. Above the mean amount, -1/19, the dashed line is at the mean absolute value, 1, and the V is at the absolute value of the mean, 1/19.
+
+# 5 Further reading
 
 > **TIP:**
 >
-> Lange’s textbook [\[7\]](#ref-lange2024applied) covers conditioning as a tool for computing [expectations](#def-expectation) in Section 2.3 and tail [probability](probability-basics.llms.md#def-probability) methods in Section 2.5. Evans and Rosenthal’s free textbook [\[8\]](#ref-evans2010probability) covers expectation in Chapter 3.
+> Lange’s textbook [\[8\]](#ref-lange2024applied) covers conditioning as a tool for computing [expectations](#def-expectation) in Section 2.3 and tail [probability](probability-basics.llms.md#def-probability) methods in Section 2.5. Evans and Rosenthal’s free textbook [\[9\]](#ref-evans2010probability) covers expectation in Chapter 3.
 
 > **TIP:**
 >
@@ -788,9 +917,13 @@ Wikipedia contributors, “Law of the unconscious statistician — Wikipedia, th
 
 \[7\]
 
-K. Lange, *Applied probability*, 3rd ed. in Springer texts in statistics. Springer, 2024. doi: [10.1007/978-1-0716-4172-9](https://doi.org/10.1007/978-1-0716-4172-9).
+Wikipedia contributors, “Roulette — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Roulette>
 
 \[8\]
+
+K. Lange, *Applied probability*, 3rd ed. in Springer texts in statistics. Springer, 2024. doi: [10.1007/978-1-0716-4172-9](https://doi.org/10.1007/978-1-0716-4172-9).
+
+\[9\]
 
 M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
 

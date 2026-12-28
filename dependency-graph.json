@@ -2087,6 +2087,16 @@
    "position": 4
   },
   {
+   "id": "pds/expectation#thm-abs-expectation",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-abs-expectation",
+   "kind": "thm",
+   "title": "The absolute value of an expectation is at most the expectation of the absolute value",
+   "external": false,
+   "position": 12
+  },
+  {
    "id": "pds/expectation#thm-bernoulli-mean",
    "site": "pds",
    "page": "expectation",
@@ -5807,6 +5817,14 @@
   [
    "pds/expectation#prp-population-mean-expectation",
    "pds/probability-basics#def-random-choice"
+  ],
+  [
+   "pds/expectation#thm-abs-expectation",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/expectation#thm-abs-expectation",
+   "pds/expectation#thm-linearity-expectation"
   ],
   [
    "pds/expectation#thm-bernoulli-mean",

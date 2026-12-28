@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 14:33:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 16:43:26 (PST)</p>
 </section><section id="sec-couplings" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Couplings</h2>
 
@@ -480,7 +480,7 @@ Figure&nbsp;1: Two couplings of the fair coin and the biased coin. Each cell sho
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>Every <a href="random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Z\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span> satisfies <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} \ge \mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}\)</span>.</p>
+<p>Let <span class="math inline">\(X\)</span> have the <a href="random-variables.html#def-distribution">distribution</a> <span class="math inline">\(p\)</span> and <span class="math inline">\(Y\)</span> the distribution <span class="math inline">\(q\)</span>, and use <a href="expectation.html#thm-abs-expectation">Theorem: The absolute value of an expectation is at most the expectation of the absolute value</a> with <span class="math inline">\(Z = X - Y\)</span>.</p>
 </div>
 </div>
 </div>
@@ -495,7 +495,7 @@ Figure&nbsp;1: Two couplings of the fair coin and the biased coin. Each cell sho
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}}
 &amp;\ge \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X - Y\right]\mathclose{}}\right|\mathclose{}
-&amp;&amp; \text{(the hint, with } Z = X - Y \text{)} \\
+&amp;&amp; \text{(}\href{expectation.html#thm-abs-expectation}{\text{Theorem on another page}}\text{ with } Z = X - Y \text{)} \\
 &amp;= \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\right|\mathclose{}
 &amp;&amp; \text{(linearity)} \\
 &amp;= \mathopen{}\left|\tfrac{1}{2} - \tfrac{7}{2}\right|\mathclose{}
@@ -516,16 +516,12 @@ Figure&nbsp;1: Two couplings of the fair coin and the biased coin. Each cell sho
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><em>At most <span class="math inline">\(\mathopen{}\left|c\right|\mathclose{}\)</span>.</em> The <a href="joint-conditional.html#def-joint-distribution">joint distribution</a> of <span class="math inline">\(X\)</span> and <span class="math inline">\(X + c\)</span> is a <a href="#/def-coupling">coupling</a> of the two <a href="random-variables.html#def-distribution">distributions</a>, and its <a href="expectation.html#def-expectation">expected</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - (X + c)\right|\mathclose{}\right]\mathclose{}} = \mathopen{}\left|c\right|\mathclose{}\)</span>.</p>
-<p><em>At least <span class="math inline">\(\mathopen{}\left|c\right|\mathclose{}\)</span>.</em> Let <span class="math inline">\((X', Y')\)</span> have any coupling of the two distributions as its joint distribution. Every number <span class="math inline">\(z\)</span> satisfies <span class="math inline">\(z \le \mathopen{}\left|z\right|\mathclose{}\)</span> and <span class="math inline">\(-z \le \mathopen{}\left|z\right|\mathclose{}\)</span>, so every <a href="random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Z\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span> satisfies <span class="math inline">\({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} \le {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}\)</span> and <span class="math inline">\(-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} \le {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}\)</span>. One of <span class="math inline">\({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\)</span> and <span class="math inline">\(-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\)</span> is <span class="math inline">\(\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}\)</span>, so:</p>
-<p><span id="eq-abs-expectation"><span class="math display">\[
-\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{} \le {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}
-\tag{6}\]</span></span></p>
-<p>Then:</p>
+<p><em>At least <span class="math inline">\(\mathopen{}\left|c\right|\mathclose{}\)</span>.</em> Let <span class="math inline">\((X', Y')\)</span> have any coupling of the two distributions as its joint distribution. Then:</p>
 <p><span id="eq-wasserstein-distance-shift-proof"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X' - Y'\right|\mathclose{}\right]\mathclose{}}
 &amp;\ge \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X' - Y'\right]\mathclose{}}\right|\mathclose{}
-&amp;&amp; \text{(}\href{#eq-abs-expectation}{\text{Equation~6}}\text{ with } Z = X' - Y' \text{)} \\
+&amp;&amp; \text{(}\href{expectation.html#thm-abs-expectation}{\text{Theorem on another page}}\text{ with } Z = X' - Y' \text{)} \\
 &amp;= \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X'\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y'\right]\mathclose{}}\right|\mathclose{}
 &amp;&amp; \text{(}\href{expectation.html#thm-linearity-expectation}{\text{Theorem: Linearity of expectation}}\text{)} \\
 &amp;= \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X + c\right]\mathclose{}}\right|\mathclose{}
@@ -535,7 +531,7 @@ Figure&nbsp;1: Two couplings of the fair coin and the biased coin. Each cell sho
 &amp;= \mathopen{}\left|c\right|\mathclose{}
 &amp;&amp; \text{(subtract)}
 \end{aligned}
-\tag{7}\]</span></span></p>
+\tag{6}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-wasserstein-distance-shift" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Two point masses that move apart)</strong></span> &nbsp;</p>
@@ -606,7 +602,7 @@ Figure&nbsp;2: Two distances between a point mass at 1 and a point mass at k. Th
 &amp;= 0.4
 &amp;&amp; \text{(integral of a constant)}
 \end{aligned}
-\tag{8}\]</span></span></p>
+\tag{7}\]</span></span></p>
 <p>This area equals the <a href="#/def-wasserstein-distance">Wasserstein distance</a> that <a href="#/exm-wasserstein-distance-coins" class="quarto-xref">Example&nbsp;2</a> found.</p>
 </div>
 </section><section class="slide level2"><div id="thm-wasserstein-distance-cdf" class="theorem">
@@ -615,7 +611,7 @@ Figure&nbsp;2: Two distances between a point mass at 1 and a point mass at k. Th
 <p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be two <a href="random-variables.html#def-random-variable">random variables</a> whose <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute values</a> have finite means (<span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} &lt; \infty\)</span>). <!-- check-term-links: allow: "finite" here describes a number, not a set --> Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be their <a href="random-variables.html#def-distribution">distributions</a>, and let <span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span> be their <a href="cumulative-distributions.html#def-cdf">CDFs</a>. The <a href="#/def-wasserstein-distance">Wasserstein distance</a> between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> is the area between <span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span> <span class="citation" data-cites="peyre2019computational"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, Remark 2.30</span>:</p>
 <p><span id="eq-wasserstein-distance-cdf"><span class="math display">\[
 {W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = \int_{\mathbb{R}} \mathopen{}\left|F(t) - G(t)\right|\mathclose{} \, dt
-\tag{9}\]</span></span></p>
+\tag{8}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span></p>
@@ -624,27 +620,27 @@ Figure&nbsp;2: Two distances between a point mass at 1 and a point mass at k. Th
 <p><em>The <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> as an <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a>.</em> The indicators of <span class="math inline">\(x \le t\)</span> and <span class="math inline">\(y \le t\)</span> differ exactly when <span class="math inline">\(t\)</span> is at least the smaller of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> and less than the larger, an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> of length <span class="math inline">\(\mathopen{}\left|x - y\right|\mathclose{}\)</span>, so:</p>
 <p><span id="eq-wasserstein-distance-cdf-indicators"><span class="math display">\[
 \mathopen{}\left|x - y\right|\mathclose{} = \int_{\mathbb{R}} \mathopen{}\left|{\mathbb{1}\mathopen{}\left(x \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(y \le t\right)\mathclose{}}\right|\mathclose{} \, dt
-\tag{10}\]</span></span></p>
+\tag{9}\]</span></span></p>
 <p><em>At least the area.</em> For every <a href="#/def-coupling">coupling</a> of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>:</p>
 <p><span id="eq-wasserstein-distance-cdf-lower"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[\int_{\mathbb{R}} \mathopen{}\left|{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right|\mathclose{} \, dt\right]\mathclose{}}
-&amp;&amp; \text{(}\href{#eq-wasserstein-distance-cdf-indicators}{\text{Equation~10}}\text{)} \\
+&amp;&amp; \text{(}\href{#eq-wasserstein-distance-cdf-indicators}{\text{Equation~9}}\text{)} \\
 &amp;= \int_{\mathbb{R}} {\mathbb{E}\mathopen{}\left[\mathopen{}\left|{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right|\mathclose{}\right]\mathclose{}} \, dt
 &amp;&amp; \text{(}\href{fubini-tonelli.html#thm-fubini-tonelli-measure}{\text{Theorem on another page}}\text{)} \\
 &amp;\ge \int_{\mathbb{R}} \mathopen{}\left|{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right]\mathclose{}}\right|\mathclose{} \, dt
-&amp;&amp; \text{(}\href{#eq-abs-expectation}{\text{Equation~6}}\text{)} \\
+&amp;&amp; \text{(}\href{expectation.html#thm-abs-expectation}{\text{Theorem on another page}}\text{)} \\
 &amp;= \int_{\mathbb{R}} \mathopen{}\left|\mathbb{P}(X \le t) - \mathbb{P}(Y \le t)\right|\mathclose{} \, dt
 &amp;&amp; \text{(an indicator's mean is a probability)} \\
 &amp;= \int_{\mathbb{R}} \mathopen{}\left|F(t) - G(t)\right|\mathclose{} \, dt
 &amp;&amp; \text{(}\href{cumulative-distributions.html#def-cdf}{\text{Definition on another page}}\text{)}
 \end{aligned}
-\tag{11}\]</span></span></p>
+\tag{10}\]</span></span></p>
 <p><em>A coupling that attains the area.</em> Let <span class="math inline">\(U\)</span> be <a href="random-variables.html#def-uniform">uniform</a> on <span class="math inline">\((0, 1)\)</span>, and let <span class="math inline">\(X = \inf {{\mathopen{}\left\{s : F(s) \ge U\right\}\mathclose{}}}\)</span> and <span class="math inline">\(Y = \inf {{\mathopen{}\left\{s : G(s) \ge U\right\}\mathclose{}}}\)</span>, the <a href="cumulative-distributions.html#def-quantile-function">quantile functions</a> of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> at the same <span class="math inline">\(U\)</span>.</p>
 <p>First, the <a href="probability-basics.html#def-event">event</a> <span class="math inline">\(X \le t\)</span> is the event <span class="math inline">\(U \le F(t)\)</span>. The <a href="cumulative-distributions.html#def-cdf">CDF</a> <span class="math inline">\(F\)</span> is <a href="cumulative-distributions.html#thm-cdf-properties">non-decreasing</a>, so <span class="math inline">\({{\mathopen{}\left\{s : F(s) \ge U\right\}\mathclose{}}}\)</span> is an interval that extends to <span class="math inline">\(\infty\)</span>. It contains its left end <span class="math inline">\(X\)</span>, because at every <span class="math inline">\(s\)</span>, <span class="math inline">\(F(s + 1/n)\)</span> decreases to <span class="math inline">\(F(s)\)</span> as <span class="math inline">\(n\)</span> grows: their difference is the <a href="probability-basics.html#def-probability">probability</a> of <span class="math inline">\((s, s + 1/n]\)</span>, and these intervals decrease to the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-empty-set" class="cross-site-xref">empty set</a>, so <a href="probability-basics.html#thm-continuity-probability">Theorem: Continuity of probability</a> applies. Hence <span class="math inline">\(t\)</span> is in the interval exactly when <span class="math inline">\(X \le t\)</span>.</p>
 <p>It follows that <span class="math inline">\(\mathbb{P}(X \le t) = \mathbb{P}(U \le F(t)) = F(t)\)</span>, so <span class="math inline">\(X\)</span> has the <a href="random-variables.html#def-distribution">distribution</a> <span class="math inline">\(p\)</span> by <a href="cumulative-distributions.html#thm-cdf-characterizes">Theorem: The CDF determines the distribution</a>. The same steps with <span class="math inline">\(G\)</span> in place of <span class="math inline">\(F\)</span> show that <span class="math inline">\(Y\)</span> has the distribution <span class="math inline">\(q\)</span>. The pair is therefore a <a href="#/def-coupling">coupling</a>.</p>
-<p>For a fixed <span class="math inline">\(t\)</span>, suppose <span class="math inline">\(F(t) \ge G(t)\)</span>. Then <span class="math inline">\(U \le G(t)\)</span> implies <span class="math inline">\(U \le F(t)\)</span>, so <span class="math inline">\({\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}} \ge 0\)</span> for every value of <span class="math inline">\(U\)</span>. If <span class="math inline">\(F(t) &lt; G(t)\)</span>, the difference is <span class="math inline">\(\le 0\)</span> for every value of <span class="math inline">\(U\)</span>. Either way the difference never changes sign, so its mean <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> equals the absolute value of its mean, and the <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality" class="cross-site-xref">inequality</a> in <a href="#/eq-wasserstein-distance-cdf-lower" class="quarto-xref">Equation&nbsp;11</a> is an equality.</p>
+<p>For a fixed <span class="math inline">\(t\)</span>, suppose <span class="math inline">\(F(t) \ge G(t)\)</span>. Then <span class="math inline">\(U \le G(t)\)</span> implies <span class="math inline">\(U \le F(t)\)</span>, so <span class="math inline">\({\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}} \ge 0\)</span> for every value of <span class="math inline">\(U\)</span>. If <span class="math inline">\(F(t) &lt; G(t)\)</span>, the difference is <span class="math inline">\(\le 0\)</span> for every value of <span class="math inline">\(U\)</span>. Either way the difference never changes sign, so its mean <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> equals the absolute value of its mean, and the <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality" class="cross-site-xref">inequality</a> in <a href="#/eq-wasserstein-distance-cdf-lower" class="quarto-xref">Equation&nbsp;10</a> is an equality.</p>
 </div>
 </section><section class="slide level2"><div id="exm-wasserstein-distance-cdf" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Wasserstein distance between two distributions on three values)</strong></span> &nbsp;</p>
@@ -658,7 +654,7 @@ Figure&nbsp;2: Two distances between a point mass at 1 and a point mass at k. Th
 &amp;= \tfrac{1}{2}
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{12}\]</span></span></p>
+\tag{11}\]</span></span></p>
 <p>Moving probability <span class="math inline">\(\tfrac{1}{4}\)</span> from 0 to 2, a <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> of 2, turns <span class="math inline">\(p\)</span> into <span class="math inline">\(q\)</span>, and <span class="math inline">\(\tfrac{1}{4} \times 2 = \tfrac{1}{2}\)</span> too.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>wa_steps <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>

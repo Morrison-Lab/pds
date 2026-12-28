@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 14:33:42 (PST)
+Last modified: 2026-12-27 16:43:26 (PST)
 
 # 1 Couplings
 
@@ -126,7 +126,7 @@ The [total variation distance](divergences.llms.md#def-tv-distance) and the [KL 
 >
 > > **TIP:**
 > >
-> > Every [random variable](random-variables.llms.md#def-random-variable) $Z$ with ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} < \infty$ satisfies ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} \ge \mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}$.
+> > Let $X$ have the [distribution](random-variables.llms.md#def-distribution) $p$ and $Y$ the distribution $q$, and use [Theorem: The absolute value of an expectation is at most the expectation of the absolute value](expectation.llms.md#thm-abs-expectation) with $Z = X - Y$.
 >
 > Find the [Wasserstein distance](#def-wasserstein-distance) ${W_{1}\mathopen{}\left(p, q\right)\mathclose{}}$.
 
@@ -141,7 +141,7 @@ The [total variation distance](divergences.llms.md#def-tv-distance) and the [KL 
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}}
 > &\ge \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X - Y\right]\mathclose{}}\right|\mathclose{}
-> && \text{(the hint, with } Z = X - Y \text{)} \\
+> && \text{(}\href{expectation.html#thm-abs-expectation}{\text{Theorem on another page}}\text{ with } Z = X - Y \text{)} \\
 > &= \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\right|\mathclose{}
 > && \text{(linearity)} \\
 > &= \mathopen{}\left|\tfrac{1}{2} - \tfrac{7}{2}\right|\mathclose{}
@@ -166,17 +166,12 @@ The [total variation distance](divergences.llms.md#def-tv-distance) and the [KL 
 >
 > *Proof*. *At most* $\mathopen{}\left|c\right|\mathclose{}$. The [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $X$ and $X + c$ is a [coupling](#def-coupling) of the two [distributions](random-variables.llms.md#def-distribution), and its [expected](expectation.llms.md#def-expectation) [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) is ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - (X + c)\right|\mathclose{}\right]\mathclose{}} = \mathopen{}\left|c\right|\mathclose{}$.
 >
-> *At least* $\mathopen{}\left|c\right|\mathclose{}$. Let $(X', Y')$ have any coupling of the two distributions as its joint distribution. Every number $z$ satisfies $z \le \mathopen{}\left|z\right|\mathclose{}$ and $-z \le \mathopen{}\left|z\right|\mathclose{}$, so every [random variable](random-variables.llms.md#def-random-variable) $Z$ with ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} < \infty$ satisfies ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} \le {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$ and $-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} \le {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$. One of ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ and $-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}$, so:
->
-> $$\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{} \le {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}
-> \tag{6}$$
->
-> Then:
+> *At least* $\mathopen{}\left|c\right|\mathclose{}$. Let $(X', Y')$ have any coupling of the two distributions as its joint distribution. Then:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X' - Y'\right|\mathclose{}\right]\mathclose{}}
 > &\ge \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X' - Y'\right]\mathclose{}}\right|\mathclose{}
-> && \text{(}\href{#eq-abs-expectation}{\text{Equation~6}}\text{ with } Z = X' - Y' \text{)} \\
+> && \text{(}\href{expectation.html#thm-abs-expectation}{\text{Theorem on another page}}\text{ with } Z = X' - Y' \text{)} \\
 > &= \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X'\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y'\right]\mathclose{}}\right|\mathclose{}
 > && \text{(}\href{expectation.html#thm-linearity-expectation}{\text{Theorem: Linearity of expectation}}\text{)} \\
 > &= \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X + c\right]\mathclose{}}\right|\mathclose{}
@@ -186,7 +181,7 @@ The [total variation distance](divergences.llms.md#def-tv-distance) and the [KL 
 > &= \mathopen{}\left|c\right|\mathclose{}
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{6}$$
 
 > **NOTE:**
 >
@@ -261,7 +256,7 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 > &= 0.4
 > && \text{(integral of a constant)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{7}$$
 >
 > This area equals the [Wasserstein distance](#def-wasserstein-distance) that [Example 2](#exm-wasserstein-distance-coins) found.
 
@@ -272,7 +267,7 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 > Let $X$ and $Y$ be two [random variables](random-variables.llms.md#def-random-variable) whose [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) have finite means (${\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} < \infty$ and ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$). Let $p$ and $q$ be their [distributions](random-variables.llms.md#def-distribution), and let $F$ and $G$ be their [CDFs](cumulative-distributions.llms.md#def-cdf). The [Wasserstein distance](#def-wasserstein-distance) between $p$ and $q$ is the area between $F$ and $G$ [\[5\]](#ref-peyre2019computational), Remark 2.30:
 >
 > $${W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = \int_{\mathbb{R}} \mathopen{}\left|F(t) - G(t)\right|\mathclose{} \, dt
-> \tag{9}$$
+> \tag{8}$$
 
 > **NOTE:**
 >
@@ -283,24 +278,24 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 > *The [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) as an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral).* The indicators of $x \le t$ and $y \le t$ differ exactly when $t$ is at least the smaller of $x$ and $y$ and less than the larger, an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of length $\mathopen{}\left|x - y\right|\mathclose{}$, so:
 >
 > $$\mathopen{}\left|x - y\right|\mathclose{} = \int_{\mathbb{R}} \mathopen{}\left|{\mathbb{1}\mathopen{}\left(x \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(y \le t\right)\mathclose{}}\right|\mathclose{} \, dt
-> \tag{10}$$
+> \tag{9}$$
 >
 > *At least the area.* For every [coupling](#def-coupling) of $p$ and $q$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}}
 > &= {\mathbb{E}\mathopen{}\left[\int_{\mathbb{R}} \mathopen{}\left|{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right|\mathclose{} \, dt\right]\mathclose{}}
-> && \text{(}\href{#eq-wasserstein-distance-cdf-indicators}{\text{Equation~10}}\text{)} \\
+> && \text{(}\href{#eq-wasserstein-distance-cdf-indicators}{\text{Equation~9}}\text{)} \\
 > &= \int_{\mathbb{R}} {\mathbb{E}\mathopen{}\left[\mathopen{}\left|{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right|\mathclose{}\right]\mathclose{}} \, dt
 > && \text{(}\href{fubini-tonelli.html#thm-fubini-tonelli-measure}{\text{Theorem on another page}}\text{)} \\
 > &\ge \int_{\mathbb{R}} \mathopen{}\left|{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right]\mathclose{}}\right|\mathclose{} \, dt
-> && \text{(}\href{#eq-abs-expectation}{\text{Equation~6}}\text{)} \\
+> && \text{(}\href{expectation.html#thm-abs-expectation}{\text{Theorem on another page}}\text{)} \\
 > &= \int_{\mathbb{R}} \mathopen{}\left|\mathbb{P}(X \le t) - \mathbb{P}(Y \le t)\right|\mathclose{} \, dt
 > && \text{(an indicator's mean is a probability)} \\
 > &= \int_{\mathbb{R}} \mathopen{}\left|F(t) - G(t)\right|\mathclose{} \, dt
 > && \text{(}\href{cumulative-distributions.html#def-cdf}{\text{Definition on another page}}\text{)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{10}$$
 >
 > *A coupling that attains the area.* Let $U$ be [uniform](random-variables.llms.md#def-uniform) on $(0, 1)$, and let $X = \inf {{\mathopen{}\left\{s : F(s) \ge U\right\}\mathclose{}}}$ and $Y = \inf {{\mathopen{}\left\{s : G(s) \ge U\right\}\mathclose{}}}$, the [quantile functions](cumulative-distributions.llms.md#def-quantile-function) of $p$ and $q$ at the same $U$.
 >
@@ -308,7 +303,7 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 >
 > It follows that $\mathbb{P}(X \le t) = \mathbb{P}(U \le F(t)) = F(t)$, so $X$ has the [distribution](random-variables.llms.md#def-distribution) $p$ by [Theorem: The CDF determines the distribution](cumulative-distributions.llms.md#thm-cdf-characterizes). The same steps with $G$ in place of $F$ show that $Y$ has the distribution $q$. The pair is therefore a [coupling](#def-coupling).
 >
-> For a fixed $t$, suppose $F(t) \ge G(t)$. Then $U \le G(t)$ implies $U \le F(t)$, so ${\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}} \ge 0$ for every value of $U$. If $F(t) < G(t)$, the difference is $\le 0$ for every value of $U$. Either way the difference never changes sign, so its mean [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) equals the absolute value of its mean, and the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) in [Equation 11](#eq-wasserstein-distance-cdf-lower) is an equality.
+> For a fixed $t$, suppose $F(t) \ge G(t)$. Then $U \le G(t)$ implies $U \le F(t)$, so ${\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}} \ge 0$ for every value of $U$. If $F(t) < G(t)$, the difference is $\le 0$ for every value of $U$. Either way the difference never changes sign, so its mean [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) equals the absolute value of its mean, and the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) in [Equation 10](#eq-wasserstein-distance-cdf-lower) is an equality.
 
 > **NOTE:**
 >
@@ -323,7 +318,7 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 > &= \tfrac{1}{2}
 > && \text{(add)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{11}$$
 >
 > Moving probability $\tfrac{1}{4}$ from 0 to 2, a [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) of 2, turns $p$ into $q$, and $\tfrac{1}{4} \times 2 = \tfrac{1}{2}$ too.
 >
