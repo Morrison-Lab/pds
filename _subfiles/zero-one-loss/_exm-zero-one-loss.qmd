@@ -11,7 +11,40 @@ $$\indicp{4 \neq 6} = 1.$$ {#eq-zero-one-loss-four-six}
 The prediction $\eoutvar = 8$ is further from the true value,
 but its zero-one loss is also 1.
 Under [squared error loss](#def-squared-error-loss) the two predictions cost 4 and 16.
+@fig-zero-one-vs-squared-error draws both losses for the predictions from 2 to 8.
 
-<!-- no-figure: the example compares four numbers -->
+```{r}
+#| label: fig-zero-one-vs-squared-error
+#| fig-cap: >-
+#|   Zero-one loss and squared error loss of the predictions from 2 to 8,
+#|   for a car with 4 cylinders.
+#|   The vertical axes differ.
+#| fig-alt: >-
+#|   Two panels of points against the prediction, from 2 to 8.
+#|   Zero-one loss is 0 at 4 and 1 at every other prediction.
+#|   Squared error loss is 0 at 4, 4 at 6, and rises to 16 at 8.
+#| fig-height: 3
+#| fig-width: 7
+#| code-fold: true
+cylinders <- 4
+cylinder_loss <- tibble::tibble(prediction = 2:8) |>
+  dplyr::mutate(
+    "zero-one loss" = as.numeric(prediction != cylinders),
+    "squared error loss" = (prediction - cylinders)^2
+  ) |>
+  tidyr::pivot_longer(
+    -prediction,
+    names_to = "loss_function",
+    values_to = "loss"
+  )
+
+cylinder_loss |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = prediction, y = loss) +
+  ggplot2::geom_point(color = "#1f77b4", size = 2.5) +
+  ggplot2::facet_wrap(ggplot2::vars(loss_function), scales = "free_y") +
+  ggplot2::labs(x = "predicted number of cylinders", y = "loss") +
+  ggplot2::theme_minimal()
+```
 
 :::

@@ -37,11 +37,13 @@ while under [squared error loss](#def-squared-error-loss) it is the [mean](#def-
 ```{r}
 #| label: fig-zero-one-risk-auto
 #| fig-cap: >-
-#|   The risk under zero-one loss of predicting the same number of cylinders for every car,
+#|   The risk under zero-one loss
+#|   of predicting the same number of cylinders for every car,
 #|   for a car picked at random from the Auto data.
 #| fig-alt: >-
 #|   Bar chart of risk against the predicted number of cylinders.
-#|   The bars for 3 and 5 reach almost to 1, the bars for 6 and 8 reach about three quarters,
+#|   The bars for 3 and 5 reach almost to 1,
+#|   the bars for 6 and 8 reach about three quarters,
 #|   and the bar for 4 is the lowest, at about one half.
 #| fig-height: 3
 #| fig-width: 6
