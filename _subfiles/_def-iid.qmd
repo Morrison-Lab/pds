@@ -9,4 +9,13 @@ if they are:
 - [statistically independent](#def-indpt), and
 - [identically distributed](#def-ident).
 
+Together, the two conditions say that,
+[for all](@mcs:def-universal-quantifier) sets of [real numbers](@mcs:def-real-numbers) $\dsn{\rvset}$:
+
+$$
+\Prf{X_1 \in \rvset_1, \ldots, X_n \in \rvset_n} = \prodin{\Prf{X_1 \in \rvset_i}}.
+$$ {#eq-def-iid}
+
 :::
+
+<!-- check-literal-math-letters: ignore-file: the X_i are any random variables, not predictors -->

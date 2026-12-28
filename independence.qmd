@@ -12,15 +12,13 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-[]{#sec-independence}
-
-<!-- No slidebreak here: the heading shares its slide with the def-indpt div. -->
-
 ```{r}
 #| include: false
 python_packages <- c("numpy", "matplotlib")
 reticulate::py_require(python_packages)
 ```
+
+# Independent random variables {#sec-independence}
 
 {{< include pds/_subfiles/_def-indpt.qmd >}}
 
@@ -48,7 +46,7 @@ reticulate::py_require(python_packages)
 
 {{< include pds/_subfiles/_exm-indpt-pmf-fails.qmd >}}
 
-{{< slidebreak >}}
+# Functions and groups of independent random variables {#sec-indpt-functions-groups}
 
 {{< include pds/_subfiles/_exr-indpt-functions.qmd >}}
 
@@ -82,9 +80,7 @@ reticulate::py_require(python_packages)
 
 {{< include pds/_subfiles/_exm-indpt-groups.qmd >}}
 
-{{< slidebreak >}}
-
-[]{#sec-conditional-independence}
+# Conditional independence {#sec-conditional-independence}
 
 {{< include pds/_subfiles/_def-cind.qmd >}}
 
@@ -114,12 +110,11 @@ reticulate::py_require(python_packages)
 
 {{< slidebreak >}}
 
-
 {{< include pds/_subfiles/_prp-cind-own-covariate.qmd >}}
 
 {{< include pds/_subfiles/_rem-cind-own-covariate.qmd >}}
 
-{{< slidebreak >}}
+# Identically distributed random variables {#sec-ident}
 
 {{< include pds/_subfiles/_def-ident.qmd >}}
 
@@ -141,7 +136,7 @@ reticulate::py_require(python_packages)
 
 {{< include pds/_subfiles/_exm-cident.qmd >}}
 
-{{< slidebreak >}}
+# Independent and identically distributed random variables {#sec-iid}
 
 {{< include pds/_subfiles/_def-iid.qmd >}}
 

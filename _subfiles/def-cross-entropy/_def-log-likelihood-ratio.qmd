@@ -5,10 +5,15 @@
 
 Let $X$, $p$, and $q$ be as in @def-cross-entropy,
 and let $x$ be a possible value of $X$ with $p(x) > 0$.
-The **log-likelihood ratio** of $p$ to $q$ at $x$ is $\log \frac{p(x)}{q(x)}$,
-with $\log \frac{p(x)}{0} \eqdef \infty$
-[@wikipedia_log_likelihood_ratio].
-Its sign compares how probable $x$ is under the two [distributions](random-variables.qmd#def-distribution):
+The **log-likelihood ratio** of $p$ to $q$ at $x$ is the [logarithm](@mds:def-logarithm) of the [ratio](@mds:def-ratio) $p(x) / q(x)$
+[@wikipedia_likelihood_ratio_test]: <!-- def-lhs-ok: the log-likelihood ratio has no symbol of its own on this site -->
+
+$$
+\log \frac{p(x)}{q(x)},
+$$ {#eq-def-log-likelihood-ratio}
+
+with $\log \frac{p(x)}{0} \eqdef \infty$.
+The sign of the log-likelihood ratio compares how probable $x$ is under the two [distributions](random-variables.qmd#def-distribution):
 
 -   **Positive:** $x$ is more probable under $p$ than under $q$.
 -   **Negative:** $x$ is less probable under $p$ than under $q$.
