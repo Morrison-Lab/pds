@@ -1,0 +1,20 @@
+::: {#sol-expectation-discrete}
+
+<!-- no-figure: a sum of three listed probabilities; there is no data, curve or model to plot -->
+
+The [PMF](#def-pmf) of $\Rvar$ is a [density with respect to counting measure](#prp-pmf-density-counting) on $\set{0, 1, 2}$,
+and an [integral with respect to counting measure](@mds:exm-integral-nonneg) is a [sum](@mds:def-summation):
+
+$$
+\ba
+\E{\Rvar}
+&= \sum_{\rvar \in \set{0, 1, 2}} \rvar \cd \P(\Rvar=\rvar)
+&& \text{(integral against counting measure)} \\
+&= 0 \cd \tfrac{1}{4} + 1 \cd \tfrac{1}{2} + 2 \cd \tfrac{1}{4}
+&& \text{(substitute the probabilities)} \\
+&= 1
+&& \text{(add)}
+\ea
+$$ {#eq-expectation-discrete-coins}
+
+:::

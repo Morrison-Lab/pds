@@ -32,7 +32,31 @@ that is, when it is finite with $\abs{x}$ in place of $x$.
 
 {{< slidebreak >}}
 
-{{< include /pds/_subfiles/def-expectation/_cor-expectation-pmf-pdf.qmd >}}
+{{< include /pds/_subfiles/def-expectation/_exr-expectation-discrete.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-expectation/_sol-expectation-discrete.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-expectation/_cor-expectation-discrete.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-expectation/_exm-expectation-die.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-expectation/_exr-expectation-continuous.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-expectation/_sol-expectation-continuous.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-expectation/_cor-expectation-continuous.qmd >}}
 
 {{< slidebreak >}}
 
@@ -65,10 +89,6 @@ that is, when it is finite with $\abs{x}$ in place of $x$.
 {{< slidebreak >}}
 
 {{< include /pds/_subfiles/def-expectation/_rem-expectation-weighted-average.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /pds/_subfiles/def-expectation/_exm-expectation-die.qmd >}}
 
 {{< slidebreak >}}
 
