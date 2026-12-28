@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 09:36:58 (PST)
+Last modified: 2026-12-28 09:55:22 (PST)
 
 # 1 Independent random variables
 
@@ -710,6 +710,8 @@ Last modified: 2026-12-28 09:36:58 (PST)
 >
 > $${{\Pr\mathopen{}\left(Y_1 \le y_1, \ldots, Y_n \le y_n \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}} = \prod_{i=1}^n{G(y_i \mid x_i)}.
 > \tag{11}$$
+>
+> When $X_1, \ldots, X_n$ are [continuous](random-variables.llms.md#def-continuous-rv), the equation applies at all values with $\mathbb{p}(X_1=x_1, \ldots, X_n = x_n) > 0$, with its left side computed from [densities](random-variables.llms.md#def-pdf), as in [Definition 5](#def-cident).
 
 > **NOTE:**
 >
