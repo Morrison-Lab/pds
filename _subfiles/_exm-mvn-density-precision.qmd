@@ -54,6 +54,7 @@ and its facets colored by height on the same scale as the contours.
 
 ```{r}
 #| label: mvn-density-precision-contour-plot
+#| echo: !expr (!knitr::is_latex_output())
 #| fig-alt: >-
 #|   Elliptical contours stretched along a rising diagonal,
 #|   colored from dark purple at low density to yellow at the peak,
@@ -98,6 +99,7 @@ Contours colored by [density](random-variables.qmd#def-pdf), with both marks
 
 ```{r}
 #| label: mvn-density-precision-surface-plot
+#| echo: !expr (!knitr::is_latex_output())
 #| fig-alt: >-
 #|   Surface plot of the density: a single bell-shaped peak of height
 #|   about 0.265 at the center, stretched along the rising diagonal,
