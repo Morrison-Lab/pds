@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 10:39:17 (PST)
+Last modified: 2026-12-28 13:44:50 (PST)
 
 # 1 Joint distributions and marginalization
 
