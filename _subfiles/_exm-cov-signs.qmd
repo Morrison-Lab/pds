@@ -1,0 +1,97 @@
+::: {#exm-cov-signs}
+#### Positive, zero, and negative covariance
+
+Let $X$ take the values $-1$, $0$, and $1$ with [probability](#def-probability) $1/3$ each,
+so $\E{X} = 0$.
+@tbl-cov-signs lists three choices of a second [random variable](#def-random-variable) $Y$.
+For each choice it gives the product of the [deviations](#def-deviation) of $X$ and $Y$ at each value of $X$.
+The [covariance](#def-cov) is the average of the three products,
+since the three values of $X$ are equally likely.
+
+| $Y$ | $\E{Y}$ | product at $X = -1$ | at $X = 0$ | at $X = 1$ | $\Cov{X,Y}$ |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| $X$ | $0$ | $1$ | $0$ | $1$ | $2/3$ |
+| $X^2$ | $2/3$ | $-1/3$ | $0$ | $1/3$ | $0$ |
+| $-X$ | $0$ | $-1$ | $0$ | $-1$ | $-2/3$ |
+
+: Covariance of $X$ with $X$, $X^2$, and $-X$ {#tbl-cov-signs}
+
+@fig-cov-signs draws each product as a rectangle.
+Opposite corners of the rectangle are at the [means](#def-expectation) $(\E{X}, \E{Y})$ and at the values $(X, Y)$.
+The area of the rectangle is the size of the product,
+and its color shows the sign.
+The covariance is positive when the positive area is larger,
+negative when the negative area is larger,
+and 0 when the two areas are equal.
+
+```{r}
+#| label: fig-cov-signs
+#| fig-cap: >-
+#|   The three equally likely points $(X, Y)$ for each choice of $Y$.
+#|   The dashed lines are the means of $X$ and $Y$.
+#|   Each rectangle has the area of one product of deviations.
+#| fig-alt: >-
+#|   Three panels, each with three points and dashed lines at the two means.
+#|   For Y = X the points rise, and both rectangles are positive.
+#|   For Y = X squared the points form a V shape,
+#|   with one negative and one positive rectangle of the same area.
+#|   For Y = -X the points fall, and both rectangles are negative.
+#| fig-height: 3
+#| fig-width: 7
+#| code-fold: true
+sign_colors <- c(negative = "#d55e00", positive = "#0072b2")
+panel_names <- c("Y = X", "Y = X²", "Y = -X")
+cov_points <- dplyr::tribble(
+  ~panel, ~X, ~Y,
+  "Y = X", -1, -1,
+  "Y = X", 0, 0,
+  "Y = X", 1, 1,
+  "Y = X²", -1, 1,
+  "Y = X²", 0, 0,
+  "Y = X²", 1, 1,
+  "Y = -X", -1, 1,
+  "Y = -X", 0, 0,
+  "Y = -X", 1, -1
+) |>
+  dplyr::mutate(
+    .by = panel,
+    mean_x = mean(X),
+    mean_y = mean(Y)
+  ) |>
+  dplyr::mutate(
+    panel = factor(panel, levels = panel_names),
+    product = (X - mean_x) * (Y - mean_y)
+  )
+
+cov_rectangles <- cov_points |>
+  dplyr::filter(product != 0) |>
+  dplyr::mutate(
+    product = dplyr::if_else(product > 0, "positive", "negative")
+  )
+
+cov_points |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = X, y = Y) +
+  ggplot2::geom_rect(
+    data = cov_rectangles,
+    ggplot2::aes(
+      xmin = mean_x,
+      xmax = X,
+      ymin = mean_y,
+      ymax = Y,
+      fill = product
+    ),
+    alpha = 0.5
+  ) +
+  ggplot2::geom_vline(ggplot2::aes(xintercept = mean_x), linetype = "dashed") +
+  ggplot2::geom_hline(ggplot2::aes(yintercept = mean_y), linetype = "dashed") +
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::facet_wrap(~panel) +
+  ggplot2::scale_fill_manual(values = sign_colors) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: X and Y are the letters of the definition of covariance -->

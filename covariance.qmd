@@ -10,8 +10,6 @@ format:
     output-file: covariance.docx
 ---
 
-<!-- check-page-figures: allow: the page only gathers existing divs; a figure for it is tracked in pds#724 -->
-
 {{< include latex-macros/macros.qmd >}}
 
 # Covariance
@@ -19,6 +17,10 @@ format:
 <!-- No slidebreak here: the heading shares its slide with the def-cov div. -->
 
 {{< include pds/_subfiles/_def-cov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-cov-signs.qmd >}}
 
 {{< slidebreak >}}
 
