@@ -65,19 +65,25 @@ website:
           - point-masses.qmd
           - random-vectors.qmd
           - independence.qmd
-      - text: "Moments"
+      - text: "Expectation"
         menu:
           - expectation.qmd
           - conditional-expectation.qmd
           - fubini-tonelli.qmd
+      - text: "Entropy and Divergence"
+        menu:
           - entropy.qmd
           - cross-entropy.qmd
           - divergences.qmd
           - wasserstein-distance.qmd
+      - text: "Variance and Covariance"
+        menu:
           - variance-covariance.qmd
           - covariance.qmd
           - covariance-matrix.qmd
           - moments.qmd
+      - text: "Loss and Risk"
+        menu:
           - loss-risk.qmd
           - zero-one-loss.qmd
       - text: "Distributions"
@@ -98,8 +104,9 @@ website:
     # same names, same order, same pages): edit the two together.
     #
     # Pages in reading order, each group depending only on earlier ones:
-    # the moments use independence and the joint distributions defined
-    # under Foundations, and the distributions and the CLT use the moments.
+    # the expectations use independence and the joint distributions defined
+    # under Foundations, entropy, variance and risk are expectations,
+    # and the distributions and the CLT use all of them.
     # Entries show each page's own title. There is no Home entry: the
     # navbar title already links to the home page.
     style: docked
@@ -120,19 +127,25 @@ website:
           - point-masses.qmd
           - random-vectors.qmd
           - independence.qmd
-      - section: "Moments"
+      - section: "Expectation"
         contents:
           - expectation.qmd
           - conditional-expectation.qmd
           - fubini-tonelli.qmd
+      - section: "Entropy and Divergence"
+        contents:
           - entropy.qmd
           - cross-entropy.qmd
           - divergences.qmd
           - wasserstein-distance.qmd
+      - section: "Variance and Covariance"
+        contents:
           - variance-covariance.qmd
           - covariance.qmd
           - covariance-matrix.qmd
           - moments.qmd
+      - section: "Loss and Risk"
+        contents:
           - loss-risk.qmd
           - zero-one-loss.qmd
       - section: "Distributions"
