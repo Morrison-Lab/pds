@@ -74,6 +74,10 @@ Some key results are listed here, organized by topic:
   [loss functions](loss-risk.qmd#def-loss-function), [risk](loss-risk.qmd#def-risk),
   the [best predictor](loss-risk.qmd#thm-best-predictor),
   and [irreducible risk](loss-risk.qmd#def-irreducible-risk)
+- [Additive noise](noise-models.qmd): <!-- check-title-references: allow: this list names pages -->
+  the [additive noise decomposition](#def-additive-noise-decomposition),
+  the [distribution of the noise](#thm-noise-distribution-shift),
+  and the [second moment of noise plus a random variable](#thm-second-moment-noise-sum)
 - [Zero-one loss](zero-one-loss.qmd): <!-- check-title-references: allow: this list names pages -->
   the [definition](#def-zero-one-loss) and [its risk](#thm-zero-one-risk)
 - [Key distributions](distributions.qmd):

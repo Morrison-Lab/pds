@@ -1,5 +1,3 @@
-## Additive noise decomposition {#sec-noise-model .unnumbered}
-
 {{< include /pds/_subfiles/_def-additive-noise-decomposition.qmd >}}
 
 {{< include /pds/_subfiles/_exm-additive-noise-decomposition.qmd >}}

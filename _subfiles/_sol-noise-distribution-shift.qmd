@@ -5,17 +5,19 @@ Moving that constant across the inequality turns a statement about the [noise](v
 
 $$
 \begin{aligned}
-\condPr{\Noise \le \noise}{\Predvar = \predvar}
-&= \condPr{\Outvar - \truemeanf{\Predvar} \le \noise}{\Predvar = \predvar}
+\condPr{\Noise \le t}{\Predvar = \predvar}
+&= \condPr{\Outvar - \truemeanf{\Predvar} \le t}{\Predvar = \predvar}
 && \text{(definition of the noise)} \\
-&= \condPr{\Outvar - \truemeanf{\predvar} \le \noise}{\Predvar = \predvar}
+&= \condPr{\Outvar - \truemeanf{\predvar} \le t}{\Predvar = \predvar}
 && \text{(given } \Predvar = \predvar \text{, } \truemeanf{\Predvar} = \truemeanf{\predvar} \text{)} \\
-&= \condPr{\Outvar \le \truemeanf{\predvar} + \noise}{\Predvar = \predvar}
+&= \condPr{\Outvar \le \truemeanf{\predvar} + t}{\Predvar = \predvar}
 && \text{(add } \truemeanf{\predvar} \text{ to both sides of the inequality)}
 \end{aligned}
 $$ {#eq-noise-distribution-shift}
 
-So the noise at $\noise$ has the [probability](probability-basics.qmd#def-probability) that the [outcome](#def-outcome) has at $\truemeanf{\predvar} + \noise$:
+So the noise at $t$ has the [probability](probability-basics.qmd#def-probability) that the [outcome](#def-outcome) has at $\truemeanf{\predvar} + t$:
 the noise's [conditional distribution](joint-conditional.qmd#def-cond-distribution) is the outcome's, moved left by $\truemeanf{\predvar}$.
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: t is any threshold; the macro for a value of the noise prints the same symbol as the noise itself -->

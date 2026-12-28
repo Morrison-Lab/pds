@@ -85,6 +85,7 @@ website:
       - text: "Loss and Risk"
         menu:
           - loss-risk.qmd
+          - noise-models.qmd
           - zero-one-loss.qmd
       - text: "Distributions"
         menu:
@@ -147,6 +148,7 @@ website:
       - section: "Loss and Risk"
         contents:
           - loss-risk.qmd
+          - noise-models.qmd
           - zero-one-loss.qmd
       - section: "Distributions"
         contents:
