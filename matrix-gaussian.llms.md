@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 07:21:28 (PST)
+Last modified: 2026-12-28 08:31:44 (PST)
 
 # 1 Definition
 
@@ -254,6 +254,172 @@ Last modified: 2026-12-28 07:21:28 (PST)
 > > Figure 2: The 300 rows of one draw of a 300 by 2 matrix Gaussian matrix with identity row covariance
 >
 > [Multivariate linear regression](https://morrison-lab.github.io/lds/chapters/multivariate-regression.html#def-multivariate-regression) assumes this [distribution](random-variables.llms.md#def-distribution), with [identity](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix) [row covariance](#def-matrix-gaussian), for the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) matrix, one row per [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+
+# 3 Vectorization
+
+> **NOTE:**
+>
+> **Exercise 2 (The exponent of the matrix Gaussian density as a squared Mahalanobis distance)** The [matrix Gaussian density](#def-matrix-gaussian), [Equation 1](#eq-matrix-gaussian-density), has a [trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace) in its [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent). The [multivariate Gaussian density](multivariate-gaussian.llms.md#def-mvn), in [Corollary: The multivariate normal density decreases with Mahalanobis distance](multivariate-gaussian.llms.md#cor-mvn-mahalanobis), has a [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) there instead.
+>
+> Show that the trace is the squared [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) from ${\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}$ to ${\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}}$ with respect to the [Kronecker product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-kronecker-product) $\mathbf{V}\otimes \mathbf{U}$.
+
+> **NOTE:**
+>
+> *Solution 2*. Let ${\Delta\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}\right)\mathclose{}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) from ${\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}$ to ${\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}}$ with respect to $\mathbf{V}\otimes \mathbf{U}$. Let $\mathbf{D}$ denote the [deviation](variance-covariance.llms.md#def-deviation) of $\mathbf{x}$ from its mean:
+>
+> $$\mathbf{D}\stackrel{\text{def}}{=}\mathbf{x}- \mathbf{M}
+> \tag{9}$$
+>
+> Vectorizing takes the entries one by one, so ${\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}} - {\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}} = {\operatorname{vec}\mathopen{}\left(\mathbf{D}\right)\mathclose{}}$. The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) is
+>
+> $$\begin{aligned}
+> {{{\Delta\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}\right)\mathclose{}}}^{2}}
+> &= {{\operatorname{vec}\mathopen{}\left(\mathbf{D}\right)\mathclose{}}}^{\top} {\mathopen{}\left(\mathbf{V}\otimes \mathbf{U}\right)\mathclose{}}^{-1} {\operatorname{vec}\mathopen{}\left(\mathbf{D}\right)\mathclose{}}
+> && \text{(definition)} \\
+> &= {{\operatorname{vec}\mathopen{}\left(\mathbf{D}\right)\mathclose{}}}^{\top} \mathopen{}\left({\mathbf{V}^{-1}} \otimes {\mathbf{U}^{-1}}\right)\mathclose{} {\operatorname{vec}\mathopen{}\left(\mathbf{D}\right)\mathclose{}}
+> && \text{(inverse)} \\
+> &= {{\operatorname{vec}\mathopen{}\left(\mathbf{D}\right)\mathclose{}}}^{\top} {\operatorname{vec}\mathopen{}\left({\mathbf{U}^{-1}} \mathbf{D}{\mathopen{}\left({\mathbf{V}^{-1}}\right)\mathclose{}}^{\top}\right)\mathclose{}}
+> && \text{(product)} \\
+> &= {{\operatorname{vec}\mathopen{}\left(\mathbf{D}\right)\mathclose{}}}^{\top} {\operatorname{vec}\mathopen{}\left({\mathbf{U}^{-1}} \mathbf{D}{\mathbf{V}^{-1}}\right)\mathclose{}}
+> && \text{(symmetry)} \\
+> &= {\operatorname{tr}\mathopen{}\left({\mathbf{D}}^{\top} {\mathbf{U}^{-1}} \mathbf{D} {\mathbf{V}^{-1}}\right)\mathclose{}}
+> && \text{(entries)} \\
+> &= {\operatorname{tr}\mathopen{}\left({\mathbf{V}^{-1}} {\mathbf{D}}^{\top} {\mathbf{U}^{-1}} \mathbf{D}\right)\mathclose{}}
+> && \text{(cycle)}
+> \end{aligned}
+> \tag{10}$$
+>
+> which is the [trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace) in [Equation 1](#eq-matrix-gaussian-density).
+>
+> The step marked “symmetry” uses that ${\mathbf{V}^{-1}}$ is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix). The other steps use four results about [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix):
+>
+> - “[inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse)”: [the inverse of a Kronecker product](https://morrison-lab.github.io/lads/linear-algebra-kronecker.html#thm-kronecker-inverse)
+> - “[product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult)”: [the vectorization of a product of three matrices](https://morrison-lab.github.io/lads/linear-algebra-kronecker.html#thm-vec-triple-product)
+> - “entries”: [the trace of a product as a sum of products of matching entries](https://morrison-lab.github.io/lads/linear-algebra-trace.html#thm-matrix-inner-product-entries)
+> - “cycle”: [the cyclic property of the trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#thm-trace-cyclic)
+
+> **NOTE:**
+>
+> **Theorem 2 (A random matrix is matrix Gaussian exactly when its vectorization is multivariate Gaussian)** Let $\mathbf{X}$ be an $n\times p$ [random matrix](random-vectors.llms.md#def-random-matrix), let $\mathbf{M}$ be an $n\times p$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), and let $\mathbf{U}$ and $\mathbf{V}$ be $n\times n$ and $p\times p$ [positive definite matrices](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). Then $\mathbf{X}$ has a [matrix Gaussian distribution](#def-matrix-gaussian) with mean $\mathbf{M}$, [row covariance](#def-matrix-gaussian) $\mathbf{U}$, and [column covariance](#def-matrix-gaussian) $\mathbf{V}$ exactly when its [vectorization](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-vectorization) has a [multivariate Gaussian distribution](multivariate-gaussian.llms.md#def-mvn) whose mean is the vectorization of $\mathbf{M}$ and whose [variance](covariance-matrix.llms.md#def-cov-vec-x) is the [Kronecker product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-kronecker-product) of $\mathbf{V}$ and $\mathbf{U}$ [\[1\]](#ref-wikipedia_matrix_gaussian_distribution):
+>
+> $$\begin{aligned}
+> \mathbf{X}&\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbf{U}, \mathbf{V}\right)\mathclose{}} \\
+> \iff {\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}} &\sim \operatorname{N}_{np}\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}}, \mathbf{V}\otimes \mathbf{U}\right)\mathclose{}
+> \end{aligned}
+> \tag{11}$$
+
+> **NOTE:**
+>
+> *Proof*. The [Kronecker product of two positive definite matrices is positive definite](https://morrison-lab.github.io/lads/linear-algebra-kronecker.html#cor-kronecker-pd), so $\mathbf{V}\otimes \mathbf{U}$ can be the [variance](covariance-matrix.llms.md#def-cov-vec-x) parameter of a [multivariate Gaussian distribution](multivariate-gaussian.llms.md#def-mvn).
+>
+> The [random vector](random-vectors.llms.md#def-random-vector) ${\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}}$ holds the same $np$ entries as $\mathbf{X}$, in a set order. The two have the same [joint density](joint-conditional.llms.md#def-joint-pdf):
+>
+> $${\mathbb{p}\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}} = {\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}\right)\mathclose{}} = {\mathbb{p}\mathopen{}\left(\mathbf{X}= \mathbf{x}\right)\mathclose{}}
+> \tag{12}$$
+>
+> Suppose $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbf{U}, \mathbf{V}\right)\mathclose{}}$. Its [density](random-variables.llms.md#def-pdf) is
+>
+> $$\begin{aligned}
+> {\mathbb{p}\mathopen{}\left(\mathbf{X}= \mathbf{x}\right)\mathclose{}}
+> &= \frac{
+> \text{e}^{-\frac{1}{2} {\operatorname{tr}\mathopen{}\left({\mathbf{V}^{-1}} {{\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}}^{\top} {\mathbf{U}^{-1}} {\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}\right)\mathclose{}}}
+> }{
+> {\mathopen{}\left(2 \pi\right)\mathclose{}}^{np/ 2} {\det\mathopen{}\left(\mathbf{V}\right)\mathclose{}}^{n/ 2} {\det\mathopen{}\left(\mathbf{U}\right)\mathclose{}}^{p/ 2}
+> }
+> && \text{(definition)} \\
+> &= \frac{
+> \text{e}^{-\frac{1}{2} {{{\Delta\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}\right)\mathclose{}}}^{2}}}
+> }{
+> {\mathopen{}\left(2 \pi\right)\mathclose{}}^{np/ 2} {\det\mathopen{}\left(\mathbf{V}\right)\mathclose{}}^{n/ 2} {\det\mathopen{}\left(\mathbf{U}\right)\mathclose{}}^{p/ 2}
+> }
+> && \text{(distance)} \\
+> &= \frac{
+> \text{e}^{-\frac{1}{2} {{{\Delta\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}\right)\mathclose{}}}^{2}}}
+> }{
+> {\mathopen{}\left(2 \pi\right)\mathclose{}}^{np/ 2} {\det\mathopen{}\left(\mathbf{V}\otimes \mathbf{U}\right)\mathclose{}}^{1 / 2}
+> }.
+> && \text{(determinant)}
+> \end{aligned}
+> \tag{13}$$
+>
+> The second step is [Equation 10](#eq-matrix-gaussian-vec-mahalanobis). The last step is [the determinant of a Kronecker product](https://morrison-lab.github.io/lads/linear-algebra-kronecker.html#thm-kronecker-det), ${\det\mathopen{}\left(\mathbf{V}\otimes \mathbf{U}\right)\mathclose{}} = {\det\mathopen{}\left(\mathbf{V}\right)\mathclose{}}^{n} {\det\mathopen{}\left(\mathbf{U}\right)\mathclose{}}^{p}$. The last line is the [multivariate Gaussian density, written with the squared Mahalanobis distance](multivariate-gaussian.llms.md#cor-mvn-mahalanobis), of $\operatorname{N}_{np}\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}}, \mathbf{V}\otimes \mathbf{U}\right)\mathclose{}$ at ${\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}$.
+>
+> Conversely, suppose ${\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}}$ has that multivariate Gaussian distribution. Its density is the last line of [Equation 13](#eq-matrix-gaussian-vec-density), and its first line is the [matrix Gaussian density](#def-matrix-gaussian) of $\mathbf{X}$.
+
+> **NOTE:**
+>
+> **Example 3 (The variance of a vectorized** $2 \times 2$ matrix Gaussian matrix) Let $\mathbf{X}$ be a $2 \times 2$ [random matrix](random-vectors.llms.md#def-random-matrix) that has a [matrix Gaussian distribution](#def-matrix-gaussian) with [row covariance](#def-matrix-gaussian) and [column covariance](#def-matrix-gaussian)
+>
+> $$\begin{aligned}
+> \mathbf{U}&= \begin{pmatrix}1 & 0.5 \\ 0.5 & 2\end{pmatrix},
+> &
+> \mathbf{V}&= \begin{pmatrix}1 & -0.6 \\ -0.6 & 1\end{pmatrix}.
+> \end{aligned}
+> \tag{14}$$
+>
+> The [variance of its vectorization is a Kronecker product](#thm-matrix-gaussian-vec):
+>
+> $$\begin{aligned}
+> \mathbf{V}\otimes \mathbf{U}
+> &= \begin{pmatrix}\mathbf{U}& -0.6 \cdot\mathbf{U}\\ -0.6 \cdot\mathbf{U}& \mathbf{U}\end{pmatrix} \\
+> &= \begin{pmatrix}
+> 1 & 0.5 & -0.6 & -0.3 \\
+> 0.5 & 2 & -0.3 & -1.2 \\
+> -0.6 & -0.3 & 1 & 0.5 \\
+> -0.3 & -1.2 & 0.5 & 2
+> \end{pmatrix}
+> \end{aligned}
+> \tag{15}$$
+>
+> The first line is the definition of the [Kronecker product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-kronecker-product). The second multiplies out each [block](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#def-block-matrix).
+>
+> [Figure 3](#fig-matrix-gaussian-vec) shows these numbers. Each block on the diagonal holds the [covariances](covariance.llms.md#def-cov) within one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of $\mathbf{X}$, and the other two blocks hold the covariances between its two [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column). The two entries in [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) 2 of $\mathbf{X}$ have [covariance](covariance.llms.md#def-cov) $-1.2$, which is the row 2 variance, 2, times the covariance of the two columns, $-0.6$.
+>
+> Show code
+>
+> ``` downlit
+> row_cov_entries <- c(1, 0.5, 0.5, 2)
+> row_cov <- matrix(row_cov_entries, nrow = 2)
+> col_cov_entries <- c(1, -0.6, -0.6, 1)
+> col_cov <- matrix(col_cov_entries, nrow = 2)
+> vec_cov <- kronecker(col_cov, row_cov)
+>
+> entry_names <- c(
+>   "row 1,\ncolumn 1",
+>   "row 2,\ncolumn 1",
+>   "row 1,\ncolumn 2",
+>   "row 2,\ncolumn 2"
+> )
+> vec_cov_table <-
+>   tidyr::expand_grid(
+>     `One entry` = entry_names,
+>     `Another entry` = entry_names
+>   ) |>
+>   dplyr::mutate(
+>     Covariance = as.vector(vec_cov),
+>     `One entry` = factor(`One entry`, levels = entry_names),
+>     `Another entry` = factor(`Another entry`, levels = rev(entry_names))
+>   )
+>
+> vec_cov_plot <-
+>   vec_cov_table |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = `One entry`, y = `Another entry`, fill = Covariance) +
+>   ggplot2::geom_tile(colour = "grey60") +
+>   ggplot2::geom_text(ggplot2::aes(label = Covariance)) +
+>   ggplot2::geom_hline(yintercept = 2.5, linewidth = 1.2) +
+>   ggplot2::geom_vline(xintercept = 2.5, linewidth = 1.2) +
+>   ggplot2::scale_fill_gradient2(low = "#e6a08c", high = "#8fa3e6") +
+>   ggplot2::coord_equal()
+>
+> print(vec_cov_plot)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A four by four grid of covariances, cut into four two by two blocks. The two blocks on the diagonal both hold the row covariance matrix, with entries 1, 0.5, 0.5, and 2. The other two blocks hold the same matrix times negative 0.6.](matrix-gaussian_files/figure-html/fig-matrix-gaussian-vec-1.png)](matrix-gaussian_files/figure-html/fig-matrix-gaussian-vec-1.png "Figure 3: The variance matrix of the four entries of a vectorized 2 by 2 matrix Gaussian matrix: thick lines separate its first column from its second")
+> >
+> > Figure 3: The variance matrix of the four entries of a vectorized 2 by 2 matrix Gaussian matrix: thick lines separate its first column from its second
 
 # Definitions on this page
 

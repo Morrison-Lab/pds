@@ -3268,6 +3268,16 @@
    "position": 1
   },
   {
+   "id": "pds/matrix-gaussian#thm-matrix-gaussian-vec",
+   "site": "pds",
+   "page": "matrix-gaussian",
+   "div": "thm-matrix-gaussian-vec",
+   "kind": "thm",
+   "title": "A random matrix is matrix Gaussian exactly when its vectorization is multivariate Gaussian",
+   "external": false,
+   "position": 2
+  },
+  {
    "id": "pds/moments#def-central-moment",
    "site": "pds",
    "page": "moments",
@@ -7502,6 +7512,10 @@
   [
    "pds/matrix-gaussian#thm-matrix-gaussian-indpt-rows",
    "pds/random-vectors#def-random-vector"
+  ],
+  [
+   "pds/matrix-gaussian#thm-matrix-gaussian-vec",
+   "pds/matrix-gaussian#def-matrix-gaussian"
   ],
   [
    "pds/moments#def-central-moment",
