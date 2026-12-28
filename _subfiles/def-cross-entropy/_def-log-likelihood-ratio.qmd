@@ -5,7 +5,7 @@
 
 Let $X$, $p$, and $q$ be as in @def-cross-entropy,
 and let $x$ be a possible value of $X$ with $p(x) > 0$.
-The **log-likelihood ratio** of $p$ to $q$ at $x$ is the [logarithm](@mds:def-logarithm) of $p(x)$ divided by $q(x)$
+The **log-likelihood ratio** of $p$ to $q$ at $x$ is the [logarithm](@mds:def-logarithm) of the ratio $p(x) / q(x)$
 [@wikipedia_likelihood_ratio_test]: <!-- def-lhs-ok: the log-likelihood ratio has no symbol of its own on this site -->
 
 $$
