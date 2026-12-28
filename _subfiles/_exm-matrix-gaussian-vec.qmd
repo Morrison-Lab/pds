@@ -38,12 +38,14 @@ which is the row 2 variance, 2, times the covariance of the two columns, $-0.6$.
 ```{r}
 #| label: fig-matrix-gaussian-vec
 #| fig-cap: >-
-#|   The variance matrix of the four entries of a vectorized 2 by 2 matrix Gaussian matrix:
+#|   The variance matrix of the four entries of a vectorized 2 by 2
+#|   matrix Gaussian matrix:
 #|   thick lines separate its first column from its second
 #| fig-alt: >-
 #|   A four by four grid of covariances, cut into four two by two blocks.
-#|   The two blocks on the diagonal both hold the row covariance matrix, with entries
-#|   1, 0.5, 0.5, and 2. The other two blocks hold the same matrix times negative 0.6.
+#|   The two blocks on the diagonal both hold the row covariance matrix,
+#|   with entries 1, 0.5, 0.5, and 2.
+#|   The other two blocks hold the same matrix times negative 0.6.
 #| code-fold: true
 
 row_cov_entries <- c(1, 0.5, 0.5, 2)
