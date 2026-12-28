@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 17:15:31 (PST)
+Last modified: 2026-12-27 17:32:25 (PST)
 
 [Squared error loss](loss-risk.llms.md#def-squared-error-loss) and [absolute error loss](loss-risk.llms.md#def-absolute-error-loss) charge more for a [prediction](loss-risk.llms.md#def-prediction) that is further from the true value. When the values are categories, such as species or numbers of cylinders, a prediction is either right or wrong.
 
@@ -57,14 +57,17 @@ Last modified: 2026-12-27 17:15:31 (PST)
 >     -prediction,
 >     names_to = "loss_function",
 >     values_to = "loss"
->   )
+>   ) |>
+>   dplyr::rename("predicted number of cylinders" = prediction)
 >
 > cylinder_loss |>
 >   ggplot2::ggplot() +
->   ggplot2::aes(x = prediction, y = loss) +
+>   ggplot2::aes(
+>     x = `predicted number of cylinders`,
+>     y = loss
+>   ) +
 >   ggplot2::geom_point(color = "#1f77b4", size = 2.5) +
 >   ggplot2::facet_wrap(~loss_function, scales = "free_y") +
->   ggplot2::labs(x = "predicted number of cylinders", y = "loss") +
 >   ggplot2::theme_minimal()
 > ```
 >
@@ -124,14 +127,14 @@ Last modified: 2026-12-27 17:15:31 (PST)
 >
 > ``` downlit
 > cylinder_risk |>
->   dplyr::mutate(prediction = factor(cylinders)) |>
+>   dplyr::mutate("predicted number of cylinders" = factor(cylinders)) |>
+>   dplyr::rename("risk under zero-one loss" = risk) |>
 >   ggplot2::ggplot() +
->   ggplot2::aes(x = prediction, y = risk) +
->   ggplot2::geom_col(fill = "#1f77b4") +
->   ggplot2::labs(
->     x = "predicted number of cylinders",
->     y = "risk under zero-one loss"
+>   ggplot2::aes(
+>     x = `predicted number of cylinders`,
+>     y = `risk under zero-one loss`
 >   ) +
+>   ggplot2::geom_col(fill = "#1f77b4") +
 >   ggplot2::theme_minimal()
 > ```
 >

@@ -378,7 +378,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 17:15:31 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 17:32:25 (PST)</p>
 </section><section class="slide level2"><p><a href="loss-risk.html#def-squared-error-loss">Squared error loss</a> and <a href="loss-risk.html#def-absolute-error-loss">absolute error loss</a> charge more for a <a href="loss-risk.html#def-prediction">prediction</a> that is further from the true value. When the values are categories, such as species or numbers of cylinders, a prediction is either right or wrong.</p>
 </section><section id="sec-zero-one-loss" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The cost of being wrong</h2>
@@ -408,15 +408,18 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <span id="cb1-8"><a aria-label="8"></a>    <span class="sc">-</span>prediction,</span>
 <span id="cb1-9"><a aria-label="9"></a>    <span class="at">names_to =</span> <span class="st">"loss_function"</span>,</span>
 <span id="cb1-10"><a aria-label="10"></a>    <span class="at">values_to =</span> <span class="st">"loss"</span></span>
-<span id="cb1-11"><a aria-label="11"></a>  )</span>
-<span id="cb1-12"><a aria-label="12"></a></span>
-<span id="cb1-13"><a aria-label="13"></a>cylinder_loss <span class="sc">|&gt;</span></span>
-<span id="cb1-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb1-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> prediction, <span class="at">y =</span> loss) <span class="sc">+</span></span>
-<span id="cb1-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"#1f77b4"</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
-<span id="cb1-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>loss_function, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb1-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"predicted number of cylinders"</span>, <span class="at">y =</span> <span class="st">"loss"</span>) <span class="sc">+</span></span>
-<span id="cb1-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-11"><a aria-label="11"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(<span class="st">"predicted number of cylinders"</span> <span class="ot">=</span> prediction)</span>
+<span id="cb1-13"><a aria-label="13"></a></span>
+<span id="cb1-14"><a aria-label="14"></a>cylinder_loss <span class="sc">|&gt;</span></span>
+<span id="cb1-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb1-17"><a aria-label="17"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">predicted number of cylinders</span><span class="st">`</span>,</span>
+<span id="cb1-18"><a aria-label="18"></a>    <span class="at">y =</span> loss</span>
+<span id="cb1-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"#1f77b4"</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb1-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>loss_function, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb1-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-zero-one-vs-squared-error" class="quarto-float quarto-figure quarto-figure-center" alt="Two panels of points against the prediction, from 2 to 8. Zero-one loss is 0 at 4 and 1 at every other prediction. Squared error loss is 0 at 4, 4 at 6, and rises to 16 at 8.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-zero-one-vs-squared-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -472,14 +475,14 @@ Figure&nbsp;1: Zero-one loss and squared error loss of the predictions from 2 to
 <p><a href="#/fig-zero-one-risk-auto" class="quarto-xref">Figure&nbsp;2</a> draws the risk of each constant. The <a href="loss-risk.html#def-prediction">prediction</a> <span class="math inline">\(\hat{y}= 4\)</span> has the smallest risk, 0.49, because four is the most common number of cylinders. So under zero-one loss the best constant is the <a href="random-variables.html#def-mode">mode</a> of <span class="math inline">\(Y\)</span>, while under <a href="loss-risk.html#def-squared-error-loss">squared error loss</a> it is the <a href="expectation.html#def-expectation">mean</a>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>cylinder_risk <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">prediction =</span> <span class="fu">factor</span>(cylinders)) <span class="sc">|&gt;</span></span>
-<span id="cb3-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb3-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> prediction, <span class="at">y =</span> risk) <span class="sc">+</span></span>
-<span id="cb3-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#1f77b4"</span>) <span class="sc">+</span></span>
-<span id="cb3-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb3-7"><a aria-label="7"></a>    <span class="at">x =</span> <span class="st">"predicted number of cylinders"</span>,</span>
-<span id="cb3-8"><a aria-label="8"></a>    <span class="at">y =</span> <span class="st">"risk under zero-one loss"</span></span>
-<span id="cb3-9"><a aria-label="9"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="st">"predicted number of cylinders"</span> <span class="ot">=</span> <span class="fu">factor</span>(cylinders)) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(<span class="st">"risk under zero-one loss"</span> <span class="ot">=</span> risk) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb3-6"><a aria-label="6"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">predicted number of cylinders</span><span class="st">`</span>,</span>
+<span id="cb3-7"><a aria-label="7"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">risk under zero-one loss</span><span class="st">`</span></span>
+<span id="cb3-8"><a aria-label="8"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#1f77b4"</span>) <span class="sc">+</span></span>
 <span id="cb3-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-zero-one-risk-auto" class="quarto-float quarto-figure quarto-figure-center" alt="Bar chart of risk against the predicted number of cylinders. The bars for 3 and 5 reach almost to 1, the bars for 6 and 8 reach about three quarters, and the bar for 4 is the lowest, at about one half.">
