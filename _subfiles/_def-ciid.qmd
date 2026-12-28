@@ -10,4 +10,13 @@ if:
 - each $Y_i$ depends on $(\Xin)$ only through $X_i$, and
 - $\dsn{Y}$ are [conditionally identically distributed](#def-cident) given $\Xin$.
 
+Let $G$ be the shared [function](@mcs:def-function) in @def-cident.
+Together, the three conditions say that,
+[for all](@mcs:def-universal-quantifier) [real numbers](@mcs:def-real-numbers) $\dsn{y}$
+and all values $\dsn{x}$ with $\Prf{\Xxin} > 0$:
+
+$$
+\condPr{Y_1 \le y_1, \ldots, Y_n \le y_n}{\Xxin} = \prodin{G(y_i \given x_i)}.
+$$ {#eq-def-ciid}
+
 :::
