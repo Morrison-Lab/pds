@@ -13,7 +13,7 @@ The [square](@mds:def-square) of the [distance](@lads:def-mahalanobis) is
 
 $$
 \ba
-\mahalf{\vctf{\rmat}}^2
+\mahalsqf{\vctf{\rmat}}
 &= \qform{\inv{\colcov \otimes \rowcov}}{\vctf{\genmatd}}
 && \text{(definition)} \\
 &= \qform{\paren{\invn{\colcov} \otimes \invn{\rowcov}}}{\vctf{\genmatd}}
@@ -35,7 +35,7 @@ The step marked "symmetry" uses that $\invn{\colcov}$ is [symmetric](@lads:def-s
 The other steps use four results about [matrices](@lads:def-matrix):
 
 - "[inverse](@lads:def-matrix-inverse)": [the inverse of a Kronecker product](@lads:thm-kronecker-inverse)
-- "product": [the vectorization of a product of three matrices](@lads:thm-vec-triple-product)
+- "[product](@lads:def-matrix-mult)": [the vectorization of a product of three matrices](@lads:thm-vec-triple-product)
 - "entries": [the trace of a product as a sum of products of matching entries](@lads:thm-matrix-inner-product-entries)
 - "cycle": [the cyclic property of the trace](@lads:thm-trace-cyclic)
 

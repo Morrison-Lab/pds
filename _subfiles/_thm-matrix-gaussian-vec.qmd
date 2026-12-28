@@ -44,13 +44,13 @@ $$
 }
 && \text{(definition)} \\
 &= \frac{
-\ef{-\frac{1}{2} \mahalf{\vctf{\rmat}}^2}
+\ef{-\frac{1}{2} \mahalsqf{\vctf{\rmat}}}
 }{
 \powf{2 \circconst}{\nrows \ncols / 2} \detf{\colcov}^{\nrows / 2} \detf{\rowcov}^{\ncols / 2}
 }
 && \text{(distance)} \\
 &= \frac{
-\ef{-\frac{1}{2} \mahalf{\vctf{\rmat}}^2}
+\ef{-\frac{1}{2} \mahalsqf{\vctf{\rmat}}}
 }{
 \powf{2 \circconst}{\nrows \ncols / 2} \detf{\colcov \otimes \rowcov}^{1 / 2}
 }.
