@@ -49,14 +49,14 @@ while under [squared error loss](#def-squared-error-loss) it is the [mean](#def-
 #| fig-width: 6
 #| code-fold: true
 cylinder_risk |>
-  dplyr::mutate(prediction = factor(cylinders)) |>
+  dplyr::mutate("predicted number of cylinders" = factor(cylinders)) |>
+  dplyr::rename("risk under zero-one loss" = risk) |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = prediction, y = risk) +
-  ggplot2::geom_col(fill = "#1f77b4") +
-  ggplot2::labs(
-    x = "predicted number of cylinders",
-    y = "risk under zero-one loss"
+  ggplot2::aes(
+    x = `predicted number of cylinders`,
+    y = `risk under zero-one loss`
   ) +
+  ggplot2::geom_col(fill = "#1f77b4") +
   ggplot2::theme_minimal()
 ```
 

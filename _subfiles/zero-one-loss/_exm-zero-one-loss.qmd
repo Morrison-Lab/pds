@@ -36,14 +36,17 @@ cylinder_loss <- tibble::tibble(prediction = 2:8) |>
     -prediction,
     names_to = "loss_function",
     values_to = "loss"
-  )
+  ) |>
+  dplyr::rename("predicted number of cylinders" = prediction)
 
 cylinder_loss |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = prediction, y = loss) +
+  ggplot2::aes(
+    x = `predicted number of cylinders`,
+    y = loss
+  ) +
   ggplot2::geom_point(color = "#1f77b4", size = 2.5) +
   ggplot2::facet_wrap(~loss_function, scales = "free_y") +
-  ggplot2::labs(x = "predicted number of cylinders", y = "loss") +
   ggplot2::theme_minimal()
 ```
 
