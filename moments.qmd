@@ -10,8 +10,6 @@ format:
     output-file: moments.docx
 ---
 
-<!-- check-page-figures: allow: the page only gathers existing divs; a figure for it is tracked in pds#724 -->
-
 {{< include latex-macros/macros.qmd >}}
 
 # Powers of a random variable {#sec-moments}
