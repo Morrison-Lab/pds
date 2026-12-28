@@ -1,0 +1,70 @@
+:::{#thm-matrix-gaussian-vec}
+#### A random matrix is matrix Gaussian exactly when its vectorization is multivariate Gaussian
+
+Let $\Rmat$ be an $\nrows \times \ncols$ [random matrix](#def-random-matrix),
+let $\meanmat$ be an $\nrows \times \ncols$ [matrix](@lads:def-matrix),
+and let $\rowcov$ and $\colcov$ be $\nrows \times \nrows$ and $\ncols \times \ncols$ [positive definite matrices](@lads:def-positive-definite).
+Then $\Rmat$ has a [matrix Gaussian distribution](#def-matrix-gaussian) with mean $\meanmat$, [row covariance](#def-matrix-gaussian) $\rowcov$, and [column covariance](#def-matrix-gaussian) $\colcov$
+exactly when its [vectorization](@lads:def-vectorization) has a [multivariate Gaussian distribution](#def-mvn)
+whose mean is the vectorization of $\meanmat$
+and whose [variance](#def-cov-vec-x) is the [Kronecker product](@lads:def-kronecker-product) of $\colcov$ and $\rowcov$
+[@wikipedia_matrix_gaussian_distribution]:
+
+$$
+\ba
+\Rmat &\sim \dMNf{\meanmat, \rowcov, \colcov} \\
+\iff \vctf{\Rmat} &\sim \Normal_{\nrows\ncols}\paren{\vctf{\meanmat}, \colcov \otimes \rowcov}
+\ea
+$$ {#eq-matrix-gaussian-vec}
+
+:::
+
+::: proof
+
+The [Kronecker product of two positive definite matrices is positive definite](@lads:cor-kronecker-pd),
+so $\colcov \otimes \rowcov$ can be the [variance](#def-cov-vec-x) parameter of a [multivariate Gaussian distribution](#def-mvn).
+
+The [random vector](#def-random-vector) $\vctf{\Rmat}$ holds the same $\nrows\ncols$ entries as $\Rmat$, in a set order.
+The two have the same [joint density](#def-joint-pdf):
+
+$$
+\pf{\vctf{\Rmat} = \vctf{\rmat}} = \pf{\Rmat = \rmat}
+$$ {#eq-matrix-gaussian-vec-same-density}
+
+Suppose $\Rmat \sim \dMNf{\meanmat, \rowcov, \colcov}$.
+Its [density](#def-pdf) is
+
+$$
+\ba
+\pf{\Rmat = \rmat}
+&= \frac{
+\ef{-\frac{1}{2} \trf{\invn{\colcov} \qform{\invn{\rowcov}}{\devof{\rmat}{\meanmat}}}}
+}{
+\powf{2 \circconst}{\nrows \ncols / 2} \detf{\colcov}^{\nrows / 2} \detf{\rowcov}^{\ncols / 2}
+}
+&& \text{(definition)} \\
+&= \frac{
+\ef{-\frac{1}{2} \mahalsqf{\vctf{\rmat}}}
+}{
+\powf{2 \circconst}{\nrows \ncols / 2} \detf{\colcov}^{\nrows / 2} \detf{\rowcov}^{\ncols / 2}
+}
+&& \text{(distance)} \\
+&= \frac{
+\ef{-\frac{1}{2} \mahalsqf{\vctf{\rmat}}}
+}{
+\powf{2 \circconst}{\nrows \ncols / 2} \detf{\colcov \otimes \rowcov}^{1 / 2}
+}.
+&& \text{(determinant)}
+\ea
+$$ {#eq-matrix-gaussian-vec-density}
+
+The second step is @eq-matrix-gaussian-vec-mahalanobis.
+The last step is [the determinant of a Kronecker product](@lads:thm-kronecker-det),
+$\detf{\colcov \otimes \rowcov} = \detf{\colcov}^{\nrows} \detf{\rowcov}^{\ncols}$.
+The last line is the [multivariate Gaussian density, written with the squared Mahalanobis distance](#cor-mvn-mahalanobis), of $\Normal_{\nrows\ncols}\paren{\vctf{\meanmat}, \colcov \otimes \rowcov}$ at $\vctf{\rmat}$.
+
+Conversely, suppose $\vctf{\Rmat}$ has that multivariate Gaussian distribution.
+Its density is the last line of @eq-matrix-gaussian-vec-density,
+and its first line is the [matrix Gaussian density](#def-matrix-gaussian) of $\Rmat$.
+
+:::
