@@ -25,9 +25,11 @@ filters:
   # math-xrefs.lua links an id cited inside a formula; its header says which ids.
   # a11y.lua adds the lab's accessibility fixes to the web pages.
   # fit-equations.lua keeps wide display equations on the page in PDF output.
+  # handout-numbers.lua numbers definitions and theorems through a whole PDF handout.
   # apostrophes.lua fixes the apostrophe after a link, as in [Name](url)'s.
   # collapse-all.lua adds a button that folds or opens every box on a page.
   # zoom-equations.lua opens a display equation in a larger view when selected.
+  # slide-room.lua leaves room below the last line of a slide that scrolls.
   # First, so later filters see links, not citations.
   - Morrison-Lab/qwx
   - div-anchors
@@ -46,6 +48,10 @@ format:
     filters:
       - Morrison-Lab/callouty-theorem
       - coatless-quarto/custom-callout
+      # Lets a figure that shows its code break across pages.
+      # At post-render, after Quarto has written each figure as raw LaTeX.
+      - path: _extensions/Morrison-Lab/qwx/breakable-code-figures.lua
+        at: post-render
     include-in-header:
       text: |
         \usepackage{needspace}
