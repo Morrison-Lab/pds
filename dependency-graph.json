@@ -49,7 +49,7 @@
    ]
   },
   {
-   "title": "Moments",
+   "title": "Expectation",
    "pages": [
     {
      "page": "expectation",
@@ -62,7 +62,12 @@
     {
      "page": "fubini-tonelli",
      "title": "Fubini--Tonelli for expectations"
-    },
+    }
+   ]
+  },
+  {
+   "title": "Entropy and Divergence",
+   "pages": [
     {
      "page": "entropy",
      "title": "Surprisal and entropy"
@@ -78,7 +83,12 @@
     {
      "page": "wasserstein-distance",
      "title": "Couplings and the Wasserstein Distance"
-    },
+    }
+   ]
+  },
+  {
+   "title": "Variance and Covariance",
+   "pages": [
     {
      "page": "variance-covariance",
      "title": "Deviations and variance"
@@ -94,7 +104,12 @@
     {
      "page": "moments",
      "title": "Moments"
-    },
+    }
+   ]
+  },
+  {
+   "title": "Loss and Risk",
+   "pages": [
     {
      "page": "loss-risk",
      "title": "Loss and risk"

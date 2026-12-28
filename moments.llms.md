@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 20:14:33 (PST)
+Last modified: 2026-12-27 20:36:58 (PST)
 
 # 1 Powers of a random variable
 
