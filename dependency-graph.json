@@ -86,6 +86,10 @@
     {
      "page": "loss-risk",
      "title": "Loss and risk"
+    },
+    {
+     "page": "zero-one-loss",
+     "title": "Zero-one loss"
     }
    ]
   },
@@ -4375,6 +4379,26 @@
    "title": "Adding a constant to a random variable moves its distribution by the size of the constant",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "pds/zero-one-loss#def-zero-one-loss",
+   "site": "pds",
+   "page": "zero-one-loss",
+   "div": "def-zero-one-loss",
+   "kind": "def",
+   "title": "Zero-one loss",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/zero-one-loss#thm-zero-one-risk",
+   "site": "pds",
+   "page": "zero-one-loss",
+   "div": "thm-zero-one-risk",
+   "kind": "thm",
+   "title": "Risk under zero-one loss is the probability of a wrong prediction",
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/intro-MLEs#def-lik",
@@ -9029,6 +9053,10 @@
   [
    "pds/wasserstein-distance#thm-wasserstein-distance-shift",
    "pds/wasserstein-distance#def-wasserstein-distance"
+  ],
+  [
+   "pds/zero-one-loss#thm-zero-one-risk",
+   "pds/zero-one-loss#def-zero-one-loss"
   ]
  ],
  "cycles": [],
