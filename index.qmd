@@ -62,8 +62,14 @@ Some key results are listed here, organized by topic:
 - [Couplings and the Wasserstein distance](wasserstein-distance.qmd): <!-- check-title-references: allow -->
   [couplings](#def-coupling) and the [Wasserstein distance](#def-wasserstein-distance)
   <!-- links by id alone (CLAUDE.md, "Cross-page references"): the qwx filter adds the page, wasserstein-distance.html, when the site renders -->
-- [Variance and covariance](variance-covariance.qmd):
-  deviation, variance, conditional variance, homoskedasticity, and covariance
+- [Deviations and variance](variance-covariance.qmd): <!-- check-title-references: allow: this list names pages -->
+  [deviations](#def-deviation), [variance](#def-variance), and [conditional variance](#def-cond-variance)
+- [Covariance and correlation](covariance.qmd): <!-- check-title-references: allow: this list names pages -->
+  [covariance](#def-cov), [correlation](#def-correlation), and [conditional covariance](#def-cond-cov)
+- [Covariance matrices](covariance-matrix.qmd): <!-- check-title-references: allow: this list names pages -->
+  the [covariance matrix](#def-cov-vec-x) of a random vector and its [inverse](#def-precision-matrix)
+- [Moments](moments.qmd): <!-- check-title-references: allow: this list names pages -->
+  [moments](#def-moment) and [moment generating functions](#def-mgf)
 - [Loss and risk](loss-risk.qmd): <!-- check-title-references: allow -->
   [loss functions](loss-risk.qmd#def-loss-function), [risk](loss-risk.qmd#def-risk),
   the [best predictor](loss-risk.qmd#thm-best-predictor),
@@ -76,7 +82,7 @@ Some key results are listed here, organized by topic:
   [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis),
   and [conditional](joint-conditional.qmd#def-cond-density) and [marginal distributions](joint-conditional.qmd#def-marginal)
 - [Concentration matrices of Gaussian vectors](gaussian-concentration.qmd): <!-- check-title-references: allow: this list names pages -->
-  the [concentration matrix](variance-covariance.qmd#def-precision-matrix)
+  the [concentration matrix](#def-precision-matrix)
   and [partial correlation](gaussian-concentration.qmd#def-partial-correlation)
 - [Matrix Gaussian distribution](matrix-gaussian.qmd): <!-- check-title-references: allow: this list names pages -->
   the [definition](matrix-gaussian.qmd#def-matrix-gaussian) and [when its rows are independent](matrix-gaussian.qmd#thm-matrix-gaussian-indpt-rows)

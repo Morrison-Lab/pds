@@ -1,0 +1,89 @@
+---
+title: "Covariance and correlation"
+format:
+  html: default
+  revealjs:
+    output-file: covariance-slides.html
+  pdf:
+    output-file: covariance-handout.pdf
+  docx:
+    output-file: covariance.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Covariance
+
+<!-- No slidebreak here: the heading shares its slide with the def-cov div. -->
+
+{{< include pds/_subfiles/_def-cov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-alt-cov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-alt-cov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-indpt-uncorrelated.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-indpt-uncorrelated.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-uncorrelated-not-indpt.qmd >}}
+
+# Correlation
+
+{{< include pds/_subfiles/_def-correlation.qmd >}}
+
+{{< include pds/_subfiles/_rem-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_def-uncorrelated.qmd >}}
+
+{{< include pds/_subfiles/_rem-uncorrelated.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-uncorrelated.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_cor-uncorrelated-cor-zero.qmd >}}
+
+# Conditional covariance
+
+{{< include pds/_subfiles/_def-cond-cov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-cond-cov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-total-cov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_lem-cov-xx.qmd >}}
+
+::: {.videos}
+5MinuteAI explains [covariance and correlation](https://www.youtube.com/watch?v=hiim8HlI81Y) in five minutes,
+following the University of Washington's CSE 312 [@fiveminuteai_probstat].
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

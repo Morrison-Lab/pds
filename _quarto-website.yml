@@ -75,6 +75,9 @@ website:
           - divergences.qmd
           - wasserstein-distance.qmd
           - variance-covariance.qmd
+          - covariance.qmd
+          - covariance-matrix.qmd
+          - moments.qmd
           - loss-risk.qmd
           - zero-one-loss.qmd
       - text: "Distributions"
@@ -127,6 +130,9 @@ website:
           - divergences.qmd
           - wasserstein-distance.qmd
           - variance-covariance.qmd
+          - covariance.qmd
+          - covariance-matrix.qmd
+          - moments.qmd
           - loss-risk.qmd
           - zero-one-loss.qmd
       - section: "Distributions"
