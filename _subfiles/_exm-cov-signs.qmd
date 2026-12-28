@@ -40,18 +40,18 @@ and 0 when the two areas are equal.
 #| fig-width: 7
 #| code-fold: true
 sign_colors <- c(negative = "#d55e00", positive = "#0072b2")
-panel_names <- c("Y = X", "Y = X²", "Y = -X")
+panel_names <- c("Y == X", "Y == X^2", "Y == -X")
 cov_points <- dplyr::tribble(
   ~panel, ~X, ~Y,
-  "Y = X", -1, -1,
-  "Y = X", 0, 0,
-  "Y = X", 1, 1,
-  "Y = X²", -1, 1,
-  "Y = X²", 0, 0,
-  "Y = X²", 1, 1,
-  "Y = -X", -1, 1,
-  "Y = -X", 0, 0,
-  "Y = -X", 1, -1
+  "Y == X", -1, -1,
+  "Y == X", 0, 0,
+  "Y == X", 1, 1,
+  "Y == X^2", -1, 1,
+  "Y == X^2", 0, 0,
+  "Y == X^2", 1, 1,
+  "Y == -X", -1, 1,
+  "Y == -X", 0, 0,
+  "Y == -X", 1, -1
 ) |>
   dplyr::mutate(
     .by = panel,
@@ -86,7 +86,7 @@ cov_points |>
   ggplot2::geom_vline(ggplot2::aes(xintercept = mean_x), linetype = "dashed") +
   ggplot2::geom_hline(ggplot2::aes(yintercept = mean_y), linetype = "dashed") +
   ggplot2::geom_point(size = 2.5) +
-  ggplot2::facet_wrap(~panel) +
+  ggplot2::facet_wrap(~panel, labeller = ggplot2::label_parsed) +
   ggplot2::scale_fill_manual(values = sign_colors) +
   ggplot2::theme_minimal() +
   ggplot2::theme(legend.position = "bottom")
