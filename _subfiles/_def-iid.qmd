@@ -17,3 +17,5 @@ $$
 $$ {#eq-def-iid}
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: the X_i are any random variables, not predictors -->

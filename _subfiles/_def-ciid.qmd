@@ -20,3 +20,5 @@ $$
 $$ {#eq-def-ciid}
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: the Y_i and X_i are any random variables, and G is the shared function of def-cident -->
