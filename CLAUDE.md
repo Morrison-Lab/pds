@@ -147,8 +147,8 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   To review an unchanged head again, for example after an anchor it links to goes live,
   post `@claude review` or re-run the last `Claude Code Review` run in full
   (re-running only the failed jobs reuses the old workflow version) (pds#524).
-- **Rendering `covariance-matrix.qmd`** also needs `reticulate` and `readr`;
-  installing the `Imports` and `Suggests` in `DESCRIPTION` from `https://packagemanager.posit.co/cran/__linux__/noble/latest` covers them.
+- **Rendering `variance-covariance.qmd` or `covariance-matrix.qmd`** also needs `reticulate`;
+  installing the `Imports` and `Suggests` in `DESCRIPTION` from `https://packagemanager.posit.co/cran/__linux__/noble/latest` covers it.
 
 ## Pull request expectations
 
