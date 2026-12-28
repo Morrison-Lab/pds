@@ -81,7 +81,19 @@
     },
     {
      "page": "variance-covariance",
-     "title": "Variance and covariance"
+     "title": "Deviations and variance"
+    },
+    {
+     "page": "covariance",
+     "title": "Covariance and correlation"
+    },
+    {
+     "page": "covariance-matrix",
+     "title": "Covariance matrices"
+    },
+    {
+     "page": "moments",
+     "title": "Moments"
     },
     {
      "page": "loss-risk",
@@ -1189,6 +1201,196 @@
    "title": "A function of $X$ factors out of a conditional expectation given $X$",
    "external": false,
    "position": 9
+  },
+  {
+   "id": "pds/covariance#cor-uncorrelated-cor-zero",
+   "site": "pds",
+   "page": "covariance",
+   "div": "cor-uncorrelated-cor-zero",
+   "kind": "cor",
+   "title": "Uncorrelated means zero correlation",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/covariance#def-cond-cov",
+   "site": "pds",
+   "page": "covariance",
+   "div": "def-cond-cov",
+   "kind": "def",
+   "title": "Conditional covariance",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "pds/covariance#def-correlation",
+   "site": "pds",
+   "page": "covariance",
+   "div": "def-correlation",
+   "kind": "def",
+   "title": "Correlation",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/covariance#def-cov",
+   "site": "pds",
+   "page": "covariance",
+   "div": "def-cov",
+   "kind": "def",
+   "title": "Covariance",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/covariance#def-uncorrelated",
+   "site": "pds",
+   "page": "covariance",
+   "div": "def-uncorrelated",
+   "kind": "def",
+   "title": "Uncorrelated random variables",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/covariance#lem-cov-xx",
+   "site": "pds",
+   "page": "covariance",
+   "div": "lem-cov-xx",
+   "kind": "lem",
+   "title": "The covariance of a variable with itself is its variance",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "pds/covariance#thm-alt-cov",
+   "site": "pds",
+   "page": "covariance",
+   "div": "thm-alt-cov",
+   "kind": "thm",
+   "title": "Alternative formula for covariance",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/covariance#thm-indpt-uncorrelated",
+   "site": "pds",
+   "page": "covariance",
+   "div": "thm-indpt-uncorrelated",
+   "kind": "thm",
+   "title": "Independent random variables have zero covariance",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/covariance#thm-total-cov",
+   "site": "pds",
+   "page": "covariance",
+   "div": "thm-total-cov",
+   "kind": "thm",
+   "title": "Law of total covariance (covariance decomposition formula, conditional covariance formula)",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "pds/covariance-matrix#cor-var-lincom2",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "cor-var-lincom2",
+   "kind": "cor",
+   "title": "Variance of a sum of two random variables",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/covariance-matrix#cor-var-sum-indpt",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "cor-var-sum-indpt",
+   "kind": "cor",
+   "title": "Variance of a sum of independent random variables",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/covariance-matrix#cor-vcov-indpt-diagonal",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "cor-vcov-indpt-diagonal",
+   "kind": "cor",
+   "title": "Independent components give a diagonal variance matrix",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "pds/covariance-matrix#def-cov-vec-x",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "def-cov-vec-x",
+   "kind": "def",
+   "title": "Variance-covariance matrix (covariance matrix, variance matrix)",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/covariance-matrix#def-precision-matrix",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "def-precision-matrix",
+   "kind": "def",
+   "title": "Concentration matrix, precision matrix",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "pds/covariance-matrix#thm-cor-bounds",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "thm-cor-bounds",
+   "kind": "thm",
+   "title": "Correlation lies between $-1$ and $1$",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "pds/covariance-matrix#thm-var-lincom",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "thm-var-lincom",
+   "kind": "thm",
+   "title": "Variance of a linear combination",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/covariance-matrix#thm-vcov-outer-product",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "thm-vcov-outer-product",
+   "kind": "thm",
+   "title": "The variance-covariance matrix of a random vector is the expected outer product of its deviations from its mean",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/covariance-matrix#thm-vcov-psd",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "thm-vcov-psd",
+   "kind": "thm",
+   "title": "A variance matrix is symmetric and positive semidefinite",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "pds/covariance-matrix#thm-vcov-vec",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "thm-vcov-vec",
+   "kind": "thm",
+   "title": "The variance matrix of a random vector is its expected self outer product minus the self outer product of its mean",
+   "external": false,
+   "position": 2
   },
   {
    "id": "pds/cross-entropy#cor-cross-entropy-entropy",
@@ -3041,6 +3243,66 @@
    "position": 1
   },
   {
+   "id": "pds/moments#def-central-moment",
+   "site": "pds",
+   "page": "moments",
+   "div": "def-central-moment",
+   "kind": "def",
+   "title": "Central moment",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/moments#def-mgf",
+   "site": "pds",
+   "page": "moments",
+   "div": "def-mgf",
+   "kind": "def",
+   "title": "Moment generating function",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/moments#def-moment",
+   "site": "pds",
+   "page": "moments",
+   "div": "def-moment",
+   "kind": "def",
+   "title": "Raw moment",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/moments#thm-mgf-moments",
+   "site": "pds",
+   "page": "moments",
+   "div": "thm-mgf-moments",
+   "kind": "thm",
+   "title": "Moments from the moment generating function",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/moments#thm-mgf-sum",
+   "site": "pds",
+   "page": "moments",
+   "div": "thm-mgf-sum",
+   "kind": "thm",
+   "title": "Moment generating function of a sum of independent random variables",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/moments#thm-moments-low-order",
+   "site": "pds",
+   "page": "moments",
+   "div": "thm-moments-low-order",
+   "kind": "thm",
+   "title": "The second central moment is the variance",
+   "external": false,
+   "position": 2
+  },
+  {
    "id": "pds/multivariate-gaussian#cor-kl-gaussian-univariate",
    "site": "pds",
    "page": "multivariate-gaussian",
@@ -3961,66 +4223,6 @@
    "position": 1
   },
   {
-   "id": "pds/variance-covariance#cor-uncorrelated-cor-zero",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "cor-uncorrelated-cor-zero",
-   "kind": "cor",
-   "title": "Uncorrelated means zero correlation",
-   "external": false,
-   "position": 18
-  },
-  {
-   "id": "pds/variance-covariance#cor-var-lincom2",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "cor-var-lincom2",
-   "kind": "cor",
-   "title": "Variance of a sum of two random variables",
-   "external": false,
-   "position": 26
-  },
-  {
-   "id": "pds/variance-covariance#cor-var-sum-indpt",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "cor-var-sum-indpt",
-   "kind": "cor",
-   "title": "Variance of a sum of independent random variables",
-   "external": false,
-   "position": 27
-  },
-  {
-   "id": "pds/variance-covariance#cor-vcov-indpt-diagonal",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "cor-vcov-indpt-diagonal",
-   "kind": "cor",
-   "title": "Independent components give a diagonal variance matrix",
-   "external": false,
-   "position": 29
-  },
-  {
-   "id": "pds/variance-covariance#def-central-moment",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-central-moment",
-   "kind": "def",
-   "title": "Central moment",
-   "external": false,
-   "position": 33
-  },
-  {
-   "id": "pds/variance-covariance#def-cond-cov",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-cond-cov",
-   "kind": "def",
-   "title": "Conditional covariance",
-   "external": false,
-   "position": 19
-  },
-  {
    "id": "pds/variance-covariance#def-cond-variance",
    "site": "pds",
    "page": "variance-covariance",
@@ -4029,36 +4231,6 @@
    "title": "Conditional variance",
    "external": false,
    "position": 6
-  },
-  {
-   "id": "pds/variance-covariance#def-correlation",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-correlation",
-   "kind": "def",
-   "title": "Correlation",
-   "external": false,
-   "position": 16
-  },
-  {
-   "id": "pds/variance-covariance#def-cov",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-cov",
-   "kind": "def",
-   "title": "Covariance",
-   "external": false,
-   "position": 13
-  },
-  {
-   "id": "pds/variance-covariance#def-cov-vec-x",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-cov-vec-x",
-   "kind": "def",
-   "title": "Variance-covariance matrix (covariance matrix, variance matrix)",
-   "external": false,
-   "position": 22
   },
   {
    "id": "pds/variance-covariance#def-deviation",
@@ -4101,26 +4273,6 @@
    "position": 7
   },
   {
-   "id": "pds/variance-covariance#def-mgf",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-mgf",
-   "kind": "def",
-   "title": "Moment generating function",
-   "external": false,
-   "position": 35
-  },
-  {
-   "id": "pds/variance-covariance#def-moment",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-moment",
-   "kind": "def",
-   "title": "Raw moment",
-   "external": false,
-   "position": 32
-  },
-  {
    "id": "pds/variance-covariance#def-precision",
    "site": "pds",
    "page": "variance-covariance",
@@ -4129,16 +4281,6 @@
    "title": "Precision",
    "external": false,
    "position": 10
-  },
-  {
-   "id": "pds/variance-covariance#def-precision-matrix",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-precision-matrix",
-   "kind": "def",
-   "title": "Concentration matrix, precision matrix",
-   "external": false,
-   "position": 30
   },
   {
    "id": "pds/variance-covariance#def-sd",
@@ -4151,16 +4293,6 @@
    "position": 11
   },
   {
-   "id": "pds/variance-covariance#def-uncorrelated",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-uncorrelated",
-   "kind": "def",
-   "title": "Uncorrelated random variables",
-   "external": false,
-   "position": 17
-  },
-  {
    "id": "pds/variance-covariance#def-variance",
    "site": "pds",
    "page": "variance-covariance",
@@ -4169,16 +4301,6 @@
    "title": "Variance",
    "external": false,
    "position": 2
-  },
-  {
-   "id": "pds/variance-covariance#lem-cov-xx",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "lem-cov-xx",
-   "kind": "lem",
-   "title": "The covariance of a variable with itself is its variance",
-   "external": false,
-   "position": 21
   },
   {
    "id": "pds/variance-covariance#lem-second-moment-variance",
@@ -4191,76 +4313,6 @@
    "position": 12
   },
   {
-   "id": "pds/variance-covariance#thm-alt-cov",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "thm-alt-cov",
-   "kind": "thm",
-   "title": "Alternative formula for covariance",
-   "external": false,
-   "position": 14
-  },
-  {
-   "id": "pds/variance-covariance#thm-cor-bounds",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "thm-cor-bounds",
-   "kind": "thm",
-   "title": "Correlation lies between $-1$ and $1$",
-   "external": false,
-   "position": 31
-  },
-  {
-   "id": "pds/variance-covariance#thm-indpt-uncorrelated",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "thm-indpt-uncorrelated",
-   "kind": "thm",
-   "title": "Independent random variables have zero covariance",
-   "external": false,
-   "position": 15
-  },
-  {
-   "id": "pds/variance-covariance#thm-mgf-moments",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "thm-mgf-moments",
-   "kind": "thm",
-   "title": "Moments from the moment generating function",
-   "external": false,
-   "position": 36
-  },
-  {
-   "id": "pds/variance-covariance#thm-mgf-sum",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "thm-mgf-sum",
-   "kind": "thm",
-   "title": "Moment generating function of a sum of independent random variables",
-   "external": false,
-   "position": 37
-  },
-  {
-   "id": "pds/variance-covariance#thm-moments-low-order",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "thm-moments-low-order",
-   "kind": "thm",
-   "title": "The second central moment is the variance",
-   "external": false,
-   "position": 34
-  },
-  {
-   "id": "pds/variance-covariance#thm-total-cov",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "thm-total-cov",
-   "kind": "thm",
-   "title": "Law of total covariance (covariance decomposition formula, conditional covariance formula)",
-   "external": false,
-   "position": 20
-  },
-  {
    "id": "pds/variance-covariance#thm-total-variance",
    "site": "pds",
    "page": "variance-covariance",
@@ -4269,16 +4321,6 @@
    "title": "Law of total variance (conditional variance formula, Eve's law, variance decomposition formula)",
    "external": false,
    "position": 9
-  },
-  {
-   "id": "pds/variance-covariance#thm-var-lincom",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "thm-var-lincom",
-   "kind": "thm",
-   "title": "Variance of a linear combination",
-   "external": false,
-   "position": 25
   },
   {
    "id": "pds/variance-covariance#thm-variance",
@@ -4309,36 +4351,6 @@
    "title": "The variance of a random variable is unchanged by adding a constant",
    "external": false,
    "position": 5
-  },
-  {
-   "id": "pds/variance-covariance#thm-vcov-outer-product",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "thm-vcov-outer-product",
-   "kind": "thm",
-   "title": "The variance-covariance matrix of a random vector is the expected outer product of its deviations from its mean",
-   "external": false,
-   "position": 23
-  },
-  {
-   "id": "pds/variance-covariance#thm-vcov-psd",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "thm-vcov-psd",
-   "kind": "thm",
-   "title": "A variance matrix is symmetric and positive semidefinite",
-   "external": false,
-   "position": 28
-  },
-  {
-   "id": "pds/variance-covariance#thm-vcov-vec",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "thm-vcov-vec",
-   "kind": "thm",
-   "title": "The variance matrix of a random vector is its expected self outer product minus the self outer product of its mean",
-   "external": false,
-   "position": 24
   },
   {
    "id": "pds/wasserstein-distance#def-coupling",
@@ -4681,6 +4693,306 @@
   [
    "pds/conditional-expectation#thm-cond-pull-out",
    "pds/joint-conditional#thm-marginal-density"
+  ],
+  [
+   "pds/covariance#cor-uncorrelated-cor-zero",
+   "pds/covariance#def-correlation"
+  ],
+  [
+   "pds/covariance#cor-uncorrelated-cor-zero",
+   "pds/covariance#def-uncorrelated"
+  ],
+  [
+   "pds/covariance#def-cond-cov",
+   "pds/covariance#def-cov"
+  ],
+  [
+   "pds/covariance#def-cond-cov",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/covariance#def-correlation",
+   "pds/covariance#def-cov"
+  ],
+  [
+   "pds/covariance#def-correlation",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/covariance#def-cov",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/covariance#def-uncorrelated",
+   "pds/covariance#def-cov"
+  ],
+  [
+   "pds/covariance#def-uncorrelated",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/covariance#lem-cov-xx",
+   "pds/covariance#thm-alt-cov"
+  ],
+  [
+   "pds/covariance#lem-cov-xx",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/covariance#thm-alt-cov",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/covariance#thm-alt-cov",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
+   "pds/covariance#thm-indpt-uncorrelated",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "pds/covariance#thm-indpt-uncorrelated",
+   "mds/measures-measure-spaces#def-counting-measure"
+  ],
+  [
+   "pds/covariance#thm-indpt-uncorrelated",
+   "mds/measures-measure-spaces#def-lebesgue-measure"
+  ],
+  [
+   "pds/covariance#thm-indpt-uncorrelated",
+   "pds/covariance#thm-alt-cov"
+  ],
+  [
+   "pds/covariance#thm-indpt-uncorrelated",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/covariance#thm-indpt-uncorrelated",
+   "pds/fubini-tonelli#cor-fubini-joint"
+  ],
+  [
+   "pds/covariance#thm-indpt-uncorrelated",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/covariance#thm-indpt-uncorrelated",
+   "pds/joint-conditional#def-joint-pmf"
+  ],
+  [
+   "pds/covariance#thm-indpt-uncorrelated",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/covariance#thm-indpt-uncorrelated",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/covariance#thm-indpt-uncorrelated",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/covariance#thm-total-cov",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/covariance-matrix#cor-var-lincom2",
+   "lads/linear-algebra-vectors#def-scalar"
+  ],
+  [
+   "pds/covariance-matrix#cor-var-lincom2",
+   "pds/covariance-matrix#thm-var-lincom"
+  ],
+  [
+   "pds/covariance-matrix#cor-var-lincom2",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
+   "pds/covariance-matrix#cor-var-lincom2",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/covariance-matrix#cor-var-sum-indpt",
+   "pds/covariance-matrix#cor-var-lincom2"
+  ],
+  [
+   "pds/covariance-matrix#cor-var-sum-indpt",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/covariance-matrix#cor-var-sum-indpt",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/covariance-matrix#cor-var-sum-indpt",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/covariance-matrix#cor-vcov-indpt-diagonal",
+   "lads/linear-algebra-special-matrices#def-diagonal-matrix"
+  ],
+  [
+   "pds/covariance-matrix#cor-vcov-indpt-diagonal",
+   "pds/covariance-matrix#def-cov-vec-x"
+  ],
+  [
+   "pds/covariance-matrix#cor-vcov-indpt-diagonal",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/covariance-matrix#cor-vcov-indpt-diagonal",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/covariance-matrix#cor-vcov-indpt-diagonal",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/covariance-matrix#def-cov-vec-x",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "pds/covariance-matrix#def-cov-vec-x",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/covariance-matrix#def-precision-matrix",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "pds/covariance-matrix#def-precision-matrix",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "pds/covariance-matrix#def-precision-matrix",
+   "pds/covariance-matrix#def-cov-vec-x"
+  ],
+  [
+   "pds/covariance-matrix#def-precision-matrix",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/covariance-matrix#thm-cor-bounds",
+   "pds/covariance-matrix#cor-var-lincom2"
+  ],
+  [
+   "pds/covariance-matrix#thm-cor-bounds",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/covariance-matrix#thm-cor-bounds",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/covariance-matrix#thm-var-lincom",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "pds/covariance-matrix#thm-var-lincom",
+   "lads/linear-algebra-vectors#def-linear-combination"
+  ],
+  [
+   "pds/covariance-matrix#thm-var-lincom",
+   "lads/linear-algebra-vectors#def-scalar"
+  ],
+  [
+   "pds/covariance-matrix#thm-var-lincom",
+   "pds/covariance-matrix#def-cov-vec-x"
+  ],
+  [
+   "pds/covariance-matrix#thm-var-lincom",
+   "pds/covariance-matrix#thm-vcov-outer-product"
+  ],
+  [
+   "pds/covariance-matrix#thm-var-lincom",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
+   "pds/covariance-matrix#thm-var-lincom",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-outer-product",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-outer-product",
+   "lads/linear-algebra-matrices#def-matrix-equality"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-outer-product",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-outer-product",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-outer-product",
+   "lads/linear-algebra-vectors#def-transpose"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-outer-product",
+   "pds/covariance-matrix#def-cov-vec-x"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-outer-product",
+   "pds/expectation#def-expectation-matrix"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-outer-product",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-psd",
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-psd",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-psd",
+   "pds/covariance-matrix#def-cov-vec-x"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-psd",
+   "pds/covariance-matrix#thm-var-lincom"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-psd",
+   "pds/expectation#cor-expectation-pmf-pdf"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-psd",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-psd",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-psd",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-psd",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-vec",
+   "lads/linear-algebra-orthonormal-bases#def-outer-product"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-vec",
+   "pds/covariance-matrix#def-cov-vec-x"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-vec",
+   "pds/expectation#def-expectation-matrix"
+  ],
+  [
+   "pds/covariance-matrix#thm-vcov-vec",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/cross-entropy#cor-cross-entropy-entropy",
@@ -5209,14 +5521,6 @@
   [
    "pds/distributions#thm-binomial-moments",
    "pds/expectation#thm-linearity-expectation"
-  ],
-  [
-   "pds/distributions#thm-binomial-moments",
-   "pds/variance-covariance#cor-vcov-indpt-diagonal"
-  ],
-  [
-   "pds/distributions#thm-binomial-moments",
-   "pds/variance-covariance#thm-var-lincom"
   ],
   [
    "pds/distributions#thm-binomial-sum-bernoulli",
@@ -5983,10 +6287,6 @@
    "pds/variance-covariance#def-precision"
   ],
   [
-   "pds/gaussian-concentration#cor-normal-density-precision",
-   "pds/variance-covariance#def-precision-matrix"
-  ],
-  [
    "pds/gaussian-concentration#def-conditional-precision",
    "pds/multivariate-gaussian#def-mvn"
   ],
@@ -6004,10 +6304,6 @@
   ],
   [
    "pds/gaussian-concentration#def-coprecision",
-   "pds/variance-covariance#def-cond-cov"
-  ],
-  [
-   "pds/gaussian-concentration#def-coprecision",
    "pds/variance-covariance#def-cond-variance"
   ],
   [
@@ -6017,10 +6313,6 @@
   [
    "pds/gaussian-concentration#def-partial-correlation",
    "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/gaussian-concentration#def-partial-correlation",
-   "pds/variance-covariance#def-cond-cov"
   ],
   [
    "pds/gaussian-concentration#def-partial-correlation",
@@ -6055,10 +6347,6 @@
    "pds/multivariate-gaussian#def-mvn"
   ],
   [
-   "pds/gaussian-concentration#thm-conditional-mean-precision",
-   "pds/variance-covariance#def-precision-matrix"
-  ],
-  [
    "pds/gaussian-concentration#thm-mvn-density-precision",
    "lads/linear-algebra-determinants#def-determinant"
   ],
@@ -6077,10 +6365,6 @@
   [
    "pds/gaussian-concentration#thm-mvn-density-precision",
    "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/gaussian-concentration#thm-mvn-density-precision",
-   "pds/variance-covariance#def-precision-matrix"
   ],
   [
    "pds/gaussian-concentration#thm-partial-correlation-precision",
@@ -6132,19 +6416,7 @@
   ],
   [
    "pds/gaussian-concentration#thm-partial-correlation-precision",
-   "pds/variance-covariance#def-cond-cov"
-  ],
-  [
-   "pds/gaussian-concentration#thm-partial-correlation-precision",
    "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/gaussian-concentration#thm-partial-correlation-precision",
-   "pds/variance-covariance#def-cov-vec-x"
-  ],
-  [
-   "pds/gaussian-concentration#thm-partial-correlation-precision",
-   "pds/variance-covariance#def-precision-matrix"
   ],
   [
    "pds/gaussian-concentration#thm-precision-matrix-entries",
@@ -6188,19 +6460,7 @@
   ],
   [
    "pds/gaussian-concentration#thm-precision-matrix-entries",
-   "pds/variance-covariance#def-cond-cov"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-matrix-entries",
    "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-matrix-entries",
-   "pds/variance-covariance#def-cov-vec-x"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-matrix-entries",
-   "pds/variance-covariance#def-precision-matrix"
   ],
   [
    "pds/gaussian-concentration#thm-precision-matrix-inverse",
@@ -6213,14 +6473,6 @@
   [
    "pds/gaussian-concentration#thm-precision-matrix-inverse",
    "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-matrix-inverse",
-   "pds/variance-covariance#def-cov-vec-x"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-matrix-inverse",
-   "pds/variance-covariance#def-precision-matrix"
   ],
   [
    "pds/gaussian-concentration#thm-precision-zero-cind",
@@ -6260,19 +6512,7 @@
   ],
   [
    "pds/gaussian-concentration#thm-precision-zero-cind",
-   "pds/variance-covariance#def-cond-cov"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-zero-cind",
    "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-zero-cind",
-   "pds/variance-covariance#def-cov-vec-x"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-zero-cind",
-   "pds/variance-covariance#def-precision-matrix"
   ],
   [
    "pds/gaussian-concentration#thm-vcov-zero-indpt",
@@ -6281,10 +6521,6 @@
   [
    "pds/gaussian-concentration#thm-vcov-zero-indpt",
    "pds/random-variables#def-normal"
-  ],
-  [
-   "pds/gaussian-concentration#thm-vcov-zero-indpt",
-   "pds/variance-covariance#def-cov-vec-x"
   ],
   [
    "pds/independence#def-ciid",
@@ -6763,10 +6999,6 @@
    "pds/random-variables#def-random-variable"
   ],
   [
-   "pds/limit-theorems#thm-hoeffding",
-   "pds/variance-covariance#thm-indpt-uncorrelated"
-  ],
-  [
    "pds/limit-theorems#thm-markov",
    "pds/expectation#def-expectation"
   ],
@@ -6793,18 +7025,6 @@
   [
    "pds/limit-theorems#thm-sum-iid-moments",
    "pds/independence#def-indpt"
-  ],
-  [
-   "pds/limit-theorems#thm-sum-iid-moments",
-   "pds/variance-covariance#lem-cov-xx"
-  ],
-  [
-   "pds/limit-theorems#thm-sum-iid-moments",
-   "pds/variance-covariance#thm-indpt-uncorrelated"
-  ],
-  [
-   "pds/limit-theorems#thm-sum-iid-moments",
-   "pds/variance-covariance#thm-var-lincom"
   ],
   [
    "pds/limit-theorems#thm-wlln",
@@ -7311,6 +7531,74 @@
    "pds/random-vectors#def-random-vector"
   ],
   [
+   "pds/moments#def-central-moment",
+   "mds/algebra-basics#def-power-integer"
+  ],
+  [
+   "pds/moments#def-central-moment",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/moments#def-central-moment",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/moments#def-mgf",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/moments#def-mgf",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/moments#def-moment",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/moments#def-moment",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/moments#thm-mgf-moments",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "pds/moments#thm-mgf-moments",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "pds/moments#thm-mgf-moments",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "pds/moments#thm-mgf-moments",
+   "mds/calculus-double-integrals#thm-fubini-tonelli"
+  ],
+  [
+   "pds/moments#thm-mgf-moments",
+   "mds/calculus-taylor-series#def-taylor-series"
+  ],
+  [
+   "pds/moments#thm-mgf-moments",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/moments#thm-mgf-moments",
+   "pds/moments#def-moment"
+  ],
+  [
+   "pds/moments#thm-mgf-moments",
+   "pds/random-variables#def-exponential"
+  ],
+  [
+   "pds/moments#thm-mgf-sum",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/moments#thm-moments-low-order",
+   "pds/moments#def-central-moment"
+  ],
+  [
    "pds/multivariate-gaussian#cor-kl-gaussian-univariate",
    "pds/multivariate-gaussian#thm-kl-gaussian-mahalanobis"
   ],
@@ -7357,14 +7645,6 @@
   [
    "pds/multivariate-gaussian#cor-mvn-uncorrelated-indpt",
    "pds/multivariate-gaussian#thm-mvn-moments"
-  ],
-  [
-   "pds/multivariate-gaussian#cor-mvn-uncorrelated-indpt",
-   "pds/variance-covariance#cor-vcov-indpt-diagonal"
-  ],
-  [
-   "pds/multivariate-gaussian#cor-mvn-uncorrelated-indpt",
-   "pds/variance-covariance#def-cov-vec-x"
   ],
   [
    "pds/multivariate-gaussian#cor-mvn-uncorrelated-indpt",
@@ -7521,10 +7801,6 @@
   [
    "pds/multivariate-gaussian#thm-mvn-moments",
    "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/multivariate-gaussian#thm-mvn-moments",
-   "pds/variance-covariance#def-cov-vec-x"
   ],
   [
    "pds/point-masses#def-point-mass",
@@ -8463,144 +8739,12 @@
    "pds/random-variables#def-pdf"
   ],
   [
-   "pds/variance-covariance#cor-uncorrelated-cor-zero",
-   "pds/variance-covariance#def-correlation"
-  ],
-  [
-   "pds/variance-covariance#cor-uncorrelated-cor-zero",
-   "pds/variance-covariance#def-uncorrelated"
-  ],
-  [
-   "pds/variance-covariance#cor-uncorrelated-cor-zero",
-   "pds/variance-covariance#def-variance"
-  ],
-  [
-   "pds/variance-covariance#cor-var-lincom2",
-   "lads/linear-algebra-vectors#def-scalar"
-  ],
-  [
-   "pds/variance-covariance#cor-var-lincom2",
-   "pds/expectation#thm-linearity-expectation"
-  ],
-  [
-   "pds/variance-covariance#cor-var-lincom2",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#cor-var-lincom2",
-   "pds/variance-covariance#thm-var-lincom"
-  ],
-  [
-   "pds/variance-covariance#cor-var-sum-indpt",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "pds/variance-covariance#cor-var-sum-indpt",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/variance-covariance#cor-var-sum-indpt",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/variance-covariance#cor-var-sum-indpt",
-   "pds/variance-covariance#cor-var-lincom2"
-  ],
-  [
-   "pds/variance-covariance#cor-var-sum-indpt",
-   "pds/variance-covariance#thm-indpt-uncorrelated"
-  ],
-  [
-   "pds/variance-covariance#cor-vcov-indpt-diagonal",
-   "lads/linear-algebra-special-matrices#def-diagonal-matrix"
-  ],
-  [
-   "pds/variance-covariance#cor-vcov-indpt-diagonal",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "pds/variance-covariance#cor-vcov-indpt-diagonal",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/variance-covariance#cor-vcov-indpt-diagonal",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/variance-covariance#cor-vcov-indpt-diagonal",
-   "pds/variance-covariance#def-cov-vec-x"
-  ],
-  [
-   "pds/variance-covariance#cor-vcov-indpt-diagonal",
-   "pds/variance-covariance#lem-cov-xx"
-  ],
-  [
-   "pds/variance-covariance#cor-vcov-indpt-diagonal",
-   "pds/variance-covariance#thm-indpt-uncorrelated"
-  ],
-  [
-   "pds/variance-covariance#def-central-moment",
-   "mds/algebra-basics#def-power-integer"
-  ],
-  [
-   "pds/variance-covariance#def-central-moment",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/variance-covariance#def-central-moment",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#def-central-moment",
-   "pds/variance-covariance#def-deviation-pop-mean"
-  ],
-  [
-   "pds/variance-covariance#def-cond-cov",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#def-cond-cov",
-   "pds/variance-covariance#def-cov"
-  ],
-  [
    "pds/variance-covariance#def-cond-variance",
    "pds/random-variables#def-random-variable"
   ],
   [
    "pds/variance-covariance#def-cond-variance",
    "pds/variance-covariance#def-variance"
-  ],
-  [
-   "pds/variance-covariance#def-correlation",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#def-correlation",
-   "pds/variance-covariance#def-cov"
-  ],
-  [
-   "pds/variance-covariance#def-correlation",
-   "pds/variance-covariance#def-sd"
-  ],
-  [
-   "pds/variance-covariance#def-correlation",
-   "pds/variance-covariance#def-variance"
-  ],
-  [
-   "pds/variance-covariance#def-cov",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#def-cov-vec-x",
-   "lads/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "pds/variance-covariance#def-cov-vec-x",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#def-cov-vec-x",
-   "pds/variance-covariance#def-cov"
   ],
   [
    "pds/variance-covariance#def-deviation-pop-mean",
@@ -8639,44 +8783,12 @@
    "pds/variance-covariance#def-cond-variance"
   ],
   [
-   "pds/variance-covariance#def-mgf",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/variance-covariance#def-mgf",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#def-moment",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/variance-covariance#def-moment",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
    "pds/variance-covariance#def-precision",
    "pds/random-variables#def-random-variable"
   ],
   [
    "pds/variance-covariance#def-precision",
    "pds/variance-covariance#def-variance"
-  ],
-  [
-   "pds/variance-covariance#def-precision-matrix",
-   "lads/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "pds/variance-covariance#def-precision-matrix",
-   "lads/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "pds/variance-covariance#def-precision-matrix",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#def-precision-matrix",
-   "pds/variance-covariance#def-cov-vec-x"
   ],
   [
    "pds/variance-covariance#def-sd",
@@ -8691,14 +8803,6 @@
    "pds/variance-covariance#def-variance"
   ],
   [
-   "pds/variance-covariance#def-uncorrelated",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#def-uncorrelated",
-   "pds/variance-covariance#def-cov"
-  ],
-  [
    "pds/variance-covariance#def-variance",
    "pds/expectation#def-expectation"
   ],
@@ -8711,192 +8815,16 @@
    "pds/variance-covariance#def-deviation-pop-mean"
   ],
   [
-   "pds/variance-covariance#lem-cov-xx",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#lem-cov-xx",
-   "pds/variance-covariance#thm-alt-cov"
-  ],
-  [
    "pds/variance-covariance#lem-second-moment-variance",
    "pds/random-variables#def-random-variable"
   ],
   [
    "pds/variance-covariance#lem-second-moment-variance",
    "pds/variance-covariance#thm-variance"
-  ],
-  [
-   "pds/variance-covariance#thm-alt-cov",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/variance-covariance#thm-alt-cov",
-   "pds/expectation#thm-linearity-expectation"
-  ],
-  [
-   "pds/variance-covariance#thm-alt-cov",
-   "pds/variance-covariance#thm-variance"
-  ],
-  [
-   "pds/variance-covariance#thm-cor-bounds",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/variance-covariance#thm-cor-bounds",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#thm-cor-bounds",
-   "pds/variance-covariance#cor-var-lincom2"
-  ],
-  [
-   "pds/variance-covariance#thm-cor-bounds",
-   "pds/variance-covariance#def-correlation"
-  ],
-  [
-   "pds/variance-covariance#thm-cor-bounds",
-   "pds/variance-covariance#def-deviation"
-  ],
-  [
-   "pds/variance-covariance#thm-cor-bounds",
-   "pds/variance-covariance#def-sd"
-  ],
-  [
-   "pds/variance-covariance#thm-cor-bounds",
-   "pds/variance-covariance#def-variance"
-  ],
-  [
-   "pds/variance-covariance#thm-indpt-uncorrelated",
-   "mds/algebra-basics#def-absolute-value"
-  ],
-  [
-   "pds/variance-covariance#thm-indpt-uncorrelated",
-   "mds/measures-measure-spaces#def-counting-measure"
-  ],
-  [
-   "pds/variance-covariance#thm-indpt-uncorrelated",
-   "mds/measures-measure-spaces#def-lebesgue-measure"
-  ],
-  [
-   "pds/variance-covariance#thm-indpt-uncorrelated",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/variance-covariance#thm-indpt-uncorrelated",
-   "pds/fubini-tonelli#cor-fubini-joint"
-  ],
-  [
-   "pds/variance-covariance#thm-indpt-uncorrelated",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "pds/variance-covariance#thm-indpt-uncorrelated",
-   "pds/joint-conditional#def-joint-pmf"
-  ],
-  [
-   "pds/variance-covariance#thm-indpt-uncorrelated",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/variance-covariance#thm-indpt-uncorrelated",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/variance-covariance#thm-indpt-uncorrelated",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/variance-covariance#thm-indpt-uncorrelated",
-   "pds/variance-covariance#thm-alt-cov"
-  ],
-  [
-   "pds/variance-covariance#thm-mgf-moments",
-   "mds/algebra-basics#def-absolute-value"
-  ],
-  [
-   "pds/variance-covariance#thm-mgf-moments",
-   "mds/algebra-polynomials#def-infinite-sum"
-  ],
-  [
-   "pds/variance-covariance#thm-mgf-moments",
-   "mds/calculus-derivatives#def-derivative"
-  ],
-  [
-   "pds/variance-covariance#thm-mgf-moments",
-   "mds/calculus-double-integrals#thm-fubini-tonelli"
-  ],
-  [
-   "pds/variance-covariance#thm-mgf-moments",
-   "mds/calculus-taylor-series#def-taylor-series"
-  ],
-  [
-   "pds/variance-covariance#thm-mgf-moments",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/variance-covariance#thm-mgf-moments",
-   "pds/random-variables#def-exponential"
-  ],
-  [
-   "pds/variance-covariance#thm-mgf-moments",
-   "pds/variance-covariance#def-moment"
-  ],
-  [
-   "pds/variance-covariance#thm-mgf-sum",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "pds/variance-covariance#thm-mgf-sum",
-   "pds/variance-covariance#thm-indpt-uncorrelated"
-  ],
-  [
-   "pds/variance-covariance#thm-moments-low-order",
-   "pds/variance-covariance#def-central-moment"
-  ],
-  [
-   "pds/variance-covariance#thm-moments-low-order",
-   "pds/variance-covariance#def-variance"
-  ],
-  [
-   "pds/variance-covariance#thm-total-cov",
-   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/variance-covariance#thm-total-variance",
    "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#thm-var-lincom",
-   "lads/linear-algebra-vectors#def-column-vector"
-  ],
-  [
-   "pds/variance-covariance#thm-var-lincom",
-   "lads/linear-algebra-vectors#def-linear-combination"
-  ],
-  [
-   "pds/variance-covariance#thm-var-lincom",
-   "lads/linear-algebra-vectors#def-scalar"
-  ],
-  [
-   "pds/variance-covariance#thm-var-lincom",
-   "pds/expectation#thm-linearity-expectation"
-  ],
-  [
-   "pds/variance-covariance#thm-var-lincom",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#thm-var-lincom",
-   "pds/variance-covariance#def-cov-vec-x"
-  ],
-  [
-   "pds/variance-covariance#thm-var-lincom",
-   "pds/variance-covariance#def-variance"
-  ],
-  [
-   "pds/variance-covariance#thm-var-lincom",
-   "pds/variance-covariance#thm-vcov-outer-product"
   ],
   [
    "pds/variance-covariance#thm-variance",
@@ -8941,98 +8869,6 @@
   [
    "pds/variance-covariance#thm-variance-shift",
    "pds/variance-covariance#def-variance"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-outer-product",
-   "lads/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-outer-product",
-   "lads/linear-algebra-matrices#def-matrix-equality"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-outer-product",
-   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-outer-product",
-   "lads/linear-algebra-vectors#def-column-vector"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-outer-product",
-   "lads/linear-algebra-vectors#def-transpose"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-outer-product",
-   "pds/expectation#def-expectation-matrix"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-outer-product",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-outer-product",
-   "pds/variance-covariance#def-cov-vec-x"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-outer-product",
-   "pds/variance-covariance#def-deviation-pop-mean"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-psd",
-   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-psd",
-   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-psd",
-   "pds/expectation#cor-expectation-pmf-pdf"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-psd",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-psd",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-psd",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-psd",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-psd",
-   "pds/variance-covariance#def-cov"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-psd",
-   "pds/variance-covariance#def-cov-vec-x"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-psd",
-   "pds/variance-covariance#thm-var-lincom"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-vec",
-   "lads/linear-algebra-orthonormal-bases#def-outer-product"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-vec",
-   "pds/expectation#def-expectation-matrix"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-vec",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#thm-vcov-vec",
-   "pds/variance-covariance#def-cov-vec-x"
   ],
   [
    "pds/wasserstein-distance#def-wasserstein-distance",

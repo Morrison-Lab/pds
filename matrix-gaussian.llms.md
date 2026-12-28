@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 18:59:41 (PST)
+Last modified: 2026-12-27 20:14:33 (PST)
 
 # 1 Definition
 
@@ -75,7 +75,7 @@ Last modified: 2026-12-27 18:59:41 (PST)
 > \end{aligned}
 > \tag{2}$$
 >
-> which is the [multivariate Gaussian density](multivariate-gaussian.llms.md#def-mvn) in [Corollary: The multivariate normal density decreases with Mahalanobis distance](multivariate-gaussian.llms.md#cor-mvn-mahalanobis) with $n$ entries, mean $\mathbf{M}$, and [variance](variance-covariance.llms.md#def-cov-vec-x) $\mathbf{U}$. So $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbf{U}, \begin{pmatrix}1\end{pmatrix}\right)\mathclose{}}$ exactly when $\mathbf{X}$ has the [multivariate Gaussian distribution](multivariate-gaussian.llms.md#def-mvn) $\operatorname{N}_{n}\mathopen{}\left(\mathbf{M}, \mathbf{U}\right)\mathclose{}$.
+> which is the [multivariate Gaussian density](multivariate-gaussian.llms.md#def-mvn) in [Corollary: The multivariate normal density decreases with Mahalanobis distance](multivariate-gaussian.llms.md#cor-mvn-mahalanobis) with $n$ entries, mean $\mathbf{M}$, and [variance](covariance-matrix.llms.md#def-cov-vec-x) $\mathbf{U}$. So $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbf{U}, \begin{pmatrix}1\end{pmatrix}\right)\mathclose{}}$ exactly when $\mathbf{X}$ has the [multivariate Gaussian distribution](multivariate-gaussian.llms.md#def-mvn) $\operatorname{N}_{n}\mathopen{}\left(\mathbf{M}, \mathbf{U}\right)\mathclose{}$.
 >
 > For instance, take two [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), mean zero, and a [row covariance](#def-matrix-gaussian) with unequal variances:
 >
@@ -86,7 +86,7 @@ Last modified: 2026-12-27 18:59:41 (PST)
 > \end{aligned}
 > \tag{3}$$
 >
-> Each draw of $\mathbf{X}$ is then a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) in the plane. [Figure 1](#fig-matrix-gaussian-one-column) plots 500 draws. The cloud is centered at the origin, spreads more along the vertical axis, where the variance is 2, than along the horizontal axis, where it is 1, and tilts upward, because the [covariance](variance-covariance.llms.md#def-cov) $0.5$ of the two entries is positive.
+> Each draw of $\mathbf{X}$ is then a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) in the plane. [Figure 1](#fig-matrix-gaussian-one-column) plots 500 draws. The cloud is centered at the origin, spreads more along the vertical axis, where the variance is 2, than along the horizontal axis, where it is 1, and tilts upward, because the [covariance](covariance.llms.md#def-cov) $0.5$ of the two entries is positive.
 >
 > Show code
 >
@@ -220,7 +220,7 @@ Last modified: 2026-12-27 18:59:41 (PST)
 > \end{aligned}
 > \tag{8}$$
 >
-> By [Theorem 1](#thm-matrix-gaussian-indpt-rows), one draw of $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{300}, \mathbf{V}\right)\mathclose{}}$ is 300 [independent](independence.llms.md#def-indpt) rows, each from $\operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathbf{V}\right)\mathclose{}$. [Figure 2](#fig-matrix-gaussian-indpt-rows) plots the rows of one draw, one [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) per row. Unlike [Figure 1](#fig-matrix-gaussian-one-column), where each point is a whole draw of a matrix, here the whole cloud is one draw. The cloud tilts downward, because the [covariance](variance-covariance.llms.md#def-cov) $-0.6$ of the two columns is negative.
+> By [Theorem 1](#thm-matrix-gaussian-indpt-rows), one draw of $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{300}, \mathbf{V}\right)\mathclose{}}$ is 300 [independent](independence.llms.md#def-indpt) rows, each from $\operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathbf{V}\right)\mathclose{}$. [Figure 2](#fig-matrix-gaussian-indpt-rows) plots the rows of one draw, one [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) per row. Unlike [Figure 1](#fig-matrix-gaussian-one-column), where each point is a whole draw of a matrix, here the whole cloud is one draw. The cloud tilts downward, because the [covariance](covariance.llms.md#def-cov) $-0.6$ of the two columns is negative.
 >
 > Show code
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 18:59:41 (PST)
+Last modified: 2026-12-27 20:14:33 (PST)
 
 # 1 Definition and density
 
@@ -136,7 +136,7 @@ Last modified: 2026-12-27 18:59:41 (PST)
 > > }
 > > ```
 > >
-> > Figure 1: The [density](random-variables.llms.md#def-pdf) of $\operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathbf{\Sigma}\right)\mathclose{}$ in the example, with [variances](variance-covariance.llms.md#def-variance) $1$ and [covariance](variance-covariance.llms.md#def-cov) $0.8$. Its horizontal slices are ellipses stretched along $x_2 = x_1$.
+> > Figure 1: The [density](random-variables.llms.md#def-pdf) of $\operatorname{N}_2\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathbf{\Sigma}\right)\mathclose{}$ in the example, with [variances](variance-covariance.llms.md#def-variance) $1$ and [covariance](covariance.llms.md#def-cov) $0.8$. Its horizontal slices are ellipses stretched along $x_2 = x_1$.
 
 > **NOTE:**
 >
@@ -155,11 +155,11 @@ Last modified: 2026-12-27 18:59:41 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (The mean and variance of the multivariate normal distribution)** If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}$ ([Definition 1](#def-mvn)), then $\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ (the [expectation of a random vector](expectation.llms.md#def-expectation-matrix)), and ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = \mathbf{\Sigma}$ (the [variance of a random vector](variance-covariance.llms.md#def-cov-vec-x)).
+> **Theorem 2 (The mean and variance of the multivariate normal distribution)** If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}$ ([Definition 1](#def-mvn)), then $\mathbb{E}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ (the [expectation of a random vector](expectation.llms.md#def-expectation-matrix)), and ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = \mathbf{\Sigma}$ (the [variance of a random vector](covariance-matrix.llms.md#def-cov-vec-x)).
 
 > **NOTE:**
 >
-> *Remark*. The proof changes variables in a $p$-dimensional integral, which these notes do not develop; see [\[1\]](#ref-wikipedia_multivariate_normal_distribution). As with the univariate [normal distribution](random-variables.llms.md#thm-normal-moments), these facts are where the parameters’ names come from. They also show why $\mathbf{\Sigma}$ must at least be [positive semidefinite](variance-covariance.llms.md#thm-vcov-psd); requiring it to be positive definite rules out cases like [a variance matrix that is not positive definite](variance-covariance.llms.md#exm-vcov-singular), which has no joint density.
+> *Remark*. The proof changes variables in a $p$-dimensional integral, which these notes do not develop; see [\[1\]](#ref-wikipedia_multivariate_normal_distribution). As with the univariate [normal distribution](random-variables.llms.md#thm-normal-moments), these facts are where the parameters’ names come from. They also show why $\mathbf{\Sigma}$ must at least be [positive semidefinite](covariance-matrix.llms.md#thm-vcov-psd); requiring it to be positive definite rules out cases like [a variance matrix that is not positive definite](covariance-matrix.llms.md#exm-vcov-singular), which has no joint density.
 
 > **NOTE:**
 >
@@ -319,17 +319,17 @@ Last modified: 2026-12-27 18:59:41 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 2](#thm-mvn-moments), ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = \mathbf{\Sigma}$, whose $(i,j)$-th element is ${\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}}$ (by the [definition of the variance matrix](variance-covariance.llms.md#def-cov-vec-x)). If $\mathbf{\Sigma}$ is diagonal, the components are independent by [Theorem 3](#thm-mvn-diagonal-indpt). If the components are independent, then:
+> *Proof*. By [Theorem 2](#thm-mvn-moments), ${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = \mathbf{\Sigma}$, whose $(i,j)$-th element is ${\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}}$ (by the [definition of the variance matrix](covariance-matrix.llms.md#def-cov-vec-x)). If $\mathbf{\Sigma}$ is diagonal, the components are independent by [Theorem 3](#thm-mvn-diagonal-indpt). If the components are independent, then:
 >
 > - each pair $X_i, X_j$ with $i \neq j$ is independent,
 > - each $X_i$ is continuous, with the density left after integrating out the other coordinates of the joint density ([marginal density from a joint density](joint-conditional.llms.md#thm-marginal-density), with $p$ variables), and
 > - ${\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} < \infty$, because ${\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}}$, the $(i,i)$-th element of $\mathbf{\Sigma}$, is defined, and a [variance](variance-covariance.llms.md#def-variance) is defined only when ${\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} < \infty$.
 >
-> So $\mathbf{\Sigma}$ is diagonal by [independent components give a diagonal variance matrix](variance-covariance.llms.md#cor-vcov-indpt-diagonal).
+> So $\mathbf{\Sigma}$ is diagonal by [independent components give a diagonal variance matrix](covariance-matrix.llms.md#cor-vcov-indpt-diagonal).
 
 > **NOTE:**
 >
-> *Remark*. In general, uncorrelated random variables need not be independent ([an example](variance-covariance.llms.md#exm-uncorrelated-not-indpt)). [Corollary 2](#cor-mvn-uncorrelated-indpt) needs the whole vector to be multivariate normal: two random variables that are each normal and uncorrelated can still be dependent (<https://en.wikipedia.org/wiki/Normally_distributed_and_uncorrelated_does_not_imply_independent>).
+> *Remark*. In general, uncorrelated random variables need not be independent ([an example](covariance.llms.md#exm-uncorrelated-not-indpt)). [Corollary 2](#cor-mvn-uncorrelated-indpt) needs the whole vector to be multivariate normal: two random variables that are each normal and uncorrelated can still be dependent (<https://en.wikipedia.org/wiki/Normally_distributed_and_uncorrelated_does_not_imply_independent>).
 
 # 5 Conditional and marginal distributions
 
@@ -455,7 +455,7 @@ Last modified: 2026-12-27 18:59:41 (PST)
 >
 > $${(X_1, X_3)}^{\top} \sim \operatorname{N}_2\mathopen{}\left(\mathbf{0}, \frac{1}{4}\begin{pmatrix}3 & 1 \\ 1 & 3\end{pmatrix}\right)\mathclose{}.$$
 >
-> So $X_1$ and $X_3$ each have [variance](variance-covariance.llms.md#def-variance) $3/4$ and [covariance](variance-covariance.llms.md#def-cov) $1/4$, and they are not [independent](independence.llms.md#def-indpt).
+> So $X_1$ and $X_3$ each have [variance](variance-covariance.llms.md#def-variance) $3/4$ and [covariance](covariance.llms.md#def-cov) $1/4$, and they are not [independent](independence.llms.md#def-indpt).
 
 # 6 KL divergence between two Gaussians
 
@@ -639,7 +639,7 @@ Last modified: 2026-12-27 18:59:41 (PST)
 > \end{aligned}
 > \tag{14}$$
 >
-> The [KL divergence](cross-entropy.llms.md#def-kl-divergence) is the [expected](expectation.llms.md#def-expectation) log-likelihood ratio when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has density $f_1$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has mean $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1$. By [linearity of expectation](expectation.llms.md#thm-linearity-expectation), with the [means](expectation.llms.md#def-expectation) and the [variance matrix](variance-covariance.llms.md#def-cov-vec-x) as constants:
+> The [KL divergence](cross-entropy.llms.md#def-kl-divergence) is the [expected](expectation.llms.md#def-expectation) log-likelihood ratio when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has density $f_1$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has mean $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1$. By [linearity of expectation](expectation.llms.md#thm-linearity-expectation), with the [means](expectation.llms.md#def-expectation) and the [variance matrix](covariance-matrix.llms.md#def-cov-vec-x) as constants:
 >
 > $$\begin{aligned}
 > {{D_{\mathrm{KL}}}\mathopen{}\left(f_1 \,\Vert\, f_2\right)\mathclose{}}
@@ -671,7 +671,7 @@ Last modified: 2026-12-27 18:59:41 (PST)
 > \end{aligned}
 > \tag{16}$$
 >
-> The two coordinates have positive [covariance](variance-covariance.llms.md#def-cov), so $f_0$ is spread out along the line $x_2 = x_1$. [Figure 4](#fig-kl-gaussian-mahalanobis) shows both shifts. The shift to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ is along that line, where the squared Mahalanobis distance is smaller, so its KL divergence is smaller. In the picture, its two [ellipses](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-ellipse) overlap more.
+> The two coordinates have positive [covariance](covariance.llms.md#def-cov), so $f_0$ is spread out along the line $x_2 = x_1$. [Figure 4](#fig-kl-gaussian-mahalanobis) shows both shifts. The shift to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ is along that line, where the squared Mahalanobis distance is smaller, so its KL divergence is smaller. In the picture, its two [ellipses](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-ellipse) overlap more.
 >
 > Show code
 >
@@ -740,7 +740,7 @@ Last modified: 2026-12-27 18:59:41 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Take $p = 1$ in [Theorem 6](#thm-kl-gaussian-mahalanobis). The [variance matrix](variance-covariance.llms.md#def-cov-vec-x) is then the $1 \times 1$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with entry $\sigma^2$, so its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) has entry $1/\sigma^2$, and the [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) between the [means](expectation.llms.md#def-expectation) is $(\mu_1 - \mu_2)^2 / \sigma^2$. Half of it is [Equation 17](#eq-kl-gaussian-univariate-result).
+> *Proof*. Take $p = 1$ in [Theorem 6](#thm-kl-gaussian-mahalanobis). The [variance matrix](covariance-matrix.llms.md#def-cov-vec-x) is then the $1 \times 1$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with entry $\sigma^2$, so its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) has entry $1/\sigma^2$, and the [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) between the [means](expectation.llms.md#def-expectation) is $(\mu_1 - \mu_2)^2 / \sigma^2$. Half of it is [Equation 17](#eq-kl-gaussian-univariate-result).
 
 > **NOTE:**
 >

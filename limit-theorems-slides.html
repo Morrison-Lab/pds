@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 18:59:41 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 20:14:33 (PST)</p>
 </section><section id="sec-clt" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The Central Limit Theorem</h2>
 </section><section class="slide level2"><div class="proof remark">
@@ -399,7 +399,7 @@
 <p>so the event in this corollary is the event in <a href="#/thm-clt" class="quarto-xref">Theorem&nbsp;1</a>, and the limits agree.</p>
 </div>
 </section><section class="slide level2"><div id="thm-sum-iid-moments" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Mean and variance of a sum of IID random variables)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="./independence.html#def-iid">IID</a> random variables, each discrete or continuous, with population mean <span class="math inline">\(\mu\)</span> and finite variance <span class="math inline">\(\sigma^2\)</span>, and let <span class="math inline">\(S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i\)</span>. Then, by <a href="./expectation.html#lem-linearity-finite-sum">linearity of expectation for finite sums</a> and the <a href="./variance-covariance.html#thm-var-lincom">variance of a linear combination</a>:</p>
+<p><span class="theorem-title"><strong>Theorem 2 (Mean and variance of a sum of IID random variables)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="./independence.html#def-iid">IID</a> random variables, each discrete or continuous, with population mean <span class="math inline">\(\mu\)</span> and finite variance <span class="math inline">\(\sigma^2\)</span>, and let <span class="math inline">\(S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i\)</span>. Then, by <a href="./expectation.html#lem-linearity-finite-sum">linearity of expectation for finite sums</a> and the <a href="covariance-matrix.html#thm-var-lincom">variance of a linear combination</a>:</p>
 <p><span id="eqn-50223c8a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[S_n\right]\mathclose{}} &amp;= n\mu\\
@@ -422,7 +422,7 @@
 &amp;&amp; \text{(each } X_i \text{ has mean } \mu\text{)}
 \end{aligned}
 \]</span></span></p>
-<p>For the variance, apply the <a href="./variance-covariance.html#thm-var-lincom">variance of a linear combination</a> with every <span class="math inline">\(a_i = 1\)</span>. For <span class="math inline">\(i \ne j\)</span>, <span class="math inline">\(X_i\)</span> and <span class="math inline">\(X_j\)</span> are independent (take <span class="math inline">\(A_k = \mathbb{R}\)</span> for every other <span class="math inline">\(k\)</span> in the <a href="./independence.html#def-indpt">definition of independence</a>), so <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}} = 0\)</span> for <a href="./variance-covariance.html#thm-indpt-uncorrelated">independent summands</a>; and <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_i, X_i\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}}\)</span> (<a href="./variance-covariance.html#lem-cov-xx">covariance of a variable with itself</a>):</p>
+<p>For the variance, apply the <a href="covariance-matrix.html#thm-var-lincom">variance of a linear combination</a> with every <span class="math inline">\(a_i = 1\)</span>. For <span class="math inline">\(i \ne j\)</span>, <span class="math inline">\(X_i\)</span> and <span class="math inline">\(X_j\)</span> are independent (take <span class="math inline">\(A_k = \mathbb{R}\)</span> for every other <span class="math inline">\(k\)</span> in the <a href="./independence.html#def-indpt">definition of independence</a>), so <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}} = 0\)</span> for <a href="covariance.html#thm-indpt-uncorrelated">independent summands</a>; and <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_i, X_i\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}}\)</span> (<a href="covariance.html#lem-cov-xx">covariance of a variable with itself</a>):</p>
 <p><span id="eqn-7a2b8f4a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(S_n\right)\mathclose{}}
@@ -914,7 +914,7 @@ L(s)
 \]</span></span></p>
 <p>Therefore <span class="math inline">\({\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}} \le e^{L(s)} \le e^{s^2/8}\)</span>.</p>
 </div>
-<aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>Hoeffding’s 1963 paper <span class="citation" data-cites="hoeffding1963"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span> controls the <a href="./variance-covariance.html#def-mgf">moment generating function</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}}\)</span> in a step that the literature calls Hoeffding’s <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma">lemma</a>.</p>
+<aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>Hoeffding’s 1963 paper <span class="citation" data-cites="hoeffding1963"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span> controls the <a href="moments.html#def-mgf">moment generating function</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}}\)</span> in a step that the literature calls Hoeffding’s <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma">lemma</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -952,7 +952,7 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 &amp;&amp; \text{(} e^{a + b} = e^{a} e^{b} \text{)}
 \end{aligned}
 \]</span></span></p>
-<p>Each factor is a function of one of the <a href="./independence.html#def-indpt">independent</a> random variables, so <a href="./independence.html#thm-indpt-functions">the factors are independent</a>. The <a href="./variance-covariance.html#thm-indpt-uncorrelated">expectation of a product of two independent random variables</a> is the product of their <a href="./expectation.html#def-expectation">expectations</a>. Apply that result one factor at a time: the product of the factors so far and the next factor are <a href="./independence.html#thm-indpt-groups">functions of separate groups of independent random variables</a>, so they are independent. That result covers <a href="./independence.html#rem-indpt-groups">variables that are not discrete</a> too. Then apply <a href="#/lem-hoeffding" class="quarto-xref">Lemma&nbsp;1</a> to each factor:</p>
+<p>Each factor is a function of one of the <a href="./independence.html#def-indpt">independent</a> random variables, so <a href="./independence.html#thm-indpt-functions">the factors are independent</a>. The <a href="covariance.html#thm-indpt-uncorrelated">expectation of a product of two independent random variables</a> is the product of their <a href="./expectation.html#def-expectation">expectations</a>. Apply that result one factor at a time: the product of the factors so far and the next factor are <a href="./independence.html#thm-indpt-groups">functions of separate groups of independent random variables</a>, so they are independent. That result covers <a href="./independence.html#rem-indpt-groups">variables that are not discrete</a> too. Then apply <a href="#/lem-hoeffding" class="quarto-xref">Lemma&nbsp;1</a> to each factor:</p>
 <p><span id="eqn-b8139b26" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[e^{sn({{\bar{X}}_{n}} - \mu)}\right]\mathclose{}}

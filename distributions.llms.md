@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 18:59:41 (PST)
+Last modified: 2026-12-27 20:14:33 (PST)
 
 > **NOTE:**
 >
@@ -185,7 +185,7 @@ Last modified: 2026-12-27 18:59:41 (PST)
 > && \text{(sum of } n \text{ copies of } \pi\text{)}
 > \end{aligned}$$
 >
-> For the variance, apply the [variance of a linear combination](variance-covariance.llms.md#thm-var-lincom) with $a_1 = \cdots = a_n = 1$, then [independent components give a diagonal variance matrix](variance-covariance.llms.md#cor-vcov-indpt-diagonal), then the [Bernoulli variance](variance-covariance.llms.md#exm-variance-bernoulli):
+> For the variance, apply the [variance of a linear combination](covariance-matrix.llms.md#thm-var-lincom) with $a_1 = \cdots = a_n = 1$, then [independent components give a diagonal variance matrix](covariance-matrix.llms.md#cor-vcov-indpt-diagonal), then the [Bernoulli variance](variance-covariance.llms.md#exm-variance-bernoulli):
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(S\right)\mathclose{}}

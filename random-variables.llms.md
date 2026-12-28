@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 18:59:41 (PST)
+Last modified: 2026-12-27 20:14:33 (PST)
 
 # 1 Random variables and their realizations
 
@@ -759,7 +759,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **TIP:**
 >
-> - [MATH 441, Probability](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164374) covers [discrete](#def-discrete-rv) and [continuous random variables](#def-continuous-rv), [moment generating functions](variance-covariance.llms.md#def-mgf), [joint distributions](joint-conditional.llms.md#def-joint-distribution), and the [normal](#def-normal), chi-square, [gamma](distributions.llms.md#def-gamma), t, and F [distributions](#def-distribution), with an emphasis on theory.
+> - [MATH 441, Probability](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164374) covers [discrete](#def-discrete-rv) and [continuous random variables](#def-continuous-rv), [moment generating functions](moments.llms.md#def-mgf), [joint distributions](joint-conditional.llms.md#def-joint-distribution), and the [normal](#def-normal), chi-square, [gamma](distributions.llms.md#def-gamma), t, and F [distributions](#def-distribution), with an emphasis on theory.
 
 # Definitions on this page
 

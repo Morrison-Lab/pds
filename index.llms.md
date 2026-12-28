@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 18:59:41 (PST)
+Last modified: 2026-12-27 20:14:33 (PST)
 
 # Welcome
 
@@ -27,12 +27,15 @@ These notes collect the probability that data science courses assume. Some key r
 - [Cross-entropy and Kullback-Leibler divergence](cross-entropy.llms.md): [cross-entropy](cross-entropy.llms.md#def-cross-entropy) and [KL divergence](cross-entropy.llms.md#def-kl-divergence)
 - [Divergences](divergences.llms.md): [Jensen-Shannon divergence](divergences.llms.md#def-js-divergence) and [total variation distance](divergences.llms.md#def-tv-distance)
 - [Couplings and the Wasserstein distance](wasserstein-distance.llms.md): [couplings](wasserstein-distance.llms.md#def-coupling) and the [Wasserstein distance](wasserstein-distance.llms.md#def-wasserstein-distance)
-- [Variance and covariance](variance-covariance.llms.md): deviation, variance, conditional variance, homoskedasticity, and covariance
+- [Deviations and variance](variance-covariance.llms.md): [deviations](variance-covariance.llms.md#def-deviation), [variance](variance-covariance.llms.md#def-variance), and [conditional variance](variance-covariance.llms.md#def-cond-variance)
+- [Covariance and correlation](covariance.llms.md): [covariance](covariance.llms.md#def-cov), [correlation](covariance.llms.md#def-correlation), and [conditional covariance](covariance.llms.md#def-cond-cov)
+- [Covariance matrices](covariance-matrix.llms.md): the [covariance matrix](covariance-matrix.llms.md#def-cov-vec-x) of a [random vector](random-vectors.llms.md#def-random-vector) and its [inverse](covariance-matrix.llms.md#def-precision-matrix)
+- [Moments](moments.llms.md): [moments](moments.llms.md#def-moment) and [moment generating functions](moments.llms.md#def-mgf)
 - [Loss and risk](loss-risk.llms.md): [loss functions](loss-risk.llms.md#def-loss-function), [risk](loss-risk.llms.md#def-risk), the [best predictor](loss-risk.llms.md#thm-best-predictor), and [irreducible risk](loss-risk.llms.md#def-irreducible-risk)
 - [Zero-one loss](zero-one-loss.llms.md): the [definition](zero-one-loss.llms.md#def-zero-one-loss) and [its risk](zero-one-loss.llms.md#thm-zero-one-risk)
 - [Key distributions](distributions.llms.md): Bernoulli, binomial, Poisson, negative binomial, and Weibull distributions
 - [Multivariate Gaussian distribution](multivariate-gaussian.llms.md): [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis), and [conditional](joint-conditional.llms.md#def-cond-density) and [marginal distributions](joint-conditional.llms.md#def-marginal)
-- [Concentration matrices of Gaussian vectors](gaussian-concentration.llms.md): the [concentration matrix](variance-covariance.llms.md#def-precision-matrix) and [partial correlation](gaussian-concentration.llms.md#def-partial-correlation)
+- [Concentration matrices of Gaussian vectors](gaussian-concentration.llms.md): the [concentration matrix](covariance-matrix.llms.md#def-precision-matrix) and [partial correlation](gaussian-concentration.llms.md#def-partial-correlation)
 - [Matrix Gaussian distribution](matrix-gaussian.llms.md): the [definition](matrix-gaussian.llms.md#def-matrix-gaussian) and [when its rows are independent](matrix-gaussian.llms.md#thm-matrix-gaussian-indpt-rows)
 - [Limit theorems](limit-theorems.llms.md): the Central Limit Theorem
 

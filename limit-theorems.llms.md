@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 18:59:41 (PST)
+Last modified: 2026-12-27 20:14:33 (PST)
 
 # 1 The Central Limit Theorem
 
@@ -52,7 +52,7 @@ Last modified: 2026-12-27 18:59:41 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Mean and variance of a sum of IID random variables)** Let $X_1, \ldots, X_n$ be [IID](independence.llms.md#def-iid) random variables, each discrete or continuous, with population mean $\mu$ and finite variance $\sigma^2$, and let $S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i$. Then, by [linearity of expectation for finite sums](expectation.llms.md#lem-linearity-finite-sum) and the [variance of a linear combination](variance-covariance.llms.md#thm-var-lincom):
+> **Theorem 2 (Mean and variance of a sum of IID random variables)** Let $X_1, \ldots, X_n$ be [IID](independence.llms.md#def-iid) random variables, each discrete or continuous, with population mean $\mu$ and finite variance $\sigma^2$, and let $S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i$. Then, by [linearity of expectation for finite sums](expectation.llms.md#lem-linearity-finite-sum) and the [variance of a linear combination](covariance-matrix.llms.md#thm-var-lincom):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[S_n\right]\mathclose{}} &= n\mu\\
@@ -75,7 +75,7 @@ Last modified: 2026-12-27 18:59:41 (PST)
 > && \text{(each } X_i \text{ has mean } \mu\text{)}
 > \end{aligned}$$
 >
-> For the variance, apply the [variance of a linear combination](variance-covariance.llms.md#thm-var-lincom) with every $a_i = 1$. For $i \ne j$, $X_i$ and $X_j$ are independent (take $A_k = \mathbb{R}$ for every other $k$ in the [definition of independence](independence.llms.md#def-indpt)), so ${\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}} = 0$ for [independent summands](variance-covariance.llms.md#thm-indpt-uncorrelated); and ${\operatorname{Cov}\mathopen{}\left(X_i, X_i\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}}$ ([covariance of a variable with itself](variance-covariance.llms.md#lem-cov-xx)):
+> For the variance, apply the [variance of a linear combination](covariance-matrix.llms.md#thm-var-lincom) with every $a_i = 1$. For $i \ne j$, $X_i$ and $X_j$ are independent (take $A_k = \mathbb{R}$ for every other $k$ in the [definition of independence](independence.llms.md#def-indpt)), so ${\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}} = 0$ for [independent summands](covariance.llms.md#thm-indpt-uncorrelated); and ${\operatorname{Cov}\mathopen{}\left(X_i, X_i\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}}$ ([covariance of a variable with itself](covariance.llms.md#lem-cov-xx)):
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(S_n\right)\mathclose{}}
@@ -548,7 +548,7 @@ Last modified: 2026-12-27 18:59:41 (PST)
 
 > **NOTE:**
 >
-> *Remark*. Hoeffding’s 1963 paper [\[10\]](#ref-hoeffding1963) controls the [moment generating function](variance-covariance.llms.md#def-mgf) ${\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}}$ in a step that the literature calls Hoeffding’s [lemma](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma).
+> *Remark*. Hoeffding’s 1963 paper [\[10\]](#ref-hoeffding1963) controls the [moment generating function](moments.llms.md#def-mgf) ${\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}}$ in a step that the literature calls Hoeffding’s [lemma](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma).
 
 > **NOTE:**
 >
@@ -579,7 +579,7 @@ Last modified: 2026-12-27 18:59:41 (PST)
 > && \text{(} e^{a + b} = e^{a} e^{b} \text{)}
 > \end{aligned}$$
 >
-> Each factor is a function of one of the [independent](independence.llms.md#def-indpt) random variables, so [the factors are independent](independence.llms.md#thm-indpt-functions). The [expectation of a product of two independent random variables](variance-covariance.llms.md#thm-indpt-uncorrelated) is the product of their [expectations](expectation.llms.md#def-expectation). Apply that result one factor at a time: the product of the factors so far and the next factor are [functions of separate groups of independent random variables](independence.llms.md#thm-indpt-groups), so they are independent. That result covers [variables that are not discrete](independence.llms.md#rem-indpt-groups) too. Then apply [Lemma 1](#lem-hoeffding) to each factor:
+> Each factor is a function of one of the [independent](independence.llms.md#def-indpt) random variables, so [the factors are independent](independence.llms.md#thm-indpt-functions). The [expectation of a product of two independent random variables](covariance.llms.md#thm-indpt-uncorrelated) is the product of their [expectations](expectation.llms.md#def-expectation). Apply that result one factor at a time: the product of the factors so far and the next factor are [functions of separate groups of independent random variables](independence.llms.md#thm-indpt-groups), so they are independent. That result covers [variables that are not discrete](independence.llms.md#rem-indpt-groups) too. Then apply [Lemma 1](#lem-hoeffding) to each factor:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[e^{sn({{\bar{X}}_{n}} - \mu)}\right]\mathclose{}}
