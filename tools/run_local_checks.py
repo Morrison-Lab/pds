@@ -50,6 +50,7 @@ CI_ONLY = {
     "check-links": "needs lychee and the network",
     "check-bibliography-dois": "fetches every DOI over the network",
     "check-equation-renders": "needs the rendered site",
+    "check-pdf-margins": "needs the rendered PDF handouts",
     "check-dependency-graph": "needs the rendered site",
     "check-secrets": "runs a secret scanner on CI",
     "check-junk-files": "checks the files of the pull request event",
