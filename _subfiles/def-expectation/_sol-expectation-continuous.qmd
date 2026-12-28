@@ -1,0 +1,22 @@
+::: {#sol-expectation-continuous}
+
+<!-- no-figure: one integral of a polynomial; the density is a straight line given by its formula -->
+
+The [PDF](#def-pdf) is a [density with respect to](#def-density-measure) [Lebesgue measure](@mds:def-lebesgue-measure),
+so the [expectation](#def-expectation) is an ordinary [integral](@mds:def-riemann-integral):
+
+$$
+\ba
+\E{\Rvar}
+&= \int_0^1 \rvar \cd 2\rvar \, \diffl\rvar
+&& \text{(the density is } 0 \text{ outside } [0, 1] \text{)} \\
+&= \int_0^1 2 \rvar^2 \, \diffl\rvar
+&& \text{(multiply)} \\
+&= \frac{2}{3}
+&& \text{(antiderivative } 2\rvar^3/3 \text{)}
+\ea
+$$ {#eq-expectation-continuous-line}
+
+The expectation is above the midpoint $\frac{1}{2}$, because larger values have a larger [density](#def-pdf).
+
+:::

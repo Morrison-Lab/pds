@@ -16,7 +16,7 @@ For a unit [chosen at random](probability-basics.qmd#def-random-choice),
 that relative frequency is the [probability mass function](random-variables.qmd#def-pmf) of its value:
 $\P(Y = y) = n_y / n$.
 
-The [expectation of a discrete random variable](#cor-expectation-pmf-pdf)
+The [expectation of a discrete random variable](#cor-expectation-discrete)
 keeps the [formula](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression)
 but replaces the relative frequencies with [probabilities](probability-basics.qmd#def-probability):
 $\E{X} = \sum_{x} x \cd \P(X = x)$.

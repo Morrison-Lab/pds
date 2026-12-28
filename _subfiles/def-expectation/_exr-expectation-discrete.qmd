@@ -1,0 +1,9 @@
+::: {#exr-expectation-discrete}
+#### The expected number of heads, without an integral
+
+Let $\Rvar$ be the number of heads in two fair coin flips.
+
+Express the [expectation of](#def-expectation) $\Rvar$ as a [sum](@mds:def-summation),
+using @thm-expectation-density with [counting measure](@mds:def-counting-measure).
+
+:::

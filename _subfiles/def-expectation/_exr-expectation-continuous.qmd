@@ -1,0 +1,9 @@
+::: {#exr-expectation-continuous}
+#### The expectation of a density that rises along a line
+
+Let $\Rvar$ have [PDF](#def-pdf) $\p(\Rvar=\rvar) = 2\rvar$ for $\rvar \in [0, 1]$ and $0$ elsewhere.
+
+Compute the [expectation of](#def-expectation) $\Rvar$,
+using @thm-expectation-density with [Lebesgue measure](@mds:def-lebesgue-measure).
+
+:::

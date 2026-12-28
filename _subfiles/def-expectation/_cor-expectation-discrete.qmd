@@ -1,0 +1,22 @@
+[]{#cor-expectation-pmf-pdf}
+
+::: {#cor-expectation-discrete}
+#### The expectation of a discrete random variable is a sum
+
+If $\Rvar$ is a [discrete random variable](#def-discrete-rv),
+then its [expectation](#def-expectation) is the [sum](@mds:def-summation) of its values, each weighted by its [PMF](#def-pmf):
+
+$$\E{\Rvar} = \sum_{\rvar \in \rangef{\Rvar}} \rvar \cd \P(\Rvar=\rvar)$$ {#eq-expectation-discrete}
+
+The expectation is defined exactly when the sum [converges absolutely](@mds:def-absolutely-integrable).
+
+:::
+
+::: proof
+
+The [PMF](#def-pmf) is a [density with respect to counting measure](#prp-pmf-density-counting) on $\rangef{\Rvar}$,
+and an [integral with respect to counting measure](@mds:exm-integral-nonneg) is a [sum](@mds:def-summation).
+So @thm-expectation-density gives @eq-expectation-discrete,
+which is defined exactly when the sum [converges absolutely](@mds:def-absolutely-integrable).
+
+:::

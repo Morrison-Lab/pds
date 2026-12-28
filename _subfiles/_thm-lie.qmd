@@ -18,7 +18,7 @@ $$\E{Y} = \E{\E{Y \mid X}}$$
 
 **Discrete case.**
 When $X$ and $Y$ are discrete,
-applying the discrete case of [the formula for the expectation](expectation.qmd#cor-expectation-pmf-pdf) to $\E{\E{Y \mid X}}$
+applying [the formula for a discrete expectation](#cor-expectation-discrete) to $\E{\condE{Y}{X}}$
 and then the [law of total probability](probability-basics.qmd#thm-total-prob-conditional)
 applied to the countable partition $\{X = x : x \in \rangef{X}\}$:
 
