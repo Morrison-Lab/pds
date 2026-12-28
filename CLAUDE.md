@@ -21,6 +21,7 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
     `independence.qmd`
   - Moments: `expectation.qmd`, `conditional-expectation.qmd`,
     `fubini-tonelli.qmd`, `entropy.qmd`, `variance-covariance.qmd`,
+    `covariance.qmd`, `covariance-matrix.qmd`, `moments.qmd`,
     `loss-risk.qmd`, `zero-one-loss.qmd`
   - Distributions: `distributions.qmd`, `multivariate-gaussian.qmd`,
     `gaussian-concentration.qmd`, `matrix-gaussian.qmd`, `limit-theorems.qmd`
@@ -146,8 +147,8 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   To review an unchanged head again, for example after an anchor it links to goes live,
   post `@claude review` or re-run the last `Claude Code Review` run in full
   (re-running only the failed jobs reuses the old workflow version) (pds#524).
-- **Rendering `variance-covariance.qmd`** also needs `reticulate` and `readr`;
-  installing the `Imports` and `Suggests` in `DESCRIPTION` from `https://packagemanager.posit.co/cran/__linux__/noble/latest` covers them.
+- **Rendering `variance-covariance.qmd` or `covariance-matrix.qmd`** also needs `reticulate`;
+  installing the `Imports` and `Suggests` in `DESCRIPTION` from `https://packagemanager.posit.co/cran/__linux__/noble/latest` covers it.
 
 ## Pull request expectations
 

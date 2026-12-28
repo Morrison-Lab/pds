@@ -1,0 +1,94 @@
+---
+title: "Covariance matrices"
+resources:
+  - data/auto.csv
+format:
+  html: default
+  revealjs:
+    output-file: covariance-matrix-slides.html
+  pdf:
+    output-file: covariance-matrix-handout.pdf
+  docx:
+    output-file: covariance-matrix.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+python_packages <- c("numpy", "pandas", "matplotlib", "scipy")
+reticulate::py_require(python_packages)
+```
+
+# Covariances of a random vector
+
+{{< include pds/_subfiles/_def-cov-vec-x.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-cov-vec-x.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-vcov-outer-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-vcov-outer-product.qmd >}}
+
+# Variances of linear combinations
+
+{{< include pds/_subfiles/_thm-vcov-vec.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-var-lincom.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_cor-var-lincom2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_cor-var-sum-indpt.qmd >}}
+
+{{< include pds/_subfiles/_rem-var-sum-indpt.qmd >}}
+
+# Positive semidefinite covariance matrices
+
+{{< include pds/_subfiles/_thm-vcov-psd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-vcov-psd.qmd >}}
+
+{{< include pds/_subfiles/_rem-vcov-psd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-vcov-singular.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_cor-vcov-indpt-diagonal.qmd >}}
+
+# Precision matrices
+
+{{< include pds/_subfiles/_def-precision-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-precision-matrix.qmd >}}
+
+{{< include pds/_subfiles/_rem-precision-concentration.qmd >}}
+
+# Bounds on the correlation
+
+{{< include pds/_subfiles/_thm-cor-bounds.qmd >}}
+
+{{< include pds/_subfiles/_exm-cor-auto.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
