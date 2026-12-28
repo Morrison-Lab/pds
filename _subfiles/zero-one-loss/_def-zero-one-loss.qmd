@@ -3,7 +3,7 @@
 #### Zero-one loss
 
 The **zero-one loss** is the [loss function](#def-loss-function)
-that charges 1 for a wrong [prediction](#def-prediction) $\eoutvar$ of the true value $\outvar$
+that is 1 for a wrong [prediction](#def-prediction) $\eoutvar$ of the true value $\outvar$
 and 0 for a correct one
 [@wikipedia_loss_function].
 It is the [indicator](@mds:def-predicate-indicator) that the two values differ:

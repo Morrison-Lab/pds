@@ -2,7 +2,7 @@
 
 #### Predicting the number of cylinders
 
-Pick one of the 392 cars in the Auto data [at random](#def-random-choice),
+Pick one of the 392 cars in the Auto data of @exm-population-mean-auto [at random](#def-random-choice),
 and let $\Outvar$ [denote](@mcs:def-denotes) its number of cylinders.
 [Predict](#def-prediction) $\Outvar$ with a constant $\eoutvar$.
 By @thm-zero-one-risk, the [risk](#def-risk) of $\eoutvar$ under [zero-one loss](#def-zero-one-loss) is $\Prf{\Outvar \neq \eoutvar}$,

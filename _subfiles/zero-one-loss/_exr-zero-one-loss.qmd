@@ -1,10 +1,13 @@
 ::: {#exr-zero-one-loss}
 
-#### The cost of a wrong count
+#### The loss from a wrong count
 
 You pack a set of spark plugs for a car after [predicting](#def-prediction) its number of cylinders.
-If the [prediction](#def-prediction) is wrong, the set does not fit, whichever wrong number you predicted.
+If the [prediction](#def-prediction) is wrong,
+the set does not fit,
+whichever wrong number you predicted.
 
-What [loss function](#def-loss-function) charges the same cost for every wrong prediction and nothing for a correct one?
+What [loss function](#def-loss-function) gives the same positive value to every wrong prediction
+and 0 to a correct one?
 
 :::
