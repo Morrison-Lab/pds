@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-27 21:47:58 (PST)
+Last modified: 2026-12-28 07:21:28 (PST)
 
 # 1 Powers of a random variable
 
@@ -21,18 +31,59 @@ Last modified: 2026-12-27 21:47:58 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 > &= \sum_{x=1}^{6} x \cdot\frac{1}{6}
-> && \text{(expectation of a discrete random variable)} \\
+> && \text{(average the faces)} \\
 > &= \frac{21}{6}
-> && \text{(} 1 + 2 + 3 + 4 + 5 + 6 = 21 \text{)} \\
+> && \text{(add the six faces)} \\
 > &= \frac{7}{2}
 > && \text{(simplify)} \\
 > {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}
 > &= \sum_{x=1}^{6} x^2 \cdot\frac{1}{6}
-> && \text{(expectation of a function of a discrete random variable)} \\
+> && \text{(average the squares)} \\
 > &= \frac{91}{6}
-> && \text{(} 1 + 4 + 9 + 16 + 25 + 36 = 91 \text{)}
+> && \text{(add the six squares)}
 > \end{aligned}
 > \tag{1}$$
+>
+> [Figure 1](#fig-moment-die) marks both [raw moments](#def-moment) on the number line of the die. The second moment is in squared units, so the figure marks its [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root), $\sqrt{91/6} \approx 3.9$. The square root is larger than the mean because ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} - ({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}})^2 = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$, which is positive for a die roll.
+>
+> Show code
+>
+> ``` downlit
+> faces <- 1:6
+> die_roll <- dplyr::tibble(x = faces, probability = 1 / 6)
+> first_moment <- mean(faces)
+> second_moment <- mean(faces^2)
+> root_second_moment <- sqrt(second_moment)
+> line_types <- c("dashed", "solid")
+> line_colors <- c("#0072b2", "#d55e00")
+> die_moments <- dplyr::tribble(
+>   ~moment, ~position,
+>   "first moment", first_moment,
+>   "square root of the second moment", root_second_moment
+> )
+>
+> die_roll |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = x, y = probability) +
+>   ggplot2::geom_segment(ggplot2::aes(yend = 0), color = "gray60") +
+>   ggplot2::geom_point(size = 2.5) +
+>   ggplot2::geom_vline(
+>     data = die_moments,
+>     ggplot2::aes(xintercept = position, linetype = moment, color = moment)
+>   ) +
+>   ggplot2::scale_linetype_manual(values = line_types) +
+>   ggplot2::scale_color_manual(values = line_colors) +
+>   ggplot2::scale_x_continuous(breaks = faces) +
+>   ggplot2::expand_limits(y = 0) +
+>   ggplot2::theme_minimal() +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Six points of equal height, one sixth, at the numbers 1 to 6, each on a thin vertical line. A dashed line stands at 3.5, and a solid line just to its right, at 3.9.](moments_files/figure-html/fig-moment-die-1.png)](moments_files/figure-html/fig-moment-die-1.png "Figure 1: The probabilities of a die roll, with its first raw moment and the square root of its second raw moment")
+> >
+> > Figure 1: The probabilities of a die roll, with its first raw moment and the square root of its second raw moment
 
 > **NOTE:**
 >

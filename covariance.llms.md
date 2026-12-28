@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-27 21:47:58 (PST)
+Last modified: 2026-12-28 07:21:28 (PST)
 
 # 1 Covariance
 
@@ -13,6 +23,84 @@ Last modified: 2026-12-27 21:47:58 (PST)
 > **Definition 1 (Covariance)** The **covariance** of two [random variables](random-variables.llms.md#def-random-variable) $X$ and $Y$ with ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$ and ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$ [\[1\]](#ref-wikipedia_covariance) is:
 >
 > $${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[(X - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}})(Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}})\right]\mathclose{}}$$
+
+> **NOTE:**
+>
+> **Example 1 (Positive, zero, and negative covariance)** Let $X$ take the values $-1$, $0$, and $1$ with [probability](probability-basics.llms.md#def-probability) $1/3$ each, so ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 0$. [Table 1](#tbl-cov-signs) lists three choices of a second [random variable](random-variables.llms.md#def-random-variable) $Y$. For each choice it gives the product of the [deviations](variance-covariance.llms.md#def-deviation) of $X$ and $Y$ at each value of $X$. The [covariance](#def-cov) is the average of the three products, since the three values of $X$ are equally likely.
+>
+> > **NOTE:**
+> >
+> > | $Y$ | ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ | product at $X = -1$ | at $X = 0$ | at $X = 1$ | ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}$ |
+> > |:---|:--:|:--:|:--:|:--:|:--:|
+> > | $X$ | $0$ | $1$ | $0$ | $1$ | $2/3$ |
+> > | $X^2$ | $2/3$ | $-1/3$ | $0$ | $1/3$ | $0$ |
+> > | $-X$ | $0$ | $-1$ | $0$ | $-1$ | $-2/3$ |
+> >
+> > Table 1: Covariance of $X$ with $X$, $X^2$, and $-X$
+>
+> [Figure 1](#fig-cov-signs) draws each product as a rectangle. Opposite corners of the rectangle are at the [means](expectation.llms.md#def-expectation) $({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}, {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}})$ and at the values $(X, Y)$. The area of the rectangle is the size of the product, and its color shows the sign. The covariance is positive when the positive area is larger, negative when the negative area is larger, and 0 when the two areas are equal.
+>
+> Show code
+>
+> ``` downlit
+> sign_colors <- c(negative = "#d55e00", positive = "#0072b2")
+> panel_names <- c("Y == X", "Y == X^2", "Y == -X")
+> cov_points <- dplyr::tribble(
+>   ~panel, ~X, ~Y,
+>   "Y == X", -1, -1,
+>   "Y == X", 0, 0,
+>   "Y == X", 1, 1,
+>   "Y == X^2", -1, 1,
+>   "Y == X^2", 0, 0,
+>   "Y == X^2", 1, 1,
+>   "Y == -X", -1, 1,
+>   "Y == -X", 0, 0,
+>   "Y == -X", 1, -1
+> ) |>
+>   dplyr::mutate(
+>     .by = panel,
+>     mean_x = mean(X),
+>     mean_y = mean(Y)
+>   ) |>
+>   dplyr::mutate(
+>     panel = factor(panel, levels = panel_names),
+>     product = (X - mean_x) * (Y - mean_y)
+>   )
+>
+> cov_rectangles <- cov_points |>
+>   dplyr::filter(product != 0) |>
+>   dplyr::mutate(
+>     product = dplyr::if_else(product > 0, "positive", "negative")
+>   )
+>
+> cov_points |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = X, y = Y) +
+>   ggplot2::geom_rect(
+>     data = cov_rectangles,
+>     ggplot2::aes(
+>       xmin = mean_x,
+>       xmax = X,
+>       ymin = mean_y,
+>       ymax = Y,
+>       fill = product
+>     ),
+>     alpha = 0.5
+>   ) +
+>   ggplot2::geom_vline(ggplot2::aes(xintercept = mean_x), linetype = "dashed") +
+>   ggplot2::geom_hline(ggplot2::aes(yintercept = mean_y), linetype = "dashed") +
+>   ggplot2::geom_point(size = 2.5) +
+>   ggplot2::facet_wrap(~panel, labeller = ggplot2::label_parsed) +
+>   ggplot2::scale_fill_manual(values = sign_colors) +
+>   ggplot2::theme_minimal() +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Three panels, each with three points and dashed lines at the two means. For Y = X the points rise, and both rectangles are positive. For Y = X squared the points form a V shape, with one negative and one positive rectangle of the same area. For Y = -X the points fall, and both rectangles are negative.](covariance_files/figure-html/fig-cov-signs-1.png)](covariance_files/figure-html/fig-cov-signs-1.png "Figure 1: The three equally likely points (X, Y) for each choice of Y. The dashed lines are the means of X and Y. Each rectangle has the area of one product of deviations.")
+> >
+> > Figure 1: The three equally likely points $(X, Y)$ for each choice of $Y$. The dashed lines are the means of $X$ and $Y$. Each rectangle has the area of one product of deviations.
 
 > **NOTE:**
 >
@@ -34,7 +122,7 @@ Last modified: 2026-12-27 21:47:58 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Covariance of a binary exposure and outcome)** For the [joint PMF](joint-conditional.llms.md#def-joint-pmf) in [Example: Conditional variance of a binary outcome](variance-covariance.llms.md#exm-cond-variance),
+> **Example 2 (Covariance of a binary exposure and outcome)** For the [joint PMF](joint-conditional.llms.md#def-joint-pmf) in [Example: Conditional variance of a binary outcome](variance-covariance.llms.md#exm-cond-variance),
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} &= \mathbb{P}(X = 1, Y = 1) \\
@@ -106,7 +194,7 @@ Last modified: 2026-12-27 21:47:58 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Two independent coin flips)** For the [independent](independence.llms.md#def-indpt) coin flips $X_1$ and $X_2$ of [the independence page’s example](independence.llms.md#exm-indpt), $X_1 X_2 = 1$ only when both flips are heads, so:
+> **Example 3 (Two independent coin flips)** For the [independent](independence.llms.md#def-indpt) coin flips $X_1$ and $X_2$ of [the independence page’s example](independence.llms.md#exm-indpt), $X_1 X_2 = 1$ only when both flips are heads, so:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X_1 X_2\right]\mathclose{}}
@@ -124,7 +212,7 @@ Last modified: 2026-12-27 21:47:58 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Zero covariance without independence)** The [converse](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse) of [Theorem 2](#thm-indpt-uncorrelated) is false. Let $X$ take the values $-1$, $0$, and $1$ with [probability](probability-basics.llms.md#def-probability) $1/3$ each, and let $Y = X^2$. Then
+> **Example 4 (Zero covariance without independence)** The [converse](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse) of [Theorem 2](#thm-indpt-uncorrelated) is false. Let $X$ take the values $-1$, $0$, and $1$ with [probability](probability-basics.llms.md#def-probability) $1/3$ each, and let $Y = X^2$. Then
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &= (-1 + 0 + 1)/3 \\
@@ -180,7 +268,7 @@ Last modified: 2026-12-27 21:47:58 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Correlation of a binary exposure and outcome)** In [Example 1](#exm-alt-cov), ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0.05$, where $X \sim \operatorname{Ber}(0.5)$ has ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 0.25$ ([Example: Variance of a Bernoulli random variable](variance-covariance.llms.md#exm-variance-bernoulli)) and $Y$ has ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 0.21$ ([Example: Decomposing the variance of a binary outcome](variance-covariance.llms.md#exm-total-variance)), so:
+> **Example 5 (Correlation of a binary exposure and outcome)** In [Example 2](#exm-alt-cov), ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0.05$, where $X \sim \operatorname{Ber}(0.5)$ has ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 0.25$ ([Example: Variance of a Bernoulli random variable](variance-covariance.llms.md#exm-variance-bernoulli)) and $Y$ has ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 0.21$ ([Example: Decomposing the variance of a binary outcome](variance-covariance.llms.md#exm-total-variance)), so:
 >
 > $$\begin{aligned}
 > {\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}
@@ -202,11 +290,11 @@ Last modified: 2026-12-27 21:47:58 (PST)
 
 > **NOTE:**
 >
-> *Remark*. [Theorem 2](#thm-indpt-uncorrelated) says [independent](independence.llms.md#def-indpt) [random variables](random-variables.llms.md#def-random-variable) are [uncorrelated](#def-uncorrelated), and [Example 3](#exm-uncorrelated-not-indpt) shows the [converse](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse) fails.
+> *Remark*. [Theorem 2](#thm-indpt-uncorrelated) says [independent](independence.llms.md#def-indpt) [random variables](random-variables.llms.md#def-random-variable) are [uncorrelated](#def-uncorrelated), and [Example 4](#exm-uncorrelated-not-indpt) shows the [converse](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse) fails.
 
 > **NOTE:**
 >
-> **Example 5 (Correlated and uncorrelated pairs)** In [Example 3](#exm-uncorrelated-not-indpt), ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0$, so $X$ and $Y = X^2$ are [uncorrelated](#def-uncorrelated). In [Example 1](#exm-alt-cov), ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0.05 \neq 0$, so the binary exposure and outcome are not uncorrelated.
+> **Example 6 (Correlated and uncorrelated pairs)** In [Example 4](#exm-uncorrelated-not-indpt), ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0$, so $X$ and $Y = X^2$ are [uncorrelated](#def-uncorrelated). In [Example 2](#exm-alt-cov), ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0.05 \neq 0$, so the binary exposure and outcome are not uncorrelated.
 
 > **NOTE:**
 >
@@ -228,7 +316,7 @@ Last modified: 2026-12-27 21:47:58 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Conditional covariance of a variable with itself)** Taking $Z = Y$ in [Definition 4](#def-cond-cov) gives the [conditional variance](variance-covariance.llms.md#def-cond-variance): ${\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = x\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}$. In [Example: Conditional variance of a binary outcome](variance-covariance.llms.md#exm-cond-variance), for example, ${\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = 0\right)\mathclose{}} = 0.24$.
+> **Example 7 (Conditional covariance of a variable with itself)** Taking $Z = Y$ in [Definition 4](#def-cond-cov) gives the [conditional variance](variance-covariance.llms.md#def-cond-variance): ${\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = x\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}$. In [Example: Conditional variance of a binary outcome](variance-covariance.llms.md#exm-cond-variance), for example, ${\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = 0\right)\mathclose{}} = 0.24$.
 
 > **NOTE:**
 >
