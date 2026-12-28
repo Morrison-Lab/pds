@@ -1,3 +1,4 @@
+<!-- The empty span keeps the id of the corollary that this one and @cor-expectation-continuous replaced, because rme links to it. -->
 []{#cor-expectation-pmf-pdf}
 
 ::: {#cor-expectation-discrete}

@@ -7,7 +7,7 @@ then its [expectation](#def-expectation) is the [integral](@mds:def-integral) of
 $$\E{\Rvar} = \int_{\rvar \in \rangef{\Rvar}} \rvar \cd \p(\Rvar=\rvar)\, \diffl\rvar$$ {#eq-expectation-continuous}
 
 The expectation is defined exactly when the integral [converges absolutely](@mds:def-absolutely-integrable).
-@rem-distribution-integral-both-cases compares this case with the [discrete](#def-discrete-rv) one.
+The [discrete](#def-discrete-rv) case is compared with this one in @rem-distribution-integral-both-cases.
 
 :::
 
