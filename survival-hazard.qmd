@@ -1,5 +1,7 @@
 ---
 title: "Survival and hazard functions"
+resources:
+  - data/life-table-2022.csv
 format:
   html: default
   revealjs:
@@ -14,6 +16,12 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
+```{r}
+#| include: false
+python_packages <- c("pandas", "matplotlib")
+reticulate::py_require(python_packages)
+```
+
 <!-- check-page-figures: allow: the page only gathers existing divs; figures for them are tracked in pds#444 -->
 
 # Survival functions {#sec-prob-haz}
@@ -21,6 +29,10 @@ format:
 <!-- No slidebreak here: the heading shares its slide with the def-surv-fn div. -->
 
 {{< include pds/_subfiles/_def-surv-fn.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-surv-life-table.qmd >}}
 
 # Hazard functions
 
