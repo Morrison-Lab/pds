@@ -1,0 +1,245 @@
+:::{#exm-mixture-mpg}
+#### The fuel economy of cars as a mixture
+
+Pick one of the models with 4, 6, or 8 cylinders in the Auto data from the [car model](#exm-random-experiment) example [at random](#def-random-choice).
+Let $C$ be its number of cylinders,
+and let $X$ be its fuel economy in miles per gallon (mpg).
+Model $X$ as a [mixture](#def-mixture) with one [component](#def-mixture-component) for each number of cylinders:
+
+- The [mixing weight](#def-mixture) $w_c$ is the [proportion](@mds:def-proportion) of the models that have $c$ cylinders.
+- The component [density](#def-pdf) ${\p_c}$ is [Gaussian](#def-normal),
+  with the [mean](@lads:def-mean) and the [standard deviation](#def-sd) of the fuel economy of the models that have $c$ cylinders.
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import numpy as np
+import pandas as pd
+from scipy.stats import norm
+
+auto = pd.read_csv("data/auto.csv")
+has_component = auto["cylinders"].isin([4, 6, 8])
+cars = auto[has_component]
+economy = cars.groupby("cylinders")["mpg"]
+components = pd.DataFrame({
+    "weight": economy.size() / len(cars),
+    "mean": economy.mean(),
+    "sd": economy.std(ddof=0),
+})
+print(components.round(3))
+
+mixture_mean = (components["weight"] * components["mean"]).sum()
+print(f"mean of the mixture: {mixture_mean:.2f}")
+
+at_20 = norm.pdf(20, components["mean"], components["sd"])
+joint = components["weight"] * at_20
+responsibility = joint / joint.sum()
+print("responsibilities at 20 mpg:")
+print(responsibility.round(2).to_string())
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+cars <- dplyr::filter(auto, cylinders %in% c(4, 6, 8))
+components <- cars |>
+  dplyr::summarize(
+    weight = dplyr::n() / nrow(cars),
+    mean = mean(mpg),
+    # The SD of all the models, so it divides by n rather than n - 1.
+    sd = sqrt(mean((mpg - mean)^2)),
+    .by = cylinders
+  ) |>
+  dplyr::arrange(cylinders)
+components
+
+mixture_mean <- sum(components$weight * components$mean)
+round(mixture_mean, 2)
+
+responsibilities <- components |>
+  dplyr::mutate(
+    joint = weight * dnorm(20, mean = mean, sd = sd),
+    responsibility = joint / sum(joint)
+  ) |>
+  dplyr::select(cylinders, responsibility)
+responsibilities
+```
+
+:::
+
+```{r}
+#| include: false
+# The values that the prose names, and the claim that both languages agree.
+near_20 <- cars |>
+  dplyr::filter(abs(mpg - 20) <= 1) |>
+  dplyr::summarize(models = dplyr::n(), .by = cylinders) |>
+  dplyr::mutate(percent = 100 * models / sum(models))
+near_percent <- purrr::set_names(near_20$percent, near_20$cylinders)
+model_percent <- purrr::set_names(
+  100 * responsibilities$responsibility,
+  responsibilities$cylinders
+)
+python_responsibility <- as.numeric(reticulate::py$responsibility)
+data_mean <- mean(cars$mpg)
+same_mean <- all.equal(mixture_mean, data_mean)
+same_mean_python <- all.equal(mixture_mean, reticulate::py$mixture_mean)
+same_responsibility <- all.equal(
+  responsibilities$responsibility,
+  python_responsibility
+)
+stopifnot(
+  same_mean,
+  same_mean_python,
+  same_responsibility,
+  near_percent["6"] == max(near_percent),
+  model_percent["6"] == max(model_percent)
+)
+```
+
+- **Mean.**
+  [$\E{X}$ is the weighted average of the component means](#thm-mixture-mean).
+  Here $\E{X}$ is `{r} format(round(mixture_mean, 2), nsmall = 2)` mpg.
+  The mixture therefore has the same mean as the data:
+  the mean fuel economy of the `{r} nrow(cars)` models.
+- **Density.**
+  @fig-mixture-mpg compares the mixture with the data.
+  The component for 8 cylinders makes the peak near 16 mpg,
+  and the component for 4 cylinders makes the long right side.
+- **Responsibilities.**
+  Suppose that a model gets 20 mpg.
+  [The probability of each number of cylinders is that component's responsibility](#thm-mixture-posterior).
+  The largest [responsibility](#def-responsibility) is `{r} round(model_percent["6"])`%,
+  for 6 cylinders.
+  Among the `{r} sum(near_20$models)` models that get between 19 and 21 mpg,
+  `{r} round(near_percent["6"])`% have 6 cylinders.
+
+Each bin of the histogram is 2.5 mpg wide,
+because then a bin holds about `{r} round(nrow(cars) / 16)` models on [average](@lads:def-mean),
+enough for its height to be compared with a curve.
+
+::: {#fig-mixture-mpg}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: mixture-mpg-py
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Histogram of fuel economy from 7.5 to 47.5 mpg with four curves.
+#|   The solid black curve, the mixture,
+#|   peaks near 16 mpg and falls slowly to the right.
+#|   Below it are the three weighted components:
+#|   a narrow one for 8 cylinders with its peak at 15,
+#|   a low one for 6 cylinders with its peak at 20,
+#|   and a wide one for 4 cylinders with its peak at 29.
+import matplotlib.pyplot as plt
+
+grid = np.linspace(5, 50, 451)
+bin_edges = np.linspace(7.5, 47.5, 17)
+styles = {
+    4: ("#0072B2", "dashed"),
+    6: ("#D55E00", "dashdot"),
+    8: ("#7B3F98", "dotted"),
+}
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+bars = ax.hist(
+    cars["mpg"], bins=bin_edges, density=True,
+    color="#D9D9D9", edgecolor="white",
+)
+mixture_density = 0
+for number, component in components.iterrows():
+    color, dashes = styles[number]
+    curve = norm.pdf(grid, component["mean"], component["sd"])
+    weighted = component["weight"] * curve
+    mixture_density += weighted
+    line = ax.plot(
+        grid, weighted,
+        color=color, linestyle=dashes, label=f"{number} cylinders",
+    )
+total = ax.plot(grid, mixture_density, color="black", label="mixture")
+ax.set_xlabel("fuel economy (mpg)")
+ax.set_ylabel("probability density")
+legend = ax.legend()
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: mixture-mpg-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Histogram of fuel economy from 7.5 to 47.5 mpg with four curves.
+#|   The solid black curve, the mixture,
+#|   peaks near 16 mpg and falls slowly to the right.
+#|   Below it are the three weighted components:
+#|   a narrow one for 8 cylinders with its peak at 15,
+#|   a low one for 6 cylinders with its peak at 20,
+#|   and a wide one for 4 cylinders with its peak at 29.
+bin_edges <- seq(7.5, 47.5, by = 2.5)
+economy_label <- "fuel economy (mpg)"
+density_label <- "probability density"
+curve_order <- c("4 cylinders", "6 cylinders", "8 cylinders", "mixture")
+curve_colors <- c("#0072B2", "#D55E00", "#7B3F98", "black")
+curve_dashes <- c("dashed", "dotdash", "dotted", "solid")
+
+grid_values <- seq(5, 50, by = 0.1)
+grid <- tibble::tibble(mpg = grid_values)
+weighted <- components |>
+  dplyr::cross_join(grid) |>
+  dplyr::mutate(
+    density = weight * dnorm(mpg, mean = mean, sd = sd),
+    curve = paste(cylinders, "cylinders")
+  )
+total <- weighted |>
+  dplyr::summarize(density = sum(density), .by = mpg) |>
+  dplyr::mutate(curve = "mixture")
+curves <- weighted |>
+  dplyr::select(mpg, density, curve) |>
+  dplyr::bind_rows(total) |>
+  dplyr::mutate(curve = factor(curve, levels = curve_order))
+
+cars |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = mpg) +
+  ggplot2::geom_histogram(
+    ggplot2::aes(y = ggplot2::after_stat(density)),
+    # The prose gives the reason for bins of 2.5 mpg.
+    breaks = bin_edges, # check-unexplained-choices: allow
+    closed = "left",
+    fill = "#D9D9D9",
+    color = "white"
+  ) +
+  ggplot2::geom_line(
+    data = curves,
+    ggplot2::aes(y = density, color = curve, linetype = curve)
+  ) +
+  ggplot2::scale_color_manual(name = NULL, values = curve_colors) +
+  ggplot2::scale_linetype_manual(name = NULL, values = curve_dashes) +
+  ggplot2::xlab(economy_label) +
+  ggplot2::ylab(density_label) +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+The fuel economy of the models with 4, 6, or 8 cylinders,
+with the [mixture density](#def-mixture) and its three weighted [components](#def-mixture-component).
+
+:::
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: C, X and w are the letters of the mixture theorems it applies -->
