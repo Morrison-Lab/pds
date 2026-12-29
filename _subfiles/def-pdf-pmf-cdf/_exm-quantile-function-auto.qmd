@@ -1,0 +1,191 @@
+:::{#exm-quantile-function-auto}
+#### CDF and quartiles of fuel economy in the Auto data
+
+In the Auto data of the [car model](#exm-random-experiment) example,
+pick a car model [at random](#def-random-choice),
+and let $X$ [denote](@mcs:def-denotes) its fuel economy in miles per gallon.
+Each car model has the same [probability](#def-probability) of being picked.
+By @def-cdf,
+$\cdff{t}$ is therefore the [fraction](@mds:def-fraction) of car models with fuel economy at most $t$.
+For example, $\cdff{20}$ is:
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import pandas as pd
+
+auto = pd.read_csv("data/auto.csv")
+mpg = auto["mpg"].to_numpy()
+
+is_at_most_20 = mpg <= 20
+is_at_most_20.mean().item()
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+
+cdf_mpg <- stats::ecdf(auto$mpg)
+cdf_mpg(20)
+```
+
+:::
+
+By @def-quantile-function,
+$\quantilef{p}$ is the smallest fuel economy at which $\cdf$ reaches $p$.
+The three quartiles are $\quantilef{0.25}$, $\quantilef{0.5}$, and $\quantilef{0.75}$:
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import numpy as np
+
+probabilities = [0.25, 0.5, 0.75]
+quartiles = np.quantile(mpg, probabilities, method="inverted_cdf")
+quartiles.tolist()
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+# type = 1 inverts the CDF, as the definition does
+probabilities <- c(0.25, 0.5, 0.75)
+quartiles <- stats::quantile(auto$mpg, probabilities, type = 1)
+quartiles
+```
+
+:::
+
+@fig-quantile-function-auto shows $\cdf$ and the quartiles.
+$\cdf$ jumps at each fuel economy in the data,
+and each closed dot marks its value at the jump.
+Each dashed line starts at a height $p$ on the vertical axis,
+meets a jump that reaches $p$,
+and drops to $\quantilef{p}$ on the horizontal axis.
+
+::: {#fig-quantile-function-auto}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: quantile-function-auto-py
+#| code-fold: true
+#| fig-alt: >-
+#|   Flat pieces that rise from 0 at 9 miles per gallon to 1 at about 47,
+#|   each with a closed dot at its left end.
+#|   Dashed lines from the heights 0.25, 0.5 and 0.75 meet the jumps
+#|   and drop to 17, 22.5 and 29 miles per gallon.
+import matplotlib.pyplot as plt
+
+values, counts = np.unique(mpg, return_counts=True)
+heights = counts.cumsum() / mpg.size
+# the last piece runs to 50, past the largest value
+next_values = np.append(values[1:], 50)
+lowest = values[0]
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.hlines(heights, values, next_values, colors="#0072B2")
+ax.scatter(values, heights, s=6, color="#0072B2")
+ax.hlines(
+    probabilities, lowest, quartiles,
+    colors="#D55E00", linestyles="dashed",
+)
+ax.vlines(
+    quartiles, 0, probabilities,
+    colors="#D55E00", linestyles="dashed",
+)
+ax.set_xlabel("fuel economy t (miles per gallon)")
+ax.set_ylabel("fraction of models at or below t")
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: quantile-function-auto-r
+#| echo: !expr knitr::is_html_output()
+#| code-fold: true
+#| fig-alt: >-
+#|   Flat pieces that rise from 0 at 9 miles per gallon to 1 at about 47,
+#|   each with a closed dot at its left end.
+#|   Dashed lines from the heights 0.25, 0.5 and 0.75 meet the jumps
+#|   and drop to 17, 22.5 and 29 miles per gallon.
+#| fig-width: 6
+#| fig-height: 3.5
+# the last piece runs to 50, past the largest value
+cdf_pieces <- auto |>
+  dplyr::count(mpg) |>
+  dplyr::mutate(
+    height = cumsum(n) / sum(n),
+    next_mpg = dplyr::lead(mpg, default = 50)
+  )
+lowest <- min(cdf_pieces$mpg)
+quartile_lines <- tibble::tibble(
+  height = probabilities,
+  value = quartiles,
+  start = lowest
+)
+
+cdf_pieces |>
+  dplyr::rename(
+    `fuel economy t (miles per gallon)` = mpg,
+    `fraction of models at or below t` = height
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `fuel economy t (miles per gallon)`,
+    y = `fraction of models at or below t`
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      xend = next_mpg,
+      yend = `fraction of models at or below t`
+    ),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_point(colour = "#0072B2", size = 0.8) +
+  ggplot2::geom_segment(
+    data = quartile_lines,
+    ggplot2::aes(x = start, xend = value, y = height, yend = height),
+    colour = "#D55E00",
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_segment(
+    data = quartile_lines,
+    ggplot2::aes(x = value, xend = value, y = 0, yend = height),
+    colour = "#D55E00",
+    linetype = "dashed"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+[CDF](#def-cdf) of the fuel economy of a car model picked [at random](#def-random-choice) from the Auto data,
+with its three quartiles.
+
+:::
+
+```{r}
+#| include: false
+# The claims the prose and the alt text make: both languages agree.
+quartile_gaps <- abs(unname(quartiles) - reticulate::py$quartiles)
+stopifnot(quartile_gaps < 1e-9)
+```
+
+Half of the car models have a fuel economy of at most `{r} quartiles[["50%"]]` miles per gallon.
+
+<!-- check-literal-math-letters: ignore-file: X, t and p are the letters of def-cdf and def-quantile-function, which this example applies -->
+
+:::
