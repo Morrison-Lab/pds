@@ -77,7 +77,9 @@ fig, axes = plt.subplots(
 )
 groups = pmf.groupby("origin")
 for ax, (origin, group) in zip(axes, groups):
-    bars = ax.bar(group["cylinders"], group["probability"], color="#0072B2")
+    bars = ax.bar(
+        group["cylinders"], group["probability"], color="#0072B2"
+    )
     title = ax.set_title(origin)
 axes[1].set_xlabel("number of cylinders")
 axes[0].set_ylabel("probability")
