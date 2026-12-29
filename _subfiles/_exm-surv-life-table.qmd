@@ -1,0 +1,168 @@
+:::{#exm-surv-life-table}
+#### Living past age 80 in the United States
+
+The [life tables of the National Center for Health Statistics](https://www.cdc.gov/nchs/products/life_tables.htm)
+follow an imaginary group of 100,000 newborns,
+who die at each age as often as people in the country did that year.
+The table for 2022 lists how many of them are alive at each birthday [@arias2025lifetables].
+This site has a copy of those counts at [`data/life-table-2022.csv`](data/life-table-2022.csv).
+
+Let $T$ be the age at death of a newborn from this group, picked [at random](#def-random-choice).
+Suppose that nobody dies exactly on a birthday.
+At a whole age $t$, the [survival function](#def-surv-fn) of $T$ is the [proportion](@mds:def-proportion) of the group that is still alive:
+
+$$
+\surv(t) = \frac{\text{number alive at age } t}{100{,}000}.
+$$ {#eq-surv-life-table}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import pandas as pd
+
+life_table = pd.read_csv("data/life-table-2022.csv")
+survival = life_table.set_index("age")["survivors"] / 100_000
+print(survival.loc[[65, 80, 90]].round(3).to_string())
+
+past_80_given_65 = survival[80] / survival[65]
+print(f"past 80, given past 65: {past_80_given_65:.3f}")
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+life_table <- readr::read_csv(
+  "data/life-table-2022.csv",
+  show_col_types = FALSE
+)
+survival <- dplyr::mutate(life_table, alive = survivors / 100000)
+dplyr::filter(survival, age %in% c(65, 80, 90))
+
+alive <- purrr::set_names(survival$alive, survival$age)
+past_eighty_given <- alive[["80"]] / alive[["65"]]
+round(past_eighty_given, 3)
+```
+
+:::
+
+```{r}
+#| include: false
+# The claims of the prose, and the claim that both languages agree.
+percent_past_eighty <- round(100 * alive[["80"]])
+percent_given <- round(100 * past_eighty_given)
+half_age <- max(survival$age[survival$alive > 0.5])
+same_answer <- all.equal(past_eighty_given, reticulate::py$past_80_given_65)
+stopifnot(
+  same_answer,
+  half_age == 81,
+  alive[["82"]] < 0.5,
+  nrow(survival) == 101
+)
+```
+
+- **From birth.**
+  About `{r} percent_past_eighty`% of the group live past age 80.
+- **From age 65.**
+  The chance is higher for someone who has already reached 65,
+  since the people who died earlier no longer count:
+
+$$
+\ba
+&\condPr{T > 80}{T > 65} \\
+&= \frac{\Pr(T > 80, T > 65)}{\Pr(T > 65)}
+&& \text{(definition)} \\
+&= \frac{\Pr(T > 80)}{\Pr(T > 65)}
+&& \text{(80 exceeds 65)} \\
+&= \frac{\surv(80)}{\surv(65)}
+&& \text{(survival)}
+\ea
+$$ {#eq-surv-life-table-conditional}
+
+So about `{r} percent_given`% of those who live past 65 also live past 80.
+
+@fig-surv-life-table shows the whole function.
+It falls slowly until about age 60 and then steeply.
+More than half of the group is alive at age `{r} half_age`,
+and less than half at age `{r} half_age + 1`.
+
+::: {#fig-surv-life-table}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: >-
+#|   A curve of the proportion still alive against age, from 0 to 100 years.
+#|   The curve starts at 1, stays above 0.85 until age 60,
+#|   and then falls steeply to almost 0 at age 100.
+#|   Dots mark about 0.82 at age 65 and 0.55 at age 80.
+import matplotlib.pyplot as plt
+
+marked_ages = [65, 80]
+fig, axes = plt.subplots(figsize=(7, 4), layout="constrained")
+curve = axes.plot(survival.index, survival, color="black")
+marked = survival[marked_ages]
+dots = axes.plot(marked, "o", color="firebrick")
+x_label = axes.set_xlabel("Age, t (years)")
+y_label = axes.set_ylabel("Proportion alive, S(t)")
+limits = axes.axis([0, 100, 0, 1.02])
+plt.show()
+```
+
+#### R
+
+```{r}
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: >-
+#|   A curve of the proportion still alive against age, from 0 to 100 years.
+#|   The curve starts at 1, stays above 0.85 until age 60,
+#|   and then falls steeply to almost 0 at age 100.
+#|   Dots mark about 0.82 at age 65 and 0.55 at age 80.
+marked <- dplyr::filter(survival, age %in% c(65, 80))
+age_limits <- c(0, 100)
+alive_limits <- c(0, 1.02)
+age_label <- "Age, t (years)"
+alive_label <- "Proportion alive, S(t)"
+survival |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = age,
+    y = alive
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(
+    data = marked,
+    color = "firebrick",
+    size = 2.5
+  ) +
+  ggplot2::coord_cartesian(
+    xlim = age_limits,
+    ylim = alive_limits,
+    expand = FALSE
+  ) +
+  ggplot2::xlab(age_label) +
+  ggplot2::ylab(alive_label) +
+  ggplot2::theme_bw()
+```
+
+:::
+
+[Survival function](#def-surv-fn) of the age at death,
+from the 2022 life table of the United States.
+The dots are at ages 65 and 80.
+
+:::
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: T and t are the letters of the survival function's definition, which this example applies -->
