@@ -1,0 +1,8 @@
+::: remark
+
+While some sources treat "stochastic" and "random" as practically synonymous,
+a common convention is to use "random" for variables and events,
+and "stochastic" for processes,
+especially to highlight temporal or spatial structure in the modeling.
+
+:::

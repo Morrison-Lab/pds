@@ -1,0 +1,10 @@
+::: {.remark .notes}
+
+The model is probabilistic because of its error distribution,
+not because of the method used to fit it.
+The same model is probabilistic whether its parameters are estimated
+by maximum likelihood or by Bayesian inference.
+Bayesian inference additionally assigns a probability distribution to the parameters themselves,
+which makes the inference method probabilistic too.
+
+:::

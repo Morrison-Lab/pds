@@ -1,138 +1,37 @@
 
-::: remark
-
-The terms "stochastic", "probabilistic", and "random" are frequently used in statistics and probability theory,
-often interchangeably in everyday conversation,
-but they carry nuanced technical distinctions.
-
-:::
+{{< include /pds/_subfiles/_rem-three-terms-intro.qmd >}}
 
 {{< slidebreak >}}
 
 ### Key distinction: modeling approach vs. phenomena
 
-::: remark
-
-As noted in [Wikipedia](https://en.wikipedia.org/wiki/Stochastic):
-
-> _Stochasticity_ and _randomness_ are technically distinct concepts:
-> the former refers to a modeling approach,
-> while the latter describes phenomena;
-> in everyday conversation these terms are often used interchangeably.
-
-:::
+{{< include /pds/_subfiles/_rem-stochasticity-vs-randomness.qmd >}}
 
 []{#definitions}
 
 {{< slidebreak >}}
 
-:::{#def-random}
-#### Random
+{{< include /pds/_subfiles/_def-random.qmd >}}
 
-Something is **random** when it occurs by chance,
-without a deterministic pattern:
-its outcome cannot be predicted precisely,
-only probabilistically.
-It is the most general of the three terms,
-used to describe variables or occurrences rather than whole processes or modeling approaches.
-
-:::
-
-::: {.remark .notes}
-
-The term "random" is sometimes used as shorthand for a uniform distribution
-(especially the discrete uniform distribution),
-but it can refer to any probability distribution.
-
-:::
+{{< include /pds/_subfiles/_rem-random-shorthand.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-random}
-#### A random variable
-
-The result of a single die roll is random:
-it cannot be predicted with certainty,
-only described by the probability $1/6$ for each face.
-We speak of a "random variable" and a "random event" for exactly this kind of single outcome.
-
-:::
+{{< include /pds/_subfiles/_exm-random.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-stochastic-process}
-#### Stochastic process (random process)
-
-A **stochastic process** is a collection of random variables indexed by a set,
-most often a set of times or locations.
-In probability theory,
-"stochastic process" and "**random process**" are synonyms
-[@Adler2009random; @Stirzaker2005probability; @Kallenberg2002foundations].
-
-:::
-
-::: {#rem-stochastic-process-word}
-#### The word "stochastic"
-
-The word "stochastic" comes from the Greek $\sigma\tau\acute{o}\chi o\varsigma$ (_st&oacute;khos_),
-meaning "aim" or "guess"
-(see [etymology](https://www.etymonline.com/search?q=stochastic)).
-The term is almost always used for processes or systems evolving in time or space under uncertain rules,
-rather than for a single variable or event.
-
-:::
+{{< include /pds/_subfiles/_rem-stochastic-process-word.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-stochastic-process}
-#### Stock price evolution
-
-The sequence of a stock's daily closing prices is a stochastic process:
-a random variable (the price) indexed by a set (the trading days).
-
-:::
+{{< include /pds/_subfiles/_def-probabilistic.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-probabilistic}
-#### Probabilistic
+{{< include /pds/_subfiles/_exm-probabilistic.qmd >}}
 
-A model, method, or line of reasoning is **probabilistic**
-when it explicitly involves probability theory:
-it assigns probabilities to events or outcomes,
-and focuses on quantifying and reasoning about uncertainty
-based on known or estimated distributions.
-While every stochastic model is probabilistic (since it uses probabilities),
-not every probabilistic model needs to describe a process evolving in time.
-
-:::
-
-{{< slidebreak >}}
-
-:::{#exm-probabilistic}
-#### A linear regression model
-
-A linear regression model with Gaussian errors,
-$Y = \coef{0} + \coef{1} x + \noise$ with $\noise \sim \ndist{0, \ss}$,
-is probabilistic:
-for each value of the covariate $x$,
-it assigns a probability distribution to the outcome $Y$.
-It is not a stochastic process,
-because it describes the outcome at a given covariate value
-rather than a process evolving in time.
-
-:::
-
-::: {.remark .notes}
-
-The model is probabilistic because of its error distribution,
-not because of the method used to fit it.
-The same model is probabilistic whether its parameters are estimated
-by maximum likelihood or by Bayesian inference.
-Bayesian inference additionally assigns a probability distribution to the parameters themselves,
-which makes the inference method probabilistic too.
-
-:::
+{{< include /pds/_subfiles/_rem-probabilistic-method.qmd >}}
 
 {{< slidebreak >}}
 
@@ -141,29 +40,15 @@ which makes the inference method probabilistic too.
 | Term          | What it describes                | Typical use                        | Example                            |
 |---------------|----------------------------------|------------------------------------|------------------------------------|
 | Random        | Single variable or event         | Random variable, random outcome    | Coin toss, die roll                |
-| Stochastic    | System or process in time/space  | Stochastic process                 | Stock price evolution, Markov chain |
+| Stochastic    | System or process over times or locations | [Stochastic process](#def-stochastic-process) <!-- check-forward-crossrefs: allow: this page compares three words, and a later page defines this term --> | Stock price evolution, Markov chain |
 | Probabilistic | Approach/model using probability | Probabilistic model/reasoning      | Regression model, Bayesian inference |
 
 : Comparison of "random", "stochastic", and "probabilistic" {#tbl-random-stochastic-probabilistic}
 
-::: remark
-
-While some sources treat "stochastic" and "random" as practically synonymous,
-a common convention is to use "random" for variables and events,
-and "stochastic" for processes,
-especially to highlight temporal or spatial structure in the modeling.
-
-:::
+{{< include /pds/_subfiles/_rem-random-stochastic-convention.qmd >}}
 
 {{< slidebreak >}}
 
 ### Additional resources
 
-::: remark
-
-- [Wikipedia: Stochastic](https://en.wikipedia.org/wiki/Stochastic)
-- [Wikipedia: Stochastic process](https://en.wikipedia.org/wiki/Stochastic_process)
-- [Mathematics Stack Exchange: What's the difference between stochastic and random?](https://math.stackexchange.com/questions/114373/whats-the-difference-between-stochastic-and-random)
-- [Cross Validated: Probability model vs statistical model vs stochastic model](https://stats.stackexchange.com/questions/421462/probability-model-vs-statistical-model-vs-stochastic-model)
-
-:::
+{{< include /pds/_subfiles/_rem-stochastic-resources.qmd >}}

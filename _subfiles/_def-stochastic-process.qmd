@@ -1,0 +1,19 @@
+:::{#def-stochastic-process}
+#### Stochastic process, random process
+
+A **stochastic process**, also called a **random process**,
+is a [function](@mcs:def-function) that assigns a [random variable](#def-random-variable) $\Rvar_\tidx$
+to each [element](@mcs:def-element) $\tidx$ of a [set](@mcs:def-set) $\procidx$
+[@Adler2009random;
+@Stirzaker2005probability;
+@Kallenberg2002foundations;
+@wiktionary_stochastic_process;
+@wiktionary_random_process]:
+
+$$
+\Rvar \eqdef \paren{\Rvar_\tidx}_{\tidx \in \procidx}.
+$$ {#eq-def-stochastic-process}
+
+The elements of $\procidx$ are most often times or locations.
+
+:::

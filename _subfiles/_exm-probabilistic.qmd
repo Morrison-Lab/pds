@@ -1,0 +1,24 @@
+:::{#exm-probabilistic}
+#### A linear regression model
+
+A linear regression model with [Gaussian](#def-normal) errors is [probabilistic](#def-probabilistic): <!-- check-forward-crossrefs: allow: this page compares three words, and a later page defines this term -->
+
+$$
+\Outvar = \coef{0} + \coef{1} \predvar + \noise,
+\qquad
+\noise \sim \ndist{0, \ss}.
+$$ {#eq-probabilistic-regression}
+
+Let $\predvar$ be the weight of a car and $\Outvar$ its fuel economy.
+For each weight,
+the model assigns a [probability distribution](#def-distribution) to the fuel economy. <!-- check-forward-crossrefs: allow: this page compares three words, and a later page defines this term -->
+@fig-probabilistic-regression shows three of them
+for the cars in the [Auto data](data/auto.csv).
+
+{{< include /pds/_subfiles/_fig-probabilistic-regression.qmd >}}
+
+The model is not a [stochastic process](#def-stochastic-process), <!-- check-forward-crossrefs: allow: this page compares three words, and a later page defines this term -->
+because it describes the fuel economy at a given weight
+rather than a process evolving in time.
+
+:::

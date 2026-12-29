@@ -10,6 +10,12 @@ format:
     output-file: notation.docx
 ---
 
+```{r}
+#| include: false
+python_packages <- c("matplotlib", "numpy", "pandas")
+reticulate::py_require(python_packages)
+```
+
 {{< include pds/_notation.qmd >}}
 
 # Stochastic vs. probabilistic vs. random {#sec-stochastic-probabilistic-random}

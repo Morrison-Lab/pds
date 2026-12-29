@@ -1,0 +1,11 @@
+:::{#def-random}
+#### Random
+
+Something is **random** when it occurs by chance,
+without a deterministic pattern:
+its outcome cannot be predicted precisely,
+only probabilistically.
+It is the most general of the three terms,
+used to describe variables or occurrences rather than whole processes or modeling approaches.
+
+:::
