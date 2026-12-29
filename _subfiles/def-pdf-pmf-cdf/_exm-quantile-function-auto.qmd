@@ -114,7 +114,6 @@ plt.show()
 
 ```{r}
 #| label: quantile-function-auto-r
-#| echo: !expr knitr::is_html_output()
 #| code-fold: true
 #| fig-alt: >-
 #|   Flat pieces that rise from 0 at 9 miles per gallon to 1 at about 47,
