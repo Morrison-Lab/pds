@@ -115,6 +115,10 @@
      "title": "Loss and risk"
     },
     {
+     "page": "noise-models",
+     "title": "Additive noise"
+    },
+    {
      "page": "zero-one-loss",
      "title": "Zero-one loss"
     }
@@ -3008,16 +3012,6 @@
    "position": 3
   },
   {
-   "id": "pds/loss-risk#def-additive-noise-decomposition",
-   "site": "pds",
-   "page": "loss-risk",
-   "div": "def-additive-noise-decomposition",
-   "kind": "def",
-   "title": "Additive noise decomposition",
-   "external": false,
-   "position": 23
-  },
-  {
    "id": "pds/loss-risk#def-input",
    "site": "pds",
    "page": "loss-risk",
@@ -3158,16 +3152,6 @@
    "position": 11
   },
   {
-   "id": "pds/loss-risk#prp-prediction-error-gap",
-   "site": "pds",
-   "page": "loss-risk",
-   "div": "prp-prediction-error-gap",
-   "kind": "prp",
-   "title": "A prediction function's error is its gap from the conditional mean plus the noise",
-   "external": false,
-   "position": 24
-  },
-  {
    "id": "pds/loss-risk#prp-reducible-risk-zero",
    "site": "pds",
    "page": "loss-risk",
@@ -3208,26 +3192,6 @@
    "position": 16
   },
   {
-   "id": "pds/loss-risk#thm-noise-distribution-shift",
-   "site": "pds",
-   "page": "loss-risk",
-   "div": "thm-noise-distribution-shift",
-   "kind": "thm",
-   "title": "The noise's conditional distribution is the outcome's, shifted by the mean",
-   "external": false,
-   "position": 25
-  },
-  {
-   "id": "pds/loss-risk#thm-noise-second-moment",
-   "site": "pds",
-   "page": "loss-risk",
-   "div": "thm-noise-second-moment",
-   "kind": "thm",
-   "title": "The second moment of mean-zero noise",
-   "external": false,
-   "position": 26
-  },
-  {
    "id": "pds/loss-risk#thm-risk-decomposition",
    "site": "pds",
    "page": "loss-risk",
@@ -3236,16 +3200,6 @@
    "title": "Squared-error risk decomposition",
    "external": false,
    "position": 13
-  },
-  {
-   "id": "pds/loss-risk#thm-second-moment-noise-sum",
-   "site": "pds",
-   "page": "loss-risk",
-   "div": "thm-second-moment-noise-sum",
-   "kind": "thm",
-   "title": "The second moment of independent noise plus a random variable",
-   "external": false,
-   "position": 27
   },
   {
    "id": "pds/matrix-gaussian#def-matrix-gaussian",
@@ -3446,6 +3400,56 @@
    "title": "The mean and variance of the multivariate normal distribution",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "pds/noise-models#def-additive-noise-decomposition",
+   "site": "pds",
+   "page": "noise-models",
+   "div": "def-additive-noise-decomposition",
+   "kind": "def",
+   "title": "Additive noise decomposition",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/noise-models#prp-prediction-error-gap",
+   "site": "pds",
+   "page": "noise-models",
+   "div": "prp-prediction-error-gap",
+   "kind": "prp",
+   "title": "A prediction function's error is its gap from the conditional mean plus the noise",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/noise-models#thm-noise-distribution-shift",
+   "site": "pds",
+   "page": "noise-models",
+   "div": "thm-noise-distribution-shift",
+   "kind": "thm",
+   "title": "The noise's conditional distribution is the outcome's, shifted by the mean",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/noise-models#thm-noise-second-moment",
+   "site": "pds",
+   "page": "noise-models",
+   "div": "thm-noise-second-moment",
+   "kind": "thm",
+   "title": "The second moment of mean-zero noise",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/noise-models#thm-second-moment-noise-sum",
+   "site": "pds",
+   "page": "noise-models",
+   "div": "thm-second-moment-noise-sum",
+   "kind": "thm",
+   "title": "The second moment of independent noise plus a random variable",
+   "external": false,
+   "position": 4
   },
   {
    "id": "pds/notation#def-probabilistic",
@@ -7098,14 +7102,6 @@
    "pds/loss-risk#def-prediction"
   ],
   [
-   "pds/loss-risk#def-additive-noise-decomposition",
-   "pds/loss-risk#def-outcome"
-  ],
-  [
-   "pds/loss-risk#def-additive-noise-decomposition",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
    "pds/loss-risk#def-input",
    "pds/loss-risk#def-outcome"
   ],
@@ -7234,18 +7230,6 @@
    "pds/loss-risk#def-prediction-function"
   ],
   [
-   "pds/loss-risk#prp-prediction-error-gap",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/loss-risk#prp-prediction-error-gap",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/loss-risk#prp-prediction-error-gap",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
    "pds/loss-risk#prp-reducible-risk-zero",
    "pds/expectation#def-expectation"
   ],
@@ -7318,34 +7302,6 @@
    "pds/variance-covariance#def-cond-variance"
   ],
   [
-   "pds/loss-risk#thm-noise-distribution-shift",
-   "pds/joint-conditional#def-cond-distribution"
-  ],
-  [
-   "pds/loss-risk#thm-noise-distribution-shift",
-   "pds/loss-risk#def-outcome"
-  ],
-  [
-   "pds/loss-risk#thm-noise-distribution-shift",
-   "pds/probability-basics#def-event"
-  ],
-  [
-   "pds/loss-risk#thm-noise-distribution-shift",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/loss-risk#thm-noise-distribution-shift",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/loss-risk#thm-noise-second-moment",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/loss-risk#thm-noise-second-moment",
-   "pds/variance-covariance#thm-variance"
-  ],
-  [
    "pds/loss-risk#thm-risk-decomposition",
    "pds/expectation#thm-linearity-expectation"
   ],
@@ -7364,34 +7320,6 @@
   [
    "pds/loss-risk#thm-risk-decomposition",
    "pds/loss-risk#lem-prediction-error-split"
-  ],
-  [
-   "pds/loss-risk#thm-second-moment-noise-sum",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/loss-risk#thm-second-moment-noise-sum",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/loss-risk#thm-second-moment-noise-sum",
-   "pds/expectation#thm-linearity-expectation"
-  ],
-  [
-   "pds/loss-risk#thm-second-moment-noise-sum",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "pds/loss-risk#thm-second-moment-noise-sum",
-   "pds/loss-risk#thm-noise-second-moment"
-  ],
-  [
-   "pds/loss-risk#thm-second-moment-noise-sum",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/loss-risk#thm-second-moment-noise-sum",
-   "pds/variance-covariance#thm-variance"
   ],
   [
    "pds/matrix-gaussian#def-matrix-gaussian",
@@ -7788,6 +7716,74 @@
   [
    "pds/multivariate-gaussian#thm-mvn-moments",
    "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "pds/noise-models#def-additive-noise-decomposition",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/noise-models#prp-prediction-error-gap",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/noise-models#prp-prediction-error-gap",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/noise-models#prp-prediction-error-gap",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/noise-models#thm-noise-distribution-shift",
+   "pds/joint-conditional#def-cond-distribution"
+  ],
+  [
+   "pds/noise-models#thm-noise-distribution-shift",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/noise-models#thm-noise-distribution-shift",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/noise-models#thm-noise-distribution-shift",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/noise-models#thm-noise-second-moment",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/noise-models#thm-noise-second-moment",
+   "pds/variance-covariance#thm-variance"
+  ],
+  [
+   "pds/noise-models#thm-second-moment-noise-sum",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "pds/noise-models#thm-second-moment-noise-sum",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/noise-models#thm-second-moment-noise-sum",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
+   "pds/noise-models#thm-second-moment-noise-sum",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "pds/noise-models#thm-second-moment-noise-sum",
+   "pds/noise-models#thm-noise-second-moment"
+  ],
+  [
+   "pds/noise-models#thm-second-moment-noise-sum",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/noise-models#thm-second-moment-noise-sum",
+   "pds/variance-covariance#thm-variance"
   ],
   [
    "pds/point-masses#def-point-mass",

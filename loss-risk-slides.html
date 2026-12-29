@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 18:02:16 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 18:29:06 (PST)</p>
 </section><section id="sec-loss-risk" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Loss, risk, and the best predictor</h2>
 
@@ -376,7 +376,10 @@
 <p><span class="proof-title"><em>Remark 1</em> (A prediction from a random input is random). </span>When no covariate or feature is available, a prediction is a single number <span class="math inline">\(\hat y\)</span> (such as a constant <span class="math inline">\(c\)</span>). When an informative random variable <span class="math inline">\(X\)</span> is observed, a prediction is a function <span class="math inline">\(g(X)\)</span>, which is itself a random variable because <span class="math inline">\(X\)</span> is random.</p>
 </div>
 </section><section class="slide level2"><div id="def-loss-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Loss function)</strong></span> A <strong>loss function</strong> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(L\)</span> from <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair">pairs</a> <span class="math inline">\((y, \hat{y})\)</span> of an <a href="./random-variables.html#def-realization">observed value</a> <span class="math inline">\(y\in \mathfrak{Y}\)</span> of the <a href="./random-variables.html#def-random-variable">random variable</a> being predicted and a <a href="#/def-prediction">prediction</a> <span class="math inline">\(\hat{y}\in \hat{\mathfrak{Y}}\)</span> of it, to <span class="math inline">\([0, \infty)\)</span>, where <span class="math inline">\(\mathfrak{Y}\)</span> is the set of possible values of the random variable and <span class="math inline">\(\hat{\mathfrak{Y}}\)</span> is the set of possible predictions, whose <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value">value</a> <span class="math inline">\({L\mathopen{}\left(y, \hat{y}\right)\mathclose{}}\)</span> is the cost of <a href="#/def-prediction">predicting</a> <span class="math inline">\(\hat{y}\)</span> when the observed value is <span class="math inline">\(y\)</span> <span class="citation" data-cites="wikipedia_loss_function wiktionary_loss_function"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Loss function)</strong></span> A <strong>loss function</strong> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(L\)</span> from <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair">pairs</a> <span class="math inline">\((y, \hat{y})\)</span> of an <a href="./random-variables.html#def-realization">observed value</a> <span class="math inline">\(y\in \mathfrak{Y}\)</span> of the <a href="./random-variables.html#def-random-variable">random variable</a> being predicted and a <a href="#/def-prediction">prediction</a> <span class="math inline">\(\hat{y}\in \hat{\mathfrak{Y}}\)</span> of it, to <span class="math inline">\([0, \infty)\)</span>, where <span class="math inline">\(\mathfrak{Y}\)</span> is the set of possible values of the random variable and <span class="math inline">\(\hat{\mathfrak{Y}}\)</span> is the set of possible predictions, whose <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value">value</a> <span class="math inline">\({L\mathopen{}\left(y, \hat{y}\right)\mathclose{}}\)</span> is the cost of <a href="#/def-prediction">predicting</a> <span class="math inline">\(\hat{y}\)</span> when the observed value is <span class="math inline">\(y\)</span> <span class="citation" data-cites="wikipedia_loss_function wiktionary_loss_function"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>:</p>
+<p><span id="eq-def-loss-function"><span class="math display">\[
+L: \mathfrak{Y}\times \hat{\mathfrak{Y}}\to [0, \infty)
+\tag{1}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-loss-function" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (A loss function that charges more for overpredicting)</strong></span> Let <span class="math inline">\(L(y, \hat y)\)</span> cost <span class="math inline">\(2\)</span> per unit of overprediction and <span class="math inline">\(1\)</span> per unit of underprediction:</p>
@@ -607,13 +610,19 @@ y - \hat y&amp; \text{if } \hat y\le y.
 <p><span class="theorem-title"><strong>Example 7 (The input in the best-predictor exercise)</strong></span> In <a href="#/exr-best-predictor" class="quarto-xref">Exercise&nbsp;2</a>, the input <span class="math inline">\(X\)</span> takes the values <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, each with probability <span class="math inline">\(0.5\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-prediction-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Prediction function)</strong></span> A <strong>prediction function</strong> <span class="math inline">\(m\)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> that takes a value <span class="math inline">\(x\)</span> of the <a href="#/def-input">input</a> and returns a <a href="#/def-prediction">prediction</a> <span class="math inline">\({m\mathopen{}\left(x\right)\mathclose{}}\)</span> of the <a href="#/def-outcome">outcome</a>.</p>
+<p><span class="theorem-title"><strong>Definition 8 (Prediction function)</strong></span> A <strong>prediction function</strong> <span class="math inline">\(m\)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> that takes a value <span class="math inline">\(x\)</span> of the <a href="#/def-input">input</a> and returns a <a href="#/def-prediction">prediction</a> <span class="math inline">\(\hat{y}\)</span> of the <a href="#/def-outcome">outcome</a>:</p>
+<p><span id="eq-def-prediction-function"><span class="math display">\[
+\hat{y}= {m\mathopen{}\left(x\right)\mathclose{}}
+\tag{2}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-prediction-function" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (A constant prediction function)</strong></span> In <a href="#/exr-best-predictor" class="quarto-xref">Exercise&nbsp;2</a>, the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(m_1\mathopen{}\left(x\right)\mathclose{} = 3\)</span> is a <a href="#/def-prediction-function">prediction function</a>: it returns the <a href="#/def-prediction">prediction</a> <span class="math inline">\(3\)</span> for every value of the <a href="#/def-input">input</a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-new-observation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (New observation)</strong></span> A <strong>new observation</strong> is an <a href="#/def-input">input</a> and <a href="#/def-outcome">outcome</a> pair <span class="math inline">\((X, Y)\)</span> with the same <a href="./joint-conditional.html#def-joint-distribution">joint distribution</a> as the observations used to choose the prediction, <a href="./independence.html#def-indpt">statistically independent</a> of them, whose input is observed and whose outcome is not yet observed.</p>
+<p><span class="theorem-title"><strong>Definition 9 (New observation)</strong></span> A <strong>new observation</strong> is an <a href="#/def-input">input</a> and <a href="#/def-outcome">outcome</a> pair <span class="math inline">\((X, Y)\)</span> with the same <a href="./joint-conditional.html#def-joint-distribution">joint distribution</a> as the observations used to choose the prediction, <a href="./independence.html#def-indpt">statistically independent</a> of them, whose input is observed and whose outcome is not yet observed. When the observations used to choose the prediction are <span class="math inline">\((X_1, Y_1), \ldots, (X_{n}, Y_{n})\)</span>, having the same joint distribution is the condition that, for every observation <span class="math inline">\(i\in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}\)</span> and every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> <span class="math inline">\(A\)</span> of <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair" class="cross-site-xref">pairs</a> of values:</p>
+<p><span id="eq-def-new-observation"><span class="math display">\[
+{\Pr\mathopen{}\left((X, Y) \in A\right)\mathclose{}} = {\Pr\mathopen{}\left((X_{i}, Y_{i}) \in A\right)\mathclose{}}
+\tag{3}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-new-observation" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (A new observation in the best-predictor exercise)</strong></span> In <a href="#/exr-best-predictor" class="quarto-xref">Exercise&nbsp;2</a>, suppose the new observation <span class="math inline">\((X, Y)\)</span> satisfies the suppositions of its <a href="#/def-new-observation">definition</a>, with the joint distribution given in the exercise as the population it is drawn from. Suppose also that its input is observed to be <span class="math inline">\(X= 1\)</span>. Then its unobserved outcome is <span class="math inline">\(4\)</span> or <span class="math inline">\(6\)</span> with equal probability, and a <a href="#/def-prediction">prediction</a> of <span class="math inline">\(5\)</span> is a guess for that outcome.</p>
@@ -759,7 +768,7 @@ y - \hat y&amp; \text{if } \hat y\le y.
 <p><span class="theorem-title"><strong>Theorem 3 (The residual risk is the expected conditional variance)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be as in <a href="#/thm-best-predictor" class="quarto-xref">Theorem&nbsp;2</a>. Then the <a href="#/def-irreducible-risk">residual risk</a> is the <a href="./expectation.html#def-expectation">expectation of</a> the <a href="./variance-covariance.html#def-cond-variance">conditional variance</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span>:</p>
 <p><span id="eq-irreducible-risk-cond-variance"><span class="math display">\[
 {R\mathopen{}\left(\mu\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}.
-\tag{1}\]</span></span></p>
+\tag{4}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eqn-19ce92b2" class="equation-anchor-auto"><span class="math display">\[
@@ -938,7 +947,7 @@ Z &amp;\ge a \cdot\text{1}_{Z \ge a}
 <p><span class="theorem-title"><strong>Theorem 4 (Expected squared error of a constant prediction)</strong></span> Let <span class="math inline">\(Y\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> with <a href="./expectation.html#def-expectation">mean</a> <span class="math inline">\(\mu\)</span> and finite <a href="./variance-covariance.html#def-variance">variance</a>. <!-- check-term-links: allow: "finite" describes the variance and has no definition to link --> Then for every number <span class="math inline">\(c\)</span>,</p>
 <p><span id="eq-constant-prediction-decompose"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}.
-\tag{2}\]</span></span></p>
+\tag{5}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Add and subtract <span class="math inline">\(\mu\)</span> inside the square, expand it, and take the <a href="./expectation.html#def-expectation">expectation</a> <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-term">term</a> by term:</p>
@@ -972,13 +981,13 @@ Z &amp;\ge a \cdot\text{1}_{Z \ge a}
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>In <a href="#/eq-constant-prediction-decompose" class="quarto-xref">Equation&nbsp;2</a>, ask which term depends on <span class="math inline">\(c\)</span>, and when a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a> is smallest.</p>
+<p>In <a href="#/eq-constant-prediction-decompose" class="quarto-xref">Equation&nbsp;5</a>, ask which term depends on <span class="math inline">\(c\)</span>, and when a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a> is smallest.</p>
 </div>
 </div>
 </div>
 </div>
 </section><section class="slide level2"><div id="sol-best-constant" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>In <a href="#/eq-constant-prediction-decompose" class="quarto-xref">Equation&nbsp;2</a>, the first term, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span>, does not depend on <span class="math inline">\(c\)</span>. The second term, <span class="math inline">\({\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\)</span>, is a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a>, so it is never negative, and it is zero exactly when <span class="math inline">\(c = \mu\)</span>. So</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span>In <a href="#/eq-constant-prediction-decompose" class="quarto-xref">Equation&nbsp;5</a>, the first term, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span>, does not depend on <span class="math inline">\(c\)</span>. The second term, <span class="math inline">\({\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\)</span>, is a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a>, so it is never negative, and it is zero exactly when <span class="math inline">\(c = \mu\)</span>. So</p>
 <p><span id="eqn-f123a18c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 c &amp;= \mu\\
@@ -999,7 +1008,7 @@ c &amp;= \mu\\
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>Use <a href="#/eq-constant-prediction-decompose" class="quarto-xref">Equation&nbsp;2</a> and your answer to <a href="#/exr-best-constant" class="quarto-xref">Exercise&nbsp;5</a>.</p>
+<p>Use <a href="#/eq-constant-prediction-decompose" class="quarto-xref">Equation&nbsp;5</a> and your answer to <a href="#/exr-best-constant" class="quarto-xref">Exercise&nbsp;5</a>.</p>
 </div>
 </div>
 </div>
@@ -1018,10 +1027,10 @@ c &amp;= \mu\\
 <p>where <span class="math inline">\(\arg \min\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin">set of minimizers</a>.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>In <a href="#/eq-constant-prediction-decompose" class="quarto-xref">Equation&nbsp;2</a> the first term, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span>, does not depend on <span class="math inline">\(c\)</span>. The second term, <span class="math inline">\({\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\)</span>, is a square, so it is never negative, and it is zero exactly when <span class="math inline">\(c = \mu\)</span>. So <span class="math inline">\(c = \mu\)</span> minimizes the expected squared error and no other number does, and at <span class="math inline">\(c = \mu\)</span> the expected squared error is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>In <a href="#/eq-constant-prediction-decompose" class="quarto-xref">Equation&nbsp;5</a> the first term, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span>, does not depend on <span class="math inline">\(c\)</span>. The second term, <span class="math inline">\({\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\)</span>, is a square, so it is never negative, and it is zero exactly when <span class="math inline">\(c = \mu\)</span>. So <span class="math inline">\(c = \mu\)</span> minimizes the expected squared error and no other number does, and at <span class="math inline">\(c = \mu\)</span> the expected squared error is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-best-constant-auto" class="theorem example">
-<p><span class="theorem-title"><strong>Example 21 (The best constant prediction of fuel economy)</strong></span> Take the 392 cars in the Auto data <a href="./limit-theorems.html#exm-clt-auto">described on the limit theorems page</a> as the whole population, and predict the fuel economy (<code>mpg</code>) of a car drawn at random with one number <span class="math inline">\(c\)</span>. The code below computes the expected squared error of three constants, and sets each beside the right side of <a href="#/eq-constant-prediction-decompose" class="quarto-xref">Equation&nbsp;2</a>.</p>
+<p><span class="theorem-title"><strong>Example 21 (The best constant prediction of fuel economy)</strong></span> Take the 392 cars in the Auto data <a href="./limit-theorems.html#exm-clt-auto">described on the limit theorems page</a> as the whole population, and predict the fuel economy (<code>mpg</code>) of a car drawn at random with one number <span class="math inline">\(c\)</span>. The code below computes the expected squared error of three constants, and sets each beside the right side of <a href="#/eq-constant-prediction-decompose" class="quarto-xref">Equation&nbsp;5</a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb1-2"><a aria-label="2"></a>mpg <span class="ot">&lt;-</span> auto<span class="sc">$</span>mpg</span>
@@ -1162,252 +1171,6 @@ Figure&nbsp;1: Expected squared error of a constant prediction c of fuel economy
 </div>
 <p>The search ends at 23.446, the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">mean</a> of <code>mpg</code>, and the smallest value it finds is 60.763, the <a href="./variance-covariance.html#def-variance">variance</a> of <code>mpg</code> over these cars. This matches <a href="#/cor-best-constant" class="quarto-xref">Corollary&nbsp;3</a>: the best <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function">constant</a> under <a href="#/def-squared-error-loss">squared error</a> is the <a href="./expectation.html#def-expectation">mean</a>, and its <a href="#/def-squared-error-risk">expected squared error</a> is the variance.</p>
 </div>
-</section><section id="sec-bias-variance-prediction" class="slide level2" data-number="3"><h2>
-<span class="header-section-number">3</span> Independent noise plus a random variable</h2>
-</section><section class="slide level2"><!-- The bias-variance decomposition of prediction error moved to the sds notes, which define
-     training data and estimation; this section keeps the plain-probability result it rests on. --><h3 class="unnumbered" id="sec-noise-model">Additive noise decomposition</h3>
-<div id="def-additive-noise-decomposition" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 14 (Additive noise decomposition)</strong></span> For <a href="./random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(Y\)</span> and <span class="math inline">\(X\)</span>, the <strong>additive noise decomposition</strong> expresses the <a href="#/def-outcome">outcome</a> <span class="math inline">\(Y\)</span> as its <a href="conditional-expectation.html#def-cond-expectation">conditional expectation</a> <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\)</span> given <span class="math inline">\(X\)</span> plus the <a href="./variance-covariance.html#rem-conditional-marginal-noise">conditional noise</a> <span class="math inline">\(\varepsilon= Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\)</span> <span class="citation" data-cites="wikipedia_additive_noise wiktionary_decomposition"><a href="#/references" role="doc-biblioref" onclick="">[6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>:</p>
-<p><span id="eq-additive-noise-decomposition"><span class="math display">\[
-Y= {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} + \varepsilon
-\tag{3}\]</span></span></p>
-</div>
-<div id="exm-additive-noise-decomposition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 23 (Additive noise decomposition for a line)</strong></span> &nbsp;</p>
-<!-- no-figure: one arithmetic check at a single input value -->
-<p>Suppose <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} = 1 + 2X\)</span>. Given <span class="math inline">\(X= 3\)</span>, the <a href="conditional-expectation.html#def-cond-expectation">conditional expectation</a> is <span class="math inline">\(1 + 2 \cdot 3 = 7\)</span>, so an <a href="#/def-outcome">outcome</a> of <span class="math inline">\(Y= 8\)</span> has <a href="./variance-covariance.html#rem-conditional-marginal-noise">noise</a> <span class="math inline">\(\varepsilon= 8 - 7 = 1\)</span>, and <span class="math inline">\(8 = 7 + 1\)</span> is <a href="#/eq-additive-noise-decomposition" class="quarto-xref">Equation&nbsp;3</a> at that outcome.</p>
-</div>
-<p>Because the <a href="variance-covariance.html#rem-conditional-marginal-noise">noise</a> is measured from that <a href="conditional-expectation.html#def-cond-expectation">conditional expectation</a>, it has <a href="./expectation.html#def-expectation">mean</a> zero given every value of <span class="math inline">\(X\)</span> by definition, as <a href="./variance-covariance.html#rem-noise-given-covariate-or-value">the remark on noise given a covariate or value</a> shows. A model assumes something about the noise’s <a href="./variance-covariance.html#def-variance">variance</a> or <a href="./random-variables.html#def-distribution">distribution</a>, such as a constant variance <span class="math inline">\(\sigma^2\)</span>, and never about its mean.</p>
-<div id="prp-prediction-error-gap" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 2 (A prediction function’s error is its gap from the conditional mean plus the noise)</strong></span> Let <span class="math inline">\(Y\)</span> and <span class="math inline">\(X\)</span> be <a href="./random-variables.html#def-random-variable">random variables</a> with <a href="conditional-expectation.html#def-cond-expectation">conditional mean</a> <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}\)</span>, let <span class="math inline">\(\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}\)</span> be the <a href="./variance-covariance.html#rem-conditional-marginal-noise">conditional noise</a> of <span class="math inline">\(Y\)</span>, and let <span class="math inline">\(m\)</span> be any <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> of a value of <span class="math inline">\(X\)</span>. Then the error <span class="math inline">\(Y- {m\mathopen{}\left(X\right)\mathclose{}}\)</span> of <span class="math inline">\(m\)</span> is its gap <span class="math inline">\({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\)</span> from the conditional mean plus the noise:</p>
-<p><span id="eq-prediction-error-gap"><span class="math display">\[
-Y- {m\mathopen{}\left(X\right)\mathclose{}} = {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + \varepsilon
-\tag{4}\]</span></span></p>
-<p>Given <span class="math inline">\(X= x\)</span>, the error has <a href="conditional-expectation.html#def-cond-expectation">conditional expectation</a> <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}} - {m\mathopen{}\left(x\right)\mathclose{}}\)</span>, which is zero for every value <span class="math inline">\(x\)</span> exactly when <span class="math inline">\(m\)</span> is the conditional mean <span class="math inline">\(\mu\)</span>.</p>
-</div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Start from the right side of <a href="#/eq-prediction-error-gap" class="quarto-xref">Equation&nbsp;4</a>. Its <a href="./variance-covariance.html#rem-conditional-marginal-noise">noise</a> is <span class="math inline">\(\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}\)</span> by definition, and each later row <!-- check-term-links: allow: "row" here means a line of an aligned display, not a matrix row --> applies one operation, named at its right end:</p>
-<p><span id="eq-prediction-error-gap-proof"><span class="math display">\[
-\begin{aligned}
-{\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + \varepsilon
-&amp;= {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + {\mathopen{}\left(Y - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} &amp;&amp; \text{(definition of the noise)} \\
-&amp;= {\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}} + Y- {\mu\mathopen{}\left(X\right)\mathclose{}} &amp;&amp; \text{(removing the parentheses)} \\
-&amp;= Y+ {\mu\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}} &amp;&amp; \text{(reordering the terms)} \\
-&amp;= Y+ {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}} &amp;&amp; \text{(grouping the like terms)} \\
-&amp;= Y+ 0 - {m\mathopen{}\left(X\right)\mathclose{}} &amp;&amp; \text{(a quantity minus itself is zero)} \\
-&amp;= Y- {m\mathopen{}\left(X\right)\mathclose{}} &amp;&amp; \text{(adding zero changes nothing)}
-\end{aligned}
-\tag{5}\]</span></span></p>
-<p>The last line is the left side of <a href="#/eq-prediction-error-gap" class="quarto-xref">Equation&nbsp;4</a>.</p>
-<p>Given <span class="math inline">\(X= x\)</span>, the gap <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}} - {m\mathopen{}\left(x\right)\mathclose{}}\)</span> is a constant, so its <a href="./expectation.html#def-expectation">expectation</a> is itself. The <a href="./variance-covariance.html#rem-conditional-marginal-noise">noise</a> has expectation zero given <span class="math inline">\(X= x\)</span> by the remark on <a href="./variance-covariance.html#rem-noise-given-covariate-or-value">noise given a covariate or value</a>. By <a href="conditional-expectation.html#thm-cond-linearity">linearity of conditional expectation</a>, the <a href="./expectation.html#def-expectation">expectation of</a> the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> is the sum of these two expectations, which is <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}} - {m\mathopen{}\left(x\right)\mathclose{}}\)</span>. The gap is zero for every <span class="math inline">\(x\)</span> exactly when <span class="math inline">\({m\mathopen{}\left(x\right)\mathclose{}} = {\mu\mathopen{}\left(x\right)\mathclose{}}\)</span> for every <span class="math inline">\(x\)</span>.</p>
-</div>
-<div id="exm-prediction-error-gap" class="theorem example">
-<p><span class="theorem-title"><strong>Example 24 (A line through the origin has error with a nonzero mean)</strong></span> &nbsp;</p>
-<!-- no-figure: one arithmetic check at a single input value -->
-<p>Suppose <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}} = 1 + 2x\)</span> and <span class="math inline">\({m\mathopen{}\left(x\right)\mathclose{}} = 2x\)</span>. Given <span class="math inline">\(X= 3\)</span>, the <a href="conditional-expectation.html#def-cond-expectation">conditional mean</a> is <span class="math inline">\(1 + 2 \cdot 3 = 7\)</span> and the <a href="#/def-prediction">prediction</a> is <span class="math inline">\(2 \cdot 3 = 6\)</span>, so the gap is <span class="math inline">\(7 - 6 = 1\)</span>. An <a href="#/def-outcome">outcome</a> of <span class="math inline">\(Y= 8\)</span> has error <span class="math inline">\(8 - 6 = 2\)</span>, which is the gap <span class="math inline">\(1\)</span> plus the <a href="./variance-covariance.html#rem-conditional-marginal-noise">noise</a> <span class="math inline">\(8 - 7 = 1\)</span>, as <a href="#/eq-prediction-error-gap" class="quarto-xref">Equation&nbsp;4</a> says. The error has mean <span class="math inline">\(1\)</span> given <span class="math inline">\(X= 3\)</span> because <span class="math inline">\(m\)</span> is not the conditional mean.</p>
-</div>
-<p>That the noise has mean zero gives one <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-identity">identity</a>, used repeatedly across statistical modeling and machine learning.</p>
-<div id="rem-mean-zero-restricts-function" class="proof remark">
-<p><span class="proof-title"><em>Remark 8</em> (Requiring mean zero restricts only the function). </span>Suppose an <a href="#/def-outcome">outcome</a> is written as a function of the <a href="#/def-input">input</a> plus a <a href="./random-variables.html#def-random-variable">random</a> term whose mean given the input is not zero, and that mean may depend on the input. That term differs from the <a href="./variance-covariance.html#rem-conditional-marginal-noise">noise</a>. The data identify only the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the function and the term’s mean given the input. That sum is the mean of the outcome given the input. The noise is the <a href="./variance-covariance.html#def-deviation">deviation</a> of the term from its own mean given the input. So requiring mean zero does not change which <a href="./random-variables.html#def-distribution">distributions</a> the data can have. It restricts the model for the function only when the function cannot take the value of the outcome’s mean given the input, as with a regression through the origin, and then the restriction is on the function alone, as <a href="#/exm-prediction-error-gap" class="quarto-xref">Example&nbsp;24</a> shows.</p>
-</div>
-</section><section class="slide level2"><div id="exr-noise-distribution-shift" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (The conditional distribution of the noise)</strong></span> Let <span class="math inline">\(Y\)</span> and <span class="math inline">\(X\)</span> be <a href="./random-variables.html#def-random-variable">random variables</a>, with <a href="conditional-expectation.html#def-cond-expectation">conditional mean</a> <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}\)</span> at each value <span class="math inline">\(x\)</span> of <span class="math inline">\(X\)</span>, and let <span class="math inline">\(\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}\)</span> be the <a href="./variance-covariance.html#rem-conditional-marginal-noise">conditional noise</a> of <span class="math inline">\(Y\)</span>, and fix a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(\varepsilon\)</span>.</p>
-<p>Find <span class="math inline">\({{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}}\)</span> as a <a href="./probability-basics.html#def-conditional-prob">conditional probability</a> about <span class="math inline">\(Y\)</span> alone.</p>
-</div>
-</section><section class="slide level2"><div id="sol-noise-distribution-shift" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>Given <span class="math inline">\(X= x\)</span>, the value <span class="math inline">\({\mu\mathopen{}\left(X\right)\mathclose{}}\)</span> is the constant <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span>. Moving that constant across the inequality turns a statement about the <a href="./variance-covariance.html#rem-conditional-marginal-noise">noise</a> into one about the <a href="#/def-outcome">outcome</a>. <!-- check-term-links: allow: "inequality" is the ordinary word for the comparison inside the event --></p>
-<p><span id="eq-noise-distribution-shift"><span class="math display">\[
-\begin{aligned}
-{{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}}
-&amp;= {{\Pr\mathopen{}\left(Y- {\mu\mathopen{}\left(X\right)\mathclose{}} \le \varepsilon \mid X= x\right)\mathclose{}}}
-&amp;&amp; \text{(definition of the noise)} \\
-&amp;= {{\Pr\mathopen{}\left(Y- {\mu\mathopen{}\left(x\right)\mathclose{}} \le \varepsilon \mid X= x\right)\mathclose{}}}
-&amp;&amp; \text{(given } X= x\text{, } {\mu\mathopen{}\left(X\right)\mathclose{}} = {\mu\mathopen{}\left(x\right)\mathclose{}} \text{)} \\
-&amp;= {{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}
-&amp;&amp; \text{(add } {\mu\mathopen{}\left(x\right)\mathclose{}} \text{ to both sides of the inequality)}
-\end{aligned}
-\tag{6}\]</span></span></p>
-<p>So the noise at <span class="math inline">\(\varepsilon\)</span> has the <a href="./probability-basics.html#def-probability">probability</a> that the <a href="#/def-outcome">outcome</a> has at <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon\)</span>: the noise’s <a href="./joint-conditional.html#def-cond-distribution">conditional distribution</a> is the outcome’s, moved left by <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="thm-noise-distribution-shift" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (The noise’s conditional distribution is the outcome’s, shifted by the mean)</strong></span> Let <span class="math inline">\(Y\)</span> and <span class="math inline">\(X\)</span> be <a href="./random-variables.html#def-random-variable">random variables</a> with <a href="conditional-expectation.html#def-cond-expectation">conditional mean</a> <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}\)</span>, and let <span class="math inline">\(\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}\)</span> be the <a href="./variance-covariance.html#rem-conditional-marginal-noise">conditional noise</a> of <span class="math inline">\(Y\)</span>. Then, given any value <span class="math inline">\(x\)</span> of <span class="math inline">\(X\)</span>, the noise has the same <a href="./joint-conditional.html#def-cond-distribution">conditional distribution</a> as the <a href="#/def-outcome">outcome</a> shifted down by its conditional mean <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span>: the <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\({{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}}\)</span> that the noise is at most a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(\varepsilon\)</span> equals <!-- check-term-links: allow: "equals" here compares probabilities, not matrices --> the probability <span class="math inline">\({{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}\)</span> that the outcome is at most <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon\)</span>,</p>
-<p><span id="eq-noise-shift"><span class="math display">\[
-{{\Pr\mathopen{}\left(\varepsilon\le \varepsilon \mid X= x\right)\mathclose{}}} = {{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon \mid X= x\right)\mathclose{}}}
-\tag{7}\]</span></span></p>
-<p>Reading <a href="#/eq-noise-shift" class="quarto-xref">Equation&nbsp;7</a> from right to left gives the <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse">converse</a>: the outcome’s conditional distribution function at <span class="math inline">\(y\)</span> is the noise’s at <span class="math inline">\(y- {\mu\mathopen{}\left(x\right)\mathclose{}}\)</span>.</p>
-</div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Substituting the definition of the <a href="./variance-covariance.html#rem-conditional-marginal-noise">noise</a>, the <a href="./probability-basics.html#def-event">event</a> <span class="math inline">\(\{\varepsilon\le \varepsilon\}\)</span> is the event <span class="math inline">\(\{Y- {\mu\mathopen{}\left(X\right)\mathclose{}} \le \varepsilon\}\)</span>. Given <span class="math inline">\(X= x\)</span>, <span class="math inline">\({\mu\mathopen{}\left(X\right)\mathclose{}}\)</span> is the constant <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span>. Adding this constant to both sides turns the event into <span class="math inline">\(\{Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon\}\)</span>, which gives <a href="#/eq-noise-shift" class="quarto-xref">Equation&nbsp;7</a>. Each step is an equivalence, so the same steps in reverse prove the <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse">converse</a>, with <span class="math inline">\(y= {\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon\)</span>. These steps are the solution to <a href="#/exr-noise-distribution-shift" class="quarto-xref">Exercise&nbsp;7</a>, worked in <a href="#/sol-noise-distribution-shift" class="quarto-xref">Solution&nbsp;7</a>.</p>
-</div>
-</section><section class="slide level2"><div id="exm-noise-distribution-shift" class="theorem example">
-<p><span class="theorem-title"><strong>Example 25 (A Gaussian outcome has Gaussian noise)</strong></span> Let <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}} = 1 + 2x\)</span>, and suppose that given <span class="math inline">\(X= x\)</span> the <a href="#/def-outcome">outcome</a> <span class="math inline">\(Y\)</span> has the <a href="./random-variables.html#def-normal">Gaussian distribution</a> <span class="math inline">\({\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}\)</span>. By <a href="#/thm-noise-distribution-shift" class="quarto-xref">Theorem&nbsp;5</a>, the <a href="./variance-covariance.html#rem-conditional-marginal-noise">noise</a>’s <a href="./joint-conditional.html#def-cond-distribution">conditional distribution</a> function at <span class="math inline">\(\varepsilon\)</span> is the outcome’s at <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}} + \varepsilon\)</span>, which is the <a href="./random-variables.html#def-normal">standard Gaussian distribution</a> function at <span class="math inline">\(\varepsilon\)</span> for every <span class="math inline">\(x\)</span>. So the noise has the <a href="./random-variables.html#def-normal">standard Gaussian distribution</a> given every value of <span class="math inline">\(X\)</span>. Conversely, if the noise has that <a href="./random-variables.html#def-distribution">distribution</a> given every value of <span class="math inline">\(X\)</span>, then the <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse">converse</a> in <a href="#/thm-noise-distribution-shift" class="quarto-xref">Theorem&nbsp;5</a> says <span class="math inline">\(Y= {\mu\mathopen{}\left(X\right)\mathclose{}} + \varepsilon\)</span> has the distribution <span class="math inline">\({\operatorname{N}\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}}, 1\right)\mathclose{}}\)</span> given <span class="math inline">\(X= x\)</span>, because adding the constant <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span> moves the mean of a <a href="./random-variables.html#def-normal">Gaussian distribution</a> and leaves its <a href="./variance-covariance.html#def-variance">variance</a> unchanged.</p>
-<p>So each assumption implies the other. <a href="#/fig-noise-distribution-shift" class="quarto-xref">Figure&nbsp;2</a> shows the shift.</p>
-<details class="code-fold"><summary>Code: plot the density of the outcome and of the noise at three values of the input</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb5-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb5-3"><a aria-label="3"></a></span>
-<span id="cb5-4"><a aria-label="4"></a>inputs <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>]</span>
-<span id="cb5-5"><a aria-label="5"></a>colors <span class="op">=</span> [<span class="st">"#1f77b4"</span>, <span class="st">"#ff7f0e"</span>, <span class="st">"#2ca02c"</span>]</span>
-<span id="cb5-6"><a aria-label="6"></a>values <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">400</span>)</span>
-<span id="cb5-7"><a aria-label="7"></a></span>
-<span id="cb5-8"><a aria-label="8"></a></span>
-<span id="cb5-9"><a aria-label="9"></a><span class="kw">def</span> normal_density(z):</span>
-<span id="cb5-10"><a aria-label="10"></a>    <span class="cf">return</span> np.exp(<span class="op">-</span>(z<span class="op">**</span><span class="dv">2</span>) <span class="op">/</span> <span class="dv">2</span>) <span class="op">/</span> np.sqrt(<span class="dv">2</span> <span class="op">*</span> np.pi)</span>
-<span id="cb5-11"><a aria-label="11"></a></span>
-<span id="cb5-12"><a aria-label="12"></a></span>
-<span id="cb5-13"><a aria-label="13"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>), sharey<span class="op">=</span><span class="va">True</span>, layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb5-14"><a aria-label="14"></a><span class="cf">for</span> x, color <span class="kw">in</span> <span class="bu">zip</span>(inputs, colors):</span>
-<span id="cb5-15"><a aria-label="15"></a>    mean <span class="op">=</span> <span class="dv">1</span> <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> x</span>
-<span id="cb5-16"><a aria-label="16"></a>    axes[<span class="dv">0</span>].plot(values, normal_density(values <span class="op">-</span> mean), color<span class="op">=</span>color, label<span class="op">=</span><span class="ss">f"x = </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb5-17"><a aria-label="17"></a>    axes[<span class="dv">1</span>].plot(values <span class="op">-</span> mean, normal_density(values <span class="op">-</span> mean), color<span class="op">=</span>color, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
-<span id="cb5-18"><a aria-label="18"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"outcome given x"</span>)</span>
-<span id="cb5-19"><a aria-label="19"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"noise given x"</span>)</span>
-<span id="cb5-20"><a aria-label="20"></a>axes[<span class="dv">0</span>].set_xlabel(<span class="st">"outcome"</span>)</span>
-<span id="cb5-21"><a aria-label="21"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">"noise"</span>)</span>
-<span id="cb5-22"><a aria-label="22"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"density"</span>)</span>
-<span id="cb5-23"><a aria-label="23"></a>axes[<span class="dv">0</span>].legend()</span>
-<span id="cb5-24"><a aria-label="24"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>Code: plot the outcome and noise densities</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>input_values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>)</span>
-<span id="cb6-2"><a aria-label="2"></a>inputs <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> input_values)</span>
-<span id="cb6-3"><a aria-label="3"></a>value_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">8</span>, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
-<span id="cb6-4"><a aria-label="4"></a>grid <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">value =</span> value_seq)</span>
-<span id="cb6-5"><a aria-label="5"></a>curves <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">cross_join</span>(inputs, grid)</span>
-<span id="cb6-6"><a aria-label="6"></a>curves <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(curves, <span class="at">mean =</span> <span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> x, <span class="at">density =</span> <span class="fu">dnorm</span>(value <span class="sc">-</span> mean))</span>
-<span id="cb6-7"><a aria-label="7"></a>outcome_curves <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">transmute</span>(</span>
-<span id="cb6-8"><a aria-label="8"></a>  curves,</span>
-<span id="cb6-9"><a aria-label="9"></a>  <span class="at">x =</span> <span class="fu">factor</span>(x),</span>
-<span id="cb6-10"><a aria-label="10"></a>  <span class="st">`</span><span class="at">outcome or noise</span><span class="st">`</span> <span class="ot">=</span> value,</span>
-<span id="cb6-11"><a aria-label="11"></a>  density,</span>
-<span id="cb6-12"><a aria-label="12"></a>  <span class="at">quantity =</span> <span class="st">"outcome given x"</span></span>
-<span id="cb6-13"><a aria-label="13"></a>)</span>
-<span id="cb6-14"><a aria-label="14"></a>noise_curves <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">transmute</span>(</span>
-<span id="cb6-15"><a aria-label="15"></a>  curves,</span>
-<span id="cb6-16"><a aria-label="16"></a>  <span class="at">x =</span> <span class="fu">factor</span>(x),</span>
-<span id="cb6-17"><a aria-label="17"></a>  <span class="st">`</span><span class="at">outcome or noise</span><span class="st">`</span> <span class="ot">=</span> value <span class="sc">-</span> mean,</span>
-<span id="cb6-18"><a aria-label="18"></a>  density,</span>
-<span id="cb6-19"><a aria-label="19"></a>  <span class="at">quantity =</span> <span class="st">"noise given x"</span></span>
-<span id="cb6-20"><a aria-label="20"></a>)</span>
-<span id="cb6-21"><a aria-label="21"></a>both <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(outcome_curves, noise_curves)</span>
-<span id="cb6-22"><a aria-label="22"></a>quantity_order <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"outcome given x"</span>, <span class="st">"noise given x"</span>)</span>
-<span id="cb6-23"><a aria-label="23"></a>both <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb6-24"><a aria-label="24"></a>  both,</span>
-<span id="cb6-25"><a aria-label="25"></a>  <span class="at">quantity =</span> <span class="fu">factor</span>(quantity, <span class="at">levels =</span> quantity_order)</span>
-<span id="cb6-26"><a aria-label="26"></a>)</span>
-<span id="cb6-27"><a aria-label="27"></a></span>
-<span id="cb6-28"><a aria-label="28"></a>both <span class="sc">|&gt;</span></span>
-<span id="cb6-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb6-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">outcome or noise</span><span class="st">`</span>, <span class="at">y =</span> density, <span class="at">colour =</span> x) <span class="sc">+</span></span>
-<span id="cb6-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb6-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(quantity)) <span class="sc">+</span></span>
-<span id="cb6-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-noise-distribution-shift" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-noise-distribution-shift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: The <a href="./joint-conditional.html#def-cond-distribution">conditional densities</a> of the <a href="#/def-outcome">outcome</a>, and of the <a href="./variance-covariance.html#rem-conditional-marginal-noise">noise</a>, given three values of the <a href="#/def-input">input</a>. Moving each outcome curve left by its <a href="conditional-expectation.html#def-cond-expectation">conditional mean</a> lays it exactly on the noise curve, which is the same for every value of the input.
-</figcaption><div aria-describedby="fig-noise-distribution-shift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="panel-tabset" data-group="language">
-<ul id="tabset-2" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-2-1">Python</a></li>
-<li><a href="#tabset-2-2">R</a></li>
-</ul>
-<div class="tab-content" data-group="language">
-<div id="tabset-2-1">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure><p><a href="loss-risk_files/figure-html/noise-distribution-shift-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The conditional densities of the outcome, and of the noise, given three values of the input. Moving each outcome curve left by its conditional mean lays it exactly on the noise curve, which is the same for every value of the input."><img data-src="loss-risk_files/figure-html/noise-distribution-shift-py-1.png" alt="Two panels side by side. The left panel shows three bell curves of the outcome, centered at 1, 3 and 5, one for each input value 0, 1 and 2. The right panel shows the noise: the same three curves, each moved to be centered at 0, so that they lie exactly on top of one another." width="672"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-<div id="tabset-2-2">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure><p><a href="loss-risk_files/figure-html/noise-distribution-shift-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: The conditional densities of the outcome, and of the noise, given three values of the input. Moving each outcome curve left by its conditional mean lays it exactly on the noise curve, which is the same for every value of the input."><img data-src="loss-risk_files/figure-html/noise-distribution-shift-r-1.png" alt="Two panels side by side. The left panel shows three bell curves of the outcome, centered at 1, 3 and 5, one for each input value 0, 1 and 2. The right panel shows the noise: the same three curves, each moved to be centered at 0, so that they lie exactly on top of one another." width="672"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</section><section class="slide level2"><div id="exr-noise-second-moment" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (The average squared error of pure noise)</strong></span> Let <span class="math inline">\(\varepsilon\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> with <span class="math inline">\(\mathbb{E}[\varepsilon] = 0\)</span> and <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2\)</span>.</p>
-<p>Find <span class="math inline">\(\mathbb{E}[\varepsilon^2]\)</span> in terms of <span class="math inline">\(\sigma^2\)</span>, and say which earlier result you used.</p>
-</div>
-</section><section class="slide level2"><div id="sol-noise-second-moment" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span><a href="./variance-covariance.html#thm-variance">The simplified expression for variance</a> says <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \mathbb{E}[X^2] - (\mathbb{E}[X])^2\)</span> for any <span class="math inline">\(X\)</span>. Taking <span class="math inline">\(X = \varepsilon\)</span> and substituting <span class="math inline">\(\mathbb{E}[\varepsilon] = 0\)</span>,</p>
-<p><span id="eq-noise-second-moment"><span class="math display">\[
-\begin{aligned}
-\mathbb{E}[\varepsilon^2]
-&amp;= {\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} + 0^2 \\
-&amp;= \sigma^2
-\end{aligned}
-\tag{8}\]</span></span></p>
-<p>so for mean-zero <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a> the average squared value <em>is</em> the <a href="./variance-covariance.html#def-variance">variance</a>. <!-- check-term-links: allow: "mean-zero" describes the noise, not a term to link --></p>
-<p>The identity looks slight and does a lot of work. <a href="#/eq-noise-second-moment" class="quarto-xref">Equation&nbsp;8</a> is the step that produces the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error">residual variance</a> term in regression and statistical modeling: it converts a statement about the <em>spread</em> of the noise, which is what a model of the world gives you, into a statement about <em>squared error</em>, which is what the fitting objective measures.</p>
-</div>
-</section><section class="slide level2"><div id="thm-noise-second-moment" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (The second moment of mean-zero noise)</strong></span> Let <span class="math inline">\(\varepsilon\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> with <span class="math inline">\(\mathbb{E}[\varepsilon] = 0\)</span> and <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2\)</span>. Then</p>
-<p><span id="eqn-883a3e9e" class="equation-anchor-auto"><span class="math display">\[\mathbb{E}[\varepsilon^2] = \sigma^2\]</span></span></p>
-</div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-noise-second-moment" class="quarto-xref">Exercise&nbsp;8</a>, worked in <a href="#/sol-noise-second-moment" class="quarto-xref">Solution&nbsp;8</a>. It rearranges <a href="./variance-covariance.html#thm-variance">the simplified expression for variance</a>, using <span class="math inline">\(\mathbb{E}[\varepsilon] = 0\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="thm-second-moment-noise-sum" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (The second moment of independent noise plus a random variable)</strong></span> Let <span class="math inline">\(\varepsilon\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}} = 0\)</span> and <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = \sigma^2\)</span>. Let <span class="math inline">\(X\)</span> be a random variable with <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} &lt; \infty\)</span> that is <a href="./independence.html#def-indpt">independent</a> of <span class="math inline">\(\varepsilon\)</span>. Then</p>
-<p><span id="eqn-5bcb88cd" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[\mathopen{}\left(\varepsilon+ X\right)\mathclose{}^2\right]\mathclose{}} = \sigma^2+ {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}\]</span></span></p>
-</div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Expanding the square and using <a href="./expectation.html#thm-linearity-expectation">linearity of expectation</a>, first for the <a href="./expectation.html#def-expectation">expectation</a> of a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> and then for a constant factor, <!-- check-term-links: allow --></p>
-<p><span id="eqn-c36c7a98" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[\mathopen{}\left(\varepsilon+ X\right)\mathclose{}^2\right]\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[\varepsilon^2 + 2 \varepsilon X+ X^2\right]\mathclose{}}
-&amp;&amp; \text{(expand: } \mathopen{}\left(a + b\right)\mathclose{}^2 = a^2 + 2ab + b^2 \text{)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[\varepsilon^2\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[2 \varepsilon X\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}
-&amp;&amp; \text{(expectation of a sum)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[\varepsilon^2\right]\mathclose{}} + 2{\mathbb{E}\mathopen{}\left[\varepsilon X\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}
-&amp;&amp; \text{(constant factor 2)}
-\end{aligned}
-\]</span></span></p>
-<p>Each of the three terms is evaluated in turn.</p>
-<ul>
-<li><p><span class="math inline">\({\mathbb{E}\mathopen{}\left[\varepsilon^2\right]\mathclose{}} = \sigma^2\)</span>, by <a href="#/thm-noise-second-moment" class="quarto-xref">Theorem&nbsp;6</a>.</p></li>
-<li>
-<p>Because <span class="math inline">\(\varepsilon\)</span> and <span class="math inline">\(X\)</span> are <a href="./independence.html#def-indpt">independent</a>, the expectation of the product is the product of the expectations:</p>
-<p><span id="eqn-34198b01" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[\varepsilon X\right]\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}}{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
-&amp;&amp; \text{(independence)} \\
-&amp;= 0 \cdot {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
-&amp;&amp; \text{(} {\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}} = 0 \text{)} \\
-&amp;= 0
-&amp;&amp; \text{(zero times a number)}
-\end{aligned}
-\]</span></span></p>
-</li>
-<li><p><span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}\)</span>, by <a href="./variance-covariance.html#thm-variance">the simplified expression for variance</a>.</p></li>
-</ul>
-<p>Substituting the three terms gives</p>
-<p><span id="eqn-91677838" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[\mathopen{}\left(\varepsilon+ X\right)\mathclose{}^2\right]\mathclose{}}
-&amp;= \sigma^2+ 2 \cdot 0 + \mathopen{}\left({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}\right)\mathclose{}
-&amp;&amp; \text{(the three terms above)} \\
-&amp;= \sigma^2+ {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}
-&amp;&amp; \text{(drop } 2 \cdot 0 \text{)}
-\end{aligned}
-\]</span></span></p>
-</div>
-<div id="rem-second-moment-noise-sum" class="proof remark">
-<p><span class="proof-title"><em>Remark 9</em> (Link to the bias, variance, and noise decomposition). </span>Let <span class="math inline">\(\varepsilon\)</span> be the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a> in a new <a href="#/def-outcome">outcome</a>, and let <span class="math inline">\(X\)</span> be the difference between the true mean and a <a href="#/def-prediction">prediction</a> of that outcome, where the prediction is <a href="./independence.html#def-indpt">independent</a> of <span class="math inline">\(\varepsilon\)</span>. Then <a href="#/thm-second-moment-noise-sum" class="quarto-xref">Theorem&nbsp;7</a> gives the <a href="./expectation.html#def-expectation">expected</a> squared <a href="#/def-prediction-error">prediction error</a> as the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error">residual variance</a> plus the <a href="./variance-covariance.html#def-variance">variance</a> of the prediction plus the squared <a href="https://morrison-lab.github.io/sds/model-validation.html#def-prediction-bias">bias</a> of the prediction. The <a href="https://morrison-lab.github.io/sds/model-validation.html#thm-epe-decomposition">bias, variance, and noise decomposition</a> states this <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-identity">identity</a> in full, with the training data that the prediction depends on.</p>
-</div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-wikipedia_loss_function" class="csl-entry" role="listitem">
@@ -1432,16 +1195,6 @@ Figure&nbsp;2: The <a href="./joint-conditional.html#def-cond-distribution">cond
 <div id="ref-james2021islr2e" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">G. James, D. Witten, T. Hastie, and R. Tibshirani, <em>An introduction to statistical learning: With applications in <span>R</span></em>, 2nd ed. Springer, 2021. doi: <a href="https://doi.org/10.1007/978-1-0716-1418-1">10.1007/978-1-0716-1418-1</a>.</div>
-</div>
-<div id="ref-wikipedia_additive_noise" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Additive noise — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Additive_noise">https://en.wikipedia.org/wiki/Additive_noise</a>
-</div>
-</div>
-<div id="ref-wiktionary_decomposition" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
-<div class="csl-right-inline">Wiktionary contributors, <span>“Decomposition — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/decomposition">https://en.wiktionary.org/wiki/decomposition</a>
-</div>
 </div>
 </div>
 

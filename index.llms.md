@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 18:02:16 (PST)
+Last modified: 2026-12-28 18:29:06 (PST)
 
 # Welcome
 
@@ -32,6 +32,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Covariance matrices](covariance-matrix.llms.md): the [covariance matrix](covariance-matrix.llms.md#def-cov-vec-x) of a [random vector](random-vectors.llms.md#def-random-vector) and its [inverse](covariance-matrix.llms.md#def-precision-matrix)
 - [Moments](moments.llms.md): [moments](moments.llms.md#def-moment) and [moment generating functions](moments.llms.md#def-mgf)
 - [Loss and risk](loss-risk.llms.md): [loss functions](loss-risk.llms.md#def-loss-function), [risk](loss-risk.llms.md#def-risk), the [best predictor](loss-risk.llms.md#thm-best-predictor), and [irreducible risk](loss-risk.llms.md#def-irreducible-risk)
+- [Additive noise](noise-models.llms.md): the [additive noise decomposition](noise-models.llms.md#def-additive-noise-decomposition), the [distribution of the noise](noise-models.llms.md#thm-noise-distribution-shift), and the [second moment of noise plus a random variable](noise-models.llms.md#thm-second-moment-noise-sum)
 - [Zero-one loss](zero-one-loss.llms.md): the [definition](zero-one-loss.llms.md#def-zero-one-loss) and [its risk](zero-one-loss.llms.md#thm-zero-one-risk)
 - [Key distributions](distributions.llms.md): Bernoulli, binomial, Poisson, negative binomial, and Weibull distributions
 - [Multivariate Gaussian distribution](multivariate-gaussian.llms.md): [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis), and [conditional](joint-conditional.llms.md#def-cond-density) and [marginal distributions](joint-conditional.llms.md#def-marginal)
