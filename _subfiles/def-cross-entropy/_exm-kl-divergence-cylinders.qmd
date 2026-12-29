@@ -1,0 +1,173 @@
+<!-- check-literal-math-letters: ignore-file: p and q are the two mass functions, as on the rest of this page -->
+:::{#exm-kl-divergence-cylinders}
+#### KL divergence between numbers of cylinders in the Auto data
+
+Take the models of the Auto data from the [car model](#exm-random-experiment) example.
+Let $q$ be the [probability mass function](#def-pmf) of the number of cylinders of a model picked [at random](#def-random-choice) from all of them.
+For each origin (American, European, or Japanese),
+let $p$ be the [mass function](#def-pmf) of the number of cylinders of a model picked at random from that origin.
+Every number of cylinders that an origin has is also in the full data.
+Therefore $q$ is positive wherever $p$ is.
+@thm-kl-divergence-discrete gives the [KL divergence](#def-kl-divergence) $\kldivf{p}{q}$ of each origin,
+here with the [logarithm to base 2](@mds:def-logarithm):
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import numpy as np
+import pandas as pd
+
+origin_names = {1: "American", 2: "European", 3: "Japanese"}
+auto = pd.read_csv("data/auto.csv")
+auto["origin"] = auto["origin"].map(origin_names)
+
+all_models = auto["cylinders"].value_counts(normalize=True).rename("q")
+by_origin = (
+    auto.groupby("origin")["cylinders"]
+    .value_counts(normalize=True)
+    .rename("p")
+    .reset_index()
+)
+pmfs = by_origin.join(all_models, on="cylinders")
+pmfs["term"] = pmfs["p"] * np.log2(pmfs["p"] / pmfs["q"])
+divergences = pmfs.groupby("origin")["term"].sum()
+divergences.round(2)
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+origin_names <- c("American", "European", "Japanese")
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+
+all_models <- auto |>
+  dplyr::count(cylinders) |>
+  dplyr::mutate(q = n / sum(n)) |>
+  dplyr::select(cylinders, q)
+pmfs <- auto |>
+  dplyr::mutate(origin = origin_names[origin]) |>
+  dplyr::count(origin, cylinders) |>
+  dplyr::mutate(p = n / sum(n), .by = origin) |>
+  dplyr::left_join(
+    all_models,
+    by = "cylinders", relationship = "many-to-one"
+  )
+divergences <- pmfs |>
+  dplyr::mutate(term = p * log2(p / q)) |>
+  dplyr::summarise(divergence = sum(term), .by = origin)
+divergences
+```
+
+:::
+
+@fig-kl-divergence-cylinders compares each origin with all the models.
+
+::: {#fig-kl-divergence-cylinders}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: kl-divergence-cylinders-py
+#| code-fold: true
+#| fig-alt: >-
+#|   Three bar charts of the number of cylinders, one for each origin,
+#|   each beside the bars for all models.
+#|   The American bars are lower than the bars for all models
+#|   at 4 cylinders, and higher at 6 and 8.
+#|   The European and Japanese bars at 4 cylinders are much taller
+#|   than the bar for all models, and they have no bar at 8.
+import matplotlib.pyplot as plt
+
+fig, axes = plt.subplots(
+    1, 3, figsize=(7, 3), sharex=True, sharey=True, layout="constrained"
+)
+groups = pmfs.groupby("origin")
+for ax, (origin, group) in zip(axes, groups, strict=True):
+    origin_bars = ax.bar(
+        group["cylinders"] - 0.2, group["p"], 0.4, color="#0072B2",
+        label="one origin",
+    )
+    all_bars = ax.bar(
+        all_models.index + 0.2, all_models, 0.4, color="#E69F00",
+        label="all models",
+    )
+    title = ax.set_title(origin)
+axes[1].set_xlabel("number of cylinders")
+axes[0].set_ylabel("probability")
+handles, labels = axes[0].get_legend_handles_labels()
+legend = fig.legend(handles, labels, loc="outside lower center", ncols=2)
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: kl-divergence-cylinders-r
+#| code-fold: true
+#| fig-alt: >-
+#|   Three bar charts of the number of cylinders, one for each origin,
+#|   each beside the bars for all models.
+#|   The American bars are lower than the bars for all models
+#|   at 4 cylinders, and higher at 6 and 8.
+#|   The European and Japanese bars at 4 cylinders are much taller
+#|   than the bar for all models, and they have no bar at 8.
+#| fig-width: 7
+#| fig-height: 3
+bar_order <- c("one origin", "all models")
+bar_colors <- c(`one origin` = "#0072B2", `all models` = "#E69F00")
+side_by_side <- ggplot2::position_dodge2(preserve = "single")
+one_origin <- pmfs |>
+  dplyr::mutate(probability = p, models = "one origin")
+every_model <- one_origin |>
+  dplyr::distinct(origin) |>
+  dplyr::cross_join(all_models) |>
+  dplyr::mutate(probability = q, models = "all models")
+one_origin |>
+  dplyr::bind_rows(every_model) |>
+  dplyr::mutate(models = factor(models, levels = bar_order)) |>
+  dplyr::rename(`number of cylinders` = cylinders) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `number of cylinders`, y = probability, fill = models) +
+  ggplot2::geom_col(position = side_by_side) +
+  ggplot2::facet_wrap(ggplot2::vars(origin)) +
+  ggplot2::scale_fill_manual(values = bar_colors) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
+
+[Probability mass functions](#def-pmf) of the number of cylinders:
+$p$ for one origin at a time, and $q$ for the full data.
+
+:::
+
+```{r}
+#| include: false
+# The claims the prose makes: both languages agree,
+# American models are the closest to all models,
+# and each origin lacks a number of cylinders that the full data have.
+language_gaps <- divergences$divergence -
+  as.numeric(reticulate::py$divergences)
+closest <- which.min(divergences$divergence)
+values_per_origin <- dplyr::count(pmfs, origin)
+stopifnot(
+  abs(language_gaps) < 1e-9,
+  divergences$origin[closest] == "American",
+  values_per_origin$n < nrow(all_models)
+)
+```
+
+American models have the smallest [divergence](#def-kl-divergence):
+their numbers of cylinders are distributed most like those of all models.
+
+In the other order, the divergence $\kldivf{q}{p}$ is infinite for every origin,
+because each origin lacks some number of cylinders that $q$ gives positive [probability](#def-probability).
+
+:::

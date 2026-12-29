@@ -164,6 +164,10 @@ the cross-entropy is infinite when $\P(q(X) = 0) > 0$.
 
 {{< slidebreak >}}
 
+{{< include /pds/_subfiles/def-cross-entropy/_exm-kl-divergence-cylinders.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /pds/_subfiles/def-cross-entropy/_thm-kl-divergence-nonnegative.qmd >}}
 
 {{< slidebreak >}}
