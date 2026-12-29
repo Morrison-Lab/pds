@@ -1,0 +1,173 @@
+:::{#exm-central-moment-horsepower}
+#### The third central moment of a car's horsepower
+
+Pick one of the models of the Auto data from the [car model](#exm-random-experiment) example [at random](#def-random-choice),
+and let $X$ be its horsepower.
+Each model has the same [probability](#def-probability),
+so each [expectation](#def-expectation) is an [average](@lads:def-mean) over the models.
+The third [central moment](#def-central-moment) $\E{[\devn(X)]^3}$ is the average of the cubes of the [deviations from the mean](#def-deviation-pop-mean).
+A cube keeps its sign,
+so a model with more horsepower than the [mean](@lads:def-mean) adds to the moment
+and a model with less horsepower subtracts from it:
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import pandas as pd
+
+auto = pd.read_csv("data/auto.csv")
+deviation = auto["horsepower"] - auto["horsepower"].mean()
+above = deviation > 0
+cube = deviation**3
+part_above = cube.where(above, 0).mean()
+part_below = cube.where(~above, 0).mean()
+third_moment = cube.mean()
+
+print(f"above the mean:       {part_above:,.0f}")
+print(f"below the mean:       {part_below:,.0f}")
+print(f"third central moment: {third_moment:,.0f}")
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+cubes <- auto |>
+  dplyr::mutate(
+    deviation = horsepower - mean(horsepower),
+    side = dplyr::if_else(deviation > 0, "above", "below"),
+    cube = deviation^3
+  )
+parts <- cubes |>
+  dplyr::summarize(total = sum(cube), models = dplyr::n(), .by = side) |>
+  dplyr::mutate(part = total / sum(models)) |>
+  dplyr::select(side, models, part)
+parts
+
+third_moment <- mean(cubes$cube)
+round(third_moment)
+```
+
+:::
+
+```{r}
+#| include: false
+# The values that the prose names, and the claim that both languages agree.
+part_of <- purrr::set_names(parts$part, parts$side)
+models_on <- purrr::set_names(parts$models, parts$side)
+language_gap <- abs(third_moment - reticulate::py$third_moment)
+farthest <- range(cubes$deviation)
+farthest_below <- abs(farthest[1])
+farthest_above <- farthest[2]
+round_value <- auto$horsepower %% 10 == 0
+round_percent <- 100 * mean(round_value)
+stopifnot(
+  language_gap < 1e-6,
+  models_on["below"] > models_on["above"],
+  part_of["above"] > -part_of["below"],
+  farthest_above > 2 * farthest_below
+)
+```
+
+The two parts add to about `{r} format(round(third_moment), big.mark = ",")`, in units of horsepower cubed.
+More models are below the mean (`{r} models_on["below"]`) than above it (`{r} models_on["above"]`),
+but the third central moment is positive.
+@fig-central-moment-horsepower shows why.
+The largest [deviation](#def-deviation) above the mean is `{r} round(farthest_above)` horsepower,
+and the largest one below it is `{r} round(farthest_below)`.
+Cubing makes the large deviations count the most.
+
+Each bin of the histogram is 10 horsepower wide,
+because then each one holds exactly one multiple of 10.
+In these data, `{r} round(round_percent)`% of the models have such a rounded value,
+and narrower bins would show that rounding rather than the long tail.
+
+::: {#fig-central-moment-horsepower}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: central-moment-horsepower-py
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Histogram of horsepower from 40 to 230.
+#|   Most models are between 60 and 110, on both sides of
+#|   a dashed line at the mean, about 104.
+#|   A second, lower peak is near 150,
+#|   and a long tail of models reaches 230 on the right.
+#|   No model is below 40 on the left.
+import matplotlib.pyplot as plt
+import numpy as np
+
+bin_edges = np.arange(40, 240, 10)
+mean_horsepower = auto["horsepower"].mean()
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+bars = ax.hist(
+    auto["horsepower"], bins=bin_edges,
+    color="#56B4E9", edgecolor="white",
+)
+mean_line = ax.axvline(
+    mean_horsepower,
+    color="#D55E00", linestyle="dashed", label="mean",
+)
+ax.set_xlabel("horsepower")
+ax.set_ylabel("number of car models")
+legend = ax.legend()
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: central-moment-horsepower-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Histogram of horsepower from 40 to 230.
+#|   Most models are between 60 and 110, on both sides of
+#|   a dashed line at the mean, about 104.
+#|   A second, lower peak is near 150,
+#|   and a long tail of models reaches 230 on the right.
+#|   No model is below 40 on the left.
+bin_edges <- seq(40, 230, by = 10)
+count_label <- "number of car models"
+mean_line <- dplyr::summarize(auto, mean = mean(horsepower))
+auto |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = horsepower) +
+  ggplot2::geom_histogram(
+    # The prose gives the reason for bins of 10 horsepower.
+    breaks = bin_edges, # check-unexplained-choices: allow
+    closed = "left",
+    fill = "#56B4E9",
+    color = "white"
+  ) +
+  ggplot2::geom_vline(
+    data = mean_line,
+    ggplot2::aes(xintercept = mean, linetype = "mean"),
+    color = "#D55E00"
+  ) +
+  ggplot2::scale_linetype_manual(name = NULL, values = "dashed") +
+  ggplot2::ylab(count_label) +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+The horsepower of the car models of the Auto data, in bins 10 horsepower wide.
+The dashed line is the [mean](@lads:def-mean).
+
+:::
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: X is the letter of the definition of a central moment -->

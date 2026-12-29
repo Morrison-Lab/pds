@@ -22,6 +22,10 @@
 
 {{< slidebreak >}}
 
+{{< include /pds/_subfiles/def-divergence/_exm-tv-distance-cylinders.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /pds/_subfiles/def-divergence/_exr-tv-distance-metric.qmd >}}
 
 {{< slidebreak >}}

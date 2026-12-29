@@ -1,0 +1,147 @@
+<!-- check-literal-math-letters: ignore-file: p, q and B are the mass functions and the event of the theorem on this page -->
+:::{#exm-tv-distance-cylinders}
+#### Total variation distance between the numbers of cylinders of American and Japanese car models
+
+Take the models of the Auto data from the [car model](#exm-random-experiment) example.
+Let $p$ be the [probability mass function](#def-pmf) of the number of cylinders of an American model picked [at random](#def-random-choice),
+and let $q$ be the same for a Japanese model.
+@fig-tv-distance-cylinders shows both.
+@thm-tv-distance-half-sum gives the [total variation distance](#def-tv-distance) $\tvdistf{p}{q}$
+as half the [sum](@mds:def-summation) of the differences in height:
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import pandas as pd
+
+origin_names = {1: "American", 2: "European", 3: "Japanese"}
+auto = pd.read_csv("data/auto.csv")
+auto["origin"] = auto["origin"].map(origin_names)
+
+pmfs = pd.crosstab(
+    auto["cylinders"], auto["origin"], normalize="columns"
+)
+differences = pmfs["American"] - pmfs["Japanese"]
+tv_distance = differences.abs().sum() / 2
+print(f"{tv_distance:.3f}")
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+origin_names <- c("American", "European", "Japanese")
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+
+pmfs <- auto |>
+  dplyr::mutate(origin = origin_names[origin]) |>
+  dplyr::filter(origin != "European") |>
+  dplyr::count(origin, cylinders) |>
+  dplyr::mutate(probability = n / sum(n), .by = origin) |>
+  dplyr::select(!n)
+differences <- pmfs |>
+  tidyr::pivot_wider(
+    names_from = origin, values_from = probability, values_fill = 0
+  ) |>
+  dplyr::mutate(difference = American - Japanese)
+height_gaps <- abs(differences$difference)
+tv_distance <- sum(height_gaps) / 2
+round(tv_distance, 3)
+```
+
+:::
+
+::: {#fig-tv-distance-cylinders}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: tv-distance-cylinders-py
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Bar chart of the probability of each number of cylinders,
+#|   with one bar for American and one for Japanese models.
+#|   The Japanese bar is taller at 3 and at 4 cylinders,
+#|   and the American bar is taller at 6 and at 8.
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+american_bars = ax.bar(
+    pmfs.index - 0.2, pmfs["American"], 0.4,
+    color="#0072B2", label="American",
+)
+japanese_bars = ax.bar(
+    pmfs.index + 0.2, pmfs["Japanese"], 0.4,
+    color="#E69F00", label="Japanese",
+)
+ax.set_xlabel("number of cylinders")
+ax.set_ylabel("probability")
+legend = ax.legend(title="origin")
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: tv-distance-cylinders-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Bar chart of the probability of each number of cylinders,
+#|   with one bar for American and one for Japanese models.
+#|   The Japanese bar is taller at 3 and at 4 cylinders,
+#|   and the American bar is taller at 6 and at 8.
+origin_colors <- c(American = "#0072B2", Japanese = "#E69F00")
+no_bar <- list(probability = 0)
+side_by_side <- ggplot2::position_dodge2(preserve = "single")
+pmfs |>
+  tidyr::complete(origin, cylinders, fill = no_bar) |>
+  dplyr::rename(`number of cylinders` = cylinders) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `number of cylinders`, y = probability, fill = origin
+  ) +
+  ggplot2::geom_col(position = side_by_side) +
+  ggplot2::scale_fill_manual(values = origin_colors) +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+[Probability mass functions](#def-pmf) of the number of cylinders of American models, $p$, and of Japanese models, $q$.
+
+:::
+
+```{r}
+#| include: false
+# The claims the prose makes: both languages agree,
+# and the American probability is the larger one at 6 and 8 cylinders only.
+larger <- dplyr::filter(differences, difference > 0)
+at_least_six <- sum(larger$difference)
+language_gap <- abs(tv_distance - reticulate::py$tv_distance)
+event_gap <- abs(tv_distance - at_least_six)
+taller_american <- c(6, 8)
+stopifnot(
+  language_gap < 1e-9,
+  larger$cylinders == taller_american,
+  event_gap < 1e-9
+)
+american <- sum(larger$American)
+japanese <- sum(larger$Japanese)
+```
+
+The [event](#def-event) that attains the [maximum](@mds:def-maximum) in @eq-tv-distance is $B = \set{6, 8}$.
+It says that the model has six or eight cylinders.
+Its [probability](#def-probability) is `{r} round(american, 3)` for an American model
+and `{r} round(japanese, 3)` for a Japanese one.
+The difference is the total variation distance.
+
+:::

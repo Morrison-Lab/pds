@@ -1,5 +1,7 @@
 ---
 title: "Moments"
+resources:
+  - data/auto.csv
 format:
   html: default
   revealjs:
@@ -11,6 +13,12 @@ format:
 ---
 
 {{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+python_packages <- c("numpy", "pandas", "matplotlib")
+reticulate::py_require(python_packages)
+```
 
 # Powers of a random variable {#sec-moments}
 
@@ -29,6 +37,10 @@ format:
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_central-moment_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-central-moment-horsepower.qmd >}}
 
 {{< slidebreak >}}
 
