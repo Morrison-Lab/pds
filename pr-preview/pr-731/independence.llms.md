@@ -14,7 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-28 09:30:13 (PST)
+Last modified: 2026-12-28 16:19:48 (PST)
+
+# 1 Independent random variables
 
 > **NOTE:**
 >
@@ -144,6 +146,8 @@ Last modified: 2026-12-28 09:30:13 (PST)
 > \Pr(X \in [0, \tfrac{1}{2}])\,\Pr(Y \in [0, \tfrac{1}{2}]) &= \tfrac{1}{2} \cdot\tfrac{1}{2} \\
 > &= \tfrac{1}{4}.
 > \end{aligned}$$
+
+# 2 Functions and groups of independent random variables
 
 > **NOTE:**
 >
@@ -454,6 +458,8 @@ Last modified: 2026-12-28 09:30:13 (PST)
 > >
 > > Figure 3: The [probabilities](probability-basics.llms.md#def-probability) of the mean of a second group of five rolls, given that the mean of rolls $1$ to $5$ is $2$, $3.6$, or $5$. Rolls $6$ to $10$ share no roll with the first group, and their probabilities are the same whatever the first mean is. Rolls $4$ to $8$ share two rolls with it, and their probabilities change with the first mean.
 
+# 3 Conditional independence
+
 > **NOTE:**
 >
 > **Definition 2 (Conditional independence)** Random variables $Y_1, \ldots, Y_n$ are **conditionally independent** [\[4\]](#ref-wikipedia_conditional_independence) given a discrete random variable (or vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ if, for every value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) > 0$ and all sets of real numbers $A_1, \ldots, A_n$, the conditional probability that every $Y_i$ falls in its set is the product of the individual conditional probabilities:
@@ -586,6 +592,8 @@ Last modified: 2026-12-28 09:30:13 (PST)
 >
 > *Remark*. In regression, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is usually the full set of covariates $(X_1, \ldots, X_n)$, and a model usually also assumes, as [Proposition 2](#prp-cind-own-covariate) does, that each $Y_i$ depends on the covariates only through its own $X_i$. That second assumption is a separate one, not part of conditional independence.
 
+# 4 Identically distributed random variables
+
 > **NOTE:**
 >
 > **Definition 4 (Identically distributed)** Random variables $X_1, \ldots, X_n$ are **identically distributed** if they all have the same [CDF](cumulative-distributions.llms.md#def-cdf):
@@ -668,12 +676,19 @@ Last modified: 2026-12-28 09:30:13 (PST)
 >
 > **Example 11 (A shared regression model)** Suppose each $Y_i$ is binary, with $\Pr(Y_i = 1 \mid X_i = x) = \pi(x)$ for one function $\pi$ shared by every $i$ (for instance, $\pi(x) = x / (1 + x)$ for a dose $x \ge 0$). Then $Y_1, \ldots, Y_n$ are conditionally identically distributed given $X_1, \ldots, X_n$, with $G(y \mid x) = 1 - \pi(x)$ for $y \in [0, 1)$ (and $0$ for $y < 0$, $1$ for $y \ge 1$). Their marginal distributions can still differ: if participant 1 always receives dose $0$ and participant 2 always receives dose $1$, then $\Pr(Y_1 = 1) = 0$ but $\Pr(Y_2 = 1) = 1/2$.
 
+# 5 Independent and identically distributed random variables
+
 > **NOTE:**
 >
 > **Definition 6 (Independent and identically distributed)** Random variables $X_1, \ldots, X_n$ are **independent and identically distributed** (shorthand: “$X_i\ \operatorname{iid}$”) [\[6\]](#ref-wikipedia_iid) if they are:
 >
 > - [statistically independent](#def-indpt), and
 > - [identically distributed](#def-ident).
+>
+> Together, the two conditions say that, [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) sets of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $A_1, \ldots, A_n$:
+>
+> $${\Pr\mathopen{}\left(X_1 \in A_1, \ldots, X_n \in A_n\right)\mathclose{}} = \prod_{i=1}^n{{\Pr\mathopen{}\left(X_1 \in A_i\right)\mathclose{}}}.
+> \tag{10}$$
 
 > **NOTE:**
 >
@@ -690,6 +705,13 @@ Last modified: 2026-12-28 09:30:13 (PST)
 > - $Y_1, \ldots, Y_n$ are [conditionally independent](#def-cind) given $(X_1, \ldots, X_n)$,
 > - each $Y_i$ depends on $(X_1, \ldots, X_n)$ only through $X_i$, and
 > - $Y_1, \ldots, Y_n$ are [conditionally identically distributed](#def-cident) given $X_1, \ldots, X_n$.
+>
+> Let $G$ be the shared [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in [Definition 5](#def-cident). Together, the three conditions say that, [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $y_1, \ldots, y_n$ and all values $x_1, \ldots, x_n$ with ${\Pr\mathopen{}\left(X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}} > 0$:
+>
+> $${{\Pr\mathopen{}\left(Y_1 \le y_1, \ldots, Y_n \le y_n \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}} = \prod_{i=1}^n{G(y_i \mid x_i)}.
+> \tag{11}$$
+>
+> When $X_1, \ldots, X_n$ are [continuous](random-variables.llms.md#def-continuous-rv), the equation applies at all values with $\mathbb{p}(X_1=x_1, \ldots, X_n = x_n) > 0$, with its left side computed from [densities](random-variables.llms.md#def-pdf), as in [Definition 5](#def-cident).
 
 > **NOTE:**
 >

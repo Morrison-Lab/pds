@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 09:30:13 (PST)
+Last modified: 2026-12-28 16:19:48 (PST)
 
 # 1 Surprisal under another distribution
 
@@ -289,7 +289,12 @@ Last modified: 2026-12-28 09:30:13 (PST)
 >
 > **Definition 3 (Log-likelihood ratio)**
 >
-> Let $X$, $p$, and $q$ be as in [Definition 2](#def-cross-entropy), and let $x$ be a possible value of $X$ with $p(x) > 0$. The **log-likelihood ratio** of $p$ to $q$ at $x$ is $\log \frac{p(x)}{q(x)}$, with $\log \frac{p(x)}{0} \stackrel{\text{def}}{=}\infty$ [\[2\]](#ref-wikipedia_log_likelihood_ratio). Its sign compares how probable $x$ is under the two [distributions](random-variables.llms.md#def-distribution):
+> Let $X$, $p$, and $q$ be as in [Definition 2](#def-cross-entropy), and let $x$ be a possible value of $X$ with $p(x) > 0$. The **log-likelihood ratio** of $p$ to $q$ at $x$ is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p(x) / q(x)$ [\[2\]](#ref-wikipedia_likelihood_ratio_test):
+>
+> $$\log \frac{p(x)}{q(x)},
+> \tag{5}$$
+>
+> with $\log \frac{p(x)}{0} \stackrel{\text{def}}{=}\infty$. The sign of the log-likelihood ratio compares how probable $x$ is under the two [distributions](random-variables.llms.md#def-distribution):
 >
 > - **Positive:** $x$ is more probable under $p$ than under $q$.
 > - **Negative:** $x$ is less probable under $p$ than under $q$.
@@ -308,7 +313,7 @@ Last modified: 2026-12-28 09:30:13 (PST)
 > q(1) &= \tfrac{1}{4}, \\
 > q(0) &= \tfrac{3}{4}.
 > \end{aligned}
-> \tag{5}$$
+> \tag{6}$$
 >
 > Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2, the [log-likelihood ratios](#def-log-likelihood-ratio) of $p$ to $q$ at the two values are
 >
@@ -316,7 +321,7 @@ Last modified: 2026-12-28 09:30:13 (PST)
 > \log_2 \frac{p(1)}{q(1)} &= \log_2 \frac{1/2}{1/4} = \log_2 2 = 1 \text{ bit}, \\
 > \log_2 \frac{p(0)}{q(0)} &= \log_2 \frac{1/2}{3/4} = \log_2 \tfrac{2}{3} \approx -0.585 \text{ bits}.
 > \end{aligned}
-> \tag{6}$$
+> \tag{7}$$
 >
 > Heads is twice as probable under the fair coin as under the biased coin, so its log-likelihood ratio is positive. Tails is less probable under the fair coin, so its log-likelihood ratio is negative.
 
@@ -326,7 +331,7 @@ Last modified: 2026-12-28 09:30:13 (PST)
 >
 > Let $X$, $p$, and $q$ be as in [Definition 2](#def-cross-entropy), and let $x$ be a possible value of $X$ that has positive [probability](probability-basics.llms.md#def-probability) or [density](random-variables.llms.md#def-pdf) under $p$: $p(x) > 0$. Then the [log-likelihood ratio](#def-log-likelihood-ratio) of $p$ to $q$ at $x$ is the amount by which the [surprisal under](#def-surprisal-under) $q$ of $x$ exceeds its surprisal under $p$:
 >
-> $$\log \frac{p(x)}{q(x)} = {\mathbb{s}_{q}\mathopen{}\left(x\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(x\right)\mathclose{}}. \tag{7}$$
+> $$\log \frac{p(x)}{q(x)} = {\mathbb{s}_{q}\mathopen{}\left(x\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(x\right)\mathclose{}}. \tag{8}$$
 
 > **NOTE:**
 >
@@ -337,7 +342,7 @@ Last modified: 2026-12-28 09:30:13 (PST)
 > &= -\log q(x) + \log p(x) && \text{(surprisal under } q \text{ and under } p \text{)} \\
 > &= \log \frac{p(x)}{q(x)}. && \text{(difference of logarithms)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
@@ -349,7 +354,7 @@ Last modified: 2026-12-28 09:30:13 (PST)
 > {\mathbb{s}_{q}\mathopen{}\left(1\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(1\right)\mathclose{}} &= 2 - 1 = 1 \text{ bit}, \\
 > {\mathbb{s}_{q}\mathopen{}\left(0\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(0\right)\mathclose{}} &\approx 0.415 - 1 = -0.585 \text{ bits},
 > \end{aligned}
-> \tag{9}$$
+> \tag{10}$$
 >
 > the same values that [Example 4](#exm-log-likelihood-ratio-coins) finds from the [mass functions](random-variables.llms.md#def-pmf).
 
@@ -361,7 +366,7 @@ Last modified: 2026-12-28 09:30:13 (PST)
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{X \sim p}\mathopen{}\left[{\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}.$$
 >
-> By [Equation 7](#eq-log-likelihood-ratio), the same expectation is ${\mathbb{E}_{X \sim p}\mathopen{}\left[\log \frac{p(X)}{q(X)}\right]\mathclose{}}$, the [expected](expectation.llms.md#def-expectation) log-likelihood ratio [\[3\]](#ref-wikipedia_kl_divergence).
+> By [Equation 8](#eq-log-likelihood-ratio), the same expectation is ${\mathbb{E}_{X \sim p}\mathopen{}\left[\log \frac{p(X)}{q(X)}\right]\mathclose{}}$, the [expected](expectation.llms.md#def-expectation) log-likelihood ratio [\[3\]](#ref-wikipedia_kl_divergence).
 >
 > As for [cross-entropy](#def-cross-entropy), the divergence is infinite when $\mathbb{P}(q(X) = 0) > 0$, because ${\mathbb{s}_{q}\mathopen{}\left(x\right)\mathclose{}} = \infty$ when $q(x) = 0$.
 
@@ -506,7 +511,7 @@ Last modified: 2026-12-28 09:30:13 (PST)
 >
 > **Theorem 7 (Cross-entropy is not symmetric)** Let $p$ be the [mass function](random-variables.llms.md#def-pmf) with $p_k = \tfrac{1}{K}$ for every $k \in {\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, and let $q$ be a mass function on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$ that differs from $p$ ($q \ne p$). Then the [cross-entropy](#def-cross-entropy) of $q$ relative to $p$ is larger than the cross-entropy of $p$ relative to $q$:
 >
-> $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} > {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}. \tag{10}$$
+> $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} > {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}. \tag{11}$$
 
 > **NOTE:**
 >
@@ -518,7 +523,7 @@ Last modified: 2026-12-28 09:30:13 (PST)
 > &= \log K \cdot\sum_{k=1}^{K} q_k && \text{(} -\log \tfrac{1}{K} = \log K \text{)} \\
 > &= \log K. && \text{(} q \text{ sums to one)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{12}$$
 >
 > The same steps with $q = p$ give ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = \log K$, so the [entropy](entropy.llms.md#def-entropy) of $X$ is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log K$ by [Corollary 1](#cor-cross-entropy-entropy).
 >
@@ -530,7 +535,7 @@ Last modified: 2026-12-28 09:30:13 (PST)
 > &= \log K + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} && \text{(}{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log K\text{)} \\
 > &> \log K. && \text{(Gibbs' inequality, with } q \ne p \text{)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{13}$$
 >
 > The last step uses [Theorem 6](#thm-kl-divergence-nonnegative), which gives ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} > 0$ because $q \ne p$.
 >
@@ -549,7 +554,7 @@ Last modified: 2026-12-28 09:30:13 (PST)
 > &= \tfrac{1}{4} + \tfrac{3}{4} \\
 > &= 1 \text{ bit}.
 > \end{aligned}
-> \tag{13}$$
+> \tag{14}$$
 >
 > So ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} > {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}$, as [Theorem 7](#thm-cross-entropy-asymmetric) requires with $K = 2$.
 >
@@ -559,7 +564,7 @@ Last modified: 2026-12-28 09:30:13 (PST)
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} &= -1 \cdot\log_2 \tfrac{1}{2} - 0 \cdot\log_2 \tfrac{1}{2} = 1 \text{ bit}, \\
 > {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}} &= -\tfrac{1}{2} \log_2 1 - \tfrac{1}{2} \log_2 0 = \infty.
 > \end{aligned}
-> \tag{14}$$
+> \tag{15}$$
 >
 > The value ${\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}$ is $\infty$ because $q$ gives the second side [probability](probability-basics.llms.md#def-probability) $\tfrac{1}{2}$, while $p$ gives that side probability $0$.
 
@@ -582,7 +587,7 @@ Wikipedia contributors, “Cross-entropy — Wikipedia, the free encyclopedia.�
 
 \[2\]
 
-Wikipedia contributors, “Likelihood-ratio test — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Log-likelihood_ratio>
+Wikipedia contributors, “Likelihood-ratio test — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Likelihood-ratio_test>
 
 \[3\]
 
