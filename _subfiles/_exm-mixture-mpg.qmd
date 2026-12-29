@@ -75,11 +75,11 @@ responsibilities
 ```{r}
 #| include: false
 # The values that the prose names, and the claim that both languages agree.
-near_20 <- cars |>
+near_twenty <- cars |>
   dplyr::filter(abs(mpg - 20) <= 1) |>
   dplyr::summarize(models = dplyr::n(), .by = cylinders) |>
   dplyr::mutate(percent = 100 * models / sum(models))
-near_percent <- purrr::set_names(near_20$percent, near_20$cylinders)
+near_percent <- purrr::set_names(near_twenty$percent, near_twenty$cylinders)
 model_percent <- purrr::set_names(
   100 * responsibilities$responsibility,
   responsibilities$cylinders
@@ -115,7 +115,7 @@ stopifnot(
   [The probability of each number of cylinders is that component's responsibility](#thm-mixture-posterior).
   The largest [responsibility](#def-responsibility) is `{r} round(model_percent["6"])`%,
   for 6 cylinders.
-  Among the `{r} sum(near_20$models)` models that get between 19 and 21 mpg,
+  Among the `{r} sum(near_twenty$models)` models that get between 19 and 21 mpg,
   `{r} round(near_percent["6"])`% have 6 cylinders.
 
 Each bin of the histogram is 2.5 mpg wide,
