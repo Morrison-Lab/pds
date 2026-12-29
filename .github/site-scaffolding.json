@@ -26,9 +26,9 @@
     {
       "path": "anchor-index.py",
       "source_path": "anchor-index.py",
-      "commit": "714fa956ba47d78513e867144c08ed8f6f88ad4c",
-      "sha256": "4a5918b930035c31bc6ca679378892ce3c69bb0cbab1b1b3a34acbe0dd0d8105",
-      "source_url": "https://github.com/Morrison-Lab/qwt/blob/714fa956ba47d78513e867144c08ed8f6f88ad4c/anchor-index.py"
+      "commit": "08f834e456eaa9504122ab5c3c7361380cc7e4b0",
+      "sha256": "d6e0d61a60718036d0bfe41c41b604455686200eaea21e15ec8da8d57805b6f1",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/08f834e456eaa9504122ab5c3c7361380cc7e4b0/anchor-index.py"
     },
     {
       "path": "revealjs-html-links.lua",
