@@ -34,6 +34,10 @@ For a [continuous random variable](random-variables.qmd#def-continuous-rv), the 
 
 {{< slidebreak >}}
 
+{{< include /pds/_subfiles/def-entropy/_exm-entropy-cylinders.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /pds/_subfiles/def-entropy/_thm-entropy-discrete-nonnegative.qmd >}}
 
 {{< slidebreak >}}

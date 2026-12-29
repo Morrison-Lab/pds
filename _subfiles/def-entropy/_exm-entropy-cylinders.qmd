@@ -1,0 +1,134 @@
+<!-- check-literal-math-letters: ignore-file: X is the number of cylinders and H(X) its entropy, as on the rest of this page -->
+:::{#exm-entropy-cylinders}
+#### Entropy of the number of cylinders in the Auto data
+
+The Auto data of the [car model](#exm-random-experiment) example record each model's origin:
+American, European, or Japanese.
+Choose one of the three origins,
+pick a car model of that origin [at random](#def-random-choice),
+and let $X$ be its number of cylinders.
+Each [probability](#def-probability) $\P(X = x)$ is the [fraction](@mds:def-fraction) of the models of that origin with $x$ cylinders.
+@thm-entropy-discrete gives the [entropy](#def-entropy) of $X$ for each origin.
+With the [logarithm to base 2](@mds:def-logarithm), its unit is the [bit](@itds:def-bit): <!-- check-forward-crossrefs: allow: the unit is named here and defined with information theory -->
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import numpy as np
+import pandas as pd
+
+origin_names = {1: "American", 2: "European", 3: "Japanese"}
+auto = pd.read_csv("data/auto.csv")
+auto["origin"] = auto["origin"].map(origin_names)
+
+pmf = (
+    auto.groupby("origin")["cylinders"]
+    .value_counts(normalize=True)
+    .rename("probability")
+    .reset_index()
+)
+pmf["term"] = -pmf["probability"] * np.log2(pmf["probability"])
+entropies = pmf.groupby("origin")["term"].sum()
+entropies.round(2)
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+origin_names <- c("American", "European", "Japanese")
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+
+pmf <- auto |>
+  dplyr::mutate(origin = origin_names[origin]) |>
+  dplyr::count(origin, cylinders) |>
+  dplyr::mutate(probability = n / sum(n), .by = origin)
+entropies <- pmf |>
+  dplyr::mutate(term = -probability * log2(probability)) |>
+  dplyr::summarise(entropy = sum(term), .by = origin)
+entropies
+```
+
+:::
+
+@fig-entropy-cylinders shows the three [probability mass functions](#def-pmf).
+
+::: {#fig-entropy-cylinders}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: entropy-cylinders-py
+#| code-fold: true
+#| fig-alt: >-
+#|   Three bar charts of the number of cylinders.
+#|   The American bars are spread over 4, 6 and 8 cylinders.
+#|   The European and Japanese bars each have one tall bar at 4 cylinders
+#|   and short bars elsewhere.
+import matplotlib.pyplot as plt
+
+fig, axes = plt.subplots(
+    1, 3, figsize=(7, 3), sharex=True, sharey=True, layout="constrained"
+)
+groups = pmf.groupby("origin")
+for ax, (origin, group) in zip(axes, groups, strict=True):
+    bars = ax.bar(
+        group["cylinders"], group["probability"], color="#0072B2"
+    )
+    title = ax.set_title(origin)
+axes[1].set_xlabel("number of cylinders")
+axes[0].set_ylabel("probability")
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: entropy-cylinders-r
+#| code-fold: true
+#| fig-alt: >-
+#|   Three bar charts of the number of cylinders.
+#|   The American bars are spread over 4, 6 and 8 cylinders.
+#|   The European and Japanese bars each have one tall bar at 4 cylinders
+#|   and short bars elsewhere.
+#| fig-width: 7
+#| fig-height: 3
+pmf |>
+  dplyr::rename(`number of cylinders` = cylinders) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `number of cylinders`, y = probability) +
+  ggplot2::geom_col(fill = "#0072B2") +
+  ggplot2::facet_wrap(ggplot2::vars(origin)) +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+[Probability mass function](#def-pmf) of the number of cylinders
+of a car model picked [at random](#def-random-choice) from each origin.
+
+:::
+
+```{r}
+#| include: false
+# The claims the prose makes: both languages agree,
+# and American models have the largest entropy.
+entropy_gaps <- abs(entropies$entropy - as.numeric(reticulate::py$entropies))
+stopifnot(
+  entropy_gaps < 1e-9,
+  which.max(entropies$entropy) == which(entropies$origin == "American")
+)
+```
+
+American models have the largest entropy.
+Their probability is spread over four, six, and eight cylinders.
+No single guess at the number of cylinders is right for most of them.
+Most European and Japanese models have four cylinders.
+Guessing four is therefore usually right.
+
+:::
