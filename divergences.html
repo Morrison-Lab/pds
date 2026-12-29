@@ -226,6 +226,106 @@ cookieconsent.run({
 })();
 </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-videos.callout {
   border-left-color: #283593;
 }
@@ -240,16 +340,6 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   content: '\f144' !important;
   background-image: none;
 }
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-solution.callout {
   border-left-color: #4E342E;
 }
@@ -260,26 +350,6 @@ div.callout-solution .callout-toggle::before {  background-image: url('data:imag
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-cor.callout {
   border-left-color: #00838F;
 }
@@ -289,76 +359,6 @@ div.callout-cor.callout-style-default .callout-header {
 div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1024,7 +1024,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-29 09:02:34 (PST)</p>
+      <p class="date">Last modified: 2026-12-29 09:37:52 (PST)</p>
     </div>
   </div>
   
@@ -1736,8 +1736,149 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 </div>
 </div>
 </div>
+<!-- check-literal-math-letters: ignore-file: p, q and B are the mass functions and the event of the theorem on this page -->
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-tv-distance-cylinders" class="quarto-xref">Example&nbsp;8</a> (Total variation distance between the numbers of cylinders of American and Japanese car models)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-31" class="callout-31-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-tv-distance-cylinders" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Total variation distance between the numbers of cylinders of American and Japanese car models)</strong></span> Take the models of the Auto data from the <a href="probability-basics.html#exm-random-experiment">car model</a> example. Let <span class="math inline">\(p\)</span> be the <a href="random-variables.html#def-pmf">probability mass function</a> of the number of cylinders of an American model picked <a href="probability-basics.html#def-random-choice">at random</a>, and let <span class="math inline">\(q\)</span> be the same for a Japanese model. <a href="#fig-tv-distance-cylinders" class="quarto-xref">Figure&nbsp;2</a> shows both. <a href="#thm-tv-distance-half-sum" class="quarto-xref">Theorem&nbsp;3</a> gives the <a href="#def-tv-distance">total variation distance</a> <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\)</span> as half the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the differences in height:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs" role="tablist">
+<li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Python</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="cell">
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>origin_names <span class="op">=</span> {<span class="dv">1</span>: <span class="st">"American"</span>, <span class="dv">2</span>: <span class="st">"European"</span>, <span class="dv">3</span>: <span class="st">"Japanese"</span>}</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>auto <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>auto[<span class="st">"origin"</span>] <span class="op">=</span> auto[<span class="st">"origin"</span>].<span class="bu">map</span>(origin_names)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>pmfs <span class="op">=</span> pd.crosstab(</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    auto[<span class="st">"cylinders"</span>], auto[<span class="st">"origin"</span>], normalize<span class="op">=</span><span class="st">"columns"</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>differences <span class="op">=</span> pmfs[<span class="st">"American"</span>] <span class="op">-</span> pmfs[<span class="st">"Japanese"</span>]</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>tv_distance <span class="op">=</span> differences.<span class="bu">abs</span>().<span class="bu">sum</span>() <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>tv_distance<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0.642</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="cell">
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">origin_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"American"</span>, <span class="st">"European"</span>, <span class="st">"Japanese"</span><span class="op">)</span></span>
+<span><span class="va">auto</span> <span class="op">&lt;-</span> <span class="fu">readr</span><span class="fu">::</span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/auto.csv"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">pmfs</span> <span class="op">&lt;-</span> <span class="va">auto</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>origin <span class="op">=</span> <span class="va">origin_names</span><span class="op">[</span><span class="va">origin</span><span class="op">]</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">origin</span> <span class="op">!=</span> <span class="st">"European"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">origin</span>, <span class="va">cylinders</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>probability <span class="op">=</span> <span class="va">n</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">origin</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="op">!</span><span class="va">n</span><span class="op">)</span></span>
+<span><span class="va">differences</span> <span class="op">&lt;-</span> <span class="va">pmfs</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span></span>
+<span>    names_from <span class="op">=</span> <span class="va">origin</span>, values_from <span class="op">=</span> <span class="va">probability</span>, values_fill <span class="op">=</span> <span class="fl">0</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>difference <span class="op">=</span> <span class="va">American</span> <span class="op">-</span> <span class="va">Japanese</span><span class="op">)</span></span>
+<span><span class="va">height_gaps</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">differences</span><span class="op">$</span><span class="va">difference</span><span class="op">)</span></span>
+<span><span class="va">tv_distance</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">height_gaps</span><span class="op">)</span> <span class="op">/</span> <span class="fl">2</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">tv_distance</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0.642</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>american_bars <span class="op">=</span> ax.bar(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    pmfs.index <span class="op">-</span> <span class="fl">0.2</span>, pmfs[<span class="st">"American"</span>], <span class="fl">0.4</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"#0072B2"</span>, label<span class="op">=</span><span class="st">"American"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>japanese_bars <span class="op">=</span> ax.bar(</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    pmfs.index <span class="op">+</span> <span class="fl">0.2</span>, pmfs[<span class="st">"Japanese"</span>], <span class="fl">0.4</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"#E69F00"</span>, label<span class="op">=</span><span class="st">"Japanese"</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"number of cylinders"</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"probability"</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>legend <span class="op">=</span> ax.legend(title<span class="op">=</span><span class="st">"origin"</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">origin_colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>American <span class="op">=</span> <span class="st">"#0072B2"</span>, Japanese <span class="op">=</span> <span class="st">"#E69F00"</span><span class="op">)</span></span>
+<span><span class="va">no_bar</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>probability <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">side_by_side</span> <span class="op">&lt;-</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/position_dodge.html">position_dodge2</a></span><span class="op">(</span>preserve <span class="op">=</span> <span class="st">"single"</span><span class="op">)</span></span>
+<span><span class="va">pmfs</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/complete.html">complete</a></span><span class="op">(</span><span class="va">origin</span>, <span class="va">cylinders</span>, fill <span class="op">=</span> <span class="va">no_bar</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span>`number of cylinders` <span class="op">=</span> <span class="va">cylinders</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="va">`number of cylinders`</span>, y <span class="op">=</span> <span class="va">probability</span>, fill <span class="op">=</span> <span class="va">origin</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_col</a></span><span class="op">(</span>position <span class="op">=</span> <span class="va">side_by_side</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_fill_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="va">origin_colors</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-tv-distance-cylinders" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-tv-distance-cylinders-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: <a href="random-variables.html#def-pmf">Probability mass functions</a> of the number of cylinders of American models, <span class="math inline">\(p\)</span>, and of Japanese models, <span class="math inline">\(q\)</span>.
+</figcaption><div aria-describedby="fig-tv-distance-cylinders-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs" role="tablist">
+<li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Python</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="divergences_files/figure-html/tv-distance-cylinders-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Probability mass functions of the number of cylinders of American models, p, and of Japanese models, q."><img src="divergences_files/figure-html/tv-distance-cylinders-py-1.png" class="img-fluid figure-img" alt="Bar chart of the probability of each number of cylinders, with one bar for American and one for Japanese models. The Japanese bar is taller at 3 and at 4 cylinders, and the American bar is taller at 6 and at 8." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="divergences_files/figure-html/tv-distance-cylinders-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: Probability mass functions of the number of cylinders of American models, p, and of Japanese models, q."><img src="divergences_files/figure-html/tv-distance-cylinders-r-3.png" class="img-fluid figure-img" alt="Bar chart of the probability of each number of cylinders, with one bar for American and one for Japanese models. The Japanese bar is taller at 3 and at 4 cylinders, and the American bar is taller at 6 and at 8." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>The <a href="probability-basics.html#def-event">event</a> that attains the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a> in <a href="#eq-tv-distance" class="quarto-xref">Equation&nbsp;12</a> is <span class="math inline">\(B = {\mathopen{}\left\{6, 8\right\}\mathclose{}}\)</span>. It says that the model has six or eight cylinders. Its <a href="probability-basics.html#def-probability">probability</a> is 0.718 for an American model and 0.076 for a Japanese one. The difference is the total variation distance.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1746,7 +1887,7 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-32" class="callout-32-contents callout-collapse collapse show">
+<div id="callout-33" class="callout-33-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-tv-distance-metric" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Is the total variation distance a metric?)</strong></span> <a href="#exm-kl-triangle" class="quarto-xref">Example&nbsp;2</a> shows that the <a href="cross-entropy.html#def-kl-divergence">KL divergence</a> is not a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric">metric</a>. The <a href="#def-tv-distance">total variation distance</a>, as its name suggests, behaves like a distance.</p>
@@ -1769,7 +1910,7 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1778,7 +1919,7 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-33" class="callout-33-contents callout-collapse collapse">
+<div id="callout-34" class="callout-34-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-tv-distance-metric" class="proof solution">
 <p><span class="proof-title"><em>Solution 5</em>. </span>Let <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span> and <span class="math inline">\(r\)</span> be in <span class="math inline">\({\mathcal{P}_{K}}\)</span>. By <a href="#thm-tv-distance-half-sum" class="quarto-xref">Theorem&nbsp;3</a>, <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{1}{2} \sum_{k=1}^{K} \mathopen{}\left|p_k - q_k\right|\mathclose{}\)</span>, which is a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real number</a>. The three conditions of a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric">metric</a> hold:</p>
@@ -1796,7 +1937,7 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1805,7 +1946,7 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-34" class="callout-34-contents callout-collapse collapse show">
+<div id="callout-35" class="callout-35-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-tv-distance-metric" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Total variation distance is a metric)</strong></span> The <a href="#def-tv-distance">total variation distance</a> <span class="math inline">\({d_{\mathrm{TV}}}\)</span> is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric">metric</a> on <span class="math inline">\({\mathcal{P}_{K}}\)</span>: <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier">for all</a> <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span> and <span class="math inline">\(r\)</span> in <span class="math inline">\({\mathcal{P}_{K}}\)</span>, <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = 0\)</span> exactly when <span class="math inline">\(p = q\)</span>, <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = {{d_{\mathrm{TV}}}\mathopen{}\left(q, p\right)\mathclose{}}\)</span>, and</p>
@@ -1817,7 +1958,7 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1826,7 +1967,7 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-35" class="callout-35-contents callout-collapse collapse">
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#thm-tv-distance-half-sum" class="quarto-xref">Theorem&nbsp;3</a>, <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{1}{2} \sum_{k=1}^{K} \mathopen{}\left|p_k - q_k\right|\mathclose{}\)</span>. This <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of nonnegative terms is <span class="math inline">\(0\)</span> exactly when every term is <span class="math inline">\(0\)</span>, that is, exactly when <span class="math inline">\(p = q\)</span>. Each term is unchanged when <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> swap, so <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = {{d_{\mathrm{TV}}}\mathopen{}\left(q, p\right)\mathclose{}}\)</span>. For each <span class="math inline">\(k\)</span>,</p>
@@ -1843,19 +1984,19 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-tv-distance-triangle" class="quarto-xref">Example&nbsp;8</a> (Total variation distance satisfies the triangle inequality where the KL divergence fails it)
+<span class="screen-reader-only">Exm</span><a href="#exm-tv-distance-triangle" class="quarto-xref">Example&nbsp;9</a> (Total variation distance satisfies the triangle inequality where the KL divergence fails it)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-36" class="callout-36-contents callout-collapse collapse show">
+<div id="callout-37" class="callout-37-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-tv-distance-triangle" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Total variation distance satisfies the triangle inequality where the KL divergence fails it)</strong></span> <span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 9 (Total variation distance satisfies the triangle inequality where the KL divergence fails it)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example compares three numbers -->
 <p>Take the three coins of <a href="#exm-kl-triangle" class="quarto-xref">Example&nbsp;2</a>: <span class="math inline">\(p = (\tfrac{1}{2}, \tfrac{1}{2})\)</span>, <span class="math inline">\(r = (\tfrac{7}{10}, \tfrac{3}{10})\)</span> and <span class="math inline">\(q = (\tfrac{9}{10}, \tfrac{1}{10})\)</span>. By <a href="#thm-tv-distance-half-sum" class="quarto-xref">Theorem&nbsp;3</a>,</p>
 <p><span id="eq-tv-distance-triangle-coins"><span class="math display">\[
@@ -1873,7 +2014,7 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 </section><section id="sec-renyi-divergence" class="level1" data-number="4"><h1 data-number="4">
 <span class="header-section-number">4</span> Rényi divergence</h1>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1882,7 +2023,7 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-37" class="callout-37-contents callout-collapse collapse show">
+<div id="callout-38" class="callout-38-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-renyi-divergence" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Rényi divergence)</strong></span> <span class="callouty-title-only"></span></p>
@@ -1896,19 +2037,19 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-renyi-divergence-coins" class="quarto-xref">Example&nbsp;9</a> (Rényi divergences of two coins)
+<span class="screen-reader-only">Exm</span><a href="#exm-renyi-divergence-coins" class="quarto-xref">Example&nbsp;10</a> (Rényi divergences of two coins)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-38" class="callout-38-contents callout-collapse collapse show">
+<div id="callout-39" class="callout-39-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-renyi-divergence-coins" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Rényi divergences of two coins)</strong></span> <span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 10 (Rényi divergences of two coins)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
 <p>Take the fair coin <span class="math inline">\(p = (\tfrac{1}{2}, \tfrac{1}{2})\)</span> and the biased coin <span class="math inline">\(q = (\tfrac{9}{10}, \tfrac{1}{10})\)</span> of <a href="#exm-divergence-kl" class="quarto-xref">Example&nbsp;1</a>. With <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithms</a> to <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base" class="cross-site-xref">base</a> 2, the <a href="#def-renyi-divergence">Rényi divergence</a> of order <span class="math inline">\(2\)</span> is:</p>
 <p><span id="eq-renyi-divergence-coins-two"><span class="math display">\[
@@ -1934,9 +2075,9 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 &amp;&amp; \text{(evaluate)}
 \end{aligned}
 \tag{22}\]</span></span></p>
-<p><a href="#fig-renyi-divergence-coins" class="quarto-xref">Figure&nbsp;2</a> shows the Rényi divergence of the two coins at every order from <span class="math inline">\(0.05\)</span> to <span class="math inline">\(4\)</span>. Near order <span class="math inline">\(1\)</span>, where the definition divides by zero, the curve passes close to <span class="math inline">\(0.737\)</span>, the <a href="cross-entropy.html#def-kl-divergence">KL divergence</a> <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span> of the same coins.</p>
+<p><a href="#fig-renyi-divergence-coins" class="quarto-xref">Figure&nbsp;3</a> shows the Rényi divergence of the two coins at every order from <span class="math inline">\(0.05\)</span> to <span class="math inline">\(4\)</span>. Near order <span class="math inline">\(1\)</span>, where the definition divides by zero, the curve passes close to <span class="math inline">\(0.737\)</span>, the <a href="cross-entropy.html#def-kl-divergence">KL divergence</a> <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span> of the same coins.</p>
 <div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">rd_orders</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">4</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span></span>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">rd_orders</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">4</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span></span>
 <span><span class="va">rd_curve</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>Order <span class="op">=</span> <span class="va">rd_orders</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">Order</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0.001</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
@@ -1973,9 +2114,9 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 <div class="callout-body-container">
 <div id="fig-renyi-divergence-coins" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A curve that rises from near 0 at order 0.05 to about 2 at order 4, steeply at first and then more slowly. Filled points mark 0.32 at order one half and 1.47 at order 2, and an open circle on the curve marks 0.74 at order 1.">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-renyi-divergence-coins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: The Rényi divergence of a coin that lands heads with probability 0.9 from a fair coin, at each order. The two filled points are orders 1/2 and 2. The open circle at order 1 is the KL divergence, 0.737.
+Figure&nbsp;3: The Rényi divergence of a coin that lands heads with probability 0.9 from a fair coin, at each order. The two filled points are orders 1/2 and 2. The open circle at order 1 is the KL divergence, 0.737.
 </figcaption><div aria-describedby="fig-renyi-divergence-coins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="divergences_files/figure-html/fig-renyi-divergence-coins-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The Rényi divergence of a coin that lands heads with probability 0.9 from a fair coin, at each order. The two filled points are orders 1/2 and 2. The open circle at order 1 is the KL divergence, 0.737."><img src="divergences_files/figure-html/fig-renyi-divergence-coins-1.png" class="img-fluid figure-img" alt="A curve that rises from near 0 at order 0.05 to about 2 at order 4, steeply at first and then more slowly. Filled points mark 0.32 at order one half and 1.47 at order 2, and an open circle on the curve marks 0.74 at order 1." width="672"></a>
+<a href="divergences_files/figure-html/fig-renyi-divergence-coins-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;3: The Rényi divergence of a coin that lands heads with probability 0.9 from a fair coin, at each order. The two filled points are orders 1/2 and 2. The open circle at order 1 is the KL divergence, 0.737."><img src="divergences_files/figure-html/fig-renyi-divergence-coins-1.png" class="img-fluid figure-img" alt="A curve that rises from near 0 at order 0.05 to about 2 at order 4, steeply at first and then more slowly. Filled points mark 0.32 at order one half and 1.47 at order 2, and an open circle on the curve marks 0.74 at order 1." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1989,7 +2130,7 @@ Figure&nbsp;2: The Rényi divergence of a coin that lands heads with probability
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1998,15 +2139,15 @@ Figure&nbsp;2: The Rényi divergence of a coin that lands heads with probability
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-40" class="callout-40-contents callout-collapse collapse show">
+<div id="callout-41" class="callout-41-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-renyi-divergence-order-one" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6 (Rényi divergence of two coins as its order approaches one)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
-<p>The <a href="#def-renyi-divergence">Rényi divergence</a> divides by <span class="math inline">\(\alpha - 1\)</span>, so it has no value at order <span class="math inline">\(1\)</span>. Take the two coins of <a href="#exm-renyi-divergence-coins" class="quarto-xref">Example&nbsp;9</a>, and use the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithm</a>.</p>
+<p>The <a href="#def-renyi-divergence">Rényi divergence</a> divides by <span class="math inline">\(\alpha - 1\)</span>, so it has no value at order <span class="math inline">\(1\)</span>. Take the two coins of <a href="#exm-renyi-divergence-coins" class="quarto-xref">Example&nbsp;10</a>, and use the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithm</a>.</p>
 <p>Find the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> of their Rényi divergence as the order <span class="math inline">\(\alpha\)</span> approaches <span class="math inline">\(1\)</span>.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2015,7 +2156,7 @@ Figure&nbsp;2: The Rényi divergence of a coin that lands heads with probability
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-39" class="callout-39-contents callout-collapse collapse">
+<div id="callout-40" class="callout-40-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Show that the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a>, at <span class="math inline">\(\alpha = 1\)</span>, of the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> in the definition.</p>
 </div>
@@ -2026,7 +2167,7 @@ Figure&nbsp;2: The Rényi divergence of a coin that lands heads with probability
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2035,7 +2176,7 @@ Figure&nbsp;2: The Rényi divergence of a coin that lands heads with probability
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-41" class="callout-41-contents callout-collapse collapse">
+<div id="callout-42" class="callout-42-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-renyi-divergence-order-one" class="proof solution">
 <p><span class="proof-title"><em>Solution 6</em>. </span><span class="callouty-title-only"></span></p>
@@ -2076,13 +2217,13 @@ s'(\alpha) = \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen
 &amp;&amp; \text{(evaluate)}
 \end{aligned}
 \tag{26}\]</span></span></p>
-<p>Dividing by <span class="math inline">\(\log 2\)</span> changes <span class="math inline">\(0.511\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-nat" class="cross-site-xref">nats</a> to <span class="math inline">\(0.737\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a>, the height of the open <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle" class="cross-site-xref">circle</a> in <a href="#fig-renyi-divergence-coins" class="quarto-xref">Figure&nbsp;2</a>.</p>
+<p>Dividing by <span class="math inline">\(\log 2\)</span> changes <span class="math inline">\(0.511\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-nat" class="cross-site-xref">nats</a> to <span class="math inline">\(0.737\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a>, the height of the open <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle" class="cross-site-xref">circle</a> in <a href="#fig-renyi-divergence-coins" class="quarto-xref">Figure&nbsp;3</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2091,7 +2232,7 @@ s'(\alpha) = \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-42" class="callout-42-contents callout-collapse collapse show">
+<div id="callout-43" class="callout-43-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-renyi-divergence-limit" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (The Rényi divergence approaches the KL divergence as its order approaches one)</strong></span> <span class="callouty-title-only"></span></p>
@@ -2105,7 +2246,7 @@ s'(\alpha) = \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2114,7 +2255,7 @@ s'(\alpha) = \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-43" class="callout-43-contents callout-collapse collapse">
+<div id="callout-44" class="callout-44-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Changing the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base" class="cross-site-xref">base</a> of the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithm</a> multiplies both sides of <a href="#eq-renyi-divergence-limit" class="quarto-xref">Equation&nbsp;27</a> by the same number, so take <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithms</a>. Let <span class="math inline">\(t_k(\alpha) = p_k^{\alpha} \, q_k^{1 - \alpha}\)</span> be the term of <a href="probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(k\)</span>, let <span class="math inline">\(s(\alpha) = \sum_{k=1}^{K} t_k(\alpha)\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the terms, and let <span class="math inline">\(g(\alpha) = \log s(\alpha)\)</span>. At <span class="math inline">\(\alpha = 1\)</span>, each factor <span class="math inline">\(q_k^{1 - \alpha}\)</span> is <span class="math inline">\(1\)</span>, so:</p>
@@ -2167,21 +2308,21 @@ g'(\alpha)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-45-contents" aria-controls="callout-45" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-renyi-divergence-limit" class="quarto-xref">Example&nbsp;10</a> (Rényi divergences of two coins at orders near one)
+<span class="screen-reader-only">Exm</span><a href="#exm-renyi-divergence-limit" class="quarto-xref">Example&nbsp;11</a> (Rényi divergences of two coins at orders near one)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-44" class="callout-44-contents callout-collapse collapse show">
+<div id="callout-45" class="callout-45-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-renyi-divergence-limit" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Rényi divergences of two coins at orders near one)</strong></span> <span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 11 (Rényi divergences of two coins at orders near one)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
-<p>For the two coins of <a href="#exm-renyi-divergence-coins" class="quarto-xref">Example&nbsp;9</a>, in <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a>, the <a href="#def-renyi-divergence">Rényi divergences</a> at two orders near <span class="math inline">\(1\)</span> are:</p>
+<p>For the two coins of <a href="#exm-renyi-divergence-coins" class="quarto-xref">Example&nbsp;10</a>, in <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a>, the <a href="#def-renyi-divergence">Rényi divergences</a> at two orders near <span class="math inline">\(1\)</span> are:</p>
 <p><span id="eq-renyi-divergence-limit-example"><span class="math display">\[
 \begin{aligned}
 {D_{0.99}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} &amp;\approx 0.728
@@ -2189,7 +2330,7 @@ g'(\alpha)
 {D_{1.01}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} &amp;\approx 0.746
 \end{aligned}
 \tag{32}\]</span></span></p>
-<p>The <a href="cross-entropy.html#def-kl-divergence">KL divergence</a> of the same coins, <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \approx 0.737\)</span>, is between them, as <a href="#thm-renyi-divergence-limit" class="quarto-xref">Theorem&nbsp;5</a> leads us to expect. In <a href="#fig-renyi-divergence-coins" class="quarto-xref">Figure&nbsp;2</a>, it is the open <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle" class="cross-site-xref">circle</a> on the curve.</p>
+<p>The <a href="cross-entropy.html#def-kl-divergence">KL divergence</a> of the same coins, <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \approx 0.737\)</span>, is between them, as <a href="#thm-renyi-divergence-limit" class="quarto-xref">Theorem&nbsp;5</a> leads us to expect. In <a href="#fig-renyi-divergence-coins" class="quarto-xref">Figure&nbsp;3</a>, it is the open <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle" class="cross-site-xref">circle</a> on the curve.</p>
 </div>
 </div>
 </div>
@@ -2197,7 +2338,7 @@ g'(\alpha)
 </section><section id="sec-bregman-divergence" class="level1" data-number="5"><h1 data-number="5">
 <span class="header-section-number">5</span> Bregman divergence</h1>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-45-contents" aria-controls="callout-45" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-46-contents" aria-controls="callout-46" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2206,7 +2347,7 @@ g'(\alpha)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-45" class="callout-45-contents callout-collapse collapse show">
+<div id="callout-46" class="callout-46-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-bregman-divergence" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Bregman divergence)</strong></span> <span class="callouty-title-only"></span></p>
@@ -2221,19 +2362,19 @@ g'(\alpha)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-46-contents" aria-controls="callout-46" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-47-contents" aria-controls="callout-47" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-bregman-divergence-square" class="quarto-xref">Example&nbsp;11</a> (Bregman divergence generated by the square of a number)
+<span class="screen-reader-only">Exm</span><a href="#exm-bregman-divergence-square" class="quarto-xref">Example&nbsp;12</a> (Bregman divergence generated by the square of a number)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-46" class="callout-46-contents callout-collapse collapse show">
+<div id="callout-47" class="callout-47-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-bregman-divergence-square" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Bregman divergence generated by the square of a number)</strong></span> <span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 12 (Bregman divergence generated by the square of a number)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
 <p>Let <span class="math inline">\({g\mathopen{}\left(x\right)\mathclose{}} = x^2\)</span>, a function of one number. Its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> at <span class="math inline">\(y\)</span> is <span class="math inline">\(2y\)</span>. The <a href="#def-bregman-divergence">Bregman divergence</a> of <span class="math inline">\(y = 1\)</span> from <span class="math inline">\(x = 3\)</span> is:</p>
 <p><span id="eq-bregman-divergence-square"><span class="math display">\[
@@ -2247,9 +2388,9 @@ g'(\alpha)
 &amp;&amp; \text{(subtract)}
 \end{aligned}
 \tag{34}\]</span></span></p>
-<p><a href="#fig-bregman-divergence-square" class="quarto-xref">Figure&nbsp;3</a> draws it as the gap between the curve and its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line" class="cross-site-xref">tangent line</a>.</p>
+<p><a href="#fig-bregman-divergence-square" class="quarto-xref">Figure&nbsp;4</a> draws it as the gap between the curve and its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line" class="cross-site-xref">tangent line</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">bs_inputs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">3.5</span>, length.out <span class="op">=</span> <span class="fl">200</span><span class="op">)</span></span>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">bs_inputs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="fl">3.5</span>, length.out <span class="op">=</span> <span class="fl">200</span><span class="op">)</span></span>
 <span><span class="va">bs_curves</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>Input <span class="op">=</span> <span class="va">bs_inputs</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
 <span>    `square function` <span class="op">=</span> <span class="va">Input</span><span class="op">^</span><span class="fl">2</span>,</span>
@@ -2289,9 +2430,9 @@ g'(\alpha)
 <div class="callout-body-container">
 <div id="fig-bregman-divergence-square" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A parabola with a straight line that touches it at the point (1, 1). Farther right, where the input is 3, a dashed vertical segment runs from the line, at height 5, up to the parabola, at height 9.">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bregman-divergence-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: The square function and its tangent line at 1. The dashed segment at 3 has length 4, the Bregman divergence of 1 from 3.
+Figure&nbsp;4: The square function and its tangent line at 1. The dashed segment at 3 has length 4, the Bregman divergence of 1 from 3.
 </figcaption><div aria-describedby="fig-bregman-divergence-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="divergences_files/figure-html/fig-bregman-divergence-square-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The square function and its tangent line at 1. The dashed segment at 3 has length 4, the Bregman divergence of 1 from 3."><img src="divergences_files/figure-html/fig-bregman-divergence-square-1.png" class="img-fluid figure-img" alt="A parabola with a straight line that touches it at the point (1, 1). Farther right, where the input is 3, a dashed vertical segment runs from the line, at height 5, up to the parabola, at height 9." width="672"></a>
+<a href="divergences_files/figure-html/fig-bregman-divergence-square-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4: The square function and its tangent line at 1. The dashed segment at 3 has length 4, the Bregman divergence of 1 from 3."><img src="divergences_files/figure-html/fig-bregman-divergence-square-1.png" class="img-fluid figure-img" alt="A parabola with a straight line that touches it at the point (1, 1). Farther right, where the input is 3, a dashed vertical segment runs from the line, at height 5, up to the parabola, at height 9." width="672"></a>
 </div>
 </figure>
 </div>
@@ -2305,7 +2446,7 @@ Figure&nbsp;3: The square function and its tangent line at 1. The dashed segment
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-47-contents" aria-controls="callout-47" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-48-contents" aria-controls="callout-48" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2314,19 +2455,19 @@ Figure&nbsp;3: The square function and its tangent line at 1. The dashed segment
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-47" class="callout-47-contents callout-collapse collapse show">
+<div id="callout-48" class="callout-48-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-bregman-divergence-square-any" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7 (Bregman divergence generated by the square, between any two numbers)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
-<p>Let <span class="math inline">\({g\mathopen{}\left(x\right)\mathclose{}} = x^2\)</span>, as in <a href="#exm-bregman-divergence-square" class="quarto-xref">Example&nbsp;11</a>, and let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be any two numbers.</p>
+<p>Let <span class="math inline">\({g\mathopen{}\left(x\right)\mathclose{}} = x^2\)</span>, as in <a href="#exm-bregman-divergence-square" class="quarto-xref">Example&nbsp;12</a>, and let <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be any two numbers.</p>
 <p>Express the <a href="#def-bregman-divergence">Bregman divergence</a> <span class="math inline">\({D_{g}\mathopen{}\left(x, y\right)\mathclose{}}\)</span> in terms of <span class="math inline">\(x - y\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-48-contents" aria-controls="callout-48" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-49-contents" aria-controls="callout-49" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2335,7 +2476,7 @@ Figure&nbsp;3: The square function and its tangent line at 1. The dashed segment
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-48" class="callout-48-contents callout-collapse collapse">
+<div id="callout-49" class="callout-49-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-bregman-divergence-square-any" class="proof solution">
 <p><span class="proof-title"><em>Solution 7</em>. </span><span class="callouty-title-only"></span></p>
@@ -2353,13 +2494,13 @@ Figure&nbsp;3: The square function and its tangent line at 1. The dashed segment
 &amp;&amp; \text{(factor)}
 \end{aligned}
 \tag{35}\]</span></span></p>
-<p>In <a href="#exm-bregman-divergence-square" class="quarto-xref">Example&nbsp;11</a>, <span class="math inline">\(x - y\)</span> is <span class="math inline">\(2\)</span>, and its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> is the <span class="math inline">\(4\)</span> found there.</p>
+<p>In <a href="#exm-bregman-divergence-square" class="quarto-xref">Example&nbsp;12</a>, <span class="math inline">\(x - y\)</span> is <span class="math inline">\(2\)</span>, and its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> is the <span class="math inline">\(4\)</span> found there.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-49-contents" aria-controls="callout-49" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-50-contents" aria-controls="callout-50" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2368,7 +2509,7 @@ Figure&nbsp;3: The square function and its tangent line at 1. The dashed segment
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-49" class="callout-49-contents callout-collapse collapse show">
+<div id="callout-50" class="callout-50-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-bregman-divergence-norm" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (The squared Euclidean distance is a Bregman divergence)</strong></span> <span class="callouty-title-only"></span></p>
@@ -2382,7 +2523,7 @@ Figure&nbsp;3: The square function and its tangent line at 1. The dashed segment
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-50-contents" aria-controls="callout-50" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-51-contents" aria-controls="callout-51" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2391,7 +2532,7 @@ Figure&nbsp;3: The square function and its tangent line at 1. The dashed segment
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-50" class="callout-50-contents callout-collapse collapse">
+<div id="callout-51" class="callout-51-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>First, <span class="math inline">\(g\)</span> is <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex" class="cross-site-xref">strictly convex</a>. For two different <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">vectors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and a number <span class="math inline">\(t\)</span> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality" class="cross-site-xref">strictly</a> between <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>. Then:</p>
@@ -2430,19 +2571,19 @@ Figure&nbsp;3: The square function and its tangent line at 1. The dashed segment
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-51-contents" aria-controls="callout-51" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-52-contents" aria-controls="callout-52" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-bregman-divergence-norm-coins" class="quarto-xref">Example&nbsp;12</a> (Squared distance between two coins)
+<span class="screen-reader-only">Exm</span><a href="#exm-bregman-divergence-norm-coins" class="quarto-xref">Example&nbsp;13</a> (Squared distance between two coins)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-51" class="callout-51-contents callout-collapse collapse show">
+<div id="callout-52" class="callout-52-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-bregman-divergence-norm-coins" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Squared distance between two coins)</strong></span> <span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 13 (Squared distance between two coins)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
 <p>Take the fair coin <span class="math inline">\(p = (\tfrac{1}{2}, \tfrac{1}{2})\)</span> and the biased coin <span class="math inline">\(q = (\tfrac{9}{10}, \tfrac{1}{10})\)</span> of <a href="#exm-divergence-kl" class="quarto-xref">Example&nbsp;1</a> as <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">vectors</a>. With <span class="math inline">\({g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, their <a href="#def-bregman-divergence">Bregman divergence</a> is:</p>
 <p><span id="eq-bregman-divergence-norm-coins"><span class="math display">\[
@@ -2456,9 +2597,9 @@ Figure&nbsp;3: The square function and its tangent line at 1. The dashed segment
 &amp;&amp; \text{(add)}
 \end{aligned}
 \tag{39}\]</span></span></p>
-<p><a href="#fig-bregman-divergence-norm-coins" class="quarto-xref">Figure&nbsp;4</a> draws the two coins as <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a>.</p>
+<p><a href="#fig-bregman-divergence-norm-coins" class="quarto-xref">Figure&nbsp;5</a> draws the two coins as <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">bn_coins</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">bn_coins</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
 <span>  <span class="op">~</span><span class="va">`Probability of heads`</span>, <span class="op">~</span><span class="va">`Probability of tails`</span>, <span class="op">~</span><span class="va">Coin</span>,</span>
 <span>  <span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="st">"fair coin p"</span>,</span>
 <span>  <span class="fl">0.9</span>, <span class="fl">0.1</span>, <span class="st">"biased coin q"</span></span>
@@ -2492,9 +2633,9 @@ Figure&nbsp;3: The square function and its tangent line at 1. The dashed segment
 <div class="callout-body-container">
 <div id="fig-bregman-divergence-norm-coins" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A right triangle. Its long side joins the fair coin, at (0.5, 0.5), to the biased coin, at (0.9, 0.1), below and to the right. One leg is vertical and the other horizontal, both labeled 0.4.">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bregman-divergence-norm-coins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Two coins as points, with each coin’s two probabilities as coordinates. Each dashed leg has length 0.4, so the squared length of the solid segment is 0.16 + 0.16 = 0.32.
+Figure&nbsp;5: Two coins as points, with each coin’s two probabilities as coordinates. Each dashed leg has length 0.4, so the squared length of the solid segment is 0.16 + 0.16 = 0.32.
 </figcaption><div aria-describedby="fig-bregman-divergence-norm-coins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="divergences_files/figure-html/fig-bregman-divergence-norm-coins-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Two coins as points, with each coin’s two probabilities as coordinates. Each dashed leg has length 0.4, so the squared length of the solid segment is 0.16 + 0.16 = 0.32."><img src="divergences_files/figure-html/fig-bregman-divergence-norm-coins-1.png" class="img-fluid figure-img" alt="A right triangle. Its long side joins the fair coin, at (0.5, 0.5), to the biased coin, at (0.9, 0.1), below and to the right. One leg is vertical and the other horizontal, both labeled 0.4." width="672"></a>
+<a href="divergences_files/figure-html/fig-bregman-divergence-norm-coins-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;5: Two coins as points, with each coin’s two probabilities as coordinates. Each dashed leg has length 0.4, so the squared length of the solid segment is 0.16 + 0.16 = 0.32."><img src="divergences_files/figure-html/fig-bregman-divergence-norm-coins-1.png" class="img-fluid figure-img" alt="A right triangle. Its long side joins the fair coin, at (0.5, 0.5), to the biased coin, at (0.9, 0.1), below and to the right. One leg is vertical and the other horizontal, both labeled 0.4." width="672"></a>
 </div>
 </figure>
 </div>
@@ -2508,7 +2649,7 @@ Figure&nbsp;4: Two coins as points, with each coin’s two probabilities as coor
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-52-contents" aria-controls="callout-52" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-53-contents" aria-controls="callout-53" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2517,19 +2658,19 @@ Figure&nbsp;4: Two coins as points, with each coin’s two probabilities as coor
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-52" class="callout-52-contents callout-collapse collapse show">
+<div id="callout-53" class="callout-53-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-bregman-divergence-entropy-coins" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 8 (Bregman divergence of two coins, generated by the negative entropy)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
-<p>For a <a href="random-variables.html#def-pmf">mass function</a> <span class="math inline">\(p\)</span> with two positive values, let <span class="math inline">\({g\mathopen{}\left(p\right)\mathclose{}} = p_1 \log p_1 + p_2 \log p_2\)</span>, the negative <a href="entropy.html#def-entropy">entropy</a> of <span class="math inline">\(p\)</span>, with the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithm</a>. Its <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative" class="cross-site-xref">partial derivative</a> with respect to <span class="math inline">\(p_k\)</span> is <span class="math inline">\(\log p_k + 1\)</span>. Take the two coins of <a href="#exm-bregman-divergence-norm-coins" class="quarto-xref">Example&nbsp;12</a>.</p>
+<p>For a <a href="random-variables.html#def-pmf">mass function</a> <span class="math inline">\(p\)</span> with two positive values, let <span class="math inline">\({g\mathopen{}\left(p\right)\mathclose{}} = p_1 \log p_1 + p_2 \log p_2\)</span>, the negative <a href="entropy.html#def-entropy">entropy</a> of <span class="math inline">\(p\)</span>, with the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithm</a>. Its <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative" class="cross-site-xref">partial derivative</a> with respect to <span class="math inline">\(p_k\)</span> is <span class="math inline">\(\log p_k + 1\)</span>. Take the two coins of <a href="#exm-bregman-divergence-norm-coins" class="quarto-xref">Example&nbsp;13</a>.</p>
 <p>Calculate the <a href="#def-bregman-divergence">Bregman divergence</a> <span class="math inline">\({D_{g}\mathopen{}\left(p, q\right)\mathclose{}}\)</span> from its definition.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-53-contents" aria-controls="callout-53" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-54-contents" aria-controls="callout-54" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2538,7 +2679,7 @@ Figure&nbsp;4: Two coins as points, with each coin’s two probabilities as coor
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-53" class="callout-53-contents callout-collapse collapse">
+<div id="callout-54" class="callout-54-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-bregman-divergence-entropy-coins" class="proof solution">
 <p><span class="proof-title"><em>Solution 8</em>. </span><span class="callouty-title-only"></span></p>
@@ -2583,7 +2724,7 @@ Figure&nbsp;4: Two coins as points, with each coin’s two probabilities as coor
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-54-contents" aria-controls="callout-54" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-55-contents" aria-controls="callout-55" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2592,7 +2733,7 @@ Figure&nbsp;4: Two coins as points, with each coin’s two probabilities as coor
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-54" class="callout-54-contents callout-collapse collapse show">
+<div id="callout-55" class="callout-55-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-bregman-divergence-kl" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (The KL divergence is the Bregman divergence that the negative entropy generates)</strong></span> <span class="callouty-title-only"></span></p>
@@ -2606,7 +2747,7 @@ Figure&nbsp;4: Two coins as points, with each coin’s two probabilities as coor
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-55-contents" aria-controls="callout-55" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-56-contents" aria-controls="callout-56" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2615,7 +2756,7 @@ Figure&nbsp;4: Two coins as points, with each coin’s two probabilities as coor
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-55" class="callout-55-contents callout-collapse collapse">
+<div id="callout-56" class="callout-56-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>First, <span class="math inline">\(g\)</span> is <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex" class="cross-site-xref">strictly convex</a>. The function <span class="math inline">\(u \log u\)</span> of a positive number <span class="math inline">\(u\)</span> has the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> <span class="math inline">\(1 / u\)</span>, which is positive, so it is strictly convex. Two different <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">vectors</a> differ in some entry <span class="math inline">\(k\)</span>, where the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex" class="cross-site-xref">inequality that defines convexity</a> is strict for <span class="math inline">\(p_k \log p_k\)</span>, so the <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality" class="cross-site-xref">inequality</a> for the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is strict too.</p>
@@ -2647,23 +2788,23 @@ Figure&nbsp;4: Two coins as points, with each coin’s two probabilities as coor
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-56-contents" aria-controls="callout-56" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-57-contents" aria-controls="callout-57" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-bregman-divergence-kl-coins" class="quarto-xref">Example&nbsp;13</a> (KL divergence of two coins as a gap below a curve)
+<span class="screen-reader-only">Exm</span><a href="#exm-bregman-divergence-kl-coins" class="quarto-xref">Example&nbsp;14</a> (KL divergence of two coins as a gap below a curve)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-56" class="callout-56-contents callout-collapse collapse show">
+<div id="callout-57" class="callout-57-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-bregman-divergence-kl-coins" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (KL divergence of two coins as a gap below a curve)</strong></span> <span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 14 (KL divergence of two coins as a gap below a curve)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
-<p>A coin that lands heads with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(u\)</span> has the negative <a href="entropy.html#def-entropy">entropy</a> <span class="math inline">\(u \log u + (1 - u) \log (1 - u)\)</span>. <a href="#fig-bregman-divergence-kl-coins" class="quarto-xref">Figure&nbsp;5</a> draws this function of <span class="math inline">\(u\)</span>, with its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line" class="cross-site-xref">tangent line</a> at the biased coin of <a href="#exm-divergence-kl" class="quarto-xref">Example&nbsp;1</a>, <span class="math inline">\(u = 0.9\)</span>. At the fair coin, <span class="math inline">\(u = 0.5\)</span>, the curve is about <span class="math inline">\(0.511\)</span> above the line. By <a href="#thm-bregman-divergence-kl" class="quarto-xref">Theorem&nbsp;7</a>, this gap is <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span>, the <a href="cross-entropy.html#def-kl-divergence">KL divergence</a> of the biased coin <span class="math inline">\(q\)</span> from the fair coin <span class="math inline">\(p\)</span>, in <a href="https://morrison-lab.github.io/itds/entropy.html#def-nat" class="cross-site-xref">nats</a>.</p>
+<p>A coin that lands heads with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(u\)</span> has the negative <a href="entropy.html#def-entropy">entropy</a> <span class="math inline">\(u \log u + (1 - u) \log (1 - u)\)</span>. <a href="#fig-bregman-divergence-kl-coins" class="quarto-xref">Figure&nbsp;6</a> draws this function of <span class="math inline">\(u\)</span>, with its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line" class="cross-site-xref">tangent line</a> at the biased coin of <a href="#exm-divergence-kl" class="quarto-xref">Example&nbsp;1</a>, <span class="math inline">\(u = 0.9\)</span>. At the fair coin, <span class="math inline">\(u = 0.5\)</span>, the curve is about <span class="math inline">\(0.511\)</span> above the line. By <a href="#thm-bregman-divergence-kl" class="quarto-xref">Theorem&nbsp;7</a>, this gap is <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span>, the <a href="cross-entropy.html#def-kl-divergence">KL divergence</a> of the biased coin <span class="math inline">\(q\)</span> from the fair coin <span class="math inline">\(p\)</span>, in <a href="https://morrison-lab.github.io/itds/entropy.html#def-nat" class="cross-site-xref">nats</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">bk_height</span> <span class="op">&lt;-</span> <span class="fl">0.9</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="fl">0.9</span><span class="op">)</span> <span class="op">+</span> <span class="fl">0.1</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="fl">0.1</span><span class="op">)</span></span>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">bk_height</span> <span class="op">&lt;-</span> <span class="fl">0.9</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="fl">0.9</span><span class="op">)</span> <span class="op">+</span> <span class="fl">0.1</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="fl">0.1</span><span class="op">)</span></span>
 <span><span class="va">bk_slope</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="fl">0.9</span> <span class="op">/</span> <span class="fl">0.1</span><span class="op">)</span></span>
 <span><span class="va">bk_heads</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0.005</span>, <span class="fl">0.995</span>, by <span class="op">=</span> <span class="fl">0.005</span><span class="op">)</span></span>
 <span><span class="va">bk_curves</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>`Probability of heads` <span class="op">=</span> <span class="va">bk_heads</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -2714,9 +2855,9 @@ Figure&nbsp;4: Two coins as points, with each coin’s two probabilities as coor
 <div class="callout-body-container">
 <div id="fig-bregman-divergence-kl-coins" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A U-shaped curve, lowest at 0.5, with a rising straight line that touches it at 0.9. A dashed vertical segment joins the lowest point of the curve to the line far below it.">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bregman-divergence-kl-coins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: The negative entropy of a coin and its tangent line at the biased coin. The dashed segment at the fair coin has length 0.511, the KL divergence of the biased coin from the fair coin.
+Figure&nbsp;6: The negative entropy of a coin and its tangent line at the biased coin. The dashed segment at the fair coin has length 0.511, the KL divergence of the biased coin from the fair coin.
 </figcaption><div aria-describedby="fig-bregman-divergence-kl-coins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="divergences_files/figure-html/fig-bregman-divergence-kl-coins-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: The negative entropy of a coin and its tangent line at the biased coin. The dashed segment at the fair coin has length 0.511, the KL divergence of the biased coin from the fair coin."><img src="divergences_files/figure-html/fig-bregman-divergence-kl-coins-1.png" class="img-fluid figure-img" alt="A U-shaped curve, lowest at 0.5, with a rising straight line that touches it at 0.9. A dashed vertical segment joins the lowest point of the curve to the line far below it." width="672"></a>
+<a href="divergences_files/figure-html/fig-bregman-divergence-kl-coins-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;6: The negative entropy of a coin and its tangent line at the biased coin. The dashed segment at the fair coin has length 0.511, the KL divergence of the biased coin from the fair coin."><img src="divergences_files/figure-html/fig-bregman-divergence-kl-coins-1.png" class="img-fluid figure-img" alt="A U-shaped curve, lowest at 0.5, with a rising straight line that touches it at 0.9. A dashed vertical segment joins the lowest point of the curve to the line far below it." width="672"></a>
 </div>
 </figure>
 </div>
@@ -2732,7 +2873,7 @@ Figure&nbsp;5: The negative entropy of a coin and its tangent line at the biased
 </section><section id="sec-f-divergences" class="level1" data-number="6"><h1 data-number="6">
 <span class="header-section-number">6</span> Families of divergences</h1>
 <div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-57-contents" aria-controls="callout-57" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-58-contents" aria-controls="callout-58" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2741,7 +2882,7 @@ Figure&nbsp;5: The negative entropy of a coin and its tangent line at the biased
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-57" class="callout-57-contents callout-collapse collapse show">
+<div id="callout-58" class="callout-58-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-f-divergences" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (Families of divergences). </span><span class="callouty-title-only"></span></p>
@@ -4174,48 +4315,57 @@ document.querySelectorAll("main table").forEach(function (t) {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Divergences"</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: divergences-slides.html</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: divergences-handout.pdf</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: divergences.docx</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="fu"># Divergences in general {#sec-divergences}</span></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_def-divergence.qmd &gt;}}</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="fu"># Jensen-Shannon divergence {#sec-js-divergence}</span></span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sec-js-divergence.qmd &gt;}}</span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="fu"># Total variation distance {#sec-tv-distance}</span></span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sec-tv-distance.qmd &gt;}}</span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="fu"># Rényi divergence {#sec-renyi-divergence}</span></span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sec-renyi-divergence.qmd &gt;}}</span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a><span class="fu"># Bregman divergence {#sec-bregman-divergence}</span></span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sec-bregman-divergence.qmd &gt;}}</span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a><span class="fu"># Families of divergences {#sec-f-divergences}</span></span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/def-divergence/_rem-f-divergences.qmd &gt;}}</span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
-<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Divergences"</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="an">resources:</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">  - data/auto.csv</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: divergences-slides.html</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: divergences-handout.pdf</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: divergences.docx</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>python_packages <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"numpy"</span>, <span class="st">"pandas"</span>, <span class="st">"matplotlib"</span>)</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>reticulate<span class="sc">::</span><span class="fu">py_require</span>(python_packages)</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a><span class="fu"># Divergences in general {#sec-divergences}</span></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_def-divergence.qmd &gt;}}</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a><span class="fu"># Jensen-Shannon divergence {#sec-js-divergence}</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sec-js-divergence.qmd &gt;}}</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a><span class="fu"># Total variation distance {#sec-tv-distance}</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sec-tv-distance.qmd &gt;}}</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a><span class="fu"># Rényi divergence {#sec-renyi-divergence}</span></span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sec-renyi-divergence.qmd &gt;}}</span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a><span class="fu"># Bregman divergence {#sec-bregman-divergence}</span></span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/_sec-bregman-divergence.qmd &gt;}}</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a><span class="fu"># Families of divergences {#sec-f-divergences}</span></span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>{{&lt; include pds/_subfiles/def-divergence/_rem-f-divergences.qmd &gt;}}</span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>:::</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

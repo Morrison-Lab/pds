@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 09:02:34 (PST)
+Last modified: 2026-12-29 09:37:52 (PST)
 
 # 1 Divergences in general
 
@@ -325,6 +325,107 @@ Last modified: 2026-12-29 09:02:34 (PST)
 
 > **NOTE:**
 >
+> **Example 8 (Total variation distance between the numbers of cylinders of American and Japanese car models)** Take the models of the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example. Let $p$ be the [probability mass function](random-variables.llms.md#def-pmf) of the number of cylinders of an American model picked [at random](probability-basics.llms.md#def-random-choice), and let $q$ be the same for a Japanese model. [Figure 2](#fig-tv-distance-cylinders) shows both. [Theorem 3](#thm-tv-distance-half-sum) gives the [total variation distance](#def-tv-distance) ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}$ as half the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the differences in height:
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import pandas as pd
+>
+> origin_names = {1: "American", 2: "European", 3: "Japanese"}
+> auto = pd.read_csv("data/auto.csv")
+> auto["origin"] = auto["origin"].map(origin_names)
+>
+> pmfs = pd.crosstab(
+>     auto["cylinders"], auto["origin"], normalize="columns"
+> )
+> differences = pmfs["American"] - pmfs["Japanese"]
+> tv_distance = differences.abs().sum() / 2
+> print(f"{tv_distance:.3f}")
+> #> 0.642
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> origin_names <- c("American", "European", "Japanese")
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+>
+> pmfs <- auto |>
+>   dplyr::mutate(origin = origin_names[origin]) |>
+>   dplyr::filter(origin != "European") |>
+>   dplyr::count(origin, cylinders) |>
+>   dplyr::mutate(probability = n / sum(n), .by = origin) |>
+>   dplyr::select(!n)
+> differences <- pmfs |>
+>   tidyr::pivot_wider(
+>     names_from = origin, values_from = probability, values_fill = 0
+>   ) |>
+>   dplyr::mutate(difference = American - Japanese)
+> height_gaps <- abs(differences$difference)
+> tv_distance <- sum(height_gaps) / 2
+> round(tv_distance, 3)
+> #> [1] 0.642
+> ```
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> > american_bars = ax.bar(
+> >     pmfs.index - 0.2, pmfs["American"], 0.4,
+> >     color="#0072B2", label="American",
+> > )
+> > japanese_bars = ax.bar(
+> >     pmfs.index + 0.2, pmfs["Japanese"], 0.4,
+> >     color="#E69F00", label="Japanese",
+> > )
+> > ax.set_xlabel("number of cylinders")
+> > ax.set_ylabel("probability")
+> > legend = ax.legend(title="origin")
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > origin_colors <- c(American = "#0072B2", Japanese = "#E69F00")
+> > no_bar <- list(probability = 0)
+> > side_by_side <- ggplot2::position_dodge2(preserve = "single")
+> > pmfs |>
+> >   tidyr::complete(origin, cylinders, fill = no_bar) |>
+> >   dplyr::rename(`number of cylinders` = cylinders) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `number of cylinders`, y = probability, fill = origin
+> >   ) +
+> >   ggplot2::geom_col(position = side_by_side) +
+> >   ggplot2::scale_fill_manual(values = origin_colors) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > ## Python
+> >
+> > [![Bar chart of the probability of each number of cylinders, with one bar for American and one for Japanese models. The Japanese bar is taller at 3 and at 4 cylinders, and the American bar is taller at 6 and at 8.](divergences_files/figure-html/tv-distance-cylinders-py-1.png)](divergences_files/figure-html/tv-distance-cylinders-py-1.png "Figure 2: Probability mass functions of the number of cylinders of American models, p, and of Japanese models, q.")
+> >
+> > ## R
+> >
+> > [![Bar chart of the probability of each number of cylinders, with one bar for American and one for Japanese models. The Japanese bar is taller at 3 and at 4 cylinders, and the American bar is taller at 6 and at 8.](divergences_files/figure-html/tv-distance-cylinders-r-3.png)](divergences_files/figure-html/tv-distance-cylinders-r-3.png "Figure 2: Probability mass functions of the number of cylinders of American models, p, and of Japanese models, q.")
+> >
+> > Figure 2: [Probability mass functions](random-variables.llms.md#def-pmf) of the number of cylinders of American models, $p$, and of Japanese models, $q$.
+>
+> The [event](probability-basics.llms.md#def-event) that attains the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) in [Equation 12](#eq-tv-distance) is $B = {\mathopen{}\left\{6, 8\right\}\mathclose{}}$. It says that the model has six or eight cylinders. Its [probability](probability-basics.llms.md#def-probability) is 0.718 for an American model and 0.076 for a Japanese one. The difference is the total variation distance.
+
+> **NOTE:**
+>
 > **Exercise 5 (Is the total variation distance a metric?)** [Example 2](#exm-kl-triangle) shows that the [KL divergence](cross-entropy.llms.md#def-kl-divergence) is not a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric). The [total variation distance](#def-tv-distance), as its name suggests, behaves like a distance.
 >
 > > **TIP:**
@@ -365,7 +466,7 @@ Last modified: 2026-12-29 09:02:34 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Total variation distance satisfies the triangle inequality where the KL divergence fails it)**
+> **Example 9 (Total variation distance satisfies the triangle inequality where the KL divergence fails it)**
 >
 > Take the three coins of [Example 2](#exm-kl-triangle): $p = (\tfrac{1}{2}, \tfrac{1}{2})$, $r = (\tfrac{7}{10}, \tfrac{3}{10})$ and $q = (\tfrac{9}{10}, \tfrac{1}{10})$. By [Theorem 3](#thm-tv-distance-half-sum),
 >
@@ -391,7 +492,7 @@ Last modified: 2026-12-29 09:02:34 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (Rényi divergences of two coins)**
+> **Example 10 (Rényi divergences of two coins)**
 >
 > Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of [Example 1](#exm-divergence-kl). With [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2, the [Rényi divergence](#def-renyi-divergence) of order $2$ is:
 >
@@ -419,7 +520,7 @@ Last modified: 2026-12-29 09:02:34 (PST)
 > \end{aligned}
 > \tag{22}$$
 >
-> [Figure 2](#fig-renyi-divergence-coins) shows the Rényi divergence of the two coins at every order from $0.05$ to $4$. Near order $1$, where the definition divides by zero, the curve passes close to $0.737$, the [KL divergence](cross-entropy.llms.md#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ of the same coins.
+> [Figure 3](#fig-renyi-divergence-coins) shows the Rényi divergence of the two coins at every order from $0.05$ to $4$. Near order $1$, where the definition divides by zero, the curve passes close to $0.737$, the [KL divergence](cross-entropy.llms.md#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ of the same coins.
 >
 > Show code
 >
@@ -456,15 +557,15 @@ Last modified: 2026-12-29 09:02:34 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A curve that rises from near 0 at order 0.05 to about 2 at order 4, steeply at first and then more slowly. Filled points mark 0.32 at order one half and 1.47 at order 2, and an open circle on the curve marks 0.74 at order 1.](divergences_files/figure-html/fig-renyi-divergence-coins-1.png)](divergences_files/figure-html/fig-renyi-divergence-coins-1.png "Figure 2: The Rényi divergence of a coin that lands heads with probability 0.9 from a fair coin, at each order. The two filled points are orders 1/2 and 2. The open circle at order 1 is the KL divergence, 0.737.")
+> > [![A curve that rises from near 0 at order 0.05 to about 2 at order 4, steeply at first and then more slowly. Filled points mark 0.32 at order one half and 1.47 at order 2, and an open circle on the curve marks 0.74 at order 1.](divergences_files/figure-html/fig-renyi-divergence-coins-1.png)](divergences_files/figure-html/fig-renyi-divergence-coins-1.png "Figure 3: The Rényi divergence of a coin that lands heads with probability 0.9 from a fair coin, at each order. The two filled points are orders 1/2 and 2. The open circle at order 1 is the KL divergence, 0.737.")
 > >
-> > Figure 2: The Rényi divergence of a coin that lands heads with probability 0.9 from a fair coin, at each order. The two filled points are orders 1/2 and 2. The open circle at order 1 is the KL divergence, 0.737.
+> > Figure 3: The Rényi divergence of a coin that lands heads with probability 0.9 from a fair coin, at each order. The two filled points are orders 1/2 and 2. The open circle at order 1 is the KL divergence, 0.737.
 
 > **NOTE:**
 >
 > **Exercise 6 (Rényi divergence of two coins as its order approaches one)**
 >
-> The [Rényi divergence](#def-renyi-divergence) divides by $\alpha - 1$, so it has no value at order $1$. Take the two coins of [Example 9](#exm-renyi-divergence-coins), and use the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
+> The [Rényi divergence](#def-renyi-divergence) divides by $\alpha - 1$, so it has no value at order $1$. Take the two coins of [Example 10](#exm-renyi-divergence-coins), and use the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 >
 > Find the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of their Rényi divergence as the order $\alpha$ approaches $1$.
 >
@@ -516,7 +617,7 @@ Last modified: 2026-12-29 09:02:34 (PST)
 > \end{aligned}
 > \tag{26}$$
 >
-> Dividing by $\log 2$ changes $0.511$ [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat) to $0.737$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), the height of the open [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) in [Figure 2](#fig-renyi-divergence-coins).
+> Dividing by $\log 2$ changes $0.511$ [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat) to $0.737$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), the height of the open [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) in [Figure 3](#fig-renyi-divergence-coins).
 
 > **NOTE:**
 >
@@ -581,9 +682,9 @@ Last modified: 2026-12-29 09:02:34 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Rényi divergences of two coins at orders near one)**
+> **Example 11 (Rényi divergences of two coins at orders near one)**
 >
-> For the two coins of [Example 9](#exm-renyi-divergence-coins), in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), the [Rényi divergences](#def-renyi-divergence) at two orders near $1$ are:
+> For the two coins of [Example 10](#exm-renyi-divergence-coins), in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), the [Rényi divergences](#def-renyi-divergence) at two orders near $1$ are:
 >
 > $$\begin{aligned}
 > {D_{0.99}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} &\approx 0.728
@@ -592,7 +693,7 @@ Last modified: 2026-12-29 09:02:34 (PST)
 > \end{aligned}
 > \tag{32}$$
 >
-> The [KL divergence](cross-entropy.llms.md#def-kl-divergence) of the same coins, ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \approx 0.737$, is between them, as [Theorem 5](#thm-renyi-divergence-limit) leads us to expect. In [Figure 2](#fig-renyi-divergence-coins), it is the open [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) on the curve.
+> The [KL divergence](cross-entropy.llms.md#def-kl-divergence) of the same coins, ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \approx 0.737$, is between them, as [Theorem 5](#thm-renyi-divergence-limit) leads us to expect. In [Figure 3](#fig-renyi-divergence-coins), it is the open [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) on the curve.
 
 # 5 Bregman divergence
 
@@ -609,7 +710,7 @@ Last modified: 2026-12-29 09:02:34 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Bregman divergence generated by the square of a number)**
+> **Example 12 (Bregman divergence generated by the square of a number)**
 >
 > Let ${g\mathopen{}\left(x\right)\mathclose{}} = x^2$, a function of one number. Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $y$ is $2y$. The [Bregman divergence](#def-bregman-divergence) of $y = 1$ from $x = 3$ is:
 >
@@ -624,7 +725,7 @@ Last modified: 2026-12-29 09:02:34 (PST)
 > \end{aligned}
 > \tag{34}$$
 >
-> [Figure 3](#fig-bregman-divergence-square) draws it as the gap between the curve and its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line).
+> [Figure 4](#fig-bregman-divergence-square) draws it as the gap between the curve and its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line).
 >
 > Show code
 >
@@ -664,15 +765,15 @@ Last modified: 2026-12-29 09:02:34 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A parabola with a straight line that touches it at the point (1, 1). Farther right, where the input is 3, a dashed vertical segment runs from the line, at height 5, up to the parabola, at height 9.](divergences_files/figure-html/fig-bregman-divergence-square-1.png)](divergences_files/figure-html/fig-bregman-divergence-square-1.png "Figure 3: The square function and its tangent line at 1. The dashed segment at 3 has length 4, the Bregman divergence of 1 from 3.")
+> > [![A parabola with a straight line that touches it at the point (1, 1). Farther right, where the input is 3, a dashed vertical segment runs from the line, at height 5, up to the parabola, at height 9.](divergences_files/figure-html/fig-bregman-divergence-square-1.png)](divergences_files/figure-html/fig-bregman-divergence-square-1.png "Figure 4: The square function and its tangent line at 1. The dashed segment at 3 has length 4, the Bregman divergence of 1 from 3.")
 > >
-> > Figure 3: The square function and its tangent line at 1. The dashed segment at 3 has length 4, the Bregman divergence of 1 from 3.
+> > Figure 4: The square function and its tangent line at 1. The dashed segment at 3 has length 4, the Bregman divergence of 1 from 3.
 
 > **NOTE:**
 >
 > **Exercise 7 (Bregman divergence generated by the square, between any two numbers)**
 >
-> Let ${g\mathopen{}\left(x\right)\mathclose{}} = x^2$, as in [Example 11](#exm-bregman-divergence-square), and let $x$ and $y$ be any two numbers.
+> Let ${g\mathopen{}\left(x\right)\mathclose{}} = x^2$, as in [Example 12](#exm-bregman-divergence-square), and let $x$ and $y$ be any two numbers.
 >
 > Express the [Bregman divergence](#def-bregman-divergence) ${D_{g}\mathopen{}\left(x, y\right)\mathclose{}}$ in terms of $x - y$.
 
@@ -693,7 +794,7 @@ Last modified: 2026-12-29 09:02:34 (PST)
 > \end{aligned}
 > \tag{35}$$
 >
-> In [Example 11](#exm-bregman-divergence-square), $x - y$ is $2$, and its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is the $4$ found there.
+> In [Example 12](#exm-bregman-divergence-square), $x - y$ is $2$, and its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is the $4$ found there.
 
 > **NOTE:**
 >
@@ -741,7 +842,7 @@ Last modified: 2026-12-29 09:02:34 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Squared distance between two coins)**
+> **Example 13 (Squared distance between two coins)**
 >
 > Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of [Example 1](#exm-divergence-kl) as [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space). With ${g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, their [Bregman divergence](#def-bregman-divergence) is:
 >
@@ -756,7 +857,7 @@ Last modified: 2026-12-29 09:02:34 (PST)
 > \end{aligned}
 > \tag{39}$$
 >
-> [Figure 4](#fig-bregman-divergence-norm-coins) draws the two coins as [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space).
+> [Figure 5](#fig-bregman-divergence-norm-coins) draws the two coins as [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space).
 >
 > Show code
 >
@@ -790,15 +891,15 @@ Last modified: 2026-12-29 09:02:34 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A right triangle. Its long side joins the fair coin, at (0.5, 0.5), to the biased coin, at (0.9, 0.1), below and to the right. One leg is vertical and the other horizontal, both labeled 0.4.](divergences_files/figure-html/fig-bregman-divergence-norm-coins-1.png)](divergences_files/figure-html/fig-bregman-divergence-norm-coins-1.png "Figure 4: Two coins as points, with each coin’s two probabilities as coordinates. Each dashed leg has length 0.4, so the squared length of the solid segment is 0.16 + 0.16 = 0.32.")
+> > [![A right triangle. Its long side joins the fair coin, at (0.5, 0.5), to the biased coin, at (0.9, 0.1), below and to the right. One leg is vertical and the other horizontal, both labeled 0.4.](divergences_files/figure-html/fig-bregman-divergence-norm-coins-1.png)](divergences_files/figure-html/fig-bregman-divergence-norm-coins-1.png "Figure 5: Two coins as points, with each coin’s two probabilities as coordinates. Each dashed leg has length 0.4, so the squared length of the solid segment is 0.16 + 0.16 = 0.32.")
 > >
-> > Figure 4: Two coins as points, with each coin’s two probabilities as coordinates. Each dashed leg has length 0.4, so the squared length of the solid segment is 0.16 + 0.16 = 0.32.
+> > Figure 5: Two coins as points, with each coin’s two probabilities as coordinates. Each dashed leg has length 0.4, so the squared length of the solid segment is 0.16 + 0.16 = 0.32.
 
 > **NOTE:**
 >
 > **Exercise 8 (Bregman divergence of two coins, generated by the negative entropy)**
 >
-> For a [mass function](random-variables.llms.md#def-pmf) $p$ with two positive values, let ${g\mathopen{}\left(p\right)\mathclose{}} = p_1 \log p_1 + p_2 \log p_2$, the negative [entropy](entropy.llms.md#def-entropy) of $p$, with the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). Its [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) with respect to $p_k$ is $\log p_k + 1$. Take the two coins of [Example 12](#exm-bregman-divergence-norm-coins).
+> For a [mass function](random-variables.llms.md#def-pmf) $p$ with two positive values, let ${g\mathopen{}\left(p\right)\mathclose{}} = p_1 \log p_1 + p_2 \log p_2$, the negative [entropy](entropy.llms.md#def-entropy) of $p$, with the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). Its [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) with respect to $p_k$ is $\log p_k + 1$. Take the two coins of [Example 13](#exm-bregman-divergence-norm-coins).
 >
 > Calculate the [Bregman divergence](#def-bregman-divergence) ${D_{g}\mathopen{}\left(p, q\right)\mathclose{}}$ from its definition.
 
@@ -885,9 +986,9 @@ Last modified: 2026-12-29 09:02:34 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (KL divergence of two coins as a gap below a curve)**
+> **Example 14 (KL divergence of two coins as a gap below a curve)**
 >
-> A coin that lands heads with [probability](probability-basics.llms.md#def-probability) $u$ has the negative [entropy](entropy.llms.md#def-entropy) $u \log u + (1 - u) \log (1 - u)$. [Figure 5](#fig-bregman-divergence-kl-coins) draws this function of $u$, with its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at the biased coin of [Example 1](#exm-divergence-kl), $u = 0.9$. At the fair coin, $u = 0.5$, the curve is about $0.511$ above the line. By [Theorem 7](#thm-bregman-divergence-kl), this gap is ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$, the [KL divergence](cross-entropy.llms.md#def-kl-divergence) of the biased coin $q$ from the fair coin $p$, in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat).
+> A coin that lands heads with [probability](probability-basics.llms.md#def-probability) $u$ has the negative [entropy](entropy.llms.md#def-entropy) $u \log u + (1 - u) \log (1 - u)$. [Figure 6](#fig-bregman-divergence-kl-coins) draws this function of $u$, with its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at the biased coin of [Example 1](#exm-divergence-kl), $u = 0.9$. At the fair coin, $u = 0.5$, the curve is about $0.511$ above the line. By [Theorem 7](#thm-bregman-divergence-kl), this gap is ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$, the [KL divergence](cross-entropy.llms.md#def-kl-divergence) of the biased coin $q$ from the fair coin $p$, in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat).
 >
 > Show code
 >
@@ -938,9 +1039,9 @@ Last modified: 2026-12-29 09:02:34 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A U-shaped curve, lowest at 0.5, with a rising straight line that touches it at 0.9. A dashed vertical segment joins the lowest point of the curve to the line far below it.](divergences_files/figure-html/fig-bregman-divergence-kl-coins-1.png)](divergences_files/figure-html/fig-bregman-divergence-kl-coins-1.png "Figure 5: The negative entropy of a coin and its tangent line at the biased coin. The dashed segment at the fair coin has length 0.511, the KL divergence of the biased coin from the fair coin.")
+> > [![A U-shaped curve, lowest at 0.5, with a rising straight line that touches it at 0.9. A dashed vertical segment joins the lowest point of the curve to the line far below it.](divergences_files/figure-html/fig-bregman-divergence-kl-coins-1.png)](divergences_files/figure-html/fig-bregman-divergence-kl-coins-1.png "Figure 6: The negative entropy of a coin and its tangent line at the biased coin. The dashed segment at the fair coin has length 0.511, the KL divergence of the biased coin from the fair coin.")
 > >
-> > Figure 5: The negative entropy of a coin and its tangent line at the biased coin. The dashed segment at the fair coin has length 0.511, the KL divergence of the biased coin from the fair coin.
+> > Figure 6: The negative entropy of a coin and its tangent line at the biased coin. The dashed segment at the fair coin has length 0.511, the KL divergence of the biased coin from the fair coin.
 
 # 6 Families of divergences
 

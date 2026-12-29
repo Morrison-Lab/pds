@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 09:02:34 (PST)
+Last modified: 2026-12-29 09:37:52 (PST)
 
 # 1 Powers of a random variable
 
@@ -111,6 +111,126 @@ Last modified: 2026-12-29 09:02:34 (PST)
 
 > **NOTE:**
 >
+> **Example 3 (The third central moment of a car’s horsepower)** Pick one of the models of the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example [at random](probability-basics.llms.md#def-random-choice), and let $X$ be its horsepower. Each model has the same [probability](probability-basics.llms.md#def-probability), so each [expectation](expectation.llms.md#def-expectation) is an [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) over the models. The third [central moment](#def-central-moment) ${\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^3\right]\mathclose{}}$ is the average of the cubes of the [deviations from the mean](variance-covariance.llms.md#def-deviation-pop-mean). A cube keeps its sign, so a model with more horsepower than the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) adds to the moment and a model with less horsepower subtracts from it:
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import pandas as pd
+>
+> auto = pd.read_csv("data/auto.csv")
+> deviation = auto["horsepower"] - auto["horsepower"].mean()
+> above = deviation > 0
+> cube = deviation**3
+> part_above = cube.where(above, 0).mean()
+> part_below = cube.where(~above, 0).mean()
+> third_moment = cube.mean()
+>
+> print(f"above the mean:       {part_above:,.0f}")
+> #> above the mean:       79,603
+> print(f"below the mean:       {part_below:,.0f}")
+> #> below the mean:       -18,069
+> print(f"third central moment: {third_moment:,.0f}")
+> #> third central moment: 61,534
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+> cubes <- auto |>
+>   dplyr::mutate(
+>     deviation = horsepower - mean(horsepower),
+>     side = dplyr::if_else(deviation > 0, "above", "below"),
+>     cube = deviation^3
+>   )
+> parts <- cubes |>
+>   dplyr::summarize(total = sum(cube), models = dplyr::n(), .by = side) |>
+>   dplyr::mutate(part = total / sum(models)) |>
+>   dplyr::select(side, models, part)
+> parts
+> ```
+>
+> Show code
+>
+> ``` downlit
+>
+> third_moment <- mean(cubes$cube)
+> round(third_moment)
+> #> [1] 61534
+> ```
+>
+> The two parts add to about 61,534, in units of horsepower cubed. More models are below the mean (244) than above it (148), but the third central moment is positive. [Figure 2](#fig-central-moment-horsepower) shows why. The largest [deviation](variance-covariance.llms.md#def-deviation) above the mean is 126 horsepower, and the largest one below it is 58. Cubing makes the large deviations count the most.
+>
+> Each bin of the histogram is 10 horsepower wide, because then each one holds exactly one multiple of 10. In these data, 35% of the models have such a rounded value, and narrower bins would show that rounding rather than the long tail.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > bin_edges = np.arange(40, 240, 10)
+> > mean_horsepower = auto["horsepower"].mean()
+> > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> > bars = ax.hist(
+> >     auto["horsepower"], bins=bin_edges,
+> >     color="#56B4E9", edgecolor="white",
+> > )
+> > mean_line = ax.axvline(
+> >     mean_horsepower,
+> >     color="#D55E00", linestyle="dashed", label="mean",
+> > )
+> > ax.set_xlabel("horsepower")
+> > ax.set_ylabel("number of car models")
+> > legend = ax.legend()
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > bin_edges <- seq(40, 230, by = 10)
+> > count_label <- "number of car models"
+> > mean_line <- dplyr::summarize(auto, mean = mean(horsepower))
+> > auto |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = horsepower) +
+> >   ggplot2::geom_histogram(
+> >     # The prose gives the reason for bins of 10 horsepower.
+> >     breaks = bin_edges, # check-unexplained-choices: allow
+> >     closed = "left",
+> >     fill = "#56B4E9",
+> >     color = "white"
+> >   ) +
+> >   ggplot2::geom_vline(
+> >     data = mean_line,
+> >     ggplot2::aes(xintercept = mean, linetype = "mean"),
+> >     color = "#D55E00"
+> >   ) +
+> >   ggplot2::scale_linetype_manual(name = NULL, values = "dashed") +
+> >   ggplot2::ylab(count_label) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > ## Python
+> >
+> > [![Histogram of horsepower from 40 to 230. Most models are between 60 and 110, on both sides of a dashed line at the mean, about 104. A second, lower peak is near 150, and a long tail of models reaches 230 on the right. No model is below 40 on the left.](moments_files/figure-html/central-moment-horsepower-py-1.png)](moments_files/figure-html/central-moment-horsepower-py-1.png "Figure 2: The horsepower of the car models of the Auto data, in bins 10 horsepower wide. The dashed line is the mean.")
+> >
+> > ## R
+> >
+> > [![Histogram of horsepower from 40 to 230. Most models are between 60 and 110, on both sides of a dashed line at the mean, about 104. A second, lower peak is near 150, and a long tail of models reaches 230 on the right. No model is below 40 on the left.](moments_files/figure-html/central-moment-horsepower-r-3.png)](moments_files/figure-html/central-moment-horsepower-r-3.png "Figure 2: The horsepower of the car models of the Auto data, in bins 10 horsepower wide. The dashed line is the mean.")
+> >
+> > Figure 2: The horsepower of the car models of the Auto data, in bins 10 horsepower wide. The dashed line is the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean).
+
+> **NOTE:**
+>
 > **Theorem 1 (The second central moment is the variance)** If ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$, then the second [central moment](#def-central-moment) of $X$ is ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$.
 
 > **NOTE:**
@@ -119,7 +239,7 @@ Last modified: 2026-12-29 09:02:34 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (The variance of a die roll as a central moment)** For the die roll $X$ of [Example 1](#exm-moment-die), ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 7/2$ and ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} = 91/6$. By [Theorem 1](#thm-moments-low-order), the second [central moment](#def-central-moment) of $X$ is the [variance](variance-covariance.llms.md#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$, which [Theorem: Simplified expression for variance](variance-covariance.llms.md#thm-variance) gives as:
+> **Example 4 (The variance of a die roll as a central moment)** For the die roll $X$ of [Example 1](#exm-moment-die), ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 7/2$ and ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} = 91/6$. By [Theorem 1](#thm-moments-low-order), the second [central moment](#def-central-moment) of $X$ is the [variance](variance-covariance.llms.md#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$, which [Theorem: Simplified expression for variance](variance-covariance.llms.md#thm-variance) gives as:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
@@ -143,7 +263,7 @@ Last modified: 2026-12-29 09:02:34 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Moment generating function of a Bernoulli random variable)** Let $X \sim \operatorname{Ber}(\pi)$, so $\mathbb{P}(X = 1) = \pi$ and $\mathbb{P}(X = 0) = 1 - \pi$. For every $t$:
+> **Example 5 (Moment generating function of a Bernoulli random variable)** Let $X \sim \operatorname{Ber}(\pi)$, so $\mathbb{P}(X = 1) = \pi$ and $\mathbb{P}(X = 0) = 1 - \pi$. For every $t$:
 >
 > $$\begin{aligned}
 > M_X(t)
@@ -183,7 +303,7 @@ Last modified: 2026-12-29 09:02:34 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (Moments of a Bernoulli random variable from its moment generating function)** For $X \sim \operatorname{Ber}(\pi)$, [Example 4](#exm-mgf-bernoulli) gives $M_X(t) = 1 - \pi+ \pi\,\text{e}^{t}$ for every $t$, so $M_X^{(k)}(t) = \pi\,\text{e}^{t}$ for every $k \ge 1$. By [Theorem 2](#thm-mgf-moments), for every $k \ge 1$:
+> **Example 6 (Moments of a Bernoulli random variable from its moment generating function)** For $X \sim \operatorname{Ber}(\pi)$, [Example 5](#exm-mgf-bernoulli) gives $M_X(t) = 1 - \pi+ \pi\,\text{e}^{t}$ for every $t$, so $M_X^{(k)}(t) = \pi\,\text{e}^{t}$ for every $k \ge 1$. By [Theorem 2](#thm-mgf-moments), for every $k \ge 1$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}
@@ -221,7 +341,7 @@ Last modified: 2026-12-29 09:02:34 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Moment generating function of a binomial random variable)** By the [sum of Bernoulli variables](distributions.llms.md#thm-binomial-sum-bernoulli), a [binomial](distributions.llms.md#def-binomial) [random variable](random-variables.llms.md#def-random-variable) $S \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $S = \sum_{i=1}^n X_i$ of $n$ [independent](independence.llms.md#def-indpt) $\operatorname{Ber}(\pi)$ variables. Each has [moment generating function](#def-mgf) $1 - \pi+ \pi\,\text{e}^{t}$ ([Example 4](#exm-mgf-bernoulli)). Applying [Theorem 3](#thm-mgf-sum) one summand at a time:
+> **Example 7 (Moment generating function of a binomial random variable)** By the [sum of Bernoulli variables](distributions.llms.md#thm-binomial-sum-bernoulli), a [binomial](distributions.llms.md#def-binomial) [random variable](random-variables.llms.md#def-random-variable) $S \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $S = \sum_{i=1}^n X_i$ of $n$ [independent](independence.llms.md#def-indpt) $\operatorname{Ber}(\pi)$ variables. Each has [moment generating function](#def-mgf) $1 - \pi+ \pi\,\text{e}^{t}$ ([Example 5](#exm-mgf-bernoulli)). Applying [Theorem 3](#thm-mgf-sum) one summand at a time:
 >
 > $$\begin{aligned}
 > M_S(t)

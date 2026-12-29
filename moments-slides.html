@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 09:02:34 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 09:37:52 (PST)</p>
 </section><section id="sec-moments" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Powers of a random variable</h2>
 
@@ -450,6 +450,143 @@ Figure&nbsp;1: The probabilities of a die roll, with its first raw moment and th
 <p>For a fair coin (<span class="math inline">\(\pi= 1/2\)</span>), the third central moment is <span class="math inline">\(0\)</span>.</p>
 <!-- no-figure: the example computes single numbers, not data -->
 </div>
+</section><section class="slide level2"><div id="exm-central-moment-horsepower" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (The third central moment of a car’s horsepower)</strong></span> Pick one of the models of the Auto data from the <a href="probability-basics.html#exm-random-experiment">car model</a> example <a href="probability-basics.html#def-random-choice">at random</a>, and let <span class="math inline">\(X\)</span> be its horsepower. Each model has the same <a href="probability-basics.html#def-probability">probability</a>, so each <a href="expectation.html#def-expectation">expectation</a> is an <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">average</a> over the models. The third <a href="#/def-central-moment">central moment</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^3\right]\mathclose{}}\)</span> is the average of the cubes of the <a href="variance-covariance.html#def-deviation-pop-mean">deviations from the mean</a>. A cube keeps its sign, so a model with more horsepower than the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">mean</a> adds to the moment and a model with less horsepower subtracts from it:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">Python</a></li>
+<li><a href="#tabset-1-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-2"><a aria-label="2"></a></span>
+<span id="cb2-3"><a aria-label="3"></a>auto <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a>deviation <span class="op">=</span> auto[<span class="st">"horsepower"</span>] <span class="op">-</span> auto[<span class="st">"horsepower"</span>].mean()</span>
+<span id="cb2-5"><a aria-label="5"></a>above <span class="op">=</span> deviation <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span id="cb2-6"><a aria-label="6"></a>cube <span class="op">=</span> deviation<span class="op">**</span><span class="dv">3</span></span>
+<span id="cb2-7"><a aria-label="7"></a>part_above <span class="op">=</span> cube.where(above, <span class="dv">0</span>).mean()</span>
+<span id="cb2-8"><a aria-label="8"></a>part_below <span class="op">=</span> cube.where(<span class="op">~</span>above, <span class="dv">0</span>).mean()</span>
+<span id="cb2-9"><a aria-label="9"></a>third_moment <span class="op">=</span> cube.mean()</span>
+<span id="cb2-10"><a aria-label="10"></a></span>
+<span id="cb2-11"><a aria-label="11"></a><span class="bu">print</span>(<span class="ss">f"above the mean:       </span><span class="sc">{</span>part_above<span class="sc">:,.0f}</span><span class="ss">"</span>)</span>
+<span id="cb2-12"><a aria-label="12"></a><span class="co">#&gt; above the mean:       79,603</span></span>
+<span id="cb2-13"><a aria-label="13"></a><span class="bu">print</span>(<span class="ss">f"below the mean:       </span><span class="sc">{</span>part_below<span class="sc">:,.0f}</span><span class="ss">"</span>)</span>
+<span id="cb2-14"><a aria-label="14"></a><span class="co">#&gt; below the mean:       -18,069</span></span>
+<span id="cb2-15"><a aria-label="15"></a><span class="bu">print</span>(<span class="ss">f"third central moment: </span><span class="sc">{</span>third_moment<span class="sc">:,.0f}</span><span class="ss">"</span>)</span>
+<span id="cb2-16"><a aria-label="16"></a><span class="co">#&gt; third central moment: 61,534</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a>cubes <span class="ot">&lt;-</span> auto <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-4"><a aria-label="4"></a>    <span class="at">deviation =</span> horsepower <span class="sc">-</span> <span class="fu">mean</span>(horsepower),</span>
+<span id="cb3-5"><a aria-label="5"></a>    <span class="at">side =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(deviation <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"above"</span>, <span class="st">"below"</span>),</span>
+<span id="cb3-6"><a aria-label="6"></a>    <span class="at">cube =</span> deviation<span class="sc">^</span><span class="dv">3</span></span>
+<span id="cb3-7"><a aria-label="7"></a>  )</span>
+<span id="cb3-8"><a aria-label="8"></a>parts <span class="ot">&lt;-</span> cubes <span class="sc">|&gt;</span></span>
+<span id="cb3-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(<span class="at">total =</span> <span class="fu">sum</span>(cube), <span class="at">models =</span> dplyr<span class="sc">::</span><span class="fu">n</span>(), <span class="at">.by =</span> side) <span class="sc">|&gt;</span></span>
+<span id="cb3-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">part =</span> total <span class="sc">/</span> <span class="fu">sum</span>(models)) <span class="sc">|&gt;</span></span>
+<span id="cb3-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(side, models, part)</span>
+<span id="cb3-12"><a aria-label="12"></a>parts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["side"],"name":[1],"type":["chr"],"align":["left"]},{"label":["models"],"name":[2],"type":["int"],"align":["right"]},{"label":["part"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"above","2":"148","3":"79603.05"},{"1":"below","2":"244","3":"-18069.48"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a></span>
+<span id="cb4-2"><a aria-label="2"></a>third_moment <span class="ot">&lt;-</span> <span class="fu">mean</span>(cubes<span class="sc">$</span>cube)</span>
+<span id="cb4-3"><a aria-label="3"></a><span class="fu">round</span>(third_moment)</span>
+<span id="cb4-4"><a aria-label="4"></a><span class="co">#&gt; [1] 61534</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+<p>The two parts add to about 61,534, in units of horsepower cubed. More models are below the mean (244) than above it (148), but the third central moment is positive. <a href="#/fig-central-moment-horsepower" class="quarto-xref">Figure&nbsp;2</a> shows why. The largest <a href="variance-covariance.html#def-deviation">deviation</a> above the mean is 126 horsepower, and the largest one below it is 58. Cubing makes the large deviations count the most.</p>
+<p>Each bin of the histogram is 10 horsepower wide, because then each one holds exactly one multiple of 10. In these data, 35% of the models have such a rounded value, and narrower bins would show that rounding rather than the long tail.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb5-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-3"><a aria-label="3"></a></span>
+<span id="cb5-4"><a aria-label="4"></a>bin_edges <span class="op">=</span> np.arange(<span class="dv">40</span>, <span class="dv">240</span>, <span class="dv">10</span>)</span>
+<span id="cb5-5"><a aria-label="5"></a>mean_horsepower <span class="op">=</span> auto[<span class="st">"horsepower"</span>].mean()</span>
+<span id="cb5-6"><a aria-label="6"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb5-7"><a aria-label="7"></a>bars <span class="op">=</span> ax.hist(</span>
+<span id="cb5-8"><a aria-label="8"></a>    auto[<span class="st">"horsepower"</span>], bins<span class="op">=</span>bin_edges,</span>
+<span id="cb5-9"><a aria-label="9"></a>    color<span class="op">=</span><span class="st">"#56B4E9"</span>, edgecolor<span class="op">=</span><span class="st">"white"</span>,</span>
+<span id="cb5-10"><a aria-label="10"></a>)</span>
+<span id="cb5-11"><a aria-label="11"></a>mean_line <span class="op">=</span> ax.axvline(</span>
+<span id="cb5-12"><a aria-label="12"></a>    mean_horsepower,</span>
+<span id="cb5-13"><a aria-label="13"></a>    color<span class="op">=</span><span class="st">"#D55E00"</span>, linestyle<span class="op">=</span><span class="st">"dashed"</span>, label<span class="op">=</span><span class="st">"mean"</span>,</span>
+<span id="cb5-14"><a aria-label="14"></a>)</span>
+<span id="cb5-15"><a aria-label="15"></a>ax.set_xlabel(<span class="st">"horsepower"</span>)</span>
+<span id="cb5-16"><a aria-label="16"></a>ax.set_ylabel(<span class="st">"number of car models"</span>)</span>
+<span id="cb5-17"><a aria-label="17"></a>legend <span class="op">=</span> ax.legend()</span>
+<span id="cb5-18"><a aria-label="18"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>bin_edges <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">40</span>, <span class="dv">230</span>, <span class="at">by =</span> <span class="dv">10</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a>count_label <span class="ot">&lt;-</span> <span class="st">"number of car models"</span></span>
+<span id="cb6-3"><a aria-label="3"></a>mean_line <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">summarize</span>(auto, <span class="at">mean =</span> <span class="fu">mean</span>(horsepower))</span>
+<span id="cb6-4"><a aria-label="4"></a>auto <span class="sc">|&gt;</span></span>
+<span id="cb6-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb6-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> horsepower) <span class="sc">+</span></span>
+<span id="cb6-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>(</span>
+<span id="cb6-8"><a aria-label="8"></a>    <span class="co"># The prose gives the reason for bins of 10 horsepower.</span></span>
+<span id="cb6-9"><a aria-label="9"></a>    <span class="at">breaks =</span> bin_edges, <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb6-10"><a aria-label="10"></a>    <span class="at">closed =</span> <span class="st">"left"</span>,</span>
+<span id="cb6-11"><a aria-label="11"></a>    <span class="at">fill =</span> <span class="st">"#56B4E9"</span>,</span>
+<span id="cb6-12"><a aria-label="12"></a>    <span class="at">color =</span> <span class="st">"white"</span></span>
+<span id="cb6-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
+<span id="cb6-15"><a aria-label="15"></a>    <span class="at">data =</span> mean_line,</span>
+<span id="cb6-16"><a aria-label="16"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xintercept =</span> mean, <span class="at">linetype =</span> <span class="st">"mean"</span>),</span>
+<span id="cb6-17"><a aria-label="17"></a>    <span class="at">color =</span> <span class="st">"#D55E00"</span></span>
+<span id="cb6-18"><a aria-label="18"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(<span class="at">name =</span> <span class="cn">NULL</span>, <span class="at">values =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb6-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(count_label) <span class="sc">+</span></span>
+<span id="cb6-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-central-moment-horsepower" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-central-moment-horsepower-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The horsepower of the car models of the Auto data, in bins 10 horsepower wide. The dashed line is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">mean</a>.
+</figcaption><div aria-describedby="fig-central-moment-horsepower-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">Python</a></li>
+<li><a href="#tabset-2-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="moments_files/figure-html/central-moment-horsepower-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The horsepower of the car models of the Auto data, in bins 10 horsepower wide. The dashed line is the mean."><img data-src="moments_files/figure-html/central-moment-horsepower-py-1.png" alt="Histogram of horsepower from 40 to 230. Most models are between 60 and 110, on both sides of a dashed line at the mean, about 104. A second, lower peak is near 150, and a long tail of models reaches 230 on the right. No model is below 40 on the left." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="moments_files/figure-html/central-moment-horsepower-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: The horsepower of the car models of the Auto data, in bins 10 horsepower wide. The dashed line is the mean."><img data-src="moments_files/figure-html/central-moment-horsepower-r-3.png" alt="Histogram of horsepower from 40 to 230. Most models are between 60 and 110, on both sides of a dashed line at the mean, about 104. A second, lower peak is near 150, and a long tail of models reaches 230 on the right. No model is below 40 on the left." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: X is the letter of the definition of a central moment -->
 </section><section class="slide level2"><div id="thm-moments-low-order" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (The second central moment is the variance)</strong></span> If <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} &lt; \infty\)</span>, then the second <a href="#/def-central-moment">central moment</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\)</span>.</p>
 </div>
@@ -457,7 +594,7 @@ Figure&nbsp;1: The probabilities of a die roll, with its first raw moment and th
 <p><span class="proof-title"><em>Proof</em>. </span>The second <a href="#/def-central-moment">central moment</a> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^2\right]\mathclose{}}\)</span> by <a href="#/def-central-moment" class="quarto-xref">Definition&nbsp;2</a>, which is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\)</span> by <a href="variance-covariance.html#def-variance">Definition: Variance</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-moments-low-order-die" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (The variance of a die roll as a central moment)</strong></span> For the die roll <span class="math inline">\(X\)</span> of <a href="#/exm-moment-die" class="quarto-xref">Example&nbsp;1</a>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 7/2\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} = 91/6\)</span>. By <a href="#/thm-moments-low-order" class="quarto-xref">Theorem&nbsp;1</a>, the second <a href="#/def-central-moment">central moment</a> of <span class="math inline">\(X\)</span> is the <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\)</span>, which <a href="variance-covariance.html#thm-variance">Theorem: Simplified expression for variance</a> gives as:</p>
+<p><span class="theorem-title"><strong>Example 4 (The variance of a die roll as a central moment)</strong></span> For the die roll <span class="math inline">\(X\)</span> of <a href="#/exm-moment-die" class="quarto-xref">Example&nbsp;1</a>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 7/2\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} = 91/6\)</span>. By <a href="#/thm-moments-low-order" class="quarto-xref">Theorem&nbsp;1</a>, the second <a href="#/def-central-moment">central moment</a> of <span class="math inline">\(X\)</span> is the <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\)</span>, which <a href="variance-covariance.html#thm-variance">Theorem: Simplified expression for variance</a> gives as:</p>
 <p><span id="eqn-2d9eaa6f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
@@ -480,7 +617,7 @@ Figure&nbsp;1: The probabilities of a die roll, with its first raw moment and th
 <p><span id="eqn-583d4338" class="equation-anchor-auto"><span class="math display">\[M_X(t) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\text{e}^{tX}\right]\mathclose{}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-mgf-bernoulli" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Moment generating function of a Bernoulli random variable)</strong></span> Let <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span>, so <span class="math inline">\(\mathbb{P}(X = 1) = \pi\)</span> and <span class="math inline">\(\mathbb{P}(X = 0) = 1 - \pi\)</span>. For every <span class="math inline">\(t\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 5 (Moment generating function of a Bernoulli random variable)</strong></span> Let <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span>, so <span class="math inline">\(\mathbb{P}(X = 1) = \pi\)</span> and <span class="math inline">\(\mathbb{P}(X = 0) = 1 - \pi\)</span>. For every <span class="math inline">\(t\)</span>:</p>
 <p><span id="eqn-24ee5499" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 M_X(t)
@@ -516,7 +653,7 @@ M_X(t)
 <p>A <a href="https://morrison-lab.github.io/mds/calculus-taylor-series.html#def-taylor-series">Taylor series</a> can be differentiated one summand at a time inside the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval">open interval</a> where it <a href="https://morrison-lab.github.io/mds/calculus-taylor-series.html#def-taylor-series">converges</a>. The <span class="math inline">\(k\)</span>-th <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> at <span class="math inline">\(0\)</span> keeps only the summand with <span class="math inline">\(t^k\)</span>, and that summand’s coefficient is multiplied by <span class="math inline">\(k!\)</span>. So <span class="math inline">\(M_X^{(k)}(0) = k! \cdot\frac{{\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}}{k!} = {\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-mgf-bernoulli-moments" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Moments of a Bernoulli random variable from its moment generating function)</strong></span> For <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span>, <a href="#/exm-mgf-bernoulli" class="quarto-xref">Example&nbsp;4</a> gives <span class="math inline">\(M_X(t) = 1 - \pi+ \pi\,\text{e}^{t}\)</span> for every <span class="math inline">\(t\)</span>, so <span class="math inline">\(M_X^{(k)}(t) = \pi\,\text{e}^{t}\)</span> for every <span class="math inline">\(k \ge 1\)</span>. By <a href="#/thm-mgf-moments" class="quarto-xref">Theorem&nbsp;2</a>, for every <span class="math inline">\(k \ge 1\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 6 (Moments of a Bernoulli random variable from its moment generating function)</strong></span> For <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span>, <a href="#/exm-mgf-bernoulli" class="quarto-xref">Example&nbsp;5</a> gives <span class="math inline">\(M_X(t) = 1 - \pi+ \pi\,\text{e}^{t}\)</span> for every <span class="math inline">\(t\)</span>, so <span class="math inline">\(M_X^{(k)}(t) = \pi\,\text{e}^{t}\)</span> for every <span class="math inline">\(k \ge 1\)</span>. By <a href="#/thm-mgf-moments" class="quarto-xref">Theorem&nbsp;2</a>, for every <span class="math inline">\(k \ge 1\)</span>:</p>
 <p><span id="eqn-74e22305" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}
@@ -552,7 +689,7 @@ M_{X+Y}(t)
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-mgf-binomial" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Moment generating function of a binomial random variable)</strong></span> By the <a href="./distributions.html#thm-binomial-sum-bernoulli">sum of Bernoulli variables</a>, a <a href="./distributions.html#def-binomial">binomial</a> <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(S \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> <span class="math inline">\(S = \sum_{i=1}^n X_i\)</span> of <span class="math inline">\(n\)</span> <a href="./independence.html#def-indpt">independent</a> <span class="math inline">\(\operatorname{Ber}(\pi)\)</span> variables. Each has <a href="#/def-mgf">moment generating function</a> <span class="math inline">\(1 - \pi+ \pi\,\text{e}^{t}\)</span> (<a href="#/exm-mgf-bernoulli" class="quarto-xref">Example&nbsp;4</a>). Applying <a href="#/thm-mgf-sum" class="quarto-xref">Theorem&nbsp;3</a> one summand at a time:</p>
+<p><span class="theorem-title"><strong>Example 7 (Moment generating function of a binomial random variable)</strong></span> By the <a href="./distributions.html#thm-binomial-sum-bernoulli">sum of Bernoulli variables</a>, a <a href="./distributions.html#def-binomial">binomial</a> <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(S \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> <span class="math inline">\(S = \sum_{i=1}^n X_i\)</span> of <span class="math inline">\(n\)</span> <a href="./independence.html#def-indpt">independent</a> <span class="math inline">\(\operatorname{Ber}(\pi)\)</span> variables. Each has <a href="#/def-mgf">moment generating function</a> <span class="math inline">\(1 - \pi+ \pi\,\text{e}^{t}\)</span> (<a href="#/exm-mgf-bernoulli" class="quarto-xref">Example&nbsp;5</a>). Applying <a href="#/thm-mgf-sum" class="quarto-xref">Theorem&nbsp;3</a> one summand at a time:</p>
 <p><span id="eqn-aef51595" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 M_S(t)
