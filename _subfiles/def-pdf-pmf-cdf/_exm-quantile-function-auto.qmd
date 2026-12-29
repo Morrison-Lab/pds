@@ -184,7 +184,8 @@ quartile_gaps <- abs(unname(quartiles) - reticulate::py$quartiles)
 stopifnot(quartile_gaps < 1e-9)
 ```
 
-Half of the car models have a fuel economy of at most `{r} quartiles[["50%"]]` miles per gallon.
+The second of the three, $\quantilef{0.5}$, is `{r} quartiles[["50%"]]` miles per gallon.
+At least half of the car models have a fuel economy at or below it.
 
 <!-- check-literal-math-letters: ignore-file: X, t and p are the letters of def-cdf and def-quantile-function, which this example applies -->
 
