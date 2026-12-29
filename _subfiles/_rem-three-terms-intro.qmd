@@ -1,0 +1,7 @@
+::: remark
+
+The terms "stochastic", "probabilistic", and "random" are frequently used in statistics and probability theory,
+often interchangeably in everyday conversation,
+but they carry nuanced technical distinctions.
+
+:::

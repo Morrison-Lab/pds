@@ -1,0 +1,7 @@
+::: {.remark .notes}
+
+The term "random" is sometimes used as shorthand for a uniform distribution
+(especially the discrete uniform distribution),
+but it can refer to any probability distribution.
+
+:::

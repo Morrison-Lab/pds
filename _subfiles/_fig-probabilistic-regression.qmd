@@ -1,0 +1,105 @@
+::: {#fig-probabilistic-regression}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: probabilistic-regression-py
+#| fig-alt: >-
+#|   A scatter plot of miles per gallon against weight with a falling line.
+#|   At 2, 3, and 4 thousand pounds, a sideways bell curve of the same
+#|   width is centered on the line.
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+auto = pd.read_csv("data/auto.csv")
+weight = auto["weight"].to_numpy(dtype=float) / 1000
+mpg = auto["mpg"].to_numpy(dtype=float)
+slope, intercept = np.polyfit(weight, mpg, deg=1)
+residuals = mpg - intercept - slope * weight
+sd_error = np.sqrt(np.sum(residuals**2) / (len(mpg) - 2))
+ends = np.array([weight.min(), weight.max()])
+offsets = np.linspace(-3 * sd_error, 3 * sd_error, 101)
+bell = 0.4 * np.exp(-0.5 * (offsets / sd_error) ** 2)
+
+fig, ax = plt.subplots(figsize=(6, 3.8), layout="constrained")
+ax.scatter(weight, mpg, color="gray", alpha=0.35, s=10)
+ax.plot(ends, intercept + slope * ends, color="#0072B2")
+for center in (2, 3, 4):
+    mean_mpg = intercept + slope * center
+    ax.plot(center + bell, mean_mpg + offsets, color="#D55E00")
+    ax.vlines(
+        center,
+        mean_mpg - 3 * sd_error,
+        mean_mpg + 3 * sd_error,
+        color="#D55E00",
+        linestyle="dotted",
+    )
+ax.set_xlabel("weight (thousands of pounds)")
+ax.set_ylabel("miles per gallon")
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: probabilistic-regression-r
+#| fig-alt: >-
+#|   A scatter plot of miles per gallon against weight with a falling line.
+#|   At 2, 3, and 4 thousand pounds, a sideways bell curve of the same
+#|   width is centered on the line.
+#| fig-width: 6
+#| fig-height: 3.8
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE) |>
+  dplyr::mutate(
+    `weight (thousands of pounds)` = weight / 1000,
+    `miles per gallon` = mpg
+  )
+auto_fit <- lm(
+  `miles per gallon` ~ `weight (thousands of pounds)`,
+  data = auto
+)
+sd_error <- sigma(auto_fit)
+z_grid <- seq(-3, 3, by = 0.06)
+bells <- tidyr::expand_grid(center = 2:4, z = z_grid) |>
+  dplyr::mutate(
+    mean_mpg = coef(auto_fit)[[1]] + coef(auto_fit)[[2]] * center,
+    `miles per gallon` = mean_mpg + sd_error * z,
+    `weight (thousands of pounds)` = center + 0.4 * exp(-0.5 * z^2)
+  )
+
+auto |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `weight (thousands of pounds)`, y = `miles per gallon`) +
+  ggplot2::geom_point(colour = "gray40", alpha = 0.35, size = 1) +
+  ggplot2::geom_smooth(
+    method = "lm",
+    formula = y ~ x,
+    se = FALSE,
+    colour = "#0072B2",
+    linewidth = 0.7
+  ) +
+  ggplot2::geom_path(
+    ggplot2::aes(group = center),
+    data = bells,
+    colour = "#D55E00"
+  ) +
+  ggplot2::geom_line(
+    ggplot2::aes(x = center, group = center),
+    data = bells,
+    colour = "#D55E00",
+    linetype = "dotted"
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+A linear regression model of fuel economy given weight in the Auto data.
+The blue line shows the estimated mean at each weight.
+The orange curves show the [Gaussian distribution](#def-normal) <!-- check-forward-crossrefs: allow: this page compares three words, and a later page defines this term -->
+that the model assigns to fuel economy at three weights.
+
+:::

@@ -1,0 +1,12 @@
+:::{#def-probabilistic}
+#### Probabilistic
+
+A model, method, or line of reasoning is **probabilistic**
+when it explicitly involves probability theory:
+it assigns probabilities to events or outcomes,
+and focuses on quantifying and reasoning about uncertainty
+based on known or estimated distributions.
+While every stochastic model is probabilistic (since it uses probabilities),
+not every probabilistic model needs to describe a process evolving in time.
+
+:::

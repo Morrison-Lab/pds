@@ -10,6 +10,12 @@ format:
     output-file: random-variables.docx
 ---
 
+```{r}
+#| include: false
+python_packages <- c("matplotlib", "pandas")
+reticulate::py_require(python_packages)
+```
+
 []{#sec-random-variables}
 
 {{< include latex-macros/macros.qmd >}}
@@ -29,6 +35,14 @@ format:
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_exm-realization.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_def-stochastic-process.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-stochastic-process.qmd >}}
 
 # Distributions of random variables {#characteristics-of-probability-distributions}
 

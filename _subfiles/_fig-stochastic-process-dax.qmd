@@ -1,0 +1,49 @@
+::: {#fig-stochastic-process-dax}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: stochastic-process-dax-py
+#| fig-alt: >-
+#|   A jagged line of the DAX closing value against the trading day.
+#|   It stays near 1600 for the first 400 days, rises to about 2200 by
+#|   day 700, and climbs steeply after day 1200, to over 6000 near the end.
+import matplotlib.pyplot as plt
+import pandas as pd
+
+dax = pd.read_csv("data/dax.csv")
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.plot(dax["day"], dax["close"], color="#0072B2", linewidth=0.8)
+ax.set_xlabel("trading day")
+ax.set_ylabel("closing value")
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: stochastic-process-dax-r
+#| fig-alt: >-
+#|   A jagged line of the DAX closing value against the trading day.
+#|   It stays near 1600 for the first 400 days, rises to about 2200 by
+#|   day 700, and climbs steeply after day 1200, to over 6000 near the end.
+#| fig-width: 6
+#| fig-height: 3.5
+dax <- readr::read_csv("data/dax.csv", show_col_types = FALSE)
+dax |>
+  dplyr::rename(`trading day` = day, `closing value` = close) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `trading day`, y = `closing value`) +
+  ggplot2::geom_line(colour = "#0072B2", linewidth = 0.3) +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+The closing value of the DAX on each trading day,
+which is one [realization](#def-realization) of a [stochastic process](#def-stochastic-process).
+
+:::

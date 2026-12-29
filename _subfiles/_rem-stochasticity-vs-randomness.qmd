@@ -1,0 +1,10 @@
+::: remark
+
+As noted in [Wikipedia](https://en.wikipedia.org/wiki/Stochastic):
+
+> _Stochasticity_ and _randomness_ are technically distinct concepts:
+> the former refers to a modeling approach,
+> while the latter describes phenomena;
+> in everyday conversation these terms are often used interchangeably.
+
+:::

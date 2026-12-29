@@ -1,0 +1,32 @@
+:::{#exm-stochastic-process}
+#### Daily closing values of a stock index
+
+```{r}
+#| include: false
+dax_days <- readr::read_csv("data/dax.csv", show_col_types = FALSE)
+n_days <- nrow(dax_days)
+```
+
+The DAX is an index of German stock prices.
+R's [`EuStockMarkets`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/EuStockMarkets.html) data give its closing value
+on `{r} n_days` consecutive trading days between 1991 and 1998.
+This site has a copy of those values at [`data/dax.csv`](data/dax.csv).
+
+Number the trading days,
+and let $\Rvar_\tidx$ be the closing value on day $\tidx$.
+Before the day ends,
+its closing value is not known,
+and we model it as a [random variable](#def-random-variable).
+Together, these random variables are a [stochastic process](#def-stochastic-process):
+
+$$
+\Rvar = \paren{\Rvar_\tidx}_{\tidx \in \procidx},
+\qquad
+\procidx = \set{1, 2, \ldots, `{r} n_days`}.
+$$ {#eq-stochastic-process-dax}
+
+@fig-stochastic-process-dax shows the one [realization](#def-realization) that history produced.
+
+{{< include /pds/_subfiles/_fig-stochastic-process-dax.qmd >}}
+
+:::
