@@ -8,8 +8,9 @@
 --     notes) alone on a slide: between two breaks, or before a heading that
 --     starts a slide.
 --
--- Run this filter `at: post-quarto`: before that, a {{< slidebreak >}} is
--- still an unresolved shortcode, not a HorizontalRule.
+-- Run this filter `at: post-quarto`, last: before that, a {{< slidebreak >}}
+-- is still an unresolved shortcode, not a HorizontalRule. An object-form entry
+-- in _extension.yml breaks Quarto before 1.10, so a site lists it by path.
 --
 -- Blocks that print nothing are kept, since an empty anchor such as
 -- []{#sec-mvn} is a link target and the presenter reads the notes. They join
@@ -25,6 +26,14 @@ local function raw_is_invisible(el)
   return el.format:match("html") ~= nil and not without_comments:find("%S")
 end
 
+-- Speaker notes show only in the presenter's view. Quarto adds the other two
+-- after the last block of the deck, for its footer and its metadata.
+local unseen_classes = {
+  notes = true,
+  hidden = true,
+  ["quarto-auto-generated-content"] = true,
+}
+
 local invisible_inlines = { Space = true, SoftBreak = true, LineBreak = true }
 
 local function is_invisible(el)
@@ -32,8 +41,7 @@ local function is_invisible(el)
   if t == "RawBlock" or t == "RawInline" then
     return raw_is_invisible(el)
   end
-  -- Speaker notes show only in the presenter's view.
-  if t == "Div" and el.classes:includes("notes") then
+  if t == "Div" and el.classes:find_if(function(c) return unseen_classes[c] end) then
     return true
   end
   -- Any other Div or Span with a class may be styled, or filled in by a
@@ -51,9 +59,11 @@ local function is_invisible(el)
   return true
 end
 
--- Quarto shifts headings down one level only after this filter, so a `#`
--- heading here becomes a slide-level heading, and a `##` heading does not
--- start a slide. tools/check_blank_slides.py fails the build if that changes.
+-- The lab's decks set `shift-heading-level-by: 1` and `slide-level: 2`, and
+-- Quarto shifts headings only after this filter. So a `#` heading here becomes
+-- a slide-level heading, and a `##` heading does not start a slide. A filter
+-- cannot read the shift, so in a deck without it, blocks that print nothing
+-- just before a `##` heading keep their blank slide.
 local function starts_slide(block)
   return block.t == "Header" and block.level == 1
 end

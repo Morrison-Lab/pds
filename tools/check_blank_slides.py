@@ -42,5 +42,5 @@ if __name__ == "__main__":
             found_any = True
             print(f"{deck.name}: blank slide at position {', '.join(map(str, found))}", file=sys.stderr)
     if found_any:
-        sys.exit("Blank slides found; see revealjs-drop-blank-slides.lua.")
+        sys.exit("Blank slides found; see _extensions/Morrison-Lab/qwx/drop-blank-slides.lua.")
     print(f"No blank slides in {len(decks)} deck(s).")
