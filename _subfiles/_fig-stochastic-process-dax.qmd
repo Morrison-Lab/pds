@@ -8,8 +8,9 @@
 #| label: stochastic-process-dax-py
 #| fig-alt: >-
 #|   A jagged line of the DAX closing value against the trading day.
-#|   It stays near 1600 for the first 400 days, rises to about 2200 by
-#|   day 700, and climbs steeply after day 1200, to over 6000 near the end.
+#|   It stays near 1600 for the first 400 days, rises to about 2100 by
+#|   day 700, climbs steeply after day 1200, peaks above 6000 near day
+#|   1840, and ends below 5500.
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -28,8 +29,9 @@ plt.show()
 #| label: stochastic-process-dax-r
 #| fig-alt: >-
 #|   A jagged line of the DAX closing value against the trading day.
-#|   It stays near 1600 for the first 400 days, rises to about 2200 by
-#|   day 700, and climbs steeply after day 1200, to over 6000 near the end.
+#|   It stays near 1600 for the first 400 days, rises to about 2100 by
+#|   day 700, climbs steeply after day 1200, peaks above 6000 near day
+#|   1840, and ends below 5500.
 #| fig-width: 6
 #| fig-height: 3.5
 dax <- readr::read_csv("data/dax.csv", show_col_types = FALSE)
