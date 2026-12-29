@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 08:09:33 (PST)
+Last modified: 2026-12-29 09:02:34 (PST)
 
 # 1 Surprisal under another distribution
 
@@ -412,6 +412,135 @@ Last modified: 2026-12-29 08:09:33 (PST)
 
 > **NOTE:**
 >
+> **Example 6 (KL divergence between numbers of cylinders in the Auto data)** Take the models of the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example. Let $q$ be the [probability mass function](random-variables.llms.md#def-pmf) of the number of cylinders of a model picked [at random](probability-basics.llms.md#def-random-choice) from all of them. For each origin (American, European, or Japanese), let $p$ be the [mass function](random-variables.llms.md#def-pmf) of the number of cylinders of a model picked at random from that origin. Every number of cylinders that an origin has is also in the full data. Therefore $q$ is positive wherever $p$ is. [Theorem 5](#thm-kl-divergence-discrete) gives the [KL divergence](#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ of each origin, here with the [logarithm to base 2](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm):
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import numpy as np
+> import pandas as pd
+>
+> origin_names = {1: "American", 2: "European", 3: "Japanese"}
+> auto = pd.read_csv("data/auto.csv")
+> auto["origin"] = auto["origin"].map(origin_names)
+>
+> all_models = auto["cylinders"].value_counts(normalize=True).rename("q")
+> by_origin = (
+>     auto.groupby("origin")["cylinders"]
+>     .value_counts(normalize=True)
+>     .rename("p")
+>     .reset_index()
+> )
+> pmfs = by_origin.join(all_models, on="cylinders")
+> pmfs["term"] = pmfs["p"] * np.log2(pmfs["p"] / pmfs["q"])
+> divergences = pmfs.groupby("origin")["term"].sum()
+> divergences.round(2)
+> #> origin
+> #> American    0.19
+> #> European    0.74
+> #> Japanese    0.69
+> #> Name: term, dtype: float64
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> origin_names <- c("American", "European", "Japanese")
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+>
+> all_models <- auto |>
+>   dplyr::count(cylinders) |>
+>   dplyr::mutate(q = n / sum(n)) |>
+>   dplyr::select(cylinders, q)
+> pmfs <- auto |>
+>   dplyr::mutate(origin = origin_names[origin]) |>
+>   dplyr::count(origin, cylinders) |>
+>   dplyr::mutate(p = n / sum(n), .by = origin) |>
+>   dplyr::left_join(
+>     all_models,
+>     by = "cylinders", relationship = "many-to-one"
+>   )
+> divergences <- pmfs |>
+>   dplyr::mutate(term = p * log2(p / q)) |>
+>   dplyr::summarise(divergence = sum(term), .by = origin)
+> divergences
+> ```
+>
+> [Figure 1](#fig-kl-divergence-cylinders) compares each origin with all the models.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > fig, axes = plt.subplots(
+> >     1, 3, figsize=(7, 3), sharex=True, sharey=True, layout="constrained"
+> > )
+> > groups = pmfs.groupby("origin")
+> > for ax, (origin, group) in zip(axes, groups, strict=True):
+> >     origin_bars = ax.bar(
+> >         group["cylinders"] - 0.2, group["p"], 0.4, color="#0072B2",
+> >         label="one origin",
+> >     )
+> >     all_bars = ax.bar(
+> >         all_models.index + 0.2, all_models, 0.4, color="#E69F00",
+> >         label="all models",
+> >     )
+> >     title = ax.set_title(origin)
+> > axes[1].set_xlabel("number of cylinders")
+> > axes[0].set_ylabel("probability")
+> > handles, labels = axes[0].get_legend_handles_labels()
+> > legend = fig.legend(handles, labels, loc="outside lower center", ncols=2)
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > bar_order <- c("one origin", "all models")
+> > bar_colors <- c(`one origin` = "#0072B2", `all models` = "#E69F00")
+> > side_by_side <- ggplot2::position_dodge2(preserve = "single")
+> > one_origin <- pmfs |>
+> >   dplyr::mutate(probability = p, models = "one origin")
+> > every_model <- one_origin |>
+> >   dplyr::distinct(origin) |>
+> >   dplyr::cross_join(all_models) |>
+> >   dplyr::mutate(probability = q, models = "all models")
+> > one_origin |>
+> >   dplyr::bind_rows(every_model) |>
+> >   dplyr::mutate(models = factor(models, levels = bar_order)) |>
+> >   dplyr::rename(`number of cylinders` = cylinders) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `number of cylinders`, y = probability, fill = models) +
+> >   ggplot2::geom_col(position = side_by_side) +
+> >   ggplot2::facet_wrap(ggplot2::vars(origin)) +
+> >   ggplot2::scale_fill_manual(values = bar_colors) +
+> >   ggplot2::theme_minimal() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > ## Python
+> >
+> > [![Three bar charts of the number of cylinders, one for each origin, each beside the bars for all models. The American bars are lower than the bars for all models at 4 cylinders, and higher at 6 and 8. The European and Japanese bars at 4 cylinders are much taller than the bar for all models, and they have no bar at 8.](cross-entropy_files/figure-html/kl-divergence-cylinders-py-1.png)](cross-entropy_files/figure-html/kl-divergence-cylinders-py-1.png "Figure 1: Probability mass functions of the number of cylinders: p for one origin at a time, and q for the full data.")
+> >
+> > ## R
+> >
+> > [![Three bar charts of the number of cylinders, one for each origin, each beside the bars for all models. The American bars are lower than the bars for all models at 4 cylinders, and higher at 6 and 8. The European and Japanese bars at 4 cylinders are much taller than the bar for all models, and they have no bar at 8.](cross-entropy_files/figure-html/kl-divergence-cylinders-r-3.png)](cross-entropy_files/figure-html/kl-divergence-cylinders-r-3.png "Figure 1: Probability mass functions of the number of cylinders: p for one origin at a time, and q for the full data.")
+> >
+> > Figure 1: [Probability mass functions](random-variables.llms.md#def-pmf) of the number of cylinders: $p$ for one origin at a time, and $q$ for the full data.
+>
+> American models have the smallest [divergence](#def-kl-divergence): their numbers of cylinders are distributed most like those of all models.
+>
+> In the other order, the divergence ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, p\right)\mathclose{}}$ is infinite for every origin, because each origin lacks some number of cylinders that $q$ gives positive [probability](probability-basics.llms.md#def-probability).
+
+> **NOTE:**
+>
 > **Theorem 6 (Gibbs’ inequality: the divergence is nonnegative)** For $p$ and $q$ as in [Theorem 5](#thm-kl-divergence-discrete), the [KL divergence](#def-kl-divergence) satisfies
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge 0,$$
@@ -446,7 +575,7 @@ Last modified: 2026-12-29 08:09:33 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Cross-entropy and divergence for two coins)** Let $p = (\tfrac{1}{2}, \tfrac{1}{2})$ be a fair coin and $q = (\tfrac{1}{4}, \tfrac{3}{4})$ a coin biased toward the second outcome. Using logarithms to base 2, $\log_2 \tfrac{1}{4} = -2$ and $\log_2 \tfrac{3}{4} = \log_2 3 - 2$, so
+> **Example 7 (Cross-entropy and divergence for two coins)** Let $p = (\tfrac{1}{2}, \tfrac{1}{2})$ be a fair coin and $q = (\tfrac{1}{4}, \tfrac{3}{4})$ a coin biased toward the second outcome. Using logarithms to base 2, $\log_2 \tfrac{1}{4} = -2$ and $\log_2 \tfrac{3}{4} = \log_2 3 - 2$, so
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} &= -\tfrac{1}{2} \log_2 \tfrac{1}{4} - \tfrac{1}{2} \log_2 \tfrac{3}{4} \\
@@ -460,7 +589,7 @@ Last modified: 2026-12-29 08:09:33 (PST)
 >
 > Here the cross-entropy is larger than the entropy of $p$, and by [Theorem 4](#thm-kl-divergence-cross-entropy) the divergence is the difference. It is positive, as [Theorem 6](#thm-kl-divergence-nonnegative) requires for $p \ne q$.
 >
-> [Figure 1](#fig-cross-entropy-coins) lets the second coin vary: it plots ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ against the [probability](probability-basics.llms.md#def-probability) $q_1$ that $q$ puts on the first outcome. The curve reaches its lowest value, ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = 1$ bit, at $q_1 = \tfrac{1}{2}$. At each $q_1$, the curve’s height above that value is ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$.
+> [Figure 2](#fig-cross-entropy-coins) lets the second coin vary: it plots ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ against the [probability](probability-basics.llms.md#def-probability) $q_1$ that $q$ puts on the first outcome. The curve reaches its lowest value, ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = 1$ bit, at $q_1 = \tfrac{1}{2}$. At each $q_1$, the curve’s height above that value is ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$.
 >
 > Show code
 >
@@ -503,9 +632,9 @@ Last modified: 2026-12-29 08:09:33 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A U-shaped curve over probabilities from 0.02 to 0.98, high near both ends, with its lowest value of 1 bit at probability 0.5, shown by a dashed horizontal line at 1. A point marks the biased coin of this example, at probability 0.25 and about 1.21 bits. ](cross-entropy_files/figure-html/fig-cross-entropy-coins-1.png)](cross-entropy_files/figure-html/fig-cross-entropy-coins-1.png "Figure 1: Cross-entropy, in bits, of a fair coin p against a coin q, by the probability that q puts on the first outcome")
+> > [![A U-shaped curve over probabilities from 0.02 to 0.98, high near both ends, with its lowest value of 1 bit at probability 0.5, shown by a dashed horizontal line at 1. A point marks the biased coin of this example, at probability 0.25 and about 1.21 bits. ](cross-entropy_files/figure-html/fig-cross-entropy-coins-1.png)](cross-entropy_files/figure-html/fig-cross-entropy-coins-1.png "Figure 2: Cross-entropy, in bits, of a fair coin p against a coin q, by the probability that q puts on the first outcome")
 > >
-> > Figure 1: Cross-entropy, in bits, of a fair coin p against a coin q, by the probability that q puts on the first outcome
+> > Figure 2: Cross-entropy, in bits, of a fair coin p against a coin q, by the probability that q puts on the first outcome
 
 > **NOTE:**
 >
@@ -545,9 +674,9 @@ Last modified: 2026-12-29 08:09:33 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Swapping the two coins)**
+> **Example 8 (Swapping the two coins)**
 >
-> Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{1}{4}, \tfrac{3}{4})$ from [Example 6](#exm-cross-entropy), which found the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = 2 - \tfrac{1}{2} \log_2 3 \approx 1.208$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Swapping the coins, with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2,
+> Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{1}{4}, \tfrac{3}{4})$ from [Example 7](#exm-cross-entropy), which found the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = 2 - \tfrac{1}{2} \log_2 3 \approx 1.208$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit). Swapping the coins, with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2,
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}} &= -\tfrac{1}{4} \log_2 \tfrac{1}{2} - \tfrac{3}{4} \log_2 \tfrac{1}{2} \\
