@@ -88,7 +88,7 @@ fig, axes = plt.subplots(
     1, 3, figsize=(7, 3), sharex=True, sharey=True, layout="constrained"
 )
 groups = pmfs.groupby("origin")
-for ax, (origin, group) in zip(axes, groups):
+for ax, (origin, group) in zip(axes, groups, strict=True):
     origin_bars = ax.bar(
         group["cylinders"] - 0.2, group["p"], 0.4, color="#0072B2",
         label="one origin",
