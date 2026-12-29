@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 19:57:23 (PST)
+Last modified: 2026-12-29 03:44:22 (PST)
 
 This page follows the notation used throughout the [Morrison Lab’s course materials](https://morrison-lab.github.io/rme/), summarized here.
 
@@ -22,7 +22,7 @@ This page follows the notation used throughout the [Morrison Lab’s course mate
 
 > **NOTE:**
 >
-> *Remark*. The terms “stochastic”, “probabilistic”, and “random” are frequently used in statistics and probability theory, often interchangeably in everyday conversation, but they carry nuanced technical distinctions.
+> *Remark*. The terms “stochastic”, “probabilistic”, and “random” are frequently used in statistics and probability theory, often interchangeably in everyday conversation, but each has its own technical meaning.
 
 ### 1.0.1 Key distinction: modeling approach vs. phenomena
 
@@ -46,23 +46,117 @@ This page follows the notation used throughout the [Morrison Lab’s course mate
 
 > **NOTE:**
 >
-> **Definition 2 (Stochastic process (random process))** A **stochastic process** is a collection of random variables indexed by a set, most often a set of times or locations. In probability theory, “stochastic process” and “**random process**” are synonyms [\[1\]](#ref-Adler2009random), [\[2\]](#ref-Stirzaker2005probability), [\[3\]](#ref-Kallenberg2002foundations).
-
-> **NOTE:**
->
 > *Remark 1* (The word “stochastic”). The word “stochastic” comes from the Greek $\sigma\tau\acute{o}\chi o\varsigma$ (*stókhos*), meaning “aim” or “guess” (see [etymology](https://www.etymonline.com/search?q=stochastic)). The term is almost always used for processes or systems evolving in time or space under uncertain rules, rather than for a single variable or event.
 
 > **NOTE:**
 >
-> **Example 2 (Stock price evolution)** The sequence of a stock’s daily closing prices is a stochastic process: a random variable (the price) indexed by a set (the trading days).
+> **Definition 2 (Probabilistic)** A model, method, or line of reasoning is **probabilistic** when it explicitly involves probability theory: it assigns probabilities to events or outcomes, and focuses on quantifying and reasoning about uncertainty based on known or estimated distributions. While every stochastic model is probabilistic (since it uses probabilities), not every probabilistic model needs to describe a process evolving in time.
 
 > **NOTE:**
 >
-> **Definition 3 (Probabilistic)** A model, method, or line of reasoning is **probabilistic** when it explicitly involves probability theory: it assigns probabilities to events or outcomes, and focuses on quantifying and reasoning about uncertainty based on known or estimated distributions. While every stochastic model is probabilistic (since it uses probabilities), not every probabilistic model needs to describe a process evolving in time.
-
-> **NOTE:**
+> **Example 2 (A linear regression model)** A linear regression model with [Gaussian](random-variables.llms.md#def-normal) errors is [probabilistic](#def-probabilistic):
 >
-> **Example 3 (A linear regression model)** A linear regression model with Gaussian errors, $Y = \beta_{0} + \beta_{1} x + \varepsilon$ with $\varepsilon\sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$, is probabilistic: for each value of the covariate $x$, it assigns a probability distribution to the outcome $Y$. It is not a stochastic process, because it describes the outcome at a given covariate value rather than a process evolving in time.
+> $$Y= \beta_{0} + \beta_{1} x+ \varepsilon,
+> \qquad
+> \varepsilon\sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}.
+> \tag{1}$$
+>
+> Let $x$ be the weight of a car and $Y$ its fuel economy. For each weight, the model assigns a [probability distribution](random-variables.llms.md#def-distribution) to the fuel economy. [Figure 1](#fig-probabilistic-regression) shows three of them for the cars in the [Auto data](data/auto.csv).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> > import pandas as pd
+> >
+> > auto = pd.read_csv("data/auto.csv")
+> > weight = auto["weight"].to_numpy(dtype=float) / 1000
+> > mpg = auto["mpg"].to_numpy(dtype=float)
+> > slope, intercept = np.polyfit(weight, mpg, deg=1)
+> > residuals = mpg - intercept - slope * weight
+> > sd_error = np.sqrt(np.sum(residuals**2) / (len(mpg) - 2))
+> > ends = np.array([weight.min(), weight.max()])
+> > offsets = np.linspace(-3 * sd_error, 3 * sd_error, 101)
+> > bell = 0.4 * np.exp(-0.5 * (offsets / sd_error) ** 2)
+> >
+> > fig, ax = plt.subplots(figsize=(6, 3.8), layout="constrained")
+> > ax.scatter(weight, mpg, color="gray", alpha=0.35, s=10)
+> > ax.plot(ends, intercept + slope * ends, color="#0072B2")
+> > for center in (2, 3, 4):
+> >     mean_mpg = intercept + slope * center
+> >     ax.plot(center + bell, mean_mpg + offsets, color="#D55E00")
+> >     ax.vlines(
+> >         center,
+> >         mean_mpg - 3 * sd_error,
+> >         mean_mpg + 3 * sd_error,
+> >         color="#D55E00",
+> >         linestyle="dotted",
+> >     )
+> > ax.set_xlabel("weight (thousands of pounds)")
+> > ax.set_ylabel("miles per gallon")
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE) |>
+> >   dplyr::mutate(
+> >     `weight (thousands of pounds)` = weight / 1000,
+> >     `miles per gallon` = mpg
+> >   )
+> > auto_fit <- lm(
+> >   `miles per gallon` ~ `weight (thousands of pounds)`,
+> >   data = auto
+> > )
+> > sd_error <- sigma(auto_fit)
+> > z_grid <- seq(-3, 3, by = 0.06)
+> > bells <- tidyr::expand_grid(center = 2:4, z = z_grid) |>
+> >   dplyr::mutate(
+> >     mean_mpg = coef(auto_fit)[[1]] + coef(auto_fit)[[2]] * center,
+> >     `miles per gallon` = mean_mpg + sd_error * z,
+> >     `weight (thousands of pounds)` = center + 0.4 * exp(-0.5 * z^2)
+> >   )
+> >
+> > auto |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `weight (thousands of pounds)`, y = `miles per gallon`) +
+> >   ggplot2::geom_point(colour = "gray40", alpha = 0.35, size = 1) +
+> >   ggplot2::geom_smooth(
+> >     method = "lm",
+> >     formula = y ~ x,
+> >     se = FALSE,
+> >     colour = "#0072B2",
+> >     linewidth = 0.7
+> >   ) +
+> >   ggplot2::geom_path(
+> >     ggplot2::aes(group = center),
+> >     data = bells,
+> >     colour = "#D55E00"
+> >   ) +
+> >   ggplot2::geom_line(
+> >     ggplot2::aes(x = center, group = center),
+> >     data = bells,
+> >     colour = "#D55E00",
+> >     linetype = "dotted"
+> >   ) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > ## Python
+> >
+> > [![A scatter plot of miles per gallon against weight with a falling line. At 2, 3, and 4 thousand pounds, a sideways bell curve of the same width is centered on the line.](notation_files/figure-html/probabilistic-regression-py-1.png)](notation_files/figure-html/probabilistic-regression-py-1.png "Figure 1: A linear regression model of fuel economy given weight in the Auto data. The blue line shows the estimated mean at each weight. The orange curves show the Gaussian distribution  that the model assigns to fuel economy at three weights.")
+> >
+> > ## R
+> >
+> > [![A scatter plot of miles per gallon against weight with a falling line. At 2, 3, and 4 thousand pounds, a sideways bell curve of the same width is centered on the line.](notation_files/figure-html/probabilistic-regression-r-3.png)](notation_files/figure-html/probabilistic-regression-r-3.png "Figure 1: A linear regression model of fuel economy given weight in the Auto data. The blue line shows the estimated mean at each weight. The orange curves show the Gaussian distribution  that the model assigns to fuel economy at three weights.")
+> >
+> > Figure 1: A linear regression model of fuel economy given weight in the Auto data. The blue line shows the estimated mean at each weight. The orange curves show the [Gaussian distribution](random-variables.llms.md#def-normal) that the model assigns to fuel economy at three weights.
+>
+> The model is not a [stochastic process](random-variables.llms.md#def-stochastic-process), because it describes the fuel economy at a given weight rather than a process evolving in time.
 
 > **NOTE:**
 >
@@ -75,7 +169,7 @@ This page follows the notation used throughout the [Morrison Lab’s course mate
 > | Term | What it describes | Typical use | Example |
 > |----|----|----|----|
 > | Random | Single variable or event | Random variable, random outcome | Coin toss, die roll |
-> | Stochastic | System or process in time/space | Stochastic process | Stock price evolution, Markov chain |
+> | Stochastic | System or process over times or locations | [Stochastic process](random-variables.llms.md#def-stochastic-process) | Stock price evolution, Markov chain |
 > | Probabilistic | Approach/model using probability | Probabilistic model/reasoning | Regression model, Bayesian inference |
 >
 > Table 1: Comparison of “random”, “stochastic”, and “probabilistic”
@@ -98,21 +192,8 @@ This page follows the notation used throughout the [Morrison Lab’s course mate
 # Definitions on this page
 
 - [Definition 1 (Random)](#def-random)
-- [Definition 2 (Stochastic process (random process))](#def-stochastic-process)
-- [Definition 3 (Probabilistic)](#def-probabilistic)
+- [Definition 2 (Probabilistic)](#def-probabilistic)
 
 # References
-
-\[1\]
-
-R. J. Adler and J. E. Taylor, *Random fields and geometry*. New York: Springer, 2009. doi: [10.1007/978-0-387-48116-6](https://doi.org/10.1007/978-0-387-48116-6).
-
-\[2\]
-
-D. Stirzaker, *Stochastic processes and models*. Oxford: Oxford University Press, 2005. Available: <https://global.oup.com/academic/product/stochastic-processes-and-models-9780198568131>
-
-\[3\]
-
-O. Kallenberg, *Foundations of modern probability*, 2nd ed. New York: Springer, 2002. doi: [10.1007/978-1-4757-4015-8](https://doi.org/10.1007/978-1-4757-4015-8).
 
 Back to top

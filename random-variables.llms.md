@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 19:57:23 (PST)
+Last modified: 2026-12-29 03:44:22 (PST)
 
 # 1 Random variables and their realizations
 
@@ -174,43 +174,104 @@ Last modified: 2026-12-28 19:57:23 (PST)
 >
 > **Example 6 (Realizations of the number of heads)** In [Example 1](#exm-random-variable), let $X$ be the number of heads in two fair coin flips. Run the experiment once and suppose it produces $\omega= HT$. Then the [realization](#def-realization) of $X$ is $x = X(HT) = 1$. Running the experiment again might produce $TT$, with realization $x = 0$. The variable $X$ is the same both times; only its realization changes.
 
+> **NOTE:**
+>
+> **Definition 6 (Stochastic process, random process)** A **stochastic process**, also called a **random process**, is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that assigns a [random variable](#def-random-variable) $X_k$ to each [element](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) $k$ of a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $\mathcal{K}$ [\[3\]](#ref-Adler2009random), [\[4\]](#ref-Stirzaker2005probability), [\[5\]](#ref-Kallenberg2002foundations), [\[6\]](#ref-wiktionary_stochastic_process), [\[7\]](#ref-wiktionary_random_process):
+>
+> $$X\stackrel{\text{def}}{=}\mathopen{}\left(X_k\right)\mathclose{}_{k\in \mathcal{K}}.
+> \tag{5}$$
+>
+> The elements of $\mathcal{K}$ are most often times or locations.
+
+> **NOTE:**
+>
+> **Example 7 (Daily closing values of a stock index)** The DAX is an index of German stock prices. R’s [`EuStockMarkets`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/EuStockMarkets.html) data give its closing value on 1860 consecutive trading days between 1991 and 1998. This site has a copy of those values at [`data/dax.csv`](data/dax.csv).
+>
+> Number the trading days, and let $X_k$ be the closing value on day $k$. Before the day ends, its closing value is not known, and we model it as a [random variable](#def-random-variable). Together, these random variables are a [stochastic process](#def-stochastic-process):
+>
+> $$X= \mathopen{}\left(X_k\right)\mathclose{}_{k\in \mathcal{K}},
+> \qquad
+> \mathcal{K}= {\mathopen{}\left\{1, 2, \ldots, 1860\right\}\mathclose{}}.
+> \tag{6}$$
+>
+> [Figure 1](#fig-stochastic-process-dax) shows the one [realization](#def-realization) that history produced.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import pandas as pd
+> >
+> > dax = pd.read_csv("data/dax.csv")
+> >
+> > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> > ax.plot(dax["day"], dax["close"], color="#0072B2", linewidth=0.8)
+> > ax.set_xlabel("trading day")
+> > ax.set_ylabel("closing value")
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > dax <- readr::read_csv("data/dax.csv", show_col_types = FALSE)
+> > dax |>
+> >   dplyr::rename(`trading day` = day, `closing value` = close) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `trading day`, y = `closing value`) +
+> >   ggplot2::geom_line(colour = "#0072B2", linewidth = 0.3) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > ## Python
+> >
+> > [![A jagged line of the DAX closing value against the trading day. It stays near 1600 for the first 400 days, rises to about 2100 by day 700, climbs steeply after day 1200, peaks above 6000 near day 1840, and ends below 5500.](random-variables_files/figure-html/stochastic-process-dax-py-1.png)](random-variables_files/figure-html/stochastic-process-dax-py-1.png "Figure 1: The closing value of the DAX on each trading day, which is one realization of a stochastic process.")
+> >
+> > ## R
+> >
+> > [![A jagged line of the DAX closing value against the trading day. It stays near 1600 for the first 400 days, rises to about 2100 by day 700, climbs steeply after day 1200, peaks above 6000 near day 1840, and ends below 5500.](random-variables_files/figure-html/stochastic-process-dax-r-3.png)](random-variables_files/figure-html/stochastic-process-dax-r-3.png "Figure 1: The closing value of the DAX on each trading day, which is one realization of a stochastic process.")
+> >
+> > Figure 1: The closing value of the DAX on each trading day, which is one [realization](#def-realization) of a [stochastic process](#def-stochastic-process).
+
 # 2 Distributions of random variables
 
 > **NOTE:**
 >
-> **Definition 6 (Distribution, probability distribution)** The **distribution**, or **probability distribution**, of a [random variable](#def-random-variable) $X$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that assigns to each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A \subseteq \mathbb{R}$ for which $\{X \in A\}$ is an [event](probability-basics.llms.md#def-event) the [probability](probability-basics.llms.md#def-probability) $\Pr(X \in A)$ that $X$ is in $A$ [\[3\]](#ref-wikipedia_probability_distribution), [\[4\]](#ref-wiktionary_probability_distribution), [\[5\]](#ref-wiktionary_distribution):
+> **Definition 7 (Distribution, probability distribution)** The **distribution**, or **probability distribution**, of a [random variable](#def-random-variable) $X$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that assigns to each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A \subseteq \mathbb{R}$ for which $\{X \in A\}$ is an [event](probability-basics.llms.md#def-event) the [probability](probability-basics.llms.md#def-probability) $\Pr(X \in A)$ that $X$ is in $A$ [\[8\]](#ref-wikipedia_probability_distribution), [\[9\]](#ref-wiktionary_probability_distribution), [\[10\]](#ref-wiktionary_distribution):
 >
 > $$\mathbb{P}_X(A) \stackrel{\text{def}}{=}\Pr(X \in A).
-> \tag{5}$$
+> \tag{7}$$
 
 > **NOTE:**
 >
-> **Example 7 (Distribution of the number of heads)** For the number of heads $X$ in two fair coin flips ([Example 1](#exm-random-variable)), the [distribution](#def-distribution) of $X$ assigns to the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$ the [probability](probability-basics.llms.md#def-probability)
+> **Example 8 (Distribution of the number of heads)** For the number of heads $X$ in two fair coin flips ([Example 1](#exm-random-variable)), the [distribution](#def-distribution) of $X$ assigns to the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$ the [probability](probability-basics.llms.md#def-probability)
 >
 > $$\begin{aligned}
 > \Pr(X \in A)
 > &= \Pr({\mathopen{}\left\{HH, HT, TH\right\}\mathclose{}}) \\
 > &= \tfrac{3}{4}
 > \end{aligned}
-> \tag{6}$$
+> \tag{8}$$
 >
 > since exactly the [outcomes](probability-basics.llms.md#def-experiment-outcome) $HH$, $HT$ and $TH$ have at least one head.
 
 > **NOTE:**
 >
-> **Definition 7 (Integral against a distribution)**
+> **Definition 8 (Integral against a distribution)**
 >
 > Let $X$ be a [random variable](#def-random-variable), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathbb{R}$. The [distribution](#def-distribution) of $X$ is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on $\mathbb{R}$. The **integral of** $g$ against the distribution of $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to that measure, and is denoted by:
 >
-> $$\int_{\mathbb{R}} g(x) \, \Pr(X \in dx) \tag{7}$$
+> $$\int_{\mathbb{R}} g(x) \, \Pr(X \in dx) \tag{9}$$
 >
 > In this notation, $dx$ stands for a small [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) around $x$, so $\Pr(X \in dx)$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [probability](probability-basics.llms.md#def-probability) that $X$ lands in that set, and the integral adds up $g(x)$ times these probabilities.
 
 > **NOTE:**
 >
-> **Example 8 (Integrating an indicator against the distribution of the number of heads)**
+> **Example 9 (Integrating an indicator against the distribution of the number of heads)**
 >
-> For the number of heads $X$ in two fair coin flips, let $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$, as in [Example 7](#exm-distribution), and let $g(x) = {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}}$, the [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $A$. The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ is non-negative, so its [integral against the distribution](#def-distribution-integral) of $X$ is the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) in the [integral of a non-negative function](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg), over ways of splitting $\mathbb{R}$ into [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) pieces $A_1, \ldots, A_n$.
+> For the number of heads $X$ in two fair coin flips, let $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$, as in [Example 8](#exm-distribution), and let $g(x) = {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}}$, the [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $A$. The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ is non-negative, so its [integral against the distribution](#def-distribution-integral) of $X$ is the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) in the [integral of a non-negative function](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg), over ways of splitting $\mathbb{R}$ into [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) pieces $A_1, \ldots, A_n$.
 >
 > The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of $g$ on a piece is $1$ when the piece lies inside $A$, and $0$ otherwise, so each [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in that supremum is the total [probability](probability-basics.llms.md#def-probability) of the pieces inside $A$, which is at most $\Pr(X \in A)$. The split into $A$ and the rest of $\mathbb{R}$ reaches that [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound), so:
 >
@@ -221,27 +282,27 @@ Last modified: 2026-12-28 19:57:23 (PST)
 > &= \tfrac{3}{4}
 > && \text{(the probability computed in the distribution example)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{10}$$
 
 # 3 Probability mass functions
 
 > **NOTE:**
 >
-> **Definition 8 (Probability mass function (PMF))** If $X$ is a [discrete random variable](#def-discrete-rv), the **probability mass function** of $X$ at value $x$, denoted $f(x)$, $f_X(x)$, $\mathbb{P}(x)$, $\mathbb{P}_X(x)$, or $\mathbb{P}(X=x)$, is the probability that $X$ takes exactly the value $x$ [\[6\]](#ref-wikipedia_probability_mass_function):
+> **Definition 9 (Probability mass function (PMF))** If $X$ is a [discrete random variable](#def-discrete-rv), the **probability mass function** of $X$ at value $x$, denoted $f(x)$, $f_X(x)$, $\mathbb{P}(x)$, $\mathbb{P}_X(x)$, or $\mathbb{P}(X=x)$, is the probability that $X$ takes exactly the value $x$ [\[11\]](#ref-wikipedia_probability_mass_function):
 >
 > $$\mathbb{P}(X=x) \stackrel{\text{def}}{=}\Pr(\{X=x\})$$
 
 > **NOTE:**
 >
-> **Example 9 (PMF of the number of heads)** For the number of heads $X$ in two fair coin flips ([Example 1](#exm-random-variable)):
+> **Example 10 (PMF of the number of heads)** For the number of heads $X$ in two fair coin flips ([Example 1](#exm-random-variable)):
 >
 > $$\mathbb{P}(X = 0) = \tfrac{1}{4}, \quad \mathbb{P}(X = 1) = \tfrac{1}{2}, \quad \mathbb{P}(X = 2) = \tfrac{1}{4}$$
 
 > **NOTE:**
 >
-> **Definition 9 (Bernoulli distribution)**
+> **Definition 10 (Bernoulli distribution)**
 >
-> A [discrete random variable](#def-discrete-rv) $X$ has the **Bernoulli [distribution](#def-distribution)** with parameter $\pi\in [0, 1]$, written $X \sim \operatorname{Ber}(\pi)$ [\[7\]](#ref-wikipedia_bernoulli_distribution), if:
+> A [discrete random variable](#def-discrete-rv) $X$ has the **Bernoulli [distribution](#def-distribution)** with parameter $\pi\in [0, 1]$, written $X \sim \operatorname{Ber}(\pi)$ [\[12\]](#ref-wikipedia_bernoulli_distribution), if:
 >
 > $$\begin{aligned}
 > \Pr(X=x) &\stackrel{\text{def}}{=}\text{1}_{x\in {\mathopen{}\left\{0,1\right\}\mathclose{}}}\pi^x(1-\pi)^{1-x}\\
@@ -253,7 +314,7 @@ Last modified: 2026-12-28 19:57:23 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (The first of two coin flips)** In [Example 1](#exm-random-variable), let $X_1$ indicate heads on the first flip, so
+> **Example 11 (The first of two coin flips)** In [Example 1](#exm-random-variable), let $X_1$ indicate heads on the first flip, so
 >
 > $$\begin{aligned}
 > X_1(HH) &= X_1(HT) \\
@@ -287,22 +348,22 @@ Last modified: 2026-12-28 19:57:23 (PST)
 
 > **NOTE:**
 >
-> **Definition 10 (Probability density function (PDF))**
+> **Definition 11 (Probability density function (PDF))**
 >
-> If $X$ is a [continuous random variable](#def-continuous-rv), a **probability density function** of $X$, denoted $f(x)$, $f_X(x)$, $\mathbb{p}(x)$, $\mathbb{p}_X(x)$, or $\mathbb{p}(X=x)$, is a function $f$ that satisfies [\[8\]](#ref-wikipedia_probability_density_function):
+> If $X$ is a [continuous random variable](#def-continuous-rv), a **probability density function** of $X$, denoted $f(x)$, $f_X(x)$, $\mathbb{p}(x)$, $\mathbb{p}_X(x)$, or $\mathbb{p}(X=x)$, is a function $f$ that satisfies [\[13\]](#ref-wikipedia_probability_density_function):
 >
 > - $f(x) \ge 0$ for every $x$.
-> - The integral of $f$ over any interval is the [probability](probability-basics.llms.md#def-probability) that $X$ falls in that interval: $${\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} = \int_a^b f(x)\,dx \quad \text{for all } a \le b \tag{9}$$
+> - The integral of $f$ over any interval is the [probability](probability-basics.llms.md#def-probability) that $X$ falls in that interval: $${\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} = \int_a^b f(x)\,dx \quad \text{for all } a \le b \tag{11}$$
 
 > **NOTE:**
 >
-> **Definition 11 (Uniform distribution on a set)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. The **uniform [distribution](#def-distribution)** on $S$ is the [probability measure](probability-basics.llms.md#def-probability)
+> **Definition 12 (Uniform distribution on a set)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. The **uniform [distribution](#def-distribution)** on $S$ is the [probability measure](probability-basics.llms.md#def-probability)
 >
 > $$\Pr(A) \stackrel{\text{def}}{=}\frac{\mu(A)}{\mu(S)}, \quad A \subseteq S.$$
 
 > **NOTE:**
 >
-> **Definition 12 (Uniform distribution on an interval)** The **uniform [distribution](#def-distribution)** on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[\alpha, \beta]$ ([Definition 11](#def-uniform-set) with $\mu$ the length), with $\alpha< \beta$, is the distribution of a [random variable](#def-random-variable) $X$, written $X \sim \text{Uniform}(\alpha, \beta)$, that is continuous with [density](#def-pdf) [\[9\]](#ref-wikipedia_continuous_uniform_distribution):
+> **Definition 13 (Uniform distribution on an interval)** The **uniform [distribution](#def-distribution)** on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[\alpha, \beta]$ ([Definition 12](#def-uniform-set) with $\mu$ the length), with $\alpha< \beta$, is the distribution of a [random variable](#def-random-variable) $X$, written $X \sim \text{Uniform}(\alpha, \beta)$, that is continuous with [density](#def-pdf) [\[14\]](#ref-wikipedia_continuous_uniform_distribution):
 >
 > $$f(x) \stackrel{\text{def}}{=}\begin{cases}
 > \frac{1}{\beta- \alpha}, & \alpha\le x \le \beta\\
@@ -311,7 +372,7 @@ Last modified: 2026-12-28 19:57:23 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Subinterval probabilities of a uniform random variable)** For $X \sim \text{Uniform}(\alpha, \beta)$ ([Definition 12](#def-uniform)) and any subinterval $[a, b] \subseteq [\alpha, \beta]$ (so $a, b \in [\alpha, \beta]$ and $a \le b$):
+> **Example 12 (Subinterval probabilities of a uniform random variable)** For $X \sim \text{Uniform}(\alpha, \beta)$ ([Definition 13](#def-uniform)) and any subinterval $[a, b] \subseteq [\alpha, \beta]$ (so $a, b \in [\alpha, \beta]$ and $a \le b$):
 >
 > $$\begin{aligned}
 > \Pr(a \le X \le b)
@@ -339,7 +400,7 @@ $$\Pr(X \in A) = \int_{A} \mathbb{p}(x)\,\mathrm{d}x$$
 >
 > $$\Pr(X = a) = 0$$
 
-Why? As Brian Hutchinson notes [\[10\]](#ref-hutchinson2024data471), what is the probability that someone’s height is *exactly* $6.0000000000\dots$ feet? Zero. A single real point has width zero, so the integral over a single point is zero.
+Why? As Brian Hutchinson notes [\[15\]](#ref-hutchinson2024data471), what is the probability that someone’s height is *exactly* $6.0000000000\dots$ feet? Zero. A single real point has width zero, so the integral over a single point is zero.
 
 Non-zero probabilities attach to intervals or regions of non-zero width:
 
@@ -347,15 +408,15 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Definition 13 (Density with respect to a measure, Radon–Nikodym derivative)**
+> **Definition 14 (Density with respect to a measure, Radon–Nikodym derivative)**
 >
-> Let $\mu$ be a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [range of a random variable](#def-range) $X$, written $\mathcal{R}(X)$. A **density with respect to a measure** $\mu$, or **Radon–Nikodym derivative**, of the [distribution](#def-distribution) of $X$ is a non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $f$ on $\mathcal{R}(X)$ whose [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) against $\mu$, not its [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral), over each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \mathcal{R}(X)$ is the [probability](probability-basics.llms.md#def-probability) that $X$ falls in $A$ [\[11, pp. 213, 423\]](#ref-billingsley1995probability):
+> Let $\mu$ be a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [range of a random variable](#def-range) $X$, written $\mathcal{R}(X)$. A **density with respect to a measure** $\mu$, or **Radon–Nikodym derivative**, of the [distribution](#def-distribution) of $X$ is a non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $f$ on $\mathcal{R}(X)$ whose [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) against $\mu$, not its [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral), over each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \mathcal{R}(X)$ is the [probability](probability-basics.llms.md#def-probability) that $X$ falls in $A$ [\[16, pp. 213, 423\]](#ref-billingsley1995probability):
 >
 > $$\Pr(X \in A) = \int_A f(x)\,d\mu(x)$$
 
 > **NOTE:**
 >
-> **Example 12 (A fair die roll and counting measure)**
+> **Example 13 (A fair die roll and counting measure)**
 >
 > Let $X$ be the roll of a fair six-sided die, so $\mathcal{R}(X) = D = {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, and let $\mu$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $D$. The [constant function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) $f(x) = \tfrac{1}{6}$ on $D$ is a [density with respect to](#def-density-measure) $\mu$ of the [distribution](#def-distribution) of $X$. For each [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $A \subseteq D$:
 >
@@ -395,9 +456,9 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Example 13 (The number of heads, integrated against counting measure)**
+> **Example 14 (The number of heads, integrated against counting measure)**
 >
-> For the number of heads $X$ in two fair coin flips, with the [PMF](#def-pmf) $f_X$ of [Example 9](#exm-pmf), let $\mu$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $\mathcal{R}(X) = {\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}$. For $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$:
+> For the number of heads $X$ in two fair coin flips, with the [PMF](#def-pmf) $f_X$ of [Example 10](#exm-pmf), let $\mu$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $\mathcal{R}(X) = {\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}$. For $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$:
 >
 > $$\begin{aligned}
 > \Pr(X \in {\mathopen{}\left\{1, 2\right\}\mathclose{}})
@@ -411,11 +472,11 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > && \text{(add)}
 > \end{aligned}$$
 >
-> The first step is [Proposition 1](#prp-pmf-density-counting), and the third uses the PMF values in [Example 9](#exm-pmf).
+> The first step is [Proposition 1](#prp-pmf-density-counting), and the third uses the PMF values in [Example 10](#exm-pmf).
 
 > **NOTE:**
 >
-> *Remark 3* (PMFs and PDFs differ in the reference measure). A [PDF](#def-pdf) plays the role of a [PMF](#def-pmf) with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) in place of [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure): [Definition 10](#def-pdf) integrates it with $dx$. [Definition 13](#def-density-measure) uses the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral), because the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative $f$ over $A$ adds up the values of $f$ on $A$, which is how a PMF gives $\Pr(X \in A)$. Against Lebesgue measure, the Lebesgue integral of a non-negative $f$ over $[a, b]$ agrees with its Riemann integral whenever $f$ has one ([mds](https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums)), so [Definition 10](#def-pdf) gives the same values with either one. If the [CDF](cumulative-distributions.llms.md#def-cdf) $\mathbb{F}$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity), then $\mathbb{F}'$ is a [Radon–Nikodym derivative](#def-density-measure) of its [distribution](#def-distribution) against Lebesgue measure [\[11, p. 423\]](#ref-billingsley1995probability). So a PMF and a PDF are both [densities with respect to a measure](#def-density-measure), for different reference measures. Because the two share that role, these notes let $f_X$ denote either one, and the [joint-distribution form of Fubini–Tonelli](fubini-tonelli.llms.md#cor-fubini-joint) covers PMFs, PDFs, and density-mass [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in one statement.
+> *Remark 3* (PMFs and PDFs differ in the reference measure). A [PDF](#def-pdf) plays the role of a [PMF](#def-pmf) with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) in place of [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure): [Definition 11](#def-pdf) integrates it with $dx$. [Definition 14](#def-density-measure) uses the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral), because the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative $f$ over $A$ adds up the values of $f$ on $A$, which is how a PMF gives $\Pr(X \in A)$. Against Lebesgue measure, the Lebesgue integral of a non-negative $f$ over $[a, b]$ agrees with its Riemann integral whenever $f$ has one ([mds](https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums)), so [Definition 11](#def-pdf) gives the same values with either one. If the [CDF](cumulative-distributions.llms.md#def-cdf) $\mathbb{F}$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity), then $\mathbb{F}'$ is a [Radon–Nikodym derivative](#def-density-measure) of its [distribution](#def-distribution) against Lebesgue measure [\[16, p. 423\]](#ref-billingsley1995probability). So a PMF and a PDF are both [densities with respect to a measure](#def-density-measure), for different reference measures. Because the two share that role, these notes let $f_X$ denote either one, and the [joint-distribution form of Fubini–Tonelli](fubini-tonelli.llms.md#cor-fubini-joint) covers PMFs, PDFs, and density-mass [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in one statement.
 
 > **NOTE:**
 >
@@ -435,7 +496,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > && \text{(} f \text{ is a density of } X \text{)}
 > \end{aligned}$$
 >
-> Together with $g \ge 0$, this is [Definition 10](#def-pdf) for $g$.
+> Together with $g \ge 0$, this is [Definition 11](#def-pdf) for $g$.
 
 > **NOTE:**
 >
@@ -455,13 +516,13 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Definition 14 (Normal distribution (Gaussian distribution))** A [random variable](#def-random-variable) $X$ has the **normal [distribution](#def-distribution)** (or **Gaussian distribution**) with mean parameter $\mu\in \mathbb{R}$ and variance parameter $\sigma^2> 0$, written $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ [\[12\]](#ref-wikipedia_normal_distribution), if $X$ is continuous with [density](#def-pdf):
+> **Definition 15 (Normal distribution (Gaussian distribution))** A [random variable](#def-random-variable) $X$ has the **normal [distribution](#def-distribution)** (or **Gaussian distribution**) with mean parameter $\mu\in \mathbb{R}$ and variance parameter $\sigma^2> 0$, written $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ [\[17\]](#ref-wikipedia_normal_distribution), if $X$ is continuous with [density](#def-pdf):
 >
 > $$\mathbb{p}(X=x) \stackrel{\text{def}}{=}\frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{(x-\mu)^2}{2\sigma^2}}, \quad x \in \mathbb{R}$$
 
 > **NOTE:**
 >
-> **Example 14 (Normal densities at their centers)** For $X \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$, the density at $x = 0$ is:
+> **Example 15 (Normal densities at their centers)** For $X \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$, the density at $x = 0$ is:
 >
 > $$\begin{aligned}
 > \mathbb{p}(X=0)
@@ -477,21 +538,21 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> *Remark*. A density is not a probability: it can exceed 1, as the second density in [Example 14](#exm-normal) does.
+> *Remark*. A density is not a probability: it can exceed 1, as the second density in [Example 15](#exm-normal) does.
 
 > **NOTE:**
 >
-> **Theorem 4 (The normal density integrates to 1)** If $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ ([Definition 14](#def-normal)), then:
+> **Theorem 4 (The normal density integrates to 1)** If $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ ([Definition 15](#def-normal)), then:
 >
 > $$\int_{-\infty}^{\infty} \frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{(x-\mu)^2}{2\sigma^2}}\,dx = 1$$
 
 > **NOTE:**
 >
-> **Theorem 5 (The mean and variance of the normal distribution)** If $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ ([Definition 14](#def-normal)), then $X$ has [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \mu$ and [variance](variance-covariance.llms.md#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \sigma^2$.
+> **Theorem 5 (The mean and variance of the normal distribution)** If $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ ([Definition 15](#def-normal)), then $X$ has [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \mu$ and [variance](variance-covariance.llms.md#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \sigma^2$.
 
 > **NOTE:**
 >
-> *Remark*. The proofs of these two theorems evaluate three integrals by calculus: the total of the density, the mean integral and the variance integral. The total is the Gaussian integral. This page omits the proofs [\[13\]](#ref-CaseBerg01). These facts are where the parameters’ names come from.
+> *Remark*. The proofs of these two theorems evaluate three integrals by calculus: the total of the density, the mean integral and the variance integral. The total is the Gaussian integral. This page omits the proofs [\[18\]](#ref-CaseBerg01). These facts are where the parameters’ names come from.
 
 > **NOTE:**
 >
@@ -528,7 +589,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Example 15 (The peak of the Gaussian density grows as the standard deviation shrinks)** By [Theorem 6](#thm-normal-density-max), the peak of the [density](random-variables.llms.md#def-pdf) of ${\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is $1 / (\sigma\sqrt{2\pi})$. [Figure 1](#fig-normal-density-max) marks each peak for [standard deviations](variance-covariance.llms.md#def-sd) $0.5$, $1$ and $2$.
+> **Example 16 (The peak of the Gaussian density grows as the standard deviation shrinks)** By [Theorem 6](#thm-normal-density-max), the peak of the [density](random-variables.llms.md#def-pdf) of ${\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is $1 / (\sigma\sqrt{2\pi})$. [Figure 2](#fig-normal-density-max) marks each peak for [standard deviations](variance-covariance.llms.md#def-sd) $0.5$, $1$ and $2$.
 >
 > Show code
 >
@@ -570,26 +631,26 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > > **NOTE:**
 > >
-> > [![Three Gaussian curves; narrower ones peak higher.](random-variables_files/figure-html/fig-normal-density-max-1.png)](random-variables_files/figure-html/fig-normal-density-max-1.png "Figure 1: Gaussian densities, with each peak marked")
+> > [![Three Gaussian curves; narrower ones peak higher.](random-variables_files/figure-html/fig-normal-density-max-1.png)](random-variables_files/figure-html/fig-normal-density-max-1.png "Figure 2: Gaussian densities, with each peak marked")
 > >
-> > Figure 1: Gaussian densities, with each peak marked
+> > Figure 2: Gaussian densities, with each peak marked
 >
 > As $\sigma \to 0$, the peak $1 / (\sigma\sqrt{2\pi})$ grows indefinitely, so a density can exceed $1$.
 
 > **NOTE:**
 >
-> **Definition 15 (Standard normal distribution)** The **standard normal distribution** is the [normal distribution](#def-normal) with mean parameter 0 and [variance](variance-covariance.llms.md#def-variance) parameter 1 [\[14\]](#ref-wiktionary_standard_normal_distribution). We [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) that a [random variable](#def-random-variable) $Z$ follows it by:
+> **Definition 16 (Standard normal distribution)** The **standard normal distribution** is the [normal distribution](#def-normal) with mean parameter 0 and [variance](variance-covariance.llms.md#def-variance) parameter 1 [\[19\]](#ref-wiktionary_standard_normal_distribution). We [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) that a [random variable](#def-random-variable) $Z$ follows it by:
 >
 > $$Z \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}.
-> \tag{10}$$
+> \tag{12}$$
 
 > **NOTE:**
 >
-> **Example 16 (Half of a standard normal lies below 0)** If $Z$ has the standard normal distribution, its density $\mathbb{p}(Z=z) = \frac{1}{\sqrt{2\pi}} \text{e}^{-z^2/2}$ takes the same value at $z$ and $-z$, so $\Pr(Z \le 0) = \Pr(Z \ge 0)$. Those two probabilities sum to 1, because $\Pr(Z = 0) = 0$ for a continuous $Z$, so each is $\tfrac{1}{2}$.
+> **Example 17 (Half of a standard normal lies below 0)** If $Z$ has the standard normal distribution, its density $\mathbb{p}(Z=z) = \frac{1}{\sqrt{2\pi}} \text{e}^{-z^2/2}$ takes the same value at $z$ and $-z$, so $\Pr(Z \le 0) = \Pr(Z \ge 0)$. Those two probabilities sum to 1, because $\Pr(Z = 0) = 0$ for a continuous $Z$, so each is $\tfrac{1}{2}$.
 
 > **NOTE:**
 >
-> **Definition 16 (Exponential distribution)** A [random variable](#def-random-variable) $T$ has the **exponential [distribution](#def-distribution)** with [rate](distributions.llms.md#def-event-rate) ${\lambda}> 0$ [\[15\]](#ref-wikipedia_exponential_distribution) if $T$ is continuous with [density](#def-pdf):
+> **Definition 17 (Exponential distribution)** A [random variable](#def-random-variable) $T$ has the **exponential [distribution](#def-distribution)** with [rate](distributions.llms.md#def-event-rate) ${\lambda}> 0$ [\[20\]](#ref-wikipedia_exponential_distribution) if $T$ is continuous with [density](#def-pdf):
 >
 > $$f(t) \stackrel{\text{def}}{=}\begin{cases}
 > {\lambda}\text{e}^{-{\lambda}t}, & t \ge 0 \\
@@ -598,7 +659,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Example 17 (Probability of an event within one time unit)** Let $T$ be exponential with rate ${\lambda}$. The probability that $T$ falls in $[0, 1]$ is:
+> **Example 18 (Probability of an event within one time unit)** Let $T$ be exponential with rate ${\lambda}$. The probability that $T$ falls in $[0, 1]$ is:
 >
 > $$\begin{aligned}
 > \Pr(0 \le T \le 1)
@@ -616,19 +677,19 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Definition 17 (Kernel of a density)** A **kernel** of a [density](#def-pdf) $f$ is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g \ge 0$ that equals the density up to a constant factor $c > 0$ that does not depend on $x$:
+> **Definition 18 (Kernel of a density)** A **kernel** of a [density](#def-pdf) $f$ is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g \ge 0$ that equals the density up to a constant factor $c > 0$ that does not depend on $x$:
 >
 > $$f(x) = c \, g(x) \quad \text{for every } x.
-> \tag{11}$$
+> \tag{13}$$
 
 > **NOTE:**
 >
-> **Example 18 (A kernel of a density that rises in a straight line)** Let $f(x) = 2x$ for $x \in [0, 1]$, and $f(x) = 0$ otherwise. The function $f$ is a [density](#def-pdf), because the triangle under it has area $\frac{1}{2} \cdot 1 \cdot 2 = 1$. Let $g(x) = x$ for $x \in [0, 1]$, and $g(x) = 0$ otherwise. Then $g$ is a [kernel](#def-kernel) of $f$, with $c = 2$:
+> **Example 19 (A kernel of a density that rises in a straight line)** Let $f(x) = 2x$ for $x \in [0, 1]$, and $f(x) = 0$ otherwise. The function $f$ is a [density](#def-pdf), because the triangle under it has area $\frac{1}{2} \cdot 1 \cdot 2 = 1$. Let $g(x) = x$ for $x \in [0, 1]$, and $g(x) = 0$ otherwise. Then $g$ is a [kernel](#def-kernel) of $f$, with $c = 2$:
 >
 > $$f(x) = 2 \, g(x) \quad \text{for every } x.
-> \tag{12}$$
+> \tag{14}$$
 >
-> [Figure 2](#fig-kernel-linear) shows both. The kernel has the shape of the density, but the area under it is $\frac{1}{2}$, not $1$.
+> [Figure 3](#fig-kernel-linear) shows both. The kernel has the shape of the density, but the area under it is $\frac{1}{2}$, not $1$.
 >
 > > **NOTE:**
 > >
@@ -665,13 +726,13 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two curves against x from -0.5 to 1.5. Both are 0 outside the interval from 0 to 1. Inside it, the density, a solid blue line, rises in a straight line from 0 to 2, and the kernel, a dashed orange line, rises in a straight line from 0 to 1.](random-variables_files/figure-html/kernel-linear-plot-1.png)](random-variables_files/figure-html/kernel-linear-plot-1.png "Figure 2: The density f(x) = 2x on [0, 1] is twice as high as its kernel g(x) = x everywhere.")
+> > [![Two curves against x from -0.5 to 1.5. Both are 0 outside the interval from 0 to 1. Inside it, the density, a solid blue line, rises in a straight line from 0 to 2, and the kernel, a dashed orange line, rises in a straight line from 0 to 1.](random-variables_files/figure-html/kernel-linear-plot-1.png)](random-variables_files/figure-html/kernel-linear-plot-1.png "Figure 3: The density f(x) = 2x on [0, 1] is twice as high as its kernel g(x) = x everywhere.")
 > >
-> > Figure 2: The [density](#def-pdf) $f(x) = 2x$ on $[0, 1]$ is twice as high as its [kernel](#def-kernel) $g(x) = x$ everywhere.
+> > Figure 3: The [density](#def-pdf) $f(x) = 2x$ on $[0, 1]$ is twice as high as its [kernel](#def-kernel) $g(x) = x$ everywhere.
 
 > **NOTE:**
 >
-> **Definition 18 (Normalizing constant of a density)** Let $g$ be a [kernel of a density](#def-kernel) $f$. The **normalizing constant** of $g$ is the constant $c > 0$ with
+> **Definition 19 (Normalizing constant of a density)** Let $g$ be a [kernel of a density](#def-kernel) $f$. The **normalizing constant** of $g$ is the constant $c > 0$ with
 >
 > $$f(x) = c\, g(x) \quad \text{for every } x.$$
 
@@ -690,7 +751,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= \int_{-\infty}^{\infty} f(x)\,dx
 > && \text{(a density integrates to 1)} \\
 > &= \int_{-\infty}^{\infty} c\, g(x)\,dx
-> && \text{(}\href{#def-normalizing-constant}{\text{Definition~18}}\text{)} \\
+> && \text{(}\href{#def-normalizing-constant}{\text{Definition~19}}\text{)} \\
 > &= c \int_{-\infty}^{\infty} g(x)\,dx.
 > && \text{(constant factor out of the integral)}
 > \end{aligned}$$
@@ -699,7 +760,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Definition 19 (Mode of a density or mass function)** Let $X$ be a [random variable](#def-random-variable) with [density](#def-pdf) or [mass function](#def-pmf) $f$. The **modes** of $f$ are the elements of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $f$ over the [range](#def-range) of $X$:
+> **Definition 20 (Mode of a density or mass function)** Let $X$ be a [random variable](#def-random-variable) with [density](#def-pdf) or [mass function](#def-pmf) $f$. The **modes** of $f$ are the elements of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $f$ over the [range](#def-range) of $X$:
 >
 > $${\operatorname{mode}\mathopen{}\left(f\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} f(x).$$
 >
@@ -723,11 +784,11 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> *Proof*. Write $f(x) = c\, g(x)$ with $c > 0$ ([Definition 17](#def-kernel)). By [the theorem that a positive multiple has the same argmax](https://morrison-lab.github.io/mds/algebra-basics.html#thm-argmax-positive-multiple), $\arg \max_{x \in \mathcal{R}(X)} f(x) = \arg \max_{x \in \mathcal{R}(X)} g(x)$. The left side is ${\operatorname{mode}\mathopen{}\left(f\right)\mathclose{}}$ by [Definition 19](#def-mode).
+> *Proof*. Write $f(x) = c\, g(x)$ with $c > 0$ ([Definition 18](#def-kernel)). By [the theorem that a positive multiple has the same argmax](https://morrison-lab.github.io/mds/algebra-basics.html#thm-argmax-positive-multiple), $\arg \max_{x \in \mathcal{R}(X)} f(x) = \arg \max_{x \in \mathcal{R}(X)} g(x)$. The left side is ${\operatorname{mode}\mathopen{}\left(f\right)\mathclose{}}$ by [Definition 20](#def-mode).
 
 > **NOTE:**
 >
-> **Example 19 (The kernel, normalizing constant, and mode of an exponential density)** The [exponential density](#def-exponential) with rate ${\lambda}$ is $f(t) = {\lambda}\text{e}^{-{\lambda}t}$ for $t \ge 0$, and $f(t) = 0$ for $t < 0$. Its [kernel](#def-kernel) is $g(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, and $g(t) = 0$ for $t < 0$, and the [normalizing constant](#def-normalizing-constant) is
+> **Example 20 (The kernel, normalizing constant, and mode of an exponential density)** The [exponential density](#def-exponential) with rate ${\lambda}$ is $f(t) = {\lambda}\text{e}^{-{\lambda}t}$ for $t \ge 0$, and $f(t) = 0$ for $t < 0$. Its [kernel](#def-kernel) is $g(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, and $g(t) = 0$ for $t < 0$, and the [normalizing constant](#def-normalizing-constant) is
 >
 > $$\begin{aligned}
 > c
@@ -745,17 +806,17 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **TIP:**
 >
-> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers probability mass functions and probability density functions [\[16\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
+> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers probability mass functions and probability density functions [\[21\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
 
 > **NOTE:**
 >
-> 5MinuteAI explains [discrete random variables](https://www.youtube.com/watch?v=STcqHZyPRI8) and [continuous random variables](https://www.youtube.com/watch?v=xP6uYaU-E0Y) in five minutes each, following the University of Washington’s CSE 312 [\[17\]](#ref-fiveminuteai_probstat).
+> 5MinuteAI explains [discrete random variables](https://www.youtube.com/watch?v=STcqHZyPRI8) and [continuous random variables](https://www.youtube.com/watch?v=xP6uYaU-E0Y) in five minutes each, following the University of Washington’s CSE 312 [\[22\]](#ref-fiveminuteai_probstat).
 
 # 7 Further reading
 
 > **TIP:**
 >
-> Evans and Rosenthal’s free textbook [\[18\]](#ref-evans2010probability) covers [random variables](#def-random-variable) in Chapter 2.
+> Evans and Rosenthal’s free textbook [\[23\]](#ref-evans2010probability) covers [random variables](#def-random-variable) in Chapter 2.
 
 > **TIP:**
 >
@@ -768,20 +829,21 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 - [Definition 3 (Discrete random variable)](#def-discrete-rv)
 - [Definition 4 (Continuous random variable)](#def-continuous-rv)
 - [Definition 5 (Realization (observed value))](#def-realization)
-- [Definition 6 (Distribution, probability distribution)](#def-distribution)
-- [Definition 7 (Integral against a distribution)](#def-distribution-integral)
-- [Definition 8 (Probability mass function (PMF))](#def-pmf)
-- [Definition 9 (Bernoulli distribution)](#def-bernoulli)
-- [Definition 10 (Probability density function (PDF))](#def-pdf)
-- [Definition 11 (Uniform distribution on a set)](#def-uniform-set)
-- [Definition 12 (Uniform distribution on an interval)](#def-uniform)
-- [Definition 13 (Density with respect to a measure, Radon–Nikodym derivative)](#def-density-measure)
-- [Definition 14 (Normal distribution (Gaussian distribution))](#def-normal)
-- [Definition 15 (Standard normal distribution)](#def-std-normal)
-- [Definition 16 (Exponential distribution)](#def-exponential)
-- [Definition 17 (Kernel of a density)](#def-kernel)
-- [Definition 18 (Normalizing constant of a density)](#def-normalizing-constant)
-- [Definition 19 (Mode of a density or mass function)](#def-mode)
+- [Definition 6 (Stochastic process, random process)](#def-stochastic-process)
+- [Definition 7 (Distribution, probability distribution)](#def-distribution)
+- [Definition 8 (Integral against a distribution)](#def-distribution-integral)
+- [Definition 9 (Probability mass function (PMF))](#def-pmf)
+- [Definition 10 (Bernoulli distribution)](#def-bernoulli)
+- [Definition 11 (Probability density function (PDF))](#def-pdf)
+- [Definition 12 (Uniform distribution on a set)](#def-uniform-set)
+- [Definition 13 (Uniform distribution on an interval)](#def-uniform)
+- [Definition 14 (Density with respect to a measure, Radon–Nikodym derivative)](#def-density-measure)
+- [Definition 15 (Normal distribution (Gaussian distribution))](#def-normal)
+- [Definition 16 (Standard normal distribution)](#def-std-normal)
+- [Definition 17 (Exponential distribution)](#def-exponential)
+- [Definition 18 (Kernel of a density)](#def-kernel)
+- [Definition 19 (Normalizing constant of a density)](#def-normalizing-constant)
+- [Definition 20 (Mode of a density or mass function)](#def-mode)
 
 # References
 
@@ -795,65 +857,85 @@ Wiktionary contributors, “Random variable — Wiktionary, the free dictionary.
 
 \[3\]
 
-Wikipedia contributors, “Probability distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Probability_distribution>
+R. J. Adler and J. E. Taylor, *Random fields and geometry*. New York: Springer, 2009. doi: [10.1007/978-0-387-48116-6](https://doi.org/10.1007/978-0-387-48116-6).
 
 \[4\]
 
-Wiktionary contributors, “Probability distribution — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/probability_distribution>
+D. Stirzaker, *Stochastic processes and models*. Oxford: Oxford University Press, 2005. Available: <https://global.oup.com/academic/product/stochastic-processes-and-models-9780198568131>
 
 \[5\]
 
-Wiktionary contributors, “Distribution — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/distribution>
+O. Kallenberg, *Foundations of modern probability*, 2nd ed. New York: Springer, 2002. doi: [10.1007/978-1-4757-4015-8](https://doi.org/10.1007/978-1-4757-4015-8).
 
 \[6\]
 
-Wikipedia contributors, “Probability mass function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Probability_mass_function>
+Wiktionary contributors, “Stochastic process — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/stochastic_process>
 
 \[7\]
 
-Wikipedia contributors, “Bernoulli distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bernoulli_distribution>
+Wiktionary contributors, “Random process — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/random_process>
 
 \[8\]
 
-Wikipedia contributors, “Probability density function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Probability_density_function>
+Wikipedia contributors, “Probability distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Probability_distribution>
 
 \[9\]
 
-Wikipedia contributors, “Continuous uniform distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Continuous_uniform_distribution>
+Wiktionary contributors, “Probability distribution — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/probability_distribution>
 
 \[10\]
 
-B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
+Wiktionary contributors, “Distribution — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/distribution>
 
 \[11\]
 
-P. Billingsley, *Probability and measure*, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.
+Wikipedia contributors, “Probability mass function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Probability_mass_function>
 
 \[12\]
 
-Wikipedia contributors, “Normal distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Normal_distribution>
+Wikipedia contributors, “Bernoulli distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bernoulli_distribution>
 
 \[13\]
 
-G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
+Wikipedia contributors, “Probability density function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Probability_density_function>
 
 \[14\]
 
-Wiktionary contributors, “Standard normal distribution — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/standard_normal_distribution>
+Wikipedia contributors, “Continuous uniform distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Continuous_uniform_distribution>
 
 \[15\]
 
-Wikipedia contributors, “Exponential distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Exponential_distribution>
+B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
 
 \[16\]
 
-B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
+P. Billingsley, *Probability and measure*, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.
 
 \[17\]
 
-5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
+Wikipedia contributors, “Normal distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Normal_distribution>
 
 \[18\]
+
+G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
+
+\[19\]
+
+Wiktionary contributors, “Standard normal distribution — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/standard_normal_distribution>
+
+\[20\]
+
+Wikipedia contributors, “Exponential distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Exponential_distribution>
+
+\[21\]
+
+B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
+
+\[22\]
+
+5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
+
+\[23\]
 
 M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
 

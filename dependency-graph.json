@@ -3459,7 +3459,7 @@
    "kind": "def",
    "title": "Probabilistic",
    "external": false,
-   "position": 2
+   "position": 1
   },
   {
    "id": "pds/notation#def-random",
@@ -3470,16 +3470,6 @@
    "title": "Random",
    "external": false,
    "position": 0
-  },
-  {
-   "id": "pds/notation#def-stochastic-process",
-   "site": "pds",
-   "page": "notation",
-   "div": "def-stochastic-process",
-   "kind": "def",
-   "title": "Stochastic process (random process)",
-   "external": false,
-   "position": 1
   },
   {
    "id": "pds/point-masses#def-point-mass",
@@ -3859,7 +3849,7 @@
    "kind": "def",
    "title": "Bernoulli distribution",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "pds/random-variables#def-continuous-rv",
@@ -3879,7 +3869,7 @@
    "kind": "def",
    "title": "Density with respect to a measure, Radon--Nikodym derivative",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "pds/random-variables#def-discrete-rv",
@@ -3899,7 +3889,7 @@
    "kind": "def",
    "title": "Distribution, probability distribution",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "pds/random-variables#def-distribution-integral",
@@ -3909,7 +3899,7 @@
    "kind": "def",
    "title": "Integral against a distribution",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "pds/random-variables#def-exponential",
@@ -3919,7 +3909,7 @@
    "kind": "def",
    "title": "Exponential distribution",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "pds/random-variables#def-kernel",
@@ -3929,7 +3919,7 @@
    "kind": "def",
    "title": "Kernel of a density",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "pds/random-variables#def-mode",
@@ -3939,7 +3929,7 @@
    "kind": "def",
    "title": "Mode of a density or mass function",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "pds/random-variables#def-normal",
@@ -3949,7 +3939,7 @@
    "kind": "def",
    "title": "Normal distribution (Gaussian distribution)",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "pds/random-variables#def-normalizing-constant",
@@ -3959,7 +3949,7 @@
    "kind": "def",
    "title": "Normalizing constant of a density",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "pds/random-variables#def-pdf",
@@ -3969,7 +3959,7 @@
    "kind": "def",
    "title": "Probability density function (PDF)",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "pds/random-variables#def-pmf",
@@ -3979,7 +3969,7 @@
    "kind": "def",
    "title": "Probability mass function (PMF)",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "pds/random-variables#def-random-variable",
@@ -4019,7 +4009,17 @@
    "kind": "def",
    "title": "Standard normal distribution",
    "external": false,
-   "position": 21
+   "position": 22
+  },
+  {
+   "id": "pds/random-variables#def-stochastic-process",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-stochastic-process",
+   "kind": "def",
+   "title": "Stochastic process, random process",
+   "external": false,
+   "position": 5
   },
   {
    "id": "pds/random-variables#def-uniform",
@@ -4029,7 +4029,7 @@
    "kind": "def",
    "title": "Uniform distribution on an interval",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "pds/random-variables#def-uniform-set",
@@ -4039,7 +4039,7 @@
    "kind": "def",
    "title": "Uniform distribution on a set",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "pds/random-variables#prp-pmf-density-counting",
@@ -4049,7 +4049,7 @@
    "kind": "prp",
    "title": "A PMF is a density with respect to counting measure",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "pds/random-variables#thm-continuous-no-density",
@@ -4059,7 +4059,7 @@
    "kind": "thm",
    "title": "Some continuous random variables have no density",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "pds/random-variables#thm-density-not-unique",
@@ -4069,7 +4069,7 @@
    "kind": "thm",
    "title": "A density is not unique",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "pds/random-variables#thm-kernel-same-mode",
@@ -4079,7 +4079,7 @@
    "kind": "thm",
    "title": "A density and its kernel have the same modes",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "pds/random-variables#thm-normal-density",
@@ -4089,7 +4089,7 @@
    "kind": "thm",
    "title": "The normal density integrates to 1",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "pds/random-variables#thm-normal-density-max",
@@ -4099,7 +4099,7 @@
    "kind": "thm",
    "title": "The maximum of the Gaussian density",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "pds/random-variables#thm-normal-moments",
@@ -4109,7 +4109,7 @@
    "kind": "thm",
    "title": "The mean and variance of the normal distribution",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "pds/random-variables#thm-normalizing-constant-formula",
@@ -4119,7 +4119,7 @@
    "kind": "thm",
    "title": "The normalizing constant makes the density integrate to 1",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "pds/random-variables#thm-zero-point-prob",
@@ -4129,7 +4129,7 @@
    "kind": "thm",
    "title": "Points have zero probability in continuous distributions",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "pds/random-vectors#cor-total-prob-density",
@@ -8420,6 +8420,10 @@
   [
    "pds/random-variables#def-std-normal",
    "pds/variance-covariance#def-variance"
+  ],
+  [
+   "pds/random-variables#def-stochastic-process",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/random-variables#def-uniform",
