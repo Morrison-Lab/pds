@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 09:37:52 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 12:13:47 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-distributions"></span></p>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>Some distributions are typically used for outcome models (<a href="#/tbl-outcome-distns" class="quarto-xref">Table&nbsp;1</a>); other distributions are typically used for test statistics (<a href="#/tbl-test-stat-distns" class="quarto-xref">Table&nbsp;2</a>).</p>
 <style type="text/css">
@@ -1768,8 +1768,222 @@ Figure&nbsp;5: Density of the two-component normal mixture with weights 0.3 on N
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section class="slide level2"><div id="exm-nb-mixture" class="theorem example">
-<p><span class="theorem-title"><strong>Example 19 (The negative binomial as a continuous mixture)</strong></span> The <a href="#/def-nb">negative binomial distribution</a> is a mixture of Poisson distributions with a continuum of components, one for each mean <span class="math inline">\({\lambda}&gt; 0\)</span>: its PMF is <span class="math inline">\(\mathbb{P}(Y = y) = \int_0^\infty g({\lambda})\,\frac{{\lambda}^y e^{-{\lambda}}}{y!}\,d{\lambda}\)</span>, where the gamma density <span class="math inline">\(g\)</span> plays the role of the mixing weights and the integral replaces the sum in <a href="#/def-mixture" class="quarto-xref">Definition&nbsp;10</a> (see the proof of <a href="#/thm-nb" class="quarto-xref">Theorem&nbsp;11</a>).</p>
+      }</style></aside></section><section class="slide level2"><div id="exm-mixture-mpg" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19 (The fuel economy of cars as a mixture)</strong></span> Pick one of the models with 4, 6, or 8 cylinders in the Auto data from the <a href="probability-basics.html#exm-random-experiment">car model</a> example <a href="probability-basics.html#def-random-choice">at random</a>. Let <span class="math inline">\(C\)</span> be its number of cylinders, and let <span class="math inline">\(X\)</span> be its fuel economy in miles per gallon (mpg). Model <span class="math inline">\(X\)</span> as a <a href="#/def-mixture">mixture</a> with one <a href="#/def-mixture-component">component</a> for each number of cylinders:</p>
+<ul>
+<li>The <a href="#/def-mixture">mixing weight</a> <span class="math inline">\(w_c\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportion</a> of the models that have <span class="math inline">\(c\)</span> cylinders.</li>
+<li>The component <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\({\mathbb{p}_c}\)</span> is <a href="random-variables.html#def-normal">Gaussian</a>, with the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">mean</a> and the <a href="variance-covariance.html#def-sd">standard deviation</a> of the fuel economy of the models that have <span class="math inline">\(c\)</span> cylinders.</li>
+</ul>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">Python</a></li>
+<li><a href="#tabset-1-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb8-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb8-3"><a aria-label="3"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm</span>
+<span id="cb8-4"><a aria-label="4"></a></span>
+<span id="cb8-5"><a aria-label="5"></a>auto <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)</span>
+<span id="cb8-6"><a aria-label="6"></a>has_component <span class="op">=</span> auto[<span class="st">"cylinders"</span>].isin([<span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>])</span>
+<span id="cb8-7"><a aria-label="7"></a>cars <span class="op">=</span> auto[has_component]</span>
+<span id="cb8-8"><a aria-label="8"></a>economy <span class="op">=</span> cars.groupby(<span class="st">"cylinders"</span>)[<span class="st">"mpg"</span>]</span>
+<span id="cb8-9"><a aria-label="9"></a>components <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb8-10"><a aria-label="10"></a>    <span class="st">"weight"</span>: economy.size() <span class="op">/</span> <span class="bu">len</span>(cars),</span>
+<span id="cb8-11"><a aria-label="11"></a>    <span class="st">"mean"</span>: economy.mean(),</span>
+<span id="cb8-12"><a aria-label="12"></a>    <span class="st">"sd"</span>: economy.std(ddof<span class="op">=</span><span class="dv">0</span>),</span>
+<span id="cb8-13"><a aria-label="13"></a>})</span>
+<span id="cb8-14"><a aria-label="14"></a><span class="bu">print</span>(components.<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb8-15"><a aria-label="15"></a><span class="co">#&gt;            weight    mean     sd</span></span>
+<span id="cb8-16"><a aria-label="16"></a><span class="co">#&gt; cylinders                       </span></span>
+<span id="cb8-17"><a aria-label="17"></a><span class="co">#&gt; 4           0.517  29.284  5.656</span></span>
+<span id="cb8-18"><a aria-label="18"></a><span class="co">#&gt; 6           0.216  19.973  3.806</span></span>
+<span id="cb8-19"><a aria-label="19"></a><span class="co">#&gt; 8           0.268  14.963  2.822</span></span>
+<span id="cb8-20"><a aria-label="20"></a></span>
+<span id="cb8-21"><a aria-label="21"></a>mixture_mean <span class="op">=</span> (components[<span class="st">"weight"</span>] <span class="op">*</span> components[<span class="st">"mean"</span>]).<span class="bu">sum</span>()</span>
+<span id="cb8-22"><a aria-label="22"></a><span class="bu">print</span>(<span class="ss">f"mean of the mixture: </span><span class="sc">{</span>mixture_mean<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb8-23"><a aria-label="23"></a><span class="co">#&gt; mean of the mixture: 23.45</span></span>
+<span id="cb8-24"><a aria-label="24"></a></span>
+<span id="cb8-25"><a aria-label="25"></a>at_20 <span class="op">=</span> norm.pdf(<span class="dv">20</span>, components[<span class="st">"mean"</span>], components[<span class="st">"sd"</span>])</span>
+<span id="cb8-26"><a aria-label="26"></a>joint <span class="op">=</span> components[<span class="st">"weight"</span>] <span class="op">*</span> at_20</span>
+<span id="cb8-27"><a aria-label="27"></a>responsibility <span class="op">=</span> joint <span class="op">/</span> joint.<span class="bu">sum</span>()</span>
+<span id="cb8-28"><a aria-label="28"></a><span class="bu">print</span>(<span class="st">"responsibilities at 20 mpg:"</span>)</span>
+<span id="cb8-29"><a aria-label="29"></a><span class="co">#&gt; responsibilities at 20 mpg:</span></span>
+<span id="cb8-30"><a aria-label="30"></a><span class="bu">print</span>(responsibility.<span class="bu">round</span>(<span class="dv">2</span>).to_string())</span>
+<span id="cb8-31"><a aria-label="31"></a><span class="co">#&gt; cylinders</span></span>
+<span id="cb8-32"><a aria-label="32"></a><span class="co">#&gt; 4    0.24</span></span>
+<span id="cb8-33"><a aria-label="33"></a><span class="co">#&gt; 6    0.57</span></span>
+<span id="cb8-34"><a aria-label="34"></a><span class="co">#&gt; 8    0.19</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>cars <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(auto, cylinders <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>))</span>
+<span id="cb9-3"><a aria-label="3"></a>components <span class="ot">&lt;-</span> cars <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb9-5"><a aria-label="5"></a>    <span class="at">weight =</span> dplyr<span class="sc">::</span><span class="fu">n</span>() <span class="sc">/</span> <span class="fu">nrow</span>(cars),</span>
+<span id="cb9-6"><a aria-label="6"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(mpg),</span>
+<span id="cb9-7"><a aria-label="7"></a>    <span class="co"># The SD of all the models, so it divides by n rather than n - 1.</span></span>
+<span id="cb9-8"><a aria-label="8"></a>    <span class="at">sd =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((mpg <span class="sc">-</span> mean)<span class="sc">^</span><span class="dv">2</span>)),</span>
+<span id="cb9-9"><a aria-label="9"></a>    <span class="at">.by =</span> cylinders</span>
+<span id="cb9-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb9-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(cylinders)</span>
+<span id="cb9-12"><a aria-label="12"></a>components</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["cylinders"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["weight"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["mean"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["sd"],"name":[4],"type":["dbl"],"align":["right"]}],"data":[{"1":"4","2":"0.5168831","3":"29.28392","4":"5.656281"},{"1":"6","2":"0.2155844","3":"19.97349","4":"3.805674"},{"1":"8","2":"0.2675325","3":"14.96311","4":"2.822482"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a></span>
+<span id="cb10-2"><a aria-label="2"></a>mixture_mean <span class="ot">&lt;-</span> <span class="fu">sum</span>(components<span class="sc">$</span>weight <span class="sc">*</span> components<span class="sc">$</span>mean)</span>
+<span id="cb10-3"><a aria-label="3"></a><span class="fu">round</span>(mixture_mean, <span class="dv">2</span>)</span>
+<span id="cb10-4"><a aria-label="4"></a><span class="co">#&gt; [1] 23.45</span></span>
+<span id="cb10-5"><a aria-label="5"></a></span>
+<span id="cb10-6"><a aria-label="6"></a>responsibilities <span class="ot">&lt;-</span> components <span class="sc">|&gt;</span></span>
+<span id="cb10-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb10-8"><a aria-label="8"></a>    <span class="at">joint =</span> weight <span class="sc">*</span> <span class="fu">dnorm</span>(<span class="dv">20</span>, <span class="at">mean =</span> mean, <span class="at">sd =</span> sd),</span>
+<span id="cb10-9"><a aria-label="9"></a>    <span class="at">responsibility =</span> joint <span class="sc">/</span> <span class="fu">sum</span>(joint)</span>
+<span id="cb10-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb10-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(cylinders, responsibility)</span>
+<span id="cb10-12"><a aria-label="12"></a>responsibilities</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["cylinders"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["responsibility"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"4","2":"0.2383428"},{"1":"6","2":"0.5682179"},{"1":"8","2":"0.1934393"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li>
+<strong>Mean.</strong> <a href="#/thm-mixture-mean"><span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> is the weighted average of the component means</a>. Here <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> is 23.45 mpg. The mixture therefore has the same mean as the data: the mean fuel economy of the 385 models.</li>
+<li>
+<strong>Density.</strong> <a href="#/fig-mixture-mpg" class="quarto-xref">Figure&nbsp;6</a> compares the mixture with the data. The component for 8 cylinders makes the peak near 16 mpg, and the component for 4 cylinders makes the long right side.</li>
+<li>
+<strong>Responsibilities.</strong> Suppose that a model gets 20 mpg. <a href="#/thm-mixture-posterior">The probability of each number of cylinders is that component’s responsibility</a>. The largest <a href="#/def-responsibility">responsibility</a> is 57%, for 6 cylinders. Among the 45 models that get between 19 and 21 mpg, 64% have 6 cylinders.</li>
+</ul>
+<p>Each bin of the histogram is 2.5 mpg wide, because then a bin holds about 24 models on <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">average</a>, enough for its height to be compared with a curve.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb11-2"><a aria-label="2"></a></span>
+<span id="cb11-3"><a aria-label="3"></a>grid <span class="op">=</span> np.linspace(<span class="dv">5</span>, <span class="dv">50</span>, <span class="dv">451</span>)</span>
+<span id="cb11-4"><a aria-label="4"></a>bin_edges <span class="op">=</span> np.linspace(<span class="fl">7.5</span>, <span class="fl">47.5</span>, <span class="dv">17</span>)</span>
+<span id="cb11-5"><a aria-label="5"></a>styles <span class="op">=</span> {</span>
+<span id="cb11-6"><a aria-label="6"></a>    <span class="dv">4</span>: (<span class="st">"#0072B2"</span>, <span class="st">"dashed"</span>),</span>
+<span id="cb11-7"><a aria-label="7"></a>    <span class="dv">6</span>: (<span class="st">"#D55E00"</span>, <span class="st">"dashdot"</span>),</span>
+<span id="cb11-8"><a aria-label="8"></a>    <span class="dv">8</span>: (<span class="st">"#7B3F98"</span>, <span class="st">"dotted"</span>),</span>
+<span id="cb11-9"><a aria-label="9"></a>}</span>
+<span id="cb11-10"><a aria-label="10"></a></span>
+<span id="cb11-11"><a aria-label="11"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb11-12"><a aria-label="12"></a>bars <span class="op">=</span> ax.hist(</span>
+<span id="cb11-13"><a aria-label="13"></a>    cars[<span class="st">"mpg"</span>], bins<span class="op">=</span>bin_edges, density<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb11-14"><a aria-label="14"></a>    color<span class="op">=</span><span class="st">"#D9D9D9"</span>, edgecolor<span class="op">=</span><span class="st">"white"</span>,</span>
+<span id="cb11-15"><a aria-label="15"></a>)</span>
+<span id="cb11-16"><a aria-label="16"></a>mixture_density <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb11-17"><a aria-label="17"></a><span class="cf">for</span> number, component <span class="kw">in</span> components.iterrows():</span>
+<span id="cb11-18"><a aria-label="18"></a>    color, dashes <span class="op">=</span> styles[number]</span>
+<span id="cb11-19"><a aria-label="19"></a>    curve <span class="op">=</span> norm.pdf(grid, component[<span class="st">"mean"</span>], component[<span class="st">"sd"</span>])</span>
+<span id="cb11-20"><a aria-label="20"></a>    weighted <span class="op">=</span> component[<span class="st">"weight"</span>] <span class="op">*</span> curve</span>
+<span id="cb11-21"><a aria-label="21"></a>    mixture_density <span class="op">+=</span> weighted</span>
+<span id="cb11-22"><a aria-label="22"></a>    line <span class="op">=</span> ax.plot(</span>
+<span id="cb11-23"><a aria-label="23"></a>        grid, weighted,</span>
+<span id="cb11-24"><a aria-label="24"></a>        color<span class="op">=</span>color, linestyle<span class="op">=</span>dashes, label<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>number<span class="sc">}</span><span class="ss"> cylinders"</span>,</span>
+<span id="cb11-25"><a aria-label="25"></a>    )</span>
+<span id="cb11-26"><a aria-label="26"></a>total <span class="op">=</span> ax.plot(grid, mixture_density, color<span class="op">=</span><span class="st">"black"</span>, label<span class="op">=</span><span class="st">"mixture"</span>)</span>
+<span id="cb11-27"><a aria-label="27"></a>ax.set_xlabel(<span class="st">"fuel economy (mpg)"</span>)</span>
+<span id="cb11-28"><a aria-label="28"></a>ax.set_ylabel(<span class="st">"probability density"</span>)</span>
+<span id="cb11-29"><a aria-label="29"></a>legend <span class="op">=</span> ax.legend()</span>
+<span id="cb11-30"><a aria-label="30"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>bin_edges <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">7.5</span>, <span class="fl">47.5</span>, <span class="at">by =</span> <span class="fl">2.5</span>)</span>
+<span id="cb12-2"><a aria-label="2"></a>economy_label <span class="ot">&lt;-</span> <span class="st">"fuel economy (mpg)"</span></span>
+<span id="cb12-3"><a aria-label="3"></a>density_label <span class="ot">&lt;-</span> <span class="st">"probability density"</span></span>
+<span id="cb12-4"><a aria-label="4"></a>curve_order <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"4 cylinders"</span>, <span class="st">"6 cylinders"</span>, <span class="st">"8 cylinders"</span>, <span class="st">"mixture"</span>)</span>
+<span id="cb12-5"><a aria-label="5"></a>curve_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#7B3F98"</span>, <span class="st">"black"</span>)</span>
+<span id="cb12-6"><a aria-label="6"></a>curve_dashes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"dashed"</span>, <span class="st">"dotdash"</span>, <span class="st">"dotted"</span>, <span class="st">"solid"</span>)</span>
+<span id="cb12-7"><a aria-label="7"></a></span>
+<span id="cb12-8"><a aria-label="8"></a>grid_values <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">5</span>, <span class="dv">50</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
+<span id="cb12-9"><a aria-label="9"></a>grid <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">mpg =</span> grid_values)</span>
+<span id="cb12-10"><a aria-label="10"></a>weighted <span class="ot">&lt;-</span> components <span class="sc">|&gt;</span></span>
+<span id="cb12-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">cross_join</span>(grid) <span class="sc">|&gt;</span></span>
+<span id="cb12-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb12-13"><a aria-label="13"></a>    <span class="at">density =</span> weight <span class="sc">*</span> <span class="fu">dnorm</span>(mpg, <span class="at">mean =</span> mean, <span class="at">sd =</span> sd),</span>
+<span id="cb12-14"><a aria-label="14"></a>    <span class="at">curve =</span> <span class="fu">paste</span>(cylinders, <span class="st">"cylinders"</span>)</span>
+<span id="cb12-15"><a aria-label="15"></a>  )</span>
+<span id="cb12-16"><a aria-label="16"></a>total <span class="ot">&lt;-</span> weighted <span class="sc">|&gt;</span></span>
+<span id="cb12-17"><a aria-label="17"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(<span class="at">density =</span> <span class="fu">sum</span>(density), <span class="at">.by =</span> mpg) <span class="sc">|&gt;</span></span>
+<span id="cb12-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">curve =</span> <span class="st">"mixture"</span>)</span>
+<span id="cb12-19"><a aria-label="19"></a>curves <span class="ot">&lt;-</span> weighted <span class="sc">|&gt;</span></span>
+<span id="cb12-20"><a aria-label="20"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(mpg, density, curve) <span class="sc">|&gt;</span></span>
+<span id="cb12-21"><a aria-label="21"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(total) <span class="sc">|&gt;</span></span>
+<span id="cb12-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">curve =</span> <span class="fu">factor</span>(curve, <span class="at">levels =</span> curve_order))</span>
+<span id="cb12-23"><a aria-label="23"></a></span>
+<span id="cb12-24"><a aria-label="24"></a>cars <span class="sc">|&gt;</span></span>
+<span id="cb12-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb12-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> mpg) <span class="sc">+</span></span>
+<span id="cb12-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>(</span>
+<span id="cb12-28"><a aria-label="28"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> ggplot2<span class="sc">::</span><span class="fu">after_stat</span>(density)),</span>
+<span id="cb12-29"><a aria-label="29"></a>    <span class="co"># The prose gives the reason for bins of 2.5 mpg.</span></span>
+<span id="cb12-30"><a aria-label="30"></a>    <span class="at">breaks =</span> bin_edges, <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb12-31"><a aria-label="31"></a>    <span class="at">closed =</span> <span class="st">"left"</span>,</span>
+<span id="cb12-32"><a aria-label="32"></a>    <span class="at">fill =</span> <span class="st">"#D9D9D9"</span>,</span>
+<span id="cb12-33"><a aria-label="33"></a>    <span class="at">color =</span> <span class="st">"white"</span></span>
+<span id="cb12-34"><a aria-label="34"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb12-36"><a aria-label="36"></a>    <span class="at">data =</span> curves,</span>
+<span id="cb12-37"><a aria-label="37"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> density, <span class="at">color =</span> curve, <span class="at">linetype =</span> curve)</span>
+<span id="cb12-38"><a aria-label="38"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(<span class="at">name =</span> <span class="cn">NULL</span>, <span class="at">values =</span> curve_colors) <span class="sc">+</span></span>
+<span id="cb12-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(<span class="at">name =</span> <span class="cn">NULL</span>, <span class="at">values =</span> curve_dashes) <span class="sc">+</span></span>
+<span id="cb12-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">xlab</span>(economy_label) <span class="sc">+</span></span>
+<span id="cb12-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(density_label) <span class="sc">+</span></span>
+<span id="cb12-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-mixture-mpg" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mixture-mpg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: The fuel economy of the models with 4, 6, or 8 cylinders, with the <a href="#/def-mixture">mixture density</a> and its three weighted <a href="#/def-mixture-component">components</a>.
+</figcaption><div aria-describedby="fig-mixture-mpg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">Python</a></li>
+<li><a href="#tabset-2-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="distributions_files/figure-html/mixture-mpg-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: The fuel economy of the models with 4, 6, or 8 cylinders, with the mixture density and its three weighted components."><img data-src="distributions_files/figure-html/mixture-mpg-py-1.png" alt="Histogram of fuel economy from 7.5 to 47.5 mpg with four curves. The solid black curve, the mixture, peaks near 16 mpg and falls slowly to the right. Below it are the three weighted components: a narrow one for 8 cylinders with its peak at 15, a low one for 6 cylinders with its peak at 20, and a wide one for 4 cylinders with its peak at 29." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="distributions_files/figure-html/mixture-mpg-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;6: The fuel economy of the models with 4, 6, or 8 cylinders, with the mixture density and its three weighted components."><img data-src="distributions_files/figure-html/mixture-mpg-r-3.png" alt="Histogram of fuel economy from 7.5 to 47.5 mpg with four curves. The solid black curve, the mixture, peaks near 16 mpg and falls slowly to the right. Below it are the three weighted components: a narrow one for 8 cylinders with its peak at 15, a low one for 6 cylinders with its peak at 20, and a wide one for 4 cylinders with its peak at 29." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: C, X and w are the letters of the mixture theorems it applies -->
+</section><section class="slide level2"><div id="exm-nb-mixture" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20 (The negative binomial as a continuous mixture)</strong></span> The <a href="#/def-nb">negative binomial distribution</a> is a mixture of Poisson distributions with a continuum of components, one for each mean <span class="math inline">\({\lambda}&gt; 0\)</span>: its PMF is <span class="math inline">\(\mathbb{P}(Y = y) = \int_0^\infty g({\lambda})\,\frac{{\lambda}^y e^{-{\lambda}}}{y!}\,d{\lambda}\)</span>, where the gamma density <span class="math inline">\(g\)</span> plays the role of the mixing weights and the integral replaces the sum in <a href="#/def-mixture" class="quarto-xref">Definition&nbsp;10</a> (see the proof of <a href="#/thm-nb" class="quarto-xref">Theorem&nbsp;11</a>).</p>
 </div>
 </section><section class="slide level2"><div id="exr-choose-distribution" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Choosing a family for a research question)</strong></span> A clinic wants to describe the number of emergency visits it receives each week. Which of the families named on this page fits this research question, and why?</p>
@@ -1877,41 +2091,41 @@ Table&nbsp;5: R names for some families in this chapter.
 </div>
 <p>R has no separate <a href="./random-variables.html#def-bernoulli">Bernoulli</a> family: use the <a href="#/def-binomial">binomial</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a>s with <code>size = 1</code>. The next chunk evaluates each prefix for the standard <a href="./random-variables.html#def-normal">Gaussian distribution</a> and for a <a href="#/def-binomial">binomial distribution</a> with three trials (<a href="#/tbl-r-calls" class="quarto-xref">Table&nbsp;6</a>).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb8-2"><a aria-label="2"></a>gaussian_density <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(<span class="dv">0</span>)</span>
-<span id="cb8-3"><a aria-label="3"></a>gaussian_cdf <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(<span class="fl">1.96</span>)</span>
-<span id="cb8-4"><a aria-label="4"></a>gaussian_quantile <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)</span>
-<span id="cb8-5"><a aria-label="5"></a>gaussian_draw <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1</span>)</span>
-<span id="cb8-6"><a aria-label="6"></a>binomial_mass <span class="ot">&lt;-</span> <span class="fu">dbinom</span>(<span class="dv">2</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb8-7"><a aria-label="7"></a>binomial_cdf <span class="ot">&lt;-</span> <span class="fu">pbinom</span>(<span class="dv">2</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb8-8"><a aria-label="8"></a>binomial_quantile <span class="ot">&lt;-</span> <span class="fu">qbinom</span>(<span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb8-9"><a aria-label="9"></a>binomial_draw <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb8-10"><a aria-label="10"></a></span>
-<span id="cb8-11"><a aria-label="11"></a>call_text <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb8-12"><a aria-label="12"></a>  <span class="st">"dnorm(0)"</span>,</span>
-<span id="cb8-13"><a aria-label="13"></a>  <span class="st">"pnorm(1.96)"</span>,</span>
-<span id="cb8-14"><a aria-label="14"></a>  <span class="st">"qnorm(0.975)"</span>,</span>
-<span id="cb8-15"><a aria-label="15"></a>  <span class="st">"rnorm(1)"</span>,</span>
-<span id="cb8-16"><a aria-label="16"></a>  <span class="st">"dbinom(2, size = 3, prob = 1 / 2)"</span>,</span>
-<span id="cb8-17"><a aria-label="17"></a>  <span class="st">"pbinom(2, size = 3, prob = 1 / 2)"</span>,</span>
-<span id="cb8-18"><a aria-label="18"></a>  <span class="st">"qbinom(0.5, size = 3, prob = 1 / 2)"</span>,</span>
-<span id="cb8-19"><a aria-label="19"></a>  <span class="st">"rbinom(1, size = 3, prob = 1 / 2)"</span></span>
-<span id="cb8-20"><a aria-label="20"></a>)</span>
-<span id="cb8-21"><a aria-label="21"></a></span>
-<span id="cb8-22"><a aria-label="22"></a>call_values <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb8-23"><a aria-label="23"></a>  gaussian_density,</span>
-<span id="cb8-24"><a aria-label="24"></a>  gaussian_cdf,</span>
-<span id="cb8-25"><a aria-label="25"></a>  gaussian_quantile,</span>
-<span id="cb8-26"><a aria-label="26"></a>  gaussian_draw,</span>
-<span id="cb8-27"><a aria-label="27"></a>  binomial_mass,</span>
-<span id="cb8-28"><a aria-label="28"></a>  binomial_cdf,</span>
-<span id="cb8-29"><a aria-label="29"></a>  binomial_quantile,</span>
-<span id="cb8-30"><a aria-label="30"></a>  binomial_draw</span>
-<span id="cb8-31"><a aria-label="31"></a>)</span>
-<span id="cb8-32"><a aria-label="32"></a></span>
-<span id="cb8-33"><a aria-label="33"></a>calls <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">call =</span> call_text, <span class="at">value =</span> call_values)</span>
-<span id="cb8-34"><a aria-label="34"></a></span>
-<span id="cb8-35"><a aria-label="35"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(calls, <span class="at">digits =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb13-2"><a aria-label="2"></a>gaussian_density <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(<span class="dv">0</span>)</span>
+<span id="cb13-3"><a aria-label="3"></a>gaussian_cdf <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(<span class="fl">1.96</span>)</span>
+<span id="cb13-4"><a aria-label="4"></a>gaussian_quantile <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)</span>
+<span id="cb13-5"><a aria-label="5"></a>gaussian_draw <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1</span>)</span>
+<span id="cb13-6"><a aria-label="6"></a>binomial_mass <span class="ot">&lt;-</span> <span class="fu">dbinom</span>(<span class="dv">2</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb13-7"><a aria-label="7"></a>binomial_cdf <span class="ot">&lt;-</span> <span class="fu">pbinom</span>(<span class="dv">2</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb13-8"><a aria-label="8"></a>binomial_quantile <span class="ot">&lt;-</span> <span class="fu">qbinom</span>(<span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb13-9"><a aria-label="9"></a>binomial_draw <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb13-10"><a aria-label="10"></a></span>
+<span id="cb13-11"><a aria-label="11"></a>call_text <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb13-12"><a aria-label="12"></a>  <span class="st">"dnorm(0)"</span>,</span>
+<span id="cb13-13"><a aria-label="13"></a>  <span class="st">"pnorm(1.96)"</span>,</span>
+<span id="cb13-14"><a aria-label="14"></a>  <span class="st">"qnorm(0.975)"</span>,</span>
+<span id="cb13-15"><a aria-label="15"></a>  <span class="st">"rnorm(1)"</span>,</span>
+<span id="cb13-16"><a aria-label="16"></a>  <span class="st">"dbinom(2, size = 3, prob = 1 / 2)"</span>,</span>
+<span id="cb13-17"><a aria-label="17"></a>  <span class="st">"pbinom(2, size = 3, prob = 1 / 2)"</span>,</span>
+<span id="cb13-18"><a aria-label="18"></a>  <span class="st">"qbinom(0.5, size = 3, prob = 1 / 2)"</span>,</span>
+<span id="cb13-19"><a aria-label="19"></a>  <span class="st">"rbinom(1, size = 3, prob = 1 / 2)"</span></span>
+<span id="cb13-20"><a aria-label="20"></a>)</span>
+<span id="cb13-21"><a aria-label="21"></a></span>
+<span id="cb13-22"><a aria-label="22"></a>call_values <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb13-23"><a aria-label="23"></a>  gaussian_density,</span>
+<span id="cb13-24"><a aria-label="24"></a>  gaussian_cdf,</span>
+<span id="cb13-25"><a aria-label="25"></a>  gaussian_quantile,</span>
+<span id="cb13-26"><a aria-label="26"></a>  gaussian_draw,</span>
+<span id="cb13-27"><a aria-label="27"></a>  binomial_mass,</span>
+<span id="cb13-28"><a aria-label="28"></a>  binomial_cdf,</span>
+<span id="cb13-29"><a aria-label="29"></a>  binomial_quantile,</span>
+<span id="cb13-30"><a aria-label="30"></a>  binomial_draw</span>
+<span id="cb13-31"><a aria-label="31"></a>)</span>
+<span id="cb13-32"><a aria-label="32"></a></span>
+<span id="cb13-33"><a aria-label="33"></a>calls <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">call =</span> call_text, <span class="at">value =</span> call_values)</span>
+<span id="cb13-34"><a aria-label="34"></a></span>
+<span id="cb13-35"><a aria-label="35"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(calls, <span class="at">digits =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-r-calls" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-r-calls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;6: The four prefixes applied to two families

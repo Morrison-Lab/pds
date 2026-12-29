@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 09:37:52 (PST)
+Last modified: 2026-12-29 12:13:47 (PST)
 
 > **NOTE:**
 >
@@ -1286,7 +1286,192 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 19 (The negative binomial as a continuous mixture)** The [negative binomial distribution](#def-nb) is a mixture of Poisson distributions with a continuum of components, one for each mean ${\lambda}> 0$: its PMF is $\mathbb{P}(Y = y) = \int_0^\infty g({\lambda})\,\frac{{\lambda}^y e^{-{\lambda}}}{y!}\,d{\lambda}$, where the gamma density $g$ plays the role of the mixing weights and the integral replaces the sum in [Definition 10](#def-mixture) (see the proof of [Theorem 11](#thm-nb)).
+> **Example 19 (The fuel economy of cars as a mixture)** Pick one of the models with 4, 6, or 8 cylinders in the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example [at random](probability-basics.llms.md#def-random-choice). Let $C$ be its number of cylinders, and let $X$ be its fuel economy in miles per gallon (mpg). Model $X$ as a [mixture](#def-mixture) with one [component](#def-mixture-component) for each number of cylinders:
+>
+> - The [mixing weight](#def-mixture) $w_c$ is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the models that have $c$ cylinders.
+> - The component [density](random-variables.llms.md#def-pdf) ${\mathbb{p}_c}$ is [Gaussian](random-variables.llms.md#def-normal), with the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) and the [standard deviation](variance-covariance.llms.md#def-sd) of the fuel economy of the models that have $c$ cylinders.
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import numpy as np
+> import pandas as pd
+> from scipy.stats import norm
+>
+> auto = pd.read_csv("data/auto.csv")
+> has_component = auto["cylinders"].isin([4, 6, 8])
+> cars = auto[has_component]
+> economy = cars.groupby("cylinders")["mpg"]
+> components = pd.DataFrame({
+>     "weight": economy.size() / len(cars),
+>     "mean": economy.mean(),
+>     "sd": economy.std(ddof=0),
+> })
+> print(components.round(3))
+> #>            weight    mean     sd
+> #> cylinders                       
+> #> 4           0.517  29.284  5.656
+> #> 6           0.216  19.973  3.806
+> #> 8           0.268  14.963  2.822
+>
+> mixture_mean = (components["weight"] * components["mean"]).sum()
+> print(f"mean of the mixture: {mixture_mean:.2f}")
+> #> mean of the mixture: 23.45
+>
+> at_20 = norm.pdf(20, components["mean"], components["sd"])
+> joint = components["weight"] * at_20
+> responsibility = joint / joint.sum()
+> print("responsibilities at 20 mpg:")
+> #> responsibilities at 20 mpg:
+> print(responsibility.round(2).to_string())
+> #> cylinders
+> #> 4    0.24
+> #> 6    0.57
+> #> 8    0.19
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+> cars <- dplyr::filter(auto, cylinders %in% c(4, 6, 8))
+> components <- cars |>
+>   dplyr::summarize(
+>     weight = dplyr::n() / nrow(cars),
+>     mean = mean(mpg),
+>     # The SD of all the models, so it divides by n rather than n - 1.
+>     sd = sqrt(mean((mpg - mean)^2)),
+>     .by = cylinders
+>   ) |>
+>   dplyr::arrange(cylinders)
+> components
+> ```
+>
+> Show code
+>
+> ``` downlit
+>
+> mixture_mean <- sum(components$weight * components$mean)
+> round(mixture_mean, 2)
+> #> [1] 23.45
+>
+> responsibilities <- components |>
+>   dplyr::mutate(
+>     joint = weight * dnorm(20, mean = mean, sd = sd),
+>     responsibility = joint / sum(joint)
+>   ) |>
+>   dplyr::select(cylinders, responsibility)
+> responsibilities
+> ```
+>
+> - **Mean.** ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is the weighted average of the component means. Here ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is 23.45 mpg. The mixture therefore has the same mean as the data: the mean fuel economy of the 385 models.
+> - **Density.** [Figure 6](#fig-mixture-mpg) compares the mixture with the data. The component for 8 cylinders makes the peak near 16 mpg, and the component for 4 cylinders makes the long right side.
+> - **Responsibilities.** Suppose that a model gets 20 mpg. [The probability of each number of cylinders is that component’s responsibility](#thm-mixture-posterior). The largest [responsibility](#def-responsibility) is 57%, for 6 cylinders. Among the 45 models that get between 19 and 21 mpg, 64% have 6 cylinders.
+>
+> Each bin of the histogram is 2.5 mpg wide, because then a bin holds about 24 models on [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean), enough for its height to be compared with a curve.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > grid = np.linspace(5, 50, 451)
+> > bin_edges = np.linspace(7.5, 47.5, 17)
+> > styles = {
+> >     4: ("#0072B2", "dashed"),
+> >     6: ("#D55E00", "dashdot"),
+> >     8: ("#7B3F98", "dotted"),
+> > }
+> >
+> > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> > bars = ax.hist(
+> >     cars["mpg"], bins=bin_edges, density=True,
+> >     color="#D9D9D9", edgecolor="white",
+> > )
+> > mixture_density = 0
+> > for number, component in components.iterrows():
+> >     color, dashes = styles[number]
+> >     curve = norm.pdf(grid, component["mean"], component["sd"])
+> >     weighted = component["weight"] * curve
+> >     mixture_density += weighted
+> >     line = ax.plot(
+> >         grid, weighted,
+> >         color=color, linestyle=dashes, label=f"{number} cylinders",
+> >     )
+> > total = ax.plot(grid, mixture_density, color="black", label="mixture")
+> > ax.set_xlabel("fuel economy (mpg)")
+> > ax.set_ylabel("probability density")
+> > legend = ax.legend()
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > bin_edges <- seq(7.5, 47.5, by = 2.5)
+> > economy_label <- "fuel economy (mpg)"
+> > density_label <- "probability density"
+> > curve_order <- c("4 cylinders", "6 cylinders", "8 cylinders", "mixture")
+> > curve_colors <- c("#0072B2", "#D55E00", "#7B3F98", "black")
+> > curve_dashes <- c("dashed", "dotdash", "dotted", "solid")
+> >
+> > grid_values <- seq(5, 50, by = 0.1)
+> > grid <- tibble::tibble(mpg = grid_values)
+> > weighted <- components |>
+> >   dplyr::cross_join(grid) |>
+> >   dplyr::mutate(
+> >     density = weight * dnorm(mpg, mean = mean, sd = sd),
+> >     curve = paste(cylinders, "cylinders")
+> >   )
+> > total <- weighted |>
+> >   dplyr::summarize(density = sum(density), .by = mpg) |>
+> >   dplyr::mutate(curve = "mixture")
+> > curves <- weighted |>
+> >   dplyr::select(mpg, density, curve) |>
+> >   dplyr::bind_rows(total) |>
+> >   dplyr::mutate(curve = factor(curve, levels = curve_order))
+> >
+> > cars |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = mpg) +
+> >   ggplot2::geom_histogram(
+> >     ggplot2::aes(y = ggplot2::after_stat(density)),
+> >     # The prose gives the reason for bins of 2.5 mpg.
+> >     breaks = bin_edges, # check-unexplained-choices: allow
+> >     closed = "left",
+> >     fill = "#D9D9D9",
+> >     color = "white"
+> >   ) +
+> >   ggplot2::geom_line(
+> >     data = curves,
+> >     ggplot2::aes(y = density, color = curve, linetype = curve)
+> >   ) +
+> >   ggplot2::scale_color_manual(name = NULL, values = curve_colors) +
+> >   ggplot2::scale_linetype_manual(name = NULL, values = curve_dashes) +
+> >   ggplot2::xlab(economy_label) +
+> >   ggplot2::ylab(density_label) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > ## Python
+> >
+> > [![Histogram of fuel economy from 7.5 to 47.5 mpg with four curves. The solid black curve, the mixture, peaks near 16 mpg and falls slowly to the right. Below it are the three weighted components: a narrow one for 8 cylinders with its peak at 15, a low one for 6 cylinders with its peak at 20, and a wide one for 4 cylinders with its peak at 29.](distributions_files/figure-html/mixture-mpg-py-1.png)](distributions_files/figure-html/mixture-mpg-py-1.png "Figure 6: The fuel economy of the models with 4, 6, or 8 cylinders, with the mixture density and its three weighted components.")
+> >
+> > ## R
+> >
+> > [![Histogram of fuel economy from 7.5 to 47.5 mpg with four curves. The solid black curve, the mixture, peaks near 16 mpg and falls slowly to the right. Below it are the three weighted components: a narrow one for 8 cylinders with its peak at 15, a low one for 6 cylinders with its peak at 20, and a wide one for 4 cylinders with its peak at 29.](distributions_files/figure-html/mixture-mpg-r-3.png)](distributions_files/figure-html/mixture-mpg-r-3.png "Figure 6: The fuel economy of the models with 4, 6, or 8 cylinders, with the mixture density and its three weighted components.")
+> >
+> > Figure 6: The fuel economy of the models with 4, 6, or 8 cylinders, with the [mixture density](#def-mixture) and its three weighted [components](#def-mixture-component).
+
+> **NOTE:**
+>
+> **Example 20 (The negative binomial as a continuous mixture)** The [negative binomial distribution](#def-nb) is a mixture of Poisson distributions with a continuum of components, one for each mean ${\lambda}> 0$: its PMF is $\mathbb{P}(Y = y) = \int_0^\infty g({\lambda})\,\frac{{\lambda}^y e^{-{\lambda}}}{y!}\,d{\lambda}$, where the gamma density $g$ plays the role of the mixing weights and the integral replaces the sum in [Definition 10](#def-mixture) (see the proof of [Theorem 11](#thm-nb)).
 
 > **NOTE:**
 >
