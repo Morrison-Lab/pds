@@ -143,7 +143,9 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   a theorem-type div or an equation on the same page prints its number,
   and a theorem-type div on another page of pds prints its short title or "Theorem on another page".
   Any other id, such as a label on another lab site, stays as raw text in a formula.
-  Do not edit `_extensions/Morrison-Lab/qwx/` here: fix the filter in qwx, then run `quarto update Morrison-Lab/qwx`.
+  Do not edit `_extensions/Morrison-Lab/qwx/` here: fix the filter in qwx,
+  and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here:
+  each gha list it names also updates the lab extensions that this site has.
   When moving a section, repoint links by id with a script, not by hand:
   map each page's ids from its include tree,
   then give every link into or out of the moved subfiles the page that holds its id.
