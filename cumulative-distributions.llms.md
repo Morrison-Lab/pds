@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-29 03:44:22 (PST)
+Last modified: 2026-12-29 05:48:51 (PST)
 
 # 1 Cumulative distribution functions
 
@@ -89,7 +99,159 @@ Last modified: 2026-12-29 03:44:22 (PST)
 
 > **NOTE:**
 >
-> *Remark*. [Figure 1](#fig-pmf-cdf-quantile) shows the mass function, CDF and quantile function of the number of heads in two fair coin flips (top row), beside the density, CDF and quantile function of a standard normal variable (bottom row).
+> **Example 3 (CDF and quartiles of fuel economy in the Auto data)** In the Auto data of the [car model](probability-basics.llms.md#exm-random-experiment) example, pick a car model [at random](probability-basics.llms.md#def-random-choice), and let $X$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) its fuel economy in miles per gallon. Each car model has the same [probability](probability-basics.llms.md#def-probability) of being picked. By [Definition 1](#def-cdf), ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}$ is therefore the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of car models with fuel economy at most $t$. For example, ${\mathbb{F}\mathopen{}\left(20\right)\mathclose{}}$ is:
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import pandas as pd
+>
+> auto = pd.read_csv("data/auto.csv")
+> mpg = auto["mpg"].to_numpy()
+>
+> is_at_most_20 = mpg <= 20
+> is_at_most_20.mean().item()
+> #> 0.40816326530612246
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+>
+> cdf_mpg <- stats::ecdf(auto$mpg)
+> cdf_mpg(20)
+> #> [1] 0.4081633
+> ```
+>
+> By [Definition 2](#def-quantile-function), ${\mathbb{Q}\mathopen{}\left(p\right)\mathclose{}}$ is the smallest fuel economy at which $\mathbb{F}$ reaches $p$. The three quartiles are ${\mathbb{Q}\mathopen{}\left(0.25\right)\mathclose{}}$, ${\mathbb{Q}\mathopen{}\left(0.5\right)\mathclose{}}$, and ${\mathbb{Q}\mathopen{}\left(0.75\right)\mathclose{}}$:
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import numpy as np
+>
+> probabilities = [0.25, 0.5, 0.75]
+> quartiles = np.quantile(mpg, probabilities, method="inverted_cdf")
+> quartiles.tolist()
+> #> [17.0, 22.5, 29.0]
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> # type = 1 inverts the CDF, as the definition does
+> probabilities <- c(0.25, 0.5, 0.75)
+> quartiles <- stats::quantile(auto$mpg, probabilities, type = 1)
+> quartiles
+> #>  25%  50%  75% 
+> #> 17.0 22.5 29.0
+> ```
+>
+> [Figure 1](#fig-quantile-function-auto) shows $\mathbb{F}$ and the quartiles. $\mathbb{F}$ jumps at each fuel economy in the data, and each closed dot marks its value at the jump. Each dashed line starts at a height $p$ on the vertical axis, meets a jump that reaches $p$, and drops to ${\mathbb{Q}\mathopen{}\left(p\right)\mathclose{}}$ on the horizontal axis.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > values, counts = np.unique(mpg, return_counts=True)
+> > heights = counts.cumsum() / mpg.size
+> > # the last piece runs to 50, past the largest value
+> > next_values = np.append(values[1:], 50)
+> > lowest = values[0]
+> >
+> > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> > ax.hlines(heights, values, next_values, colors="#0072B2")
+> > ax.scatter(values, heights, s=6, color="#0072B2")
+> > ax.hlines(
+> >     probabilities, lowest, quartiles,
+> >     colors="#D55E00", linestyles="dashed",
+> > )
+> > ax.vlines(
+> >     quartiles, 0, probabilities,
+> >     colors="#D55E00", linestyles="dashed",
+> > )
+> > ax.set_xlabel("fuel economy t (miles per gallon)")
+> > ax.set_ylabel("fraction of models at or below t")
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > # the last piece runs to 50, past the largest value
+> > cdf_pieces <- auto |>
+> >   dplyr::count(mpg) |>
+> >   dplyr::mutate(
+> >     height = cumsum(n) / sum(n),
+> >     next_mpg = dplyr::lead(mpg, default = 50)
+> >   )
+> > lowest <- min(cdf_pieces$mpg)
+> > quartile_lines <- tibble::tibble(
+> >   height = probabilities,
+> >   value = quartiles,
+> >   start = lowest
+> > )
+> >
+> > cdf_pieces |>
+> >   dplyr::rename(
+> >     `fuel economy t (miles per gallon)` = mpg,
+> >     `fraction of models at or below t` = height
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `fuel economy t (miles per gallon)`,
+> >     y = `fraction of models at or below t`
+> >   ) +
+> >   ggplot2::geom_segment(
+> >     ggplot2::aes(
+> >       xend = next_mpg,
+> >       yend = `fraction of models at or below t`
+> >     ),
+> >     colour = "#0072B2"
+> >   ) +
+> >   ggplot2::geom_point(colour = "#0072B2", size = 0.8) +
+> >   ggplot2::geom_segment(
+> >     data = quartile_lines,
+> >     ggplot2::aes(x = start, xend = value, y = height, yend = height),
+> >     colour = "#D55E00",
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_segment(
+> >     data = quartile_lines,
+> >     ggplot2::aes(x = value, xend = value, y = 0, yend = height),
+> >     colour = "#D55E00",
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > ## Python
+> >
+> > [![Flat pieces that rise from 0 at 9 miles per gallon to 1 at about 47, each with a closed dot at its left end. Dashed lines from the heights 0.25, 0.5 and 0.75 meet the jumps and drop to 17, 22.5 and 29 miles per gallon.](cumulative-distributions_files/figure-html/quantile-function-auto-py-1.png)](cumulative-distributions_files/figure-html/quantile-function-auto-py-1.png "Figure 1: CDF of the fuel economy of a car model picked at random from the Auto data, with its three quartiles.")
+> >
+> > ## R
+> >
+> > [![Flat pieces that rise from 0 at 9 miles per gallon to 1 at about 47, each with a closed dot at its left end. Dashed lines from the heights 0.25, 0.5 and 0.75 meet the jumps and drop to 17, 22.5 and 29 miles per gallon.](cumulative-distributions_files/figure-html/quantile-function-auto-r-3.png)](cumulative-distributions_files/figure-html/quantile-function-auto-r-3.png "Figure 1: CDF of the fuel economy of a car model picked at random from the Auto data, with its three quartiles.")
+> >
+> > Figure 1: [CDF](#def-cdf) of the fuel economy of a car model picked [at random](probability-basics.llms.md#def-random-choice) from the Auto data, with its three quartiles.
+>
+> The second of the three, ${\mathbb{Q}\mathopen{}\left(0.5\right)\mathclose{}}$, is 22.5 miles per gallon. At least half of the car models have a fuel economy at or below it.
+
+> **NOTE:**
+>
+> *Remark*. [Figure 2](#fig-pmf-cdf-quantile) shows the mass function, CDF and quantile function of the number of heads in two fair coin flips (top row), beside the density, CDF and quantile function of a standard normal variable (bottom row).
 
 > **NOTE:**
 >
@@ -243,7 +405,7 @@ Last modified: 2026-12-29 03:44:22 (PST)
 > })
 > ```
 >
-> Figure 1: A probability mass function, cumulative distribution function and quantile function for a discrete random variable (top row: the number of heads in two fair coin flips) and a continuous one (bottom row: the standard normal distribution). The shaded area under the normal density up to a point equals the CDF at that point. The quantile function reverses the CDF: its axes are the CDF’s, swapped. At each jump of a [discrete](random-variables.llms.md#def-discrete-rv) CDF, a closed dot marks the value the CDF takes at that point and an open dot marks the value it does not take there. The CDF takes the value at the top of each jump. The discrete quantile function jumps at the same [probabilities](probability-basics.llms.md#def-probability), with the closed dot at the bottom of each jump and the open dot at the top.
+> Figure 2: A probability mass function, cumulative distribution function and quantile function for a discrete random variable (top row: the number of heads in two fair coin flips) and a continuous one (bottom row: the standard normal distribution). The shaded area under the normal density up to a point equals the CDF at that point. The quantile function reverses the CDF: its axes are the CDF’s, swapped. At each jump of a [discrete](random-variables.llms.md#def-discrete-rv) CDF, a closed dot marks the value the CDF takes at that point and an open dot marks the value it does not take there. The CDF takes the value at the top of each jump. The discrete quantile function jumps at the same [probabilities](probability-basics.llms.md#def-probability), with the closed dot at the bottom of each jump and the open dot at the top.
 
 # 3 Densities from cumulative distribution functions
 
@@ -293,7 +455,7 @@ Last modified: 2026-12-29 03:44:22 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (CDF and density of a uniform random variable)** For $X \sim \text{Uniform}(0, 1)$ with the density $f$ of [Definition: Uniform distribution on an interval](random-variables.llms.md#def-uniform), and $t \in [0, 1]$:
+> **Example 4 (CDF and density of a uniform random variable)** For $X \sim \text{Uniform}(0, 1)$ with the density $f$ of [Definition: Uniform distribution on an interval](random-variables.llms.md#def-uniform), and $t \in [0, 1]$:
 >
 > $$\begin{aligned}
 > {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}
@@ -376,7 +538,7 @@ Last modified: 2026-12-29 03:44:22 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (A density from a CDF with a corner)** Let $X$ have CDF ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 0$ for $t < 0$, ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = t^2$ for $0 \le t \le 1$, and ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 1$ for $t > 1$. This $\mathbb{F}$ is continuous everywhere, and has a continuous derivative everywhere except $t = 1$, where its slope drops from 2 to 0. By [Theorem 5](#thm-cdf-derivative-density), $X$ is continuous with density $f(t) = 2t$ for $0 \le t < 1$ and $f(t) = 0$ otherwise. As a check, $\int_0^1 2t\,dt = 1$.
+> **Example 5 (A density from a CDF with a corner)** Let $X$ have CDF ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 0$ for $t < 0$, ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = t^2$ for $0 \le t \le 1$, and ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 1$ for $t > 1$. This $\mathbb{F}$ is continuous everywhere, and has a continuous derivative everywhere except $t = 1$, where its slope drops from 2 to 0. By [Theorem 5](#thm-cdf-derivative-density), $X$ is continuous with density $f(t) = 2t$ for $0 \le t < 1$ and $f(t) = 0$ otherwise. As a check, $\int_0^1 2t\,dt = 1$.
 
 > **NOTE:**
 >
@@ -406,7 +568,7 @@ Last modified: 2026-12-29 03:44:22 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (The uniform density as a limit)** For $X \sim \text{Uniform}(0, 1)$ and $x \in [0, 1)$, $\Pr(x \le X < x + \Delta) = \Delta$ once $\Delta\le 1 - x$, so:
+> **Example 6 (The uniform density as a limit)** For $X \sim \text{Uniform}(0, 1)$ and $x \in [0, 1)$, $\Pr(x \le X < x + \Delta) = \Delta$ once $\Delta\le 1 - x$, so:
 >
 > $$\begin{aligned}
 > f(x)
@@ -431,7 +593,7 @@ Last modified: 2026-12-29 03:44:22 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (The density limit at a jump)** At a point where $f$ is not continuous, the limit can differ from the chosen value $f(x)$. For $X \sim \text{Uniform}(0, 1)$ with the density $f$ of [Definition: Uniform distribution on an interval](random-variables.llms.md#def-uniform), which sets $f(1) = 1$ and $f(x) = 0$ for $x > 1$, and for $\Delta> 0$:
+> **Example 7 (The density limit at a jump)** At a point where $f$ is not continuous, the limit can differ from the chosen value $f(x)$. For $X \sim \text{Uniform}(0, 1)$ with the density $f$ of [Definition: Uniform distribution on an interval](random-variables.llms.md#def-uniform), which sets $f(1) = 1$ and $f(x) = 0$ for $x > 1$, and for $\Delta> 0$:
 >
 > $$\begin{aligned}
 > \Pr(1 \le X < 1 + \Delta)
@@ -443,7 +605,7 @@ Last modified: 2026-12-29 03:44:22 (PST)
 > && \text{(} f = 0 \text{ on } (1, 1 + \Delta] \text{; one point does not change an integral)}
 > \end{aligned}$$
 >
-> So the limit of $\Pr(1 \le X < 1 + \Delta) / \Delta$ at $x = 1$ is 0, although $f(1) = 1$. By [Proposition 1](#prp-density-limit-right-derivative), 0 is also the right derivative of $\mathbb{F}$ at 1, matching the slope of 0 on the right in [Example 3](#exm-density-vs-CDF).
+> So the limit of $\Pr(1 \le X < 1 + \Delta) / \Delta$ at $x = 1$ is 0, although $f(1) = 1$. By [Proposition 1](#prp-density-limit-right-derivative), 0 is also the right derivative of $\mathbb{F}$ at 1, matching the slope of 0 on the right in [Example 4](#exm-density-vs-CDF).
 
 > **NOTE:**
 >
@@ -467,7 +629,7 @@ Last modified: 2026-12-29 03:44:22 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (The uniform density integrates to 1)** For $X \sim \text{Uniform}(0, 1)$ ([Definition: Uniform distribution on an interval](random-variables.llms.md#def-uniform)),
+> **Example 8 (The uniform density integrates to 1)** For $X \sim \text{Uniform}(0, 1)$ ([Definition: Uniform distribution on an interval](random-variables.llms.md#def-uniform)),
 >
 > $$\begin{aligned}
 > \int_{-\infty}^{\infty} f(x)\,dx &= \int_0^1 1\,dx \\
@@ -536,7 +698,7 @@ Last modified: 2026-12-29 03:44:22 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Standardizing a Gaussian random variable)**
+> **Example 9 (Standardizing a Gaussian random variable)**
 >
 > Let $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ with $\sigma> 0$, and let $Z = (X - \mu) / \sigma$. Then $Z = aX + b$ with $a = 1 / \sigma$ and $b = -\mu/ \sigma$, and $a \ne 0$. By [Theorem 8](#thm-normal-affine), $Z$ is [Gaussian](random-variables.llms.md#def-normal) with parameters:
 >
