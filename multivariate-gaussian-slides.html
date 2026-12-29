@@ -9,9 +9,9 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="site_libs/quarto-contrib/qwx-a11y-0.17.1/a11y.js"></script>
-<link href="site_libs/quarto-contrib/qwx-a11y-0.17.1/a11y.css" rel="stylesheet">
-<script src="site_libs/quarto-contrib/qwx-slide-room-0.17.1/slide-room.js"></script>
+<script src="site_libs/quarto-contrib/qwx-a11y-0.17.3/a11y.js"></script>
+<link href="site_libs/quarto-contrib/qwx-a11y-0.17.3/a11y.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/qwx-slide-room-0.17.3/slide-room.js"></script>
 <link href="site_libs/quarto-contrib/code-language-labels-1.2.1/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -364,7 +364,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 06:51:12 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 08:09:33 (PST)</p>
 </section><section id="sec-mvn" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Definition and density</h2>
 
@@ -1829,6 +1829,8 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     // so an R and a Python tab end up with their folds stacked above the whole figure.
     // For every language tabset, take the run of folds immediately before it (or before the figure
     // that holds it), match each fold to a tab by language, and move it to the top of that tab.
+    // When the folds outnumber the tabs (a data div's preview has two chunks per tab, and a chunk
+    // with several outputs has one fold per output), give each chunk's folds back to its output instead.
     // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
     document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
       var anchor = tabset.closest("div.quarto-float") || tabset;
@@ -1840,7 +1842,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         folds.unshift(node);
         node = node.previousElementSibling;
       }
-      if (folds.length === 0 || folds.length !== panes.length || tabs.length !== panes.length) {
+      if (folds.length === 0 || tabs.length !== panes.length) {
         return;
       }
       var language = function (fold) {
@@ -1850,6 +1852,52 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         });
         return found ? found.toLowerCase() : "";
       };
+      if (folds.length !== panes.length) {
+        // Quarto hoists the folds in document order and leaves each chunk's output behind in a
+        // code-less `div.cell`. A chunk with several outputs gives several folds with one summary,
+        // so group consecutive folds by language and summary: the i-th group is the i-th chunk.
+        var summary = function (fold) {
+          var s = fold.querySelector("summary");
+          return s ? s.textContent.trim() : "";
+        };
+        var groups = [];
+        folds.forEach(function (fold) {
+          var last = groups[groups.length - 1];
+          var key = language(fold) + "\n" + summary(fold);
+          if (last && last.key === key) {
+            last.folds.push(fold);
+          } else {
+            groups.push({ key: key, folds: [fold] });
+          }
+        });
+        var cells = [];
+        panes.forEach(function (pane) {
+          pane.querySelectorAll("div.cell").forEach(function (cell) {
+            if (!cell.querySelector("details.code-fold, .cell-code")) {
+              cells.push(cell);
+            }
+          });
+        });
+        if (cells.length !== groups.length) {
+          return;
+        }
+        groups.forEach(function (group, i) {
+          var cell = cells[i];
+          var outputs = Array.prototype.slice.call(cell.children);
+          if (outputs.length === group.folds.length) {
+            // One fold per output: put each fold back just above the output it made.
+            group.folds.forEach(function (fold, j) {
+              cell.insertBefore(fold, outputs[j]);
+            });
+          } else {
+            // Otherwise stack the chunk's folds, in order, above all of its output.
+            group.folds.slice().reverse().forEach(function (fold) {
+              cell.insertBefore(fold, cell.firstChild);
+            });
+          }
+        });
+        return;
+      }
       var used = {};
       var unused = function () {
         return tabs.findIndex(function (tab, j) {
@@ -1867,6 +1915,29 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+
+    // Fit each plotly figure made in Python to its tab or slide when that opens.
+    // Plotly draws a figure in a hidden tab at 700 pixels, its default width,
+    // and redraws it only on a window resize, so this sends one when the hidden part appears.
+    // The event reaches each figure's own copy of plotly.js,
+    // which `Plotly.Plots.resize()` would not on a page that loads two versions (one from R, one from Python).
+    // R's figures need nothing here: htmlwidgets resizes them already.
+    (function () {
+      var refit = function () {
+        var shown = Array.prototype.some.call(
+          document.querySelectorAll(".plotly-graph-div"),
+          function (figure) {
+            return figure.offsetWidth > 0;
+          }
+        );
+        if (shown) {
+          window.dispatchEvent(new Event("resize"));
+        }
+      };
+      // Bootstrap sends "shown.bs.tab" on the website; Quarto sends "slideenter" for a slide or a slide's tab.
+      document.addEventListener("shown.bs.tab", refit);
+      document.addEventListener("slideenter", refit);
+    })();
     </script><script type="ojs-module-contents">
     eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIFNsaWRlcnMsIGVhY2ggd2l0aCBhIG51bWVyaWMgYm94LCBzdGFydCBhdCB0aGUgZXhhbXBsZSdzIHBhcmFtZXRlciB2YWx1ZXM6XG4vLyB0aGUgZW50cmllcyBvZiB0aGUgbWVhbiB2ZWN0b3IgYW5kIG9mIHRoZSB2YXJpYW5jZSBtYXRyaXguXG52aWV3b2YgbWJNZWFuMSA9IElucHV0cy5yYW5nZShbLTIsIDJdLCB7dmFsdWU6IDAsIHN0ZXA6IDAuMSwgbGFiZWw6IFwibWVhbiBvZiBYMVwifSlcbnZpZXdvZiBtYk1lYW4yID0gSW5wdXRzLnJhbmdlKFstMiwgMl0sIHt2YWx1ZTogMCwgc3RlcDogMC4xLCBsYWJlbDogXCJtZWFuIG9mIFgyXCJ9KVxudmlld29mIG1iVmFyMSA9IElucHV0cy5yYW5nZShbMC4yLCAzXSwge3ZhbHVlOiAxLCBzdGVwOiAwLjA1LCBsYWJlbDogXCJ2YXJpYW5jZSBvZiBYMVwifSlcbnZpZXdvZiBtYlZhcjIgPSBJbnB1dHMucmFuZ2UoWzAuMiwgM10sIHt2YWx1ZTogMSwgc3RlcDogMC4wNSwgbGFiZWw6IFwidmFyaWFuY2Ugb2YgWDJcIn0pXG52aWV3b2YgbWJDb3YgPSBJbnB1dHMucmFuZ2UoWy0zLCAzXSwge3ZhbHVlOiAwLjgsIHN0ZXA6IDAuMDUsIGxhYmVsOiBcImNvdmFyaWFuY2Ugb2YgWDEgYW5kIFgyXCJ9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gVGhlIGRldGVybWluYW50IG9mIHRoZSB2YXJpYW5jZSBtYXRyaXgsIHdoaWNoIGlzIHBvc2l0aXZlXG4vLyBleGFjdGx5IHdoZW4gdGhlIG1hdHJpeCBpcyBwb3NpdGl2ZSBkZWZpbml0ZSxcbi8vIGFuZCB0aGUgZGVuc2l0eSBhdCBpdHMgcGVhay5cbm1iRGV0ID0gbWJWYXIxICogbWJWYXIyIC0gbWJDb3YgKiBtYkNvdlxubWJQZWFrID0gbWJEZXQgPiAwID8gMSAvICgyICogTWF0aC5QSSAqIE1hdGguc3FydChtYkRldCkpIDogTmFOXG5tYkRldCA+IDBcbiAgPyBtZGBEZXRlcm1pbmFudCBvZiB0aGUgdmFyaWFuY2UgbWF0cml4OiAke21iRGV0LnRvRml4ZWQoMyl9LiBEZW5zaXR5IGF0IHRoZSBtZWFuOiAke21iUGVhay50b0ZpeGVkKDMpfS5gXG4gIDogbWRgRGV0ZXJtaW5hbnQgb2YgdGhlIHZhcmlhbmNlIG1hdHJpeDogJHttYkRldC50b0ZpeGVkKDMpfS4gVGhlIHZhcmlhbmNlIG1hdHJpeCBpcyBwb3NpdGl2ZSBkZWZpbml0ZSBvbmx5IHdoZW4gdGhlIGNvdmFyaWFuY2UgaXMgYmV0d2VlbiAtJHtNYXRoLnNxcnQobWJWYXIxICogbWJWYXIyKS50b0ZpeGVkKDMpfSBhbmQgJHtNYXRoLnNxcnQobWJWYXIxICogbWJWYXIyKS50b0ZpeGVkKDMpfSwgdGhlIHNxdWFyZSByb290IG9mIHRoZSBwcm9kdWN0IG9mIHRoZSB2YXJpYW5jZXMuIEF0IHRoaXMgc2V0dGluZyBpdCBpcyBub3QsIHNvIHRoZXJlIGlzIG5vIGRlbnNpdHkgdG8gZHJhdy5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiIvLyBwbG90bHkuanMsIHBpbm5lZCB0byBvbmUgcmVsZWFzZS5cbm1iUGxvdGx5ID0gcmVxdWlyZShcImh0dHBzOi8vY2RuLnBsb3QubHkvcGxvdGx5LTIuMzUuMi5taW4uanNcIilcbi8vIFRoZSBncmlkIG9mIHgxIGFuZCB4MiB2YWx1ZXMsIGZyb20gLTMgdG8gMy5cbm1iR3JpZCA9IGQzLnJhbmdlKDEwMSkubWFwKChpKSA9PiAtMyArIDYgKiBpIC8gMTAwKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gT25lIGRpdiB0aGF0IGV2ZXJ5IHJlZHJhdyByZXVzZXMsIHNvIGEgcm90YXRlZCB2aWV3IHN0YXlzIHJvdGF0ZWQuXG5tYkRpdiA9IGh0bWxgPGRpdiByb2xlPVwiaW1nXCIgYXJpYS1sYWJlbD1cIlN1cmZhY2UgcGxvdCBvZiBhIGJpdmFyaWF0ZSBHYXVzc2lhbiBkZW5zaXR5IG92ZXIgeDEgYW5kIHgyLCByZWRyYXduIGZvciB0aGUgbWVhbnMsIHZhcmlhbmNlcyBhbmQgY292YXJpYW5jZSBjaG9zZW4gd2l0aCB0aGUgc2xpZGVycy4gQXQgdGhlIHN0YXJ0aW5nIHZhbHVlcyBpdCBpcyBhIHNpbmdsZSBiZWxsLXNoYXBlZCBwZWFrIG9mIGhlaWdodCBhYm91dCAwLjI2NSBhdCB0aGUgb3JpZ2luLCBzdHJldGNoZWQgYWxvbmcgdGhlIGxpbmUgeDIgPSB4MS5cIiBzdHlsZT1cIndpZHRoOjEwMCU7aGVpZ2h0OjQ1MHB4XCI+PC9kaXY+YFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xuICAvLyBXaXRoIG5vIGRlbnNpdHkgdG8gZHJhdyAobWJEZXQgPD0gMCksIGNsZWFyIHRoZSBwbG90IGFuZCBzdG9wLlxuICBpZiAoIShtYkRldCA+IDApKSB7XG4gICAgbWJQbG90bHkucHVyZ2UobWJEaXYpO1xuICAgIHJldHVybjtcbiAgfVxuICAvLyBUaGUgZGVuc2l0eSBvdmVyIHRoZSBncmlkOyByb3cgaiBob2xkcyB4MiA9IG1iR3JpZFtqXSwgYXMgcGxvdGx5IGV4cGVjdHMuXG4gIGNvbnN0IHogPSBtYkdyaWQubWFwKCh4MikgPT4gbWJHcmlkLm1hcCgoeDEpID0+IHtcbiAgICBjb25zdCBkMSA9IHgxIC0gbWJNZWFuMTtcbiAgICBjb25zdCBkMiA9IHgyIC0gbWJNZWFuMjtcbiAgICBjb25zdCBxdWFkID0gKG1iVmFyMiAqIGQxICogZDEgLSAyICogbWJDb3YgKiBkMSAqIGQyICsgbWJWYXIxICogZDIgKiBkMikgLyBtYkRldDtcbiAgICByZXR1cm4gbWJQZWFrICogTWF0aC5leHAoLXF1YWQgLyAyKTtcbiAgfSkpO1xuICBjb25zdCBzdXJmYWNlID0ge1xuICAgIHR5cGU6IFwic3VyZmFjZVwiLCB4OiBtYkdyaWQsIHk6IG1iR3JpZCwgejogeixcbiAgICBjb2xvcnNjYWxlOiBbWzAsIFwiI0NDRTBGMFwiXSwgWzEsIFwiIzAwNzJCMlwiXV0sXG4gICAgc2hvd3NjYWxlOiBmYWxzZSwgb3BhY2l0eTogMC45XG4gIH07XG4gIGNvbnN0IGxheW91dCA9IHtcbiAgICAvLyBBIGNvbnN0YW50IHVpcmV2aXNpb24ga2VlcHMgdGhlIHJlYWRlcidzIGNhbWVyYSBhbmdsZSBhY3Jvc3MgcmVkcmF3cy5cbiAgICB1aXJldmlzaW9uOiBcImtlZXBcIixcbiAgICBtYXJnaW46IHtsOiAwLCByOiAwLCB0OiAwLCBiOiAwfSxcbiAgICBzY2VuZToge1xuICAgICAgYXNwZWN0bW9kZTogXCJjdWJlXCIsXG4gICAgICB4YXhpczoge3RpdGxlOiB7dGV4dDogXCJ4MVwifX0sXG4gICAgICB5YXhpczoge3RpdGxlOiB7dGV4dDogXCJ4MlwifX0sXG4gICAgICB6YXhpczoge3RpdGxlOiB7dGV4dDogXCJkZW5zaXR5XCJ9fSxcbiAgICAgIGNhbWVyYToge2V5ZToge3g6IDEuNiwgeTogLTEuNiwgejogMC45fX1cbiAgICB9XG4gIH07XG4gIG1iUGxvdGx5LnJlYWN0KG1iRGl2LCBbc3VyZmFjZV0sIGxheW91dCk7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ21iTWVhbjEnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbWJNZWFuMicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdtYlZhcjEnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbWJWYXIyJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ21iQ292JykifV19
     </script><script type="module">
