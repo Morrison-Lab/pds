@@ -98,6 +98,10 @@ reticulate::py_require(python_packages)
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/_exm-new-observation.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/_def-prediction-error.qmd >}}
 
 {{< slidebreak >}}
@@ -237,48 +241,6 @@ reticulate::py_require(python_packages)
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_exm-best-constant.qmd >}}
-
-# Independent noise plus a random variable {#sec-bias-variance-prediction}
-
-<!-- The bias-variance decomposition of prediction error moved to the sds notes, which define
-     training data and estimation; this section keeps the plain-probability result it rests on. -->
-
-{{< include pds/_subfiles/_sec-noise-model.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_exr-noise-distribution-shift.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_sol-noise-distribution-shift.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_thm-noise-distribution-shift.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_exm-noise-distribution-shift.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_exr-noise-second-moment.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_sol-noise-second-moment.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_thm-noise-second-moment.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_thm-second-moment-noise-sum.qmd >}}
-
-{{< include pds/_subfiles/_rem-second-moment-noise-sum.qmd >}}
-
 
 # References {.unnumbered}
 

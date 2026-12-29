@@ -1,0 +1,71 @@
+---
+title: "Additive noise"
+format:
+  html: default
+  revealjs:
+    output-file: noise-models-slides.html
+  pdf:
+    output-file: noise-models-handout.pdf
+  docx:
+    output-file: noise-models.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+python_packages <- c("numpy", "pandas", "scipy", "matplotlib")
+reticulate::py_require(python_packages)
+```
+
+An [outcome](#def-outcome) differs from its [conditional mean](#def-cond-expectation) by its [noise](#rem-conditional-marginal-noise).
+
+- The first section splits the outcome into these two parts.
+- The second section gives the noise's [conditional distribution](#def-cond-distribution).
+- The third section adds the noise to another [random variable](#def-random-variable).
+
+# Additive noise decomposition {#sec-noise-model}
+
+{{< include pds/_subfiles/_sec-noise-model.qmd >}}
+
+# The conditional distribution of the noise {#sec-noise-distribution}
+
+{{< include pds/_subfiles/_exr-noise-distribution-shift.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_sol-noise-distribution-shift.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-noise-distribution-shift.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-noise-distribution-shift.qmd >}}
+
+# Independent noise plus a random variable {#sec-bias-variance-prediction}
+
+<!-- The bias-variance decomposition of prediction error moved to the sds notes, which define
+     training data and estimation; this section keeps the plain-probability result it rests on. -->
+
+{{< include pds/_subfiles/_exr-noise-second-moment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_sol-noise-second-moment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-noise-second-moment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-second-moment-noise-sum.qmd >}}
+
+{{< include pds/_subfiles/_rem-second-moment-noise-sum.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

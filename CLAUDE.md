@@ -25,7 +25,8 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
     `divergences.qmd`, `wasserstein-distance.qmd`
   - Variance and Covariance: `variance-covariance.qmd`, `covariance.qmd`,
     `covariance-matrix.qmd`, `moments.qmd`
-  - Loss and Risk: `loss-risk.qmd`, `zero-one-loss.qmd`
+  - Loss and Risk: `loss-risk.qmd`, `noise-models.qmd`,
+    `zero-one-loss.qmd`
   - Distributions: `distributions.qmd`, `multivariate-gaussian.qmd`,
     `gaussian-concentration.qmd`, `matrix-gaussian.qmd`, `limit-theorems.qmd`
 
