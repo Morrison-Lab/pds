@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 05:48:51 (PST)
+Last modified: 2026-12-29 06:51:12 (PST)
 
 # 1 Surprisal
 
@@ -222,6 +222,103 @@ Last modified: 2026-12-29 05:48:51 (PST)
 
 > **NOTE:**
 >
+> **Example 6 (Entropy of the number of cylinders in the Auto data)** The Auto data of the [car model](probability-basics.llms.md#exm-random-experiment) example record each model’s origin: American, European, or Japanese. Choose one of the three origins, pick a car model of that origin [at random](probability-basics.llms.md#def-random-choice), and let $X$ be its number of cylinders. Each [probability](probability-basics.llms.md#def-probability) $\mathbb{P}(X = x)$ is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the models of that origin with $x$ cylinders. [Theorem 1](#thm-entropy-discrete) gives the [entropy](#def-entropy) of $X$ for each origin. With the [logarithm to base 2](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), its unit is the [bit](https://morrison-lab.github.io/itds/entropy.html#def-bit):
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import numpy as np
+> import pandas as pd
+>
+> origin_names = {1: "American", 2: "European", 3: "Japanese"}
+> auto = pd.read_csv("data/auto.csv")
+> auto["origin"] = auto["origin"].map(origin_names)
+>
+> pmf = (
+>     auto.groupby("origin")["cylinders"]
+>     .value_counts(normalize=True)
+>     .rename("probability")
+>     .reset_index()
+> )
+> pmf["term"] = -pmf["probability"] * np.log2(pmf["probability"])
+> entropies = pmf.groupby("origin")["term"].sum()
+> entropies.round(2)
+> #> origin
+> #> American    1.56
+> #> European    0.58
+> #> Japanese    0.67
+> #> Name: term, dtype: float64
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> origin_names <- c("American", "European", "Japanese")
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+>
+> pmf <- auto |>
+>   dplyr::mutate(origin = origin_names[origin]) |>
+>   dplyr::count(origin, cylinders) |>
+>   dplyr::mutate(probability = n / sum(n), .by = origin)
+> entropies <- pmf |>
+>   dplyr::mutate(term = -probability * log2(probability)) |>
+>   dplyr::summarise(entropy = sum(term), .by = origin)
+> entropies
+> ```
+>
+> [Figure 2](#fig-entropy-cylinders) shows the three [probability mass functions](random-variables.llms.md#def-pmf).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > fig, axes = plt.subplots(
+> >     1, 3, figsize=(7, 3), sharex=True, sharey=True, layout="constrained"
+> > )
+> > groups = pmf.groupby("origin")
+> > for ax, (origin, group) in zip(axes, groups, strict=True):
+> >     bars = ax.bar(
+> >         group["cylinders"], group["probability"], color="#0072B2"
+> >     )
+> >     title = ax.set_title(origin)
+> > axes[1].set_xlabel("number of cylinders")
+> > axes[0].set_ylabel("probability")
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > pmf |>
+> >   dplyr::rename(`number of cylinders` = cylinders) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `number of cylinders`, y = probability) +
+> >   ggplot2::geom_col(fill = "#0072B2") +
+> >   ggplot2::facet_wrap(ggplot2::vars(origin)) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > ## Python
+> >
+> > [![Three bar charts of the number of cylinders. The American bars are spread over 4, 6 and 8 cylinders. The European and Japanese bars each have one tall bar at 4 cylinders and short bars elsewhere.](entropy_files/figure-html/entropy-cylinders-py-1.png)](entropy_files/figure-html/entropy-cylinders-py-1.png "Figure 2: Probability mass function of the number of cylinders of a car model picked at random from each origin.")
+> >
+> > ## R
+> >
+> > [![Three bar charts of the number of cylinders. The American bars are spread over 4, 6 and 8 cylinders. The European and Japanese bars each have one tall bar at 4 cylinders and short bars elsewhere.](entropy_files/figure-html/entropy-cylinders-r-3.png)](entropy_files/figure-html/entropy-cylinders-r-3.png "Figure 2: Probability mass function of the number of cylinders of a car model picked at random from each origin.")
+> >
+> > Figure 2: [Probability mass function](random-variables.llms.md#def-pmf) of the number of cylinders of a car model picked [at random](probability-basics.llms.md#def-random-choice) from each origin.
+>
+> American models have the largest entropy. Their probability is spread over four, six, and eight cylinders. No single guess at the number of cylinders is right for most of them. Most European and Japanese models have four cylinders. Guessing four is therefore usually right.
+
+> **NOTE:**
+>
 > **Theorem 3 (Entropy of a discrete random variable is nonnegative)** Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv). Then
 >
 > $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \ge 0.$$
@@ -232,7 +329,7 @@ Last modified: 2026-12-29 05:48:51 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Entropy of a random variable that is not random)** Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv) that takes one value $x_0$ with [probability](probability-basics.llms.md#def-probability) $1$. By [Theorem 1](#thm-entropy-discrete), the [entropy](#def-entropy) of $X$ is
+> **Example 7 (Entropy of a random variable that is not random)** Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv) that takes one value $x_0$ with [probability](probability-basics.llms.md#def-probability) $1$. By [Theorem 1](#thm-entropy-discrete), the [entropy](#def-entropy) of $X$ is
 >
 > $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = -1 \cdot \log 1 = 0.$$
 >
@@ -295,7 +392,7 @@ Last modified: 2026-12-29 05:48:51 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Rescaling and shifting a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) between $0$ and $1$. By [Example 4](#exm-entropy-uniform) with $a = 1$, the [entropy](#def-entropy) of $X$ is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log 1 = 0$.
+> **Example 8 (Rescaling and shifting a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) between $0$ and $1$. By [Example 4](#exm-entropy-uniform) with $a = 1$, the [entropy](#def-entropy) of $X$ is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log 1 = 0$.
 >
 > For a number $a > 0$, the [random variable](random-variables.llms.md#def-random-variable) $aX$ is uniformly distributed between $0$ and $a$, so [Example 4](#exm-entropy-uniform) gives ${\mathbb{H}\mathopen{}\left(aX\right)\mathclose{}} = \log a$. That value matches [Theorem 4](#thm-entropy-scaling), which gives ${\mathbb{H}\mathopen{}\left(aX\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + \log a = 0 + \log a$.
 >
@@ -338,7 +435,7 @@ Last modified: 2026-12-29 05:48:51 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Quantizing a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) between $0$ and $1$, and let the bin width be $\Delta = 1/n$ for a positive whole number $n$. Then $X^\Delta$ takes each of $n$ values with [probability](probability-basics.llms.md#def-probability) $1/n$, so by [Theorem 1](#thm-entropy-discrete), its [entropy](#def-entropy) is
+> **Example 9 (Quantizing a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) between $0$ and $1$, and let the bin width be $\Delta = 1/n$ for a positive whole number $n$. Then $X^\Delta$ takes each of $n$ values with [probability](probability-basics.llms.md#def-probability) $1/n$, so by [Theorem 1](#thm-entropy-discrete), its [entropy](#def-entropy) is
 >
 > $${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} = -n \cdot \tfrac{1}{n} \log \tfrac{1}{n} = \log n = -\log \Delta.$$
 >
