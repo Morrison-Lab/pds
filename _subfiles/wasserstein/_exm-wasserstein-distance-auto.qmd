@@ -4,9 +4,9 @@
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
 
 Take the models of the Auto data from the [car model](#exm-random-experiment) example.
-Let $p$ be the [distribution](#def-distribution) of the fuel economy of an American model picked [at random](#def-random-choice),
+Let $p$ be the [distribution](#def-distribution) of the fuel economy $X$ of an American model picked [at random](#def-random-choice),
 in miles per gallon,
-and let $q$ be the same for a Japanese model.
+and let $q$ be the distribution of the fuel economy $Y$ of a Japanese model.
 The [Wasserstein distance](#def-wasserstein-distance) $\wassdistf{1}{p}{q}$ is the [area between the two CDFs](#thm-wasserstein-distance-cdf).
 Both CDFs are constant between two neighboring values in the data,
 so the area is a [sum](@mds:def-summation) of rectangles:
@@ -176,9 +176,10 @@ stopifnot(
 ```
 
 @fig-wasserstein-distance-auto shows that the American [CDF](#def-cdf) is never below the Japanese one.
-The area therefore equals [the difference of the two expectations](#exr-wasserstein-distance-ordered-cdfs).
-Every [coupling](#def-coupling) of an American and a Japanese model
-has an [expected](#def-expectation) difference in fuel economy of at least `{r} round(area, 1)` miles per gallon,
-and some coupling attains this value.
+[The Wasserstein distance is therefore the difference of the means](#cor-wasserstein-distance-ordered-cdfs).
+Every [coupling](#def-coupling) of an American and a Japanese model has the same [expected](#def-expectation) difference $\E{Y - X}$.
+The expected [absolute difference](@mds:def-unsigned-difference) $\E{\abs{X - Y}}$ depends on the coupling,
+and its smallest value is the Wasserstein distance,
+about `{r} round(area, 1)` miles per gallon.
 
 :::

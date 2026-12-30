@@ -1,0 +1,42 @@
+::: {#cor-wasserstein-distance-ordered-cdfs}
+#### The Wasserstein distance is the difference of the means if one CDF is never below the other
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
+
+Let $X$ and $Y$ be two [random variables](#def-random-variable)
+whose [absolute values](@mds:def-absolute-value) have finite means ($\E{\abs{X}} < \infty$ and $\E{\abs{Y}} < \infty$). <!-- check-term-links: allow: "finite" here describes a number, not a set -->
+Let $p$ and $q$ be their [distributions](#def-distribution),
+and let $F$ and $G$ be their [CDFs](#def-cdf).
+Suppose the CDF $F$ is never below the CDF $G$, so that $F(t) \ge G(t)$ for every $t$.
+Then @thm-wasserstein-distance-cdf gives:
+
+$$
+\wassdistf{1}{p}{q} = \E{Y} - \E{X}
+$$ {#eq-wasserstein-distance-ordered-means}
+
+:::
+
+::: proof
+
+The solution to @exr-wasserstein-distance-ordered-cdfs calculates the area.
+A second way uses the [coupling](#def-coupling) in the proof of @thm-wasserstein-distance-cdf.
+There, $X = \inf \setbuild{s}{F(s) \ge U}$ and $Y = \inf \setbuild{s}{G(s) \ge U}$ for the same $U$.
+Since $F(s) \ge G(s)$,
+every $s$ with $G(s) \ge U$ also has $F(s) \ge U$.
+The set for $X$ therefore contains the set for $Y$,
+so its [infimum](@mds:def-infimum) is no larger: $X \le Y$.
+This coupling attains the [Wasserstein distance](#def-wasserstein-distance):
+
+$$
+\ba
+\wassdistf{1}{p}{q}
+&= \E{\abs{X - Y}}
+&& \text{(attained)} \\
+&= \E{Y - X}
+&& \text{(} X \le Y \text{)} \\
+&= \E{Y} - \E{X}
+&& \text{(linearity)}
+\ea
+$$ {#eq-wasserstein-distance-ordered-coupling}
+
+:::
