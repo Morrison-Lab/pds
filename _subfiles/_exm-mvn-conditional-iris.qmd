@@ -68,7 +68,8 @@ same_covariances <- all.equal(
 stopifnot(
   same_covariances,
   nrow(flowers) == 50,
-  length(narrow_lengths) == 6
+  length(narrow_lengths) == 6,
+  inside_count == 49
 )
 ```
 
@@ -121,7 +122,7 @@ because the conditional variance does not depend on $x_1$.
 #| fig-alt: >-
 #|   Fifty dots of sepal length against sepal width, rising to the right.
 #|   A straight line rises through them,
-#|   from about 4.2 cm at width 2.3 to about 5.7 cm at width 4.4.
+#|   from about 4.2 cm at width 2.2 to about 5.7 cm at width 4.5.
 #|   A shaded band of constant height follows the line
 #|   and holds all but one of the dots.
 import matplotlib.pyplot as plt
@@ -161,7 +162,7 @@ plt.show()
 #| fig-alt: >-
 #|   Fifty dots of sepal length against sepal width, rising to the right.
 #|   A straight line rises through them,
-#|   from about 4.2 cm at width 2.3 to about 5.7 cm at width 4.4.
+#|   from about 4.2 cm at width 2.2 to about 5.7 cm at width 4.5.
 #|   A shaded band of constant height follows the line
 #|   and holds all but one of the dots.
 shared <- covariances["sepal_width", "sepal_length"]
