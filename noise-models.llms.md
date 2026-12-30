@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 19:39:41 (PST)
+Last modified: 2026-12-30 08:13:34 (PST)
 
 An [outcome](loss-risk.llms.md#def-outcome) differs from its [conditional mean](conditional-expectation.llms.md#def-cond-expectation) by its [noise](variance-covariance.llms.md#rem-conditional-marginal-noise).
 
