@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 13:46:39 (PST)
+Last modified: 2026-12-30 14:10:11 (PST)
 
 # 1 Couplings
 
@@ -375,6 +375,217 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 > > [![Two rising step functions against t. The CDF of p steps to 0.5 at 0, 0.75 at 1, and 1 at 2. The CDF of q steps to 0.25 at 0, 0.5 at 1, and 1 at 2. The gaps between them on 0 to 1 and on 1 to 2 are shaded.](wasserstein-distance_files/figure-html/fig-wasserstein-distance-cdf-1.png)](wasserstein-distance_files/figure-html/fig-wasserstein-distance-cdf-1.png "Figure 3: The CDFs of two distributions on 0, 1, and 2. The two shaded rectangles have area 1/4 each, and their total area, 1/2, is the Wasserstein distance.")
 > >
 > > Figure 3: The CDFs of two distributions on 0, 1, and 2. The two shaded rectangles have area 1/4 each, and their total area, 1/2, is the Wasserstein distance.
+
+> **NOTE:**
+>
+> **Exercise 3 (Wasserstein distance when one CDF is never below the other)**
+>
+> Let $X$, $Y$, $p$, $q$, $F$, and $G$ be as in [Theorem 2](#thm-wasserstein-distance-cdf). Let $F(t) \ge G(t)$ for every $t$.
+>
+> Show that the [Wasserstein distance](#def-wasserstein-distance) is the difference of the [expectations](expectation.llms.md#def-expectation), ${W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$.
+
+> **NOTE:**
+>
+> *Solution 3*.
+>
+> Let ${\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) that $X \le t$. For two numbers $x \le y$, the difference ${\mathbb{1}\mathopen{}\left(x \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(y \le t\right)\mathclose{}}$ is 1 for $t$ in $[x, y)$ and 0 elsewhere. For $y < x$, it is $-1$ for $t$ in $[y, x)$ and 0 elsewhere. In both cases:
+>
+> $$\int_{\mathbb{R}} \mathopen{}\left({\mathbb{1}\mathopen{}\left(x \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(y \le t\right)\mathclose{}}\right)\mathclose{} \, dt = y - x
+> \tag{12}$$
+>
+> Take any [coupling](#def-coupling) of $p$ and $q$, and let $D_t = {\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}$. An indicator’s [expectation](expectation.llms.md#def-expectation) is a [probability](probability-basics.llms.md#def-probability), so the [CDFs](cumulative-distributions.llms.md#def-cdf) satisfy:
+>
+> $$F(t) - G(t) = {\mathbb{E}\mathopen{}\left[D_t\right]\mathclose{}}
+> \tag{13}$$
+>
+> Since $\mathopen{}\left|X - Y\right|\mathclose{} \le \mathopen{}\left|X\right|\mathclose{} + \mathopen{}\left|Y\right|\mathclose{}$, and $\mathopen{}\left|X\right|\mathclose{}$ and $\mathopen{}\left|Y\right|\mathclose{}$ have finite means, ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}} < \infty$. So [Theorem: Fubini–Tonelli theorem, measure-theoretic form](fubini-tonelli.llms.md#thm-fubini-tonelli-measure) lets the expectation and the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) trade places. Start from [Theorem 2](#thm-wasserstein-distance-cdf):
+>
+> $$\begin{aligned}
+> &{W_{1}\mathopen{}\left(p, q\right)\mathclose{}} \\
+> &\;= \int_{\mathbb{R}} \mathopen{}\left|F(t) - G(t)\right|\mathclose{} \, dt
+> && \text{(area)} \\
+> &\;= \int_{\mathbb{R}} \mathopen{}\left(F(t) - G(t)\right)\mathclose{} \, dt
+> && \text{(} F \ge G \text{)} \\
+> &\;= \int_{\mathbb{R}} {\mathbb{E}\mathopen{}\left[D_t\right]\mathclose{}} \, dt
+> && \text{(}\href{#eq-wasserstein-distance-ordered-difference}{\text{Equation~13}}\text{)} \\
+> &\;= {\mathbb{E}\mathopen{}\left[\int_{\mathbb{R}} D_t \, dt\right]\mathclose{}}
+> && \text{(swap)} \\
+> &\;= {\mathbb{E}\mathopen{}\left[Y - X\right]\mathclose{}}
+> && \text{(}\href{#eq-wasserstein-distance-ordered-indicators}{\text{Equation~12}}\text{)} \\
+> &\;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
+> && \text{(linearity)}
+> \end{aligned}
+> \tag{14}$$
+
+> **NOTE:**
+>
+> **Corollary 1 (The Wasserstein distance is the difference of the means if one CDF is never below the other)**
+>
+> Let $X$ and $Y$ be two [random variables](random-variables.llms.md#def-random-variable) whose [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) have finite means (${\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} < \infty$ and ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$). Let $p$ and $q$ be their [distributions](random-variables.llms.md#def-distribution), and let $F$ and $G$ be their [CDFs](cumulative-distributions.llms.md#def-cdf). Suppose the CDF $F$ is never below the CDF $G$, so that $F(t) \ge G(t)$ for every $t$. Then [Theorem 2](#thm-wasserstein-distance-cdf) gives:
+>
+> $${W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
+> \tag{15}$$
+
+> **NOTE:**
+>
+> *Proof*. The solution to [Exercise 3](#exr-wasserstein-distance-ordered-cdfs) calculates the area. A second way uses the [coupling](#def-coupling) in the proof of [Theorem 2](#thm-wasserstein-distance-cdf). There, $X = \inf {{\mathopen{}\left\{s : F(s) \ge U\right\}\mathclose{}}}$ and $Y = \inf {{\mathopen{}\left\{s : G(s) \ge U\right\}\mathclose{}}}$ for the same $U$. Since $F(s) \ge G(s)$, every $s$ with $G(s) \ge U$ also has $F(s) \ge U$. The set for $X$ therefore contains the set for $Y$, so its [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) is no larger: $X \le Y$. This coupling attains the [Wasserstein distance](#def-wasserstein-distance):
+>
+> $$\begin{aligned}
+> {W_{1}\mathopen{}\left(p, q\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}}
+> && \text{(attained)} \\
+> &= {\mathbb{E}\mathopen{}\left[Y - X\right]\mathclose{}}
+> && \text{(} X \le Y \text{)} \\
+> &= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
+> && \text{(linearity)}
+> \end{aligned}
+> \tag{16}$$
+
+> **NOTE:**
+>
+> **Example 5 (Wasserstein distance between the fuel economies of American and Japanese car models)**
+>
+> Take the models in `data/auto.csv`, the data of the [car model](probability-basics.llms.md#exm-random-experiment) example. Let $p$ be the [distribution](random-variables.llms.md#def-distribution) of the fuel economy $X$ of an American model picked [at random](probability-basics.llms.md#def-random-choice), in miles per gallon, and let $q$ be the distribution of the fuel economy $Y$ of a Japanese model. The [Wasserstein distance](#def-wasserstein-distance) ${W_{1}\mathopen{}\left(p, q\right)\mathclose{}}$ is the [area between the two CDFs](#thm-wasserstein-distance-cdf). Both CDFs are constant between two neighboring values in the data, so the area is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of rectangles:
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import numpy as np
+> import pandas as pd
+>
+> auto = pd.read_csv("data/auto.csv")
+> american = auto.loc[auto["origin"] == 1, "mpg"]
+> japanese = auto.loc[auto["origin"] == 3, "mpg"]
+>
+> values = np.unique(auto["mpg"])
+> american_cdf = np.array([(american <= t).mean() for t in values])
+> japanese_cdf = np.array([(japanese <= t).mean() for t in values])
+>
+> widths = np.diff(values)
+> heights = american_cdf - japanese_cdf
+> rectangles = widths * np.abs(heights[:-1])
+> area = rectangles.sum()
+> mean_difference = japanese.mean() - american.mean()
+> print(f"area: {area:.2f}")
+> #> area: 10.42
+> print(f"difference of the means: {mean_difference:.2f}")
+> #> difference of the means: 10.42
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+> american <- auto$mpg[auto$origin == 1]
+> japanese <- auto$mpg[auto$origin == 3]
+>
+> american_cdf <- stats::ecdf(american)
+> japanese_cdf <- stats::ecdf(japanese)
+> rectangles <- auto |>
+>   dplyr::distinct(mpg) |>
+>   dplyr::arrange(mpg) |>
+>   dplyr::mutate(
+>     next_mpg = dplyr::lead(mpg),
+>     american = american_cdf(mpg),
+>     japanese = japanese_cdf(mpg),
+>     height = american - japanese
+>   ) |>
+>   tidyr::drop_na()
+> area <- with(rectangles, sum((next_mpg - mpg) * abs(height)))
+> mean_difference <- mean(japanese) - mean(american)
+> c(area = area, `difference of the means` = mean_difference) |>
+>   round(2)
+> #>                    area difference of the means 
+> #>                   10.42                   10.42
+> ```
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > starts = values[:-1]
+> > ends = values[1:]
+> > american_steps = american_cdf[:-1]
+> > japanese_steps = japanese_cdf[:-1]
+> >
+> > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> > shading = ax.fill_between(
+> >     values, japanese_cdf, american_cdf, step="post", color="0.85"
+> > )
+> > american_lines = ax.hlines(
+> >     american_steps, starts, ends, colors="#0072B2", label="American"
+> > )
+> > japanese_lines = ax.hlines(
+> >     japanese_steps, starts, ends, colors="#D55E00", label="Japanese"
+> > )
+> > ax.set_xlabel("fuel economy t (miles per gallon)")
+> > ax.set_ylabel("fraction of models at or below t")
+> > legend = ax.legend(title="origin")
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > origin_colors <- c(American = "#0072B2", Japanese = "#D55E00")
+> > cdf_pieces <- rectangles |>
+> >   dplyr::rename(
+> >     `fuel economy t (miles per gallon)` = mpg,
+> >     American = american,
+> >     Japanese = japanese
+> >   ) |>
+> >   tidyr::pivot_longer(
+> >     American:Japanese,
+> >     names_to = "origin",
+> >     values_to = "fraction of models at or below t"
+> >   )
+> > piece_aes <- ggplot2::aes(
+> >   x = `fuel economy t (miles per gallon)`,
+> >   xend = next_mpg,
+> >   y = `fraction of models at or below t`,
+> >   yend = `fraction of models at or below t`,
+> >   colour = origin
+> > )
+> > gap_aes <- ggplot2::aes(
+> >   xmin = mpg,
+> >   xmax = next_mpg,
+> >   ymin = japanese,
+> >   ymax = american
+> > )
+> >
+> > cdf_pieces |>
+> >   ggplot2::ggplot() +
+> >   piece_aes +
+> >   ggplot2::geom_rect(
+> >     gap_aes,
+> >     data = rectangles,
+> >     fill = "gray85",
+> >     colour = "gray85",
+> >     inherit.aes = FALSE
+> >   ) +
+> >   ggplot2::geom_segment(linewidth = 0.8) +
+> >   ggplot2::scale_colour_manual(values = origin_colors) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > ## Python
+> >
+> > [![Two rising step functions against fuel economy, from 9 to about 47 miles per gallon. The American one is to the left of the Japanese one and never below it. The region between them is shaded.](wasserstein-distance_files/figure-html/wasserstein-distance-auto-py-1.png)](wasserstein-distance_files/figure-html/wasserstein-distance-auto-py-1.png "Figure 4: CDFs of the fuel economy of an American and of a Japanese model. The shaded area is the Wasserstein distance.")
+> >
+> > ## R
+> >
+> > [![Two rising step functions against fuel economy, from 9 to about 47 miles per gallon. The American one is to the left of the Japanese one and never below it. The region between them is shaded.](wasserstein-distance_files/figure-html/wasserstein-distance-auto-r-3.png)](wasserstein-distance_files/figure-html/wasserstein-distance-auto-r-3.png "Figure 4: CDFs of the fuel economy of an American and of a Japanese model. The shaded area is the Wasserstein distance.")
+> >
+> > Figure 4: [CDFs](cumulative-distributions.llms.md#def-cdf) of the fuel economy of an American and of a Japanese model. The shaded area is the [Wasserstein distance](#def-wasserstein-distance).
+>
+> [Figure 4](#fig-wasserstein-distance-auto) shows that the American [CDF](cumulative-distributions.llms.md#def-cdf) is never below the Japanese one. [The Wasserstein distance is therefore the difference of the means](#cor-wasserstein-distance-ordered-cdfs). Every [coupling](#def-coupling) of an American and a Japanese model has the same [expected](expectation.llms.md#def-expectation) difference ${\mathbb{E}\mathopen{}\left[Y - X\right]\mathclose{}}$. The expected [absolute difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-unsigned-difference) ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}}$ depends on the coupling, and its smallest value is the Wasserstein distance, about 10.4 miles per gallon.
 
 > **NOTE:**
 >

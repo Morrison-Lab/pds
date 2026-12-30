@@ -4392,6 +4392,16 @@
    "position": 5
   },
   {
+   "id": "pds/wasserstein-distance#cor-wasserstein-distance-ordered-cdfs",
+   "site": "pds",
+   "page": "wasserstein-distance",
+   "div": "cor-wasserstein-distance-ordered-cdfs",
+   "kind": "cor",
+   "title": "The Wasserstein distance is the difference of the means if one CDF is never below the other",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "pds/wasserstein-distance#def-coupling",
    "site": "pds",
    "page": "wasserstein-distance",
@@ -8856,6 +8866,18 @@
   [
    "pds/variance-covariance#thm-variance-shift",
    "pds/variance-covariance#def-variance"
+  ],
+  [
+   "pds/wasserstein-distance#cor-wasserstein-distance-ordered-cdfs",
+   "pds/wasserstein-distance#def-coupling"
+  ],
+  [
+   "pds/wasserstein-distance#cor-wasserstein-distance-ordered-cdfs",
+   "pds/wasserstein-distance#def-wasserstein-distance"
+  ],
+  [
+   "pds/wasserstein-distance#cor-wasserstein-distance-ordered-cdfs",
+   "pds/wasserstein-distance#thm-wasserstein-distance-cdf"
   ],
   [
    "pds/wasserstein-distance#def-wasserstein-distance",
