@@ -24,8 +24,8 @@ The code looks up that value for three of the models:
 import pandas as pd
 
 auto = pd.read_csv("data/auto.csv")
-names = ["pontiac grand prix", "ford mustang gl", "vw pickup"]
-picked = auto.loc[auto["name"].isin(names), ["name", "weight", "mpg"]]
+model_names = ["pontiac grand prix", "ford mustang gl", "vw pickup"]
+picked = auto.loc[auto["name"].isin(model_names), ["name", "weight", "mpg"]]
 picked
 ```
 
@@ -34,9 +34,9 @@ picked
 ```{r}
 #| code-fold: show
 auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
-names <- c("pontiac grand prix", "ford mustang gl", "vw pickup")
+model_names <- c("pontiac grand prix", "ford mustang gl", "vw pickup")
 picked <- auto |>
-  dplyr::filter(name %in% names) |>
+  dplyr::filter(name %in% model_names) |>
   dplyr::select(name, weight, mpg)
 picked
 ```
@@ -79,8 +79,8 @@ heavier models tend to go fewer miles on a gallon.
 #| fig-alt: >-
 #|   Scatter plot of miles per gallon against weight in pounds.
 #|   The points fall along a band that curves downward,
-#|   from about 40 miles per gallon near 2,000 pounds
-#|   to about 13 miles per gallon near 4,500 pounds.
+#|   from about 32 miles per gallon near 2,000 pounds
+#|   to about 14 miles per gallon near 4,500 pounds.
 #|   Three points are marked: the VW pickup at the top left,
 #|   the Ford Mustang GL in the middle,
 #|   and the Pontiac Grand Prix at the lower right.
@@ -113,8 +113,8 @@ plt.show()
 #| fig-alt: >-
 #|   Scatter plot of miles per gallon against weight in pounds.
 #|   The points fall along a band that curves downward,
-#|   from about 40 miles per gallon near 2,000 pounds
-#|   to about 13 miles per gallon near 4,500 pounds.
+#|   from about 32 miles per gallon near 2,000 pounds
+#|   to about 14 miles per gallon near 4,500 pounds.
 #|   Three points are marked: the VW pickup at the top left,
 #|   the Ford Mustang GL in the middle,
 #|   and the Pontiac Grand Prix at the lower right.
