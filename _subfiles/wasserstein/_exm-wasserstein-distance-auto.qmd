@@ -1,0 +1,184 @@
+::: {#exm-wasserstein-distance-auto}
+#### Wasserstein distance between the fuel economies of American and Japanese car models
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
+
+Take the models of the Auto data from the [car model](#exm-random-experiment) example.
+Let $p$ be the [distribution](#def-distribution) of the fuel economy of an American model picked [at random](#def-random-choice),
+in miles per gallon,
+and let $q$ be the same for a Japanese model.
+The [Wasserstein distance](#def-wasserstein-distance) $\wassdistf{1}{p}{q}$ is the [area between the two CDFs](#thm-wasserstein-distance-cdf).
+Both CDFs are constant between two neighboring values in the data,
+so the area is a [sum](@mds:def-summation) of rectangles:
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import numpy as np
+import pandas as pd
+
+auto = pd.read_csv("data/auto.csv")
+american = auto.loc[auto["origin"] == 1, "mpg"]
+japanese = auto.loc[auto["origin"] == 3, "mpg"]
+
+values = np.unique(auto["mpg"])
+american_cdf = np.array([(american <= t).mean() for t in values])
+japanese_cdf = np.array([(japanese <= t).mean() for t in values])
+
+widths = np.diff(values)
+heights = american_cdf - japanese_cdf
+rectangles = widths * np.abs(heights[:-1])
+area = rectangles.sum()
+mean_difference = japanese.mean() - american.mean()
+print(f"area: {area:.2f}")
+print(f"difference of the means: {mean_difference:.2f}")
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+american <- auto$mpg[auto$origin == 1]
+japanese <- auto$mpg[auto$origin == 3]
+
+american_cdf <- stats::ecdf(american)
+japanese_cdf <- stats::ecdf(japanese)
+rectangles <- auto |>
+  dplyr::distinct(mpg) |>
+  dplyr::arrange(mpg) |>
+  dplyr::mutate(
+    next_mpg = dplyr::lead(mpg),
+    american = american_cdf(mpg),
+    japanese = japanese_cdf(mpg),
+    height = american - japanese
+  ) |>
+  tidyr::drop_na()
+area <- with(rectangles, sum((next_mpg - mpg) * abs(height)))
+mean_difference <- mean(japanese) - mean(american)
+c(area = area, `difference of the means` = mean_difference) |>
+  round(2)
+```
+
+:::
+
+::: {#fig-wasserstein-distance-auto}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: wasserstein-distance-auto-py
+#| code-fold: true
+#| fig-alt: >-
+#|   Two rising step functions against fuel economy,
+#|   from 9 to about 47 miles per gallon.
+#|   The American one is to the left of the Japanese one and never below it.
+#|   The region between them is shaded.
+import matplotlib.pyplot as plt
+
+starts = values[:-1]
+ends = values[1:]
+american_steps = american_cdf[:-1]
+japanese_steps = japanese_cdf[:-1]
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+shading = ax.fill_between(
+    values, japanese_cdf, american_cdf, step="post", color="0.85"
+)
+american_lines = ax.hlines(
+    american_steps, starts, ends, colors="#0072B2", label="American"
+)
+japanese_lines = ax.hlines(
+    japanese_steps, starts, ends, colors="#D55E00", label="Japanese"
+)
+ax.set_xlabel("fuel economy t (miles per gallon)")
+ax.set_ylabel("fraction of models at or below t")
+legend = ax.legend(title="origin")
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: wasserstein-distance-auto-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Two rising step functions against fuel economy,
+#|   from 9 to about 47 miles per gallon.
+#|   The American one is to the left of the Japanese one and never below it.
+#|   The region between them is shaded.
+origin_colors <- c(American = "#0072B2", Japanese = "#D55E00")
+cdf_pieces <- rectangles |>
+  dplyr::rename(
+    `fuel economy t (miles per gallon)` = mpg,
+    American = american,
+    Japanese = japanese
+  ) |>
+  tidyr::pivot_longer(
+    American:Japanese,
+    names_to = "origin",
+    values_to = "fraction of models at or below t"
+  )
+piece_aes <- ggplot2::aes(
+  x = `fuel economy t (miles per gallon)`,
+  xend = next_mpg,
+  y = `fraction of models at or below t`,
+  yend = `fraction of models at or below t`,
+  colour = origin
+)
+gap_aes <- ggplot2::aes(
+  xmin = mpg,
+  xmax = next_mpg,
+  ymin = japanese,
+  ymax = american
+)
+
+cdf_pieces |>
+  ggplot2::ggplot() +
+  piece_aes +
+  ggplot2::geom_rect(
+    gap_aes,
+    data = rectangles,
+    fill = "gray85",
+    colour = "gray85",
+    inherit.aes = FALSE
+  ) +
+  ggplot2::geom_segment(linewidth = 0.8) +
+  ggplot2::scale_colour_manual(values = origin_colors) +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+[CDFs](#def-cdf) of the fuel economy of an American and of a Japanese model.
+The shaded area is the [Wasserstein distance](#def-wasserstein-distance).
+
+:::
+
+```{r}
+#| include: false
+# The claims the prose makes: both languages agree,
+# and the American CDF is never below the Japanese one.
+python_gap <- abs(area - reticulate::py$area)
+mean_gap <- abs(area - mean_difference)
+stopifnot(
+  python_gap < 1e-9,
+  mean_gap < 1e-9,
+  rectangles$height >= 0
+)
+```
+
+@fig-wasserstein-distance-auto shows that the American [CDF](#def-cdf) is never below the Japanese one.
+The area therefore equals [the difference of the two expectations](#exr-wasserstein-distance-ordered-cdfs).
+Every [coupling](#def-coupling) of an American and a Japanese model
+has an [expected](#def-expectation) difference in fuel economy of at least `{r} round(area, 1)` miles per gallon,
+and some coupling attains this value.
+
+:::

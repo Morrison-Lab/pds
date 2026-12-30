@@ -1,5 +1,7 @@
 ---
 title: "Couplings and the Wasserstein Distance"
+resources:
+  - data/auto.csv
 format:
   html: default
   revealjs:
@@ -11,6 +13,12 @@ format:
 ---
 
 {{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+python_packages <- c("numpy", "pandas", "matplotlib")
+reticulate::py_require(python_packages)
+```
 
 # Couplings {#sec-couplings}
 
