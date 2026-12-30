@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 09:34:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 10:15:25 (PST)</p>
 </section><section id="sec-couplings" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Couplings</h2>
 
@@ -775,7 +775,7 @@ F(t) - G(t) = {\mathbb{E}\mathopen{}\left[D_t\right]\mathclose{}}
 </section><section class="slide level2"><div id="exm-wasserstein-distance-auto" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Wasserstein distance between the fuel economies of American and Japanese car models)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
-<p>Take the models of the Auto data from the <a href="probability-basics.html#exm-random-experiment">car model</a> example. Let <span class="math inline">\(p\)</span> be the <a href="random-variables.html#def-distribution">distribution</a> of the fuel economy <span class="math inline">\(X\)</span> of an American model picked <a href="probability-basics.html#def-random-choice">at random</a>, in miles per gallon, and let <span class="math inline">\(q\)</span> be the distribution of the fuel economy <span class="math inline">\(Y\)</span> of a Japanese model. The <a href="#/def-wasserstein-distance">Wasserstein distance</a> <span class="math inline">\({W_{1}\mathopen{}\left(p, q\right)\mathclose{}}\)</span> is the <a href="#/thm-wasserstein-distance-cdf">area between the two CDFs</a>. Both CDFs are constant between two neighboring values in the data, so the area is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of rectangles:</p>
+<p>Take the models in <code>data/auto.csv</code>, the data of the <a href="probability-basics.html#exm-random-experiment">car model</a> example. Let <span class="math inline">\(p\)</span> be the <a href="random-variables.html#def-distribution">distribution</a> of the fuel economy <span class="math inline">\(X\)</span> of an American model picked <a href="probability-basics.html#def-random-choice">at random</a>, in miles per gallon, and let <span class="math inline">\(q\)</span> be the distribution of the fuel economy <span class="math inline">\(Y\)</span> of a Japanese model. The <a href="#/def-wasserstein-distance">Wasserstein distance</a> <span class="math inline">\({W_{1}\mathopen{}\left(p, q\right)\mathclose{}}\)</span> is the <a href="#/thm-wasserstein-distance-cdf">area between the two CDFs</a>. Both CDFs are constant between two neighboring values in the data, so the area is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of rectangles:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Python</a></li>

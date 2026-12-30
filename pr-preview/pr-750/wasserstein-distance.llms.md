@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:34:23 (PST)
+Last modified: 2026-12-30 10:15:25 (PST)
 
 # 1 Couplings
 
@@ -445,7 +445,7 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 >
 > **Example 5 (Wasserstein distance between the fuel economies of American and Japanese car models)**
 >
-> Take the models of the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example. Let $p$ be the [distribution](random-variables.llms.md#def-distribution) of the fuel economy $X$ of an American model picked [at random](probability-basics.llms.md#def-random-choice), in miles per gallon, and let $q$ be the distribution of the fuel economy $Y$ of a Japanese model. The [Wasserstein distance](#def-wasserstein-distance) ${W_{1}\mathopen{}\left(p, q\right)\mathclose{}}$ is the [area between the two CDFs](#thm-wasserstein-distance-cdf). Both CDFs are constant between two neighboring values in the data, so the area is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of rectangles:
+> Take the models in `data/auto.csv`, the data of the [car model](probability-basics.llms.md#exm-random-experiment) example. Let $p$ be the [distribution](random-variables.llms.md#def-distribution) of the fuel economy $X$ of an American model picked [at random](probability-basics.llms.md#def-random-choice), in miles per gallon, and let $q$ be the distribution of the fuel economy $Y$ of a Japanese model. The [Wasserstein distance](#def-wasserstein-distance) ${W_{1}\mathopen{}\left(p, q\right)\mathclose{}}$ is the [area between the two CDFs](#thm-wasserstein-distance-cdf). Both CDFs are constant between two neighboring values in the data, so the area is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of rectangles:
 >
 > ## Python
 >
