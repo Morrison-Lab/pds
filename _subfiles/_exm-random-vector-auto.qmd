@@ -1,0 +1,145 @@
+:::{#exm-random-vector-auto}
+#### The weight and fuel economy of one car model
+
+Pick one of the models of the Auto data from the [car model](#exm-random-experiment) example [at random](#def-random-choice).
+Let $\Rvar_1$ be how many pounds it weighs,
+and let $\Rvar_2$ be how many miles it goes on a gallon.
+Both are [random variables](#def-random-variable) on one [sample space](#def-sample-space),
+the [set](@mcs:def-set) of car models.
+Stacking them gives a [random vector](#def-random-vector) of length $2$:
+
+$$
+\vX = \pmat{\Rvar_1 \\ \Rvar_2}
+$$ {#eq-exm-random-vector-auto}
+
+Each model gives one value of $\vX$.
+The code looks up that value for three of the models:
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import pandas as pd
+
+auto = pd.read_csv("data/auto.csv")
+model_names = ["pontiac grand prix", "ford mustang gl", "vw pickup"]
+picked = auto.loc[auto["name"].isin(model_names), ["name", "weight", "mpg"]]
+picked
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+model_names <- c("pontiac grand prix", "ford mustang gl", "vw pickup")
+picked <- auto |>
+  dplyr::filter(name %in% model_names) |>
+  dplyr::select(name, weight, mpg)
+picked
+```
+
+:::
+
+```{r}
+#| include: false
+# The values that the prose names, and the claim that both languages agree.
+entries <- c("name", "weight", "mpg")
+same_values <- picked |>
+  dplyr::inner_join(
+    reticulate::py$picked,
+    by = entries,
+    relationship = "one-to-one"
+  )
+stopifnot(nrow(picked) == 3, nrow(same_values) == 3)
+pickup <- dplyr::filter(picked, name == "vw pickup")
+model_count <- nrow(auto)
+```
+
+If the pick is the VW pickup,
+the value of $\vX$ is the [column vector](@lads:def-column-vector) with entries `{r} pickup$weight` and `{r} pickup$mpg`.
+@fig-random-vector-auto plots the value of $\vX$ for each of the `{r} model_count` models.
+The picked model sets both entries at once.
+The values fall along a band that curves downward:
+heavier models tend to go fewer miles on a gallon.
+
+::: {#fig-random-vector-auto}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: random-vector-auto-py
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: >-
+#|   Scatter plot of miles per gallon against weight in pounds.
+#|   The points fall along a band that curves downward,
+#|   from about 32 miles per gallon near 2,000 pounds
+#|   to about 14 miles per gallon near 4,500 pounds.
+#|   Three points are marked: the VW pickup at the top left,
+#|   the Ford Mustang GL in the middle,
+#|   and the Pontiac Grand Prix at the lower right.
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+all_models = ax.scatter(
+    auto["weight"], auto["mpg"], color="#56B4E9", alpha=0.5, s=16
+)
+marked = ax.scatter(
+    picked["weight"], picked["mpg"], color="#D55E00", s=40
+)
+for name, weight, mpg in picked.itertuples(index=False):
+    label = ax.annotate(
+        name, (weight, mpg), xytext=(0, 8),
+        textcoords="offset points", ha="center",
+    )
+x_label = ax.set_xlabel("weight (pounds)")
+y_label = ax.set_ylabel("fuel economy (miles per gallon)")
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: random-vector-auto-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: >-
+#|   Scatter plot of miles per gallon against weight in pounds.
+#|   The points fall along a band that curves downward,
+#|   from about 32 miles per gallon near 2,000 pounds
+#|   to about 14 miles per gallon near 4,500 pounds.
+#|   Three points are marked: the VW pickup at the top left,
+#|   the Ford Mustang GL in the middle,
+#|   and the Pontiac Grand Prix at the lower right.
+weight_label <- "weight (pounds)"
+economy_label <- "fuel economy (miles per gallon)"
+auto |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = weight, y = mpg) +
+  ggplot2::geom_point(color = "#56B4E9", alpha = 0.5) +
+  ggplot2::geom_point(data = picked, color = "#D55E00", size = 2.5) +
+  ggplot2::geom_text(
+    data = picked,
+    ggplot2::aes(label = name),
+    vjust = -0.9
+  ) +
+  ggplot2::xlab(weight_label) +
+  ggplot2::ylab(economy_label) +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+The value of the [random vector](#def-random-vector) for each car model of the Auto data.
+The three models that the code looks up are orange.
+
+:::
+
+:::
