@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 19:46:36 (PST)
+Last modified: 2026-12-29 20:23:56 (PST)
 
 # 1 Definition and density
 
@@ -553,11 +553,11 @@ Last modified: 2026-12-29 19:46:36 (PST)
 > >
 > > ## Python
 > >
-> > [![Fifty dots of sepal length against sepal width, rising to the right. A straight line rises through them, from about 4.2 cm at width 2.3 to about 5.7 cm at width 4.4. A shaded band of constant height follows the line and holds all but one of the dots.](multivariate-gaussian_files/figure-html/unnamed-chunk-10-1.png)](multivariate-gaussian_files/figure-html/unnamed-chunk-10-1.png "Figure 3: The sepals of 50 Iris setosa flowers (dots, some on top of each other). The line is the conditional mean under the Gaussian model. The band reaches 2 \cdot 0.24 cm to each side.")
+> > [![Fifty dots of sepal length against sepal width, rising to the right. A straight line rises through them, from about 4.2 cm at width 2.2 to about 5.7 cm at width 4.5. A shaded band of constant height follows the line and holds all but one of the dots.](multivariate-gaussian_files/figure-html/unnamed-chunk-10-1.png)](multivariate-gaussian_files/figure-html/unnamed-chunk-10-1.png "Figure 3: The sepals of 50 Iris setosa flowers (dots, some on top of each other). The line is the conditional mean under the Gaussian model. The band reaches 2 \cdot 0.24 cm to each side.")
 > >
 > > ## R
 > >
-> > [![Fifty dots of sepal length against sepal width, rising to the right. A straight line rises through them, from about 4.2 cm at width 2.3 to about 5.7 cm at width 4.4. A shaded band of constant height follows the line and holds all but one of the dots.](multivariate-gaussian_files/figure-html/unnamed-chunk-11-3.png)](multivariate-gaussian_files/figure-html/unnamed-chunk-11-3.png "Figure 3: The sepals of 50 Iris setosa flowers (dots, some on top of each other). The line is the conditional mean under the Gaussian model. The band reaches 2 \cdot 0.24 cm to each side.")
+> > [![Fifty dots of sepal length against sepal width, rising to the right. A straight line rises through them, from about 4.2 cm at width 2.2 to about 5.7 cm at width 4.5. A shaded band of constant height follows the line and holds all but one of the dots.](multivariate-gaussian_files/figure-html/unnamed-chunk-11-3.png)](multivariate-gaussian_files/figure-html/unnamed-chunk-11-3.png "Figure 3: The sepals of 50 Iris setosa flowers (dots, some on top of each other). The line is the conditional mean under the Gaussian model. The band reaches 2 \cdot 0.24 cm to each side.")
 > >
 > > Figure 3: The sepals of 50 *Iris setosa* flowers (dots, some on top of each other). The line is the [conditional mean](conditional-expectation.llms.md#def-cond-expectation) under the [Gaussian](#def-mvn) model. The band reaches $2 \cdot 0.24$ cm to each side.
 
