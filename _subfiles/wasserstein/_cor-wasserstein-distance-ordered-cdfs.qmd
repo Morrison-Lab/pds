@@ -7,7 +7,8 @@ Let $X$ and $Y$ be two [random variables](#def-random-variable)
 whose [absolute values](@mds:def-absolute-value) have finite means ($\E{\abs{X}} < \infty$ and $\E{\abs{Y}} < \infty$). <!-- check-term-links: allow: "finite" here describes a number, not a set -->
 Let $p$ and $q$ be their [distributions](#def-distribution),
 and let $F$ and $G$ be their [CDFs](#def-cdf).
-Suppose the CDF $F$ is never below the CDF $G$, so that $F(t) \ge G(t)$ for every $t$.
+Suppose the CDF $F$ is never below the CDF $G$,
+so that $F(t) \ge G(t)$ for every $t$.
 Then @thm-wasserstein-distance-cdf gives:
 
 $$

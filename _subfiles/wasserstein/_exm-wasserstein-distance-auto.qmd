@@ -3,7 +3,8 @@
 
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
 
-Take the models of the Auto data from the [car model](#exm-random-experiment) example.
+Take the models in `data/auto.csv`,
+the data of the [car model](#exm-random-experiment) example.
 Let $p$ be the [distribution](#def-distribution) of the fuel economy $X$ of an American model picked [at random](#def-random-choice),
 in miles per gallon,
 and let $q$ be the distribution of the fuel economy $Y$ of a Japanese model.
