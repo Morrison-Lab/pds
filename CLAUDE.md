@@ -85,10 +85,11 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   Run the same linters on a file before pushing with `lintr::lint("file.qmd", linters = lms::default_linters(nested_calls = TRUE))`.
 - **Definitions and results**: one term per `#def-` div, aliases ("also called") in the same div, in bold and in the title, and a second new term in its own div that links to the first; one result per theorem-type div. See "Definitions and results" in `.github/copilot-instructions.md`.
 - **Information theory, here or in itds**: pds defines what one distribution, or two distributions on the same values, have:
-  surprisal, entropy, cross-entropy, and the divergences on its `cross-entropy`, `divergences`, and `wasserstein-distance` pages.
-  Those divergences are the Kullback--Leibler, Jensen--Shannon, Rényi, Bregman, and Wasserstein ones.
+  surprisal, entropy, cross-entropy, and the divergences and distances on its `cross-entropy`, `divergences`, and `wasserstein-distance` pages.
+  Those pages define the Kullback--Leibler, Jensen--Shannon, Rényi, and Bregman divergences,
+  and the total variation and Wasserstein distances.
   [`itds`](https://github.com/Morrison-Lab/itds) builds on pds and holds every other information-theory term and result,
-  such as mutual information, conditional entropy, f-divergences, the chi-squared divergence, the Hellinger distance, codes, channels, and bounds.
+  such as mutual information, conditional entropy, the general f-divergence, the chi-squared divergence, the Hellinger distance, codes, channels, and bounds.
   Before you add such a term, look for its id in both sites' `anchor-index.json`
   ([pds](https://morrison-lab.github.io/pds/anchor-index.json), [itds](https://morrison-lab.github.io/itds/anchor-index.json)),
   and link the definition that exists.
