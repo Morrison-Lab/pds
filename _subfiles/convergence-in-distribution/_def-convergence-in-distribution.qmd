@@ -15,6 +15,6 @@ $$
 \quad \text{for every such } \rvar
 $$ {#eq-convergence-in-distribution}
 
-We write $\Rvar_n \indist \Rvar$.
+We [denote](@mcs:def-denotes) that $\Rvar_n$ converges in distribution to $\Rvar$ by $\Rvar_n \indist \Rvar$.
 
 :::

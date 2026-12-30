@@ -7,7 +7,7 @@
 The [random variables](#def-random-variable) can come from different [random experiments](#def-random-experiment),
 and $\Rvar_n$ does not have to be close to $\Rvar$.
 Only the [distribution](#def-distribution) of $\Rvar$ matters,
-so we also write the distribution itself after the arrow,
+so the distribution itself can also follow the arrow,
 as in $\Rvar_n \indist \ndist{0, 1}$.
 
 :::
