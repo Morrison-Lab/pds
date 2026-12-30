@@ -1,0 +1,13 @@
+::: {#rem-convergence-in-distribution .notes}
+#### Convergence in distribution compares CDFs, not values
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+
+[Convergence in distribution](#def-convergence-in-distribution) compares [CDFs](#def-cdf), not values.
+The [random variables](#def-random-variable) can come from different [random experiments](#def-random-experiment),
+and $\Rvar_n$ does not have to be close to $\Rvar$.
+Only the [distribution](#def-distribution) of $\Rvar$ matters,
+so we also write the distribution itself after the arrow,
+as in $\Rvar_n \indist \ndist{0, 1}$.
+
+:::

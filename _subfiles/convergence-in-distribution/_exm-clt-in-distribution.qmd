@@ -1,0 +1,156 @@
+::: {#exm-clt-in-distribution}
+#### The standardized count of eight-cylinder cars converges in distribution to a standard Gaussian random variable
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n and i count draws, S is a sum, and z is a number where a CDF is evaluated. -->
+
+Draw cars from the [Auto data](#exm-clt-auto) [at random](#def-random-choice), with replacement.
+Let $\Rvar_i$ be $1$ if the $i$th car has eight cylinders,
+and $0$ if not.
+The draws are [IID](#def-iid) with a [Bernoulli distribution](#def-bernoulli) $\Ber(\prob)$,
+where $\prob$ is the share of all the cars in the data that have eight cylinders.
+Their [mean](#def-expectation) is $\prob$ and their [variance](#def-variance) is $\prob(1 - \prob)$.
+Let $S_n \eqdef \sumin \Rvar_i$ be the number of eight-cylinder cars in the first $n$ draws.
+Since $\samplemean{\Rvar}{n} = S_n / n$,
+standardizing $\samplemean{\Rvar}{n}$ is the same as standardizing $S_n$:
+
+$$
+\frac{\sqrt{n}\,(\samplemean{\Rvar}{n} - \prob)}{\sqrt{\prob(1 - \prob)}}
+= \frac{S_n - n\prob}{\sqrt{n\prob(1 - \prob)}}
+$$ {#eq-clt-in-distribution-count}
+
+As @thm-binomial-sum-bernoulli shows, $S_n \sim \dBinf{n, \prob}$.
+So the code can calculate the [CDF](#def-cdf) of the standardized count at any [real number](@mcs:def-real-numbers) $z$ directly, without simulation:
+
+$$
+\Prf{\frac{S_n - n\prob}{\sqrt{n\prob(1 - \prob)}} \le z}
+= \Prf{S_n \le n\prob + z\sqrt{n\prob(1 - \prob)}}
+$$ {#eq-clt-in-distribution-exact}
+
+As @cor-clt-in-distribution shows, the standardized count [converges in distribution](#def-convergence-in-distribution)
+to a [random variable](#def-random-variable) with the [standard Gaussian distribution](#def-std-normal).
+@fig-clt-in-distribution compares the CDF of the standardized count with $\normcdf$ for three values of $n$.
+
+```{r}
+#| label: fig-clt-in-distribution
+#| fig-cap: >-
+#|   CDFs of the standardized count of eight-cylinder cars in n draws (solid),
+#|   and the standard Gaussian CDF (dashed). At each jump, the closed dot is
+#|   the value of the CDF; the dots are too close to draw for
+#|   n = 1000
+#| fig-alt: >-
+#|   Three panels for 10, 100, and 1000 draws. In each, flat steps follow a
+#|   dashed S-shaped curve from 0 to 1. The steps are large for 10 draws,
+#|   smaller for 100, and so short for 1000 that they cover the curve.
+#| fig-width: 8
+#| fig-height: 3.5
+#| code-fold: true
+
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+eight_share <- mean(auto$cylinders == 8)
+
+sizes <- c(10, 100, 1000)
+# one flat piece of the staircase per count; before the first count it is 0
+count_pieces <-
+  tibble::tibble(n = sizes) |>
+  dplyr::reframe(
+    .by = n,
+    count = -1:n,
+    dot_size = dplyr::if_else(n == 10, 1.5, 0.6),
+    cdf = pbinom(count, n, eight_share),
+    count_sd = sqrt(n * eight_share * (1 - eight_share)),
+    from = dplyr::if_else(
+      count < 0,
+      -Inf,
+      (count - n * eight_share) / count_sd
+    ),
+    to = dplyr::if_else(
+      count == n,
+      Inf,
+      (count + 1 - n * eight_share) / count_sd
+    )
+  )
+closed_ends <- dplyr::filter(count_pieces, n < 1000, count >= 0)
+open_ends <- dplyr::filter(count_pieces, n < 1000, count < n)
+gaussian_cdf <-
+  tibble::tibble(z = seq(-300, 300) / 100) |>
+  dplyr::mutate(cdf = pnorm(z))
+z_limits <- c(-3, 3)
+z_label <- "Standardized count (z)"
+cdf_label <- "Cumulative probability"
+
+count_plot <-
+  count_pieces |>
+  ggplot2::ggplot() +
+  ggplot2::aes(y = cdf) +
+  ggplot2::geom_line(
+    data = gaussian_cdf,
+    ggplot2::aes(x = z),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      x = from,
+      xend = to,
+      yend = cdf
+    )
+  ) +
+  ggplot2::geom_point(
+    data = closed_ends,
+    ggplot2::aes(
+      x = from,
+      size = dot_size
+    )
+  ) +
+  ggplot2::geom_point(
+    data = open_ends,
+    ggplot2::aes(
+      x = to,
+      size = dot_size
+    ),
+    shape = 21,
+    stroke = 0.3,
+    fill = "white"
+  ) +
+  ggplot2::facet_wrap(~n, labeller = ggplot2::label_both) +
+  ggplot2::scale_size_identity() +
+  ggplot2::coord_cartesian(xlim = z_limits) +
+  ggplot2::labs(
+    x = z_label,
+    y = cdf_label
+  )
+
+print(count_plot)
+```
+
+```{r}
+#| include: false
+# The largest vertical gap between the two CDFs. The staircase is flat between
+# counts, so the gap is largest at a count: just before or at the jump.
+largest_gaps <-
+  tibble::tibble(n = sizes) |>
+  dplyr::reframe(
+    .by = n,
+    count = 0:n,
+    z = (count - n * eight_share) /
+      sqrt(n * eight_share * (1 - eight_share)),
+    at_jump = pbinom(count, n, eight_share) - pnorm(z),
+    before_jump = pbinom(count - 1, n, eight_share) - pnorm(z)
+  ) |>
+  dplyr::summarize(
+    .by = n,
+    gap = max(abs(at_jump), abs(before_jump))
+  )
+gap_text <- sprintf("%.2f", largest_gaps$gap)
+stopifnot(
+  largest_gaps$gap[2] < largest_gaps$gap[1],
+  largest_gaps$gap[3] < largest_gaps$gap[2]
+)
+```
+
+The share is $\prob \approx$ `{r} sprintf("%.2f", eight_share)`.
+The largest vertical gap between the two CDFs falls
+from `{r} gap_text[1]` at $n = 10$
+to `{r} gap_text[2]` at $n = 100$
+and `{r} gap_text[3]` at $n = 1000$.
+
+:::

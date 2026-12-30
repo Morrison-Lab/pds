@@ -1,0 +1,26 @@
+::: {#cor-clt-in-distribution}
+#### The standardized sample mean converges in distribution to a standard Gaussian random variable
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n and i are positions in the sequence, and z is a number where a CDF is evaluated. -->
+
+Let $\Rvar_1, \Rvar_2, \ldots$ be [IID](#def-iid) [random variables](#def-random-variable)
+with [population mean](#def-expectation) $\mean$ and [standard deviation](#def-sd) $\sdpar$,
+where $\sdpar \in (0, \infty)$.
+Let $\samplemean{\Rvar}{n} \eqdef \avgin \Rvar_i$.
+Then $\samplemean{\Rvar}{n}$, standardized, [converges in distribution](#def-convergence-in-distribution)
+to a random variable with the [standard Gaussian distribution](#def-std-normal):
+
+$$
+\frac{\sqrt{n}\,(\samplemean{\Rvar}{n} - \mean)}{\sdpar} \indist \ndist{0, 1}
+$$ {#eq-clt-in-distribution}
+
+:::
+
+::: proof
+
+@thm-clt says that the [CDF](#def-cdf) of the left side of @eq-clt-in-distribution
+approaches the [standard Gaussian](#def-std-normal) CDF $\normcdf$ at every [real number](@mcs:def-real-numbers) $z$.
+In particular, it does so at every $z$ where $\normcdf$ is [continuous](@mds:def-continuous),
+which is what @def-convergence-in-distribution requires.
+
+:::

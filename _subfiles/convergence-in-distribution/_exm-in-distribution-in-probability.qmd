@@ -1,0 +1,116 @@
+::: {#exm-in-distribution-in-probability}
+#### The smallest of many uniform random numbers converges in probability to 0
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n and i count the uniform random numbers, and U is one of them. -->
+
+Let $U_1, U_2, \ldots$ be [IID](#def-iid) [random variables](#def-random-variable)
+with the [uniform distribution](#def-uniform) $\text{Uniform}(0, 1)$.
+Let $\Rvar_n$ be the [smallest](@mds:def-minimum) of $\dsn{U}$.
+The smallest is greater than $\rvar$ [exactly when](@mcs:def-iff) all $n$ of them are.
+So for $\rvar \in \sb{0, 1}$:
+
+$$
+\ba
+\Prf{\Rvar_n \le \rvar}
+&= 1 - \Prf{U_1 > \rvar, \ldots, U_n > \rvar}
+&& \text{(complement rule)} \\
+&= 1 - \prodin{\Prf{U_i > \rvar}}
+&& \text{(independence)} \\
+&= 1 - (1 - \rvar)^n
+&& \text{(uniform distribution)}
+\ea
+$$ {#eq-in-distribution-in-probability-minimum}
+
+If $\rvar \in (0, 1]$, then $(1 - \rvar)^n$ approaches $0$,
+so $\Prf{\Rvar_n \le \rvar}$ approaches $1$.
+If $\rvar > 1$, then $\Prf{\Rvar_n \le \rvar} = 1$,
+and if $\rvar < 0$, then $\Prf{\Rvar_n \le \rvar} = 0$.
+So at every number except $0$, the [CDF](#def-cdf) of $\Rvar_n$ approaches the CDF of the [point mass](#def-point-mass) at $0$
+(@fig-in-distribution-in-probability).
+Therefore $\Rvar_n$ [converges in distribution](#def-convergence-in-distribution) to that point mass,
+and @thm-in-distribution-in-probability gives $\Rvar_n \inprob 0$.
+
+```{r}
+#| label: fig-in-distribution-in-probability
+#| fig-cap: >-
+#|   CDFs of the smallest of n uniform random numbers, with the CDF of the
+#|   point mass at 0 dashed. The closed dot is the value of the dashed CDF at 0
+#| fig-alt: >-
+#|   Three curves rise from 0 at x equal to 0 to 1 at x equal to 1. The curve
+#|   for n equal to 1 is a straight line. The curves for 5 and 50 bend toward
+#|   the top left corner, and the one for 50 is almost at 1 by x equal to 0.1.
+#|   The dashed CDF of the point mass jumps at 0, from an open dot at 0 to a
+#|   closed dot at 1.
+#| code-fold: true
+
+sizes <- c(1, 5, 50)
+minimum_cdfs <-
+  tidyr::expand_grid(
+    n = sizes,
+    step = 0:500
+  ) |>
+  dplyr::mutate(
+    x = step / 500,
+    cdf = 1 - (1 - x)^n,
+    n = factor(n, levels = sizes)
+  )
+jump_cdf <- tibble::tribble(
+  ~from, ~to, ~cdf,
+  -0.2, 0, 0,
+  0, 1, 1
+)
+jump_ends <- tibble::tribble(
+  ~x, ~cdf, ~included,
+  0, 0, "no",
+  0, 1, "yes"
+)
+dot_shapes <- c(
+  no = 21,
+  yes = 16
+)
+x_label <- "Value (x)"
+cdf_label <- "Cumulative probability"
+
+minimum_plot <-
+  minimum_cdfs |>
+  ggplot2::ggplot() +
+  ggplot2::geom_line(
+    ggplot2::aes(
+      x = x,
+      y = cdf,
+      colour = n
+    )
+  ) +
+  ggplot2::geom_segment(
+    data = jump_cdf,
+    ggplot2::aes(
+      x = from,
+      xend = to,
+      y = cdf,
+      yend = cdf
+    ),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(
+    data = jump_ends,
+    ggplot2::aes(
+      x = x,
+      y = cdf,
+      shape = included
+    ),
+    size = 3,
+    fill = "white",
+    show.legend = FALSE
+  ) +
+  ggplot2::scale_shape_manual(values = dot_shapes) +
+  ggplot2::scale_colour_viridis_d(end = 0.85) +
+  ggplot2::labs(
+    x = x_label,
+    y = cdf_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+
+print(minimum_plot)
+```
+
+:::

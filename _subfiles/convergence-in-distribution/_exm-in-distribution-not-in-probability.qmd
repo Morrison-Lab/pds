@@ -1,0 +1,28 @@
+::: {#exm-in-distribution-not-in-probability}
+#### Coin flips converge in distribution but not in probability
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+
+<!-- no-figure: every coin flip has the same CDF, so a plot would show one unchanging curve -->
+
+@thm-in-distribution-in-probability applies only when $\Rvar$ has a [point mass](#def-point-mass) as its [distribution](#def-distribution).
+Let $\Rvar_1, \Rvar_2, \ldots$ be [independent](#def-indpt) flips of a fair coin,
+with $1$ for heads and $0$ for tails.
+This example is adapted from @billingsley1995probability [p. 331].
+Every flip has the same [CDF](#def-cdf),
+so $\Prf{\Rvar_n \le \rvar} = \Prf{\Rvar_1 \le \rvar}$ for every $n$ and every $\rvar$.
+Therefore $\Rvar_n \indist \Rvar_1$.
+
+But the flips do not [converge in probability](#def-convergence-in-probability) to any constant $\masspt$.
+The numbers $0$ and $1$ differ by $1$,
+so at least one of them is at least $\frac{1}{2}$ away from $\masspt$.
+Each flip lands on that number with [probability](#def-probability) $\frac{1}{2}$,
+so for every $n$:
+
+$$
+\Prf{\abs{\Rvar_n - \masspt} \ge \tfrac{1}{2}} \ge \tfrac{1}{2}
+$$ {#eq-in-distribution-not-in-probability}
+
+This probability does not approach $0$.
+
+:::

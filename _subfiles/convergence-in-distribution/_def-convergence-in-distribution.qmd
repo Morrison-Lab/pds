@@ -1,0 +1,20 @@
+::: {#def-convergence-in-distribution}
+#### Convergence in distribution, convergence in law
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+
+A [sequence](@mcs:def-sequence) of [random variables](#def-random-variable) $\Rvar_1, \Rvar_2, \ldots$
+**converges in distribution**,
+or **converges in law** [@billingsley1995probability, p. 329],
+to a random variable $\Rvar$
+if the [CDF](#def-cdf) of $\Rvar_n$ approaches the CDF of $\Rvar$
+at every [real number](@mcs:def-real-numbers) $\rvar$ where the CDF of $\Rvar$ is [continuous](@mds:def-continuous):
+
+$$
+\lim_{n \to \infty} \Prf{\Rvar_n \le \rvar} = \Prf{\Rvar \le \rvar}
+\quad \text{for every such } \rvar
+$$ {#eq-convergence-in-distribution}
+
+We write $\Rvar_n \indist \Rvar$.
+
+:::

@@ -1,0 +1,119 @@
+::: {#exm-in-probability-in-distribution}
+#### The CDF of a sample share approaches a single jump at the share of all the cars
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n counts draws, and S is a sum. -->
+
+Draw cars from the [Auto data](#exm-clt-auto) as in @exm-clt-in-distribution,
+and let $\samplemean{\Rvar}{n} = S_n / n$ be the share of the first $n$ draws that have eight cylinders.
+@thm-wlln says that $\samplemean{\Rvar}{n}$ [converges in probability](#def-convergence-in-probability) to the share $\prob$ of all the cars in the data.
+Then @thm-in-probability-in-distribution says that $\samplemean{\Rvar}{n}$ [converges in distribution](#def-convergence-in-distribution) to the [point mass](#def-point-mass) at $\prob$.
+
+Since $S_n \sim \dBinf{n, \prob}$,
+the code can calculate each [CDF](#def-cdf) exactly:
+
+$$
+\Prf{\samplemean{\Rvar}{n} \le \rvar} = \Prf{S_n \le n\rvar}
+$$ {#eq-in-probability-in-distribution-share}
+
+```{r}
+#| label: fig-in-probability-in-distribution
+#| fig-cap: >-
+#|   CDFs of the share of eight-cylinder cars in n draws, with the share of
+#|   all the cars dashed. At each jump, the closed dot is the value of the
+#|   CDF; the dots are too close to draw for
+#|   n = 1000
+#| fig-alt: >-
+#|   Three sets of flat steps that rise past height one half near a dashed
+#|   vertical line at 0.26. The steps for 10 draws are wide, from about 0.05
+#|   at x equal to 0 to almost 1 at x equal to 0.6. The steps for 1000 draws
+#|   go from near 0 to near 1 within about 0.05 on each side of the line.
+#| code-fold: true
+
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+eight_share <- mean(auto$cylinders == 8)
+sizes <- c(10, 100, 1000)
+
+# one flat piece of each staircase per count; before the first count it is 0
+share_pieces <-
+  tibble::tibble(draws = sizes) |>
+  dplyr::reframe(
+    .by = draws,
+    count = -1:draws,
+    dot_size = dplyr::if_else(draws == 10, 1.5, 0.6),
+    cdf = pbinom(count, draws, eight_share),
+    from = dplyr::if_else(count < 0, -Inf, count / draws),
+    to = dplyr::if_else(count == draws, Inf, (count + 1) / draws)
+  ) |>
+  dplyr::mutate(n = factor(draws, levels = sizes))
+closed_ends <- dplyr::filter(share_pieces, draws < 1000, count >= 0)
+open_ends <- dplyr::filter(share_pieces, draws < 1000, count < draws)
+share_limits <- c(0, 0.7)
+share_label <- "Share of draws with eight cylinders (x)"
+cdf_label <- "Cumulative probability"
+
+share_plot <-
+  share_pieces |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    y = cdf,
+    colour = n
+  ) +
+  ggplot2::geom_vline(
+    xintercept = eight_share,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      x = from,
+      xend = to,
+      yend = cdf
+    )
+  ) +
+  ggplot2::geom_point(
+    data = closed_ends,
+    ggplot2::aes(
+      x = from,
+      size = dot_size
+    )
+  ) +
+  ggplot2::geom_point(
+    data = open_ends,
+    ggplot2::aes(
+      x = to,
+      size = dot_size
+    ),
+    shape = 21,
+    stroke = 0.3,
+    fill = "white"
+  ) +
+  ggplot2::scale_colour_viridis_d(end = 0.85) +
+  ggplot2::scale_size_identity() +
+  ggplot2::coord_cartesian(xlim = share_limits) +
+  ggplot2::labs(
+    x = share_label,
+    y = cdf_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+
+print(share_plot)
+```
+
+```{r}
+#| include: false
+# The CDF of the sample share for 1000 draws at the population share, and
+# 0.05 to each side of it.
+cdf_below <- pbinom(1000 * (eight_share - 0.05), 1000, eight_share)
+cdf_at <- pbinom(1000 * eight_share, 1000, eight_share)
+cdf_above <- pbinom(1000 * (eight_share + 0.05), 1000, eight_share)
+stopifnot(cdf_below < 0.001, cdf_above > 0.999, abs(cdf_at - 0.5) < 0.05)
+```
+
+At $n = 1000$, the CDF in @fig-in-probability-in-distribution is already
+`{r} sprintf("%.4f", cdf_below)` at $\prob - 0.05$
+and `{r} sprintf("%.4f", cdf_above)` at $\prob + 0.05$.
+At $\prob$ itself it is `{r} sprintf("%.2f", cdf_at)`,
+far from the value $1$ of the point mass there.
+@def-convergence-in-distribution does not use that number,
+because the CDF of the point mass jumps there.
+
+:::

@@ -1,0 +1,42 @@
+::: {#thm-in-probability-in-distribution}
+#### Convergence in probability to a constant implies convergence in distribution to that constant
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+
+If the [random variables](#def-random-variable) $\Rvar_1, \Rvar_2, \ldots$ [converge in probability](#def-convergence-in-probability) to a constant $\masspt$,
+then they [converge in distribution](#def-convergence-in-distribution) to a random variable $\Rvar$
+whose [distribution](#def-distribution) is the [point mass](#def-point-mass) at $\masspt$
+[@billingsley1995probability, {Theorem 25.3}]:
+
+$$
+\paren{\Rvar_n \inprob \masspt} \implies \paren{\Rvar_n \indist \Rvar}
+\quad \text{if } \Prf{\Rvar = \masspt} = 1
+$$ {#eq-in-probability-in-distribution}
+
+:::
+
+::: proof
+
+Let $\rvar$ be any number other than $\masspt$.
+Suppose that $\abs{\Rvar_n - \masspt} < \abs{\rvar - \masspt}$.
+Then $\Rvar_n$ and $\masspt$ are on the same side of $\rvar$,
+so $\Rvar_n \le \rvar$ [exactly when](@mcs:def-iff) $\masspt \le \rvar$.
+The [indicators](@mds:def-indicator-function) of these two [inequalities](@mcs:def-inequality) can therefore differ
+only when $\abs{\Rvar_n - \masspt} \ge \abs{\rvar - \masspt}$:
+
+$$
+\ba
+\abs{\Prf{\Rvar_n \le \rvar} - \Prf{\Rvar \le \rvar}}
+&= \abs{\Prf{\Rvar_n \le \rvar} - \indicp{\masspt \le \rvar}}
+&& \text{(point mass at } \masspt \text{)} \\
+&\le \Prf{\abs{\Rvar_n - \masspt} \ge \abs{\rvar - \masspt}}
+&& \text{(the indicators differ only then)} \\
+&\to 0
+&& \text{(convergence in probability)}
+\ea
+$$ {#eq-in-probability-in-distribution-gap}
+
+The [CDF](#def-cdf) of $\Rvar$ is [continuous at](@mds:def-continuous) every number except $\masspt$,
+so @eq-in-probability-in-distribution-gap is what @def-convergence-in-distribution requires.
+
+:::

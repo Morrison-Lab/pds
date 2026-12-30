@@ -1,0 +1,14 @@
+::: {#exr-in-probability-in-distribution}
+#### Deriving convergence in distribution from convergence in probability
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+
+<!-- no-figure: the example after the theorem draws the CDFs -->
+
+Let $\Rvar_1, \Rvar_2, \ldots$ be [random variables](#def-random-variable)
+that [converge in probability](#def-convergence-in-probability) to a constant $\masspt$.
+Let $\Rvar$ have the [point mass](#def-point-mass) at $\masspt$ as its [distribution](#def-distribution).
+
+Show that $\Rvar_n$ [converges in distribution](#def-convergence-in-distribution) to $\Rvar$.
+
+:::
