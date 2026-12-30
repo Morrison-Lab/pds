@@ -145,9 +145,18 @@ panels <- list(cars, cars_rest) |>
 
 panels |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = horsepower, y = `miles per gallon`) +
-  ggplot2::geom_point(size = 1.2, alpha = 0.4) +
-  ggplot2::facet_wrap(ggplot2::vars(panel), scales = "free") +
+  ggplot2::aes(
+    x = horsepower,
+    y = `miles per gallon`
+  ) +
+  ggplot2::geom_point(
+    size = 1.2,
+    alpha = 0.4
+  ) +
+  ggplot2::facet_wrap(
+    ggplot2::vars(panel),
+    scales = "free"
+  ) +
   ggplot2::theme_minimal()
 ```
 
