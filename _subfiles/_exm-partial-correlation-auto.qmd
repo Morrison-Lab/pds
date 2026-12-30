@@ -1,0 +1,187 @@
+:::{#exm-partial-correlation-auto}
+#### The partial correlation of horsepower and fuel economy given weight
+
+<!-- check-literal-math-letters: ignore-file: X_1, X_2 and X_3 are the three elements of the vector on this page -->
+
+Take the models in `data/auto.csv`,
+the data of the [car model](#exm-random-experiment) example.
+Pick a model [at random](#def-random-choice).
+Let $\vX = \tp{(X_1, X_2, X_3)}$ be a [Gaussian vector](#def-mvn)
+with the same [means](#def-expectation), [variances](#def-variance), and [covariances](#def-cov) as the model's horsepower,
+its fuel economy in miles per gallon,
+and its weight in thousands of pounds.
+The code computes the [correlation](#def-correlation) of $X_1$ and $X_2$,
+and then their [partial correlation](#def-partial-correlation) given $X_3$ from @eq-thm-partial-correlation-precision-1:
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import numpy as np
+import pandas as pd
+
+auto = pd.read_csv("data/auto.csv")
+cars = auto[["horsepower", "mpg", "weight"]].astype(float)
+cars["weight"] = cars["weight"] / 1000
+
+variance_matrix = cars.cov(ddof=0).to_numpy()
+concentration = np.linalg.inv(variance_matrix)
+
+correlation = cars["horsepower"].corr(cars["mpg"])
+scale = np.sqrt(concentration[0, 0] * concentration[1, 1])
+partial_correlation = -concentration[0, 1] / scale
+print(f"correlation: {correlation:.2f}")
+print(f"partial correlation given weight: {partial_correlation:.2f}")
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+cars <- auto |>
+  dplyr::select(horsepower, mpg, weight) |>
+  dplyr::mutate(weight = weight / 1000)
+
+variance_matrix <- stats::cov.wt(cars, method = "ML")$cov
+concentration <- solve(variance_matrix)
+
+correlation <- with(cars, cor(horsepower, mpg))
+scale <- sqrt(concentration[1, 1] * concentration[2, 2])
+partial_correlation <- -concentration[1, 2] / scale
+c(
+  correlation = correlation,
+  `partial correlation given weight` = partial_correlation
+) |>
+  round(2)
+```
+
+:::
+
+Heavy models tend to have more horsepower and lower fuel economy than light ones. <!-- check-term-links: allow: "lower" is the ordinary word here -->
+So horsepower and fuel economy have a strong negative correlation,
+`{r} round(correlation, 2)`.
+Given the weight, the partial correlation is only `{r} round(partial_correlation, 2)`:
+in this Gaussian vector,
+horsepower says much less about fuel economy once the weight is known.
+
+::: {#fig-partial-correlation-auto}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: partial-correlation-auto-py
+#| code-fold: true
+#| fig-alt: >-
+#|   Two scatterplots of fuel economy against horsepower, one point per model.
+#|   On the left, the points fall steeply from the upper left
+#|   to the lower right.
+#|   On the right, after the conditional mean given the weight is subtracted
+#|   from both variables, they form a wide cloud that slopes down only slightly.
+import matplotlib.pyplot as plt
+
+means = cars.mean()
+slopes = variance_matrix[:, 2] / variance_matrix[2, 2]
+weight_gaps = cars["weight"] - means["weight"]
+horsepower_mean = means["horsepower"] + slopes[0] * weight_gaps
+mpg_mean = means["mpg"] + slopes[1] * weight_gaps
+horsepower_rest = cars["horsepower"] - horsepower_mean
+mpg_rest = cars["mpg"] - mpg_mean
+
+fig, (ax_raw, ax_rest) = plt.subplots(
+    1, 2, figsize=(7, 3.4), layout="constrained"
+)
+raw_points = ax_raw.scatter(
+    cars["horsepower"], cars["mpg"], s=10, alpha=0.4, color="black"
+)
+raw_title = ax_raw.set_title("as measured", fontsize=10)
+rest_points = ax_rest.scatter(
+    horsepower_rest, mpg_rest, s=10, alpha=0.4, color="black"
+)
+rest_title = ax_rest.set_title(
+    "minus the conditional mean\ngiven the weight", fontsize=10
+)
+x_title = fig.supxlabel("horsepower", fontsize=10)
+y_title = fig.supylabel("miles per gallon", fontsize=10)
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: partial-correlation-auto-r
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 3.4
+#| fig-alt: >-
+#|   Two scatterplots of fuel economy against horsepower, one point per model.
+#|   On the left, the points fall steeply from the upper left
+#|   to the lower right.
+#|   On the right, after the conditional mean given the weight is subtracted
+#|   from both variables, they form a wide cloud that slopes down only slightly.
+weight_column <- variance_matrix[, "weight"] # nolint: base_subset_linter.
+slopes <- weight_column / weight_column[["weight"]]
+cars_rest <- cars |>
+  dplyr::mutate(
+    weight_gap = weight - mean(weight),
+    horsepower_mean = mean(horsepower) +
+      slopes[["horsepower"]] * weight_gap,
+    mpg_mean = mean(mpg) + slopes[["mpg"]] * weight_gap,
+    horsepower = horsepower - horsepower_mean,
+    mpg = mpg - mpg_mean
+  )
+panel_titles <- c(
+  "as measured",
+  "minus the conditional mean\ngiven the weight"
+)
+panels <- list(cars, cars_rest) |>
+  rlang::set_names(panel_titles) |>
+  dplyr::bind_rows(.id = "panel") |>
+  dplyr::rename(`miles per gallon` = mpg)
+
+panels |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = horsepower, y = `miles per gallon`) +
+  ggplot2::geom_point(size = 1.2, alpha = 0.4) +
+  ggplot2::facet_wrap(ggplot2::vars(panel), scales = "free") +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+Fuel economy against horsepower.
+Left: the models as measured.
+Right: both variables minus their [conditional means](#def-cond-expectation-function) given the model's weight.
+
+:::
+
+```{r}
+#| include: false
+# The claims the prose makes: both languages agree,
+# and the points of the right panel have the partial correlation.
+rest_correlation <- with(cars_rest, cor(horsepower, mpg))
+language_gap <- abs(partial_correlation - reticulate::py$partial_correlation)
+stopifnot(
+  language_gap < 1e-9,
+  abs(rest_correlation - partial_correlation) < 1e-9,
+  round(correlation, 2) == -0.78,
+  round(partial_correlation, 2) == -0.21
+)
+```
+
+@fig-partial-correlation-auto shows the difference.
+[Conditioning a Gaussian vector on one element](#thm-mvn-conditional) gives a [variance matrix](#def-cov-vec-x) of $\tp{(X_1, X_2)}$ that is the same for every weight.
+Only the [conditional means](#def-cond-expectation-function) change with the weight.
+Subtracting the conditional means takes out this change,
+and what remains of the two variables has exactly the partial correlation.
+
+In the left plot, fuel economy falls along a curve,
+but the conditional mean of one element of a Gaussian vector given another is a straight line.
+So the partial correlation is exact for the Gaussian vector,
+and only an approximate summary of the car models.
+
+:::
