@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:21:20 (PST)
+Last modified: 2026-12-30 13:46:39 (PST)
 
 This page follows the notation used throughout the [Morrison Lab’s course materials](https://morrison-lab.github.io/rme/), summarized here.
 
