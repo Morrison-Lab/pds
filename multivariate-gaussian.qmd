@@ -1,5 +1,7 @@
 ---
 title: "The multivariate Gaussian distribution"
+resources:
+  - data/iris-setosa.csv
 format:
   html: default
   revealjs:
@@ -11,6 +13,12 @@ format:
 ---
 
 {{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+python_packages <- c("numpy", "pandas", "matplotlib")
+reticulate::py_require(python_packages)
+```
 
 # Definition and density {#sec-mvn}
 
@@ -71,6 +79,10 @@ format:
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_exm-mvn-conditional.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-mvn-conditional-iris.qmd >}}
 
 {{< slidebreak >}}
 

@@ -1,0 +1,218 @@
+<!-- check-literal-math-letters: ignore-file: X and x are the vector and the value of the theorem this example applies -->
+:::{#exm-mvn-conditional-iris}
+#### The length of a flower's sepal, given its width
+
+R's `iris` data hold the [sepal widths and lengths](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html), in centimeters, of 50 flowers of the species *Iris setosa*.
+This site has a copy of them at [`data/iris-setosa.csv`](data/iris-setosa.csv).
+
+Let $X_1$ be the width of a flower's sepal,
+and let $X_2$ be its length.
+As a model, give $\vX = \tp{(X_1, X_2)}$ a [bivariate Gaussian distribution](#def-mvn).
+Its [means](#def-expectation), [variances](#def-variance), and [covariance](#def-cov) are those of the 50 flowers:
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import pandas as pd
+
+flowers = pd.read_csv("data/iris-setosa.csv")
+means = flowers.mean()
+covariances = flowers.cov()
+print(means.round(3).to_string())
+print(covariances.round(4).to_string())
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+flowers <- readr::read_csv(
+  "data/iris-setosa.csv",
+  show_col_types = FALSE
+)
+means <- colMeans(flowers)
+covariances <- cov(flowers)
+round(means, 3)
+round(covariances, 4)
+```
+
+:::
+
+```{r}
+#| include: false
+width_mean <- means[["sepal_width"]]
+length_mean <- means[["sepal_length"]]
+width_variance <- covariances["sepal_width", "sepal_width"]
+length_variance <- covariances["sepal_length", "sepal_length"]
+shared <- covariances["sepal_width", "sepal_length"]
+# The standard deviation of the length, without and with the width.
+plain_sd <- sqrt(length_variance)
+given_variance <- length_variance - shared^2 / width_variance
+given_sd <- sqrt(given_variance)
+per_width <- shared / width_variance
+narrow_mean <- length_mean + per_width * (3 - width_mean)
+fitted_length <- length_mean + per_width * (flowers$sepal_width - width_mean)
+distance <- abs(flowers$sepal_length - fitted_length)
+inside_count <- sum(distance < 2 * given_sd)
+narrow_lengths <- flowers$sepal_length[flowers$sepal_width == 3]
+# The claims of the prose, and the claim that both languages agree.
+python_covariances <- as.matrix(reticulate::py$covariances)
+same_covariances <- all.equal(
+  python_covariances,
+  covariances,
+  check.attributes = FALSE
+)
+stopifnot(
+  same_covariances,
+  nrow(flowers) == 50,
+  length(narrow_lengths) == 6,
+  inside_count == 49
+)
+```
+
+The [theorem on the conditional distribution](#thm-mvn-conditional) applies with $k = 1$ and $m = 1$.
+The [conditional variance](#def-cond-variance) of $X_2$ given $X_1 = x_1$ is
+
+$$
+\ba
+&\matr{\covmat}_{22} - \matr{\covmat}_{21} \inv{\matr{\covmat}_{11}} \matr{\covmat}_{12} \\
+&= `{r} round(length_variance, 4)` - \frac{`{r} round(shared, 4)`^2}{`{r} round(width_variance, 4)`}
+&& \text{(data)} \\
+&\approx `{r} round(given_variance, 3)`
+&& \text{(compute)}
+\ea
+$$ {#eq-mvn-conditional-iris-variance}
+
+and the [conditional mean](#def-cond-expectation) is
+
+$$
+\ba
+&\vecf{\mean}_2 + \matr{\covmat}_{21} \inv{\matr{\covmat}_{11}} (x_1 - \vecf{\mean}_1) \\
+&= `{r} round(length_mean, 2)` + \frac{`{r} round(shared, 4)`}{`{r} round(width_variance, 4)`} (x_1 - `{r} round(width_mean, 2)`)
+&& \text{(data)} \\
+&\approx `{r} round(length_mean, 2)` + `{r} round(per_width, 2)` (x_1 - `{r} round(width_mean, 2)`).
+&& \text{(divide)}
+\ea
+$$ {#eq-mvn-conditional-iris-mean}
+
+- **Without the width,** the model gives the length a mean of `{r} round(length_mean, 2)` cm and a [standard deviation](#def-sd) of `{r} round(plain_sd, 2)` cm.
+- **Given a width of 3 cm,** the mean is `{r} round(narrow_mean, 2)` cm and the standard deviation is `{r} round(given_sd, 2)` cm.
+  Six of the flowers have this width,
+  and the mean of their lengths is `{r} round(mean(narrow_lengths), 2)` cm.
+
+@fig-mvn-conditional-iris shows the conditional mean at every width,
+with a band that reaches two [conditional](#def-cond-distribution) standard deviations to each side.
+The band holds `{r} inside_count` of the 50 flowers.
+It has the same height at every width,
+because the conditional variance does not depend on $x_1$.
+
+::: {#fig-mvn-conditional-iris}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: >-
+#|   Fifty dots of sepal length against sepal width, rising to the right.
+#|   A straight line rises through them,
+#|   from about 4.2 cm at width 2.2 to about 5.7 cm at width 4.5.
+#|   A shaded band of constant height follows the line
+#|   and holds all but one of the dots.
+import matplotlib.pyplot as plt
+import numpy as np
+
+shared = covariances.loc["sepal_width", "sepal_length"]
+width_variance = covariances.loc["sepal_width", "sepal_width"]
+length_variance = covariances.loc["sepal_length", "sepal_length"]
+per_width = shared / width_variance
+given_sd = np.sqrt(length_variance - shared**2 / width_variance)
+
+widths = np.array([2.2, 4.5])
+from_mean = widths - means["sepal_width"]
+given_mean = means["sepal_length"] + per_width * from_mean
+band_low = given_mean - 2 * given_sd
+band_high = given_mean + 2 * given_sd
+
+fig, axes = plt.subplots(figsize=(6, 4), layout="constrained")
+band = axes.fill_between(
+    widths, band_low, band_high, color="#0072B2", alpha=0.2
+)
+line = axes.plot(widths, given_mean, color="#0072B2")
+dots = axes.plot(
+    flowers["sepal_width"], flowers["sepal_length"], "o", color="black"
+)
+x_label = axes.set_xlabel("Sepal width (cm)")
+y_label = axes.set_ylabel("Sepal length (cm)")
+plt.show()
+```
+
+#### R
+
+```{r}
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: >-
+#|   Fifty dots of sepal length against sepal width, rising to the right.
+#|   A straight line rises through them,
+#|   from about 4.2 cm at width 2.2 to about 5.7 cm at width 4.5.
+#|   A shaded band of constant height follows the line
+#|   and holds all but one of the dots.
+shared <- covariances["sepal_width", "sepal_length"]
+width_variance <- covariances["sepal_width", "sepal_width"]
+length_variance <- covariances["sepal_length", "sepal_length"]
+per_width <- shared / width_variance
+given_sd <- sqrt(length_variance - shared^2 / width_variance)
+
+widths <- c(2.2, 4.5)
+conditional <- tibble::tibble(sepal_width = widths) |>
+  dplyr::mutate(
+    from_mean = sepal_width - means[["sepal_width"]],
+    sepal_length = means[["sepal_length"]] + per_width * from_mean,
+    low = sepal_length - 2 * given_sd,
+    high = sepal_length + 2 * given_sd
+  )
+width_label <- "Sepal width (cm)"
+length_label <- "Sepal length (cm)"
+
+flowers |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = sepal_width,
+    y = sepal_length
+  ) +
+  ggplot2::geom_ribbon(
+    data = conditional,
+    ggplot2::aes(
+      ymin = low,
+      ymax = high
+    ),
+    fill = "#0072B2",
+    alpha = 0.2
+  ) +
+  ggplot2::geom_line(
+    data = conditional,
+    color = "#0072B2"
+  ) +
+  ggplot2::geom_point() +
+  ggplot2::xlab(width_label) +
+  ggplot2::ylab(length_label) +
+  ggplot2::theme_bw()
+```
+
+:::
+
+The sepals of 50 *Iris setosa* flowers (dots, some on top of each other).
+The line is the [conditional mean](#def-cond-expectation) under the [Gaussian](#def-mvn) model.
+The band reaches $2 \cd `{r} round(given_sd, 2)`$ cm to each side.
+
+:::
+
+:::
