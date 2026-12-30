@@ -84,6 +84,8 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   The linters also flag base R functions that have tidyverse replacements.
   Run the same linters on a file before pushing with `lintr::lint("file.qmd", linters = lms::default_linters(nested_calls = TRUE))`.
 - **Definitions and results**: one term per `#def-` div, aliases ("also called") in the same div, in bold and in the title, and a second new term in its own div that links to the first; one result per theorem-type div. See "Definitions and results" in `.github/copilot-instructions.md`.
+- **Information theory, here or in itds**: one rule says which of the two sites defines a term.
+  See "Information theory: pds or itds" in `.github/copilot-instructions.md`.
 - **Useful resources**: a course, book or video that covers a topic pds teaches goes in the Further reading section of the matching page,
   even when lds already lists it in a directory (Ezra, 2026-10-15).
   Link the resource, and adapt it with attribution only when its license allows adapting.

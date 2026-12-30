@@ -85,6 +85,28 @@ Review a derivation against it, not against the forward-reference rule.
   - **Each source line holds one clause.**
 - A later argument cites the result div, never the solution.
 
+## Information theory: pds or itds
+
+pds defines what one distribution, or two distributions on the same values, have:
+
+- surprisal, entropy, and cross-entropy
+- the Kullback--Leibler, Jensen--Shannon, Rényi, and Bregman divergences
+- the total variation and Wasserstein distances
+
+[itds](https://github.com/Morrison-Lab/itds) builds on pds and holds every other information-theory term and result, such as:
+
+- mutual information and conditional entropy
+- the general f-divergence, the chi-squared divergence, and the Hellinger distance
+- codes, channels, and bounds
+
+Before you add such a term, look for its id in both sites' `anchor-index.json`
+([pds](https://morrison-lab.github.io/pds/anchor-index.json), [itds](https://morrison-lab.github.io/itds/anchor-index.json)),
+and link the definition that exists.
+When both sites hold the id, link the pds one.
+The exception is text that needs what itds adds:
+its `def-bregman-divergence` uses subgradients, for functions that have no derivative at some points.
+Its `def-surprisal` is only an empty anchor that keeps old links working (itds#186).
+
 ## Useful resources go in every repo that covers their topic
 
 A course, book or video that covers a topic pds teaches goes in the Further reading section of the matching page,
