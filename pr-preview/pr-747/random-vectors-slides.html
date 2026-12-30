@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 16:09:31 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 16:37:50 (PST)</p>
 </section><section id="sec-random-vectors" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Vectors of random variables</h2>
 
@@ -428,8 +428,8 @@ Figure&nbsp;1: The value of the random vector for each outcome of two coin flips
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-2"><a aria-label="2"></a></span>
 <span id="cb2-3"><a aria-label="3"></a>auto <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)</span>
-<span id="cb2-4"><a aria-label="4"></a>names <span class="op">=</span> [<span class="st">"pontiac grand prix"</span>, <span class="st">"ford mustang gl"</span>, <span class="st">"vw pickup"</span>]</span>
-<span id="cb2-5"><a aria-label="5"></a>picked <span class="op">=</span> auto.loc[auto[<span class="st">"name"</span>].isin(names), [<span class="st">"name"</span>, <span class="st">"weight"</span>, <span class="st">"mpg"</span>]]</span>
+<span id="cb2-4"><a aria-label="4"></a>model_names <span class="op">=</span> [<span class="st">"pontiac grand prix"</span>, <span class="st">"ford mustang gl"</span>, <span class="st">"vw pickup"</span>]</span>
+<span id="cb2-5"><a aria-label="5"></a>picked <span class="op">=</span> auto.loc[auto[<span class="st">"name"</span>].isin(model_names), [<span class="st">"name"</span>, <span class="st">"weight"</span>, <span class="st">"mpg"</span>]]</span>
 <span id="cb2-6"><a aria-label="6"></a>picked</span>
 <span id="cb2-7"><a aria-label="7"></a><span class="co">#&gt;                    name  weight   mpg</span></span>
 <span id="cb2-8"><a aria-label="8"></a><span class="co">#&gt; 115  pontiac grand prix    4278  16.0</span></span>
@@ -441,9 +441,9 @@ Figure&nbsp;1: The value of the random vector for each outcome of two coin flips
 <div id="tabset-1-2">
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb3-2"><a aria-label="2"></a>names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"pontiac grand prix"</span>, <span class="st">"ford mustang gl"</span>, <span class="st">"vw pickup"</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a>model_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"pontiac grand prix"</span>, <span class="st">"ford mustang gl"</span>, <span class="st">"vw pickup"</span>)</span>
 <span id="cb3-3"><a aria-label="3"></a>picked <span class="ot">&lt;-</span> auto <span class="sc">|&gt;</span></span>
-<span id="cb3-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(name <span class="sc">%in%</span> names) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(name <span class="sc">%in%</span> model_names) <span class="sc">|&gt;</span></span>
 <span id="cb3-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(name, weight, mpg)</span>
 <span id="cb3-6"><a aria-label="6"></a>picked</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
@@ -504,7 +504,7 @@ Figure&nbsp;2: The value of the <a href="#/def-random-vector">random vector</a> 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="random-vectors_files/figure-html/random-vector-auto-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The value of the random vector for each car model of the Auto data. The three models that the code looks up are orange."><img data-src="random-vectors_files/figure-html/random-vector-auto-py-1.png" alt="Scatter plot of miles per gallon against weight in pounds. The points fall along a band that curves downward, from about 40 miles per gallon near 2,000 pounds to about 13 miles per gallon near 4,500 pounds. Three points are marked: the VW pickup at the top left, the Ford Mustang GL in the middle, and the Pontiac Grand Prix at the lower right." width="576"></a></p>
+<figure><p><a href="random-vectors_files/figure-html/random-vector-auto-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The value of the random vector for each car model of the Auto data. The three models that the code looks up are orange."><img data-src="random-vectors_files/figure-html/random-vector-auto-py-1.png" alt="Scatter plot of miles per gallon against weight in pounds. The points fall along a band that curves downward, from about 32 miles per gallon near 2,000 pounds to about 14 miles per gallon near 4,500 pounds. Three points are marked: the VW pickup at the top left, the Ford Mustang GL in the middle, and the Pontiac Grand Prix at the lower right." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -514,7 +514,7 @@ Figure&nbsp;2: The value of the <a href="#/def-random-vector">random vector</a> 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="random-vectors_files/figure-html/random-vector-auto-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: The value of the random vector for each car model of the Auto data. The three models that the code looks up are orange."><img data-src="random-vectors_files/figure-html/random-vector-auto-r-3.png" alt="Scatter plot of miles per gallon against weight in pounds. The points fall along a band that curves downward, from about 40 miles per gallon near 2,000 pounds to about 13 miles per gallon near 4,500 pounds. Three points are marked: the VW pickup at the top left, the Ford Mustang GL in the middle, and the Pontiac Grand Prix at the lower right." width="576"></a></p>
+<figure><p><a href="random-vectors_files/figure-html/random-vector-auto-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: The value of the random vector for each car model of the Auto data. The three models that the code looks up are orange."><img data-src="random-vectors_files/figure-html/random-vector-auto-r-3.png" alt="Scatter plot of miles per gallon against weight in pounds. The points fall along a band that curves downward, from about 32 miles per gallon near 2,000 pounds to about 14 miles per gallon near 4,500 pounds. Three points are marked: the VW pickup at the top left, the Ford Mustang GL in the middle, and the Pontiac Grand Prix at the lower right." width="576"></a></p>
 </figure>
 </div>
 </div>

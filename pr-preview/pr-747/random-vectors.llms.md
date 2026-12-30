@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 16:09:31 (PST)
+Last modified: 2026-12-29 16:37:50 (PST)
 
 # 1 Vectors of random variables
 
@@ -84,8 +84,8 @@ Last modified: 2026-12-29 16:09:31 (PST)
 > import pandas as pd
 >
 > auto = pd.read_csv("data/auto.csv")
-> names = ["pontiac grand prix", "ford mustang gl", "vw pickup"]
-> picked = auto.loc[auto["name"].isin(names), ["name", "weight", "mpg"]]
+> model_names = ["pontiac grand prix", "ford mustang gl", "vw pickup"]
+> picked = auto.loc[auto["name"].isin(model_names), ["name", "weight", "mpg"]]
 > picked
 > #>                    name  weight   mpg
 > #> 115  pontiac grand prix    4278  16.0
@@ -99,9 +99,9 @@ Last modified: 2026-12-29 16:09:31 (PST)
 >
 > ``` downlit
 > auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
-> names <- c("pontiac grand prix", "ford mustang gl", "vw pickup")
+> model_names <- c("pontiac grand prix", "ford mustang gl", "vw pickup")
 > picked <- auto |>
->   dplyr::filter(name %in% names) |>
+>   dplyr::filter(name %in% model_names) |>
 >   dplyr::select(name, weight, mpg)
 > picked
 > ```
@@ -154,11 +154,11 @@ Last modified: 2026-12-29 16:09:31 (PST)
 > >
 > > ## Python
 > >
-> > [![Scatter plot of miles per gallon against weight in pounds. The points fall along a band that curves downward, from about 40 miles per gallon near 2,000 pounds to about 13 miles per gallon near 4,500 pounds. Three points are marked: the VW pickup at the top left, the Ford Mustang GL in the middle, and the Pontiac Grand Prix at the lower right.](random-vectors_files/figure-html/random-vector-auto-py-1.png)](random-vectors_files/figure-html/random-vector-auto-py-1.png "Figure 2: The value of the random vector for each car model of the Auto data. The three models that the code looks up are orange.")
+> > [![Scatter plot of miles per gallon against weight in pounds. The points fall along a band that curves downward, from about 32 miles per gallon near 2,000 pounds to about 14 miles per gallon near 4,500 pounds. Three points are marked: the VW pickup at the top left, the Ford Mustang GL in the middle, and the Pontiac Grand Prix at the lower right.](random-vectors_files/figure-html/random-vector-auto-py-1.png)](random-vectors_files/figure-html/random-vector-auto-py-1.png "Figure 2: The value of the random vector for each car model of the Auto data. The three models that the code looks up are orange.")
 > >
 > > ## R
 > >
-> > [![Scatter plot of miles per gallon against weight in pounds. The points fall along a band that curves downward, from about 40 miles per gallon near 2,000 pounds to about 13 miles per gallon near 4,500 pounds. Three points are marked: the VW pickup at the top left, the Ford Mustang GL in the middle, and the Pontiac Grand Prix at the lower right.](random-vectors_files/figure-html/random-vector-auto-r-3.png)](random-vectors_files/figure-html/random-vector-auto-r-3.png "Figure 2: The value of the random vector for each car model of the Auto data. The three models that the code looks up are orange.")
+> > [![Scatter plot of miles per gallon against weight in pounds. The points fall along a band that curves downward, from about 32 miles per gallon near 2,000 pounds to about 14 miles per gallon near 4,500 pounds. Three points are marked: the VW pickup at the top left, the Ford Mustang GL in the middle, and the Pontiac Grand Prix at the lower right.](random-vectors_files/figure-html/random-vector-auto-r-3.png)](random-vectors_files/figure-html/random-vector-auto-r-3.png "Figure 2: The value of the random vector for each car model of the Auto data. The three models that the code looks up are orange.")
 > >
 > > Figure 2: The value of the [random vector](#def-random-vector) for each car model of the Auto data. The three models that the code looks up are orange.
 
