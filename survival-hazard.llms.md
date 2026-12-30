@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-29 12:13:47 (PST)
+Last modified: 2026-12-29 15:44:54 (PST)
 
 # 1 Survival functions
 
@@ -77,17 +87,145 @@ Last modified: 2026-12-29 12:13:47 (PST)
 >
 > since $T \ge 0$. With ${\lambda}= 0.5$, for example, $\mathbb{S}(2) = \text{e}^{-1} \approx 0.368$.
 
+> **NOTE:**
+>
+> **Example 2 (Living past age 80 in the United States)** The [life tables of the National Center for Health Statistics](https://www.cdc.gov/nchs/products/life_tables.htm) follow an imaginary group of 100,000 newborns, who die at each age as often as people in the country did that year. The table for 2022 lists how many of them are alive at each birthday [\[2\]](#ref-arias2025lifetables). This site has a copy of those counts at [`data/life-table-2022.csv`](data/life-table-2022.csv).
+>
+> Let $T$ be the age at death of a newborn from this group, picked [at random](probability-basics.llms.md#def-random-choice). Suppose that nobody dies exactly on a birthday. At a whole age $t$, the [survival function](#def-surv-fn) of $T$ is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the group that is still alive:
+>
+> $$\mathbb{S}(t) = \frac{\text{number alive at age } t}{100{,}000}.
+> \tag{1}$$
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import pandas as pd
+>
+> life_table = pd.read_csv("data/life-table-2022.csv")
+> survival = life_table.set_index("age")["survivors"] / 100_000
+> print(survival.loc[[65, 80, 90]].round(3).to_string())
+> #> age
+> #> 65    0.817
+> #> 80    0.550
+> #> 90    0.224
+>
+> past_80_given_65 = survival[80] / survival[65]
+> print(f"past 80, given past 65: {past_80_given_65:.3f}")
+> #> past 80, given past 65: 0.673
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> life_table <- readr::read_csv(
+>   "data/life-table-2022.csv",
+>   show_col_types = FALSE
+> )
+> survival <- dplyr::mutate(life_table, alive = survivors / 100000)
+> dplyr::filter(survival, age %in% c(65, 80, 90))
+> ```
+>
+> Show code
+>
+> ``` downlit
+>
+> alive <- purrr::set_names(survival$alive, survival$age)
+> past_eighty_given <- alive[["80"]] / alive[["65"]]
+> round(past_eighty_given, 3)
+> #> [1] 0.673
+> ```
+>
+> - **From birth.** About 55% of the group live past age 80.
+> - **From age 65.** The chance is higher for someone who has already reached 65, since the people who died earlier no longer count:
+>
+> $$\begin{aligned}
+> &{{\Pr\mathopen{}\left(T > 80 \mid T > 65\right)\mathclose{}}} \\
+> &= \frac{\Pr(T > 80, T > 65)}{\Pr(T > 65)}
+> && \text{(definition)} \\
+> &= \frac{\Pr(T > 80)}{\Pr(T > 65)}
+> && \text{(80 exceeds 65)} \\
+> &= \frac{\mathbb{S}(80)}{\mathbb{S}(65)}
+> && \text{(survival)}
+> \end{aligned}
+> \tag{2}$$
+>
+> So about 67% of those who live past 65 also live past 80.
+>
+> [Figure 1](#fig-surv-life-table) shows the whole function. It falls slowly until about age 60 and then steeply. More than half of the group is alive at age 81, and less than half at age 82.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > marked_ages = [65, 80]
+> > fig, axes = plt.subplots(figsize=(7, 4), layout="constrained")
+> > curve = axes.plot(survival.index, survival, color="black")
+> > marked = survival[marked_ages]
+> > dots = axes.plot(marked, "o", color="firebrick")
+> > x_label = axes.set_xlabel("Age, t (years)")
+> > y_label = axes.set_ylabel("Proportion alive, S(t)")
+> > limits = axes.axis([0, 100, 0, 1.02])
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > marked <- dplyr::filter(survival, age %in% c(65, 80))
+> > age_limits <- c(0, 100)
+> > alive_limits <- c(0, 1.02)
+> > age_label <- "Age, t (years)"
+> > alive_label <- "Proportion alive, S(t)"
+> > survival |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = age,
+> >     y = alive
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_point(
+> >     data = marked,
+> >     color = "firebrick",
+> >     size = 2.5
+> >   ) +
+> >   ggplot2::coord_cartesian(
+> >     xlim = age_limits,
+> >     ylim = alive_limits,
+> >     expand = FALSE
+> >   ) +
+> >   ggplot2::xlab(age_label) +
+> >   ggplot2::ylab(alive_label) +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > ## Python
+> >
+> > [![A curve of the proportion still alive against age, from 0 to 100 years. The curve starts at 1, stays above 0.85 until age 60, and then falls steeply to almost 0 at age 100. Dots mark about 0.82 at age 65 and 0.55 at age 80.](survival-hazard_files/figure-html/unnamed-chunk-5-1.png)](survival-hazard_files/figure-html/unnamed-chunk-5-1.png "Figure 1: Survival function of the age at death, from the 2022 life table of the United States. The dots are at ages 65 and 80.")
+> >
+> > ## R
+> >
+> > [![A curve of the proportion still alive against age, from 0 to 100 years. The curve starts at 1, stays above 0.85 until age 60, and then falls steeply to almost 0 at age 100. Dots mark about 0.82 at age 65 and 0.55 at age 80.](survival-hazard_files/figure-html/unnamed-chunk-6-3.png)](survival-hazard_files/figure-html/unnamed-chunk-6-3.png "Figure 1: Survival function of the age at death, from the 2022 life table of the United States. The dots are at ages 65 and 80.")
+> >
+> > Figure 1: [Survival function](#def-surv-fn) of the age at death, from the 2022 life table of the United States. The dots are at ages 65 and 80.
+
 # 2 Hazard functions
 
 > **NOTE:**
 >
-> **Definition 2 (Hazard function (hazard rate, hazard rate function))** The **hazard function** (also called the **hazard rate** or **hazard rate function**) of a continuous random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$, typically denoted ${\mathbb{h}}(t)$ or $\lambda(t)$, is the limit of the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ falls in an interval starting at $t$, given $T \ge t$, divided by the width of that interval, as that width shrinks to 0 [\[2\]](#ref-wikipedia_failure_rate):
+> **Definition 2 (Hazard function (hazard rate, hazard rate function))** The **hazard function** (also called the **hazard rate** or **hazard rate function**) of a continuous random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$, typically denoted ${\mathbb{h}}(t)$ or $\lambda(t)$, is the limit of the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ falls in an interval starting at $t$, given $T \ge t$, divided by the width of that interval, as that width shrinks to 0 [\[3\]](#ref-wikipedia_failure_rate):
 >
 > $${\mathbb{h}}(t) \stackrel{\text{def}}{=}\lim_{\Delta\downarrow 0} \frac{\Pr(t \le T < t + \Delta\mid T \ge t)}{\Delta}$$
 
 > **NOTE:**
 >
-> *Remark*. Sources differ on the symbol: $\mathbb{h}(t)$ appears in Dobson and Barnett [\[3\]](#ref-dobson4e), Vittinghoff et al. [\[4\]](#ref-vittinghoff2e), Klein and Moeschberger [\[5\]](#ref-klein2003survival), and Kleinbaum and Klein [\[6\]](#ref-kleinbaum2012survival), while $\lambda(t)$ appears in Rothman et al. [\[7\]](#ref-me4) and Kalbfleisch and Prentice [\[8\]](#ref-kalbfleisch2011statistical).
+> *Remark*. Sources differ on the symbol: $\mathbb{h}(t)$ appears in Dobson and Barnett [\[4\]](#ref-dobson4e), Vittinghoff et al. [\[5\]](#ref-vittinghoff2e), Klein and Moeschberger [\[6\]](#ref-klein2003survival), and Kleinbaum and Klein [\[7\]](#ref-kleinbaum2012survival), while $\lambda(t)$ appears in Rothman et al. [\[8\]](#ref-me4) and Kalbfleisch and Prentice [\[9\]](#ref-kalbfleisch2011statistical).
 >
 > If $T$ is the time at which an event occurs, then ${\mathbb{h}}(t)$ is a rate, not a probability: for a small interval width $\Delta> 0$, ${\mathbb{h}}(t) \cdot\Delta$ is approximately the probability that the event occurs in $[t, t + \Delta)$, given that it has not occurred before $t$. Many sources write the hazard as ${\mathbb{h}}(t) = \mathbb{p}(T = t \mid T \ge t)$, reading it as the density of $T$ at $t$, conditional on the event $T \ge t$; that notation abbreviates the limit in [Definition 2](#def-hazard). For a discrete $T$, the analogous quantity is the [discrete-time hazard](#def-discrete-hazard).
 >
@@ -95,7 +233,7 @@ Last modified: 2026-12-29 12:13:47 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (A hazard greater than 1)** A hazard can exceed 1, just as a density can ([Example: Normal densities at their centers](random-variables.llms.md#exm-normal)). Let $T$ be [exponential](random-variables.llms.md#def-exponential) with rate ${\lambda}= 2$, so $\mathbb{S}(t) = \text{e}^{-2t}$ for $t \ge 0$ ([Example 1](#exm-exp-survfn)). Since $T$ is continuous, $\Pr(T = s) = 0$ for every $s$, so
+> **Example 3 (A hazard greater than 1)** A hazard can exceed 1, just as a density can ([Example: Normal densities at their centers](random-variables.llms.md#exm-normal)). Let $T$ be [exponential](random-variables.llms.md#def-exponential) with rate ${\lambda}= 2$, so $\mathbb{S}(t) = \text{e}^{-2t}$ for $t \ge 0$ ([Example 1](#exm-exp-survfn)). Since $T$ is continuous, $\Pr(T = s) = 0$ for every $s$, so
 >
 > $$\begin{aligned}
 > \Pr(T \ge s) &= \Pr(T > s) \\
@@ -144,7 +282,7 @@ Last modified: 2026-12-29 12:13:47 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Rolling until the first six)** Roll a fair die repeatedly, and let $T$ be the number of the roll that first shows a six. Then $T \ge t$ exactly when the first $t - 1$ rolls are not sixes, which has probability $(5/6)^{t-1}$, and $T = t$ when, in addition, roll $t$ is a six. So, for each $t = 1, 2, \ldots$:
+> **Example 4 (Rolling until the first six)** Roll a fair die repeatedly, and let $T$ be the number of the roll that first shows a six. Then $T \ge t$ exactly when the first $t - 1$ rolls are not sixes, which has probability $(5/6)^{t-1}$, and $T = t$ when, in addition, roll $t$ is a six. So, for each $t = 1, 2, \ldots$:
 >
 > $$\begin{aligned}
 > \Pr(T = t \mid T \ge t)
@@ -182,7 +320,7 @@ Last modified: 2026-12-29 12:13:47 (PST)
 
 > **NOTE:**
 >
-> *Remark*. Unlike the continuous-time [hazard function](#def-hazard), which is a rate and can exceed 1 ([Example 2](#exm-hazard-exceeds-one)), the discrete-time hazard is a probability.
+> *Remark*. Unlike the continuous-time [hazard function](#def-hazard), which is a rate and can exceed 1 ([Example 3](#exm-hazard-exceeds-one)), the discrete-time hazard is a probability.
 
 > **NOTE:**
 >
@@ -204,7 +342,7 @@ Last modified: 2026-12-29 12:13:47 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (The range of a hazard). A hazard can exceed $1$: [Example 2](#exm-hazard-exceeds-one) has ${\mathbb{h}}(t) = 2$. Together with [Theorem 2](#thm-hazard-nonnegative), the hazards of a [continuous random variable](random-variables.llms.md#def-continuous-rv) take values in $[0, \infty)$. The [discrete-time hazard](#def-discrete-hazard) differs: it lies in $[0, 1]$ by [Corollary 1](#cor-discrete-hazard-unit-interval).
+> *Remark 1* (The range of a hazard). A hazard can exceed $1$: [Example 3](#exm-hazard-exceeds-one) has ${\mathbb{h}}(t) = 2$. Together with [Theorem 2](#thm-hazard-nonnegative), the hazards of a [continuous random variable](random-variables.llms.md#def-continuous-rv) take values in $[0, \infty)$. The [discrete-time hazard](#def-discrete-hazard) differs: it lies in $[0, 1]$ by [Corollary 1](#cor-discrete-hazard-unit-interval).
 
 > **NOTE:**
 >
@@ -241,7 +379,7 @@ Last modified: 2026-12-29 12:13:47 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Hazard function of an exponential distribution)** Continuing [Example 1](#exm-exp-survfn), for $t > 0$, where $f$ is continuous:
+> **Example 5 (Hazard function of an exponential distribution)** Continuing [Example 1](#exm-exp-survfn), for $t > 0$, where $f$ is continuous:
 >
 > $$\begin{aligned}
 > {\mathbb{h}}(t)
@@ -259,13 +397,13 @@ Last modified: 2026-12-29 12:13:47 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Cumulative hazard function)** The **cumulative hazard function** of a continuous random variable $T$, often denoted ${\mathbb{H}}(t)$ or $\Lambda(t)$, is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of its [hazard function](#def-hazard) up to $t$ [\[2\]](#ref-wikipedia_failure_rate), [\[9\]](#ref-wiktionary_cumulative):
+> **Definition 4 (Cumulative hazard function)** The **cumulative hazard function** of a continuous random variable $T$, often denoted ${\mathbb{H}}(t)$ or $\Lambda(t)$, is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of its [hazard function](#def-hazard) up to $t$ [\[3\]](#ref-wikipedia_failure_rate), [\[10\]](#ref-wiktionary_cumulative):
 >
 > $${\mathbb{H}}(t) \stackrel{\text{def}}{=}\int_{u=-\infty}^{t} {\mathbb{h}}(u)\,du$$
 
 > **NOTE:**
 >
-> **Example 5 (Cumulative hazard function of an exponential distribution)** Continuing [Example 4](#exm-exp-haz), the hazard is ${\mathbb{h}}(u) = {\lambda}$ for $u \ge 0$ and $0$ for $u < 0$, so for $t \ge 0$:
+> **Example 6 (Cumulative hazard function of an exponential distribution)** Continuing [Example 5](#exm-exp-haz), the hazard is ${\mathbb{h}}(u) = {\lambda}$ for $u \ge 0$ and $0$ for $u < 0$, so for $t \ge 0$:
 >
 > $$\begin{aligned}
 > {\mathbb{H}}(t)
@@ -277,7 +415,7 @@ Last modified: 2026-12-29 12:13:47 (PST)
 > && \text{(simplify)}
 > \end{aligned}$$
 >
-> and ${\mathbb{H}}(t) = 0$ for $t < 0$. [Figure 1](#fig-exp-cumhaz) [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) this function for ${\lambda}= 0.5$.
+> and ${\mathbb{H}}(t) = 0$ for $t < 0$. [Figure 2](#fig-exp-cumhaz) [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) this function for ${\lambda}= 0.5$.
 >
 > > **NOTE:**
 > >
@@ -297,9 +435,9 @@ Last modified: 2026-12-29 12:13:47 (PST)
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Line graph of the cumulative hazard against time from -2 to 6. The line is flat at 0 until time 0, then rises in a straight line to 3 at time 6.](survival-hazard_files/figure-html/unnamed-chunk-1-1.png)](survival-hazard_files/figure-html/unnamed-chunk-1-1.png "Figure 1: Cumulative hazard function of an exponential distribution with {\lambda}= 0.5. The function is 0 until time 0 and then increases at a constant slope of 0.5.")
+> > [![Line graph of the cumulative hazard against time from -2 to 6. The line is flat at 0 until time 0, then rises in a straight line to 3 at time 6.](survival-hazard_files/figure-html/unnamed-chunk-7-1.png)](survival-hazard_files/figure-html/unnamed-chunk-7-1.png "Figure 2: Cumulative hazard function of an exponential distribution with {\lambda}= 0.5. The function is 0 until time 0 and then increases at a constant slope of 0.5.")
 > >
-> > Figure 1: [Cumulative hazard function](#def-cuhaz) of an [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 0.5$. The function is $0$ until time $0$ and then increases at a constant [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of $0.5$.
+> > Figure 2: [Cumulative hazard function](#def-cuhaz) of an [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 0.5$. The function is $0$ until time $0$ and then increases at a constant [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of $0.5$.
 
 > **NOTE:**
 >
@@ -351,7 +489,7 @@ Last modified: 2026-12-29 12:13:47 (PST)
 >
 > and therefore:
 >
-> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}} \tag{1}$$
+> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}} \tag{3}$$
 
 > **NOTE:**
 >
@@ -383,11 +521,11 @@ Last modified: 2026-12-29 12:13:47 (PST)
 > && \text{(simplify)}
 > \end{aligned}$$
 >
-> Exponentiating both sides of $-{\mathbb{H}}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$ gives [Equation 1](#eq-surv-int-haz).
+> Exponentiating both sides of $-{\mathbb{H}}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$ gives [Equation 3](#eq-surv-int-haz).
 
 > **NOTE:**
 >
-> **Example 6 (Recovering the exponential survival function from its cumulative hazard)** Continuing [Example 5](#exm-exp-cumhaz), for $t \ge 0$:
+> **Example 7 (Recovering the exponential survival function from its cumulative hazard)** Continuing [Example 6](#exm-exp-cumhaz), for $t \ge 0$:
 >
 > $$\begin{aligned}
 > \mathbb{S}(t)
@@ -460,33 +598,37 @@ Wikipedia contributors, “Survival function — Wikipedia, the free encyclopedi
 
 \[2\]
 
-Wikipedia contributors, “Failure rate — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Failure_rate>
+E. Arias, J. Xu, and K. Kochanek, “United States life tables, 2022,” National Center for Health Statistics, Hyattsville, MD, National Vital Statistics Reports 74(2), 2025. doi: [10.15620/cdc/174575](https://doi.org/10.15620/cdc/174575).
 
 \[3\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
+Wikipedia contributors, “Failure rate — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Failure_rate>
 
 \[4\]
 
-E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. doi: [10.1007/978-1-4614-1353-0](https://doi.org/10.1007/978-1-4614-1353-0).
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
 
 \[5\]
 
-J. P. Klein and M. L. Moeschberger, *Survival analysis: Techniques for censored and truncated data*, 2nd ed. Springer, 2003. Available: <https://link.springer.com/book/10.1007/b97377>
+E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. doi: [10.1007/978-1-4614-1353-0](https://doi.org/10.1007/978-1-4614-1353-0).
 
 \[6\]
 
-D. G. Kleinbaum and M. Klein, *Survival analysis: A self-learning text*, 3rd ed. Springer, 2012. Available: <https://link.springer.com/book/10.1007/978-1-4419-6646-9>
+J. P. Klein and M. L. Moeschberger, *Survival analysis: Techniques for censored and truncated data*, 2nd ed. Springer, 2003. Available: <https://link.springer.com/book/10.1007/b97377>
 
 \[7\]
 
-K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiology*, Fourth edition. Philadelphia: Wolters Kluwer, 2021.
+D. G. Kleinbaum and M. Klein, *Survival analysis: A self-learning text*, 3rd ed. Springer, 2012. Available: <https://link.springer.com/book/10.1007/978-1-4419-6646-9>
 
 \[8\]
 
-J. D. Kalbfleisch and R. L. Prentice, *The statistical analysis of failure time data*. John Wiley & Sons, 2011.
+K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiology*, Fourth edition. Philadelphia: Wolters Kluwer, 2021.
 
 \[9\]
+
+J. D. Kalbfleisch and R. L. Prentice, *The statistical analysis of failure time data*. John Wiley & Sons, 2011.
+
+\[10\]
 
 Wiktionary contributors, “Cumulative — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cumulative>
 
