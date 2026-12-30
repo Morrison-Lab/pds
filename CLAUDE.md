@@ -84,19 +84,8 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   The linters also flag base R functions that have tidyverse replacements.
   Run the same linters on a file before pushing with `lintr::lint("file.qmd", linters = lms::default_linters(nested_calls = TRUE))`.
 - **Definitions and results**: one term per `#def-` div, aliases ("also called") in the same div, in bold and in the title, and a second new term in its own div that links to the first; one result per theorem-type div. See "Definitions and results" in `.github/copilot-instructions.md`.
-- **Information theory, here or in itds**: pds defines what one distribution, or two distributions on the same values, have:
-  surprisal, entropy, cross-entropy, and the divergences and distances on its `cross-entropy`, `divergences`, and `wasserstein-distance` pages.
-  Those pages define the Kullback--Leibler, Jensen--Shannon, Rényi, and Bregman divergences,
-  and the total variation and Wasserstein distances.
-  [`itds`](https://github.com/Morrison-Lab/itds) builds on pds and holds every other information-theory term and result,
-  such as mutual information, conditional entropy, the general f-divergence, the chi-squared divergence, the Hellinger distance, codes, channels, and bounds.
-  Before you add such a term, look for its id in both sites' `anchor-index.json`
-  ([pds](https://morrison-lab.github.io/pds/anchor-index.json), [itds](https://morrison-lab.github.io/itds/anchor-index.json)),
-  and link the definition that exists.
-  When both sites hold the id, link the pds one.
-  The exception is text that needs what itds adds:
-  its `def-bregman-divergence` uses subgradients, for functions that have no derivative at some points.
-  Its `def-surprisal` is only an empty anchor that keeps old links working (itds#186).
+- **Information theory, here or in itds**: one rule says which of the two sites defines a term.
+  See "Information theory: pds or itds" in `.github/copilot-instructions.md`.
 - **Useful resources**: a course, book or video that covers a topic pds teaches goes in the Further reading section of the matching page,
   even when lds already lists it in a directory (Ezra, 2026-10-15).
   Link the resource, and adapt it with attribution only when its license allows adapting.
