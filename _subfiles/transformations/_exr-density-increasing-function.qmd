@@ -1,0 +1,18 @@
+::: {#exr-density-increasing-function}
+#### Finding the density of an increasing function of a random variable
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are the two random variables, I and J the intervals they fall in, f a density, g a function, h its inverse, x and y their arguments, and c and d the ends of an interval. -->
+
+<!-- no-figure: the example after the theorem draws the densities -->
+
+Let $X$ be a [continuous random variable](#def-continuous-rv)
+whose values fall in an [open interval](@mcs:def-open-interval) $I$,
+which may be [unbounded](@mcs:def-unbounded-interval).
+Let its [density](#def-pdf) $f$ be [continuous on](@mds:def-continuous-on-interval) $I$.
+Let $g$ [map](@mcs:def-function) $I$ onto another [open interval](@mcs:def-open-interval) $J$ and be increasing:
+if $x_1 < x_2$, then $g(x_1) < g(x_2)$.
+Let the [inverse function](@mcs:def-inverse-function) $h : J \to I$ of $g$ have a [derivative](@mds:def-derivative) $h'$ that is continuous on $J$.
+
+Find a density of $Y \eqdef g(X)$.
+
+:::

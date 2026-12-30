@@ -59,6 +59,7 @@ website:
           - probability-basics.qmd
           - random-variables.qmd
           - cumulative-distributions.qmd
+          - transformations.qmd
           - absolute-continuity.qmd
           - joint-conditional.qmd
           - survival-hazard.qmd
@@ -122,6 +123,7 @@ website:
           - probability-basics.qmd
           - random-variables.qmd
           - cumulative-distributions.qmd
+          - transformations.qmd
           - absolute-continuity.qmd
           - joint-conditional.qmd
           - survival-hazard.qmd

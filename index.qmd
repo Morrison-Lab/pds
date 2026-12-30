@@ -30,6 +30,7 @@ Some key results are listed here, organized by topic:
   [probability density functions](random-variables.qmd#def-pdf),
   and the [Gaussian](random-variables.qmd#def-normal) and [exponential distributions](random-variables.qmd#def-exponential)
 - [Cumulative distributions and quantiles](cumulative-distributions.qmd): <!-- check-title-references: allow: this list names pages -->
+- [Functions of a random variable](transformations.qmd)
   [CDFs](cumulative-distributions.qmd#def-cdf), [quantile functions](cumulative-distributions.qmd#def-quantile-function),
   and [densities](random-variables.qmd#def-pdf) from CDFs
 - [Absolute continuity](absolute-continuity.qmd): <!-- check-title-references: allow -->

@@ -1,0 +1,62 @@
+::: {#exm-density-linear-function}
+#### Doubling a uniform random number halves its density
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a random variable, f a density, and y an argument. -->
+
+Let $X \sim \text{Uniform}(0, 1)$, so that $f(x) = 1$ for $x \in (0, 1)$.
+Take $a = 2$ and $b = 0$ in @cor-density-linear-function:
+
+$$
+f_{2X}(y) = \frac{1}{2} f\paren{\frac{y}{2}}
+$$ {#eq-density-linear-function-double}
+
+The values of $2X$ cover an [interval](@mcs:def-interval) that is twice as long,
+so the [density](#def-pdf) has to be half as high for its [integral](@mds:def-integral) to stay $1$ (@fig-density-linear-function).
+
+```{r}
+#| label: fig-density-linear-function
+#| fig-cap: >-
+#|   Densities of a uniform random number between 0 and 1 and of its double.
+#|   Both shaded areas are 1
+#| fig-alt: >-
+#|   Two panels with a shaded rectangle each. On the left it goes from 0 to 1
+#|   and is 1 high. On the right it goes from 0 to 2 and is one half high.
+#| fig-width: 8
+#| fig-height: 3
+#| code-fold: true
+
+variable_order <- c("X", "2X")
+uniform_boxes <-
+  tibble::tribble(
+    ~variable, ~upper, ~height,
+    "X", 1, 1,
+    "2X", 2, 0.5
+  ) |>
+  dplyr::mutate(variable = factor(variable, levels = variable_order))
+
+x_label <- "Value"
+density_label <- "Density"
+
+uniform_plot <-
+  uniform_boxes |>
+  ggplot2::ggplot() +
+  ggplot2::geom_rect(
+    ggplot2::aes(
+      xmin = 0,
+      xmax = upper,
+      ymin = 0,
+      ymax = height
+    ),
+    fill = "grey75",
+    colour = "black"
+  ) +
+  ggplot2::facet_wrap(~variable) +
+  ggplot2::labs(
+    x = x_label,
+    y = density_label
+  )
+
+print(uniform_plot)
+```
+
+:::
