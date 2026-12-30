@@ -17,4 +17,20 @@ For [distributions](#def-distribution) on $\reals$, the two [CDFs](#def-cdf) giv
 
 {{< slidebreak >}}
 
+{{< include /pds/_subfiles/wasserstein/_exr-wasserstein-distance-ordered-cdfs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_sol-wasserstein-distance-ordered-cdfs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_cor-wasserstein-distance-ordered-cdfs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/wasserstein/_exm-wasserstein-distance-auto.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /pds/_subfiles/wasserstein/_rem-wasserstein-distance-uses.qmd >}}

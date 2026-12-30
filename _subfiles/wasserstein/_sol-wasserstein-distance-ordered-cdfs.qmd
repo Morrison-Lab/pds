@@ -1,0 +1,49 @@
+::: {#sol-wasserstein-distance-ordered-cdfs}
+
+<!-- check-literal-math-letters: ignore-file: p and q are any two distributions, x and y are any two numbers, and D is the difference this solution defines -->
+
+Let $\indicp{X \le t}$ [denote](@mcs:def-denotes) the [indicator](@mds:def-indicator-function) that $X \le t$.
+For two numbers $x \le y$, the difference $\indicp{x \le t} - \indicp{y \le t}$ is 1 for $t$ in $[x, y)$
+and 0 elsewhere.
+For $y < x$, it is $-1$ for $t$ in $[y, x)$
+and 0 elsewhere.
+In both cases:
+
+$$
+\int_{\reals} \paren{\indicp{x \le t} - \indicp{y \le t}} \, dt = y - x
+$$ {#eq-wasserstein-distance-ordered-indicators}
+
+Take any [coupling](#def-coupling) of $p$ and $q$,
+and let $D_t = \indicp{X \le t} - \indicp{Y \le t}$.
+An indicator's [expectation](#def-expectation) is a [probability](#def-probability),
+so the [CDFs](#def-cdf) satisfy:
+
+$$
+F(t) - G(t) = \E{D_t}
+$$ {#eq-wasserstein-distance-ordered-difference}
+
+Since $\abs{X - Y} \le \abs{X} + \abs{Y}$,
+and $\abs{X}$ and $\abs{Y}$ have finite means, <!-- check-term-links: allow: "finite" here describes a number, not a set -->
+$\E{\abs{X - Y}} < \infty$.
+So @thm-fubini-tonelli-measure lets the expectation and the [integral](@mds:def-integral) trade places.
+Start from @thm-wasserstein-distance-cdf:
+
+$$
+\ba
+&\wassdistf{1}{p}{q} \\
+&\;= \int_{\reals} \abs{F(t) - G(t)} \, dt
+&& \text{(area)} \\
+&\;= \int_{\reals} \paren{F(t) - G(t)} \, dt
+&& \text{(} F \ge G \text{)} \\
+&\;= \int_{\reals} \E{D_t} \, dt
+&& \text{(@eq-wasserstein-distance-ordered-difference)} \\
+&\;= \E{\int_{\reals} D_t \, dt}
+&& \text{(swap)} \\
+&\;= \E{Y - X}
+&& \text{(@eq-wasserstein-distance-ordered-indicators)} \\
+&\;= \E{Y} - \E{X}
+&& \text{(linearity)}
+\ea
+$$ {#eq-wasserstein-distance-ordered-cdfs}
+
+:::

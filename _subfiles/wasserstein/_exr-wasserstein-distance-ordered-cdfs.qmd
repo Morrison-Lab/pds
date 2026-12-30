@@ -1,0 +1,13 @@
+::: {#exr-wasserstein-distance-ordered-cdfs}
+#### Wasserstein distance when one CDF is never below the other
+
+<!-- no-figure: the example after the solution draws two CDFs of this kind -->
+<!-- check-literal-math-letters: ignore-file: p and q are any two distributions, and x and y are any two numbers -->
+
+Let $X$, $Y$, $p$, $q$, $F$, and $G$ be as in @thm-wasserstein-distance-cdf.
+Let $F(t) \ge G(t)$ for every $t$.
+
+Show that the [Wasserstein distance](#def-wasserstein-distance) is the difference of the [expectations](#def-expectation),
+$\wassdistf{1}{p}{q} = \E{Y} - \E{X}$.
+
+:::
