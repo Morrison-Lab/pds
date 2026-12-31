@@ -1,30 +1,46 @@
 :::{#cor-discrete-hazard-unit-interval}
 #### A discrete-time hazard lies in ${[0, 1]}$
+<!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the hazard -->
 
-The [discrete-time hazard](#def-discrete-hazard) of a discrete random variable $T$
-at a value $t$ with $\Pr(T \ge t) > 0$ satisfies:
+Let $T$ be a [discrete random variable](#def-discrete-rv),
+and let $t$ be a value for which $\Pr(T \ge t)$ is positive.
+Then the [discrete-time hazard](#def-discrete-hazard) of $T$ at $t$ is a number from $0$ to $1$:
 
-$$0 \le \Pr(T = t \mid T \ge t) \le 1$$
+$$
+\condPr{T = t}{T \ge t} \in [0, 1]
+$$ {#eq-discrete-hazard-unit-interval}
 
 :::
 
 ::: proof
 
-$\{T \ge t\}$ is the disjoint union of $\{T = t\}$ and $\{T > t\}$,
-so, by additivity, $\Pr(T \ge t) = \Pr(T = t) + \Pr(T > t) \ge \Pr(T = t)$.
-Since $\{T = t\} \subseteq \{T \ge t\}$:
+The [event](#def-event) $\set{T = t}$ is a [subset of](@mcs:def-subset) the event $\set{T \ge t}$,
+so:
 
 $$
 \ba
-\Pr(T = t \mid T \ge t)
-&= \frac{\Pr(\{T = t\} \cap \{T \ge t\})}{\Pr(T \ge t)}
-&& \text{(definition of conditional probability)} \\
-&= \frac{\Pr(T = t)}{\Pr(T \ge t)}
-&& \text{(subset property)}
+\condPr{T = t}{T \ge t}
+&= \frac{\Pr(T = t,\, T \ge t)}{\Pr(T \ge t)}
+&& \text{(conditional probability)}
+\\&= \frac{\Pr(T = t)}{\Pr(T \ge t)}
+&& \text{(subset)}
 \ea
-$$
+$$ {#eq-discrete-hazard-ratio}
 
-The numerator is non-negative and at most the positive denominator,
-so the ratio lies in $[0, 1]$.
+The [numerator](@mds:def-numerator) is not negative.
+It is at most the [denominator](@mds:def-denominator),
+as @cor-probability-finitely-additive shows:
+
+$$
+\ba
+\Pr(T \ge t)
+&= \Pr(T = t) + \Pr(T > t)
+&& \text{(additivity)}
+\\&\ge \Pr(T = t)
+&& \text{(} \Pr(T > t) \ge 0 \text{)}
+\ea
+$$ {#eq-discrete-hazard-denominator}
+
+So the [ratio](@mds:def-ratio) is from $0$ to $1$.
 
 :::

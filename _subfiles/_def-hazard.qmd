@@ -1,9 +1,9 @@
 :::{#def-hazard}
 #### Hazard function (hazard rate, hazard rate function)
+<!-- check-literal-math-letters: ignore-file: T is a time and t is a value of it, and the definition names the symbols that sources use -->
 
 The **hazard function** (also called the **hazard rate** or **hazard rate function**)
 of a continuous random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$,
-<!-- check-literal-math-letters: allow: this sentence names the symbols that sources use -->
 typically denoted $\haz(t)$ or $\lambda(t)$,
 is the limit of the [conditional probability](probability-basics.qmd#def-conditional-prob)
 that $T$ falls in an interval starting at $t$, given $T \ge t$,
@@ -11,6 +11,8 @@ divided by the width of that interval,
 as that width shrinks to 0
 [@wikipedia_failure_rate]:
 
-{{< include /pds/_subfiles/_eq-def-hazard.qmd >}}
+$$
+\haz(t) \eqdef \lim_{\change \downarrow 0} \frac{\condPr{T \in [t, t + \change)}{T \ge t}}{\change}
+$$ {#eq-def-hazard}
 
 :::

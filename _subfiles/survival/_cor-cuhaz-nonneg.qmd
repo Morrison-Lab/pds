@@ -1,52 +1,55 @@
 :::{#cor-cuhaz-nonneg}
 #### Cumulative hazard of a non-negative random variable
+<!-- check-corollary-sources: allow: it follows from the definitions of the hazard and the cumulative hazard, not from an earlier result -->
+<!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the hazard -->
 
-If $T$ is a continuous random variable with $T \ge 0$, such as a time to event,
-then $\haz(u) = 0$ for every $u < 0$,
-and for every $t \ge 0$:
+Let $T$ be a [continuous random variable](#def-continuous-rv) that is never negative, such as a waiting time.
+Then the [hazard](#def-hazard) of $T$ is $0$ at every negative value,
+and the [cumulative hazard](#def-cuhaz) at every $t \ge 0$ where it is defined needs only the [integral](@mds:def-integral) from $0$:
 
-$$\cuhaz(t) = \int_{u=0}^{t} \haz(u)\,du$$
+$$
+\cuhaz(t) = \int_{u=0}^{t} \haz(u)\,du
+$$ {#eq-cuhaz-nonneg}
 
 :::
 
 ::: proof
 
-Let $u < 0$.
-Every outcome has $T(\outcome) \ge 0 > u$, so $\{T \ge u\} = \samplespace$,
-which has probability $1 > 0$, and $\haz(u)$ is defined.
-For $0 < \change \le -u$, the event $\{u \le T < u + \change\}$ is empty,
-because $u + \change \le 0$, so:
+Let $u$ be a negative number.
+$T$ is always greater than $u$,
+so the [event](#def-event) $\set{T \ge u}$ has [probability](#def-probability) $1$,
+and $T$ has a [hazard](#def-hazard) at $u$.
+For every $\change$ between $0$ and $-u$, the [interval](@mcs:def-interval) $[u, u + \change)$ holds negative numbers only,
+so $T$ is never in it, and:
 
 $$
 \ba
 \haz(u)
-&= \lim_{\change \downarrow 0} \frac{\Pr(u \le T < u + \change \mid T \ge u)}{\change}
-&& \text{(definition of the hazard function)} \\
-&= \lim_{\change \downarrow 0} \frac{\Pr(\{u \le T < u + \change\} \cap \{T \ge u\})}{\change \cd \Pr(T \ge u)}
-&& \text{(definition of conditional probability)} \\
-&= \lim_{\change \downarrow 0} \frac{\Pr(\emptyset \cap \samplespace)}{\change \cd \Pr(\samplespace)}
-&& \text{(the two events found above)} \\
-&= \lim_{\change \downarrow 0} \frac{0}{\change \cd 1}
-&& \text{(} \emptyset \cap \samplespace = \emptyset \text{; } \Pr(\emptyset) = 0 \text{; } \Pr(\samplespace) = 1 \text{)} \\
-&= 0
-&& \text{(simplify)}
+&= \lim_{\change \downarrow 0} \frac{\condPr{T \in [u, u + \change)}{T \ge u}}{\change}
+&& \text{(@eq-def-hazard)}
+\\&= \lim_{\change \downarrow 0} \frac{\Pr(T \in [u, u + \change),\, T \ge u)}{\change \cd \Pr(T \ge u)}
+&& \text{(conditional probability)}
+\\&= \lim_{\change \downarrow 0} \frac{0}{\change \cd 1}
+&& \text{(} T \text{ is never negative)}
+\\&= 0
+&& \text{(limit of zeros)}
 \ea
-$$
+$$ {#eq-cuhaz-nonneg-hazard}
 
-Then, for $t \ge 0$:
+Then, for $t \ge 0$ where the [cumulative hazard](#def-cuhaz) is defined:
 
 $$
 \ba
-\cuhaz(t)
-&= \int_{u=-\infty}^{t} \haz(u)\,du
-&& \text{(definition of the cumulative hazard)} \\
-&= \int_{u=-\infty}^{0} \haz(u)\,du + \int_{u=0}^{t} \haz(u)\,du
-&& \text{(split the integral at } 0 \text{)} \\
-&= \int_{u=-\infty}^{0} 0\,du + \int_{u=0}^{t} \haz(u)\,du
-&& \text{(} \haz(u) = 0 \text{ for } u < 0 \text{)} \\
-&= \int_{u=0}^{t} \haz(u)\,du
-&& \text{(integrate)}
+&\cuhaz(t)
+\\&= \int_{u=-\infty}^{t} \haz(u)\,du
+&& \text{(cumulative hazard)}
+\\&= \int_{u=-\infty}^{0} \haz(u)\,du + \int_{u=0}^{t} \haz(u)\,du
+&& \text{(split at } 0 \text{)}
+\\&= \int_{u=-\infty}^{0} 0\,du + \int_{u=0}^{t} \haz(u)\,du
+&& \text{(@eq-cuhaz-nonneg-hazard)}
+\\&= \int_{u=0}^{t} \haz(u)\,du
+&& \text{(integral of } 0 \text{)}
 \ea
-$$
+$$ {#eq-cuhaz-nonneg-proof}
 
 :::

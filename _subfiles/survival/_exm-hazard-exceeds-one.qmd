@@ -1,60 +1,103 @@
 :::{#exm-hazard-exceeds-one}
 #### A hazard greater than 1
+<!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the hazard -->
 
-A hazard can exceed 1, just as a density can (@exm-normal).
-Let $T$ be [exponential](random-variables.qmd#def-exponential) with rate $\rate = 2$,
+A [hazard](#def-hazard) can exceed $1$, just as a [density](#def-pdf) can (@exm-normal).
+Let $T$ be [exponential](#def-exponential) with rate $\rate = 2$,
 so $\surv(t) = \ef{-2t}$ for $t \ge 0$ (@exm-exp-survfn).
-Since $T$ is continuous, $\Pr(T = s) = 0$ for every $s$,
-so
-
-$$
-\begin{aligned}
-\Pr(T \ge s) &= \Pr(T > s) \\
-&= \surv(s).
-\end{aligned}
-$$
+$T$ is [continuous](#def-continuous-rv),
+so $\Pr(T \ge t) = \Pr(T > t) = \surv(t)$. <!-- check-equation-runs: allow: one short chain of equal probabilities -->
 
 For $t \ge 0$ and $\change > 0$,
-$\{T \ge t\}$ is the disjoint union of $\{t \le T < t + \change\}$ and $\{T \ge t + \change\}$,
-so:
+$T$ is in $[t, t + \change)$ [exactly when](@mcs:def-iff) $T \ge t$ but not $T \ge t + \change$.
+So the [conditional probability](#def-conditional-prob) in the hazard is:
 
 $$
 \ba
-\Pr(t \le T < t + \change \mid T \ge t)
-&= \frac{\Pr(\{t \le T < t + \change\} \cap \{T \ge t\})}{\Pr(T \ge t)}
-&& \text{(definition of conditional probability)} \\
-&= \frac{\Pr(t \le T < t + \change)}{\Pr(T \ge t)}
-&& \text{(subset property)} \\
-&= \frac{\Pr(T \ge t) - \Pr(T \ge t + \change)}{\Pr(T \ge t)}
-&& \text{(additivity)} \\
-&= \frac{\surv(t) - \surv(t + \change)}{\surv(t)}
-&& \text{(} \Pr(T \ge s) = \surv(s) \text{)} \\
-&= \frac{\ef{-2t} - \ef{-2(t + \change)}}{\ef{-2t}}
-&& \text{(exponential survival function)} \\
-&= 1 - \ef{-2\change}
+&\condPr{T \in [t, t + \change)}{T \ge t}
+\\&= \frac{\Pr(T \in [t, t + \change),\, T \ge t)}{\Pr(T \ge t)}
+&& \text{(conditional probability)}
+\\&= \frac{\Pr(T \in [t, t + \change))}{\Pr(T \ge t)}
+&& \text{(subset)}
+\\&= \frac{\Pr(T \ge t) - \Pr(T \ge t + \change)}{\Pr(T \ge t)}
+&& \text{(additivity)}
+\\&= \frac{\surv(t) - \surv(t + \change)}{\surv(t)}
+&& \text{(} T \text{ is continuous)}
+\\&= \frac{\ef{-2t} - \ef{-2(t + \change)}}{\ef{-2t}}
+&& \text{(survival function)}
+\\&= 1 - \ef{-2\change}
 && \text{(divide by } \ef{-2t} \text{)}
 \ea
-$$
+$$ {#eq-hazard-exceeds-one-conditional}
 
-The [subset property](probability-basics.qmd#thm-prob-subset) applies
-because $\{t \le T < t + \change\} \subseteq \{T \ge t\}$.
-Then:
+The hazard is the [limit](@mds:def-limit) of this [probability](#def-probability) divided by $\change$:
 
 $$
 \ba
 \haz(t)
 &= \lim_{\change \downarrow 0} \frac{1 - \ef{-2\change}}{\change}
-&& \text{(definition of the hazard function)} \\
-&= \evalAt{\deriv{\change} \paren{1 - \ef{-2\change}}}{\change = 0}
-&& \text{(definition of the derivative; } 1 - \ef{0} = 0 \text{)} \\
-&= 2\ef{0}
-&& \text{(chain rule)} \\
-&= 2
+&& \text{(@eq-hazard-exceeds-one-conditional)}
+\\&= \evalAt{\deriv{\change} \paren{1 - \ef{-2\change}}}{\change = 0}
+&& \text{(derivative at } 0 \text{)}
+\\&= 2\ef{0}
+&& \text{(chain rule)}
+\\&= 2
 && \text{(} \ef{0} = 1 \text{)}
 \ea
-$$
+$$ {#eq-hazard-exceeds-one}
 
-So $\haz(t) = 2 > 1$ at every $t \ge 0$:
+So the hazard is $2$ at every $t \ge 0$:
 a hazard is a rate, not a probability.
+@fig-hazard-exceeds-one draws this hazard beside the density of $T$.
+
+:::{#fig-hazard-exceeds-one}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Graph of the hazard and the density against time from 0 to 3.
+#|   The hazard is a flat solid line at 2.
+#|   The density is a dotted curve that starts at 2 and falls toward 0.
+#|   A dashed line marks the value 1, which the hazard is always above.
+curve_types <- c(
+  Density = "dotted",
+  Hazard = "solid"
+)
+exponential_rate <- 2
+times <- seq(0, 3, by = 0.02)
+densities <- dexp(times, rate = exponential_rate)
+exponential_curves <- tibble::tibble(
+  `Time (t)` = times,
+  Hazard = exponential_rate,
+  Density = densities
+)
+exponential_curves |>
+  tidyr::pivot_longer(
+    cols = !`Time (t)`,
+    names_to = "Curve",
+    values_to = "Value"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `Time (t)`,
+    y = Value,
+    linetype = Curve
+  ) +
+  ggplot2::geom_hline(
+    yintercept = 1,
+    linetype = "dashed",
+    color = "gray50"
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::scale_linetype_manual(
+    values = curve_types
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Hazard](#def-hazard) and [density](#def-pdf) of an [exponential](#def-exponential) time with $\rate = 2$.
+The dashed gray line marks the value $1$.
+
+:::
 
 :::
