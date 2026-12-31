@@ -7,7 +7,7 @@ Then the [cross-entropy](#def-cross-entropy) is
 
 $$\crossentropyf{p}{q} = -\int_{x \in \rangef{X}} p(x) \log q(x) \, dx.$$
 
-The integrand is taken to be $0$
+The [integrand](@mds:def-integrand) is taken to be $0$
 where $p(x) = 0$.
 If $\P(q(X) = 0) > 0$,
 both sides are $\infty$.
@@ -33,7 +33,7 @@ Now suppose $\P(q(X) = 0) > 0$.
 Then $-\log q(X) \ge 0$,
 and $-\log q(X) = \infty$ with positive [probability](probability-basics.qmd#def-probability),
 so $\crossentropyf{p}{q} = \infty$.
-The integrand $-p(x) \log q(x)$ is $\infty$
+The [integrand](@mds:def-integrand) $-p(x) \log q(x)$ is $\infty$
 wherever $q(x) = 0$ and $p(x) > 0$,
 which is a region of positive probability under $p$,
 and it is never $-\infty$,

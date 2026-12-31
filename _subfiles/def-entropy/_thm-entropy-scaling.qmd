@@ -1,9 +1,10 @@
 :::{#thm-entropy-scaling}
 #### Rescaling changes entropy by the log of the scale
+<!-- check-literal-math-letters: ignore-file: X is any continuous random variable, x one of its values, and a the scale -->
 
 Let $X$ be a [continuous random variable](random-variables.qmd#def-continuous-rv) with [entropy](#def-entropy) $\entropyf{X}$,
-and let $a \ne 0$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
-Then
+and let $a$ be a [real number](@mcs:def-real-numbers) that is not zero.
+Then the entropy of $aX$ is the entropy of $X$ plus the [logarithm](@mds:def-logarithm) of the [absolute value](@mds:def-absolute-value) of $a$:
 
 $$\entropyf{aX} = \entropyf{X} + \log \abs{a}.$$
 
@@ -19,7 +20,7 @@ The [density](random-variables.qmd#def-pdf) of $Y$ is
 $$\p(Y=y) = \frac{1}{\abs{a}} \pf{X = \frac{y}{a}}.$$
 
 At the value $y = ax$, the density of $Y$ is therefore $1/\abs{a}$ times the density of $X$ at $x$.
-That relation holds at every value $x$,
+That equation holds at every value $x$,
 so it holds between the [random variables](random-variables.qmd#def-random-variable).
 Taking $-\log$ of both sides turns this relation into one between [surprisals](#def-surprisal):
 

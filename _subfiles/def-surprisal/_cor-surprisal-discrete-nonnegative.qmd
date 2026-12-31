@@ -10,7 +10,7 @@ Then, by @def-surprisal, the [surprisal](#def-surprisal) of $x$ is nonnegative:
 
 $$\surprisalf{x} \ge 0.$$ {#eq-surprisal-discrete-nonnegative}
 
-Equality holds exactly when $\P(X=x) = 1$.
+Equality holds [exactly when](@mcs:def-iff) $\P(X=x) = 1$.
 
 :::
 
@@ -30,7 +30,7 @@ $$
 \ea
 $$ {#eq-surprisal-discrete-nonnegative-proof}
 
-Since $-\log$ is strictly decreasing,
-the middle step is an equality exactly when $\P(X=x) = 1$.
+Since $-\log$ is [strictly](@mds:def-strict-inequality) decreasing,
+the middle [inequality](@mcs:def-inequality) is an equality [exactly when](@mcs:def-iff) $\P(X=x) = 1$.
 
 :::

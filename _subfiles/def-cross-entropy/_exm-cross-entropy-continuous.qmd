@@ -2,7 +2,7 @@
 #### Cross-entropy of two densities on the unit interval
 
 Let $p(x) = 1$ and $q(x) = 2x$ for $x \in (0, 1)$ be [densities](random-variables.qmd#def-pdf).
-By @thm-cross-entropy-continuous, using the natural logarithm,
+By @thm-cross-entropy-continuous, using the [natural logarithm](@mds:def-natural-log),
 
 $$
 \ba

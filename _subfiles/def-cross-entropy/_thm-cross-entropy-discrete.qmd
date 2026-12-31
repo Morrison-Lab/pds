@@ -1,8 +1,9 @@
 :::{#thm-cross-entropy-discrete}
 #### Cross-entropy of two mass functions
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions on K values, X has mass function p, and g is a function of its value k -->
 
 Let $p$ and $q$ be [probability mass functions](random-variables.qmd#def-pmf) on $\set{1, \ldots, K}$,
-with $p_k$ and $q_k$ the probabilities of outcome $k$.
+with $p_k$ and $q_k$ the [probabilities](#def-probability) of [outcome](#def-experiment-outcome) $k$.
 Then the [cross-entropy](#def-cross-entropy) is
 
 $$\crossentropyf{p}{q} = -\sumto{k}{K} p_k \log q_k.$$
@@ -20,7 +21,7 @@ and let $g(k) \eqdef -\log q_k$,
 so that $-\log q(X) = g(X)$.
 First suppose $q_k > 0$
 whenever $p_k > 0$.
-Then $g(k)$ is finite for every value $k$ that $X$ takes with positive [probability](probability-basics.qmd#def-probability),
+Then $g(k)$ is a [real number](@mcs:def-real-numbers) for every value $k$ that $X$ takes with positive [probability](#def-probability),
 and [LOTUS](expectation.qmd#thm-lotus) gives
 
 $$

@@ -1,5 +1,6 @@
 :::{#thm-entropy-discrete}
 #### Entropy of a discrete random variable
+<!-- check-literal-math-letters: ignore-file: X is any discrete random variable and x one of its values -->
 
 Let $X$ be a [discrete random variable](random-variables.qmd#def-discrete-rv) with [probability mass function](random-variables.qmd#def-pmf) $\P(X=x)$.
 Then
@@ -14,7 +15,7 @@ because $p \log p \to 0$ as $p \to 0$.
 ::: proof
 
 Let $g(x) \eqdef \surprisalf{x} = -\log \P(X=x)$,
-which is finite for each value $x$ with $\P(X=x) > 0$.
+which is a [real number](@mcs:def-real-numbers) for each value $x$ with $\P(X=x) > 0$.
 Then [LOTUS](expectation.qmd#thm-lotus) gives
 
 $$
