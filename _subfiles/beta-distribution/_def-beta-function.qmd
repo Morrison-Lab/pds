@@ -4,7 +4,7 @@
 <!-- B is the usual name of the beta function, and x is the variable of integration. -->
 
 The **beta function** $B$ is the [function](@mcs:def-function) defined for positive numbers $\shape$ and $\shapeb$
-by this [integral](@mds:def-integral) [@wikipedia_beta_function]:
+by this [integral](@mds:def-integral) [@wikipedia_beta_function; @wiktionary_beta_function]:
 
 $$
 B(\shape, \shapeb) \eqdef \int_0^1 x^{\shape - 1} (1 - x)^{\shapeb - 1} \, dx

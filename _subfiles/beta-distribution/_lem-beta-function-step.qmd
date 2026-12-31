@@ -47,9 +47,13 @@ $$
 = d^{\shape} (1 - d)^{\shapeb} - c^{\shape} (1 - c)^{\shapeb}
 $$ {#eq-beta-function-step-inside}
 
-Let $c$ fall to $0$ and let $d$ rise to $1$.
+Let $c$ fall to $0$.
+Let $d$ rise to $1$.
 Both products on the right side go to $0$.
-On the left side, the two parts of the integral go to $\shape \, B(\shape, \shapeb + 1)$ and $\shapeb \, B(\shape + 1, \shapeb)$:
+On the left side, split the integral into its two parts.
+Neither [integrand](@mds:def-integrand) is ever negative,
+so each part rises to its value over all of $(0, 1)$.
+These values are $\shape \, B(\shape, \shapeb + 1)$ and $\shapeb \, B(\shape + 1, \shapeb)$:
 
 $$
 \ba

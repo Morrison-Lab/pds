@@ -12,7 +12,8 @@ $$ {#eq-beta-dist-two-three}
 
 @fig-beta-dist shows this density and three others.
 When both shapes are $1$,
-[both exponents](@mds:def-power-integer) in @eq-def-beta-dist are $0$:
+both [exponents](@mds:def-power-exponent) in @eq-def-beta-dist are $0$.
+A [power with exponent $0$](@mds:def-power-integer) is $1$:
 
 $$
 \ba
