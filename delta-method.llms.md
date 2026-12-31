@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 03:10:42 (PST)
+Last modified: 2026-12-31 03:32:30 (PST)
 
 The [central limit theorem](limit-theorems.llms.md#thm-clt) describes the error of a [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean). The delta method describes the error of a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of that mean, such as the [log-odds](probability-basics.llms.md#def-log-odds) of an estimated [probability](probability-basics.llms.md#def-probability).
 
@@ -112,7 +112,7 @@ The [central limit theorem](limit-theorems.llms.md#thm-clt) describes the error 
 > Let ${{\bar{X}}_{n}}$ be the share of eight-cylinder cars among the $n$ [random](probability-basics.llms.md#def-random-choice) draws of [Example: The standardized count of eight-cylinder cars converges in distribution to a standard Gaussian random variable](limit-theorems.llms.md#exm-clt-in-distribution), and let $\pi$ be their share in the data. The error of the sample’s share is a product:
 >
 > $${{\bar{X}}_{n}} - \pi
-> = \sqrt{\frac{\pi(1 - \pi)}{n}} \cdot \frac{\sqrt{n}\,({{\bar{X}}_{n}} - \pi)}{\sqrt{\pi(1 - \pi)}}
+> = \sqrt{\frac{\pi(1 - \pi)}{n}} \cdot \frac{\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \pi\right)\mathclose{}}}{\sqrt{\pi(1 - \pi)}}
 > \tag{8}$$
 >
 > The first factor is a constant that approaches $0$ as $n$ grows. The second factor [converges in distribution](limit-theorems.llms.md#def-convergence-in-distribution) to a [standard Gaussian](random-variables.llms.md#def-std-normal) [random variable](random-variables.llms.md#def-random-variable). As [Lemma 2](#lem-indist-times-small) says, the product [converges in probability](limit-theorems.llms.md#def-convergence-in-probability) to $0$. So ${{\bar{X}}_{n}}$ converges in probability to $\pi$, as [Theorem: Weak law of large numbers](limit-theorems.llms.md#thm-wlln) also shows.
@@ -183,7 +183,7 @@ The [central limit theorem](limit-theorems.llms.md#thm-clt) describes the error 
 >
 > Let ${{\bar{X}}_{n}}$ be the [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $n$ [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable) with [population mean](expectation.llms.md#def-expectation) $\mu$ and [standard deviation](variance-covariance.llms.md#def-sd) $\sigma\in (0, \infty)$. [Corollary: The standardized sample mean converges in distribution to a standard Gaussian random variable](limit-theorems.llms.md#cor-clt-in-distribution) gives the [limit in distribution](limit-theorems.llms.md#def-convergence-in-distribution) of the standardized sample mean. Multiply the standardized sample mean by the constant $\sigma$. If $X\sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$, then $\sigma X\sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$, as [Theorem: Gaussian distributions are closed under affine transformations](cumulative-distributions.llms.md#thm-normal-affine) shows. So [Lemma 3](#lem-indist-scale) gives:
 >
-> $$\sqrt{n}\,({{\bar{X}}_{n}} - \mu) \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}
+> $$\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}
 > \tag{14}$$
 
 # 2 A function of an estimate
@@ -290,7 +290,7 @@ The [central limit theorem](limit-theorems.llms.md#thm-clt) describes the error 
 > \end{aligned}
 > \tag{23}$$
 >
-> *The limit in distribution.* Each draw has a [Bernoulli distribution](random-variables.llms.md#def-bernoulli) with [variance](variance-covariance.llms.md#def-variance) $\pi(1 - \pi)$, so $\sqrt{n}\,({{\bar{X}}_{n}} - \pi) \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \pi(1 - \pi)\right)\mathclose{}}$, as [Example 3](#exm-indist-scale) shows. The derivative at $\pi$ is not $0$, so [Theorem 1](#thm-delta-method) applies. The variance in [Equation 21](#eq-delta-method) is:
+> *The limit in distribution.* Each draw has a [Bernoulli distribution](random-variables.llms.md#def-bernoulli) with [variance](variance-covariance.llms.md#def-variance) $\pi(1 - \pi)$, so $\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \pi\right)\mathclose{}} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \pi(1 - \pi)\right)\mathclose{}}$, as [Example 3](#exm-indist-scale) shows. The derivative at $\pi$ is not $0$, so [Theorem 1](#thm-delta-method) applies. The variance in [Equation 21](#eq-delta-method) is:
 >
 > $$\begin{aligned}
 > g'(\pi)^2 \, \pi(1 - \pi)
@@ -442,7 +442,7 @@ The [central limit theorem](limit-theorems.llms.md#thm-clt) describes the error 
 >
 > The derivative is minus the [log-odds](probability-basics.llms.md#def-log-odds) of $t$. The log-odds are $0$ only at $t = \frac{1}{2}$, so $g'(\pi) \ne 0$.
 >
-> *The [limit in distribution](limit-theorems.llms.md#def-convergence-in-distribution).* Each toss has a [Bernoulli distribution](random-variables.llms.md#def-bernoulli) with [variance](variance-covariance.llms.md#def-variance) $\pi(1 - \pi)$, so $\sqrt{n}\,({{\bar{X}}_{n}} - \pi) \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \pi(1 - \pi)\right)\mathclose{}}$, as [Example 3](#exm-indist-scale) shows. [Theorem 1](#thm-delta-method) then gives:
+> *The [limit in distribution](limit-theorems.llms.md#def-convergence-in-distribution).* Each toss has a [Bernoulli distribution](random-variables.llms.md#def-bernoulli) with [variance](variance-covariance.llms.md#def-variance) $\pi(1 - \pi)$, so $\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \pi\right)\mathclose{}} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \pi(1 - \pi)\right)\mathclose{}}$, as [Example 3](#exm-indist-scale) shows. [Theorem 1](#thm-delta-method) then gives:
 >
 > $$\sqrt{n}\,(g({{\bar{X}}_{n}}) - g(\pi))
 > \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \pi(1 - \pi) \mathopen{}\left({\operatorname{log}\mathopen{}\left\{\frac{\pi}{1 - \pi}\right\}\mathclose{}}\right)\mathclose{}^2\right)\mathclose{}}
@@ -519,7 +519,7 @@ The [central limit theorem](limit-theorems.llms.md#thm-clt) describes the error 
 
 > **NOTE:**
 >
-> *Proof*. Each toss has a [Bernoulli distribution](random-variables.llms.md#def-bernoulli) with [variance](variance-covariance.llms.md#def-variance) $\pi(1 - \pi)$. Hence $\sqrt{n}\,({{\bar{X}}_{n}} - \pi) \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \pi(1 - \pi)\right)\mathclose{}}$, as [Example 3](#exm-indist-scale) shows. The [product rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-product-rule), applied to each term of [Equation 26](#eq-delta-method-entropy-function), gives the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $\pi$:
+> *Proof*. Each toss has a [Bernoulli distribution](random-variables.llms.md#def-bernoulli) with [variance](variance-covariance.llms.md#def-variance) $\pi(1 - \pi)$. Hence $\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \pi\right)\mathclose{}} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \pi(1 - \pi)\right)\mathclose{}}$, as [Example 3](#exm-indist-scale) shows. The [product rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-product-rule), applied to each term of [Equation 26](#eq-delta-method-entropy-function), gives the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $\pi$:
 >
 > $$\begin{aligned}
 > g'(\pi)
@@ -575,7 +575,7 @@ The [central limit theorem](limit-theorems.llms.md#thm-clt) describes the error 
 >
 > **Example 7 (For a fair coin, the scaled error of the estimated entropy converges in probability to zero)**
 >
-> [Exercise 1](#exr-delta-method-entropy) leaves out the fair coin, where $\pi= \frac{1}{2}$. Take that case here, with the same $g$ and ${{\bar{X}}_{n}}$. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $g'(\pi)$ is then $0$. So [Theorem 1](#thm-delta-method) does not apply. The scaled error $\sqrt{n}\,({{\bar{X}}_{n}} - \pi)$ still [converges in distribution](limit-theorems.llms.md#def-convergence-in-distribution) to a [Gaussian](random-variables.llms.md#def-normal) [random variable](random-variables.llms.md#def-random-variable), as [Example 3](#exm-indist-scale) shows, so [Lemma 4](#lem-delta-method-linear) applies. The second term in [Equation 15](#eq-delta-method-linear) is $0$, so $\sqrt{n}\,(g({{\bar{X}}_{n}}) - g(\pi))$ [converges in probability](limit-theorems.llms.md#def-convergence-in-probability) to $0$. The code calculates the [probability](probability-basics.llms.md#def-probability) that $\sqrt{n}\,(g({{\bar{X}}_{n}}) - g(\pi))$ is at least $0.1$ away from $0$:
+> [Exercise 1](#exr-delta-method-entropy) leaves out the fair coin, where $\pi= \frac{1}{2}$. Take that case here, with the same $g$ and ${{\bar{X}}_{n}}$. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $g'(\pi)$ is then $0$. So [Theorem 1](#thm-delta-method) does not apply. The scaled error $\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \pi\right)\mathclose{}}$ still [converges in distribution](limit-theorems.llms.md#def-convergence-in-distribution) to a [Gaussian](random-variables.llms.md#def-normal) [random variable](random-variables.llms.md#def-random-variable), as [Example 3](#exm-indist-scale) shows, so [Lemma 4](#lem-delta-method-linear) applies. The second term in [Equation 15](#eq-delta-method-linear) is $0$, so $\sqrt{n}\,(g({{\bar{X}}_{n}}) - g(\pi))$ [converges in probability](limit-theorems.llms.md#def-convergence-in-probability) to $0$. The code calculates the [probability](probability-basics.llms.md#def-probability) that $\sqrt{n}\,(g({{\bar{X}}_{n}}) - g(\pi))$ is at least $0.1$ away from $0$:
 >
 > Show code
 >

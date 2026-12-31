@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 03:10:42 (PST)
+Last modified: 2026-12-31 03:32:30 (PST)
 
 # 1 Convergence in distribution
 
@@ -221,9 +221,12 @@ Last modified: 2026-12-31 03:10:42 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Central Limit Theorem)** Let $X_1, X_2, \ldots$ be [IID](independence.llms.md#def-iid) random variables with population mean $\mu$ and finite variance $\sigma^2> 0$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. Then for every real number $z$ [\[2\]](#ref-wikipedia_central_limit_theorem):
+> **Theorem 1 (Central Limit Theorem)**
 >
-> $$\lim_{n \to \infty} {\Pr\mathopen{}\left(\frac{\sqrt{n}\,({{\bar{X}}_{n}} - \mu)}{\sigma} \le z\right)\mathclose{}} = \Phi(z)$$
+> Let $X_1, X_2, \ldots$ be [IID](independence.llms.md#def-iid) random variables with population mean $\mu$ and finite variance $\sigma^2> 0$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. Then for every real number $z$ [\[2\]](#ref-wikipedia_central_limit_theorem):
+>
+> $$\lim_{n \to \infty} {\Pr\mathopen{}\left(\frac{\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}{\sigma} \le z\right)\mathclose{}} = \Phi(z)
+> \tag{4}$$
 >
 > where $\Phi(z) \stackrel{\text{def}}{=}\int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}} \text{e}^{-u^2/2}\,du$ is the CDF of the [standard normal distribution](random-variables.llms.md#def-std-normal) ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$.
 
@@ -233,19 +236,27 @@ Last modified: 2026-12-31 03:10:42 (PST)
 
 > **NOTE:**
 >
-> **Corollary 1 (Central Limit Theorem for a sum)** Let $X_1, X_2, \ldots$ be [IID](independence.llms.md#def-iid) random variables with population mean $\mu$ and finite variance $\sigma^2> 0$, and let $S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i$. Then for every real number $z$:
+> **Corollary 1 (Central Limit Theorem for a sum)**
 >
-> $$\lim_{n \to \infty} {\Pr\mathopen{}\left(\frac{S_n - n\mu}{\sigma\sqrt{n}} \le z\right)\mathclose{}} = \Phi(z)$$
+> Let $X_1, X_2, \ldots$ be [IID](independence.llms.md#def-iid) random variables with population mean $\mu$ and finite variance $\sigma^2> 0$, and let $S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i$. Then the [CDF](cumulative-distributions.llms.md#def-cdf) of the standardized [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) approaches the [standard Gaussian](random-variables.llms.md#def-std-normal) CDF $\Phi$ as $n$ grows, at every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $z$:
+>
+> $$\lim_{n \to \infty} {\Pr\mathopen{}\left(\frac{S_n - n\mu}{\sigma\sqrt{n}} \le z\right)\mathclose{}} = \Phi(z)
+> \tag{5}$$
 
 > **NOTE:**
 >
-> *Proof*. Since $S_n = n{{\bar{X}}_{n}}$,
+> *Proof*. Standardizing the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $S_n$ is the same as standardizing the [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) ${{\bar{X}}_{n}}$:
 >
-> $$\frac{S_n - n\mu}{\sigma\sqrt{n}}
-> = \frac{n({{\bar{X}}_{n}} - \mu)}{\sigma\sqrt{n}}
-> = \frac{\sqrt{n}\,({{\bar{X}}_{n}} - \mu)}{\sigma},$$
+> $$\begin{aligned}
+> \frac{S_n - n\mu}{\sigma\sqrt{n}}
+> &= \frac{n{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}{\sigma\sqrt{n}}
+> && \text{(} S_n = n{{\bar{X}}_{n}} \text{)} \\
+> &= \frac{\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}{\sigma}
+> && \text{(divide by } \sqrt{n} \text{)}
+> \end{aligned}
+> \tag{6}$$
 >
-> so the event in this corollary is the event in [Theorem 1](#thm-clt), and the limits agree.
+> So the [probability](probability-basics.llms.md#def-probability) in [Equation 5](#eq-clt-sum) is the probability in [Equation 4](#eq-clt), and [Theorem 1](#thm-clt) gives its [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit).
 
 > **NOTE:**
 >
@@ -502,12 +513,12 @@ Last modified: 2026-12-31 03:10:42 (PST)
 >
 > Let $X_1, X_2, \ldots$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable) with [population mean](expectation.llms.md#def-expectation) $\mu$ and [standard deviation](variance-covariance.llms.md#def-sd) $\sigma$, where $\sigma\in (0, \infty)$. Let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. Then ${{\bar{X}}_{n}}$, standardized, [converges in distribution](#def-convergence-in-distribution) to a random variable with the [standard Gaussian distribution](random-variables.llms.md#def-std-normal):
 >
-> $$\frac{\sqrt{n}\,({{\bar{X}}_{n}} - \mu)}{\sigma} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}
-> \tag{4}$$
+> $$\frac{\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}{\sigma} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}
+> \tag{7}$$
 
 > **NOTE:**
 >
-> *Proof*. [Theorem 1](#thm-clt) says that the [CDF](cumulative-distributions.llms.md#def-cdf) of the left side of [Equation 4](#eq-clt-in-distribution) approaches the [standard Gaussian](random-variables.llms.md#def-std-normal) CDF $\Phi$ at every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $z$. In particular, it does so at every $z$ where $\Phi$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), which is what [Definition 1](#def-convergence-in-distribution) requires.
+> *Proof*. [Theorem 1](#thm-clt) says that the [CDF](cumulative-distributions.llms.md#def-cdf) of the left side of [Equation 7](#eq-clt-in-distribution) approaches the [standard Gaussian](random-variables.llms.md#def-std-normal) CDF $\Phi$ at every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $z$. In particular, it does so at every $z$ where $\Phi$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), which is what [Definition 1](#def-convergence-in-distribution) requires.
 
 > **NOTE:**
 >
@@ -515,15 +526,15 @@ Last modified: 2026-12-31 03:10:42 (PST)
 >
 > Draw cars from the [Auto data](#exm-clt-auto) [at random](probability-basics.llms.md#def-random-choice), with replacement. Let $X_i$ be $1$ if the $i$th car has eight cylinders, and $0$ if not. The draws are [IID](independence.llms.md#def-iid) with a [Bernoulli distribution](random-variables.llms.md#def-bernoulli) $\operatorname{Ber}(\pi)$, where $\pi$ is the share of all the cars in the data that have eight cylinders. Their [mean](expectation.llms.md#def-expectation) is $\pi$ and their [variance](variance-covariance.llms.md#def-variance) is $\pi(1 - \pi)$. Let $S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i$ be the number of eight-cylinder cars in the first $n$ draws. Since ${{\bar{X}}_{n}} = S_n / n$, standardizing ${{\bar{X}}_{n}}$ is the same as standardizing $S_n$:
 >
-> $$\frac{\sqrt{n}\,({{\bar{X}}_{n}} - \pi)}{\sqrt{\pi(1 - \pi)}}
+> $$\frac{\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \pi\right)\mathclose{}}}{\sqrt{\pi(1 - \pi)}}
 > = \frac{S_n - n\pi}{\sqrt{n\pi(1 - \pi)}}
-> \tag{5}$$
+> \tag{8}$$
 >
 > As [Theorem: A sum of IID Bernoulli variables is binomial](distributions.llms.md#thm-binomial-sum-bernoulli) shows, $S_n \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$. So the code can calculate the [CDF](cumulative-distributions.llms.md#def-cdf) of the standardized count at any [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $z$ directly, without simulation:
 >
 > $${\Pr\mathopen{}\left(\frac{S_n - n\pi}{\sqrt{n\pi(1 - \pi)}} \le z\right)\mathclose{}}
 > = {\Pr\mathopen{}\left(S_n \le n\pi+ z\sqrt{n\pi(1 - \pi)}\right)\mathclose{}}
-> \tag{6}$$
+> \tag{9}$$
 >
 > As [Corollary 3](#cor-clt-in-distribution) shows, the standardized count [converges in distribution](#def-convergence-in-distribution) to a [random variable](random-variables.llms.md#def-random-variable) with the [standard Gaussian distribution](random-variables.llms.md#def-std-normal). [Figure 6](#fig-clt-in-distribution) compares the CDF of the standardized count with $\Phi$ for three values of $n$.
 >
@@ -643,18 +654,26 @@ Last modified: 2026-12-31 03:10:42 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Chebyshev’s inequality: a random variable is at least** $k$ standard deviations from its mean with probability at most $1/k^2$) Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) with [expectation](expectation.llms.md#def-expectation) $\mu$ and a finite, positive [variance](variance-covariance.llms.md#def-variance) $\sigma^2$ ($\sigma^2\in (0, \infty)$), and let $k$ be a positive number ($k > 0$). Then the [probability](probability-basics.llms.md#def-probability) that $X$ is at least $k$ [standard deviations](variance-covariance.llms.md#def-sd) $\sigma$ from $\mu$ is at most $1/k^2$ [\[9\]](#ref-wikipedia_chebyshevs_inequality):
+> **Theorem 4 (Chebyshev’s inequality: a random variable is at least** $k$ standard deviations from its mean with probability at most $1/k^2$)
+>
+> Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) with [expectation](expectation.llms.md#def-expectation) $\mu$ and a finite, positive [variance](variance-covariance.llms.md#def-variance) $\sigma^2$ ($\sigma^2\in (0, \infty)$), and let $k$ be a positive number ($k > 0$). Then the [probability](probability-basics.llms.md#def-probability) that $X$ is at least $k$ [standard deviations](variance-covariance.llms.md#def-sd) $\sigma$ from $\mu$ is at most $1/k^2$ [\[9\]](#ref-wikipedia_chebyshevs_inequality):
 >
 > $${\Pr\mathopen{}\left(\mathopen{}\left|X - \mu\right|\mathclose{} \ge k\sigma\right)\mathclose{}} \le \frac{1}{k^2}$$
 
 > **NOTE:**
 >
-> *Proof*. The random variable $(X - \mu)^2$ is nonnegative, and its expectation is $\sigma^2$. Because $\mathopen{}\left|X - \mu\right|\mathclose{} \ge k\sigma$ exactly when $(X - \mu)^2 \ge k^2\sigma^2$, [Theorem 3](#thm-markov) gives
+> *Proof*. The [random variable](random-variables.llms.md#def-random-variable) ${\mathopen{}\left(X - \mu\right)\mathclose{}}^2$ is nonnegative, and its expectation is $\sigma^2$. Because $\mathopen{}\left|X - \mu\right|\mathclose{} \ge k\sigma$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) ${\mathopen{}\left(X - \mu\right)\mathclose{}}^2 \ge k^2\sigma^2$, [Theorem 3](#thm-markov) gives
 >
-> $${\Pr\mathopen{}\left(\mathopen{}\left|X - \mu\right|\mathclose{} \ge k\sigma\right)\mathclose{}}
-> = {\Pr\mathopen{}\left((X - \mu)^2 \ge k^2\sigma^2\right)\mathclose{}}
-> \le \frac{\sigma^2}{k^2\sigma^2}
-> = \frac{1}{k^2}$$
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(\mathopen{}\left|X - \mu\right|\mathclose{} \ge k\sigma\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left({\mathopen{}\left(X - \mu\right)\mathclose{}}^2 \ge k^2\sigma^2\right)\mathclose{}}
+> && \text{(square both sides)} \\
+> &\le \frac{\sigma^2}{k^2\sigma^2}
+> && \text{(}\href{#thm-markov}{\text{Theorem~3}}\text{)} \\
+> &= \frac{1}{k^2}
+> && \text{(divide by } \sigma^2\text{)}
+> \end{aligned}
+> \tag{10}$$
 
 > **NOTE:**
 >
@@ -774,9 +793,12 @@ Last modified: 2026-12-31 03:10:42 (PST)
 
 > **NOTE:**
 >
-> **Lemma 1 (Hoeffding’s lemma)** Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) with $X \in [0, 1]$ and [mean](expectation.llms.md#def-expectation) $\mu$. Then for every real number $s$,
+> **Lemma 1 (Hoeffding’s lemma)**
 >
-> $${\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}} \le e^{s^2/8}.$$
+> Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) with $X \in [0, 1]$ and [mean](expectation.llms.md#def-expectation) $\mu$. Then, for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $s$, the [expectation of](expectation.llms.md#def-expectation) $e^{s{\mathopen{}\left(X - \mu\right)\mathclose{}}}$ is at most $e^{s^2/8}$:
+>
+> $${\mathbb{E}\mathopen{}\left[e^{s{\mathopen{}\left(X - \mu\right)\mathclose{}}}\right]\mathclose{}} \le e^{s^2/8}
+> \tag{11}$$
 
 > **NOTE:**
 >
@@ -803,14 +825,15 @@ Last modified: 2026-12-31 03:10:42 (PST)
 > The number $1 - \mu+ \mu e^{s}$ is a weighted average of $1$ and $e^{s}$ with weights $1 - \mu$ and $\mu$, so it is positive. Multiply by the constant $e^{-s\mu}$ and write the result as an exponential:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}}
+> {\mathbb{E}\mathopen{}\left[e^{s{\mathopen{}\left(X - \mu\right)\mathclose{}}}\right]\mathclose{}}
 > &= e^{-s\mu} {\mathbb{E}\mathopen{}\left[e^{sX}\right]\mathclose{}}
 > && \text{(} e^{-s\mu} \text{ is a constant)} \\
 > &\le e^{-s\mu} \mathopen{}\left(1 - \mu+ \mu e^{s}\right)\mathclose{}
 > && \text{(the bound above)} \\
 > &= e^{L(s)}
 > && \text{(define } L(s) \stackrel{\text{def}}{=}-s\mu+ \log\mathopen{}\left(1 - \mu+ \mu e^{s}\right)\mathclose{} \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{12}$$
 >
 > It remains to show $L(s) \le s^2/8$. Write
 >
@@ -860,54 +883,75 @@ Last modified: 2026-12-31 03:10:42 (PST)
 > && \text{(} L''(\xi) \le \tfrac{1}{4} \text{)}
 > \end{aligned}$$
 >
-> Therefore ${\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}} \le e^{L(s)} \le e^{s^2/8}$.
+> Therefore:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[e^{s{\mathopen{}\left(X - \mu\right)\mathclose{}}}\right]\mathclose{}}
+> &\le e^{L(s)}
+> && \text{(}\href{#eq-hoeffding-lemma-exponent}{\text{Equation~12}}\text{)} \\
+> &\le e^{s^2/8}
+> && \text{(} L(s) \le s^2/8 \text{)}
+> \end{aligned}
+> \tag{13}$$
 
 > **NOTE:**
 >
-> *Remark*. Hoeffding’s 1963 paper [\[10\]](#ref-hoeffding1963) controls the [moment generating function](moments.llms.md#def-mgf) ${\mathbb{E}\mathopen{}\left[e^{s(X - \mu)}\right]\mathclose{}}$ in a step that the literature calls Hoeffding’s [lemma](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma).
+> *Remark*.
+>
+> Hoeffding [\[10\]](#ref-hoeffding1963) controls the [moment generating function](moments.llms.md#def-mgf) ${\mathbb{E}\mathopen{}\left[e^{s{\mathopen{}\left(X - \mu\right)\mathclose{}}}\right]\mathclose{}}$ in a step that the literature calls Hoeffding’s [lemma](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma).
 
 > **NOTE:**
 >
-> **Theorem 6 (Hoeffding’s inequality)** Let $X_1, \ldots, X_n$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable) with $X_i \in [0, 1]$ and [population mean](expectation.llms.md#def-expectation) $\mu$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. Then for every $\varepsilon> 0$ [\[11\]](#ref-wikipedia_hoeffdings_inequality),
+> **Theorem 6 (Hoeffding’s inequality)**
 >
-> $${\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}} \le e^{-2n\varepsilon^2}.
-> \tag{7}$$
+> Let $X_1, \ldots, X_n$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable) with $X_i \in [0, 1]$ and [population mean](expectation.llms.md#def-expectation) $\mu$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. Let $\varepsilon$ be a positive number. Then the [probability](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}}$ that ${{\bar{X}}_{n}}$ is at least $\varepsilon$ above $\mu$ is at most $e^{-2n\varepsilon^2}$ [\[11\]](#ref-wikipedia_hoeffdings_inequality):
+>
+> $${\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}} \le e^{-2n\varepsilon^2}
+> \tag{14}$$
 
 > **NOTE:**
 >
-> *Proof*. Let the free parameter be $s > 0$. The event ${\mathopen{}\left\{{{\bar{X}}_{n}} - \mu\ge \varepsilon\right\}\mathclose{}}$ is the event ${\mathopen{}\left\{e^{sn({{\bar{X}}_{n}} - \mu)} \ge e^{sn\varepsilon}\right\}\mathclose{}}$, because the exponential is increasing and $sn > 0$. The random variable $e^{sn({{\bar{X}}_{n}} - \mu)}$ is positive, so [Markov’s inequality](#thm-markov) applies:
+> *Proof*. Let the free parameter be $s > 0$. The number $sn$ is positive, and the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is increasing. So these two [events](probability-basics.llms.md#def-event) are the same:
+>
+> $${\mathopen{}\left\{{{\bar{X}}_{n}} - \mu\ge \varepsilon\right\}\mathclose{}} = {\mathopen{}\left\{e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}} \ge e^{sn\varepsilon}\right\}\mathclose{}}
+> \tag{15}$$
+>
+> The [random variable](random-variables.llms.md#def-random-variable) $e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}$ is positive, so [Markov’s inequality](#thm-markov) applies:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}}
-> &= {\Pr\mathopen{}\left(e^{sn({{\bar{X}}_{n}} - \mu)} \ge e^{sn\varepsilon}\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}} \ge e^{sn\varepsilon}\right)\mathclose{}}
 > && \text{(the exponential is increasing)} \\
-> &\le e^{-sn\varepsilon} {\mathbb{E}\mathopen{}\left[e^{sn({{\bar{X}}_{n}} - \mu)}\right]\mathclose{}}
+> &\le e^{-sn\varepsilon} {\mathbb{E}\mathopen{}\left[e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}\right]\mathclose{}}
 > && \text{(Markov's inequality)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{16}$$
 >
 > Rewrite the exponent as a sum, so that the exponential becomes a product:
 >
 > $$\begin{aligned}
-> e^{sn({{\bar{X}}_{n}} - \mu)}
-> &= e^{s\sum_{i=1}^n(X_i - \mu)}
+> e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}
+> &= e^{s\sum_{i=1}^n{\mathopen{}\left(X_i - \mu\right)\mathclose{}}}
 > && \text{(} n{{\bar{X}}_{n}} = \sum_{i=1}^nX_i \text{)} \\
-> &= \prod_{i=1}^n e^{s(X_i - \mu)}
+> &= \prod_{i=1}^{n} e^{s{\mathopen{}\left(X_i - \mu\right)\mathclose{}}}
 > && \text{(} e^{a + b} = e^{a} e^{b} \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{17}$$
 >
 > Each factor is a function of one of the [independent](independence.llms.md#def-indpt) random variables, so [the factors are independent](independence.llms.md#thm-indpt-functions). The [expectation of a product of two independent random variables](covariance.llms.md#thm-indpt-uncorrelated) is the product of their [expectations](expectation.llms.md#def-expectation). Apply that result one factor at a time: the product of the factors so far and the next factor are [functions of separate groups of independent random variables](independence.llms.md#thm-indpt-groups), so they are independent. That result covers [variables that are not discrete](independence.llms.md#rem-indpt-groups) too. Then apply [Lemma 1](#lem-hoeffding) to each factor:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[e^{sn({{\bar{X}}_{n}} - \mu)}\right]\mathclose{}}
-> &= \prod_{i=1}^n {\mathbb{E}\mathopen{}\left[e^{s(X_i - \mu)}\right]\mathclose{}}
+> {\mathbb{E}\mathopen{}\left[e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}\right]\mathclose{}}
+> &= \prod_{i=1}^{n} {\mathbb{E}\mathopen{}\left[e^{s{\mathopen{}\left(X_i - \mu\right)\mathclose{}}}\right]\mathclose{}}
 > && \text{(independence)} \\
-> &\le \prod_{i=1}^n e^{s^2/8}
+> &\le \prod_{i=1}^{n} e^{s^2/8}
 > && \text{(Hoeffding's lemma)} \\
 > &= e^{ns^2/8}
 > && \text{(} n \text{ equal factors)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{18}$$
 >
-> Combining the two displays, for every $s > 0$,
+> Combining [Equation 16](#eq-hoeffding-markov) and [Equation 18](#eq-hoeffding-factors), for every $s > 0$,
 >
 > $${\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}} \le e^{-sn\varepsilon+ ns^2/8}.$$
 >
@@ -930,7 +974,7 @@ Last modified: 2026-12-31 03:10:42 (PST)
 > Under the assumptions of [Theorem 6](#thm-hoeffding), for every $\varepsilon> 0$,
 >
 > $${\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right)\mathclose{}} \le 2e^{-2n\varepsilon^2}.
-> \tag{8}$$
+> \tag{19}$$
 
 > **NOTE:**
 >
@@ -962,7 +1006,7 @@ Last modified: 2026-12-31 03:10:42 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (How loose is Hoeffding’s bound for the share of efficient cars?)** Take the 392 cars in the Auto data described in [Example 4](#exm-clt-auto) as the whole population, and call a car efficient if its fuel economy (`mpg`) is above $25$. Let $X_i = 1$ if the $i$th car drawn at random is efficient and $X_i = 0$ otherwise, so $\mu$ is the share of efficient cars and ${{\bar{X}}_{n}}$ is the share in a sample of $n$ draws. Each $X_i$ lies in $[0, 1]$, and the draws are made with replacement, so the $X_i$ are IID and [Corollary 4](#cor-hoeffding-two-sided) applies. The code below draws $10{,}000$ samples of each size, computes the proportion of samples whose share misses $\mu$ by at least $\varepsilon= 0.1$, and sets that proportion beside the bound $2e^{-2n\varepsilon^2}$ of [Equation 8](#eq-hoeffding) and the bound $\sigma^2/(n\varepsilon^2)$ that Chebyshev’s inequality gives ([Theorem 5](#thm-chebyshev-sample-mean)).
+> **Example 7 (How loose is Hoeffding’s bound for the share of efficient cars?)** Take the 392 cars in the Auto data described in [Example 4](#exm-clt-auto) as the whole population, and call a car efficient if its fuel economy (`mpg`) is above $25$. Let $X_i = 1$ if the $i$th car drawn at random is efficient and $X_i = 0$ otherwise, so $\mu$ is the share of efficient cars and ${{\bar{X}}_{n}}$ is the share in a sample of $n$ draws. Each $X_i$ lies in $[0, 1]$, and the draws are made with replacement, so the $X_i$ are IID and [Corollary 4](#cor-hoeffding-two-sided) applies. The code below draws $10{,}000$ samples of each size, computes the proportion of samples whose share misses $\mu$ by at least $\varepsilon= 0.1$, and sets that proportion beside the bound $2e^{-2n\varepsilon^2}$ of [Equation 19](#eq-hoeffding) and the bound $\sigma^2/(n\varepsilon^2)$ that Chebyshev’s inequality gives ([Theorem 5](#thm-chebyshev-sample-mean)).
 >
 > ``` downlit
 > mpg <- read.csv("data/auto.csv")$mpg
@@ -1096,7 +1140,7 @@ Last modified: 2026-12-31 03:10:42 (PST)
 > &\to 0
 > && \text{(convergence in probability)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{20}$$
 >
 > *Above the constant.* Let $x> c$, so that $x= c+ \varepsilon$. If $X_n > x$, then $X_n$ is again at least $\varepsilon$ away from $c$. Therefore:
 >
@@ -1109,7 +1153,7 @@ Last modified: 2026-12-31 03:10:42 (PST)
 > &\to 1
 > && \text{(convergence in probability)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{21}$$
 >
 > Below and above $c$, ${\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}$ approaches ${\Pr\mathopen{}\left(X\le x\right)\mathclose{}}$, so $X_n \overset{\scriptstyle d}{\longrightarrow}X$.
 
@@ -1121,7 +1165,7 @@ Last modified: 2026-12-31 03:10:42 (PST)
 >
 > $$\mathopen{}\left(X_n \overset{\scriptstyle p}{\longrightarrow}c\right)\mathclose{} \implies \mathopen{}\left(X_n \overset{\scriptstyle d}{\longrightarrow}X\right)\mathclose{}
 > \quad \text{if } {\Pr\mathopen{}\left(X= c\right)\mathclose{}} = 1
-> \tag{11}$$
+> \tag{22}$$
 
 > **NOTE:**
 >
@@ -1136,9 +1180,9 @@ Last modified: 2026-12-31 03:10:42 (PST)
 > &\to 0
 > && \text{(convergence in probability)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{23}$$
 >
-> The [CDF](cumulative-distributions.llms.md#def-cdf) of $X$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) every number except $c$, so [Equation 12](#eq-in-probability-in-distribution-gap) is what [Definition 1](#def-convergence-in-distribution) requires.
+> The [CDF](cumulative-distributions.llms.md#def-cdf) of $X$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) every number except $c$, so [Equation 23](#eq-in-probability-in-distribution-gap) is what [Definition 1](#def-convergence-in-distribution) requires.
 
 > **NOTE:**
 >
@@ -1149,7 +1193,7 @@ Last modified: 2026-12-31 03:10:42 (PST)
 > Since $S_n \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$, the code can calculate each [CDF](cumulative-distributions.llms.md#def-cdf) exactly:
 >
 > $${\Pr\mathopen{}\left({{\bar{X}}_{n}} \le x\right)\mathclose{}} = {\Pr\mathopen{}\left(S_n \le nx\right)\mathclose{}}
-> \tag{13}$$
+> \tag{24}$$
 >
 > Show code
 >
@@ -1252,7 +1296,7 @@ Last modified: 2026-12-31 03:10:42 (PST)
 > &\;= {\Pr\mathopen{}\left(X_n \le c- \varepsilon\right)\mathclose{}} + 1 - {\Pr\mathopen{}\left(X_n \le c+ \tfrac{\varepsilon}{2}\right)\mathclose{}}
 > && \text{(complement rule)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{25}$$
 >
 > The [CDF](cumulative-distributions.llms.md#def-cdf) of $X$ is $0$ at $c- \varepsilon$ and $1$ at $c+ \frac{\varepsilon}{2}$. It is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) both numbers, because its only jump is at $c$. So [convergence in distribution](#def-convergence-in-distribution) gives the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) of each term:
 >
@@ -1263,7 +1307,7 @@ Last modified: 2026-12-31 03:10:42 (PST)
 > &\;= 0
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{26}$$
 >
 > The [probability](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}$ is never negative, so it approaches $0$ too. The number $\varepsilon> 0$ was arbitrary, so $X_n \overset{\scriptstyle p}{\longrightarrow}c$.
 
@@ -1275,7 +1319,7 @@ Last modified: 2026-12-31 03:10:42 (PST)
 >
 > $$\mathopen{}\left(X_n \overset{\scriptstyle d}{\longrightarrow}X\right)\mathclose{} \implies \mathopen{}\left(X_n \overset{\scriptstyle p}{\longrightarrow}c\right)\mathclose{}
 > \quad \text{if } {\Pr\mathopen{}\left(X= c\right)\mathclose{}} = 1
-> \tag{16}$$
+> \tag{27}$$
 
 > **NOTE:**
 >
@@ -1291,7 +1335,7 @@ Last modified: 2026-12-31 03:10:42 (PST)
 > &\to 1 - 0
 > && \text{(convergence in distribution)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{28}$$
 >
 > The [CDF](cumulative-distributions.llms.md#def-cdf) of $X$ is $0$ below $c$ and $1$ from $c$ on, so its values at the two ends of the smaller interval are $0$ and $1$. It is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) both ends, because its only jump is at $c$. So the [probability](probability-basics.llms.md#def-probability) that $X_n$ is less than $\varepsilon$ away from $c$ approaches $1$. The [complement rule](probability-basics.llms.md#cor-p-neg0) then says that ${\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}$ approaches $0$.
 
@@ -1310,7 +1354,7 @@ Last modified: 2026-12-31 03:10:42 (PST)
 > &= 1 - (1 - x)^n
 > && \text{(uniform distribution)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{29}$$
 >
 > If $x\in (0, 1]$, then $(1 - x)^n$ approaches $0$, so ${\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}$ approaches $1$. If $x> 1$, then ${\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} = 1$, and if $x< 0$, then ${\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} = 0$. So at every number except $0$, the [CDF](cumulative-distributions.llms.md#def-cdf) of $X_n$ approaches the CDF of the [point mass](point-masses.llms.md#def-point-mass) at $0$ ([Figure 9](#fig-in-distribution-in-probability)). Therefore $X_n$ [converges in distribution](#def-convergence-in-distribution) to that point mass, and [Theorem 9](#thm-in-distribution-in-probability) gives $X_n \overset{\scriptstyle p}{\longrightarrow}0$.
 >
@@ -1402,7 +1446,7 @@ Last modified: 2026-12-31 03:10:42 (PST)
 > But the flips do not [converge in probability](#def-convergence-in-probability) to any constant $c$. The numbers $0$ and $1$ differ by $1$, so at least one of them is at least $\frac{1}{2}$ away from $c$. Each flip lands on that number with [probability](probability-basics.llms.md#def-probability) $\frac{1}{2}$, so for every $n$:
 >
 > $${\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \tfrac{1}{2}\right)\mathclose{}} \ge \tfrac{1}{2}
-> \tag{19}$$
+> \tag{30}$$
 >
 > This probability does not approach $0$.
 

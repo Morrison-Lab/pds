@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 03:10:42 (PST)
+Last modified: 2026-12-31 03:32:30 (PST)
 
 # 1 Increasing and decreasing functions
 
@@ -134,7 +134,7 @@ Last modified: 2026-12-31 03:10:42 (PST)
 > f_Y(y)
 > &= f({\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}}) \, \mathopen{}\left|\frac{1}{y}\right|\mathclose{}
 > && \text{(substitute } h \text{ and } h' \text{)} \\
-> &= \frac{1}{y} \cdot\frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{({\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}} - \mu)^2}{2\sigma^2}}
+> &= \frac{1}{y} \cdot\frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{{\mathopen{}\left({\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}} - \mu\right)\mathclose{}}^2}{2\sigma^2}}
 > && \text{(Gaussian density, } y > 0 \text{)}
 > \end{aligned}
 > \tag{9}$$

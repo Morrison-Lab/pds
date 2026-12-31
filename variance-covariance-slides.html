@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 03:10:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 03:32:30 (PST)</p>
 </section><section id="sec-deviation" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Deviation, error, and noise</h2>
 </section><section class="slide level2"><p><span id="sec-variance-covariance"></span></p>
@@ -435,13 +435,18 @@
 <p><span id="eqn-296f9ade" class="equation-anchor-auto"><span class="math display">\[{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^2\right]\mathclose{}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-variance-expanded" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (Variance as expected squared deviation from the mean)</strong></span> <span id="eqn-0e138c31" class="equation-anchor-auto"><span class="math display">\[{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[(X - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}})^2\right]\mathclose{}}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 1 (Variance as expected squared deviation from the mean)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor -->
+<p>Let <span class="math inline">\(X\)</span> be a <a href="random-variables.html#def-random-variable">random variable</a>, where <span class="math inline">\(X^2\)</span> has an <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}\)</span> that is less than infinity. Then the <a href="#/def-variance">variance</a> of <span class="math inline">\(X\)</span> is the <a href="expectation.html#def-expectation">expected value</a> of its squared <a href="#/def-deviation-pop-mean">deviation from the mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span>:</p>
+<p><span id="eq-variance-expanded"><span class="math display">\[
+{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(X - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^2\right]\mathclose{}}
+\tag{1}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Substituting the definition of <span class="math inline">\(\mathbb{d}(X)\)</span> from <a href="#/def-deviation-pop-mean" class="quarto-xref">Definition&nbsp;2</a> into <a href="#/def-variance" class="quarto-xref">Definition&nbsp;3</a>:</p>
-<p><span id="eqn-5dcb0e42" class="equation-anchor-auto"><span class="math display">\[
-{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^2\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[(X - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}})^2\right]\mathclose{}}.
-\]</span></span></p>
+<p><span id="eq-variance-expanded-proof"><span class="math display">\[
+{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^2\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(X - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^2\right]\mathclose{}}.
+\tag{2}\]</span></span></p>
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>The expanded form is the more commonly seen definition of the <a href="#/def-variance">variance</a>, and the canonical starting point in most treatments; it’s given here as a theorem rather than the primary definition to keep <span class="math inline">\(\mathbb{d}(X)\)</span> as the definition’s single building block, matching the notation of <a href="#/def-deviation-pop-mean" class="quarto-xref">Definition&nbsp;2</a>.</p>
 <style type="text/css">
@@ -547,7 +552,7 @@ Figure&nbsp;1: The <a href="#/def-variance">variance</a> <span class="math inlin
 </div>
 </section><section class="slide level2"><div id="thm-variance-shift" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (The variance of a random variable is unchanged by adding a constant)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> whose <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a> has an <a href="./expectation.html#def-expectation">expected value</a> less than <span class="math inline">\(\infty\)</span> (<span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} &lt; \infty\)</span>), and let <span class="math inline">\(c\)</span> be a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function">constant</a>. Then the <a href="#/def-variance">variance</a> of <span class="math inline">\(X + c\)</span> equals the variance of <span class="math inline">\(X\)</span>: <!-- check-term-links: allow: equality of two real numbers, which no notes repo defines, since mds defines only matrix equality --></p>
-<p><span id="eq-variance-shift"><span class="math display">\[{\operatorname{Var}\mathopen{}\left(X + c\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \tag{1}\]</span></span></p>
+<p><span id="eq-variance-shift"><span class="math display">\[{\operatorname{Var}\mathopen{}\left(X + c\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \tag{3}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="./expectation.html#def-expectation">population mean</a> of <span class="math inline">\(X + c\)</span> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c\)</span>, by <a href="./expectation.html#cor-linearity-affine">linearity of expectation</a> with <span class="math inline">\(a = 1\)</span>, so the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function">constant</a> cancels from the <a href="#/def-deviation-pop-mean">deviation from the mean</a>:</p>
@@ -567,13 +572,13 @@ Figure&nbsp;1: The <a href="#/def-variance">variance</a> <span class="math inlin
 &amp;= {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
 &amp;&amp; \text{(definition of variance)}
 \end{aligned}
-\tag{2}\]</span></span></p>
+\tag{4}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-variance-shift" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Variance of a shifted Bernoulli random variable)</strong></span> Let <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span>, as in <a href="#/exm-variance-bernoulli" class="quarto-xref">Example&nbsp;3</a>, and let <span class="math inline">\(Y = X + 3\)</span>, so <span class="math inline">\(Y\)</span> is 4 with <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(\pi\)</span> and 3 otherwise. By <a href="#/thm-variance-shift" class="quarto-xref">Theorem&nbsp;3</a> with <span class="math inline">\(c = 3\)</span>:</p>
 <p><span id="eq-variance-shift-bernoulli"><span class="math display">\[
 {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X + 3\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \pi(1 - \pi) .
-\tag{3}\]</span></span></p>
+\tag{5}\]</span></span></p>
 <p>For a fair coin (<span class="math inline">\(\pi= 1/2\)</span>), <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 1/4\)</span>, the same as <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\)</span>. The shift moves both values, and the <a href="./expectation.html#def-expectation">population mean</a>, up by 3, so each <a href="#/def-deviation-pop-mean">deviation from the mean</a> is the same as before, as <a href="#/fig-variance-shift" class="quarto-xref">Figure&nbsp;2</a> shows for <span class="math inline">\(\pi= 0.3\)</span>.</p>
 <details class="code-fold"><summary>Code: plot the mass functions of X and X + 3 with their means</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb3-2"><a aria-label="2"></a></span>
@@ -651,8 +656,12 @@ Figure&nbsp;2: The <a href="./random-variables.html#def-pmf">probability mass fu
 </div>
 </div>
 </section><section class="slide level2"><div id="def-cond-variance" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Conditional variance)</strong></span> The <strong>conditional variance</strong> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is the <a href="#/def-variance">variance</a> of <span class="math inline">\(Y\)</span> under its conditional distribution given <span class="math inline">\(X = x\)</span>: <!-- check-term-links: allow --></p>
-<p><span id="eqn-6c241898" class="equation-anchor-auto"><span class="math display">\[{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\mathopen{}\left(Y - {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}\right)\mathclose{}^2 \mid X = x\right]\mathclose{}}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 4 (Conditional variance)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome, and x is a value of X -->
+<p>The <strong>conditional variance</strong> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is the <a href="#/def-variance">variance</a> of <span class="math inline">\(Y\)</span> under its <a href="joint-conditional.html#def-cond-distribution">conditional distribution</a> given <span class="math inline">\(X = x\)</span> <span class="citation" data-cites="wikipedia_conditional_variance"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>:</p>
+<p><span id="eq-cond-variance"><span class="math display">\[
+{{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - {{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}\right)\mathclose{}}^2 \mid X = x\right]\mathclose{}}}
+\tag{6}\]</span></span></p>
 <p>Evaluating this <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> of <span class="math inline">\(x\)</span> at <span class="math inline">\(X\)</span> gives the <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\)</span>, just as the <a href="conditional-expectation.html#def-cond-expectation-function">conditional expectation function</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\)</span> comes from <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-cond-variance" class="theorem example">
@@ -712,7 +721,7 @@ Figure&nbsp;2: The <a href="./random-variables.html#def-pmf">probability mass fu
 <p><span class="theorem-title"><strong>Definition 6 (Heteroskedasticity)</strong></span> A <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> is <strong>heteroskedastic</strong> with respect to <span class="math inline">\(X\)</span> if it is not <a href="#/def-homosked">homoskedastic</a> with respect to <span class="math inline">\(X\)</span>: that is, if the <a href="#/def-cond-variance">conditional variance</a> differs between some two values <span class="math inline">\(x\)</span> and <span class="math inline">\(x'\)</span> of <span class="math inline">\(X\)</span>:</p>
 <p><span id="eq-def-heterosked"><span class="math display">\[
 {{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}} \ne {{\operatorname{Var}\mathopen{}\left(Y \mid X = x'\right)\mathclose{}}}.
-\tag{4}\]</span></span></p>
+\tag{7}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-heterosked" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (A heteroskedastic binary outcome)</strong></span> In <a href="#/exm-cond-variance" class="quarto-xref">Example&nbsp;5</a>,</p>
@@ -726,23 +735,28 @@ Figure&nbsp;2: The <a href="./random-variables.html#def-pmf">probability mass fu
 <p>so <span class="math inline">\(Y\)</span> is heteroskedastic with respect to <span class="math inline">\(X\)</span>. More generally, a binary outcome with <span class="math inline">\(\mathbb{P}(Y = 1 \mid X = x) = \pi(x)\)</span> has <a href="#/def-cond-variance">conditional variance</a> <span class="math inline">\(\pi(x)(1 - \pi(x))\)</span>, so it is homoskedastic only if <span class="math inline">\(\pi(x)\)</span> takes at most two values, <span class="math inline">\(\pi\)</span> and <span class="math inline">\(1 - \pi\)</span>, for some <span class="math inline">\(\pi\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-total-variance" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula))</strong></span> For <a href="./random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} &lt; \infty\)</span>:</p>
-<p><span id="eqn-c8c421ca" class="equation-anchor-auto"><span class="math display">\[{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 4 (Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula))</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome -->
+<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be <a href="./random-variables.html#def-random-variable">random variables</a>, where <span class="math inline">\(Y^2\)</span> has an <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}\)</span> that is less than infinity. Then the <a href="#/def-variance">variance</a> of <span class="math inline">\(Y\)</span> is the <a href="expectation.html#def-expectation">mean</a> of its <a href="#/def-cond-variance">conditional variance</a> given <span class="math inline">\(X\)</span>, plus the variance of its <a href="conditional-expectation.html#def-cond-expectation">conditional mean</a> given <span class="math inline">\(X\)</span>:</p>
+<p><span id="eq-total-variance"><span class="math display">\[
+{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+\tag{8}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(\mu\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> and <span class="math inline">\(m(X) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\)</span>. Adding and subtracting <span class="math inline">\(m(X)\)</span> inside the deviation and expanding the square:</p>
-<p><span id="eqn-49d22dc1" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-total-variance-expand"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[\mathopen{}\left(Y - \mu\right)\mathclose{}^2\right]\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^2\right]\mathclose{}}
 &amp;&amp; \text{(definition of variance)} \\
 &amp;= {\mathbb{E}\mathopen{}\left[\mathopen{}\left(\mathopen{}\left[Y - m(X)\right]\mathclose{} + \mathopen{}\left[m(X) - \mu\right]\mathclose{}\right)\mathclose{}^2\right]\mathclose{}}
 &amp;&amp; \text{(add and subtract } m(X) \text{)} \\
 &amp;= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - m(X)\right)\mathclose{}}^{2}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(m(X) - \mu\right)\mathclose{}}^{2}\right]\mathclose{}}
-  + 2{\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m(X)\right]\mathclose{}\mathopen{}\left[m(X) - \mu\right]\mathclose{}\right]\mathclose{}}
-&amp;&amp; \text{(expand the square; linearity of expectation)}
+\\&amp;\quad
++ 2{\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m(X)\right]\mathclose{}\mathopen{}\left[m(X) - \mu\right]\mathclose{}\right]\mathclose{}}
+&amp;&amp; \text{(expand; linearity)}
 \end{aligned}
-\]</span></span></p>
+\tag{9}\]</span></span></p>
 <p>The three terms are handled separately, each using the <a href="./fubini-tonelli.html#thm-lie">law of iterated expectations</a>, applied to a function of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> (<a href="conditional-expectation.html#def-cond-expectation-general">conditional expectation of a function</a>). The third <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-term" class="cross-site-xref">term</a> also uses two facts about <a href="conditional-expectation.html#def-cond-expectation">conditional expectations</a>: a <a href="conditional-expectation.html#thm-cond-pull-out">function of <span class="math inline">\(X\)</span> factors out of a conditional expectation given <span class="math inline">\(X\)</span></a>, and <a href="conditional-expectation.html#thm-cond-linearity">conditional expectation is linear</a>.</p>
 <p>First term:</p>
 <p><span id="eqn-a64bf5df" class="equation-anchor-auto"><span class="math display">\[
@@ -932,7 +946,7 @@ Figure&nbsp;2: The <a href="./random-variables.html#def-pmf">probability mass fu
 &amp;= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
 \\ &amp;\approx 21.8 + 39.0.
 \end{aligned}
-\tag{5}\]</span></span></p>
+\tag{10}\]</span></span></p>
 <p>The two terms add to 60.8, the variance that the code computes from all the models at once. The second term is 64% of the variance: that share is between models with different cylinder counts, and the rest is among models with the same count. <a href="#/fig-total-variance-auto" class="quarto-xref">Figure&nbsp;3</a> shows both. The <a href="conditional-expectation.html#def-cond-expectation">conditional means</a> are far from the overall mean, and the models of one count spread around their own mean.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb8-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1121,7 +1135,7 @@ Figure&nbsp;3: The fuel economy of the car models of the Auto data, by number of
 \]</span></span></p>
 </div>
 <div class="videos">
-<p>5MinuteAI explains <a href="https://www.youtube.com/watch?v=5CT1DXPp2HY">variance</a> in five minutes, following the University of Washington’s CSE 312 <span class="citation" data-cites="fiveminuteai_probstat"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+<p>5MinuteAI explains <a href="https://www.youtube.com/watch?v=5CT1DXPp2HY">variance</a> in five minutes, following the University of Washington’s CSE 312 <span class="citation" data-cites="fiveminuteai_probstat"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
 </div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
@@ -1135,8 +1149,13 @@ Figure&nbsp;3: The fuel economy of the car models of the Auto data, by number of
 <div class="csl-right-inline">Wikipedia contributors, <span>“Variance — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Variance">https://en.wikipedia.org/wiki/Variance</a>
 </div>
 </div>
-<div id="ref-fiveminuteai_probstat" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_conditional_variance" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Conditional variance — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Conditional_variance">https://en.wikipedia.org/wiki/Conditional_variance</a>
+</div>
+</div>
+<div id="ref-fiveminuteai_probstat" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">5MinuteAI, <span>“Probability &amp; statistics.”</span> Video playlist on YouTube. Accessed: Oct. 12, 2026. [Online]. Available: <a href="https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK">https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK</a>
 </div>
 </div>

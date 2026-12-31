@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 03:10:42 (PST)
+Last modified: 2026-12-31 03:32:30 (PST)
 
 > **NOTE:**
 >
@@ -791,7 +791,9 @@ print(plot2)
 
 > **NOTE:**
 >
-> *Remark*. The [normal density](random-variables.llms.md#def-normal) has the squared distance $(y - \mu)^2$ in its exponent. The Laplace density has the absolute distance $\mathopen{}\left|y - \mu\right|\mathclose{}$ instead. Both densities are symmetric about $\mu$, but the Laplace density has a sharp peak at $\mu$ and decays more slowly in the tails.
+> *Remark*.
+>
+> The [Gaussian density](random-variables.llms.md#def-normal) has the squared [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) ${\mathopen{}\left(y - \mu\right)\mathclose{}}^2$ in its [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent). The [Laplace density](#def-laplace) has the absolute distance $\mathopen{}\left|y - \mu\right|\mathclose{}$ instead. Both densities are symmetric about $\mu$, but the Laplace density has a sharp peak at $\mu$ and decays more slowly in the tails.
 
 > **NOTE:**
 >

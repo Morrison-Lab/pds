@@ -5227,11 +5227,15 @@
   ],
   [
    "pds/covariance#thm-total-cov",
-   "pds/random-variables#def-random-variable"
+   "pds/covariance#def-cond-cov"
   ],
   [
-   "pds/covariance-matrix#cor-var-lincom2",
-   "lads/linear-algebra-vectors#def-scalar"
+   "pds/covariance#thm-total-cov",
+   "pds/covariance#def-cov"
+  ],
+  [
+   "pds/covariance#thm-total-cov",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/covariance-matrix#cor-var-lincom2",
@@ -7651,7 +7655,7 @@
   ],
   [
    "pds/loss-risk#lem-cross-term-zero",
-   "pds/fubini-tonelli#thm-lie"
+   "pds/loss-risk#def-prediction-error"
   ],
   [
    "pds/loss-risk#lem-cross-term-zero",
@@ -7716,6 +7720,10 @@
   [
    "pds/loss-risk#thm-constant-prediction-decompose",
    "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/loss-risk#thm-constant-prediction-decompose",
+   "pds/loss-risk#def-squared-error-risk"
   ],
   [
    "pds/loss-risk#thm-constant-prediction-decompose",
@@ -9292,6 +9300,14 @@
   [
    "pds/variance-covariance#thm-total-variance",
    "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/variance-covariance#thm-total-variance",
+   "pds/variance-covariance#def-cond-variance"
+  ],
+  [
+   "pds/variance-covariance#thm-total-variance",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "pds/variance-covariance#thm-variance",

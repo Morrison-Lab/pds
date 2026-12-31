@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 03:10:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 03:32:30 (PST)</p>
 </section><section id="sec-moments" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Powers of a random variable</h2>
 
@@ -433,11 +433,13 @@ Figure&nbsp;1: The probabilities of a die roll, with its first raw moment and th
 <p><span id="eqn-15c7760b" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^k\right]\mathclose{}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-central-moment-bernoulli" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The third central moment of a Bernoulli random variable)</strong></span> Let <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span>, so <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi\)</span> and <span class="math inline">\(\mathbb{d}(X) = X - \pi\)</span>. The third <a href="#/def-central-moment">central moment</a> is:</p>
-<p><span id="eqn-33ef7f10" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 2 (The third central moment of a Bernoulli random variable)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: X is any random variable and x its value, not a predictor -->
+<p>Let <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span>, so <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi\)</span> and <span class="math inline">\(\mathbb{d}(X) = X - \pi\)</span>. The third <a href="#/def-central-moment">central moment</a> is:</p>
+<p><span id="eq-central-moment-bernoulli"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^3\right]\mathclose{}}
-&amp;= \sum_{x \in {\mathopen{}\left\{0,1\right\}\mathclose{}}} (x - \pi)^3 \cdot\mathbb{P}(X = x)
+&amp;= \sum_{x \in {\mathopen{}\left\{0,1\right\}\mathclose{}}} {\mathopen{}\left(x - \pi\right)\mathclose{}}^3 \cdot\mathbb{P}(X = x)
 &amp;&amp; \text{(expectation of a function of a discrete random variable)} \\
 &amp;= (0 - \pi)^3 (1 - \pi) + (1 - \pi)^3 \pi
 &amp;&amp; \text{(substitute the Bernoulli probabilities)} \\
@@ -446,7 +448,7 @@ Figure&nbsp;1: The probabilities of a die roll, with its first raw moment and th
 &amp;= \pi(1 - \pi)(1 - 2\pi)
 &amp;&amp; \text{(difference of squares: } (1-\pi)^2 - \pi^2 = 1 - 2\pi\text{)}
 \end{aligned}
-\]</span></span></p>
+\tag{2}\]</span></span></p>
 <p>For a fair coin (<span class="math inline">\(\pi= 1/2\)</span>), the third central moment is <span class="math inline">\(0\)</span>.</p>
 <!-- no-figure: the example computes single numbers, not data -->
 </div>

@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 03:10:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 03:32:30 (PST)</p>
 </section><section id="sec-conditional-precision" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Conditional precision and coprecision</h2>
 
@@ -454,7 +454,7 @@
 <p><span id="eq-mvn-density-precision"><span class="math display">\[
 \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) =
 \frac{{\det\mathopen{}\left(\mathbf{K}\right)\mathclose{}}^{1/2}}{(2\pi)^{p/2}}
-\text{e}^{-\frac{1}{2} {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}^{\top} \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})},
+\text{e}^{-\frac{1}{2} {{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}}^{\top} \mathbf{K} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}},
 \quad \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p.
 \tag{5}\]</span></span></p>
 </div>
@@ -464,10 +464,10 @@
 \begin{aligned}
 \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 &amp;= \frac{1}{(2\pi)^{p/2} {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{1/2}}
-\text{e}^{-\frac{1}{2} {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}^{\top} {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}
+\text{e}^{-\frac{1}{2} {{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}}^{\top} {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}}
 &amp;&amp; \text{(the multivariate Gaussian density)} \\
 &amp;= \frac{{\det\mathopen{}\left(\mathbf{K}\right)\mathclose{}}^{1/2}}{(2\pi)^{p/2}}
-\text{e}^{-\frac{1}{2} {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}^{\top} \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}
+\text{e}^{-\frac{1}{2} {{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}}^{\top} \mathbf{K} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}}
 &amp;&amp; \text{(substitute } {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} = \mathbf{K}\text{ and } 1 / {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}} = {\det\mathopen{}\left(\mathbf{K}\right)\mathclose{}} \text{)}
 \end{aligned}
 \tag{6}\]</span></span></p>
@@ -620,22 +620,24 @@ Figure&nbsp;1: Contours and surface of the <a href="./random-variables.html#def-
 </div>
 </div>
 </section><section class="slide level2"><div id="cor-normal-density-precision" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 1 (The Gaussian density in terms of the precision)</strong></span> If <span class="math inline">\(X\)</span> has the <a href="./random-variables.html#def-normal">Gaussian distribution</a> <span class="math inline">\({\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>, and <span class="math inline">\(\kappa= 1 / \sigma^2\)</span>, then <span class="math inline">\(\kappa\)</span> is the <a href="./variance-covariance.html#def-precision">precision</a> of <span class="math inline">\(X\)</span>, and <span class="math inline">\(X\)</span> has <a href="./random-variables.html#def-pdf">density</a>:</p>
-<p><span id="eqn-fb38955b" class="equation-anchor-auto"><span class="math display">\[
-\mathbb{p}(X = x) = \sqrt{\frac{\kappa}{2\pi}} \text{e}^{-\frac{\kappa}{2} (x - \mu)^2}, \quad x \in \mathbb{R}.
-\]</span></span></p>
+<p><span class="theorem-title"><strong>Corollary 1 (The Gaussian density in terms of the precision)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: X is any random variable and x its value, not a predictor, and pi is the circle constant -->
+<p>If <span class="math inline">\(X\)</span> has the <a href="./random-variables.html#def-normal">Gaussian distribution</a> <span class="math inline">\({\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>, and <span class="math inline">\(\kappa= 1 / \sigma^2\)</span>, then <span class="math inline">\(\kappa\)</span> is the <a href="./variance-covariance.html#def-precision">precision</a> of <span class="math inline">\(X\)</span>, and <span class="math inline">\(X\)</span> has <a href="./random-variables.html#def-pdf">density</a>:</p>
+<p><span id="eq-normal-density-precision"><span class="math display">\[
+\mathbb{p}(X = x) = \sqrt{\frac{\kappa}{2\pi}} \text{e}^{-\frac{\kappa}{2} {\mathopen{}\left(x - \mu\right)\mathclose{}}^2}, \quad x \in \mathbb{R}.
+\tag{10}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="multivariate-gaussian.html#exm-mvn-univariate">Example: The univariate normal is the case <span class="math inline">\(p = 1\)</span></a>, <span class="math inline">\(X\)</span> is the case <span class="math inline">\(p = 1\)</span> of the <a href="./multivariate-gaussian.html#def-mvn">multivariate Gaussian distribution</a>, with <span class="math inline">\(\mathbf{\Sigma} = (\sigma^2)\)</span>. By <a href="./random-variables.html#thm-normal-moments">the mean and variance of the Gaussian distribution</a>, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \sigma^2\)</span>, so the <a href="./variance-covariance.html#def-precision">precision</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\(1 / \sigma^2= \kappa\)</span>. By <a href="#/thm-precision-matrix-inverse" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="covariance-matrix.html#def-precision-matrix">concentration matrix</a> of <span class="math inline">\(X\)</span> is the <span class="math inline">\(1 \times 1\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse">inverse</a> of <span class="math inline">\((\sigma^2)\)</span>, which is <span class="math inline">\(\mathbf{K}= (\kappa)\)</span>, so by <a href="#/thm-mvn-density-precision" class="quarto-xref">Theorem&nbsp;3</a> with <span class="math inline">\(p = 1\)</span>:</p>
 <p><span id="eq-normal-density-precision-derivation"><span class="math display">\[
 \begin{aligned}
 \mathbb{p}(X = x)
-&amp;= \frac{\kappa^{1/2}}{(2\pi)^{1/2}} \text{e}^{-\frac{1}{2} (x - \mu) \kappa(x - \mu)}
+&amp;= \frac{\kappa^{1/2}}{(2\pi)^{1/2}} \text{e}^{-\frac{1}{2} {\mathopen{}\left(x - \mu\right)\mathclose{}} \kappa{\mathopen{}\left(x - \mu\right)\mathclose{}}}
 &amp;&amp; \text{(substitute into the concentration-matrix form)} \\
-&amp;= \sqrt{\frac{\kappa}{2\pi}} \text{e}^{-\frac{\kappa}{2} (x - \mu)^2}
+&amp;= \sqrt{\frac{\kappa}{2\pi}} \text{e}^{-\frac{\kappa}{2} {\mathopen{}\left(x - \mu\right)\mathclose{}}^2}
 &amp;&amp; \text{(simplify)}
 \end{aligned}
-\tag{10}\]</span></span></p>
+\tag{11}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-normal-density-precision" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (A Gaussian density with precision 4)</strong></span> &nbsp;</p>
@@ -660,7 +662,7 @@ Figure&nbsp;1: Contours and surface of the <a href="./random-variables.html#def-
 \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ij} = 0
 \iff
 X_i \perp\!\!\!\perp X_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-ij}.
-\tag{11}\]</span></span></p>
+\tag{12}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-precision-matrix-entries" class="quarto-xref">Theorem&nbsp;2</a>, the <span class="math inline">\((i, j)\)</span> element of <span class="math inline">\(\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})\)</span> is the <a href="#/def-coprecision">coprecision</a> of <span class="math inline">\(X_i\)</span> and <span class="math inline">\(X_j\)</span> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-ij} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-ij}\)</span>. Write <span class="math inline">\(v_i\)</span> and <span class="math inline">\(v_j\)</span> for the <a href="./variance-covariance.html#def-cond-variance">conditional variances</a> of <span class="math inline">\(X_i\)</span> and <span class="math inline">\(X_j\)</span> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-ij} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-ij}\)</span>, and <span class="math inline">\(c_{ij}\)</span> for their <a href="covariance.html#def-cond-cov">conditional covariance</a>. By <a href="multivariate-gaussian.html#thm-mvn-conditional">Theorem: A block of a multivariate Gaussian vector is multivariate Gaussian given the other block</a>, given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-ij} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-ij}\)</span>, <span class="math inline">\({(X_i, X_j)}^{\top}\)</span> has a bivariate <a href="./random-variables.html#def-normal">Gaussian distribution</a> whose <a href="covariance-matrix.html#def-cov-vec-x">variance matrix</a> <span class="math inline">\(\mathbf{S}\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite">is positive definite</a>, with diagonal elements <span class="math inline">\(v_i\)</span> and <span class="math inline">\(v_j\)</span> and off-diagonal element <span class="math inline">\(c_{ij}\)</span>, and <span class="math inline">\(\mathbf{S}\)</span> does not depend on <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-ij}\)</span>. A <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite">positive definite matrix</a> has a positive <a href="https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant">determinant</a>, so <span class="math inline">\(v_i v_j - c_{ij}^2 &gt; 0\)</span>, and the coprecision <span class="math inline">\(-c_{ij} / (v_i v_j - c_{ij}^2)\)</span> is zero exactly when <span class="math inline">\(c_{ij} = 0\)</span>.</p>
@@ -672,7 +674,7 @@ X_i \perp\!\!\!\perp X_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scr
 <p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}\)</span> have <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right]\mathclose{}} = \mathbf{0}\)</span> and <a href="covariance-matrix.html#def-precision-matrix">concentration matrix</a></p>
 <p><span id="eq-exm-precision-zero-cind"><span class="math display">\[
 \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \begin{pmatrix}2 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; -1 \\ 0 &amp; -1 &amp; 2\end{pmatrix}.
-\tag{12}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p>By <a href="#/thm-precision-matrix-inverse" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="covariance-matrix.html#def-cov-vec-x">variance matrix</a> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse">inverse</a> of this <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix">matrix</a>,</p>
 <p><span id="eqn-3c6b3ce4" class="equation-anchor-auto"><span class="math display">\[
 {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}} = \frac{1}{4} \begin{pmatrix}3 &amp; 2 &amp; 1 \\ 2 &amp; 4 &amp; 2 \\ 1 &amp; 2 &amp; 3\end{pmatrix},
@@ -695,7 +697,7 @@ X_i \perp\!\!\!\perp X_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scr
 <p>The <span class="math inline">\((1, 2)\)</span> element is 0, so by <a href="#/thm-vcov-zero-indpt" class="quarto-xref">Theorem&nbsp;5</a>, <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> are <a href="./independence.html#def-indpt">independent</a>. By <a href="#/thm-precision-matrix-inverse" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="covariance-matrix.html#def-precision-matrix">concentration matrix</a> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse">inverse</a> of this <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix">matrix</a>,</p>
 <p><span id="eq-exm-vcov-zero-indpt"><span class="math display">\[
 \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \begin{pmatrix}3/2 &amp; 1/2 &amp; -1 \\ 1/2 &amp; 3/2 &amp; -1 \\ -1 &amp; -1 &amp; 2\end{pmatrix},
-\tag{13}\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p>which one can check by multiplying the two matrices to get <span class="math inline">\(\mathbf{I}_3\)</span>. Its <span class="math inline">\((1, 2)\)</span> element is <span class="math inline">\(1/2 \ne 0\)</span>, so by <a href="#/thm-precision-zero-cind" class="quarto-xref">Theorem&nbsp;4</a>, <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> are not <a href="./independence.html#def-cind-continuous">conditionally independent given</a> <span class="math inline">\(X_3\)</span>. So a zero in the <a href="covariance-matrix.html#def-cov-vec-x">variance matrix</a> does not give a zero in the concentration matrix. <a href="#/exm-precision-zero-cind" class="quarto-xref">Example&nbsp;7</a> shows the reverse case: a zero in the concentration matrix, with a nonzero <a href="covariance.html#def-cov">covariance</a>.</p>
 </div>
 </section><section id="sec-partial-correlation" class="slide level2" data-number="5"><h2>
@@ -711,7 +713,7 @@ X_i \perp\!\!\!\perp X_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scr
 <p><span class="theorem-title"><strong>Theorem 6 (The partial correlation is a scaled off-diagonal element of the concentration matrix)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}\)</span> be a <a href="./multivariate-gaussian.html#def-mvn">Gaussian</a> vector with at least two elements (<span class="math inline">\(p \ge 2\)</span>), and let <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> be two different indices (<span class="math inline">\(i \ne j\)</span>). Then the <a href="#/def-partial-correlation">partial correlation</a> of <span class="math inline">\(X_i\)</span> and <span class="math inline">\(X_j\)</span> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-ij}\)</span> is</p>
 <p><span id="eq-thm-partial-correlation-precision-1"><span class="math display">\[
 \frac{-\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ij}}{\sqrt{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii}\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{jj}}},
-\tag{14}\]</span></span></p>
+\tag{15}\]</span></span></p>
 <p>where <span class="math inline">\(\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})\)</span> is the <a href="covariance-matrix.html#def-precision-matrix">concentration matrix</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span>.</p>
 </div>
 <div class="proof">
@@ -728,7 +730,7 @@ X_i \perp\!\!\!\perp X_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scr
 &amp;= \frac{c_{ij}}{\sqrt{v_i v_j}},
 &amp;&amp; \text{(cancel } d &gt; 0 \text{)}
 \end{aligned}
-\tag{15}\]</span></span></p>
+\tag{16}\]</span></span></p>
 <p>which is the <a href="#/def-partial-correlation">partial correlation</a> of <span class="math inline">\(X_i\)</span> and <span class="math inline">\(X_j\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-partial-correlation-precision" class="theorem example">
@@ -737,19 +739,19 @@ X_i \perp\!\!\!\perp X_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scr
 <p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}\)</span> be the <a href="./random-variables.html#def-normal">Gaussian</a> vector of <a href="#/exm-precision-zero-cind" class="quarto-xref">Example&nbsp;7</a>, with</p>
 <p><span id="eq-exm-partial-correlation-precision-1"><span class="math display">\[
 \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \begin{pmatrix}2 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; -1 \\ 0 &amp; -1 &amp; 2\end{pmatrix}.
-\tag{16}\]</span></span></p>
+\tag{17}\]</span></span></p>
 <p>By <a href="#/thm-partial-correlation-precision" class="quarto-xref">Theorem&nbsp;6</a>, the <a href="#/def-partial-correlation">partial correlation</a> of <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> given <span class="math inline">\(X_3\)</span> is</p>
 <p><span id="eq-exm-partial-correlation-precision-2"><span class="math display">\[
 \frac{-\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{12}}{\sqrt{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{11}\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{22}}}
 = \frac{1}{\sqrt{2 \cdot 2}}
 = \frac{1}{2},
-\tag{17}\]</span></span></p>
+\tag{18}\]</span></span></p>
 <p>and the partial correlation of <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_3\)</span> given <span class="math inline">\(X_2\)</span> is <span class="math inline">\(-0 / \sqrt{2 \cdot 2} = 0\)</span>, as <a href="#/thm-precision-zero-cind" class="quarto-xref">Theorem&nbsp;4</a> says for a zero element, although their <a href="covariance.html#def-correlation">correlation</a> is not zero.</p>
 </div>
 </section><section class="slide level2"><div id="exm-partial-correlation-auto" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (The partial correlation of horsepower and fuel economy given weight)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X_1, X_2 and X_3 are the three elements of the vector on this page -->
-<p>Take the models in <code>data/auto.csv</code>, the data of the <a href="probability-basics.html#exm-random-experiment">car model</a> example. Pick a model <a href="probability-basics.html#def-random-choice">at random</a>. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}\)</span> be a <a href="multivariate-gaussian.html#def-mvn">Gaussian vector</a> with the same <a href="expectation.html#def-expectation">means</a>, <a href="variance-covariance.html#def-variance">variances</a>, and <a href="covariance.html#def-cov">covariances</a> as the model’s horsepower, its fuel economy in miles per gallon, and its weight in thousands of pounds. The code computes the <a href="covariance.html#def-correlation">correlation</a> of <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span>, and then their <a href="#/def-partial-correlation">partial correlation</a> given <span class="math inline">\(X_3\)</span> from <a href="#/eq-thm-partial-correlation-precision-1" class="quarto-xref">Equation&nbsp;14</a>:</p>
+<p>Take the models in <code>data/auto.csv</code>, the data of the <a href="probability-basics.html#exm-random-experiment">car model</a> example. Pick a model <a href="probability-basics.html#def-random-choice">at random</a>. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}\)</span> be a <a href="multivariate-gaussian.html#def-mvn">Gaussian vector</a> with the same <a href="expectation.html#def-expectation">means</a>, <a href="variance-covariance.html#def-variance">variances</a>, and <a href="covariance.html#def-cov">covariances</a> as the model’s horsepower, its fuel economy in miles per gallon, and its weight in thousands of pounds. The code computes the <a href="covariance.html#def-correlation">correlation</a> of <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span>, and then their <a href="#/def-partial-correlation">partial correlation</a> given <span class="math inline">\(X_3\)</span> from <a href="#/eq-thm-partial-correlation-precision-1" class="quarto-xref">Equation&nbsp;15</a>:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Python</a></li>
@@ -904,20 +906,22 @@ Figure&nbsp;2: Fuel economy against horsepower. Left: the models as measured. Ri
 <p>In the left plot, fuel economy falls along a curve, but the conditional mean of one element of a Gaussian vector given another is a straight line. So the partial correlation is exact for the Gaussian vector, and only an approximate summary of the car models.</p>
 </div>
 </section><section class="slide level2"><div id="thm-conditional-mean-precision" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (The conditional mean of one element is linear in the others, with coefficients from the concentration matrix)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}\)</span> be a <a href="./multivariate-gaussian.html#def-mvn">Gaussian</a> vector with at least two elements (<span class="math inline">\(p \ge 2\)</span>), let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i}\)</span> be <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> without its <span class="math inline">\(i\)</span>th element, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-i}\)</span> be a fixed value of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i}\)</span>. Then</p>
+<p><span class="theorem-title"><strong>Theorem 7 (The conditional mean of one element is linear in the others, with coefficients from the concentration matrix)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: i and j number the elements of the vector, and S is a block's variance matrix given the other block -->
+<p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}\)</span> be a <a href="./multivariate-gaussian.html#def-mvn">Gaussian</a> vector with at least two elements (<span class="math inline">\(p \ge 2\)</span>), let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i}\)</span> be <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> without its <span class="math inline">\(i\)</span>th element, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-i}\)</span> be a fixed value of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i}\)</span>. Then</p>
 <p><span id="eq-thm-conditional-mean-precision-1"><span class="math display">\[
 {{\mathbb{E}\mathopen{}\left[X_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-i}\right]\mathclose{}}}
 = \mu_i - \sum_{j \ne i} \frac{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ij}}{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii}} {\mathopen{}\left(x_j - \mu_j\right)\mathclose{}},
-\tag{18}\]</span></span></p>
+\tag{19}\]</span></span></p>
 <p>and <span class="math inline">\({{\operatorname{Var}\mathopen{}\left(X_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-i}\right)\mathclose{}}} = 1 / \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii}\)</span>, where <span class="math inline">\(\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})\)</span> is the <a href="covariance-matrix.html#def-precision-matrix">concentration matrix</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Reordering the elements of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> reorders the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">rows</a> and <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column">columns of</a> both <span class="math inline">\(\mathbf{\Sigma}\)</span> and <span class="math inline">\(\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})\)</span> in the same way, so we may take <span class="math inline">\(X_i\)</span> to be the last element. Cut <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\)</span> and <span class="math inline">\(\mathbf{\Sigma}\)</span> into <a href="https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#def-block-matrix">blocks</a> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i}\)</span> first and <span class="math inline">\(X_i\)</span> last, as in <a href="multivariate-gaussian.html#thm-mvn-conditional">Theorem: A block of a multivariate Gaussian vector is multivariate Gaussian given the other block</a> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_1 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_2 = X_i\)</span>, and let <span class="math inline">\(\mathbf{S} = \mathbf{\Sigma}_{22} - \mathbf{\Sigma}_{21}{\mathopen{}\left(\mathbf{\Sigma}_{11}\right)\mathclose{}}^{-1}\mathbf{\Sigma}_{12}\)</span>. By <a href="multivariate-gaussian.html#thm-mvn-conditional">Theorem: A block of a multivariate Gaussian vector is multivariate Gaussian given the other block</a>, the <a href="conditional-expectation.html#def-cond-expectation-function">conditional mean</a> and <a href="variance-covariance.html#def-cond-variance">conditional variance</a> of <span class="math inline">\(X_i\)</span> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-i}\)</span> are</p>
-<p><span id="eqn-225da17f" class="equation-anchor-auto"><span class="math display">\[
-\mu_i + \mathbf{\Sigma}_{21}{\mathopen{}\left(\mathbf{\Sigma}_{11}\right)\mathclose{}}^{-1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-i} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_{-i}\right)\mathclose{}
+<p><span id="eq-thm-conditional-mean-precision-blocks"><span class="math display">\[
+\mu_i + \mathbf{\Sigma}_{21}{\mathopen{}\left(\mathbf{\Sigma}_{11}\right)\mathclose{}}^{-1}{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-i} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_{-i}\right)\mathclose{}}
 \quad \text{and} \quad
 \mathbf{S}.
-\]</span></span></p>
+\tag{20}\]</span></span></p>
 <p>By <a href="#/thm-precision-matrix-inverse" class="quarto-xref">Theorem&nbsp;1</a>, <span class="math inline">\(\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}\)</span>, and by <a href="https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-block-inverse">the inverse of a positive definite block matrix</a>, its blocks <span class="math inline">\(\mathbf{\Omega}_{21}\)</span> and <span class="math inline">\(\mathbf{\Omega}_{22}\)</span> satisfy</p>
 <p><span id="eqn-43e04d84" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{\Omega}_{22} = {\mathopen{}\left(\mathbf{S}\right)\mathclose{}}^{-1},
@@ -933,11 +937,11 @@ Figure&nbsp;2: Fuel economy against horsepower. Left: the models as measured. Ri
 &amp;= -\frac{\mathbf{\Omega}_{21}}{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii}}.
 &amp;&amp; \text{(} \mathbf{S} = 1 / \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii} \text{)}
 \end{aligned}
-\tag{19}\]</span></span></p>
+\tag{21}\]</span></span></p>
 <p>The elements of <span class="math inline">\(\mathbf{\Omega}_{21}\)</span> are <span class="math inline">\(\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ij}\)</span> for <span class="math inline">\(j \ne i\)</span>, so the conditional mean is</p>
 <p><span id="eq-thm-conditional-mean-precision-3"><span class="math display">\[
 \mu_i - \sum_{j \ne i} \frac{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ij}}{\mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})_{ii}} {\mathopen{}\left(x_j - \mu_j\right)\mathclose{}}.
-\tag{20}\]</span></span></p>
+\tag{22}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-conditional-mean-precision" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (The conditional mean and variance of the middle element of a chain of three Gaussian variables)</strong></span> &nbsp;</p>
@@ -945,7 +949,7 @@ Figure&nbsp;2: Fuel economy against horsepower. Left: the models as measured. Ri
 <p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}\)</span> be the <a href="./random-variables.html#def-normal">Gaussian</a> vector of <a href="#/exm-precision-zero-cind" class="quarto-xref">Example&nbsp;7</a>, with <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right]\mathclose{}} = \mathbf{0}\)</span> and</p>
 <p><span id="eq-exm-conditional-mean-precision"><span class="math display">\[
 \mathbf{K}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}) = \begin{pmatrix}2 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; -1 \\ 0 &amp; -1 &amp; 2\end{pmatrix}.
-\tag{21}\]</span></span></p>
+\tag{23}\]</span></span></p>
 <p>By <a href="#/thm-conditional-mean-precision" class="quarto-xref">Theorem&nbsp;7</a> with <span class="math inline">\(i = 2\)</span>, using the second row of the <a href="covariance-matrix.html#def-precision-matrix">concentration matrix</a>, <!-- check-term-links: allow: rows of a matrix are linked in the proof of the theorem this example applies --></p>
 <p><span id="eqn-e5fba7a9" class="equation-anchor-auto"><span class="math display">\[
 {{\mathbb{E}\mathopen{}\left[X_2 \mid X_1 = x_1, X_3 = x_3\right]\mathclose{}}}
