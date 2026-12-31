@@ -6,7 +6,7 @@
 The **expectation**, also called the **expected value** or the **population mean**, of a
 [random variable](#def-random-variable) $X$, [denoted](@mcs:def-denotes) $\E{X}$, $\mean(X)$, or $\mean_X$,
 is the mean of $X$'s possible values
-[@wikipedia_expected_value],
+[@wiktionary_expectation; @wiktionary_expected_value; @wiktionary_population_mean; @wikipedia_expected_value],
 each weighted by the [probability](probability-basics.qmd#def-probability) that $X$ lands near it.
 It is the [integral of $x$ against the distribution](random-variables.qmd#def-distribution-integral) of $X$,
 the [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) that gives each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ the probability $\Pr(X \in A)$:
