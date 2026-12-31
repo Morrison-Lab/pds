@@ -14,7 +14,7 @@ it finds the share of storms that have each strength six hours later.
 ```
 
 ```{r}
-#| label: storm-steps
+#| label: lst-storm-steps
 #| lst-label: lst-storm-steps
 #| lst-cap: Shares of the next strength, for each present strength
 #| code-fold: show

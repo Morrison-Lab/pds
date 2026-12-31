@@ -3,8 +3,8 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is the chain. -->
 
-[Landsea and Franklin](https://doi.org/10.1175/MWR-D-12-00254.1) describe a database
-that gives the status of each Atlantic storm every six hours [@landsea2013atlantic].
+Hurricane forecasters keep a database that gives the status of each Atlantic storm
+every six hours [@landsea2013atlantic].
 The `storms` data in the `dplyr` package are a part of it.
 @fig-markov-chain shows one storm.
 
