@@ -49,6 +49,8 @@ reticulate::py_require(c("numpy", "pandas"))
 
 {{< include /pds/_subfiles/_exr-fubini-joint-mixed.qmd >}}
 
+{{< include /pds/_subfiles/_rem-fubini-joint-mixed-finite.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include /pds/_subfiles/_exr-fubini-joint-mixed-infinite.qmd >}}
