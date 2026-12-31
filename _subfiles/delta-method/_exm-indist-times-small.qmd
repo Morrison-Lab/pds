@@ -13,7 +13,8 @@ $$
 = \sqrt{\frac{\prob(1 - \prob)}{n}} \cdot \frac{\sqrt{n}\,(\samplemean{\Rvar}{n} - \prob)}{\sqrt{\prob(1 - \prob)}}
 $$ {#eq-indist-times-small-share}
 
-The first factor is a constant that approaches $0$ as $n$ grows.
+The first factor is a constant that approaches $0$
+as $n$ grows.
 The second factor [converges in distribution](#def-convergence-in-distribution) to a [standard Gaussian](#def-std-normal) [random variable](#def-random-variable).
 As @lem-indist-times-small says,
 the product [converges in probability](#def-convergence-in-probability) to $0$.

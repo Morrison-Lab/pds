@@ -16,7 +16,8 @@ $$ {#eq-indist-scale}
 ::: proof
 
 Each single value of the [continuous random variable](#def-continuous-rv) $\Rvar$ has [probability](#def-probability) $0$,
-so the [CDF](#def-cdf) of $\Rvar$ has no jump: it is a [continuous function](@mds:def-continuous).
+so the [CDF](#def-cdf) of $\Rvar$ has no jump:
+it is a [continuous function](@mds:def-continuous).
 Therefore the CDF of $\Rvar_n$ approaches the CDF of $\Rvar$ at every number.
 
 Take any [real number](@mcs:def-real-numbers) $\rvar$.
@@ -58,7 +59,8 @@ $$
 \in \sb{\Prf{\Rvar_n \le \tfrac{\rvar}{a} - \smallconst}, \Prf{\Rvar_n \le \tfrac{\rvar}{a}}}
 $$ {#eq-indist-scale-between}
 
-The two ends approach $\Prf{\Rvar \le \frac{\rvar}{a} - \smallconst}$ and $\Prf{\Rvar \le \frac{\rvar}{a}}$ as $n$ grows.
+The two ends approach $\Prf{\Rvar \le \frac{\rvar}{a} - \smallconst}$ and $\Prf{\Rvar \le \frac{\rvar}{a}}$
+as $n$ grows.
 The CDF of $\Rvar$ has no jump,
 so these two [limits](@mds:def-sequence-limit) are as close together as we like
 once $\smallconst$ is small enough.

@@ -23,8 +23,7 @@ $$ {#eq-estimated-entropy-limit}
 Each toss has a [Bernoulli distribution](#def-bernoulli) with [variance](#def-variance) $\prob(1 - \prob)$.
 Hence $\sqrt{n}\,(\samplemean{\Rvar}{n} - \prob) \indist \ndist{0, \prob(1 - \prob)}$,
 as @exm-indist-scale shows.
-The [product rule](@mds:thm-product-rule), used
-once for each term of @eq-delta-method-entropy-function, gives the [derivative](@mds:def-derivative) at $\prob$:
+The [product rule](@mds:thm-product-rule), applied to each term of @eq-delta-method-entropy-function, gives the [derivative](@mds:def-derivative) at $\prob$:
 
 $$
 \ba

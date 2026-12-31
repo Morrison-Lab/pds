@@ -28,7 +28,8 @@ h(t) \eqdef
 $$ {#eq-delta-method-slope-error}
 
 Then $g(t) - g(\th) = \paren{g'(\th) + h(t)} (t - \th)$ for every $t$.
-Put $\Rvar_n$ in place of $t$ and multiply by $\sqrt{n}$:
+Put $\Rvar_n$ in place of $t$,
+and multiply by $\sqrt{n}$:
 
 $$
 \sqrt{n}\,(g(\Rvar_n) - g(\th)) - g'(\th) \, Z_n
