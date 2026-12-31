@@ -42,7 +42,7 @@ $$
 \ea
 $$ {#eq-hoeffding-markov}
 
-Rewrite the [exponent](@mds:def-power-exponent) as a [sum](@mds:def-summation), so that the [power](@mds:def-power-exponent) of $e$ becomes a product:
+Rewrite the [exponent](@mds:def-power-exponent) as a [sum](@mds:def-summation), so that the [power](@mds:def-power) of $e$ becomes a product:
 
 $$
 \ba

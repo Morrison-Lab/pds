@@ -46,7 +46,7 @@ $$
 
 The number $1 - \mean + \mean e^{s}$ is a weighted average of $1$ and $e^{s}$ with weights $1 - \mean$ and $\mean$,
 so it is positive.
-Multiply by the constant $e^{-s\mean}$ and write the right side as a [power](@mds:def-power-exponent) of $e$:
+Multiply by the constant $e^{-s\mean}$ and write the right side as a [power](@mds:def-power) of $e$:
 
 $$
 \ba

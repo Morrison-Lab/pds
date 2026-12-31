@@ -1,7 +1,7 @@
 ::: remark
 
 The sample mean of many [independent](#def-indpt) [random variables](#def-random-variable),
-none of which is much larger than the others,
+none of which contributes a large share of the [variance](#def-variance) of their [sum](@mds:def-summation),
 has a [distribution](#def-distribution) that is approximately bell-shaped,
 whatever the distributions of the individual variables.
 @thm-clt makes this precise.

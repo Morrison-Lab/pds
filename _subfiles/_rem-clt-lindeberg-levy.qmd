@@ -4,6 +4,6 @@ The version in @thm-clt is the Lindeberg--L&eacute;vy CLT.
 Its [proof](@mcs:def-proof) is beyond these notes' scope
 [@billingsley1995probability, Theorem 27.1].
 Other versions relax the [IID](#def-iid) assumption,
-which is why the informal version asks only that no summand be much larger than the others.
+which is why the informal version asks only that no summand contribute a large share of the [variance](#def-variance) of the [sum](@mds:def-summation).
 
 :::
