@@ -1,7 +1,7 @@
 :::{#cor-weibull-hazard-monotone}
 #### The Weibull shape sets the direction of the hazard
 
-If $T$ has the [Weibull distribution](#def-weibull) with shape $\shape$ and [rate](@mds:def-rate) $\rate$,
+If $T$ has the [Weibull distribution](#def-weibull) with shape $\shape$ and rate $\rate$,
 then on $t > 0$ its [hazard](#def-hazard) $\h(t)$ is:
 
 - [strictly](@mds:def-strict-inequality) increasing if $\shape > 1$

@@ -6,7 +6,7 @@ A Laplace variable $Y \sim \dLaplacef{0, b}$ has [variance](#def-variance) $2b^2
 Choosing $b = 1/\sqrt{2}$ gives mean $0$ and variance $1$.
 The [standard Gaussian distribution](#def-std-normal) has the same two values.
 @fig-laplace-vs-normal compares the two [densities](#def-pdf).
-The [Laplace density](#def-laplace) is higher at the center and in the far tails,
+The [Laplace density](#def-laplace) is larger at the center and in the far tails,
 and smaller in between.
 
 ```{r}
@@ -34,7 +34,7 @@ ggplot2::ggplot(densities) +
   ggplot2::labs(colour = NULL)
 ```
 
-The [probability](#def-probability) of landing more than $3$ [standard deviations](#def-sd) from the mean shows the [difference](@mds:def-signed-difference) in the tails.
+The [probability](#def-probability) of landing more than $3$ [standard deviations](#def-sd) from the mean shows how the tails differ.
 For the [Laplace distribution](#def-laplace),
 $\P(\abs{Y} > t) = \ef{-t/b}$,
 because each tail has probability $\frac{1}{2}\ef{-t/b}$ by integrating @eq-laplace-pdf.

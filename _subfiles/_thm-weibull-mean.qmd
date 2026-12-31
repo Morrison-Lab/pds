@@ -1,7 +1,7 @@
 :::{#thm-weibull-mean}
 #### Weibull mean
 
-If $T$ has the [Weibull distribution](#def-weibull) with shape $\shape$ and [rate](@mds:def-rate) $\rate$, then:
+If $T$ has the Weibull distribution with shape $\shape$ and rate $\rate$, then:
 
 $$\E{T} = \gammafn(1+1/\shape)\cdot \rate^{-1/\shape}$$
 
