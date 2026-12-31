@@ -1,0 +1,84 @@
+---
+title: "The delta method"
+resources:
+  - data/auto.csv
+format:
+  html: default
+  revealjs:
+    output-file: delta-method-slides.html
+  pdf:
+    output-file: delta-method-handout.pdf
+  docx:
+    output-file: delta-method.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The [central limit theorem](#thm-clt) describes the error of a [sample mean](@lads:def-mean).
+The delta method describes the error of a [function](@mcs:def-function) of that mean,
+such as the [log-odds](#def-log-odds) of an estimated [probability](#def-probability).
+
+# Small terms and factors {#sec-indist-small-terms}
+
+{{< include pds/_subfiles/delta-method/_lem-indist-plus-small.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/delta-method/_exm-indist-plus-small.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/delta-method/_lem-indist-times-small.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/delta-method/_exm-indist-times-small.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/delta-method/_lem-indist-scale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/delta-method/_exm-indist-scale.qmd >}}
+
+# A function of an estimate {#sec-delta-method}
+
+{{< include pds/_subfiles/delta-method/_lem-delta-method-linear.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/delta-method/_exm-delta-method-linear.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/delta-method/_thm-delta-method.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/delta-method/_exm-delta-method-log-odds.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/delta-method/_exr-delta-method-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/delta-method/_sol-delta-method-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/delta-method/_cor-estimated-entropy-limit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/delta-method/_exm-estimated-entropy-limit.qmd >}}
+
+# A derivative of zero {#sec-delta-method-zero}
+
+{{< include pds/_subfiles/delta-method/_exm-delta-method-fair-coin.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

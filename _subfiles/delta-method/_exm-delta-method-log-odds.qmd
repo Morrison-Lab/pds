@@ -1,0 +1,192 @@
+::: {#exm-delta-method-log-odds}
+#### The error of the estimated log-odds of an eight-cylinder car
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of draws, g is the log-odds as a function of a probability, t is its argument, and z is a number where a CDF is evaluated. -->
+
+Draw $n$ cars from the [Auto data](#exm-clt-auto) [at random](#def-random-choice), with replacement.
+Let $\samplemean{\Rvar}{n}$ be the share of eight-cylinder cars among the draws,
+and let $\prob$ be their share in the data.
+The [log-odds](#def-log-odds) of a [probability](#def-probability) $t \in (0, 1)$ are $g(t) \eqdef \logf{\frac{t}{1 - t}}$.
+A sample can have a share of $0$ or $1$,
+where the log-odds do not exist.
+Let $g(t) \eqdef 0$ for those and every other [real number](@mcs:def-real-numbers) $t$.
+Any other value gives the same [limit in distribution](#def-convergence-in-distribution),
+because the [distribution](#def-distribution) in @eq-delta-method depends on $g$ only through its [derivative](@mds:def-derivative) at $\prob$.
+The calculations in the code use the value $0$.
+
+*The derivative.*
+For $t \in (0, 1)$:
+
+$$
+\ba
+g'(t)
+&= \derivf{}{t} \paren{\log t - \logf{1 - t}}
+&& \text{(log of a quotient)} \\
+&= \frac{1}{t} + \frac{1}{1 - t}
+&& \text{(derivatives of logs)} \\
+&= \frac{1}{t(1 - t)}
+&& \text{(add)}
+\ea
+$$ {#eq-delta-method-log-odds-derivative}
+
+*The limit in distribution.*
+Each draw has a [Bernoulli distribution](#def-bernoulli) with [variance](#def-variance) $\prob(1 - \prob)$,
+so $\sqrt{n}\,(\samplemean{\Rvar}{n} - \prob) \indist \ndist{0, \prob(1 - \prob)}$,
+as @exm-indist-scale shows.
+The derivative at $\prob$ is not $0$,
+so @thm-delta-method applies.
+The variance in @eq-delta-method is:
+
+$$
+\ba
+g'(\prob)^2 \, \prob(1 - \prob)
+&= \frac{\prob(1 - \prob)}{\paren{\prob(1 - \prob)}^2}
+&& \text{(substitute)} \\
+&= \frac{1}{\prob(1 - \prob)}
+&& \text{(cancel)}
+\ea
+$$ {#eq-delta-method-log-odds-variance}
+
+Therefore:
+
+$$
+\sqrt{n}\,(g(\samplemean{\Rvar}{n}) - g(\prob))
+\indist \ndist{0, \frac{1}{\prob(1 - \prob)}}
+$$ {#eq-delta-method-log-odds}
+
+*How good is the [Gaussian](#def-normal) approximation?*
+The number of eight-cylinder cars among the draws has a [binomial distribution](#def-binomial),
+so the code can calculate the [CDF](#def-cdf) of the standardized estimate $\sqrt{n\prob(1 - \prob)}\,(g(\samplemean{\Rvar}{n}) - g(\prob))$ without simulation.
+@fig-delta-method-log-odds compares it with the [standard Gaussian](#def-std-normal) CDF.
+
+```{r}
+#| label: fig-delta-method-log-odds
+#| fig-cap: >-
+#|   CDFs of the standardized log-odds of eight-cylinder cars in n draws
+#|   (solid), and the standard Gaussian CDF (dashed). At each jump, the closed
+#|   dot is the value of the CDF; the dots are left out for n = 500
+#| fig-alt: >-
+#|   Three panels for 20, 100, and 500 draws. In each, flat steps follow a
+#|   dashed S-shaped curve from 0 to 1. The steps are large for 20 draws,
+#|   smaller for 100, and close to the curve for 500.
+#| fig-width: 8
+#| fig-height: 3.5
+#| code-fold: true
+
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+eight_share <- mean(auto$cylinders == 8)
+true_log_odds <- log(eight_share / (1 - eight_share))
+
+sizes <- c(20, 100, 500)
+# the possible values of the standardized estimate, and their probabilities
+log_odds_values <-
+  tibble::tibble(n = sizes) |>
+  dplyr::reframe(
+    .by = n,
+    count = 0:n,
+    probability = dbinom(count, n, eight_share),
+    share = count / n,
+    is_between = share > 0 & share < 1,
+    share_log_odds = log(share / (1 - share)),
+    estimate = dplyr::if_else(is_between, share_log_odds, 0),
+    scale = sqrt(n * eight_share * (1 - eight_share)),
+    z = scale * (estimate - true_log_odds)
+  )
+# one flat piece of the staircase per value; before the first value it is 0
+log_odds_pieces <-
+  log_odds_values |>
+  dplyr::arrange(n, z) |>
+  dplyr::mutate(
+    .by = n,
+    running_sum = cumsum(probability)
+  ) |>
+  dplyr::reframe(
+    .by = n,
+    cdf = c(0, running_sum),
+    from = c(-Inf, z),
+    to = c(z, Inf)
+  ) |>
+  dplyr::filter(from < to) |>
+  dplyr::mutate(dot_size = dplyr::if_else(n == 20, 1.5, 0.6))
+closed_ends <- dplyr::filter(log_odds_pieces, n < 500, from > -Inf)
+open_ends <- dplyr::filter(log_odds_pieces, n < 500, to < Inf)
+z_grid <- seq(-300, 300) / 100
+gaussian_cdf <-
+  tibble::tibble(z = z_grid) |>
+  dplyr::mutate(cdf = pnorm(z))
+z_limits <- c(-3, 3)
+z_label <- "Standardized log-odds (z)"
+cdf_label <- "Cumulative probability"
+
+log_odds_plot <-
+  log_odds_pieces |>
+  ggplot2::ggplot() +
+  ggplot2::aes(y = cdf) +
+  ggplot2::geom_line(
+    data = gaussian_cdf,
+    ggplot2::aes(x = z),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      x = from,
+      xend = to,
+      yend = cdf
+    )
+  ) +
+  ggplot2::geom_point(
+    data = closed_ends,
+    ggplot2::aes(
+      x = from,
+      size = dot_size
+    )
+  ) +
+  ggplot2::geom_point(
+    data = open_ends,
+    ggplot2::aes(
+      x = to,
+      size = dot_size
+    ),
+    shape = 21,
+    stroke = 0.3,
+    fill = "white"
+  ) +
+  ggplot2::facet_wrap(~n, labeller = ggplot2::label_both) +
+  ggplot2::scale_size_identity() +
+  ggplot2::coord_cartesian(xlim = z_limits) +
+  ggplot2::labs(
+    x = z_label,
+    y = cdf_label
+  )
+
+print(log_odds_plot)
+```
+
+```{r}
+#| include: false
+# the exact standard deviation of the estimate, and the delta method's value
+log_odds_sds <-
+  log_odds_values |>
+  dplyr::summarize(
+    .by = n,
+    center = sum(probability * estimate),
+    variance = sum(probability * (estimate - center)^2),
+    exact = sqrt(variance),
+    delta = 1 / sqrt(n[1] * eight_share * (1 - eight_share))
+  )
+exact_text <- sprintf("%.3f", log_odds_sds$exact)
+delta_text <- sprintf("%.3f", log_odds_sds$delta)
+relative_errors <- abs(log_odds_sds$delta / log_odds_sds$exact - 1)
+stopifnot(
+  relative_errors[2] < relative_errors[1],
+  relative_errors[3] < relative_errors[2]
+)
+```
+
+The share is $\prob \approx$ `{r} sprintf("%.2f", eight_share)`.
+The [standard deviation](#def-sd) in @eq-delta-method-log-odds, divided by $\sqrt{n}$, is $\frac{1}{\sqrt{n\prob(1 - \prob)}}$.
+At $n = 100$ it is `{r} delta_text[2]`,
+and the standard deviation of the estimate is `{r} exact_text[2]`.
+At $n = 500$ the two are `{r} delta_text[3]` and `{r} exact_text[3]`.
+
+:::

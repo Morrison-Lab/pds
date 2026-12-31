@@ -1,0 +1,59 @@
+::: {#lem-indist-times-small}
+#### A product converges in probability to zero when one factor does and the other converges in distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence, R is the factor, and b is a cutoff. -->
+
+Let the [random variables](#def-random-variable) $\Rvar_1, \Rvar_2, \ldots$ [converge in distribution](#def-convergence-in-distribution) to a [continuous random variable](#def-continuous-rv) $\Rvar$.
+Let the random variables $R_1, R_2, \ldots$ [converge in probability](#def-convergence-in-probability) to $0$,
+where $R_n$ comes from the same [random experiment](#def-random-experiment) as $\Rvar_n$.
+Then the products converge in probability to $0$:
+
+$$
+R_n \Rvar_n \inprob 0
+$$ {#eq-indist-times-small}
+
+:::
+
+::: proof
+
+Each single value of the [continuous random variable](#def-continuous-rv) $\Rvar$ has [probability](#def-probability) $0$,
+so the [CDF](#def-cdf) of $\Rvar$ has no jump:
+it is a [continuous function](@mds:def-continuous).
+Therefore the CDF of $\Rvar_n$ approaches the CDF of $\Rvar$ at every number.
+
+Take any $\smallconst > 0$ and any cutoff $b > 0$.
+A product with an [absolute value](@mds:def-absolute-value) of at least $\smallconst$ requires a $\Rvar_n$ outside $\sb{-b, b}$ or a factor $R_n$ of at least $\frac{\smallconst}{b}$ in absolute value.
+Therefore:
+
+$$
+\ba
+\Prf{\abs{R_n \Rvar_n} \ge \smallconst}
+&\le \Prf{\abs{\Rvar_n} > b} + \Prf{\abs{R_n} \ge \tfrac{\smallconst}{b}}
+&& \text{(union bound)}
+\ea
+$$ {#eq-indist-times-small-bound}
+
+The last probability approaches $0$
+as $n$ grows,
+because $R_n$ [converges in probability](#def-convergence-in-probability) to $0$.
+The one before it satisfies:
+
+$$
+\ba
+\Prf{\abs{\Rvar_n} > b}
+&\le 1 - \Prf{\Rvar_n \le b} + \Prf{\Rvar_n \le -b}
+&& \text{(complement rule)} \\
+&\to 1 - \Prf{\Rvar \le b} + \Prf{\Rvar \le -b}
+&& \text{(convergence)}
+\ea
+$$ {#eq-indist-times-small-tails}
+
+
+As @thm-cdf-properties shows,
+$\Prf{\Rvar \le b}$ approaches $1$
+as $b$ grows,
+and $\Prf{\Rvar \le -b}$ approaches $0$.
+So a large enough $b$ makes the last line of @eq-indist-times-small-tails as small as we like.
+Hence $\Prf{\abs{R_n \Rvar_n} \ge \smallconst}$ approaches $0$.
+
+:::

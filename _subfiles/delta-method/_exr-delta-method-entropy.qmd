@@ -1,0 +1,23 @@
+::: {#exr-delta-method-entropy}
+#### Find the limit in distribution of the estimated entropy of a coin
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of tosses, g is the entropy as a function of the probability of heads, and t is its argument. -->
+<!-- no-figure: the solution draws the entropy and its tangent lines -->
+
+A coin lands heads with [probability](#def-probability) $\prob \in (0, 1)$.
+The [entropy](#def-entropy) of one toss, with [natural logarithms](@mds:def-natural-log), is $g(\prob)$,
+where:
+
+$$
+g(t) \eqdef -t \log t - (1 - t) \logf{1 - t}
+\quad \text{for } t \in (0, 1)
+$$ {#eq-delta-method-entropy-function}
+
+Let $g(t) \eqdef 0$ for every other $t$.
+Toss the coin $n$ times, [independently](#def-indpt),
+and let $\samplemean{\Rvar}{n}$ be the share of heads.
+Suppose that $\prob \ne \frac{1}{2}$.
+
+Find the [limit in distribution](#def-convergence-in-distribution) of $\sqrt{n}\,(g(\samplemean{\Rvar}{n}) - g(\prob))$.
+
+:::

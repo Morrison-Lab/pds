@@ -1,0 +1,24 @@
+::: {#exm-indist-times-small}
+#### The share of eight-cylinder cars in a sample converges in probability to the share in the data
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of draws. -->
+<!-- no-figure: the example is a short argument with no numbers -->
+
+Let $\samplemean{\Rvar}{n}$ be the share of eight-cylinder cars among the $n$ [random](#def-random-choice) draws of @exm-clt-in-distribution,
+and let $\prob$ be their share in the data.
+The error of the sample's share is a product:
+
+$$
+\samplemean{\Rvar}{n} - \prob
+= \sqrt{\frac{\prob(1 - \prob)}{n}} \cdot \frac{\sqrt{n}\,(\samplemean{\Rvar}{n} - \prob)}{\sqrt{\prob(1 - \prob)}}
+$$ {#eq-indist-times-small-share}
+
+The first factor is a constant that approaches $0$
+as $n$ grows.
+The second factor [converges in distribution](#def-convergence-in-distribution) to a [standard Gaussian](#def-std-normal) [random variable](#def-random-variable).
+As @lem-indist-times-small says,
+the product [converges in probability](#def-convergence-in-probability) to $0$.
+So $\samplemean{\Rvar}{n}$ converges in probability to $\prob$,
+as @thm-wlln also shows.
+
+:::

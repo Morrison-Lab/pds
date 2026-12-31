@@ -1,0 +1,25 @@
+::: {#exm-indist-plus-small}
+#### Adding one half to a count does not change its limit in distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of draws, S is a sum, and R is the added term. -->
+<!-- no-figure: the example is a short argument about a constant -->
+
+Let $S_n$ be the number of eight-cylinder cars among the $n$ [random](#def-random-choice) draws of @exm-clt-in-distribution,
+and let $\prob$ be their share in the data.
+The standardized count $\frac{S_n - n\prob}{\sqrt{n\prob(1 - \prob)}}$ [converges in distribution](#def-convergence-in-distribution)
+to a [standard Gaussian](#def-std-normal) [random variable](#def-random-variable).
+Add $\frac{1}{2}$ to the count before standardizing it:
+
+$$
+\frac{S_n + \frac{1}{2} - n\prob}{\sqrt{n\prob(1 - \prob)}}
+= \frac{S_n - n\prob}{\sqrt{n\prob(1 - \prob)}} + R_n,
+\quad \text{where } R_n \eqdef \frac{1}{2\sqrt{n\prob(1 - \prob)}}
+$$ {#eq-indist-plus-small-correction}
+
+The number $R_n$ is a constant for each $n$,
+and it approaches $0$.
+So $R_n$ [converges in probability](#def-convergence-in-probability) to $0$.
+As @lem-indist-plus-small says,
+the left side of @eq-indist-plus-small-correction has the same [limit in distribution](#def-convergence-in-distribution) as the standardized count.
+
+:::
