@@ -21,7 +21,7 @@ $$ {#eq-weibull-density-hazard}
 @thm-survival-expressions-1 gives the [CDF](#def-cdf) of $T$ as $\cdff{t} = 1 - \surv(t)$,
 which is $0$ for $t < 0$ and $1 - \ef{-\rate t^\shape}$ for $t \ge 0$.
 This $\cdf$ is [continuous](@mds:def-continuous) everywhere,
-with a continuous derivative everywhere except possibly $t = 0$,
+with a continuous [derivative](@mds:def-derivative) everywhere except possibly $t = 0$,
 so [its derivative is a density](#thm-cdf-derivative-density) of $T$:
 
 $$

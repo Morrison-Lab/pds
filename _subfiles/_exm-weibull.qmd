@@ -10,7 +10,7 @@ $$
 \end{aligned}
 $$
 
-matching the exponential distribution's constant hazard
+matching the [exponential distribution](#def-exponential)'s constant [hazard](#def-hazard)
 and mean.
 With $\shape = 2$ and $\rate = 1$,
 $\h(t) = 2t$ increases with $t$,
