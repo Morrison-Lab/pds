@@ -19,7 +19,8 @@ is a [probability measure](#def-probability) [if and only if](@mcs:def-iff) it s
 Suppose $\Pr$ is a [probability measure](#def-probability).
 It is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure), so its values lie in the [extended non-negative reals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-extended-nonneg-reals) $[0, \infty]$,
 which gives [axiom](@mcs:def-axiom) 1,
-and it is [countably additive](@mds:def-countable-additivity), which is axiom 3.
+and it is [countably additive](@mds:def-countable-additivity),
+which is axiom 3.
 Axiom 2 is the [condition](@mcs:def-predicate) $\Pr(\samplespace) = 1$ in @def-probability.
 
 Conversely, suppose $\Pr$ satisfies the three axioms.
