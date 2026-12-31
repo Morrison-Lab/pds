@@ -5,7 +5,8 @@
 <!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome, a and b are numbers, f is a density, x and y are values of X and Y, and u is any number -->
 
 Let $X$ have a [Gaussian distribution](#def-normal) with parameters $\mean$ and $\ss$, $X \sim \ndist{\mean, \ss}$.
-Let $a$ and $b$ be numbers, where $a$ is not zero.
+Let $a$ and $b$ be numbers,
+where $a$ is not zero.
 Then $aX + b$ has a Gaussian distribution with parameters $a\mean + b$ and $a^2\ss$:
 
 $$

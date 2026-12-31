@@ -6,7 +6,8 @@
 Let $X_1, X_2, \ldots$ be [IID](independence.qmd#def-iid) random variables
 with population mean $\mean$ and finite variance $\ss > 0$,
 and let $S_n \eqdef \sumin X_i$.
-Then the [CDF](#def-cdf) of the standardized [sum](@mds:def-summation) approaches the [standard Gaussian](#def-std-normal) CDF $\normcdf$ as $n$ grows,
+Then the [CDF](#def-cdf) of the standardized [sum](@mds:def-summation) approaches the [standard Gaussian](#def-std-normal) CDF $\normcdf$
+as $n$ grows,
 at every [real number](@mcs:def-real-numbers) $z$:
 
 $$

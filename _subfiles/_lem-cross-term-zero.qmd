@@ -17,7 +17,8 @@ $$ {#eq-cross-term-zero}
 
 The product has an [expectation](#def-expectation), for the following reason.
 The [law of total variance](#thm-total-variance) gives $\Var{\truemeanf{\Predvar}} \le \Var{\Outvar}$,
-so $\E{\truemeanf{\Predvar}^2}$ is less than infinity, as $\E{\Outvar^2}$ and $\E{\predfnf{\Predvar}^2}$ are.
+so $\E{\truemeanf{\Predvar}^2}$ is less than infinity,
+as $\E{\Outvar^2}$ and $\E{\predfnf{\Predvar}^2}$ are.
 Each factor is the [difference](@mds:def-signed-difference) of two of these variables,
 so the [square](@mds:def-square) of each factor has an expectation less than infinity.
 The [absolute value](@mds:def-absolute-value) of a product is at most half the [sum](@mds:def-summation) of the two squares,

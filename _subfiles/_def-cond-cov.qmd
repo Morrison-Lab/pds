@@ -4,7 +4,8 @@
 <!-- check-literal-math-letters: ignore-file: X, Y and Z are any three random variables here, not a predictor and an outcome, and x is a value of X -->
 
 The **conditional covariance** of $Y$ and $Z$ given $X = x$
-is their [covariance](#def-cov) under their conditional distribution given $X = x$: <!-- check-term-links: allow -->
+is their [covariance](#def-cov) under their [conditional distribution](#def-cond-distribution) given $X = x$
+[@wikipedia_conditional_covariance]:
 
 $$
 \condCov{Y}{Z}{X = x}

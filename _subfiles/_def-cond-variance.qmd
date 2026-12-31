@@ -4,7 +4,8 @@
 <!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome, and x is a value of X -->
 
 The **conditional variance** of $Y$ given $X = x$
-is the [variance](#def-variance) of $Y$ under its conditional distribution given $X = x$: <!-- check-term-links: allow -->
+is the [variance](#def-variance) of $Y$ under its [conditional distribution](#def-cond-distribution) given $X = x$
+[@wikipedia_conditional_variance]:
 
 $$
 \condVar{Y}{X = x} \eqdef \condE{\devof{Y}{\condE{Y}{X = x}}^2}{X = x}
