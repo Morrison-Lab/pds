@@ -186,6 +186,12 @@ and its lower right arrow undoes the [natural logarithm](https://morrison-lab.gi
 
 {{< include pds/_subfiles/_def-conditional-prob.qmd >}}
 
+{{< include pds/_subfiles/conditional-prob/_rem-conditional-prob-slicing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/conditional-prob/_exm-conditional-prob.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_thm-law-conditional-prob.qmd >}}

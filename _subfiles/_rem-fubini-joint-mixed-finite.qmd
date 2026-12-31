@@ -1,0 +1,12 @@
+::: {.remark .notes}
+
+$Y$ takes only finitely many values here (two), so
+$\sum_{y \in \{0,1\}} \int_0^{y+1} x\,f_{X,Y}(x,\,y)\,dx$
+is just linearity of the integral applied to a two-term sum
+--- $\int g + \int k = \int (g + k)$ ---
+not a genuine interchange of summation and integration order.
+If $Y$ had a countably infinite range instead,
+the sum of integrals would be an infinite series,
+and @cor-fubini-joint's guarantee would be load-bearing.
+
+:::
