@@ -1,17 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: p, w and x are the densities, the weights and the point where the mixture is evaluated, as on the rest of the page -->
 :::{#def-mixture}
 #### Mixture density
 
-Let ${\p_1}, \ldots, {\p_K}$ be densities on $\reals$,
+Let ${\p_1}, \ldots, {\p_K}$ be [densities](#def-pdf) on $\reals$,
 and let $w_1, \ldots, w_K$ be numbers with:
 
 - $w_c \ge 0$ for every $c$, and
 - $\sumto{c}{K} w_c = 1$.
 
-The **mixture** of ${\p_1}, \ldots, {\p_K}$
-with **mixing weights** $w_1, \ldots, w_K$ is the function [@wikipedia_mixture_distribution]:
+The **mixture** of ${\p_1}, \ldots, {\p_K}$ that uses the numbers $w_1, \ldots, w_K$ is the [function](@mcs:def-function) [@wikipedia_mixture_distribution]:
 
 $$
-{\p_{\text{mix}}}(x) \eqdef \sumto{c}{K} w_c \, {\p_c}(x), \quad x \in \reals
-$$
+{\p_{\text{mix}}}(x) \eqdef \sumto{c}{K} w_c \, {\p_c}(x), \quad x \in \reals.
+$$ {#eq-def-mixture}
 
 :::

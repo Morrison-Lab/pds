@@ -34,6 +34,14 @@ reticulate::py_require(python_packages)
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/_def-mixing-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-mixing-weights.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/_thm-mixture-two-stage.qmd >}}
 
 {{< include pds/_subfiles/_rem-mixture-two-stage.qmd >}}
