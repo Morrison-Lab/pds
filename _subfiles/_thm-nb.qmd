@@ -1,74 +1,95 @@
 :::{#thm-nb}
-#### Mean and variance of the negative binomial distribution
+#### The variance of a negative binomial count is greater than its mean
+<!-- check-literal-math-letters: ignore-file: Y is a count -->
 
-If $Y \sim \NegBin(\mean, \overdisp)$, then:
+Let $Y$ have the [negative binomial distribution](#def-nb) $\NegBin(\mean, \overdisp)$.
+Then its [mean](#def-expectation) is $\mean$:
 
-- $\Expp[Y] = \mean$
-- $\Var{Y} = \mean + \frac{\mean^2}{\overdisp} > \mean$
+$$
+\E{Y} = \mean
+$$ {#eq-nb-mean}
+
+Its [variance](#def-variance) $\Var{Y}$ is greater than its mean:
+
+$$
+\Var{Y} = \mean + \frac{\mean^2}{\overdisp} > \mean
+$$ {#eq-nb-variance}
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
 
-The negative binomial distribution is a gamma mixture of Poisson distributions:
-if $\rvrate$ has the gamma density
-$g(\rate) = \frac{(\overdisp/\mean)^\overdisp}{\gammafn(\overdisp)} \rate^{\overdisp - 1} e^{-\overdisp\rate/\mean}$
-for $\rate > 0$,
-which has mean $\mean$ and variance $\mean^2/\overdisp$ [@CaseBerg01],
-and $Y \mid \rvrate = \rate \sim \Pois(\rate)$,
-then $Y \sim \NegBin(\mean, \overdisp)$.
-To check this, integrate the joint density over $\rate$:
+The [mean](#def-expectation) and the [variance](#def-variance) depend only on the [distribution](#def-distribution) of $Y$.
+So let $\rvrate$ have the [gamma distribution](#def-gamma) with shape $\overdisp$ and [rate](#def-event-rate) $\overdisp/\mean$,
+and let $Y$ be [Poisson](#def-poisson) with mean $\rate$ given $\rvrate = \rate$,
+as in @thm-nb-gamma-mixture.
+
+**The mean and the variance of $\rvrate$.**
+@cor-gamma-mean and @cor-gamma-variance give its mean and its variance:
 
 $$
 \ba
-\P(Y = y)
-&= \int_0^\infty \frac{\rate^y e^{-\rate}}{y!} \cd \frac{(\overdisp/\mean)^\overdisp}{\gammafn(\overdisp)} \rate^{\overdisp - 1} e^{-\overdisp\rate/\mean}\,d\rate
-&& (\text{marginalize over } \rvrate) \\
-&= \frac{(\overdisp/\mean)^\overdisp}{y!\,\gammafn(\overdisp)} \int_0^\infty \rate^{y + \overdisp - 1} e^{-\rate(1 + \overdisp/\mean)}\,d\rate
-&& (\text{collect powers of } \rate \text{ and exponents}) \\
-&= \frac{(\overdisp/\mean)^\overdisp}{y!\,\gammafn(\overdisp)} \cd \frac{\gammafn(y + \overdisp)}{(1 + \overdisp/\mean)^{y + \overdisp}}
-&& (\textstyle\int_0^\infty \rate^{a-1} e^{-b\rate}\,d\rate = \gammafn(a)/b^a) \\
-&= \frac{\gammafn(y + \overdisp)}{y!\,\gammafn(\overdisp)} \paren{\frac{\overdisp}{\mean}}^\overdisp \paren{\frac{\mean}{\mean + \overdisp}}^{y + \overdisp}
-&& (1 + \overdisp/\mean = (\mean + \overdisp)/\mean) \\
-&= \frac{\gammafn(y + \overdisp)}{y!\,\gammafn(\overdisp)} \paren{\frac{\overdisp}{\mean + \overdisp}}^{\overdisp} \paren{\frac{\mean}{\mean + \overdisp}}^{y}
-&& (\text{combine the } \mean^\overdisp \text{ factors}) \\
-&= \frac{\mean^y}{y!} \cd \frac{\gammafn(\overdisp + y)}{\gammafn(\overdisp)\,(\overdisp + \mean)^y} \cd \paren{1 + \frac{\mean}{\overdisp}}^{-\overdisp}
-&& (\text{rearrange into the form of the definition})
+\E{\rvrate}
+&= \frac{\overdisp}{\overdisp / \mean}
+&& \text{(shape over rate)}
+\\&= \mean
+&& \text{(cancel } \overdisp \text{)}
+\\ \Var{\rvrate}
+&= \frac{\overdisp}{(\overdisp / \mean)^2}
+&& \text{(shape over squared rate)}
+\\&= \frac{\mean^2}{\overdisp}
+&& \text{(cancel } \overdisp \text{)}
 \ea
-$$
+$$ {#eq-nb-gamma-moments}
 
-Then, by the [law of iterated expectations](fubini-tonelli.qmd#thm-lie)
-and the [law of total variance](variance-covariance.qmd#thm-total-variance),
-using
+**The count given its mean.**
+As @thm-poisson-properties shows,
+the mean and the variance of a Poisson count are equal,
+so $\condE{Y}{\rvrate} = \rvrate$ and $\condVar{Y}{\rvrate} = \rvrate$.
+The mean of $Y^2$ given $\rvrate$ is therefore $\rvrate + \rvrate^2$.
+The mean of $\rvrate + \rvrate^2$ is less than infinity,
+because the mean and the variance of $\rvrate$ are.
+Since $Y^2 \ge 0$,
+@cor-fubini-joint shows that $\E{Y^2}$ equals the mean of $\rvrate + \rvrate^2$.
+So $\E{Y^2}$ is less than infinity,
+as @thm-total-variance needs.
+Since $\abs{Y} \le 1 + Y^2$,
+$\E{\abs{Y}}$ is also less than infinity,
+as @thm-lie needs.
 
-$$
-\begin{aligned}
-\E{Y \mid \rvrate} &= \Varr(Y \mid \rvrate) \\
-&= \rvrate
-\end{aligned}
-$$
-
-(@thm-poisson-properties):
+**The mean.**
+@thm-lie gives the first equality:
 
 $$
 \ba
-\Expp[Y]
-&= \E{\E{Y \mid \rvrate}}
-&& (\text{law of iterated expectations}) \\
-&= \E{\rvrate}
-&& (\E{Y \mid \rvrate} = \rvrate) \\
-&= \mean
-&& (\text{mean of the gamma distribution}) \\
+\E{Y}
+&= \E{\condE{Y}{\rvrate}}
+&& \text{(iterated expectations)}
+\\&= \E{\rvrate}
+&& \text{(Poisson mean)}
+\\&= \mean
+&& \text{(@eq-nb-gamma-moments)}
+\ea
+$$ {#eq-nb-mean-proof}
+
+**The variance.**
+@thm-total-variance gives the first equality:
+
+$$
+\ba
 \Var{Y}
-&= \E{\Var{Y \mid \rvrate}} + \Var{\E{Y \mid \rvrate}}
-&& (\text{law of total variance}) \\
-&= \E{\rvrate} + \Var{\rvrate}
-&& (\Var{Y \mid \rvrate} = \rvrate \text{ and } \E{Y \mid \rvrate} = \rvrate) \\
-&= \mean + \frac{\mean^2}{\overdisp}
-&& (\text{mean and variance of the gamma distribution})
+&= \E{\condVar{Y}{\rvrate}} + \Var{\condE{Y}{\rvrate}}
+&& \text{(total variance)}
+\\&= \E{\rvrate} + \Var{\rvrate}
+&& \text{(Poisson variance and mean)}
+\\&= \mean + \frac{\mean^2}{\overdisp}
+&& \text{(@eq-nb-gamma-moments)}
 \ea
-$$
+$$ {#eq-nb-variance-proof}
 
-and $\mean^2/\overdisp > 0$ gives $\Var{Y} > \mean$.
+The second term is positive,
+so the variance is greater than the mean.
 
 :::

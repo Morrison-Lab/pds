@@ -1,0 +1,99 @@
+:::{#exm-nb-gamma-mixture}
+#### Counts from people with different means
+<!-- check-literal-math-letters: ignore-file: Y is a count -->
+
+Suppose that the number of colds that a person has in ten years is a [Poisson](#def-poisson) count.
+Suppose also that its mean $\rvrate$ differs from person to person,
+with a [gamma distribution](#def-gamma) of shape $2$ and [rate](#def-event-rate) $1/2$.
+The shape is $\overdisp$ in @thm-nb-gamma-mixture,
+so $\overdisp = 2$.
+The rate is $\overdisp/\mean$,
+so $\mean = 4$.
+The count $Y$ of a person [chosen at random](#def-random-choice) is then $\NegBin(4, 2)$.
+@fig-nb-gamma-mixture checks this claim with simulated people:
+
+:::{#fig-nb-gamma-mixture}
+
+```{r}
+#| code-fold: show
+#| fig-alt: >
+#|   Bars show the share of simulated people with each count from 0 to 20.
+#|   Dots for the negative binomial distribution sit on top of the bars.
+#|   Triangles for the Poisson distribution are lower than the bars
+#|   at 0 to 1 and above 8, and higher than the bars at 3 to 6.
+set.seed(556)
+people <- 100000
+person_means <- rgamma(
+  people,
+  shape = 2,
+  rate = 1 / 2
+)
+person_counts <- rpois(people, lambda = person_means)
+simulated <- tibble::tibble(`Count (y)` = person_counts) |>
+  dplyr::count(`Count (y)`) |>
+  dplyr::mutate(Probability = n / people) |>
+  dplyr::filter(`Count (y)` <= 20)
+
+counts <- 0:20
+nb_mass <- dnbinom(
+  counts,
+  size = 2,
+  mu = 4
+)
+poisson_mass <- dpois(counts, lambda = 4)
+mass_functions <- tibble::tibble(
+  `Count (y)` = counts,
+  `Negative binomial` = nb_mass,
+  Poisson = poisson_mass
+) |>
+  tidyr::pivot_longer(
+    cols = !`Count (y)`,
+    names_to = "Distribution",
+    values_to = "Probability"
+  )
+
+simulated |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `Count (y)`,
+    y = Probability
+  ) +
+  ggplot2::geom_col(fill = "gray80") +
+  ggplot2::geom_point(
+    data = mass_functions,
+    mapping = ggplot2::aes(shape = Distribution)
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The gray bars show the [proportion](@mds:def-proportion) of 100,000 simulated people with each count.
+The dots and the triangles are the [negative binomial](#def-nb) and [Poisson](#def-poisson) [mass functions](#def-pmf) with mean $4$.
+
+:::
+
+```{r}
+#| include: false
+# The claims that the text and the alt text make about the figure.
+nb_gap <- simulated |>
+  dplyr::mutate(
+    nb = dnbinom(
+      `Count (y)`,
+      size = 2,
+      mu = 4
+    ),
+    gap = abs(Probability - nb)
+  )
+poisson_lower <- poisson_mass < nb_mass
+stopifnot(
+  nb_gap$gap < 0.005,
+  poisson_lower[counts <= 1 | counts >= 9],
+  !poisson_lower[counts >= 3 & counts <= 6]
+)
+```
+
+The simulated counts follow the [negative binomial distribution](#def-nb).
+They spread wider than a Poisson count with the same mean:
+people with few colds and people with many colds are both more common.
+
+:::

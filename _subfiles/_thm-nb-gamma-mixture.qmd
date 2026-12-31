@@ -1,0 +1,79 @@
+:::{#thm-nb-gamma-mixture}
+#### A gamma mixture of Poisson distributions is a negative binomial distribution
+<!-- check-literal-math-letters: ignore-file: Y is a count and y a value of it, and a, b and u are numbers that shorten the proof -->
+
+Let the mean $\mean$ and the overdispersion parameter $\overdisp$ be positive numbers.
+Let the [random variable](#def-random-variable) $\rvrate$ have the [gamma distribution](#def-gamma) with shape $\overdisp$ and [rate](#def-event-rate) $\overdisp / \mean$.
+Let $Y$ be a random variable whose [conditional distribution](#def-cond-distribution) given $\rvrate = \rate$
+is the [Poisson distribution](#def-poisson) with mean $\rate$,
+for every positive number $\rate$.
+Then $Y$ has the [negative binomial distribution](#def-nb) with mean $\mean$ and overdispersion parameter $\overdisp$:
+
+$$
+Y \sim \NegBin(\mean, \overdisp)
+$$ {#eq-nb-gamma-mixture}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Let $y$ be a [non-negative integer](@mcs:def-nonnegative-integers).
+The [joint density-mass function](#def-joint-density-mass) of $Y$ and $\rvrate$
+is the [Poisson](#def-poisson) [mass](#def-pmf) at $y$ times the [gamma](#def-gamma) [density](#def-pdf) at $\rate$:
+
+$$
+\ba
+&\pf{Y = y,\, \rvrate = \rate}
+\\&= \condpmf{Y = y}{\rvrate = \rate} \cd \pf{\rvrate = \rate}
+&& \text{(conditional PMF)}
+\\&= \frac{\rate^y \ef{-\rate}}{y!} \cd \frac{(\overdisp/\mean)^\overdisp}{\gammafn(\overdisp)} \rate^{\overdisp - 1} \ef{-\overdisp\rate/\mean}
+&& \text{(Poisson, gamma)}
+\\&= \frac{(\overdisp/\mean)^\overdisp}{y!\,\gammafn(\overdisp)} \cd \rate^{y + \overdisp - 1} \ef{-(1 + \overdisp/\mean)\rate}
+&& \text{(collect powers)}
+\ea
+$$ {#eq-nb-joint}
+
+Let $a = (\overdisp/\mean)^\overdisp / \paren{y!\,\gammafn(\overdisp)}$ be the first factor,
+and let $b = 1 + \overdisp/\mean$.
+Integrate over $\rate$ with the substitution $u = b\rate$:
+
+$$
+\ba
+&\pmf{Y = y}
+\\&= \int_0^\infty a \cd \rate^{y + \overdisp - 1} \ef{-b\rate}\,d\rate
+&& \text{(marginal PMF, @eq-nb-joint)}
+\\&= a \cd \int_0^\infty \paren{\frac{u}{b}}^{y + \overdisp - 1} \ef{-u} \cd \frac{1}{b}\,du
+&& \text{(} \rate = u/b \text{)}
+\\&= \frac{a}{b^{y + \overdisp}} \cd \int_0^\infty u^{y + \overdisp - 1} \ef{-u}\,du
+&& \text{(collect powers of } b \text{)}
+\\&= \frac{a \cd \gammafn(y + \overdisp)}{b^{y + \overdisp}}
+&& \text{(gamma function)}
+\ea
+$$ {#eq-nb-marginal}
+
+Since $b = (\mean + \overdisp)/\mean$,
+the factors that hold $\mean$ and $\overdisp$ combine:
+
+$$
+\ba
+&\paren{\frac{\overdisp}{\mean}}^{\overdisp} \cd \frac{1}{b^{y + \overdisp}}
+\\&= \paren{\frac{\overdisp}{\mean}}^{\overdisp} \cd \paren{\frac{\mean}{\mean + \overdisp}}^{\overdisp} \cd \paren{\frac{\mean}{\mean + \overdisp}}^{y}
+&& \text{(split the power)}
+\\&= \paren{\frac{\overdisp}{\mean + \overdisp}}^{\overdisp} \cd \paren{\frac{\mean}{\mean + \overdisp}}^{y}
+&& \text{(cancel } \mean \text{)}
+\\&= \paren{1 + \frac{\mean}{\overdisp}}^{-\overdisp} \cd \frac{\mean^y}{(\overdisp + \mean)^y}
+&& \text{(divide by } \overdisp \text{)}
+\ea
+$$ {#eq-nb-powers}
+
+Put this product into @eq-nb-marginal:
+
+$$
+\pmf{Y = y} = \frac{\mean^y}{y!} \cd \frac{\gammafn(\overdisp + y)}{\gammafn(\overdisp) \cd (\overdisp + \mean)^y} \cd \paren{1 + \frac{\mean}{\overdisp}}^{-\overdisp}
+$$ {#eq-nb-mass}
+
+This [mass function](#def-pmf) is the one in @def-nb.
+
+:::

@@ -1,12 +1,18 @@
 :::{#exm-nb-mixture}
 #### The negative binomial as a continuous mixture
+<!-- no-figure: a comparison of two formulas -->
+<!-- check-literal-math-letters: ignore-file: Y is a count and y a value of it -->
 
-The [negative binomial distribution](#def-nb)
-is a mixture of Poisson distributions
-with a continuum of components, one for each mean $\rate > 0$:
-its PMF is $\P(Y = y) = \int_0^\infty g(\rate)\,\frac{\rate^y e^{-\rate}}{y!}\,d\rate$,
-where the gamma density $g$ plays the role of the mixing weights
-and the integral replaces the sum in @def-mixture
-(see the proof of @thm-nb).
+Let $Y$ and $\rvrate$ be the variables of @thm-nb-gamma-mixture,
+so that $Y$ has a [negative binomial distribution](#def-nb).
+Its [mass function](#def-pmf) has the form of a [mixture](#def-mixture),
+but it combines one [Poisson](#def-poisson) mass function for each positive number $\rate$:
+
+$$
+\pmf{Y = y} = \int_0^\infty \pf{\rvrate = \rate} \cd \condpmf{Y = y}{\rvrate = \rate}\,d\rate
+$$ {#eq-nb-mixture}
+
+The [gamma](#def-gamma) [density](#def-pdf) $\pf{\rvrate = \rate}$ plays the role of the [mixing weights](#def-mixing-weights),
+and the [integral](@mds:def-integral) replaces the [sum](@mds:def-summation) in @def-mixture.
 
 :::
