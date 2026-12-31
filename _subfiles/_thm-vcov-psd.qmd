@@ -1,8 +1,10 @@
 :::{#thm-vcov-psd}
 #### A variance matrix is symmetric and positive semidefinite
 
-For a $p \times 1$ random vector $\vX = \tp{(X_1, \ldots, X_p)}$
-with $\E{X_i^2} < \infty$ for every $i$,
+<!-- check-literal-math-letters: ignore-file: X is any random vector and Y a combination of its entries, not a predictor and an outcome, and i and j number the entries -->
+
+For a $p \times 1$ [random vector](#def-random-variable) $\vX = \tp{(X_1, \ldots, X_p)}$,
+where each squared entry $X_i^2$ has an [expectation](#def-expectation) $\E{X_i^2}$ that is less than infinity,
 $\Varf{\vX}$ is
 [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix)
 and
@@ -21,14 +23,14 @@ and by @def-cov, with $\mean_i = \E{X_i}$:
 $$
 \ba
 \Covs{X_i}{X_j}
-&= \E{(X_i - \mean_i)(X_j - \mean_j)}
+&= \E{\devof{X_i}{\mean_i}\devof{X_j}{\mean_j}}
 && \text{(definition of covariance)} \\
-&= \E{(X_j - \mean_j)(X_i - \mean_i)}
+&= \E{\devof{X_j}{\mean_j}\devof{X_i}{\mean_i}}
 && \text{(multiplication of numbers is commutative)} \\
 &= \Covs{X_j}{X_i}
 && \text{(definition of covariance)}
 \ea
-$$
+$$ {#eq-vcov-symmetric}
 
 so the $(i,j)$-th and $(j,i)$-th elements are equal,
 and $\Varf{\vX}$ is symmetric.
@@ -41,12 +43,12 @@ $$
 \qform{\Varf{\vX}}{\va}
 &= \Var{Y}
 && \text{(variance of a linear combination)} \\
-&= \E{(Y - \E{Y})^2}
+&= \E{\devof{Y}{\E{Y}}^2}
 && \text{(definition of variance)} \\
 &\ge 0
-&& \text{(} (Y - \E{Y})^2 \ge 0 \text{)}
+&& \text{(} \devof{Y}{\E{Y}}^2 \ge 0 \text{)}
 \ea
-$$
+$$ {#eq-vcov-psd-proof}
 
 The first step is @thm-var-lincom.
 The last step holds

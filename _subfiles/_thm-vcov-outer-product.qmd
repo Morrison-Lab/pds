@@ -2,8 +2,10 @@
 
 #### The variance-covariance matrix of a random vector is the expected outer product of its deviations from its mean
 
-For a $p \times 1$ [random vector](random-variables.qmd#def-random-variable) $\vX = \tp{(X_1, \ldots, X_p)}$
-with $\E{X_i^2} < \infty$ for every $i$,
+<!-- check-literal-math-letters: ignore-file: X is any random vector, not a predictor, and i numbers its p entries -->
+
+For a $p \times 1$ [random vector](random-variables.qmd#def-random-variable) $\vX = \tp{(X_1, \ldots, X_p)}$,
+where each squared entry $X_i^2$ has an [expectation](#def-expectation) $\E{X_i^2}$ that is less than infinity,
 the [variance-covariance matrix](#def-cov-vec-x) of $\vX$
 [equals](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-equality) the [expectation of](expectation.qmd#def-expectation-matrix) the $p \times p$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix)
 formed by [multiplying](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) the [column vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [deviations from the mean](#def-deviation-pop-mean), $\devn(\vX) = \vX - \Expp\vX$, by its own [transpose](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose):
@@ -18,30 +20,31 @@ $$
 
 ::: proof
 
-Let $\mean_i = \E{X_i}$ for $i = 1, \ldots, p$,
-so $\Expp\vX = \tp{(\mean_1, \ldots, \mean_p)}$.
+By @def-expectation-matrix, the entries of $\Expp\vX$ are $\E{X_i}$ for $i = 1, \ldots, p$,
+so the entries of $\devn(\vX) = \vX - \Expp\vX$ are the [deviations](#def-deviation) $\devn(X_i) = X_i - \E{X_i}$ of @def-deviation-pop-mean.
 Then:
 
+<!-- check-step-reasons: allow: the list after the display gives the reason for each step, because the matrices leave no room beside them -->
 $$
 \ba
 \Expf{\soprod{\devn(\vX)}}
 &= \Expf{
-  \soprod{\pmat{X_1 - \mean_1 \\ \vdots \\ X_p - \mean_p}}
+  \soprod{\pmat{\devn(X_1) \\ \vdots \\ \devn(X_p)}}
 }
 \\
 &= \Expf{
   \pmat{
-    (X_1 - \mean_1)(X_1 - \mean_1) & \cdots & (X_1 - \mean_1)(X_p - \mean_p) \\
+    \devn(X_1)\devn(X_1) & \cdots & \devn(X_1)\devn(X_p) \\
     \vdots                      & \ddots & \vdots                      \\
-    (X_p - \mean_p)(X_1 - \mean_1) & \cdots & (X_p - \mean_p)(X_p - \mean_p)
+    \devn(X_p)\devn(X_1) & \cdots & \devn(X_p)\devn(X_p)
   }
 }
 \\
 &=
   \pmat{
-    \Expf{(X_1 - \mean_1)(X_1 - \mean_1)} & \cdots & \Expf{(X_1 - \mean_1)(X_p - \mean_p)} \\
+    \Expf{\devn(X_1)\devn(X_1)} & \cdots & \Expf{\devn(X_1)\devn(X_p)} \\
     \vdots                             & \ddots & \vdots                             \\
-    \Expf{(X_p - \mean_p)(X_1 - \mean_1)} & \cdots & \Expf{(X_p - \mean_p)(X_p - \mean_p)}
+    \Expf{\devn(X_p)\devn(X_1)} & \cdots & \Expf{\devn(X_p)\devn(X_p)}
   }
 \\
 &=
@@ -53,11 +56,11 @@ $$
 \\
 &= \Varf{\vX}
 \ea
-$$
+$$ {#eq-vcov-outer-product-proof}
 
 where:
 
-- the first step writes out the entries of $\devn(\vX) = \vX - \Expp\vX$,
+- the first [step](#def-step) writes out the entries of $\devn(\vX)$,
 - the second step multiplies the $p \times 1$ [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) by the $1 \times p$ [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), entry by entry,
 - the third step uses the [expectation of a random matrix](expectation.qmd#def-expectation-matrix), which is taken element by element,
 - the fourth step uses @def-cov, and

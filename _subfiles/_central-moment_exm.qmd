@@ -1,6 +1,8 @@
 :::{#exm-central-moment-bernoulli}
 #### The third central moment of a Bernoulli random variable
 
+<!-- check-literal-math-letters: ignore-file: X is any random variable and x its value, not a predictor -->
+
 Let $X \sim \Ber(\prob)$,
 so $\E{X} = \prob$ and $\devn(X) = X - \prob$.
 The third [central moment](#def-central-moment) is:
@@ -8,7 +10,7 @@ The third [central moment](#def-central-moment) is:
 $$
 \ba
 \E{[\devn(X)]^3}
-&= \sum_{x \in \set{0,1}} (x - \prob)^3 \cd \P(X = x)
+&= \sum_{x \in \set{0,1}} \devof{x}{\prob}^3 \cd \P(X = x)
 && \text{(expectation of a function of a discrete random variable)} \\
 &= (0 - \prob)^3 (1 - \prob) + (1 - \prob)^3 \prob
 && \text{(substitute the Bernoulli probabilities)} \\
@@ -17,7 +19,7 @@ $$
 &= \prob(1 - \prob)(1 - 2\prob)
 && \text{(difference of squares: } (1-\prob)^2 - \prob^2 = 1 - 2\prob \text{)}
 \ea
-$$
+$$ {#eq-central-moment-bernoulli}
 
 For a fair coin ($\prob = 1/2$), the third central moment is $0$.
 
