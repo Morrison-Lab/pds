@@ -1,11 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome, and h is any function -->
 :::{#cor-cond-expectation-general-y}
-#### With $h(x, y) = y$, the general definition gives ${\E{Y \mid X = x}}$
+#### The conditional expectation of $h(X, Y)$ is $\condE{Y}{X = x}$ when $h(x, y) = y$
+<!-- check-corollary-sources: allow: it follows from the two definitions that it links, not from a result -->
 
-For jointly distributed $X$ and $Y$ and $h(x, y) = y$,
-@def-cond-expectation-general gives the conditional expectation of $Y$ given $X = x$
-from @def-cond-expectation:
+Let $X$ and $Y$ be [jointly distributed random variables](#def-jointly-distributed),
+and let $h(x, y) = y$.
+Then the [conditional expectation of the function $h(X, Y)$ given $X = x$](#def-cond-expectation-general)
+is the [conditional expectation of $Y$ given $X = x$](#def-cond-expectation):
 
-$$\E{h(X, Y) \mid X = x} = \E{Y \mid X = x}$$
+$$
+\condE{h(X, Y)}{X = x} = \condE{Y}{X = x}
+$$ {#eq-cond-expectation-general-y}
 
 :::
 
@@ -13,12 +18,12 @@ $$\E{h(X, Y) \mid X = x} = \E{Y \mid X = x}$$
 
 $$
 \ba
-\E{h(X, Y) \mid X = x}
-&= \int_{\rangef{Y}} h(x, y) \, \Pr(Y \in dy \given X = x)
+&\condE{h(X, Y)}{X = x}
+\\&= \int_{\rangef{Y}} h(x, y) \, \condPr{Y \in dy}{X = x}
 && \text{(conditional expectation of a function)} \\
-&= \int_{\rangef{Y}} y \, \Pr(Y \in dy \given X = x)
+&= \int_{\rangef{Y}} y \, \condPr{Y \in dy}{X = x}
 && \text{(} h(x, y) = y \text{)} \\
-&= \E{Y \mid X = x}
+&= \condE{Y}{X = x}
 && \text{(conditional expectation)}
 \ea
 $$ {#eq-cond-expectation-general-y-proof}

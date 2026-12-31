@@ -1,0 +1,67 @@
+:::{#exm-conditional-prob}
+#### Rolling a six, given an even roll
+<!-- check-literal-math-letters: ignore-file: A and B are events, as in the definition of conditional probability -->
+
+Roll the fair die of @exm-probability.
+Let $A = \set{6}$ be the [event](#def-event) of a six,
+and let $B = \set{2, 4, 6}$ be the event of an even roll.
+Their [intersection](@mcs:def-intersection) is $A \cap B = \set{6}$,
+so the [conditional probability](#def-conditional-prob) of a six given an even roll is:
+
+$$
+\ba
+\condPr{A}{B}
+&= \frac{\Pr(A \cap B)}{\Pr(B)}
+&& \text{(definition of conditional probability)} \\
+&= \frac{1/6}{3/6}
+&& \text{(substitute the probabilities)} \\
+&= \frac{1}{3}
+&& \text{(simplify)}
+\ea
+$$ {#eq-exm-conditional-prob}
+
+@fig-conditional-prob-die shows the [probability](#def-probability) of each number,
+for any roll and given an even roll.
+
+:::{#fig-conditional-prob-die}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Two bar charts of probability against the roll, from 1 to 6.
+#|   For any roll, all six bars have height 1/6.
+#|   Given an even roll, the bars at 2, 4 and 6 have height 1/3,
+#|   and the odd rolls have probability 0.
+roll <- 1:6
+is_even <- roll %in% c(2, 4, 6)
+roll_label <- factor(roll)
+any_roll <- tibble::tibble(
+  Roll = roll_label,
+  Probability = 1 / 6,
+  Condition = "Any roll"
+)
+even_roll <- tibble::tibble(
+  Roll = roll_label,
+  Probability = is_even / 3,
+  Condition = "Given an even roll"
+)
+die_probs <- dplyr::bind_rows(any_roll, even_roll)
+die_probs |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = Roll,
+    y = Probability
+  ) +
+  ggplot2::geom_col() +
+  ggplot2::facet_wrap(~Condition) +
+  ggplot2::theme_bw()
+```
+
+[Probability](#def-probability) of each roll of a fair die,
+for any roll and given an even roll.
+Given an even roll, the [odd](@mcs:def-odd) numbers have probability $0$,
+and the probability of each even number grows from $1/6$ to $1/3$.
+
+:::
+
+:::

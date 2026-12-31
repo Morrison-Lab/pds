@@ -1,23 +1,25 @@
 :::{#exm-mvn-univariate}
 #### The univariate normal is the case $p = 1$
 
+<!-- check-literal-math-letters: ignore-file: x is a value of the random variable, not a predictor, and tau is the circle constant -->
+
 With $p = 1$, $\vecf{\mean} = (\mean)$, and $\matr{\covmat} = (\ss)$ for $\ss > 0$,
 the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of $\matr{\covmat}$ is $\concmat = (1/\ss)$,
 so $\concmat / \tau = (1 / (\tau \ss))$
 and $\detf{\concmat / \tau} = 1 / (\tau \ss)$
 ([determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant), $p = 1$).
-The [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) satisfies $\mahal(\vx)^2 = (x - \mean)^2 / \ss$,
+The [Mahalanobis distance](@lads:def-mahalanobis) satisfies $\mahal(\vx)^2 = \devof{x}{\mean}^2 / \ss$,
 so the [density](random-variables.qmd#def-pdf) of $\vX$ is:
 
 $$
 \ba
 \p(\vX = \vx)
 &= \powf{\frac{1}{\tau \ss}}{1/2}
-\ef{-\frac{1}{2} \cd \frac{(x - \mean)^2}{\ss}}
+\ef{-\frac{1}{2} \cd \frac{\devof{x}{\mean}^2}{\ss}}
 && \text{(multivariate Gaussian density)} \\
-&= \frac{1}{\sdpar\sqrt{\tau}} \ef{-\frac{(x - \mean)^2}{2\ss}}
+&= \frac{1}{\sdpar\sqrt{\tau}} \ef{-\frac{\devof{x}{\mean}^2}{2\ss}}
 && \text{(simplify)} \\
-&= \frac{1}{\sdpar\sqrt{2\pi}} \ef{-\frac{(x - \mean)^2}{2\ss}}
+&= \frac{1}{\sdpar\sqrt{2\pi}} \ef{-\frac{\devof{x}{\mean}^2}{2\ss}}
 && \text{(} \tau = 2\pi \text{)}
 \ea
 $$ {#eq-mvn-univariate-density}

@@ -1,42 +1,51 @@
 :::{#exm-indpt-not-cind}
 #### Two coins, given their total
+<!-- no-figure: two probabilities of a pair of coin flips -->
+<!-- check-literal-math-letters: ignore-file: Y_1 and Y_2 are two coin flips, and X is their total -->
 
-Let $Y_1$ and $Y_2$ indicate heads on two fair coin flips,
-which are independent (@exm-indpt),
-and let $X = Y_1 + Y_2$ be the number of heads.
-Given $X = 1$, which has probability $1/2$,
-exactly one coin is heads, so:
+Flip two fair coins.
+Let $Y_1$ be $1$ if the first coin lands heads and $0$ otherwise,
+and let $Y_2$ be the same for the second coin.
+They are [independent](#def-indpt),
+as @exm-indpt shows.
+Let $X = Y_1 + Y_2$ be the number of heads.
+If $X = 1$,
+then exactly one coin lands heads,
+and the [probability](#def-probability) of $X = 1$ is $1/2$.
 
-$$
-\ba
-\Pr(Y_1 = 1, Y_2 = 1 \mid X = 1)
-&= \frac{\Pr(Y_1 = 1, Y_2 = 1, X = 1)}{\Pr(X = 1)}
-&& \text{(definition of conditional probability)} \\
-&= \frac{0}{1/2}
-&& \text{(two heads make } X = 2 \text{, not } 1 \text{)} \\
-&= 0
-&& \text{(divide)}
-\ea
-$$
-
-but
+Two heads are impossible given $X = 1$:
 
 $$
 \ba
-\Pr(Y_1 = 1 \mid X = 1)
-&= \frac{\Pr(Y_1 = 1, X = 1)}{\Pr(X = 1)}
-&& \text{(definition of conditional probability)} \\
-&= \frac{\Pr(Y_1 = 1, Y_2 = 0)}{\Pr(X = 1)}
-&& \text{(} Y_1 = 1 \text{ and } X = 1 \text{ means } Y_2 = 0 \text{)} \\
-&= \frac{1/4}{1/2}
-&& \text{(substitute)} \\
-&= \tfrac{1}{2}
+&\condPr{Y_1 = 1, Y_2 = 1}{X = 1}
+\\&= \frac{\Pr(Y_1 = 1, Y_2 = 1, X = 1)}{\Pr(X = 1)}
+&& \text{(conditional probability)}
+\\&= \frac{0}{1/2}
+&& \text{(two heads make } X = 2 \text{)}
+\\&= 0
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-exm-indpt-not-cind-both}
 
-and likewise $\Pr(Y_2 = 1 \mid X = 1) = 1/2$,
-so the product of the conditional probabilities is $1/4 \ne 0$:
-$Y_1$ and $Y_2$ are independent, but not conditionally independent given $X$.
+The first coin alone lands heads half of the time given $X = 1$:
+
+$$
+\ba
+&\condPr{Y_1 = 1}{X = 1}
+\\&= \frac{\Pr(Y_1 = 1, X = 1)}{\Pr(X = 1)}
+&& \text{(conditional probability)}
+\\&= \frac{\Pr(Y_1 = 1, Y_2 = 0)}{\Pr(X = 1)}
+&& \text{(one head, so } Y_2 = 0 \text{)}
+\\&= \frac{1/4}{1/2}
+&& \text{(substitute)}
+\\&= \tfrac{1}{2}
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-indpt-not-cind-one}
+
+The second coin is the same,
+so $\condPr{Y_2 = 1}{X = 1} = 1/2$.
+The product of the two [conditional probabilities](#def-conditional-prob) is $1/4$, not $0$.
+Therefore $Y_1$ and $Y_2$ are independent, but not [conditionally independent given](#def-cind) $X$.
 
 :::

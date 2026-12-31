@@ -3,6 +3,8 @@
 :::{#thm-chebyshev}
 #### Chebyshev's inequality: a random variable is at least $k$ standard deviations from its mean with probability at most $1/k^2$
 
+<!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor, and k is a positive number -->
+
 Let $X$ be a [random variable](random-variables.qmd#def-random-variable)
 with [expectation](expectation.qmd#def-expectation) $\mean$
 and a finite, positive [variance](variance-covariance.qmd#def-variance) $\varpar$ ($\varpar \in (0, \infty)$), <!-- check-term-links: allow: finite means a real number here, not a finite set -->
@@ -20,16 +22,21 @@ $$
 
 ::: proof
 
-The random variable $(X - \mean)^2$ is nonnegative,
+The [random variable](#def-random-variable) $\devof{X}{\mean}^2$ is nonnegative,
 and its expectation is $\varpar$.
-Because $\abs{X - \mean} \ge k\sdpar$ exactly when $(X - \mean)^2 \ge k^2\varpar$,
+Because $\abs{X - \mean} \ge k\sdpar$ [exactly when](@mcs:def-iff) $\devof{X}{\mean}^2 \ge k^2\varpar$,
 @thm-markov gives
 
 $$
+\ba
 \Prf{\abs{X - \mean} \ge k\sdpar}
-= \Prf{(X - \mean)^2 \ge k^2\varpar}
-\le \frac{\varpar}{k^2\varpar}
-= \frac{1}{k^2}
-$$
+&= \Prf{\devof{X}{\mean}^2 \ge k^2\varpar}
+&& \text{(square both sides)} \\
+&\le \frac{\varpar}{k^2\varpar}
+&& \text{(@thm-markov)} \\
+&= \frac{1}{k^2}
+&& \text{(divide by } \varpar \text{)}
+\ea
+$$ {#eq-chebyshev-proof}
 
 :::

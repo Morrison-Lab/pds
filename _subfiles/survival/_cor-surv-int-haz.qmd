@@ -1,0 +1,68 @@
+:::{#cor-surv-int-haz}
+#### The survival function is the exponential of minus the cumulative hazard
+<!-- check-literal-math-letters: ignore-file: T is a time, and t and u are values of it, as in the definition of the survival function -->
+
+Let $T$ be a [continuous random variable](#def-continuous-rv)
+whose [density](#def-pdf) $\pdf$ is [continuous at](@mds:def-continuous)
+all but [finitely many](@mcs:def-finite-set) values,
+and let $t$ be a value at which its [survival function](#def-surv-fn) $\surv$ is positive.
+The [cumulative hazard](#def-cuhaz) at $t$ is minus the [logarithm](@mds:def-natural-log)
+of the survival function:
+
+$$\cuhaz(t) = -\logf{\surv(t)}$$ {#eq-cuhaz-log-surv}
+
+The survival function at $t$ is
+the [exponential](@mds:def-exponential-function) of minus the cumulative hazard:
+
+$$\surv(t) = \expf{-\cuhaz(t)}$$ {#eq-surv-int-haz}
+
+:::
+
+::: proof
+
+@thm-survival-expressions-1 gives the [survival function](#def-surv-fn) as $1 - \cdf$,
+where $\cdf$ is the [CDF](#def-cdf) of $T$,
+and @thm-cdf-derivative-is-density gives $\cdf$ the [derivative](@mds:def-derivative) $\pdf$ wherever $\pdf$ is [continuous](@mds:def-continuous).
+So $\surv$ has derivative $-\pdf$ wherever $\pdf$ is continuous.
+At each such $u$ with $\surv(u) > 0$:
+
+$$
+\ba
+\frac{d}{du}\paren{-\logf{\surv(u)}}
+&= -\frac{1}{\surv(u)} \cd \frac{d}{du}\surv(u)
+&& \text{(chain rule)} \\
+&= -\frac{1}{\surv(u)} \cd \paren{-\pdf(u)}
+&& \text{(} \surv' = -\pdf \text{)} \\
+&= \frac{\pdf(u)}{\surv(u)}
+&& \text{(simplify)} \\
+&= \haz(u)
+&& \text{(hazard equals density over survival)}
+\ea
+$$ {#eq-prf-surv-int-haz-derivative}
+
+The function $-\logf{\surv(u)}$ is continuous,
+because $\surv$ is continuous for a continuous $T$,
+and it has derivative $\haz(u)$ at all but finitely many points,
+so it is an antiderivative of $\haz$
+for the fundamental theorem of calculus.
+As $u \to -\infty$, $\surv(u) \to 1$, so $-\logf{\surv(u)} \to 0$.
+Therefore:
+
+$$
+\ba
+\cuhaz(t)
+&\eqdef \int_{u=-\infty}^{t} \haz(u)\,du
+&& \text{(definition of the cumulative hazard)} \\
+&= \sb{-\logf{\surv(u)}}_{u=-\infty}^{t}
+&& \text{(} -\log \surv \text{ is an antiderivative of } \haz \text{)} \\
+&= -\logf{\surv(t)} - 0
+&& \text{(evaluate at the bounds)} \\
+&= -\logf{\surv(t)}
+&& \text{(simplify)}
+\ea
+$$ {#eq-prf-surv-int-haz-integral}
+
+Exponentiating both sides of $-\cuhaz(t) = \logf{\surv(t)}$
+gives @eq-surv-int-haz.
+
+:::

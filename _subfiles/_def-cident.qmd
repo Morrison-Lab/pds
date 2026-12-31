@@ -1,17 +1,19 @@
 :::{#def-cident}
 #### Conditionally identically distributed
+<!-- check-literal-math-letters: ignore-file: the Y_i and X_i are any random variables, and G is their shared function -->
 
-Random variables $\dsn{Y}$ are **conditionally identically distributed**
+[Random variables](#def-random-variable) $\dsn{Y}$ are **conditionally identically distributed**
 given random variables $\Xin$
-if the conditional CDF of each $Y_i$ given $X_i = x$ is one shared function $G(y \mid x)$ of $y$ and $x$:
-for every $i \in \set{1, \ldots, n}$, every $y$,
-and every $x$ with $\Pr(X_i = x) > 0$,
+if one shared [function](@mcs:def-function) $G(y \given x)$ is the [conditional](#def-cond-distribution) [CDF](#def-cdf) of every $Y_i$ given $X_i = x$:
 
-$$\Pr(Y_i \le y \mid X_i = x) = G(y \mid x)$$
+$$
+\condPr{Y_i \le y}{X_i = x} = G(y \given x)
+$$ {#eq-def-cident}
 
-When $X_i$ is continuous, the condition applies at every $x$ with $\p(X_i = x) > 0$,
-with $\Pr(Y_i \le y \mid X_i = x)$ computed from densities:
-the integral of $\p(X_i = x, Y_i = u) / \p(X_i = x)$ over $u \le y$
-(a sum over values $u \le y$ when $Y_i$ is discrete).
+@eq-def-cident must hold for every $i \in \set{1, \ldots, n}$, every $y$,
+and every $x$ with $\Pr(X_i = x) > 0$.
+When $X_i$ is [continuous](#def-continuous-rv),
+it must hold at every $x$ with $\pf{X_i = x} > 0$,
+and the left side is computed from the [conditional distribution](#def-cond-distribution) of $Y_i$ given $X_i = x$.
 
 :::

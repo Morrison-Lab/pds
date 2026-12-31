@@ -1,0 +1,60 @@
+:::{#exm-hazard-exceeds-one}
+#### A hazard greater than 1
+
+A hazard can exceed 1, just as a density can (@exm-normal).
+Let $T$ be [exponential](random-variables.qmd#def-exponential) with rate $\rate = 2$,
+so $\surv(t) = \ef{-2t}$ for $t \ge 0$ (@exm-exp-survfn).
+Since $T$ is continuous, $\Pr(T = s) = 0$ for every $s$,
+so
+
+$$
+\begin{aligned}
+\Pr(T \ge s) &= \Pr(T > s) \\
+&= \surv(s).
+\end{aligned}
+$$
+
+For $t \ge 0$ and $\change > 0$,
+$\{T \ge t\}$ is the disjoint union of $\{t \le T < t + \change\}$ and $\{T \ge t + \change\}$,
+so:
+
+$$
+\ba
+\Pr(t \le T < t + \change \mid T \ge t)
+&= \frac{\Pr(\{t \le T < t + \change\} \cap \{T \ge t\})}{\Pr(T \ge t)}
+&& \text{(definition of conditional probability)} \\
+&= \frac{\Pr(t \le T < t + \change)}{\Pr(T \ge t)}
+&& \text{(subset property)} \\
+&= \frac{\Pr(T \ge t) - \Pr(T \ge t + \change)}{\Pr(T \ge t)}
+&& \text{(additivity)} \\
+&= \frac{\surv(t) - \surv(t + \change)}{\surv(t)}
+&& \text{(} \Pr(T \ge s) = \surv(s) \text{)} \\
+&= \frac{\ef{-2t} - \ef{-2(t + \change)}}{\ef{-2t}}
+&& \text{(exponential survival function)} \\
+&= 1 - \ef{-2\change}
+&& \text{(divide by } \ef{-2t} \text{)}
+\ea
+$$
+
+The [subset property](probability-basics.qmd#thm-prob-subset) applies
+because $\{t \le T < t + \change\} \subseteq \{T \ge t\}$.
+Then:
+
+$$
+\ba
+\haz(t)
+&= \lim_{\change \downarrow 0} \frac{1 - \ef{-2\change}}{\change}
+&& \text{(definition of the hazard function)} \\
+&= \evalAt{\deriv{\change} \paren{1 - \ef{-2\change}}}{\change = 0}
+&& \text{(definition of the derivative; } 1 - \ef{0} = 0 \text{)} \\
+&= 2\ef{0}
+&& \text{(chain rule)} \\
+&= 2
+&& \text{(} \ef{0} = 1 \text{)}
+\ea
+$$
+
+So $\haz(t) = 2 > 1$ at every $t \ge 0$:
+a hazard is a rate, not a probability.
+
+:::

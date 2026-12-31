@@ -1,0 +1,59 @@
+<!-- check-literal-math-letters: ignore-file: X, Y, x and y are the letters of the coin flip and waiting time example -->
+:::{#exm-cond-mixed-density}
+
+#### The density of a waiting time given a coin flip
+
+Take the coin flip $X$ and the waiting time $Y$ from [the joint density-mass example](#exm-joint-density-mass),
+where $\p(X = 1,\, Y = y) = 1/4$ for $y \in \sb{0, 2}$
+and $\P(X = 1) = 1/2$.
+For $y \in \sb{0, 2}$, the [conditional density](#def-cond-mixed) of $Y$ given $X = 1$ is:
+
+$$
+\ba
+\p(Y = y \given X = 1)
+&= \frac{\p(X = 1,\, Y = y)}{\P(X = 1)}
+&& \text{(@eq-def-cond-mixed)}
+\\&= \frac{1/4}{1/2}
+&& \text{(substitute)}
+\\&= \frac{1}{2}
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-cond-mixed-density}
+
+So, given $X = 1$, the waiting time is [uniform](#def-uniform) on $\sb{0, 2}$.
+In the same way, given $X = 0$, the waiting time is uniform on $\sb{0, 1}$.
+@fig-cond-mixed-density draws both [densities](#def-pdf).
+
+:::{#fig-cond-mixed-density}
+
+```{r}
+#| label: cond-mixed-density-plot
+#| fig-alt: >-
+#|   Two flat densities over the waiting time.
+#|   Given a flip of 0, the density is 1 from 0 to 1.
+#|   Given a flip of 1, the density is one half from 0 to 2.
+#| code-fold: true
+flip_densities <- tibble::tribble(
+  ~flip, ~`Waiting time (y)`, ~`Conditional density`, ~width,
+  "X = 0", 0.5, 1, 1,
+  "X = 1", 1, 1 / 2, 2
+)
+flip_colors <- c("#0072B2", "#D55E00")
+flip_densities |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `Waiting time (y)`,
+    y = `Conditional density`,
+    width = width,
+    fill = flip
+  ) +
+  ggplot2::geom_col(show.legend = FALSE) +
+  ggplot2::facet_wrap("flip") +
+  ggplot2::scale_fill_manual(values = flip_colors)
+```
+
+The [conditional density](#def-cond-mixed) of the waiting time, given each value of the flip.
+Each shaded region has area $1$.
+:::
+
+:::

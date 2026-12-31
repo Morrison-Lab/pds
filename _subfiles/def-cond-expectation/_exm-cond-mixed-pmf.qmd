@@ -1,0 +1,84 @@
+<!-- check-literal-math-letters: ignore-file: X, Y, x and y are the letters of the coin flip and waiting time example -->
+:::{#exm-cond-mixed-pmf}
+
+#### The probability of a coin flip given a waiting time
+
+Take the coin flip $X$ and the waiting time $Y$ from [the joint density-mass example](#exm-joint-density-mass),
+where $\p(X = 0,\, Y = y) = 1/2$ for $y \in \sb{0, 1}$
+and $\p(X = 1,\, Y = y) = 1/4$ for $y \in \sb{0, 2}$.
+The given variable is the waiting time $Y$,
+so $X$ and $Y$ exchange the roles that they have in @def-cond-mixed-pmf.
+The [density](#def-pdf) of $Y$ at $1/2$ is:
+
+$$
+\ba
+&\pf{Y = \tfrac{1}{2}}
+\\&= \pf{X = 0,\, Y = \tfrac{1}{2}} + \pf{X = 1,\, Y = \tfrac{1}{2}}
+&& \text{(sum over the values of } X \text{)}
+\\&= \tfrac{1}{2} + \tfrac{1}{4}
+&& \text{(substitute)}
+\\&= \tfrac{3}{4}
+&& \text{(add)}
+\ea
+$$ {#eq-exm-cond-mixed-pmf-density}
+
+The [conditional mass function](#def-cond-mixed-pmf) then gives the [probability](#def-probability) that the flip is $1$:
+
+$$
+\ba
+\Pf{X = 1 \given Y = \tfrac{1}{2}}
+&= \frac{\pf{X = 1,\, Y = \tfrac{1}{2}}}{\pf{Y = \tfrac{1}{2}}}
+&& \text{(@eq-def-cond-mixed-pmf)}
+\\&= \frac{1/4}{3/4}
+&& \text{(substitute, with @eq-exm-cond-mixed-pmf-density)}
+\\&= \frac{1}{3}
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-cond-mixed-pmf}
+
+@fig-cond-mixed-pmf shows this probability for every waiting time.
+Only the flip $X = 1$ allows a waiting time above $1$,
+so the probability is $1$ there.
+
+:::{#fig-cond-mixed-pmf}
+
+```{r}
+#| label: cond-mixed-pmf-plot
+#| fig-alt: >-
+#|   Two flat pieces over waiting times from 0 to 2.
+#|   The first has height one third up to and including 1.
+#|   The second has height 1 above 1.
+#| code-fold: true
+curve <- tibble::tribble(
+  ~piece, ~`Waiting time (y)`, ~`Probability that X = 1`,
+  "up to 1", 0, 1 / 3,
+  "up to 1", 1, 1 / 3,
+  "above 1", 1, 1,
+  "above 1", 2, 1
+)
+at_one <- dplyr::filter(curve, `Waiting time (y)` == 1)
+dot_fills <- c("white", "black")
+curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `Waiting time (y)`,
+    y = `Probability that X = 1`,
+    group = piece
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_point(
+    ggplot2::aes(fill = piece),
+    data = at_one,
+    shape = 21,
+    size = 3,
+    show.legend = FALSE
+  ) +
+  ggplot2::scale_fill_manual(values = dot_fills) +
+  ggplot2::expand_limits(y = 0)
+```
+
+The [probability](#def-probability) that the flip is $1$, given each waiting time.
+The filled dot marks the value at $y = 1$.
+:::
+
+:::

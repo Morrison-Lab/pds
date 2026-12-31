@@ -1,5 +1,7 @@
 ---
 title: "Beta distribution"
+resources:
+  - data/swiss-agriculture.csv
 format:
   html: default
   revealjs:
@@ -11,6 +13,12 @@ format:
 ---
 
 {{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+python_packages <- c("numpy", "pandas", "matplotlib", "scipy")
+reticulate::py_require(python_packages)
+```
 
 # The beta function {#sec-beta-function}
 
@@ -67,6 +75,10 @@ format:
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/beta-distribution/_exm-beta-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/beta-distribution/_exm-beta-swiss.qmd >}}
 
 # References {.unnumbered}
 

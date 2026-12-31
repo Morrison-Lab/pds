@@ -1,0 +1,15 @@
+:::{#def-discrepancy}
+#### Discrepancy
+
+<!-- check-literal-math-letters: ignore-file: z is any real number and r is any reference value -->
+<!-- no-figure: the definition names one subtraction; the example after the definition of a deviation draws two of them -->
+
+Let $z$ and $r$ be [real numbers](@mcs:def-real-numbers),
+where $r$ is a reference value.
+The **discrepancy** of $z$ from $r$ is the [signed difference](@mds:def-signed-difference) of $z$ from $r$ [@wiktionary_discrepancy]:
+
+$$
+\text{discrepancy of } z \text{ from } r \eqdef z - r.
+$$ {#eq-def-discrepancy}
+
+:::

@@ -1,0 +1,13 @@
+:::{#def-prior-probability}
+#### Prior probability
+<!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of conditional probability -->
+
+Let $A$ and $B$ be [events](#def-event),
+where $B$ is evidence about whether $A$ [occurs](#def-occurs).
+The **prior probability** of $A$, or **prior**,
+is the [probability](#def-probability) of $A$ before the evidence is taken into account
+[@wiktionary_prior_probability; @wikipedia_prior_probability]:
+
+$$\text{prior probability of } A \eqdef \Pr(A)$$ {#eq-def-prior-probability}
+
+:::

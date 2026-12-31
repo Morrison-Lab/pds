@@ -1,14 +1,16 @@
 :::{#cor-normal-density-precision}
 #### The Gaussian density in terms of the precision
 
+<!-- check-literal-math-letters: ignore-file: X is any random variable and x its value, not a predictor, and pi is the circle constant -->
+
 If $X$ has the [Gaussian distribution](random-variables.qmd#def-normal) $\ndist{\mean, \ss}$,
 and $\precision = 1 / \ss$,
 then $\precision$ is the [precision](variance-covariance.qmd#def-precision) of $X$,
 and $X$ has [density](random-variables.qmd#def-pdf):
 
 $$
-\p(X = x) = \sqrt{\frac{\precision}{2\pi}} \ef{-\frac{\precision}{2} (x - \mean)^2}, \quad x \in \reals.
-$$
+\p(X = x) = \sqrt{\frac{\precision}{2\pi}} \ef{-\frac{\precision}{2} \devof{x}{\mean}^2}, \quad x \in \reals.
+$$ {#eq-normal-density-precision}
 
 :::
 
@@ -24,9 +26,9 @@ so by @thm-mvn-density-precision with $p = 1$:
 $$
 \ba
 \p(X = x)
-&= \frac{\precision^{1/2}}{(2\pi)^{1/2}} \ef{-\frac{1}{2} (x - \mean) \precision (x - \mean)}
+&= \frac{\precision^{1/2}}{(2\pi)^{1/2}} \ef{-\frac{1}{2} \devof{x}{\mean} \precision \devof{x}{\mean}}
 && \text{(substitute into the concentration-matrix form)} \\
-&= \sqrt{\frac{\precision}{2\pi}} \ef{-\frac{\precision}{2} (x - \mean)^2}
+&= \sqrt{\frac{\precision}{2\pi}} \ef{-\frac{\precision}{2} \devof{x}{\mean}^2}
 && \text{(simplify)}
 \ea
 $$ {#eq-normal-density-precision-derivation}

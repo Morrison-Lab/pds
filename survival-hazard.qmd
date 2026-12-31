@@ -32,6 +32,14 @@ reticulate::py_require(python_packages)
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/survival/_thm-survival-cdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/survival/_exm-exp-survfn.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/_exm-surv-life-table.qmd >}}
 
 # Hazard functions
@@ -40,7 +48,23 @@ reticulate::py_require(python_packages)
 
 {{< include pds/_subfiles/_def-hazard.qmd >}}
 
-{{< include pds/_subfiles/_sec-hazard-after-def.qmd >}}
+{{< include pds/_subfiles/survival/_rem-hazard-names.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/survival/_exm-hazard-exceeds-one.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/survival/_def-discrete-hazard.qmd >}}
+
+{{< include pds/_subfiles/survival/_exm-discrete-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/survival/_cor-discrete-hazard-unit-interval.qmd >}}
+
+{{< include pds/_subfiles/survival/_rem-discrete-hazard-probability.qmd >}}
 
 {{< slidebreak >}}
 
@@ -54,6 +78,10 @@ reticulate::py_require(python_packages)
 
 {{< include pds/_subfiles/_thm-hazard-dens-surv.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/survival/_exm-exp-haz.qmd >}}
+
 # Cumulative hazard functions
 
 <!-- No slidebreak here: the heading shares its slide with the def-cuhaz div. -->
@@ -64,7 +92,17 @@ reticulate::py_require(python_packages)
 
 {{< slidebreak >}}
 
-{{< include pds/_subfiles/_sec-cuhaz-after-def.qmd >}}
+{{< include pds/_subfiles/survival/_cor-cuhaz-nonneg.qmd >}}
+
+{{< include pds/_subfiles/survival/_rem-cuhaz-lower-limit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/survival/_cor-surv-int-haz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/survival/_exm-exp-surv-int-haz.qmd >}}
 
 # Conversions between the functions
 

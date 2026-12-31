@@ -10,7 +10,7 @@ The error of the sample's share is a product:
 
 $$
 \samplemean{\Rvar}{n} - \prob
-= \sqrt{\frac{\prob(1 - \prob)}{n}} \cdot \frac{\sqrt{n}\,(\samplemean{\Rvar}{n} - \prob)}{\sqrt{\prob(1 - \prob)}}
+= \sqrt{\frac{\prob(1 - \prob)}{n}} \cdot \frac{\sqrt{n}\,\devof{\samplemean{\Rvar}{n}}{\prob}}{\sqrt{\prob(1 - \prob)}}
 $$ {#eq-indist-times-small-share}
 
 The first factor is a constant that approaches $0$

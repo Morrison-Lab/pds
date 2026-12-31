@@ -1,6 +1,8 @@
 :::{#thm-clt}
 #### Central Limit Theorem
 
+<!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor, n counts the variables, and z is a real number -->
+
 Let $X_1, X_2, \ldots$ be [IID](independence.qmd#def-iid) random variables
 with population mean $\mean$ and finite variance $\ss > 0$,
 and let $\samplemean{X}{n} \eqdef \avgin X_i$.
@@ -8,8 +10,8 @@ Then for every real number $z$
 [@wikipedia_central_limit_theorem]:
 
 $$
-\lim_{n \to \infty} \Prf{\frac{\sqrt{n}\,(\samplemean{X}{n} - \mean)}{\sdpar} \le z} = \normcdf(z)
-$$
+\lim_{n \to \infty} \Prf{\frac{\sqrt{n}\,\devof{\samplemean{X}{n}}{\mean}}{\sdpar} \le z} = \normcdf(z)
+$$ {#eq-clt}
 
 where $\normcdf(z) \eqdef \int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}} \text{e}^{-u^2/2}\,du$
 is the CDF of the [standard normal distribution](random-variables.qmd#def-std-normal) $\ndist{0, 1}$.

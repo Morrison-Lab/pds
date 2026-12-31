@@ -1,26 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: X, Y, x and y are the letters of the joint density-mass function on the page before -->
 :::{#def-cond-mixed}
 
-#### Conditional density: mixed case
+#### Conditional density of a continuous variable given a discrete one
+<!-- local-definition-ok: the case of def-cond-density with a discrete X and a continuous Y -->
 
-Suppose exactly one of $X, Y$ is discrete and the other is continuous,
-with [joint density-mass function](joint-conditional.qmd#def-joint-density-mass) $\p(X = x,\, Y = y)$.
+Let $X$ be a [discrete random variable](#def-discrete-rv) and $Y$ a [continuous random variable](#def-continuous-rv)
+with [joint density-mass function](#def-joint-density-mass) $\p(X = x,\, Y = y)$.
+For each value $x$ with $\P(X = x) > 0$,
+the **[conditional density](#def-cond-density)** of $Y$ given $X = x$ is:
 
-**$X$ discrete, $Y$ continuous.**
-Here $\p(X=x,\,Y=y)$ is, for each fixed $x$,
-a probability density in $y$,
-with $\int_{y \in \rangef{Y}} \p(X=x,\,Y=y)\,dy = \P(X=x)$.
-The conditional PDF of $Y$ given $X = x$
-(for values of $x$ with $\P(X = x) > 0$) is:
-
-$$\p(Y = y \mid X = x) \eqdef \frac{\p(X = x,\, Y = y)}{\P(X = x)}$$
-
-**$X$ continuous, $Y$ discrete.**
-Here $\p(X=x,\,Y=y)$ is, for each fixed $y$,
-a probability density in $x$,
-and $\sum_{y \in \rangef{Y}} \p(X=x,\,Y=y) = \p(X=x)$ is a density of $X$.
-The conditional PMF of $Y$ given $X = x$
-(for values of $x$ with $\p(X = x) > 0$) is:
-
-$$\P(Y = y \mid X = x) \eqdef \frac{\p(X = x,\, Y = y)}{\p(X = x)}$$
+$$
+\p(Y = y \given X = x) \eqdef \frac{\p(X = x,\, Y = y)}{\P(X = x)}.
+$$ {#eq-def-cond-mixed}
 
 :::

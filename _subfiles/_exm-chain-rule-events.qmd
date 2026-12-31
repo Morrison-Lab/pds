@@ -1,5 +1,6 @@
 :::{#exm-chain-rule-events}
 #### Three hearts in a row
+<!-- check-literal-math-letters: ignore-file: A_i is the event that card i is a heart -->
 
 <!-- no-figure: the example multiplies three fractions into one probability, so a figure would show nothing the three factors do not -->
 
@@ -12,11 +13,11 @@ so by @thm-chain-rule-events:
 
 $$
 \ba
-\Pr(A_1 \cap A_2 \cap A_3)
-&= \Pr(A_1) \cd \Pr(A_2 \mid A_1) \cd \Pr(A_3 \mid A_1 \cap A_2)
-&& \text{(chain rule for three events)}
+&\Pr(A_1 \cap A_2 \cap A_3) \\
+&= \Pr(A_1) \cd \condPr{A_2}{A_1} \cd \condPr{A_3}{A_1 \cap A_2}
+&& \text{(chain rule)}
 \\ &= \frac{13}{52} \cd \frac{12}{51} \cd \frac{11}{50}
-&& \text{(count the hearts left before each card)}
+&& \text{(count the hearts)}
 \\ &= \frac{1716}{132600}
 && \text{(multiply)}
 \\ &\approx 0.0129

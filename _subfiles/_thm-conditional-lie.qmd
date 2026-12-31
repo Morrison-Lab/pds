@@ -1,9 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: X, Y and Z are any three random variables here, not a predictor and an outcome -->
 :::{#thm-conditional-lie}
-#### Conditional law of iterated expectations
+#### Conditional law of iterated expectations: conditioning on more variables first changes nothing
 
-For random variables $X$, $Y$, and $Z$ with $\E{\abs{Y}} < \infty$:
+Let $X$, $Y$, and $Z$ be [jointly distributed random variables](#def-jointly-distributed).
+Each is [discrete](#def-discrete-rv) or [continuous](#def-continuous-rv).
+Let $\pf{X=x,\, Y=y,\, Z=z}$ be a [density](#def-density-measure) of their [joint distribution](#def-joint-distribution)
+with respect to a [product measure](@mds:def-product-measure),
+with one factor for each variable:
+[counting measure](@mds:def-counting-measure) if the variable is discrete,
+and [Lebesgue measure](@mds:def-lebesgue-measure) if it is continuous.
+Let the [mean](#def-expectation) of $\abs{Y}$ be less than infinity.
+Then the [conditional expectation of $\condE{Y}{X, Z}$ given $Z$](#def-cond-expectation-general)
+is the conditional expectation of $Y$ given $Z$, with [probability](#def-probability) 1:
 
-$$\E{Y \mid Z} = \E{\E{Y \mid X,Z} \mid Z}$$
+$$
+\condE{\condE{Y}{X, Z}}{Z} = \condE{Y}{Z}
+$$ {#eq-conditional-lie}
 
 :::
 
@@ -11,45 +23,45 @@ $$\E{Y \mid Z} = \E{\E{Y \mid X,Z} \mid Z}$$
 
 ::: proof
 
-Choose a value $z$ with positive [probability](probability-basics.qmd#def-probability) ([discrete](random-variables.qmd#def-discrete-rv) case) or positive [density](random-variables.qmd#def-pdf) ([continuous](random-variables.qmd#def-continuous-rv) case).
-Conditioning every probability on $Z = z$ gives a probability measure,
-and the proof of @thm-lie goes through under it, line by line.
+Choose a value $z$ where $\pf{Z=z}$ is positive and less than infinity
+and $\condE{\abs{Y}}{Z=z}$ is less than infinity.
+As in the [proof](@mcs:def-proof) of @thm-lie, $\pf{Z=z}$ is positive and less than infinity with [probability](#def-probability) 1.
+@thm-lie for $\abs{Y}$ and $Z$ gives $\E{\condE{\abs{Y}}{Z}} = \E{\abs{Y}}$,
+which is less than infinity,
+so $Z$ takes such a value $z$ with probability 1.
 
-**Discrete case.**
-
-$$
-\ba
-\E{\E{Y \mid X,Z} \mid Z=z}
-&= \sum_{x \in \rangef{X}} \E{Y \mid X=x,Z=z} \cd \P(X=x \mid Z=z) && \text{(expectation given } Z=z \text{)}
-\\&= \sum_{x \in \rangef{X}} \paren{\sum_{y \in \rangef{Y}} y \cd \P(Y=y \mid X=x,Z=z)} \cd \P(X=x \mid Z=z) && \text{(conditional expectation of a discrete } Y \text{ given } X=x,Z=z \text{)}
-\\&= \sum_{y \in \rangef{Y}} y \cd \sum_{x \in \rangef{X}} \P(Y=y \mid X=x,Z=z) \cd \P(X=x \mid Z=z) && \text{(exchange order of summation)}
-\\&= \sum_{y \in \rangef{Y}} y \cd \P(Y=y \mid Z=z) && \text{(law of total probability given } Z=z \text{)}
-\\&= \E{Y \mid Z=z} && \text{(conditional expectation of a discrete } Y \text{ given } Z=z \text{)}
-\ea
-$$ {#eq-conditional-lie-discrete-proof}
-
-**Continuous case.**
+Let $X_z$ and $Y_z$ be two [random variables](#def-random-variable)
+whose [joint distribution](#def-joint-distribution) has the [conditional density](#def-cond-density) $\condp{X=x,\, Y=y}{Z=z}$.
+Then $X_z$ has the [density](#def-density-measure) $\condp{X=x}{Z=z}$.
+Where $\condp{X=x}{Z=z}$ is positive and less than infinity,
+the conditional density of $Y_z$ given $X_z = x$ is that of $Y$ given $X=x$ and $Z=z$:
 
 $$
 \ba
-\E{\E{Y \mid X,Z} \mid Z=z}
-&= \int_{x \in \rangef{X}} \E{Y \mid X=x,Z=z} \cd \p(X=x \mid Z=z)\, dx
-&& \text{(expectation given } Z=z \text{)}
-\\&= \int_{x \in \rangef{X}} \paren{\int_{y \in \rangef{Y}} y \cd \p(Y=y \mid X=x,Z=z)\, dy} \cd \p(X=x \mid Z=z)\, dx
-&& \text{(conditional expectation of a continuous } Y \text{ given } X=x,Z=z \text{)}
-\\&= \int_{x \in \rangef{X}} \int_{y \in \rangef{Y}} y \cd \p(X=x, Y=y \mid Z=z)\, dy\, dx
-&& \text{(product of conditional densities is the joint conditional density)}
-\\&= \int_{y \in \rangef{Y}} y \cd \paren{\int_{x \in \rangef{X}} \p(X=x, Y=y \mid Z=z)\, dx}\, dy
-&& \text{(Fubini's theorem)}
-\\&= \int_{y \in \rangef{Y}} y \cd \p(Y=y \mid Z=z)\, dy
-&& \text{(marginalize over } x \text{)}
-\\&= \E{Y \mid Z=z}
-&& \text{(conditional expectation of a continuous } Y \text{ given } Z=z \text{)}
+&\frac{\condp{X=x,\, Y=y}{Z=z}}{\condp{X=x}{Z=z}}
+\\&= \frac{\pf{X=x,\, Y=y,\, Z=z} / \pf{Z=z}}{\pf{X=x,\, Z=z} / \pf{Z=z}}
+&& \text{(conditional density)}
+\\&= \frac{\pf{X=x,\, Y=y,\, Z=z}}{\pf{X=x,\, Z=z}}
+&& \text{(cancel } \pf{Z=z} \text{)}
+\\&= \condp{Y=y}{X=x,\, Z=z}
+&& \text{(conditional density)}
 \ea
-$$ {#eq-conditional-lie-continuous-proof}
+$$ {#eq-conditional-lie-density}
 
-Since the two sides agree at every such $z$,
-they agree as random variables (functions of $Z$):
-$\E{Y \mid Z} = \E{\E{Y \mid X,Z} \mid Z}$.
+So for these two variables,
+the [conditional expectation](#def-cond-expectation) $\condE{Y_z}{X_z = x}$ is $\condE{Y}{X=x,\, Z=z}$,
+and the [mean](#def-expectation) $\E{Y_z}$ is $\condE{Y}{Z=z}$.
+$\condE{Y}{X, Z}$ is a [function](@mcs:def-function) of $X$ and $Z$,
+so @def-cond-expectation-general makes $\condE{\condE{Y}{X, Z}}{Z=z}$
+the [integral](@mds:def-integral) of $\condE{Y}{X=x,\, Z=z}$ against the density $\condp{X=x}{Z=z}$ of $X_z$.
+This integral is $\E{\condE{Y_z}{X_z}}$,
+and @thm-lie says that it equals $\E{Y_z}$:
+
+$$
+\condE{\condE{Y}{X, Z}}{Z=z} = \condE{Y}{Z=z}
+$$ {#eq-conditional-lie-at-z}
+
+The two sides are equal at every such $z$,
+so they are equal as random variables with probability 1.
 
 :::

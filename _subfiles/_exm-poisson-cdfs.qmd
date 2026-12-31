@@ -1,0 +1,148 @@
+::: {#exm-poisson-cdfs}
+#### A larger mean lowers every cumulative probability of a Poisson count
+
+```{r}
+#| include: false
+listed_means <- c(2, 5, 10)
+cumulative_at_five <- ppois(5, lambda = listed_means)
+drawn_means <- c(0.5, 1, 2, 5, 10, 20)
+# 1 - CDF keeps its digits where the CDF rounds to 1.
+# It increases with the mean at every count:
+# at the count 5 it is 0.017, 0.38 and 0.93 for the means 2, 5 and 10.
+# So each rise from one mean to the next is positive.
+tail_rises <- tibble::tibble(count = 0:30) |>
+  dplyr::reframe(
+    .by = count,
+    upper_tail = ppois(
+      count,
+      lambda = drawn_means,
+      lower.tail = FALSE
+    ),
+    rise = dplyr::lead(upper_tail) - upper_tail
+  ) |>
+  dplyr::filter(!is.na(rise))
+stopifnot(tail_rises$rise > 0)
+```
+
+@fig-pois-cdfs draws the [CDF](#def-cdf) of the [Poisson distribution](#def-poisson) for the six [means](#def-expectation) in @exm-poisson-shapes.
+The dashed line in each panel marks the count 5.
+The [probability](#def-probability) of a count of at most 5 is about:
+
+- `r format(cumulative_at_five[1], digits = 2)` for the mean $2$,
+- `r format(cumulative_at_five[2], digits = 2)` for the mean $5$, and
+- `r format(cumulative_at_five[3], digits = 1)` for the mean $10$.
+
+At every count in the figure, a larger mean gives a lower CDF. <!-- check-term-links: allow: "lower" is the ordinary word here -->
+
+::: {#fig-pois-cdfs}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: pois-cdfs-py
+#| code-fold: true
+#| fig-width: 6.5
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Six panels, one for each mean 0.5, 1, 2, 5, 10 and 20.
+#|   Each shows flat pieces that rise toward 1 as the count goes
+#|   from 0 to 30, with a dot at the left end of each piece
+#|   and a dashed vertical line at 5.
+#|   At the dashed line the pieces are almost at 1 for the means
+#|   0.5, 1 and 2, at about 0.6 for the mean 5,
+#|   at about 0.07 for the mean 10, and almost at 0 for the mean 20.
+import matplotlib.pyplot as plt
+import numpy as np
+import scipy.stats
+
+poisson_means = [0.5, 1, 2, 5, 10, 20]
+counts = np.arange(31)
+next_counts = counts + 1
+
+fig, axes = plt.subplots(
+    2, 3, figsize=(6.5, 4.2),
+    sharex=True, sharey=True, layout="constrained",
+)
+for panel, poisson_mean in enumerate(poisson_means):
+    ax = axes.flat[panel]
+    heights = scipy.stats.poisson.cdf(counts, poisson_mean)
+    pieces = ax.hlines(heights, counts, next_counts, color="#0072B2")
+    dots = ax.scatter(counts, heights, s=5, color="#0072B2")
+    marker = ax.axvline(5, color="#D55E00", linestyle="dashed")
+    panel_title = ax.set_title(f"mean {poisson_mean}")
+count_label = fig.supxlabel("count")
+height_label = fig.supylabel("cumulative probability")
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: pois-cdfs-r
+#| code-fold: true
+#| fig-width: 6.5
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Six panels, one for each mean 0.5, 1, 2, 5, 10 and 20.
+#|   Each shows flat pieces that rise toward 1 as the count goes
+#|   from 0 to 30, with a dot at the left end of each piece
+#|   and a dashed vertical line at 5.
+#|   At the dashed line the pieces are almost at 1 for the means
+#|   0.5, 1 and 2, at about 0.6 for the mean 5,
+#|   at about 0.07 for the mean 10, and almost at 0 for the mean 20.
+poisson_means <- c(0.5, 1, 2, 5, 10, 20)
+panel_names <- paste("mean", poisson_means)
+cdf_pieces <- tibble::tibble(poisson_mean = poisson_means) |>
+  dplyr::reframe(
+    .by = poisson_mean,
+    count = 0:30
+  ) |>
+  dplyr::mutate(
+    next_count = count + 1,
+    height = ppois(count, lambda = poisson_mean),
+    panel = paste("mean", poisson_mean),
+    panel = factor(panel, levels = panel_names)
+  )
+
+count_label <- "count"
+height_label <- "cumulative probability"
+
+cdf_pieces |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = count,
+    y = height
+  ) +
+  ggplot2::geom_vline(
+    xintercept = 5,
+    colour = "#D55E00",
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      xend = next_count,
+      yend = height
+    ),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_point(
+    colour = "#0072B2",
+    size = 0.8
+  ) +
+  ggplot2::facet_wrap("panel") +
+  ggplot2::labs(
+    x = count_label,
+    y = height_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+The [CDFs](#def-cdf) of six [Poisson distributions](#def-poisson), for the counts from 0 to 30.
+
+:::
+
+:::

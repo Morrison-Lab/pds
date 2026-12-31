@@ -6,6 +6,14 @@
 
 {{< slidebreak >}}
 
+{{< include /pds/_subfiles/def-divergence/_thm-renyi-divergence-discrete.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-divergence/_exm-renyi-divergence-three-outcomes.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /pds/_subfiles/def-divergence/_exr-renyi-divergence-order-one.qmd >}}
 
 {{< slidebreak >}}

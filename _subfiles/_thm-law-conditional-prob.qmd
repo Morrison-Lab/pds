@@ -1,21 +1,27 @@
 :::{#thm-law-conditional-prob}
-#### Law of conditional probability (probability chain rule, general product rule)
+#### Law of conditional probability: the probability of an intersection is a conditional probability times a probability
+<!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of an event -->
 
-For any two [events](#def-event) $A$ and $B$ with $\Pr(B) > 0$:
+Let $A$ and $B$ be [events](#def-event),
+where $B$ has a positive [probability](#def-probability).
+The probability of their [intersection](@mcs:def-intersection) is
+the [conditional probability](#def-conditional-prob) of $A$ given $B$, times the probability of $B$:
 
-$$\Pr(A \cap B) = \Pr(A \mid B) \cd \Pr(B)$$
+$$\Pr(A \cap B) = \condPr{A}{B} \cd \Pr(B)$$ {#eq-law-conditional-prob}
+
+This law is also called the probability chain rule and the general product rule.
 
 :::
 
 ::: proof
 
-Rearranging @def-conditional-prob:
+Multiply both sides of @def-conditional-prob by $\Pr(B)$:
 
 $$
 \ba
-\Pr(A \mid B) &= \frac{\Pr(A \cap B)}{\Pr(B)} && \text{(definition of conditional probability)}
-\\ \Pr(A \cap B) &= \Pr(A \mid B) \cd \Pr(B) && \text{(multiply both sides by } \Pr(B) \text{)}
+\condPr{A}{B} &= \frac{\Pr(A \cap B)}{\Pr(B)} && \text{(definition of conditional probability)}
+\\ \Pr(A \cap B) &= \condPr{A}{B} \cd \Pr(B) && \text{(multiply both sides by } \Pr(B) \text{)}
 \ea
-$$
+$$ {#eq-prf-law-conditional-prob}
 
 :::

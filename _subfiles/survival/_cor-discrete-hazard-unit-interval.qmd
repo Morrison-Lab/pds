@@ -1,0 +1,30 @@
+:::{#cor-discrete-hazard-unit-interval}
+#### A discrete-time hazard lies in ${[0, 1]}$
+
+The [discrete-time hazard](#def-discrete-hazard) of a discrete random variable $T$
+at a value $t$ with $\Pr(T \ge t) > 0$ satisfies:
+
+$$0 \le \Pr(T = t \mid T \ge t) \le 1$$
+
+:::
+
+::: proof
+
+$\{T \ge t\}$ is the disjoint union of $\{T = t\}$ and $\{T > t\}$,
+so, by additivity, $\Pr(T \ge t) = \Pr(T = t) + \Pr(T > t) \ge \Pr(T = t)$.
+Since $\{T = t\} \subseteq \{T \ge t\}$:
+
+$$
+\ba
+\Pr(T = t \mid T \ge t)
+&= \frac{\Pr(\{T = t\} \cap \{T \ge t\})}{\Pr(T \ge t)}
+&& \text{(definition of conditional probability)} \\
+&= \frac{\Pr(T = t)}{\Pr(T \ge t)}
+&& \text{(subset property)}
+\ea
+$$
+
+The numerator is non-negative and at most the positive denominator,
+so the ratio lies in $[0, 1]$.
+
+:::

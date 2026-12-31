@@ -1,0 +1,62 @@
+<!-- check-literal-math-letters: ignore-file: p, w and x are the letters of the mixture definition -->
+:::{#exm-mixing-weights}
+#### The components and the mixing weights of a mixture of two uniform densities
+
+Let ${\p_1}$ be the [uniform density](#def-uniform) on $\sb{0, 1}$,
+and let ${\p_2}$ be the uniform density on $\sb{0, 2}$.
+Consider the [mixture](#def-mixture)
+
+$$
+{\p_{\text{mix}}}(x) = \tfrac{1}{4} {\p_1}(x) + \tfrac{3}{4} {\p_2}(x).
+$$ {#eq-exm-mixing-weights}
+
+Its [components](#def-mixture-component) are ${\p_1}$ and ${\p_2}$,
+and its [mixing weights](#def-mixing-weights) are $w_1 = 1/4$ and $w_2 = 3/4$.
+The value of the mixture at $x = 1/2$ is:
+
+$$
+\ba
+{\p_{\text{mix}}}\paren{\tfrac{1}{2}}
+&= \tfrac{1}{4} {\p_1}\paren{\tfrac{1}{2}} + \tfrac{3}{4} {\p_2}\paren{\tfrac{1}{2}}
+&& \text{(@eq-exm-mixing-weights)}
+\\&= \tfrac{1}{4} \cd 1 + \tfrac{3}{4} \cd \tfrac{1}{2}
+&& \text{(uniform densities)}
+\\&= \tfrac{5}{8}
+&& \text{(add)}
+\ea
+$$ {#eq-exm-mixing-weights-value}
+
+@fig-mixing-weights stacks the two weighted components.
+The area of each part is its mixing weight.
+
+:::{#fig-mixing-weights}
+
+```{r}
+#| label: mixing-weights-plot
+#| fig-alt: >-
+#|   A wide low block of height three eighths from 0 to 2,
+#|   with a narrow block of height one quarter on top of it from 0 to 1.
+#| code-fold: true
+parts <- tibble::tribble(
+  ~Component, ~`Value (x)`, ~Density, ~width, ~height,
+  "First, weight 1/4", 0.5, 1 / 2, 1, 1 / 4,
+  "Second, weight 3/4", 1, 3 / 16, 2, 3 / 8
+)
+component_colors <- c("#D55E00", "#0072B2")
+parts |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `Value (x)`,
+    y = Density,
+    width = width,
+    height = height,
+    fill = Component
+  ) +
+  ggplot2::geom_tile() +
+  ggplot2::scale_fill_manual(values = component_colors)
+```
+
+The [mixture density](#def-mixture) is the top edge of the stack.
+:::
+
+:::

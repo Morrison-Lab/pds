@@ -4,7 +4,7 @@
 
 In the setting of @thm-mixture-posterior,
 the **responsibility** of [component](#def-mixture-component) $c$ for $x$
-is the [conditional probability mass](#def-cond-mixed) of that component given $x$ [@bishop2006prml, {in section 9.2, equation 9.13, p. 432}]: <!-- check-prose-symbols: allow: the display that follows gives the symbol -->
+is the [conditional probability mass](#def-cond-mixed-pmf) of that component given $x$ [@bishop2006prml, {in section 9.2, equation 9.13, p. 432}]: <!-- check-prose-symbols: allow: the display that follows gives the symbol -->
 
 $$
 \text{responsibility of } c \text{ for } x \eqdef \Pf{C = c \given X = x}.

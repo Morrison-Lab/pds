@@ -1,50 +1,111 @@
 :::{#exm-bayes}
 #### Positive predictive value of a medical test
+<!-- check-literal-math-letters: ignore-file: D is the event that a person has the disease -->
 
-Suppose a disease test has 99% sensitivity and 99% specificity,
-and the prevalence of the disease in the population is 7%.
+A test for a disease is positive for 99% of the people who have the disease (its sensitivity),
+and negative for 99% of the people who do not (its specificity).
+Of all people, 7% have the disease (its prevalence).
 
-Let $D$ be the event "person has the disease"
-and $\posclass$ be the event "test is positive".
-Then:
+Choose a person [at random](#def-random-choice).
+Let $D$ be the [event](#def-event) that the person has the disease,
+let $\posclass$ be the event that the test is positive,
+and let $\negclass = \neg \posclass$ be the event that the test is negative.
+The given [probabilities](#def-probability) are:
 
-- $\Pr(\posclass \mid D) = 0.99$ (sensitivity)
-- $\Pr(\negclass \mid \neg D) = 0.99$ (specificity),
-  so the false positive rate is
+$$\condPr{\posclass}{D} = 0.99, \qquad \condPr{\negclass}{\neg D} = 0.99, \qquad \Pr(D) = 0.07$$ {#eq-exm-bayes-given}
 
-  $$
-  \begin{aligned}
-  \Pr(\posclass \mid \neg D) &= 1 - 0.99 \\
-  &= 0.01
-  \end{aligned}
-  $$
-
-- $\Pr(D) = 0.07$ (prevalence)
-
-By @thm-bayes, with the denominator expanded by the
-[law of total probability](#thm-total-prob-conditional) over the
-[partition](#def-partition) $\{D, \neg D\}$:
+Every test is either positive or negative,
+so the [conditional probabilities](#def-conditional-prob) of $\posclass$ and $\negclass$ given $\neg D$ add to 1.
+The conditional probability of a positive test given no disease is therefore:
 
 $$
 \ba
-\Pr(D \mid \posclass)
-&= \frac{\Pr(\posclass \mid D) \cd \Pr(D)}{\Pr(\posclass)}
+\condPr{\posclass}{\neg D}
+&= 1 - \condPr{\negclass}{\neg D}
+&& \text{(the two add to 1)} \\
+&= 1 - 0.99
+&& \text{(substitute)} \\
+&= 0.01
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-bayes-false-positive}
+
+@thm-total-prob-conditional gives the probability of a positive test,
+because $D$ and $\neg D$ are a [partition of](#def-partition) the [sample space](#def-sample-space):
+
+$$
+\ba
+&\Pr(\posclass) \\
+&= \condPr{\posclass}{D} \cd \Pr(D) + \condPr{\posclass}{\neg D} \cd \Pr(\neg D)
+&& \text{(total probability)} \\
+&= 0.99 \cd 0.07 + 0.01 \cd 0.93
+&& \text{(substitute)} \\
+&= 0.0693 + 0.0093
+&& \text{(multiply)} \\
+&= 0.0786
+&& \text{(add)}
+\ea
+$$ {#eq-exm-bayes-positive}
+
+@thm-bayes then gives the conditional probability of the disease given a positive test:
+
+$$
+\ba
+\condPr{D}{\posclass}
+&= \frac{\condPr{\posclass}{D} \cd \Pr(D)}{\Pr(\posclass)}
 && \text{(Bayes' theorem)} \\
-&= \frac{\Pr(\posclass \mid D) \cd \Pr(D)}{\Pr(\posclass \mid D) \cd \Pr(D) + \Pr(\posclass \mid \neg D) \cd \Pr(\neg D)}
-&& \text{(law of total probability)} \\
-&= \frac{0.99 \cd 0.07}{0.99 \cd 0.07 + 0.01 \cd 0.93}
-&& \text{(substitute the given values)} \\
-&= \frac{0.0693}{0.0693 + 0.0093}
-&& \text{(multiply each term in the numerator and denominator)} \\
+&= \frac{0.99 \cd 0.07}{0.0786}
+&& \text{(substitute)} \\
 &= \frac{0.0693}{0.0786}
-&& \text{(add the denominator's two terms)} \\
+&& \text{(multiply)} \\
 &\approx 0.88
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-exm-bayes}
 
-Even with a highly accurate test (99% sensitive and 99% specific),
-only about 88% of people who test positive actually have the disease,
-because the disease prevalence is relatively low (7%).
+The test is right for 99% of the people in each group,
+but only about 88% of the people who test positive have the disease,
+because few people have it.
+@fig-exm-bayes shows the same numbers as counts.
+
+:::{#fig-exm-bayes}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Bar chart of the number of positive tests
+#|   among 10,000 people, by disease status.
+#|   The bar for people with the disease reaches 693,
+#|   and the bar for people without it reaches 93.
+people <- 10000
+percent_sick <- 7
+people_sick <- people * percent_sick / 100
+people_healthy <- people - people_sick
+true_positives <- people_sick * 0.99
+false_positives <- people_healthy * 0.01
+positive_tests <- tibble::tribble(
+  ~Person, ~`Positive tests`,
+  "Has the disease", true_positives,
+  "Does not have the disease", false_positives
+)
+positive_tests |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `Positive tests`,
+    y = Person,
+    label = `Positive tests`
+  ) +
+  ggplot2::geom_col() +
+  ggplot2::geom_text(hjust = -0.3) +
+  ggplot2::xlim(0, 800) +
+  ggplot2::theme_bw()
+```
+
+Positive tests among 10,000 people,
+when every percentage of the example holds exactly.
+The people with the disease are $693$ of the $786$ who test positive,
+which is about 88%.
+
+:::
 
 :::

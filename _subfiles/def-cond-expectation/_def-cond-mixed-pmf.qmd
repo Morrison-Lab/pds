@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: X, Y, x and y are the letters of the joint density-mass function on the page before -->
+:::{#def-cond-mixed-pmf}
+
+#### Conditional probability mass function of a discrete variable given a continuous one
+<!-- local-definition-ok: the case of def-cond-density with a continuous X and a discrete Y -->
+
+Let $X$ be a [continuous random variable](#def-continuous-rv) and $Y$ a [discrete random variable](#def-discrete-rv).
+Let $\p(X = x,\, Y = y)$ be their [joint density-mass function](#def-joint-density-mass).
+For each fixed $y$, it is a [probability density](#def-pdf) in $x$.
+For each value $x$ with $\p(X = x) > 0$,
+the **[conditional probability mass function](#def-cond-density)** of $Y$ given $X = x$ is:
+
+$$
+\P(Y = y \given X = x) \eqdef \frac{\p(X = x,\, Y = y)}{\p(X = x)}.
+$$ {#eq-def-cond-mixed-pmf}
+
+Here $\p(X = x) = \sum_{y \in \rangef{Y}} \p(X = x,\, Y = y)$ is a [density](#def-pdf) of $X$.
+
+:::

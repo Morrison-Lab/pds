@@ -2,7 +2,16 @@
 
 #### Gaussian distributions are closed under affine transformations
 
-If $X \sim \ndist{\mean, \ss}$ and $a \ne 0$, then $aX + b \sim \ndist{a\mean + b, a^2\ss}$.
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome, a and b are numbers, f is a density, x and y are values of X and Y, and u is any number -->
+
+Let $X$ have a [Gaussian distribution](#def-normal) with parameters $\mean$ and $\ss$, $X \sim \ndist{\mean, \ss}$.
+Let $a$ and $b$ be numbers,
+where $a$ is not zero.
+Then $aX + b$ has a Gaussian distribution with parameters $a\mean + b$ and $a^2\ss$:
+
+$$
+aX + b \sim \ndist{a\mean + b, a^2\ss}
+$$ {#eq-normal-affine}
 
 :::
 
@@ -76,16 +85,16 @@ Substitute the [Gaussian](random-variables.qmd#def-normal) density of $X$:
 $$
 \ba
 \p(Y=y)
-&= \frac{1}{\abs{a}} \cd \frac{1}{\sdpar\sqrt{2\pi}} \ef{-\frac{\paren{(y-b)/a - \mean}^2}{2\ss}}
+&= \frac{1}{\abs{a}} \cd \frac{1}{\sdpar\sqrt{2\pi}} \ef{-\frac{\devof{(y-b)/a}{\mean}^2}{2\ss}}
 && \text{(Gaussian density of } X \text{)} \\
 &= \frac{1}{\abs{a}\sdpar\sqrt{2\pi}} \ef{-\frac{\paren{(y-b-a\mean)/a}^2}{2\ss}}
 && \text{(common denominator } a \text{)} \\
-&= \frac{1}{\abs{a}\sdpar\sqrt{2\pi}} \ef{-\frac{(y-(a\mean+b))^2}{2a^2\ss}}
+&= \frac{1}{\abs{a}\sdpar\sqrt{2\pi}} \ef{-\frac{\devof{y}{\paren{a\mean+b}}^2}{2a^2\ss}}
 && \text{(} (u/a)^2 = u^2/a^2 \text{)} \\
-&= \frac{1}{\sqrt{a^2\ss}\sqrt{2\pi}} \ef{-\frac{(y-(a\mean+b))^2}{2a^2\ss}}
+&= \frac{1}{\sqrt{a^2\ss}\sqrt{2\pi}} \ef{-\frac{\devof{y}{\paren{a\mean+b}}^2}{2a^2\ss}}
 && \text{(} \abs{a}\sdpar = \sqrt{a^2\ss} \text{)}
 \ea
-$$
+$$ {#eq-normal-affine-density}
 
 The last line is the density of $\ndist{a\mean + b, a^2\ss}$ because $a^2\ss > 0$.
 

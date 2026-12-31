@@ -1,19 +1,18 @@
 ::: {#def-renyi-divergence}
 #### Rényi divergence
 
-<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
+<!-- check-literal-math-letters: ignore-file: X is any random variable, p and q are any two mass functions, and alpha is the order -->
 
 Let $\alpha$ be a positive number other than $1$.
 Let $p$ and $q$ be [probability mass functions](#def-pmf) on $\set{1, \ldots, K}$,
-all of whose values $p_k$ and $q_k$ are positive,
-so that the [powers](@mds:def-power) $p_k^{\alpha}$ and $q_k^{1 - \alpha}$ have values.
+all of whose values are positive,
+and let $X$ be a [random variable](#def-random-variable) with [mass function](#def-pmf) $p$.
 The **Rényi divergence** of order $\alpha$ of $q$ from $p$
-is a multiple of the [logarithm](@mds:def-logarithm) of a [sum](@mds:def-summation),
-whose terms mix the two probabilities of each outcome <!-- check-term-links: allow: linked in the mass-function definition -->
+is $1 / (\alpha - 1)$ times the [logarithm](@mds:def-logarithm) of the [expected value](#def-expectation) of a [power](@mds:def-power) of the [ratio](@mds:def-ratio) $p(X) / q(X)$ <!-- check-prose-symbols: allow: the display below gives the expected value its symbol -->
 [@vanerven2014renyi; @wikipedia_r_nyi_divergence]:
 
 $$
-\renyidivf{\alpha}{p}{q} \eqdef \frac{1}{\alpha - 1} \log \sumto{k}{K} p_k^{\alpha} \, q_k^{1 - \alpha}
+\renyidivf{\alpha}{p}{q} \eqdef \frac{1}{\alpha - 1} \log \Expfc{X \sim p}{\paren{\frac{p(X)}{q(X)}}^{\alpha - 1}}
 $$ {#eq-renyi-divergence}
 
 :::

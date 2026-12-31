@@ -1,0 +1,232 @@
+::: {#exm-beta-swiss}
+#### A beta model for the share of farmers in Swiss provinces
+<!-- check-literal-math-letters: ignore-file: the example introduces X and Y in its text -->
+
+R's [`swiss`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/swiss.html) data
+give the [percent](@mds:def-percent) of men who worked in agriculture
+in each of 47 French-speaking provinces of Switzerland, around 1888.
+This site has a copy of those percents at [`data/swiss-agriculture.csv`](data/swiss-agriculture.csv).
+
+Pick a province [at random](#def-random-choice),
+and let $X$ be its share of men in agriculture.
+A share is between 0 and 1,
+so a [beta distribution](#def-beta-dist) is a natural model for it.
+The code finds the two shapes that give the model
+the same [mean](#def-expectation) $\mean$ and the same [variance](#def-variance) as $X$:
+
+- @thm-beta-variance, solved for the [sum](@mds:def-summation) of the shapes,
+  gives $\shape + \shapeb = \frac{\mean (1 - \mean)}{\Var{X}} - 1$.
+- @thm-beta-mean then gives $\shape = \mean (\shape + \shapeb)$.
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import pandas as pd
+
+provinces = pd.read_csv("data/swiss-agriculture.csv")
+share = provinces["agriculture_percent"] / 100
+mean = share.mean()
+variance = share.var(ddof=0)
+shape_sum = mean * (1 - mean) / variance - 1
+first_shape = mean * shape_sum
+second_shape = shape_sum - first_shape
+print(f"mean {mean:.3f}, variance {variance:.4f}")
+print(f"shapes {first_shape:.2f} and {second_shape:.2f}")
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+swiss_provinces <- readr::read_csv(
+  "data/swiss-agriculture.csv",
+  show_col_types = FALSE
+)
+farm_beta <- swiss_provinces |>
+  dplyr::mutate(
+    share = agriculture_percent / 100,
+    deviation = share - mean(share)
+  ) |>
+  dplyr::summarize(
+    mean = mean(share),
+    variance = mean(deviation^2)
+  ) |>
+  dplyr::mutate(
+    shape_sum = mean * (1 - mean) / variance - 1,
+    first_shape = mean * shape_sum,
+    second_shape = shape_sum - first_shape
+  )
+farm_beta
+```
+
+:::
+
+```{r}
+#| include: false
+# The claims that the prose makes, and that both languages agree.
+farm_share <- swiss_provinces$agriculture_percent / 100
+first_shape <- farm_beta$first_shape
+second_shape <- farm_beta$second_shape
+first_gap <- abs(first_shape - reticulate::py$first_shape)
+second_gap <- abs(second_shape - reticulate::py$second_shape)
+below_quarter <- mean(farm_share <= 0.25)
+model_quarter <- pbeta(0.25, first_shape, second_shape)
+sorted_share <- sort(farm_share)
+model_cdf <- pbeta(sorted_share, first_shape, second_shape)
+provinces_count <- length(farm_share)
+gap_above <- seq_len(provinces_count) / provinces_count - model_cdf
+gap_below <- model_cdf - (seq_len(provinces_count) - 1) / provinces_count
+largest_gap <- max(gap_above, gap_below)
+stopifnot(
+  first_gap < 1e-9,
+  second_gap < 1e-9,
+  provinces_count == 47,
+  round(largest_gap, 2) == 0.08
+)
+```
+
+Let $Y$ be a [random variable](#def-random-variable) that has the model's [distribution](#def-distribution).
+With the shapes rounded for display only, $Y \sim \dBetaf{`r round(first_shape, 2)`, `r round(second_shape, 2)`}$.
+The data enter it only through the mean and the variance.
+@fig-beta-swiss is a check of the model,
+comparing the [CDF](#def-cdf) of $Y$ with the CDF of $X$.
+The largest gap between the two is about `r round(largest_gap, 2)`.
+For example, `r round(100 * below_quarter)`% of the provinces have a share of at most $0.25$,
+and the model gives that [event](#def-event) [probability](#def-probability) `r round(model_quarter, 2)`.
+
+::: {#fig-beta-swiss}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: beta-swiss-py
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   Two graphs that rise from 0 to 1 as the share of men in agriculture goes
+#|   from 0 to 1. The one for the 47 provinces is a set of short flat pieces,
+#|   each with a dot at its left end. The one for the beta model is a smooth
+#|   curve, and it stays close to the flat pieces everywhere,
+#|   with the largest gap about 0.08.
+import matplotlib.pyplot as plt
+import numpy as np
+import scipy.stats
+
+# The CDF of X is flat between two shares that occur in the data.
+jumps = share.value_counts(normalize=True).sort_index()
+totals = jumps.cumsum()
+heights = np.append(0, totals)
+starts = np.append(0, jumps.index)
+ends = np.append(jumps.index, 1)
+
+grid = np.linspace(0, 1, 201)
+model_cdf = scipy.stats.beta.cdf(grid, first_shape, second_shape)
+fig, ax = plt.subplots(figsize=(6, 3.8), layout="constrained")
+pieces = ax.hlines(
+    heights, starts, ends, color="#D55E00", label="47 provinces"
+)
+dots = ax.plot(starts[1:], heights[1:], "o", color="#D55E00", markersize=3)
+curve = ax.plot(
+    grid, model_cdf,
+    color="#0072B2", linestyle="dashed", label="beta model",
+)
+limits = ax.set_xlim(0, 1)
+ax.set_xlabel("share of men in agriculture")
+ax.set_ylabel("cumulative probability")
+legend = fig.legend(loc="outside lower center", ncols=2)
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: beta-swiss-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   Two graphs that rise from 0 to 1 as the share of men in agriculture goes
+#|   from 0 to 1. The one for the 47 provinces is a set of short flat pieces,
+#|   each with a dot at its left end. The one for the beta model is a smooth
+#|   curve, and it stays close to the flat pieces everywhere,
+#|   with the largest gap about 0.08.
+# The CDF of X is flat between two shares that occur in the data.
+pieces <- swiss_provinces |>
+  dplyr::mutate(start = agriculture_percent / 100) |>
+  dplyr::count(start) |>
+  dplyr::mutate(
+    running = cumsum(n),
+    height = running / sum(n),
+    end = dplyr::lead(start, default = 1)
+  )
+first_jump <- min(pieces$start)
+first_piece <- tibble::tibble(
+  start = 0,
+  height = 0,
+  end = first_jump
+)
+all_pieces <- dplyr::bind_rows(first_piece, pieces)
+share_grid <- 0:200 / 200
+model_height <- pbeta(
+  share_grid,
+  farm_beta$first_shape,
+  farm_beta$second_shape
+)
+model_curve <- tibble::tibble(
+  share = share_grid,
+  height = model_height
+)
+curve_colors <- c(
+  "47 provinces" = "#D55E00",
+  "beta model" = "#0072B2"
+)
+share_label <- "share of men in agriculture"
+cumulative_label <- "cumulative probability"
+
+pieces |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = start,
+    y = height,
+    color = "47 provinces"
+  ) +
+  ggplot2::geom_segment(
+    data = all_pieces,
+    ggplot2::aes(
+      xend = end,
+      yend = height
+    )
+  ) +
+  ggplot2::geom_point(size = 1) +
+  ggplot2::geom_line(
+    data = model_curve,
+    ggplot2::aes(
+      x = share,
+      color = "beta model"
+    ),
+    linetype = "dashed"
+  ) +
+  ggplot2::scale_color_manual(
+    name = NULL,
+    values = curve_colors
+  ) +
+  ggplot2::xlab(share_label) +
+  ggplot2::ylab(cumulative_label) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
+
+The [CDF](#def-cdf) of the share of men in agriculture for the provinces,
+and the CDF of the beta model.
+
+:::
+
+:::

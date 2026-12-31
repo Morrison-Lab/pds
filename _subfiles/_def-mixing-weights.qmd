@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: p and w are the letters of the mixture definition -->
+:::{#def-mixing-weights}
+#### Mixing weights
+
+Let ${\p_{\text{mix}}}$ be the [mixture](#def-mixture) of ${\p_1}, \ldots, {\p_K}$ that uses the numbers $w_1, \ldots, w_K$.
+The **mixing weights** of ${\p_{\text{mix}}}$ are these numbers,
+which multiply its [components](#def-mixture-component):
+
+$$
+\text{mixing weights of } {\p_{\text{mix}}} \eqdef \paren{w_1, \ldots, w_K}.
+$$ {#eq-def-mixing-weights}
+
+:::

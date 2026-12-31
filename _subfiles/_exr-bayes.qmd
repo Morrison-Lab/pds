@@ -1,12 +1,12 @@
 ::: {#exr-bayes}
 
 #### Turn a conditional around
+<!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of conditional probability -->
 
-@def-conditional-prob defines $\Pr(A \mid B)$ in terms of $\Pr(A \cap B)$.
-Write the same definition with $A$ and $B$ swapped,
-then eliminate $\Pr(A \cap B)$ between the two.
+Let $A$ and $B$ be [events](#def-event) that both have a positive [probability](#def-probability).
+@def-conditional-prob writes $\condPr{A}{B}$ with the probability $\Pr(A \cap B)$.
+The [conditional probability](#def-conditional-prob) $\condPr{B}{A}$ contains it too.
 
-Your result should express $\Pr(A \mid B)$ using $\Pr(B \mid A)$, $\Pr(A)$ and
-$\Pr(B)$, and none of them jointly.
+Express $\condPr{A}{B}$ with only $\condPr{B}{A}$, $\Pr(A)$, and $\Pr(B)$.
 
 :::

@@ -1,0 +1,73 @@
+:::{#exm-prior-posterior}
+#### The probability of disease before and after a test
+<!-- check-literal-math-letters: ignore-file: D is the event that a person has the disease, as in the example of the medical test -->
+
+In @exm-bayes, the [event](#def-event) $D$ is that a person has the disease,
+and a positive or a negative test is the evidence.
+The [prior probability](#def-prior-probability) of the disease is its prevalence, $\Pr(D) = 0.07$.
+The [posterior probability](#def-posterior-probability) depends on the test.
+After a positive test, it is $\condPr{D}{\posclass} \approx 0.88$.
+After a negative test, it is:
+
+$$
+\ba
+\condPr{D}{\negclass}
+&= \frac{\condPr{\negclass}{D} \cd \Pr(D)}{\Pr(\negclass)}
+&& \text{(Bayes' theorem)} \\
+&= \frac{\paren{1 - 0.99} \cd 0.07}{1 - 0.0786}
+&& \text{(substitute)} \\
+&= \frac{0.0007}{0.9214}
+&& \text{(simplify)} \\
+&\approx 0.0008
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-prior-posterior}
+
+A positive test raises the [probability](#def-probability) of the disease from 7% to about 88%,
+and a negative test reduces it to less than 0.1%.
+@fig-prior-posterior compares the three probabilities.
+
+:::{#fig-prior-posterior}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Bar chart of the probability of the disease.
+#|   The bar before the test reaches 0.07,
+#|   the bar after a positive test reaches 0.88,
+#|   and the bar after a negative test is too short to see, at 0.0008.
+sick_positive <- 0.99 * 0.07
+sick_negative <- 0.01 * 0.07
+healthy_positive <- 0.01 * 0.93
+healthy_negative <- 0.99 * 0.93
+after_positive <- sick_positive / (sick_positive + healthy_positive)
+after_negative <- sick_negative / (sick_negative + healthy_negative)
+disease_probs <- tibble::tribble(
+  ~Evidence, ~`Probability of the disease`,
+  "None (prior)", 0.07,
+  "Positive test (posterior)", after_positive,
+  "Negative test (posterior)", after_negative
+)
+disease_probs <- dplyr::mutate(
+  disease_probs,
+  Evidence = factor(Evidence, levels = Evidence),
+  label = signif(`Probability of the disease`, 2)
+)
+disease_probs |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = Evidence,
+    y = `Probability of the disease`,
+    label = label
+  ) +
+  ggplot2::geom_col() +
+  ggplot2::geom_text(vjust = -0.5) +
+  ggplot2::ylim(0, 1) +
+  ggplot2::theme_bw()
+```
+
+[Prior probability](#def-prior-probability) and [posterior probabilities](#def-posterior-probability) of the disease in @exm-bayes.
+
+:::
+
+:::

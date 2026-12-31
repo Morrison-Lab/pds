@@ -14,7 +14,7 @@ The two [squared Mahalanobis distances](@lads:def-mahalanobis-squared) are $\mah
 
 $$
 \ba
-2 \bform{\concmat}{\vecf{d}}{(\vx - \vecf{\mean}_1)} + \qform{\concmat}{\vecf{d}}
+2 \bform{\concmat}{\vecf{d}}{\devof{\vx}{\vecf{\mean}_1}} + \qform{\concmat}{\vecf{d}}
 &= 2 \cd 1 + 2
 && \text{(multiply the matrices)} \\
 &= 4

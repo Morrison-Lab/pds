@@ -3,7 +3,7 @@
 
 Random variables $\dsn{Y}$ are **conditionally independent and identically distributed**
 given $\dsn{X}$
-(shorthand: "$Y_i \mid X_i\ \ciid$" or just "$Y_i \mid X_i\ \iid$")
+(shorthand: "$Y_i \given X_i\ \ciid$" or "$Y_i \given X_i\ \iid$")
 if:
 
 - $\dsn{Y}$ are [conditionally independent](#def-cind) given $(\Xin)$,
@@ -20,7 +20,7 @@ $$
 $$ {#eq-def-ciid}
 
 When $\Xin$ are [continuous](#def-continuous-rv), the equation applies at all values with $\p(\Xxin) > 0$,
-with its left side computed from [densities](#def-pdf), as in @def-cident.
+with its left side computed from the [conditional distribution](#def-cond-distribution) of $(\dsn{Y})$ given $\Xxin$.
 
 :::
 

@@ -1,5 +1,7 @@
 :::{#thm-mvn-conditional}
-#### The conditional distribution of a block of a multivariate Gaussian vector
+#### A block of a multivariate Gaussian vector is multivariate Gaussian given the other block
+
+<!-- check-literal-math-letters: ignore-file: S is a block's variance matrix given the other block, c is a shift of its mean, and k and m are block sizes -->
 
 Let $\vX$ have the [multivariate normal distribution](#def-mvn) $\Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
 cut into $\vX = \begin{bmatrix} \vX_1 \\ \vX_2 \end{bmatrix}$
@@ -17,14 +19,16 @@ $$
 $$
 
 Let $\matr{S} = \matr{\covmat}_{22} - \matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}\matr{\covmat}_{12}$.
-Then, given $\vX_1 = \vx_1$,
+Then, given the value of the first [block](@lads:def-block-matrix),
+the second block has a [multivariate Gaussian distribution](#def-mvn):
 
 $$
-\vX_2 \mid \vX_1 = \vx_1
+\vX_2 \given \vX_1 = \vx_1
 \sim \Normal_m\paren{
-\vecf{\mean}_2 + \matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}(\vx_1 - \vecf{\mean}_1),
-\matr{S}}.
-$$
+\vecf{\mean}_2 + \matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}\devof{\vx_1}{\vecf{\mean}_1},
+\matr{S}},
+\quad \all \vx_1 \in \reals^k.
+$$ {#eq-mvn-conditional}
 
 :::
 
@@ -80,10 +84,8 @@ times
 
 $$
 \ef{-\frac{1}{2}
-\tp{\paren{\vx_2 - \paren{\vecf{\mean}_2 + \vecf{c}}}}
-\inv{\matr{S}}
-\paren{\vx_2 - \paren{\vecf{\mean}_2 + \vecf{c}}}},
-$$
+\qform{\inv{\matr{S}}}{\devof{\vx_2}{\paren{\vecf{\mean}_2 + \vecf{c}}}}},
+$$ {#eq-mvn-conditional-kernel}
 
 which has the form of the $\Normal_m\paren{\vecf{\mean}_2 + \vecf{c}, \matr{S}}$ [density](random-variables.qmd#def-pdf).
 A conditional density integrates to 1,

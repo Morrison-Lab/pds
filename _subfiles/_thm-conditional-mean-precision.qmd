@@ -1,6 +1,8 @@
 :::{#thm-conditional-mean-precision}
 #### The conditional mean of one element is linear in the others, with coefficients from the concentration matrix
 
+<!-- check-literal-math-letters: ignore-file: i and j number the elements of the vector, and S is a block's variance matrix given the other block -->
+
 Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ be a [Gaussian](multivariate-gaussian.qmd#def-mvn) vector with at least two elements ($p \ge 2$),
 let $\vX_{-i}$ be $\vX$ without its $i$th element,
 and let $\vx_{-i}$ be a fixed value of $\vX_{-i}$.
@@ -27,10 +29,10 @@ By @thm-mvn-conditional,
 the [conditional mean](#def-cond-expectation-function) and [conditional variance](#def-cond-variance) of $X_i$ given $\vX_{-i} = \vx_{-i}$ are
 
 $$
-\mean_i + \matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}\paren{\vx_{-i} - \vecf{\mean}_{-i}}
+\mean_i + \matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}\devof{\vx_{-i}}{\vecf{\mean}_{-i}}
 \quad \text{and} \quad
 \matr{S}.
-$$
+$$ {#eq-thm-conditional-mean-precision-blocks}
 
 By @thm-precision-matrix-inverse, $\concmat(\vX) = \inv{\matr{\covmat}}$,
 and by [the inverse of a positive definite block matrix](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-block-inverse),

@@ -1,23 +1,79 @@
 :::{#exm-law-conditional-prob}
 #### Applying the law of conditional probability
+<!-- check-literal-math-letters: ignore-file: E and L are events, named for exercise and low blood pressure -->
 
-Suppose 30% of adults exercise regularly ($\Pr(E) = 0.30$),
-and among adults who exercise regularly,
-60% have low blood pressure ($\Pr(L \mid E) = 0.60$).
+Suppose 30% of adults exercise regularly,
+and 60% of the adults who exercise regularly have low blood pressure.
+Choose an adult [at random](#def-random-choice).
+Let $E$ be the [event](#def-event) that this adult exercises regularly,
+and let $L$ be the event that this adult has low blood pressure.
+The two given [probabilities](#def-probability) are:
 
-Then, by @thm-law-conditional-prob,
-the probability that a randomly selected adult both exercises
-regularly and has low blood pressure is:
+$$\Pr(E) = 0.30, \qquad \condPr{L}{E} = 0.60$$ {#eq-exm-law-conditional-prob-given}
+
+[The probability of an intersection is a conditional probability times a probability](#thm-law-conditional-prob),
+so the probability that this adult both exercises regularly and has low blood pressure is:
 
 $$
 \ba
-\Pr(L \cap E) &= \Pr(L \mid E) \cd \Pr(E)
+\Pr(L \cap E) &= \condPr{L}{E} \cd \Pr(E)
 && \text{(law of conditional probability)} \\
 &= 0.60 \cd 0.30
-&& \text{(substitute the given values)} \\
+&& \text{(substitute)} \\
 &= 0.18
 && \text{(multiply)}
 \ea
-$$
+$$ {#eq-exm-law-conditional-prob}
+
+@fig-law-conditional-prob draws this product as an area.
+
+:::{#fig-law-conditional-prob}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   A unit square that stands for all adults.
+#|   A strip on the left, 0.3 wide and as high as the square,
+#|   stands for the adults who exercise regularly.
+#|   The lower 0.6 of this strip, with area 0.18,
+#|   stands for those who also have low blood pressure.
+prob_exercise <- 0.30
+prob_low_given_exercise <- 0.60
+adults <- tibble::tribble(
+  ~Adults, ~width, ~height,
+  "All", 1, 1,
+  "Exercise regularly", prob_exercise, 1,
+  "Exercise and low blood pressure", prob_exercise, prob_low_given_exercise
+)
+adults <- dplyr::mutate(
+  adults,
+  Adults = factor(Adults, levels = Adults),
+  `Fraction of all adults` = width / 2,
+  `Fraction of the people in the strip` = height / 2
+)
+adults |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `Fraction of all adults`,
+    y = `Fraction of the people in the strip`,
+    width = width,
+    height = height,
+    fill = Adults
+  ) +
+  ggplot2::geom_tile(color = "black") +
+  ggplot2::scale_fill_grey(
+    start = 0.95,
+    end = 0.4
+  ) +
+  ggplot2::coord_equal() +
+  ggplot2::theme_bw()
+```
+
+All adults together have area 1.
+The medium and dark parts together are the adults who exercise regularly.
+The dark rectangle is $0.30$ wide and $0.60$ high,
+so its area is the [probability](#def-probability) $0.18$ of both [events](#def-event).
+
+:::
 
 :::

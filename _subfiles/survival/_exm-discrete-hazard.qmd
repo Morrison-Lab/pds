@@ -1,0 +1,28 @@
+:::{#exm-discrete-hazard}
+#### Rolling until the first six
+
+Roll a fair die repeatedly,
+and let $T$ be the number of the roll that first shows a six.
+Then $T \ge t$ exactly when the first $t - 1$ rolls are not sixes,
+which has probability $(5/6)^{t-1}$,
+and $T = t$ when, in addition, roll $t$ is a six.
+So, for each $t = 1, 2, \ldots$:
+
+$$
+\ba
+\Pr(T = t \mid T \ge t)
+&= \frac{\Pr(T = t,\, T \ge t)}{\Pr(T \ge t)}
+&& \text{(definition of conditional probability)} \\
+&= \frac{\Pr(T = t)}{\Pr(T \ge t)}
+&& \text{(} T = t \text{ implies } T \ge t \text{)} \\
+&= \frac{(5/6)^{t-1} \cd (1/6)}{(5/6)^{t-1}}
+&& \text{(rolls are independent)} \\
+&= \frac{1}{6}
+&& \text{(cancel)}
+\ea
+$$
+
+The discrete-time hazard is the same at every roll:
+having gone without a six so far does not change the chance of a six on the next roll.
+
+:::

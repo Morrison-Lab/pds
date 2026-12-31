@@ -48,7 +48,9 @@
 
 {{< include /pds/_subfiles/_def-poisson.qmd >}}
 
-{{< include /pds/_subfiles/_rem-poisson-notes.qmd >}}
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/_exm-poisson-shapes.qmd >}}
 
 {{< slidebreak >}}
 
@@ -66,74 +68,9 @@
 
 {{< include /pds/_subfiles/_exm-cdf-pois.qmd >}}
 
-{{< include /pds/_subfiles/_rem-cdf-pois-notes.qmd >}}
-
 {{< slidebreak >}}
 
-```{r}
-#| label: fig-pois-pmf
-#| fig-cap: "Poisson PMFs, by mean parameter $\\mu$"
-#| fig-alt: >-
-#|   Six panels, one for each mean 0.5, 1, 2, 5, 10 and 20, each with
-#|   vertical segments giving the probability of each count x from 0 to 30.
-#|   For small means the mass sits at the lowest counts; as the mean grows,
-#|   the peak moves right and the distribution spreads out and flattens.
-#| code-fold: true
-
-pois_dists <-
-  dplyr::tibble(mu = c(0.5, 1, 2, 5, 10, 20)) |>
-  dplyr::reframe(.by = mu, x = 0:30) |>
-  dplyr::mutate(
-    `P(X = x)` = dpois(x, lambda = mu),
-    `P(X <= x)` = ppois(x, lambda = mu),
-    mu = factor(mu)
-  )
-
-plot0 <-
-  pois_dists |>
-  ggplot2::ggplot(
-    ggplot2::aes(
-      x = x,
-      y = `P(X = x)`,
-      fill = mu,
-      col = mu
-    )
-  ) +
-  ggplot2::theme(legend.position = "bottom") +
-  ggplot2::labs(
-    fill = latex2exp::TeX("$\\mu$"),
-    col = latex2exp::TeX("$\\mu$"),
-    y = latex2exp::TeX("$\\Pr_{\\mu}(X = x)$")
-  )
-
-plot1 <-
-  plot0 +
-  ggplot2::geom_segment(yend = 0) +
-  ggplot2::facet_wrap(~mu)
-
-print(plot1)
-```
-
-{{< slidebreak >}}
-
-```{r}
-#| label: fig-pois-cdfs
-#| fig-cap: "Poisson CDFs"
-#| fig-alt: >-
-#|   Six step functions on one set of axes, one for each mean 0.5, 1, 2, 5,
-#|   10 and 20, each rising to 1 as x goes from 0 to 30. The larger the
-#|   mean, the lower its step function starts at x = 0 and the farther right
-#|   and more gradually it rises.
-#| code-fold: true
-
-plot2 <-
-  plot0 +
-  ggplot2::geom_step(alpha = 0.75) +
-  ggplot2::aes(y = `P(X <= x)`) +
-  ggplot2::labs(y = latex2exp::TeX("$\\Pr_{\\mu}(X \\leq x)$"))
-
-print(plot2)
-```
+{{< include /pds/_subfiles/_exm-poisson-cdfs.qmd >}}
 
 {{< slidebreak >}}
 
@@ -262,6 +199,8 @@ print(plot2)
 # The Laplace distribution {#sec-laplace}
 
 {{< include /pds/_subfiles/_def-laplace.qmd >}}
+
+{{< include /pds/_subfiles/_rem-laplace.qmd >}}
 
 {{< slidebreak >}}
 
