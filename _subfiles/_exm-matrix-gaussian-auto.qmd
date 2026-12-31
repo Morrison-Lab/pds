@@ -1,0 +1,197 @@
+:::{#exm-matrix-gaussian-auto}
+#### Fuel economy and weight of 199 cars as one draw of a matrix Gaussian matrix
+
+The Auto data of the [car model](#exm-random-experiment) example hold 199 models with four cylinders, made from 1970 to 1982.
+Let $\rmat$ be the $199 \times 2$ [matrix](@lads:def-matrix) with one [row](@lads:def-matrix-row) for each of these models:
+the first [column](@lads:def-matrix-column) holds the [natural logarithm](@mds:def-natural-log) of its miles per gallon,
+and the second holds the natural logarithm of its weight in pounds.
+Treat $\rmat$ as one draw of $\Rmat \sim \dMNf{\meanmat, \idmat_{199}, \colcov}$,
+where every row of $\meanmat$ is the same [vector](@lads:def-column-vector) $\tp{\vecf{\mean}}$.
+The code estimates $\vecf{\mean}$ by the [averages](@lads:def-mean) of the two columns,
+and $\colcov$ by their sample [covariance matrix](#def-cov-vec-x), with divisor 198:
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import numpy as np
+import pandas as pd
+
+auto = pd.read_csv("data/auto.csv")
+four = auto[auto["cylinders"] == 4]
+columns = ["mpg", "weight"]
+log_cars = np.log(four[columns])
+mean_row = log_cars.mean()
+col_cov = log_cars.cov()
+print(mean_row.round(3).to_string())
+print(col_cov.round(3).to_string())
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+four <- dplyr::filter(auto, cylinders == 4)
+log_cars <- four |>
+  dplyr::select(mpg, weight) |>
+  log()
+mean_row <- colMeans(log_cars)
+col_cov <- cov(log_cars)
+round(mean_row, 3)
+round(col_cov, 3)
+```
+
+:::
+
+```{r}
+#| include: false
+# Both languages agree, and the prose names the counts and the years.
+python_mean <- as.numeric(reticulate::py$mean_row)
+python_cov <- as.matrix(reticulate::py$col_cov)
+mean_gap <- abs(mean_row - python_mean)
+cov_gap <- abs(col_cov - python_cov)
+stopifnot(
+  mean_gap < 1e-10,
+  cov_gap < 1e-10,
+  nrow(four) == 199,
+  range(four$year) == c(70, 82)
+)
+mean_text <- round(mean_row, 2)
+cov_text <- round(col_cov, 3)
+year_means <- four |>
+  dplyr::group_by(year) |>
+  dplyr::summarize(mean_log_mpg = mean(log(mpg)))
+first_year <- dplyr::filter(year_means, year == 70)
+last_year <- dplyr::filter(year_means, year == 82)
+```
+
+The estimates are, after rounding:
+
+$$
+\ba
+\est{\vecf{\mean}} &= \pmat{`{r} mean_text[["mpg"]]` \\ `{r} mean_text[["weight"]]`} \\
+\est{\colcov} &= \pmat{
+`{r} cov_text[1, 1]` & `{r} cov_text[1, 2]` \\
+`{r} cov_text[2, 1]` & `{r} cov_text[2, 2]`
+}
+\ea
+$$ {#eq-matrix-gaussian-auto-estimates}
+
+A draw from the model with these estimates is
+[199 independent rows](#thm-matrix-gaussian-indpt-rows),
+each from $\Normal_2\paren{\est{\vecf{\mean}}, \est{\colcov}}$.
+@fig-matrix-gaussian-auto shows such a draw beside the data.
+The two clouds have a similar center, spread, and downward tilt:
+heavier cars go fewer miles on a gallon.
+
+::: {#fig-matrix-gaussian-auto}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: matrix-gaussian-auto-py
+#| code-fold: true
+#| code-summary: "Code: plot the data beside one draw of the model"
+#| fig-width: 7
+#| fig-height: 3.6
+#| fig-alt: >-
+#|   Two scatter plots of 199 points, with the same axes.
+#|   The left one shows the four-cylinder cars,
+#|   and the right one shows one draw of the model.
+#|   Both clouds tilt downward, and they cover about the same region.
+import matplotlib.pyplot as plt
+
+generator = np.random.default_rng(2320)
+n_cars = len(log_cars)
+fitted_draw = generator.multivariate_normal(
+    mean_row,
+    col_cov,
+    size=n_cars,
+)
+panels = [
+    ("the 199 cars", log_cars.to_numpy()),
+    ("one draw of the model", fitted_draw),
+]
+fig, axes = plt.subplots(
+    1,
+    2,
+    figsize=(7, 3.6),
+    sharex=True,
+    sharey=True,
+    layout="constrained",
+)
+for ax, (name, rows) in zip(axes, panels, strict=True):
+    points = ax.scatter(rows[:, 1], rows[:, 0], s=12, alpha=0.5)
+    title = ax.set_title(name)
+    label = ax.set_xlabel("log of weight in pounds")
+label = axes[0].set_ylabel("log of miles per gallon")
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: matrix-gaussian-auto-r
+#| code-fold: true
+#| code-summary: "Code: plot the data beside one draw of the model"
+#| fig-width: 7
+#| fig-height: 3.6
+#| fig-alt: >-
+#|   Two scatter plots of 199 points, with the same axes.
+#|   The left one shows the four-cylinder cars,
+#|   and the right one shows one draw of the model.
+#|   Both clouds tilt downward, and they cover about the same region.
+set.seed(2320)
+n_cars <- nrow(log_cars)
+std_normals <- rnorm(2 * n_cars)
+std_rows <- matrix(std_normals, ncol = 2)
+centered_draw <- std_rows %*% chol(col_cov)
+fitted_matrix <- sweep(centered_draw, 2, mean_row, FUN = "+")
+fitted_draw <- tibble::as_tibble(fitted_matrix)
+panel_names <- c("the 199 cars", "one draw of the model")
+both_clouds <- dplyr::bind_rows(
+  log_cars,
+  fitted_draw
+) |>
+  dplyr::mutate(
+    panel = rep(panel_names, each = n_cars),
+    panel = factor(panel, levels = panel_names)
+  )
+weight_label <- "log of weight in pounds"
+mpg_label <- "log of miles per gallon"
+
+both_clouds |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = weight,
+    y = mpg
+  ) +
+  ggplot2::geom_point(
+    alpha = 0.5,
+    color = "#0072B2"
+  ) +
+  ggplot2::facet_wrap(ggplot2::vars(panel)) +
+  ggplot2::xlab(weight_label) +
+  ggplot2::ylab(mpg_label) +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+The 199 four-cylinder cars of the Auto data,
+beside one draw from the [matrix Gaussian](#def-matrix-gaussian) model with the estimates in @eq-matrix-gaussian-auto-estimates.
+
+:::
+
+The model gives every row the same [mean](#def-expectation).
+In the data, the average of the first column rises
+from `{r} round(first_year$mean_log_mpg, 2)` for the cars of 1970
+to `{r} round(last_year$mean_log_mpg, 2)` for the cars of 1982.
+A model with a different row of $\meanmat$ for each year would describe that trend too.
+
+:::

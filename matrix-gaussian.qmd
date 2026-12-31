@@ -1,5 +1,7 @@
 ---
 title: "The matrix Gaussian distribution"
+resources:
+  - data/auto.csv
 format:
   html: default
   revealjs:
@@ -11,6 +13,12 @@ format:
 ---
 
 {{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+python_packages <- c("numpy", "pandas", "matplotlib")
+reticulate::py_require(python_packages)
+```
 
 # Definition {#sec-matrix-gaussian}
 
@@ -35,6 +43,10 @@ format:
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_exm-matrix-gaussian-indpt-rows.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-matrix-gaussian-auto.qmd >}}
 
 # Vectorization {#sec-matrix-gaussian-vec}
 
