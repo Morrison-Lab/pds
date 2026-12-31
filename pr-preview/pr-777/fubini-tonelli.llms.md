@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:42:40 (PST)
+Last modified: 2026-12-31 10:05:32 (PST)
 
 # 1 Exchanging the order of integration
 
@@ -170,7 +170,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 >
 >   $f_{X,Y}(x,y) = \mathbb{P}(X = x,\, Y = y)$ is the joint probability mass function (PMF), and $\int_{\mathcal{R}(X)} g(x)\,d\mu_X(x) = \sum_{x \in \mathcal{R}(X)} g(x)$.
 >
-> - **Mixed** (one continuous, one discrete): one reference measure is Lebesgue and the other is counting; $f_{X,Y}$ is the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass), $f_{X,Y}(x,y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$ (or $\mathbb{P}(X = x \mid Y = y)\,f_Y(y)$ if $X$ is discrete and $Y$ continuous), and the iterated integrals combine an ordinary integral with a sum. The conditional densities/PMFs here are defined the same way as in [the mixed case](conditional-expectation.llms.md#def-cond-mixed), conditioning on $Y$ instead of $X$.
+> - **Mixed** (one continuous, one discrete): one reference measure is Lebesgue and the other is counting; $f_{X,Y}$ is the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass), $f_{X,Y}(x,y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$ (or $\mathbb{P}(X = x \mid Y = y)\,f_Y(y)$ if $X$ is discrete and $Y$ continuous), and the iterated integrals combine an ordinary integral with a sum. The [conditional density](conditional-expectation.llms.md#def-cond-mixed) and the [conditional mass function](conditional-expectation.llms.md#def-cond-mixed-pmf) here are the mixed cases, with the roles of $X$ and $Y$ exchanged.
 
 > **NOTE:**
 >
@@ -350,78 +350,38 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Law of iterated expectations)**
+> **Theorem 2 (Law of iterated expectations: the mean of a conditional expectation is the mean)** Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Each is [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv). Let ${\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}$ be their [joint PMF](joint-conditional.llms.md#def-joint-pmf), [joint density](joint-conditional.llms.md#def-joint-pdf), or [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass). Let the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|Y\right|\mathclose{}$ be less than infinity. Then the mean of the [conditional expectation of](conditional-expectation.llms.md#def-cond-expectation-rv) $Y$ given $X$ is the mean of $Y$:
 >
-> For any two random variables $X$ and $Y$ with ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$:
->
-> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}$$
+> $${\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> \tag{2}$$
 
 > **NOTE:**
 >
-> *Proof*. **Discrete case.** When $X$ and $Y$ are discrete, applying [the formula for a discrete expectation](expectation.llms.md#cor-expectation-discrete) to ${\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}$ and then the [law of total probability](probability-basics.llms.md#thm-total-prob-conditional) applied to the countable partition $\{X = x : x \in \mathcal{R}(X)\}$:
+> *Proof*. In every case, ${\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}$ is a [density with respect to a measure](random-variables.llms.md#def-density-measure), the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure) $\mu\otimes \nu$. The [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ belongs to $X$. It is [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) if $X$ is [discrete](random-variables.llms.md#def-discrete-rv), and it is [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) if $X$ is [continuous](random-variables.llms.md#def-continuous-rv). The measure $\nu$ belongs to $Y$ and follows the same rule. An [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) against counting measure is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation).
+>
+> **Values of** $X$ that matter. Let $S$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of values $x$ where ${\mathbb{p}\mathopen{}\left(X=x\right)\mathclose{}}$ is positive and less than infinity, which are the values where [Definition: Conditional density with respect to a measure](joint-conditional.llms.md#def-cond-density) defines the [conditional density](joint-conditional.llms.md#def-cond-density) of $Y$. The values outside $S$ add nothing to the integrals over $x$:
+>
+> - Where ${\mathbb{p}\mathopen{}\left(X=x\right)\mathclose{}} = 0$, the integral of ${\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}$ over $y$ is $0$, so ${\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}} = 0$ for [almost every](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) $y$.
+> - The values with ${\mathbb{p}\mathopen{}\left(X=x\right)\mathclose{}} = \infty$ have [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero) $0$, because the integral of ${\mathbb{p}\mathopen{}\left(X=x\right)\mathclose{}}$ is $1$.
+>
+> By [Corollary 1](#cor-fubini-joint) with $h(x, y) = \mathopen{}\left|y\right|\mathclose{}$, the integral of $\mathopen{}\left|y\right|\mathclose{} \cdot{\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}$ over $y$ is less than infinity for almost every $x$. So ${{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}$ is defined for almost every $x$ in $S$.
+>
+> **The mean of** ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$. [Theorem: An integral against the conditional distribution is an integral against the conditional density](joint-conditional.llms.md#thm-cond-distribution-integral) writes ${{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}$ as an integral against the conditional density, and [Corollary 1](#cor-fubini-joint) with $h(x, y) = y$ gives the last line:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
-> &= \sum_{x \in \mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \cdot\mathbb{P}(X=x) && \text{(LOTUS for the function } x \mapsto {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \text{)}
-> \\&= \sum_{x \in \mathcal{R}(X)} \mathopen{}\left(\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y \mid X=x)\right)\mathclose{} \cdot\mathbb{P}(X=x) && \text{(conditional expectation of a discrete } Y \text{)}
-> \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\sum_{x \in \mathcal{R}(X)} \mathbb{P}(Y=y \mid X=x) \cdot\mathbb{P}(X=x) && \text{(exchange order of summation: Fubini, since } {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty \text{)}
-> \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y) && \text{(law of total probability over } X \text{)}
-> \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} && \text{(expectation of a discrete random variable)}
-> \end{aligned}
-> \tag{2}$$
->
-> **Continuous case.** When $X$ and $Y$ are continuous:
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
-> &= \int_{x \in \mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \cdot\mathbb{p}(X=x)\, dx
+> &{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}
+> \\&= \int_{S} {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}} \cdot{\mathbb{p}\mathopen{}\left(X=x\right)\mathclose{}}\, d\mu(x)
 > && \text{(LOTUS)}
-> \\&= \int_{x \in \mathcal{R}(X)} \mathopen{}\left(\int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(Y=y \mid X=x)\, dy\right)\mathclose{} \cdot\mathbb{p}(X=x)\, dx
-> && \text{(conditional expectation of a continuous } Y \text{)}
-> \\&= \int_{x \in \mathcal{R}(X)} \int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(X=x, Y=y)\, dy\, dx
-> && \text{(definition of conditional density: } \mathbb{p}(Y=y \mid X=x)\,\mathbb{p}(X=x) = \mathbb{p}(X=x, Y=y) \text{)}
-> \\&= \int_{y \in \mathcal{R}(Y)} y \cdot\mathopen{}\left(\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x, Y=y)\, dx\right)\mathclose{}\, dy
-> && \text{(Fubini's theorem, since } {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty \text{)}
-> \\&= \int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(Y=y)\, dy
-> && \text{(marginal density from a joint density)}
+> \\&= \int_{S} \mathopen{}\left(\int_{\mathcal{R}(Y)} y \cdot{{\mathbb{p}\mathopen{}\left(Y=y \mid X=x\right)\mathclose{}}}\, d\nu(y)\right)\mathclose{} \cdot{\mathbb{p}\mathopen{}\left(X=x\right)\mathclose{}}\, d\mu(x)
+> && \text{(definition)}
+> \\&= \int_{S} \int_{\mathcal{R}(Y)} y \cdot{\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}\, d\nu(y)\, d\mu(x)
+> && \text{(multiply)}
+> \\&= \int_{\mathcal{R}(X)} \int_{\mathcal{R}(Y)} y \cdot{\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}\, d\nu(y)\, d\mu(x)
+> && \text{(0 outside } S \text{)}
 > \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
-> && \text{(expectation of a continuous random variable)}
+> && \text{(Fubini)}
 > \end{aligned}
 > \tag{3}$$
->
-> **Mixed case,** $X$ discrete and $Y$ continuous. With the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) $\mathbb{p}(X = x,\, Y = y)$, [Corollary 1](#cor-fubini-joint) applies with $h(x, y) = y$, counting measure for $X$, and Lebesgue measure for $Y$; its condition (b) holds because ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$. The sum runs over the $x$ with $\mathbb{P}(X = x) > 0$, where [the definition of the mixed case](conditional-expectation.llms.md#def-cond-mixed) defines the [conditional density](joint-conditional.llms.md#def-cond-density) of $Y$ and the continuous case of [the sum-or-integral formula](conditional-expectation.llms.md#cor-cond-expectation-pmf-pdf) gives ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$:
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
-> &= \sum_{x \in \mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \cdot\mathbb{P}(X=x)
-> && \text{(LOTUS, discrete case)}
-> \\&= \sum_{x \in \mathcal{R}(X)} \mathopen{}\left(\int_{\mathcal{R}(Y)} y \cdot\mathbb{p}(Y=y \mid X=x)\,dy\right)\mathclose{} \cdot\mathbb{P}(X=x)
-> && \text{(conditional expectation of a continuous } Y \text{)}
-> \\&= \sum_{x \in \mathcal{R}(X)} \int_{\mathcal{R}(Y)} y \cdot\mathbb{p}(Y=y \mid X=x) \cdot\mathbb{P}(X=x)\,dy
-> && \text{(move the constant } \mathbb{P}(X=x) \text{ inside the integral)}
-> \\&= \sum_{x \in \mathcal{R}(X)} \int_{\mathcal{R}(Y)} y \cdot\mathbb{p}(X=x,\, Y=y)\,dy
-> && \text{(definition of the conditional density, mixed case)}
-> \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
-> && \text{(joint-distribution form of Fubini--Tonelli, with } h(x, y) = y \text{)}
-> \end{aligned}
-> \tag{4}$$
->
-> **Mixed case,** $X$ continuous and $Y$ discrete. The same steps apply with the integral and the sum swapped, over the $x$ with $\mathbb{p}(X = x) > 0$; at any other $x$, $\mathbb{p}(X = x,\, Y = y) = 0$ for every $y$, because these non-negative terms sum to $\mathbb{p}(X = x)$:
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
-> &= \int_{\mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} \cdot\mathbb{p}(X=x)\,dx
-> && \text{(LOTUS, continuous case)}
-> \\&= \int_{\mathcal{R}(X)} \mathopen{}\left(\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y \mid X=x)\right)\mathclose{} \cdot\mathbb{p}(X=x)\,dx
-> && \text{(conditional expectation of a discrete } Y \text{)}
-> \\&= \int_{\mathcal{R}(X)} \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y \mid X=x) \cdot\mathbb{p}(X=x)\,dx
-> && \text{(move the constant } \mathbb{p}(X=x) \text{ inside the sum)}
-> \\&= \int_{\mathcal{R}(X)} \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(X=x,\, Y=y)\,dx
-> && \text{(definition of the conditional PMF, mixed case)}
-> \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
-> && \text{(joint-distribution form of Fubini--Tonelli, with } h(x, y) = y \text{)}
-> \end{aligned}
-> \tag{5}$$
 
 > **NOTE:**
 >
@@ -481,50 +441,38 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > by_cyl
 > ```
 >
-> The conditional mean ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$ is the function $g(x)$ of [the conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function). Four-cylinder cars average 29.3 miles per gallon, and eight-cylinder cars average 15.0. Weighting the 5 conditional means by $\mathbb{P}(X = x)$ gives 23.446, which equals the overall average miles per gallon, 23.446, as [Theorem 2](#thm-lie) states: ${\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$.
+> The [conditional mean](conditional-expectation.llms.md#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$ at each $x$ is a value of [the conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function). Four-cylinder cars average 29.3 miles per gallon, and eight-cylinder cars average 15.0. Weighting the 5 conditional means by $\mathbb{P}(X = x)$ gives 23.446, which equals the overall average miles per gallon, 23.446, as [Equation 2](#eq-lie) states.
 
 > **NOTE:**
 >
-> **Theorem 3 (Conditional law of iterated expectations)** For random variables $X$, $Y$, and $Z$ with ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$:
+> **Theorem 3 (Conditional law of iterated expectations: conditioning on more variables first changes nothing)** Let $X$, $Y$, and $Z$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Each is [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv). Let ${\mathbb{p}\mathopen{}\left(X=x,\, Y=y,\, Z=z\right)\mathclose{}}$ be a [density](random-variables.llms.md#def-density-measure) of their [joint distribution](joint-conditional.llms.md#def-joint-distribution) with respect to a [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure), with one factor for each variable: [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) if the variable is discrete, and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) if it is continuous. Let the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|Y\right|\mathclose{}$ be less than infinity. Then the [conditional expectation of](conditional-expectation.llms.md#def-cond-expectation-general) ${{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}}$ given $Z$ is the conditional expectation of $Y$ given $Z$, with [probability](probability-basics.llms.md#def-probability) 1:
 >
-> $${\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X,Z\right]\mathclose{}} \mid Z\right]\mathclose{}}$$
+> $${{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}} \mid Z\right]\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}}}
+> \tag{4}$$
 
 > **NOTE:**
 >
-> *Proof*. Choose a value $z$ with positive [probability](probability-basics.llms.md#def-probability) ([discrete](random-variables.llms.md#def-discrete-rv) case) or positive [density](random-variables.llms.md#def-pdf) ([continuous](random-variables.llms.md#def-continuous-rv) case). Conditioning every probability on $Z = z$ gives a probability measure, and the proof of [Theorem 2](#thm-lie) goes through under it, line by line.
+> *Proof*. Choose a value $z$ where ${\mathbb{p}\mathopen{}\left(Z=z\right)\mathclose{}}$ is positive and less than infinity and ${{\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{} \mid Z=z\right]\mathclose{}}}$ is less than infinity. As in the [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) of [Theorem 2](#thm-lie), ${\mathbb{p}\mathopen{}\left(Z=z\right)\mathclose{}}$ is positive and less than infinity with [probability](probability-basics.llms.md#def-probability) 1. [Theorem 2](#thm-lie) for $\mathopen{}\left|Y\right|\mathclose{}$ and $Z$ gives ${\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{} \mid Z\right]\mathclose{}}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}}$, which is less than infinity, so $Z$ takes such a value $z$ with probability 1.
 >
-> **Discrete case.**
+> Let $X_z$ and $Y_z$ be two [random variables](random-variables.llms.md#def-random-variable) whose [joint distribution](joint-conditional.llms.md#def-joint-distribution) has the [conditional density](joint-conditional.llms.md#def-cond-density) ${{\mathbb{p}\mathopen{}\left(X=x,\, Y=y \mid Z=z\right)\mathclose{}}}$. Then $X_z$ has the [density](random-variables.llms.md#def-density-measure) ${{\mathbb{p}\mathopen{}\left(X=x \mid Z=z\right)\mathclose{}}}$. Where ${{\mathbb{p}\mathopen{}\left(X=x \mid Z=z\right)\mathclose{}}}$ is positive and less than infinity, the conditional density of $Y_z$ given $X_z = x$ is that of $Y$ given $X=x$ and $Z=z$:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X,Z\right]\mathclose{}} \mid Z=z\right]\mathclose{}}
-> &= \sum_{x \in \mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x,Z=z\right]\mathclose{}} \cdot\mathbb{P}(X=x \mid Z=z) && \text{(expectation given } Z=z \text{)}
-> \\&= \sum_{x \in \mathcal{R}(X)} \mathopen{}\left(\sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y \mid X=x,Z=z)\right)\mathclose{} \cdot\mathbb{P}(X=x \mid Z=z) && \text{(conditional expectation of a discrete } Y \text{ given } X=x,Z=z \text{)}
-> \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\sum_{x \in \mathcal{R}(X)} \mathbb{P}(Y=y \mid X=x,Z=z) \cdot\mathbb{P}(X=x \mid Z=z) && \text{(exchange order of summation)}
-> \\&= \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y=y \mid Z=z) && \text{(law of total probability given } Z=z \text{)}
-> \\&= {\mathbb{E}\mathopen{}\left[Y \mid Z=z\right]\mathclose{}} && \text{(conditional expectation of a discrete } Y \text{ given } Z=z \text{)}
+> &\frac{{{\mathbb{p}\mathopen{}\left(X=x,\, Y=y \mid Z=z\right)\mathclose{}}}}{{{\mathbb{p}\mathopen{}\left(X=x \mid Z=z\right)\mathclose{}}}}
+> \\&= \frac{{\mathbb{p}\mathopen{}\left(X=x,\, Y=y,\, Z=z\right)\mathclose{}} / {\mathbb{p}\mathopen{}\left(Z=z\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(X=x,\, Z=z\right)\mathclose{}} / {\mathbb{p}\mathopen{}\left(Z=z\right)\mathclose{}}}
+> && \text{(conditional density)}
+> \\&= \frac{{\mathbb{p}\mathopen{}\left(X=x,\, Y=y,\, Z=z\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(X=x,\, Z=z\right)\mathclose{}}}
+> && \text{(cancel } {\mathbb{p}\mathopen{}\left(Z=z\right)\mathclose{}} \text{)}
+> \\&= {{\mathbb{p}\mathopen{}\left(Y=y \mid X=x,\, Z=z\right)\mathclose{}}}
+> && \text{(conditional density)}
 > \end{aligned}
+> \tag{5}$$
+>
+> So for these two variables, the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y_z \mid X_z = x\right]\mathclose{}}}$ is ${{\mathbb{E}\mathopen{}\left[Y \mid X=x,\, Z=z\right]\mathclose{}}}$, and the [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y_z\right]\mathclose{}}$ is ${{\mathbb{E}\mathopen{}\left[Y \mid Z=z\right]\mathclose{}}}$. ${{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}}$ is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $X$ and $Z$, so [Definition: Conditional expectation of a function of](conditional-expectation.llms.md#def-cond-expectation-general) $X$ and $Y$ makes ${{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}} \mid Z=z\right]\mathclose{}}}$ the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of ${{\mathbb{E}\mathopen{}\left[Y \mid X=x,\, Z=z\right]\mathclose{}}}$ against the density ${{\mathbb{p}\mathopen{}\left(X=x \mid Z=z\right)\mathclose{}}}$ of $X_z$. This integral is ${\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y_z \mid X_z\right]\mathclose{}}}\right]\mathclose{}}$, and [Theorem 2](#thm-lie) says that it equals ${\mathbb{E}\mathopen{}\left[Y_z\right]\mathclose{}}$:
+>
+> $${{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}} \mid Z=z\right]\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y \mid Z=z\right]\mathclose{}}}
 > \tag{6}$$
 >
-> **Continuous case.**
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X,Z\right]\mathclose{}} \mid Z=z\right]\mathclose{}}
-> &= \int_{x \in \mathcal{R}(X)} {\mathbb{E}\mathopen{}\left[Y \mid X=x,Z=z\right]\mathclose{}} \cdot\mathbb{p}(X=x \mid Z=z)\, dx
-> && \text{(expectation given } Z=z \text{)}
-> \\&= \int_{x \in \mathcal{R}(X)} \mathopen{}\left(\int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(Y=y \mid X=x,Z=z)\, dy\right)\mathclose{} \cdot\mathbb{p}(X=x \mid Z=z)\, dx
-> && \text{(conditional expectation of a continuous } Y \text{ given } X=x,Z=z \text{)}
-> \\&= \int_{x \in \mathcal{R}(X)} \int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(X=x, Y=y \mid Z=z)\, dy\, dx
-> && \text{(product of conditional densities is the joint conditional density)}
-> \\&= \int_{y \in \mathcal{R}(Y)} y \cdot\mathopen{}\left(\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x, Y=y \mid Z=z)\, dx\right)\mathclose{}\, dy
-> && \text{(Fubini's theorem)}
-> \\&= \int_{y \in \mathcal{R}(Y)} y \cdot\mathbb{p}(Y=y \mid Z=z)\, dy
-> && \text{(marginalize over } x \text{)}
-> \\&= {\mathbb{E}\mathopen{}\left[Y \mid Z=z\right]\mathclose{}}
-> && \text{(conditional expectation of a continuous } Y \text{ given } Z=z \text{)}
-> \end{aligned}
-> \tag{7}$$
->
-> Since the two sides agree at every such $z$, they agree as random variables (functions of $Z$): ${\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X,Z\right]\mathclose{}} \mid Z\right]\mathclose{}}$.
+> The two sides are equal at every such $z$, so they are equal as random variables with probability 1.
 
 > **NOTE:**
 >
@@ -532,25 +480,84 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (Marginal expectation from conditional expectations)** Suppose $X$ is a binary random variable indicating treatment assignment ($X=1$ treated, $X=0$ control), with $\mathbb{P}(X=1) = 0.5$, and suppose the outcome $Y$ has conditional expectations:
+> **Example 5 (The mean of an outcome from its means in two groups)**
 >
-> $${\mathbb{E}\mathopen{}\left[Y \mid X=1\right]\mathclose{}} = 10, \quad {\mathbb{E}\mathopen{}\left[Y \mid X=0\right]\mathclose{}} = 6$$
->
-> By the law of iterated expectations ([Theorem 2](#thm-lie)):
+> Let $X$ be $1$ for a treated person and $0$ for an untreated person, with ${\mathbb{P}\mathopen{}\left(X = 1\right)\mathclose{}} = 0.5$. The [random variable](random-variables.llms.md#def-random-variable) $Y$ has these [conditional expectations](conditional-expectation.llms.md#def-cond-expectation):
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}}
-> && \text{(law of iterated expectations)}
-> \\&= {\mathbb{E}\mathopen{}\left[Y \mid X=1\right]\mathclose{}} \cdot\mathbb{P}(X=1) + {\mathbb{E}\mathopen{}\left[Y \mid X=0\right]\mathclose{}} \cdot\mathbb{P}(X=0)
-> && \text{(LOTUS over the two values of } X \text{)}
+> {{\mathbb{E}\mathopen{}\left[Y \mid X=1\right]\mathclose{}}} &= 10 \\
+> {{\mathbb{E}\mathopen{}\left[Y \mid X=0\right]\mathclose{}}} &= 6
+> \end{aligned}
+> \tag{7}$$
+>
+> The [law of iterated expectations](#thm-lie) gives the [mean](expectation.llms.md#def-expectation) of $Y$:
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}
+> && \text{(}\href{#eq-lie}{\text{Equation~2}}\text{)}
+> \\&= {{\mathbb{E}\mathopen{}\left[Y \mid X=1\right]\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(X=1\right)\mathclose{}} + {{\mathbb{E}\mathopen{}\left[Y \mid X=0\right]\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(X=0\right)\mathclose{}}
+> && \text{(LOTUS)}
 > \\&= 10 \cdot 0.5 + 6 \cdot 0.5
 > && \text{(substitute)}
 > \\&= 5 + 3
 > && \text{(multiply)}
 > \\&= 8
 > && \text{(add)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{8}$$
+
+> **NOTE:**
+>
+> **Corollary 2 (The law of iterated expectations holds for a function of** $X$ and $Y$) Let $X$ be a [random variable](random-variables.llms.md#def-random-variable), and let $Y$ be a random variable or a [random vector](random-vectors.llms.md#def-random-vector). Let $X$ and every coordinate of $Y$ be [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv). Let ${\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}$ be a [density](random-variables.llms.md#def-density-measure) of the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $X$ and $Y$ with respect to a [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure), with one factor for $X$ and one for each coordinate of $Y$: [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) for a discrete one, and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) for a continuous one. If $Y$ is a random variable, this density is the [joint PMF](joint-conditional.llms.md#def-joint-pmf), [joint density](joint-conditional.llms.md#def-joint-pdf), or [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass). Let $h$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) of $X$ and $Y$, where the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|h(X, Y)\right|\mathclose{}$ is less than infinity. Then the mean of the [conditional expectation of](conditional-expectation.llms.md#def-cond-expectation-general) $h(X, Y)$ given $X$ is the mean of $h(X, Y)$:
+>
+> $${\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[h(X, Y)\right]\mathclose{}}
+> \tag{9}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\mu$ be the factor of the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure) for $X$, and let $\nu$ be the product of the factors for the coordinates of $Y$. Then ${\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}$ is a [density with respect to a measure](random-variables.llms.md#def-density-measure), the product $\mu\otimes \nu$. The rest of this [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) uses only this [density](random-variables.llms.md#def-density-measure), the two [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure), and the [ranges](random-variables.llms.md#def-range) of $X$ and $Y$. So it holds for a [random vector](random-vectors.llms.md#def-random-vector) $Y$ as it does for a [random variable](random-variables.llms.md#def-random-variable). Let $S$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of values $x$ where ${\mathbb{p}\mathopen{}\left(X=x\right)\mathclose{}}$ is positive and less than infinity. The values outside $S$ add nothing to the [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $x$, as in the [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) of [Theorem 2](#thm-lie). By [Corollary 1](#cor-fubini-joint) with $\mathopen{}\left|h\right|\mathclose{}$ in place of $h$, ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X=x\right]\mathclose{}}}$ is defined for [almost every](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) $x$ in $S$. [Theorem: An integral against the conditional distribution is an integral against the conditional density](joint-conditional.llms.md#thm-cond-distribution-integral) writes it as an integral against the [conditional density](joint-conditional.llms.md#def-cond-density), and [Corollary 1](#cor-fubini-joint) gives the last line:
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}}\right]\mathclose{}}
+> \\&= \int_{S} {{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X=x\right]\mathclose{}}} \cdot{\mathbb{p}\mathopen{}\left(X=x\right)\mathclose{}}\, d\mu(x)
+> && \text{(LOTUS)}
+> \\&= \int_{S} \mathopen{}\left(\int_{\mathcal{R}(Y)} h(x, y) \cdot{{\mathbb{p}\mathopen{}\left(Y=y \mid X=x\right)\mathclose{}}}\, d\nu(y)\right)\mathclose{} \cdot{\mathbb{p}\mathopen{}\left(X=x\right)\mathclose{}}\, d\mu(x)
+> && \text{(expand)}
+> \\&= \int_{S} \int_{\mathcal{R}(Y)} h(x, y) \cdot{\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}\, d\nu(y)\, d\mu(x)
+> && \text{(multiply)}
+> \\&= {\mathbb{E}\mathopen{}\left[h(X, Y)\right]\mathclose{}}
+> && \text{(Fubini)}
+> \end{aligned}
+> \tag{10}$$
+
+> **NOTE:**
+>
+> **Example 6 (The mean of a product from its means in two groups)**
+>
+> In [Example 5](#exm-lie), take the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $h(X, Y) = X \cdot Y$. The product $X \cdot Y$ is $Y$ for a treated person and $0$ for an untreated person. Its [conditional expectations](conditional-expectation.llms.md#def-cond-expectation-general) are:
+>
+> $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[X \cdot Y \mid X=1\right]\mathclose{}}} &= 10 \\
+> {{\mathbb{E}\mathopen{}\left[X \cdot Y \mid X=0\right]\mathclose{}}} &= 0
+> \end{aligned}
+> \tag{11}$$
+>
+> [Corollary 2](#cor-lie-function) gives the [mean](expectation.llms.md#def-expectation) of the product:
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[X \cdot Y\right]\mathclose{}}
+> \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[X \cdot Y \mid X\right]\mathclose{}}}\right]\mathclose{}}
+> && \text{(}\href{#eq-lie-function}{\text{Equation~9}}\text{)}
+> \\&= {{\mathbb{E}\mathopen{}\left[X \cdot Y \mid X=1\right]\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(X=1\right)\mathclose{}}
+> \\&\quad + {{\mathbb{E}\mathopen{}\left[X \cdot Y \mid X=0\right]\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(X=0\right)\mathclose{}}
+> && \text{(LOTUS)}
+> \\&= 10 \cdot 0.5 + 0 \cdot 0.5
+> && \text{(substitute)}
+> \\&= 5
+> && \text{(multiply and add)}
+> \end{aligned}
+> \tag{12}$$
 
 > **NOTE:**
 >
@@ -854,7 +861,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > &= \int_{t=0}^{\infty}\mathbb{S}(t)\,dt
 > && \text{(definition of the survival function)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{13}$$
 >
 > Every step also holds when $\int_{u=0}^{\infty} u\,\mathbb{f}(u)\,du$ is infinite, because Tonelli’s theorem needs only a non-negative integrand; so $\int_{t=0}^{\infty} \mathbb{S}(t)\,dt$ is finite exactly when ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ is defined.
 >
@@ -862,7 +869,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Mean of an exponential random variable via survival function)** Let $T$ be [exponential](random-variables.llms.md#def-exponential) with rate ${\lambda}> 0$, so $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, as computed on the [random variables page](survival-hazard.llms.md#exm-exp-survfn). By [Theorem 4](#thm-surv-mean):
+> **Example 7 (Mean of an exponential random variable via survival function)** Let $T$ be [exponential](random-variables.llms.md#def-exponential) with rate ${\lambda}> 0$, so $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, as computed on the [random variables page](survival-hazard.llms.md#exm-exp-survfn). By [Theorem 4](#thm-surv-mean):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}

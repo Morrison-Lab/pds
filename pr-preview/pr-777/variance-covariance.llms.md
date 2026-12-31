@@ -14,15 +14,44 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:42:40 (PST)
+Last modified: 2026-12-31 10:05:32 (PST)
 
 # 1 Deviation, error, and noise
 
 > **NOTE:**
 >
-> **Definition 1 (Deviation)** A **deviation** is the difference between a value and a reference value. For any quantity $z$ and reference value $r$, the deviation of $z$ from $r$ is:
+> **Definition 1 (Discrepancy)**
 >
-> $$z - r$$
+> Let $z$ and $r$ be [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), where $r$ is a reference value. The **discrepancy** of $z$ from $r$ is the [signed difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) of $z$ from $r$ [\[1\]](#ref-wiktionary_discrepancy):
+>
+> $$\text{discrepancy of } z \text{ from } r \stackrel{\text{def}}{=}z - r.
+> \tag{1}$$
+
+> **NOTE:**
+>
+> **Example 1 (Discrepancy of a birth weight from a reference weight)**
+>
+> A newborn weighs 3,200 g, and the reference weight is 3,500 g. The [discrepancy](#def-discrepancy) of the newborn’s weight from the reference weight is:
+>
+> $$\begin{aligned}
+> \text{discrepancy of } 3200 \text{ from } 3500
+> &= 3200 - 3500
+> && \text{(}\href{#eq-def-discrepancy}{\text{Equation~1}}\text{)}
+> \\&= -300 \text{ g}
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{2}$$
+
+> **NOTE:**
+>
+> **Definition 2 (Deviation)**
+>
+> Let $c$ be the center of a group of values or of a [distribution](random-variables.llms.md#def-distribution), such as its [mean](expectation.llms.md#def-expectation) or its median, the [quantile](cumulative-distributions.llms.md#def-quantile-function) at $1/2$. The **deviation** of a value $z$ from the center $c$ is the [discrepancy](#def-discrepancy) of $z$ from $c$ [\[2\]](#ref-wiktionary_deviation):
+>
+> $$\text{deviation of } z \text{ from } c \stackrel{\text{def}}{=}z - c.
+> \tag{3}$$
+>
+> When the text names no center, the center is the mean.
 
 > **NOTE:**
 >
@@ -32,11 +61,80 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Deviation from a reference weight)** A newborn weighing 3,200 g deviates from a reference weight of 3,500 g by $3200 - 3500 = -300$ g.
+> **Example 2 (Deviations of a travel time from the mean and from the median)** Three trips took 10, 12, and 20 minutes. Their [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) is $14$ minutes. Their median is the middle time, $12$ minutes. The [deviation](#def-deviation) of the longest trip from the mean is:
+>
+> $$\begin{aligned}
+> \text{deviation of } 20 \text{ from } 14
+> &= 20 - 14
+> && \text{(}\href{#eq-def-deviation}{\text{Equation~3}}\text{)}
+> \\&= 6 \text{ minutes}
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{4}$$
+>
+> The deviation of the longest trip from the median is:
+>
+> $$\begin{aligned}
+> \text{deviation of } 20 \text{ from } 12
+> &= 20 - 12
+> && \text{(}\href{#eq-def-deviation}{\text{Equation~3}}\text{)}
+> \\&= 8 \text{ minutes}
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{5}$$
+>
+> [Figure 1](#fig-deviation) draws both deviations as arrows.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > trips <- c(10, 12, 20)
+> > trip_mean <- mean(trips)
+> > trip_median <- median(trips)
+> > arrows <- tibble::tribble(
+> >   ~Center, ~`Travel time (minutes)`, ~longest,
+> >   "Mean", trip_mean, 20,
+> >   "Median", trip_median, 20
+> > )
+> > dots <- tidyr::expand_grid(
+> >   Center = arrows$Center,
+> >   `Travel time (minutes)` = trips
+> > )
+> > head_length <- ggplot2::unit(0.3, "cm")
+> > arrow_head <- ggplot2::arrow(length = head_length)
+> > center_colors <- c("#0072B2", "#D55E00")
+> > ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `Travel time (minutes)`,
+> >     y = Center
+> >   ) +
+> >   ggplot2::geom_segment(
+> >     ggplot2::aes(
+> >       xend = longest,
+> >       yend = Center,
+> >       color = Center
+> >     ),
+> >     data = arrows,
+> >     arrow = arrow_head,
+> >     linewidth = 1,
+> >     show.legend = FALSE
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = dots,
+> >     size = 3
+> >   ) +
+> >   ggplot2::scale_color_manual(values = center_colors)
+> > ```
+> >
+> > [![Three dots at travel times of 10, 12, and 20 minutes in each of two rows. In the top row an arrow runs from the median, 12, to the dot at 20. In the bottom row an arrow runs from the mean, 14, to the dot at 20.](variance-covariance_files/figure-html/deviation-plot-1.png)](variance-covariance_files/figure-html/deviation-plot-1.png "Figure 1: Each arrow starts at a center and ends at the longest trip. Its length is the deviation of the longest trip from that center.")
+> >
+> > Figure 1: Each arrow starts at a center and ends at the longest trip. Its length is the [deviation](#def-deviation) of the longest trip from that center.
 
 > **NOTE:**
 >
-> **Definition 2 (Deviation from a population or subpopulation mean)** The **deviation from the mean** of a [random variable](random-variables.llms.md#def-random-variable) $Y$ is its [deviation](#def-deviation) from its [expectation](expectation.llms.md#def-expectation):
+> **Definition 3 (Deviation from a population or subpopulation mean)** The **deviation from the mean** of a [random variable](random-variables.llms.md#def-random-variable) $Y$ is its [deviation](#def-deviation) from its [expectation](expectation.llms.md#def-expectation):
 >
 > $$\mathbb{d}(Y) \stackrel{\text{def}}{=}Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$$
 >
@@ -46,14 +144,14 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> *Remark*. Other sources often call this quantity an **error** or **noise term** [\[1\]](#ref-wikipedia_errors_and_residuals). In regression settings, the reference mean is often conditional on covariates: $\mathbb{d}(y_i) \stackrel{\text{def}}{=}y_i - {\mathbb{E}\mathopen{}\left[Y_i \mid X_i = x_i\right]\mathclose{}}$.
+> *Remark*. Other sources often call this quantity an **error** or **noise term** [\[3\]](#ref-wikipedia_errors_and_residuals). In regression settings, the reference mean is often conditional on covariates: $\mathbb{d}(y_i) \stackrel{\text{def}}{=}y_i - {\mathbb{E}\mathopen{}\left[Y_i \mid X_i = x_i\right]\mathclose{}}$.
 >
-> These notes prefer “[deviation](#def-deviation)” for the [deviation from the mean](#def-deviation-pop-mean), and keep “error” and “noise” for two narrower deviations:
+> These notes prefer “[deviation](#def-deviation)” for the [deviation from the mean](#def-deviation-pop-mean), and keep “error” and “noise” for two other quantities:
 >
-> - An [estimation error](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error) is the deviation of an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from its [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand).
+> - The error of a numerical estimate is its [discrepancy](#def-discrepancy) from the quantity that it estimates.
 > - The [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) is the deviation of an outcome from its mean given the covariates, the deviation from the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) in [Remark 1](#rem-conditional-marginal-noise).
 >
-> The Morrison Lab’s regression notes use “residual” (defined in their [Linear regression chapter](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#def-resid-fitted)) for deviations from fitted values, write $\mathbb{d}(\cdot)$ for these model/data deviations, and reserve ${\mathbb{e}\mathopen{}\left(\cdot\right)\mathclose{}}$ for estimator-to-estimand deviations (see [Estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error)).
+> The Morrison Lab’s regression notes use “residual” (defined in their [Linear regression chapter](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#def-resid-fitted)) for the discrepancies of [observed values](random-variables.llms.md#def-realization) from the values that a model gives, [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) these discrepancies by $\mathbb{d}(\cdot)$, and reserve ${\mathbb{e}\mathopen{}\left(\cdot\right)\mathclose{}}$ for the errors of estimates (see [Estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error)).
 >
 > See:
 >
@@ -63,7 +161,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Deviation of a die roll from its mean)** A fair die roll $Y$ has ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 3.5$ (computed on the [expectation page](expectation.llms.md#exm-linearity-expectation)), so a roll of $y = 5$ has deviation
+> **Example 3 (Deviation of a die roll from its mean)** A fair die roll $Y$ has ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 3.5$ (computed on the [expectation page](expectation.llms.md#exm-linearity-expectation)), so a roll of $y = 5$ has deviation
 >
 > $$\begin{aligned}
 > \mathbb{d}(5) &= 5 - 3.5 \\
@@ -81,23 +179,29 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Variance)** The **variance** of a [random variable](random-variables.llms.md#def-random-variable) $X$ with ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$ is the [expectation](expectation.llms.md#def-expectation) of the squared [deviation from the mean](#def-deviation-pop-mean) [\[2\]](#ref-wikipedia_variance); that is:
+> **Definition 4 (Variance)** The **variance** of a [random variable](random-variables.llms.md#def-random-variable) $X$ with ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$ is the [expectation](expectation.llms.md#def-expectation) of the squared [deviation from the mean](#def-deviation-pop-mean) [\[4\]](#ref-wikipedia_variance); that is:
 >
 > $${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^2\right]\mathclose{}}$$
 
 > **NOTE:**
 >
-> **Theorem 1 (Variance as expected squared deviation from the mean)** $${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[(X - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}})^2\right]\mathclose{}}$$
+> **Theorem 1 (Variance as expected squared deviation from the mean)**
+>
+> Let $X$ be a [random variable](random-variables.llms.md#def-random-variable), where $X^2$ has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}$ that is less than infinity. Then the [variance](#def-variance) of $X$ is the [expected value](expectation.llms.md#def-expectation) of its squared [deviation from the mean](#def-deviation-pop-mean) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$:
+>
+> $${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(X - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^2\right]\mathclose{}}
+> \tag{6}$$
 
 > **NOTE:**
 >
-> *Proof*. Substituting the definition of $\mathbb{d}(X)$ from [Definition 2](#def-deviation-pop-mean) into [Definition 3](#def-variance):
+> *Proof*. Substituting the definition of $\mathbb{d}(X)$ from [Definition 3](#def-deviation-pop-mean) into [Definition 4](#def-variance):
 >
-> $${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^2\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[(X - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}})^2\right]\mathclose{}}.$$
+> $${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^2\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(X - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^2\right]\mathclose{}}.
+> \tag{7}$$
 
 > **NOTE:**
 >
-> *Remark*. The expanded form is the more commonly seen definition of the [variance](#def-variance), and the canonical starting point in most treatments; it’s given here as a theorem rather than the primary definition to keep $\mathbb{d}(X)$ as the definition’s single building block, matching the notation of [Definition 2](#def-deviation-pop-mean).
+> *Remark*. The expanded form is the more commonly seen definition of the [variance](#def-variance), and the canonical starting point in most treatments; it’s given here as a theorem rather than the primary definition to keep $\mathbb{d}(X)$ as the definition’s single building block, matching the notation of [Definition 3](#def-deviation-pop-mean).
 
 > **NOTE:**
 >
@@ -120,7 +224,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Variance of a Bernoulli random variable)** Let $X \sim \operatorname{Ber}(\pi)$. Then ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi$ and ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} = \pi$ (both computed on the [expectation page](expectation.llms.md#exm-lotus)), so:
+> **Example 4 (Variance of a Bernoulli random variable)** Let $X \sim \operatorname{Ber}(\pi)$. Then ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi$ and ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} = \pi$ (both computed on the [expectation page](expectation.llms.md#exm-lotus)), so:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
@@ -132,7 +236,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > && \text{(factor)}
 > \end{aligned}$$
 >
-> For a fair coin ($\pi= 1/2$), ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 1/4$. [Figure 1](#fig-bernoulli-variance) graphs ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ against $\pi$.
+> For a fair coin ($\pi= 1/2$), ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 1/4$. [Figure 2](#fig-bernoulli-variance) graphs ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ against $\pi$.
 
 > **NOTE:**
 >
@@ -153,7 +257,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > plt.show()
 > ```
 >
-> [![A dome-shaped curve of the variance of a Bernoulli random variable against its probability, for probabilities from 0 to 1. The curve is 0 at both ends and peaks at 0.25 when the probability is 0.5, which a dot marks.](variance-covariance_files/figure-html/bernoulli-variance-py-1.png)](variance-covariance_files/figure-html/bernoulli-variance-py-1.png "Figure 1: The variance \pi(1 - \pi) of a Bernoulli random variable, against its probability \pi. It is 0 at \pi= 0 and \pi= 1, where the outcome is certain. It is largest, 1/4, at \pi= 1/2 (dot), where the outcome is least predictable.")
+> [![A dome-shaped curve of the variance of a Bernoulli random variable against its probability, for probabilities from 0 to 1. The curve is 0 at both ends and peaks at 0.25 when the probability is 0.5, which a dot marks.](variance-covariance_files/figure-html/bernoulli-variance-py-1.png)](variance-covariance_files/figure-html/bernoulli-variance-py-1.png "Figure 2: The variance \pi(1 - \pi) of a Bernoulli random variable, against its probability \pi. It is 0 at \pi= 0 and \pi= 1, where the outcome is certain. It is largest, 1/4, at \pi= 1/2 (dot), where the outcome is least predictable.")
 >
 > ## R
 >
@@ -171,15 +275,15 @@ Last modified: 2026-12-31 02:42:40 (PST)
 >   theme_minimal()
 > ```
 >
-> [![A dome-shaped curve of the variance of a Bernoulli random variable against its probability, for probabilities from 0 to 1. The curve is 0 at both ends and peaks at 0.25 when the probability is 0.5, which a dot marks.](variance-covariance_files/figure-html/bernoulli-variance-r-1.png)](variance-covariance_files/figure-html/bernoulli-variance-r-1.png "Figure 1: The variance \pi(1 - \pi) of a Bernoulli random variable, against its probability \pi. It is 0 at \pi= 0 and \pi= 1, where the outcome is certain. It is largest, 1/4, at \pi= 1/2 (dot), where the outcome is least predictable.")
+> [![A dome-shaped curve of the variance of a Bernoulli random variable against its probability, for probabilities from 0 to 1. The curve is 0 at both ends and peaks at 0.25 when the probability is 0.5, which a dot marks.](variance-covariance_files/figure-html/bernoulli-variance-r-1.png)](variance-covariance_files/figure-html/bernoulli-variance-r-1.png "Figure 2: The variance \pi(1 - \pi) of a Bernoulli random variable, against its probability \pi. It is 0 at \pi= 0 and \pi= 1, where the outcome is certain. It is largest, 1/4, at \pi= 1/2 (dot), where the outcome is least predictable.")
 >
-> Figure 1: The [variance](#def-variance) $\pi(1 - \pi)$ of a [Bernoulli](random-variables.llms.md#def-bernoulli) [random variable](random-variables.llms.md#def-random-variable), against its [probability](probability-basics.llms.md#def-probability) $\pi$. It is 0 at $\pi= 0$ and $\pi= 1$, where the [outcome](probability-basics.llms.md#def-experiment-outcome) is certain. It is largest, $1/4$, at $\pi= 1/2$ (dot), where the outcome is least predictable.
+> Figure 2: The [variance](#def-variance) $\pi(1 - \pi)$ of a [Bernoulli](random-variables.llms.md#def-bernoulli) [random variable](random-variables.llms.md#def-random-variable), against its [probability](probability-basics.llms.md#def-probability) $\pi$. It is 0 at $\pi= 0$ and $\pi= 1$, where the [outcome](probability-basics.llms.md#def-experiment-outcome) is certain. It is largest, $1/4$, at $\pi= 1/2$ (dot), where the outcome is least predictable.
 
 > **NOTE:**
 >
 > **Theorem 3 (The variance of a random variable is unchanged by adding a constant)** Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) whose [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has an [expected value](expectation.llms.md#def-expectation) less than $\infty$ (${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$), and let $c$ be a [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function). Then the [variance](#def-variance) of $X + c$ equals the variance of $X$:
 >
-> $${\operatorname{Var}\mathopen{}\left(X + c\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \tag{1}$$
+> $${\operatorname{Var}\mathopen{}\left(X + c\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \tag{8}$$
 
 > **NOTE:**
 >
@@ -200,16 +304,16 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > &= {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
 > && \text{(definition of variance)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
-> **Example 4 (Variance of a shifted Bernoulli random variable)** Let $X \sim \operatorname{Ber}(\pi)$, as in [Example 3](#exm-variance-bernoulli), and let $Y = X + 3$, so $Y$ is 4 with [probability](probability-basics.llms.md#def-probability) $\pi$ and 3 otherwise. By [Theorem 3](#thm-variance-shift) with $c = 3$:
+> **Example 5 (Variance of a shifted Bernoulli random variable)** Let $X \sim \operatorname{Ber}(\pi)$, as in [Example 4](#exm-variance-bernoulli), and let $Y = X + 3$, so $Y$ is 4 with [probability](probability-basics.llms.md#def-probability) $\pi$ and 3 otherwise. By [Theorem 3](#thm-variance-shift) with $c = 3$:
 >
 > $${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X + 3\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \pi(1 - \pi) .
-> \tag{3}$$
+> \tag{10}$$
 >
-> For a fair coin ($\pi= 1/2$), ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 1/4$, the same as ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$. The shift moves both values, and the [population mean](expectation.llms.md#def-expectation), up by 3, so each [deviation from the mean](#def-deviation-pop-mean) is the same as before, as [Figure 2](#fig-variance-shift) shows for $\pi= 0.3$.
+> For a fair coin ($\pi= 1/2$), ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 1/4$, the same as ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$. The shift moves both values, and the [population mean](expectation.llms.md#def-expectation), up by 3, so each [deviation from the mean](#def-deviation-pop-mean) is the same as before, as [Figure 3](#fig-variance-shift) shows for $\pi= 0.3$.
 >
 > > **NOTE:**
 > >
@@ -264,62 +368,92 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > >
 > > ## Python
 > >
-> > [![Two pairs of probability bars on one axis. The left pair, for a Bernoulli random variable with probability 0.3 of a 1, sits at 0 (height 0.7) and 1 (height 0.3), with a dashed line at its mean, 0.3. The right pair, for the same variable plus 3, has the same heights at 3 and 4, with a dashed line at its mean, 3.3. Each bar is the same distance from its own mean in both pairs.](variance-covariance_files/figure-html/variance-shift-py-1.png)](variance-covariance_files/figure-html/variance-shift-py-1.png "Figure 2: The probability mass functions of X \sim \operatorname{Ber}(0.3) and of X + 3, with each population mean dashed. Adding 3 moves the values and the population mean together, so each deviation from the mean, and so the variance, is unchanged.")
+> > [![Two pairs of probability bars on one axis. The left pair, for a Bernoulli random variable with probability 0.3 of a 1, sits at 0 (height 0.7) and 1 (height 0.3), with a dashed line at its mean, 0.3. The right pair, for the same variable plus 3, has the same heights at 3 and 4, with a dashed line at its mean, 3.3. Each bar is the same distance from its own mean in both pairs.](variance-covariance_files/figure-html/variance-shift-py-1.png)](variance-covariance_files/figure-html/variance-shift-py-1.png "Figure 3: The probability mass functions of X \sim \operatorname{Ber}(0.3) and of X + 3, with each population mean dashed. Adding 3 moves the values and the population mean together, so each deviation from the mean, and so the variance, is unchanged.")
 > >
 > > ## R
 > >
-> > [![Two pairs of probability bars on one axis. The left pair, for a Bernoulli random variable with probability 0.3 of a 1, sits at 0 (height 0.7) and 1 (height 0.3), with a dashed line at its mean, 0.3. The right pair, for the same variable plus 3, has the same heights at 3 and 4, with a dashed line at its mean, 3.3. Each bar is the same distance from its own mean in both pairs.](variance-covariance_files/figure-html/variance-shift-r-1.png)](variance-covariance_files/figure-html/variance-shift-r-1.png "Figure 2: The probability mass functions of X \sim \operatorname{Ber}(0.3) and of X + 3, with each population mean dashed. Adding 3 moves the values and the population mean together, so each deviation from the mean, and so the variance, is unchanged.")
+> > [![Two pairs of probability bars on one axis. The left pair, for a Bernoulli random variable with probability 0.3 of a 1, sits at 0 (height 0.7) and 1 (height 0.3), with a dashed line at its mean, 0.3. The right pair, for the same variable plus 3, has the same heights at 3 and 4, with a dashed line at its mean, 3.3. Each bar is the same distance from its own mean in both pairs.](variance-covariance_files/figure-html/variance-shift-r-1.png)](variance-covariance_files/figure-html/variance-shift-r-1.png "Figure 3: The probability mass functions of X \sim \operatorname{Ber}(0.3) and of X + 3, with each population mean dashed. Adding 3 moves the values and the population mean together, so each deviation from the mean, and so the variance, is unchanged.")
 > >
-> > Figure 2: The [probability mass functions](random-variables.llms.md#def-pmf) of $X \sim \operatorname{Ber}(0.3)$ and of $X + 3$, with each [population mean](expectation.llms.md#def-expectation) dashed. Adding 3 moves the values and the population mean together, so each [deviation from the mean](#def-deviation-pop-mean), and so the [variance](#def-variance), is unchanged.
+> > Figure 3: The [probability mass functions](random-variables.llms.md#def-pmf) of $X \sim \operatorname{Ber}(0.3)$ and of $X + 3$, with each [population mean](expectation.llms.md#def-expectation) dashed. Adding 3 moves the values and the population mean together, so each [deviation from the mean](#def-deviation-pop-mean), and so the [variance](#def-variance), is unchanged.
 
 > **NOTE:**
 >
-> **Definition 4 (Conditional variance)** The **conditional variance** of $Y$ given $X = x$ is the [variance](#def-variance) of $Y$ under its conditional distribution given $X = x$:
+> **Definition 5 (Conditional variance)**
 >
-> $${\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\mathopen{}\left(Y - {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}\right)\mathclose{}^2 \mid X = x\right]\mathclose{}}$$
+> The **conditional variance** of $Y$ given $X = x$ is the [variance](#def-variance) of $Y$ under its [conditional distribution](joint-conditional.llms.md#def-cond-distribution) given $X = x$ [\[5\]](#ref-wikipedia_conditional_variance):
 >
-> Evaluating this [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $x$ at $X$ gives the [random variable](random-variables.llms.md#def-random-variable) ${\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}$, just as the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$ comes from ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$.
+> $${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - {{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}\right)\mathclose{}}^2 \mid X = x\right]\mathclose{}}}
+> \tag{11}$$
+>
+> Evaluating this [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $x$ at $X$ gives the [random variable](random-variables.llms.md#def-random-variable) ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$, just as the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) at $X$ gives ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$.
 
 > **NOTE:**
 >
-> **Example 5 (Conditional variance of a binary outcome)**
+> **Example 6 (Conditional variance of a binary outcome)**
 >
-> Let $(X, Y)$ have the [joint PMF](joint-conditional.llms.md#def-joint-pmf) $\mathbb{P}(X=0, Y=0) = 0.2$, $\mathbb{P}(X=0, Y=1) = 0.3$, $\mathbb{P}(X=1, Y=0) = 0.1$, $\mathbb{P}(X=1, Y=1) = 0.4$ (the table in the [Fubini–Tonelli page’s exercise](fubini-tonelli.llms.md#exr-fubini-joint-disc)). Given $X = 0$, $Y$ is binary with
->
-> $$\begin{aligned}
-> \mathbb{P}(Y = 1 \mid X = 0) &= 0.3/0.5 \\
-> &= 0.6,
-> \end{aligned}$$
->
-> so ${\mathbb{E}\mathopen{}\left[Y \mid X = 0\right]\mathclose{}} = 0.6$, and by [Definition 4](#def-cond-variance):
+> Let $X$ and $Y$ have the [joint PMF](joint-conditional.llms.md#def-joint-pmf) of [Exercise: Expectation of a sum, given a joint PMF](fubini-tonelli.llms.md#exr-fubini-joint-disc):
 >
 > $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(Y \mid X = 0\right)\mathclose{}}
-> &= (0 - 0.6)^2 \cdot 0.4 + (1 - 0.6)^2 \cdot 0.6
-> && \text{(definition of conditional variance)} \\
-> &= 0.144 + 0.096
-> && \text{(multiply)} \\
-> &= 0.24
+> {\mathbb{P}\mathopen{}\left(X=0,\, Y=0\right)\mathclose{}} &= 0.2 \\
+> {\mathbb{P}\mathopen{}\left(X=0,\, Y=1\right)\mathclose{}} &= 0.3 \\
+> {\mathbb{P}\mathopen{}\left(X=1,\, Y=0\right)\mathclose{}} &= 0.1 \\
+> {\mathbb{P}\mathopen{}\left(X=1,\, Y=1\right)\mathclose{}} &= 0.4
+> \end{aligned}
+> \tag{12}$$
+>
+> **Given** $X=0$. $Y$ is $0$ or $1$, so its [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) is the [conditional probability](joint-conditional.llms.md#def-cond-pmf) that it is $1$:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[Y \mid X=0\right]\mathclose{}}}
+> \\&= {{\mathbb{P}\mathopen{}\left(Y=1 \mid X=0\right)\mathclose{}}}
+> && \text{(} Y \text{ is } 0 \text{ or } 1 \text{)}
+> \\&= \frac{0.3}{0.2 + 0.3}
+> && \text{(}\href{#eq-exm-cond-variance-pmf}{\text{Equation~12}}\text{)}
+> \\&= 0.6
+> && \text{(divide)}
+> \end{aligned}
+> \tag{13}$$
+>
+> [Definition 5](#def-cond-variance) then gives the [conditional variance](#def-cond-variance):
+>
+> $$\begin{aligned}
+> &{{\operatorname{Var}\mathopen{}\left(Y \mid X=0\right)\mathclose{}}}
+> \\&= (0 - 0.6)^2 \cdot 0.4 + (1 - 0.6)^2 \cdot 0.6
+> && \text{(}\href{#eq-cond-variance}{\text{Equation~11}}\text{)}
+> \\&= 0.144 + 0.096
+> && \text{(multiply)}
+> \\&= 0.24
 > && \text{(add)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{14}$$
 >
-> The same steps with
->
-> $$\begin{aligned}
-> \mathbb{P}(Y = 1 \mid X = 1) &= 0.4/0.5 \\
-> &= 0.8
-> \end{aligned}$$
->
-> give
+> **Given** $X=1$. The conditional expectation is larger:
 >
 > $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(Y \mid X = 1\right)\mathclose{}} &= (0.2)^2 \cdot 0.8 + (0.8)^2 \cdot 0.2 \\
-> &= 0.16.
-> \end{aligned}$$
+> &{{\mathbb{E}\mathopen{}\left[Y \mid X=1\right]\mathclose{}}}
+> \\&= \frac{0.4}{0.1 + 0.4}
+> && \text{(}\href{#eq-exm-cond-variance-pmf}{\text{Equation~12}}\text{)}
+> \\&= 0.8
+> && \text{(divide)}
+> \end{aligned}
+> \tag{15}$$
+>
+> The conditional variance is smaller:
+>
+> $$\begin{aligned}
+> &{{\operatorname{Var}\mathopen{}\left(Y \mid X=1\right)\mathclose{}}}
+> \\&= (0 - 0.8)^2 \cdot 0.2 + (1 - 0.8)^2 \cdot 0.8
+> && \text{(}\href{#eq-cond-variance}{\text{Equation~11}}\text{)}
+> \\&= 0.128 + 0.032
+> && \text{(multiply)}
+> \\&= 0.16
+> && \text{(add)}
+> \end{aligned}
+> \tag{16}$$
 
 > **NOTE:**
 >
-> **Definition 5 (Homoskedasticity)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ is **homoskedastic** with respect to a random variable (or vector) $X$ if the [conditional variance](#def-cond-variance) of $Y$ given $X = x$ is the same for every $x$:
+> **Definition 6 (Homoskedasticity)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ is **homoskedastic** with respect to a random variable (or vector) $X$ if the [conditional variance](#def-cond-variance) of $Y$ given $X = x$ is the same for every $x$:
 >
 > $${\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}} = \sigma^2\quad \text{for all } x$$
 >
@@ -327,7 +461,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (A homoskedastic total)** Flip two fair coins, let $X_1$ indicate heads on the first, and let $Y$ be the total number of heads. Given $X_1 = 0$, $Y$ is $0$ or $1$ with [probability](probability-basics.llms.md#def-probability) $1/2$ each; given $X_1 = 1$, $Y$ is $1$ or $2$ with probability $1/2$ each. Either way, $Y$ is $1/2$ away from its conditional mean with probability 1, so
+> **Example 7 (A homoskedastic total)** Flip two fair coins, let $X_1$ indicate heads on the first, and let $Y$ be the total number of heads. Given $X_1 = 0$, $Y$ is $0$ or $1$ with [probability](probability-basics.llms.md#def-probability) $1/2$ each; given $X_1 = 1$, $Y$ is $1$ or $2$ with probability $1/2$ each. Either way, $Y$ is $1/2$ away from its conditional mean with probability 1, so
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y \mid X_1 = 0\right)\mathclose{}} &= {\operatorname{Var}\mathopen{}\left(Y \mid X_1 = 1\right)\mathclose{}} \\
@@ -338,14 +472,14 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Heteroskedasticity)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ is **heteroskedastic** with respect to $X$ if it is not [homoskedastic](#def-homosked) with respect to $X$: that is, if the [conditional variance](#def-cond-variance) differs between some two values $x$ and $x'$ of $X$:
+> **Definition 7 (Heteroskedasticity)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ is **heteroskedastic** with respect to $X$ if it is not [homoskedastic](#def-homosked) with respect to $X$: that is, if the [conditional variance](#def-cond-variance) differs between some two values $x$ and $x'$ of $X$:
 >
 > $${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}} \ne {{\operatorname{Var}\mathopen{}\left(Y \mid X = x'\right)\mathclose{}}}.
-> \tag{4}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
-> **Example 7 (A heteroskedastic binary outcome)** In [Example 5](#exm-cond-variance),
+> **Example 8 (A heteroskedastic binary outcome)** In [Example 6](#exm-cond-variance),
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y \mid X = 0\right)\mathclose{}} &= 0.24 \\
@@ -357,127 +491,110 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula))** For [random variables](random-variables.llms.md#def-random-variable) $X$ and $Y$ with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$:
+> **Theorem 4 (Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula))**
 >
-> $${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}$$
+> Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Each is [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv). Let ${\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}$ be their [joint PMF](joint-conditional.llms.md#def-joint-pmf), [joint density](joint-conditional.llms.md#def-joint-pdf), or [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass). Let the [mean](expectation.llms.md#def-expectation) of $Y^2$ be less than infinity. Then the [variance](#def-variance) ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$ is the mean of the [conditional variance](#def-cond-variance) ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$, plus the variance of the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation-rv) ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$:
+>
+> $${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \tag{18}$$
 
 > **NOTE:**
 >
-> *Proof*. Write $\mu\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ and $m(X) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$. Adding and subtracting $m(X)$ inside the deviation and expanding the square:
+> *Proof*. Since $\mathopen{}\left|Y\right|\mathclose{} \le 1 + Y^2$, the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|Y\right|\mathclose{}$ is less than infinity.
+>
+> **The [conditional variance](#def-cond-variance).** The [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $Y$ given $X=x$ is a [distribution](random-variables.llms.md#def-distribution), so [Theorem 2](#thm-variance) holds for the [conditional variance](#def-cond-variance) too:
+>
+> $${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}} - {\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}
+> \tag{19}$$
+>
+> The left side is at least $0$, so ${\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}$ on the right is at most ${{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}}$. By [Corollary: The law of iterated expectations holds for a function of](fubini-tonelli.llms.md#cor-lie-function) $X$ and $Y$ with $h(x, y) = y^2$, the mean of ${{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}}$ is ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$. So both [terms](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) on the right of [Equation 19](#eq-cond-variance-simplified) have a mean that is less than infinity.
+>
+> **The first term of the law:**
 >
 > $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left(Y - \mu\right)\mathclose{}^2\right]\mathclose{}}
-> && \text{(definition of variance)} \\
-> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left(\mathopen{}\left[Y - m(X)\right]\mathclose{} + \mathopen{}\left[m(X) - \mu\right]\mathclose{}\right)\mathclose{}^2\right]\mathclose{}}
-> && \text{(add and subtract } m(X) \text{)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - m(X)\right)\mathclose{}}^{2}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(m(X) - \mu\right)\mathclose{}}^{2}\right]\mathclose{}}
->   + 2{\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m(X)\right]\mathclose{}\mathopen{}\left[m(X) - \mu\right]\mathclose{}\right]\mathclose{}}
-> && \text{(expand the square; linearity of expectation)}
-> \end{aligned}$$
+> &{\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
+> \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(}\href{#eq-cond-variance-simplified}{\text{Equation~19}}\text{, linearity)}
+> \\&= {\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(iterated expectations)}
+> \end{aligned}
+> \tag{20}$$
 >
-> The three terms are handled separately, each using the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie), applied to a function of $X$ and $Y$ ([conditional expectation of a function](conditional-expectation.llms.md#def-cond-expectation-general)). The third [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) also uses two facts about [conditional expectations](conditional-expectation.llms.md#def-cond-expectation): a [function of](conditional-expectation.llms.md#thm-cond-pull-out) $X$ factors out of a conditional expectation given $X$, and [conditional expectation is linear](conditional-expectation.llms.md#thm-cond-linearity).
->
-> First term:
+> **The second term of the law:**
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - m(X)\right)\mathclose{}}^{2}\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - m(X)\right)\mathclose{}}^{2} \mid X\right]\mathclose{}}\right]\mathclose{}}
-> && \text{(law of iterated expectations)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}
-> && \text{(definition of conditional variance)}
-> \end{aligned}$$
+> &{\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\&= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}\right)\mathclose{}}^{2}
+> && \text{(}\href{#thm-variance}{\text{Theorem~2}}\text{)}
+> \\&= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\right)\mathclose{}}^{2}
+> && \text{(iterated expectations)}
+> \end{aligned}
+> \tag{21}$$
 >
-> Second term: by the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie),
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[m(X)\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}} \\
-> &= \mu,
-> \end{aligned}$$
->
-> so:
+> **Both terms together:**
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(m(X) - \mu\right)\mathclose{}}^{2}\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(m(X) - {\mathbb{E}\mathopen{}\left[m(X)\right]\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> && \text{(} \mu= {\mathbb{E}\mathopen{}\left[m(X)\right]\mathclose{}} \text{)} \\
-> &= {\operatorname{Var}\mathopen{}\left(m(X)\right)\mathclose{}}
-> && \text{(definition of variance)} \\
-> &= {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}
-> && \text{(definition of } m(X) \text{)}
-> \end{aligned}$$
->
-> Third term:
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m(X)\right]\mathclose{}\mathopen{}\left[m(X) - \mu\right]\mathclose{}\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m(X)\right]\mathclose{}\mathopen{}\left[m(X) - \mu\right]\mathclose{} \mid X\right]\mathclose{}}\right]\mathclose{}}
-> && \text{(law of iterated expectations)} \\
-> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m(X) - \mu\right]\mathclose{} \cdot{\mathbb{E}\mathopen{}\left[Y - m(X) \mid X\right]\mathclose{}}\right]\mathclose{}}
-> && \text{(a function of } X \text{ factors out, with } g(X) = m(X) - \mu\text{)} \\
-> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m(X) - \mu\right]\mathclose{} \cdot\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[m(X) \mid X\right]\mathclose{}}\right]\mathclose{}\right]\mathclose{}}
-> && \text{(linearity of conditional expectation)} \\
-> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m(X) - \mu\right]\mathclose{} \cdot\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} - m(X)\right]\mathclose{}\right]\mathclose{}}
-> && \text{(} {\mathbb{E}\mathopen{}\left[g(X) \mid X\right]\mathclose{}} = g(X) \text{, with } g = m \text{)} \\
-> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m(X) - \mu\right]\mathclose{} \cdot 0\right]\mathclose{}}
-> && \text{(} {\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} = m(X) \text{)} \\
-> &= 0
-> && \text{(expectation of a constant)}
-> \end{aligned}$$
->
-> Substituting the three terms:
->
-> $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}} + 2 \cdot 0
-> && \text{(substitute the three terms)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}
-> && \text{(simplify)}
-> \end{aligned}$$
+> &{\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\&= {\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\right)\mathclose{}}^{2}
+> && \text{(add }\href{#eq-total-variance-within}{\text{Equation~20}}\text{ and }\href{#eq-total-variance-between}{\text{Equation~21}}\text{)}
+> \\&= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
+> && \text{(}\href{#thm-variance}{\text{Theorem~2}}\text{)}
+> \end{aligned}
+> \tag{22}$$
 
 > **NOTE:**
 >
-> **Example 8 (Decomposing the variance of a binary outcome)** Continuing [Example 5](#exm-cond-variance),
+> **Example 9 (Decomposing the variance of a binary outcome)**
+>
+> In [Example 6](#exm-cond-variance), $X$ is $0$ or $1$ with [probability](probability-basics.llms.md#def-probability) $0.5$ each. The [law of iterated expectations](fubini-tonelli.llms.md#thm-lie) gives the [mean](expectation.llms.md#def-expectation) of $Y$:
 >
 > $$\begin{aligned}
-> \mathbb{P}(X = 0) &= \mathbb{P}(X = 1) \\
-> &= 0.5,
-> \end{aligned}$$
+> &{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> \\&= 0.6 \cdot 0.5 + 0.8 \cdot 0.5
+> && \text{(mean of the conditional means)}
+> \\&= 0.7
+> && \text{(multiply and add)}
+> \end{aligned}
+> \tag{23}$$
 >
-> ${\mathbb{E}\mathopen{}\left[Y \mid X = 0\right]\mathclose{}} = 0.6$, and ${\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 0.8$, so ${\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}} = 0.7$, and by [Theorem 4](#thm-total-variance):
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}
-> &= 0.5 \cdot 0.24 + 0.5 \cdot 0.16
-> && \text{(average the conditional variances)} \\
-> &= 0.20 \\
-> {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}
-> &= 0.5 \cdot(0.6 - 0.7)^2 + 0.5 \cdot(0.8 - 0.7)^2
-> && \text{(variance of the conditional means)} \\
-> &= 0.01 \\
-> {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
-> &= 0.20 + 0.01
-> && \text{(law of total variance)} \\
-> &= 0.21
-> \end{aligned}$$
->
-> As a check, $Y$ is [Bernoulli](random-variables.llms.md#def-bernoulli) with
+> The mean of the [conditional variances](#def-cond-variance) is:
 >
 > $$\begin{aligned}
-> \mathbb{P}(Y = 1) &= 0.3 + 0.4 \\
-> &= 0.7,
-> \end{aligned}$$
+> &{\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
+> \\&= 0.24 \cdot 0.5 + 0.16 \cdot 0.5
+> && \text{(LOTUS)}
+> \\&= 0.20
+> && \text{(multiply and add)}
+> \end{aligned}
+> \tag{24}$$
 >
-> so by [Example 3](#exm-variance-bernoulli),
+> The [variance](#def-variance) of the [conditional expectations](conditional-expectation.llms.md#def-cond-expectation) is:
 >
 > $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} &= 0.7 \cdot 0.3 \\
-> &= 0.21.
-> \end{aligned}$$
+> &{\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\&= (0.6 - 0.7)^2 \cdot 0.5 + (0.8 - 0.7)^2 \cdot 0.5
+> && \text{(LOTUS)}
+> \\&= 0.01
+> && \text{(multiply and add)}
+> \end{aligned}
+> \tag{25}$$
+>
+> [Theorem 4](#thm-total-variance) adds the two:
+>
+> $$\begin{aligned}
+> &{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
+> \\&= 0.20 + 0.01
+> && \text{(}\href{#eq-total-variance}{\text{Equation~18}}\text{)}
+> \\&= 0.21
+> && \text{(add)}
+> \end{aligned}
+> \tag{26}$$
+>
+> As a check, $Y$ is [Bernoulli](random-variables.llms.md#def-bernoulli) with success probability $0.7$, and [Example 4](#exm-variance-bernoulli) gives the same variance, $0.7 \cdot 0.3 = 0.21$.
 
 > **NOTE:**
 >
-> **Example 9 (The variance of fuel economy, within and between cylinder counts)** Pick one of the models of the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example [at random](probability-basics.llms.md#def-random-choice). Let $X$ be its number of cylinders, and let $Y$ be its fuel economy in miles per gallon. Each model has the same [probability](probability-basics.llms.md#def-probability), so the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) and the [conditional variance](#def-cond-variance) of $Y$ given $X = x$ are the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) and the [variance](#def-variance) among the models with $x$ cylinders. The code computes both, and then the two terms of [Theorem 4](#thm-total-variance):
+> **Example 10 (The variance of fuel economy, within and between cylinder counts)** Pick one of the models of the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example [at random](probability-basics.llms.md#def-random-choice). Let $X$ be its number of cylinders, and let $Y$ be its fuel economy in miles per gallon. Each model has the same [probability](probability-basics.llms.md#def-probability), so the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) and the [conditional variance](#def-cond-variance) of $Y$ given $X = x$ are the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) and the [variance](#def-variance) among the models with $x$ cylinders. The code computes both, and then the two terms of [Theorem 4](#thm-total-variance):
 >
 > ## Python
 >
@@ -555,9 +672,9 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
 > \\ &\approx 21.8 + 39.0.
 > \end{aligned}
-> \tag{5}$$
+> \tag{27}$$
 >
-> The two terms add to 60.8, the variance that the code computes from all the models at once. The second term is 64% of the variance: that share is between models with different cylinder counts, and the rest is among models with the same count. [Figure 3](#fig-total-variance-auto) shows both. The [conditional means](conditional-expectation.llms.md#def-cond-expectation) are far from the overall mean, and the models of one count spread around their own mean.
+> The two terms add to 60.8, the variance that the code computes from all the models at once. The second term is 64% of the variance: that share is between models with different cylinder counts, and the rest is among models with the same count. [Figure 4](#fig-total-variance-auto) shows both. The [conditional means](conditional-expectation.llms.md#def-cond-expectation) are far from the overall mean, and the models of one count spread around their own mean.
 >
 > > **NOTE:**
 > >
@@ -647,13 +764,13 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > >
 > > ## Python
 > >
-> > [![Fuel economy against the number of cylinders, one dot per car model. Diamonds mark the mean of each count: about 21 at 3 cylinders, 29 at 4, 27 at 5, 20 at 6, and 15 at 8. A dashed line marks the overall mean, about 23. The dots at 4 cylinders spread the widest, from 18 to 47.](variance-covariance_files/figure-html/total-variance-auto-py-1.png)](variance-covariance_files/figure-html/total-variance-auto-py-1.png "Figure 3: The fuel economy of the car models of the Auto data, by number of cylinders. The dots are moved sideways by random amounts so that fewer of them overlap.")
+> > [![Fuel economy against the number of cylinders, one dot per car model. Diamonds mark the mean of each count: about 21 at 3 cylinders, 29 at 4, 27 at 5, 20 at 6, and 15 at 8. A dashed line marks the overall mean, about 23. The dots at 4 cylinders spread the widest, from 18 to 47.](variance-covariance_files/figure-html/total-variance-auto-py-1.png)](variance-covariance_files/figure-html/total-variance-auto-py-1.png "Figure 4: The fuel economy of the car models of the Auto data, by number of cylinders. The dots are moved sideways by random amounts so that fewer of them overlap.")
 > >
 > > ## R
 > >
-> > [![Fuel economy against the number of cylinders, one dot per car model. Diamonds mark the mean of each count: about 21 at 3 cylinders, 29 at 4, 27 at 5, 20 at 6, and 15 at 8. A dashed line marks the overall mean, about 23. The dots at 4 cylinders spread the widest, from 18 to 47.](variance-covariance_files/figure-html/total-variance-auto-r-3.png)](variance-covariance_files/figure-html/total-variance-auto-r-3.png "Figure 3: The fuel economy of the car models of the Auto data, by number of cylinders. The dots are moved sideways by random amounts so that fewer of them overlap.")
+> > [![Fuel economy against the number of cylinders, one dot per car model. Diamonds mark the mean of each count: about 21 at 3 cylinders, 29 at 4, 27 at 5, 20 at 6, and 15 at 8. A dashed line marks the overall mean, about 23. The dots at 4 cylinders spread the widest, from 18 to 47.](variance-covariance_files/figure-html/total-variance-auto-r-3.png)](variance-covariance_files/figure-html/total-variance-auto-r-3.png "Figure 4: The fuel economy of the car models of the Auto data, by number of cylinders. The dots are moved sideways by random amounts so that fewer of them overlap.")
 > >
-> > Figure 3: The fuel economy of the car models of the Auto data, by number of cylinders. The dots are moved sideways by [random](probability-basics.llms.md#def-random-choice) amounts so that fewer of them overlap.
+> > Figure 4: The fuel economy of the car models of the Auto data, by number of cylinders. The dots are moved sideways by [random](probability-basics.llms.md#def-random-choice) amounts so that fewer of them overlap.
 
 > **NOTE:**
 >
@@ -662,28 +779,30 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > For a [random variable](random-variables.llms.md#def-random-variable) $Y$ and a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $X$, “[noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise)” can name either of two [deviations](#def-deviation) of $Y$:
 >
 > - **[Marginal](joint-conditional.llms.md#def-marginal) noise:** the [deviation from the mean](#def-deviation-pop-mean) $Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, measured from ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, which [averages](expectation.llms.md#def-expectation) over every value of $X$.
-> - **[Conditional](conditional-expectation.llms.md#def-cond-expectation) noise:** the deviation $Y - {\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$, measured from the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) of $Y$ given $X$. The [statistics notes](https://morrison-lab.github.io/sds/model-validation.html#def-noise) use “noise” for this deviation.
+> - **[Conditional](conditional-expectation.llms.md#def-cond-expectation) noise:** the deviation $Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$, measured from the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) of $Y$ given $X$. The [statistics notes](https://morrison-lab.github.io/sds/model-validation.html#def-noise) use “noise” for this deviation.
 >
-> The two deviations differ by ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, the part of the deviation of $Y$ that varies with $X$. Both have [expectation](expectation.llms.md#def-expectation) zero, by the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie). Their [variances](#def-variance) differ, as the proof of [Theorem 4](#thm-total-variance) shows: the marginal noise has variance ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, and the conditional noise has variance ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}$, which is smaller by ${\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}$. In [Example 8](#exm-total-variance), those variances are $0.21$ and $0.20$.
+> The two deviations differ by ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, the part of the deviation of $Y$ that varies with $X$. Both have [expectation](expectation.llms.md#def-expectation) zero, by the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie). Their [variances](#def-variance) differ. The marginal noise has variance ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$. The conditional noise has variance ${\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}$, as [Corollary: The law of iterated expectations holds for a function of](fubini-tonelli.llms.md#cor-lie-function) $X$ and $Y$ gives with $h(X, Y) = {\mathopen{}\left(Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^2$. The two variances differ by ${\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}$, as [Theorem 4](#thm-total-variance) says. In [Example 9](#exm-total-variance), those variances are $0.21$ and $0.20$.
 
 > **NOTE:**
 >
-> *Remark 2* (Noise given the covariate and given an observed value of it). Let $\varepsilon= Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ denote the [conditional](conditional-expectation.llms.md#def-cond-expectation) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) of [Remark 1](#rem-conditional-marginal-noise). It can be conditioned on $X$ in two ways, as a [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) can:
+> *Remark 2* (Noise given the covariate and given an observed value of it).
+>
+> Let $\varepsilon= Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ denote the [conditional](conditional-expectation.llms.md#def-cond-expectation) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) of [Remark 1](#rem-conditional-marginal-noise). It can be conditioned on $X$ in two ways, as a [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) can:
 >
 > - **Given the [random variable](random-variables.llms.md#def-random-variable)** $X$: $\varepsilon$ is measured from the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) evaluated at $X$. Its conditional expectation given $X$ is the random variable ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$, which is $0$ for every value of $X$, by [linearity of conditional expectation](conditional-expectation.llms.md#thm-cond-linearity) and the [pull-out property](conditional-expectation.llms.md#thm-cond-pull-out). Its [conditional variance](#def-cond-variance) given $X$ is ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$, which is also a random variable.
 > - **Given an [observed value](random-variables.llms.md#def-realization)** $x$ of $X$: $\varepsilon$ is $Y - {{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$, measured from the number ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$. Given $X = x$, its [expectation](expectation.llms.md#def-expectation) is the number $0$, and its [variance](#def-variance) is the number ${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}}$.
 >
-> The first version is the one that [averages](expectation.llms.md#def-expectation) over $X$. The variance of $\varepsilon$ is ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}}$, taken over $X$ as well as $Y$. By the [law of total variance](#thm-total-variance), it is ${\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}$, the [expectation of](expectation.llms.md#def-expectation) the random variable ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$, plus the variance of ${{\mathbb{E}\mathopen{}\left[\varepsilon \mid X\right]\mathclose{}}}$. That conditional expectation is $0$ for every value of $X$, so its variance is $0$. The second version describes the noise of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) whose value of $X$ is known. When $Y$ is [heteroskedastic](#def-heterosked) with respect to $X$, ${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}}$ differs between values of $x$, so that noise has a different variance for different observed values of $X$.
+> The first version is the one that [averages](expectation.llms.md#def-expectation) over $X$. The variance of $\varepsilon$ is ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}}$, taken over $X$ as well as $Y$. As [Remark 1](#rem-conditional-marginal-noise) shows, it is ${\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}$, the [expectation of](expectation.llms.md#def-expectation) the random variable ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$. The second version describes the noise of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) whose value of $X$ is known. When $Y$ is [heteroskedastic](#def-heterosked) with respect to $X$, ${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}}$ differs between values of $x$, so that noise has a different variance for different observed values of $X$.
 
 > **NOTE:**
 >
-> **Definition 7 (Precision)** The **precision** of a [random variable](random-variables.llms.md#def-random-variable) $X$, written $\kappa(X)$, $\kappa_X$, or $\kappa$ for short, is the inverse of that random variable’s [variance](#def-variance) (for ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} > 0$); that is:
+> **Definition 8 (Precision)** The **precision** of a [random variable](random-variables.llms.md#def-random-variable) $X$, written $\kappa(X)$, $\kappa_X$, or $\kappa$ for short, is the inverse of that random variable’s [variance](#def-variance) (for ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} > 0$); that is:
 >
 > $$\kappa(X) \stackrel{\text{def}}{=}{\mathopen{}\left({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{-1}$$
 
 > **NOTE:**
 >
-> **Definition 8 (Standard deviation)** The **standard deviation** of a [random variable](random-variables.llms.md#def-random-variable) $X$ is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [variance](#def-variance) of $X$:
+> **Definition 9 (Standard deviation)** The **standard deviation** of a [random variable](random-variables.llms.md#def-random-variable) $X$ is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [variance](#def-variance) of $X$:
 >
 > $${\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}\sqrt{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}$$
 
@@ -693,7 +812,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Precision and standard deviation of a fair coin flip)** In [Example 3](#exm-variance-bernoulli), a fair coin flip has ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 1/4$, so its precision is
+> **Example 11 (Precision and standard deviation of a fair coin flip)** In [Example 4](#exm-variance-bernoulli), a fair coin flip has ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 1/4$, so its precision is
 >
 > $$\begin{aligned}
 > \kappa(X) &= 1 / (1/4) \\
@@ -719,7 +838,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (The second moment of a Bernoulli random variable)** Let $Z$ be a [Bernoulli](random-variables.llms.md#def-bernoulli) [random variable](random-variables.llms.md#def-random-variable) with success [probability](probability-basics.llms.md#def-probability) $\pi$, so $Z \sim \operatorname{Ber}(\pi)$. Then ${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} = \pi$ directly, because $Z^2 = Z$ when $Z$ is $0$ or $1$. The [lemma](#lem-second-moment-variance) gives the same value from the [mean](expectation.llms.md#def-expectation) and the [variance](#def-variance):
+> **Example 12 (The second moment of a Bernoulli random variable)** Let $Z$ be a [Bernoulli](random-variables.llms.md#def-bernoulli) [random variable](random-variables.llms.md#def-random-variable) with success [probability](probability-basics.llms.md#def-probability) $\pi$, so $Z \sim \operatorname{Ber}(\pi)$. Then ${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} = \pi$ directly, because $Z^2 = Z$ when $Z$ is $0$ or $1$. The [lemma](#lem-second-moment-variance) gives the same value from the [mean](expectation.llms.md#def-expectation) and the [variance](#def-variance):
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Z\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}}^{2}
@@ -731,30 +850,43 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> 5MinuteAI explains [variance](https://www.youtube.com/watch?v=5CT1DXPp2HY) in five minutes, following the University of Washington’s CSE 312 [\[3\]](#ref-fiveminuteai_probstat).
+> 5MinuteAI explains [variance](https://www.youtube.com/watch?v=5CT1DXPp2HY) in five minutes, following the University of Washington’s CSE 312 [\[6\]](#ref-fiveminuteai_probstat).
 
 # Definitions on this page
 
-- [Definition 1 (Deviation)](#def-deviation)
-- [Definition 2 (Deviation from a population or subpopulation mean)](#def-deviation-pop-mean)
-- [Definition 3 (Variance)](#def-variance)
-- [Definition 4 (Conditional variance)](#def-cond-variance)
-- [Definition 5 (Homoskedasticity)](#def-homosked)
-- [Definition 6 (Heteroskedasticity)](#def-heterosked)
-- [Definition 7 (Precision)](#def-precision)
-- [Definition 8 (Standard deviation)](#def-sd)
+- [Definition 1 (Discrepancy)](#def-discrepancy)
+- [Definition 2 (Deviation)](#def-deviation)
+- [Definition 3 (Deviation from a population or subpopulation mean)](#def-deviation-pop-mean)
+- [Definition 4 (Variance)](#def-variance)
+- [Definition 5 (Conditional variance)](#def-cond-variance)
+- [Definition 6 (Homoskedasticity)](#def-homosked)
+- [Definition 7 (Heteroskedasticity)](#def-heterosked)
+- [Definition 8 (Precision)](#def-precision)
+- [Definition 9 (Standard deviation)](#def-sd)
 
 # References
 
 \[1\]
 
-Wikipedia contributors, “Errors and residuals — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Errors_and_residuals>
+Wiktionary contributors, “Discrepancy — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/discrepancy>
 
 \[2\]
 
-Wikipedia contributors, “Variance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Variance>
+Wiktionary contributors, “Deviation — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/deviation>
 
 \[3\]
+
+Wikipedia contributors, “Errors and residuals — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Errors_and_residuals>
+
+\[4\]
+
+Wikipedia contributors, “Variance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Variance>
+
+\[5\]
+
+Wikipedia contributors, “Conditional variance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_variance>
+
+\[6\]
 
 5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
 

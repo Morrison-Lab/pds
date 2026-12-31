@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:42:40 (PST)
+Last modified: 2026-12-31 10:05:32 (PST)
 
 # 1 Defining probabilities
 
@@ -586,65 +586,161 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Definition 16 (Conditional probability)** For two events $A$ and $B$ with $\Pr(B) > 0$, the **conditional probability** of $A$ given $B$ [\[13\]](#ref-wikipedia_conditional_probability), denoted $\Pr(A \mid B)$, is:
+> **Definition 16 (Conditional probability)**
 >
-> $$\Pr(A \mid B) \stackrel{\text{def}}{=}\frac{\Pr(A \cap B)}{\Pr(B)}$$
+> Let $A$ and $B$ be [events](#def-event), where $B$ has a positive [probability](#def-probability). The **conditional probability** of $A$ given $B$, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}$, is the probability of the [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection) of $A$ and $B$ divided by the probability of $B$ [\[13\]](#ref-wiktionary_conditional_probability), [\[14\]](#ref-wikipedia_conditional_probability):
+>
+> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \stackrel{\text{def}}{=}\frac{\Pr(A \cap B)}{\Pr(B)} \tag{6}$$
 
 > **NOTE:**
 >
-> *Remark*. Geometrically and computationally, conditioning on an event $B$ can be viewed as *slicing* the sample space to retain only the outcomes compatible with $B$, and then *renormalizing* the remaining probabilities (dividing by $\Pr(B)$) so that they sum to 1 [\[14, Sec. 2.7.4\]](#ref-ross-probsim).
+> *Remark*. Geometrically and computationally, conditioning on an event $B$ can be viewed as *slicing* the sample space to retain only the outcomes compatible with $B$, and then *renormalizing* the remaining probabilities (dividing by $\Pr(B)$) so that they sum to 1 [\[15, Sec. 2.7.4\]](#ref-ross-probsim).
 
 > **NOTE:**
 >
-> **Example 26 (Rolling a six, given an even roll)** For a fair die ([Example 17](#exm-probability)), let $A = {\mathopen{}\left\{6\right\}\mathclose{}}$ and $B = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$. Then $A \cap B = {\mathopen{}\left\{6\right\}\mathclose{}}$, so:
+> **Example 26 (Rolling a six, given an even roll)**
+>
+> Roll the fair die of [Example 17](#exm-probability). Let $A = {\mathopen{}\left\{6\right\}\mathclose{}}$ be the [event](#def-event) of a six, and let $B = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ be the event of an even roll. Their [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection) is $A \cap B = {\mathopen{}\left\{6\right\}\mathclose{}}$, so the [conditional probability](#def-conditional-prob) of a six given an even roll is:
 >
 > $$\begin{aligned}
-> \Pr(A \mid B)
+> {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}
 > &= \frac{\Pr(A \cap B)}{\Pr(B)}
 > && \text{(definition of conditional probability)} \\
 > &= \frac{1/6}{3/6}
 > && \text{(substitute the probabilities)} \\
 > &= \frac{1}{3}
 > && \text{(simplify)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{7}$$
+>
+> [Figure 2](#fig-conditional-prob-die) shows the [probability](#def-probability) of each number, for any roll and given an even roll.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > roll <- 1:6
+> > is_even <- roll %in% c(2, 4, 6)
+> > roll_label <- factor(roll)
+> > any_roll <- tibble::tibble(
+> >   Roll = roll_label,
+> >   Probability = 1 / 6,
+> >   Condition = "Any roll"
+> > )
+> > even_roll <- tibble::tibble(
+> >   Roll = roll_label,
+> >   Probability = is_even / 3,
+> >   Condition = "Given an even roll"
+> > )
+> > die_probs <- dplyr::bind_rows(any_roll, even_roll)
+> > die_probs |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = Roll,
+> >     y = Probability
+> >   ) +
+> >   ggplot2::geom_col() +
+> >   ggplot2::facet_wrap(~Condition) +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Two bar charts of probability against the roll, from 1 to 6. For any roll, all six bars have height 1/6. Given an even roll, the bars at 2, 4 and 6 have height 1/3, and the odd rolls have probability 0.](probability-basics_files/figure-html/unnamed-chunk-8-1.png)](probability-basics_files/figure-html/unnamed-chunk-8-1.png "Figure 2: Probability of each roll of a fair die, for any roll and given an even roll. Given an even roll, the odd numbers have probability 0, and the probability of each even number grows from 1/6 to 1/3.")
+> >
+> > Figure 2: [Probability](#def-probability) of each roll of a fair die, for any roll and given an even roll. Given an even roll, the [odd](https://morrison-lab.github.io/mcs/chapters/sets.html#def-odd) numbers have probability $0$, and the probability of each even number grows from $1/6$ to $1/3$.
 
 > **NOTE:**
 >
-> **Theorem 5 (Law of conditional probability (probability chain rule, general product rule))** For any two [events](#def-event) $A$ and $B$ with $\Pr(B) > 0$:
+> **Theorem 5 (Law of conditional probability: the probability of an intersection is a conditional probability times a probability)**
 >
-> $$\Pr(A \cap B) = \Pr(A \mid B) \cdot\Pr(B)$$
+> Let $A$ and $B$ be [events](#def-event), where $B$ has a positive [probability](#def-probability). The probability of their [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection) is the [conditional probability](#def-conditional-prob) of $A$ given $B$, times the probability of $B$:
+>
+> $$\Pr(A \cap B) = {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \cdot\Pr(B) \tag{8}$$
+>
+> This law is also called the probability chain rule and the general product rule.
 
 > **NOTE:**
 >
-> *Proof*. Rearranging [Definition 16](#def-conditional-prob):
+> *Proof*. Multiply both sides of [Definition 16](#def-conditional-prob) by $\Pr(B)$:
 >
 > $$\begin{aligned}
-> \Pr(A \mid B) &= \frac{\Pr(A \cap B)}{\Pr(B)} && \text{(definition of conditional probability)}
-> \\ \Pr(A \cap B) &= \Pr(A \mid B) \cdot\Pr(B) && \text{(multiply both sides by } \Pr(B) \text{)}
-> \end{aligned}$$
+> {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} &= \frac{\Pr(A \cap B)}{\Pr(B)} && \text{(definition of conditional probability)}
+> \\ \Pr(A \cap B) &= {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \cdot\Pr(B) && \text{(multiply both sides by } \Pr(B) \text{)}
+> \end{aligned}
+> \tag{9}$$
 
 > **NOTE:**
 >
-> **Example 27 (Applying the law of conditional probability)** Suppose 30% of adults exercise regularly ($\Pr(E) = 0.30$), and among adults who exercise regularly, 60% have low blood pressure ($\Pr(L \mid E) = 0.60$).
+> **Example 27 (Applying the law of conditional probability)**
 >
-> Then, by [Theorem 5](#thm-law-conditional-prob), the probability that a randomly selected adult both exercises regularly and has low blood pressure is:
+> Suppose 30% of adults exercise regularly, and 60% of the adults who exercise regularly have low blood pressure. Choose an adult [at random](#def-random-choice). Let $E$ be the [event](#def-event) that this adult exercises regularly, and let $L$ be the event that this adult has low blood pressure. The two given [probabilities](#def-probability) are:
+>
+> $$\Pr(E) = 0.30, \qquad {{\Pr\mathopen{}\left(L \mid E\right)\mathclose{}}} = 0.60 \tag{10}$$
+>
+> [The probability of an intersection is a conditional probability times a probability](#thm-law-conditional-prob), so the probability that this adult both exercises regularly and has low blood pressure is:
 >
 > $$\begin{aligned}
-> \Pr(L \cap E) &= \Pr(L \mid E) \cdot\Pr(E)
+> \Pr(L \cap E) &= {{\Pr\mathopen{}\left(L \mid E\right)\mathclose{}}} \cdot\Pr(E)
 > && \text{(law of conditional probability)} \\
 > &= 0.60 \cdot 0.30
-> && \text{(substitute the given values)} \\
+> && \text{(substitute)} \\
 > &= 0.18
 > && \text{(multiply)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{11}$$
+>
+> [Figure 3](#fig-law-conditional-prob) draws this product as an area.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > prob_exercise <- 0.30
+> > prob_low_given_exercise <- 0.60
+> > adults <- tibble::tribble(
+> >   ~Adults, ~width, ~height,
+> >   "All", 1, 1,
+> >   "Exercise regularly", prob_exercise, 1,
+> >   "Exercise and low blood pressure", prob_exercise, prob_low_given_exercise
+> > )
+> > adults <- dplyr::mutate(
+> >   adults,
+> >   Adults = factor(Adults, levels = Adults),
+> >   `Fraction of all adults` = width / 2,
+> >   `Fraction of the people in the strip` = height / 2
+> > )
+> > adults |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `Fraction of all adults`,
+> >     y = `Fraction of the people in the strip`,
+> >     width = width,
+> >     height = height,
+> >     fill = Adults
+> >   ) +
+> >   ggplot2::geom_tile(color = "black") +
+> >   ggplot2::scale_fill_grey(
+> >     start = 0.95,
+> >     end = 0.4
+> >   ) +
+> >   ggplot2::coord_equal() +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![A unit square that stands for all adults. A strip on the left, 0.3 wide and as high as the square, stands for the adults who exercise regularly. The lower 0.6 of this strip, with area 0.18, stands for those who also have low blood pressure.](probability-basics_files/figure-html/unnamed-chunk-9-1.png)](probability-basics_files/figure-html/unnamed-chunk-9-1.png "Figure 3: All adults together have area 1. The medium and dark parts together are the adults who exercise regularly. The dark rectangle is 0.30 wide and 0.60 high, so its area is the probability 0.18 of both events.")
+> >
+> > Figure 3: All adults together have area 1. The medium and dark parts together are the adults who exercise regularly. The dark rectangle is $0.30$ wide and $0.60$ high, so its area is the [probability](#def-probability) $0.18$ of both [events](#def-event).
 
 > **NOTE:**
 >
-> **Theorem 6 (Chain rule for several events: the probability of an intersection is a product of conditional probabilities)** The [probability](#def-probability) that several [events](#def-event) all [occur](#def-occurs) is the probability of the first event, times the [conditional probability](#def-conditional-prob) of each later event given all the events before it. For any events $A_1, \dots, A_n$ with $\Pr(A_1 \cap \dots \cap A_{n-1}) > 0$:
+> **Theorem 6 (Chain rule for several events: the probability of an intersection is a product of conditional probabilities)**
+>
+> Let $A_1, \dots, A_n$ be [events](#def-event) for which $A_1 \cap \dots \cap A_{n-1}$ has a positive [probability](#def-probability). The probability $\Pr(A_1 \cap \dots \cap A_n)$ that all $n$ events [occur](#def-occurs) is the probability of the first event, times the [conditional probability](#def-conditional-prob) of each later event given all the events before it:
 >
 > $$\Pr(A_1 \cap \dots \cap A_n)
-> = \Pr(A_1) \prod_{i=2}^{n} \Pr(A_i \mid A_1 \cap \dots \cap A_{i-1})
-> \tag{6}$$
+> = \Pr(A_1) \prod_{i=2}^{n} {{\Pr\mathopen{}\left(A_i \mid A_1 \cap \dots \cap A_{i-1}\right)\mathclose{}}}
+> \tag{12}$$
 
 > **NOTE:**
 >
@@ -654,10 +750,10 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > \Pr(A_1 \cap \dots \cap A_n)
 > &= \Pr(A_n \cap B)
 > && \text{(definition of } B \text{)}
-> \\ &= \Pr(A_n \mid B) \cdot\Pr(B)
+> \\ &= {{\Pr\mathopen{}\left(A_n \mid B\right)\mathclose{}}} \cdot\Pr(B)
 > && \text{(law of conditional probability)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{13}$$
 >
 > Each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A_1 \cap \dots \cap A_{i-1}$ with $i \le n - 1$ contains $B$, so its [probability](#def-probability) is at least $\Pr(B) > 0$, and the statement for $n - 1$ events expands $\Pr(B)$.
 
@@ -668,21 +764,21 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > Deal three cards, without replacement, from a shuffled standard deck of 52 cards, 13 of which are hearts. Let $A_i$ be the [event](#def-event) that card $i$ is a heart. After $i - 1$ hearts have been dealt, $13 - (i - 1)$ of the remaining $52 - (i - 1)$ cards are hearts, so by [Theorem 6](#thm-chain-rule-events):
 >
 > $$\begin{aligned}
-> \Pr(A_1 \cap A_2 \cap A_3)
-> &= \Pr(A_1) \cdot\Pr(A_2 \mid A_1) \cdot\Pr(A_3 \mid A_1 \cap A_2)
-> && \text{(chain rule for three events)}
+> &\Pr(A_1 \cap A_2 \cap A_3) \\
+> &= \Pr(A_1) \cdot{{\Pr\mathopen{}\left(A_2 \mid A_1\right)\mathclose{}}} \cdot{{\Pr\mathopen{}\left(A_3 \mid A_1 \cap A_2\right)\mathclose{}}}
+> && \text{(chain rule)}
 > \\ &= \frac{13}{52} \cdot\frac{12}{51} \cdot\frac{11}{50}
-> && \text{(count the hearts left before each card)}
+> && \text{(count the hearts)}
 > \\ &= \frac{1716}{132600}
 > && \text{(multiply)}
 > \\ &\approx 0.0129
 > && \text{(divide)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{14}$$
 
 > **NOTE:**
 >
-> **Theorem 7 (Law of total probability)** If $B_1, B_2, \ldots$ is a [partition](#def-partition) of the sample space, then for any event $A$ [\[15\]](#ref-wikipedia_law_of_total_probability):
+> **Theorem 7 (Law of total probability)** If $B_1, B_2, \ldots$ is a [partition](#def-partition) of the sample space, then for any event $A$ [\[16\]](#ref-wikipedia_law_of_total_probability):
 >
 > $$\Pr(A) = \sum_{i=1}^{\infty} \Pr(A \cap B_i)$$
 
@@ -698,145 +794,295 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Theorem 8 (Law of total probability with conditional probabilities)** If $B_1, B_2, \ldots$ is a [partition of](#def-partition) the [sample space](#def-sample-space) with $\Pr(B_i) > 0$ for every $i$, then for any [event](#def-event) $A$:
+> **Theorem 8 (Law of total probability: the probability of an event is a weighted sum of conditional probabilities)**
 >
-> $$\Pr(A) = \sum_{i=1}^{\infty} \Pr(A \mid B_i) \cdot\Pr(B_i)$$
+> Let $A$ be an [event](#def-event), and let $B_1, B_2, \ldots$ be a [partition of](#def-partition) the [sample space](#def-sample-space), with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) or infinitely many parts, whose events each have a positive [probability](#def-probability). The probability of $A$ is the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of its [conditional probabilities](#def-conditional-prob) given the parts, each times the probability of its part:
+>
+> $$\Pr(A) = \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) \tag{15}$$
 
 > **NOTE:**
 >
-> *Proof*. Apply [Theorem 5](#thm-law-conditional-prob) to each summand of [Theorem 7](#thm-total-prob), which needs $\Pr(B_i) > 0$:
+> *Proof*. [Theorem 7](#thm-total-prob) needs infinitely many parts. If there are only [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set), follow them with empty [events](#def-event). Each empty event adds $\Pr(A \cap \emptyset) = 0$, so the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) below runs over the given parts only. Every given part $B_i$ has a positive [probability](#def-probability), so [Theorem 5](#thm-law-conditional-prob) applies to its summand:
 >
 > $$\begin{aligned}
 > \Pr(A)
-> &= \sum_{i=1}^{\infty} \Pr(A \cap B_i) && \text{(law of total probability)}
-> \\&= \sum_{i=1}^{\infty} \Pr(A \mid B_i) \cdot\Pr(B_i) && \text{(law of conditional probability; } \Pr(B_i) > 0 \text{)}
-> \end{aligned}$$
+> &= \sum_{i} \Pr(A \cap B_i) && \text{(law of total probability)}
+> \\&= \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) && \text{(law of conditional probability)}
+> \end{aligned}
+> \tag{16}$$
 
 > **NOTE:**
 >
-> **Theorem 9 (Bayes’ theorem)** For any two events $A$ and $B$ with $\Pr(A) > 0$ and $\Pr(B) > 0$ [\[16\]](#ref-wikipedia_bayes_theorem):
+> **Theorem 9 (Bayes’ theorem: reversing a conditional probability multiplies it by a ratio of probabilities)**
 >
-> $$\Pr(A \mid B) = \frac{\Pr(B \mid A) \cdot\Pr(A)}{\Pr(B)}$$
+> Let $A$ and $B$ be [events](#def-event) that both have a positive [probability](#def-probability). The [conditional probability](#def-conditional-prob) of $A$ given $B$ is the conditional probability of $B$ given $A$, times the probability of $A$, divided by the probability of $B$ [\[17\]](#ref-wikipedia_bayes_theorem):
+>
+> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{17}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Definition 16](#def-conditional-prob) and [Theorem 5](#thm-law-conditional-prob):
+> *Proof*. Start from [Definition 16](#def-conditional-prob), and apply [Theorem 5](#thm-law-conditional-prob) to the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator):
 >
 > $$\begin{aligned}
-> \Pr(A \mid B)
+> {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}
 > &= \frac{\Pr(A \cap B)}{\Pr(B)}
 > && \text{(definition of conditional probability)} \\
 > &= \frac{\Pr(B \cap A)}{\Pr(B)}
-> && \text{(intersection is commutative: } A \cap B = B \cap A \text{)} \\
-> &= \frac{\Pr(B \mid A) \cdot\Pr(A)}{\Pr(B)}
-> && \text{(law of conditional probability applied to } \Pr(B \cap A) \text{)}
-> \end{aligned}$$
+> && \text{(intersection is commutative)} \\
+> &= \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)}
+> && \text{(law of conditional probability)}
+> \end{aligned}
+> \tag{18}$$
 
 > **NOTE:**
 >
-> **Example 29 (Positive predictive value of a medical test)** Suppose a disease test has 99% sensitivity and 99% specificity, and the prevalence of the disease in the population is 7%.
+> **Example 29 (Positive predictive value of a medical test)**
 >
-> Let $D$ be the event “person has the disease” and ${+}$ be the event “test is positive”. Then:
+> A test for a disease is positive for 99% of the people who have the disease (its sensitivity), and negative for 99% of the people who do not (its specificity). Of all people, 7% have the disease (its prevalence).
 >
-> - $\Pr({+}\mid D) = 0.99$ (sensitivity)
+> Choose a person [at random](#def-random-choice). Let $D$ be the [event](#def-event) that the person has the disease, let ${+}$ be the event that the test is positive, and let ${-}= \neg {+}$ be the event that the test is negative. The given [probabilities](#def-probability) are:
 >
-> - $\Pr({-}\mid \neg D) = 0.99$ (specificity), so the false positive rate is
+> $${{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({-} \mid\neg D\right)\mathclose{}}} = 0.99, \qquad \Pr(D) = 0.07 \tag{19}$$
 >
->   $$\begin{aligned}
->   \Pr({+}\mid \neg D) &= 1 - 0.99 \\
->   &= 0.01
->   \end{aligned}$$
->
-> - $\Pr(D) = 0.07$ (prevalence)
->
-> By [Theorem 9](#thm-bayes), with the denominator expanded by the [law of total probability](#thm-total-prob-conditional) over the [partition](#def-partition) $\{D, \neg D\}$:
+> Every test is either positive or negative, so the [conditional probabilities](#def-conditional-prob) of ${+}$ and ${-}$ given $\neg D$ add to 1. The conditional probability of a positive test given no disease is therefore:
 >
 > $$\begin{aligned}
-> \Pr(D \mid {+})
-> &= \frac{\Pr({+}\mid D) \cdot\Pr(D)}{\Pr({+})}
+> {{\Pr\mathopen{}\left({+} \mid\neg D\right)\mathclose{}}}
+> &= 1 - {{\Pr\mathopen{}\left({-} \mid\neg D\right)\mathclose{}}}
+> && \text{(the two add to 1)} \\
+> &= 1 - 0.99
+> && \text{(substitute)} \\
+> &= 0.01
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{20}$$
+>
+> [Theorem 8](#thm-total-prob-conditional) gives the probability of a positive test, because $D$ and $\neg D$ are a [partition of](#def-partition) the [sample space](#def-sample-space):
+>
+> $$\begin{aligned}
+> &\Pr({+}) \\
+> &= {{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} \cdot\Pr(D) + {{\Pr\mathopen{}\left({+} \mid\neg D\right)\mathclose{}}} \cdot\Pr(\neg D)
+> && \text{(total probability)} \\
+> &= 0.99 \cdot 0.07 + 0.01 \cdot 0.93
+> && \text{(substitute)} \\
+> &= 0.0693 + 0.0093
+> && \text{(multiply)} \\
+> &= 0.0786
+> && \text{(add)}
+> \end{aligned}
+> \tag{21}$$
+>
+> [Theorem 9](#thm-bayes) then gives the conditional probability of the disease given a positive test:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(D \mid{+}\right)\mathclose{}}}
+> &= \frac{{{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} \cdot\Pr(D)}{\Pr({+})}
 > && \text{(Bayes' theorem)} \\
-> &= \frac{\Pr({+}\mid D) \cdot\Pr(D)}{\Pr({+}\mid D) \cdot\Pr(D) + \Pr({+}\mid \neg D) \cdot\Pr(\neg D)}
-> && \text{(law of total probability)} \\
-> &= \frac{0.99 \cdot 0.07}{0.99 \cdot 0.07 + 0.01 \cdot 0.93}
-> && \text{(substitute the given values)} \\
-> &= \frac{0.0693}{0.0693 + 0.0093}
-> && \text{(multiply each term in the numerator and denominator)} \\
+> &= \frac{0.99 \cdot 0.07}{0.0786}
+> && \text{(substitute)} \\
 > &= \frac{0.0693}{0.0786}
-> && \text{(add the denominator's two terms)} \\
+> && \text{(multiply)} \\
 > &\approx 0.88
 > && \text{(divide)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{22}$$
 >
-> Even with a highly accurate test (99% sensitive and 99% specific), only about 88% of people who test positive actually have the disease, because the disease prevalence is relatively low (7%).
+> The test is right for 99% of the people in each group, but only about 88% of the people who test positive have the disease, because few people have it. [Figure 4](#fig-exm-bayes) shows the same numbers as counts.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > people <- 10000
+> > percent_sick <- 7
+> > people_sick <- people * percent_sick / 100
+> > people_healthy <- people - people_sick
+> > true_positives <- people_sick * 0.99
+> > false_positives <- people_healthy * 0.01
+> > positive_tests <- tibble::tribble(
+> >   ~Person, ~`Positive tests`,
+> >   "Has the disease", true_positives,
+> >   "Does not have the disease", false_positives
+> > )
+> > positive_tests |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `Positive tests`,
+> >     y = Person,
+> >     label = `Positive tests`
+> >   ) +
+> >   ggplot2::geom_col() +
+> >   ggplot2::geom_text(hjust = -0.3) +
+> >   ggplot2::xlim(0, 800) +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Bar chart of the number of positive tests among 10,000 people, by disease status. The bar for people with the disease reaches 693, and the bar for people without it reaches 93.](probability-basics_files/figure-html/unnamed-chunk-10-1.png)](probability-basics_files/figure-html/unnamed-chunk-10-1.png "Figure 4: Positive tests among 10,000 people, when every percentage of the example holds exactly. The people with the disease are 693 of the 786 who test positive, which is about 88%.")
+> >
+> > Figure 4: Positive tests among 10,000 people, when every percentage of the example holds exactly. The people with the disease are $693$ of the $786$ who test positive, which is about 88%.
 
 > **NOTE:**
 >
-> **Exercise 1 (Turn a conditional around)** [Definition 16](#def-conditional-prob) defines $\Pr(A \mid B)$ in terms of $\Pr(A \cap B)$. Write the same definition with $A$ and $B$ swapped, then eliminate $\Pr(A \cap B)$ between the two.
+> **Definition 17 (Prior probability)**
 >
-> Your result should express $\Pr(A \mid B)$ using $\Pr(B \mid A)$, $\Pr(A)$ and $\Pr(B)$, and none of them jointly.
+> Let $A$ and $B$ be [events](#def-event), where $B$ is evidence about whether $A$ [occurs](#def-occurs). The **prior probability** of $A$, or **prior**, is the [probability](#def-probability) of $A$ before the evidence is taken into account [\[18\]](#ref-wiktionary_prior_probability), [\[19\]](#ref-wikipedia_prior_probability):
+>
+> $$\text{prior probability of } A \stackrel{\text{def}}{=}\Pr(A) \tag{23}$$
 
 > **NOTE:**
 >
-> *Solution 1*. Multiply [Definition 16](#def-conditional-prob) through by $\Pr(B)$, swap $A$ and $B$, and apply the definition again, multiplied through by $\Pr(A)$:
+> **Definition 18 (Posterior probability)**
+>
+> Let $A$ and $B$ be [events](#def-event), where $B$ is evidence about whether $A$ [occurs](#def-occurs) and has a positive [probability](#def-probability). The **posterior probability** of $A$, or **posterior**, is the [conditional probability](#def-conditional-prob) of $A$ given the evidence [\[20\]](#ref-wiktionary_posterior_probability), [\[21\]](#ref-wikipedia_posterior_probability):
+>
+> $$\text{posterior probability of } A \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \tag{24}$$
+
+> **NOTE:**
+>
+> **Example 30 (The probability of disease before and after a test)**
+>
+> In [Example 29](#exm-bayes), the [event](#def-event) $D$ is that a person has the disease, and a positive or a negative test is the evidence. The [prior probability](#def-prior-probability) of the disease is its prevalence, $\Pr(D) = 0.07$. The [posterior probability](#def-posterior-probability) depends on the test. After a positive test, it is ${{\Pr\mathopen{}\left(D \mid{+}\right)\mathclose{}}} \approx 0.88$. After a negative test, it is:
 >
 > $$\begin{aligned}
-> \Pr(A \mid B) \cdot\Pr(B)
+> {{\Pr\mathopen{}\left(D \mid{-}\right)\mathclose{}}}
+> &= \frac{{{\Pr\mathopen{}\left({-} \mid D\right)\mathclose{}}} \cdot\Pr(D)}{\Pr({-})}
+> && \text{(Bayes' theorem)} \\
+> &= \frac{\mathopen{}\left(1 - 0.99\right)\mathclose{} \cdot 0.07}{1 - 0.0786}
+> && \text{(substitute)} \\
+> &= \frac{0.0007}{0.9214}
+> && \text{(simplify)} \\
+> &\approx 0.0008
+> && \text{(divide)}
+> \end{aligned}
+> \tag{25}$$
+>
+> A positive test raises the [probability](#def-probability) of the disease from 7% to about 88%, and a negative test reduces it to less than 0.1%. [Figure 5](#fig-prior-posterior) compares the three probabilities.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > sick_positive <- 0.99 * 0.07
+> > sick_negative <- 0.01 * 0.07
+> > healthy_positive <- 0.01 * 0.93
+> > healthy_negative <- 0.99 * 0.93
+> > after_positive <- sick_positive / (sick_positive + healthy_positive)
+> > after_negative <- sick_negative / (sick_negative + healthy_negative)
+> > disease_probs <- tibble::tribble(
+> >   ~Evidence, ~`Probability of the disease`,
+> >   "None (prior)", 0.07,
+> >   "Positive test (posterior)", after_positive,
+> >   "Negative test (posterior)", after_negative
+> > )
+> > disease_probs <- dplyr::mutate(
+> >   disease_probs,
+> >   Evidence = factor(Evidence, levels = Evidence),
+> >   label = signif(`Probability of the disease`, 2)
+> > )
+> > disease_probs |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = Evidence,
+> >     y = `Probability of the disease`,
+> >     label = label
+> >   ) +
+> >   ggplot2::geom_col() +
+> >   ggplot2::geom_text(vjust = -0.5) +
+> >   ggplot2::ylim(0, 1) +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Bar chart of the probability of the disease. The bar before the test reaches 0.07, the bar after a positive test reaches 0.88, and the bar after a negative test is too short to see, at 0.0008.](probability-basics_files/figure-html/unnamed-chunk-11-1.png)](probability-basics_files/figure-html/unnamed-chunk-11-1.png "Figure 5: Prior probability and posterior probabilities of the disease in Example 29.")
+> >
+> > Figure 5: [Prior probability](#def-prior-probability) and [posterior probabilities](#def-posterior-probability) of the disease in [Example 29](#exm-bayes).
+
+> **NOTE:**
+>
+> **Exercise 1 (Turn a conditional around)**
+>
+> Let $A$ and $B$ be [events](#def-event) that both have a positive [probability](#def-probability). [Definition 16](#def-conditional-prob) writes ${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}$ with the probability $\Pr(A \cap B)$. The [conditional probability](#def-conditional-prob) ${{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}}$ contains it too.
+>
+> Express ${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}$ with only ${{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}}$, $\Pr(A)$, and $\Pr(B)$.
+
+> **NOTE:**
+>
+> *Solution 1*.
+>
+> Multiply both sides of [Definition 16](#def-conditional-prob) by $\Pr(B)$, and do the same with $A$ and $B$ swapped:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \cdot\Pr(B)
 > &= \Pr(A \cap B)
-> && \text{(definition of } \Pr(A \mid B) \text{, times } \Pr(B) \text{)} \\
+> && \text{(definition, times } \Pr(B) \text{)} \\
 > &= \Pr(B \cap A)
-> && \text{(intersection is commutative: } A \cap B = B \cap A \text{)} \\
-> &= \Pr(B \mid A) \cdot\Pr(A)
-> && \text{(definition of } \Pr(B \mid A) \text{, times } \Pr(A) \text{)}
-> \end{aligned}$$
+> && \text{(intersection is commutative)} \\
+> &= {{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)
+> && \text{(definition, times } \Pr(A) \text{)}
+> \end{aligned}
+> \tag{26}$$
 >
-> Dividing both sides by $\Pr(B)$ gives [Bayes’ rule](#thm-bayes):
+> Dividing both sides by $\Pr(B)$ gives [Bayes’ theorem](#thm-bayes):
 >
-> $$\Pr(A \mid B) = \frac{\Pr(B \mid A) \cdot\Pr(A)}{\Pr(B)} \tag{9}$$
+> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{27}$$
 >
-> Nothing was assumed beyond $\Pr(A) > 0$ and $\Pr(B) > 0$, which the two conditionals need in order to be defined at all.
+> The two [conditional probabilities](#def-conditional-prob) exist because $\Pr(A)$ and $\Pr(B)$ are positive, and the solution uses no other assumption.
 >
-> As Hutchinson emphasizes [\[17\]](#ref-hutchinson2024data471), each component carries standard Bayesian terminology:
+> When $B$ is evidence about $A$, each factor has a name [\[22\]](#ref-hutchinson2024data471):
 >
-> - $\Pr(A \mid B)$ is the **posterior probability** of $A$ given the observed evidence $B$.
-> - $\Pr(B \mid A)$ is the **likelihood** of the evidence $B$ given $A$.
-> - $\Pr(A)$ is the **prior probability** of $A$ before seeing $B$.
-> - $\Pr(B)$ is the marginal probability of the **evidence**.
+> - ${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}$ is the [posterior probability](#def-posterior-probability) of $A$.
+> - ${{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}}$ is called the likelihood of the evidence $B$ given $A$.
+> - $\Pr(A)$ is the [prior probability](#def-prior-probability) of $A$.
+> - $\Pr(B)$ is the [probability](#def-probability) of the evidence.
 >
-> From this formula, the direction of effects is transparent: increasing the prior $\Pr(A)$ or the likelihood $\Pr(B \mid A)$ increases the posterior $\Pr(A \mid B)$, while increasing the probability of the evidence $\Pr(B)$ decreases it.
+> [Equation 27](#eq-bayes) also shows how the [posterior](#def-posterior-probability) changes when one factor changes and the others stay fixed. A larger [prior](#def-prior-probability) or a larger likelihood raises the posterior, and a larger probability of the evidence reduces it.
 
 > **NOTE:**
 >
 > **Exercise 2 (A test that is right 99% of the time)** A screening test for a disease is positive for $99\%$ of people who have it and negative for $99\%$ of people who do not. One person in a thousand has the disease.
 >
-> A randomly screened person tests positive. What is the probability that they have the disease? Guess first, then compute it with [Equation 9](#eq-bayes).
+> A randomly screened person tests positive. What is the probability that they have the disease? Guess first, then compute it with [Equation 27](#eq-bayes).
 
 > **NOTE:**
 >
-> *Solution 2*. Write $S$ for having the disease and ${+}$ for a positive test. The three given numbers are
+> *Solution 2*.
 >
-> $$\Pr({+}\mid S) = 0.99, \qquad \Pr({+}\mid \text{not } S) = 0.01, \qquad \Pr(S) = 0.001$$
+> Let $S$ be the [event](#def-event) that the person has the disease, and let ${+}$ be the event that the test is positive. The three given numbers are:
 >
-> [Equation 9](#eq-bayes) needs $\Pr({+})$, the overall chance of a positive result. Assemble it with [Theorem 8](#thm-total-prob-conditional), splitting on whether the person is sick:
+> $${{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{28}$$
+>
+> [Equation 27](#eq-bayes) needs the [probability](#def-probability) $\Pr({+})$ of a positive test. [Theorem 8](#thm-total-prob-conditional) gives it, with one part for the people who have the disease and one for the people who do not:
 >
 > $$\begin{aligned}
-> \Pr({+}) &= \Pr({+}\mid S)\Pr(S) + \Pr({+}\mid \text{not } S)\Pr(\text{not } S) \\
-> &= (0.99)(0.001) + (0.01)(0.999) \\
-> &= 0.00099 + 0.00999 \\
+> &\Pr({+})
+> \\&= {{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} \cdot\Pr(S) + {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} \cdot\Pr(\neg S)
+> && \text{(law of total probability)} \\
+> &= 0.99 \cdot 0.001 + 0.01 \cdot 0.999
+> && \text{(substitute the given numbers)} \\
+> &= 0.00099 + 0.00999
+> && \text{(multiply)} \\
 > &= 0.01098
-> \end{aligned}$$
+> && \text{(add)}
+> \end{aligned}
+> \tag{29}$$
 >
-> Then
+> The [conditional probability](#def-conditional-prob) of the disease given a positive test is then:
 >
 > $$\begin{aligned}
-> \Pr(S \mid {+})
-> &= \frac{\Pr({+}\mid S)\,\Pr(S)}{\Pr({+})} \\
-> &= \frac{0.00099}{0.01098} \\
+> {{\Pr\mathopen{}\left(S \mid{+}\right)\mathclose{}}}
+> &= \frac{{{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} \cdot\Pr(S)}{\Pr({+})}
+> && \text{(Bayes' theorem)} \\
+> &= \frac{0.00099}{0.01098}
+> && \text{(substitute)} \\
 > &\approx 0.0902
-> \end{aligned}$$
+> && \text{(divide)}
+> \end{aligned}
+> \tag{30}$$
 >
-> About **9%**, not the $99\%$ most people guess.
+> About **9%**, not the 99% most people guess.
 >
-> The reason is the **base rate** [\[18\]](#ref-wikipedia_base_rate_fallacy). Out of $100{,}000$ people screened, about $100$ have the disease and $99$ of them test positive, while $99{,}900$ do not have it and about $999$ of them test positive anyway. The false positives outnumber the true positives ten to one, because there are a thousand times more people available to produce them.
+> The reason is the **base rate** [\[23\]](#ref-wikipedia_base_rate_fallacy). Out of $100{,}000$ people screened, about $100$ have the disease and $99$ of them test positive, while $99{,}900$ do not have it and about $999$ of them test positive anyway. The false positives outnumber the true positives ten to one, because there are a thousand times more people available to produce them.
 >
 > The base rate is fundamental to evaluating screening tests and binary classifiers, and it illustrates why raw accuracy can be misleading on rare events.
 
@@ -914,11 +1160,11 @@ brFP = (brN - brSick) * (1 - brSpec)
 > })
 > ```
 >
-> Figure 2: The chance of disease after a positive test, as counts out of 100,000 people screened and as a function of the prevalence.
+> Figure 6: The chance of disease after a positive test, as counts out of 100,000 people screened and as a function of the prevalence.
 
 > **TIP:**
 >
-> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers conditional distributions, the law of total probability, the chain rule of probability, and Bayes’ rule [\[19\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
+> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers conditional distributions, the law of total probability, the chain rule of probability, and Bayes’ rule [\[24\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
 
 > **TIP:**
 >
@@ -926,21 +1172,21 @@ brFP = (brN - brSick) * (1 - brSpec)
 
 > **NOTE:**
 >
-> 5MinuteAI’s five-minute videos follow the same course [\[20\]](#ref-fiveminuteai_probstat): [introduction to discrete probability](https://www.youtube.com/watch?v=LfdTIvLfdtA) and [conditional probability](https://www.youtube.com/watch?v=c-yB3q7zYlU).
+> 5MinuteAI’s five-minute videos follow the same course [\[25\]](#ref-fiveminuteai_probstat): [introduction to discrete probability](https://www.youtube.com/watch?v=LfdTIvLfdtA) and [conditional probability](https://www.youtube.com/watch?v=c-yB3q7zYlU).
 
 > **TIP:**
 >
-> Lange’s textbook [\[21\]](#ref-lange2024applied) reviews [probability](#def-probability) and [expectation](expectation.llms.md#def-expectation) in Section 1.2 and [conditional probability](#def-conditional-prob) in Section 1.3.
+> Lange’s textbook [\[26\]](#ref-lange2024applied) reviews [probability](#def-probability) and [expectation](expectation.llms.md#def-expectation) in Section 1.2 and [conditional probability](#def-conditional-prob) in Section 1.3.
 
 # 4 Further reading
 
 > **TIP:**
 >
-> Evans and Rosenthal’s free textbook [\[22\]](#ref-evans2010probability) covers [probability](#def-probability) models, [conditional probability](#def-conditional-prob) and independence in Chapter 1.
+> Evans and Rosenthal’s free textbook [\[27\]](#ref-evans2010probability) covers [probability](#def-probability) models, [conditional probability](#def-conditional-prob) and independence in Chapter 1.
 
 > **TIP:**
 >
-> Silver [\[23\]](#ref-silver2012signal), a book for a general audience, uses [Bayes’ theorem](#thm-bayes) to update forecasts in many fields as new [evidence](#sol-bayes) arrives.
+> Silver [\[28\]](#ref-silver2012signal), a book for a general audience, uses [Bayes’ theorem](#thm-bayes) to update forecasts in many fields as new [evidence](#sol-bayes) arrives.
 
 > **TIP:**
 >
@@ -969,6 +1215,8 @@ brFP = (brN - brSick) * (1 - brSpec)
 - [Definition 14 (Odds)](#def-odds)
 - [Definition 15 (Log-odds (also called the logit))](#def-log-odds)
 - [Definition 16 (Conditional probability)](#def-conditional-prob)
+- [Definition 17 (Prior probability)](#def-prior-probability)
+- [Definition 18 (Posterior probability)](#def-posterior-probability)
 
 # References
 
@@ -1022,45 +1270,65 @@ Wikipedia contributors, “Logit — Wikipedia, the free encyclopedia.” 2026. 
 
 \[13\]
 
-Wikipedia contributors, “Conditional probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_probability>
+Wiktionary contributors, “Conditional probability — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/conditional_probability>
 
 \[14\]
 
-K. Ross, “An introduction to probability and simulation.” Bookdown, 2022. Available: <https://bookdown.org/kevin_davisross/probsim-book/>
+Wikipedia contributors, “Conditional probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_probability>
 
 \[15\]
 
-Wikipedia contributors, “Law of total probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Law_of_total_probability>
+K. Ross, “An introduction to probability and simulation.” Bookdown, 2022. Available: <https://bookdown.org/kevin_davisross/probsim-book/>
 
 \[16\]
 
-Wikipedia contributors, “Bayes’ theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bayes%27_theorem>
+Wikipedia contributors, “Law of total probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Law_of_total_probability>
 
 \[17\]
 
-B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
+Wikipedia contributors, “Bayes’ theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bayes%27_theorem>
 
 \[18\]
 
-Wikipedia contributors, “Base rate fallacy — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Base_rate_fallacy>
+Wiktionary contributors, “Prior probability — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/prior_probability>
 
 \[19\]
 
-B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
+Wikipedia contributors, “Prior probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prior_probability>
 
 \[20\]
 
-5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
+Wiktionary contributors, “Posterior probability — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/posterior_probability>
 
 \[21\]
 
-K. Lange, *Applied probability*, 3rd ed. in Springer texts in statistics. Springer, 2024. doi: [10.1007/978-1-0716-4172-9](https://doi.org/10.1007/978-1-0716-4172-9).
+Wikipedia contributors, “Posterior probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Posterior_probability>
 
 \[22\]
 
-M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
+B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
 
 \[23\]
+
+Wikipedia contributors, “Base rate fallacy — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Base_rate_fallacy>
+
+\[24\]
+
+B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
+
+\[25\]
+
+5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
+
+\[26\]
+
+K. Lange, *Applied probability*, 3rd ed. in Springer texts in statistics. Springer, 2024. doi: [10.1007/978-1-0716-4172-9](https://doi.org/10.1007/978-1-0716-4172-9).
+
+\[27\]
+
+M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
+
+\[28\]
 
 N. Silver, *The signal and the noise: Why so many predictions fail—but some don’t*. Penguin Press, 2012. Available: <https://www.penguinrandomhouse.com/books/305826/the-signal-and-the-noise-by-nate-silver/>
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:42:40 (PST)
+Last modified: 2026-12-31 10:05:32 (PST)
 
 # 1 Powers of a random variable
 
@@ -93,11 +93,13 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (The third central moment of a Bernoulli random variable)** Let $X \sim \operatorname{Ber}(\pi)$, so ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi$ and $\mathbb{d}(X) = X - \pi$. The third [central moment](#def-central-moment) is:
+> **Example 2 (The third central moment of a Bernoulli random variable)**
+>
+> Let $X \sim \operatorname{Ber}(\pi)$, so ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi$ and $\mathbb{d}(X) = X - \pi$. The third [central moment](#def-central-moment) is:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^3\right]\mathclose{}}
-> &= \sum_{x \in {\mathopen{}\left\{0,1\right\}\mathclose{}}} (x - \pi)^3 \cdot\mathbb{P}(X = x)
+> &= \sum_{x \in {\mathopen{}\left\{0,1\right\}\mathclose{}}} {\mathopen{}\left(x - \pi\right)\mathclose{}}^3 \cdot\mathbb{P}(X = x)
 > && \text{(expectation of a function of a discrete random variable)} \\
 > &= (0 - \pi)^3 (1 - \pi) + (1 - \pi)^3 \pi
 > && \text{(substitute the Bernoulli probabilities)} \\
@@ -105,7 +107,8 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > && \text{(factor out } \pi(1 - \pi) \text{)} \\
 > &= \pi(1 - \pi)(1 - 2\pi)
 > && \text{(difference of squares: } (1-\pi)^2 - \pi^2 = 1 - 2\pi\text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{2}$$
 >
 > For a fair coin ($\pi= 1/2$), the third central moment is $0$.
 

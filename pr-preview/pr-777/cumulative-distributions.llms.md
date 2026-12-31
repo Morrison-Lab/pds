@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:42:40 (PST)
+Last modified: 2026-12-31 10:05:32 (PST)
 
 # 1 Cumulative distribution functions
 
@@ -640,7 +640,12 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Theorem 8 (Gaussian distributions are closed under affine transformations)** If $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ and $a \ne 0$, then $aX + b \sim {\operatorname{N}\mathopen{}\left(a\mu+ b, a^2\sigma^2\right)\mathclose{}}$.
+> **Theorem 8 (Gaussian distributions are closed under affine transformations)**
+>
+> Let $X$ have a [Gaussian distribution](random-variables.llms.md#def-normal) with parameters $\mu$ and $\sigma^2$, $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$. Let $a$ and $b$ be numbers, where $a$ is not zero. Then $aX + b$ has a Gaussian distribution with parameters $a\mu+ b$ and $a^2\sigma^2$:
+>
+> $$aX + b \sim {\operatorname{N}\mathopen{}\left(a\mu+ b, a^2\sigma^2\right)\mathclose{}}
+> \tag{3}$$
 
 > **NOTE:**
 >
@@ -684,15 +689,16 @@ Last modified: 2026-12-31 02:42:40 (PST)
 >
 > $$\begin{aligned}
 > \mathbb{p}(Y=y)
-> &= \frac{1}{\mathopen{}\left|a\right|\mathclose{}} \cdot\frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{\mathopen{}\left((y-b)/a - \mu\right)\mathclose{}^2}{2\sigma^2}}
+> &= \frac{1}{\mathopen{}\left|a\right|\mathclose{}} \cdot\frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{{\mathopen{}\left((y-b)/a - \mu\right)\mathclose{}}^2}{2\sigma^2}}
 > && \text{(Gaussian density of } X \text{)} \\
 > &= \frac{1}{\mathopen{}\left|a\right|\mathclose{}\sigma\sqrt{2\pi}} \text{e}^{-\frac{\mathopen{}\left((y-b-a\mu)/a\right)\mathclose{}^2}{2\sigma^2}}
 > && \text{(common denominator } a \text{)} \\
-> &= \frac{1}{\mathopen{}\left|a\right|\mathclose{}\sigma\sqrt{2\pi}} \text{e}^{-\frac{(y-(a\mu+b))^2}{2a^2\sigma^2}}
+> &= \frac{1}{\mathopen{}\left|a\right|\mathclose{}\sigma\sqrt{2\pi}} \text{e}^{-\frac{{\mathopen{}\left(y - \mathopen{}\left(a\mu+b\right)\mathclose{}\right)\mathclose{}}^2}{2a^2\sigma^2}}
 > && \text{(} (u/a)^2 = u^2/a^2 \text{)} \\
-> &= \frac{1}{\sqrt{a^2\sigma^2}\sqrt{2\pi}} \text{e}^{-\frac{(y-(a\mu+b))^2}{2a^2\sigma^2}}
+> &= \frac{1}{\sqrt{a^2\sigma^2}\sqrt{2\pi}} \text{e}^{-\frac{{\mathopen{}\left(y - \mathopen{}\left(a\mu+b\right)\mathclose{}\right)\mathclose{}}^2}{2a^2\sigma^2}}
 > && \text{(} \mathopen{}\left|a\right|\mathclose{}\sigma= \sqrt{a^2\sigma^2} \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{4}$$
 >
 > The last line is the density of ${\operatorname{N}\mathopen{}\left(a\mu+ b, a^2\sigma^2\right)\mathclose{}}$ because $a^2\sigma^2> 0$.
 
@@ -700,7 +706,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 >
 > **Example 9 (Standardizing a Gaussian random variable)**
 >
-> Let $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ with $\sigma> 0$, and let $Z = (X - \mu) / \sigma$. Then $Z = aX + b$ with $a = 1 / \sigma$ and $b = -\mu/ \sigma$, and $a \ne 0$. By [Theorem 8](#thm-normal-affine), $Z$ is [Gaussian](random-variables.llms.md#def-normal) with parameters:
+> Let $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ with $\sigma> 0$, and let $Z = {\mathopen{}\left(X - \mu\right)\mathclose{}} / \sigma$. Then $Z = aX + b$ with $a = 1 / \sigma$ and $b = -\mu/ \sigma$, and $a \ne 0$. By [Theorem 8](#thm-normal-affine), $Z$ is [Gaussian](random-variables.llms.md#def-normal) with parameters:
 >
 > $$\begin{aligned}
 > a\mu+ b

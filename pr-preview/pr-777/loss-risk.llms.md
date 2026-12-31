@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:42:40 (PST)
+Last modified: 2026-12-31 10:05:32 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -593,39 +593,46 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Lemma 2 (The conditional mean’s error is uncorrelated with any function of the input)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. For any [prediction function](#def-prediction-function) $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$:
+> **Lemma 2 (The conditional mean’s error is uncorrelated with any function of the input)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. Suppose $Y^2$ has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ that is less than infinity. Let $m$ be a [prediction function](#def-prediction-function) where ${m\mathopen{}\left(X\right)\mathclose{}}^2$ has an expectation ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}}$ that is less than infinity. Then the [prediction error](#def-prediction-error) of $\mu$ times the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between ${m\mathopen{}\left(X\right)\mathclose{}}$ and ${\mu\mathopen{}\left(X\right)\mathclose{}}$ has expectation zero:
 >
-> $${\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} \cdot\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}\right]\mathclose{}} = 0$$
+> $${\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} \cdot{\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right]\mathclose{}} = 0
+> \tag{25}$$
 
 > **NOTE:**
 >
-> *Proof*. Because ${m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}$ is a function of $X$, by [the pull-out property](conditional-expectation.llms.md#thm-cond-pull-out) it factors out of the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation):
+> *Proof*. The product has an [expectation](expectation.llms.md#def-expectation), for the following reason. The [law of total variance](variance-covariance.llms.md#thm-total-variance) gives ${\operatorname{Var}\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} \le {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, so ${\mathbb{E}\mathopen{}\left[{\mu\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}}$ is less than infinity, as ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ and ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}}$ are. Each factor is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) of two of these variables, so the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of each factor has an expectation less than infinity. The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of a product is at most half the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the two squares, so it has an expectation less than infinity too.
+>
+> Because ${m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}$ is a function of $X$, by [the pull-out property](conditional-expectation.llms.md#thm-cond-pull-out) it factors out of the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation):
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \mid X\right]\mathclose{}}
-> &= \mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \cdot{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} \mid X\right]\mathclose{}}
-> && \text{(a function of } X\text{ factors out)} \\
-> &= \mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \cdot{\mathbb{E}\mathopen{}\left[{\mu\mathopen{}\left(X\right)\mathclose{}} - Y\mid X\right]\mathclose{}}
+> &{{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}{\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} \mid X\right]\mathclose{}}} \\
+> &= {\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} \cdot{{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} \mid X\right]\mathclose{}}}
+> && \text{(pull-out property)} \\
+> &= {\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} \cdot{{\mathbb{E}\mathopen{}\left[{\mu\mathopen{}\left(X\right)\mathclose{}} - Y \mid X\right]\mathclose{}}}
 > && \text{(definition of } {\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} \text{)} \\
-> &= \mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \cdot\mathopen{}\left({\mathbb{E}\mathopen{}\left[{\mu\mathopen{}\left(X\right)\mathclose{}} \mid X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}\right)\mathclose{}
-> && \text{(linearity of conditional expectation)} \\
-> &= \mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \cdot\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}
-> && \text{(a function of } X\text{ is its own conditional mean, and definition of } {\mu\mathopen{}\left(X\right)\mathclose{}} \text{)} \\
+> &= {\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} \cdot{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[{\mu\mathopen{}\left(X\right)\mathclose{}} \mid X\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> && \text{(linearity)} \\
+> &= {\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} \cdot{\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> && \text{(pull-out property)} \\
+> &= {\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} \cdot{\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+> && \text{(definition of } {\mu\mathopen{}\left(X\right)\mathclose{}} \text{)} \\
 > &= 0
-> && \text{(evaluate)}
-> \end{aligned}$$
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{26}$$
 >
 > By [the law of iterated expectations](fubini-tonelli.llms.md#thm-lie):
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{} \mid X\right]\mathclose{}}\right]\mathclose{}}
+> &{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}{\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right]\mathclose{}} \\
+> &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}{\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} \mid X\right]\mathclose{}}}\right]\mathclose{}}
 > && \text{(law of iterated expectations)} \\
 > &= {\mathbb{E}\mathopen{}\left[0\right]\mathclose{}}
-> && \text{(the conditional expectation is } 0 \text{)} \\
+> && \text{(}\href{#eq-cross-term-zero-conditional}{\text{Equation~26}}\text{)} \\
 > &= 0
 > && \text{(expectation of a constant)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{27}$$
 
 > **NOTE:**
 >
@@ -635,9 +642,10 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Squared-error risk decomposition)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. For any [prediction function](#def-prediction-function) $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$:
+> **Theorem 1 (Squared-error risk decomposition)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. Suppose $Y^2$ has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ that is less than infinity. Let $m$ be a [prediction function](#def-prediction-function) where ${m\mathopen{}\left(X\right)\mathclose{}}^2$ has an expectation ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}}$ that is less than infinity. Then the [squared-error risk](#def-squared-error-risk) of $m$ is the squared-error risk of $\mu$ plus the [expected](expectation.llms.md#def-expectation) squared [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between ${m\mathopen{}\left(X\right)\mathclose{}}$ and ${\mu\mathopen{}\left(X\right)\mathclose{}}$:
 >
-> $${R\mathopen{}\left(m\right)\mathclose{}} = {R\mathopen{}\left(\mu\right)\mathclose{}} + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
+> $${R\mathopen{}\left(m\right)\mathclose{}} = {R\mathopen{}\left(\mu\right)\mathclose{}} + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> \tag{28}$$
 
 > **NOTE:**
 >
@@ -707,7 +715,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > **Theorem 3 (The residual risk is the expected conditional variance)** Let $X$ and $Y$ be as in [Theorem 2](#thm-best-predictor). Then the [residual risk](#def-irreducible-risk) is the [expectation of](expectation.llms.md#def-expectation) the [conditional variance](variance-covariance.llms.md#def-cond-variance) of $Y$ given $X$:
 >
 > $${R\mathopen{}\left(\mu\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}.
-> \tag{25}$$
+> \tag{29}$$
 
 > **NOTE:**
 >
@@ -852,18 +860,25 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> *Solution 16*. Add and subtract $\mu$ inside the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square):
+> *Solution 16*.
+>
+> Add and subtract $\mu$ inside the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square):
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
-> = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left((Y - \mu) + (\mu- c)\right)\mathclose{}}^{2}\right]\mathclose{}} .$$
+> = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left(Y - \mu\right)\mathclose{}} + {\mathopen{}\left(\mu - c\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} .
+> \tag{30}$$
 >
 > Expand the square, using the [square of a sum](https://morrison-lab.github.io/mds/algebra-sums.html#thm-square-of-a-sum):
 >
-> $$= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2} + 2 (Y - \mu)(\mu- c) + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\right]\mathclose{}} .$$
+> $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
+> = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2} + 2 {\mathopen{}\left(Y - \mu\right)\mathclose{}}{\mathopen{}\left(\mu - c\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\right]\mathclose{}} .
+> \tag{31}$$
 >
-> Apply [linearity of expectation](expectation.llms.md#thm-linearity-expectation). The numbers $\mu$ and $c$ are [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function)s, so $2(\mu- c)$ and ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$ come outside the expectation:
+> Apply [linearity of expectation](expectation.llms.md#thm-linearity-expectation). The numbers $\mu$ and $c$ are [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function)s, so $2{\mathopen{}\left(\mu - c\right)\mathclose{}}$ and ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$ come outside the expectation:
 >
-> $$= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + 2 (\mu- c) {\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .$$
+> $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
+> = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + 2 {\mathopen{}\left(\mu - c\right)\mathclose{}} {\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .
+> \tag{32}$$
 >
 > The middle expectation is zero, because
 >
@@ -875,18 +890,24 @@ Last modified: 2026-12-31 02:42:40 (PST)
 >
 > so the [squared-error risk](#def-squared-error-risk) reduces to:
 >
-> $$= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .$$
+> $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
+> = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .
+> \tag{33}$$
 >
 > The first term is the [variance of](variance-covariance.llms.md#thm-variance-expanded) $Y$:
 >
-> $$= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .$$
+> $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
+> = {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .
+> \tag{34}$$
 
 > **NOTE:**
 >
-> **Theorem 4 (Expected squared error of a constant prediction)** Let $Y$ be a [random variable](random-variables.llms.md#def-random-variable) with [mean](expectation.llms.md#def-expectation) $\mu$ and finite [variance](variance-covariance.llms.md#def-variance). Then for every number $c$,
+> **Theorem 4 (Expected squared error of a constant prediction)**
+>
+> Let $Y$ be a [random variable](random-variables.llms.md#def-random-variable) with [mean](expectation.llms.md#def-expectation) $\mu$ and finite [variance](variance-covariance.llms.md#def-variance). Then for every number $c$, the [expected squared error](#def-squared-error-risk) of $c$ is the variance of $Y$ plus the squared [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between $\mu$ and $c$:
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}.
-> \tag{26}$$
+> \tag{35}$$
 
 > **NOTE:**
 >
@@ -894,19 +915,20 @@ Last modified: 2026-12-31 02:42:40 (PST)
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left((Y - \mu) + (\mu- c)\right)\mathclose{}}^{2}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left(Y - \mu\right)\mathclose{}} + {\mathopen{}\left(\mu - c\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > && \text{(add and subtract } \mu\text{)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2} + 2(\mu- c)(Y - \mu) + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2} + 2{\mathopen{}\left(\mu - c\right)\mathclose{}}{\mathopen{}\left(Y - \mu\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\right]\mathclose{}}
 > && \text{(expand the square of a sum)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + 2(\mu- c){\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
+> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + 2{\mathopen{}\left(\mu - c\right)\mathclose{}}{\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
 > && \text{(linearity of expectation; } \mu\text{ and } c \text{ are constants)} \\
-> &= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + 2(\mu- c){\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
+> &= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + 2{\mathopen{}\left(\mu - c\right)\mathclose{}}{\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
 > && \text{(variance as expected squared deviation)} \\
-> &= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + 2(\mu- c) \cdot 0 + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
+> &= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + 2{\mathopen{}\left(\mu - c\right)\mathclose{}} \cdot 0 + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
 > && \text{(} {\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - \mu= 0 \text{)} \\
 > &= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
 > && \text{(zero times a number)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{36}$$
 
 > **NOTE:**
 >
@@ -916,11 +938,11 @@ Last modified: 2026-12-31 02:42:40 (PST)
 >
 > > **TIP:**
 > >
-> > In [Equation 26](#eq-constant-prediction-decompose), ask which term depends on $c$, and when a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is smallest.
+> > In [Equation 35](#eq-constant-prediction-decompose), ask which term depends on $c$, and when a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is smallest.
 
 > **NOTE:**
 >
-> *Solution 17*. In [Equation 26](#eq-constant-prediction-decompose), the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), so it is never negative, and it is zero exactly when $c = \mu$. So
+> *Solution 17*. In [Equation 35](#eq-constant-prediction-decompose), the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), so it is never negative, and it is zero exactly when $c = \mu$. So
 >
 > $$\begin{aligned}
 > c &= \mu\\
@@ -937,7 +959,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 >
 > > **TIP:**
 > >
-> > Use [Equation 26](#eq-constant-prediction-decompose) and your answer to [Exercise 17](#exr-best-constant).
+> > Use [Equation 35](#eq-constant-prediction-decompose) and your answer to [Exercise 17](#exr-best-constant).
 
 > **NOTE:**
 >
@@ -957,11 +979,11 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
-> *Proof*. In [Equation 26](#eq-constant-prediction-decompose) the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a square, so it is never negative, and it is zero exactly when $c = \mu$. So $c = \mu$ minimizes the expected squared error and no other number does, and at $c = \mu$ the expected squared error is ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$.
+> *Proof*. In [Equation 35](#eq-constant-prediction-decompose) the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a square, so it is never negative, and it is zero exactly when $c = \mu$. So $c = \mu$ minimizes the expected squared error and no other number does, and at $c = \mu$ the expected squared error is ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 21 (The best constant prediction of fuel economy)** Take the 392 cars in the Auto data [described on the limit theorems page](limit-theorems.llms.md#exm-clt-auto) as the whole population, and predict the fuel economy (`mpg`) of a car drawn at random with one number $c$. The code below computes the expected squared error of three constants, and sets each beside the right side of [Equation 26](#eq-constant-prediction-decompose).
+> **Example 21 (The best constant prediction of fuel economy)** Take the 392 cars in the Auto data [described on the limit theorems page](limit-theorems.llms.md#exm-clt-auto) as the whole population, and predict the fuel economy (`mpg`) of a car drawn at random with one number $c$. The code below computes the expected squared error of three constants, and sets each beside the right side of [Equation 35](#eq-constant-prediction-decompose).
 >
 > ``` downlit
 > auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
@@ -993,8 +1015,8 @@ Last modified: 2026-12-31 02:42:40 (PST)
 >
 > ``` downlit
 > c_grid <- seq(10, 40, length.out = 301)
-> grid_deviations <- outer(mpg, c_grid, "-")
-> grid_squared <- grid_deviations^2
+> grid_discrepancies <- outer(mpg, c_grid, "-")
+> grid_squared <- grid_discrepancies^2
 > grid_errors <- colMeans(grid_squared)
 > curve <- tibble::tibble(c = c_grid, expected_squared_error = grid_errors)
 > point_labels <- c("mean", "median", "c = 20")

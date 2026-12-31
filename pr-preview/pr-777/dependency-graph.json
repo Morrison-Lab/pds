@@ -1257,9 +1257,9 @@
    "page": "conditional-expectation",
    "div": "cor-cond-expectation-general-y",
    "kind": "cor",
-   "title": "With $h(x, y) = y$, the general definition gives ${\\E{Y \\mid X = x}}$",
+   "title": "The conditional expectation of $h(X, Y)$ is $\\condE{Y}{X = x}$ when $h(x, y) = y$",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
@@ -1269,7 +1269,7 @@
    "kind": "cor",
    "title": "The conditional expectation of a discrete or continuous $Y$ is a sum or an integral",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "pds/conditional-expectation#def-cond-expectation",
@@ -1289,7 +1289,7 @@
    "kind": "def",
    "title": "Conditional expectation function",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "pds/conditional-expectation#def-cond-expectation-general",
@@ -1299,7 +1299,7 @@
    "kind": "def",
    "title": "Conditional expectation of a function of $X$ and $Y$",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "pds/conditional-expectation#def-cond-expectation-rv",
@@ -1309,7 +1309,7 @@
    "kind": "def",
    "title": "Conditional expectation of $Y$ given $X$",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "pds/conditional-expectation#def-cond-mixed",
@@ -1317,9 +1317,19 @@
    "page": "conditional-expectation",
    "div": "def-cond-mixed",
    "kind": "def",
-   "title": "Conditional density: mixed case",
+   "title": "Conditional density of a continuous variable given a discrete one",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "pds/conditional-expectation#def-cond-mixed-pmf",
+   "site": "pds",
+   "page": "conditional-expectation",
+   "div": "def-cond-mixed-pmf",
+   "kind": "def",
+   "title": "Conditional probability mass function of a discrete variable given a continuous one",
+   "external": false,
+   "position": 2
   },
   {
    "id": "pds/conditional-expectation#thm-cond-linearity",
@@ -1327,9 +1337,9 @@
    "page": "conditional-expectation",
    "div": "thm-cond-linearity",
    "kind": "thm",
-   "title": "Linearity of conditional expectation",
+   "title": "Conditional expectation is linear",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "pds/conditional-expectation#thm-cond-lotus",
@@ -1339,7 +1349,7 @@
    "kind": "thm",
    "title": "Conditional LOTUS, discrete case",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "pds/conditional-expectation#thm-cond-pull-out",
@@ -1349,7 +1359,7 @@
    "kind": "thm",
    "title": "A function of $X$ factors out of a conditional expectation given $X$",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "pds/covariance#cor-uncorrelated-cor-zero",
@@ -1952,6 +1962,16 @@
    "position": 17
   },
   {
+   "id": "pds/distributions#def-mixing-weights",
+   "site": "pds",
+   "page": "distributions",
+   "div": "def-mixing-weights",
+   "kind": "def",
+   "title": "Mixing weights",
+   "external": false,
+   "position": 31
+  },
+  {
    "id": "pds/distributions#def-mixture",
    "site": "pds",
    "page": "distributions",
@@ -2009,7 +2029,7 @@
    "kind": "def",
    "title": "Responsibility of a mixture component",
    "external": false,
-   "position": 34
+   "position": 35
   },
   {
    "id": "pds/distributions#def-weibull",
@@ -2099,7 +2119,7 @@
    "kind": "thm",
    "title": "The mean of a mixture is the weighted mean of the component means",
    "external": false,
-   "position": 32
+   "position": 33
   },
   {
    "id": "pds/distributions#thm-mixture-posterior",
@@ -2109,7 +2129,7 @@
    "kind": "thm",
    "title": "Which component did an observation come from?",
    "external": false,
-   "position": 33
+   "position": 34
   },
   {
    "id": "pds/distributions#thm-mixture-two-stage",
@@ -2119,7 +2139,7 @@
    "kind": "thm",
    "title": "A mixture is the density of a two-stage random variable",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "pds/distributions#thm-nb",
@@ -2187,7 +2207,7 @@
    "page": "distributions",
    "div": "thm-weibull",
    "kind": "thm",
-   "title": "Weibull density and hazard",
+   "title": "The Weibull hazard is a multiple of a power of time",
    "external": false,
    "position": 25
   },
@@ -2209,7 +2229,7 @@
    "kind": "def",
    "title": "Bregman divergence",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "pds/divergences#def-divergence",
@@ -2259,7 +2279,7 @@
    "kind": "thm",
    "title": "The KL divergence is the Bregman divergence that the negative entropy generates",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "pds/divergences#thm-bregman-divergence-norm",
@@ -2269,7 +2289,7 @@
    "kind": "thm",
    "title": "The squared Euclidean distance is a Bregman divergence",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "pds/divergences#thm-js-divergence-bound",
@@ -2292,6 +2312,16 @@
    "position": 2
   },
   {
+   "id": "pds/divergences#thm-renyi-divergence-discrete",
+   "site": "pds",
+   "page": "divergences",
+   "div": "thm-renyi-divergence-discrete",
+   "kind": "thm",
+   "title": "The R\u00e9nyi divergence of two mass functions is a multiple of the logarithm of a sum of products of powers",
+   "external": false,
+   "position": 8
+  },
+  {
    "id": "pds/divergences#thm-renyi-divergence-limit",
    "site": "pds",
    "page": "divergences",
@@ -2299,7 +2329,7 @@
    "kind": "thm",
    "title": "The R\u00e9nyi divergence approaches the KL divergence as its order approaches one",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "pds/divergences#thm-tv-distance-half-sum",
@@ -2582,12 +2612,22 @@
    "position": 1
   },
   {
+   "id": "pds/fubini-tonelli#cor-lie-function",
+   "site": "pds",
+   "page": "fubini-tonelli",
+   "div": "cor-lie-function",
+   "kind": "cor",
+   "title": "The law of iterated expectations holds for a function of $X$ and $Y$",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "pds/fubini-tonelli#thm-conditional-lie",
    "site": "pds",
    "page": "fubini-tonelli",
    "div": "thm-conditional-lie",
    "kind": "thm",
-   "title": "Conditional law of iterated expectations",
+   "title": "Conditional law of iterated expectations: conditioning on more variables first changes nothing",
    "external": false,
    "position": 3
   },
@@ -2607,7 +2647,7 @@
    "page": "fubini-tonelli",
    "div": "thm-lie",
    "kind": "thm",
-   "title": "Law of iterated expectations",
+   "title": "Law of iterated expectations: the mean of a conditional expectation is the mean",
    "external": false,
    "position": 2
   },
@@ -2619,7 +2659,7 @@
    "kind": "thm",
    "title": "Expectation of time-to-event variables",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "pds/gaussian-concentration#cor-normal-density-precision",
@@ -3922,6 +3962,26 @@
    "position": 12
   },
   {
+   "id": "pds/probability-basics#def-posterior-probability",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-posterior-probability",
+   "kind": "def",
+   "title": "Posterior probability",
+   "external": false,
+   "position": 35
+  },
+  {
+   "id": "pds/probability-basics#def-prior-probability",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-prior-probability",
+   "kind": "def",
+   "title": "Prior probability",
+   "external": false,
+   "position": 34
+  },
+  {
    "id": "pds/probability-basics#def-probability",
    "site": "pds",
    "page": "probability-basics",
@@ -4047,7 +4107,7 @@
    "page": "probability-basics",
    "div": "thm-bayes",
    "kind": "thm",
-   "title": "Bayes' theorem",
+   "title": "Bayes' theorem: reversing a conditional probability multiplies it by a ratio of probabilities",
    "external": false,
    "position": 33
   },
@@ -4087,7 +4147,7 @@
    "page": "probability-basics",
    "div": "thm-law-conditional-prob",
    "kind": "thm",
-   "title": "Law of conditional probability (probability chain rule, general product rule)",
+   "title": "Law of conditional probability: the probability of an intersection is a conditional probability times a probability",
    "external": false,
    "position": 29
   },
@@ -4127,7 +4187,7 @@
    "page": "probability-basics",
    "div": "thm-total-prob-conditional",
    "kind": "thm",
-   "title": "Law of total probability with conditional probabilities",
+   "title": "Law of total probability: the probability of an event is a weighted sum of conditional probabilities",
    "external": false,
    "position": 32
   },
@@ -4477,7 +4537,7 @@
    "page": "survival-hazard",
    "div": "cor-surv-int-haz",
    "kind": "cor",
-   "title": "Survival function from the cumulative hazard",
+   "title": "The survival function is the exponential of minus the cumulative hazard",
    "external": false,
    "position": 9
   },
@@ -4527,7 +4587,7 @@
    "page": "survival-hazard",
    "div": "thm-hazard-dens-surv",
    "kind": "thm",
-   "title": "Hazard equals density over survival",
+   "title": "The hazard equals the density over the survival function",
    "external": false,
    "position": 6
   },
@@ -4547,7 +4607,7 @@
    "page": "survival-hazard",
    "div": "thm-survival-expressions-1",
    "kind": "thm",
-   "title": "Survival function and CDF",
+   "title": "The survival function is one minus the CDF",
    "external": false,
    "position": 1
   },
@@ -4579,7 +4639,7 @@
    "kind": "def",
    "title": "Conditional variance",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "pds/variance-covariance#def-deviation",
@@ -4589,7 +4649,7 @@
    "kind": "def",
    "title": "Deviation",
    "external": false,
-   "position": 0
+   "position": 1
   },
   {
    "id": "pds/variance-covariance#def-deviation-pop-mean",
@@ -4599,7 +4659,17 @@
    "kind": "def",
    "title": "Deviation from a population or subpopulation mean",
    "external": false,
-   "position": 1
+   "position": 2
+  },
+  {
+   "id": "pds/variance-covariance#def-discrepancy",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "def-discrepancy",
+   "kind": "def",
+   "title": "Discrepancy",
+   "external": false,
+   "position": 0
   },
   {
    "id": "pds/variance-covariance#def-heterosked",
@@ -4609,7 +4679,7 @@
    "kind": "def",
    "title": "Heteroskedasticity",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "pds/variance-covariance#def-homosked",
@@ -4619,7 +4689,7 @@
    "kind": "def",
    "title": "Homoskedasticity",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "pds/variance-covariance#def-precision",
@@ -4629,7 +4699,7 @@
    "kind": "def",
    "title": "Precision",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "pds/variance-covariance#def-sd",
@@ -4639,7 +4709,7 @@
    "kind": "def",
    "title": "Standard deviation",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "pds/variance-covariance#def-variance",
@@ -4649,7 +4719,7 @@
    "kind": "def",
    "title": "Variance",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "pds/variance-covariance#lem-second-moment-variance",
@@ -4659,7 +4729,7 @@
    "kind": "lem",
    "title": "The second moment is the variance plus the squared mean",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "pds/variance-covariance#thm-total-variance",
@@ -4669,7 +4739,7 @@
    "kind": "thm",
    "title": "Law of total variance (conditional variance formula, Eve's law, variance decomposition formula)",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "pds/variance-covariance#thm-variance",
@@ -4679,7 +4749,7 @@
    "kind": "thm",
    "title": "Simplified expression for variance",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "pds/variance-covariance#thm-variance-expanded",
@@ -4689,7 +4759,7 @@
    "kind": "thm",
    "title": "Variance as expected squared deviation from the mean",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "pds/variance-covariance#thm-variance-shift",
@@ -4699,7 +4769,7 @@
    "kind": "thm",
    "title": "The variance of a random variable is unchanged by adding a constant",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "pds/wasserstein-distance#cor-wasserstein-distance-ordered-cdfs",
@@ -4951,30 +5021,6 @@
   ],
   [
    "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-integrals#def-absolutely-integrable"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-integrals#def-integral"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-measure-spaces#def-counting-measure"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-measure-spaces#def-lebesgue-measure"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-measure-spaces#def-measure"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
    "pds/conditional-expectation#def-cond-expectation"
   ],
   [
@@ -4983,91 +5029,11 @@
   ],
   [
    "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-cond-density"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-cond-pdf"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-cond-pmf"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-joint-density-mass"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-joint-distribution"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-joint-pdf"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-joint-pmf"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-jointly-distributed"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#thm-cond-distribution-integral"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/random-variables#def-density-measure"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation",
-   "mds/measures-integrals#def-absolutely-integrable"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation",
-   "pds/joint-conditional#def-cond-distribution"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation",
-   "pds/joint-conditional#def-cond-distribution-integral"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation",
-   "pds/joint-conditional#def-jointly-distributed"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation",
-   "pds/probability-basics#def-probability"
+   "pds/conditional-expectation#def-cond-mixed-pmf"
   ],
   [
    "pds/conditional-expectation#def-cond-expectation-function",
    "pds/conditional-expectation#def-cond-expectation"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation-general",
-   "mds/measures-integrals#def-absolutely-integrable"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation-general",
-   "pds/joint-conditional#def-cond-distribution"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation-general",
-   "pds/joint-conditional#def-cond-distribution-integral"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation-general",
-   "pds/joint-conditional#def-jointly-distributed"
   ],
   [
    "pds/conditional-expectation#def-cond-expectation-rv",
@@ -5078,24 +5044,8 @@
    "pds/random-variables#def-random-variable"
   ],
   [
-   "pds/conditional-expectation#def-cond-mixed",
-   "pds/joint-conditional#def-joint-density-mass"
-  ],
-  [
-   "pds/conditional-expectation#thm-cond-lotus",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/conditional-expectation#thm-cond-lotus",
-   "mds/measures-integrals#def-absolutely-integrable"
-  ],
-  [
-   "pds/conditional-expectation#thm-cond-lotus",
-   "mds/measures-measure-spaces#def-counting-measure"
-  ],
-  [
-   "pds/conditional-expectation#thm-cond-lotus",
-   "mds/measures-measure-spaces#def-measure"
+   "pds/conditional-expectation#thm-cond-linearity",
+   "pds/conditional-expectation#def-cond-expectation-general"
   ],
   [
    "pds/conditional-expectation#thm-cond-lotus",
@@ -5110,24 +5060,12 @@
    "pds/conditional-expectation#def-cond-expectation-general"
   ],
   [
-   "pds/conditional-expectation#thm-cond-lotus",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/conditional-expectation#thm-cond-lotus",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/conditional-expectation#thm-cond-lotus",
-   "pds/random-variables#def-range"
+   "pds/conditional-expectation#thm-cond-pull-out",
+   "pds/conditional-expectation#def-cond-expectation-general"
   ],
   [
    "pds/conditional-expectation#thm-cond-pull-out",
-   "pds/joint-conditional#def-joint-density-mass"
-  ],
-  [
-   "pds/conditional-expectation#thm-cond-pull-out",
-   "pds/joint-conditional#thm-marginal-density"
+   "pds/conditional-expectation#def-cond-mixed-pmf"
   ],
   [
    "pds/covariance#cor-uncorrelated-cor-zero",
@@ -5227,11 +5165,11 @@
   ],
   [
    "pds/covariance#thm-total-cov",
-   "pds/random-variables#def-random-variable"
+   "pds/covariance#def-cond-cov"
   ],
   [
-   "pds/covariance-matrix#cor-var-lincom2",
-   "lads/linear-algebra-vectors#def-scalar"
+   "pds/covariance#thm-total-cov",
+   "pds/covariance#def-cov"
   ],
   [
    "pds/covariance-matrix#cor-var-lincom2",
@@ -5834,10 +5772,6 @@
    "pds/distributions#thm-weibull"
   ],
   [
-   "pds/distributions#cor-weibull-exponential",
-   "pds/random-variables#def-exponential"
-  ],
-  [
    "pds/distributions#cor-weibull-hazard-monotone",
    "pds/distributions#def-weibull"
   ],
@@ -5896,6 +5830,14 @@
   [
    "pds/distributions#def-laplace",
    "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/distributions#def-mixing-weights",
+   "pds/distributions#def-mixture"
+  ],
+  [
+   "pds/distributions#def-mixing-weights",
+   "pds/distributions#def-mixture-component"
   ],
   [
    "pds/distributions#def-mixture-component",
@@ -6075,15 +6017,7 @@
   ],
   [
    "pds/distributions#thm-weibull",
-   "pds/cumulative-distributions#thm-cdf-derivative-density"
-  ],
-  [
-   "pds/distributions#thm-weibull",
-   "pds/survival-hazard#thm-hazard-dens-surv"
-  ],
-  [
-   "pds/distributions#thm-weibull",
-   "pds/survival-hazard#thm-survival-expressions-1"
+   "pds/distributions#def-weibull"
   ],
   [
    "pds/distributions#thm-weibull-mean",
@@ -6158,8 +6092,16 @@
    "pds/divergences#def-js-divergence"
   ],
   [
+   "pds/divergences#thm-renyi-divergence-discrete",
+   "pds/divergences#def-renyi-divergence"
+  ],
+  [
    "pds/divergences#thm-renyi-divergence-limit",
    "pds/divergences#def-renyi-divergence"
+  ],
+  [
+   "pds/divergences#thm-renyi-divergence-limit",
+   "pds/divergences#thm-renyi-divergence-discrete"
   ],
   [
    "pds/divergences#thm-tv-distance-half-sum",
@@ -6658,6 +6600,14 @@
    "pds/joint-conditional#def-joint-density-mass"
   ],
   [
+   "pds/fubini-tonelli#cor-lie-function",
+   "pds/fubini-tonelli#cor-fubini-joint"
+  ],
+  [
+   "pds/fubini-tonelli#cor-lie-function",
+   "pds/fubini-tonelli#thm-lie"
+  ],
+  [
    "pds/fubini-tonelli#thm-surv-mean",
    "pds/survival-hazard#def-surv-fn"
   ],
@@ -7136,6 +7086,10 @@
   [
    "pds/joint-conditional#def-cond-pdf",
    "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/joint-conditional#def-cond-pdf",
+   "pds/joint-conditional#def-jointly-distributed"
   ],
   [
    "pds/joint-conditional#def-cond-pdf",
@@ -7655,7 +7609,7 @@
   ],
   [
    "pds/loss-risk#lem-cross-term-zero",
-   "pds/fubini-tonelli#thm-lie"
+   "pds/loss-risk#def-prediction-error"
   ],
   [
    "pds/loss-risk#lem-cross-term-zero",
@@ -7720,6 +7674,10 @@
   [
    "pds/loss-risk#thm-constant-prediction-decompose",
    "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/loss-risk#thm-constant-prediction-decompose",
+   "pds/loss-risk#def-squared-error-risk"
   ],
   [
    "pds/loss-risk#thm-constant-prediction-decompose",
@@ -8382,6 +8340,14 @@
    "pds/probability-basics#def-sample-space"
   ],
   [
+   "pds/probability-basics#def-conditional-prob",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#def-conditional-prob",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "pds/probability-basics#def-event",
    "pds/probability-basics#def-experiment-outcome"
   ],
@@ -8432,6 +8398,34 @@
   [
    "pds/probability-basics#def-partition",
    "pds/probability-basics#def-mutually-exclusive"
+  ],
+  [
+   "pds/probability-basics#def-posterior-probability",
+   "pds/probability-basics#def-conditional-prob"
+  ],
+  [
+   "pds/probability-basics#def-posterior-probability",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#def-posterior-probability",
+   "pds/probability-basics#def-occurs"
+  ],
+  [
+   "pds/probability-basics#def-posterior-probability",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/probability-basics#def-prior-probability",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#def-prior-probability",
+   "pds/probability-basics#def-occurs"
+  ],
+  [
+   "pds/probability-basics#def-prior-probability",
+   "pds/probability-basics#def-probability"
   ],
   [
    "pds/probability-basics#def-probability",
@@ -8595,6 +8589,14 @@
   ],
   [
    "pds/probability-basics#thm-bayes",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#thm-bayes",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/probability-basics#thm-bayes",
    "pds/probability-basics#thm-law-conditional-prob"
   ],
   [
@@ -8658,6 +8660,10 @@
    "pds/probability-basics#def-event"
   ],
   [
+   "pds/probability-basics#thm-law-conditional-prob",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "pds/probability-basics#thm-total-prob",
    "mds/measures-additivity#def-countable-additivity"
   ],
@@ -8683,11 +8689,19 @@
   ],
   [
    "pds/probability-basics#thm-total-prob-conditional",
+   "pds/probability-basics#def-conditional-prob"
+  ],
+  [
+   "pds/probability-basics#thm-total-prob-conditional",
    "pds/probability-basics#def-event"
   ],
   [
    "pds/probability-basics#thm-total-prob-conditional",
    "pds/probability-basics#def-partition"
+  ],
+  [
+   "pds/probability-basics#thm-total-prob-conditional",
+   "pds/probability-basics#def-probability"
   ],
   [
    "pds/probability-basics#thm-total-prob-conditional",
@@ -9151,6 +9165,14 @@
   ],
   [
    "pds/survival-hazard#cor-surv-int-haz",
+   "pds/survival-hazard#def-cuhaz"
+  ],
+  [
+   "pds/survival-hazard#cor-surv-int-haz",
+   "pds/survival-hazard#def-surv-fn"
+  ],
+  [
+   "pds/survival-hazard#cor-surv-int-haz",
    "pds/survival-hazard#thm-survival-expressions-1"
   ],
   [
@@ -9175,7 +9197,7 @@
   ],
   [
    "pds/survival-hazard#thm-hazard-dens-surv",
-   "pds/random-variables#def-pdf"
+   "pds/survival-hazard#def-hazard"
   ],
   [
    "pds/survival-hazard#thm-hazard-dens-surv",
@@ -9195,15 +9217,11 @@
   ],
   [
    "pds/survival-hazard#thm-survival-expressions-1",
-   "pds/cumulative-distributions#def-cdf"
-  ],
-  [
-   "pds/survival-hazard#thm-survival-expressions-1",
    "pds/probability-basics#cor-p-neg0"
   ],
   [
    "pds/survival-hazard#thm-survival-expressions-1",
-   "pds/random-variables#def-pdf"
+   "pds/survival-hazard#def-surv-fn"
   ],
   [
    "pds/transformations#cor-density-linear-function",
@@ -9211,11 +9229,11 @@
   ],
   [
    "pds/variance-covariance#def-cond-variance",
-   "pds/random-variables#def-random-variable"
+   "pds/variance-covariance#def-variance"
   ],
   [
-   "pds/variance-covariance#def-cond-variance",
-   "pds/variance-covariance#def-variance"
+   "pds/variance-covariance#def-deviation",
+   "pds/variance-covariance#def-discrepancy"
   ],
   [
    "pds/variance-covariance#def-deviation-pop-mean",
@@ -9295,7 +9313,11 @@
   ],
   [
    "pds/variance-covariance#thm-total-variance",
-   "pds/random-variables#def-random-variable"
+   "pds/variance-covariance#def-cond-variance"
+  ],
+  [
+   "pds/variance-covariance#thm-total-variance",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "pds/variance-covariance#thm-variance",

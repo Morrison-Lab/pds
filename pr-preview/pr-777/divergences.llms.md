@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:42:40 (PST)
+Last modified: 2026-12-31 10:05:32 (PST)
 
 # 1 Divergences in general
 
@@ -485,9 +485,9 @@ Last modified: 2026-12-31 02:42:40 (PST)
 >
 > **Definition 4 (Rényi divergence)**
 >
-> Let $\alpha$ be a positive number other than $1$. Let $p$ and $q$ be [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, all of whose values $p_k$ and $q_k$ are positive, so that the [powers](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $p_k^{\alpha}$ and $q_k^{1 - \alpha}$ have values. The **Rényi divergence** of order $\alpha$ of $q$ from $p$ is a multiple of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), whose terms mix the two probabilities of each outcome [\[5\]](#ref-vanerven2014renyi), [\[6\]](#ref-wikipedia_r_nyi_divergence):
+> Let $\alpha$ be a positive number other than $1$. Let $p$ and $q$ be [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, all of whose values are positive, and let $X$ be a [random variable](random-variables.llms.md#def-random-variable) with [mass function](random-variables.llms.md#def-pmf) $p$. The **Rényi divergence** of order $\alpha$ of $q$ from $p$ is $1 / (\alpha - 1)$ times the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [expected value](expectation.llms.md#def-expectation) of a [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p(X) / q(X)$ [\[5\]](#ref-vanerven2014renyi), [\[6\]](#ref-wikipedia_r_nyi_divergence):
 >
-> $${D_{\alpha}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{\alpha - 1} \log \sum_{k=1}^{K} p_k^{\alpha} \, q_k^{1 - \alpha}
+> $${D_{\alpha}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{\alpha - 1} \log {\mathbb{E}_{X \sim p}\mathopen{}\left[\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}^{\alpha - 1}\right]\mathclose{}}
 > \tag{20}$$
 
 > **NOTE:**
@@ -498,8 +498,12 @@ Last modified: 2026-12-31 02:42:40 (PST)
 >
 > $$\begin{aligned}
 > {D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
-> &= \frac{1}{2 - 1} \log_2 \mathopen{}\left(\frac{(1/2)^2}{9/10} + \frac{(1/2)^2}{1/10}\right)\mathclose{}
+> &= \frac{1}{2 - 1} \log_2 {\mathbb{E}_{X \sim p}\mathopen{}\left[\frac{p(X)}{q(X)}\right]\mathclose{}}
 > && \text{(}\href{#def-renyi-divergence}{\text{Definition~4}}\text{)} \\
+> &= \log_2 {\mathbb{E}_{X \sim p}\mathopen{}\left[\frac{p(X)}{q(X)}\right]\mathclose{}}
+> && \text{(} 2 - 1 = 1 \text{)} \\
+> &= \log_2 \mathopen{}\left(\frac{1}{2} \cdot\frac{1/2}{9/10} + \frac{1}{2} \cdot\frac{1/2}{1/10}\right)\mathclose{}
+> && \text{(} p \text{ gives each side } 1/2 \text{)} \\
 > &= \log_2 \frac{25}{9}
 > && \text{(add the fractions)} \\
 > &\approx 1.474
@@ -511,10 +515,14 @@ Last modified: 2026-12-31 02:42:40 (PST)
 >
 > $$\begin{aligned}
 > {D_{1/2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
-> &= \frac{1}{1/2 - 1} \log_2 \mathopen{}\left(\sqrt{\frac{1}{2} \cdot\frac{9}{10}} + \sqrt{\frac{1}{2} \cdot\frac{1}{10}}\right)\mathclose{}
+> &= \frac{1}{1/2 - 1} \log_2 {\mathbb{E}_{X \sim p}\mathopen{}\left[\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}^{-1/2}\right]\mathclose{}}
 > && \text{(}\href{#def-renyi-divergence}{\text{Definition~4}}\text{)} \\
-> &= -2 \log_2 \mathopen{}\left(\sqrt{0.45} + \sqrt{0.05}\right)\mathclose{}
-> && \text{(multiply)} \\
+> &= -2 \log_2 {\mathbb{E}_{X \sim p}\mathopen{}\left[\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}^{-1/2}\right]\mathclose{}}
+> && \text{(} 1/2 - 1 = -1/2 \text{)} \\
+> &= -2 \log_2 {\mathbb{E}_{X \sim p}\mathopen{}\left[\sqrt{\frac{q(X)}{p(X)}}\right]\mathclose{}}
+> && \text{(} u^{-1/2} = \sqrt{1/u} \text{)} \\
+> &= -2 \log_2 \mathopen{}\left(\frac{1}{2} \sqrt{\frac{9/10}{1/2}} + \frac{1}{2} \sqrt{\frac{1/10}{1/2}}\right)\mathclose{}
+> && \text{(} p \text{ gives each side } 1/2 \text{)} \\
 > &\approx 0.322
 > && \text{(evaluate)}
 > \end{aligned}
@@ -563,6 +571,53 @@ Last modified: 2026-12-31 02:42:40 (PST)
 
 > **NOTE:**
 >
+> **Theorem 5 (The Rényi divergence of two mass functions is a multiple of the logarithm of a sum of products of powers)**
+>
+> Let $\alpha$ be a positive number other than $1$. Let $p$ and $q$ be [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, whose values $p_k = p(k)$ and $q_k = q(k)$ are all positive. The [Rényi divergence](#def-renyi-divergence) of order $\alpha$ of $q$ from $p$ is $1 / (\alpha - 1)$ times the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), and each term of the sum is $p_k$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $\alpha$ times $q_k$ to the power $1 - \alpha$:
+>
+> $${D_{\alpha}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = \frac{1}{\alpha - 1} \log \sum_{k=1}^{K} p_k^{\alpha} \, q_k^{1 - \alpha}
+> \tag{23}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) with [mass function](random-variables.llms.md#def-pmf) $p$. The [law of the unconscious statistician](expectation.llms.md#thm-lotus) (LOTUS) gives the [expectation](expectation.llms.md#def-expectation) in the [definition of the Rényi divergence](#def-renyi-divergence):
+>
+> $$\begin{aligned}
+> {\mathbb{E}_{X \sim p}\mathopen{}\left[\mathopen{}\left(\frac{p(X)}{q(X)}\right)\mathclose{}^{\alpha - 1}\right]\mathclose{}}
+> &= \sum_{k=1}^{K} p_k \mathopen{}\left(\frac{p_k}{q_k}\right)\mathclose{}^{\alpha - 1}
+> && \text{(LOTUS)} \\
+> &= \sum_{k=1}^{K} p_k \, p_k^{\alpha - 1} \, q_k^{-(\alpha - 1)}
+> && \text{(power of a ratio)} \\
+> &= \sum_{k=1}^{K} p_k^{\alpha} \, q_k^{-(\alpha - 1)}
+> && \text{(add the exponents of } p_k \text{)} \\
+> &= \sum_{k=1}^{K} p_k^{\alpha} \, q_k^{1 - \alpha}
+> && \text{(} -(\alpha - 1) = 1 - \alpha \text{)}
+> \end{aligned}
+> \tag{24}$$
+>
+> Writing this [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in place of the expectation in [Equation 20](#eq-renyi-divergence) gives [Equation 23](#eq-renyi-divergence-discrete).
+
+> **NOTE:**
+>
+> **Example 11 (Rényi divergence of two mass functions on three outcomes)**
+>
+> Let $p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})$ and $q = (\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{1}{4})$, the [mass functions](random-variables.llms.md#def-pmf) of [Exercise: Cross-entropy of two mass functions from the definition](cross-entropy.llms.md#exr-cross-entropy-numeric-definition). With [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2, the [Rényi divergence](#def-renyi-divergence) of order $2$ is:
+>
+> $$\begin{aligned}
+> {D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+> &= \frac{1}{2 - 1} \log_2 \mathopen{}\left(\frac{(1/2)^2}{1/4} + \frac{(1/4)^2}{1/2} + \frac{(1/4)^2}{1/4}\right)\mathclose{}
+> && \text{(}\href{#thm-renyi-divergence-discrete}{\text{Theorem~5}}\text{)} \\
+> &= \log_2 \mathopen{}\left(1 + \frac{1}{8} + \frac{1}{4}\right)\mathclose{}
+> && \text{(simplify each fraction)} \\
+> &= \log_2 \frac{11}{8}
+> && \text{(add)} \\
+> &\approx 0.459
+> && \text{(evaluate)}
+> \end{aligned}
+> \tag{25}$$
+
+> **NOTE:**
+>
 > **Exercise 6 (Rényi divergence of two coins as its order approaches one)**
 >
 > The [Rényi divergence](#def-renyi-divergence) divides by $\alpha - 1$, so it has no value at order $1$. Take the two coins of [Example 10](#exm-renyi-divergence-coins), and use the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
@@ -577,10 +632,10 @@ Last modified: 2026-12-31 02:42:40 (PST)
 >
 > *Solution 6*.
 >
-> Let $s(\alpha)$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) inside the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in the [Rényi divergence](#def-renyi-divergence) of the two coins, and let $g(\alpha) = \log s(\alpha)$:
+> Let $s(\alpha)$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) inside the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in [Theorem 5](#thm-renyi-divergence-discrete), for the two coins, and let $g(\alpha) = \log s(\alpha)$:
 >
 > $$s(\alpha) = \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen{}\left(\tfrac{9}{10}\right)\mathclose{}^{1 - \alpha} + \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen{}\left(\tfrac{1}{10}\right)\mathclose{}^{1 - \alpha}
-> \tag{23}$$
+> \tag{26}$$
 >
 > At $\alpha = 1$, the [exponents](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) $1 - \alpha$ are $0$, so:
 >
@@ -591,46 +646,46 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > &= 0
 > && \text{(logarithm of one)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{27}$$
 >
 > A product $u^{\alpha} v^{1 - \alpha}$ of [powers](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of two positive numbers has the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $u^{\alpha} v^{1 - \alpha} \log \frac{u}{v}$, so:
 >
 > $$s'(\alpha) = \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen{}\left(\tfrac{9}{10}\right)\mathclose{}^{1 - \alpha} \log \tfrac{5}{9} + \mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^{\alpha} \mathopen{}\left(\tfrac{1}{10}\right)\mathclose{}^{1 - \alpha} \log 5
-> \tag{25}$$
+> \tag{28}$$
 >
 > Then:
 >
 > $$\begin{aligned}
 > \lim_{\alpha \to 1} {D_{\alpha}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
 > &= \lim_{\alpha \to 1} \frac{g(\alpha)}{\alpha - 1}
-> && \text{(}\href{#def-renyi-divergence}{\text{Definition~4}}\text{)} \\
+> && \text{(}\href{#thm-renyi-divergence-discrete}{\text{Theorem~5}}\text{)} \\
 > &= \lim_{\alpha \to 1} \frac{g(\alpha) - g(1)}{\alpha - 1}
-> && \text{(}\href{#eq-renyi-divergence-order-one-zero}{\text{Equation~24}}\text{)} \\
+> && \text{(}\href{#eq-renyi-divergence-order-one-zero}{\text{Equation~27}}\text{)} \\
 > &= g'(1)
 > && \text{(definition of the derivative)} \\
 > &= \frac{s'(1)}{s(1)}
 > && \text{(chain rule)} \\
 > &= \frac{\frac{1}{2} \log \frac{5}{9} + \frac{1}{2} \log 5}{1}
-> && \text{(}\href{#eq-renyi-divergence-order-one-derivative}{\text{Equation~25}}\text{)} \\
+> && \text{(}\href{#eq-renyi-divergence-order-one-derivative}{\text{Equation~28}}\text{)} \\
 > &\approx 0.511
 > && \text{(evaluate)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{29}$$
 >
 > Dividing by $\log 2$ changes $0.511$ [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat) to $0.737$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), the height of the open [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) in [Figure 3](#fig-renyi-divergence-coins).
 
 > **NOTE:**
 >
-> **Theorem 5 (The Rényi divergence approaches the KL divergence as its order approaches one)**
+> **Theorem 6 (The Rényi divergence approaches the KL divergence as its order approaches one)**
 >
 > Let $p$ and $q$ be [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, all of whose values $p_k$ and $q_k$ are positive. The [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of the [Rényi divergence](#def-renyi-divergence) of $q$ from $p$, as its order approaches $1$, is the [KL divergence](cross-entropy.llms.md#def-kl-divergence):
 >
 > $$\lim_{\alpha \to 1} {D_{\alpha}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
-> \tag{27}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
-> *Proof*. Changing the [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) multiplies both sides of [Equation 27](#eq-renyi-divergence-limit) by the same number, so take [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). Let $t_k(\alpha) = p_k^{\alpha} \, q_k^{1 - \alpha}$ be the term of [outcome](probability-basics.llms.md#def-experiment-outcome) $k$, let $s(\alpha) = \sum_{k=1}^{K} t_k(\alpha)$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the terms, and let $g(\alpha) = \log s(\alpha)$. At $\alpha = 1$, each factor $q_k^{1 - \alpha}$ is $1$, so:
+> *Proof*. Changing the [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) multiplies both sides of [Equation 30](#eq-renyi-divergence-limit) by the same number, so take [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). Let $t_k(\alpha) = p_k^{\alpha} \, q_k^{1 - \alpha}$ be the term of [outcome](probability-basics.llms.md#def-experiment-outcome) $k$, let $s(\alpha) = \sum_{k=1}^{K} t_k(\alpha)$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the terms, and let $g(\alpha) = \log s(\alpha)$. At $\alpha = 1$, each factor $q_k^{1 - \alpha}$ is $1$, so:
 >
 > $$\begin{aligned}
 > s(1)
@@ -639,12 +694,12 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > &= 1
 > && \text{(} p \text{ sums to one)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{31}$$
 >
 > Therefore:
 >
 > $$g(1) = \log 1 = 0
-> \tag{29}$$
+> \tag{32}$$
 >
 > The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $g$ is:
 >
@@ -659,30 +714,30 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > &= \frac{1}{s(\alpha)} \sum_{k=1}^{K} p_k^{\alpha} \, q_k^{1 - \alpha} \log \frac{p_k}{q_k}
 > && \text{(difference of logarithms)}
 > \end{aligned}
-> \tag{30}$$
+> \tag{33}$$
 >
 > So:
 >
 > $$\begin{aligned}
 > \lim_{\alpha \to 1} {D_{\alpha}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
 > &= \lim_{\alpha \to 1} \frac{g(\alpha)}{\alpha - 1}
-> && \text{(}\href{#def-renyi-divergence}{\text{Definition~4}}\text{)} \\
+> && \text{(}\href{#thm-renyi-divergence-discrete}{\text{Theorem~5}}\text{)} \\
 > &= \lim_{\alpha \to 1} \frac{g(\alpha) - g(1)}{\alpha - 1}
-> && \text{(}\href{#eq-renyi-divergence-limit-zero}{\text{Equation~29}}\text{)} \\
+> && \text{(}\href{#eq-renyi-divergence-limit-zero}{\text{Equation~32}}\text{)} \\
 > &= g'(1)
 > && \text{(definition of the derivative)} \\
 > &= \sum_{k=1}^{K} p_k \log \frac{p_k}{q_k}
-> && \text{(}\href{#eq-renyi-divergence-limit-derivative}{\text{Equation~30}}\text{, with } s(1) = 1 \text{)} \\
+> && \text{(}\href{#eq-renyi-divergence-limit-derivative}{\text{Equation~33}}\text{, with } s(1) = 1 \text{)} \\
 > &= {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
 > && \text{(KL divergence of two mass functions)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{34}$$
 >
 > The last step is [Theorem: KL divergence of two mass functions](cross-entropy.llms.md#thm-kl-divergence-discrete).
 
 > **NOTE:**
 >
-> **Example 11 (Rényi divergences of two coins at orders near one)**
+> **Example 12 (Rényi divergences of two coins at orders near one)**
 >
 > For the two coins of [Example 10](#exm-renyi-divergence-coins), in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), the [Rényi divergences](#def-renyi-divergence) at two orders near $1$ are:
 >
@@ -691,9 +746,9 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > \\
 > {D_{1.01}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} &\approx 0.746
 > \end{aligned}
-> \tag{32}$$
+> \tag{35}$$
 >
-> The [KL divergence](cross-entropy.llms.md#def-kl-divergence) of the same coins, ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \approx 0.737$, is between them, as [Theorem 5](#thm-renyi-divergence-limit) leads us to expect. In [Figure 3](#fig-renyi-divergence-coins), it is the open [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) on the curve.
+> The [KL divergence](cross-entropy.llms.md#def-kl-divergence) of the same coins, ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \approx 0.737$, is between them, as [Theorem 6](#thm-renyi-divergence-limit) leads us to expect. In [Figure 3](#fig-renyi-divergence-coins), it is the open [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) on the curve.
 
 # 5 Bregman divergence
 
@@ -704,13 +759,13 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > Let $g$ be a [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable), [strictly convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) on a [convex set](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-set) of [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ be two vectors in that set. The **Bregman divergence** of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ that $g$ generates is the height of $g$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ above its [linear approximation](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-linear-approximation-vector) around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ [\[7\]](#ref-banerjee2005clustering), [\[8\]](#ref-wikipedia_bregman_divergence):
 >
 > $${D_{g}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}} \stackrel{\text{def}}{=}{g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} - {g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}} - {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} \nabla g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}
-> \tag{33}$$
+> \tag{36}$$
 >
 > where $\nabla g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}$ is the [gradient](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative) of $g$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$.
 
 > **NOTE:**
 >
-> **Example 12 (Bregman divergence generated by the square of a number)**
+> **Example 13 (Bregman divergence generated by the square of a number)**
 >
 > Let ${g\mathopen{}\left(x\right)\mathclose{}} = x^2$, a function of one number. Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $y$ is $2y$. The [Bregman divergence](#def-bregman-divergence) of $y = 1$ from $x = 3$ is:
 >
@@ -723,7 +778,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > &= 4
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{34}$$
+> \tag{37}$$
 >
 > [Figure 4](#fig-bregman-divergence-square) draws it as the gap between the curve and its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line).
 >
@@ -773,7 +828,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 >
 > **Exercise 7 (Bregman divergence generated by the square, between any two numbers)**
 >
-> Let ${g\mathopen{}\left(x\right)\mathclose{}} = x^2$, as in [Example 12](#exm-bregman-divergence-square), and let $x$ and $y$ be any two numbers.
+> Let ${g\mathopen{}\left(x\right)\mathclose{}} = x^2$, as in [Example 13](#exm-bregman-divergence-square), and let $x$ and $y$ be any two numbers.
 >
 > Express the [Bregman divergence](#def-bregman-divergence) ${D_{g}\mathopen{}\left(x, y\right)\mathclose{}}$ in terms of $x - y$.
 
@@ -792,18 +847,18 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > &= (x - y)^2
 > && \text{(factor)}
 > \end{aligned}
-> \tag{35}$$
+> \tag{38}$$
 >
-> In [Example 12](#exm-bregman-divergence-square), $x - y$ is $2$, and its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is the $4$ found there.
+> In [Example 13](#exm-bregman-divergence-square), $x - y$ is $2$, and its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is the $4$ found there.
 
 > **NOTE:**
 >
-> **Theorem 6 (The squared Euclidean distance is a Bregman divergence)**
+> **Theorem 7 (The squared Euclidean distance is a Bregman divergence)**
 >
 > Let ${g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ for every [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in $\mathbb{R}^d$. The [Bregman divergence](#def-bregman-divergence) that $g$ generates is the squared [Euclidean distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance):
 >
 > $${D_{g}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}} = {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
-> \tag{36}$$
+> \tag{39}$$
 
 > **NOTE:**
 >
@@ -823,7 +878,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > &> 0
 > && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\text{)}
 > \end{aligned}
-> \tag{37}$$
+> \tag{40}$$
 >
 > Second, the [gradient](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative) of $g$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is $2\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, so:
 >
@@ -838,24 +893,24 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > &= {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
 > && \text{(factor)}
 > \end{aligned}
-> \tag{38}$$
+> \tag{41}$$
 
 > **NOTE:**
 >
-> **Example 13 (Squared distance between two coins)**
+> **Example 14 (Squared distance between two coins)**
 >
 > Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of [Example 1](#exm-divergence-kl) as [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space). With ${g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, their [Bregman divergence](#def-bregman-divergence) is:
 >
 > $$\begin{aligned}
 > {D_{g}\mathopen{}\left(p, q\right)\mathclose{}}
 > &= \mathopen{}\left(\tfrac{1}{2} - \tfrac{9}{10}\right)\mathclose{}^2 + \mathopen{}\left(\tfrac{1}{2} - \tfrac{1}{10}\right)\mathclose{}^2
-> && \text{(}\href{#thm-bregman-divergence-norm}{\text{Theorem~6}}\text{)} \\
+> && \text{(}\href{#thm-bregman-divergence-norm}{\text{Theorem~7}}\text{)} \\
 > &= 0.16 + 0.16
 > && \text{(square each difference)} \\
 > &= 0.32
 > && \text{(add)}
 > \end{aligned}
-> \tag{39}$$
+> \tag{42}$$
 >
 > [Figure 5](#fig-bregman-divergence-norm-coins) draws the two coins as [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space).
 >
@@ -899,7 +954,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 >
 > **Exercise 8 (Bregman divergence of two coins, generated by the negative entropy)**
 >
-> For a [mass function](random-variables.llms.md#def-pmf) $p$ with two positive values, let ${g\mathopen{}\left(p\right)\mathclose{}} = p_1 \log p_1 + p_2 \log p_2$, the negative [entropy](entropy.llms.md#def-entropy) of $p$, with the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). Its [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) with respect to $p_k$ is $\log p_k + 1$. Take the two coins of [Example 13](#exm-bregman-divergence-norm-coins).
+> For a [mass function](random-variables.llms.md#def-pmf) $p$ with two positive values, let ${g\mathopen{}\left(p\right)\mathclose{}} = p_1 \log p_1 + p_2 \log p_2$, the negative [entropy](entropy.llms.md#def-entropy) of $p$, with the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). Its [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) with respect to $p_k$ is $\log p_k + 1$. Take the two coins of [Example 14](#exm-bregman-divergence-norm-coins).
 >
 > Calculate the [Bregman divergence](#def-bregman-divergence) ${D_{g}\mathopen{}\left(p, q\right)\mathclose{}}$ from its definition.
 
@@ -918,7 +973,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > &= \tfrac{9}{10} \log \tfrac{9}{10} + \tfrac{1}{10} \log \tfrac{1}{10}
 > \approx -0.3251
 > \end{aligned}
-> \tag{40}$$
+> \tag{43}$$
 >
 > The term with the gradient is:
 >
@@ -931,7 +986,7 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > &\approx -0.8789
 > && \text{(evaluate)}
 > \end{aligned}
-> \tag{41}$$
+> \tag{44}$$
 >
 > So:
 >
@@ -942,18 +997,18 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > &\approx 0.511
 > && \text{(add)}
 > \end{aligned}
-> \tag{42}$$
+> \tag{45}$$
 >
 > This number is the [KL divergence](cross-entropy.llms.md#def-kl-divergence) of the two coins in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat), from [Solution 6](#sol-renyi-divergence-order-one).
 
 > **NOTE:**
 >
-> **Theorem 7 (The KL divergence is the Bregman divergence that the negative entropy generates)**
+> **Theorem 8 (The KL divergence is the Bregman divergence that the negative entropy generates)**
 >
 > For [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $p$ with $K$ positive entries, let ${g\mathopen{}\left(p\right)\mathclose{}} = \sum_{k=1}^{K} p_k \log p_k$, with the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). When $p$ is a [probability mass function](random-variables.llms.md#def-pmf), ${g\mathopen{}\left(p\right)\mathclose{}}$ is its negative [entropy](entropy.llms.md#def-entropy). For two such [mass functions](random-variables.llms.md#def-pmf) $p$ and $q$, the [Bregman divergence](#def-bregman-divergence) that $g$ generates is the [KL divergence](cross-entropy.llms.md#def-kl-divergence):
 >
 > $${D_{g}\mathopen{}\left(p, q\right)\mathclose{}} = {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
-> \tag{43}$$
+> \tag{46}$$
 
 > **NOTE:**
 >
@@ -980,15 +1035,15 @@ Last modified: 2026-12-31 02:42:40 (PST)
 > &= {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
 > && \text{(KL divergence)}
 > \end{aligned}
-> \tag{44}$$
+> \tag{47}$$
 >
 > The last step is [Theorem: KL divergence of two mass functions](cross-entropy.llms.md#thm-kl-divergence-discrete).
 
 > **NOTE:**
 >
-> **Example 14 (KL divergence of two coins as a gap below a curve)**
+> **Example 15 (KL divergence of two coins as a gap below a curve)**
 >
-> A coin that lands heads with [probability](probability-basics.llms.md#def-probability) $u$ has the negative [entropy](entropy.llms.md#def-entropy) $u \log u + (1 - u) \log (1 - u)$. [Figure 6](#fig-bregman-divergence-kl-coins) draws this function of $u$, with its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at the biased coin of [Example 1](#exm-divergence-kl), $u = 0.9$. At the fair coin, $u = 0.5$, the curve is about $0.511$ above the line. By [Theorem 7](#thm-bregman-divergence-kl), this gap is ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$, the [KL divergence](cross-entropy.llms.md#def-kl-divergence) of the biased coin $q$ from the fair coin $p$, in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat).
+> A coin that lands heads with [probability](probability-basics.llms.md#def-probability) $u$ has the negative [entropy](entropy.llms.md#def-entropy) $u \log u + (1 - u) \log (1 - u)$. [Figure 6](#fig-bregman-divergence-kl-coins) draws this function of $u$, with its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at the biased coin of [Example 1](#exm-divergence-kl), $u = 0.9$. At the fair coin, $u = 0.5$, the curve is about $0.511$ above the line. By [Theorem 8](#thm-bregman-divergence-kl), this gap is ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$, the [KL divergence](cross-entropy.llms.md#def-kl-divergence) of the biased coin $q$ from the fair coin $p$, in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat).
 >
 > Show code
 >

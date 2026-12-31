@@ -9,9 +9,9 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="site_libs/quarto-contrib/qwx-a11y-0.18.0/a11y.js"></script>
-<link href="site_libs/quarto-contrib/qwx-a11y-0.18.0/a11y.css" rel="stylesheet">
-<script src="site_libs/quarto-contrib/qwx-slide-room-0.18.0/slide-room.js"></script>
+<script src="site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.js"></script>
+<link href="site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/qwx-slide-room-0.19.2/slide-room.js"></script>
 <link href="site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 02:42:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 10:05:32 (PST)</p>
 </section><section class="slide level2"><p>The <a href="limit-theorems.html#thm-clt">central limit theorem</a> describes the error of a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">sample mean</a>. The delta method describes the error of a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> of that mean, such as the <a href="probability-basics.html#def-log-odds">log-odds</a> of an estimated <a href="probability-basics.html#def-probability">probability</a>.</p>
 </section><section id="sec-indist-small-terms" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Small terms and factors</h2>
@@ -449,7 +449,7 @@ R_n X_n \overset{\scriptstyle p}{\longrightarrow}0
 <p>Let <span class="math inline">\({{\bar{X}}_{n}}\)</span> be the share of eight-cylinder cars among the <span class="math inline">\(n\)</span> <a href="probability-basics.html#def-random-choice">random</a> draws of <a href="limit-theorems.html#exm-clt-in-distribution">Example: The standardized count of eight-cylinder cars converges in distribution to a standard Gaussian random variable</a>, and let <span class="math inline">\(\pi\)</span> be their share in the data. The error of the sample’s share is a product:</p>
 <p><span id="eq-indist-times-small-share"><span class="math display">\[
 {{\bar{X}}_{n}} - \pi
-= \sqrt{\frac{\pi(1 - \pi)}{n}} \cdot \frac{\sqrt{n}\,({{\bar{X}}_{n}} - \pi)}{\sqrt{\pi(1 - \pi)}}
+= \sqrt{\frac{\pi(1 - \pi)}{n}} \cdot \frac{\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \pi\right)\mathclose{}}}{\sqrt{\pi(1 - \pi)}}
 \tag{8}\]</span></span></p>
 <p>The first factor is a constant that approaches <span class="math inline">\(0\)</span> as <span class="math inline">\(n\)</span> grows. The second factor <a href="limit-theorems.html#def-convergence-in-distribution">converges in distribution</a> to a <a href="random-variables.html#def-std-normal">standard Gaussian</a> <a href="random-variables.html#def-random-variable">random variable</a>. As <a href="#/lem-indist-times-small" class="quarto-xref">Lemma&nbsp;2</a> says, the product <a href="limit-theorems.html#def-convergence-in-probability">converges in probability</a> to <span class="math inline">\(0\)</span>. So <span class="math inline">\({{\bar{X}}_{n}}\)</span> converges in probability to <span class="math inline">\(\pi\)</span>, as <a href="limit-theorems.html#thm-wlln">Theorem: Weak law of large numbers</a> also shows.</p>
 </div>
@@ -514,7 +514,7 @@ aX_n \overset{\scriptstyle d}{\longrightarrow}aX
 <!-- no-figure: the figure of the example for the corollary shows the same convergence on a standardized scale -->
 <p>Let <span class="math inline">\({{\bar{X}}_{n}}\)</span> be the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">sample mean</a> of <span class="math inline">\(n\)</span> <a href="independence.html#def-iid">IID</a> <a href="random-variables.html#def-random-variable">random variables</a> with <a href="expectation.html#def-expectation">population mean</a> <span class="math inline">\(\mu\)</span> and <a href="variance-covariance.html#def-sd">standard deviation</a> <span class="math inline">\(\sigma\in (0, \infty)\)</span>. <a href="limit-theorems.html#cor-clt-in-distribution">Corollary: The standardized sample mean converges in distribution to a standard Gaussian random variable</a> gives the <a href="limit-theorems.html#def-convergence-in-distribution">limit in distribution</a> of the standardized sample mean. Multiply the standardized sample mean by the constant <span class="math inline">\(\sigma\)</span>. If <span class="math inline">\(X\sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}\)</span>, then <span class="math inline">\(\sigma X\sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}\)</span>, as <a href="cumulative-distributions.html#thm-normal-affine">Theorem: Gaussian distributions are closed under affine transformations</a> shows. So <a href="#/lem-indist-scale" class="quarto-xref">Lemma&nbsp;3</a> gives:</p>
 <p><span id="eq-indist-scale-mean"><span class="math display">\[
-\sqrt{n}\,({{\bar{X}}_{n}} - \mu) \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}
+\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}
 \tag{14}\]</span></span></p>
 </div>
 </section><section id="sec-delta-method" class="slide level2" data-number="2"><h2>
@@ -611,7 +611,7 @@ g'(t)
 &amp;&amp; \text{(add)}
 \end{aligned}
 \tag{23}\]</span></span></p>
-<p><em>The limit in distribution.</em> Each draw has a <a href="random-variables.html#def-bernoulli">Bernoulli distribution</a> with <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\pi(1 - \pi)\)</span>, so <span class="math inline">\(\sqrt{n}\,({{\bar{X}}_{n}} - \pi) \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \pi(1 - \pi)\right)\mathclose{}}\)</span>, as <a href="#/exm-indist-scale" class="quarto-xref">Example&nbsp;3</a> shows. The derivative at <span class="math inline">\(\pi\)</span> is not <span class="math inline">\(0\)</span>, so <a href="#/thm-delta-method" class="quarto-xref">Theorem&nbsp;1</a> applies. The variance in <a href="#/eq-delta-method" class="quarto-xref">Equation&nbsp;21</a> is:</p>
+<p><em>The limit in distribution.</em> Each draw has a <a href="random-variables.html#def-bernoulli">Bernoulli distribution</a> with <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\pi(1 - \pi)\)</span>, so <span class="math inline">\(\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \pi\right)\mathclose{}} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \pi(1 - \pi)\right)\mathclose{}}\)</span>, as <a href="#/exm-indist-scale" class="quarto-xref">Example&nbsp;3</a> shows. The derivative at <span class="math inline">\(\pi\)</span> is not <span class="math inline">\(0\)</span>, so <a href="#/thm-delta-method" class="quarto-xref">Theorem&nbsp;1</a> applies. The variance in <a href="#/eq-delta-method" class="quarto-xref">Equation&nbsp;21</a> is:</p>
 <p><span id="eq-delta-method-log-odds-variance"><span class="math display">\[
 \begin{aligned}
 g'(\pi)^2 \, \pi(1 - \pi)
@@ -758,7 +758,7 @@ g'(t)
 \end{aligned}
 \tag{27}\]</span></span></p>
 <p>The derivative is minus the <a href="probability-basics.html#def-log-odds">log-odds</a> of <span class="math inline">\(t\)</span>. The log-odds are <span class="math inline">\(0\)</span> only at <span class="math inline">\(t = \frac{1}{2}\)</span>, so <span class="math inline">\(g'(\pi) \ne 0\)</span>.</p>
-<p><em>The <a href="limit-theorems.html#def-convergence-in-distribution">limit in distribution</a>.</em> Each toss has a <a href="random-variables.html#def-bernoulli">Bernoulli distribution</a> with <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\pi(1 - \pi)\)</span>, so <span class="math inline">\(\sqrt{n}\,({{\bar{X}}_{n}} - \pi) \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \pi(1 - \pi)\right)\mathclose{}}\)</span>, as <a href="#/exm-indist-scale" class="quarto-xref">Example&nbsp;3</a> shows. <a href="#/thm-delta-method" class="quarto-xref">Theorem&nbsp;1</a> then gives:</p>
+<p><em>The <a href="limit-theorems.html#def-convergence-in-distribution">limit in distribution</a>.</em> Each toss has a <a href="random-variables.html#def-bernoulli">Bernoulli distribution</a> with <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\pi(1 - \pi)\)</span>, so <span class="math inline">\(\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \pi\right)\mathclose{}} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \pi(1 - \pi)\right)\mathclose{}}\)</span>, as <a href="#/exm-indist-scale" class="quarto-xref">Example&nbsp;3</a> shows. <a href="#/thm-delta-method" class="quarto-xref">Theorem&nbsp;1</a> then gives:</p>
 <p><span id="eq-delta-method-entropy"><span class="math display">\[
 \sqrt{n}\,(g({{\bar{X}}_{n}}) - g(\pi))
 \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \pi(1 - \pi) \mathopen{}\left({\operatorname{log}\mathopen{}\left\{\frac{\pi}{1 - \pi}\right\}\mathclose{}}\right)\mathclose{}^2\right)\mathclose{}}
@@ -834,7 +834,7 @@ Figure&nbsp;2: The entropy of a coin (solid) for each probability of heads, with
 \tag{29}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Each toss has a <a href="random-variables.html#def-bernoulli">Bernoulli distribution</a> with <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\pi(1 - \pi)\)</span>. Hence <span class="math inline">\(\sqrt{n}\,({{\bar{X}}_{n}} - \pi) \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \pi(1 - \pi)\right)\mathclose{}}\)</span>, as <a href="#/exm-indist-scale" class="quarto-xref">Example&nbsp;3</a> shows. The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-product-rule" class="cross-site-xref">product rule</a>, applied to each term of <a href="#/eq-delta-method-entropy-function" class="quarto-xref">Equation&nbsp;26</a>, gives the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> at <span class="math inline">\(\pi\)</span>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Each toss has a <a href="random-variables.html#def-bernoulli">Bernoulli distribution</a> with <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\pi(1 - \pi)\)</span>. Hence <span class="math inline">\(\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \pi\right)\mathclose{}} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, \pi(1 - \pi)\right)\mathclose{}}\)</span>, as <a href="#/exm-indist-scale" class="quarto-xref">Example&nbsp;3</a> shows. The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-product-rule" class="cross-site-xref">product rule</a>, applied to each term of <a href="#/eq-delta-method-entropy-function" class="quarto-xref">Equation&nbsp;26</a>, gives the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> at <span class="math inline">\(\pi\)</span>:</p>
 <p><span id="eq-estimated-entropy-derivative"><span class="math display">\[
 \begin{aligned}
 g'(\pi)
@@ -895,7 +895,7 @@ g'(\pi)
 <!-- check-literal-math-letters: ignore-file -->
 <!-- n is the number of tosses, and g is the entropy as a function of the probability of heads. -->
 <!-- no-figure: the figure of the solution shows the level tangent line -->
-<p><a href="#/exr-delta-method-entropy" class="quarto-xref">Exercise&nbsp;1</a> leaves out the fair coin, where <span class="math inline">\(\pi= \frac{1}{2}\)</span>. Take that case here, with the same <span class="math inline">\(g\)</span> and <span class="math inline">\({{\bar{X}}_{n}}\)</span>. The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(g'(\pi)\)</span> is then <span class="math inline">\(0\)</span>. So <a href="#/thm-delta-method" class="quarto-xref">Theorem&nbsp;1</a> does not apply. The scaled error <span class="math inline">\(\sqrt{n}\,({{\bar{X}}_{n}} - \pi)\)</span> still <a href="limit-theorems.html#def-convergence-in-distribution">converges in distribution</a> to a <a href="random-variables.html#def-normal">Gaussian</a> <a href="random-variables.html#def-random-variable">random variable</a>, as <a href="#/exm-indist-scale" class="quarto-xref">Example&nbsp;3</a> shows, so <a href="#/lem-delta-method-linear" class="quarto-xref">Lemma&nbsp;4</a> applies. The second term in <a href="#/eq-delta-method-linear" class="quarto-xref">Equation&nbsp;15</a> is <span class="math inline">\(0\)</span>, so <span class="math inline">\(\sqrt{n}\,(g({{\bar{X}}_{n}}) - g(\pi))\)</span> <a href="limit-theorems.html#def-convergence-in-probability">converges in probability</a> to <span class="math inline">\(0\)</span>. The code calculates the <a href="probability-basics.html#def-probability">probability</a> that <span class="math inline">\(\sqrt{n}\,(g({{\bar{X}}_{n}}) - g(\pi))\)</span> is at least <span class="math inline">\(0.1\)</span> away from <span class="math inline">\(0\)</span>:</p>
+<p><a href="#/exr-delta-method-entropy" class="quarto-xref">Exercise&nbsp;1</a> leaves out the fair coin, where <span class="math inline">\(\pi= \frac{1}{2}\)</span>. Take that case here, with the same <span class="math inline">\(g\)</span> and <span class="math inline">\({{\bar{X}}_{n}}\)</span>. The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(g'(\pi)\)</span> is then <span class="math inline">\(0\)</span>. So <a href="#/thm-delta-method" class="quarto-xref">Theorem&nbsp;1</a> does not apply. The scaled error <span class="math inline">\(\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \pi\right)\mathclose{}}\)</span> still <a href="limit-theorems.html#def-convergence-in-distribution">converges in distribution</a> to a <a href="random-variables.html#def-normal">Gaussian</a> <a href="random-variables.html#def-random-variable">random variable</a>, as <a href="#/exm-indist-scale" class="quarto-xref">Example&nbsp;3</a> shows, so <a href="#/lem-delta-method-linear" class="quarto-xref">Lemma&nbsp;4</a> applies. The second term in <a href="#/eq-delta-method-linear" class="quarto-xref">Equation&nbsp;15</a> is <span class="math inline">\(0\)</span>, so <span class="math inline">\(\sqrt{n}\,(g({{\bar{X}}_{n}}) - g(\pi))\)</span> <a href="limit-theorems.html#def-convergence-in-probability">converges in probability</a> to <span class="math inline">\(0\)</span>. The code calculates the <a href="probability-basics.html#def-probability">probability</a> that <span class="math inline">\(\sqrt{n}\,(g({{\bar{X}}_{n}}) - g(\pi))\)</span> is at least <span class="math inline">\(0.1\)</span> away from <span class="math inline">\(0\)</span>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>tosses <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>)</span>
 <span id="cb4-2"><a aria-label="2"></a>fair_coin <span class="ot">&lt;-</span></span>
@@ -944,279 +944,6 @@ g'(\pi)
 
 
 <script>
-function getQuartoHeadingAnchorIcon() {
-  const afterBodyScript = document.getElementById("quarto-html-after-body");
-  if (!afterBodyScript) {
-    return null;
-  }
-
-  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
-  return match ? match[1] : null;
-}
-
-// Quarto chain-link glyph from Bootstrap Icons.
-const chainLinkIconFallback = "\ue9cb";
-const headingAnchorIcon = getQuartoHeadingAnchorIcon();
-const defaultAnchorIconFallback =
-  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
-
-function getDefaultAnchorTemplate() {
-  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
-  const defaultAnchor =
-    document.querySelector(".anchored > a.anchorjs-link") ||
-    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
-  if (!defaultAnchor) {
-    return null;
-  }
-
-  return {
-    // Detect icon value from the template anchor's attribute or text.
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
-    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
-    style: defaultAnchor.getAttribute("style")
-  };
-}
-
-function normalizeAnchorIcon(icon) {
-  if (!icon || icon === "#") {
-    return defaultAnchorIconFallback;
-  }
-
-  return icon;
-}
-
-function createChainLinkSvgIcon() {
-  const svgNs = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(svgNs, "svg");
-  svg.setAttribute("viewBox", "0 0 16 16");
-  svg.setAttribute("fill", "currentColor");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("focusable", "false");
-  svg.setAttribute("class", "equation-anchor-icon");
-
-  [
-    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
-    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
-    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
-  ].forEach(function (pathData) {
-    const path = document.createElementNS(svgNs, "path");
-    path.setAttribute("d", pathData);
-    svg.appendChild(path);
-  });
-
-  return svg;
-}
-
-function alignEquationAnchorWithDefault(anchor, template) {
-  if (!anchor) {
-    return;
-  }
-
-  anchor.classList.remove("external");
-  anchor.classList.add("no-external");
-
-  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
-  if (normalizedIcon === chainLinkIconFallback) {
-    anchor.removeAttribute("data-anchorjs-icon");
-    anchor.textContent = "";
-    anchor.appendChild(createChainLinkSvgIcon());
-  } else if (template && template.hasDataIcon) {
-    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
-    anchor.textContent = normalizedIcon;
-  } else {
-    anchor.removeAttribute("data-anchorjs-icon");
-    anchor.textContent = normalizedIcon;
-  }
-
-  if (template && template.style) {
-    anchor.setAttribute("style", template.style);
-  } else {
-    anchor.removeAttribute("style");
-  }
-}
-
-function alignEquationAnchorsWithDefault() {
-  const template = getDefaultAnchorTemplate();
-  document.querySelectorAll("a.equation-anchor").forEach(function (anchor) {
-    alignEquationAnchorWithDefault(anchor, template);
-  });
-}
-
-function markCollapseTogglesExpanded(collapseEl) {
-  const toggleTargets = [];
-  if (collapseEl.id) {
-    toggleTargets.push("#" + collapseEl.id);
-  }
-
-  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
-  collapseEl.classList.forEach(function (className) {
-    if (!genericCollapseClasses.has(className)) {
-      toggleTargets.push("." + className);
-    }
-  });
-
-  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
-    if (
-      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
-      toggleTargets.includes(toggle.getAttribute("href"))
-    ) {
-      toggle.classList.remove("collapsed");
-      toggle.setAttribute("aria-expanded", "true");
-    }
-  });
-}
-
-function expandCollapsedAncestors(target) {
-  if (!target) {
-    return;
-  }
-
-  const collapsedAncestors = [];
-  let current = target.parentElement;
-  while (current) {
-    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
-      collapsedAncestors.unshift(current);
-    }
-    current = current.parentElement;
-  }
-
-  collapsedAncestors.forEach(function (collapseEl) {
-    if (window.bootstrap && window.bootstrap.Collapse) {
-      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
-    } else {
-      collapseEl.classList.add("show");
-      collapseEl.style.height = "";
-    }
-
-    markCollapseTogglesExpanded(collapseEl);
-  });
-}
-
-// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
-// in page order. A link saved from then still lands on the Nth unlabeled
-// equation, which is the one it named if no equation was added above it.
-function legacyCounterTarget(id) {
-  const match = id.match(/^eq-anchor-(\d+)$/);
-  if (!match) {
-    return null;
-  }
-
-  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
-  return autoTargets[Number(match[1]) - 1] || null;
-}
-
-function revealEquationHashTarget() {
-  if (!window.location.hash) {
-    return;
-  }
-
-  const rawId = window.location.hash.slice(1);
-  let id = rawId;
-  try {
-    id = decodeURIComponent(rawId);
-  } catch (error) {
-    // A malformed percent-escape: look the hash up as written.
-  }
-  if (!id) {
-    return;
-  }
-
-  const target = document.getElementById(id) || legacyCounterTarget(id);
-  if (!target) {
-    return;
-  }
-
-  expandCollapsedAncestors(target);
-
-  window.setTimeout(function () {
-    target.scrollIntoView({ block: "center" });
-  }, 400);
-}
-
-function ensureEquationAnchorStyles() {
-  if (document.getElementById("equation-anchor-styles")) {
-    return;
-  }
-
-  const style = document.createElement("style");
-  style.id = "equation-anchor-styles";
-  style.textContent = `
-    .equation-anchor-target {
-      --equation-anchor-offset: 1.2rem;
-      position: relative;
-      display: block;
-    }
-    .equation-anchor {
-      position: absolute;
-      left: calc(-1 * var(--equation-anchor-offset));
-      top: 50%;
-      transform: translateY(-50%);
-      text-decoration: none;
-      opacity: 0.7;
-      font-size: 0.9em;
-    }
-    .equation-anchor:hover {
-      opacity: 1;
-    }
-    .equation-anchor-icon {
-      width: 0.9em;
-      height: 0.9em;
-      vertical-align: -0.125em;
-    }
-  `;
-  document.head.appendChild(style);
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-  ensureEquationAnchorStyles();
-
-  let counter = 0;
-
-  document.querySelectorAll(".math.display").forEach(function (mathEl) {
-    // For labeled equations, Quarto wraps the math display span in an eq-* span.
-    // For unlabeled equations, the Lua filter wraps it in a span whose id is
-    // a hash of the equation's TeX, so the id survives reordering.
-    // Only output this filter did not process falls back to the parent element.
-    const labeledContainer =
-      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
-    const target = labeledContainer || mathEl.parentElement;
-
-    if (!target) {
-      return;
-    }
-
-    // Skip if already processed.
-    if (target.querySelector(".equation-anchor")) {
-      return;
-    }
-
-    // Use the labeled container's id, or assign an auto-generated id.
-    let id = labeledContainer ? labeledContainer.id : target.id;
-    if (!id) {
-      counter++;
-      id = "eq-anchor-" + counter;
-      target.id = id;
-    }
-
-    target.classList.add("equation-anchor-target");
-
-    const anchor = document.createElement("a");
-    anchor.className = "equation-anchor anchorjs-link";
-    anchor.href = "#" + id;
-    anchor.setAttribute("aria-label", "Permalink to this equation");
-    target.appendChild(anchor);
-  });
-
-  alignEquationAnchorsWithDefault();
-  revealEquationHashTarget();
-});
-
-window.addEventListener("load", function () {
-  alignEquationAnchorsWithDefault();
-  revealEquationHashTarget();
-});
-window.addEventListener("hashchange", revealEquationHashTarget);
-</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
