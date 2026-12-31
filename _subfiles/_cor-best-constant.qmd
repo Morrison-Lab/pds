@@ -1,5 +1,6 @@
 :::{#cor-best-constant}
 #### The mean is the best constant prediction under squared error
+<!-- check-literal-math-letters: ignore-file: Y is the variable to predict, y is a value of it, and c is a constant prediction -->
 
 Under the assumptions of @thm-constant-prediction-decompose,
 
@@ -16,9 +17,12 @@ where $\argmin$ is the [set of minimizers](https://morrison-lab.github.io/mds/al
 ::: proof
 
 In @eq-constant-prediction-decompose the first term, $\Var{Y}$, does not depend on $c$.
-The second term, $\sqf{\mean - c}$, is a [square](@mds:def-square), so it is never negative,
-and it is zero [exactly when](@mcs:def-iff) $c = \mean$.
-So $c = \mean$ minimizes the [expected squared error](#def-squared-error-risk) and no other number does,
+The second term, $\sqf{\mean - c}$, is a [square](@mds:def-square),
+so it is never negative,
+and it is zero
+[exactly when](@mcs:def-iff) $c = \mean$. <!-- inline-ok -->
+So $c = \mean$ minimizes the [expected squared error](#def-squared-error-risk)
+and no other number does,
 and at $c = \mean$ the expected squared error is $\Var{Y}$.
 
 :::

@@ -37,7 +37,8 @@ $$ {#eq-cond-lotus}
 
 ::: proof
 
-$W$ is [discrete](#def-discrete-rv) because its [range](#def-range) is contained in
+$W$ is [discrete](#def-discrete-rv)
+because its [range](#def-range) is contained in
 $\set{h(u, y) : u \in \rangef{X},\, y \in \rangef{Y}}$,
 which is [countable](@mcs:def-countable-set).
 For each $w \in \rangef{W}$,
@@ -82,8 +83,11 @@ $$
 $$ {#eq-cond-lotus-proof}
 
 The same calculation with $\abs{w}$ and $\abs{h(x, y)}$ in place of $w$ and $h(x, y)$
-regroups a [sum](@mds:def-summation) of non-negative terms, which is valid even when the total is infinite,
-so one sum [converges absolutely](@mds:def-absolutely-integrable) [exactly when](@mcs:def-iff) the other does,
+regroups a [sum](@mds:def-summation) of non-negative terms,
+which is valid
+even when the total is infinite,
+so one sum [converges absolutely](@mds:def-absolutely-integrable)
+[exactly when](@mcs:def-iff) the other does,
 and then the regrouping above is valid too.
 
 :::
