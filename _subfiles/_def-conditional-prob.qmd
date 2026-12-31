@@ -6,7 +6,8 @@ Let $A$ and $B$ be [events](#def-event),
 where $B$ has a positive [probability](#def-probability).
 The **conditional probability** of $A$ given $B$,
 [denoted](@mcs:def-denotes) $\condPr{A}{B}$,
-is the probability of the [intersection](@mcs:def-intersection) of $A$ and $B$ divided by the probability of $B$ [@wikipedia_conditional_probability]:
+is the probability of the [intersection](@mcs:def-intersection) of $A$ and $B$ divided by the probability of $B$
+[@wiktionary_conditional_probability; @wikipedia_conditional_probability]:
 
 $$\condPr{A}{B} \eqdef \frac{\Pr(A \cap B)}{\Pr(B)}$$ {#eq-def-conditional-prob}
 
