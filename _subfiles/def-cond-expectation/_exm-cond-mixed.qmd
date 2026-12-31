@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are the group and the phosphate level that the example names -->
 :::{#exm-cond-mixed}
 
 #### Conditional expectation of a continuous variable given a discrete one
@@ -34,18 +35,28 @@ pander::pander(plasma_summary)
 
 Modeling phosphate as approximately normal within each group,
 with parameters set equal to each group's sample mean and SD,
-and $\P(X = \text{H-O}) = `r n_ho`/`r n_ho + n_c`$:
+and $\pmf{X = \text{H-O}} = `r n_ho`/`r n_ho + n_c`$:
 
-$$Y \mid X = \text{H-O} \sim \ndist{`r round(mean_ho, 2)`,\, `r round(sd_ho, 2)`^2}$$
-$$Y \mid X = \text{C} \sim \ndist{`r round(mean_c, 2)`,\, `r round(sd_c, 2)`^2}$$
+$$
+\ba
+Y \given X = \text{H-O} &\sim \ndist{`r round(mean_ho, 2)`,\, `r round(sd_ho, 2)`^2}
+\\
+Y \given X = \text{C} &\sim \ndist{`r round(mean_c, 2)`,\, `r round(sd_c, 2)`^2}
+\ea
+$$ {#eq-exm-cond-mixed-model}
 
-By the continuous case of @cor-cond-expectation-pmf-pdf, since the mean of a [Gaussian distribution](random-variables.qmd#def-normal)
-is its location parameter:
+The mean of a [Gaussian distribution](#def-normal) is its location parameter,
+so @eq-cond-expectation-continuous gives:
 
-$$\E{Y \mid X = \text{H-O}} = `r round(mean_ho, 2)` \text{ mg/dL}, \qquad
-  \E{Y \mid X = \text{C}} = `r round(mean_c, 2)` \text{ mg/dL}$$
+$$
+\ba
+\condE{Y}{X = \text{H-O}} &= `r round(mean_ho, 2)` \text{ mg/dL}
+\\
+\condE{Y}{X = \text{C}} &= `r round(mean_c, 2)` \text{ mg/dL}
+\ea
+$$ {#eq-exm-cond-mixed}
 
-@fig-cond-mixed-phosphate marks each mean on its [conditional density](joint-conditional.qmd#def-cond-density).
+@fig-cond-mixed-phosphate marks each mean on its [conditional density](#def-cond-density).
 
 :::{#fig-cond-mixed-phosphate}
 
@@ -91,7 +102,7 @@ group_curves |>
   )
 ```
 
-[Conditional densities](joint-conditional.qmd#def-cond-density) of phosphate level, with [means](expectation.qmd#def-expectation) (dashed)
+[Conditional densities](#def-cond-density) of phosphate level, with [means](#def-expectation) (dashed)
 :::
 
 :::

@@ -1,8 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome, and W is a function of them -->
 ::: {.remark .notes}
 
-@def-cond-expectation-general is the conditional version of [LOTUS](expectation.qmd#thm-lotus):
-for discrete $X$, it is LOTUS applied under the probability measure $\Pr(\cdot \mid X = x)$,
-and by @thm-cond-lotus, results about $\E{W \mid X}$ apply to it.
-$Y$ can also be a pair $(Y, Z)$, with the sum or integral taken over both.
+@def-cond-expectation-general extends [LOTUS](#thm-lotus) to [conditional probabilities](#def-conditional-prob) given $X = x$.
+For [discrete](#def-discrete-rv) $X$,
+it is LOTUS applied under the [probability measure](@mds:def-probability-measure) $\condPr{\cdot}{X = x}$.
+When $X$ and $Y$ are both discrete, let $W = h(X, Y)$.
+As @thm-cond-lotus shows, $\condE{h(X, Y)}{X = x}$ then equals $\condE{W}{X = x}$,
+so each [theorem](@mcs:def-theorem) about $\condE{W}{X}$ applies to $\condE{h(X, Y)}{X}$.
+$Y$ can also be a pair $(Y, Z)$, with the [sum](@mds:def-summation) or [integral](@mds:def-integral) taken over both.
 
 :::

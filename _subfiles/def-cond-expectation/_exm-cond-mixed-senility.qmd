@@ -29,8 +29,9 @@ since $\Outvar$ given $\Predvar = \predvar$ is [Bernoulli](random-variables.qmd#
 
 $$
 \ba
-\condE{\Outvar}{\Predvar = \predvar} &= 0 \cd \condPr{\Outvar = 0}{\Predvar = \predvar} + 1 \cd \condPr{\Outvar = 1}{\Predvar = \predvar}
-&& \text{(conditional expectation of a discrete } \Outvar \text{)}
+&\condE{\Outvar}{\Predvar = \predvar}
+\\&= 0 \cd \condPr{\Outvar = 0}{\Predvar = \predvar} + 1 \cd \condPr{\Outvar = 1}{\Predvar = \predvar}
+&& \text{(definition)}
 \\&= \condPr{\Outvar = 1}{\Predvar = \predvar}
 && \text{(simplify)}
 \\&= \frac{1}{1 + \e{-(`r sprintf("%.4f", b0)` - `r sprintf("%.4f", abs(b1))`\, \predvar)}}

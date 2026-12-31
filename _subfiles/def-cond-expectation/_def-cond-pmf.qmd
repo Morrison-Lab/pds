@@ -1,11 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome -->
 :::{#def-cond-pmf}
 
 #### Conditional probability mass function
+<!-- local-definition-ok: the case with a discrete X; def-cond-mixed-pmf is the case with a continuous X -->
 
-Let $X$ and $Y$ be [jointly distributed](joint-conditional.qmd#def-jointly-distributed) discrete random variables.
-The **conditional probability mass function** of $Y$ given $X = x$
-(for values of $x$ with $\P(X = x) > 0$) is:
+Let $X$ and $Y$ be [jointly distributed](#def-jointly-distributed) [discrete random variables](#def-discrete-rv).
+For each value $x$ with $\pmf{X = x} > 0$,
+the **conditional probability mass function** of $Y$ given $X = x$ is:
 
-$$\P(Y = y \mid X = x) \eqdef \frac{\P(X = x,\, Y = y)}{\P(X = x)}$$
+$$
+\condpmf{Y = y}{X = x} \eqdef \frac{\pmf{X = x,\, Y = y}}{\pmf{X = x}}
+$$ {#eq-def-cond-pmf}
 
 :::

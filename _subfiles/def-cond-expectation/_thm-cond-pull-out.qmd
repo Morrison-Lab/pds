@@ -1,53 +1,65 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome, and g and h are any functions -->
 :::{#thm-cond-pull-out}
 
 #### A function of $X$ factors out of a conditional expectation given $X$
 
-For jointly distributed $X$ and $Y$,
-a function $g$ of one argument,
-and a function $h$ of two arguments
-whose conditional expectation given $X = x$ is defined:
+Let $X$ and $Y$ be [jointly distributed random variables](#def-jointly-distributed),
+let $g$ be a [function](@mcs:def-function) of one [argument](@mcs:def-argument),
+and let $h$ be a function of two arguments
+whose [conditional expectation](#def-cond-expectation-general) given $X = x$ is defined.
+Then $g(x)$ factors out of the conditional expectation $\condE{\cdot}{X = x}$ of the product:
 
-$$\E{g(X)\,h(X, Y) \mid X = x} = g(x) \cd \E{h(X, Y) \mid X = x}$$
+$$
+\condE{g(X)\,h(X, Y)}{X = x} = g(x) \cd \condE{h(X, Y)}{X = x}
+$$ {#eq-cond-pull-out}
 
-Evaluating both sides at $X$ gives
-$\E{g(X)\,h(X, Y) \mid X} = g(X) \cd \E{h(X, Y) \mid X}$.
-In particular, taking $h = 1$ gives $\E{g(X) \mid X} = g(X)$.
+Evaluating both sides at $X$ gives:
+
+$$
+\condE{g(X)\,h(X, Y)}{X} = g(X) \cd \condE{h(X, Y)}{X}
+$$ {#eq-cond-pull-out-rv}
+
+With $h = 1$, the last factor is $1$, and this equation is $\condE{g(X)}{X} = g(X)$.
 
 :::
 
 ::: proof
 
-For discrete $Y$:
+For [discrete](#def-discrete-rv) $Y$:
 
 $$
 \ba
-\E{g(X)\,h(X, Y) \mid X = x}
-&= \sum_{y \in \rangef{Y}} g(x)\,h(x, y) \cd \P(Y = y \mid X = x)
-&& \text{(conditional expectation of a function; an integral against counting measure is a sum)} \\
-&= g(x) \sum_{y \in \rangef{Y}} h(x, y) \cd \P(Y = y \mid X = x)
+&\condE{g(X)\,h(X, Y)}{X = x}
+\\&= \sumover{y \in \rangef{Y}} g(x)\,h(x, y) \cd \condpmf{Y = y}{X = x}
+&& \text{(conditional PMF)} \\
+&= g(x) \sumover{y \in \rangef{Y}} h(x, y) \cd \condpmf{Y = y}{X = x}
 && \text{(} g(x) \text{ does not depend on } y \text{)} \\
-&= g(x) \cd \E{h(X, Y) \mid X = x}
-&& \text{(conditional expectation of a function; an integral against counting measure is a sum)}
+&= g(x) \cd \condE{h(X, Y)}{X = x}
+&& \text{(conditional PMF)}
 \ea
 $$ {#eq-cond-pull-out-proof}
 
-For $h = 1$, the remaining sum is $\sum_{y \in \rangef{Y}} \P(Y = y \mid X = x) = 1$:
+For $h = 1$, the remaining [sum](@mds:def-summation) is $1$:
 
 $$
 \ba
-\sum_{y \in \rangef{Y}} \P(Y = y \mid X = x)
-&= \sum_{y \in \rangef{Y}} \frac{\P(X = x,\, Y = y)}{\P(X = x)}
+&\sumover{y \in \rangef{Y}} \condpmf{Y = y}{X = x}
+\\&= \sumover{y \in \rangef{Y}} \frac{\pmf{X = x,\, Y = y}}{\pmf{X = x}}
 && \text{(definition of the conditional PMF)} \\
-&= \frac{\P(X = x)}{\P(X = x)}
-&& \text{(marginal PMF from a joint PMF)} \\
+&= \frac{\pmf{X = x}}{\pmf{X = x}}
+&& \text{(marginal PMF)} \\
 &= 1
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-cond-pmf-sums-to-one}
 
-For continuous $Y$, the same steps hold with integrals over $y$ in place of the sums;
-the conditional density integrates to 1 by
-[the marginal density theorem](joint-conditional.qmd#thm-marginal-density)
-(or, in the mixed case, by [the joint density-mass function's](joint-conditional.qmd#def-joint-density-mass) marginal identity).
+When $X$ is [continuous](#def-continuous-rv), its [density](#def-pdf) $\pf{X = x}$ replaces $\pmf{X = x}$ here,
+as in @def-cond-mixed-pmf.
+
+For continuous $Y$,
+@eq-cond-pull-out-proof holds with [integrals](@mds:def-integral) over $y$ in place of the sums.
+The [conditional density](#def-cond-density) integrates to $1$ by
+[the marginal density theorem](#thm-marginal-density).
+When $X$ is discrete, @cor-joint-density-mass-marginal gives the same integral.
 
 :::
