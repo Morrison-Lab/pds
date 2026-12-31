@@ -11,7 +11,7 @@ using @thm-beta-function-gamma for the second.
 Both numbers are $\frac{1}{12}$, as in @exm-beta-function.
 
 ```{r}
-#| label: beta-function-two-ways
+#| label: lst-beta-function-two-ways
 #| lst-label: lst-beta-function-two-ways
 #| lst-cap: The beta function at 2 and 3, computed in two ways
 #| code-fold: show
