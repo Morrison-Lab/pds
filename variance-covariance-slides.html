@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:19:36 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 22:38:37 (PST)</p>
 </section><section id="sec-deviation" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Deviation, error, and noise</h2>
 </section><section class="slide level2"><p><span id="sec-variance-covariance"></span></p>
@@ -842,6 +842,208 @@ Figure&nbsp;2: The <a href="./random-variables.html#def-pmf">probability mass fu
 \end{aligned}
 \]</span></span></p>
 </div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X and Y are the letters of the law of total variance --><div id="exm-total-variance-auto" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (The variance of fuel economy, within and between cylinder counts)</strong></span> Pick one of the models of the Auto data from the <a href="probability-basics.html#exm-random-experiment">car model</a> example <a href="probability-basics.html#def-random-choice">at random</a>. Let <span class="math inline">\(X\)</span> be its number of cylinders, and let <span class="math inline">\(Y\)</span> be its fuel economy in miles per gallon. Each model has the same <a href="probability-basics.html#def-probability">probability</a>, so the <a href="conditional-expectation.html#def-cond-expectation">conditional expectation</a> and the <a href="#/def-cond-variance">conditional variance</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> are the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">mean</a> and the <a href="#/def-variance">variance</a> among the models with <span class="math inline">\(x\)</span> cylinders. The code computes both, and then the two terms of <a href="#/thm-total-variance" class="quarto-xref">Theorem&nbsp;4</a>:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-3" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-3-1">Python</a></li>
+<li><a href="#tabset-3-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-3-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb5-2"><a aria-label="2"></a></span>
+<span id="cb5-3"><a aria-label="3"></a>auto <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)</span>
+<span id="cb5-4"><a aria-label="4"></a>groups <span class="op">=</span> auto.groupby(<span class="st">"cylinders"</span>)[<span class="st">"mpg"</span>]</span>
+<span id="cb5-5"><a aria-label="5"></a>by_count <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb5-6"><a aria-label="6"></a>    <span class="st">"probability"</span>: groups.size() <span class="op">/</span> <span class="bu">len</span>(auto),</span>
+<span id="cb5-7"><a aria-label="7"></a>    <span class="st">"mean"</span>: groups.mean(),</span>
+<span id="cb5-8"><a aria-label="8"></a>    <span class="st">"variance"</span>: groups.var(ddof<span class="op">=</span><span class="dv">0</span>),</span>
+<span id="cb5-9"><a aria-label="9"></a>})</span>
+<span id="cb5-10"><a aria-label="10"></a><span class="bu">print</span>(by_count.<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span>
+<span id="cb5-11"><a aria-label="11"></a><span class="co">#&gt;            probability    mean  variance</span></span>
+<span id="cb5-12"><a aria-label="12"></a><span class="co">#&gt; cylinders                               </span></span>
+<span id="cb5-13"><a aria-label="13"></a><span class="co">#&gt; 3                0.010  20.550     4.932</span></span>
+<span id="cb5-14"><a aria-label="14"></a><span class="co">#&gt; 4                0.508  29.284    31.994</span></span>
+<span id="cb5-15"><a aria-label="15"></a><span class="co">#&gt; 5                0.008  27.367    45.136</span></span>
+<span id="cb5-16"><a aria-label="16"></a><span class="co">#&gt; 6                0.212  19.973    14.483</span></span>
+<span id="cb5-17"><a aria-label="17"></a><span class="co">#&gt; 8                0.263  14.963     7.966</span></span>
+<span id="cb5-18"><a aria-label="18"></a></span>
+<span id="cb5-19"><a aria-label="19"></a>weight <span class="op">=</span> by_count[<span class="st">"probability"</span>]</span>
+<span id="cb5-20"><a aria-label="20"></a>overall_mean <span class="op">=</span> auto[<span class="st">"mpg"</span>].mean()</span>
+<span id="cb5-21"><a aria-label="21"></a>squared_gap <span class="op">=</span> (by_count[<span class="st">"mean"</span>] <span class="op">-</span> overall_mean) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb5-22"><a aria-label="22"></a>within <span class="op">=</span> (weight <span class="op">*</span> by_count[<span class="st">"variance"</span>]).<span class="bu">sum</span>()</span>
+<span id="cb5-23"><a aria-label="23"></a>between <span class="op">=</span> (weight <span class="op">*</span> squared_gap).<span class="bu">sum</span>()</span>
+<span id="cb5-24"><a aria-label="24"></a>total <span class="op">=</span> auto[<span class="st">"mpg"</span>].var(ddof<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb5-25"><a aria-label="25"></a><span class="bu">print</span>(<span class="ss">f"mean of the variances: </span><span class="sc">{</span>within<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb5-26"><a aria-label="26"></a><span class="co">#&gt; mean of the variances: 21.8</span></span>
+<span id="cb5-27"><a aria-label="27"></a><span class="bu">print</span>(<span class="ss">f"variance of the means: </span><span class="sc">{</span>between<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb5-28"><a aria-label="28"></a><span class="co">#&gt; variance of the means: 39.0</span></span>
+<span id="cb5-29"><a aria-label="29"></a><span class="bu">print</span>(<span class="ss">f"variance of mpg:       </span><span class="sc">{</span>total<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb5-30"><a aria-label="30"></a><span class="co">#&gt; variance of mpg:       60.8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-3-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a>by_count <span class="ot">&lt;-</span> auto <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb6-4"><a aria-label="4"></a>    <span class="at">models =</span> dplyr<span class="sc">::</span><span class="fu">n</span>(),</span>
+<span id="cb6-5"><a aria-label="5"></a>    <span class="at">variance =</span> <span class="fu">mean</span>((mpg <span class="sc">-</span> <span class="fu">mean</span>(mpg))<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb6-6"><a aria-label="6"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(mpg),</span>
+<span id="cb6-7"><a aria-label="7"></a>    <span class="at">.by =</span> cylinders</span>
+<span id="cb6-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">probability =</span> models <span class="sc">/</span> <span class="fu">sum</span>(models)) <span class="sc">|&gt;</span></span>
+<span id="cb6-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(cylinders)</span>
+<span id="cb6-11"><a aria-label="11"></a>by_count</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["cylinders"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["models"],"name":[2],"type":["int"],"align":["right"]},{"label":["variance"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["mean"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["probability"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"3","2":"4","3":"4.932500","4":"20.55000","5":"0.010204082"},{"1":"4","2":"199","3":"31.993510","4":"29.28392","5":"0.507653061"},{"1":"5","2":"3","3":"45.135556","4":"27.36667","5":"0.007653061"},{"1":"6","2":"83","3":"14.483153","4":"19.97349","5":"0.211734694"},{"1":"8","2":"103","3":"7.966406","4":"14.96311","5":"0.262755102"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a></span>
+<span id="cb7-2"><a aria-label="2"></a>overall_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(auto<span class="sc">$</span>mpg)</span>
+<span id="cb7-3"><a aria-label="3"></a>terms <span class="ot">&lt;-</span> by_count <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb7-5"><a aria-label="5"></a>    <span class="at">within =</span> <span class="fu">sum</span>(probability <span class="sc">*</span> variance),</span>
+<span id="cb7-6"><a aria-label="6"></a>    <span class="at">between =</span> <span class="fu">sum</span>(probability <span class="sc">*</span> (mean <span class="sc">-</span> overall_mean)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb7-7"><a aria-label="7"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">total =</span> <span class="fu">mean</span>((auto<span class="sc">$</span>mpg <span class="sc">-</span> overall_mean)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb7-9"><a aria-label="9"></a>terms</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["within"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["between"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["total"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"21.79716","2":"38.96558","3":"60.76274"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>In squared miles per gallon,</p>
+<p><span id="eq-exm-total-variance-auto"><span class="math display">\[
+\begin{aligned}
+{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+\\ &amp;\approx 21.8 + 39.0.
+\end{aligned}
+\tag{5}\]</span></span></p>
+<p>The two terms add to 60.8, the variance that the code computes from all the models at once. The second term is 64% of the variance: that share is between models with different cylinder counts, and the rest is among models with the same count. <a href="#/fig-total-variance-auto" class="quarto-xref">Figure&nbsp;3</a> shows both. The <a href="conditional-expectation.html#def-cond-expectation">conditional means</a> are far from the overall mean, and the models of one count spread around their own mean.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb8-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb8-3"><a aria-label="3"></a></span>
+<span id="cb8-4"><a aria-label="4"></a>generator <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>)</span>
+<span id="cb8-5"><a aria-label="5"></a>models <span class="op">=</span> <span class="bu">len</span>(auto)</span>
+<span id="cb8-6"><a aria-label="6"></a>jitter <span class="op">=</span> generator.uniform(<span class="op">-</span><span class="fl">0.2</span>, <span class="fl">0.2</span>, size<span class="op">=</span>models)</span>
+<span id="cb8-7"><a aria-label="7"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.8</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb8-8"><a aria-label="8"></a>dots <span class="op">=</span> ax.scatter(</span>
+<span id="cb8-9"><a aria-label="9"></a>    auto[<span class="st">"cylinders"</span>] <span class="op">+</span> jitter, auto[<span class="st">"mpg"</span>],</span>
+<span id="cb8-10"><a aria-label="10"></a>    s<span class="op">=</span><span class="dv">10</span>, color<span class="op">=</span><span class="st">"#56B4E9"</span>, alpha<span class="op">=</span><span class="fl">0.6</span>, label<span class="op">=</span><span class="st">"car model"</span>,</span>
+<span id="cb8-11"><a aria-label="11"></a>)</span>
+<span id="cb8-12"><a aria-label="12"></a>diamonds <span class="op">=</span> ax.scatter(</span>
+<span id="cb8-13"><a aria-label="13"></a>    by_count.index, by_count[<span class="st">"mean"</span>],</span>
+<span id="cb8-14"><a aria-label="14"></a>    s<span class="op">=</span><span class="dv">60</span>, marker<span class="op">=</span><span class="st">"D"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, label<span class="op">=</span><span class="st">"mean of its count"</span>,</span>
+<span id="cb8-15"><a aria-label="15"></a>)</span>
+<span id="cb8-16"><a aria-label="16"></a>mean_line <span class="op">=</span> ax.axhline(</span>
+<span id="cb8-17"><a aria-label="17"></a>    overall_mean,</span>
+<span id="cb8-18"><a aria-label="18"></a>    color<span class="op">=</span><span class="st">"black"</span>, linestyle<span class="op">=</span><span class="st">"dashed"</span>, label<span class="op">=</span><span class="st">"overall mean"</span>,</span>
+<span id="cb8-19"><a aria-label="19"></a>)</span>
+<span id="cb8-20"><a aria-label="20"></a>ax.set_xlabel(<span class="st">"number of cylinders"</span>)</span>
+<span id="cb8-21"><a aria-label="21"></a>ax.set_ylabel(<span class="st">"miles per gallon"</span>)</span>
+<span id="cb8-22"><a aria-label="22"></a>legend <span class="op">=</span> fig.legend(loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncols<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb8-23"><a aria-label="23"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>dots <span class="ot">&lt;-</span> auto <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(cylinders, mpg) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">kind =</span> <span class="st">"car model"</span>)</span>
+<span id="cb9-5"><a aria-label="5"></a>diamonds <span class="ot">&lt;-</span> by_count <span class="sc">|&gt;</span></span>
+<span id="cb9-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(cylinders, <span class="at">mpg =</span> mean) <span class="sc">|&gt;</span></span>
+<span id="cb9-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">kind =</span> <span class="st">"mean of its count"</span>)</span>
+<span id="cb9-8"><a aria-label="8"></a>mean_line <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb9-9"><a aria-label="9"></a>  <span class="at">mpg =</span> overall_mean,</span>
+<span id="cb9-10"><a aria-label="10"></a>  <span class="at">kind =</span> <span class="st">"overall mean"</span></span>
+<span id="cb9-11"><a aria-label="11"></a>)</span>
+<span id="cb9-12"><a aria-label="12"></a>kinds <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"car model"</span>, <span class="st">"mean of its count"</span>, <span class="st">"overall mean"</span>)</span>
+<span id="cb9-13"><a aria-label="13"></a>colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#56B4E9"</span>, <span class="st">"#D55E00"</span>, <span class="st">"black"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-14"><a aria-label="14"></a>  purrr<span class="sc">::</span><span class="fu">set_names</span>(kinds)</span>
+<span id="cb9-15"><a aria-label="15"></a>count_label <span class="ot">&lt;-</span> <span class="st">"number of cylinders"</span></span>
+<span id="cb9-16"><a aria-label="16"></a>economy_label <span class="ot">&lt;-</span> <span class="st">"miles per gallon"</span></span>
+<span id="cb9-17"><a aria-label="17"></a></span>
+<span id="cb9-18"><a aria-label="18"></a>dots <span class="sc">|&gt;</span></span>
+<span id="cb9-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb9-21"><a aria-label="21"></a>    <span class="at">x =</span> cylinders,</span>
+<span id="cb9-22"><a aria-label="22"></a>    <span class="at">y =</span> mpg,</span>
+<span id="cb9-23"><a aria-label="23"></a>    <span class="at">color =</span> kind</span>
+<span id="cb9-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_jitter</span>(</span>
+<span id="cb9-26"><a aria-label="26"></a>    <span class="at">width =</span> <span class="fl">0.2</span>,</span>
+<span id="cb9-27"><a aria-label="27"></a>    <span class="at">height =</span> <span class="dv">0</span>,</span>
+<span id="cb9-28"><a aria-label="28"></a>    <span class="at">size =</span> <span class="dv">1</span>,</span>
+<span id="cb9-29"><a aria-label="29"></a>    <span class="at">alpha =</span> <span class="fl">0.6</span></span>
+<span id="cb9-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb9-32"><a aria-label="32"></a>    <span class="at">data =</span> diamonds,</span>
+<span id="cb9-33"><a aria-label="33"></a>    <span class="at">shape =</span> <span class="dv">18</span>,</span>
+<span id="cb9-34"><a aria-label="34"></a>    <span class="at">size =</span> <span class="dv">4</span></span>
+<span id="cb9-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb9-37"><a aria-label="37"></a>    <span class="at">data =</span> mean_line,</span>
+<span id="cb9-38"><a aria-label="38"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb9-39"><a aria-label="39"></a>      <span class="at">yintercept =</span> mpg,</span>
+<span id="cb9-40"><a aria-label="40"></a>      <span class="at">color =</span> kind</span>
+<span id="cb9-41"><a aria-label="41"></a>    ),</span>
+<span id="cb9-42"><a aria-label="42"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb9-43"><a aria-label="43"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-44"><a aria-label="44"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(</span>
+<span id="cb9-45"><a aria-label="45"></a>    <span class="at">name =</span> <span class="cn">NULL</span>,</span>
+<span id="cb9-46"><a aria-label="46"></a>    <span class="at">values =</span> colors</span>
+<span id="cb9-47"><a aria-label="47"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-48"><a aria-label="48"></a>  ggplot2<span class="sc">::</span><span class="fu">xlab</span>(count_label) <span class="sc">+</span></span>
+<span id="cb9-49"><a aria-label="49"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(economy_label) <span class="sc">+</span></span>
+<span id="cb9-50"><a aria-label="50"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb9-51"><a aria-label="51"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-total-variance-auto" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-total-variance-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The fuel economy of the car models of the Auto data, by number of cylinders. The dots are moved sideways by <a href="probability-basics.html#def-random-choice">random</a> amounts so that fewer of them overlap.
+</figcaption><div aria-describedby="fig-total-variance-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-4" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-4-1">Python</a></li>
+<li><a href="#tabset-4-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-4-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="variance-covariance_files/figure-html/total-variance-auto-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;3: The fuel economy of the car models of the Auto data, by number of cylinders. The dots are moved sideways by random amounts so that fewer of them overlap."><img data-src="variance-covariance_files/figure-html/total-variance-auto-py-1.png" alt="Fuel economy against the number of cylinders, one dot per car model. Diamonds mark the mean of each count: about 21 at 3 cylinders, 29 at 4, 27 at 5, 20 at 6, and 15 at 8. A dashed line marks the overall mean, about 23. The dots at 4 cylinders spread the widest, from 18 to 47." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-4-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="variance-covariance_files/figure-html/total-variance-auto-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;3: The fuel economy of the car models of the Auto data, by number of cylinders. The dots are moved sideways by random amounts so that fewer of them overlap."><img data-src="variance-covariance_files/figure-html/total-variance-auto-r-3.png" alt="Fuel economy against the number of cylinders, one dot per car model. Diamonds mark the mean of each count: about 21 at 3 cylinders, 29 at 4, 27 at 5, 20 at 6, and 15 at 8. A dashed line marks the overall mean, about 23. The dots at 4 cylinders spread the widest, from 18 to 47." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section class="slide level2"><div id="rem-conditional-marginal-noise" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Conditional and marginal noise). </span></p>
 <!-- one-point-remark-ok: existing remark; only a cross-page link changed -->
@@ -884,7 +1086,7 @@ Figure&nbsp;2: The <a href="./random-variables.html#def-pmf">probability mass fu
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-sd" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Precision and standard deviation of a fair coin flip)</strong></span> In <a href="#/exm-variance-bernoulli" class="quarto-xref">Example&nbsp;3</a>, a fair coin flip has <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 1/4\)</span>, so its precision is</p>
+<p><span class="theorem-title"><strong>Example 10 (Precision and standard deviation of a fair coin flip)</strong></span> In <a href="#/exm-variance-bernoulli" class="quarto-xref">Example&nbsp;3</a>, a fair coin flip has <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 1/4\)</span>, so its precision is</p>
 <p><span id="eqn-0439eea8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \kappa(X) &amp;= 1 / (1/4) \\
@@ -907,7 +1109,7 @@ Figure&nbsp;2: The <a href="./random-variables.html#def-pmf">probability mass fu
 <p><span class="proof-title"><em>Proof</em>. </span>Add <span class="math inline">\({\mathopen{}\left({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}}^{2}\)</span> to both sides of the <a href="#/thm-variance">simplified expression for variance</a>, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Z\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}}^{2}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-second-moment-bernoulli" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (The second moment of a Bernoulli random variable)</strong></span> Let <span class="math inline">\(Z\)</span> be a <a href="./random-variables.html#def-bernoulli">Bernoulli</a> <a href="./random-variables.html#def-random-variable">random variable</a> with success <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(\pi\)</span>, so <span class="math inline">\(Z \sim \operatorname{Ber}(\pi)\)</span>. Then <span class="math inline">\({\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} = \pi\)</span> directly, because <span class="math inline">\(Z^2 = Z\)</span> when <span class="math inline">\(Z\)</span> is <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>. The <a href="#/lem-second-moment-variance">lemma</a> gives the same value from the <a href="./expectation.html#def-expectation">mean</a> and the <a href="#/def-variance">variance</a>:</p>
+<p><span class="theorem-title"><strong>Example 11 (The second moment of a Bernoulli random variable)</strong></span> Let <span class="math inline">\(Z\)</span> be a <a href="./random-variables.html#def-bernoulli">Bernoulli</a> <a href="./random-variables.html#def-random-variable">random variable</a> with success <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(\pi\)</span>, so <span class="math inline">\(Z \sim \operatorname{Ber}(\pi)\)</span>. Then <span class="math inline">\({\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} = \pi\)</span> directly, because <span class="math inline">\(Z^2 = Z\)</span> when <span class="math inline">\(Z\)</span> is <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>. The <a href="#/lem-second-moment-variance">lemma</a> gives the same value from the <a href="./expectation.html#def-expectation">mean</a> and the <a href="#/def-variance">variance</a>:</p>
 <p><span id="eqn-3857b217" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(Z\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}}^{2}

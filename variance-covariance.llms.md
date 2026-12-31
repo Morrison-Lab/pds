@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-30 22:19:36 (PST)
+Last modified: 2026-12-30 22:38:37 (PST)
 
 # 1 Deviation, error, and noise
 
@@ -467,6 +477,186 @@ Last modified: 2026-12-30 22:19:36 (PST)
 
 > **NOTE:**
 >
+> **Example 9 (The variance of fuel economy, within and between cylinder counts)** Pick one of the models of the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example [at random](probability-basics.llms.md#def-random-choice). Let $X$ be its number of cylinders, and let $Y$ be its fuel economy in miles per gallon. Each model has the same [probability](probability-basics.llms.md#def-probability), so the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) and the [conditional variance](#def-cond-variance) of $Y$ given $X = x$ are the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) and the [variance](#def-variance) among the models with $x$ cylinders. The code computes both, and then the two terms of [Theorem 4](#thm-total-variance):
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import pandas as pd
+>
+> auto = pd.read_csv("data/auto.csv")
+> groups = auto.groupby("cylinders")["mpg"]
+> by_count = pd.DataFrame({
+>     "probability": groups.size() / len(auto),
+>     "mean": groups.mean(),
+>     "variance": groups.var(ddof=0),
+> })
+> print(by_count.round(3).to_string())
+> #>            probability    mean  variance
+> #> cylinders                               
+> #> 3                0.010  20.550     4.932
+> #> 4                0.508  29.284    31.994
+> #> 5                0.008  27.367    45.136
+> #> 6                0.212  19.973    14.483
+> #> 8                0.263  14.963     7.966
+>
+> weight = by_count["probability"]
+> overall_mean = auto["mpg"].mean()
+> squared_gap = (by_count["mean"] - overall_mean) ** 2
+> within = (weight * by_count["variance"]).sum()
+> between = (weight * squared_gap).sum()
+> total = auto["mpg"].var(ddof=0)
+> print(f"mean of the variances: {within:.1f}")
+> #> mean of the variances: 21.8
+> print(f"variance of the means: {between:.1f}")
+> #> variance of the means: 39.0
+> print(f"variance of mpg:       {total:.1f}")
+> #> variance of mpg:       60.8
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+> by_count <- auto |>
+>   dplyr::summarize(
+>     models = dplyr::n(),
+>     variance = mean((mpg - mean(mpg))^2),
+>     mean = mean(mpg),
+>     .by = cylinders
+>   ) |>
+>   dplyr::mutate(probability = models / sum(models)) |>
+>   dplyr::arrange(cylinders)
+> by_count
+> ```
+>
+> Show code
+>
+> ``` downlit
+>
+> overall_mean <- mean(auto$mpg)
+> terms <- by_count |>
+>   dplyr::summarize(
+>     within = sum(probability * variance),
+>     between = sum(probability * (mean - overall_mean)^2)
+>   ) |>
+>   dplyr::mutate(total = mean((auto$mpg - overall_mean)^2))
+> terms
+> ```
+>
+> In squared miles per gallon,
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\approx 21.8 + 39.0.
+> \end{aligned}
+> \tag{5}$$
+>
+> The two terms add to 60.8, the variance that the code computes from all the models at once. The second term is 64% of the variance: that share is between models with different cylinder counts, and the rest is among models with the same count. [Figure 3](#fig-total-variance-auto) shows both. The [conditional means](conditional-expectation.llms.md#def-cond-expectation) are far from the overall mean, and the models of one count spread around their own mean.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > generator = np.random.default_rng(1)
+> > models = len(auto)
+> > jitter = generator.uniform(-0.2, 0.2, size=models)
+> > fig, ax = plt.subplots(figsize=(6, 3.8), layout="constrained")
+> > dots = ax.scatter(
+> >     auto["cylinders"] + jitter, auto["mpg"],
+> >     s=10, color="#56B4E9", alpha=0.6, label="car model",
+> > )
+> > diamonds = ax.scatter(
+> >     by_count.index, by_count["mean"],
+> >     s=60, marker="D", color="#D55E00", label="mean of its count",
+> > )
+> > mean_line = ax.axhline(
+> >     overall_mean,
+> >     color="black", linestyle="dashed", label="overall mean",
+> > )
+> > ax.set_xlabel("number of cylinders")
+> > ax.set_ylabel("miles per gallon")
+> > legend = fig.legend(loc="outside lower center", ncols=3)
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > set.seed(1)
+> > dots <- auto |>
+> >   dplyr::select(cylinders, mpg) |>
+> >   dplyr::mutate(kind = "car model")
+> > diamonds <- by_count |>
+> >   dplyr::select(cylinders, mpg = mean) |>
+> >   dplyr::mutate(kind = "mean of its count")
+> > mean_line <- tibble::tibble(
+> >   mpg = overall_mean,
+> >   kind = "overall mean"
+> > )
+> > kinds <- c("car model", "mean of its count", "overall mean")
+> > colors <- c("#56B4E9", "#D55E00", "black") |>
+> >   purrr::set_names(kinds)
+> > count_label <- "number of cylinders"
+> > economy_label <- "miles per gallon"
+> >
+> > dots |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = cylinders,
+> >     y = mpg,
+> >     color = kind
+> >   ) +
+> >   ggplot2::geom_jitter(
+> >     width = 0.2,
+> >     height = 0,
+> >     size = 1,
+> >     alpha = 0.6
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = diamonds,
+> >     shape = 18,
+> >     size = 4
+> >   ) +
+> >   ggplot2::geom_hline(
+> >     data = mean_line,
+> >     ggplot2::aes(
+> >       yintercept = mpg,
+> >       color = kind
+> >     ),
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::scale_color_manual(
+> >     name = NULL,
+> >     values = colors
+> >   ) +
+> >   ggplot2::xlab(count_label) +
+> >   ggplot2::ylab(economy_label) +
+> >   ggplot2::theme_minimal() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > ## Python
+> >
+> > [![Fuel economy against the number of cylinders, one dot per car model. Diamonds mark the mean of each count: about 21 at 3 cylinders, 29 at 4, 27 at 5, 20 at 6, and 15 at 8. A dashed line marks the overall mean, about 23. The dots at 4 cylinders spread the widest, from 18 to 47.](variance-covariance_files/figure-html/total-variance-auto-py-1.png)](variance-covariance_files/figure-html/total-variance-auto-py-1.png "Figure 3: The fuel economy of the car models of the Auto data, by number of cylinders. The dots are moved sideways by random amounts so that fewer of them overlap.")
+> >
+> > ## R
+> >
+> > [![Fuel economy against the number of cylinders, one dot per car model. Diamonds mark the mean of each count: about 21 at 3 cylinders, 29 at 4, 27 at 5, 20 at 6, and 15 at 8. A dashed line marks the overall mean, about 23. The dots at 4 cylinders spread the widest, from 18 to 47.](variance-covariance_files/figure-html/total-variance-auto-r-3.png)](variance-covariance_files/figure-html/total-variance-auto-r-3.png "Figure 3: The fuel economy of the car models of the Auto data, by number of cylinders. The dots are moved sideways by random amounts so that fewer of them overlap.")
+> >
+> > Figure 3: The fuel economy of the car models of the Auto data, by number of cylinders. The dots are moved sideways by [random](probability-basics.llms.md#def-random-choice) amounts so that fewer of them overlap.
+
+> **NOTE:**
+>
 > *Remark 1* (Conditional and marginal noise).
 >
 > For a [random variable](random-variables.llms.md#def-random-variable) $Y$ and a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $X$, “[noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise)” can name either of two [deviations](#def-deviation) of $Y$:
@@ -503,7 +693,7 @@ Last modified: 2026-12-30 22:19:36 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (Precision and standard deviation of a fair coin flip)** In [Example 3](#exm-variance-bernoulli), a fair coin flip has ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 1/4$, so its precision is
+> **Example 10 (Precision and standard deviation of a fair coin flip)** In [Example 3](#exm-variance-bernoulli), a fair coin flip has ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 1/4$, so its precision is
 >
 > $$\begin{aligned}
 > \kappa(X) &= 1 / (1/4) \\
@@ -529,7 +719,7 @@ Last modified: 2026-12-30 22:19:36 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (The second moment of a Bernoulli random variable)** Let $Z$ be a [Bernoulli](random-variables.llms.md#def-bernoulli) [random variable](random-variables.llms.md#def-random-variable) with success [probability](probability-basics.llms.md#def-probability) $\pi$, so $Z \sim \operatorname{Ber}(\pi)$. Then ${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} = \pi$ directly, because $Z^2 = Z$ when $Z$ is $0$ or $1$. The [lemma](#lem-second-moment-variance) gives the same value from the [mean](expectation.llms.md#def-expectation) and the [variance](#def-variance):
+> **Example 11 (The second moment of a Bernoulli random variable)** Let $Z$ be a [Bernoulli](random-variables.llms.md#def-bernoulli) [random variable](random-variables.llms.md#def-random-variable) with success [probability](probability-basics.llms.md#def-probability) $\pi$, so $Z \sim \operatorname{Ber}(\pi)$. Then ${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} = \pi$ directly, because $Z^2 = Z$ when $Z$ is $0$ or $1$. The [lemma](#lem-second-moment-variance) gives the same value from the [mean](expectation.llms.md#def-expectation) and the [variance](#def-variance):
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Z\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}}^{2}
