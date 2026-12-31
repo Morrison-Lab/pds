@@ -226,6 +226,18 @@ and its lower right arrow undoes the [natural logarithm](https://morrison-lab.gi
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/conditional-prob/_def-prior-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/conditional-prob/_def-posterior-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/conditional-prob/_exm-prior-posterior.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/_exr-bayes.qmd >}}
 
 {{< slidebreak >}}
