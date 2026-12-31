@@ -12,7 +12,7 @@ $$
 &= \frac{\pdf(t)}{\surv(t)}
 && \text{(hazard equals density over survival)} \\
 &= \frac{\rate \ef{-\rate t}}{\ef{-\rate t}}
-&& \text{(substitute the formulas for both)} \\
+&& \text{(substitute the density and survival formulas)} \\
 &= \rate
 && \text{(cancel } \ef{-\rate t} \text{)}
 \ea
@@ -72,7 +72,7 @@ hazard_pieces |>
 of an [exponential distribution](#def-exponential)
 with $\rate = 0.5$.
 The value jumps from $0$ to $0.5$ at time $0$,
-where the filled dot marks its value.
+where the filled dot marks the hazard at that time.
 
 :::
 

@@ -1,9 +1,10 @@
 :::{#thm-survival-expressions-1}
 #### The survival function is one minus the CDF
-<!-- check-literal-math-letters: ignore-file: T is a time, and t and u are values of it, as in the definition of the survival function -->
+<!-- check-literal-math-letters: ignore-file: T is any random variable, and t and u are values of it, as in the definition of the survival function -->
 
-The [survival function](#def-surv-fn) of a [random variable](#def-random-variable) $T$
-is one minus its [CDF](#def-cdf) $\cdf$:
+Let $T$ be a [random variable](#def-random-variable),
+and let $t$ be a [real number](@mcs:def-real-numbers).
+The [survival function](#def-surv-fn) of $T$ is one minus its [CDF](#def-cdf) $\cdf$:
 
 $$\surv(t) = 1 - \cdff{t}$$ {#eq-survival-one-minus-cdf}
 

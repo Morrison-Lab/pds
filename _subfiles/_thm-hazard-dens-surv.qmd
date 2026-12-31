@@ -31,7 +31,7 @@ which is positive.
 Third, $\pdf$ is [continuous at](@mds:def-continuous) $t$,
 so [the density there is a limit of interval probabilities](#thm-density-limit):
 
-$$\pdf(t) = \lim_{\change \downarrow 0} \frac{\Pr(T \in [t, t + \change))}{\change}$$ {#eq-prf-hazard-density-limit}
+$$\pdf(t) = \lim_{\change \downarrow 0} \frac{\Pr(t \le T < t + \change)}{\change}$$ {#eq-prf-hazard-density-limit} <!-- check-double-inequalities: allow: matches the event as written in the definition of the hazard (#def-hazard) -->
 
 Then:
 
@@ -47,7 +47,7 @@ $$
 &= \frac{1}{\Pr(T \ge t)} \cd \lim_{\change \downarrow 0} \frac{\Pr(t \le T < t + \change)}{\change}
 && \text{(} \Pr(T \ge t) \text{ does not depend on } \change \text{)} \\
 &= \frac{\pdf(t)}{\Pr(T \ge t)}
-&& \text{(density as a limit; } \pdf \text{ is continuous at } t \text{)} \\
+&& \text{(@eq-prf-hazard-density-limit)} \\
 &= \frac{\pdf(t)}{\surv(t)}
 && \text{(} \Pr(T = t) = 0 \text{ for continuous } T \text{)}
 \ea

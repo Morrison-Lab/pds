@@ -4,7 +4,7 @@
 
 Let $T$ have the [Weibull distribution](#def-weibull) with shape $\shape$ and rate $\rate$. <!-- check-term-links: allow: the Weibull rate is a parameter, not an event rate -->
 At every time $t > 0$,
-the [hazard](#def-hazard) of $T$ is $\shape\rate$ times the [power](@mds:def-power) $t^{\shape-1}$,
+the [hazard](#def-hazard) of $T$ is $\shape\rate$ times the [power](@mds:def-real-power) $t^{\shape-1}$,
 and the [density](#def-pdf) of $T$ is the hazard times the [survival function](#def-surv-fn):
 
 $$
