@@ -1,0 +1,93 @@
+::: {#exm-beta-dist}
+#### The two shapes decide where a beta density is high
+<!-- check-literal-math-letters: ignore-file -->
+<!-- B is the beta function, and x is the argument of the density. -->
+
+@exm-beta-function shows that $B(2, 3) = \frac{1}{12}$,
+so the [density](#def-pdf) of the [beta distribution](#def-beta-dist) $\dBetaf{2, 3}$ is:
+
+$$
+f(x) = 12 x (1 - x)^2, \quad x \in (0, 1)
+$$ {#eq-beta-dist-two-three}
+
+@fig-beta-dist shows this density and three others.
+When both shapes are $1$,
+both [exponents](@mds:def-power-exponent) in @eq-def-beta-dist are $0$.
+A [power with exponent $0$](@mds:def-power-integer) is $1$:
+
+$$
+\ba
+f(x)
+&= \frac{1}{B(1, 1)} \, x^0 (1 - x)^0
+&& \text{(@eq-def-beta-dist)} \\
+&= \frac{1}{B(1, 1)}
+&& \text{(} x^0 = 1 \text{ and } (1 - x)^0 = 1 \text{)} \\
+&= 1
+&& \text{(} B(1, 1) \text{ is the integral of 1)}
+\ea
+$$ {#eq-beta-dist-one-one}
+
+The [uniform distribution](#def-uniform) on $[0, 1]$ has the same density inside $(0, 1)$.
+The two densities differ only at the ends $0$ and $1$.
+Values at the two ends do not change any [probability](#def-probability),
+so $\dBetaf{1, 1}$ is that uniform distribution.
+
+With both shapes equal to $0.5$,
+$f(x)$ goes to $\infty$ as $x$ goes to $0$ and as $x$ goes to $1$.
+
+```{r}
+#| label: fig-beta-dist
+#| fig-cap: >-
+#|   Four beta densities. Each panel title gives the two shapes, in order.
+#|   The density with shapes 0.5 and 0.5 has no upper bound near 0 or 1,
+#|   so its curve stops at 0.01 and 0.99
+#| fig-alt: >-
+#|   Four panels. With shapes 0.5 and 0.5 the curve is U-shaped. With 1 and 1
+#|   it is flat at height 1. With 2 and 3 it is a hump that peaks at one
+#|   third. With 8 and 4 it is a taller hump that peaks at 0.7.
+#| fig-width: 6
+#| fig-height: 4.5
+#| code-fold: true
+
+beta_shapes <- dplyr::tribble(
+  ~shape_1, ~shape_2,
+  0.5, 0.5,
+  1, 1,
+  2, 3,
+  8, 4
+)
+proportion_grid <- 1:99 / 100
+
+beta_densities <-
+  beta_shapes |>
+  dplyr::reframe(
+    .by = c(shape_1, shape_2),
+    proportion = proportion_grid
+  ) |>
+  dplyr::mutate(
+    density = dbeta(proportion, shape_1, shape_2),
+    shapes = paste("Shapes", shape_1, "and", shape_2)
+  )
+
+x_label <- "Value (x)"
+density_label <- "Density"
+
+beta_plot <-
+  beta_densities |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = proportion,
+    y = density
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::facet_wrap(ggplot2::vars(shapes)) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = x_label,
+    y = density_label
+  )
+
+print(beta_plot)
+```
+
+:::

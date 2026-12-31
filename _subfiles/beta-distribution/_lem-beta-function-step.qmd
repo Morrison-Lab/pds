@@ -1,0 +1,74 @@
+::: {#lem-beta-function-step}
+#### Adding 1 to the first argument of the beta function multiplies its value by that argument's share of the sum
+<!-- check-literal-math-letters: ignore-file -->
+<!-- B is the beta function, and x is the variable of integration. -->
+
+Let $\shape$ and $\shapeb$ be positive numbers.
+The value of the [beta function](#def-beta-function) $B$ at $\shape + 1$ and $\shapeb$
+is its value at $\shape$ and $\shapeb$, times the share $\shape / (\shape + \shapeb)$:
+
+$$
+B(\shape + 1, \shapeb) = \frac{\shape}{\shape + \shapeb} \, B(\shape, \shapeb)
+$$ {#eq-beta-function-step}
+
+:::
+
+::: proof
+
+@thm-beta-function-gamma shows that every value of $B$ used here is a [real number](@mcs:def-real-numbers).
+
+First, add $B(\shape + 1, \shapeb)$ and $B(\shape, \shapeb + 1)$:
+
+$$
+\ba
+&B(\shape + 1, \shapeb) + B(\shape, \shapeb + 1) \\
+&\quad = \int_0^1 x^{\shape} (1 - x)^{\shapeb - 1} \, dx + \int_0^1 x^{\shape - 1} (1 - x)^{\shapeb} \, dx
+&& \text{(@eq-def-beta-function)} \\
+&\quad = \int_0^1 x^{\shape - 1} (1 - x)^{\shapeb - 1} \paren{x + (1 - x)} \, dx
+&& \text{(common factor)} \\
+&\quad = B(\shape, \shapeb)
+&& \text{(} x + (1 - x) = 1 \text{)}
+\ea
+$$ {#eq-beta-function-step-sum}
+
+Second, the [product rule](@mds:thm-product-rule), the [power rule](@mds:thm-deriv-polynomial), and the [chain rule](@mds:thm-chain-rule) give this [derivative](@mds:def-derivative) for $x \in (0, 1)$:
+
+$$
+\deriv{x} \paren{x^{\shape} (1 - x)^{\shapeb}}
+= \shape \, x^{\shape - 1} (1 - x)^{\shapeb} - \shapeb \, x^{\shape} (1 - x)^{\shapeb - 1}
+$$ {#eq-beta-function-step-derivative}
+
+Take any $c$ and $d$ in $(0, 1)$ with $c < d$.
+The derivative is [continuous on](@mds:def-continuous-on-interval) $[c, d]$,
+so the [fundamental theorem of calculus](@mds:thm-ftc-part2) gives its [integral](@mds:def-integral) there:
+
+$$
+\int_c^d \paren{\shape \, x^{\shape - 1} (1 - x)^{\shapeb} - \shapeb \, x^{\shape} (1 - x)^{\shapeb - 1}} dx
+= d^{\shape} (1 - d)^{\shapeb} - c^{\shape} (1 - c)^{\shapeb}
+$$ {#eq-beta-function-step-inside}
+
+Let $c$ fall to $0$.
+Let $d$ rise to $1$.
+Both products on the right side go to $0$.
+On the left side, split the integral into its two parts.
+Neither [integrand](@mds:def-integrand) is ever negative,
+so each part rises to its value over all of $(0, 1)$.
+These values are $\shape \, B(\shape, \shapeb + 1)$ and $\shapeb \, B(\shape + 1, \shapeb)$:
+
+$$
+\ba
+0
+&= \shape \, B(\shape, \shapeb + 1) - \shapeb \, B(\shape + 1, \shapeb)
+&& \text{(both sides of @eq-beta-function-step-inside)} \\
+&= \shape \paren{B(\shape, \shapeb) - B(\shape + 1, \shapeb)} - \shapeb \, B(\shape + 1, \shapeb)
+&& \text{(@eq-beta-function-step-sum)} \\
+&= \shape \, B(\shape, \shapeb) - (\shape + \shapeb) \, B(\shape + 1, \shapeb)
+&& \text{(collect)}
+\ea
+$$ {#eq-beta-function-step-zero}
+
+Moving $(\shape + \shapeb) \, B(\shape + 1, \shapeb)$ to the left side,
+and then dividing both sides by $\shape + \shapeb$,
+gives @eq-beta-function-step.
+
+:::

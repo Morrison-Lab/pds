@@ -1,0 +1,27 @@
+::: {#exm-beta-variance}
+#### Larger shapes with the same mean give a smaller variance
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are the two random variables. -->
+<!-- no-figure: @fig-beta-mean shows both densities -->
+
+Let $X \sim \dBetaf{2, 3}$ and $Y \sim \dBetaf{20, 30}$
+have the two [beta distributions](#def-beta-dist) in @fig-beta-mean.
+Both have mean $0.4$,
+so only the [sums](@mds:def-summation) of the shapes make the [variances](#def-variance) differ:
+
+$$
+\ba
+\Var{X}
+&= \frac{0.4 \cd 0.6}{2 + 3 + 1}
+&& \text{(@thm-beta-variance)} \\
+&= 0.04
+&& \text{(} 0.24 / 6 \text{)} \\
+\Var{Y}
+&= \frac{0.4 \cd 0.6}{20 + 30 + 1}
+&& \text{(@thm-beta-variance)} \\
+&\approx 0.0047
+&& \text{(} 0.24 / 51 \text{)}
+\ea
+$$ {#eq-beta-variance-two}
+
+:::

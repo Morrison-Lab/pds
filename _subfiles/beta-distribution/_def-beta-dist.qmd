@@ -1,0 +1,27 @@
+::: {#def-beta-dist}
+#### Beta distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the random variable, x is its argument, and B is the beta function. -->
+
+Let $\shape$ and $\shapeb$ be positive numbers.
+A [continuous random variable](#def-continuous-rv) $X$
+has the **beta [distribution](#def-distribution)** with shapes $\shape$ and $\shapeb$,
+denoted $X \sim \dBetaf{\shape, \shapeb}$,
+if $X$ has this [density](#def-pdf)
+[@wikipedia_beta_distribution; @wiktionary_beta_distribution],
+where $B$ is the [beta function](#def-beta-function):
+
+$$
+f(x) \eqdef \begin{cases}
+\frac{1}{B(\shape, \shapeb)} \, x^{\shape - 1} (1 - x)^{\shapeb - 1}, & x \in (0, 1) \\
+0, & \text{otherwise}
+\end{cases}
+$$ {#eq-def-beta-dist}
+
+The [integral](@mds:def-integral) of $f$ is $1$,
+because $B(\shape, \shapeb)$ is the integral of $x^{\shape - 1} (1 - x)^{\shapeb - 1}$ from $0$ to $1$.
+That number is positive,
+and @thm-beta-function-gamma shows that it is a [real number](@mcs:def-real-numbers).
+See also @CaseBerg01 [sec. 3.3].
+
+:::

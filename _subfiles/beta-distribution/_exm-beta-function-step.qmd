@@ -1,0 +1,22 @@
+::: {#exm-beta-function-step}
+#### One step from the beta function at 2 and 3
+<!-- check-literal-math-letters: ignore-file -->
+<!-- B is the beta function. -->
+<!-- no-figure: the example is one line of arithmetic -->
+
+@exm-beta-function shows that the [beta function](#def-beta-function) at $2$ and $3$ is $\frac{1}{12}$.
+@lem-beta-function-step gives its value at $3$ and $3$ without another [integral](@mds:def-integral):
+
+$$
+\ba
+B(3, 3)
+&= \frac{2}{2 + 3} \, B(2, 3)
+&& \text{(@lem-beta-function-step)} \\
+&= \frac{2}{5} \cd \frac{1}{12}
+&& \text{(@exm-beta-function)} \\
+&= \frac{1}{30}
+&& \text{(multiply)}
+\ea
+$$ {#eq-beta-function-three-three}
+
+:::
