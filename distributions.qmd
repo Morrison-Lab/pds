@@ -1,7 +1,5 @@
 ---
 title: "Key distributions"
-resources:
-  - data/auto.csv
 format:
   html: default
   revealjs:
@@ -14,73 +12,9 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-```{r}
-#| include: false
-python_packages <- c("numpy", "pandas", "scipy", "matplotlib")
-reticulate::py_require(python_packages)
-```
-
 []{#sec-distributions}
 
 {{< include pds/_subfiles/_sec-distributions.qmd >}}
-
-# Mixture distributions {#sec-mixture}
-
-{{< include pds/_subfiles/_def-mixture.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_def-mixture-component.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_def-mixing-weights.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_exm-mixing-weights.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_thm-mixture-two-stage.qmd >}}
-
-{{< include pds/_subfiles/_rem-mixture-two-stage.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_thm-mixture-mean.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_thm-mixture-posterior.qmd >}}
-
-{{< include pds/_subfiles/_rem-mixture-posterior.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_def-responsibility.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_exm-mixture-gaussian.qmd >}}
-
-{{< include pds/_subfiles/_rem-mixture-gaussian.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_exm-mixture-mpg.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_exm-nb-mixture.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_exr-choose-distribution.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include pds/_subfiles/_sol-choose-distribution.qmd >}}
 
 # Distribution functions in R {#sec-r-distribution-functions}
 

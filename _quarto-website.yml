@@ -94,6 +94,7 @@ website:
           - distributions.qmd
           - categorical-multinomial.qmd
           - beta-distribution.qmd
+          - mixture-distributions.qmd
           - multivariate-gaussian.qmd
           - gaussian-concentration.qmd
           - matrix-gaussian.qmd
@@ -162,6 +163,7 @@ website:
           - distributions.qmd
           - categorical-multinomial.qmd
           - beta-distribution.qmd
+          - mixture-distributions.qmd
           - multivariate-gaussian.qmd
           - gaussian-concentration.qmd
           - matrix-gaussian.qmd
