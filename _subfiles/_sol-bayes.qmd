@@ -1,37 +1,38 @@
 ::: {#sol-bayes}
+<!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of conditional probability -->
+<!-- restated-ok: @thm-bayes, before the exercise, states this result -->
 
-Multiply @def-conditional-prob through by $\Pr(B)$,
-swap $A$ and $B$,
-and apply the definition again, multiplied through by $\Pr(A)$:
+Multiply both sides of @def-conditional-prob by $\Pr(B)$,
+and do the same with $A$ and $B$ swapped:
 
 $$
 \ba
-\Pr(A \mid B) \cd \Pr(B)
+\condPr{A}{B} \cd \Pr(B)
 &= \Pr(A \cap B)
-&& \text{(definition of } \Pr(A \mid B) \text{, times } \Pr(B) \text{)} \\
+&& \text{(definition, times } \Pr(B) \text{)} \\
 &= \Pr(B \cap A)
-&& \text{(intersection is commutative: } A \cap B = B \cap A \text{)} \\
-&= \Pr(B \mid A) \cd \Pr(A)
-&& \text{(definition of } \Pr(B \mid A) \text{, times } \Pr(A) \text{)}
+&& \text{(intersection is commutative)} \\
+&= \condPr{B}{A} \cd \Pr(A)
+&& \text{(definition, times } \Pr(A) \text{)}
 \ea
-$$
+$$ {#eq-sol-bayes-product}
 
-Dividing both sides by $\Pr(B)$ gives [Bayes' rule](#thm-bayes):
+Dividing both sides by $\Pr(B)$ gives [Bayes' theorem](#thm-bayes):
 
-$$\Pr(A \mid B) = \frac{\Pr(B \mid A) \cd \Pr(A)}{\Pr(B)}$$ {#eq-bayes}
+$$\condPr{A}{B} = \frac{\condPr{B}{A} \cd \Pr(A)}{\Pr(B)}$$ {#eq-bayes}
 
-Nothing was assumed beyond $\Pr(A) > 0$ and $\Pr(B) > 0$,
-which the two conditionals need in order to be defined at all.
+The two [conditional probabilities](#def-conditional-prob) exist because $\Pr(A)$ and $\Pr(B)$ are positive,
+and the solution uses no other assumption.
 
-As Hutchinson emphasizes [@hutchinson2024data471], each component carries standard Bayesian terminology:
+When $B$ is evidence about $A$, each factor has a name [@hutchinson2024data471]:
 
--   $\Pr(A \mid B)$ is the **posterior probability** of $A$ given the observed evidence $B$.
--   $\Pr(B \mid A)$ is the **likelihood** of the evidence $B$ given $A$.
--   $\Pr(A)$ is the **prior probability** of $A$ before seeing $B$.
--   $\Pr(B)$ is the marginal probability of the **evidence**.
+- $\condPr{A}{B}$ is the [posterior probability](#def-posterior-probability) of $A$.
+- $\condPr{B}{A}$ is called the likelihood of the evidence $B$ given $A$.
+- $\Pr(A)$ is the [prior probability](#def-prior-probability) of $A$.
+- $\Pr(B)$ is the [probability](#def-probability) of the evidence.
 
-From this formula, the direction of effects is transparent:
-increasing the prior $\Pr(A)$ or the likelihood $\Pr(B \mid A)$ increases the posterior $\Pr(A \mid B)$,
-while increasing the probability of the evidence $\Pr(B)$ decreases it.
+@eq-bayes also shows how the [posterior](#def-posterior-probability) changes when one factor changes and the others stay fixed.
+A larger [prior](#def-prior-probability) or a larger likelihood raises the posterior,
+and a larger probability of the evidence reduces it.
 
 :::

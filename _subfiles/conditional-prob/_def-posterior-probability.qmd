@@ -1,0 +1,13 @@
+:::{#def-posterior-probability}
+#### Posterior probability
+<!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of conditional probability -->
+
+Let $A$ and $B$ be [events](#def-event),
+where $B$ is evidence about whether $A$ [occurs](#def-occurs) and has a positive [probability](#def-probability).
+The **posterior probability** of $A$, or **posterior**,
+is the [conditional probability](#def-conditional-prob) of $A$ given the evidence
+[@wiktionary_posterior_probability; @wikipedia_posterior_probability]:
+
+$$\text{posterior probability of } A \eqdef \condPr{A}{B}$$ {#eq-def-posterior-probability}
+
+:::

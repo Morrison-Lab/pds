@@ -1,27 +1,32 @@
 :::{#thm-bayes}
-#### Bayes' theorem
+#### Bayes' theorem: reversing a conditional probability multiplies it by a ratio of probabilities
+<!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of an event -->
 
-For any two events $A$ and $B$ with $\Pr(A) > 0$ and $\Pr(B) > 0$
-[@wikipedia_bayes_theorem]:
+Let $A$ and $B$ be [events](#def-event) that both have a positive [probability](#def-probability).
+The [conditional probability](#def-conditional-prob) of $A$ given $B$ is
+the conditional probability of $B$ given $A$,
+times the probability of $A$,
+divided by the probability of $B$ [@wikipedia_bayes_theorem]:
 
-$$\Pr(A \mid B) = \frac{\Pr(B \mid A) \cd \Pr(A)}{\Pr(B)}$$
+$$\condPr{A}{B} = \frac{\condPr{B}{A} \cd \Pr(A)}{\Pr(B)}$$ {#eq-thm-bayes}
 
 :::
 
 ::: proof
 
-By @def-conditional-prob and @thm-law-conditional-prob:
+Start from @def-conditional-prob,
+and apply @thm-law-conditional-prob to the [numerator](@mds:def-numerator):
 
 $$
 \ba
-\Pr(A \mid B)
+\condPr{A}{B}
 &= \frac{\Pr(A \cap B)}{\Pr(B)}
 && \text{(definition of conditional probability)} \\
 &= \frac{\Pr(B \cap A)}{\Pr(B)}
-&& \text{(intersection is commutative: } A \cap B = B \cap A \text{)} \\
-&= \frac{\Pr(B \mid A) \cd \Pr(A)}{\Pr(B)}
-&& \text{(law of conditional probability applied to } \Pr(B \cap A) \text{)}
+&& \text{(intersection is commutative)} \\
+&= \frac{\condPr{B}{A} \cd \Pr(A)}{\Pr(B)}
+&& \text{(law of conditional probability)}
 \ea
-$$
+$$ {#eq-prf-bayes}
 
 :::
