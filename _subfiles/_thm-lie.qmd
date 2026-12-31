@@ -21,9 +21,10 @@ $$ {#eq-lie}
 In every case,
 $\pf{X=x,\, Y=y}$ is a [density with respect to a measure](#def-density-measure),
 the [product measure](@mds:def-product-measure) $\measure \otimes \measureb$.
-The [measure](@mds:def-measure) $\measure$ is [counting measure](@mds:def-counting-measure) if $X$ is [discrete](#def-discrete-rv)
-and [Lebesgue measure](@mds:def-lebesgue-measure) if $X$ is [continuous](#def-continuous-rv),
-and $\measureb$ is the same for $Y$.
+The [measure](@mds:def-measure) $\measure$ belongs to $X$.
+It is [counting measure](@mds:def-counting-measure) if $X$ is [discrete](#def-discrete-rv),
+and it is [Lebesgue measure](@mds:def-lebesgue-measure) if $X$ is [continuous](#def-continuous-rv).
+The measure $\measureb$ belongs to $Y$ and follows the same rule.
 An [integral](@mds:def-integral) against counting measure is a [sum](@mds:def-summation).
 
 **Values of $X$ that matter.**

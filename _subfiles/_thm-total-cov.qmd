@@ -3,9 +3,13 @@
 
 <!-- check-literal-math-letters: ignore-file: X, Y and Z are any three random variables here, not a predictor and an outcome -->
 
-Let $X$, $Y$, and $Z$ be [jointly distributed random variables](#def-jointly-distributed),
-either all [discrete](#def-discrete-rv) or all [continuous](#def-continuous-rv).
-Let $\pf{X=x,\, Y=y,\, Z=z}$ be their [joint PMF](#def-joint-pmf) or [joint density](#def-joint-pdf).
+Let $X$, $Y$, and $Z$ be [jointly distributed random variables](#def-jointly-distributed).
+Each is [discrete](#def-discrete-rv) or [continuous](#def-continuous-rv).
+Let $\pf{X=x,\, Y=y,\, Z=z}$ be a [density](#def-density-measure) of their [joint distribution](#def-joint-distribution)
+with respect to a [product measure](@mds:def-product-measure),
+with one factor for each variable:
+[counting measure](@mds:def-counting-measure) if the variable is discrete,
+and [Lebesgue measure](@mds:def-lebesgue-measure) if it is continuous.
 Let the [means](#def-expectation) of $Y^2$ and $Z^2$ be less than infinity.
 Then the [covariance](#def-cov) of $Y$ and $Z$ is the mean of their [conditional covariance](#def-cond-cov) given $X$,
 plus the covariance of their [conditional expectations](#def-cond-expectation-rv) given $X$:
@@ -24,16 +28,17 @@ The [proof](@mcs:def-proof) repeats that of the [law of total variance](#thm-tot
 with $Y \cd Z$ in place of $Y^2$.
 Since $\abs{Y \cd Z} \le Y^2 + Z^2$,
 the [mean](#def-expectation) of $\abs{Y \cd Z}$ is less than infinity.
-@cor-lie-function holds for the [function](@mcs:def-function) $Y \cd Z$ of the [pair](@mcs:def-ordered-pair) $(Y, Z)$,
-because its proof is the same with $(Y, Z)$ in place of $Y$:
+@cor-lie-function for $X$ and the [random vector](#def-random-vector) $(Y, Z)$,
+with the [function](@mcs:def-function) $h(x, (y, z)) = y \cd z$, gives:
 
 $$
 \E{\condE{Y \cd Z}{X}} = \E{Y \cd Z}
 $$ {#eq-total-cov-product}
 
 **The [conditional covariance](#def-cond-cov).**
-The [conditional distribution](#def-cond-distribution) of $(Y, Z)$ given $X=x$ is a [joint distribution](#def-joint-distribution),
-so @thm-alt-cov holds for the [conditional covariance](#def-cond-cov) too:
+The [conditional distribution](#def-cond-distribution) of $(Y, Z)$ given $X=x$ is the [joint distribution](#def-joint-distribution) of some two variables,
+and the [conditional covariance](#def-cond-cov) of $Y$ and $Z$ given $X=x$ is the [covariance](#def-cov) of those two.
+So @thm-alt-cov holds for the conditional covariance too:
 
 $$
 \condCov{Y}{Z}{X} = \condE{Y \cd Z}{X} - \condE{Y}{X} \cd \condE{Z}{X}

@@ -1,10 +1,14 @@
 <!-- check-literal-math-letters: ignore-file: X, Y and Z are any three random variables here, not a predictor and an outcome -->
 :::{#thm-conditional-lie}
-#### Conditional law of iterated expectations: the law of iterated expectations holds given $Z$
+#### Conditional law of iterated expectations: conditioning on more variables first changes nothing
 
-Let $X$, $Y$, and $Z$ be [jointly distributed random variables](#def-jointly-distributed),
-either all [discrete](#def-discrete-rv) or all [continuous](#def-continuous-rv).
-Let $\pf{X=x,\, Y=y,\, Z=z}$ be their [joint PMF](#def-joint-pmf) or [joint density](#def-joint-pdf).
+Let $X$, $Y$, and $Z$ be [jointly distributed random variables](#def-jointly-distributed).
+Each is [discrete](#def-discrete-rv) or [continuous](#def-continuous-rv).
+Let $\pf{X=x,\, Y=y,\, Z=z}$ be a [density](#def-density-measure) of their [joint distribution](#def-joint-distribution)
+with respect to a [product measure](@mds:def-product-measure),
+with one factor for each variable:
+[counting measure](@mds:def-counting-measure) if the variable is discrete,
+and [Lebesgue measure](@mds:def-lebesgue-measure) if it is continuous.
 Let the [mean](#def-expectation) of $\abs{Y}$ be less than infinity.
 Then the [conditional expectation of $\condE{Y}{X, Z}$ given $Z$](#def-cond-expectation-general)
 is the conditional expectation of $Y$ given $Z$, with [probability](#def-probability) 1:
@@ -26,10 +30,11 @@ As in the [proof](@mcs:def-proof) of @thm-lie, $\pf{Z=z}$ is positive and less t
 which is less than infinity,
 so $Z$ takes such a value $z$ with probability 1.
 
-The [conditional density](#def-cond-density) $\condp{X=x,\, Y=y}{Z=z}$ is the [joint PMF](#def-joint-pmf) or [joint density](#def-joint-pdf) of two [random variables](#def-random-variable).
-The first of the two has the [PMF](#def-pmf) or [density](#def-pdf) $\condp{X=x}{Z=z}$.
+Let $X_z$ and $Y_z$ be two [random variables](#def-random-variable)
+whose [joint distribution](#def-joint-distribution) has the [conditional density](#def-cond-density) $\condp{X=x,\, Y=y}{Z=z}$.
+Then $X_z$ has the [density](#def-density-measure) $\condp{X=x}{Z=z}$.
 Where $\condp{X=x}{Z=z}$ is positive and less than infinity,
-the conditional density of the second given the first is the conditional density of $Y$ given $X=x$ and $Z=z$:
+the conditional density of $Y_z$ given $X_z = x$ is that of $Y$ given $X=x$ and $Z=z$:
 
 $$
 \ba
@@ -44,13 +49,13 @@ $$
 $$ {#eq-conditional-lie-density}
 
 So for these two variables,
-the [conditional expectation](#def-cond-expectation) of the second given that the first is $x$ is $\condE{Y}{X=x,\, Z=z}$,
-and the [mean](#def-expectation) of the second is $\condE{Y}{Z=z}$.
+the [conditional expectation](#def-cond-expectation) $\condE{Y_z}{X_z = x}$ is $\condE{Y}{X=x,\, Z=z}$,
+and the [mean](#def-expectation) $\E{Y_z}$ is $\condE{Y}{Z=z}$.
 $\condE{Y}{X, Z}$ is a [function](@mcs:def-function) of $X$ and $Z$,
 so @def-cond-expectation-general makes $\condE{\condE{Y}{X, Z}}{Z=z}$
-the [integral](@mds:def-integral) of $\condE{Y}{X=x,\, Z=z}$ against the density $\condp{X=x}{Z=z}$ of the first variable.
-This integral is the mean of the conditional expectation of the second given the first.
-@thm-lie for these two variables is therefore:
+the [integral](@mds:def-integral) of $\condE{Y}{X=x,\, Z=z}$ against the density $\condp{X=x}{Z=z}$ of $X_z$.
+This integral is $\E{\condE{Y_z}{X_z}}$,
+and @thm-lie says that it equals $\E{Y_z}$:
 
 $$
 \condE{\condE{Y}{X, Z}}{Z=z} = \condE{Y}{Z=z}

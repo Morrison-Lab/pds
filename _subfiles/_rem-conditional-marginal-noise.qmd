@@ -22,7 +22,7 @@ Both have [expectation](expectation.qmd#def-expectation) zero, by the [law of it
 Their [variances](#def-variance) differ.
 The marginal noise has variance $\Var{Y}$.
 The conditional noise has variance $\E{\condVar{Y}{X}}$,
-as @cor-lie-function gives with $h(X, Y) = \sqf{Y - \condE{Y}{X}}$.
+as @cor-lie-function gives with $h(X, Y) = \devof{Y}{\condE{Y}{X}}^2$.
 The two variances differ by $\Var{\condE{Y}{X}}$, as @thm-total-variance says.
 In @exm-total-variance, those variances are $0.21$ and $0.20$.
 
