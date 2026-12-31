@@ -47,7 +47,7 @@ adults <- tibble::tribble(
 )
 adults <- dplyr::mutate(
   adults,
-  Adults = forcats::fct_inorder(Adults),
+  Adults = factor(Adults, levels = Adults),
   `Fraction of all adults` = width / 2,
   `Fraction of adults who exercise regularly` = height / 2
 )
