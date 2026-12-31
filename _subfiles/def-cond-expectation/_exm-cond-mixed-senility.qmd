@@ -53,11 +53,11 @@ senility_p15 <- marked_probs[[2]]
 
 At $\predvar = 10$: $\condE{\Outvar}{\Predvar = 10} = `r round(senility_p10, 2)`$.
 At $\predvar = 15$: $\condE{\Outvar}{\Predvar = 15} = `r round(senility_p15, 2)`$ ---
-a lower WAIS score is associated with higher predicted probability
+a smaller WAIS score is associated with higher predicted [probability](#def-probability)
 of senility symptoms.
 
 @fig-cond-mixed-senility plots this [conditional expectation](#def-cond-expectation)
-as a function of the WAIS score.
+as a [function](@mcs:def-function) of the WAIS score.
 
 :::{#fig-cond-mixed-senility}
 

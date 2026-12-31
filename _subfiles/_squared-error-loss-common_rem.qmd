@@ -1,7 +1,7 @@
 ::: {#rem-squared-error-loss-common}
 #### Squared error loss is the most common choice
 
-@hastie2009elements [p. 18] call squared error loss
+@hastie2009elements [p. 18] call [squared error loss](#def-squared-error-loss)
 "by far the most common and convenient" choice.
 
 :::

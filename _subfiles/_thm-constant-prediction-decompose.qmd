@@ -15,8 +15,8 @@ $$ {#eq-constant-prediction-decompose}
 
 ::: proof
 
-Add and subtract $\mean$ inside the square,
-expand it,
+Add and subtract $\mean$ inside the [square](@mds:def-square),
+[expand](@mds:def-expand-product) it,
 and take the [expectation](expectation.qmd#def-expectation) [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) by term:
 
 $$

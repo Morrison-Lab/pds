@@ -33,7 +33,7 @@ sd_c <- group_stat("C", "sd")
 pander::pander(plasma_summary)
 ```
 
-Modeling phosphate as approximately normal within each group,
+Modeling phosphate as approximately [normal](#def-normal) within each group,
 with parameters set equal to each group's sample mean and SD,
 and $\pmf{X = \text{H-O}} = `r n_ho`/`r n_ho + n_c`$:
 

@@ -2,8 +2,8 @@
 :::{#thm-cond-lotus}
 #### Conditional LOTUS, discrete case
 
-Let $X$ and $Y$ be jointly distributed discrete random variables,
-$h$ a function of two arguments,
+Let $X$ and $Y$ be [jointly distributed](#def-jointly-distributed) [discrete random variables](#def-discrete-rv),
+$h$ a [function](@mcs:def-function) of two [arguments](@mcs:def-argument),
 $W \eqdef h(X, Y)$,
 and $x$ a value that $X$ takes with positive [probability](#def-probability),
 that is, $\pmf{X = x} > 0$.
@@ -15,7 +15,7 @@ $$
 $$ {#eq-cond-lotus-discrete}
 
 The [sum](@mds:def-summation) for $\condE{W}{X = x}$ in the discrete case of @cor-cond-expectation-pmf-pdf [converges absolutely](@mds:def-absolutely-integrable)
-exactly when the sum for $\condE{h(X, Y)}{X = x}$ that @def-cond-expectation-general gives,
+[exactly when](@mcs:def-iff) the sum for $\condE{h(X, Y)}{X = x}$ that @def-cond-expectation-general gives,
 with [counting measure](@mds:def-counting-measure) as the reference [measure](@mds:def-measure) for $Y$, converges absolutely:
 
 $$
@@ -37,11 +37,11 @@ $$ {#eq-cond-lotus}
 
 ::: proof
 
-$W$ is discrete because its range is contained in
+$W$ is [discrete](#def-discrete-rv) because its [range](#def-range) is contained in
 $\set{h(u, y) : u \in \rangef{X},\, y \in \rangef{Y}}$,
-which is countable.
+which is [countable](@mcs:def-countable-set).
 For each $w \in \rangef{W}$,
-the event $\set{X = x,\, W = w}$ is the disjoint union
+the [event](#def-event) $\set{X = x,\, W = w}$ is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union)
 of the events $\set{X = x,\, Y = y}$ over the values $y \in \rangef{Y}$ with $h(x, y) = w$, so:
 
 $$
@@ -81,9 +81,9 @@ $$
 \ea
 $$ {#eq-cond-lotus-proof}
 
-The same steps with $\abs{w}$ and $\abs{h(x, y)}$ in place of $w$ and $h(x, y)$
-regroup a sum of non-negative terms, which is valid whether or not it converges,
-so one sum converges absolutely exactly when the other does,
+The same calculation with $\abs{w}$ and $\abs{h(x, y)}$ in place of $w$ and $h(x, y)$
+regroups a [sum](@mds:def-summation) of non-negative terms, which is valid even when the total is infinite,
+so one sum [converges absolutely](@mds:def-absolutely-integrable) [exactly when](@mcs:def-iff) the other does,
 and then the regrouping above is valid too.
 
 :::

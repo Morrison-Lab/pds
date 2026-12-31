@@ -70,7 +70,7 @@ The [conditional expectation function](#def-cond-expectation-function) is lowest
 and highest in `r peak_year`, with `{r} round(max(year_means), 1)`.
 The straight line of @exm-cond-expectation-function came from a model of the birthweights.
 Here the data alone give the values,
-and the function in @fig-cond-expectation-function-auto is not a line:
+and the [function](@mcs:def-function) in @fig-cond-expectation-function-auto is not a line:
 it falls from one year to the next `{r} falls` times.
 It has a value only at the `{r} nrow(by_year)` years in the data.
 

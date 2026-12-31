@@ -2,9 +2,9 @@
 #### The best constant prediction of fuel economy
 
 Take the 392 cars in the Auto data [described on the limit theorems page](limit-theorems.qmd#exm-clt-auto) as the whole population,
-and predict the fuel economy (`mpg`) of a car drawn at random with one number $c$.
-The code below computes the expected squared error of three constants,
-and sets each beside the right side of @eq-constant-prediction-decompose.
+and [predict](#def-prediction) the fuel economy (`mpg`) of a car drawn [at random](#def-random-choice) with one number $c$.
+The code below computes the [expected squared error](#def-squared-error-risk) of three [constants](@mcs:def-constant),
+and puts each beside the right side of @eq-constant-prediction-decompose.
 
 ```{r}
 #| label: best-constant-auto

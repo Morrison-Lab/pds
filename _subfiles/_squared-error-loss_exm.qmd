@@ -1,7 +1,7 @@
 :::{#exm-squared-error-loss}
 #### Squared error loss for one prediction
 
-For the true value $y = 2$ and the prediction $\hy = 7$,
+For the true value $y = 2$ and the [prediction](#def-prediction) $\hy = 7$,
 the [squared error loss](#def-squared-error-loss) is
 
 $$\sqf{2 - 7} = 25.$$
