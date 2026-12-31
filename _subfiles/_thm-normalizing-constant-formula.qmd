@@ -28,7 +28,7 @@ $$
 \ea
 $$
 
-Dividing by $\int g(x)\,dx$ gives the [formula](@mcs:def-closed-form-expression).
+Dividing by $\int g(x)\,dx$ gives the formula.
 
 :::
 

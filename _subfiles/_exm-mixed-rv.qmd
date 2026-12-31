@@ -2,7 +2,7 @@
 #### A random variable that is neither discrete nor continuous
 
 Some [random variables](#def-random-variable) are neither [discrete](#def-discrete-rv) nor [continuous](#def-continuous-rv):
-a time to [event](#def-event) that equals exactly $0$ with positive [probability](#def-probability),
+a time to event that equals exactly $0$ with positive probability,
 and otherwise spreads over $(0, \infty)$, is one.
 For instance, let $U$ be the [continuous random variable](#def-continuous-rv) of @exm-continuous-rv,
 and let $T = 1/(1 - U) - 2$ when $U \in (1/2, 1)$, and $T = 0$ otherwise.
