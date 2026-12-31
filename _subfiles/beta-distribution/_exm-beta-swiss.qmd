@@ -1,7 +1,6 @@
 ::: {#exm-beta-swiss}
 #### A beta model for the share of farmers in Swiss provinces
-<!-- check-literal-math-letters: ignore-file -->
-<!-- X is the share of a random province, and Y is the random variable of the model. -->
+<!-- check-literal-math-letters: ignore-file: the example introduces X and Y in its text -->
 
 R's [`swiss`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/swiss.html) data
 give the [percent](@mds:def-percent) of men who worked in agriculture
@@ -47,10 +46,13 @@ swiss_provinces <- readr::read_csv(
   show_col_types = FALSE
 )
 farm_beta <- swiss_provinces |>
-  dplyr::mutate(share = agriculture_percent / 100) |>
+  dplyr::mutate(
+    share = agriculture_percent / 100,
+    deviation = share - mean(share)
+  ) |>
   dplyr::summarize(
     mean = mean(share),
-    variance = mean((share - mean)^2)
+    variance = mean(deviation^2)
   ) |>
   dplyr::mutate(
     shape_sum = mean * (1 - mean) / variance - 1,
@@ -86,10 +88,11 @@ stopifnot(
 )
 ```
 
-The model is $Y \sim \dBetaf{`r round(first_shape, 2)`, `r round(second_shape, 2)`}$, with rounded shapes.
+Let $Y$ be a [random variable](#def-random-variable) that has the model's [distribution](#def-distribution).
+With rounded shapes, $Y \sim \dBetaf{`r round(first_shape, 2)`, `r round(second_shape, 2)`}$.
 The data enter it only through the mean and the variance.
 @fig-beta-swiss is a check of the model,
-comparing the [CDF](#def-cdf) of the model with the CDF of $X$.
+comparing the [CDF](#def-cdf) of $Y$ with the CDF of $X$.
 The largest gap between the two is about `r round(largest_gap, 2)`.
 For example, `r round(100 * below_quarter)`% of the provinces have a share of at most $0.25$,
 and the model gives that [event](#def-event) [probability](#def-probability) `r round(model_quarter, 2)`.
