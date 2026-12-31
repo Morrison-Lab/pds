@@ -1,0 +1,174 @@
+<!-- check-literal-math-letters: ignore-file: X, Y, x and the subscripted letters are introduced in this example -->
+:::{#exm-cond-expectation-function-auto}
+
+#### The mean fuel economy of each model year
+
+Pick one of the models of the Auto data from the [car model](#exm-random-experiment) example [at random](#def-random-choice).
+Let $X$ be its model year,
+and let $Y$ be its fuel economy in miles per gallon.
+Let $x_i$ and $y_i$ be the model year and the fuel economy of model $i$,
+and let $n_x$ be the number of models of year $x$.
+Given $X = x$, each of those models has [conditional probability](#def-conditional-prob) $1/n_x$.
+So the [integral against the conditional distribution](#def-cond-distribution-integral) in @eq-cond-expectation is the [average](@lads:def-mean) of their fuel economies:
+
+$$
+\truemeansubf{Y \given X}{x} = \frac{1}{n_x} \sumover{i : x_i = x} y_i
+$$ {#eq-exm-cond-expectation-function-auto}
+
+The code computes this average for each year:
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import pandas as pd
+
+auto = pd.read_csv("data/auto.csv")
+auto["model_year"] = 1900 + auto["year"]
+by_year = auto.groupby("model_year")["mpg"].agg(["size", "mean"])
+print(by_year.round(1).to_string())
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE) |>
+  dplyr::mutate(model_year = 1900 + year)
+by_year <- auto |>
+  dplyr::summarize(
+    size = dplyr::n(),
+    mean = mean(mpg),
+    .by = model_year
+  ) |>
+  dplyr::arrange(model_year)
+by_year
+```
+
+:::
+
+```{r}
+#| include: false
+# The claims that the prose makes, and that both languages agree.
+year_means <- by_year$mean
+python_gaps <- abs(year_means - reticulate::py$by_year$mean)
+peak_year <- by_year$model_year[which.max(year_means)]
+fewest_year <- by_year$model_year[which.min(year_means)]
+falls <- sum(diff(year_means) < 0)
+stopifnot(
+  nrow(by_year) == 13,
+  python_gaps < 1e-9,
+  peak_year == 1980,
+  fewest_year == 1973,
+  falls > 0
+)
+```
+
+The [conditional expectation function](#def-cond-expectation-function) is lowest in `r fewest_year`, with `{r} round(min(year_means), 1)` miles per gallon,
+and highest in `r peak_year`, with `{r} round(max(year_means), 1)`.
+The straight line of @exm-cond-expectation-function came from a model of the birthweights.
+Here the data alone give the values,
+and the function in @fig-cond-expectation-function-auto is not a line:
+it falls from one year to the next `{r} falls` times.
+It has a value only at the `{r} nrow(by_year)` years in the data.
+
+::: {#fig-cond-expectation-function-auto}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: cond-expectation-function-auto-py
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   Fuel economy against model year, 1970 to 1982, one dot per car model.
+#|   A diamond marks the mean of each year.
+#|   The diamonds go up and down between 17 and 23 until 1976,
+#|   rise to about 25 in 1979, jump to about 34 in 1980,
+#|   and stay above 30 in 1981 and 1982.
+#|   The dots of each year spread over at least 16 miles per gallon.
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(6, 3.8), layout="constrained")
+dots = ax.scatter(
+    auto["model_year"], auto["mpg"],
+    s=10, color="#56B4E9", alpha=0.6, label="car model",
+)
+diamonds = ax.scatter(
+    by_year.index, by_year["mean"],
+    s=60, marker="D", color="#D55E00", label="mean of its year",
+)
+ax.set_xlabel("model year")
+ax.set_ylabel("miles per gallon")
+legend = fig.legend(loc="outside lower center", ncols=2)
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: cond-expectation-function-auto-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   Fuel economy against model year, 1970 to 1982, one dot per car model.
+#|   A diamond marks the mean of each year.
+#|   The diamonds go up and down between 17 and 23 until 1976,
+#|   rise to about 25 in 1979, jump to about 34 in 1980,
+#|   and stay above 30 in 1981 and 1982.
+#|   The dots of each year spread over at least 16 miles per gallon.
+dots <- auto |>
+  dplyr::select(model_year, mpg) |>
+  dplyr::mutate(kind = "car model")
+diamonds <- by_year |>
+  dplyr::select(model_year, mpg = mean) |>
+  dplyr::mutate(kind = "mean of its year")
+kinds <- c("car model", "mean of its year")
+colors <- c("#56B4E9", "#D55E00") |>
+  purrr::set_names(kinds)
+year_label <- "model year"
+labelled_years <- seq(1970, 1982, by = 2)
+economy_label <- "miles per gallon"
+
+dots |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = model_year,
+    y = mpg,
+    color = kind
+  ) +
+  ggplot2::geom_point(
+    size = 1,
+    alpha = 0.6
+  ) +
+  ggplot2::geom_point(
+    data = diamonds,
+    shape = 18,
+    size = 4
+  ) +
+  ggplot2::scale_color_manual(
+    name = NULL,
+    values = colors
+  ) +
+  # whole years only: the default labels include 1972.5
+  ggplot2::scale_x_continuous(breaks = labelled_years) +
+  ggplot2::xlab(year_label) +
+  ggplot2::ylab(economy_label) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
+
+The fuel economy of the car models of the Auto data, by model year.
+The diamonds are the values of the [conditional expectation function](#def-cond-expectation-function).
+
+:::
+
+:::
