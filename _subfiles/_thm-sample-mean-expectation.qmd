@@ -3,7 +3,8 @@
 #### The expectation of a sample mean
 <!-- check-literal-math-letters: ignore-file: the letters stand for any random variables, constants and indices, not a predictor or an outcome to predict -->
 
-Let $\dsn{X}$ be a positive number $n$ of [random variables](#def-random-variable) that each have [population mean](#def-expectation) $\mean$, a [real number](@mcs:def-real-numbers),
+For a [positive integer](@mcs:def-positive-integer) $n$,
+let $\dsn{X}$ be [random variables](#def-random-variable) that each have [population mean](#def-expectation) $\mean$, a [real number](@mcs:def-real-numbers),
 and let $\bar X \eqdef \avgin X_i$.
 The $X_i$ need not be [independent](#def-indpt).
 Then
