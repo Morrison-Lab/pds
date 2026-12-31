@@ -1,0 +1,22 @@
+::: {#sol-risk-absolute-any}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- c is the constant prediction. -->
+
+Since $c \in \sb{0, 4}$,
+the two [absolute](@mds:def-absolute-value) errors are $c$ and $4 - c$:
+
+$$
+\ba
+\E{\abs{\Outvar - c}}
+&= 0.5 \cd \abs{0 - c} + 0.5 \cd \abs{4 - c}
+&& \text{(expectation)} \\
+&= 0.5 \cd c + 0.5 \cd (4 - c)
+&& \text{(simplify)} \\
+&= 2
+&& \text{(add)}
+\ea
+$$ {#eq-sol-risk-absolute-any}
+
+The [risk](#def-risk) is $2$ for every such $c$.
+
+:::

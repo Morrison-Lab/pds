@@ -1,0 +1,8 @@
+::: {#exr-loss-absolute}
+#### The absolute error loss of one prediction
+
+Take the true value and the [prediction](#def-prediction) of @exr-loss.
+
+What is the [absolute error loss](#def-absolute-error-loss)?
+
+:::

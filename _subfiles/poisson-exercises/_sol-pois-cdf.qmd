@@ -1,0 +1,23 @@
+::: {#sol-pois-cdf}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- k is a value of the count. -->
+
+The [probability](#def-probability) is a value of the [CDF](#def-cdf),
+which adds the probabilities of the values up to $7$:
+
+$$
+\Prf{\Rvar \le 7} = \sum_{k = 0}^{7} \frac{\mean^k \, \expf{-\mean}}{k!}
+$$ {#eq-sol-pois-cdf}
+
+The R [function](@mcs:def-function) `ppois()` calculates it:
+
+```{r}
+#| label: pois-cdf
+#| code-fold: show
+ppois(
+  q = 7,
+  lambda = 3.75
+)
+```
+
+:::

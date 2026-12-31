@@ -1,0 +1,22 @@
+::: {#sol-pois-upper-tail}
+
+A [Poisson](#def-poisson) count is either at most $5$ or more than $5$,
+so the two [probabilities](#def-probability) add up to $1$:
+
+$$
+\Prf{\Rvar > 5} = 1 - \Prf{\Rvar \le 5}
+$$ {#eq-sol-pois-upper-tail}
+
+The R [function](@mcs:def-function) `ppois()` calculates the left side when `lower.tail = FALSE`:
+
+```{r}
+#| label: pois-upper-tail
+#| code-fold: show
+ppois(
+  q = 5,
+  lambda = 3.75,
+  lower.tail = FALSE
+)
+```
+
+:::

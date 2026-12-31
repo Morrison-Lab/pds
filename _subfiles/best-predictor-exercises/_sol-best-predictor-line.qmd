@@ -1,0 +1,41 @@
+::: {#sol-best-predictor-line}
+
+This [prediction](#def-prediction) is $\predfn_2\paren{0} = 0$ or $\predfn_2\paren{1} = 4$.
+
+Given $\Predvar = 0$, the [conditional mean](#def-cond-expectation) of the [squared error loss](#def-squared-error-loss) is:
+
+$$
+\ba
+&\condE{\sqf{\Outvar - 0}}{\Predvar = 0} \\
+&= 0.5 \cd \sqf{0 - 0} + 0.5 \cd \sqf{2 - 0}
+&& \text{(expectation)} \\
+&= 2
+&& \text{(calculate)}
+\ea
+$$ {#eq-sol-best-predictor-line-zero}
+
+Given $\Predvar = 1$, it is:
+
+$$
+\ba
+&\condE{\sqf{\Outvar - 4}}{\Predvar = 1} \\
+&= 0.5 \cd \sqf{4 - 4} + 0.5 \cd \sqf{6 - 4}
+&& \text{(expectation)} \\
+&= 2
+&& \text{(calculate)}
+\ea
+$$ {#eq-sol-best-predictor-line-one}
+
+By [the law of iterated expectations](#thm-lie), the [risk](#def-risk) is the mean of these two values:
+
+$$
+\ba
+\E{\sqf{\Outvar - \predfn_2\paren{\Predvar}}}
+&= 0.5 \cd 2 + 0.5 \cd 2
+&& \text{(expectation)} \\
+&= 2
+&& \text{(calculate)}
+\ea
+$$ {#eq-sol-best-predictor-line}
+
+:::

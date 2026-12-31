@@ -1,0 +1,11 @@
+::: {#exr-risk-one-absolute}
+#### The absolute error risk of predicting 1
+<!-- check-literal-math-letters: ignore-file -->
+<!-- c is the constant prediction. -->
+
+Take $\Outvar$ from @exr-risk-one,
+with the same constant [prediction](#def-prediction) $c = 1$.
+
+What is the [risk](#def-risk) under [absolute error loss](#def-absolute-error-loss)?
+
+:::

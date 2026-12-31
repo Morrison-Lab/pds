@@ -1,0 +1,17 @@
+::: {#sol-risk-one}
+
+The [risk](#def-risk) under [squared error loss](#def-squared-error-loss) is an [expectation](#def-expectation) over the two values of $\Outvar$:
+
+$$
+\ba
+&\E{\sqf{\Outvar - 1}} \\
+&= 0.5 \cd \sqf{0 - 1} + 0.5 \cd \sqf{4 - 1}
+&& \text{(expectation)} \\
+&= 0.5 \cd 1 + 0.5 \cd 9
+&& \text{(calculate)} \\
+&= 5
+&& \text{(add)}
+\ea
+$$ {#eq-sol-risk-one}
+
+:::

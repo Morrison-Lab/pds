@@ -145,6 +145,22 @@ print(plot2)
 
 {{< slidebreak >}}
 
+{{< include /pds/_subfiles/poisson-exercises/_exr-pois-cdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/poisson-exercises/_sol-pois-cdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/poisson-exercises/_exr-pois-upper-tail.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/poisson-exercises/_sol-pois-upper-tail.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /pds/_subfiles/_thm-poisson-properties.qmd >}}
 
 {{< slidebreak >}}

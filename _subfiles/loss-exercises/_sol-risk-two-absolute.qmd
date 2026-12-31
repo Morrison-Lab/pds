@@ -1,0 +1,17 @@
+::: {#sol-risk-two-absolute}
+
+The [risk](#def-risk) under [absolute error loss](#def-absolute-error-loss) is an [expectation](#def-expectation) over the two values of $\Outvar$:
+
+$$
+\ba
+&\E{\abs{\Outvar - 2}} \\
+&= 0.5 \cd \abs{0 - 2} + 0.5 \cd \abs{4 - 2}
+&& \text{(expectation)} \\
+&= 0.5 \cd 2 + 0.5 \cd 2
+&& \text{(calculate)} \\
+&= 2
+&& \text{(add)}
+\ea
+$$ {#eq-sol-risk-two-absolute}
+
+:::

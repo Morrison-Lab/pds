@@ -1,0 +1,9 @@
+::: {#exr-best-predictor-lowest}
+#### The predictor with the lowest risk
+
+Take the [predictions](#def-prediction) $\predfn_1$ of @exr-best-predictor-constant, $\predfn_2$ of @exr-best-predictor-line,
+and $\bestpredfn$ of @exr-best-predictor.
+
+Which one has the lowest [risk](#def-risk) under [squared error loss](#def-squared-error-loss)?
+
+:::

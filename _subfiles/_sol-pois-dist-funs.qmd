@@ -1,7 +1,20 @@
-::: solution
+::: {#sol-pois-dist-funs}
 
-- $\P(X=4) = `r dpois(x = 4, lambda = mu)`$
-- $\P(X\le 7) = `r ppois(q = 7, lambda = mu)`$
-- $\P(X > 5) = `r ppois(q = 5, lambda = mu, lower.tail = FALSE)`$
+The [probability](#def-probability) is a value of the [Poisson](#def-poisson) [mass function](#def-pmf):
+
+$$
+\Prf{\Rvar = 4} = \frac{\mean^4 \, \expf{-\mean}}{4!}
+$$ {#eq-sol-pois-dist-funs}
+
+The R [function](@mcs:def-function) `dpois()` calculates it:
+
+```{r}
+#| label: pois-dist-funs
+#| code-fold: show
+dpois(
+  x = 4,
+  lambda = 3.75
+)
+```
 
 :::
