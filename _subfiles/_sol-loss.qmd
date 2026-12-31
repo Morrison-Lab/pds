@@ -1,6 +1,6 @@
 ::: {#sol-loss}
 
-The [squared error loss](#def-squared-error-loss) is the [square](@mds:def-square) of the true value minus the [prediction](#def-prediction):
+The [squared error loss](#def-squared-error-loss) is the [square](@mds:def-square) of the [difference](@mds:def-signed-difference) between the true value and the [prediction](#def-prediction):
 
 $$
 \ba

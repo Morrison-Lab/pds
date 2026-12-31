@@ -10,7 +10,7 @@ $$
 \E{\abs{\Outvar - c}}
 &= 0.5 \cd \abs{0 - c} + 0.5 \cd \abs{4 - c}
 && \text{(expectation)} \\
-&= 0.5 \cd c + 0.5 \cd (4 - c)
+&= 0.5 \cd c + 0.5 \cd \paren{4 - c}
 && \text{(simplify)} \\
 &= 2
 && \text{(add)}

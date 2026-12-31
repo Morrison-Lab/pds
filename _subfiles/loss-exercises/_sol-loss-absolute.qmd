@@ -1,6 +1,6 @@
 ::: {#sol-loss-absolute}
 
-The [absolute error loss](#def-absolute-error-loss) is the [absolute value](@mds:def-absolute-value) of the true value minus the [prediction](#def-prediction):
+The [absolute error loss](#def-absolute-error-loss) is the [absolute value](@mds:def-absolute-value) of the [difference](@mds:def-signed-difference) between the true value and the [prediction](#def-prediction):
 
 $$
 \ba

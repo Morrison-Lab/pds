@@ -1,6 +1,6 @@
 ::: {#sol-best-predictor-constant}
 
-By @eq-sol-best-predictor-mean, this [prediction](#def-prediction) is always $3$.
+By @eq-sol-best-predictor-mean, the constant [prediction](#def-prediction) $\predfn_1\paren{\Predvar}$ is always $3$.
 
 Given $\Predvar = 0$, the [conditional mean](#def-cond-expectation) of the [squared error loss](#def-squared-error-loss) is:
 

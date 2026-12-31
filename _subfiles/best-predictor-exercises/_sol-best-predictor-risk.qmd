@@ -1,6 +1,6 @@
 ::: {#sol-best-predictor-risk}
 
-By @eq-sol-best-predictor, this [prediction](#def-prediction) is $\bestpredfnf{0} = 1$ or $\bestpredfnf{1} = 5$.
+By @eq-sol-best-predictor, the [prediction](#def-prediction) $\bestpredfnf{\Predvar}$ is $1$ when $\Predvar = 0$ and $5$ when $\Predvar = 1$.
 
 Given $\Predvar = 0$, the [conditional mean](#def-cond-expectation) of the [squared error loss](#def-squared-error-loss) is:
 

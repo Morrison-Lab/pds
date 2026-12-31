@@ -1,6 +1,6 @@
 ::: {#sol-best-predictor-line}
 
-This [prediction](#def-prediction) is $\predfn_2\paren{0} = 0$ or $\predfn_2\paren{1} = 4$.
+The [prediction](#def-prediction) $\predfn_2\paren{\Predvar} = 4\Predvar$ is $0$ when $\Predvar = 0$ and $4$ when $\Predvar = 1$.
 
 Given $\Predvar = 0$, the [conditional mean](#def-cond-expectation) of the [squared error loss](#def-squared-error-loss) is:
 
