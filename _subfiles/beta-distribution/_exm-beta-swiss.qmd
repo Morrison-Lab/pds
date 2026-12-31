@@ -4,7 +4,7 @@
 <!-- X is the share of a random province, and Y is the random variable of the model. -->
 
 R's [`swiss`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/swiss.html) data
-give the percent of men who worked in agriculture
+give the [percent](@mds:def-percent) of men who worked in agriculture
 in each of 47 French-speaking provinces of Switzerland, around 1888.
 This site has a copy of those percents at [`data/swiss-agriculture.csv`](data/swiss-agriculture.csv).
 
