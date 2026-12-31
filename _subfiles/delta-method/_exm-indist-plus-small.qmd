@@ -4,10 +4,11 @@
 <!-- n is the number of draws, S is a sum, and R is the added term. -->
 <!-- no-figure: the example is a short argument about a constant -->
 
-@exm-clt-in-distribution counts the eight-cylinder cars among $n$ [random](#def-random-choice) draws.
-The standardized count $S_n$ [converges in distribution](#def-convergence-in-distribution)
+Let $S_n$ be the number of eight-cylinder cars among the $n$ [random](#def-random-choice) draws of @exm-clt-in-distribution,
+and let $\prob$ be their share in the data.
+The standardized count $\frac{S_n - n\prob}{\sqrt{n\prob(1 - \prob)}}$ [converges in distribution](#def-convergence-in-distribution)
 to a [standard Gaussian](#def-std-normal) [random variable](#def-random-variable).
-A common correction adds $\frac{1}{2}$ to the count before standardizing it:
+Add $\frac{1}{2}$ to the count before standardizing it:
 
 $$
 \frac{S_n + \frac{1}{2} - n\prob}{\sqrt{n\prob(1 - \prob)}}
@@ -19,6 +20,6 @@ The number $R_n$ is a constant for each $n$,
 and it approaches $0$.
 So $R_n$ [converges in probability](#def-convergence-in-probability) to $0$.
 As @lem-indist-plus-small says,
-the corrected count has the same [limit in distribution](#def-convergence-in-distribution) as the count itself.
+the left side of @eq-indist-plus-small-correction has the same [limit in distribution](#def-convergence-in-distribution) as the standardized count.
 
 :::

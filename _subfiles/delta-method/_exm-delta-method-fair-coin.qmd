@@ -7,11 +7,13 @@
 Let the coin of @exr-delta-method-entropy be fair,
 so that $\prob = \frac{1}{2}$.
 The [derivative](@mds:def-derivative) $g'(\prob)$ is then $0$.
-So @thm-delta-method does not apply,
-but @lem-delta-method-linear still does.
+So @thm-delta-method does not apply.
+The scaled error $\sqrt{n}\,(\samplemean{\Rvar}{n} - \prob)$ still [converges in distribution](#def-convergence-in-distribution) to a [Gaussian](#def-normal) [random variable](#def-random-variable),
+as @exm-indist-scale shows,
+so @lem-delta-method-linear applies.
 The second term in @eq-delta-method-linear is $0$,
 so $\sqrt{n}\,(g(\samplemean{\Rvar}{n}) - g(\prob))$ [converges in probability](#def-convergence-in-probability) to $0$.
-The code calculates the [probability](#def-probability) that this scaled error is at least $0.1$ away from $0$:
+The code calculates the [probability](#def-probability) that $\sqrt{n}\,(g(\samplemean{\Rvar}{n}) - g(\prob))$ is at least $0.1$ away from $0$:
 
 ```{r}
 #| label: delta-method-fair-coin
@@ -38,5 +40,8 @@ fair_coin <-
   )
 fair_coin
 ```
+
+The probability falls from `{r} sprintf("%.2f", fair_coin$far_from_zero[1])` at 10 tosses
+to `{r} sprintf("%.2f", fair_coin$far_from_zero[3])` at 1000 tosses.
 
 :::

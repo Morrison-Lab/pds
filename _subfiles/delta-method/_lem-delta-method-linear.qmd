@@ -1,7 +1,7 @@
 ::: {#lem-delta-method-linear}
 #### The scaled change in a differentiable function is close to its derivative times the scaled error
 <!-- check-literal-math-letters: ignore-file -->
-<!-- n is the position in the sequence, Z is the scaled error, g is a function of a real number, h is the error of its slope, and t is a number near theta. -->
+<!-- n is the position in the sequence, Z is the scaled error, g is a function of a real number, h is the error of its difference quotient, and t is a number near theta. -->
 
 Let $\Rvar_1, \Rvar_2, \ldots$ be [random variables](#def-random-variable),
 and let $\th$ be a constant.
@@ -17,7 +17,7 @@ $$ {#eq-delta-method-linear}
 
 ::: proof
 
-Let $h(t)$ be the [slope](@mds:def-slope) of $g$ from $\th$ to $t$, minus the [derivative](@mds:def-derivative) $g'(\th)$:
+Let $h(t)$ be the [difference quotient](@mds:def-difference-quotient) of $g$ between $\th$ and $t$, minus the [derivative](@mds:def-derivative) $g'(\th)$:
 
 $$
 h(t) \eqdef
@@ -44,9 +44,9 @@ The first factor approaches $0$,
 so $\Rvar_n - \th$ converges in probability to $0$,
 as @lem-indist-times-small says.
 
-*The slope approaches the derivative.*
+*The difference quotient approaches the derivative.*
 Take any $\smallconst > 0$.
-The derivative is the [limit](@mds:def-limit) of the slope,
+The derivative is the [limit](@mds:def-limit) of the difference quotient,
 so there is a number $\delta > 0$ with:
 
 $$

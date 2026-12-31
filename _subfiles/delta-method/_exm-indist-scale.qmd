@@ -7,7 +7,7 @@
 Let $\samplemean{\Rvar}{n}$ be the [sample mean](@lads:def-mean) of $n$ [IID](#def-iid) [random variables](#def-random-variable)
 with [population mean](#def-expectation) $\mean$ and [standard deviation](#def-sd) $\sdpar \in (0, \infty)$.
 @cor-clt-in-distribution gives the [limit in distribution](#def-convergence-in-distribution) of the standardized sample mean.
-Multiply it by the constant $\sdpar$.
+Multiply the standardized sample mean by the constant $\sdpar$.
 If $\Rvar \sim \ndist{0, 1}$,
 then $\sdpar \Rvar \sim \ndist{0, \varpar}$,
 as @thm-normal-affine shows.

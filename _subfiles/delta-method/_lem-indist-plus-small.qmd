@@ -16,6 +16,10 @@ $$ {#eq-indist-plus-small}
 
 ::: proof
 
+Each single value of the [continuous random variable](#def-continuous-rv) $\Rvar$ has [probability](#def-probability) $0$,
+so the [CDF](#def-cdf) of $\Rvar$ has no jump: it is a [continuous function](@mds:def-continuous).
+Therefore the CDF of $\Rvar_n$ approaches the CDF of $\Rvar$ at every number.
+
 Take any [real number](@mcs:def-real-numbers) $\rvar$ and any $\smallconst > 0$.
 A [sum](@mds:def-summation) of at most $\rvar$ needs a first term of at most $\rvar + \smallconst$ or a second term of at most $-\smallconst$.
 Therefore:
@@ -43,8 +47,8 @@ $$
 \ea
 $$ {#eq-indist-plus-small-lower}
 
-The [CDF](#def-cdf) of the [continuous random variable](#def-continuous-rv) $\Rvar$ is [continuous](@mds:def-continuous).
-So both [limits](@mds:def-sequence-limit) are as close to $\Prf{\Rvar \le \rvar}$ as we like, once $\smallconst$ is small enough.
+Because the CDF of $\Rvar$ has no jump,
+both [limits](@mds:def-sequence-limit) are as close to $\Prf{\Rvar \le \rvar}$ as we like, once $\smallconst$ is small enough.
 Hence $\Prf{\Rvar_n + R_n \le \rvar}$ approaches $\Prf{\Rvar \le \rvar}$.
 
 :::

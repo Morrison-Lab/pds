@@ -16,6 +16,10 @@ $$ {#eq-indist-times-small}
 
 ::: proof
 
+Each single value of the [continuous random variable](#def-continuous-rv) $\Rvar$ has [probability](#def-probability) $0$,
+so the [CDF](#def-cdf) of $\Rvar$ has no jump: it is a [continuous function](@mds:def-continuous).
+Therefore the CDF of $\Rvar_n$ approaches the CDF of $\Rvar$ at every number.
+
 Take any $\smallconst > 0$ and any cutoff $b > 0$.
 A product with an [absolute value](@mds:def-absolute-value) of at least $\smallconst$ needs a $\Rvar_n$ outside $\sb{-b, b}$ or a factor $R_n$ of at least $\frac{\smallconst}{b}$ in absolute value.
 Therefore:
@@ -28,7 +32,7 @@ $$
 \ea
 $$ {#eq-indist-times-small-bound}
 
-The last [probability](#def-probability) approaches $0$ as $n$ grows,
+The last probability approaches $0$ as $n$ grows,
 because $R_n$ [converges in probability](#def-convergence-in-probability) to $0$.
 The one before it satisfies:
 

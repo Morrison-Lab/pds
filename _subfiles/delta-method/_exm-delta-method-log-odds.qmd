@@ -10,8 +10,9 @@ The [log-odds](#def-log-odds) of a [probability](#def-probability) $t \in (0, 1)
 A sample can have a share of $0$ or $1$,
 where the log-odds do not exist.
 Let $g(t) \eqdef 0$ there.
-Any other value would do,
-because only the [derivative](@mds:def-derivative) of $g$ at $\prob$ affects what follows.
+Any other value gives the same [limit in distribution](#def-convergence-in-distribution),
+because the [distribution](#def-distribution) in @eq-delta-method depends on $g$ only through its [derivative](@mds:def-derivative) at $\prob$.
+The calculations in the code use the value $0$.
 
 *The derivative.*
 For $t \in (0, 1)$:
@@ -28,7 +29,7 @@ g'(t)
 \ea
 $$ {#eq-delta-method-log-odds-derivative}
 
-*The [limit in distribution](#def-convergence-in-distribution).*
+*The limit in distribution.*
 Each draw has a [Bernoulli distribution](#def-bernoulli) with [variance](#def-variance) $\prob(1 - \prob)$,
 so $\sqrt{n}\,(\samplemean{\Rvar}{n} - \prob) \indist \ndist{0, \prob(1 - \prob)}$,
 as @exm-indist-scale shows.
@@ -53,7 +54,7 @@ $$
 \indist \ndist{0, \frac{1}{\prob(1 - \prob)}}
 $$ {#eq-delta-method-log-odds}
 
-*How good is it?*
+*How good is the [Gaussian](#def-normal) approximation?*
 The number of eight-cylinder cars among the draws has a [binomial distribution](#def-binomial),
 so the code can calculate the [CDF](#def-cdf) of the standardized estimate $\sqrt{n\prob(1 - \prob)}\,(g(\samplemean{\Rvar}{n}) - g(\prob))$ without simulation.
 @fig-delta-method-log-odds compares it with the [standard Gaussian](#def-std-normal) CDF.

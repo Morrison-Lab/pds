@@ -1,0 +1,44 @@
+::: {#cor-estimated-entropy-limit}
+#### The scaled error of the estimated entropy of an unfair coin converges in distribution to a Gaussian random variable
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of tosses, g is the entropy as a function of the probability of heads, and t is its argument. -->
+
+Let an unfair coin land heads with [probability](#def-probability) $\prob \in (0, 1)$,
+so that $\prob \ne \frac{1}{2}$.
+Toss the coin $n$ times, [independently](#def-indpt),
+and let $\samplemean{\Rvar}{n}$ be the share of heads.
+Let $g(t)$ be the [entropy](#def-entropy) in @eq-delta-method-entropy-function for $t \in (0, 1)$,
+and let $g(t) \eqdef 0$ for every other [real number](@mcs:def-real-numbers) $t$.
+Then $\sqrt{n}\,(g(\samplemean{\Rvar}{n}) - g(\prob))$ [converges in distribution](#def-convergence-in-distribution) to a [Gaussian](#def-normal) [random variable](#def-random-variable):
+
+$$
+\sqrt{n}\,(g(\samplemean{\Rvar}{n}) - g(\prob))
+\indist \ndist{0, \prob(1 - \prob) \paren{\logf{\frac{\prob}{1 - \prob}}}^2}
+$$ {#eq-estimated-entropy-limit}
+
+:::
+
+::: proof
+
+Each toss has a [Bernoulli distribution](#def-bernoulli) with [variance](#def-variance) $\prob(1 - \prob)$.
+Hence $\sqrt{n}\,(\samplemean{\Rvar}{n} - \prob) \indist \ndist{0, \prob(1 - \prob)}$,
+as @exm-indist-scale shows.
+The [product rule](@mds:thm-product-rule), used
+once for each term of @eq-delta-method-entropy-function, gives the [derivative](@mds:def-derivative) at $\prob$:
+
+$$
+\ba
+g'(\prob)
+&= -(\log \prob + 1) + (\logf{1 - \prob} + 1)
+&& \text{(product rule)} \\
+&= -\logf{\frac{\prob}{1 - \prob}}
+&& \text{(log of a quotient)}
+\ea
+$$ {#eq-estimated-entropy-derivative}
+
+Since $\prob \ne \frac{1}{2}$,
+the [ratio](@mds:def-ratio) $\frac{\prob}{1 - \prob}$ is not $1$,
+so $g'(\prob) \ne 0$.
+The claim follows from @thm-delta-method with $\th = \prob$ and $\varpar = \prob(1 - \prob)$.
+
+:::

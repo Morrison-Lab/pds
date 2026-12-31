@@ -1,5 +1,5 @@
 ::: {#thm-delta-method}
-#### Delta method: a smooth function of an estimate with a Gaussian limit has a Gaussian limit too
+#### Delta method: a function with a nonzero derivative turns a Gaussian limit into another Gaussian limit
 <!-- check-literal-math-letters: ignore-file -->
 <!-- n is the position in the sequence, and g is a function of a real number. -->
 

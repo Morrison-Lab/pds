@@ -66,6 +66,14 @@ such as the [log-odds](#def-log-odds) of an estimated [probability](#def-probabi
 
 {{< include pds/_subfiles/delta-method/_sol-delta-method-entropy.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/delta-method/_cor-estimated-entropy-limit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/delta-method/_exm-estimated-entropy-limit.qmd >}}
+
 # A derivative of zero {#sec-delta-method-zero}
 
 {{< include pds/_subfiles/delta-method/_exm-delta-method-fair-coin.qmd >}}

@@ -1,0 +1,45 @@
+::: {#exm-estimated-entropy-limit}
+#### The estimated entropy of a coin that lands heads one time in ten
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of tosses. -->
+<!-- no-figure: the figure of the solution shows the tangent line at 0.1 -->
+
+Let the [probability](#def-probability) of heads be $\prob = 0.1$.
+The [variance](#def-variance) in @eq-estimated-entropy-limit is $0.1 \cdot 0.9 \cdot \paren{\log 9}^2$,
+because $\logf{\frac{0.1}{0.9}} = -\log 9$.
+Its [square root](@mds:def-square-root) times $\frac{1}{\sqrt{n}}$ approximates the [standard deviation](#def-sd) of the estimated [entropy](#def-entropy).
+The code compares this approximation with the exact standard deviation,
+which it calculates from the [binomial distribution](#def-binomial) of the number of heads:
+
+```{r}
+#| label: estimated-entropy-limit
+#| code-fold: show
+heads_probability <- 0.1
+toss_counts <- c(10, 100, 1000)
+entropy_errors <-
+  tibble::tibble(n = toss_counts) |>
+  dplyr::reframe(
+    .by = n,
+    heads = 0:n,
+    share = heads / n,
+    entropy = dplyr::if_else(
+      share > 0 & share < 1,
+      -share * log(share) - (1 - share) * log(1 - share),
+      0
+    ),
+    probability = dbinom(heads, n, heads_probability)
+  ) |>
+  dplyr::summarize(
+    .by = n,
+    center = sum(probability * entropy),
+    variance = sum(probability * (entropy - center)^2)
+  ) |>
+  dplyr::mutate(
+    exact = sqrt(variance),
+    approximate = sqrt(0.1 * 0.9 / n) * log(9)
+  ) |>
+  dplyr::select(n, exact, approximate)
+entropy_errors
+```
+
+:::
