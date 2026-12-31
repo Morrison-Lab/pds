@@ -15,7 +15,7 @@ $$
 f_Y(y)
 &= f(\logf{y}) \, \abs{\frac{1}{y}}
 && \text{(substitute } h \text{ and } h' \text{)} \\
-&= \frac{1}{y} \cd \frac{1}{\sdpar\sqrt{2\pi}} \ef{-\frac{(\logf{y} - \mean)^2}{2\ss}}
+&= \frac{1}{y} \cd \frac{1}{\sdpar\sqrt{2\pi}} \ef{-\frac{\devof{\logf{y}}{\mean}^2}{2\ss}}
 && \text{(Gaussian density, } y > 0 \text{)}
 \ea
 $$ {#eq-density-monotone-function-exp}

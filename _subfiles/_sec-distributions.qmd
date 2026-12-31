@@ -263,6 +263,8 @@ print(plot2)
 
 {{< include /pds/_subfiles/_def-laplace.qmd >}}
 
+{{< include /pds/_subfiles/_rem-laplace.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include /pds/_subfiles/_exm-laplace-density.qmd >}}
