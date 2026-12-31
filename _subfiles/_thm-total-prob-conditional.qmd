@@ -9,7 +9,7 @@ whose events each have a positive [probability](#def-probability).
 The probability of $A$ is the [sum](@mds:def-infinite-sum) of its [conditional probabilities](#def-conditional-prob) given the parts,
 each times the probability of its part:
 
-$$\Pr(A) = \sum_{i} \condPr{A}{B_i} \cd \Pr(B_i)$$ {#eq-total-prob-conditional}
+$$\Pr(A) = \sumover{i} \condPr{A}{B_i} \cd \Pr(B_i)$$ {#eq-total-prob-conditional}
 
 :::
 
@@ -24,8 +24,8 @@ which adds $\Pr(\emptyset) = 0$:
 $$
 \ba
 \Pr(A)
-&= \sum_{i} \Pr(A \cap B_i) && \text{(law of total probability)}
-\\&= \sum_{i} \condPr{A}{B_i} \cd \Pr(B_i) && \text{(law of conditional probability)}
+&= \sumover{i} \Pr(A \cap B_i) && \text{(law of total probability)}
+\\&= \sumover{i} \condPr{A}{B_i} \cd \Pr(B_i) && \text{(law of conditional probability)}
 \ea
 $$ {#eq-prf-total-prob-conditional}
 
