@@ -1,5 +1,6 @@
 :::{#def-offset}
 #### Offset
+<!-- wiktionary-link: wrong-sense: offset -->
 
 In a model whose linear part contains a term with no unknown [coefficient](@mds:def-polynomial-coefficient),
 that term is called an **offset**:
