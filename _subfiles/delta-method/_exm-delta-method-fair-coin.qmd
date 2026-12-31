@@ -42,6 +42,14 @@ fair_coin <-
 fair_coin
 ```
 
+```{r}
+#| include: false
+stopifnot(
+  fair_coin$far_from_zero[2] < fair_coin$far_from_zero[1],
+  fair_coin$far_from_zero[3] < fair_coin$far_from_zero[2]
+)
+```
+
 The probability falls from `{r} sprintf("%.2f", fair_coin$far_from_zero[1])` at 10 tosses
 to `{r} sprintf("%.2f", fair_coin$far_from_zero[3])` at 1000 tosses.
 

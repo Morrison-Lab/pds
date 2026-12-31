@@ -48,8 +48,9 @@ near $\prob$, it replaces the curve $g$ by its [tangent line](@mds:def-tangent-l
 #| fig-height: 3.5
 #| code-fold: true
 
+p_grid <- seq(1, 999) / 1000
 arch <-
-  tibble::tibble(p = seq(1, 999) / 1000) |>
+  tibble::tibble(p = p_grid) |>
   dplyr::mutate(entropy = -p * log(p) - (1 - p) * log(1 - p))
 touching_points <- c(0.1, 0.5)
 touching <-
