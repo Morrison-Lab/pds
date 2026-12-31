@@ -82,7 +82,7 @@ stopifnot(
   first_gap < 1e-9,
   second_gap < 1e-9,
   provinces_count == 47,
-  largest_gap < 0.081
+  round(largest_gap, 2) == 0.08
 )
 ```
 
@@ -90,9 +90,9 @@ The model is $Y \sim \dBetaf{`r round(first_shape, 2)`, `r round(second_shape, 2
 The data enter it only through the mean and the variance.
 @fig-beta-swiss is a check of the model,
 comparing the [CDF](#def-cdf) of the model with the CDF of $X$.
-The largest gap between the two is about `{r} round(largest_gap, 2)`.
-For example, `{r} round(100 * below_quarter)`% of the provinces have a share of at most $0.25$,
-and the model gives that [event](#def-event) [probability](#def-probability) `{r} round(model_quarter, 2)`.
+The largest gap between the two is about `r round(largest_gap, 2)`.
+For example, `r round(100 * below_quarter)`% of the provinces have a share of at most $0.25$,
+and the model gives that [event](#def-event) [probability](#def-probability) `r round(model_quarter, 2)`.
 
 ::: {#fig-beta-swiss}
 
@@ -179,9 +179,10 @@ model_curve <- tibble::tibble(
   share = share_grid,
   height = model_height
 )
-curve_names <- c("47 provinces", "beta model")
-curve_colors <- c("#D55E00", "#0072B2") |>
-  purrr::set_names(curve_names)
+curve_colors <- c(
+  "47 provinces" = "#D55E00",
+  "beta model" = "#0072B2"
+)
 share_label <- "share of men in agriculture"
 cumulative_label <- "cumulative probability"
 
