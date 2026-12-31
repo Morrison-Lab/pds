@@ -15,7 +15,7 @@ $$\haz(t) = \frac{\pdf(t)}{\surv(t)}$$ {#eq-hazard-dens-surv}
 
 The proof uses three facts.
 First, for $\change > 0$ the [event](#def-event) $\set{T \in [t, t + \change)}$ is a [subset of](@mcs:def-subset) the event $\set{T \ge t}$,
-so the [intersection](@mcs:def-intersection) of the two is $\set{T \in [t, t + \change)}$.
+so the two events [occur together with the probability](#thm-prob-subset) of $\set{T \in [t, t + \change)}$.
 Second, $\Pr(T = t) = 0$ for a [continuous](#def-continuous-rv) $T$,
 so $\Pr(T \ge t)$ equals the [survival function](#def-surv-fn),
 which is positive at $t$ by assumption:
