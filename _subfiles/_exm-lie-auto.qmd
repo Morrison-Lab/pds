@@ -18,13 +18,13 @@ and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2)
 This site has a copy at [`data/auto.csv`](data/auto.csv),
 and both code tabs below read that file.
 
-Choose one car at random, each with the same probability,
+Choose one car [at random](#def-random-choice), each with the same [probability](#def-probability),
 and let $X$ be its number of cylinders and $Y$ its miles per gallon.
-Then $\P(X = x)$ is the fraction of cars with $x$ cylinders,
+Then $\P(X = x)$ is the [fraction](@mds:def-fraction) of cars with $x$ cylinders,
 and $\condE{Y}{X = x}$ from [the definition of conditional expectation](#def-cond-expectation) is the average
 miles per gallon among those cars.
 The code below computes both for every $x$,
-then checks @thm-lie by averaging the conditional means
+then checks @thm-lie by averaging the [conditional means](#def-cond-expectation)
 with weights $\P(X = x)$.
 
 ::: {.panel-tabset}

@@ -33,7 +33,7 @@ $$
 \ea
 $$
 
-In case (b), each inner integral is finite
+In case (b), each inner integral is a [real number](@mcs:def-real-numbers)
 except on a [set of measure $0$](@mds:def-measure-zero),
 which does not affect the outer integral.
 

@@ -2,7 +2,7 @@
 
 #### Mean of an exponential random variable via survival function
 
-Let $T$ be [exponential](random-variables.qmd#def-exponential) with rate $\rate > 0$, so $\surv(t) = \ef{-\rate t}$
+Let $T$ be [exponential](#def-exponential) with [rate](@mds:def-rate) $\rate > 0$, so $\surv(t) = \ef{-\rate t}$
 for $t \ge 0$,
 as computed on the [random variables page](survival-hazard.qmd#exm-exp-survfn).
 By @thm-surv-mean:
