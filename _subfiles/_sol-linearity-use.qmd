@@ -1,6 +1,6 @@
 ::: {#sol-linearity-use}
 
-Pull the constant $1/n$ out and distribute the sum over the terms, both by @thm-linearity-expectation:
+Pull the constant $1/n$ out and distribute the [sum](@mds:def-summation) over the terms, both by @thm-linearity-expectation:
 
 $$
 \begin{aligned}
@@ -13,15 +13,15 @@ $$
 $$
 
 So the sample mean is right *on average*.
-Independence was never used: @thm-linearity-expectation holds regardless,
+[Independence](#def-indpt) was never used: @thm-linearity-expectation holds regardless,
 so this much would be true even for draws that influence one another.
 
 What it does not tell us is how far any *particular* sample mean falls
 from $\mean$ --- that is a statement about variance, not expectation,
 and it is where independence does the work.
-The distinction matters because an estimator or fitted model is a function of one
+The distinction matters because an estimator or fitted model is a [function](@mcs:def-function) of one
 particular sample.
-Knowing that the procedure is right on average says nothing about
+Knowing that the [procedure](#def-procedure) is right on average says nothing about
 the estimate actually in front of you,
 and separating those two statements is foundational to understanding bias and variance.
 

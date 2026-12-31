@@ -22,6 +22,6 @@ $$
 \ea
 $$ {#eq-expectation-density-coins}
 
-The second step is the [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg).
+The second equality is the [integral with respect to counting measure](@mds:exm-integral-nonneg).
 
 :::

@@ -2,7 +2,7 @@
 #### The expectation extends the population mean to populations without a finite size
 
 Group the units of a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) population by their values,
-as in the proof of @prp-population-mean-expectation,
+as in the [proof](@mcs:def-proof) of @prp-population-mean-expectation,
 so that $n_y$ of the $n$ units have value $y$.
 Then the [population mean](#def-expectation) is
 
@@ -35,6 +35,6 @@ that no finite population produces:
 
 So the [expectation](#def-expectation) is the population mean
 of a population that may be infinite,
-described by its [distribution](random-variables.qmd#def-distribution) rather than by a list of its units.
+described by its [distribution](#def-distribution) rather than by a list of its units.
 
 :::

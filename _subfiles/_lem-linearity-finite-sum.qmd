@@ -2,7 +2,7 @@
 #### Linearity of expectation for finite sums
 
 For [random variables](random-variables.qmd#def-random-variable) $\dsn{X}$ with defined [expectations](expectation.qmd#def-expectation),
-and constants $a_1, \ldots, a_n$:
+and [constants](@mcs:def-constant) $a_1, \ldots, a_n$:
 
 $$\E{\sumin a_i X_i} = \sumin a_i \E{X_i}$$
 
@@ -10,9 +10,9 @@ $$\E{\sumin a_i X_i} = \sumin a_i \E{X_i}$$
 
 ::: proof
 
-Prove this by induction on $n$,
+Prove this by [induction](@mcs:def-proof-by-induction) on $n$,
 applying [linearity of expectation](expectation.qmd#thm-linearity-expectation)
-for two variables in each step.
+for two variables each time.
 
 For $n = 1$:
 
@@ -32,7 +32,7 @@ $$
 \ea
 $$
 
-For the inductive step, assume the lemma holds for $n - 1$ variables,
+For the inductive step, assume the [lemma](@mcs:def-lemma) holds for $n - 1$ variables,
 and let $W \eqdef \sum_{i=1}^{n-1} a_i X_i$:
 
 $$

@@ -1,0 +1,5 @@
+::: {.remark .notes}
+
+In other words, [expectation](#def-expectation) is applied to each entry of a [random matrix](#def-random-matrix).
+
+:::

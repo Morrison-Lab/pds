@@ -2,7 +2,7 @@
 #### Expected value of $X^2$ for a Bernoulli variable
 
 Let $X \sim \Ber(\prob)$.
-By LOTUS (@thm-lotus, discrete case):
+By LOTUS (@thm-lotus, [discrete](#def-discrete-rv) case):
 
 $$
 \ba

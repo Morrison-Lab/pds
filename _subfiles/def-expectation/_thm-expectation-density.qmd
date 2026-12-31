@@ -5,7 +5,7 @@ Let $X$ be a [random variable](random-variables.qmd#def-random-variable),
 and let $f_X$ be a [density](random-variables.qmd#def-density-measure) of the [distribution](random-variables.qmd#def-distribution) of $X$
 with respect to a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\measure$ on $\reals$.
 Then the [expectation of](#def-expectation) $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $x$ times the density, against $\measure$,
-and one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does:
+and one integral [converges absolutely](@mds:def-absolutely-integrable) [exactly when](@mcs:def-iff) the other does:
 
 $$
 \E{X} = \int_{\reals} x \, f_X(x) \, d\measure(x)
@@ -33,8 +33,8 @@ $$ {#eq-expectation-density-indicator}
 Integrals are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit),
 so they agree for every non-negative [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function),
 and in particular for $x^{+}$ and $x^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $x$.
-Taking $\abs{x} = x^{+} + x^{-}$ shows that one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does,
+Taking $\abs{x} = x^{+} + x^{-}$ shows that one integral [converges absolutely](@mds:def-absolutely-integrable) [exactly when](@mcs:def-iff) the other does,
 and taking $x = x^{+} - x^{-}$ gives @eq-expectation-density.
-This proof follows @billingsley1995probability [Section 16].
+This [proof](@mcs:def-proof) follows @billingsley1995probability [Section 16].
 
 :::

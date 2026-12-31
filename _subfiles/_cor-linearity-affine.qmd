@@ -1,8 +1,8 @@
 :::{#cor-linearity-affine}
 #### Expectation of a linear function of one random variable
 
-For a random variable $X$ with a defined expectation,
-and constants $a$ and $c$:
+For a [random variable](#def-random-variable) $X$ with a defined [expectation](#def-expectation),
+and [constants](@mcs:def-constant) $a$ and $c$:
 
 $$\E{aX + c} = a\E{X} + c$$
 
@@ -10,8 +10,8 @@ $$\E{aX + c} = a\E{X} + c$$
 
 ::: proof
 
-For discrete $X$, this identity is @thm-linearity-expectation with $b = 0$.
-For continuous $X$ with density $\p(X=x)$,
+For [discrete](#def-discrete-rv) $X$, this [identity](@mds:def-identity) is @thm-linearity-expectation with $b = 0$.
+For [continuous](#def-continuous-rv) $X$ with [density](#def-pdf) $\p(X=x)$,
 apply @thm-lotus with $g(x) = ax + c$:
 
 $$
@@ -31,8 +31,8 @@ $$
 \ea
 $$ {#eq-linearity-affine-proof}
 
-Splitting the integral is valid because both pieces converge absolutely:
+Splitting the [integral](@mds:def-integral) is valid because both pieces [converge absolutely](@mds:def-absolutely-integrable):
 the first because $\E{X}$ is defined,
-and the second because its integrand is a non-negative density.
+and the second because its [integrand](@mds:def-integrand) is a non-negative density.
 
 :::

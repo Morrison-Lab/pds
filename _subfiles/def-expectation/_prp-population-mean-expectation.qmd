@@ -35,6 +35,6 @@ $$ {#eq-population-mean-expectation-proof}
 
 When the values are distinct,
 every $n_y$ is $1$,
-and the proposition reduces to @prp-mean-expectation.
+and the [proposition](@mcs:def-proposition) reduces to @prp-mean-expectation.
 
 :::

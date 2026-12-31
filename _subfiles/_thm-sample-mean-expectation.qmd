@@ -1,10 +1,11 @@
 ::: {#thm-sample-mean-expectation}
 
 #### The expectation of a sample mean
+<!-- check-literal-math-letters: ignore-file: the letters stand for any random variables, constants and indices, not a predictor or an outcome to predict -->
 
-Let $\dsn{X}$ be random variables, with $n \ge 1$, that each have finite population mean $\mean$,
+Let $\dsn{X}$ be a positive number $n$ of [random variables](#def-random-variable) that each have [population mean](#def-expectation) $\mean$, a [real number](@mcs:def-real-numbers),
 and let $\bar X \eqdef \avgin X_i$.
-The $X_i$ need not be independent.
+The $X_i$ need not be [independent](#def-indpt).
 Then
 
 $$\Ep[\bar X] = \mean$$
@@ -14,7 +15,7 @@ $$\Ep[\bar X] = \mean$$
 ::: proof
 
 This is the solution to @exr-linearity-use, worked in @sol-linearity-use.
-It follows from @thm-linearity-expectation, which needs no independence
-and applies because each $\Ep[X_i] = \mean$ is finite.
+It follows from @thm-linearity-expectation, which needs no [independence](#def-indpt)
+and applies because each $\Ep[X_i] = \mean$ is a [real number](@mcs:def-real-numbers).
 
 :::

@@ -1,4 +1,5 @@
 :::{#sol-expected-density}
+<!-- check-literal-math-letters: ignore-file: the letters stand for any random variables, constants and indices, not a predictor or an outcome to predict -->
 
 Apply @thm-lotus to a [continuous random variable](random-variables.qmd#def-continuous-rv), with $g(x) = \p(X=x)$:
 
@@ -14,6 +15,6 @@ $$
 
 The [expectation](#def-expectation) of the [density](random-variables.qmd#def-pdf) is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the squared density.
 It is large when the density is concentrated,
-because then $X$ tends to land where the density is high.
+because then $X$ lands more often where the density is high.
 
 :::
