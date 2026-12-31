@@ -5,10 +5,10 @@ Distribution | Uses
 [Binomial](#def-binomial) | Sums of Bernoulli outcomes
 Poisson | Unbounded count outcomes
 Geometric | Counts of non-events before an event occurs
-Negative binomial | Mixtures of Poisson distributions, counts of non-events until a given number of events occurs
+[Negative binomial](mixture-distributions.qmd) | Count outcomes with a [variance](#def-variance) greater than their mean, counts of non-events until a given number of events occurs
 [Normal (Gaussian)](random-variables.qmd#def-normal) | Continuous outcomes without a more specific distribution
 [Multivariate normal](multivariate-gaussian.qmd) | Vectors of continuous outcomes
-[Mixtures](#sec-mixture) | Outcomes from a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of unobserved [subpopulation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation)s
+[Mixtures](mixture-distributions.qmd) | Outcomes from several groups, when the group of each outcome is not observed
 [Exponential](random-variables.qmd#def-exponential) | Time to event outcomes
 [Gamma](#def-gamma) | Time to event outcomes
 Weibull | Time to event outcomes

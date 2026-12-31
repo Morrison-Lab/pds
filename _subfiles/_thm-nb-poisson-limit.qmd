@@ -4,7 +4,7 @@
 Let the population [mean](expectation.qmd#def-expectation) be $\mean > 0$, and let $Y_\overdisp \sim \NegBin(\mean, \overdisp)$.
 Then for each $y \in \set{0, 1, 2, \dots}$,
 as $\overdisp \rightarrow \infty$,
-the negative binomial PMF converges to the [Poisson](#def-poisson) PMF (@eq-pois-pmf):
+the [negative binomial](#def-nb) [PMF](#def-pmf) [converges](@mds:def-convergent-sequence) to the [Poisson](#def-poisson) [PMF](distributions.qmd#eq-pois-pmf):
 
 $$\lim_{\overdisp \rightarrow \infty} \P(Y_\overdisp = y) = \frac{\mean^{y} e^{-\mean}}{y!}$$
 

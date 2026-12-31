@@ -178,24 +178,6 @@
 
 {{< slidebreak >}}
 
-# The Negative-Binomial distribution {#sec-nb-dist}
-
-{{< include /pds/_subfiles/_def-nb.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /pds/_subfiles/_thm-nb-poisson-limit.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /pds/_subfiles/_thm-nb.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /pds/_subfiles/_exm-nb.qmd >}}
-
-{{< slidebreak >}}
-
 # The Laplace distribution {#sec-laplace}
 
 {{< include /pds/_subfiles/_def-laplace.qmd >}}
