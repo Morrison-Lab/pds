@@ -5,7 +5,8 @@
 
 Let $X$ indicate whether a patient has a disease,
 and let $Y_1$ and $Y_2$ indicate whether each of two tests is positive.
-The errors of the two tests are unrelated, so $Y_1$ and $Y_2$ are [conditionally independent given](#def-cind) $X$.
+The errors of the two tests are unrelated,
+so $Y_1$ and $Y_2$ are [conditionally independent given](#def-cind) $X$.
 Suppose $\Pr(X = 1) = 0.1$, each test is positive with [probability](#def-probability) $0.9$ if $X = 1$
 and with probability $0.1$ if $X = 0$.
 Then, by the [law of total probability](probability-basics.qmd#thm-total-prob-conditional):
@@ -32,6 +33,7 @@ $$
 $$
 
 so $\Pr(Y_1 = 1)\,\Pr(Y_2 = 1) = 0.0324 \ne 0.09$:
-the tests are conditionally independent given $X$, but not [independent](#def-indpt).
+the tests are conditionally independent given $X$,
+but not [independent](#def-indpt).
 
 :::
