@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 13:41:49 (PST)
+Last modified: 2026-12-31 14:06:22 (PST)
 
 # 1 Couplings
 
@@ -233,7 +233,7 @@ The [total variation distance](divergences.llms.md#def-tv-distance) and the [KL 
 
 # 3 Computing the distance from the CDFs
 
-The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) over all [couplings](#def-coupling) is hard to compute from its definition. For [distributions](random-variables.llms.md#def-distribution) on $\mathbb{R}$, the two [CDFs](cumulative-distributions.llms.md#def-cdf) give it directly.
+The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) over all [couplings](#def-coupling) is hard to compute from its [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition). For [distributions](random-variables.llms.md#def-distribution) on $\mathbb{R}$, the two [CDFs](cumulative-distributions.llms.md#def-cdf) give it directly.
 
 > **NOTE:**
 >
@@ -275,7 +275,7 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 >
 > Let ${\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) that $X \le t$.
 >
-> *The [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) as an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral).* The indicators of $x \le t$ and $y \le t$ differ exactly when $t$ is at least the smaller of $x$ and $y$ and less than the larger, an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of length $\mathopen{}\left|x - y\right|\mathclose{}$, so:
+> *The [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) as an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral).* The indicators of $x \le t$ and $y \le t$ differ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $t$ is at least the smaller of $x$ and $y$ and less than the larger, an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of length $\mathopen{}\left|x - y\right|\mathclose{}$, so:
 >
 > $$\mathopen{}\left|x - y\right|\mathclose{} = \int_{\mathbb{R}} \mathopen{}\left|{\mathbb{1}\mathopen{}\left(x \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(y \le t\right)\mathclose{}}\right|\mathclose{} \, dt
 > \tag{9}$$
@@ -299,11 +299,11 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 >
 > *A coupling that attains the area.* Let $U$ be [uniform](random-variables.llms.md#def-uniform) on $(0, 1)$, and let $X = \inf {{\mathopen{}\left\{s : F(s) \ge U\right\}\mathclose{}}}$ and $Y = \inf {{\mathopen{}\left\{s : G(s) \ge U\right\}\mathclose{}}}$, the [quantile functions](cumulative-distributions.llms.md#def-quantile-function) of $p$ and $q$ at the same $U$.
 >
-> First, the [event](probability-basics.llms.md#def-event) $X \le t$ is the event $U \le F(t)$. The [CDF](cumulative-distributions.llms.md#def-cdf) $F$ is [non-decreasing](cumulative-distributions.llms.md#thm-cdf-properties), so ${{\mathopen{}\left\{s : F(s) \ge U\right\}\mathclose{}}}$ is an interval that extends to $\infty$. It contains its left end $X$, because at every $s$, $F(s + 1/n)$ decreases to $F(s)$ as $n$ grows: their difference is the [probability](probability-basics.llms.md#def-probability) of $(s, s + 1/n]$, and these intervals decrease to the [empty set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-empty-set), so [Theorem: Continuity of probability](probability-basics.llms.md#thm-continuity-probability) applies. Hence $t$ is in the interval exactly when $X \le t$.
+> First, the [event](probability-basics.llms.md#def-event) $X \le t$ is the event $U \le F(t)$. The [CDF](cumulative-distributions.llms.md#def-cdf) $F$ is [non-decreasing](cumulative-distributions.llms.md#thm-cdf-properties), so ${{\mathopen{}\left\{s : F(s) \ge U\right\}\mathclose{}}}$ is an interval that extends to $\infty$. It contains its left end $X$, because at every $s$, $F(s + 1/n)$ decreases to $F(s)$ as $n$ grows: their [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) is the [probability](probability-basics.llms.md#def-probability) of $(s, s + 1/n]$, and these intervals decrease to the [empty set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-empty-set), so [Theorem: Continuity of probability](probability-basics.llms.md#thm-continuity-probability) applies. Hence $t$ is in the interval exactly when $X \le t$.
 >
-> It follows that $\mathbb{P}(X \le t) = \mathbb{P}(U \le F(t)) = F(t)$, so $X$ has the [distribution](random-variables.llms.md#def-distribution) $p$ by [Theorem: The CDF determines the distribution](cumulative-distributions.llms.md#thm-cdf-characterizes). The same steps with $G$ in place of $F$ show that $Y$ has the distribution $q$. The pair is therefore a [coupling](#def-coupling).
+> It follows that $\mathbb{P}(X \le t) = \mathbb{P}(U \le F(t)) = F(t)$, so $X$ has the [distribution](random-variables.llms.md#def-distribution) $p$ by [Theorem: The CDF determines the distribution](cumulative-distributions.llms.md#thm-cdf-characterizes). The same reasoning with $G$ in place of $F$ shows that $Y$ has the distribution $q$. The [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) is therefore a [coupling](#def-coupling).
 >
-> For a fixed $t$, suppose $F(t) \ge G(t)$. Then $U \le G(t)$ implies $U \le F(t)$, so ${\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}} \ge 0$ for every value of $U$. If $F(t) < G(t)$, the difference is $\le 0$ for every value of $U$. Either way the difference never changes sign, so its mean [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) equals the absolute value of its mean, and the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) in [Equation 10](#eq-wasserstein-distance-cdf-lower) is an equality.
+> For a fixed $t$, suppose $F(t) \ge G(t)$. Then $U \le G(t)$ [implies](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-implies) $U \le F(t)$, so ${\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}} \ge 0$ for every value of $U$. If $F(t) < G(t)$, the difference is $\le 0$ for every value of $U$. Either way the difference never changes sign, so its mean [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) equals the absolute value of its mean, and the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) in [Equation 10](#eq-wasserstein-distance-cdf-lower) is an equality.
 
 > **NOTE:**
 >
@@ -382,13 +382,13 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 >
 > Let $X$, $Y$, $p$, $q$, $F$, and $G$ be as in [Theorem 2](#thm-wasserstein-distance-cdf). Let $F(t) \ge G(t)$ for every $t$.
 >
-> Show that the [Wasserstein distance](#def-wasserstein-distance) is the difference of the [expectations](expectation.llms.md#def-expectation), ${W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$.
+> Show that the [Wasserstein distance](#def-wasserstein-distance) is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) of the [expectations](expectation.llms.md#def-expectation), ${W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$.
 
 > **NOTE:**
 >
 > *Solution 3*.
 >
-> Let ${\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) that $X \le t$. For two numbers $x \le y$, the difference ${\mathbb{1}\mathopen{}\left(x \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(y \le t\right)\mathclose{}}$ is 1 for $t$ in $[x, y)$ and 0 elsewhere. For $y < x$, it is $-1$ for $t$ in $[y, x)$ and 0 elsewhere. In both cases:
+> Let ${\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) that $X \le t$. For two numbers $x \le y$, the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) ${\mathbb{1}\mathopen{}\left(x \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(y \le t\right)\mathclose{}}$ is 1 for $t$ in $[x, y)$ and 0 elsewhere. For $y < x$, it is $-1$ for $t$ in $[y, x)$ and 0 elsewhere. In both cases:
 >
 > $$\int_{\mathbb{R}} \mathopen{}\left({\mathbb{1}\mathopen{}\left(x \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(y \le t\right)\mathclose{}}\right)\mathclose{} \, dt = y - x
 > \tag{12}$$
@@ -428,7 +428,7 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 
 > **NOTE:**
 >
-> *Proof*. The solution to [Exercise 3](#exr-wasserstein-distance-ordered-cdfs) calculates the area. A second way uses the [coupling](#def-coupling) in the proof of [Theorem 2](#thm-wasserstein-distance-cdf). There, $X = \inf {{\mathopen{}\left\{s : F(s) \ge U\right\}\mathclose{}}}$ and $Y = \inf {{\mathopen{}\left\{s : G(s) \ge U\right\}\mathclose{}}}$ for the same $U$. Since $F(s) \ge G(s)$, every $s$ with $G(s) \ge U$ also has $F(s) \ge U$. The set for $X$ therefore contains the set for $Y$, so its [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) is no larger: $X \le Y$. This coupling attains the [Wasserstein distance](#def-wasserstein-distance):
+> *Proof*. The solution to [Exercise 3](#exr-wasserstein-distance-ordered-cdfs) calculates the area. A second way uses the [coupling](#def-coupling) in the [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) of [Theorem 2](#thm-wasserstein-distance-cdf). There, $X = \inf {{\mathopen{}\left\{s : F(s) \ge U\right\}\mathclose{}}}$ and $Y = \inf {{\mathopen{}\left\{s : G(s) \ge U\right\}\mathclose{}}}$ for the same $U$. Since $F(s) \ge G(s)$, every $s$ with $G(s) \ge U$ also has $F(s) \ge U$. The [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) for $X$ therefore contains the set for $Y$, so its [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) is no larger: $X \le Y$. This coupling attains the [Wasserstein distance](#def-wasserstein-distance):
 >
 > $$\begin{aligned}
 > {W_{1}\mathopen{}\left(p, q\right)\mathclose{}}
@@ -589,7 +589,7 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 
 > **NOTE:**
 >
-> *Remark 1* (Uses of the Wasserstein distance). The [Wasserstein distance](#def-wasserstein-distance) is a [metric](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-distance-metric) on the [distributions](random-variables.llms.md#def-distribution) with a finite mean [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) [\[5\]](#ref-peyre2019computational), Proposition 2.3. Some generative models are trained to make the Wasserstein distance between their output and the training data small, because it still changes when the two distributions share no values [\[4\]](#ref-arjovsky2017wasserstein). Peyré and Cuturi [\[5\]](#ref-peyre2019computational) cover higher dimensions, other orders, and algorithms.
+> *Remark 1* (Uses of the Wasserstein distance). The [Wasserstein distance](#def-wasserstein-distance) is a [metric](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-distance-metric) on the [distributions](random-variables.llms.md#def-distribution) with a finite mean [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) [\[5\]](#ref-peyre2019computational), Proposition 2.3. Some generative models are trained to make the Wasserstein distance between their output and the training data small, because it still changes when the two distributions share no values [\[4\]](#ref-arjovsky2017wasserstein). Peyré and Cuturi [\[5\]](#ref-peyre2019computational) cover higher dimensions, other orders, and [algorithms](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm).
 
 # Definitions on this page
 

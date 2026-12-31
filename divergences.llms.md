@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 13:41:49 (PST)
+Last modified: 2026-12-31 14:06:22 (PST)
 
 # 1 Divergences in general
 
@@ -22,7 +22,7 @@ Last modified: 2026-12-31 13:41:49 (PST)
 >
 > **Definition 1 (Divergence)**
 >
-> Let ${\mathcal{P}_{K}}$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$. A **[divergence](https://en.wiktionary.org/wiki/divergence)** on ${\mathcal{P}_{K}}$ [\[1\]](#ref-wikipedia_divergence_statistics) is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $D: {\mathcal{P}_{K}} \times {\mathcal{P}_{K}} \to [0, \infty]$ that is zero exactly when its two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) are the same [PMF](random-variables.llms.md#def-pmf): [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$,
+> Let ${\mathcal{P}_{K}}$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$. A **[divergence](https://en.wiktionary.org/wiki/divergence)** on ${\mathcal{P}_{K}}$ [\[1\]](#ref-wikipedia_divergence_statistics) is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $D: {\mathcal{P}_{K}} \times {\mathcal{P}_{K}} \to [0, \infty]$ that is zero [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) its two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) are the same [PMF](random-variables.llms.md#def-pmf): [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$,
 >
 > $${D\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0 \iff p = q.
 > \tag{1}$$
@@ -33,7 +33,7 @@ Last modified: 2026-12-31 13:41:49 (PST)
 >
 > **Example 1 (The KL divergence is a divergence)**
 >
-> The [KL divergence](cross-entropy.llms.md#def-kl-divergence) is a [divergence](#def-divergence) on ${\mathcal{P}_{K}}$. Its values are in $[0, \infty]$, and it is zero exactly when $p = q$:
+> The [KL divergence](cross-entropy.llms.md#def-kl-divergence) is a [divergence](#def-divergence) on ${\mathcal{P}_{K}}$. Its values are in $[0, \infty]$, and it is zero [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $p = q$:
 >
 > - **When** $q_k > 0$ whenever $p_k > 0$: [Theorem: Gibbs’ inequality: the divergence is nonnegative](cross-entropy.llms.md#thm-kl-divergence-nonnegative) gives ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge 0$, with equality exactly when $p = q$.
 > - **Otherwise:** some $k$ has $p_k > 0 = q_k$, so $p \ne q$, and ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = \infty$ by [Definition: Kullback–Leibler divergence (KL divergence, relative entropy)](cross-entropy.llms.md#def-kl-divergence).
@@ -62,11 +62,11 @@ Last modified: 2026-12-31 13:41:49 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (Divergences and metrics). A [divergence](#def-divergence) and a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) are both zero exactly when their two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) coincide. A metric must also be [symmetric](https://morrison-lab.github.io/mds/algebra-sums.html#def-commutative) and satisfy the [triangle inequality](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric), and a divergence need not do either. [Example 1](#exm-divergence-kl) and [Example 2](#exm-kl-triangle) show that the [KL divergence](cross-entropy.llms.md#def-kl-divergence) does neither, so a divergence gauges how far one [distribution](random-variables.llms.md#def-distribution) is from another without being a distance between them.
+> *Remark 1* (Divergences and metrics). A [divergence](#def-divergence) and a [metric](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-distance-metric) are both zero [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) their two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) coincide. A metric must also be [symmetric](https://morrison-lab.github.io/mds/algebra-sums.html#def-commutative) and satisfy the [triangle inequality](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric), and a divergence need not do either. [Example 1](#exm-divergence-kl) and [Example 2](#exm-kl-triangle) show that the [KL divergence](cross-entropy.llms.md#def-kl-divergence) does neither, so a divergence gauges how far one [distribution](random-variables.llms.md#def-distribution) is from another without being a distance between them.
 
 > **NOTE:**
 >
-> *Remark 2* (Stricter definitions of a divergence). In information geometry, a [divergence](#def-divergence) must also be twice [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable), and its [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) where its two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) coincide must form a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) that [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) [\[1\]](#ref-wikipedia_divergence_statistics). The definition here asks only for the zero condition in [Equation 1](#eq-divergence-zero), which is all that the results on this page use.
+> *Remark 2* (Stricter definitions of a divergence). In information geometry, a [divergence](#def-divergence) must also be twice [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable), and its [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) where its two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) coincide must form a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) that [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) [\[1\]](#ref-wikipedia_divergence_statistics). The [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) here asks only for the zero [condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) in [Equation 1](#eq-divergence-zero), which is all that the [results](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-result) on this page use.
 
 # 2 Jensen-Shannon divergence
 
@@ -123,13 +123,13 @@ Last modified: 2026-12-31 13:41:49 (PST)
 > >
 > > Use [Theorem: KL divergence of two mass functions](cross-entropy.llms.md#thm-kl-divergence-discrete) and [Theorem: Gibbs’ inequality: the divergence is nonnegative](cross-entropy.llms.md#thm-kl-divergence-nonnegative), after checking that $m_k > 0$ wherever $p_k > 0$ or $q_k > 0$.
 >
-> Show that ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) in $[0, \infty)$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$, and that ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0$ exactly when $p = q$.
+> Show that ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) in $[0, \infty)$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$, and that ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $p = q$.
 
 > **NOTE:**
 >
 > *Solution 2*. Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$, as in [Definition 2](#def-js-divergence). For each $k$ with $p_k > 0$, $m_k = \tfrac{1}{2} \mathopen{}\left(p_k + q_k\right)\mathclose{} \ge \tfrac{1}{2} p_k > 0$. Likewise $m_k > 0$ for each $k$ with $q_k > 0$. So [Theorem: KL divergence of two mass functions](cross-entropy.llms.md#thm-kl-divergence-discrete) applies to ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}}$ and to ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}}$, and writes each as a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $K$ [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). By [Theorem: Gibbs’ inequality: the divergence is nonnegative](cross-entropy.llms.md#thm-kl-divergence-nonnegative), each is also at least $0$. So their average, ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$, is a real number in $[0, \infty)$.
 >
-> The average of two nonnegative numbers is $0$ exactly when both are $0$. By [Theorem: Gibbs’ inequality: the divergence is nonnegative](cross-entropy.llms.md#thm-kl-divergence-nonnegative), ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}} = 0$ exactly when $p = m$, and ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}} = 0$ exactly when $q = m$. If $p = q$, then $m = p = q$, so both [KL divergences](cross-entropy.llms.md#def-kl-divergence) are $0$. Conversely, if $p = m$, then $p_k = \tfrac{1}{2} \mathopen{}\left(p_k + q_k\right)\mathclose{}$ for each $k$, which gives $p_k = q_k$, so $p = q$. Hence ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0$ exactly when $p = q$.
+> The average of two nonnegative numbers is $0$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) both are $0$. By [Theorem: Gibbs’ inequality: the divergence is nonnegative](cross-entropy.llms.md#thm-kl-divergence-nonnegative), ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}} = 0$ exactly when $p = m$, and ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}} = 0$ exactly when $q = m$. If $p = q$, then $m = p = q$, so both [KL divergences](cross-entropy.llms.md#def-kl-divergence) are $0$. Conversely, if $p = m$, then $p_k = \tfrac{1}{2} \mathopen{}\left(p_k + q_k\right)\mathclose{}$ for each $k$, which gives $p_k = q_k$, so $p = q$. Hence ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0$ exactly when $p = q$.
 
 > **NOTE:**
 >
@@ -138,13 +138,13 @@ Last modified: 2026-12-31 13:41:49 (PST)
 > $${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \in [0, \infty),
 > \tag{7}$$
 >
-> with ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0$ exactly when $p = q$.
+> with ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $p = q$.
 
 > **NOTE:**
 >
 > *Proof*. Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$. Wherever $p_k > 0$, $m_k \ge \tfrac{1}{2} p_k$, so $m_k > 0$, and wherever $q_k > 0$, $m_k \ge \tfrac{1}{2} q_k$, so $m_k > 0$ there too. So [Theorem: KL divergence of two mass functions](cross-entropy.llms.md#thm-kl-divergence-discrete) writes ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}}$ and ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}}$ as [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $K$ [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) each, and [Theorem: Gibbs’ inequality: the divergence is nonnegative](cross-entropy.llms.md#thm-kl-divergence-nonnegative) gives ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}} \ge 0$ and ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}} \ge 0$. Their average ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ is then in $[0, \infty)$.
 >
-> The average is $0$ exactly when ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}} = 0$ and ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}} = 0$, which by [Theorem: Gibbs’ inequality: the divergence is nonnegative](cross-entropy.llms.md#thm-kl-divergence-nonnegative) holds exactly when $p = m$ and $q = m$. Since $p_k = m_k$ holds exactly when $p_k = q_k$, both hold exactly when $p = q$.
+> The average is $0$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}} = 0$ and ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, m\right)\mathclose{}} = 0$, which by [Theorem: Gibbs’ inequality: the divergence is nonnegative](cross-entropy.llms.md#thm-kl-divergence-nonnegative) holds exactly when $p = m$ and $q = m$. Since $p_k = m_k$ holds exactly when $p_k = q_k$, both hold exactly when $p = q$.
 
 > **NOTE:**
 >
@@ -160,11 +160,11 @@ Last modified: 2026-12-31 13:41:49 (PST)
 > >
 > > Use [Theorem: KL divergence of two mass functions](cross-entropy.llms.md#thm-kl-divergence-discrete) to write ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}}$ as a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the $k$ with $p_k > 0$, and [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) each [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p_k / m_k$, where $m$ is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$.
 >
-> Show that ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \le \log 2$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$, with equality exactly when no $k$ has both $p_k > 0$ and $q_k > 0$.
+> Show that ${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \le \log 2$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$, with equality [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) no $k$ has both $p_k > 0$ and $q_k > 0$.
 
 > **NOTE:**
 >
-> *Solution 3*. Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$. For each $k$ with $p_k > 0$, $m_k = \tfrac{1}{2} \mathopen{}\left(p_k + q_k\right)\mathclose{} \ge \tfrac{1}{2} p_k$, so $p_k / m_k \le 2$, with equality exactly when $q_k = 0$. The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is increasing, so by [Theorem: KL divergence of two mass functions](cross-entropy.llms.md#thm-kl-divergence-discrete), with every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the $k$ with $p_k > 0$,
+> *Solution 3*. Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$. For each $k$ with $p_k > 0$, $m_k = \tfrac{1}{2} \mathopen{}\left(p_k + q_k\right)\mathclose{} \ge \tfrac{1}{2} p_k$, so $p_k / m_k \le 2$, with equality [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $q_k = 0$. The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is increasing, so by [Theorem: KL divergence of two mass functions](cross-entropy.llms.md#thm-kl-divergence-discrete), with every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the $k$ with $p_k > 0$,
 >
 > $$\begin{aligned}
 > {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}}
@@ -183,11 +183,11 @@ Last modified: 2026-12-31 13:41:49 (PST)
 > $${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \le \log 2,
 > \tag{9}$$
 >
-> which is $1$ bit with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2. Equality holds exactly when no $k$ has both $p_k > 0$ and $q_k > 0$.
+> which is $1$ bit with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2. Equality holds [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) no $k$ has both $p_k > 0$ and $q_k > 0$.
 
 > **NOTE:**
 >
-> *Proof*. Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$. Every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) below runs over the $k$ with $p_k > 0$. For each such $k$, $m_k \ge \tfrac{1}{2} p_k$, so $\log \mathopen{}\left(p_k / m_k\right)\mathclose{} \le \log 2$, with equality exactly when $q_k = 0$. By [Theorem: KL divergence of two mass functions](cross-entropy.llms.md#thm-kl-divergence-discrete),
+> *Proof*. Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $p$ and $q$. Every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) below runs over the $k$ with $p_k > 0$. For each such $k$, $m_k \ge \tfrac{1}{2} p_k$, so $\log \mathopen{}\left(p_k / m_k\right)\mathclose{} \le \log 2$, with equality [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $q_k = 0$. By [Theorem: KL divergence of two mass functions](cross-entropy.llms.md#thm-kl-divergence-discrete),
 >
 > $$\begin{aligned}
 > {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, m\right)\mathclose{}}
@@ -218,14 +218,14 @@ Last modified: 2026-12-31 13:41:49 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Total variation distance, statistical distance, variational distance)** Let $p$ and $q$ be in ${\mathcal{P}_{K}}$, the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$. The **total variation distance**, **statistical distance**, or **variational distance** between $p$ and $q$ [\[4\]](#ref-wikipedia_total_variation) is the largest difference between the [probabilities](probability-basics.llms.md#def-probability) that $p$ and $q$ give to the same [event](probability-basics.llms.md#def-event):
+> **Definition 3 (Total variation distance, statistical distance, variational distance)** Let $p$ and $q$ be in ${\mathcal{P}_{K}}$, the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$. The **total variation distance**, **statistical distance**, or **variational distance** between $p$ and $q$ [\[4\]](#ref-wikipedia_total_variation) is the largest [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the [probabilities](probability-basics.llms.md#def-probability) that $p$ and $q$ give to the same [event](probability-basics.llms.md#def-event):
 >
 > $${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} \stackrel{\text{def}}{=}\max_{A \subseteq {\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}} \mathopen{}\left|\sum_{k \in A} p_k - \sum_{k \in A} q_k\right|\mathclose{}.
 > \tag{12}$$
 
 > **NOTE:**
 >
-> **Example 6 (Total variation distance between two coins)** Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of [Example 1](#exm-divergence-kl). The [events](probability-basics.llms.md#def-event) are the four [subsets](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, and the difference between their [probabilities](probability-basics.llms.md#def-probability) under $p$ and under $q$ is:
+> **Example 6 (Total variation distance between two coins)** Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of [Example 1](#exm-divergence-kl). The [events](probability-basics.llms.md#def-event) are the four [subsets](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, and the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between their [probabilities](probability-basics.llms.md#def-probability) under $p$ and under $q$ is:
 >
 > - **No [outcome](probability-basics.llms.md#def-experiment-outcome),** $A = \emptyset$: $\mathopen{}\left|0 - 0\right|\mathclose{} = 0$.
 > - **Heads,** $A = {\mathopen{}\left\{1\right\}\mathclose{}}$: $\mathopen{}\left|\tfrac{1}{2} - \tfrac{9}{10}\right|\mathclose{} = \tfrac{2}{5}$.
@@ -265,17 +265,17 @@ Last modified: 2026-12-31 13:41:49 (PST)
 
 > **NOTE:**
 >
-> **Exercise 4 (Total variation distance from the outcome probabilities)** The [total variation distance](#def-tv-distance) is a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) over all $2^K$ [events](probability-basics.llms.md#def-event), so computing it from its definition requires checking every event, as [Example 6](#exm-tv-distance-coins) does for $K = 2$. Writing the distance in terms of the [outcome](probability-basics.llms.md#def-experiment-outcome) [probabilities](probability-basics.llms.md#def-probability) alone avoids that search.
+> **Exercise 4 (Total variation distance from the outcome probabilities)** The [total variation distance](#def-tv-distance) is a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) over all $2^K$ [events](probability-basics.llms.md#def-event), so computing it from its [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) requires checking every event, as [Example 6](#exm-tv-distance-coins) does for $K = 2$. Writing the distance in terms of the [outcome](probability-basics.llms.md#def-experiment-outcome) [probabilities](probability-basics.llms.md#def-probability) alone avoids that search.
 >
 > > **TIP:**
 > >
-> > Let $B$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of $k$ with $p_k > q_k$, and compare the difference for any [event](probability-basics.llms.md#def-event) $A$ with the differences for $B$ and for its [complement](probability-basics.llms.md#def-complement).
+> > Let $B$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of $k$ with $p_k > q_k$, and compare the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) for any [event](probability-basics.llms.md#def-event) $A$ with the differences for $B$ and for its [complement](probability-basics.llms.md#def-complement).
 >
 > Show that ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{1}{2} \sum_{k=1}^{K} \mathopen{}\left|p_k - q_k\right|\mathclose{}$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in ${\mathcal{P}_{K}}$.
 
 > **NOTE:**
 >
-> *Solution 4*. For each $k$, let $d_k \stackrel{\text{def}}{=}p_k - q_k$ denote the difference of the two [probabilities](probability-basics.llms.md#def-probability). Both $p$ and $q$ [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to one, so $\sum_{k=1}^{K} d_k = 0$. Let $B$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of $k$ with $d_k > 0$, and let $s \stackrel{\text{def}}{=}\sum_{k \in B} d_k$. The terms outside $B$ then sum to $-s$, and each of them is at most $0$, so
+> *Solution 4*. For each $k$, let $d_k \stackrel{\text{def}}{=}p_k - q_k$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) of the two [probabilities](probability-basics.llms.md#def-probability). Both $p$ and $q$ [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to one, so $\sum_{k=1}^{K} d_k = 0$. Let $B$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of $k$ with $d_k > 0$, and let $s \stackrel{\text{def}}{=}\sum_{k \in B} d_k$. The terms outside $B$ then sum to $-s$, and each of them is at most $0$, so
 >
 > $$\sum_{k=1}^{K} \mathopen{}\left|d_k\right|\mathclose{} = \sum_{k \in B} d_k - \sum_{k \notin B} d_k = s + s = 2s.
 > \tag{13}$$
@@ -289,7 +289,7 @@ Last modified: 2026-12-31 13:41:49 (PST)
 > $${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{1}{2} \sum_{k=1}^{K} \mathopen{}\left|p_k - q_k\right|\mathclose{}.
 > \tag{14}$$
 >
-> The largest difference in [Equation 12](#eq-tv-distance) is attained by the [event](probability-basics.llms.md#def-event) $B = {{\mathopen{}\left\{k : p_k > q_k\right\}\mathclose{}}}$.
+> The largest [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in [Equation 12](#eq-tv-distance) is attained by the [event](probability-basics.llms.md#def-event) $B = {{\mathopen{}\left\{k : p_k > q_k\right\}\mathclose{}}}$.
 
 > **NOTE:**
 >
@@ -325,7 +325,7 @@ Last modified: 2026-12-31 13:41:49 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Total variation distance between the numbers of cylinders of American and Japanese car models)** Take the models of the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example. Let $p$ be the [probability mass function](random-variables.llms.md#def-pmf) of the number of cylinders of an American model picked [at random](probability-basics.llms.md#def-random-choice), and let $q$ be the same for a Japanese model. [Figure 2](#fig-tv-distance-cylinders) shows both. [Theorem 3](#thm-tv-distance-half-sum) gives the [total variation distance](#def-tv-distance) ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}$ as half the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the differences in height:
+> **Example 8 (Total variation distance between the numbers of cylinders of American and Japanese car models)** Take the models of the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example. Let $p$ be the [probability mass function](random-variables.llms.md#def-pmf) of the number of cylinders of an American model picked [at random](probability-basics.llms.md#def-random-choice), and let $q$ be the same for a Japanese model. [Figure 2](#fig-tv-distance-cylinders) shows both. [Theorem 3](#thm-tv-distance-half-sum) gives the [total variation distance](#def-tv-distance) ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}$ as half the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [differences](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in height:
 >
 > ## Python
 >
@@ -436,9 +436,9 @@ Last modified: 2026-12-31 13:41:49 (PST)
 
 > **NOTE:**
 >
-> *Solution 5*. Let $p$, $q$ and $r$ be in ${\mathcal{P}_{K}}$. By [Theorem 3](#thm-tv-distance-half-sum), ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{1}{2} \sum_{k=1}^{K} \mathopen{}\left|p_k - q_k\right|\mathclose{}$, which is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). The three conditions of a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) hold:
+> *Solution 5*. Let $p$, $q$ and $r$ be in ${\mathcal{P}_{K}}$. By [Theorem 3](#thm-tv-distance-half-sum), ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{1}{2} \sum_{k=1}^{K} \mathopen{}\left|p_k - q_k\right|\mathclose{}$, which is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). The three [conditions](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) of a [metric](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-distance-metric) hold:
 >
-> - **Zero exactly at equality:** a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of nonnegative terms is $0$ exactly when every term is $0$, so ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = 0$ exactly when $p_k = q_k$ for every $k$.
+> - **Zero exactly at equality:** a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of nonnegative terms is $0$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) every term is $0$, so ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = 0$ exactly when $p_k = q_k$ for every $k$.
 > - **Symmetry:** $\mathopen{}\left|p_k - q_k\right|\mathclose{} = \mathopen{}\left|q_k - p_k\right|\mathclose{}$ for every $k$, so ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = {{d_{\mathrm{TV}}}\mathopen{}\left(q, p\right)\mathclose{}}$.
 > - **[Triangle inequality](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric):** for every $k$, $\mathopen{}\left|p_k - r_k\right|\mathclose{} = \mathopen{}\left|{\mathopen{}\left(p_k - q_k\right)\mathclose{}} + {\mathopen{}\left(q_k - r_k\right)\mathclose{}}\right|\mathclose{} \le \mathopen{}\left|p_k - q_k\right|\mathclose{} + \mathopen{}\left|q_k - r_k\right|\mathclose{}$. Summing over $k$ and halving gives ${{d_{\mathrm{TV}}}\mathopen{}\left(p, r\right)\mathclose{}} \le {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} + {{d_{\mathrm{TV}}}\mathopen{}\left(q, r\right)\mathclose{}}$.
 >
@@ -446,14 +446,14 @@ Last modified: 2026-12-31 13:41:49 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Total variation distance is a metric)** The [total variation distance](#def-tv-distance) ${d_{\mathrm{TV}}}$ is a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) on ${\mathcal{P}_{K}}$: [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$, $q$ and $r$ in ${\mathcal{P}_{K}}$, ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = 0$ exactly when $p = q$, ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = {{d_{\mathrm{TV}}}\mathopen{}\left(q, p\right)\mathclose{}}$, and
+> **Theorem 4 (Total variation distance is a metric)** The [total variation distance](#def-tv-distance) ${d_{\mathrm{TV}}}$ is a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) on ${\mathcal{P}_{K}}$: [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$, $q$ and $r$ in ${\mathcal{P}_{K}}$, ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = 0$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $p = q$, ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = {{d_{\mathrm{TV}}}\mathopen{}\left(q, p\right)\mathclose{}}$, and
 >
 > $${{d_{\mathrm{TV}}}\mathopen{}\left(p, r\right)\mathclose{}} \le {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} + {{d_{\mathrm{TV}}}\mathopen{}\left(q, r\right)\mathclose{}}.
 > \tag{17}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 3](#thm-tv-distance-half-sum), ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{1}{2} \sum_{k=1}^{K} \mathopen{}\left|p_k - q_k\right|\mathclose{}$. This [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of nonnegative terms is $0$ exactly when every term is $0$, that is, exactly when $p = q$. Each term is unchanged when $p$ and $q$ swap, so ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = {{d_{\mathrm{TV}}}\mathopen{}\left(q, p\right)\mathclose{}}$. For each $k$,
+> *Proof*. By [Theorem 3](#thm-tv-distance-half-sum), ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{1}{2} \sum_{k=1}^{K} \mathopen{}\left|p_k - q_k\right|\mathclose{}$. This [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of nonnegative terms is $0$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) every term is $0$, that is, exactly when $p = q$. Each term is unchanged when $p$ and $q$ swap, so ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = {{d_{\mathrm{TV}}}\mathopen{}\left(q, p\right)\mathclose{}}$. For each $k$,
 >
 > $$\begin{aligned}
 > \mathopen{}\left|p_k - r_k\right|\mathclose{}
@@ -528,7 +528,7 @@ Last modified: 2026-12-31 13:41:49 (PST)
 > \end{aligned}
 > \tag{22}$$
 >
-> [Figure 3](#fig-renyi-divergence-coins) shows the Rényi divergence of the two coins at every order from $0.05$ to $4$. Near order $1$, where the definition divides by zero, the curve passes close to $0.737$, the [KL divergence](cross-entropy.llms.md#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ of the same coins.
+> [Figure 3](#fig-renyi-divergence-coins) shows the Rényi divergence of the two coins at every order from $0.05$ to $4$. Near order $1$, where the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) in the [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) is near zero, the curve passes close to $0.737$, the [KL divergence](cross-entropy.llms.md#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ of the same coins.
 >
 > Show code
 >
@@ -620,13 +620,13 @@ Last modified: 2026-12-31 13:41:49 (PST)
 >
 > **Exercise 6 (Rényi divergence of two coins as its order approaches one)**
 >
-> The [Rényi divergence](#def-renyi-divergence) divides by $\alpha - 1$, so it has no value at order $1$. Take the two coins of [Example 10](#exm-renyi-divergence-coins), and use the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
+> The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) of the [Rényi divergence](#def-renyi-divergence) is $\alpha - 1$, so it has no value at order $1$. Take the two coins of [Example 10](#exm-renyi-divergence-coins), and use the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 >
 > Find the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of their Rényi divergence as the order $\alpha$ approaches $1$.
 >
 > > **TIP:**
 > >
-> > Show that the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), at $\alpha = 1$, of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in the definition.
+> > Show that the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), at $\alpha = 1$, of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in the [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition).
 
 > **NOTE:**
 >
@@ -733,7 +733,7 @@ Last modified: 2026-12-31 13:41:49 (PST)
 > \end{aligned}
 > \tag{34}$$
 >
-> The last step is [Theorem: KL divergence of two mass functions](cross-entropy.llms.md#thm-kl-divergence-discrete).
+> The last equality is [Theorem: KL divergence of two mass functions](cross-entropy.llms.md#thm-kl-divergence-discrete).
 
 > **NOTE:**
 >
@@ -756,7 +756,7 @@ Last modified: 2026-12-31 13:41:49 (PST)
 >
 > **Definition 5 (Bregman divergence)**
 >
-> Let $g$ be a [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable), [strictly convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) on a [convex set](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-set) of [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ be two vectors in that set. The **Bregman divergence** of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ that $g$ generates is the height of $g$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ above its [linear approximation](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-linear-approximation-vector) around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ [\[7\]](#ref-banerjee2005clustering), [\[8\]](#ref-wikipedia_bregman_divergence):
+> Let $g$ be a [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable), [strictly convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) on a [convex set](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-set) of [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ be two vectors in that [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set). The **Bregman divergence** of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ that $g$ generates is the height of $g$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ above its [linear approximation](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-linear-approximation-vector) around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ [\[7\]](#ref-banerjee2005clustering), [\[8\]](#ref-wikipedia_bregman_divergence):
 >
 > $${D_{g}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}} \stackrel{\text{def}}{=}{g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} - {g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}} - {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} \nabla g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}
 > \tag{36}$$
@@ -767,7 +767,7 @@ Last modified: 2026-12-31 13:41:49 (PST)
 >
 > **Example 13 (Bregman divergence generated by the square of a number)**
 >
-> Let ${g\mathopen{}\left(x\right)\mathclose{}} = x^2$, a function of one number. Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $y$ is $2y$. The [Bregman divergence](#def-bregman-divergence) of $y = 1$ from $x = 3$ is:
+> Let ${g\mathopen{}\left(x\right)\mathclose{}} = x^2$, a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of one number. Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $y$ is $2y$. The [Bregman divergence](#def-bregman-divergence) of $y = 1$ from $x = 3$ is:
 >
 > $$\begin{aligned}
 > {D_{g}\mathopen{}\left(3, 1\right)\mathclose{}}
@@ -956,13 +956,13 @@ Last modified: 2026-12-31 13:41:49 (PST)
 >
 > For a [mass function](random-variables.llms.md#def-pmf) $p$ with two positive values, let ${g\mathopen{}\left(p\right)\mathclose{}} = p_1 \log p_1 + p_2 \log p_2$, the negative [entropy](entropy.llms.md#def-entropy) of $p$, with the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). Its [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) with respect to $p_k$ is $\log p_k + 1$. Take the two coins of [Example 14](#exm-bregman-divergence-norm-coins).
 >
-> Calculate the [Bregman divergence](#def-bregman-divergence) ${D_{g}\mathopen{}\left(p, q\right)\mathclose{}}$ from its definition.
+> Calculate the [Bregman divergence](#def-bregman-divergence) ${D_{g}\mathopen{}\left(p, q\right)\mathclose{}}$ from its [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition).
 
 > **NOTE:**
 >
 > *Solution 8*.
 >
-> By the definition of the [Bregman divergence](#def-bregman-divergence), we need $g$ and its [gradient](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative) at the coins. At the two coins, $g$ is:
+> By the [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) of the [Bregman divergence](#def-bregman-divergence), we need $g$ and its [gradient](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative) at the coins. At the two coins, $g$ is:
 >
 > $$\begin{aligned}
 > {g\mathopen{}\left(p\right)\mathclose{}}
@@ -1012,7 +1012,7 @@ Last modified: 2026-12-31 13:41:49 (PST)
 
 > **NOTE:**
 >
-> *Proof*. First, $g$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex). The function $u \log u$ of a positive number $u$ has the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $1 / u$, which is positive, so it is strictly convex. Two different [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) differ in some entry $k$, where the [inequality that defines convexity](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) is strict for $p_k \log p_k$, so the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) for the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is strict too.
+> *Proof*. First, $g$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex). The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $u \log u$ of a positive number $u$ has the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $1 / u$, which is positive, so it is strictly convex. Two different [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) differ in some entry $k$, where the [inequality that defines convexity](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) is [strict](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) for $p_k \log p_k$, so the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) for the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is strict too.
 >
 > Second, by the [product rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-product-rule), the [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) of $g$ at $q$ with respect to entry $k$ is $\log q_k + 1$. So:
 >
@@ -1037,13 +1037,13 @@ Last modified: 2026-12-31 13:41:49 (PST)
 > \end{aligned}
 > \tag{47}$$
 >
-> The last step is [Theorem: KL divergence of two mass functions](cross-entropy.llms.md#thm-kl-divergence-discrete).
+> The last equality is [Theorem: KL divergence of two mass functions](cross-entropy.llms.md#thm-kl-divergence-discrete).
 
 > **NOTE:**
 >
 > **Example 15 (KL divergence of two coins as a gap below a curve)**
 >
-> A coin that lands heads with [probability](probability-basics.llms.md#def-probability) $u$ has the negative [entropy](entropy.llms.md#def-entropy) $u \log u + (1 - u) \log (1 - u)$. [Figure 6](#fig-bregman-divergence-kl-coins) draws this function of $u$, with its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at the biased coin of [Example 1](#exm-divergence-kl), $u = 0.9$. At the fair coin, $u = 0.5$, the curve is about $0.511$ above the line. By [Theorem 8](#thm-bregman-divergence-kl), this gap is ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$, the [KL divergence](cross-entropy.llms.md#def-kl-divergence) of the biased coin $q$ from the fair coin $p$, in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat).
+> A coin that lands heads with [probability](probability-basics.llms.md#def-probability) $u$ has the negative [entropy](entropy.llms.md#def-entropy) $u \log u + (1 - u) \log (1 - u)$. [Figure 6](#fig-bregman-divergence-kl-coins) draws this [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $u$, with its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at the biased coin of [Example 1](#exm-divergence-kl), $u = 0.9$. At the fair coin, $u = 0.5$, the curve is about $0.511$ above the line. By [Theorem 8](#thm-bregman-divergence-kl), this gap is ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$, the [KL divergence](cross-entropy.llms.md#def-kl-divergence) of the biased coin $q$ from the fair coin $p$, in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat).
 >
 > Show code
 >
@@ -1104,7 +1104,7 @@ Last modified: 2026-12-31 13:41:49 (PST)
 >
 > *Remark 3* (Families of divergences).
 >
-> The [KL divergence](cross-entropy.llms.md#def-kl-divergence), the [Jensen–Shannon divergence](#def-js-divergence), and the [total variation distance](#def-tv-distance) all belong to one family, the $f$-divergences [\[9\]](#ref-wikipedia_f_divergence). Each $f$-divergence [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean), under $q$, a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) $f$ of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p_k / q_k$, with $f(1) = 0$, and each choice of $f$ gives a different member. Other members include the squared Hellinger distance and the chi-squared [divergence](#def-divergence). The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the Jensen–Shannon divergence is a [metric](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-distance-metric) [\[10\]](#ref-endres2003metric), although the Jensen–Shannon divergence itself is not.
+> The [KL divergence](cross-entropy.llms.md#def-kl-divergence), the [Jensen–Shannon divergence](#def-js-divergence), and the [total variation distance](#def-tv-distance) all belong to one [family](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-indexed-family), the $f$-divergences [\[9\]](#ref-wikipedia_f_divergence). Each $f$-divergence [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean), under $q$, a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) $f$ of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p_k / q_k$, with $f(1) = 0$, and each choice of $f$ gives a different member. Other members include the squared Hellinger distance and the chi-squared [divergence](#def-divergence). The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the Jensen–Shannon divergence is a [metric](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-distance-metric) [\[10\]](#ref-endres2003metric), although the Jensen–Shannon divergence itself is not.
 >
 > Other families of divergences that machine learning uses include the [Rényi divergences](#def-renyi-divergence), which contain the KL divergence as a [limit](#thm-renyi-divergence-limit), and the [Bregman divergences](#def-bregman-divergence), which contain the squared [Euclidean distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance). The [Wasserstein distance](wasserstein-distance.llms.md#def-wasserstein-distance), which the next page defines, is a metric that belongs to none of these families.
 

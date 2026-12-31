@@ -5933,14 +5933,6 @@
   ],
   [
    "pds/divergences#def-tv-distance",
-   "pds/probability-basics#def-event"
-  ],
-  [
-   "pds/divergences#def-tv-distance",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/divergences#def-tv-distance",
    "pds/random-variables#def-pmf"
   ],
   [
@@ -6030,10 +6022,6 @@
   [
    "pds/divergences#thm-tv-distance-metric",
    "lads/linear-algebra-vectors#def-distance-metric"
-  ],
-  [
-   "pds/divergences#thm-tv-distance-metric",
-   "mds/algebra-sums#def-summation"
   ],
   [
    "pds/divergences#thm-tv-distance-metric",
