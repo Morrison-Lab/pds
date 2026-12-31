@@ -62,7 +62,7 @@ where:
 
 - the first [step](#def-step) writes out the entries of $\devn(\vX)$,
 - the second step multiplies the $p \times 1$ [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) by the $1 \times p$ [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), entry by entry,
-- the third step uses the [expectation of a random matrix](expectation.qmd#def-expectation-matrix), which is taken element by element,
+- the third step uses the [expectation of a random matrix](#def-expectation-matrix), which is taken entry by entry,
 - the fourth step uses @def-cov, and
 - the last step uses @def-cov-vec-x.
 

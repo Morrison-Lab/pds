@@ -1,9 +1,16 @@
 :::{#cor-uncorrelated-cor-zero}
 #### Uncorrelated means zero correlation
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables -->
+<!-- check-corollary-sources: allow: it follows directly from the definitions of correlation and of uncorrelated variables -->
 
-If $X$ and $Y$ have finite, positive [variances](#def-variance),
-then $X$ and $Y$ are [uncorrelated](#def-uncorrelated)
-[if and only if](@mcs:def-iff) $\Cor{X,Y} = 0$.
+Let $X$ and $Y$ be two [random variables](#def-random-variable)
+whose [variances](#def-variance) are positive [real numbers](@mcs:def-real-numbers).
+Then $X$ and $Y$ are [uncorrelated](#def-uncorrelated)
+[if and only if](@mcs:def-iff) their [correlation](#def-correlation) $\Cor{X,Y}$ is zero:
+
+$$
+(\Cov{X,Y} = 0) \iff (\Cor{X,Y} = 0)
+$$ {#eq-uncorrelated-cor-zero}
 
 :::
 

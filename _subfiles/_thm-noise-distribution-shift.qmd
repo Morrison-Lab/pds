@@ -16,13 +16,13 @@ $$
 $$ {#eq-noise-shift}
 
 Reading @eq-noise-shift from right to left gives the [converse](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse):
-the outcome's conditional distribution function at $\outvar$ is the noise's at $\outvar - \truemeanf{\predvar}$.
+the outcome's conditional distribution [function](@mcs:def-function) at $\outvar$ is the noise's at $\outvar - \truemeanf{\predvar}$.
 
 :::
 
 ::: proof
 
-Substituting the definition of the [noise](variance-covariance.qmd#rem-conditional-marginal-noise),
+Substituting the [definition](@mcs:def-definition) of the [noise](#rem-conditional-marginal-noise),
 the [event](probability-basics.qmd#def-event) $\{\Noise \le t\}$ is the event $\{\Outvar - \truemeanf{\Predvar} \le t\}$.
 Given $\Predvar = \predvar$,
 $\truemeanf{\Predvar}$ is the constant $\truemeanf{\predvar}$.

@@ -9,7 +9,7 @@ and let $\vX'$ be equally likely to be each of the four points
 
 $$D_2 = \set{(5, 1),\ (0, -1),\ (0, 1),\ (-5, -1)}.$$
 
-Both sets have first coordinates $\set{-5, 0, 0, 5}$
+Both [sets](@mcs:def-set) have first coordinates $\set{-5, 0, 0, 5}$
 and second coordinates $\set{1, -1, 1, -1}$,
 so
 
@@ -56,7 +56,7 @@ $$
 \Varf{\vX'} = \pmat{12.5 & 2.5 \\ 2.5 & 1}.
 $$
 
-Both are symmetric.
+Both are [symmetric](@lads:def-symmetric-matrix).
 @thm-var-lincom with $\va = \tp{(1, 1)}$ and $\va = \tp{(1, -1)}$ gives:
 
 $$

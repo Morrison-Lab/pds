@@ -13,14 +13,14 @@ $$
 $$ {#eq-prediction-error-gap}
 
 Given $\Predvar = \predvar$, the error has [conditional expectation](#def-cond-expectation) $\truemeanf{\predvar} - \predfnf{\predvar}$,
-which is zero for every value $\predvar$ exactly when $\predfn$ is the conditional mean $\truemean$.
+which is zero for every value $\predvar$ [exactly when](@mcs:def-iff) $\predfn$ is the conditional mean $\truemean$.
 
 :::
 
 ::: proof
 
 Start from the right side of @eq-prediction-error-gap.
-Its [noise](variance-covariance.qmd#rem-conditional-marginal-noise) is $\Noise = \Outvar - \truemeanf{\Predvar}$ by definition,
+Its [noise](#rem-conditional-marginal-noise) is $\Noise = \Outvar - \truemeanf{\Predvar}$ by [definition](@mcs:def-definition),
 and each later row <!-- check-term-links: allow: "row" here means a line of an aligned display, not a matrix row --> applies one operation,
 named at its right end:
 
@@ -45,6 +45,6 @@ The [noise](variance-covariance.qmd#rem-conditional-marginal-noise) has expectat
 By [linearity of conditional expectation](#thm-cond-linearity),
 the [expectation of](expectation.qmd#def-expectation) the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the sum of these two expectations,
 which is $\truemeanf{\predvar} - \predfnf{\predvar}$.
-The gap is zero for every $\predvar$ exactly when $\predfnf{\predvar} = \truemeanf{\predvar}$ for every $\predvar$.
+The gap is zero for every $\predvar$ [exactly when](@mcs:def-iff) $\predfnf{\predvar} = \truemeanf{\predvar}$ for every $\predvar$.
 
 :::

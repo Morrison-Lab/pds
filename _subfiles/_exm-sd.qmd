@@ -2,7 +2,7 @@
 #### Precision and standard deviation of a fair coin flip
 
 In @exm-variance-bernoulli, a fair coin flip has $\Var{X} = 1/4$,
-so its precision is
+so its [precision](#def-precision) is
 
 $$
 \begin{aligned}

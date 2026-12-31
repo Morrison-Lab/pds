@@ -17,7 +17,7 @@ and both code tabs below read that file.
 
 Choose one car at random, each with the same [probability](probability-basics.qmd#def-probability), <!-- check-term-links: allow -->
 and let $X$ be its horsepower and $Y$ its miles per gallon.
-Then each [expectation](expectation.qmd#def-expectation) in the definitions of the [variance](#def-variance)
+Then each [expectation](#def-expectation) in the [definitions](@mcs:def-definition) of the [variance](#def-variance)
 and the [covariance](#def-cov) is an average over the cars in the data, <!-- check-term-links: allow -->
 and @def-correlation gives their [correlation](#def-correlation).
 The code below computes each part of the definition directly.

@@ -2,7 +2,7 @@
 #### Correlation
 
 The **correlation** of two [random variables](random-variables.qmd#def-random-variable) $X$ and $Y$
-with finite, positive [variances](#def-variance)
+whose [variances](#def-variance) are positive [real numbers](@mcs:def-real-numbers)
 is their [covariance](#def-cov)
 divided by the product of their [standard deviations](#def-sd):
 

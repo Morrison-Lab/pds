@@ -6,6 +6,6 @@ Let $\noise$ be a [random variable](random-variables.qmd#def-random-variable) wi
 $\Var{\noise} = \varpar$.
 
 Find $\Ep[\noise^2]$ in terms of $\varpar$,
-and say which earlier result you used.
+and say which earlier [result](@mcs:def-result) you used.
 
 :::

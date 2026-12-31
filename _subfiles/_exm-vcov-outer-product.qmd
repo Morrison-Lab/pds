@@ -19,7 +19,7 @@ On every roll, each entry of $\devn(\vX)$ is $\pm 1/2$,
 so both [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of the [outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) $\soprod{\devn(\vX)}$ are $1/4$.
 Its two [off-diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-off-diagonal-entry) are the numbers in the table's last [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column),
 whose [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) over the six rolls is $(4 \cdot 1/4 - 2 \cdot 1/4)/6 = 1/12$.
-Taking the [expectation](expectation.qmd#def-expectation-matrix) element by element:
+Taking the [expectation](#def-expectation-matrix) entry by entry:
 
 $$
 \Expf{\soprod{\devn(\vX)}}

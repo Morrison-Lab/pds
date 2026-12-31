@@ -8,7 +8,7 @@ $$\Var{X}=\E{X^2} - \sqf{\E{X}}$$
 ::: proof
 
 Let $\mean = \E{X}$ be the [population mean](expectation.qmd#def-expectation) of $X$.
-It is a constant, so [linearity of expectation](expectation.qmd#thm-linearity-expectation) applies with $\mean$ as a coefficient:
+It is a constant, so [linearity of expectation](#thm-linearity-expectation) applies with $\mean$ as a [coefficient](@mds:def-polynomial-coefficient):
 
 $$
 \ba

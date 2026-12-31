@@ -3,7 +3,7 @@
 
 Let $X$ take the values $-1$, $0$, and $1$ with [probability](#def-probability) $1/3$ each,
 so $\E{X} = 0$.
-@tbl-cov-signs lists three choices of a second [random variable](#def-random-variable) $Y$.
+@tbl-cov-signs shows three choices of a second [random variable](#def-random-variable) $Y$.
 For each choice it gives the product of the [deviations](#def-deviation) of $X$ and $Y$ at each value of $X$.
 The [covariance](#def-cov) is the average of the three products,
 since the three values of $X$ are equally likely.

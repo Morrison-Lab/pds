@@ -12,7 +12,7 @@ $$\E{\paren{\noise + \Rvar}^2} = \varpar + \Var{\Rvar} + \sqf{\E{\Rvar}}$$
 
 ::: proof
 
-Expanding the square and using
+Expanding the [square](@mds:def-square) and using
 [linearity of expectation](expectation.qmd#thm-linearity-expectation),
 first for the [expectation](expectation.qmd#def-expectation) of a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) and then for a constant factor, <!-- check-term-links: allow -->
 

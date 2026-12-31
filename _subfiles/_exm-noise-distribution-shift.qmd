@@ -6,7 +6,7 @@ Let $\truemeanf{\predvar} = 1 + 2\predvar$,
 and suppose that given $\Predvar = \predvar$
 the [outcome](#def-outcome) $\Outvar$ has the [Gaussian distribution](random-variables.qmd#def-normal) $\ndist{\truemeanf{\predvar}, 1}$.
 By @thm-noise-distribution-shift,
-the [noise](variance-covariance.qmd#rem-conditional-marginal-noise)'s [conditional distribution](joint-conditional.qmd#def-cond-distribution) function at $t$
+the [noise](#rem-conditional-marginal-noise)'s [conditional distribution](#def-cond-distribution) [function](@mcs:def-function) at $t$
 is the outcome's at $\truemeanf{\predvar} + t$,
 which is the [standard Gaussian distribution](random-variables.qmd#def-normal) function at $t$
 for every $\predvar$.
@@ -19,7 +19,7 @@ given $\Predvar = \predvar$,
 because adding the constant $\truemeanf{\predvar}$ moves the mean of a [Gaussian distribution](random-variables.qmd#def-normal)
 and leaves its [variance](variance-covariance.qmd#def-variance) unchanged.
 
-So each assumption implies the other.
+So each assumption [implies](@mcs:def-implies) the other.
 @fig-noise-distribution-shift shows the shift.
 
 ::: {#fig-noise-distribution-shift}

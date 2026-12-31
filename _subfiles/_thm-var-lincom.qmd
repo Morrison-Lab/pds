@@ -2,7 +2,7 @@
 #### Variance of a linear combination
 
 For any vector of [random variables](random-variables.qmd#def-random-variable) $\vX = (\dsn{X})$
-and corresponding vector of constants $\va = (\dsn{a})$,
+and corresponding vector of [constants](@mcs:def-constant) $\va = (\dsn{a})$,
 the [variance](#def-variance) of their [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) is:
 
 $$
