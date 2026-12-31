@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 08:01:16 (PST)
+Last modified: 2026-12-31 08:31:06 (PST)
 
 # 1 Conditioning on a value
 
@@ -24,36 +24,37 @@ Last modified: 2026-12-31 08:01:16 (PST)
 >
 > Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed), and $x$ a value at which the [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $Y$ given $X = x$ is defined. The **conditional expectation** of $Y$ given $X = x$ is the mean of $Y$’s possible values, each weighted by its [probability](probability-basics.llms.md#def-probability) given $X = x$ [\[1\]](#ref-wikipedia_conditional_expectation). It is the [integral of](joint-conditional.llms.md#def-cond-distribution-integral) $y$ against the conditional distribution of $Y$ given $X = x$:
 >
-> $${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} y \, \Pr(Y \in dy \mid X = x) \tag{1}$$
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} y \, {{\Pr\mathopen{}\left(Y \in dy \mid X = x\right)\mathclose{}}} \tag{1}$$
 >
 > The conditional expectation is defined only when this integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
 
 > **NOTE:**
 >
-> **Example 1 (Conditional expectation from real trial and birthweight data)** **Discrete case.** Continuing the [vaccine trial example](joint-conditional.llms.md#exm-cond-pmf), score the vaccine trial’s response levels $\text{small} = 1$, $\text{moderate} = 2$, $\text{large} = 3$. The [conditional PMF](joint-conditional.llms.md#def-cond-pmf) of $Y$ given $X = \text{placebo}$, from the [vaccine trial example](joint-conditional.llms.md#exm-cond-pmf), is:
+> **Example 1 (Conditional expectation from real trial and birthweight data)** **Discrete case.** Continuing the [vaccine trial example](joint-conditional.llms.md#exm-cond-pmf), score the vaccine trial’s response levels $\text{small} = 1$, $\text{moderate} = 2$, $\text{large} = 3$. The [conditional PMF](joint-conditional.llms.md#def-cond-pmf) of $Y$ given $X = \text{placebo}$ is:
 >
 > $$\begin{aligned}
-> \mathbb{P}(Y = \text{small} \mid X = \text{placebo}) &= \tfrac{25}{38}
+> {{\mathbb{P}\mathopen{}\left(Y = \text{small} \mid X = \text{placebo}\right)\mathclose{}}} &= \tfrac{25}{38}
 > \\
-> \mathbb{P}(Y = \text{moderate} \mid X = \text{placebo}) &= \tfrac{8}{38}
+> {{\mathbb{P}\mathopen{}\left(Y = \text{moderate} \mid X = \text{placebo}\right)\mathclose{}}} &= \tfrac{8}{38}
 > \\
-> \mathbb{P}(Y = \text{large} \mid X = \text{placebo}) &= \tfrac{5}{38}
-> \end{aligned}$$
+> {{\mathbb{P}\mathopen{}\left(Y = \text{large} \mid X = \text{placebo}\right)\mathclose{}}} &= \tfrac{5}{38}
+> \end{aligned}
+> \tag{2}$$
 >
 > The conditional PMF is a [conditional density](joint-conditional.llms.md#def-cond-density) with respect to [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure), and an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) against counting measure is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), so [Definition 1](#def-cond-expectation) and [the integral against the conditional density](joint-conditional.llms.md#thm-cond-distribution-integral) give:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[Y \mid X = \text{placebo}\right]\mathclose{}}
-> &= 1 \cdot\tfrac{25}{38}
+> &{{\mathbb{E}\mathopen{}\left[Y \mid X = \text{placebo}\right]\mathclose{}}}
+> \\&= 1 \cdot\tfrac{25}{38}
 > + 2 \cdot\tfrac{8}{38}
 > + 3 \cdot\tfrac{5}{38}
-> && \text{(conditional expectation as a sum against the conditional PMF)}
+> && \text{(sum against the conditional PMF)}
 > \\&= \frac{56}{38}
 > && \text{(common denominator)}
 > \\&\approx 1.47
 > && \text{(divide)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{3}$$
 >
 > [Figure 1](#fig-cond-expectation-vaccine) marks the [conditional expectation](#def-cond-expectation) on the conditional PMF.
 >
@@ -88,13 +89,13 @@ Last modified: 2026-12-31 08:01:16 (PST)
 > **Continuous case.** Continuing the [birthweight example](joint-conditional.llms.md#exm-cond-pdf), $Y \mid X = 40 \sim {\operatorname{N}\mathopen{}\left(3136.15,\, 188.37^2\right)\mathclose{}}$. The mean of a normal distribution is its location parameter (Casella and Berger [\[2\]](#ref-CaseBerg01)), so integrating $y$ against this conditional density, as [the integral against the conditional density](joint-conditional.llms.md#thm-cond-distribution-integral) allows with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), gives:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[Y \mid X = 40\right]\mathclose{}}
-> &= \int_{-\infty}^{\infty} y \cdot\mathbb{p}(Y=y \mid X=40)\,dy
-> && \text{(conditional expectation as an integral against the conditional PDF)}
+> &{{\mathbb{E}\mathopen{}\left[Y \mid X = 40\right]\mathclose{}}}
+> \\&= \int_{-\infty}^{\infty} y \cdot{{\mathbb{p}\mathopen{}\left(Y=y \mid X=40\right)\mathclose{}}}\,dy
+> && \text{(integral against the conditional PDF)}
 > \\&= 3136.15 \text{ g}
-> && \text{(the mean of a normal distribution is its location parameter)}
+> && \text{(location parameter)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 >
 > matching the fitted regression line’s prediction at $x=40$ weeks exactly, as expected since the conditional mean of a bivariate normal *is* the linear regression of $Y$ on $X$.
 >
@@ -135,7 +136,7 @@ Last modified: 2026-12-31 08:01:16 (PST)
 > Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv) and $Y$ a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) $\mathbb{p}(X = x,\, Y = y)$. For each value $x$ with $\mathbb{P}(X = x) > 0$, the **[conditional density](joint-conditional.llms.md#def-cond-density)** of $Y$ given $X = x$ is:
 >
 > $$\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{P}(X = x)}.
-> \tag{4}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
@@ -144,13 +145,13 @@ Last modified: 2026-12-31 08:01:16 (PST)
 > $$\begin{aligned}
 > \mathbb{p}(Y = y \mid X = 1)
 > &= \frac{\mathbb{p}(X = 1,\, Y = y)}{\mathbb{P}(X = 1)}
-> && \text{(}\href{#eq-def-cond-mixed}{\text{Equation~4}}\text{)}
+> && \text{(}\href{#eq-def-cond-mixed}{\text{Equation~5}}\text{)}
 > \\&= \frac{1/4}{1/2}
 > && \text{(substitute)}
 > \\&= \frac{1}{2}
 > && \text{(divide)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{6}$$
 >
 > So, given $X = 1$, the waiting time is [uniform](random-variables.llms.md#def-uniform) on $\mathopen{}\left[0, 2\right]\mathclose{}$. In the same way, given $X = 0$, the waiting time is uniform on $\mathopen{}\left[0, 1\right]\mathclose{}$. [Figure 3](#fig-cond-mixed-density) draws both [densities](random-variables.llms.md#def-pdf).
 >
@@ -189,7 +190,7 @@ Last modified: 2026-12-31 08:01:16 (PST)
 > Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) and $Y$ a [discrete random variable](random-variables.llms.md#def-discrete-rv). Let $\mathbb{p}(X = x,\, Y = y)$ be their [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass). For each fixed $y$, it is a [probability density](random-variables.llms.md#def-pdf) in $x$. For each value $x$ with $\mathbb{p}(X = x) > 0$, the **[conditional probability mass function](joint-conditional.llms.md#def-cond-density)** of $Y$ given $X = x$ is:
 >
 > $$\mathbb{P}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)}.
-> \tag{6}$$
+> \tag{7}$$
 >
 > Here $\mathbb{p}(X = x) = \sum_{y \in \mathcal{R}(Y)} \mathbb{p}(X = x,\, Y = y)$ is a [density](random-variables.llms.md#def-pdf) of $X$.
 
@@ -198,28 +199,28 @@ Last modified: 2026-12-31 08:01:16 (PST)
 > **Example 3 (The probability of a coin flip given a waiting time)** Take the coin flip $X$ and the waiting time $Y$ from [the joint density-mass example](joint-conditional.llms.md#exm-joint-density-mass), where $\mathbb{p}(X = 0,\, Y = y) = 1/2$ for $y \in \mathopen{}\left[0, 1\right]\mathclose{}$ and $\mathbb{p}(X = 1,\, Y = y) = 1/4$ for $y \in \mathopen{}\left[0, 2\right]\mathclose{}$. The given variable is the waiting time $Y$, so $X$ and $Y$ exchange the roles that they have in [Definition 3](#def-cond-mixed-pmf). The [density](random-variables.llms.md#def-pdf) of $Y$ at $1/2$ is:
 >
 > $$\begin{aligned}
-> {\mathbb{p}\mathopen{}\left(Y = \tfrac{1}{2}\right)\mathclose{}}
-> &= {\mathbb{p}\mathopen{}\left(X = 0,\, Y = \tfrac{1}{2}\right)\mathclose{}} + {\mathbb{p}\mathopen{}\left(X = 1,\, Y = \tfrac{1}{2}\right)\mathclose{}}
+> &{\mathbb{p}\mathopen{}\left(Y = \tfrac{1}{2}\right)\mathclose{}}
+> \\&= {\mathbb{p}\mathopen{}\left(X = 0,\, Y = \tfrac{1}{2}\right)\mathclose{}} + {\mathbb{p}\mathopen{}\left(X = 1,\, Y = \tfrac{1}{2}\right)\mathclose{}}
 > && \text{(sum over the values of } X \text{)}
 > \\&= \tfrac{1}{2} + \tfrac{1}{4}
 > && \text{(substitute)}
 > \\&= \tfrac{3}{4}
 > && \text{(add)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{8}$$
 >
 > The [conditional mass function](#def-cond-mixed-pmf) then gives the [probability](probability-basics.llms.md#def-probability) that the flip is $1$:
 >
 > $$\begin{aligned}
 > {\mathbb{P}\mathopen{}\left(X = 1 \mid Y = \tfrac{1}{2}\right)\mathclose{}}
 > &= \frac{{\mathbb{p}\mathopen{}\left(X = 1,\, Y = \tfrac{1}{2}\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(Y = \tfrac{1}{2}\right)\mathclose{}}}
-> && \text{(}\href{#eq-def-cond-mixed-pmf}{\text{Equation~6}}\text{)}
+> && \text{(}\href{#eq-def-cond-mixed-pmf}{\text{Equation~7}}\text{)}
 > \\&= \frac{1/4}{3/4}
-> && \text{(substitute, with }\href{#eq-exm-cond-mixed-pmf-density}{\text{Equation~7}}\text{)}
+> && \text{(substitute, with }\href{#eq-exm-cond-mixed-pmf-density}{\text{Equation~8}}\text{)}
 > \\&= \frac{1}{3}
 > && \text{(divide)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{9}$$
 >
 > [Figure 4](#fig-cond-mixed-pmf) shows this probability for every waiting time. Only the flip $X = 1$ allows a waiting time above $1$, so the probability is $1$ there.
 >
@@ -266,17 +267,17 @@ Last modified: 2026-12-31 08:01:16 (PST)
 >
 > **Discrete** $Y$. The [conditional expectation](#def-cond-expectation) of $Y$ given $X = x$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the values of $Y$, each weighted by its conditional PMF:
 >
-> $${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} = \sum_{y \in \mathcal{R}(Y)} y \cdot\mathbb{P}(Y = y \mid X = x) \tag{9}$$
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}} = \sum_{y \in \mathcal{R}(Y)} y \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}} \tag{10}$$
 >
 > **Continuous** $Y$. The conditional expectation of $Y$ given $X = x$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of the values of $Y$, each weighted by its [conditional PDF](joint-conditional.llms.md#def-cond-pdf):
 >
-> $${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}} = \int_{\mathcal{R}(Y)} y \cdot\mathbb{p}(Y = y \mid X = x)\,dy \tag{10}$$
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}} = \int_{\mathcal{R}(Y)} y \cdot{{\mathbb{p}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}\,dy \tag{11}$$
 >
 > In each case, the conditional expectation is defined exactly when the sum or integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
 
 > **NOTE:**
 >
-> *Proof*. Take [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) for $X$ or $Y$ when it is [discrete](random-variables.llms.md#def-discrete-rv), and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) when it is [continuous](random-variables.llms.md#def-continuous-rv). The [joint PMF](joint-conditional.llms.md#def-joint-pmf), [joint PDF](joint-conditional.llms.md#def-joint-pdf) or [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) of $X$ and $Y$ is then a [density](random-variables.llms.md#def-density-measure) of their [joint distribution](joint-conditional.llms.md#def-joint-distribution) with respect to the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure), and its [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $y$ is $\mathbb{P}(X = x)$ or $\mathbb{p}(X = x)$. So the [conditional PMF](joint-conditional.llms.md#def-cond-pmf) or [PDF](joint-conditional.llms.md#def-cond-pdf) of $Y$ given $X = x$ is its [conditional density](joint-conditional.llms.md#def-cond-density). With $g(y) = y$, [the integral against the conditional density](joint-conditional.llms.md#thm-cond-distribution-integral) turns [Equation 1](#eq-cond-expectation) into an integral of $y$ times that conditional density, and one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does. That integral is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) against counting measure, which gives [Equation 9](#eq-cond-expectation-discrete), and an ordinary integral against Lebesgue measure, which gives [Equation 10](#eq-cond-expectation-continuous).
+> *Proof*. Take [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) for $X$ or $Y$ when it is [discrete](random-variables.llms.md#def-discrete-rv), and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) when it is [continuous](random-variables.llms.md#def-continuous-rv). The [joint PMF](joint-conditional.llms.md#def-joint-pmf), [joint PDF](joint-conditional.llms.md#def-joint-pdf) or [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) of $X$ and $Y$ is then a [density](random-variables.llms.md#def-density-measure) of their [joint distribution](joint-conditional.llms.md#def-joint-distribution) with respect to the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure), and its [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $y$ is ${\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}}$ or ${\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}$. So the [conditional PMF](joint-conditional.llms.md#def-cond-pmf) or [PDF](joint-conditional.llms.md#def-cond-pdf) of $Y$ given $X = x$ is its [conditional density](joint-conditional.llms.md#def-cond-density). With $g(y) = y$, [the integral against the conditional density](joint-conditional.llms.md#thm-cond-distribution-integral) turns [Equation 1](#eq-cond-expectation) into an integral of $y$ times that conditional density, and one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does. That integral is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) against counting measure, which gives [Equation 10](#eq-cond-expectation-discrete), and an ordinary integral against Lebesgue measure, which gives [Equation 11](#eq-cond-expectation-continuous).
 
 > **NOTE:**
 >
@@ -311,14 +312,23 @@ Last modified: 2026-12-31 08:01:16 (PST)
 > |  H-O  | 11  | 3.945 | 0.7776 |
 > |   C   | 12  | 2.783 | 0.4086 |
 >
-> Modeling phosphate as approximately normal within each group, with parameters set equal to each group’s sample mean and SD, and $\mathbb{P}(X = \text{H-O}) = 11/23$:
+> Modeling phosphate as approximately normal within each group, with parameters set equal to each group’s sample mean and SD, and ${\mathbb{P}\mathopen{}\left(X = \text{H-O}\right)\mathclose{}} = 11/23$:
 >
-> $$Y \mid X = \text{H-O} \sim {\operatorname{N}\mathopen{}\left(3.95,\, 0.78^2\right)\mathclose{}}$$ $$Y \mid X = \text{C} \sim {\operatorname{N}\mathopen{}\left(2.78,\, 0.41^2\right)\mathclose{}}$$
+> $$\begin{aligned}
+> Y \mid X = \text{H-O} &\sim {\operatorname{N}\mathopen{}\left(3.95,\, 0.78^2\right)\mathclose{}}
+> \\
+> Y \mid X = \text{C} &\sim {\operatorname{N}\mathopen{}\left(2.78,\, 0.41^2\right)\mathclose{}}
+> \end{aligned}
+> \tag{12}$$
 >
-> By the continuous case of [Corollary 1](#cor-cond-expectation-pmf-pdf), since the mean of a [Gaussian distribution](random-variables.llms.md#def-normal) is its location parameter:
+> The mean of a [Gaussian distribution](random-variables.llms.md#def-normal) is its location parameter, so [Equation 11](#eq-cond-expectation-continuous) gives:
 >
-> $${\mathbb{E}\mathopen{}\left[Y \mid X = \text{H-O}\right]\mathclose{}} = 3.95 \text{ mg/dL}, \qquad
->   {\mathbb{E}\mathopen{}\left[Y \mid X = \text{C}\right]\mathclose{}} = 2.78 \text{ mg/dL}$$
+> $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[Y \mid X = \text{H-O}\right]\mathclose{}}} &= 3.95 \text{ mg/dL}
+> \\
+> {{\mathbb{E}\mathopen{}\left[Y \mid X = \text{C}\right]\mathclose{}}} &= 2.78 \text{ mg/dL}
+> \end{aligned}
+> \tag{13}$$
 >
 > [Figure 5](#fig-cond-mixed-phosphate) marks each mean on its [conditional density](joint-conditional.llms.md#def-cond-density).
 >
@@ -391,19 +401,20 @@ Last modified: 2026-12-31 08:01:16 (PST)
 >
 > Modeling ${{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}}$ with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression):
 >
-> $$\operatorname{logit}{{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}} = 2.4040 - 0.3235\, x \tag{11}$$
+> $$\operatorname{logit}{{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}} = 2.4040 - 0.3235\, x \tag{14}$$
 >
 > By the [discrete](random-variables.llms.md#def-discrete-rv) case of [Corollary 1](#cor-cond-expectation-pmf-pdf), since $Y$ given $X= x$ is [Bernoulli](random-variables.llms.md#def-bernoulli):
 >
 > $$\begin{aligned}
-> {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}} &= 0 \cdot{{\Pr\mathopen{}\left(Y= 0 \mid X= x\right)\mathclose{}}} + 1 \cdot{{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}}
-> && \text{(conditional expectation of a discrete } Y\text{)}
+> &{{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}
+> \\&= 0 \cdot{{\Pr\mathopen{}\left(Y= 0 \mid X= x\right)\mathclose{}}} + 1 \cdot{{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}}
+> && \text{(definition)}
 > \\&= {{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}}
 > && \text{(simplify)}
 > \\&= \frac{1}{1 + \text{e}^{-(2.4040 - 0.3235\, x)}}
 > && \text{(invert the logit)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{15}$$
 >
 > Show code
 >
@@ -471,7 +482,7 @@ Last modified: 2026-12-31 08:01:16 (PST)
 > The **conditional expectation function** of $Y$ given $X$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\mu_{Y \mid X}$ whose value at each $x$ is the [conditional expectation of](#def-cond-expectation) $Y$ given $X = x$ [\[1\]](#ref-wikipedia_conditional_expectation):
 >
 > $${\mu_{Y \mid X}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}.
-> \tag{13}$$
+> \tag{16}$$
 
 > **NOTE:**
 >
@@ -481,12 +492,12 @@ Last modified: 2026-12-31 08:01:16 (PST)
 > {\mu_{Y \mid X}\mathopen{}\left(x\right)\mathclose{}} &= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
 > \\&= -1484.9846 + 115.5283\, x
 > \end{aligned}
-> \tag{14}$$
+> \tag{17}$$
 >
 > which is exactly the fitted regression line (the general algebraic identity $\mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X) = \mathopen{}\left(\mu_Y - \rho\frac{\sigma_Y}{\sigma_X}\mu_X\right)\mathclose{} + \rho\frac{\sigma_Y}{\sigma_X}x$ is what makes the bivariate-normal conditional mean linear in $x$). As a check, evaluating at $x = 40$ recovers [Example 1](#exm-cond-expectation)’s result:
 >
 > $${\mu_{Y \mid X}\mathopen{}\left(40\right)\mathclose{}} = -1484.9846 + 115.5283 \times 40 = 3136.15 \text{ g}
-> \tag{15}$$
+> \tag{18}$$
 >
 > [Figure 7](#fig-cond-expectation-function) plots this [conditional expectation function](#def-cond-expectation-function) over the data.
 >
@@ -521,7 +532,7 @@ Last modified: 2026-12-31 08:01:16 (PST)
 > **Example 7 (The mean fuel economy of each model year)** Pick one of the models of the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example [at random](probability-basics.llms.md#def-random-choice). Let $X$ be its model year, and let $Y$ be its fuel economy in miles per gallon. Let $x_i$ and $y_i$ be the model year and the fuel economy of model $i$, and let $n_x$ be the number of models of year $x$. Given $X = x$, each of those models has [conditional probability](probability-basics.llms.md#def-conditional-prob) $1/n_x$. So the [integral against the conditional distribution](joint-conditional.llms.md#def-cond-distribution-integral) in [Equation 1](#eq-cond-expectation) is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of their fuel economies:
 >
 > $${\mu_{Y \mid X}\mathopen{}\left(x\right)\mathclose{}} = \frac{1}{n_x} \sum_{i : x_i = x} y_i
-> \tag{16}$$
+> \tag{19}$$
 >
 > The code computes this average for each year:
 >
@@ -653,14 +664,14 @@ Last modified: 2026-12-31 08:01:16 (PST)
 > **Definition 5 (Conditional expectation of** $Y$ given $X$) The **conditional expectation of** $Y$ given $X$ is the [random variable](random-variables.llms.md#def-random-variable) obtained by evaluating the [conditional expectation function](#def-cond-expectation-function) $\mu_{Y \mid X}$ at $X$ [\[1\]](#ref-wikipedia_conditional_expectation). ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) this random variable:
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \stackrel{\text{def}}{=}{\mu_{Y \mid X}\mathopen{}\left(X\right)\mathclose{}}.
-> \tag{17}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
 > **Example 8 (The conditional expectation of birthweight given gestational age)** Evaluating the [conditional expectation function](#def-cond-expectation-function) of [Example 6](#exm-cond-expectation-function) at the gestational age $X$ gives the [conditional expectation of birthweight given gestational age](#def-cond-expectation-rv):
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} = -1484.9846 + 115.5283\, X,
-> \tag{18}$$
+> \tag{21}$$
 >
 > a [random variable](random-variables.llms.md#def-random-variable) whose value depends on which baby’s gestational age we observe. At the 24 observed gestational ages, its [realizations](random-variables.llms.md#def-realization) run from 2559 g to 3367 g, while the observed birthweights run from 2412 g to 3473 g. [Figure 9](#fig-cond-expectation-rv) plots both.
 >
@@ -711,201 +722,252 @@ Last modified: 2026-12-31 08:01:16 (PST)
 >
 > Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed), $h$ a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), and $x$ a value at which the [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $Y$ given $X = x$ is defined. The **conditional expectation** of $h(X, Y)$ given $X = x$ is the [integral of](joint-conditional.llms.md#def-cond-distribution-integral) $h(x, y)$ against the conditional distribution of $Y$ given $X = x$:
 >
-> $${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} h(x, y) \, \Pr(Y \in dy \mid X = x) \tag{19}$$
+> $${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}} \stackrel{\text{def}}{=}\int_{\mathcal{R}(Y)} h(x, y) \, {{\Pr\mathopen{}\left(Y \in dy \mid X = x\right)\mathclose{}}} \tag{22}$$
 >
-> when this integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable). Evaluating this function of $x$ at $X$ gives the random variable ${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}$.
+> when this integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable). Evaluating this function of $x$ at $X$ gives the [random variable](random-variables.llms.md#def-random-variable) ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}}$.
 
 > **NOTE:**
 >
 > **Example 9 (The second flip, given the first)**
 >
-> In the [joint PMF of two coin flips](joint-conditional.llms.md#exm-joint-pmf), write $X$ for the first flip and $Y$ for the total number of heads. Given $X = 1$, $Y$ is $1$ or $2$ with conditional probability $1/2$ each, and $Y - X$ is the second flip. With $h(x, y) = (y - x)^2$, [Definition 6](#def-cond-expectation-general) and [the integral against the conditional density](joint-conditional.llms.md#thm-cond-distribution-integral), with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure), under which an integral is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), give:
+> In the [joint PMF of two coin flips](joint-conditional.llms.md#exm-joint-pmf), let $X$ be the first flip and $Y$ the total number of heads. Given $X = 1$, $Y$ is $1$ or $2$ with [conditional probability](probability-basics.llms.md#def-conditional-prob) $1/2$ each, and $Y - X$ is the second flip. With $h(x, y) = (y - x)^2$, [Definition 6](#def-cond-expectation-general) and [the integral against the conditional density](joint-conditional.llms.md#thm-cond-distribution-integral), with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure), under which an integral is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), give:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[(Y - X)^2 \mid X = 1\right]\mathclose{}}
-> &= (1 - 1)^2 \cdot\tfrac{1}{2} + (2 - 1)^2 \cdot\tfrac{1}{2}
-> && \text{(conditional expectation of a function, as a sum, with } x = 1 \text{)} \\
+> &{{\mathbb{E}\mathopen{}\left[(Y - X)^2 \mid X = 1\right]\mathclose{}}}
+> \\&= (1 - 1)^2 \cdot\tfrac{1}{2} + (2 - 1)^2 \cdot\tfrac{1}{2}
+> && \text{(sum over the values of } Y \text{)} \\
 > &= 0 + \tfrac{1}{2}
 > && \text{(evaluate each term)} \\
 > &= \tfrac{1}{2}
 > && \text{(add)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{23}$$
 
 > **NOTE:**
 >
-> **Corollary 2 (With** $h(x, y) = y$, the general definition gives ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$) For jointly distributed $X$ and $Y$ and $h(x, y) = y$, [Definition 6](#def-cond-expectation-general) gives the conditional expectation of $Y$ given $X = x$ from [Definition 1](#def-cond-expectation):
+> **Corollary 2 (The conditional expectation of** $h(X, Y)$ is ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$ when $h(x, y) = y$)
 >
-> $${\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$$
+> Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed), and let $h(x, y) = y$. Then the [conditional expectation of the function](#def-cond-expectation-general) $h(X, Y)$ given $X = x$ is the [conditional expectation of](#def-cond-expectation) $Y$ given $X = x$:
+>
+> $${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}
+> \tag{24}$$
 
 > **NOTE:**
 >
 > *Proof*. $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
-> &= \int_{\mathcal{R}(Y)} h(x, y) \, \Pr(Y \in dy \mid X = x)
+> &{{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}
+> \\&= \int_{\mathcal{R}(Y)} h(x, y) \, {{\Pr\mathopen{}\left(Y \in dy \mid X = x\right)\mathclose{}}}
 > && \text{(conditional expectation of a function)} \\
-> &= \int_{\mathcal{R}(Y)} y \, \Pr(Y \in dy \mid X = x)
+> &= \int_{\mathcal{R}(Y)} y \, {{\Pr\mathopen{}\left(Y \in dy \mid X = x\right)\mathclose{}}}
 > && \text{(} h(x, y) = y \text{)} \\
-> &= {\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}
+> &= {{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}
 > && \text{(conditional expectation)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{25}$$
 
 # 4 Properties of conditional expectation
 
 > **NOTE:**
 >
-> **Theorem 1 (Conditional LOTUS, discrete case)** Let $X$ and $Y$ be jointly distributed discrete random variables, $h$ a function of two arguments, $W \stackrel{\text{def}}{=}h(X, Y)$, and $x$ a value that $X$ takes with positive [probability](probability-basics.llms.md#def-probability), that is, $\mathbb{P}(X = x) > 0$. Then $W$ is [discrete](random-variables.llms.md#def-discrete-rv), that is, the [range of](random-variables.llms.md#def-range) $W$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set):
+> **Theorem 1 (Conditional LOTUS, discrete case)** Let $X$ and $Y$ be jointly distributed discrete random variables, $h$ a function of two arguments, $W \stackrel{\text{def}}{=}h(X, Y)$, and $x$ a value that $X$ takes with positive [probability](probability-basics.llms.md#def-probability), that is, ${\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}} > 0$. Then $W$ is [discrete](random-variables.llms.md#def-discrete-rv), that is, the [range of](random-variables.llms.md#def-range) $W$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set):
 >
 > $${\mathopen{}\left|\mathcal{R}(W)\right|\mathclose{}} \le {\mathopen{}\left|{\mathbb{Z}_{> 0}}\right|\mathclose{}}
-> \tag{22}$$
+> \tag{26}$$
 >
 > The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) for ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ in the discrete case of [Corollary 1](#cor-cond-expectation-pmf-pdf) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the sum for ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ that [Definition 6](#def-cond-expectation-general) gives, with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) for $Y$, converges absolutely:
 >
-> $$\sum_{w \in \mathcal{R}(W)} \mathopen{}\left|w\right|\mathclose{} \cdot\mathbb{P}(W = w \mid X = x) < \infty
+> $$\sum_{w \in \mathcal{R}(W)} \mathopen{}\left|w\right|\mathclose{} \cdot{{\mathbb{P}\mathopen{}\left(W = w \mid X = x\right)\mathclose{}}} < \infty
 > \iff
-> \sum_{y \in \mathcal{R}(Y)} \mathopen{}\left|h(x, y)\right|\mathclose{} \cdot\mathbb{P}(Y = y \mid X = x) < \infty
-> \tag{23}$$
+> \sum_{y \in \mathcal{R}(Y)} \mathopen{}\left|h(x, y)\right|\mathclose{} \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}} < \infty
+> \tag{27}$$
 >
 > When both sums [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ from [Definition 6](#def-cond-expectation-general) equals ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ from [Definition 1](#def-cond-expectation):
 >
-> $$\sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
-> = \sum_{w \in \mathcal{R}(W)} w \cdot\mathbb{P}(W = w \mid X = x)
-> \tag{24}$$
+> $$\sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
+> = \sum_{w \in \mathcal{R}(W)} w \cdot{{\mathbb{P}\mathopen{}\left(W = w \mid X = x\right)\mathclose{}}}
+> \tag{28}$$
 
 > **NOTE:**
 >
 > *Proof*. $W$ is discrete because its range is contained in ${\mathopen{}\left\{h(u, y) : u \in \mathcal{R}(X),\, y \in \mathcal{R}(Y)\right\}\mathclose{}}$, which is countable. For each $w \in \mathcal{R}(W)$, the event ${\mathopen{}\left\{X = x,\, W = w\right\}\mathclose{}}$ is the disjoint union of the events ${\mathopen{}\left\{X = x,\, Y = y\right\}\mathclose{}}$ over the values $y \in \mathcal{R}(Y)$ with $h(x, y) = w$, so:
 >
 > $$\begin{aligned}
-> \mathbb{P}(W = w \mid X = x)
-> &= \frac{\mathbb{P}(X = x,\, W = w)}{\mathbb{P}(X = x)}
+> &{{\mathbb{P}\mathopen{}\left(W = w \mid X = x\right)\mathclose{}}}
+> \\&= \frac{{\mathbb{P}\mathopen{}\left(X = x,\, W = w\right)\mathclose{}}}{{\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}}}
 > && \text{(conditional PMF of } W \text{)} \\
-> &= \frac{1}{\mathbb{P}(X = x)} \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} \mathbb{P}(X = x,\, Y = y)
-> && \text{(countable additivity over the disjoint events } {\mathopen{}\left\{X = x,\, Y = y\right\}\mathclose{}} \text{)} \\
-> &= \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} \mathbb{P}(Y = y \mid X = x)
-> && \text{(divide each term; conditional PMF of } Y \text{)}
-> \end{aligned}$$
+> &= \frac{1}{{\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}}} \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} {\mathbb{P}\mathopen{}\left(X = x,\, Y = y\right)\mathclose{}}
+> && \text{(countable additivity)} \\
+> &= \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} {{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
+> && \text{(conditional PMF of } Y \text{)}
+> \end{aligned}
+> \tag{29}$$
 >
-> Every $y \in \mathcal{R}(Y)$ with $\mathbb{P}(Y = y \mid X = x) > 0$ has $h(x, y) \in \mathcal{R}(W)$, because some outcome has $X = x$ and $Y = y$, and $W = h(x, y)$ there; the other values of $y$ contribute terms equal to $0$. So the groups ${\mathopen{}\left\{y \in \mathcal{R}(Y) : h(x, y) = w\right\}\mathclose{}}$, over $w \in \mathcal{R}(W)$, contain every $y$ with a non-zero term, each exactly once:
+> Take a value $y$ of $Y$ whose [conditional PMF](joint-conditional.llms.md#def-cond-pmf) is positive. Some [outcome](probability-basics.llms.md#def-experiment-outcome) gives $(X, Y) = (x, y)$, so $h(x, y)$ is a value of $W$. The other values of $y$ contribute terms equal to $0$. The groups ${\mathopen{}\left\{y \in \mathcal{R}(Y) : h(x, y) = w\right\}\mathclose{}}$, over $w \in \mathcal{R}(W)$, therefore contain every $y$ with a non-zero term, each exactly once:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}
-> &= \sum_{w \in \mathcal{R}(W)} w \cdot\mathbb{P}(W = w \mid X = x)
-> && \text{(conditional expectation of a discrete } W \text{)} \\
-> &= \sum_{w \in \mathcal{R}(W)} w \cdot\sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} \mathbb{P}(Y = y \mid X = x)
-> && \text{(the display above)} \\
-> &= \sum_{w \in \mathcal{R}(W)} \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} w \cdot\mathbb{P}(Y = y \mid X = x)
-> && \text{(distribute } w \text{ into the inner sum)} \\
-> &= \sum_{w \in \mathcal{R}(W)} \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
-> && \text{(} w = h(x, y) \text{ for every term of the inner sum)} \\
-> &= \sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
-> && \text{(the groups contain every non-zero term once)} \\
-> &= {\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
-> && \text{(conditional expectation of a function, as a sum against counting measure)}
+> &{{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}
+> \\&= \sum_{w \in \mathcal{R}(W)} w \cdot{{\mathbb{P}\mathopen{}\left(W = w \mid X = x\right)\mathclose{}}}
+> && \text{(definition)} \\
+> &= \sum_{w \in \mathcal{R}(W)} w \cdot\sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} {{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
+> && \text{(}\href{#eq-cond-lotus-pmf}{\text{Equation~29}}\text{)} \\
+> &= \sum_{w \in \mathcal{R}(W)} \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} w \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
+> && \text{(distribute } w \text{)} \\
+> &= \sum_{w \in \mathcal{R}(W)} \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} h(x, y) \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
+> && \text{(} w = h(x, y) \text{ in each term)} \\
+> &= \sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
+> && \text{(each term is in one group)} \\
+> &= {{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}
+> && \text{(sum against counting measure)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{30}$$
 >
 > The same steps with $\mathopen{}\left|w\right|\mathclose{}$ and $\mathopen{}\left|h(x, y)\right|\mathclose{}$ in place of $w$ and $h(x, y)$ regroup a sum of non-negative terms, which is valid whether or not it converges, so one sum converges absolutely exactly when the other does, and then the regrouping above is valid too.
 
 > **NOTE:**
 >
-> *Remark*. [Definition 6](#def-cond-expectation-general) is the conditional version of [LOTUS](expectation.llms.md#thm-lotus): for discrete $X$, it is LOTUS applied under the probability measure $\Pr(\cdot \mid X = x)$, and by [Theorem 1](#thm-cond-lotus), results about ${\mathbb{E}\mathopen{}\left[W \mid X\right]\mathclose{}}$ apply to it. $Y$ can also be a pair $(Y, Z)$, with the sum or integral taken over both.
+> *Remark*. [Definition 6](#def-cond-expectation-general) extends [LOTUS](expectation.llms.md#thm-lotus) to [conditional probabilities](probability-basics.llms.md#def-conditional-prob) given $X = x$. For [discrete](random-variables.llms.md#def-discrete-rv) $X$, it is LOTUS applied under the [probability measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-probability-measure) ${{\Pr\mathopen{}\left(\cdot \mid X = x\right)\mathclose{}}}$. When $X$ and $Y$ are both discrete, let $W = h(X, Y)$. As [Theorem 1](#thm-cond-lotus) shows, ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ then equals ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$, so each [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) about ${{\mathbb{E}\mathopen{}\left[W \mid X\right]\mathclose{}}}$ applies to ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}}$. $Y$ can also be a pair $(Y, Z)$, with the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) or [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) taken over both.
 
 > **NOTE:**
 >
-> **Theorem 2 (Linearity of conditional expectation)** For jointly distributed $X$ and $Y$, functions $h_1$ and $h_2$ whose conditional expectations given $X = x$ are defined, and constants $a$ and $b$:
->
-> $${\mathbb{E}\mathopen{}\left[a h_1(X, Y) + b h_2(X, Y) \mid X = x\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X = x\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X = x\right]\mathclose{}}$$
->
-> Evaluating both sides at $X$ gives ${\mathbb{E}\mathopen{}\left[a h_1(X, Y) + b h_2(X, Y) \mid X\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X\right]\mathclose{}}$.
-
-> **NOTE:**
->
-> *Proof*. For discrete $Y$:
+> **Theorem 2 (Conditional expectation is linear)** Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed), and let $a$ and $b$ be [constants](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant). Let $h_1$ and $h_2$ be [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) whose [conditional expectations](#def-cond-expectation-general) given $X = x$ are defined. Then the conditional expectation ${{\mathbb{E}\mathopen{}\left[\cdot \mid X = x\right]\mathclose{}}}$ of a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the two functions is the same linear combination of their conditional expectations:
 >
 > $$\begin{aligned}
-> &{\mathbb{E}\mathopen{}\left[a h_1(X, Y) + b h_2(X, Y) \mid X = x\right]\mathclose{}}
-> \\&= \sum_{y \in \mathcal{R}(Y)} \mathopen{}\left(a h_1(x, y) + b h_2(x, y)\right)\mathclose{} \cdot\mathbb{P}(Y = y \mid X = x)
-> && \text{(conditional expectation of a function; an integral against counting measure is a sum)} \\
-> &= a \sum_{y \in \mathcal{R}(Y)} h_1(x, y) \cdot\mathbb{P}(Y = y \mid X = x) + b \sum_{y \in \mathcal{R}(Y)} h_2(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
-> && \text{(distribute the sum over the terms; factor out the constants)} \\
-> &= a{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X = x\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X = x\right]\mathclose{}}
-> && \text{(conditional expectation of a function; an integral against counting measure is a sum)}
+> &{{\mathbb{E}\mathopen{}\left[a h_1(X, Y) + b h_2(X, Y) \mid X = x\right]\mathclose{}}}
+> \\&= a{{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X = x\right]\mathclose{}}} + b{{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X = x\right]\mathclose{}}}
 > \end{aligned}
-> \tag{26}$$
+> \tag{31}$$
 >
-> Splitting the sum is valid because both sums converge absolutely. For continuous $Y$, the same steps hold with integrals over $y$ in place of the sums, by linearity of the integral: unlike [Theorem: Linearity of expectation](expectation.llms.md#thm-linearity-expectation), only one variable, $y$, is integrated, against one conditional density.
+> Evaluating both sides at $X$ gives the same equation for the [random variables](random-variables.llms.md#def-random-variable):
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[a h_1(X, Y) + b h_2(X, Y) \mid X\right]\mathclose{}}}
+> \\&= a{{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X\right]\mathclose{}}} + b{{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X\right]\mathclose{}}}
+> \end{aligned}
+> \tag{32}$$
 
 > **NOTE:**
 >
-> **Example 10 (Linearity, given the first flip)** Continuing [Example 9](#exm-cond-expectation-general), given $X = 1$, $Y$ is $1$ or $2$ with probability $1/2$ each, so ${\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 3/2$ and
+> *Proof*. For [discrete](random-variables.llms.md#def-discrete-rv) $Y$:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[Y^2 \mid X = 1\right]\mathclose{}} &= (1 + 4)/2 \\
-> &= 5/2.
-> \end{aligned}$$
+> &{{\mathbb{E}\mathopen{}\left[a h_1(X, Y) + b h_2(X, Y) \mid X = x\right]\mathclose{}}}
+> \\&= \sum_{y \in \mathcal{R}(Y)} \mathopen{}\left(a h_1(x, y) + b h_2(x, y)\right)\mathclose{} \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
+> && \text{(conditional PMF)}
+> \\&= a \sum_{y \in \mathcal{R}(Y)} h_1(x, y) \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
+> \\&\quad + b \sum_{y \in \mathcal{R}(Y)} h_2(x, y) \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
+> && \text{(linearity of the sum)}
+> \\&= a{{\mathbb{E}\mathopen{}\left[h_1(X, Y) \mid X = x\right]\mathclose{}}} + b{{\mathbb{E}\mathopen{}\left[h_2(X, Y) \mid X = x\right]\mathclose{}}}
+> && \text{(conditional PMF)}
+> \end{aligned}
+> \tag{33}$$
 >
-> By [Theorem 2](#thm-cond-linearity) with
+> Splitting the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is valid because both sums [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable). For [continuous](random-variables.llms.md#def-continuous-rv) $Y$, [Equation 33](#eq-cond-linearity-proof) holds with [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $y$ in place of the sums, by linearity of the integral. Unlike in [Theorem: Linearity of expectation](expectation.llms.md#thm-linearity-expectation), the integral is over one variable, $y$, against one [conditional density](joint-conditional.llms.md#def-cond-density).
+
+> **NOTE:**
+>
+> **Example 10 (Linearity, given the first flip)**
+>
+> Take the coin counts from [Example 9](#exm-cond-expectation-general). The two values of $Y$ given $X = 1$ each have [conditional probability](probability-basics.llms.md#def-conditional-prob) $1/2$. The [conditional expectations](#def-cond-expectation-general) of $Y$ and $Y^2$ are:
 >
 > $$\begin{aligned}
-> a &= b \\
-> &= 1:
-> \end{aligned}$$
+> {{\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}}}
+> &= 1 \cdot\tfrac{1}{2} + 2 \cdot\tfrac{1}{2}
+> && \text{(sum over the values of } Y \text{)} \\
+> &= \tfrac{3}{2}
+> && \text{(add)}
+> \end{aligned}
+> \tag{34}$$
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[Y + Y^2 \mid X = 1\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[Y^2 \mid X = 1\right]\mathclose{}}
-> && \text{(linearity of conditional expectation)} \\
+> {{\mathbb{E}\mathopen{}\left[Y^2 \mid X = 1\right]\mathclose{}}}
+> &= 1^2 \cdot\tfrac{1}{2} + 2^2 \cdot\tfrac{1}{2}
+> && \text{(sum over the values of } Y \text{)} \\
+> &= \tfrac{5}{2}
+> && \text{(add)}
+> \end{aligned}
+> \tag{35}$$
+>
+> Take these [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) and [constants](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant) in [Theorem 2](#thm-cond-linearity):
+>
+> $$\begin{aligned}
+> h_1(x, y) &= y \\
+> h_2(x, y) &= y^2 \\
+> a &= 1 \\
+> b &= 1
+> \end{aligned}
+> \tag{36}$$
+>
+> [Equation 31](#eq-cond-linearity) then gives the conditional expectation of $Y + Y^2$:
+>
+> $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[Y + Y^2 \mid X = 1\right]\mathclose{}}}
+> &= {{\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}}} + {{\mathbb{E}\mathopen{}\left[Y^2 \mid X = 1\right]\mathclose{}}}
+> && \text{(linearity)} \\
 > &= \tfrac{3}{2} + \tfrac{5}{2}
 > && \text{(substitute)} \\
 > &= 4
 > && \text{(add)}
-> \end{aligned}$$
->
-> As a check, directly:
->
-> $$\begin{aligned}
-> (1 + 1) \cdot\tfrac{1}{2} + (2 + 4) \cdot\tfrac{1}{2} &= 1 + 3 \\
-> &= 4.
-> \end{aligned}$$
-
-> **NOTE:**
->
-> **Theorem 3 (A function of** $X$ factors out of a conditional expectation given $X$) For jointly distributed $X$ and $Y$, a function $g$ of one argument, and a function $h$ of two arguments whose conditional expectation given $X = x$ is defined:
->
-> $${\mathbb{E}\mathopen{}\left[g(X)\,h(X, Y) \mid X = x\right]\mathclose{}} = g(x) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}$$
->
-> Evaluating both sides at $X$ gives ${\mathbb{E}\mathopen{}\left[g(X)\,h(X, Y) \mid X\right]\mathclose{}} = g(X) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}$. In particular, taking $h = 1$ gives ${\mathbb{E}\mathopen{}\left[g(X) \mid X\right]\mathclose{}} = g(X)$.
-
-> **NOTE:**
->
-> *Proof*. For discrete $Y$:
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[g(X)\,h(X, Y) \mid X = x\right]\mathclose{}}
-> &= \sum_{y \in \mathcal{R}(Y)} g(x)\,h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
-> && \text{(conditional expectation of a function; an integral against counting measure is a sum)} \\
-> &= g(x) \sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot\mathbb{P}(Y = y \mid X = x)
-> && \text{(} g(x) \text{ does not depend on } y \text{)} \\
-> &= g(x) \cdot{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}
-> && \text{(conditional expectation of a function; an integral against counting measure is a sum)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{37}$$
 >
-> For $h = 1$, the remaining sum is $\sum_{y \in \mathcal{R}(Y)} \mathbb{P}(Y = y \mid X = x) = 1$:
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the values of $Y$ gives the same number:
 >
 > $$\begin{aligned}
-> \sum_{y \in \mathcal{R}(Y)} \mathbb{P}(Y = y \mid X = x)
-> &= \sum_{y \in \mathcal{R}(Y)} \frac{\mathbb{P}(X = x,\, Y = y)}{\mathbb{P}(X = x)}
+> {{\mathbb{E}\mathopen{}\left[Y + Y^2 \mid X = 1\right]\mathclose{}}}
+> &= (1 + 1^2) \cdot\tfrac{1}{2} + (2 + 2^2) \cdot\tfrac{1}{2}
+> && \text{(sum over the values of } Y \text{)} \\
+> &= 1 + 3
+> && \text{(multiply)} \\
+> &= 4
+> && \text{(add)}
+> \end{aligned}
+> \tag{38}$$
+
+> **NOTE:**
+>
+> **Theorem 3 (A function of** $X$ factors out of a conditional expectation given $X$) Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed), let $g$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of one [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), and let $h$ be a function of two arguments whose [conditional expectation](#def-cond-expectation-general) given $X = x$ is defined. Then $g(x)$ factors out of the conditional expectation ${{\mathbb{E}\mathopen{}\left[\cdot \mid X = x\right]\mathclose{}}}$ of the product:
+>
+> $${{\mathbb{E}\mathopen{}\left[g(X)\,h(X, Y) \mid X = x\right]\mathclose{}}} = g(x) \cdot{{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}
+> \tag{39}$$
+>
+> Evaluating both sides at $X$ gives:
+>
+> $${{\mathbb{E}\mathopen{}\left[g(X)\,h(X, Y) \mid X\right]\mathclose{}}} = g(X) \cdot{{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}}
+> \tag{40}$$
+>
+> With $h = 1$, the last factor is $1$, and this equation is ${{\mathbb{E}\mathopen{}\left[g(X) \mid X\right]\mathclose{}}} = g(X)$.
+
+> **NOTE:**
+>
+> *Proof*. For [discrete](random-variables.llms.md#def-discrete-rv) $Y$:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[g(X)\,h(X, Y) \mid X = x\right]\mathclose{}}}
+> \\&= \sum_{y \in \mathcal{R}(Y)} g(x)\,h(x, y) \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
+> && \text{(conditional PMF)} \\
+> &= g(x) \sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
+> && \text{(} g(x) \text{ does not depend on } y \text{)} \\
+> &= g(x) \cdot{{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}
+> && \text{(conditional PMF)}
+> \end{aligned}
+> \tag{41}$$
+>
+> For $h = 1$, the remaining [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is $1$:
+>
+> $$\begin{aligned}
+> &\sum_{y \in \mathcal{R}(Y)} {{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
+> \\&= \sum_{y \in \mathcal{R}(Y)} \frac{{\mathbb{P}\mathopen{}\left(X = x,\, Y = y\right)\mathclose{}}}{{\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}}}
 > && \text{(definition of the conditional PMF)} \\
-> &= \frac{\mathbb{P}(X = x)}{\mathbb{P}(X = x)}
-> && \text{(marginal PMF from a joint PMF)} \\
+> &= \frac{{\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}}}{{\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}}}
+> && \text{(marginal PMF)} \\
 > &= 1
 > && \text{(divide)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{42}$$
 >
-> For continuous $Y$, the same steps hold with integrals over $y$ in place of the sums; the conditional density integrates to 1 by [the marginal density theorem](joint-conditional.llms.md#thm-marginal-density) (or, in the mixed case, by [the joint density-mass function’s](joint-conditional.llms.md#def-joint-density-mass) marginal identity).
+> When $X$ is [continuous](random-variables.llms.md#def-continuous-rv), its [density](random-variables.llms.md#def-pdf) ${\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}$ replaces ${\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}}$ here, as in [Definition 3](#def-cond-mixed-pmf).
+>
+> For continuous $Y$, [Equation 41](#eq-cond-pull-out-proof) holds with [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $y$ in place of the sums. The [conditional density](joint-conditional.llms.md#def-cond-density) integrates to $1$ by [the marginal density theorem](joint-conditional.llms.md#thm-marginal-density). When $X$ is discrete, [Corollary: Marginal PMF from a joint density-mass function](joint-conditional.llms.md#cor-joint-density-mass-marginal) gives the same integral.
 
 > **NOTE:**
 >
@@ -913,24 +975,31 @@ Last modified: 2026-12-31 08:01:16 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Taking out the first flip)** Continuing [Example 10](#exm-cond-linearity), with $g(x) = x$ and $h(x, y) = y$:
+> **Example 11 (Taking out the first flip)**
+>
+> Continue [Example 10](#exm-cond-linearity), with $g(x) = x$ and $h(x, y) = y$. Given $X = 1$, [Theorem 3](#thm-cond-pull-out) gives:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[XY \mid X = 1\right]\mathclose{}}
-> &= 1 \cdot{\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}}
+> {{\mathbb{E}\mathopen{}\left[XY \mid X = 1\right]\mathclose{}}}
+> &= 1 \cdot{{\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}}}
 > && \text{(a function of } X \text{ factors out)} \\
 > &= \tfrac{3}{2}
-> && \text{(substitute } {\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = \tfrac{3}{2} \text{)}
-> \end{aligned}$$
+> && \text{(}\href{#eq-exm-cond-linearity-first}{\text{Equation~34}}\text{)}
+> \end{aligned}
+> \tag{43}$$
 >
-> and
+> Given $X = 0$, it gives:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[XY \mid X = 0\right]\mathclose{}} &= 0 \cdot{\mathbb{E}\mathopen{}\left[Y \mid X = 0\right]\mathclose{}} \\
-> &= 0.
-> \end{aligned}$$
+> {{\mathbb{E}\mathopen{}\left[XY \mid X = 0\right]\mathclose{}}}
+> &= 0 \cdot{{\mathbb{E}\mathopen{}\left[Y \mid X = 0\right]\mathclose{}}}
+> && \text{(a function of } X \text{ factors out)} \\
+> &= 0
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{44}$$
 >
-> As a check, given $X = 1$ the product $XY$ equals $Y$, which is $1$ or $2$ with probability $1/2$ each.
+> [Equation 43](#eq-exm-cond-pull-out-one) can also be checked directly: given $X = 1$, the product $XY$ equals $Y$, so its [conditional expectation](#def-cond-expectation) is that of $Y$, which is $\tfrac{3}{2}$.
 
 # Definitions on this page
 

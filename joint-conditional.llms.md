@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 08:01:16 (PST)
+Last modified: 2026-12-31 08:31:06 (PST)
 
 # 1 Joint distributions and marginalization
 
@@ -457,9 +457,12 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 
 > **NOTE:**
 >
-> **Definition 7 (Conditional probability mass function)** Let $X$ and $Y$ be [jointly distributed](joint-conditional.llms.md#def-jointly-distributed) discrete random variables. The **conditional probability mass function** of $Y$ given $X = x$ (for values of $x$ with $\mathbb{P}(X = x) > 0$) is:
+> **Definition 7 (Conditional probability mass function)**
 >
-> $$\mathbb{P}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{P}(X = x,\, Y = y)}{\mathbb{P}(X = x)}$$
+> Let $X$ and $Y$ be [jointly distributed](#def-jointly-distributed) [discrete random variables](random-variables.llms.md#def-discrete-rv). For each value $x$ with ${\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}} > 0$, the **conditional probability mass function** of $Y$ given $X = x$ is:
+>
+> $${{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}} \stackrel{\text{def}}{=}\frac{{\mathbb{P}\mathopen{}\left(X = x,\, Y = y\right)\mathclose{}}}{{\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}}}
+> \tag{6}$$
 
 > **NOTE:**
 >
@@ -490,33 +493,35 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > n_placebo <- vaccine_tab["placebo", ] # nolint: base_subset_linter. A matrix.
 > ```
 >
-> Choose one of the $n = 73$ trial participants at random (a [random choice](probability-basics.llms.md#def-random-choice)), and let $(X, Y)$ be that participant’s treatment and response. The [joint PMF](joint-conditional.llms.md#def-joint-pmf) of $(X, Y)$ is then the table of frequencies divided by the total $n$ trial participants. By the [marginal PMF theorem](joint-conditional.llms.md#thm-marginal-pmf), the [marginal](joint-conditional.llms.md#def-marginal) probability $\mathbb{P}(X = \text{placebo})$ is:
+> Choose one of the $n = 73$ trial participants at random (a [random choice](probability-basics.llms.md#def-random-choice)), and let $(X, Y)$ be that participant’s treatment and response. The [joint PMF](#def-joint-pmf) of $(X, Y)$ is then the table of frequencies divided by the total $n$ trial participants. By the [marginal PMF theorem](#thm-marginal-pmf), the [marginal](#def-marginal) [probability](probability-basics.llms.md#def-probability) ${\mathbb{P}\mathopen{}\left(X = \text{placebo}\right)\mathclose{}}$ is:
 >
 > $$\begin{aligned}
-> \mathbb{P}(X = \text{placebo})
-> &= \mathbb{P}(X = \text{placebo},\, Y = \text{small})
-> + \mathbb{P}(X = \text{placebo},\, Y = \text{moderate})
-> + \mathbb{P}(X = \text{placebo},\, Y = \text{large})
-> && \text{(marginal PMF from the joint PMF)}
+> &{\mathbb{P}\mathopen{}\left(X = \text{placebo}\right)\mathclose{}}
+> \\&= {\mathbb{P}\mathopen{}\left(X = \text{placebo},\, Y = \text{small}\right)\mathclose{}}
+> \\&\quad + {\mathbb{P}\mathopen{}\left(X = \text{placebo},\, Y = \text{moderate}\right)\mathclose{}}
+> \\&\quad + {\mathbb{P}\mathopen{}\left(X = \text{placebo},\, Y = \text{large}\right)\mathclose{}}
+> && \text{(marginal PMF)}
 > \\&= \tfrac{25}{73}
 > + \tfrac{8}{73}
 > + \tfrac{5}{73}
 > && \text{(read the table)}
 > \\&= \tfrac{38}{73}
 > && \text{(add)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{7}$$
 >
 > By [Definition 7](#def-cond-pmf), the conditional PMF of $Y$ given $X = \text{placebo}$ is:
 >
 > $$\begin{aligned}
-> \mathbb{P}(Y = \text{small} \mid X = \text{placebo})
-> &= \frac{\mathbb{P}(X = \text{placebo},\, Y = \text{small})}{\mathbb{P}(X = \text{placebo})}
-> && \text{(definition of conditional PMF)}
+> &{{\mathbb{P}\mathopen{}\left(Y = \text{small} \mid X = \text{placebo}\right)\mathclose{}}}
+> \\&= \frac{{\mathbb{P}\mathopen{}\left(X = \text{placebo},\, Y = \text{small}\right)\mathclose{}}}{{\mathbb{P}\mathopen{}\left(X = \text{placebo}\right)\mathclose{}}}
+> && \text{(conditional PMF)}
 > \\&= \frac{25/73}{38/73}
 > && \text{(substitute)}
 > \\&= \frac{25}{38}
 > && \text{(cancel } 73 \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{8}$$
 >
 > [Figure 2](#fig-cond-pmf-vaccine) shows this conditional PMF next to the one for the vaccine group.
 >
@@ -546,13 +551,14 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > >
 > > [![Two bar charts of response level. Small responses are most common under placebo, and moderate responses are most common under the vaccine.](joint-conditional_files/figure-html/cond-pmf-vaccine-plot-1.png)](joint-conditional_files/figure-html/cond-pmf-vaccine-plot-1.png "Figure 2: Conditional PMF of response level given treatment group")
 > >
-> > Figure 2: [Conditional PMF](joint-conditional.llms.md#def-cond-pmf) of response level given treatment group
+> > Figure 2: [Conditional PMF](#def-cond-pmf) of response level given treatment group
 
 > **NOTE:**
 >
-> **Definition 8 (Conditional probability density function)** Let $X$ and $Y$ be jointly distributed continuous random variables with [joint density](joint-conditional.llms.md#def-joint-pdf) $\mathbb{p}(X = x,\, Y = y)$ and [marginal density](joint-conditional.llms.md#thm-marginal-density) $\mathbb{p}(X = x)$. The **conditional probability density function** of $Y$ given $X = x$ (for values of $x$ with $\mathbb{p}(X = x) > 0$) is:
+> **Definition 8 (Conditional probability density function)** Let $X$ and $Y$ be [jointly distributed](#def-jointly-distributed) [continuous random variables](random-variables.llms.md#def-continuous-rv) with [joint density](#def-joint-pdf) ${\mathbb{p}\mathopen{}\left(X = x,\, Y = y\right)\mathclose{}}$ and [marginal density](#thm-marginal-density) ${\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}$. For each value $x$ with ${\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}} > 0$, the **conditional probability density function** of $Y$ given $X = x$ is [\[7\]](#ref-wikipedia_conditional_probability_density_function):
 >
-> $$\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)}$$
+> $${{\mathbb{p}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}} \stackrel{\text{def}}{=}\frac{{\mathbb{p}\mathopen{}\left(X = x,\, Y = y\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}}
+> \tag{9}$$
 
 > **NOTE:**
 >
@@ -595,18 +601,19 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > |  sigma_y  | 282.1  |
 > |    rho    | 0.7443 |
 >
-> Modeling $(X, Y)$ as bivariate normal with parameters set equal to these values computed from the data (they stand in for the parameters here): $\mu_X$ and $\mu_Y$ are the means of $X$ and $Y$, $\sigma^2_X$ and $\sigma^2_Y$ their [variances](variance-covariance.llms.md#def-variance), and $\rho$ their [correlation](covariance.llms.md#def-correlation) (the next page defines the last two). The joint density is (a standard result; e.g. Casella and Berger [\[7\]](#ref-CaseBerg01)):
+> Modeling $(X, Y)$ as bivariate normal with parameters set equal to these values computed from the data (they stand in for the parameters here): $\mu_X$ and $\mu_Y$ are the means of $X$ and $Y$, $\sigma^2_X$ and $\sigma^2_Y$ their [variances](variance-covariance.llms.md#def-variance), and $\rho$ their [correlation](covariance.llms.md#def-correlation) (the next page defines the last two). The joint density is (a standard result; e.g. Casella and Berger [\[8\]](#ref-CaseBerg01)):
 >
-> $$\mathbb{p}(X=x,\,Y=y) = \frac{1}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}}
+> $${\mathbb{p}\mathopen{}\left(X=x,\,Y=y\right)\mathclose{}} = \frac{1}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}}
 > \text{e}^{-\frac{1}{2(1-\rho^2)}
 > \mathopen{}\left[\frac{(x-\mu_X)^2}{\sigma^2_X}
 > - \frac{2\rho(x-\mu_X)(y-\mu_Y)}{\sigma_X\sigma_Y}
-> + \frac{(y-\mu_Y)^2}{\sigma^2_Y}\right]\mathclose{}}$$
+> + \frac{(y-\mu_Y)^2}{\sigma^2_Y}\right]\mathclose{}}
+> \tag{10}$$
 >
-> A further standard fact about the bivariate normal (Casella and Berger [\[7\]](#ref-CaseBerg01)) is that the marginal distribution of $X$ is [normal](random-variables.llms.md#def-normal), $X \sim {\operatorname{N}\mathopen{}\left(\mu_X, \sigma^2_X\right)\mathclose{}}$. At $x = 40$ weeks (a full-term pregnancy), $\mu_X = 38.5417$ and $\sigma_X = 1.8173$, so:
+> A further standard fact about the bivariate normal (Casella and Berger [\[8\]](#ref-CaseBerg01)) is that the marginal distribution of $X$ is [normal](random-variables.llms.md#def-normal), $X \sim {\operatorname{N}\mathopen{}\left(\mu_X, \sigma^2_X\right)\mathclose{}}$. At $x = 40$ weeks (a full-term pregnancy), $\mu_X = 38.5417$ and $\sigma_X = 1.8173$, so:
 >
 > $$\begin{aligned}
-> \mathbb{p}(X=40) &= \frac{1}{\sigma_X\sqrt{2\pi}}
+> {\mathbb{p}\mathopen{}\left(X=40\right)\mathclose{}} &= \frac{1}{\sigma_X\sqrt{2\pi}}
 >   \text{e}^{-\frac{(40-\mu_X)^2}{2\sigma^2_X}}
 > && \text{(normal density at } x = 40 \text{)}
 > \\&= \frac{1}{1.8173\sqrt{2\pi}}
@@ -614,35 +621,57 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > && \text{(substitute } \mu_X \text{ and } \sigma_X \text{)}
 > \\&\approx 0.1591
 > && \text{(evaluate)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{11}$$
 >
-> By [Definition 8](#def-cond-pdf), dividing the joint density by this marginal density and simplifying the exponent (completing the square in $y$; Casella and Berger [\[7\]](#ref-CaseBerg01)) gives the conditional PDF of $Y$ given $X = 40$, which is itself normal with mean shifted along the regression line and variance reduced by a factor of $1-\rho^2$:
+> The [conditional PDF](#def-cond-pdf) of $Y$ given $X = 40$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the joint density to this [marginal density](#thm-marginal-density). Let $u$ and $v$ be the two standardized values:
 >
 > $$\begin{aligned}
-> \mathbb{p}(Y=y \mid X=40) &= \frac{\mathbb{p}(X=40,\,Y=y)}{\mathbb{p}(X=40)}
-> && \text{(definition of the conditional PDF)}
-> \\&= \frac{1}{\sigma_Y\sqrt{2\pi(1-\rho^2)}}
->   \text{e}^{-\frac{1}{2(1-\rho^2)}\mathopen{}\left[\frac{(40-\mu_X)^2}{\sigma^2_X}
->   - \frac{2\rho(40-\mu_X)(y-\mu_Y)}{\sigma_X\sigma_Y}
->   + \frac{(y-\mu_Y)^2}{\sigma^2_Y}\right]\mathclose{} + \frac{(40-\mu_X)^2}{2\sigma^2_X}}
-> && \text{(substitute both densities; combine prefactors and exponents)}
-> \\&= \frac{1}{\sigma_Y\sqrt{2\pi(1-\rho^2)}}
->   \text{e}^{-\frac{\rho^2(40-\mu_X)^2}{2\sigma^2_X(1-\rho^2)}
->   + \frac{\rho(40-\mu_X)(y-\mu_Y)}{\sigma_X\sigma_Y(1-\rho^2)}
->   - \frac{(y-\mu_Y)^2}{2\sigma^2_Y(1-\rho^2)}}
-> && \text{(combine the } (40-\mu_X)^2 \text{ terms: } 1 - \tfrac{1}{1-\rho^2} = \tfrac{-\rho^2}{1-\rho^2} \text{)}
-> \\&= \frac{1}{\sigma_Y\sqrt{2\pi(1-\rho^2)}}
->   \text{e}^{-\frac{1}{2\sigma^2_Y(1-\rho^2)}
->   \mathopen{}\left[\rho^2\frac{\sigma^2_Y}{\sigma^2_X}(40-\mu_X)^2
->   - 2\rho\frac{\sigma_Y}{\sigma_X}(40-\mu_X)(y-\mu_Y)
->   + (y-\mu_Y)^2\right]\mathclose{}}
-> && \text{(factor } -\tfrac{1}{2\sigma^2_Y(1-\rho^2)} \text{ out of the exponent)}
-> \\&= \frac{1}{\sigma_Y\sqrt{2\pi(1-\rho^2)}}
->   \text{e}^{-\frac{\mathopen{}\left(y - \mathopen{}\left[\mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(40-\mu_X)\right]\mathclose{}\right)\mathclose{}^2}{2\sigma_Y^2(1-\rho^2)}}
-> && \text{(the bracket is a perfect square in } y \text{)}
-> \end{aligned}$$
+> u &\stackrel{\text{def}}{=}\frac{40 - \mu_X}{\sigma_X} \\
+> v &\stackrel{\text{def}}{=}\frac{y - \mu_Y}{\sigma_Y}
+> \end{aligned}
+> \tag{12}$$
 >
-> Multiplying out each of the last two exponents reproduces the one before it.
+> The constant factor of this ratio comes from the factors of [Equation 10](#eq-exm-cond-pdf-joint) and [Equation 11](#eq-exm-cond-pdf-marginal):
+>
+> $$\begin{aligned}
+> \frac{1}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}} \bigg/ \frac{1}{\sigma_X\sqrt{2\pi}}
+> &= \frac{\sigma_X\sqrt{2\pi}}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}}
+> && \text{(invert and multiply)}
+> \\&= \frac{1}{\sigma_Y\sqrt{2\pi(1-\rho^2)}}
+> && \text{(cancel } \sigma_X\sqrt{2\pi} \text{)}
+> \end{aligned}
+> \tag{13}$$
+>
+> Its [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) is the joint density’s exponent minus the marginal density’s:
+>
+> $$\begin{aligned}
+> &-\frac{u^2 - 2\rho u v + v^2}{2(1-\rho^2)} + \frac{u^2}{2}
+> \\&= \frac{-u^2 + 2\rho u v - v^2 + (1-\rho^2) u^2}{2(1-\rho^2)}
+> && \text{(common denominator)}
+> \\&= -\frac{v^2 - 2\rho u v + \rho^2 u^2}{2(1-\rho^2)}
+> && \text{(collect the } u^2 \text{ terms)}
+> \\&= -\frac{\mathopen{}\left(v - \rho u\right)\mathclose{}^2}{2(1-\rho^2)}
+> && \text{(perfect square)}
+> \end{aligned}
+> \tag{14}$$
+>
+> The conditional PDF is therefore:
+>
+> $$\begin{aligned}
+> &{{\mathbb{p}\mathopen{}\left(Y=y \mid X=40\right)\mathclose{}}}
+> \\&= \frac{{\mathbb{p}\mathopen{}\left(X=40,\,Y=y\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(X=40\right)\mathclose{}}}
+> && \text{(conditional PDF)}
+> \\&= \frac{1}{\sigma_Y\sqrt{2\pi(1-\rho^2)}}
+>   \text{e}^{-\frac{\mathopen{}\left(v - \rho u\right)\mathclose{}^2}{2(1-\rho^2)}}
+> && \text{(}\href{#eq-exm-cond-pdf-factor}{\text{Equation~13}}\text{, }\href{#eq-exm-cond-pdf-exponent}{\text{Equation~14}}\text{)}
+> \\&= \frac{1}{\sigma_Y\sqrt{2\pi(1-\rho^2)}}
+>   \text{e}^{-\frac{\mathopen{}\left(y - \mathopen{}\left[\mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(40-\mu_X)\right]\mathclose{}\right)\mathclose{}^2}{2\sigma^2_Y(1-\rho^2)}}
+> && \text{(substitute } u \text{ and } v \text{)}
+> \end{aligned}
+> \tag{15}$$
+>
+> This ratio is a [Gaussian density](random-variables.llms.md#def-normal). Its mean is shifted along the regression line, and its variance is $1 - \rho^2$ times the variance of $Y$.
 >
 > So $Y \mid X = 40 \sim {\operatorname{N}\mathopen{}\left(3136.15,\, 188.37^2\right)\mathclose{}}$: the conditional mean, 3136.15 g, is exactly the fitted regression line’s prediction at $x=40$ ($-1484.9846 + 115.5283 \times 40 = 3136.15$), matching `R`’s `lm(wt ~ ga)` fit directly:
 >
@@ -656,7 +685,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > |:-----------:|:-----:|
 > |    -1485    | 115.5 |
 >
-> [Figure 3](#fig-cond-pdf-birthweight) draws this [conditional PDF](joint-conditional.llms.md#def-cond-pdf) on its side at $x = 40$, over the data.
+> [Figure 3](#fig-cond-pdf-birthweight) draws this [conditional PDF](#def-cond-pdf) on its side at $x = 40$, over the data.
 >
 > > **NOTE:**
 > >
@@ -691,7 +720,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > >
 > > [![Scatter plot of birthweight against gestational age with a rising line. A bell curve drawn sideways from the 40-week line reaches farthest at the height where the rising line crosses 40 weeks.](joint-conditional_files/figure-html/cond-pdf-birthweight-plot-1.png)](joint-conditional_files/figure-html/cond-pdf-birthweight-plot-1.png "Figure 3: Conditional PDF of birthweight at 40 weeks, over the data")
 > >
-> > Figure 3: [Conditional PDF](joint-conditional.llms.md#def-cond-pdf) of birthweight at 40 weeks, over the data
+> > Figure 3: [Conditional PDF](#def-cond-pdf) of birthweight at 40 weeks, over the data
 
 > **NOTE:**
 >
@@ -699,7 +728,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 >
 > Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed), let $\mu$ and $\nu$ be $\sigma$-finite [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [ranges](random-variables.llms.md#def-range) $\mathcal{R}(X)$ and $\mathcal{R}(Y)$, and let $\mathbb{p}(X = x,\, Y = y)$ be a [density](random-variables.llms.md#def-density-measure) of the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $X$ and $Y$ with respect to the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure) $\mu\otimes \nu$. Let $\mathbb{p}(X = x)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $\mathbb{p}(X = x,\, Y = v)$ over $v$, $\int_{\mathcal{R}(Y)} \mathbb{p}(X = x,\, Y = v)\,d\nu(v)$. For each $x$ at which $\mathbb{p}(X = x)$ is positive and less than $\infty$, the **conditional density** of $Y$ given $X = x$ with respect to $\nu$ is the density of the joint distribution divided by $\mathbb{p}(X = x)$:
 >
-> $$\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)} \tag{6}$$
+> $$\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)} \tag{16}$$
 
 > **NOTE:**
 >
@@ -716,7 +745,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > &= \tfrac{1}{2}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{17}$$
 >
 > So, by [Definition 9](#def-cond-density), the [conditional density](#def-cond-density) of $Y$ given $X = 1$ is:
 >
@@ -727,7 +756,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > &= \tfrac{1}{2}
 > && \text{(divide)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{18}$$
 >
 > for $y \in [0, 2]$, and $0$ elsewhere: given $X = 1$, $Y$ is uniform on $[0, 2]$. The same steps at $x = 0$ give the [density](random-variables.llms.md#def-density-measure) $1$ on $[0, 1]$.
 
@@ -735,7 +764,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 >
 > **Definition 10 (Conditional distribution)** Let $X$, $Y$, $\nu$ and $x$ be as in [Definition 9](#def-cond-density). The **conditional distribution** of $Y$ given $X = x$ is the [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) that gives each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \mathcal{R}(Y)$ the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of the [conditional density](#def-cond-density) over $A$:
 >
-> $$\Pr(Y \in A \mid X = x) \stackrel{\text{def}}{=}\int_{A} \mathbb{p}(Y = y \mid X = x)\,d\nu(y) \tag{9}$$
+> $$\Pr(Y \in A \mid X = x) \stackrel{\text{def}}{=}\int_{A} \mathbb{p}(Y = y \mid X = x)\,d\nu(y) \tag{19}$$
 
 > **NOTE:**
 >
@@ -750,7 +779,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > &= \tfrac{1}{2}
 > && \text{(integral of a constant over an interval)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
@@ -758,7 +787,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 >
 > Let $X$, $Y$, $\nu$ and $x$ be as in [Definition 9](#def-cond-density), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathcal{R}(Y)$. The **integral of** $g$ against the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$, and is denoted by:
 >
-> $$\int_{\mathcal{R}(Y)} g(y) \, \Pr(Y \in dy \mid X = x) \tag{11}$$
+> $$\int_{\mathcal{R}(Y)} g(y) \, \Pr(Y \in dy \mid X = x) \tag{21}$$
 >
 > As in the [integral against a distribution](random-variables.llms.md#def-distribution-integral), $dy$ stands for a small [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) around $y$, and $\Pr(Y \in dy \mid X = x)$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [probability](probability-basics.llms.md#def-probability) that $Y$ lands in that set, given $X = x$.
 
@@ -775,7 +804,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > &= \tfrac{1}{2}
 > && \text{(the probability computed in the conditional distribution example)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{22}$$
 
 > **NOTE:**
 >
@@ -783,7 +812,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 >
 > $$\int_{\mathcal{R}(Y)} g(y) \, \Pr(Y \in dy \mid X = x)
 > = \int_{\mathcal{R}(Y)} g(y) \, \mathbb{p}(Y = y \mid X = x) \, d\nu(y)
-> \tag{13}$$
+> \tag{23}$$
 
 > **NOTE:**
 >
@@ -796,9 +825,9 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > &= \int_{\mathcal{R}(Y)} {\mathbb{1}\mathopen{}\left(y \in A\right)\mathclose{}} \, \mathbb{p}(Y = y \mid X = x) \, d\nu(y)
 > && \text{(conditional distribution)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{24}$$
 >
-> Integrals are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit), so they agree for every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function), and in particular for $g^{+}$ and $g^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $g$. Taking $\mathopen{}\left|g\right|\mathclose{} = g^{+} + g^{-}$ shows that one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does, and taking $g = g^{+} - g^{-}$ gives [Equation 13](#eq-cond-distribution-integral). This proof follows the proof of [the density form of the expectation](expectation.llms.md#thm-expectation-density).
+> Integrals are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit), so they agree for every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function), and in particular for $g^{+}$ and $g^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $g$. Taking $\mathopen{}\left|g\right|\mathclose{} = g^{+} + g^{-}$ shows that one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does, and taking $g = g^{+} - g^{-}$ gives [Equation 23](#eq-cond-distribution-integral). This proof follows the proof of [the density form of the expectation](expectation.llms.md#thm-expectation-density).
 
 > **NOTE:**
 >
@@ -817,7 +846,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > &= 1
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{25}$$
 
 # Definitions on this page
 
@@ -860,6 +889,10 @@ B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington Universi
 A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
 
 \[7\]
+
+Wikipedia contributors, “Conditional probability density function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_probability_density_function>
+
+\[8\]
 
 G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
 

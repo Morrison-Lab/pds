@@ -1257,7 +1257,7 @@
    "page": "conditional-expectation",
    "div": "cor-cond-expectation-general-y",
    "kind": "cor",
-   "title": "With $h(x, y) = y$, the general definition gives ${\\E{Y \\mid X = x}}$",
+   "title": "The conditional expectation of $h(X, Y)$ is $\\condE{Y}{X = x}$ when $h(x, y) = y$",
    "external": false,
    "position": 7
   },
@@ -1337,7 +1337,7 @@
    "page": "conditional-expectation",
    "div": "thm-cond-linearity",
    "kind": "thm",
-   "title": "Linearity of conditional expectation",
+   "title": "Conditional expectation is linear",
    "external": false,
    "position": 9
   },
@@ -5011,30 +5011,6 @@
   ],
   [
    "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-integrals#def-absolutely-integrable"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-integrals#def-integral"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-measure-spaces#def-counting-measure"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-measure-spaces#def-lebesgue-measure"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "mds/measures-measure-spaces#def-measure"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
    "pds/conditional-expectation#def-cond-expectation"
   ],
   [
@@ -5046,92 +5022,8 @@
    "pds/conditional-expectation#def-cond-mixed-pmf"
   ],
   [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-cond-density"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-cond-pdf"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-cond-pmf"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-joint-density-mass"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-joint-distribution"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-joint-pdf"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-joint-pmf"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#def-jointly-distributed"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/joint-conditional#thm-cond-distribution-integral"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/random-variables#def-density-measure"
-  ],
-  [
-   "pds/conditional-expectation#cor-cond-expectation-pmf-pdf",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation",
-   "mds/measures-integrals#def-absolutely-integrable"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation",
-   "pds/joint-conditional#def-cond-distribution"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation",
-   "pds/joint-conditional#def-cond-distribution-integral"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation",
-   "pds/joint-conditional#def-jointly-distributed"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation",
-   "pds/probability-basics#def-probability"
-  ],
-  [
    "pds/conditional-expectation#def-cond-expectation-function",
    "pds/conditional-expectation#def-cond-expectation"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation-general",
-   "mds/measures-integrals#def-absolutely-integrable"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation-general",
-   "pds/joint-conditional#def-cond-distribution"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation-general",
-   "pds/joint-conditional#def-cond-distribution-integral"
-  ],
-  [
-   "pds/conditional-expectation#def-cond-expectation-general",
-   "pds/joint-conditional#def-jointly-distributed"
   ],
   [
    "pds/conditional-expectation#def-cond-expectation-rv",
@@ -5142,20 +5034,8 @@
    "pds/random-variables#def-random-variable"
   ],
   [
-   "pds/conditional-expectation#thm-cond-lotus",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "pds/conditional-expectation#thm-cond-lotus",
-   "mds/measures-integrals#def-absolutely-integrable"
-  ],
-  [
-   "pds/conditional-expectation#thm-cond-lotus",
-   "mds/measures-measure-spaces#def-counting-measure"
-  ],
-  [
-   "pds/conditional-expectation#thm-cond-lotus",
-   "mds/measures-measure-spaces#def-measure"
+   "pds/conditional-expectation#thm-cond-linearity",
+   "pds/conditional-expectation#def-cond-expectation-general"
   ],
   [
    "pds/conditional-expectation#thm-cond-lotus",
@@ -5170,24 +5050,12 @@
    "pds/conditional-expectation#def-cond-expectation-general"
   ],
   [
-   "pds/conditional-expectation#thm-cond-lotus",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/conditional-expectation#thm-cond-lotus",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/conditional-expectation#thm-cond-lotus",
-   "pds/random-variables#def-range"
+   "pds/conditional-expectation#thm-cond-pull-out",
+   "pds/conditional-expectation#def-cond-expectation-general"
   ],
   [
    "pds/conditional-expectation#thm-cond-pull-out",
-   "pds/joint-conditional#def-joint-density-mass"
-  ],
-  [
-   "pds/conditional-expectation#thm-cond-pull-out",
-   "pds/joint-conditional#thm-marginal-density"
+   "pds/conditional-expectation#def-cond-mixed-pmf"
   ],
   [
    "pds/covariance#cor-uncorrelated-cor-zero",
@@ -7200,6 +7068,10 @@
   [
    "pds/joint-conditional#def-cond-pdf",
    "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "pds/joint-conditional#def-cond-pdf",
+   "pds/joint-conditional#def-jointly-distributed"
   ],
   [
    "pds/joint-conditional#def-cond-pdf",
