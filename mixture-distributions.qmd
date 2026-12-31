@@ -66,13 +66,21 @@ reticulate::py_require(python_packages)
 
 {{< include pds/_subfiles/_exm-mixture-mpg.qmd >}}
 
-# The Negative-Binomial distribution {#sec-nb-dist}
+# The negative binomial distribution {#sec-nb-dist}
 
 {{< include pds/_subfiles/_def-nb.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_thm-nb-poisson-limit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_thm-nb-gamma-mixture.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-nb-gamma-mixture.qmd >}}
 
 {{< slidebreak >}}
 
