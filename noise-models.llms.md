@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-30 23:34:26 (PST)
+Last modified: 2026-12-31 00:11:16 (PST)
 
 An [outcome](loss-risk.llms.md#def-outcome) differs from its [conditional mean](conditional-expectation.llms.md#def-cond-expectation) by its [noise](variance-covariance.llms.md#rem-conditional-marginal-noise).
 
@@ -199,6 +209,187 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 > > [![Two panels side by side. The left panel shows three bell curves of the outcome, centered at 1, 3 and 5, one for each input value 0, 1 and 2. The right panel shows the noise: the same three curves, each moved to be centered at 0, so that they lie exactly on top of one another.](noise-models_files/figure-html/noise-distribution-shift-r-1.png)](noise-models_files/figure-html/noise-distribution-shift-r-1.png "Figure 1: The conditional densities of the outcome, and of the noise, given three values of the input. Moving each outcome curve left by its conditional mean lays it exactly on the noise curve, which is the same for every value of the input.")
 > >
 > > Figure 1: The [conditional densities](joint-conditional.llms.md#def-cond-distribution) of the [outcome](loss-risk.llms.md#def-outcome), and of the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise), given three values of the [input](loss-risk.llms.md#def-input). Moving each outcome curve left by its [conditional mean](conditional-expectation.llms.md#def-cond-expectation) lays it exactly on the noise curve, which is the same for every value of the input.
+
+> **NOTE:**
+>
+> **Example 4 (The noise in fuel economy, given the number of cylinders)** Pick one of the models of the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example [at random](probability-basics.llms.md#def-random-choice). Let $X$ be its number of cylinders, and let $Y$ be its fuel economy in miles per gallon. Each model has the same [probability](probability-basics.llms.md#def-probability), so the [conditional mean](conditional-expectation.llms.md#def-cond-expectation) ${\mu\mathopen{}\left(x\right)\mathclose{}}$ is the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) fuel economy of the models with $x$ cylinders. The [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) of a model is its fuel economy minus that mean.
+>
+> [Theorem 1](#thm-noise-distribution-shift) holds for these data. The code checks it at $t = 5$, separately for each number of cylinders:
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import pandas as pd
+>
+> auto = pd.read_csv("data/auto.csv")
+> groups = auto.groupby("cylinders")["mpg"]
+> auto["conditional_mean"] = groups.transform("mean")
+> auto["noise"] = auto["mpg"] - auto["conditional_mean"]
+>
+> threshold = 5
+> auto["noise_below"] = auto["noise"] <= threshold
+> shifted_threshold = auto["conditional_mean"] + threshold
+> auto["outcome_below"] = auto["mpg"] <= shifted_threshold
+>
+> noise_by_count = auto.groupby("cylinders").agg(
+>     conditional_mean=("mpg", "mean"),
+>     noise_sd=("noise", lambda noise: noise.std(ddof=0)),
+>     noise_below=("noise_below", "mean"),
+>     outcome_below=("outcome_below", "mean"),
+> )
+> print(noise_by_count.round(3).to_string())
+> #>            conditional_mean  noise_sd  noise_below  outcome_below
+> #> cylinders                                                        
+> #> 3                    20.550     2.221        1.000          1.000
+> #> 4                    29.284     5.656        0.814          0.814
+> #> 5                    27.367     6.718        0.667          0.667
+> #> 6                    19.973     3.806        0.916          0.916
+> #> 8                    14.963     2.822        0.951          0.951
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+> threshold <- 5
+> auto <- auto |>
+>   dplyr::mutate(
+>     conditional_mean = mean(mpg),
+>     noise = mpg - conditional_mean,
+>     .by = cylinders
+>   )
+>
+> noise_by_count <- auto |>
+>   dplyr::summarize(
+>     noise_sd = sqrt(mean(noise^2)),
+>     noise_below = mean(noise <= threshold),
+>     outcome_below = mean(mpg <= conditional_mean + threshold),
+>     .by = c(cylinders, conditional_mean)
+>   ) |>
+>   dplyr::arrange(cylinders)
+> noise_by_count
+> ```
+>
+> The code prints the two sides of [Equation 5](#eq-noise-shift) as `noise_below` and `outcome_below`, and they are equal for every number of cylinders.
+>
+> The noise has conditional mean zero for every number of cylinders, but its [conditional distribution](joint-conditional.llms.md#def-cond-distribution) depends on that number. Its [standard deviation](variance-covariance.llms.md#def-sd) is 5.7 miles per gallon among the models with 4 cylinders, and 2.8 among the models with 8. So this noise is not [independent](independence.llms.md#def-indpt) of the number of cylinders. [Figure 2](#fig-noise-auto) shows the [outcome](loss-risk.llms.md#def-outcome) and the noise.
+>
+> > **NOTE:**
+> >
+> > Code: plot the fuel economy and its noise
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > generator = np.random.default_rng(1)
+> > models = len(auto)
+> > jitter = generator.uniform(-0.2, 0.2, size=models)
+> > positions = auto["cylinders"] + jitter
+> > counts = noise_by_count.index
+> > centers = noise_by_count["conditional_mean"]
+> >
+> > fig, axes = plt.subplots(
+> >     1, 2, figsize=(6.5, 3.8), layout="constrained"
+> > )
+> > dots = axes[0].scatter(
+> >     positions, auto["mpg"],
+> >     s=10, color="#56B4E9", alpha=0.6, label="car model",
+> > )
+> > diamonds = axes[0].scatter(
+> >     counts, centers,
+> >     s=60, marker="D", color="#D55E00", label="conditional mean",
+> > )
+> > noise_dots = axes[1].scatter(
+> >     positions, auto["noise"],
+> >     s=10, color="#56B4E9", alpha=0.6,
+> > )
+> > noise_diamonds = axes[1].scatter(
+> >     counts, 0 * centers,
+> >     s=60, marker="D", color="#D55E00",
+> > )
+> > axes[0].set_title("outcome")
+> > axes[1].set_title("noise")
+> > axes[0].set_ylabel("miles per gallon")
+> > axes[0].set_xlabel("number of cylinders")
+> > axes[1].set_xlabel("number of cylinders")
+> > legend = fig.legend(loc="outside lower center", ncols=2)
+> > plt.show()
+> > ```
+> >
+> > Code: plot the fuel economy and its noise
+> >
+> > ``` downlit
+> > set.seed(1)
+> > panels <- c("outcome", "noise")
+> > dots <- auto |>
+> >   dplyr::select(cylinders, outcome = mpg, noise) |>
+> >   tidyr::pivot_longer(
+> >     cols = !cylinders,
+> >     names_to = "panel"
+> >   ) |>
+> >   dplyr::mutate(
+> >     panel = factor(panel, levels = panels),
+> >     kind = "car model"
+> >   )
+> > diamonds <- dots |>
+> >   dplyr::summarize(
+> >     value = mean(value),
+> >     .by = c(cylinders, panel)
+> >   ) |>
+> >   dplyr::mutate(kind = "conditional mean")
+> > colors <- c(
+> >   "car model" = "#56B4E9",
+> >   "conditional mean" = "#D55E00"
+> > )
+> > count_label <- "number of cylinders"
+> > economy_label <- "miles per gallon"
+> >
+> > dots |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = cylinders,
+> >     y = value,
+> >     color = kind
+> >   ) +
+> >   ggplot2::geom_jitter(
+> >     width = 0.2,
+> >     height = 0,
+> >     size = 1,
+> >     alpha = 0.6
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = diamonds,
+> >     shape = 18,
+> >     size = 4
+> >   ) +
+> >   ggplot2::facet_wrap(
+> >     ggplot2::vars(panel),
+> >     scales = "free_y"
+> >   ) +
+> >   ggplot2::scale_color_manual(
+> >     name = NULL,
+> >     values = colors
+> >   ) +
+> >   ggplot2::xlab(count_label) +
+> >   ggplot2::ylab(economy_label) +
+> >   ggplot2::theme_minimal() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > ## Python
+> >
+> > [![Two panels with one dot per car model, against the number of cylinders. The left panel shows fuel economy, with a diamond at the mean of each number of cylinders: about 21 at 3 cylinders, 29 at 4, 27 at 5, 20 at 6, and 15 at 8. The right panel shows the noise: each column of dots has moved so that its diamond is at 0. The dots at 4 cylinders spread more widely than the dots at 8 cylinders in both panels.](noise-models_files/figure-html/noise-auto-py-1.png)](noise-models_files/figure-html/noise-auto-py-1.png "Figure 2: The fuel economy of the car models of the Auto data, and its noise given the number of cylinders. The dots are moved sideways by random amounts so that fewer of them overlap.")
+> >
+> > ## R
+> >
+> > [![Two panels with one dot per car model, against the number of cylinders. The left panel shows fuel economy, with a diamond at the mean of each number of cylinders: about 21 at 3 cylinders, 29 at 4, 27 at 5, 20 at 6, and 15 at 8. The right panel shows the noise: each column of dots has moved so that its diamond is at 0. The dots at 4 cylinders spread more widely than the dots at 8 cylinders in both panels.](noise-models_files/figure-html/noise-auto-r-3.png)](noise-models_files/figure-html/noise-auto-r-3.png "Figure 2: The fuel economy of the car models of the Auto data, and its noise given the number of cylinders. The dots are moved sideways by random amounts so that fewer of them overlap.")
+> >
+> > Figure 2: The fuel economy of the car models of the Auto data, and its [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) given the number of cylinders. The dots are moved sideways by [random](probability-basics.llms.md#def-random-choice) amounts so that fewer of them overlap.
 
 # 3 Independent noise plus a random variable
 
