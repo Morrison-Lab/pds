@@ -2641,7 +2641,7 @@
    "page": "gaussian-concentration",
    "div": "thm-precision-zero-cind",
    "kind": "thm",
-   "title": "An off-diagonal element of the concentration matrix is zero exactly when two elements are conditionally independent",
+   "title": "An off-diagonal entry of the concentration matrix is zero exactly when two entries are conditionally independent",
    "external": false,
    "position": 6
   },
@@ -6554,18 +6554,6 @@
    "pds/variance-covariance#def-precision"
   ],
   [
-   "pds/gaussian-concentration#def-conditional-precision",
-   "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/gaussian-concentration#def-conditional-precision",
-   "pds/variance-covariance#def-cond-variance"
-  ],
-  [
-   "pds/gaussian-concentration#def-conditional-precision",
-   "pds/variance-covariance#def-precision"
-  ],
-  [
    "pds/gaussian-concentration#def-coprecision",
    "pds/multivariate-gaussian#def-mvn"
   ],
@@ -6687,30 +6675,6 @@
   ],
   [
    "pds/gaussian-concentration#thm-precision-matrix-entries",
-   "lads/linear-algebra-cholesky#def-block-matrix"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-matrix-entries",
-   "lads/linear-algebra-cholesky#def-schur-complement"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-matrix-entries",
-   "lads/linear-algebra-cholesky#thm-block-inverse"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-matrix-entries",
-   "lads/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-matrix-entries",
-   "lads/linear-algebra-matrix-multiplication#def-diagonal-entry"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-matrix-entries",
-   "lads/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-matrix-entries",
    "pds/gaussian-concentration#def-conditional-precision"
   ],
   [
@@ -6718,18 +6682,6 @@
    "pds/gaussian-concentration#def-coprecision"
   ],
   [
-   "pds/gaussian-concentration#thm-precision-matrix-entries",
-   "pds/gaussian-concentration#thm-precision-matrix-inverse"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-matrix-entries",
-   "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-matrix-entries",
-   "pds/variance-covariance#def-cond-variance"
-  ],
-  [
    "pds/gaussian-concentration#thm-precision-matrix-inverse",
    "lads/linear-algebra-definite-matrices#def-positive-definite"
   ],
@@ -6740,46 +6692,6 @@
   [
    "pds/gaussian-concentration#thm-precision-matrix-inverse",
    "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-zero-cind",
-   "lads/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-zero-cind",
-   "lads/linear-algebra-determinants#def-determinant"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-zero-cind",
-   "pds/gaussian-concentration#def-coprecision"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-zero-cind",
-   "pds/gaussian-concentration#thm-precision-matrix-entries"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-zero-cind",
-   "pds/independence#def-cind-continuous"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-zero-cind",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-zero-cind",
-   "pds/joint-conditional#def-cond-pdf"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-zero-cind",
-   "pds/multivariate-gaussian#def-mvn"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-zero-cind",
-   "pds/random-variables#def-normal"
-  ],
-  [
-   "pds/gaussian-concentration#thm-precision-zero-cind",
-   "pds/variance-covariance#def-cond-variance"
   ],
   [
    "pds/gaussian-concentration#thm-vcov-zero-indpt",

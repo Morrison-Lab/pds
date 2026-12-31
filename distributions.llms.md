@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 12:40:01 (PST)
+Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
@@ -92,27 +92,33 @@ Last modified: 2026-12-31 12:40:01 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Draws without replacement are not binomial)** An urn holds two red balls and two blue balls. Draw two balls without replacement, and let $X$ be the number of red balls drawn. Each draw is red with probability $1/2$, but $X \not\sim {\operatorname{Bin}\mathopen{}\left(2, 1/2\right)\mathclose{}}$, because the draws are not [independent](independence.llms.md#def-indpt):
+> **Example 3 (Draws without replacement are not binomial)**
+>
+> An urn holds two red balls and two blue balls. Draw two balls without replacement. Let $R_1$ be the [event](probability-basics.llms.md#def-event) that the first ball is red, let $R_2$ be the event that the second ball is red, and let $X$ be the number of red balls drawn. Both events have [probability](probability-basics.llms.md#def-probability) $1/2$. But $X$ is not ${\operatorname{Bin}\mathopen{}\left(2, 1/2\right)\mathclose{}}$, because the two draws are not [independent](independence.llms.md#def-indpt):
 >
 > $$\begin{aligned}
-> \mathbb{P}(X = 2)
-> &= \mathbb{P}(\text{first red}) \cdot\mathbb{P}(\text{second red} \mid \text{first red})
-> && \text{(multiplication rule)} \\
-> &= \frac{2}{4} \cdot\frac{1}{3}
-> && \text{(one red ball is left among three)} \\
-> &= \frac{1}{6}
+> {\mathbb{P}\mathopen{}\left(X = 2\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(R_1 \cap R_2\right)\mathclose{}}
+> && \text{(both balls are red)}
+> \\&= {\Pr\mathopen{}\left(R_1\right)\mathclose{}} \cdot{{\Pr\mathopen{}\left(R_2 \mid R_1\right)\mathclose{}}}
+> && \text{(multiplication rule)}
+> \\&= \frac{2}{4} \cdot\frac{1}{3}
+> && \text{(one red ball is left among three)}
+> \\&= \frac{1}{6}
 > && \text{(multiply)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{2}$$
 >
-> whereas, by [Equation 1](#eq-binom-pmf), a ${\operatorname{Bin}\mathopen{}\left(2, 1/2\right)\mathclose{}}$ random variable has
+> If $X$ were ${\operatorname{Bin}\mathopen{}\left(2, 1/2\right)\mathclose{}}$, [Equation 1](#eq-binom-pmf) would give a different probability:
 >
 > $$\begin{aligned}
-> \mathbb{P}(X = 2)
+> {\mathbb{P}\mathopen{}\left(X = 2\right)\mathclose{}}
 > &= \binom{2}{2} \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^2 \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^0
-> && \text{(binomial PMF with } n = 2,\ \pi= 1/2,\ x = 2 \text{)} \\
-> &= \frac{1}{4}
-> && \text{(evaluate)}
-> \end{aligned}$$
+> && \text{(binomial PMF)}
+> \\&= \frac{1}{4}
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{3}$$
 
 > **NOTE:**
 >
@@ -220,7 +226,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 >
 > **Definition 2 (Poisson distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **Poisson [distribution](random-variables.llms.md#def-distribution)** with [mean](expectation.llms.md#def-expectation) parameter $\mu> 0$, written $Y \sim \operatorname{Pois}(\mu)$ [\[3\]](#ref-wikipedia_poisson_distribution), [\[4\]](#ref-wiktionary_poisson_distribution), if:
 >
-> $$\mathbb{P}(Y = y) \stackrel{\text{def}}{=}\frac{\mu^{y} \text{e}^{-\mu}}{y!} \, \text{1}_{y \in {\mathbb{Z}_{\geq 0}}}, \quad y \in \mathbb{R} \tag{2}$$
+> $$\mathbb{P}(Y = y) \stackrel{\text{def}}{=}\frac{\mu^{y} \text{e}^{-\mu}}{y!} \, \text{1}_{y \in {\mathbb{Z}_{\geq 0}}}, \quad y \in \mathbb{R} \tag{4}$$
 >
 > where ${\mathbb{Z}_{\geq 0}}= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}$ is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [non-negative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers). The [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) makes the mass $0$ outside ${\mathbb{Z}_{\geq 0}}$, where $y!$ is undefined.
 
@@ -314,17 +320,17 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > &= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}} \\
 > &= {\mathbb{Z}_{\geq 0}}
 > \end{aligned}
-> \tag{3}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
 > **Theorem 3 (CDF of Poisson distribution)** If $Y \sim \operatorname{Pois}(\mu)$, then for every real number $y$:
 >
-> $$\mathbb{P}(Y \le y) = e^{-\mu} \sum_{j=0}^{\mathopen{}\left\lfloor y\right\rfloor\mathclose{}}\frac{\mu^j}{j!} \tag{4}$$
+> $$\mathbb{P}(Y \le y) = e^{-\mu} \sum_{j=0}^{\mathopen{}\left\lfloor y\right\rfloor\mathclose{}}\frac{\mu^j}{j!} \tag{6}$$
 
 > **NOTE:**
 >
-> *Proof*. For $y < 0$, both sides are $0$ (the sum is empty). For any $y \ge 0$, the event $\{Y \le y\}$ is the disjoint union of events $\{Y = j\}$ for all non-negative integers $j \le \mathopen{}\left\lfloor y\right\rfloor\mathclose{}$. Applying the Poisson PMF ([Equation 2](#eq-pois-pmf)) and factoring out the common term $e^{-\mu}$:
+> *Proof*. For $y < 0$, both sides are $0$ (the sum is empty). For any $y \ge 0$, the event $\{Y \le y\}$ is the disjoint union of events $\{Y = j\}$ for all non-negative integers $j \le \mathopen{}\left\lfloor y\right\rfloor\mathclose{}$. Applying the Poisson PMF ([Equation 4](#eq-pois-pmf)) and factoring out the common term $e^{-\mu}$:
 >
 > $$\begin{aligned}
 > \mathbb{P}(Y \le y)
@@ -455,7 +461,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > *Solution 2*. The [probability](probability-basics.llms.md#def-probability) is a value of the [Poisson](#def-poisson) [mass function](random-variables.llms.md#def-pmf):
 >
 > $${\Pr\mathopen{}\left(X= 4\right)\mathclose{}} = \frac{\mu^4 \, {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}}{4!}
-> \tag{5}$$
+> \tag{7}$$
 >
 > The R [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [`dpois()`](https://rdrr.io/r/stats/Poisson.html) calculates it:
 >
@@ -482,7 +488,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > The [probability](probability-basics.llms.md#def-probability) is a value of the [CDF](cumulative-distributions.llms.md#def-cdf), which adds the probabilities of the values up to $7$:
 >
 > $${\Pr\mathopen{}\left(X\le 7\right)\mathclose{}} = \sum_{k = 0}^{7} \frac{\mu^k \, {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}}{k!}
-> \tag{6}$$
+> \tag{8}$$
 >
 > The R [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [`ppois()`](https://rdrr.io/r/stats/Poisson.html) calculates it:
 >
@@ -507,7 +513,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > *Solution 4*. A [Poisson](#def-poisson) count is either at most $5$ or more than $5$, so the two [probabilities](probability-basics.llms.md#def-probability) add up to $1$:
 >
 > $${\Pr\mathopen{}\left(X> 5\right)\mathclose{}} = 1 - {\Pr\mathopen{}\left(X\le 5\right)\mathclose{}}
-> \tag{7}$$
+> \tag{9}$$
 >
 > The R [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [`ppois()`](https://rdrr.io/r/stats/Poisson.html) calculates the left side when `lower.tail = FALSE`:
 >
@@ -601,7 +607,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > For many count outcomes, there is some sense of an **exposure magnitude**, such as population size or duration of observation, which multiplicatively rescales the [expected](expectation.llms.md#def-expectation) (mean) count. For a count $Y$ with exposure magnitude $t$, the expected count is $t$ times a factor ${\lambda}$ that does not depend on $t$:
 >
 > $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\lambda}\, t.
-> \tag{8}$$
+> \tag{10}$$
 
 > **NOTE:**
 >
@@ -632,7 +638,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 >
 > **Definition 4 (Event rate)** For a count $Y$ observed over a fixed, known [exposure magnitude](#def-exposure) $t > 0$, the **event rate**, denoted ${\lambda}$, is the mean of $Y$ divided by the exposure magnitude:
 >
-> $${\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{9}$$
+> $${\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{11}$$
 
 > **NOTE:**
 >
@@ -642,7 +648,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 >
 > **Theorem 6 (Transformation function from event rate to mean)** If a count $Y$ is observed over exposure magnitude $t > 0$ with event rate ${\lambda}$, then its mean $\mu\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is:
 >
-> $$\mu= {\lambda}\cdot t \tag{10}$$
+> $$\mu= {\lambda}\cdot t \tag{12}$$
 
 > **NOTE:**
 >
@@ -767,7 +773,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 >
 > **Definition 6 (Laplace distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **Laplace [distribution](random-variables.llms.md#def-distribution)** with location parameter $\mu\in \mathbb{R}$ and scale parameter $b > 0$, written $Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$ [\[5\]](#ref-wikipedia_laplace_distribution), if $Y$ is continuous with [density](random-variables.llms.md#def-pdf):
 >
-> $$\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{11}$$
+> $$\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{13}$$
 
 > **NOTE:**
 >
@@ -803,11 +809,11 @@ Last modified: 2026-12-31 12:40:01 (PST)
 >
 > **Theorem 10 (Mean and variance of the Laplace distribution)** If $Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$ ([Definition 6](#def-laplace)), then
 >
-> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{12}$$
+> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{14}$$
 
 > **NOTE:**
 >
-> *Proof*. Write $U = Y - \mu$. By [Equation 11](#eq-laplace-pdf), $U$ has density $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
+> *Proof*. Write $U = Y - \mu$. By [Equation 13](#eq-laplace-pdf), $U$ has density $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
 >
 > For the [mean](expectation.llms.md#def-expectation), the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [odd function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function), so its [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over $\mathbb{R}$ is $0$, by the improper-integral form of [the theorem on integrals of odd functions over symmetric intervals](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-odd-function). The improper-integral form applies because the integrand decays exponentially. Therefore ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$, and
 >
@@ -866,7 +872,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > >
 > > Figure 3: Laplace and standard normal densities with the same mean (0) and variance (1)
 >
-> The probability of landing more than $3$ standard deviations from the mean shows the difference in the tails. For the Laplace distribution, $\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} > t) = \text{e}^{-t/b}$, because each tail has probability $\frac{1}{2}\text{e}^{-t/b}$ by integrating [Equation 11](#eq-laplace-pdf).
+> The probability of landing more than $3$ standard deviations from the mean shows the difference in the tails. For the Laplace distribution, $\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} > t) = \text{e}^{-t/b}$, because each tail has probability $\frac{1}{2}\text{e}^{-t/b}$ by integrating [Equation 13](#eq-laplace-pdf).
 >
 > ``` downlit
 > t <- 3
@@ -957,7 +963,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > &= \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}
 > && ({\lambda}^{\alpha} / {\lambda}^{\alpha+ k} = {\lambda}^{-k})
 > \end{aligned}
-> \tag{13}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
@@ -1049,7 +1055,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > \mathbb{f}(t) &= \alpha{\lambda}t^{\alpha-1}\text{e}^{-{\lambda}t^\alpha} \\
 > {\mathbb{h}}(t) &= \alpha{\lambda}t^{\alpha-1}
 > \end{aligned}
-> \tag{14}$$
+> \tag{16}$$
 
 > **NOTE:**
 >
@@ -1059,7 +1065,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > \mathbb{f}&= \mathbb{F}' \\
 > &= -\mathbb{S}'
 > \end{aligned}
-> \tag{15}$$
+> \tag{17}$$
 >
 > The [density function](random-variables.llms.md#def-pdf) $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) every $t > 0$, so [Theorem: The hazard equals the density over the survival function](survival-hazard.llms.md#thm-hazard-dens-surv) gives the [hazard](survival-hazard.llms.md#def-hazard) there:
 >
@@ -1075,7 +1081,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > &= \alpha{\lambda}t^{\alpha-1}
 > && \text{(cancel)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{18}$$
 
 > **NOTE:**
 >
@@ -1105,7 +1111,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 >
 > If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha= 1$ and rate ${\lambda}$, then $T$ has the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}$, whose [density](random-variables.llms.md#def-pdf) at $t \ge 0$ is:
 >
-> $$\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{17}$$
+> $$\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{19}$$
 
 > **NOTE:**
 >
@@ -1120,7 +1126,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > &= {\lambda}\text{e}^{-{\lambda}t}
 > && (t^0 = 1 \text{ and } t^1 = t)
 > \end{aligned}
-> \tag{18}$$
+> \tag{20}$$
 >
 > For $t < 0$, the density is $\mathbb{f}(t) = 0$, because $T$ is non-negative. This density matches the exponential density at every $t \ne 0$. Changing a density at the single point $t = 0$ does not change its integral over any set, so $T$ has the exponential distribution with rate ${\lambda}$.
 

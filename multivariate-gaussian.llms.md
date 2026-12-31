@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 12:40:01 (PST)
+Last modified: 2026-12-31 13:11:58 (PST)
 
 # 1 Definition and density
 
@@ -408,13 +408,27 @@ Last modified: 2026-12-31 12:40:01 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (The conditional distribution of one element of a bivariate Gaussian vector)**
+> **Example 4 (The conditional distribution of one entry of a bivariate Gaussian vector)**
 >
-> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top} \sim \operatorname{N}_2\mathopen{}\left(\mathbf{0}, \begin{pmatrix}1 & \rho \\ \rho & 1\end{pmatrix}\right)\mathclose{}$ with $\mathopen{}\left|\rho\right|\mathclose{} < 1$. Here $\mathbf{\Sigma}_{11} = [1]$, $\mathbf{\Sigma}_{21} = [\rho]$ and $\mathbf{\Sigma}_{22} = [1]$, so $\mathbf{S} = [1 - \rho^2]$. By [Theorem 4](#thm-mvn-conditional):
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2)}^{\top} \sim \operatorname{N}_2\mathopen{}\left(\mathbf{0}, \begin{pmatrix}1 & \rho \\ \rho & 1\end{pmatrix}\right)\mathclose{}$, where $\mathopen{}\left|\rho\right|\mathclose{} < 1$. In [Theorem 4](#thm-mvn-conditional), the [variance matrix](covariance-matrix.llms.md#def-cov-vec-x) $\mathbf{S}$ then has one entry:
 >
-> $$X_2 \mid X_1 = x_1 \sim {\operatorname{N}\mathopen{}\left(\rho x_1, 1 - \rho^2\right)\mathclose{}}.$$
+> $$\begin{aligned}
+> \mathbf{S}
+> &= \mathbf{\Sigma}_{22} - \mathbf{\Sigma}_{21}{\mathopen{}\left(\mathbf{\Sigma}_{11}\right)\mathclose{}}^{-1}\mathbf{\Sigma}_{12}
+> && \text{(definition of } \mathbf{S} \text{)}
+> \\&= [1] - [\rho] [1] [\rho]
+> && \text{(blocks of the variance matrix)}
+> \\&= [1 - \rho^2]
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{11}$$
 >
-> At $\rho = 0$ the conditional law of $X_2$ is ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$ for every $x_1$, which is the [marginal distribution](joint-conditional.llms.md#def-marginal) of $X_2$, as it must be for [independent](independence.llms.md#def-indpt) elements ([Theorem 3](#thm-mvn-diagonal-indpt)).
+> So [Theorem 4](#thm-mvn-conditional) gives the [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $X_2$ given the value of $X_1$:
+>
+> $$X_2 \mid X_1 = x_1 \sim {\operatorname{N}\mathopen{}\left(\rho x_1, 1 - \rho^2\right)\mathclose{}}.
+> \tag{12}$$
+>
+> At $\rho = 0$, the conditional distribution of $X_2$ is ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$ for every $x_1$. This [distribution](random-variables.llms.md#def-distribution) is also the [marginal distribution](joint-conditional.llms.md#def-marginal) of $X_2$. The two agree, because $X_1$ and $X_2$ are [independent](independence.llms.md#def-indpt) when $\rho = 0$, as [Theorem 3](#thm-mvn-diagonal-indpt) shows.
 
 > **NOTE:**
 >
@@ -470,7 +484,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > &\approx 0.056
 > && \text{(compute)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{13}$$
 >
 > and the [conditional mean](conditional-expectation.llms.md#def-cond-expectation) is
 >
@@ -481,7 +495,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > &\approx 5.01 + 0.69 {\mathopen{}\left(x_1 - 3.43\right)\mathclose{}}.
 > && \text{(divide)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{14}$$
 >
 > - **Without the width,** the model gives the length a mean of 5.01 cm and a [standard deviation](variance-covariance.llms.md#def-sd) of 0.35 cm.
 > - **Given a width of 3 cm,** the mean is 4.71 cm and the standard deviation is 0.24 cm. Six of the flowers have this width, and the mean of their lengths is 4.7 cm.
@@ -663,7 +677,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > &= \frac{{\mathopen{}\left(x - \mu_2\right)\mathclose{}}^2 - {\mathopen{}\left(x - \mu_1\right)\mathclose{}}^2}{2\sigma^2}
 > && \text{(common denominator)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{15}$$
 >
 > Let $d \stackrel{\text{def}}{=}\mu_1 - \mu_2$, so that $x - \mu_2 = {\mathopen{}\left(x - \mu_1\right)\mathclose{}} + d$. Then the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) is:
 >
@@ -676,7 +690,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > &\quad = 2 d {\mathopen{}\left(x - \mu_1\right)\mathclose{}} + d^2
 > && \text{(subtract } {\mathopen{}\left(x - \mu_1\right)\mathclose{}}^2 \text{)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{16}$$
 >
 > The [KL divergence](cross-entropy.llms.md#def-kl-divergence) is the [expected](expectation.llms.md#def-expectation) log-likelihood ratio when $X$ has density $f_1$, so $X$ has mean $\mu_1$. By [linearity of expectation](expectation.llms.md#thm-linearity-expectation), with the [means](expectation.llms.md#def-expectation) and the [variance](variance-covariance.llms.md#def-variance) as constants:
 >
@@ -695,7 +709,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > &= \frac{{\mathopen{}\left(\mu_1 - \mu_2\right)\mathclose{}}^2}{2\sigma^2}
 > && \text{(} d = \mu_1 - \mu_2 \text{)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -706,7 +720,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > $$\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2 - \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1)^2
 > = 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right)\mathclose{}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}},
 > \quad \forall\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p
-> \tag{16}$$
+> \tag{18}$$
 
 > **NOTE:**
 >
@@ -727,7 +741,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > &\quad = 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right)\mathclose{}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
 > && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1 \text{)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{19}$$
 
 > **NOTE:**
 >
@@ -742,7 +756,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > &= 4
 > && \text{(multiply and add)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{20}$$
 >
 > Show code
 >
@@ -795,7 +809,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > Let $f_1$ be the [density](random-variables.llms.md#def-pdf) of the [multivariate Gaussian distribution](#def-mvn) $\operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1, \mathbf{\Sigma}\right)\mathclose{}$, and let $f_2$ be the density of $\operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2, \mathbf{\Sigma}\right)\mathclose{}$, with the same variance parameter $\mathbf{\Sigma}$. The [KL divergence](cross-entropy.llms.md#def-kl-divergence) of $f_2$ from $f_1$, in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat), is half the [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) between the two mean parameters:
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left(f_1 \,\Vert\, f_2\right)\mathclose{}} = \frac{1}{2} \, \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2
-> \tag{19}$$
+> \tag{21}$$
 
 > **NOTE:**
 >
@@ -814,7 +828,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right)\mathclose{}} + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
 > && \text{(}\href{#lem-mahalanobis-squared-difference}{\text{Lemma~1}}\text{)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{22}$$
 >
 > The [KL divergence](cross-entropy.llms.md#def-kl-divergence) is the [expected](expectation.llms.md#def-expectation) log-likelihood ratio when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has density $f_1$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has mean $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1$. By [linearity of expectation](expectation.llms.md#thm-linearity-expectation), with the [means](expectation.llms.md#def-expectation) and the [variance matrix](covariance-matrix.llms.md#def-cov-vec-x) as constants:
 >
@@ -823,7 +837,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > &= {\mathbb{E}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim f_1}\mathopen{}\left[\log \frac{f_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})}{f_2(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})}\right]\mathclose{}}
 > && \text{(definition of KL divergence)} \\
 > &= {\mathbb{E}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim f_1}\mathopen{}\left[{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right)\mathclose{}} + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right]\mathclose{}}
-> && \text{(}\href{#eq-kl-gaussian-log-ratio}{\text{Equation~20}}\text{)} \\
+> && \text{(}\href{#eq-kl-gaussian-log-ratio}{\text{Equation~22}}\text{)} \\
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} {\mathbb{E}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim f_1}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right]\mathclose{}} + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
 > && \text{(linearity of expectation)} \\
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
@@ -833,7 +847,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > &= \frac{1}{2} \, \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2
 > && \text{(squared distance)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{23}$$
 
 > **NOTE:**
 >
@@ -846,7 +860,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > \\
 > {{D_{\mathrm{KL}}}\mathopen{}\left(f_0 \,\Vert\, f_2\right)\mathclose{}} &= \frac{1}{2} \cdot 2 = 1
 > \end{aligned}
-> \tag{22}$$
+> \tag{24}$$
 >
 > The two coordinates have positive [covariance](covariance.llms.md#def-cov), so $f_0$ is spread out along the line $x_2 = x_1$. [Figure 5](#fig-kl-gaussian-mahalanobis) shows both shifts. The shift to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ is along that line, where the squared Mahalanobis distance is smaller, so its KL divergence is smaller. In the picture, its two [ellipses](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-ellipse) overlap more.
 >
@@ -913,11 +927,11 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > Let $f_1$ be the [density](random-variables.llms.md#def-pdf) of the [Gaussian distribution](random-variables.llms.md#def-normal) $\operatorname{N}\mathopen{}\left(\mu_1, \sigma^2\right)\mathclose{}$, and let $f_2$ be the density of $\operatorname{N}\mathopen{}\left(\mu_2, \sigma^2\right)\mathclose{}$, with the same [variance](variance-covariance.llms.md#def-variance) $\sigma^2$. The [KL divergence](cross-entropy.llms.md#def-kl-divergence) of $f_2$ from $f_1$, in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat), is:
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left(f_1 \,\Vert\, f_2\right)\mathclose{}} = \frac{{\mathopen{}\left(\mu_1 - \mu_2\right)\mathclose{}}^2}{2\sigma^2}
-> \tag{23}$$
+> \tag{25}$$
 
 > **NOTE:**
 >
-> *Proof*. Take $p = 1$ in [Theorem 6](#thm-kl-gaussian-mahalanobis). The [variance matrix](covariance-matrix.llms.md#def-cov-vec-x) is then the $1 \times 1$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with entry $\sigma^2$, so its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) has entry $1/\sigma^2$, and the [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) between the [means](expectation.llms.md#def-expectation) is ${\mathopen{}\left(\mu_1 - \mu_2\right)\mathclose{}}^2 / \sigma^2$. Half of it is [Equation 23](#eq-kl-gaussian-univariate-result).
+> *Proof*. Take $p = 1$ in [Theorem 6](#thm-kl-gaussian-mahalanobis). The [variance matrix](covariance-matrix.llms.md#def-cov-vec-x) is then the $1 \times 1$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with entry $\sigma^2$, so its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) has entry $1/\sigma^2$, and the [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) between the [means](expectation.llms.md#def-expectation) is ${\mathopen{}\left(\mu_1 - \mu_2\right)\mathclose{}}^2 / \sigma^2$. Half of it is [Equation 25](#eq-kl-gaussian-univariate-result).
 
 > **NOTE:**
 >
@@ -930,7 +944,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > \\
 > {{D_{\mathrm{KL}}}\mathopen{}\left(f_0 \,\Vert\, f_2\right)\mathclose{}} &= \frac{(0 - 6)^2}{2 \cdot 9} = \frac{36}{18} = 2
 > \end{aligned}
-> \tag{24}$$
+> \tag{26}$$
 >
 > Doubling the difference between the [means](expectation.llms.md#def-expectation) multiplies the KL divergence by four. [Figure 6](#fig-kl-gaussian-univariate) shows the three densities.
 >

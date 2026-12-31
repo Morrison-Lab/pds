@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 12:40:01 (PST)
+Last modified: 2026-12-31 13:11:58 (PST)
 
 # 1 Joint distributions and marginalization
 
@@ -413,45 +413,55 @@ The resulting distributions $\mathbb{P}(x)$ and $\mathbb{P}(y)$ are the **margin
 >
 > **Example 10 (Joint probabilities and marginalization)**
 >
-> Let $m \in \{0, 1\}$ indicate whether a meteorite hits your house on a given day ($m = 1$), and let $d \in \{0, 1\}$ indicate whether you have a good day ($d = 1$). In this distribution, 9 out of 10 days are good days ($\mathbb{P}(d=1) = 0.9$), and the probability of a meteorite strike is 1 in a million ($\mathbb{P}(m=1) = 10^{-6}$):
+> Let $M$ be $1$ if a meteorite hits your house on a given day and $0$ if not. Let $D$ be $1$ if that day is a good day for you and $0$ if not. Suppose that 9 out of 10 days are good, so ${\mathbb{P}\mathopen{}\left(D = 1\right)\mathclose{}} = 0.9$. Suppose also that the [probability](probability-basics.llms.md#def-probability) of a meteorite hit is 1 in a million, so ${\mathbb{P}\mathopen{}\left(M = 1\right)\mathclose{}} = 10^{-6}$. [Table 1](#tbl-meteorite) gives the [joint probabilities](#def-joint-pmf), with the [marginal](#def-marginal) probabilities in its last [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) and [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column):
 >
 > > **NOTE:**
 > >
-> > |  | $d=0$ (bad day) | $d=1$ (good day) | Marginal $\mathbb{P}(m)$ |
+> > |  | $D = 0$ (bad day) | $D = 1$ (good day) | Marginal ${\mathbb{P}\mathopen{}\left(M = m\right)\mathclose{}}$ |
 > > |:---|---:|---:|---:|
-> > | $m=0$ (no meteorite) | $0.09999902$ | $0.89999998$ | $0.999999$ |
-> > | $m=1$ (meteorite hit) | $0.00000098$ | $0.00000002$ | $0.000001$ |
-> > | **Marginal** $\mathbb{P}(d)$ | $0.10000000$ | $0.90000000$ | $1.000000$ |
+> > | $M = 0$ (no meteorite) | $0.09999902$ | $0.89999998$ | $0.999999$ |
+> > | $M = 1$ (meteorite hit) | $0.00000098$ | $0.00000002$ | $0.000001$ |
+> > | **Marginal** ${\mathbb{P}\mathopen{}\left(D = d\right)\mathclose{}}$ | $0.10000000$ | $0.90000000$ | $1.000000$ |
 > >
-> > Table 1: Joint distribution of a meteorite strike ($m$) and day quality ($d$), with marginals.
+> > Table 1: [Joint](#def-joint-pmf) and marginal probabilities of a meteorite hit ($M$) and a good day ($D$).
 >
-> Summing each row yields the marginal distribution of $m$; summing each column yields the marginal distribution of $d$. Conditioning inverts the perspective:
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of each row is a marginal probability of $M$. The sum of each column is a marginal probability of $D$.
 >
-> $$\begin{aligned}
-> \mathbb{P}(d=0 \mid m=1)
-> &= \frac{\mathbb{P}(m=1, d=0)}{\mathbb{P}(m=1)} \\
-> &= \frac{0.00000098}{0.000001} \\
-> &= 0.98
-> \end{aligned}$$
->
-> Given that a meteorite struck your house, you have a 98% chance of having a bad day. In reverse:
+> If a meteorite hits your house, the [conditional probability](probability-basics.llms.md#def-conditional-prob) of a bad day is 98%:
 >
 > $$\begin{aligned}
-> \mathbb{P}(m=1 \mid d=0)
-> &= \frac{\mathbb{P}(m=1, d=0)}{\mathbb{P}(d=0)} \\
-> &= \frac{0.00000098}{0.1} \\
-> &= 0.0000098
-> \end{aligned}$$
+> {{\mathbb{P}\mathopen{}\left(D = 0 \mid M = 1\right)\mathclose{}}}
+> &= \frac{{\mathbb{P}\mathopen{}\left(M = 1,\, D = 0\right)\mathclose{}}}{{\mathbb{P}\mathopen{}\left(M = 1\right)\mathclose{}}}
+> && \text{(conditional probability)}
+> \\&= \frac{0.00000098}{0.000001}
+> && \text{(entries of the table)}
+> \\&= 0.98
+> && \text{(divide)}
+> \end{aligned}
+> \tag{5}$$
 >
-> Given that you are having a bad day, the probability of a meteorite hit is roughly 1 in 100,000. Bad days are common ($\mathbb{P}(d=0) = 0.1$), so having one is very weak evidence that an astronomical rarity occurred.
+> If you have a bad day, the conditional probability of a meteorite hit is about 1 in 100,000:
+>
+> $$\begin{aligned}
+> {{\mathbb{P}\mathopen{}\left(M = 1 \mid D = 0\right)\mathclose{}}}
+> &= \frac{{\mathbb{P}\mathopen{}\left(M = 1,\, D = 0\right)\mathclose{}}}{{\mathbb{P}\mathopen{}\left(D = 0\right)\mathclose{}}}
+> && \text{(conditional probability)}
+> \\&= \frac{0.00000098}{0.1}
+> && \text{(entries of the table)}
+> \\&= 0.0000098
+> && \text{(divide)}
+> \end{aligned}
+> \tag{6}$$
+>
+> A bad day makes a meteorite hit about ten times as probable as on an average day. The hit is still very improbable, because hits are so rare: only about 1 in 100,000 bad days has one.
 >
 > > **NOTE:**
 > >
-> > [This example](#exm-meteorite) is adapted from the handout on [probability](probability-basics.llms.md#def-probability) in Hutchinson [\[5\]](#ref-hutchinson2024data471): the scenario, the [joint probabilities](#def-joint-pmf) in [Table 1](#tbl-meteorite), and the two [conditional probabilities](probability-basics.llms.md#def-conditional-prob). The explanations are new.
+> > [This example](#exm-meteorite) is adapted from the handout on probability in Hutchinson [\[5\]](#ref-hutchinson2024data471): the scenario, the numbers in [Table 1](#tbl-meteorite), and the two [conditional probabilities](probability-basics.llms.md#def-conditional-prob). The explanations are new.
 
 Every rule developed for [discrete variables](random-variables.llms.md#def-discrete-rv) carries over to [continuous variables](random-variables.llms.md#def-continuous-rv) by replacing [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $\sum_{x \in \mathcal{R}(X)}$ with [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) $\int_{\mathcal{R}(X)} \mathrm{d}x$. For example, marginalizing out $X$ from a [joint density](#def-joint-pdf) $\mathbb{p}(x, y)$ to find the [marginal density](#def-marginal) $\mathbb{p}(y)$ becomes:
 
-$$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
+$$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{7}$$
 
 # 2 Conditional distributions
 
@@ -462,7 +472,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > Let $X$ and $Y$ be [jointly distributed](#def-jointly-distributed) [discrete random variables](random-variables.llms.md#def-discrete-rv). For each value $x$ with ${\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}} > 0$, the **conditional probability mass function** of $Y$ given $X = x$ is:
 >
 > $${{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}} \stackrel{\text{def}}{=}\frac{{\mathbb{P}\mathopen{}\left(X = x,\, Y = y\right)\mathclose{}}}{{\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}}}
-> \tag{6}$$
+> \tag{8}$$
 
 > **NOTE:**
 >
@@ -508,7 +518,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > \\&= \tfrac{38}{73}
 > && \text{(add)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{9}$$
 >
 > By [Definition 7](#def-cond-pmf), the conditional PMF of $Y$ given $X = \text{placebo}$ is:
 >
@@ -521,7 +531,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > \\&= \frac{25}{38}
 > && \text{(cancel } 73 \text{)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{10}$$
 >
 > [Figure 2](#fig-cond-pmf-vaccine) shows this conditional PMF next to the one for the vaccine group.
 >
@@ -558,7 +568,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > **Definition 8 (Conditional probability density function)** Let $X$ and $Y$ be [jointly distributed](#def-jointly-distributed) [continuous random variables](random-variables.llms.md#def-continuous-rv) with [joint density](#def-joint-pdf) ${\mathbb{p}\mathopen{}\left(X = x,\, Y = y\right)\mathclose{}}$ and [marginal density](#thm-marginal-density) ${\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}$. For each value $x$ with ${\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}} > 0$, the **conditional probability density function** of $Y$ given $X = x$ is [\[7\]](#ref-wikipedia_conditional_probability_density_function):
 >
 > $${{\mathbb{p}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}} \stackrel{\text{def}}{=}\frac{{\mathbb{p}\mathopen{}\left(X = x,\, Y = y\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}}
-> \tag{9}$$
+> \tag{11}$$
 
 > **NOTE:**
 >
@@ -608,7 +618,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > \mathopen{}\left[\frac{(x-\mu_X)^2}{\sigma^2_X}
 > - \frac{2\rho(x-\mu_X)(y-\mu_Y)}{\sigma_X\sigma_Y}
 > + \frac{(y-\mu_Y)^2}{\sigma^2_Y}\right]\mathclose{}}
-> \tag{10}$$
+> \tag{12}$$
 >
 > A further standard fact about the bivariate normal (Casella and Berger [\[8\]](#ref-CaseBerg01)) is that the marginal distribution of $X$ is [normal](random-variables.llms.md#def-normal), $X \sim {\operatorname{N}\mathopen{}\left(\mu_X, \sigma^2_X\right)\mathclose{}}$. At $x = 40$ weeks (a full-term pregnancy), $\mu_X = 38.5417$ and $\sigma_X = 1.8173$, so:
 >
@@ -622,7 +632,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > \\&\approx 0.1591
 > && \text{(evaluate)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{13}$$
 >
 > The [conditional PDF](#def-cond-pdf) of $Y$ given $X = 40$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the joint density to this [marginal density](#thm-marginal-density). Let $u$ and $v$ be the two standardized values:
 >
@@ -630,9 +640,9 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > u &\stackrel{\text{def}}{=}\frac{40 - \mu_X}{\sigma_X} \\
 > v &\stackrel{\text{def}}{=}\frac{y - \mu_Y}{\sigma_Y}
 > \end{aligned}
-> \tag{12}$$
+> \tag{14}$$
 >
-> The constant factor of this ratio comes from the factors of [Equation 10](#eq-exm-cond-pdf-joint) and [Equation 11](#eq-exm-cond-pdf-marginal):
+> The constant factor of this ratio comes from the factors of [Equation 12](#eq-exm-cond-pdf-joint) and [Equation 13](#eq-exm-cond-pdf-marginal):
 >
 > $$\begin{aligned}
 > \frac{1}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}} \bigg/ \frac{1}{\sigma_X\sqrt{2\pi}}
@@ -641,7 +651,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > \\&= \frac{1}{\sigma_Y\sqrt{2\pi(1-\rho^2)}}
 > && \text{(cancel } \sigma_X\sqrt{2\pi} \text{)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{15}$$
 >
 > Its [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) is the joint density’s exponent minus the marginal density’s:
 >
@@ -654,7 +664,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > \\&= -\frac{\mathopen{}\left(v - \rho u\right)\mathclose{}^2}{2(1-\rho^2)}
 > && \text{(perfect square)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{16}$$
 >
 > The conditional PDF is therefore:
 >
@@ -664,12 +674,12 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > && \text{(conditional PDF)}
 > \\&= \frac{1}{\sigma_Y\sqrt{2\pi(1-\rho^2)}}
 >   \text{e}^{-\frac{\mathopen{}\left(v - \rho u\right)\mathclose{}^2}{2(1-\rho^2)}}
-> && \text{(}\href{#eq-exm-cond-pdf-factor}{\text{Equation~13}}\text{, }\href{#eq-exm-cond-pdf-exponent}{\text{Equation~14}}\text{)}
+> && \text{(}\href{#eq-exm-cond-pdf-factor}{\text{Equation~15}}\text{, }\href{#eq-exm-cond-pdf-exponent}{\text{Equation~16}}\text{)}
 > \\&= \frac{1}{\sigma_Y\sqrt{2\pi(1-\rho^2)}}
 >   \text{e}^{-\frac{\mathopen{}\left(y - \mathopen{}\left[\mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(40-\mu_X)\right]\mathclose{}\right)\mathclose{}^2}{2\sigma^2_Y(1-\rho^2)}}
 > && \text{(substitute } u \text{ and } v \text{)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{17}$$
 >
 > This ratio is a [Gaussian density](random-variables.llms.md#def-normal). Its mean is shifted along the regression line, and its variance is $1 - \rho^2$ times the variance of $Y$.
 >
@@ -728,7 +738,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 >
 > Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed), let $\mu$ and $\nu$ be $\sigma$-finite [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [ranges](random-variables.llms.md#def-range) $\mathcal{R}(X)$ and $\mathcal{R}(Y)$, and let $\mathbb{p}(X = x,\, Y = y)$ be a [density](random-variables.llms.md#def-density-measure) of the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $X$ and $Y$ with respect to the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure) $\mu\otimes \nu$. Let $\mathbb{p}(X = x)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $\mathbb{p}(X = x,\, Y = v)$ over $v$, $\int_{\mathcal{R}(Y)} \mathbb{p}(X = x,\, Y = v)\,d\nu(v)$. For each $x$ at which $\mathbb{p}(X = x)$ is positive and less than $\infty$, the **conditional density** of $Y$ given $X = x$ with respect to $\nu$ is the density of the joint distribution divided by $\mathbb{p}(X = x)$:
 >
-> $$\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)} \tag{16}$$
+> $$\mathbb{p}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)} \tag{18}$$
 
 > **NOTE:**
 >
@@ -745,7 +755,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > &= \tfrac{1}{2}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{19}$$
 >
 > So, by [Definition 9](#def-cond-density), the [conditional density](#def-cond-density) of $Y$ given $X = 1$ is:
 >
@@ -756,7 +766,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > &= \tfrac{1}{2}
 > && \text{(divide)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{20}$$
 >
 > for $y \in [0, 2]$, and $0$ elsewhere: given $X = 1$, $Y$ is uniform on $[0, 2]$. The same steps at $x = 0$ give the [density](random-variables.llms.md#def-density-measure) $1$ on $[0, 1]$.
 
@@ -764,7 +774,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 >
 > **Definition 10 (Conditional distribution)** Let $X$, $Y$, $\nu$ and $x$ be as in [Definition 9](#def-cond-density). The **conditional distribution** of $Y$ given $X = x$ is the [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) that gives each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \mathcal{R}(Y)$ the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of the [conditional density](#def-cond-density) over $A$:
 >
-> $$\Pr(Y \in A \mid X = x) \stackrel{\text{def}}{=}\int_{A} \mathbb{p}(Y = y \mid X = x)\,d\nu(y) \tag{19}$$
+> $$\Pr(Y \in A \mid X = x) \stackrel{\text{def}}{=}\int_{A} \mathbb{p}(Y = y \mid X = x)\,d\nu(y) \tag{21}$$
 
 > **NOTE:**
 >
@@ -779,7 +789,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > &= \tfrac{1}{2}
 > && \text{(integral of a constant over an interval)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{22}$$
 
 > **NOTE:**
 >
@@ -787,7 +797,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 >
 > Let $X$, $Y$, $\nu$ and $x$ be as in [Definition 9](#def-cond-density), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathcal{R}(Y)$. The **integral of** $g$ against the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$, and is denoted by:
 >
-> $$\int_{\mathcal{R}(Y)} g(y) \, \Pr(Y \in dy \mid X = x) \tag{21}$$
+> $$\int_{\mathcal{R}(Y)} g(y) \, \Pr(Y \in dy \mid X = x) \tag{23}$$
 >
 > As in the [integral against a distribution](random-variables.llms.md#def-distribution-integral), $dy$ stands for a small [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) around $y$, and $\Pr(Y \in dy \mid X = x)$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [probability](probability-basics.llms.md#def-probability) that $Y$ lands in that set, given $X = x$.
 
@@ -804,7 +814,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > &= \tfrac{1}{2}
 > && \text{(the probability computed in the conditional distribution example)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{24}$$
 
 > **NOTE:**
 >
@@ -812,7 +822,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 >
 > $$\int_{\mathcal{R}(Y)} g(y) \, \Pr(Y \in dy \mid X = x)
 > = \int_{\mathcal{R}(Y)} g(y) \, \mathbb{p}(Y = y \mid X = x) \, d\nu(y)
-> \tag{23}$$
+> \tag{25}$$
 
 > **NOTE:**
 >
@@ -825,9 +835,9 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > &= \int_{\mathcal{R}(Y)} {\mathbb{1}\mathopen{}\left(y \in A\right)\mathclose{}} \, \mathbb{p}(Y = y \mid X = x) \, d\nu(y)
 > && \text{(conditional distribution)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{26}$$
 >
-> Integrals are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit), so they agree for every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function), and in particular for $g^{+}$ and $g^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $g$. Taking $\mathopen{}\left|g\right|\mathclose{} = g^{+} + g^{-}$ shows that one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does, and taking $g = g^{+} - g^{-}$ gives [Equation 23](#eq-cond-distribution-integral). This proof follows the proof of [the density form of the expectation](expectation.llms.md#thm-expectation-density).
+> Integrals are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit), so they agree for every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function), and in particular for $g^{+}$ and $g^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $g$. Taking $\mathopen{}\left|g\right|\mathclose{} = g^{+} + g^{-}$ shows that one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does, and taking $g = g^{+} - g^{-}$ gives [Equation 25](#eq-cond-distribution-integral). This proof follows the proof of [the density form of the expectation](expectation.llms.md#thm-expectation-density).
 
 > **NOTE:**
 >
@@ -846,7 +856,7 @@ $$\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{5}$$
 > &= 1
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{27}$$
 
 # Definitions on this page
 

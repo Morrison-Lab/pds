@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 12:40:01 (PST)
+Last modified: 2026-12-31 13:11:58 (PST)
 
 # 1 Exchanging the order of integration
 
@@ -170,7 +170,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 >
 >   $f_{X,Y}(x,y) = \mathbb{P}(X = x,\, Y = y)$ is the joint probability mass function (PMF), and $\int_{\mathcal{R}(X)} g(x)\,d\mu_X(x) = \sum_{x \in \mathcal{R}(X)} g(x)$.
 >
-> - **Mixed** (one continuous, one discrete): one reference measure is Lebesgue and the other is counting; $f_{X,Y}$ is the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass), $f_{X,Y}(x,y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$ (or $\mathbb{P}(X = x \mid Y = y)\,f_Y(y)$ if $X$ is discrete and $Y$ continuous), and the iterated integrals combine an ordinary integral with a sum. The [conditional density](conditional-expectation.llms.md#def-cond-mixed) and the [conditional mass function](conditional-expectation.llms.md#def-cond-mixed-pmf) here are the mixed cases, with the roles of $X$ and $Y$ exchanged.
+> - **Mixed** (one continuous, one discrete): one reference measure is Lebesgue and the other is counting; $f_{X,Y}$ is the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass), $f_{X,Y}(x,y) = {{\mathbb{p}\mathopen{}\left(X = x \mid Y = y\right)\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}}$ (or ${{\mathbb{P}\mathopen{}\left(X = x \mid Y = y\right)\mathclose{}}} \cdot{\mathbb{p}\mathopen{}\left(Y = y\right)\mathclose{}}$ if $X$ is discrete and $Y$ continuous), and the iterated integrals combine an ordinary integral with a sum. The [conditional density](conditional-expectation.llms.md#def-cond-mixed) and the [conditional mass function](conditional-expectation.llms.md#def-cond-mixed-pmf) here are the mixed cases, with the roles of $X$ and $Y$ exchanged.
 
 > **NOTE:**
 >
@@ -664,175 +664,242 @@ Last modified: 2026-12-31 12:40:01 (PST)
 
 > **NOTE:**
 >
-> **Exercise 3 (Mixed case: one continuous variable, one discrete variable)** Let $Y \sim \mathrm{Bernoulli}(0.6)$ and, given $Y = y$, let $X \mid Y = y \sim \mathrm{Uniform}(0,\, y + 1)$.
+> **Exercise 3 (The mean of a continuous variable whose interval depends on a binary variable)**
 >
-> Compute ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$.
+> Let $Y$ be a [Bernoulli](random-variables.llms.md#def-bernoulli) variable with ${\mathbb{P}\mathopen{}\left(Y = 1\right)\mathclose{}} = 0.6$. Given $Y = y$, let $X$ be [uniform](random-variables.llms.md#def-uniform) on the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $\mathopen{}\left[0, y + 1\right]\mathclose{}$.
+>
+> Find ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$.
 
 > **NOTE:**
 >
-> *Solution*. Compute ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ using [Corollary 1](#cor-fubini-joint) with $\mu_X = \text{Lebesgue measure}$, $\mu_Y = \text{counting measure}$, and $h(x, y) = x$.
+> *Solution 1*.
 >
-> The joint density w.r.t. Lebesgue $\times$ counting measure is $f_{X,Y}(x, y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$:
+> The [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) is the [conditional density](conditional-expectation.llms.md#def-cond-mixed) times the [mass](random-variables.llms.md#def-pmf). For $y = 0$ and $x \in \mathopen{}\left[0, 1\right]\mathclose{}$:
 >
 > $$\begin{aligned}
-> f_{X,Y}(x,\, 0) &= 1 \cdot 0.4 \\
-> &= 0.4 &&\text{ for } x \in [0,1]; \\
-> f_{X,Y}(x,\, 1) &= \tfrac{1}{2} \cdot 0.6 \\
-> &= 0.3 &&\text{ for } x \in [0,2].
-> \end{aligned}$$
+> {\mathbb{p}\mathopen{}\left(X = x,\, Y = 0\right)\mathclose{}}
+> &= {{\mathbb{p}\mathopen{}\left(X = x \mid Y = 0\right)\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(Y = 0\right)\mathclose{}}
+> && \text{(conditional density)}
+> \\&= 1 \cdot 0.4
+> && \text{(uniform on } \mathopen{}\left[0, 1\right]\mathclose{} \text{)}
+> \\&= 0.4
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{13}$$
 >
-> By [Corollary 1](#cor-fubini-joint) (mixed case):
+> For $y = 1$ and $x \in \mathopen{}\left[0, 2\right]\mathclose{}$:
+>
+> $$\begin{aligned}
+> {\mathbb{p}\mathopen{}\left(X = x,\, Y = 1\right)\mathclose{}}
+> &= {{\mathbb{p}\mathopen{}\left(X = x \mid Y = 1\right)\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(Y = 1\right)\mathclose{}}
+> && \text{(conditional density)}
+> \\&= \frac{1}{2} \cdot 0.6
+> && \text{(uniform on } \mathopen{}\left[0, 2\right]\mathclose{} \text{)}
+> \\&= 0.3
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{14}$$
+>
+> [Corollary 1](#cor-fubini-joint), in its mixed case with $h(x, y) = x$, gives the [mean](expectation.llms.md#def-expectation):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
-> &= \sum_{y \in \{0,1\}} \int_0^{y+1} x\,f_{X,Y}(x,\, y)\,dx
-> && \text{(joint-distribution form of Fubini--Tonelli, mixed case)} \\
-> &= \int_0^1 x \cdot 0.4\,dx
->    + \int_0^2 x \cdot 0.3\,dx
-> && \text{(expand the sum over } y \in \{0, 1\} \text{; substitute } f_{X,Y} \text{)} \\
-> &= 0.4 \cdot \frac{1}{2} + 0.3 \cdot 2
-> && \text{(} \textstyle\int_0^b x\,dx = b^2/2 \text{)} \\
-> &= 0.2 + 0.6
-> && \text{(multiply)} \\
-> &= 0.8
+> &= \sum_{y = 0}^{1} \int_0^{y + 1} x \cdot{\mathbb{p}\mathopen{}\left(X = x,\, Y = y\right)\mathclose{}}\,dx
+> && \text{(iterated integral)}
+> \\&= \int_0^1 x \cdot 0.4\,dx + \int_0^2 x \cdot 0.3\,dx
+> && \text{(}\href{#eq-fubini-joint-mixed-zero}{\text{Equation~13}}\text{, }\href{#eq-fubini-joint-mixed-one}{\text{Equation~14}}\text{)}
+> \\&= 0.4 \cdot\frac{1}{2} + 0.3 \cdot 2
+> && \text{(integrate } x \text{)}
+> \\&= 0.8
 > && \text{(add)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{15}$$
 >
-> As a check using the law of iterated expectations ([Theorem 2](#thm-lie)): ${\mathbb{E}\mathopen{}\left[X \mid Y = 0\right]\mathclose{}} = \tfrac{1}{2}$ and ${\mathbb{E}\mathopen{}\left[X \mid Y = 1\right]\mathclose{}} = 1$, so
+> [The law of iterated expectations](#thm-lie) gives the same number. It applies, because $X$ is never negative and is at most $2$. Given $Y = y$, the mean of $X$ is the midpoint of its [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), as [Example: Expectation of a uniform random variable](expectation.llms.md#exm-expectation-uniform) shows:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &= \tfrac{1}{2}(0.4) + 1(0.6) \\
-> &= 0.2 + 0.6 \\
-> &= 0.8.
-> \end{aligned}$$
+> {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
+> &= \sum_{y = 0}^{1} {{\mathbb{E}\mathopen{}\left[X \mid Y = y\right]\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}}
+> && \text{(iterated expectations)}
+> \\&= \frac{1}{2} \cdot 0.4 + 1 \cdot 0.6
+> && \text{(midpoints of the intervals)}
+> \\&= 0.8
+> && \text{(add)}
+> \end{aligned}
+> \tag{16}$$
+>
+> In [Figure 4](#fig-fubini-joint-mixed), the area under each line is a [probability](probability-basics.llms.md#def-probability) of $Y$:
+>
+> $$\begin{aligned}
+> 0.4 \cdot 1 &= {\mathbb{P}\mathopen{}\left(Y = 0\right)\mathclose{}}
+> \\ 0.3 \cdot 2 &= {\mathbb{P}\mathopen{}\left(Y = 1\right)\mathclose{}}
+> \end{aligned}
+> \tag{17}$$
 >
 > > **NOTE:**
 > >
 > > Show code
 > >
 > > ``` downlit
-> > x_fine <- seq(0, 2, by = 0.005)
-> > df <- tibble::tibble(
-> >   x = c(x_fine[x_fine <= 1], x_fine),
-> >   density = c(rep(0.4, sum(x_fine <= 1)), rep(0.3, length(x_fine))),
-> >   label = c(
-> >     rep("Y = 0  (P = 0.4)", sum(x_fine <= 1)),
-> >     rep("Y = 1  (P = 0.6)", length(x_fine))
-> >   )
+> > joint_lines <- tibble::tribble(
+> >   ~`Value (x)`, ~`Joint density-mass`, ~`Value of Y`,
+> >   0, 0.4, "0",
+> >   1, 0.4, "0",
+> >   0, 0.3, "1",
+> >   2, 0.3, "1"
 > > )
-> >
-> > plotly::plot_ly(
-> >   df, x = ~x, y = ~density, color = ~label,
-> >   colors = c("steelblue", "tomato")
-> > ) |>
-> >   plotly::add_lines() |>
-> >   plotly::layout(
-> >     xaxis = list(title = "Value of X"),
-> >     yaxis = list(
-> >       title = "Joint density, f<sub>X,Y</sub>(x, y)",
-> >       range = c(0, 0.55)
-> >     ),
-> >     legend = list(title = list(text = "Y value"))
-> >   )
+> > joint_lines |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `Value (x)`,
+> >     y = `Joint density-mass`,
+> >     linetype = `Value of Y`
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::expand_limits(y = 0) +
+> >   ggplot2::theme_bw() +
+> >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > Figure 4: Joint density $f_{X,Y}(x, y) = f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y)$ for each value of the discrete variable $Y$. The area under each component integrates to $\mathbb{P}(Y = y)$: $0.4 \cdot 1 = 0.4$ (blue) and $0.3 \cdot 2 = 0.6$ (red), summing to 1.
+> > [![Two flat lines of the joint density-mass function against x. The solid line for Y = 0 is at 0.4 from 0 to 1. The dashed line for Y = 1 is at 0.3 from 0 to 2.](fubini-tonelli_files/figure-html/unnamed-chunk-11-1.png)](fubini-tonelli_files/figure-html/unnamed-chunk-11-1.png "Figure 4: The joint density-mass function for each value of Y.")
+> >
+> > Figure 4: The [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) for each value of $Y$.
 
 > **NOTE:**
 >
-> *Remark*. $Y$ takes only finitely many values here (two), so $\sum_{y \in \{0,1\}} \int_0^{y+1} x\,f_{X,Y}(x,\,y)\,dx$ is just linearity of the integral applied to a two-term sum — $\int g + \int k = \int (g + k)$ — not a genuine interchange of summation and integration order. If $Y$ had a countably infinite range instead, the sum of integrals would be an infinite series, and [Corollary 1](#cor-fubini-joint)’s guarantee would be load-bearing.
+> *Remark*.
+>
+> [Solution 1](#sol-fubini-joint-mixed) integrates over $x$ first, and then adds over the two values of $Y$. The other order adds first, and then integrates over $x$. Here the two orders give the same number without [Corollary 1](#cor-fubini-joint). The [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) is $0$ outside each [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), so both [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) can run over $\mathopen{}\left[0, 2\right]\mathclose{}$. Then the integral of a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) is the sum of their integrals. If $Y$ had infinitely many values, the sum would have infinitely many terms, and the change of order would need [Corollary 1](#cor-fubini-joint).
 
 > **NOTE:**
 >
-> **Exercise 4 (Mixed case, infinite discrete support)** Let $Y$ be Geometric on $\{0, 1, 2, \dots\}$ with $\mathbb{P}(Y = y) = (1-q)\,q^y$ for a fixed $q \in (0, 1)$ and, given $Y = y$, let $X \mid Y = y \sim \mathrm{Uniform}(0,\, y+1)$. Unlike [Exercise 3](#exr-fubini-joint-mixed), $Y$’s range here is countably infinite.
+> **Exercise 4 (The mean of a continuous variable whose interval depends on a count)**
 >
-> Compute ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$.
+> Let $q$ be a number in the [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) $(0, 1)$. Let $Y$ be a [random variable](random-variables.llms.md#def-random-variable) with the [mass function](random-variables.llms.md#def-pmf):
+>
+> $${\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}} = (1 - q) \cdot q^y, \quad y \in {\mathbb{Z}_{\geq 0}}
+> \tag{18}$$
+>
+> [Equation 18](#eq-fubini-joint-mixed-infinite-mass) is the mass function of a geometric variable that starts at $0$.
+>
+> Given $Y = y$, let $X$ be [uniform](random-variables.llms.md#def-uniform) on the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $\mathopen{}\left[0, y + 1\right]\mathclose{}$.
+>
+> Find ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$.
 
 > **NOTE:**
 >
-> *Solution*. Compute ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ using [Corollary 1](#cor-fubini-joint) with $\mu_X = \text{Lebesgue measure}$, $\mu_Y = \text{counting measure}$, and $h(x, y) = x$.
+> *Solution 2*.
 >
-> The joint density w.r.t. Lebesgue $\times$ counting measure is
+> For $x \in \mathopen{}\left[0, y + 1\right]\mathclose{}$, the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) is:
 >
 > $$\begin{aligned}
-> f_{X,Y}(x, y) &= f_{X \mid Y}(x \mid y)\,\mathbb{P}(Y = y) \\
-> &= \frac{(1-q)\,q^y}{y+1}
-> \end{aligned}$$
+> {\mathbb{p}\mathopen{}\left(X = x,\, Y = y\right)\mathclose{}}
+> &= {{\mathbb{p}\mathopen{}\left(X = x \mid Y = y\right)\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}}
+> && \text{(conditional density)}
+> \\&= \frac{1}{y + 1} \cdot(1 - q) \cdot q^y
+> && \text{(uniform, }\href{#eq-fubini-joint-mixed-infinite-mass}{\text{Equation~18}}\text{)}
+> \end{aligned}
+> \tag{19}$$
 >
-> for $x \in [0, y+1]$.
->
-> Since $h(x, y) = x \ge 0$ on this support, condition (a) holds, so [Corollary 1](#cor-fubini-joint) (via Tonelli’s theorem) guarantees the now-infinite sum-of-integrals expression is valid — unlike in [Exercise 3](#exr-fubini-joint-mixed), this Fubini–Tonelli justification is required because the sum is infinite rather than finite.
->
-> By [Corollary 1](#cor-fubini-joint) (mixed case):
+> $Y$ has infinitely many values, so the [mean](expectation.llms.md#def-expectation) of $X$ is an [infinite sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral). [Corollary 1](#cor-fubini-joint) with $h(x, y) = x$ allows this form, because $X$ is never negative:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
-> &= \sum_{y=0}^{\infty} \int_0^{y+1} x\,f_{X,Y}(x,\,y)\,dx
-> && \text{(joint-distribution form of Fubini--Tonelli, mixed case)}
-> \\&= \sum_{y=0}^{\infty} \frac{(1-q)\,q^y}{y+1} \int_0^{y+1} x\,dx
-> && \text{(} f_{X,Y}(x, y) \text{ is constant in } x \text{ on } [0, y+1] \text{)}
-> \\&= \sum_{y=0}^{\infty} \frac{(1-q)\,q^y}{y+1} \cdot\frac{(y+1)^2}{2}
-> && \text{(integrate)}
-> \\&= \frac{1-q}{2} \sum_{y=0}^{\infty} (y+1)\,q^y
-> && \text{(cancel } y + 1 \text{; factor out } \tfrac{1-q}{2} \text{)}
-> \\&= \frac{1-q}{2} \mathopen{}\left(\sum_{y=0}^{\infty} y\,q^y + \sum_{y=0}^{\infty} q^y\right)\mathclose{}
-> && \text{(distribute the sum over the terms)}
-> \\&= \frac{1-q}{2} \mathopen{}\left(\frac{q}{(1-q)^2} + \frac{1}{1-q}\right)\mathclose{}
-> && \text{(geometric-series facts)}
-> \\&= \frac{1-q}{2} \cdot\frac{q + (1-q)}{(1-q)^2}
-> && \text{(common denominator)}
-> \\&= \frac{1-q}{2} \cdot\frac{1}{(1-q)^2}
-> && \text{(simplify the numerator)}
-> \\&= \frac{1}{2(1-q)}
+> &= \sum_{y = 0}^{\infty} \int_0^{y + 1} x \cdot{\mathbb{p}\mathopen{}\left(X = x,\, Y = y\right)\mathclose{}}\,dx
+> && \text{(iterated integral)}
+> \\&= \sum_{y = 0}^{\infty} \frac{(1 - q) \cdot q^y}{y + 1} \int_0^{y + 1} x\,dx
+> && \text{(}\href{#eq-fubini-joint-mixed-infinite-joint}{\text{Equation~19}}\text{)}
+> \\&= \sum_{y = 0}^{\infty} \frac{(1 - q) \cdot q^y}{y + 1} \cdot\frac{(y + 1)^2}{2}
+> && \text{(integrate } x \text{)}
+> \\&= \frac{1 - q}{2} \sum_{y = 0}^{\infty} (y + 1) \cdot q^y
+> && \text{(cancel } y + 1 \text{)}
+> \\&= \frac{1 - q}{2} \cdot\frac{1}{(1 - q)^2}
+> && \text{(}\href{#eq-fubini-joint-mixed-infinite-series}{\text{Equation~21}}\text{)}
+> \\&= \frac{1}{2(1 - q)}
 > && \text{(cancel } 1 - q \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{20}$$
 >
-> using the same geometric-series facts as [Exercise 2](#exr-fubini-joint-disc-infinite) (e.g. Casella and Berger [\[2\]](#ref-CaseBerg01)).
->
-> As a check using the law of iterated expectations ([Theorem 2](#thm-lie)) and the [expectation of a linear function](expectation.llms.md#cor-linearity-affine): ${\mathbb{E}\mathopen{}\left[X \mid Y=y\right]\mathclose{}} = \frac{y+1}{2}$ (the mean of $\mathrm{Uniform}(0,y+1)$) and ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{q}{1-q}$ (the mean of this Geometric distribution; Casella and Berger [\[2\]](#ref-CaseBerg01)), so:
+> The infinite sum in the fourth line follows from a change of order. All its terms are positive, so [Theorem 1](#thm-fubini-tonelli-measure) allows the change. Then two geometric [series](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) give the value [\[2\]](#ref-CaseBerg01):
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[X \mid Y\right]\mathclose{}}\right]\mathclose{}}
-> && \text{(law of iterated expectations)}
-> \\&= {\mathbb{E}\mathopen{}\left[\frac{Y+1}{2}\right]\mathclose{}}
-> && \text{(} {\mathbb{E}\mathopen{}\left[X \mid Y = y\right]\mathclose{}} = \tfrac{y+1}{2} \text{)}
-> \\&= \frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + 1}{2}
-> && \text{(expectation of a linear function of one random variable)}
-> \\&= \frac{1}{2}\mathopen{}\left(\frac{q}{1-q} + 1\right)\mathclose{}
-> && \text{(substitute } {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \text{)}
-> \\&= \frac{1}{2} \cdot\frac{q + (1-q)}{1-q}
-> && \text{(common denominator)}
-> \\&= \frac{1}{2(1-q)}
-> && \text{(simplify the numerator)}
-> \end{aligned}$$
+> \sum_{y = 0}^{\infty} (y + 1) \cdot q^y
+> &= \sum_{y = 0}^{\infty} \sum_{k = 0}^{y} q^y
+> && \text{(} y + 1 \text{ equal terms)}
+> \\&= \sum_{k = 0}^{\infty} \sum_{y = k}^{\infty} q^y
+> && \text{(change the order)}
+> \\&= \sum_{k = 0}^{\infty} \frac{q^k}{1 - q}
+> && \text{(geometric series from } q^k \text{)}
+> \\&= \frac{1}{(1 - q)^2}
+> && \text{(geometric series)}
+> \end{aligned}
+> \tag{21}$$
 >
-> matching.
+> [The law of iterated expectations](#thm-lie) gives the same mean. It applies, because $X$ is never negative and its mean is less than infinity. The calculation uses the mean of $Y$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> &= \sum_{y = 0}^{\infty} y \cdot(1 - q) \cdot q^y
+> && \text{(mean of a discrete variable)}
+> \\&= \sum_{y=1}^{\infty} y \cdot(1 - q) \cdot q^y
+> && \text{(the term at } 0 \text{ is } 0 \text{)}
+> \\&= \sum_{y = 0}^{\infty} (y + 1) \cdot(1 - q) \cdot q^{y + 1}
+> && \text{(count from } 0 \text{)}
+> \\&= (1 - q) \cdot q \sum_{y = 0}^{\infty} (y + 1) \cdot q^y
+> && \text{(constant factor)}
+> \\&= (1 - q) \cdot q \cdot\frac{1}{(1 - q)^2}
+> && \text{(}\href{#eq-fubini-joint-mixed-infinite-series}{\text{Equation~21}}\text{)}
+> \\&= \frac{q}{1 - q}
+> && \text{(cancel } 1 - q \text{)}
+> \end{aligned}
+> \tag{22}$$
+>
+> Given $Y = y$, the mean of $X$ is the midpoint of its [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), as [Example: Expectation of a uniform random variable](expectation.llms.md#exm-expectation-uniform) shows. Then [linearity of expectation](expectation.llms.md#cor-linearity-affine) gives:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[X \mid Y\right]\mathclose{}}}\right]\mathclose{}}
+> && \text{(iterated expectations)}
+> \\&= {\mathbb{E}\mathopen{}\left[\frac{Y + 1}{2}\right]\mathclose{}}
+> && \text{(midpoint of the interval)}
+> \\&= \frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + 1}{2}
+> && \text{(linearity)}
+> \\&= \frac{1}{2} \cdot\mathopen{}\left(\frac{q}{1 - q} + 1\right)\mathclose{}
+> && \text{(}\href{#eq-fubini-joint-mixed-infinite-count}{\text{Equation~22}}\text{)}
+> \\&= \frac{1}{2(1 - q)}
+> && \text{(common denominator)}
+> \end{aligned}
+> \tag{23}$$
+>
+> [Table 1](#tbl-fubini-joint-mixed-infinite) compares [Equation 20](#eq-fubini-joint-mixed-infinite-mean) for $q = 1/2$ with the first 2001 terms of the infinite sum in its third line:
 >
 > Show code
 >
 > ``` downlit
 > q <- 0.5
-> exact_ex <- 1 / (2 * (1 - q))
+> formula_mean <- 1 / (2 * (1 - q))
 >
-> n_trunc <- 2000
-> y_vals <- 0:n_trunc
-> py_vals <- (1 - q) * q^y_vals
-> cond_mean_x <- (y_vals + 1) / 2
-> trunc_ex <- sum(cond_mean_x * py_vals)
+> counts <- 0:2000
+> masses <- (1 - q) * q^counts
+> conditional_means <- (counts + 1) / 2
+> partial_sum <- sum(conditional_means * masses)
 >
-> tibble::tibble(
->   quantity = c("exact (closed form)", "truncated sum-of-integrals"),
->   value = round(c(exact_ex, trunc_ex), 6)
+> tibble::tribble(
+>   ~Calculation, ~Mean,
+>   "Formula", formula_mean,
+>   "Sum of 2001 terms", partial_sum
 > ) |>
 >   pander::pander()
 > ```
 >
-> |          quantity          | value |
-> |:--------------------------:|:-----:|
-> |    exact (closed form)     |   1   |
-> | truncated sum-of-integrals |   1   |
->
-> With $q = 0.5$, the truncated sum-of-integrals matches the closed form $\frac{1}{2(1-q)} = 1$.
+> > **NOTE:**
+> >
+> > |    Calculation    | Mean |
+> > |:-----------------:|:----:|
+> > |      Formula      |  1   |
+> > | Sum of 2001 terms |  1   |
+> >
+> > Table 1: The mean of X for q = 1/2, from two calculations.
 
 # 2 Expectation of time-to-event variables
 
@@ -861,7 +928,7 @@ Last modified: 2026-12-31 12:40:01 (PST)
 > &= \int_{t=0}^{\infty}\mathbb{S}(t)\,dt
 > && \text{(definition of the survival function)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{24}$$
 >
 > Every step also holds when $\int_{u=0}^{\infty} u\,\mathbb{f}(u)\,du$ is infinite, because Tonelli’s theorem needs only a non-negative integrand; so $\int_{t=0}^{\infty} \mathbb{S}(t)\,dt$ is finite exactly when ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ is defined.
 >
