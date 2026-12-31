@@ -360,20 +360,223 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 14:55:33 (PST)</p>
-</section><section id="sec-clt" class="slide level2" data-number="1"><h2>
-<span class="header-section-number">1</span> The Central Limit Theorem</h2>
+  <p class="date">Last modified: 2026-12-30 16:23:18 (PST)</p>
+</section><section id="sec-convergence-in-distribution" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Convergence in distribution</h2>
+
+</section><section class="slide level2"><div id="def-convergence-in-distribution" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Convergence in distribution, convergence in law)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+<p>A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> of <a href="random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(X_1, X_2, \ldots\)</span> <strong>converges in distribution</strong>, or <strong>converges in law</strong> <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[1, p. 329]</a></span>, to a random variable <span class="math inline">\(X\)</span> if the <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X_n\)</span> approaches the CDF of <span class="math inline">\(X\)</span> at every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(x\)</span> where the CDF of <span class="math inline">\(X\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>:</p>
+<p><span id="eq-convergence-in-distribution"><span class="math display">\[
+\lim_{n \to \infty} {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} = {\Pr\mathopen{}\left(X\le x\right)\mathclose{}}
+\quad \text{for every such } x
+\tag{1}\]</span></span></p>
+<p>We <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> that <span class="math inline">\(X_n\)</span> converges in distribution to <span class="math inline">\(X\)</span> by <span class="math inline">\(X_n \overset{\scriptstyle d}{\longrightarrow}X\)</span>.</p>
+</div>
+<aside id="rem-convergence-in-distribution" class="notes proof remark"><p><span class="proof-title"><em>Remark 1</em> (Convergence in distribution compares CDFs, not values). </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+<p><a href="#/def-convergence-in-distribution">Convergence in distribution</a> compares <a href="cumulative-distributions.html#def-cdf">CDFs</a>, not values. The <a href="random-variables.html#def-random-variable">random variables</a> can come from different <a href="probability-basics.html#def-random-experiment">random experiments</a>, and <span class="math inline">\(X_n\)</span> does not have to be close to <span class="math inline">\(X\)</span>. Only the <a href="random-variables.html#def-distribution">distribution</a> of <span class="math inline">\(X\)</span> matters, so the distribution itself can also follow the arrow, as in <span class="math inline">\(X_n \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside></section><section class="slide level2"><div id="exm-convergence-in-distribution" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (Evenly spaced values converge in distribution to a uniform random variable)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence, and k counts values. -->
+<p>Let <span class="math inline">\(X_n\)</span> be a number <a href="probability-basics.html#def-random-choice">chosen at random</a> from the <span class="math inline">\(n\)</span> evenly spaced values <span class="math inline">\(\frac{1}{n}, \frac{2}{n}, \ldots, \frac{n}{n}\)</span>. Let <span class="math inline">\(X\)</span> have the <a href="random-variables.html#def-uniform">uniform distribution</a> <span class="math inline">\(\text{Uniform}(0, 1)\)</span>, so that <span class="math inline">\({\Pr\mathopen{}\left(X\le x\right)\mathclose{}} = x\)</span> for <span class="math inline">\(x\in \mathopen{}\left[0, 1\right]\mathclose{}\)</span>.</p>
+<p>Take any <span class="math inline">\(x\in [0, 1)\)</span>. Let <span class="math inline">\(k\)</span> count the values among <span class="math inline">\(\frac{1}{n}, \ldots, \frac{n}{n}\)</span> that are at most <span class="math inline">\(x\)</span>. Then <span class="math inline">\(\frac{k}{n}\)</span> is at most <span class="math inline">\(x\)</span>, but <span class="math inline">\(\frac{k + 1}{n}\)</span> is not:</p>
+<p><span id="eq-convergence-in-distribution-steps"><span class="math display">\[
+x\in \left[\frac{k}{n}, \frac{k + 1}{n}\right)
+\tag{2}\]</span></span></p>
+<p>Each value has <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(\frac{1}{n}\)</span>, so <span class="math inline">\({\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} = \frac{k}{n}\)</span>. By <a href="#/eq-convergence-in-distribution-steps" class="quarto-xref">Equation&nbsp;2</a>, <span class="math inline">\(\frac{k}{n}\)</span> is at most <span class="math inline">\(x\)</span>, and it is less than <span class="math inline">\(\frac{1}{n}\)</span> below <span class="math inline">\(x\)</span>:</p>
+<p><span id="eq-convergence-in-distribution-squeeze"><span class="math display">\[
+{\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} \in \left(x- \frac{1}{n}, x\right]
+\tag{3}\]</span></span></p>
+<p>Both ends of this <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> approach <span class="math inline">\(x\)</span> as <span class="math inline">\(n\)</span> grows, so <span class="math inline">\({\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}\)</span> approaches <span class="math inline">\(x= {\Pr\mathopen{}\left(X\le x\right)\mathclose{}}\)</span>. For <span class="math inline">\(x&lt; 0\)</span>, both <a href="cumulative-distributions.html#def-cdf">CDFs</a> are <span class="math inline">\(0\)</span>, and for <span class="math inline">\(x\ge 1\)</span>, both are <span class="math inline">\(1\)</span>. Therefore <span class="math inline">\(X_n \overset{\scriptstyle d}{\longrightarrow}X\)</span> (<a href="#/fig-convergence-in-distribution" class="quarto-xref">Figure&nbsp;1</a>).</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">16</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a><span class="co"># one flat piece of the staircase per number of values that are at most x</span></span>
+<span id="cb1-3"><a aria-label="3"></a>choice_pieces <span class="ot">&lt;-</span></span>
+<span id="cb1-4"><a aria-label="4"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">n =</span> sizes) <span class="sc">|&gt;</span></span>
+<span id="cb1-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">reframe</span>(</span>
+<span id="cb1-6"><a aria-label="6"></a>    <span class="at">.by =</span> n,</span>
+<span id="cb1-7"><a aria-label="7"></a>    <span class="at">count =</span> <span class="dv">0</span><span class="sc">:</span>n,</span>
+<span id="cb1-8"><a aria-label="8"></a>    <span class="at">cdf =</span> count <span class="sc">/</span> n,</span>
+<span id="cb1-9"><a aria-label="9"></a>    <span class="at">from =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(count <span class="sc">==</span> <span class="dv">0</span>, <span class="sc">-</span><span class="cn">Inf</span>, count <span class="sc">/</span> n),</span>
+<span id="cb1-10"><a aria-label="10"></a>    <span class="at">to =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(count <span class="sc">==</span> n, <span class="cn">Inf</span>, (count <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> n)</span>
+<span id="cb1-11"><a aria-label="11"></a>  )</span>
+<span id="cb1-12"><a aria-label="12"></a>closed_ends <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(choice_pieces, count <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb1-13"><a aria-label="13"></a>open_ends <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(choice_pieces, count <span class="sc">&lt;</span> n)</span>
+<span id="cb1-14"><a aria-label="14"></a>uniform_cdf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb1-15"><a aria-label="15"></a>  <span class="sc">~</span>x, <span class="sc">~</span>cdf,</span>
+<span id="cb1-16"><a aria-label="16"></a>  <span class="sc">-</span><span class="fl">0.15</span>, <span class="dv">0</span>,</span>
+<span id="cb1-17"><a aria-label="17"></a>  <span class="dv">0</span>, <span class="dv">0</span>,</span>
+<span id="cb1-18"><a aria-label="18"></a>  <span class="dv">1</span>, <span class="dv">1</span>,</span>
+<span id="cb1-19"><a aria-label="19"></a>  <span class="fl">1.15</span>, <span class="dv">1</span></span>
+<span id="cb1-20"><a aria-label="20"></a>)</span>
+<span id="cb1-21"><a aria-label="21"></a>x_label <span class="ot">&lt;-</span> <span class="st">"Value (x)"</span></span>
+<span id="cb1-22"><a aria-label="22"></a>cdf_label <span class="ot">&lt;-</span> <span class="st">"Cumulative probability"</span></span>
+<span id="cb1-23"><a aria-label="23"></a></span>
+<span id="cb1-24"><a aria-label="24"></a>spaced_plot <span class="ot">&lt;-</span></span>
+<span id="cb1-25"><a aria-label="25"></a>  choice_pieces <span class="sc">|&gt;</span></span>
+<span id="cb1-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> cdf) <span class="sc">+</span></span>
+<span id="cb1-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb1-29"><a aria-label="29"></a>    <span class="at">data =</span> uniform_cdf,</span>
+<span id="cb1-30"><a aria-label="30"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x),</span>
+<span id="cb1-31"><a aria-label="31"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb1-32"><a aria-label="32"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb1-34"><a aria-label="34"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb1-35"><a aria-label="35"></a>      <span class="at">x =</span> from,</span>
+<span id="cb1-36"><a aria-label="36"></a>      <span class="at">xend =</span> to,</span>
+<span id="cb1-37"><a aria-label="37"></a>      <span class="at">yend =</span> cdf</span>
+<span id="cb1-38"><a aria-label="38"></a>    )</span>
+<span id="cb1-39"><a aria-label="39"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb1-41"><a aria-label="41"></a>    <span class="at">data =</span> closed_ends,</span>
+<span id="cb1-42"><a aria-label="42"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> from)</span>
+<span id="cb1-43"><a aria-label="43"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-44"><a aria-label="44"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb1-45"><a aria-label="45"></a>    <span class="at">data =</span> open_ends,</span>
+<span id="cb1-46"><a aria-label="46"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> to),</span>
+<span id="cb1-47"><a aria-label="47"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
+<span id="cb1-48"><a aria-label="48"></a>    <span class="at">fill =</span> <span class="st">"white"</span></span>
+<span id="cb1-49"><a aria-label="49"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-50"><a aria-label="50"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>n, <span class="at">labeller =</span> ggplot2<span class="sc">::</span>label_both) <span class="sc">+</span></span>
+<span id="cb1-51"><a aria-label="51"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb1-52"><a aria-label="52"></a>    <span class="at">x =</span> x_label,</span>
+<span id="cb1-53"><a aria-label="53"></a>    <span class="at">y =</span> cdf_label</span>
+<span id="cb1-54"><a aria-label="54"></a>  )</span>
+<span id="cb1-55"><a aria-label="55"></a></span>
+<span id="cb1-56"><a aria-label="56"></a><span class="fu">print</span>(spaced_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-convergence-in-distribution" class="quarto-float quarto-figure quarto-figure-center" alt="Two panels. Each shows flat steps from height 0 to height 1. Every step between them starts at a closed dot on a dashed diagonal line and ends at an open dot below it. With 4 values the steps are large, and with 16 values they stay close to the line.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-convergence-in-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: CDFs of a random choice from n evenly spaced values (solid), and of the uniform distribution on the interval from 0 to 1 (dashed). At each jump, the closed dot is the value of the CDF
+</figcaption><div aria-describedby="fig-convergence-in-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="limit-theorems_files/figure-html/fig-convergence-in-distribution-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: CDFs of a random choice from n evenly spaced values (solid), and of the uniform distribution on the interval from 0 to 1 (dashed). At each jump, the closed dot is the value of the CDF"><img data-src="limit-theorems_files/figure-html/fig-convergence-in-distribution-1.png" alt="Two panels. Each shows flat steps from height 0 to height 1. Every step between them starts at a closed dot on a dashed diagonal line and ends at an open dot below it. With 4 values the steps are large, and with 16 values they stay close to the line." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>Every <span class="math inline">\(X_n\)</span> is <a href="random-variables.html#def-discrete-rv">discrete</a>, but <span class="math inline">\(X\)</span> is <a href="random-variables.html#def-continuous-rv">continuous</a>. This example is adapted from <span class="citation" data-cites="billingsley1995probability">Billingsley <a href="#/references" role="doc-biblioref" onclick="">[1, Example 25.3]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-convergence-in-distribution-jump" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Narrowing uniform distributions converge in distribution to a point mass)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+<p>Let <span class="math inline">\(c\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>, and let <span class="math inline">\(X_n\)</span> have the <a href="random-variables.html#def-uniform">uniform distribution</a> <span class="math inline">\(\text{Uniform}(c- \frac{1}{n}, c+ \frac{1}{n})\)</span>. Let <span class="math inline">\(X\)</span> have the <a href="point-masses.html#def-point-mass">point mass</a> at <span class="math inline">\(c\)</span> as its <a href="random-variables.html#def-distribution">distribution</a>. <a href="point-masses.html#exm-narrowing-uniform">Example: Uniform densities that narrow toward a point mass</a>, with <span class="math inline">\(\varepsilon= \frac{1}{n}\)</span>, compares the two <a href="cumulative-distributions.html#def-cdf">CDFs</a>:</p>
+<ul>
+<li>For <span class="math inline">\(x&lt; c\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}\)</span> approaches <span class="math inline">\(0 = {\Pr\mathopen{}\left(X\le x\right)\mathclose{}}\)</span>.</li>
+<li>For <span class="math inline">\(x&gt; c\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}\)</span> approaches <span class="math inline">\(1 = {\Pr\mathopen{}\left(X\le x\right)\mathclose{}}\)</span>.</li>
+<li>At <span class="math inline">\(x= c\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(X_n \le c\right)\mathclose{}} = \frac{1}{2}\)</span> for every <span class="math inline">\(n\)</span>, but <span class="math inline">\({\Pr\mathopen{}\left(X\le c\right)\mathclose{}} = 1\)</span>.</li>
+</ul>
+<p>The CDF of <span class="math inline">\(X\)</span> jumps from <span class="math inline">\(0\)</span> to <span class="math inline">\(1\)</span> at <span class="math inline">\(c\)</span>, so <span class="math inline">\(c\)</span> is the one number where that CDF is not <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>. <a href="#/def-convergence-in-distribution" class="quarto-xref">Definition&nbsp;1</a> does not use that number, so <span class="math inline">\(X_n \overset{\scriptstyle d}{\longrightarrow}X\)</span> (<a href="#/fig-convergence-in-distribution-jump" class="quarto-xref">Figure&nbsp;2</a>).</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>center <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb2-2"><a aria-label="2"></a>sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">8</span>)</span>
+<span id="cb2-3"><a aria-label="3"></a>ramp_cdfs <span class="ot">&lt;-</span></span>
+<span id="cb2-4"><a aria-label="4"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">n =</span> sizes) <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">reframe</span>(</span>
+<span id="cb2-6"><a aria-label="6"></a>    <span class="at">.by =</span> n,</span>
+<span id="cb2-7"><a aria-label="7"></a>    <span class="at">x =</span> center <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="sc">-</span><span class="dv">1</span> <span class="sc">/</span> n, <span class="dv">1</span> <span class="sc">/</span> n, <span class="fl">1.5</span>),</span>
+<span id="cb2-8"><a aria-label="8"></a>    <span class="at">cdf =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb2-9"><a aria-label="9"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">n =</span> <span class="fu">factor</span>(n, <span class="at">levels =</span> sizes))</span>
+<span id="cb2-11"><a aria-label="11"></a>jump_cdf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb2-12"><a aria-label="12"></a>  <span class="sc">~</span>from, <span class="sc">~</span>to, <span class="sc">~</span>cdf,</span>
+<span id="cb2-13"><a aria-label="13"></a>  <span class="fl">2.5</span>, <span class="dv">4</span>, <span class="dv">0</span>,</span>
+<span id="cb2-14"><a aria-label="14"></a>  <span class="dv">4</span>, <span class="fl">5.5</span>, <span class="dv">1</span></span>
+<span id="cb2-15"><a aria-label="15"></a>)</span>
+<span id="cb2-16"><a aria-label="16"></a>jump_ends <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb2-17"><a aria-label="17"></a>  <span class="sc">~</span>x, <span class="sc">~</span>cdf, <span class="sc">~</span>included,</span>
+<span id="cb2-18"><a aria-label="18"></a>  <span class="dv">4</span>, <span class="dv">0</span>, <span class="st">"no"</span>,</span>
+<span id="cb2-19"><a aria-label="19"></a>  <span class="dv">4</span>, <span class="dv">1</span>, <span class="st">"yes"</span></span>
+<span id="cb2-20"><a aria-label="20"></a>)</span>
+<span id="cb2-21"><a aria-label="21"></a>dot_shapes <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb2-22"><a aria-label="22"></a>  <span class="at">no =</span> <span class="dv">21</span>,</span>
+<span id="cb2-23"><a aria-label="23"></a>  <span class="at">yes =</span> <span class="dv">16</span></span>
+<span id="cb2-24"><a aria-label="24"></a>)</span>
+<span id="cb2-25"><a aria-label="25"></a>x_label <span class="ot">&lt;-</span> <span class="st">"Value (x)"</span></span>
+<span id="cb2-26"><a aria-label="26"></a>cdf_label <span class="ot">&lt;-</span> <span class="st">"Cumulative probability"</span></span>
+<span id="cb2-27"><a aria-label="27"></a></span>
+<span id="cb2-28"><a aria-label="28"></a>ramp_plot <span class="ot">&lt;-</span></span>
+<span id="cb2-29"><a aria-label="29"></a>  ramp_cdfs <span class="sc">|&gt;</span></span>
+<span id="cb2-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb2-32"><a aria-label="32"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb2-33"><a aria-label="33"></a>      <span class="at">x =</span> x,</span>
+<span id="cb2-34"><a aria-label="34"></a>      <span class="at">y =</span> cdf,</span>
+<span id="cb2-35"><a aria-label="35"></a>      <span class="at">colour =</span> n</span>
+<span id="cb2-36"><a aria-label="36"></a>    )</span>
+<span id="cb2-37"><a aria-label="37"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb2-39"><a aria-label="39"></a>    <span class="at">data =</span> jump_cdf,</span>
+<span id="cb2-40"><a aria-label="40"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb2-41"><a aria-label="41"></a>      <span class="at">x =</span> from,</span>
+<span id="cb2-42"><a aria-label="42"></a>      <span class="at">xend =</span> to,</span>
+<span id="cb2-43"><a aria-label="43"></a>      <span class="at">y =</span> cdf,</span>
+<span id="cb2-44"><a aria-label="44"></a>      <span class="at">yend =</span> cdf</span>
+<span id="cb2-45"><a aria-label="45"></a>    ),</span>
+<span id="cb2-46"><a aria-label="46"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb2-47"><a aria-label="47"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-48"><a aria-label="48"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb2-49"><a aria-label="49"></a>    <span class="at">data =</span> jump_ends,</span>
+<span id="cb2-50"><a aria-label="50"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb2-51"><a aria-label="51"></a>      <span class="at">x =</span> x,</span>
+<span id="cb2-52"><a aria-label="52"></a>      <span class="at">y =</span> cdf,</span>
+<span id="cb2-53"><a aria-label="53"></a>      <span class="at">shape =</span> included</span>
+<span id="cb2-54"><a aria-label="54"></a>    ),</span>
+<span id="cb2-55"><a aria-label="55"></a>    <span class="at">size =</span> <span class="dv">3</span>,</span>
+<span id="cb2-56"><a aria-label="56"></a>    <span class="at">fill =</span> <span class="st">"white"</span>,</span>
+<span id="cb2-57"><a aria-label="57"></a>    <span class="at">show.legend =</span> <span class="cn">FALSE</span></span>
+<span id="cb2-58"><a aria-label="58"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-59"><a aria-label="59"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">values =</span> dot_shapes) <span class="sc">+</span></span>
+<span id="cb2-60"><a aria-label="60"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_viridis_d</span>(<span class="at">end =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
+<span id="cb2-61"><a aria-label="61"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb2-62"><a aria-label="62"></a>    <span class="at">x =</span> x_label,</span>
+<span id="cb2-63"><a aria-label="63"></a>    <span class="at">y =</span> cdf_label</span>
+<span id="cb2-64"><a aria-label="64"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-65"><a aria-label="65"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
+<span id="cb2-66"><a aria-label="66"></a></span>
+<span id="cb2-67"><a aria-label="67"></a><span class="fu">print</span>(ramp_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-convergence-in-distribution-jump" class="quarto-float quarto-figure quarto-figure-center" alt="Three ramps rise from 0 to 1 and all cross the height one half at 4. They get steeper as n grows from 1 to 2 to 8. The dashed CDF of the point mass jumps at 4, from an open dot at 0 to a closed dot at 1.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-convergence-in-distribution-jump-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: CDFs of narrowing uniform distributions centered at 4, with the CDF of the point mass at 4 dashed. The closed dot is the value of the dashed CDF at 4
+</figcaption><div aria-describedby="fig-convergence-in-distribution-jump-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="limit-theorems_files/figure-html/fig-convergence-in-distribution-jump-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: CDFs of narrowing uniform distributions centered at 4, with the CDF of the point mass at 4 dashed. The closed dot is the value of the dashed CDF at 4"><img data-src="limit-theorems_files/figure-html/fig-convergence-in-distribution-jump-1.png" alt="Three ramps rise from 0 to 1 and all cross the height one half at 4. They get steeper as n grows from 1 to 2 to 8. The dashed CDF of the point mass jumps at 4, from an open dot at 0 to a closed dot at 1." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section id="sec-clt" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> The Central Limit Theorem</h2>
 </section><section class="slide level2"><div class="proof remark">
 <p><span class="proof-title"><em>Remark</em>. </span>The sample mean of many independent random variables, none of which dominates the others, has a distribution that is approximately bell-shaped, whatever the distributions of the individual variables. <a href="#/thm-clt" class="quarto-xref">Theorem&nbsp;1</a> makes this precise.</p>
 </div>
 </section><section class="slide level2"><div id="thm-clt" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (Central Limit Theorem)</strong></span> Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="./independence.html#def-iid">IID</a> random variables with population mean <span class="math inline">\(\mu\)</span> and finite variance <span class="math inline">\(\sigma^2&gt; 0\)</span>, and let <span class="math inline">\({{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i\)</span>. Then for every real number <span class="math inline">\(z\)</span> <span class="citation" data-cites="wikipedia_central_limit_theorem"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>:</p>
+<p><span class="theorem-title"><strong>Theorem 1 (Central Limit Theorem)</strong></span> Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="./independence.html#def-iid">IID</a> random variables with population mean <span class="math inline">\(\mu\)</span> and finite variance <span class="math inline">\(\sigma^2&gt; 0\)</span>, and let <span class="math inline">\({{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i\)</span>. Then for every real number <span class="math inline">\(z\)</span> <span class="citation" data-cites="wikipedia_central_limit_theorem"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>:</p>
 <p><span id="eqn-eed1348e" class="equation-anchor-auto"><span class="math display">\[
 \lim_{n \to \infty} {\Pr\mathopen{}\left(\frac{\sqrt{n}\,({{\bar{X}}_{n}} - \mu)}{\sigma} \le z\right)\mathclose{}} = \Phi(z)
 \]</span></span></p>
 <p>where <span class="math inline">\(\Phi(z) \stackrel{\text{def}}{=}\int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}} \text{e}^{-u^2/2}\,du\)</span> is the CDF of the <a href="./random-variables.html#def-std-normal">standard normal distribution</a> <span class="math inline">\({\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}\)</span>.</p>
 </div>
-<aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>This version is the Lindeberg–Lévy CLT; its proof is beyond these notes’ scope <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, Theorem 27.1</span>. Other versions relax the IID assumption, which is why the informal statement asks only that no summand dominate.</p>
+<aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>This version is the Lindeberg–Lévy CLT; its proof is beyond these notes’ scope <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, Theorem 27.1</span>. Other versions relax the IID assumption, which is why the informal statement asks only that no summand dominate.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -484,7 +687,7 @@
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-clt-5d6" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (The sum of five dice)</strong></span> A single fair die roll has the discrete uniform distribution on <span class="math inline">\({\mathopen{}\left\{1, \ldots, 6\right\}\mathclose{}}\)</span>, which is flat, not bell-shaped (<a href="#/fig-clt-1d6" class="quarto-xref">Figure&nbsp;1</a>). Its mean is <span class="math inline">\(\mu= 3.5\)</span>, and its variance is</p>
+<p><span class="theorem-title"><strong>Example 3 (The sum of five dice)</strong></span> A single fair die roll has the discrete uniform distribution on <span class="math inline">\({\mathopen{}\left\{1, \ldots, 6\right\}\mathclose{}}\)</span>, which is flat, not bell-shaped (<a href="#/fig-clt-1d6" class="quarto-xref">Figure&nbsp;3</a>). Its mean is <span class="math inline">\(\mu= 3.5\)</span>, and its variance is</p>
 <p><span id="eqn-c255df65" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sigma^2&amp;= \sum_{x=1}^{6} (x - 3.5)^2 / 6 \\
@@ -492,55 +695,55 @@
 \end{aligned}
 \]</span></span></p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>pmf_one_die <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb1-2"><a aria-label="2"></a>  <span class="st">`</span><span class="at">sum of dice (x)</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>,</span>
-<span id="cb1-3"><a aria-label="3"></a>  <span class="st">`</span><span class="at">probability of outcome, Pr(X = x)</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">6</span></span>
-<span id="cb1-4"><a aria-label="4"></a>)</span>
-<span id="cb1-5"><a aria-label="5"></a></span>
-<span id="cb1-6"><a aria-label="6"></a>pmf_one_die <span class="sc">|&gt;</span></span>
-<span id="cb1-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb1-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb1-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">sum of dice (x)</span><span class="st">`</span>,</span>
-<span id="cb1-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">probability of outcome, Pr(X = x)</span><span class="st">`</span></span>
-<span id="cb1-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>pmf_one_die <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb3-2"><a aria-label="2"></a>  <span class="st">`</span><span class="at">sum of dice (x)</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>,</span>
+<span id="cb3-3"><a aria-label="3"></a>  <span class="st">`</span><span class="at">probability of outcome, Pr(X = x)</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">6</span></span>
+<span id="cb3-4"><a aria-label="4"></a>)</span>
+<span id="cb3-5"><a aria-label="5"></a></span>
+<span id="cb3-6"><a aria-label="6"></a>pmf_one_die <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb3-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">sum of dice (x)</span><span class="st">`</span>,</span>
+<span id="cb3-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">probability of outcome, Pr(X = x)</span><span class="st">`</span></span>
+<span id="cb3-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-clt-1d6" class="quarto-float quarto-figure quarto-figure-center" alt="Bar chart of the probability of each outcome of one die: six bars of equal height, 1/6 each, at the values 1 through 6. ">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-clt-1d6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Distribution of the outcome of one die
+Figure&nbsp;3: Distribution of the outcome of one die
 </figcaption><div aria-describedby="fig-clt-1d6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="limit-theorems_files/figure-html/fig-clt-1d6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Distribution of the outcome of one die"><img data-src="limit-theorems_files/figure-html/fig-clt-1d6-1.png" alt="Bar chart of the probability of each outcome of one die: six bars of equal height, 1/6 each, at the values 1 through 6. " width="672"></a>
+<a href="limit-theorems_files/figure-html/fig-clt-1d6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Distribution of the outcome of one die"><img data-src="limit-theorems_files/figure-html/fig-clt-1d6-1.png" alt="Bar chart of the probability of each outcome of one die: six bars of equal height, 1/6 each, at the values 1 through 6. " width="672"></a>
 </div>
 </figure>
 </div>
 </div>
 </div>
-<p>The sum of five independent rolls, <span class="math inline">\(S_5\)</span>, is already close to bell-shaped (<a href="#/fig-clt-5d6" class="quarto-xref">Figure&nbsp;2</a>).</p>
+<p>The sum of five independent rolls, <span class="math inline">\(S_5\)</span>, is already close to bell-shaped (<a href="#/fig-clt-5d6" class="quarto-xref">Figure&nbsp;4</a>).</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># all 6^5 equally likely rolls of five dice, and the share with each total</span></span>
-<span id="cb2-2"><a aria-label="2"></a>pmf_five_dice <span class="ot">&lt;-</span></span>
-<span id="cb2-3"><a aria-label="3"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">d1 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">d2 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">d3 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">d4 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">d5 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">total =</span> d1 <span class="sc">+</span> d2 <span class="sc">+</span> d3 <span class="sc">+</span> d4 <span class="sc">+</span> d5) <span class="sc">|&gt;</span></span>
-<span id="cb2-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">count</span>(total) <span class="sc">|&gt;</span></span>
-<span id="cb2-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">p =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n))</span>
-<span id="cb2-7"><a aria-label="7"></a></span>
-<span id="cb2-8"><a aria-label="8"></a>pmf_five_dice <span class="sc">|&gt;</span></span>
-<span id="cb2-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(</span>
-<span id="cb2-10"><a aria-label="10"></a>    <span class="st">`</span><span class="at">sum of dice (x)</span><span class="st">`</span> <span class="ot">=</span> total,</span>
-<span id="cb2-11"><a aria-label="11"></a>    <span class="st">`</span><span class="at">probability of outcome, Pr(X = x)</span><span class="st">`</span> <span class="ot">=</span> p</span>
-<span id="cb2-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb2-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb2-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb2-15"><a aria-label="15"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">sum of dice (x)</span><span class="st">`</span>,</span>
-<span id="cb2-16"><a aria-label="16"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">probability of outcome, Pr(X = x)</span><span class="st">`</span></span>
-<span id="cb2-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># all 6^5 equally likely rolls of five dice, and the share with each total</span></span>
+<span id="cb4-2"><a aria-label="2"></a>pmf_five_dice <span class="ot">&lt;-</span></span>
+<span id="cb4-3"><a aria-label="3"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">d1 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">d2 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">d3 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">d4 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">d5 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">total =</span> d1 <span class="sc">+</span> d2 <span class="sc">+</span> d3 <span class="sc">+</span> d4 <span class="sc">+</span> d5) <span class="sc">|&gt;</span></span>
+<span id="cb4-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">count</span>(total) <span class="sc">|&gt;</span></span>
+<span id="cb4-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">p =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n))</span>
+<span id="cb4-7"><a aria-label="7"></a></span>
+<span id="cb4-8"><a aria-label="8"></a>pmf_five_dice <span class="sc">|&gt;</span></span>
+<span id="cb4-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(</span>
+<span id="cb4-10"><a aria-label="10"></a>    <span class="st">`</span><span class="at">sum of dice (x)</span><span class="st">`</span> <span class="ot">=</span> total,</span>
+<span id="cb4-11"><a aria-label="11"></a>    <span class="st">`</span><span class="at">probability of outcome, Pr(X = x)</span><span class="st">`</span> <span class="ot">=</span> p</span>
+<span id="cb4-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb4-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb4-15"><a aria-label="15"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">sum of dice (x)</span><span class="st">`</span>,</span>
+<span id="cb4-16"><a aria-label="16"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">probability of outcome, Pr(X = x)</span><span class="st">`</span></span>
+<span id="cb4-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-clt-5d6" class="quarto-float quarto-figure quarto-figure-center" alt="Bar chart of the probability of each sum of five dice, from 5 to 30: the bars rise to a peak at 17 and 18 and fall symmetrically, in a roughly bell-shaped pattern. ">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-clt-5d6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Distribution of the sum of five dice
+Figure&nbsp;4: Distribution of the sum of five dice
 </figcaption><div aria-describedby="fig-clt-5d6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="limit-theorems_files/figure-html/fig-clt-5d6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Distribution of the sum of five dice"><img data-src="limit-theorems_files/figure-html/fig-clt-5d6-1.png" alt="Bar chart of the probability of each sum of five dice, from 5 to 30: the bars rise to a peak at 17 and 18 and fall symmetrically, in a roughly bell-shaped pattern. " width="672"></a>
+<a href="limit-theorems_files/figure-html/fig-clt-5d6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Distribution of the sum of five dice"><img data-src="limit-theorems_files/figure-html/fig-clt-5d6-1.png" alt="Bar chart of the probability of each sum of five dice, from 5 to 30: the bars rise to a peak at 17 and 18 and fall symmetrically, in a roughly bell-shaped pattern. " width="672"></a>
 </div>
 </figure>
 </div>
@@ -549,7 +752,7 @@ Figure&nbsp;2: Distribution of the sum of five dice
 <p>For example, the exact probability that five dice total at most 15 is <span class="math inline">\(\Pr(S_5 \le 15) = 0.3052\)</span>. The normal approximation that <a href="#/cor-clt-sum" class="quarto-xref">Corollary&nbsp;1</a> suggests, with mean <span class="math inline">\(5 \cdot 3.5 = 17.5\)</span> and variance <span class="math inline">\(5 \cdot 35/12 \approx 14.58\)</span>, evaluated at <span class="math inline">\(15.5\)</span> to account for <span class="math inline">\(S_5\)</span> taking only integer values, gives <span class="math inline">\(\Phi\mathopen{}\left((15.5 - 17.5)/\sqrt{14.58}\right)\mathclose{} \approx 0.3002\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-clt-auto" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Sample means of car horsepower)</strong></span> The Auto data record the horsepower and fuel economy of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book <em>An Introduction to Statistical Learning</em>, in the Python package <a href="https://islp.readthedocs.io/"><code>ISLP</code></a> (<code>ISLP.load_data("Auto")</code>) and the R package <a href="https://cran.r-project.org/package=ISLR2"><code>ISLR2</code></a> (<code>ISLR2::Auto</code>). This site has a copy at <a href="data/auto.csv"><code>data/auto.csv</code></a>, and both code tabs below read that file.</p>
+<p><span class="theorem-title"><strong>Example 4 (Sample means of car horsepower)</strong></span> The Auto data record the horsepower and fuel economy of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book <em>An Introduction to Statistical Learning</em>, in the Python package <a href="https://islp.readthedocs.io/"><code>ISLP</code></a> (<code>ISLP.load_data("Auto")</code>) and the R package <a href="https://cran.r-project.org/package=ISLR2"><code>ISLR2</code></a> (<code>ISLR2::Auto</code>). This site has a copy at <a href="data/auto.csv"><code>data/auto.csv</code></a>, and both code tabs below read that file.</p>
 <p>Horsepower is not bell-shaped: a few powerful cars give it a long right tail. To apply <a href="#/thm-clt" class="quarto-xref">Theorem&nbsp;1</a>, treat each draw of one car at random as one IID observation <span class="math inline">\(X_i\)</span>, so that <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2\)</span> are the population mean and variance of the 392 horsepower values. The sample mean <span class="math inline">\({{\bar{X}}_{n}} = S_n/n\)</span>, where <span class="math inline">\(S_n = \sum_{i=1}^nX_i\)</span>, has mean <span class="math inline">\(\mu\)</span> and standard deviation <span class="math inline">\(\sigma/\sqrt{n}\)</span>, because <span class="math inline">\(S_n\)</span> has mean <span class="math inline">\(n\mu\)</span> and variance <span class="math inline">\(n\sigma^2\)</span> by <a href="#/thm-sum-iid-moments" class="quarto-xref">Theorem&nbsp;2</a>. The code below draws 10,000 random samples of each size <span class="math inline">\(n \in {\mathopen{}\left\{1, 5, 30\right\}\mathclose{}}\)</span>, with replacement, and computes each sample’s sample mean.</p>
 <div class="panel-tabset">
 <ul id="tabset-1" class="panel-tabset-tabby">
@@ -559,51 +762,51 @@ Figure&nbsp;2: Distribution of the sum of five dice
 <div class="tab-content">
 <div id="tabset-1-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb3-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb3-3"><a aria-label="3"></a></span>
-<span id="cb3-4"><a aria-label="4"></a>hp <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)[<span class="st">"horsepower"</span>].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
-<span id="cb3-5"><a aria-label="5"></a>mu, sigma <span class="op">=</span> hp.mean(), hp.std(ddof<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb3-6"><a aria-label="6"></a></span>
-<span id="cb3-7"><a aria-label="7"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">571</span>)</span>
-<span id="cb3-8"><a aria-label="8"></a>sizes <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">30</span>]</span>
-<span id="cb3-9"><a aria-label="9"></a>sample_means <span class="op">=</span> {n: rng.choice(hp, size<span class="op">=</span>(<span class="dv">10_000</span>, n)).mean(axis<span class="op">=</span><span class="dv">1</span>) <span class="cf">for</span> n <span class="kw">in</span> sizes}</span>
-<span id="cb3-10"><a aria-label="10"></a></span>
-<span id="cb3-11"><a aria-label="11"></a><span class="kw">def</span> skewness(x):</span>
-<span id="cb3-12"><a aria-label="12"></a>    <span class="cf">return</span> np.mean(((x <span class="op">-</span> x.mean()) <span class="op">/</span> x.std()) <span class="op">**</span> <span class="dv">3</span>)</span>
-<span id="cb3-13"><a aria-label="13"></a></span>
-<span id="cb3-14"><a aria-label="14"></a>pd.DataFrame({</span>
-<span id="cb3-15"><a aria-label="15"></a>    <span class="st">"n"</span>: sizes,</span>
-<span id="cb3-16"><a aria-label="16"></a>    <span class="st">"sd of sample means"</span>: [sample_means[n].std(ddof<span class="op">=</span><span class="dv">1</span>) <span class="cf">for</span> n <span class="kw">in</span> sizes],</span>
-<span id="cb3-17"><a aria-label="17"></a>    <span class="st">"sigma / sqrt(n)"</span>: [sigma <span class="op">/</span> np.sqrt(n) <span class="cf">for</span> n <span class="kw">in</span> sizes],</span>
-<span id="cb3-18"><a aria-label="18"></a>    <span class="st">"skewness of sample means"</span>: [skewness(sample_means[n]) <span class="cf">for</span> n <span class="kw">in</span> sizes],</span>
-<span id="cb3-19"><a aria-label="19"></a>})</span>
-<span id="cb3-20"><a aria-label="20"></a><span class="co">#&gt;     n  sd of sample means  sigma / sqrt(n)  skewness of sample means</span></span>
-<span id="cb3-21"><a aria-label="21"></a><span class="co">#&gt; 0   1           38.691521        38.442033                  1.080767</span></span>
-<span id="cb3-22"><a aria-label="22"></a><span class="co">#&gt; 1   5           17.265666        17.191800                  0.522243</span></span>
-<span id="cb3-23"><a aria-label="23"></a><span class="co">#&gt; 2  30            6.971269         7.018523                  0.164940</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb5-3"><a aria-label="3"></a></span>
+<span id="cb5-4"><a aria-label="4"></a>hp <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)[<span class="st">"horsepower"</span>].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb5-5"><a aria-label="5"></a>mu, sigma <span class="op">=</span> hp.mean(), hp.std(ddof<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb5-6"><a aria-label="6"></a></span>
+<span id="cb5-7"><a aria-label="7"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">571</span>)</span>
+<span id="cb5-8"><a aria-label="8"></a>sizes <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">30</span>]</span>
+<span id="cb5-9"><a aria-label="9"></a>sample_means <span class="op">=</span> {n: rng.choice(hp, size<span class="op">=</span>(<span class="dv">10_000</span>, n)).mean(axis<span class="op">=</span><span class="dv">1</span>) <span class="cf">for</span> n <span class="kw">in</span> sizes}</span>
+<span id="cb5-10"><a aria-label="10"></a></span>
+<span id="cb5-11"><a aria-label="11"></a><span class="kw">def</span> skewness(x):</span>
+<span id="cb5-12"><a aria-label="12"></a>    <span class="cf">return</span> np.mean(((x <span class="op">-</span> x.mean()) <span class="op">/</span> x.std()) <span class="op">**</span> <span class="dv">3</span>)</span>
+<span id="cb5-13"><a aria-label="13"></a></span>
+<span id="cb5-14"><a aria-label="14"></a>pd.DataFrame({</span>
+<span id="cb5-15"><a aria-label="15"></a>    <span class="st">"n"</span>: sizes,</span>
+<span id="cb5-16"><a aria-label="16"></a>    <span class="st">"sd of sample means"</span>: [sample_means[n].std(ddof<span class="op">=</span><span class="dv">1</span>) <span class="cf">for</span> n <span class="kw">in</span> sizes],</span>
+<span id="cb5-17"><a aria-label="17"></a>    <span class="st">"sigma / sqrt(n)"</span>: [sigma <span class="op">/</span> np.sqrt(n) <span class="cf">for</span> n <span class="kw">in</span> sizes],</span>
+<span id="cb5-18"><a aria-label="18"></a>    <span class="st">"skewness of sample means"</span>: [skewness(sample_means[n]) <span class="cf">for</span> n <span class="kw">in</span> sizes],</span>
+<span id="cb5-19"><a aria-label="19"></a>})</span>
+<span id="cb5-20"><a aria-label="20"></a><span class="co">#&gt;     n  sd of sample means  sigma / sqrt(n)  skewness of sample means</span></span>
+<span id="cb5-21"><a aria-label="21"></a><span class="co">#&gt; 0   1           38.691521        38.442033                  1.080767</span></span>
+<span id="cb5-22"><a aria-label="22"></a><span class="co">#&gt; 1   5           17.265666        17.191800                  0.522243</span></span>
+<span id="cb5-23"><a aria-label="23"></a><span class="co">#&gt; 2  30            6.971269         7.018523                  0.164940</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="tabset-1-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>hp <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/auto.csv"</span>)<span class="sc">$</span>horsepower</span>
-<span id="cb4-2"><a aria-label="2"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(hp)</span>
-<span id="cb4-3"><a aria-label="3"></a>sigma <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((hp <span class="sc">-</span> mu)<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb4-4"><a aria-label="4"></a></span>
-<span id="cb4-5"><a aria-label="5"></a><span class="fu">set.seed</span>(<span class="dv">571</span>)</span>
-<span id="cb4-6"><a aria-label="6"></a>sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">30</span>)</span>
-<span id="cb4-7"><a aria-label="7"></a>sample_means <span class="ot">&lt;-</span> <span class="fu">lapply</span>(sizes, <span class="cf">function</span>(n) {</span>
-<span id="cb4-8"><a aria-label="8"></a>  <span class="fu">replicate</span>(<span class="dv">10000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(hp, n, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
-<span id="cb4-9"><a aria-label="9"></a>})</span>
-<span id="cb4-10"><a aria-label="10"></a></span>
-<span id="cb4-11"><a aria-label="11"></a>skewness <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">mean</span>(((x <span class="sc">-</span> <span class="fu">mean</span>(x)) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">2</span>)))<span class="sc">^</span><span class="dv">3</span>)</span>
-<span id="cb4-12"><a aria-label="12"></a></span>
-<span id="cb4-13"><a aria-label="13"></a><span class="fu">data.frame</span>(</span>
-<span id="cb4-14"><a aria-label="14"></a>  <span class="at">n =</span> sizes,</span>
-<span id="cb4-15"><a aria-label="15"></a>  <span class="at">sd_of_sample_means =</span> <span class="fu">sapply</span>(sample_means, sd),</span>
-<span id="cb4-16"><a aria-label="16"></a>  <span class="at">sigma_over_root_n =</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(sizes),</span>
-<span id="cb4-17"><a aria-label="17"></a>  <span class="at">skewness_of_sample_means =</span> <span class="fu">sapply</span>(sample_means, skewness)</span>
-<span id="cb4-18"><a aria-label="18"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>hp <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/auto.csv"</span>)<span class="sc">$</span>horsepower</span>
+<span id="cb6-2"><a aria-label="2"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(hp)</span>
+<span id="cb6-3"><a aria-label="3"></a>sigma <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((hp <span class="sc">-</span> mu)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb6-4"><a aria-label="4"></a></span>
+<span id="cb6-5"><a aria-label="5"></a><span class="fu">set.seed</span>(<span class="dv">571</span>)</span>
+<span id="cb6-6"><a aria-label="6"></a>sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">30</span>)</span>
+<span id="cb6-7"><a aria-label="7"></a>sample_means <span class="ot">&lt;-</span> <span class="fu">lapply</span>(sizes, <span class="cf">function</span>(n) {</span>
+<span id="cb6-8"><a aria-label="8"></a>  <span class="fu">replicate</span>(<span class="dv">10000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(hp, n, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb6-9"><a aria-label="9"></a>})</span>
+<span id="cb6-10"><a aria-label="10"></a></span>
+<span id="cb6-11"><a aria-label="11"></a>skewness <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">mean</span>(((x <span class="sc">-</span> <span class="fu">mean</span>(x)) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">2</span>)))<span class="sc">^</span><span class="dv">3</span>)</span>
+<span id="cb6-12"><a aria-label="12"></a></span>
+<span id="cb6-13"><a aria-label="13"></a><span class="fu">data.frame</span>(</span>
+<span id="cb6-14"><a aria-label="14"></a>  <span class="at">n =</span> sizes,</span>
+<span id="cb6-15"><a aria-label="15"></a>  <span class="at">sd_of_sample_means =</span> <span class="fu">sapply</span>(sample_means, sd),</span>
+<span id="cb6-16"><a aria-label="16"></a>  <span class="at">sigma_over_root_n =</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(sizes),</span>
+<span id="cb6-17"><a aria-label="17"></a>  <span class="at">skewness_of_sample_means =</span> <span class="fu">sapply</span>(sample_means, skewness)</span>
+<span id="cb6-18"><a aria-label="18"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -615,49 +818,49 @@ Figure&nbsp;2: Distribution of the sum of five dice
 </div>
 </div>
 </div>
-<p><a href="#/fig-clt-auto" class="quarto-xref">Figure&nbsp;3</a> shows a histogram of the 10,000 sample means for each <span class="math inline">\(n\)</span>, with the normal density <span class="math inline">\({\operatorname{N}\mathopen{}\left(\mu, \sigma^2/n\right)\mathclose{}}\)</span> from <a href="#/thm-clt" class="quarto-xref">Theorem&nbsp;1</a> drawn over it.</p>
+<p><a href="#/fig-clt-auto" class="quarto-xref">Figure&nbsp;5</a> shows a histogram of the 10,000 sample means for each <span class="math inline">\(n\)</span>, with the normal density <span class="math inline">\({\operatorname{N}\mathopen{}\left(\mu, \sigma^2/n\right)\mathclose{}}\)</span> from <a href="#/thm-clt" class="quarto-xref">Theorem&nbsp;1</a> drawn over it.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>n_labels <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"n ="</span>, sizes)</span>
-<span id="cb5-2"><a aria-label="2"></a>means_long <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb5-3"><a aria-label="3"></a>  <span class="at">n =</span> <span class="fu">factor</span>(</span>
-<span id="cb5-4"><a aria-label="4"></a>    <span class="fu">rep</span>(n_labels, <span class="at">each =</span> <span class="fu">length</span>(sample_means[[<span class="dv">1</span>]])),</span>
-<span id="cb5-5"><a aria-label="5"></a>    <span class="at">levels =</span> n_labels</span>
-<span id="cb5-6"><a aria-label="6"></a>  ),</span>
-<span id="cb5-7"><a aria-label="7"></a>  <span class="at">sample_mean =</span> <span class="fu">unlist</span>(sample_means)</span>
-<span id="cb5-8"><a aria-label="8"></a>)</span>
-<span id="cb5-9"><a aria-label="9"></a>normal_curves <span class="ot">&lt;-</span> <span class="fu">seq_along</span>(sizes) <span class="sc">|&gt;</span></span>
-<span id="cb5-10"><a aria-label="10"></a>  <span class="fu">lapply</span>(<span class="cf">function</span>(k) {</span>
-<span id="cb5-11"><a aria-label="11"></a>    se <span class="ot">&lt;-</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(sizes[k])</span>
-<span id="cb5-12"><a aria-label="12"></a>    grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(mu <span class="sc">-</span> <span class="dv">4</span> <span class="sc">*</span> se, mu <span class="sc">+</span> <span class="dv">4</span> <span class="sc">*</span> se, <span class="at">length.out =</span> <span class="dv">200</span>)</span>
-<span id="cb5-13"><a aria-label="13"></a>    tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb5-14"><a aria-label="14"></a>      <span class="at">n =</span> <span class="fu">factor</span>(n_labels[k], <span class="at">levels =</span> n_labels),</span>
-<span id="cb5-15"><a aria-label="15"></a>      <span class="at">sample_mean =</span> grid,</span>
-<span id="cb5-16"><a aria-label="16"></a>      <span class="at">density =</span> <span class="fu">dnorm</span>(grid, mu, se)</span>
-<span id="cb5-17"><a aria-label="17"></a>    )</span>
-<span id="cb5-18"><a aria-label="18"></a>  }) <span class="sc">|&gt;</span></span>
-<span id="cb5-19"><a aria-label="19"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>()</span>
-<span id="cb5-20"><a aria-label="20"></a></span>
-<span id="cb5-21"><a aria-label="21"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(means_long, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> sample_mean)) <span class="sc">+</span></span>
-<span id="cb5-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>(</span>
-<span id="cb5-23"><a aria-label="23"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> ggplot2<span class="sc">::</span><span class="fu">after_stat</span>(density)),</span>
-<span id="cb5-24"><a aria-label="24"></a>    <span class="at">bins =</span> <span class="dv">40</span>,</span>
-<span id="cb5-25"><a aria-label="25"></a>    <span class="at">fill =</span> <span class="st">"grey70"</span>,</span>
-<span id="cb5-26"><a aria-label="26"></a>    <span class="at">color =</span> <span class="st">"white"</span></span>
-<span id="cb5-27"><a aria-label="27"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
-<span id="cb5-29"><a aria-label="29"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> density),</span>
-<span id="cb5-30"><a aria-label="30"></a>    <span class="at">data =</span> normal_curves,</span>
-<span id="cb5-31"><a aria-label="31"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
-<span id="cb5-32"><a aria-label="32"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(n), <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
-<span id="cb5-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"sample mean of horsepower"</span>, <span class="at">y =</span> <span class="st">"density"</span>) <span class="sc">+</span></span>
-<span id="cb5-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>n_labels <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"n ="</span>, sizes)</span>
+<span id="cb7-2"><a aria-label="2"></a>means_long <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb7-3"><a aria-label="3"></a>  <span class="at">n =</span> <span class="fu">factor</span>(</span>
+<span id="cb7-4"><a aria-label="4"></a>    <span class="fu">rep</span>(n_labels, <span class="at">each =</span> <span class="fu">length</span>(sample_means[[<span class="dv">1</span>]])),</span>
+<span id="cb7-5"><a aria-label="5"></a>    <span class="at">levels =</span> n_labels</span>
+<span id="cb7-6"><a aria-label="6"></a>  ),</span>
+<span id="cb7-7"><a aria-label="7"></a>  <span class="at">sample_mean =</span> <span class="fu">unlist</span>(sample_means)</span>
+<span id="cb7-8"><a aria-label="8"></a>)</span>
+<span id="cb7-9"><a aria-label="9"></a>normal_curves <span class="ot">&lt;-</span> <span class="fu">seq_along</span>(sizes) <span class="sc">|&gt;</span></span>
+<span id="cb7-10"><a aria-label="10"></a>  <span class="fu">lapply</span>(<span class="cf">function</span>(k) {</span>
+<span id="cb7-11"><a aria-label="11"></a>    se <span class="ot">&lt;-</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(sizes[k])</span>
+<span id="cb7-12"><a aria-label="12"></a>    grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(mu <span class="sc">-</span> <span class="dv">4</span> <span class="sc">*</span> se, mu <span class="sc">+</span> <span class="dv">4</span> <span class="sc">*</span> se, <span class="at">length.out =</span> <span class="dv">200</span>)</span>
+<span id="cb7-13"><a aria-label="13"></a>    tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb7-14"><a aria-label="14"></a>      <span class="at">n =</span> <span class="fu">factor</span>(n_labels[k], <span class="at">levels =</span> n_labels),</span>
+<span id="cb7-15"><a aria-label="15"></a>      <span class="at">sample_mean =</span> grid,</span>
+<span id="cb7-16"><a aria-label="16"></a>      <span class="at">density =</span> <span class="fu">dnorm</span>(grid, mu, se)</span>
+<span id="cb7-17"><a aria-label="17"></a>    )</span>
+<span id="cb7-18"><a aria-label="18"></a>  }) <span class="sc">|&gt;</span></span>
+<span id="cb7-19"><a aria-label="19"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>()</span>
+<span id="cb7-20"><a aria-label="20"></a></span>
+<span id="cb7-21"><a aria-label="21"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(means_long, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> sample_mean)) <span class="sc">+</span></span>
+<span id="cb7-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>(</span>
+<span id="cb7-23"><a aria-label="23"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> ggplot2<span class="sc">::</span><span class="fu">after_stat</span>(density)),</span>
+<span id="cb7-24"><a aria-label="24"></a>    <span class="at">bins =</span> <span class="dv">40</span>,</span>
+<span id="cb7-25"><a aria-label="25"></a>    <span class="at">fill =</span> <span class="st">"grey70"</span>,</span>
+<span id="cb7-26"><a aria-label="26"></a>    <span class="at">color =</span> <span class="st">"white"</span></span>
+<span id="cb7-27"><a aria-label="27"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb7-29"><a aria-label="29"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> density),</span>
+<span id="cb7-30"><a aria-label="30"></a>    <span class="at">data =</span> normal_curves,</span>
+<span id="cb7-31"><a aria-label="31"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb7-32"><a aria-label="32"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(n), <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
+<span id="cb7-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"sample mean of horsepower"</span>, <span class="at">y =</span> <span class="st">"density"</span>) <span class="sc">+</span></span>
+<span id="cb7-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-clt-auto" class="quarto-float quarto-figure quarto-figure-center" alt="Three histograms side by side. The first, for one car, is skewed to the right with a long tail. The second, for five cars, is less skewed. The third, for thirty cars, is symmetric and bell-shaped. A normal curve drawn over each fits the third closely and the first poorly.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-clt-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Histograms of 10,000 sample means of horsepower, for samples of n = 1, 5 and 30 cars drawn with replacement from the Auto data. The curve is the normal density with mean mu and standard deviation sigma over the square root of n.
+Figure&nbsp;5: Histograms of 10,000 sample means of horsepower, for samples of n = 1, 5 and 30 cars drawn with replacement from the Auto data. The curve is the normal density with mean mu and standard deviation sigma over the square root of n.
 </figcaption><div aria-describedby="fig-clt-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="limit-theorems_files/figure-html/fig-clt-auto-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Histograms of 10,000 sample means of horsepower, for samples of n = 1, 5 and 30 cars drawn with replacement from the Auto data. The curve is the normal density with mean mu and standard deviation sigma over the square root of n."><img data-src="limit-theorems_files/figure-html/fig-clt-auto-1.png" alt="Three histograms side by side. The first, for one car, is skewed to the right with a long tail. The second, for five cars, is less skewed. The third, for thirty cars, is symmetric and bell-shaped. A normal curve drawn over each fits the third closely and the first poorly." width="768"></a>
+<a href="limit-theorems_files/figure-html/fig-clt-auto-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Histograms of 10,000 sample means of horsepower, for samples of n = 1, 5 and 30 cars drawn with replacement from the Auto data. The curve is the normal density with mean mu and standard deviation sigma over the square root of n."><img data-src="limit-theorems_files/figure-html/fig-clt-auto-1.png" alt="Three histograms side by side. The first, for one car, is skewed to the right with a long tail. The second, for five cars, is less skewed. The third, for thirty cars, is symmetric and bell-shaped. A normal curve drawn over each fits the third closely and the first poorly." width="768"></a>
 </div>
 </figure>
 </div>
@@ -665,11 +868,127 @@ Figure&nbsp;3: Histograms of 10,000 sample means of horsepower, for samples of n
 </div>
 <p>The sample means for <span class="math inline">\(n = 1\)</span> are just single cars, so they are skewed. By <span class="math inline">\(n = 30\)</span> the histogram is close to the normal curve. The standard deviation of the sample means is within 1.2% of <span class="math inline">\(\sigma/\sqrt{n}\)</span> at every <span class="math inline">\(n\)</span>, as <a href="#/thm-sum-iid-moments" class="quarto-xref">Theorem&nbsp;2</a> predicts. The skewness of the sample means, which is zero for a normal distribution, falls from 1.07 at <span class="math inline">\(n = 1\)</span> to 0.48 at <span class="math inline">\(n = 5\)</span> and 0.2 at <span class="math inline">\(n = 30\)</span>.</p>
 </div>
+</section><section class="slide level2"><div id="cor-clt-in-distribution" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 3 (The standardized sample mean converges in distribution to a standard Gaussian random variable)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n and i are positions in the sequence, and z is a number where a CDF is evaluated. -->
+<p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="independence.html#def-iid">IID</a> <a href="random-variables.html#def-random-variable">random variables</a> with <a href="expectation.html#def-expectation">population mean</a> <span class="math inline">\(\mu\)</span> and <a href="variance-covariance.html#def-sd">standard deviation</a> <span class="math inline">\(\sigma\)</span>, where <span class="math inline">\(\sigma\in (0, \infty)\)</span>. Let <span class="math inline">\({{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i\)</span>. Then <span class="math inline">\({{\bar{X}}_{n}}\)</span>, standardized, <a href="#/def-convergence-in-distribution">converges in distribution</a> to a random variable with the <a href="random-variables.html#def-std-normal">standard Gaussian distribution</a>:</p>
+<p><span id="eq-clt-in-distribution"><span class="math display">\[
+\frac{\sqrt{n}\,({{\bar{X}}_{n}} - \mu)}{\sigma} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}
+\tag{4}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><a href="#/thm-clt" class="quarto-xref">Theorem&nbsp;1</a> says that the <a href="cumulative-distributions.html#def-cdf">CDF</a> of the left side of <a href="#/eq-clt-in-distribution" class="quarto-xref">Equation&nbsp;4</a> approaches the <a href="random-variables.html#def-std-normal">standard Gaussian</a> CDF <span class="math inline">\(\Phi\)</span> at every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(z\)</span>. In particular, it does so at every <span class="math inline">\(z\)</span> where <span class="math inline">\(\Phi\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>, which is what <a href="#/def-convergence-in-distribution" class="quarto-xref">Definition&nbsp;1</a> requires.</p>
+</div>
+</section><section class="slide level2"><div id="exm-clt-in-distribution" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (The standardized count of eight-cylinder cars converges in distribution to a standard Gaussian random variable)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n and i count draws, S is a sum, and z is a number where a CDF is evaluated. -->
+<p>Draw cars from the <a href="#/exm-clt-auto">Auto data</a> <a href="probability-basics.html#def-random-choice">at random</a>, with replacement. Let <span class="math inline">\(X_i\)</span> be <span class="math inline">\(1\)</span> if the <span class="math inline">\(i\)</span>th car has eight cylinders, and <span class="math inline">\(0\)</span> if not. The draws are <a href="independence.html#def-iid">IID</a> with a <a href="random-variables.html#def-bernoulli">Bernoulli distribution</a> <span class="math inline">\(\operatorname{Ber}(\pi)\)</span>, where <span class="math inline">\(\pi\)</span> is the share of all the cars in the data that have eight cylinders. Their <a href="expectation.html#def-expectation">mean</a> is <span class="math inline">\(\pi\)</span> and their <a href="variance-covariance.html#def-variance">variance</a> is <span class="math inline">\(\pi(1 - \pi)\)</span>. Let <span class="math inline">\(S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i\)</span> be the number of eight-cylinder cars in the first <span class="math inline">\(n\)</span> draws. Since <span class="math inline">\({{\bar{X}}_{n}} = S_n / n\)</span>, standardizing <span class="math inline">\({{\bar{X}}_{n}}\)</span> is the same as standardizing <span class="math inline">\(S_n\)</span>:</p>
+<p><span id="eq-clt-in-distribution-count"><span class="math display">\[
+\frac{\sqrt{n}\,({{\bar{X}}_{n}} - \pi)}{\sqrt{\pi(1 - \pi)}}
+= \frac{S_n - n\pi}{\sqrt{n\pi(1 - \pi)}}
+\tag{5}\]</span></span></p>
+<p>As <a href="distributions.html#thm-binomial-sum-bernoulli">Theorem: A sum of IID Bernoulli variables is binomial</a> shows, <span class="math inline">\(S_n \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}\)</span>. So the code can calculate the <a href="cumulative-distributions.html#def-cdf">CDF</a> of the standardized count at any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(z\)</span> directly, without simulation:</p>
+<p><span id="eq-clt-in-distribution-exact"><span class="math display">\[
+{\Pr\mathopen{}\left(\frac{S_n - n\pi}{\sqrt{n\pi(1 - \pi)}} \le z\right)\mathclose{}}
+= {\Pr\mathopen{}\left(S_n \le n\pi+ z\sqrt{n\pi(1 - \pi)}\right)\mathclose{}}
+\tag{6}\]</span></span></p>
+<p>As <a href="#/cor-clt-in-distribution" class="quarto-xref">Corollary&nbsp;3</a> shows, the standardized count <a href="#/def-convergence-in-distribution">converges in distribution</a> to a <a href="random-variables.html#def-random-variable">random variable</a> with the <a href="random-variables.html#def-std-normal">standard Gaussian distribution</a>. <a href="#/fig-clt-in-distribution" class="quarto-xref">Figure&nbsp;6</a> compares the CDF of the standardized count with <span class="math inline">\(\Phi\)</span> for three values of <span class="math inline">\(n\)</span>.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb8-2"><a aria-label="2"></a>eight_share <span class="ot">&lt;-</span> <span class="fu">mean</span>(auto<span class="sc">$</span>cylinders <span class="sc">==</span> <span class="dv">8</span>)</span>
+<span id="cb8-3"><a aria-label="3"></a></span>
+<span id="cb8-4"><a aria-label="4"></a>sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>)</span>
+<span id="cb8-5"><a aria-label="5"></a><span class="co"># one flat piece of the staircase per count; before the first count it is 0</span></span>
+<span id="cb8-6"><a aria-label="6"></a>count_pieces <span class="ot">&lt;-</span></span>
+<span id="cb8-7"><a aria-label="7"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">n =</span> sizes) <span class="sc">|&gt;</span></span>
+<span id="cb8-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">reframe</span>(</span>
+<span id="cb8-9"><a aria-label="9"></a>    <span class="at">.by =</span> n,</span>
+<span id="cb8-10"><a aria-label="10"></a>    <span class="at">count =</span> <span class="sc">-</span><span class="dv">1</span><span class="sc">:</span>n,</span>
+<span id="cb8-11"><a aria-label="11"></a>    <span class="at">dot_size =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(n <span class="sc">==</span> <span class="dv">10</span>, <span class="fl">1.5</span>, <span class="fl">0.6</span>),</span>
+<span id="cb8-12"><a aria-label="12"></a>    <span class="at">cdf =</span> <span class="fu">pbinom</span>(count, n, eight_share),</span>
+<span id="cb8-13"><a aria-label="13"></a>    <span class="at">count_sd =</span> <span class="fu">sqrt</span>(n <span class="sc">*</span> eight_share <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> eight_share)),</span>
+<span id="cb8-14"><a aria-label="14"></a>    <span class="at">from =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
+<span id="cb8-15"><a aria-label="15"></a>      count <span class="sc">&lt;</span> <span class="dv">0</span>,</span>
+<span id="cb8-16"><a aria-label="16"></a>      <span class="sc">-</span><span class="cn">Inf</span>,</span>
+<span id="cb8-17"><a aria-label="17"></a>      (count <span class="sc">-</span> n <span class="sc">*</span> eight_share) <span class="sc">/</span> count_sd</span>
+<span id="cb8-18"><a aria-label="18"></a>    ),</span>
+<span id="cb8-19"><a aria-label="19"></a>    <span class="at">to =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
+<span id="cb8-20"><a aria-label="20"></a>      count <span class="sc">==</span> n,</span>
+<span id="cb8-21"><a aria-label="21"></a>      <span class="cn">Inf</span>,</span>
+<span id="cb8-22"><a aria-label="22"></a>      (count <span class="sc">+</span> <span class="dv">1</span> <span class="sc">-</span> n <span class="sc">*</span> eight_share) <span class="sc">/</span> count_sd</span>
+<span id="cb8-23"><a aria-label="23"></a>    )</span>
+<span id="cb8-24"><a aria-label="24"></a>  )</span>
+<span id="cb8-25"><a aria-label="25"></a>closed_ends <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(count_pieces, n <span class="sc">&lt;</span> <span class="dv">1000</span>, count <span class="sc">&gt;=</span> <span class="dv">0</span>)</span>
+<span id="cb8-26"><a aria-label="26"></a>open_ends <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(count_pieces, n <span class="sc">&lt;</span> <span class="dv">1000</span>, count <span class="sc">&lt;</span> n)</span>
+<span id="cb8-27"><a aria-label="27"></a>gaussian_cdf <span class="ot">&lt;-</span></span>
+<span id="cb8-28"><a aria-label="28"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">z =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">300</span>, <span class="dv">300</span>) <span class="sc">/</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-29"><a aria-label="29"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">cdf =</span> <span class="fu">pnorm</span>(z))</span>
+<span id="cb8-30"><a aria-label="30"></a>z_limits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">3</span>)</span>
+<span id="cb8-31"><a aria-label="31"></a>z_label <span class="ot">&lt;-</span> <span class="st">"Standardized count (z)"</span></span>
+<span id="cb8-32"><a aria-label="32"></a>cdf_label <span class="ot">&lt;-</span> <span class="st">"Cumulative probability"</span></span>
+<span id="cb8-33"><a aria-label="33"></a></span>
+<span id="cb8-34"><a aria-label="34"></a>count_plot <span class="ot">&lt;-</span></span>
+<span id="cb8-35"><a aria-label="35"></a>  count_pieces <span class="sc">|&gt;</span></span>
+<span id="cb8-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb8-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> cdf) <span class="sc">+</span></span>
+<span id="cb8-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb8-39"><a aria-label="39"></a>    <span class="at">data =</span> gaussian_cdf,</span>
+<span id="cb8-40"><a aria-label="40"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> z),</span>
+<span id="cb8-41"><a aria-label="41"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb8-42"><a aria-label="42"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb8-44"><a aria-label="44"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb8-45"><a aria-label="45"></a>      <span class="at">x =</span> from,</span>
+<span id="cb8-46"><a aria-label="46"></a>      <span class="at">xend =</span> to,</span>
+<span id="cb8-47"><a aria-label="47"></a>      <span class="at">yend =</span> cdf</span>
+<span id="cb8-48"><a aria-label="48"></a>    )</span>
+<span id="cb8-49"><a aria-label="49"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-50"><a aria-label="50"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb8-51"><a aria-label="51"></a>    <span class="at">data =</span> closed_ends,</span>
+<span id="cb8-52"><a aria-label="52"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb8-53"><a aria-label="53"></a>      <span class="at">x =</span> from,</span>
+<span id="cb8-54"><a aria-label="54"></a>      <span class="at">size =</span> dot_size</span>
+<span id="cb8-55"><a aria-label="55"></a>    )</span>
+<span id="cb8-56"><a aria-label="56"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-57"><a aria-label="57"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb8-58"><a aria-label="58"></a>    <span class="at">data =</span> open_ends,</span>
+<span id="cb8-59"><a aria-label="59"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb8-60"><a aria-label="60"></a>      <span class="at">x =</span> to,</span>
+<span id="cb8-61"><a aria-label="61"></a>      <span class="at">size =</span> dot_size</span>
+<span id="cb8-62"><a aria-label="62"></a>    ),</span>
+<span id="cb8-63"><a aria-label="63"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
+<span id="cb8-64"><a aria-label="64"></a>    <span class="at">stroke =</span> <span class="fl">0.3</span>,</span>
+<span id="cb8-65"><a aria-label="65"></a>    <span class="at">fill =</span> <span class="st">"white"</span></span>
+<span id="cb8-66"><a aria-label="66"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-67"><a aria-label="67"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>n, <span class="at">labeller =</span> ggplot2<span class="sc">::</span>label_both) <span class="sc">+</span></span>
+<span id="cb8-68"><a aria-label="68"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_size_identity</span>() <span class="sc">+</span></span>
+<span id="cb8-69"><a aria-label="69"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> z_limits) <span class="sc">+</span></span>
+<span id="cb8-70"><a aria-label="70"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb8-71"><a aria-label="71"></a>    <span class="at">x =</span> z_label,</span>
+<span id="cb8-72"><a aria-label="72"></a>    <span class="at">y =</span> cdf_label</span>
+<span id="cb8-73"><a aria-label="73"></a>  )</span>
+<span id="cb8-74"><a aria-label="74"></a></span>
+<span id="cb8-75"><a aria-label="75"></a><span class="fu">print</span>(count_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-clt-in-distribution" class="quarto-float quarto-figure quarto-figure-center" alt="Three panels for 10, 100, and 1000 draws. In each, flat steps follow a dashed S-shaped curve from 0 to 1. The steps are large for 10 draws, smaller for 100, and so short for 1000 that they cover the curve.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-clt-in-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: CDFs of the standardized count of eight-cylinder cars in n draws (solid), and the standard Gaussian CDF (dashed). At each jump, the closed dot is the value of the CDF; the dots are too close to draw for n = 1000
+</figcaption><div aria-describedby="fig-clt-in-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="limit-theorems_files/figure-html/fig-clt-in-distribution-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: CDFs of the standardized count of eight-cylinder cars in n draws (solid), and the standard Gaussian CDF (dashed). At each jump, the closed dot is the value of the CDF; the dots are too close to draw for n = 1000"><img data-src="limit-theorems_files/figure-html/fig-clt-in-distribution-1.png" alt="Three panels for 10, 100, and 1000 draws. In each, flat steps follow a dashed S-shaped curve from 0 to 1. The steps are large for 10 draws, smaller for 100, and so short for 1000 that they cover the curve." width="768"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>The share is <span class="math inline">\(\pi\approx\)</span> 0.26. The largest vertical gap between the two CDFs falls from 0.16 at <span class="math inline">\(n = 10\)</span> to 0.05 at <span class="math inline">\(n = 100\)</span> and 0.02 at <span class="math inline">\(n = 1000\)</span>.</p>
+</div>
 <div class="videos">
 <p>5MinuteAI explains <a href="https://www.youtube.com/watch?v=6sQv1o-ttCw">limit theorems</a> and gives a <a href="https://www.youtube.com/watch?v=-EI96KIYGWw">proof of the CLT</a>, following the University of Washington’s CSE 312 <span class="citation" data-cites="fiveminuteai_probstat"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 </div>
-</section><section id="sec-tail-bounds" class="slide level2" data-number="2"><h2>
-<span class="header-section-number">2</span> Tail bounds</h2>
+</section><section id="sec-tail-bounds" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Tail bounds</h2>
 </section><section class="slide level2"><div id="thm-markov" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Markov’s inequality: a nonnegative random variable is at least a threshold with probability at most its expectation over the threshold)</strong></span> Let <span class="math inline">\(X\)</span> be a nonnegative <a href="./random-variables.html#def-random-variable">random variable</a> (<span class="math inline">\(X \ge 0\)</span>) with a finite <a href="./expectation.html#def-expectation">expectation</a> (<span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &lt; \infty\)</span>), <!-- check-term-links: allow: finite means a real number here, not a finite set --> and let <span class="math inline">\(a\)</span> be a positive number (<span class="math inline">\(a &gt; 0\)</span>). Then the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X\)</span> is at least <span class="math inline">\(a\)</span> is at most <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> divided by <span class="math inline">\(a\)</span> <span class="citation" data-cites="wikipedia_markovs_inequality"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
 <p><span id="eqn-203dfde1" class="equation-anchor-auto"><span class="math display">\[
@@ -734,15 +1053,15 @@ Figure&nbsp;3: Histograms of 10,000 sample means of horsepower, for samples of n
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-chebyshev-auto" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (How loose is Chebyshev’s bound for car horsepower?)</strong></span> Take the 392 horsepower values in the Auto data described in <a href="#/exm-clt-auto" class="quarto-xref">Example&nbsp;2</a> as the whole population, and draw one car at random. For each <span class="math inline">\(k\)</span>, the code below counts the share of cars whose horsepower is at least <span class="math inline">\(k\)</span> standard deviations from the mean, and sets it beside the bound <span class="math inline">\(1/k^2\)</span> from <a href="#/thm-chebyshev" class="quarto-xref">Theorem&nbsp;4</a>.</p>
+<p><span class="theorem-title"><strong>Example 6 (How loose is Chebyshev’s bound for car horsepower?)</strong></span> Take the 392 horsepower values in the Auto data described in <a href="#/exm-clt-auto" class="quarto-xref">Example&nbsp;4</a> as the whole population, and draw one car at random. For each <span class="math inline">\(k\)</span>, the code below counts the share of cars whose horsepower is at least <span class="math inline">\(k\)</span> standard deviations from the mean, and sets it beside the bound <span class="math inline">\(1/k^2\)</span> from <a href="#/thm-chebyshev" class="quarto-xref">Theorem&nbsp;4</a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>hp <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/auto.csv"</span>)<span class="sc">$</span>horsepower</span>
-<span id="cb6-2"><a aria-label="2"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(hp)</span>
-<span id="cb6-3"><a aria-label="3"></a>sigma <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((hp <span class="sc">-</span> mu)<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb6-4"><a aria-label="4"></a></span>
-<span id="cb6-5"><a aria-label="5"></a>k <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.5</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
-<span id="cb6-6"><a aria-label="6"></a>share_beyond <span class="ot">&lt;-</span> <span class="fu">sapply</span>(k, <span class="cf">function</span>(kk) <span class="fu">mean</span>(<span class="fu">abs</span>(hp <span class="sc">-</span> mu) <span class="sc">&gt;=</span> kk <span class="sc">*</span> sigma))</span>
-<span id="cb6-7"><a aria-label="7"></a><span class="fu">data.frame</span>(<span class="at">k =</span> k, <span class="at">share_of_cars =</span> share_beyond, <span class="at">chebyshev_bound =</span> <span class="dv">1</span> <span class="sc">/</span> k<span class="sc">^</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>hp <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/auto.csv"</span>)<span class="sc">$</span>horsepower</span>
+<span id="cb9-2"><a aria-label="2"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(hp)</span>
+<span id="cb9-3"><a aria-label="3"></a>sigma <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((hp <span class="sc">-</span> mu)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb9-4"><a aria-label="4"></a></span>
+<span id="cb9-5"><a aria-label="5"></a>k <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.5</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb9-6"><a aria-label="6"></a>share_beyond <span class="ot">&lt;-</span> <span class="fu">sapply</span>(k, <span class="cf">function</span>(kk) <span class="fu">mean</span>(<span class="fu">abs</span>(hp <span class="sc">-</span> mu) <span class="sc">&gt;=</span> kk <span class="sc">*</span> sigma))</span>
+<span id="cb9-7"><a aria-label="7"></a><span class="fu">data.frame</span>(<span class="at">k =</span> k, <span class="at">share_of_cars =</span> share_beyond, <span class="at">chebyshev_bound =</span> <span class="dv">1</span> <span class="sc">/</span> k<span class="sc">^</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -769,11 +1088,11 @@ Figure&nbsp;3: Histograms of 10,000 sample means of horsepower, for samples of n
 </section><section class="slide level2"><div id="sol-chebyshev-variance" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>mpg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/auto.csv"</span>)<span class="sc">$</span>mpg</span>
-<span id="cb7-2"><a aria-label="2"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(mpg)</span>
-<span id="cb7-3"><a aria-label="3"></a>sigma2 <span class="ot">&lt;-</span> <span class="fu">mean</span>((mpg <span class="sc">-</span> mu)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb7-4"><a aria-label="4"></a>sigma2</span>
-<span id="cb7-5"><a aria-label="5"></a><span class="co">#&gt; [1] 60.76274</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>mpg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/auto.csv"</span>)<span class="sc">$</span>mpg</span>
+<span id="cb10-2"><a aria-label="2"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(mpg)</span>
+<span id="cb10-3"><a aria-label="3"></a>sigma2 <span class="ot">&lt;-</span> <span class="fu">mean</span>((mpg <span class="sc">-</span> mu)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb10-4"><a aria-label="4"></a>sigma2</span>
+<span id="cb10-5"><a aria-label="5"></a><span class="co">#&gt; [1] 60.76274</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The population <a href="./variance-covariance.html#def-variance">variance</a> of <code>mpg</code> is 60.8.</p>
 </div>
@@ -783,9 +1102,9 @@ Figure&nbsp;3: Histograms of 10,000 sample means of horsepower, for samples of n
 </section><section class="slide level2"><div id="sol-chebyshev-min-n" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>Setting <span class="math inline">\(\sigma^2/(n \cdot 1^2) \le 0.05\)</span> gives <span class="math inline">\(n \ge 20\sigma^2\)</span>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>n_min <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="dv">20</span> <span class="sc">*</span> sigma2)</span>
-<span id="cb8-2"><a aria-label="2"></a>n_min</span>
-<span id="cb8-3"><a aria-label="3"></a><span class="co">#&gt; [1] 1216</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>n_min <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="dv">20</span> <span class="sc">*</span> sigma2)</span>
+<span id="cb11-2"><a aria-label="2"></a>n_min</span>
+<span id="cb11-3"><a aria-label="3"></a><span class="co">#&gt; [1] 1216</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>With <span class="math inline">\(\sigma^2\)</span> from <a href="#/sol-chebyshev-variance" class="quarto-xref">Solution&nbsp;2</a>, <span class="math inline">\(n = 1216\)</span> cars suffice.</p>
 </div>
@@ -795,13 +1114,13 @@ Figure&nbsp;3: Histograms of 10,000 sample means of horsepower, for samples of n
 </section><section class="slide level2"><div id="sol-chebyshev-simulation" class="proof solution">
 <p><span class="proof-title"><em>Solution 4</em>. </span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="co"># Uses mpg and mu from sol-chebyshev-variance,</span></span>
-<span id="cb9-2"><a aria-label="2"></a><span class="co"># and n_min from sol-chebyshev-min-n.</span></span>
-<span id="cb9-3"><a aria-label="3"></a><span class="fu">set.seed</span>(<span class="dv">571</span>)</span>
-<span id="cb9-4"><a aria-label="4"></a>xbar <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(mpg, n_min, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
-<span id="cb9-5"><a aria-label="5"></a>misses <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">abs</span>(xbar <span class="sc">-</span> mu) <span class="sc">&gt;=</span> <span class="dv">1</span>)</span>
-<span id="cb9-6"><a aria-label="6"></a>misses</span>
-<span id="cb9-7"><a aria-label="7"></a><span class="co">#&gt; [1] 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="co"># Uses mpg and mu from sol-chebyshev-variance,</span></span>
+<span id="cb12-2"><a aria-label="2"></a><span class="co"># and n_min from sol-chebyshev-min-n.</span></span>
+<span id="cb12-3"><a aria-label="3"></a><span class="fu">set.seed</span>(<span class="dv">571</span>)</span>
+<span id="cb12-4"><a aria-label="4"></a>xbar <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(mpg, n_min, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb12-5"><a aria-label="5"></a>misses <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">abs</span>(xbar <span class="sc">-</span> mu) <span class="sc">&gt;=</span> <span class="dv">1</span>)</span>
+<span id="cb12-6"><a aria-label="6"></a>misses</span>
+<span id="cb12-7"><a aria-label="7"></a><span class="co">#&gt; [1] 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Out of 10,000 samples of that size, 0 sample means missed <span class="math inline">\(\mu\)</span> by 1 or more, against the 5% (500 samples) the bound allows.</p>
 </div>
@@ -811,11 +1130,11 @@ Figure&nbsp;3: Histograms of 10,000 sample means of horsepower, for samples of n
 </section><section class="slide level2"><div id="sol-chebyshev-loose" class="proof solution">
 <p><span class="proof-title"><em>Solution 5</em>. </span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>normal_approx <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="dv">1</span> <span class="sc">/</span> <span class="fu">sqrt</span>(sigma2 <span class="sc">/</span> n_min))</span>
-<span id="cb10-2"><a aria-label="2"></a>normal_approx</span>
-<span id="cb10-3"><a aria-label="3"></a><span class="co">#&gt; [1] 7.694705e-06</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>normal_approx <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="dv">1</span> <span class="sc">/</span> <span class="fu">sqrt</span>(sigma2 <span class="sc">/</span> n_min))</span>
+<span id="cb13-2"><a aria-label="2"></a>normal_approx</span>
+<span id="cb13-3"><a aria-label="3"></a><span class="co">#&gt; [1] 7.694705e-06</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>In <a href="#/sol-chebyshev-simulation" class="quarto-xref">Solution&nbsp;4</a>, the count is far below the 5% (500 samples) the bound allows. The bound is loose because the sample <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">mean</a> of this many cars is nearly <a href="./random-variables.html#def-normal">normal</a> <!-- check-term-links: allow: this line changed only to repoint a moved mds URL, and the flagged wording predates this PR --> (<a href="#/thm-clt" class="quarto-xref">Theorem&nbsp;1</a>), and the normal approximation puts the chance of a miss at about 7.7^{-6}. Chebyshev’s inequality must hold for every distribution, as in <a href="#/exm-chebyshev-auto" class="quarto-xref">Example&nbsp;3</a>.</p>
+<p>In <a href="#/sol-chebyshev-simulation" class="quarto-xref">Solution&nbsp;4</a>, the count is far below the 5% (500 samples) the bound allows. The bound is loose because the sample <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">mean</a> of this many cars is nearly <a href="./random-variables.html#def-normal">normal</a> <!-- check-term-links: allow: this line changed only to repoint a moved mds URL, and the flagged wording predates this PR --> (<a href="#/thm-clt" class="quarto-xref">Theorem&nbsp;1</a>), and the normal approximation puts the chance of a miss at about 7.7^{-6}. Chebyshev’s inequality must hold for every distribution, as in <a href="#/exm-chebyshev-auto" class="quarto-xref">Example&nbsp;6</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-chebyshev-sample-mean" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (Chebyshev’s inequality for a sample mean)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="./independence.html#def-iid">IID</a> random variables with population mean <span class="math inline">\(\mu\)</span> and finite variance <span class="math inline">\(\sigma^2&gt; 0\)</span>, and let <span class="math inline">\({{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i\)</span>. Then for every <span class="math inline">\(\epsilon &gt; 0\)</span>:</p>
@@ -930,7 +1249,7 @@ L(s)
 <p><span class="theorem-title"><strong>Theorem 6 (Hoeffding’s inequality)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="./independence.html#def-iid">IID</a> <a href="./random-variables.html#def-random-variable">random variables</a> with <span class="math inline">\(X_i \in [0, 1]\)</span> and <a href="./expectation.html#def-expectation">population mean</a> <span class="math inline">\(\mu\)</span>, and let <span class="math inline">\({{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i\)</span>. Then for every <span class="math inline">\(\varepsilon&gt; 0\)</span> <span class="citation" data-cites="wikipedia_hoeffdings_inequality"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>,</p>
 <p><span id="eq-hoeffding-one-sided"><span class="math display">\[
 {\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}} \le e^{-2n\varepsilon^2}.
-\tag{1}\]</span></span></p>
+\tag{7}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let the free parameter be <span class="math inline">\(s &gt; 0\)</span>. The event <span class="math inline">\({\mathopen{}\left\{{{\bar{X}}_{n}} - \mu\ge \varepsilon\right\}\mathclose{}}\)</span> is the event <span class="math inline">\({\mathopen{}\left\{e^{sn({{\bar{X}}_{n}} - \mu)} \ge e^{sn\varepsilon}\right\}\mathclose{}}\)</span>, because the exponential is increasing and <span class="math inline">\(sn &gt; 0\)</span>. The random variable <span class="math inline">\(e^{sn({{\bar{X}}_{n}} - \mu)}\)</span> is positive, so <a href="#/thm-markov">Markov’s inequality</a> applies:</p>
@@ -982,12 +1301,12 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 <p>which is the claim.</p>
 </div>
 </section><section class="slide level2"><div id="cor-hoeffding-two-sided" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 3 (Hoeffding’s inequality, two-sided)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Corollary 4 (Hoeffding’s inequality, two-sided)</strong></span> &nbsp;</p>
 <!-- check-result-definition-links: allow: moved unchanged from _thm-hoeffding.qmd; the corollary uses only the theorem's own terms, which that theorem links -->
 <p>Under the assumptions of <a href="#/thm-hoeffding" class="quarto-xref">Theorem&nbsp;6</a>, for every <span class="math inline">\(\varepsilon&gt; 0\)</span>,</p>
 <p><span id="eq-hoeffding"><span class="math display">\[
 {\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right)\mathclose{}} \le 2e^{-2n\varepsilon^2}.
-\tag{2}\]</span></span></p>
+\tag{8}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The variables <span class="math inline">\(1 - X_1, \ldots, 1 - X_n\)</span> are IID, lie in <span class="math inline">\([0, 1]\)</span>, and have mean <span class="math inline">\(1 - \mu\)</span>. Their sample mean is <span class="math inline">\(1 - {{\bar{X}}_{n}}\)</span>, so <a href="#/thm-hoeffding" class="quarto-xref">Theorem&nbsp;6</a> applied to them gives</p>
@@ -1025,28 +1344,28 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-hoeffding-auto" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (How loose is Hoeffding’s bound for the share of efficient cars?)</strong></span> Take the 392 cars in the Auto data described in <a href="#/exm-clt-auto" class="quarto-xref">Example&nbsp;2</a> as the whole population, and call a car efficient if its fuel economy (<code>mpg</code>) is above <span class="math inline">\(25\)</span>. Let <span class="math inline">\(X_i = 1\)</span> if the <span class="math inline">\(i\)</span>th car drawn at random is efficient and <span class="math inline">\(X_i = 0\)</span> otherwise, so <span class="math inline">\(\mu\)</span> is the share of efficient cars and <span class="math inline">\({{\bar{X}}_{n}}\)</span> is the share in a sample of <span class="math inline">\(n\)</span> draws. Each <span class="math inline">\(X_i\)</span> lies in <span class="math inline">\([0, 1]\)</span>, and the draws are made with replacement, so the <span class="math inline">\(X_i\)</span> are IID and <a href="#/cor-hoeffding-two-sided" class="quarto-xref">Corollary&nbsp;3</a> applies. The code below draws <span class="math inline">\(10{,}000\)</span> samples of each size, computes the proportion of samples whose share misses <span class="math inline">\(\mu\)</span> by at least <span class="math inline">\(\varepsilon= 0.1\)</span>, and sets that proportion beside the bound <span class="math inline">\(2e^{-2n\varepsilon^2}\)</span> of <a href="#/eq-hoeffding" class="quarto-xref">Equation&nbsp;2</a> and the bound <span class="math inline">\(\sigma^2/(n\varepsilon^2)\)</span> that Chebyshev’s inequality gives (<a href="#/thm-chebyshev-sample-mean" class="quarto-xref">Theorem&nbsp;5</a>).</p>
+<p><span class="theorem-title"><strong>Example 7 (How loose is Hoeffding’s bound for the share of efficient cars?)</strong></span> Take the 392 cars in the Auto data described in <a href="#/exm-clt-auto" class="quarto-xref">Example&nbsp;4</a> as the whole population, and call a car efficient if its fuel economy (<code>mpg</code>) is above <span class="math inline">\(25\)</span>. Let <span class="math inline">\(X_i = 1\)</span> if the <span class="math inline">\(i\)</span>th car drawn at random is efficient and <span class="math inline">\(X_i = 0\)</span> otherwise, so <span class="math inline">\(\mu\)</span> is the share of efficient cars and <span class="math inline">\({{\bar{X}}_{n}}\)</span> is the share in a sample of <span class="math inline">\(n\)</span> draws. Each <span class="math inline">\(X_i\)</span> lies in <span class="math inline">\([0, 1]\)</span>, and the draws are made with replacement, so the <span class="math inline">\(X_i\)</span> are IID and <a href="#/cor-hoeffding-two-sided" class="quarto-xref">Corollary&nbsp;4</a> applies. The code below draws <span class="math inline">\(10{,}000\)</span> samples of each size, computes the proportion of samples whose share misses <span class="math inline">\(\mu\)</span> by at least <span class="math inline">\(\varepsilon= 0.1\)</span>, and sets that proportion beside the bound <span class="math inline">\(2e^{-2n\varepsilon^2}\)</span> of <a href="#/eq-hoeffding" class="quarto-xref">Equation&nbsp;8</a> and the bound <span class="math inline">\(\sigma^2/(n\varepsilon^2)\)</span> that Chebyshev’s inequality gives (<a href="#/thm-chebyshev-sample-mean" class="quarto-xref">Theorem&nbsp;5</a>).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>mpg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/auto.csv"</span>)<span class="sc">$</span>mpg</span>
-<span id="cb11-2"><a aria-label="2"></a>efficient <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(mpg <span class="sc">&gt;</span> <span class="dv">25</span>)</span>
-<span id="cb11-3"><a aria-label="3"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(efficient)</span>
-<span id="cb11-4"><a aria-label="4"></a>sigma2 <span class="ot">&lt;-</span> <span class="fu">mean</span>((efficient <span class="sc">-</span> mu)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb11-5"><a aria-label="5"></a>tol <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
-<span id="cb11-6"><a aria-label="6"></a></span>
-<span id="cb11-7"><a aria-label="7"></a>n <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">400</span>)</span>
-<span id="cb11-8"><a aria-label="8"></a><span class="fu">set.seed</span>(<span class="dv">571</span>)</span>
-<span id="cb11-9"><a aria-label="9"></a>share_missed <span class="ot">&lt;-</span> <span class="fu">sapply</span>(n, <span class="cf">function</span>(nn) {</span>
-<span id="cb11-10"><a aria-label="10"></a>  xbar <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(efficient, nn, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
-<span id="cb11-11"><a aria-label="11"></a>  <span class="fu">mean</span>(<span class="fu">abs</span>(xbar <span class="sc">-</span> mu) <span class="sc">&gt;=</span> tol)</span>
-<span id="cb11-12"><a aria-label="12"></a>})</span>
-<span id="cb11-13"><a aria-label="13"></a>hoeffding_bound <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="dv">1</span>, <span class="dv">2</span> <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> n <span class="sc">*</span> tol<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb11-14"><a aria-label="14"></a>chebyshev_bound <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="dv">1</span>, sigma2 <span class="sc">/</span> (n <span class="sc">*</span> tol<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb11-15"><a aria-label="15"></a><span class="fu">data.frame</span>(</span>
-<span id="cb11-16"><a aria-label="16"></a>  <span class="at">n =</span> n,</span>
-<span id="cb11-17"><a aria-label="17"></a>  <span class="at">share_missed =</span> share_missed,</span>
-<span id="cb11-18"><a aria-label="18"></a>  <span class="at">hoeffding_bound =</span> hoeffding_bound,</span>
-<span id="cb11-19"><a aria-label="19"></a>  <span class="at">chebyshev_bound =</span> chebyshev_bound</span>
-<span id="cb11-20"><a aria-label="20"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>mpg <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/auto.csv"</span>)<span class="sc">$</span>mpg</span>
+<span id="cb14-2"><a aria-label="2"></a>efficient <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(mpg <span class="sc">&gt;</span> <span class="dv">25</span>)</span>
+<span id="cb14-3"><a aria-label="3"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(efficient)</span>
+<span id="cb14-4"><a aria-label="4"></a>sigma2 <span class="ot">&lt;-</span> <span class="fu">mean</span>((efficient <span class="sc">-</span> mu)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb14-5"><a aria-label="5"></a>tol <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb14-6"><a aria-label="6"></a></span>
+<span id="cb14-7"><a aria-label="7"></a>n <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">400</span>)</span>
+<span id="cb14-8"><a aria-label="8"></a><span class="fu">set.seed</span>(<span class="dv">571</span>)</span>
+<span id="cb14-9"><a aria-label="9"></a>share_missed <span class="ot">&lt;-</span> <span class="fu">sapply</span>(n, <span class="cf">function</span>(nn) {</span>
+<span id="cb14-10"><a aria-label="10"></a>  xbar <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(efficient, nn, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb14-11"><a aria-label="11"></a>  <span class="fu">mean</span>(<span class="fu">abs</span>(xbar <span class="sc">-</span> mu) <span class="sc">&gt;=</span> tol)</span>
+<span id="cb14-12"><a aria-label="12"></a>})</span>
+<span id="cb14-13"><a aria-label="13"></a>hoeffding_bound <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="dv">1</span>, <span class="dv">2</span> <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> n <span class="sc">*</span> tol<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb14-14"><a aria-label="14"></a>chebyshev_bound <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="dv">1</span>, sigma2 <span class="sc">/</span> (n <span class="sc">*</span> tol<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb14-15"><a aria-label="15"></a><span class="fu">data.frame</span>(</span>
+<span id="cb14-16"><a aria-label="16"></a>  <span class="at">n =</span> n,</span>
+<span id="cb14-17"><a aria-label="17"></a>  <span class="at">share_missed =</span> share_missed,</span>
+<span id="cb14-18"><a aria-label="18"></a>  <span class="at">hoeffding_bound =</span> hoeffding_bound,</span>
+<span id="cb14-19"><a aria-label="19"></a>  <span class="at">chebyshev_bound =</span> chebyshev_bound</span>
+<span id="cb14-20"><a aria-label="20"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -1057,10 +1376,10 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 </div>
 <p>The simulated proportions lie below both bounds at every sample size, as they should: the bounds apply to the true probabilities these proportions estimate. The share of efficient cars is 0.398. For <span class="math inline">\(n = 50\)</span> and <span class="math inline">\(n = 100\)</span> Chebyshev’s bound is the smaller of the two, but the Hoeffding bound falls exponentially in <span class="math inline">\(n\)</span> while the Chebyshev bound falls only like <span class="math inline">\(1/n\)</span>, so at <span class="math inline">\(n = 200\)</span> and <span class="math inline">\(n = 400\)</span> Hoeffding’s is the smaller. At <span class="math inline">\(n = 400\)</span> the Hoeffding bound is 0.00067, against 0.06 for Chebyshev, and 0 of the 10,000 samples missed. Both bounds are loose because they must hold for every distribution of this kind, not only for this one.</p>
 </div>
-</section><section id="sec-lln" class="slide level2" data-number="3"><h2>
-<span class="header-section-number">3</span> The law of large numbers</h2>
+</section><section id="sec-lln" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> The law of large numbers</h2>
 </section><section class="slide level2"><div id="def-convergence-in-probability" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Convergence in probability)</strong></span> A sequence of random variables <span class="math inline">\(Y_1, Y_2, \ldots\)</span> <strong>converges in probability</strong> to a constant <span class="math inline">\(c\)</span> <span class="citation" data-cites="wikipedia_convergence_of_random_variables"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span> if, for every distance <span class="math inline">\(\varepsilon &gt; 0\)</span>, the probability that <span class="math inline">\(Y_n\)</span> lies at least <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span> goes to zero as <span class="math inline">\(n\)</span> grows:</p>
+<p><span class="theorem-title"><strong>Definition 2 (Convergence in probability)</strong></span> A sequence of random variables <span class="math inline">\(Y_1, Y_2, \ldots\)</span> <strong>converges in probability</strong> to a constant <span class="math inline">\(c\)</span> <span class="citation" data-cites="wikipedia_convergence_of_random_variables"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span> if, for every distance <span class="math inline">\(\varepsilon &gt; 0\)</span>, the probability that <span class="math inline">\(Y_n\)</span> lies at least <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span> goes to zero as <span class="math inline">\(n\)</span> grows:</p>
 <p><span id="eqn-b6adcf5b" class="equation-anchor-auto"><span class="math display">\[
 \lim_{n \to \infty} {\Pr\mathopen{}\left(\mathopen{}\left|Y_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}} = 0
 \]</span></span></p>
@@ -1115,33 +1434,33 @@ e^{sn({{\bar{X}}_{n}} - \mu)}
 <p>The bound goes to zero as <span class="math inline">\(n \to \infty\)</span>, so the probability, squeezed between zero and the bound, goes to zero. This holds for every <span class="math inline">\(\varepsilon &gt; 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-wlln-auto" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (The average fuel economy of many randomly drawn cars settles near the population mean)</strong></span> Take the cars in the Auto data described in <a href="#/exm-clt-auto" class="quarto-xref">Example&nbsp;2</a> as the whole population. Let <span class="math inline">\(X_i\)</span> be the fuel economy (<code>mpg</code>) of the <span class="math inline">\(i\)</span>th car drawn <a href="./probability-basics.html#def-random-choice">at random</a>, with replacement. The draws are <a href="./independence.html#def-iid">IID</a>. By <a href="./expectation.html#prp-population-mean-expectation">the population-mean proposition</a>, their population mean <span class="math inline">\(\mu\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> <code>mpg</code> over all the cars. The code for <a href="#/fig-wlln-auto" class="quarto-xref">Figure&nbsp;4</a> draws <span class="math inline">\(10{,}000\)</span> cars. It then plots the running average <span class="math inline">\({{\bar{X}}_{n}}\)</span> of the first <span class="math inline">\(n\)</span> draws against <span class="math inline">\(n\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 8 (The average fuel economy of many randomly drawn cars settles near the population mean)</strong></span> Take the cars in the Auto data described in <a href="#/exm-clt-auto" class="quarto-xref">Example&nbsp;4</a> as the whole population. Let <span class="math inline">\(X_i\)</span> be the fuel economy (<code>mpg</code>) of the <span class="math inline">\(i\)</span>th car drawn <a href="./probability-basics.html#def-random-choice">at random</a>, with replacement. The draws are <a href="./independence.html#def-iid">IID</a>. By <a href="./expectation.html#prp-population-mean-expectation">the population-mean proposition</a>, their population mean <span class="math inline">\(\mu\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> <code>mpg</code> over all the cars. The code for <a href="#/fig-wlln-auto" class="quarto-xref">Figure&nbsp;7</a> draws <span class="math inline">\(10{,}000\)</span> cars. It then plots the running average <span class="math inline">\({{\bar{X}}_{n}}\)</span> of the first <span class="math inline">\(n\)</span> draws against <span class="math inline">\(n\)</span>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb12-2"><a aria-label="2"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(auto<span class="sc">$</span>mpg)</span>
-<span id="cb12-3"><a aria-label="3"></a></span>
-<span id="cb12-4"><a aria-label="4"></a>n_draws <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
-<span id="cb12-5"><a aria-label="5"></a><span class="fu">set.seed</span>(<span class="dv">571</span>)</span>
-<span id="cb12-6"><a aria-label="6"></a>draws <span class="ot">&lt;-</span> <span class="fu">sample</span>(auto<span class="sc">$</span>mpg, <span class="at">size =</span> n_draws, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb12-7"><a aria-label="7"></a>draw_number <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(n_draws)</span>
-<span id="cb12-8"><a aria-label="8"></a>running <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb12-9"><a aria-label="9"></a>  <span class="at">n =</span> draw_number,</span>
-<span id="cb12-10"><a aria-label="10"></a>  <span class="at">running_mean =</span> <span class="fu">cumsum</span>(draws) <span class="sc">/</span> n</span>
-<span id="cb12-11"><a aria-label="11"></a>)</span>
-<span id="cb12-12"><a aria-label="12"></a></span>
-<span id="cb12-13"><a aria-label="13"></a>running <span class="sc">|&gt;</span></span>
-<span id="cb12-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb12-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> n, <span class="at">y =</span> running_mean) <span class="sc">+</span></span>
-<span id="cb12-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb12-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> mu, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb12-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
-<span id="cb12-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Number of draws n"</span>, <span class="at">y =</span> <span class="st">"Running average mpg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb15-2"><a aria-label="2"></a>mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(auto<span class="sc">$</span>mpg)</span>
+<span id="cb15-3"><a aria-label="3"></a></span>
+<span id="cb15-4"><a aria-label="4"></a>n_draws <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb15-5"><a aria-label="5"></a><span class="fu">set.seed</span>(<span class="dv">571</span>)</span>
+<span id="cb15-6"><a aria-label="6"></a>draws <span class="ot">&lt;-</span> <span class="fu">sample</span>(auto<span class="sc">$</span>mpg, <span class="at">size =</span> n_draws, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb15-7"><a aria-label="7"></a>draw_number <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(n_draws)</span>
+<span id="cb15-8"><a aria-label="8"></a>running <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb15-9"><a aria-label="9"></a>  <span class="at">n =</span> draw_number,</span>
+<span id="cb15-10"><a aria-label="10"></a>  <span class="at">running_mean =</span> <span class="fu">cumsum</span>(draws) <span class="sc">/</span> n</span>
+<span id="cb15-11"><a aria-label="11"></a>)</span>
+<span id="cb15-12"><a aria-label="12"></a></span>
+<span id="cb15-13"><a aria-label="13"></a>running <span class="sc">|&gt;</span></span>
+<span id="cb15-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb15-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> n, <span class="at">y =</span> running_mean) <span class="sc">+</span></span>
+<span id="cb15-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb15-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> mu, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb15-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb15-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Number of draws n"</span>, <span class="at">y =</span> <span class="st">"Running average mpg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-wlln-auto" class="quarto-float quarto-figure quarto-figure-center" alt="A line plot with the number of draws on a logarithmic horizontal axis from 1 to 10,000 and the running average miles per gallon on the vertical axis. The line swings by several miles per gallon over the first few draws, then narrows and stays close to a dashed horizontal line at the population mean, about 23.4.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-wlln-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Running average of the fuel economy of cars drawn at random, with replacement, from the Auto data. The dashed line is the population mean.
+Figure&nbsp;7: Running average of the fuel economy of cars drawn at random, with replacement, from the Auto data. The dashed line is the population mean.
 </figcaption><div aria-describedby="fig-wlln-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="limit-theorems_files/figure-html/fig-wlln-auto-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Running average of the fuel economy of cars drawn at random, with replacement, from the Auto data. The dashed line is the population mean."><img data-src="limit-theorems_files/figure-html/fig-wlln-auto-1.png" alt="A line plot with the number of draws on a logarithmic horizontal axis from 1 to 10,000 and the running average miles per gallon on the vertical axis. The line swings by several miles per gallon over the first few draws, then narrows and stays close to a dashed horizontal line at the population mean, about 23.4." width="672"></a>
+<a href="limit-theorems_files/figure-html/fig-wlln-auto-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Running average of the fuel economy of cars drawn at random, with replacement, from the Auto data. The dashed line is the population mean."><img data-src="limit-theorems_files/figure-html/fig-wlln-auto-1.png" alt="A line plot with the number of draws on a logarithmic horizontal axis from 1 to 10,000 and the running average miles per gallon on the vertical axis. The line swings by several miles per gallon over the first few draws, then narrows and stays close to a dashed horizontal line at the population mean, about 23.4." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1150,11 +1469,335 @@ Figure&nbsp;4: Running average of the fuel economy of cars drawn at random, with
 <p>The population mean is <span class="math inline">\(\mu=\)</span> 23.45 miles per gallon. Over the first <span class="math inline">\(10\)</span> draws, the running average misses it by as much as 5.45 miles per gallon. From draw <span class="math inline">\(1{,}000\)</span> on, it never misses by more than 0.24.</p>
 </div>
 </section><section class="slide level2"><div id="rem-expectation-long-run-average" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (The expectation is the long-run average of repeated draws). </span>The <a href="#/thm-wlln">weak law of large numbers</a> gives the <a href="./expectation.html#def-expectation">expectation</a> a second reading. Draw <span class="math inline">\(X_1, X_2, \ldots\)</span> independently from the <a href="./random-variables.html#def-distribution">distribution</a> of <span class="math inline">\(X\)</span>, so that they are <a href="./independence.html#def-iid">IID</a> with <a href="./expectation.html#def-expectation">population mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span>. The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">sample mean</a> of the first <span class="math inline">\(n\)</span> draws then <a href="#/def-convergence-in-probability">converges in probability</a> to <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span>: for a large <span class="math inline">\(n\)</span>, the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> of the draws is very probably close to <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span>. So the expectation is the value that the average of many repeated draws settles near.</p>
+<p><span class="proof-title"><em>Remark 2</em> (The expectation is the long-run average of repeated draws). </span>The <a href="#/thm-wlln">weak law of large numbers</a> gives the <a href="./expectation.html#def-expectation">expectation</a> a second reading. Draw <span class="math inline">\(X_1, X_2, \ldots\)</span> independently from the <a href="./random-variables.html#def-distribution">distribution</a> of <span class="math inline">\(X\)</span>, so that they are <a href="./independence.html#def-iid">IID</a> with <a href="./expectation.html#def-expectation">population mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span>. The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">sample mean</a> of the first <span class="math inline">\(n\)</span> draws then <a href="#/def-convergence-in-probability">converges in probability</a> to <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span>: for a large <span class="math inline">\(n\)</span>, the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> of the draws is very probably close to <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span>. So the expectation is the value that the average of many repeated draws settles near.</p>
 <p>For a <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set">finite</a> population, the two readings agree. <a href="./expectation.html#prp-population-mean-expectation">The population-mean proposition</a> shows that <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> is the average over the whole population when <span class="math inline">\(X\)</span> is the value of one unit <a href="./probability-basics.html#def-random-choice">chosen at random</a>. Units drawn <a href="./probability-basics.html#def-random-choice">at random</a> with replacement are IID, so the average over many draws settles near that population average.</p>
 </div>
-</section><section id="further-reading" class="slide level2" data-number="4"><h2>
-<span class="header-section-number">4</span> Further reading</h2>
+</section><section id="sec-convergence-to-a-constant" class="slide level2" data-number="5"><h2>
+<span class="header-section-number">5</span> Convergence to a constant</h2>
+</section><section class="slide level2"><div id="exr-in-probability-in-distribution" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (Deriving convergence in distribution from convergence in probability)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+<!-- no-figure: the example after the theorem draws the CDFs -->
+<p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="random-variables.html#def-random-variable">random variables</a> that <a href="#/def-convergence-in-probability">converge in probability</a> to a constant <span class="math inline">\(c\)</span>. Let <span class="math inline">\(X\)</span> have the <a href="point-masses.html#def-point-mass">point mass</a> at <span class="math inline">\(c\)</span> as its <a href="random-variables.html#def-distribution">distribution</a>.</p>
+<p>Show that <span class="math inline">\(X_n\)</span> <a href="#/def-convergence-in-distribution">converges in distribution</a> to <span class="math inline">\(X\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-in-probability-in-distribution" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+<p>The <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\(0\)</span> below <span class="math inline">\(c\)</span> and <span class="math inline">\(1\)</span> from <span class="math inline">\(c\)</span> on, so <span class="math inline">\(c\)</span> is the only number where that CDF is not <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>. Take any other number <span class="math inline">\(x\)</span>, and let <span class="math inline">\(\varepsilon\stackrel{\text{def}}{=}\mathopen{}\left|x- c\right|\mathclose{}\)</span>, which is positive.</p>
+<p><em>Below the constant.</em> Let <span class="math inline">\(x&lt; c\)</span>, so that <span class="math inline">\(x= c- \varepsilon\)</span>. If <span class="math inline">\(X_n \le x\)</span>, then <span class="math inline">\(X_n\)</span> is at least <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span>. Therefore:</p>
+<p><span id="eq-in-probability-in-distribution-below"><span class="math display">\[
+\begin{aligned}
+0 \le {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}
+&amp;\le {\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
+&amp;&amp; \text{(the first event is part of the second)} \\
+&amp;\to 0
+&amp;&amp; \text{(convergence in probability)}
+\end{aligned}
+\tag{9}\]</span></span></p>
+<p><em>Above the constant.</em> Let <span class="math inline">\(x&gt; c\)</span>, so that <span class="math inline">\(x= c+ \varepsilon\)</span>. If <span class="math inline">\(X_n &gt; x\)</span>, then <span class="math inline">\(X_n\)</span> is again at least <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span>. Therefore:</p>
+<p><span id="eq-in-probability-in-distribution-above"><span class="math display">\[
+\begin{aligned}
+1 \ge {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}
+&amp;= 1 - {\Pr\mathopen{}\left(X_n &gt; x\right)\mathclose{}}
+&amp;&amp; \text{(complement rule)} \\
+&amp;\ge 1 - {\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
+&amp;&amp; \text{(the first event is part of the second)} \\
+&amp;\to 1
+&amp;&amp; \text{(convergence in probability)}
+\end{aligned}
+\tag{10}\]</span></span></p>
+<p>Below and above <span class="math inline">\(c\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}\)</span> approaches <span class="math inline">\({\Pr\mathopen{}\left(X\le x\right)\mathclose{}}\)</span>, so <span class="math inline">\(X_n \overset{\scriptstyle d}{\longrightarrow}X\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-in-probability-in-distribution" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8 (Convergence in probability to a constant implies convergence in distribution to that constant)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+<p>If the <a href="random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(X_1, X_2, \ldots\)</span> <a href="#/def-convergence-in-probability">converge in probability</a> to a constant <span class="math inline">\(c\)</span>, then they <a href="#/def-convergence-in-distribution">converge in distribution</a> to a random variable <span class="math inline">\(X\)</span> whose <a href="random-variables.html#def-distribution">distribution</a> is the <a href="point-masses.html#def-point-mass">point mass</a> at <span class="math inline">\(c\)</span> <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[1, Theorem 25.3]</a></span>:</p>
+<p><span id="eq-in-probability-in-distribution"><span class="math display">\[
+\mathopen{}\left(X_n \overset{\scriptstyle p}{\longrightarrow}c\right)\mathclose{} \implies \mathopen{}\left(X_n \overset{\scriptstyle d}{\longrightarrow}X\right)\mathclose{}
+\quad \text{if } {\Pr\mathopen{}\left(X= c\right)\mathclose{}} = 1
+\tag{11}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(x\)</span> be any number other than <span class="math inline">\(c\)</span>. Suppose that <span class="math inline">\(\mathopen{}\left|X_n - c\right|\mathclose{} &lt; \mathopen{}\left|x- c\right|\mathclose{}\)</span>. Then <span class="math inline">\(X_n\)</span> and <span class="math inline">\(c\)</span> are on the same side of <span class="math inline">\(x\)</span>, so <span class="math inline">\(X_n \le x\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> <span class="math inline">\(c\le x\)</span>. The <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function" class="cross-site-xref">indicators</a> of these two <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality" class="cross-site-xref">inequalities</a> can therefore differ only when <span class="math inline">\(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \mathopen{}\left|x- c\right|\mathclose{}\)</span>:</p>
+<p><span id="eq-in-probability-in-distribution-gap"><span class="math display">\[
+\begin{aligned}
+\mathopen{}\left|{\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} - {\Pr\mathopen{}\left(X\le x\right)\mathclose{}}\right|\mathclose{}
+&amp;= \mathopen{}\left|{\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(c\le x\right)\mathclose{}}\right|\mathclose{}
+&amp;&amp; \text{(point mass at } c\text{)} \\
+&amp;\le {\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \mathopen{}\left|x- c\right|\mathclose{}\right)\mathclose{}}
+&amp;&amp; \text{(the indicators differ only then)} \\
+&amp;\to 0
+&amp;&amp; \text{(convergence in probability)}
+\end{aligned}
+\tag{12}\]</span></span></p>
+<p>The <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> every number except <span class="math inline">\(c\)</span>, so <a href="#/eq-in-probability-in-distribution-gap" class="quarto-xref">Equation&nbsp;12</a> is what <a href="#/def-convergence-in-distribution" class="quarto-xref">Definition&nbsp;1</a> requires.</p>
+</div>
+</section><section class="slide level2"><div id="exm-in-probability-in-distribution" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (The CDF of a sample share approaches a single jump at the share of all the cars)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n counts draws, and S is a sum. -->
+<p>Draw cars from the <a href="#/exm-clt-auto">Auto data</a> as in <a href="#/exm-clt-in-distribution" class="quarto-xref">Example&nbsp;5</a>, and let <span class="math inline">\({{\bar{X}}_{n}} = S_n / n\)</span> be the share of the first <span class="math inline">\(n\)</span> draws that have eight cylinders. <a href="#/thm-wlln" class="quarto-xref">Theorem&nbsp;7</a> says that <span class="math inline">\({{\bar{X}}_{n}}\)</span> <a href="#/def-convergence-in-probability">converges in probability</a> to the share <span class="math inline">\(\pi\)</span> of all the cars in the data. Then <a href="#/thm-in-probability-in-distribution" class="quarto-xref">Theorem&nbsp;8</a> says that <span class="math inline">\({{\bar{X}}_{n}}\)</span> <a href="#/def-convergence-in-distribution">converges in distribution</a> to the <a href="point-masses.html#def-point-mass">point mass</a> at <span class="math inline">\(\pi\)</span>.</p>
+<p>Since <span class="math inline">\(S_n \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}\)</span>, the code can calculate each <a href="cumulative-distributions.html#def-cdf">CDF</a> exactly:</p>
+<p><span id="eq-in-probability-in-distribution-share"><span class="math display">\[
+{\Pr\mathopen{}\left({{\bar{X}}_{n}} \le x\right)\mathclose{}} = {\Pr\mathopen{}\left(S_n \le nx\right)\mathclose{}}
+\tag{13}\]</span></span></p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb16-2"><a aria-label="2"></a>eight_share <span class="ot">&lt;-</span> <span class="fu">mean</span>(auto<span class="sc">$</span>cylinders <span class="sc">==</span> <span class="dv">8</span>)</span>
+<span id="cb16-3"><a aria-label="3"></a>sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>)</span>
+<span id="cb16-4"><a aria-label="4"></a></span>
+<span id="cb16-5"><a aria-label="5"></a><span class="co"># one flat piece of each staircase per count; before the first count it is 0</span></span>
+<span id="cb16-6"><a aria-label="6"></a>share_pieces <span class="ot">&lt;-</span></span>
+<span id="cb16-7"><a aria-label="7"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">draws =</span> sizes) <span class="sc">|&gt;</span></span>
+<span id="cb16-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">reframe</span>(</span>
+<span id="cb16-9"><a aria-label="9"></a>    <span class="at">.by =</span> draws,</span>
+<span id="cb16-10"><a aria-label="10"></a>    <span class="at">count =</span> <span class="sc">-</span><span class="dv">1</span><span class="sc">:</span>draws,</span>
+<span id="cb16-11"><a aria-label="11"></a>    <span class="at">dot_size =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(draws <span class="sc">==</span> <span class="dv">10</span>, <span class="fl">1.5</span>, <span class="fl">0.6</span>),</span>
+<span id="cb16-12"><a aria-label="12"></a>    <span class="at">cdf =</span> <span class="fu">pbinom</span>(count, draws, eight_share),</span>
+<span id="cb16-13"><a aria-label="13"></a>    <span class="at">from =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(count <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="sc">-</span><span class="cn">Inf</span>, count <span class="sc">/</span> draws),</span>
+<span id="cb16-14"><a aria-label="14"></a>    <span class="at">to =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(count <span class="sc">==</span> draws, <span class="cn">Inf</span>, (count <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> draws)</span>
+<span id="cb16-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb16-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">n =</span> <span class="fu">factor</span>(draws, <span class="at">levels =</span> sizes))</span>
+<span id="cb16-17"><a aria-label="17"></a>closed_ends <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(share_pieces, draws <span class="sc">&lt;</span> <span class="dv">1000</span>, count <span class="sc">&gt;=</span> <span class="dv">0</span>)</span>
+<span id="cb16-18"><a aria-label="18"></a>open_ends <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(share_pieces, draws <span class="sc">&lt;</span> <span class="dv">1000</span>, count <span class="sc">&lt;</span> draws)</span>
+<span id="cb16-19"><a aria-label="19"></a>share_limits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.7</span>)</span>
+<span id="cb16-20"><a aria-label="20"></a>share_label <span class="ot">&lt;-</span> <span class="st">"Share of draws with eight cylinders (x)"</span></span>
+<span id="cb16-21"><a aria-label="21"></a>cdf_label <span class="ot">&lt;-</span> <span class="st">"Cumulative probability"</span></span>
+<span id="cb16-22"><a aria-label="22"></a></span>
+<span id="cb16-23"><a aria-label="23"></a>share_plot <span class="ot">&lt;-</span></span>
+<span id="cb16-24"><a aria-label="24"></a>  share_pieces <span class="sc">|&gt;</span></span>
+<span id="cb16-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb16-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb16-27"><a aria-label="27"></a>    <span class="at">y =</span> cdf,</span>
+<span id="cb16-28"><a aria-label="28"></a>    <span class="at">colour =</span> n</span>
+<span id="cb16-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb16-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
+<span id="cb16-31"><a aria-label="31"></a>    <span class="at">xintercept =</span> eight_share,</span>
+<span id="cb16-32"><a aria-label="32"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb16-33"><a aria-label="33"></a>  ) <span class="sc">+</span></span>
+<span id="cb16-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb16-35"><a aria-label="35"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb16-36"><a aria-label="36"></a>      <span class="at">x =</span> from,</span>
+<span id="cb16-37"><a aria-label="37"></a>      <span class="at">xend =</span> to,</span>
+<span id="cb16-38"><a aria-label="38"></a>      <span class="at">yend =</span> cdf</span>
+<span id="cb16-39"><a aria-label="39"></a>    )</span>
+<span id="cb16-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
+<span id="cb16-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb16-42"><a aria-label="42"></a>    <span class="at">data =</span> closed_ends,</span>
+<span id="cb16-43"><a aria-label="43"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb16-44"><a aria-label="44"></a>      <span class="at">x =</span> from,</span>
+<span id="cb16-45"><a aria-label="45"></a>      <span class="at">size =</span> dot_size</span>
+<span id="cb16-46"><a aria-label="46"></a>    )</span>
+<span id="cb16-47"><a aria-label="47"></a>  ) <span class="sc">+</span></span>
+<span id="cb16-48"><a aria-label="48"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb16-49"><a aria-label="49"></a>    <span class="at">data =</span> open_ends,</span>
+<span id="cb16-50"><a aria-label="50"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb16-51"><a aria-label="51"></a>      <span class="at">x =</span> to,</span>
+<span id="cb16-52"><a aria-label="52"></a>      <span class="at">size =</span> dot_size</span>
+<span id="cb16-53"><a aria-label="53"></a>    ),</span>
+<span id="cb16-54"><a aria-label="54"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
+<span id="cb16-55"><a aria-label="55"></a>    <span class="at">stroke =</span> <span class="fl">0.3</span>,</span>
+<span id="cb16-56"><a aria-label="56"></a>    <span class="at">fill =</span> <span class="st">"white"</span></span>
+<span id="cb16-57"><a aria-label="57"></a>  ) <span class="sc">+</span></span>
+<span id="cb16-58"><a aria-label="58"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_viridis_d</span>(<span class="at">end =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
+<span id="cb16-59"><a aria-label="59"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_size_identity</span>() <span class="sc">+</span></span>
+<span id="cb16-60"><a aria-label="60"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> share_limits) <span class="sc">+</span></span>
+<span id="cb16-61"><a aria-label="61"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb16-62"><a aria-label="62"></a>    <span class="at">x =</span> share_label,</span>
+<span id="cb16-63"><a aria-label="63"></a>    <span class="at">y =</span> cdf_label</span>
+<span id="cb16-64"><a aria-label="64"></a>  ) <span class="sc">+</span></span>
+<span id="cb16-65"><a aria-label="65"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
+<span id="cb16-66"><a aria-label="66"></a></span>
+<span id="cb16-67"><a aria-label="67"></a><span class="fu">print</span>(share_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-in-probability-in-distribution" class="quarto-float quarto-figure quarto-figure-center" alt="Three sets of flat steps that rise past height one half near a dashed vertical line at 0.26. The steps for 10 draws are wide, from about 0.05 at x equal to 0 to almost 1 at x equal to 0.6. The steps for 1000 draws go from near 0 to near 1 within about 0.05 on each side of the line.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-in-probability-in-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: CDFs of the share of eight-cylinder cars in n draws, with the share of all the cars dashed. At each jump, the closed dot is the value of the CDF; the dots are too close to draw for n = 1000
+</figcaption><div aria-describedby="fig-in-probability-in-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="limit-theorems_files/figure-html/fig-in-probability-in-distribution-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: CDFs of the share of eight-cylinder cars in n draws, with the share of all the cars dashed. At each jump, the closed dot is the value of the CDF; the dots are too close to draw for n = 1000"><img data-src="limit-theorems_files/figure-html/fig-in-probability-in-distribution-1.png" alt="Three sets of flat steps that rise past height one half near a dashed vertical line at 0.26. The steps for 10 draws are wide, from about 0.05 at x equal to 0 to almost 1 at x equal to 0.6. The steps for 1000 draws go from near 0 to near 1 within about 0.05 on each side of the line." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>At <span class="math inline">\(n = 1000\)</span>, the CDF in <a href="#/fig-in-probability-in-distribution" class="quarto-xref">Figure&nbsp;8</a> is already 0.0001 at <span class="math inline">\(\pi- 0.05\)</span> and 0.9998 at <span class="math inline">\(\pi+ 0.05\)</span>. At <span class="math inline">\(\pi\)</span> itself it is 0.49, far from the value <span class="math inline">\(1\)</span> of the point mass there. <a href="#/def-convergence-in-distribution" class="quarto-xref">Definition&nbsp;1</a> does not use that number, because the CDF of the point mass jumps there.</p>
+</div>
+</section><section class="slide level2"><div id="exr-in-distribution-in-probability" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7 (Deriving convergence in probability from convergence in distribution)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+<!-- no-figure: the example after the theorem draws the CDFs -->
+<p>Let <span class="math inline">\(X\)</span> have the <a href="point-masses.html#def-point-mass">point mass</a> at a constant <span class="math inline">\(c\)</span> as its <a href="random-variables.html#def-distribution">distribution</a>. Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="random-variables.html#def-random-variable">random variables</a> that <a href="#/def-convergence-in-distribution">converge in distribution</a> to <span class="math inline">\(X\)</span>.</p>
+<p>Show that <span class="math inline">\(X_n\)</span> <a href="#/def-convergence-in-probability">converges in probability</a> to <span class="math inline">\(c\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-in-distribution-in-probability" class="proof solution">
+<p><span class="proof-title"><em>Solution 7</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+<p>Let <span class="math inline">\(\varepsilon&gt; 0\)</span>. If <span class="math inline">\(X_n\)</span> is at least <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span>, then <span class="math inline">\(X_n \le c- \varepsilon\)</span> or <span class="math inline">\(X_n &gt; c+ \frac{\varepsilon}{2}\)</span>. Therefore:</p>
+<p><span id="eq-in-distribution-in-probability-split"><span class="math display">\[
+\begin{aligned}
+&amp;{\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}} \\
+&amp;\;\le {\Pr\mathopen{}\left(X_n \le c- \varepsilon\right)\mathclose{}} + {\Pr\mathopen{}\left(X_n &gt; c+ \tfrac{\varepsilon}{2}\right)\mathclose{}}
+&amp;&amp; \text{(union bound)} \\
+&amp;\;= {\Pr\mathopen{}\left(X_n \le c- \varepsilon\right)\mathclose{}} + 1 - {\Pr\mathopen{}\left(X_n \le c+ \tfrac{\varepsilon}{2}\right)\mathclose{}}
+&amp;&amp; \text{(complement rule)}
+\end{aligned}
+\tag{14}\]</span></span></p>
+<p>The <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\(0\)</span> at <span class="math inline">\(c- \varepsilon\)</span> and <span class="math inline">\(1\)</span> at <span class="math inline">\(c+ \frac{\varepsilon}{2}\)</span>. It is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> both numbers, because its only jump is at <span class="math inline">\(c\)</span>. So <a href="#/def-convergence-in-distribution">convergence in distribution</a> gives the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit" class="cross-site-xref">limit</a> of each term:</p>
+<p><span id="eq-in-distribution-in-probability-limit"><span class="math display">\[
+\begin{aligned}
+&amp;{\Pr\mathopen{}\left(X_n \le c- \varepsilon\right)\mathclose{}} + 1 - {\Pr\mathopen{}\left(X_n \le c+ \tfrac{\varepsilon}{2}\right)\mathclose{}} \\
+&amp;\;\to 0 + 1 - 1
+&amp;&amp; \text{(limit of each term)} \\
+&amp;\;= 0
+&amp;&amp; \text{(subtract)}
+\end{aligned}
+\tag{15}\]</span></span></p>
+<p>The <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\({\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}\)</span> is never negative, so it approaches <span class="math inline">\(0\)</span> too. The number <span class="math inline">\(\varepsilon&gt; 0\)</span> was arbitrary, so <span class="math inline">\(X_n \overset{\scriptstyle p}{\longrightarrow}c\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-in-distribution-in-probability" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 9 (Convergence in distribution to a constant implies convergence in probability to that constant)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+<p>If the <a href="random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(X_1, X_2, \ldots\)</span> <a href="#/def-convergence-in-distribution">converge in distribution</a> to a random variable <span class="math inline">\(X\)</span> whose <a href="random-variables.html#def-distribution">distribution</a> is the <a href="point-masses.html#def-point-mass">point mass</a> at a constant <span class="math inline">\(c\)</span>, then they <a href="#/def-convergence-in-probability">converge in probability</a> to <span class="math inline">\(c\)</span> <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[1, Theorem 25.3]</a></span>:</p>
+<p><span id="eq-in-distribution-in-probability"><span class="math display">\[
+\mathopen{}\left(X_n \overset{\scriptstyle d}{\longrightarrow}X\right)\mathclose{} \implies \mathopen{}\left(X_n \overset{\scriptstyle p}{\longrightarrow}c\right)\mathclose{}
+\quad \text{if } {\Pr\mathopen{}\left(X= c\right)\mathclose{}} = 1
+\tag{16}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\varepsilon&gt; 0\)</span>. The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> <span class="math inline">\((c- \varepsilon, c+ \varepsilon)\)</span> holds the numbers that are less than <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span>. It contains the smaller interval <span class="math inline">\((c- \varepsilon, c+ \frac{\varepsilon}{2}]\)</span>. Therefore:</p>
+<p><span id="eq-in-distribution-in-probability-interval"><span class="math display">\[
+\begin{aligned}
+1 &amp;\ge {\Pr\mathopen{}\left(X_n \in (c- \varepsilon, c+ \varepsilon)\right)\mathclose{}}
+&amp;&amp; \text{(a probability is at most 1)} \\
+&amp;\ge {\Pr\mathopen{}\left(X_n \in \left(c- \varepsilon, c+ \tfrac{\varepsilon}{2}\right]\right)\mathclose{}}
+&amp;&amp; \text{(a smaller interval)} \\
+&amp;= {\Pr\mathopen{}\left(X_n \le c+ \tfrac{\varepsilon}{2}\right)\mathclose{}} - {\Pr\mathopen{}\left(X_n \le c- \varepsilon\right)\mathclose{}}
+&amp;&amp; \text{(additivity)} \\
+&amp;\to 1 - 0
+&amp;&amp; \text{(convergence in distribution)}
+\end{aligned}
+\tag{17}\]</span></span></p>
+<p>The <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\(0\)</span> below <span class="math inline">\(c\)</span> and <span class="math inline">\(1\)</span> from <span class="math inline">\(c\)</span> on, so its values at the two ends of the smaller interval are <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>. It is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> both ends, because its only jump is at <span class="math inline">\(c\)</span>. So the <a href="probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X_n\)</span> is less than <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span> approaches <span class="math inline">\(1\)</span>. The <a href="probability-basics.html#cor-p-neg0">complement rule</a> then says that <span class="math inline">\({\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}\)</span> approaches <span class="math inline">\(0\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-in-distribution-in-probability" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (The smallest of many uniform random numbers converges in probability to 0)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n and i count the uniform random numbers, and U is one of them. -->
+<p>Let <span class="math inline">\(U_1, U_2, \ldots\)</span> be <a href="independence.html#def-iid">IID</a> <a href="random-variables.html#def-random-variable">random variables</a> with the <a href="random-variables.html#def-uniform">uniform distribution</a> <span class="math inline">\(\text{Uniform}(0, 1)\)</span>. Let <span class="math inline">\(X_n\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">smallest</a> of <span class="math inline">\(U_1, \ldots, U_n\)</span>. The smallest is greater than <span class="math inline">\(x\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> all <span class="math inline">\(n\)</span> of them are. So for <span class="math inline">\(x\in \mathopen{}\left[0, 1\right]\mathclose{}\)</span>:</p>
+<p><span id="eq-in-distribution-in-probability-minimum"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}
+&amp;= 1 - {\Pr\mathopen{}\left(U_1 &gt; x, \ldots, U_n &gt; x\right)\mathclose{}}
+&amp;&amp; \text{(complement rule)} \\
+&amp;= 1 - \prod_{i=1}^n{{\Pr\mathopen{}\left(U_i &gt; x\right)\mathclose{}}}
+&amp;&amp; \text{(independence)} \\
+&amp;= 1 - (1 - x)^n
+&amp;&amp; \text{(uniform distribution)}
+\end{aligned}
+\tag{18}\]</span></span></p>
+<p>If <span class="math inline">\(x\in (0, 1]\)</span>, then <span class="math inline">\((1 - x)^n\)</span> approaches <span class="math inline">\(0\)</span>, so <span class="math inline">\({\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}\)</span> approaches <span class="math inline">\(1\)</span>. If <span class="math inline">\(x&gt; 1\)</span>, then <span class="math inline">\({\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} = 1\)</span>, and if <span class="math inline">\(x&lt; 0\)</span>, then <span class="math inline">\({\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} = 0\)</span>. So at every number except <span class="math inline">\(0\)</span>, the <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X_n\)</span> approaches the CDF of the <a href="point-masses.html#def-point-mass">point mass</a> at <span class="math inline">\(0\)</span> (<a href="#/fig-in-distribution-in-probability" class="quarto-xref">Figure&nbsp;9</a>). Therefore <span class="math inline">\(X_n\)</span> <a href="#/def-convergence-in-distribution">converges in distribution</a> to that point mass, and <a href="#/thm-in-distribution-in-probability" class="quarto-xref">Theorem&nbsp;9</a> gives <span class="math inline">\(X_n \overset{\scriptstyle p}{\longrightarrow}0\)</span>.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">50</span>)</span>
+<span id="cb17-2"><a aria-label="2"></a>minimum_cdfs <span class="ot">&lt;-</span></span>
+<span id="cb17-3"><a aria-label="3"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb17-4"><a aria-label="4"></a>    <span class="at">n =</span> sizes,</span>
+<span id="cb17-5"><a aria-label="5"></a>    <span class="at">step =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">500</span></span>
+<span id="cb17-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb17-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb17-8"><a aria-label="8"></a>    <span class="at">x =</span> step <span class="sc">/</span> <span class="dv">500</span>,</span>
+<span id="cb17-9"><a aria-label="9"></a>    <span class="at">cdf =</span> <span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> x)<span class="sc">^</span>n,</span>
+<span id="cb17-10"><a aria-label="10"></a>    <span class="at">n =</span> <span class="fu">factor</span>(n, <span class="at">levels =</span> sizes)</span>
+<span id="cb17-11"><a aria-label="11"></a>  )</span>
+<span id="cb17-12"><a aria-label="12"></a>jump_cdf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb17-13"><a aria-label="13"></a>  <span class="sc">~</span>from, <span class="sc">~</span>to, <span class="sc">~</span>cdf,</span>
+<span id="cb17-14"><a aria-label="14"></a>  <span class="sc">-</span><span class="fl">0.2</span>, <span class="dv">0</span>, <span class="dv">0</span>,</span>
+<span id="cb17-15"><a aria-label="15"></a>  <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span></span>
+<span id="cb17-16"><a aria-label="16"></a>)</span>
+<span id="cb17-17"><a aria-label="17"></a>jump_ends <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb17-18"><a aria-label="18"></a>  <span class="sc">~</span>x, <span class="sc">~</span>cdf, <span class="sc">~</span>included,</span>
+<span id="cb17-19"><a aria-label="19"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="st">"no"</span>,</span>
+<span id="cb17-20"><a aria-label="20"></a>  <span class="dv">0</span>, <span class="dv">1</span>, <span class="st">"yes"</span></span>
+<span id="cb17-21"><a aria-label="21"></a>)</span>
+<span id="cb17-22"><a aria-label="22"></a>dot_shapes <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb17-23"><a aria-label="23"></a>  <span class="at">no =</span> <span class="dv">21</span>,</span>
+<span id="cb17-24"><a aria-label="24"></a>  <span class="at">yes =</span> <span class="dv">16</span></span>
+<span id="cb17-25"><a aria-label="25"></a>)</span>
+<span id="cb17-26"><a aria-label="26"></a>x_label <span class="ot">&lt;-</span> <span class="st">"Value (x)"</span></span>
+<span id="cb17-27"><a aria-label="27"></a>cdf_label <span class="ot">&lt;-</span> <span class="st">"Cumulative probability"</span></span>
+<span id="cb17-28"><a aria-label="28"></a></span>
+<span id="cb17-29"><a aria-label="29"></a>minimum_plot <span class="ot">&lt;-</span></span>
+<span id="cb17-30"><a aria-label="30"></a>  minimum_cdfs <span class="sc">|&gt;</span></span>
+<span id="cb17-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb17-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb17-33"><a aria-label="33"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb17-34"><a aria-label="34"></a>      <span class="at">x =</span> x,</span>
+<span id="cb17-35"><a aria-label="35"></a>      <span class="at">y =</span> cdf,</span>
+<span id="cb17-36"><a aria-label="36"></a>      <span class="at">colour =</span> n</span>
+<span id="cb17-37"><a aria-label="37"></a>    )</span>
+<span id="cb17-38"><a aria-label="38"></a>  ) <span class="sc">+</span></span>
+<span id="cb17-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb17-40"><a aria-label="40"></a>    <span class="at">data =</span> jump_cdf,</span>
+<span id="cb17-41"><a aria-label="41"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb17-42"><a aria-label="42"></a>      <span class="at">x =</span> from,</span>
+<span id="cb17-43"><a aria-label="43"></a>      <span class="at">xend =</span> to,</span>
+<span id="cb17-44"><a aria-label="44"></a>      <span class="at">y =</span> cdf,</span>
+<span id="cb17-45"><a aria-label="45"></a>      <span class="at">yend =</span> cdf</span>
+<span id="cb17-46"><a aria-label="46"></a>    ),</span>
+<span id="cb17-47"><a aria-label="47"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb17-48"><a aria-label="48"></a>  ) <span class="sc">+</span></span>
+<span id="cb17-49"><a aria-label="49"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb17-50"><a aria-label="50"></a>    <span class="at">data =</span> jump_ends,</span>
+<span id="cb17-51"><a aria-label="51"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb17-52"><a aria-label="52"></a>      <span class="at">x =</span> x,</span>
+<span id="cb17-53"><a aria-label="53"></a>      <span class="at">y =</span> cdf,</span>
+<span id="cb17-54"><a aria-label="54"></a>      <span class="at">shape =</span> included</span>
+<span id="cb17-55"><a aria-label="55"></a>    ),</span>
+<span id="cb17-56"><a aria-label="56"></a>    <span class="at">size =</span> <span class="dv">3</span>,</span>
+<span id="cb17-57"><a aria-label="57"></a>    <span class="at">fill =</span> <span class="st">"white"</span>,</span>
+<span id="cb17-58"><a aria-label="58"></a>    <span class="at">show.legend =</span> <span class="cn">FALSE</span></span>
+<span id="cb17-59"><a aria-label="59"></a>  ) <span class="sc">+</span></span>
+<span id="cb17-60"><a aria-label="60"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">values =</span> dot_shapes) <span class="sc">+</span></span>
+<span id="cb17-61"><a aria-label="61"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_viridis_d</span>(<span class="at">end =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
+<span id="cb17-62"><a aria-label="62"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb17-63"><a aria-label="63"></a>    <span class="at">x =</span> x_label,</span>
+<span id="cb17-64"><a aria-label="64"></a>    <span class="at">y =</span> cdf_label</span>
+<span id="cb17-65"><a aria-label="65"></a>  ) <span class="sc">+</span></span>
+<span id="cb17-66"><a aria-label="66"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
+<span id="cb17-67"><a aria-label="67"></a></span>
+<span id="cb17-68"><a aria-label="68"></a><span class="fu">print</span>(minimum_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-in-distribution-in-probability" class="quarto-float quarto-figure quarto-figure-center" alt="Three curves rise from 0 at x equal to 0 to 1 at x equal to 1. The curve for n equal to 1 is a straight line. The curves for 5 and 50 bend toward the top left corner, and the one for 50 is almost at 1 by x equal to 0.1. The dashed CDF of the point mass jumps at 0, from an open dot at 0 to a closed dot at 1.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-in-distribution-in-probability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: CDFs of the smallest of n uniform random numbers, with the CDF of the point mass at 0 dashed. The closed dot is the value of the dashed CDF at 0
+</figcaption><div aria-describedby="fig-in-distribution-in-probability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="limit-theorems_files/figure-html/fig-in-distribution-in-probability-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: CDFs of the smallest of n uniform random numbers, with the CDF of the point mass at 0 dashed. The closed dot is the value of the dashed CDF at 0"><img data-src="limit-theorems_files/figure-html/fig-in-distribution-in-probability-1.png" alt="Three curves rise from 0 at x equal to 0 to 1 at x equal to 1. The curve for n equal to 1 is a straight line. The curves for 5 and 50 bend toward the top left corner, and the one for 50 is almost at 1 by x equal to 0.1. The dashed CDF of the point mass jumps at 0, from an open dot at 0 to a closed dot at 1." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="exm-in-distribution-not-in-probability" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Coin flips converge in distribution but not in probability)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+<!-- no-figure: every coin flip has the same CDF, so a plot would show one unchanging curve -->
+<p><a href="#/thm-in-distribution-in-probability" class="quarto-xref">Theorem&nbsp;9</a> applies only when <span class="math inline">\(X\)</span> has a <a href="point-masses.html#def-point-mass">point mass</a> as its <a href="random-variables.html#def-distribution">distribution</a>. Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="independence.html#def-indpt">independent</a> flips of a fair coin, with <span class="math inline">\(1\)</span> for heads and <span class="math inline">\(0\)</span> for tails. This example is adapted from <span class="citation" data-cites="billingsley1995probability">Billingsley <a href="#/references" role="doc-biblioref" onclick="">[1, p. 331]</a></span>. Every flip has the same <a href="cumulative-distributions.html#def-cdf">CDF</a>, so <span class="math inline">\({\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} = {\Pr\mathopen{}\left(X_1 \le x\right)\mathclose{}}\)</span> for every <span class="math inline">\(n\)</span> and every <span class="math inline">\(x\)</span>. Therefore <span class="math inline">\(X_n \overset{\scriptstyle d}{\longrightarrow}X_1\)</span>.</p>
+<p>But the flips do not <a href="#/def-convergence-in-probability">converge in probability</a> to any constant <span class="math inline">\(c\)</span>. The numbers <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span> differ by <span class="math inline">\(1\)</span>, so at least one of them is at least <span class="math inline">\(\frac{1}{2}\)</span> away from <span class="math inline">\(c\)</span>. Each flip lands on that number with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(\frac{1}{2}\)</span>, so for every <span class="math inline">\(n\)</span>:</p>
+<p><span id="eq-in-distribution-not-in-probability"><span class="math display">\[
+{\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \tfrac{1}{2}\right)\mathclose{}} \ge \tfrac{1}{2}
+\tag{19}\]</span></span></p>
+<p>This probability does not approach <span class="math inline">\(0\)</span>.</p>
+</div>
+</section><section id="further-reading" class="slide level2" data-number="6"><h2>
+<span class="header-section-number">6</span> Further reading</h2>
 </section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1186,14 +1829,14 @@ Figure&nbsp;4: Running average of the fuel economy of cars drawn at random, with
 </div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
-<div id="ref-wikipedia_central_limit_theorem" class="csl-entry" role="listitem">
+<div id="ref-billingsley1995probability" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">P. Billingsley, <em>Probability and measure</em>, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.</div>
+</div>
+<div id="ref-wikipedia_central_limit_theorem" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Central limit theorem — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Central_limit_theorem">https://en.wikipedia.org/wiki/Central_limit_theorem</a>
 </div>
-</div>
-<div id="ref-billingsley1995probability" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div>
-<div class="csl-right-inline">P. Billingsley, <em>Probability and measure</em>, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.</div>
 </div>
 <div id="ref-fiveminuteai_probstat" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div>

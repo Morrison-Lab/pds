@@ -2852,6 +2852,16 @@
    "position": 7
   },
   {
+   "id": "pds/limit-theorems#cor-clt-in-distribution",
+   "site": "pds",
+   "page": "limit-theorems",
+   "div": "cor-clt-in-distribution",
+   "kind": "cor",
+   "title": "The standardized sample mean converges in distribution to a standard Gaussian random variable",
+   "external": false,
+   "position": 5
+  },
+  {
    "id": "pds/limit-theorems#cor-clt-sum",
    "site": "pds",
    "page": "limit-theorems",
@@ -2859,7 +2869,7 @@
    "kind": "cor",
    "title": "Central Limit Theorem for a sum",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "pds/limit-theorems#cor-hoeffding-two-sided",
@@ -2869,7 +2879,7 @@
    "kind": "cor",
    "title": "Hoeffding's inequality, two-sided",
    "external": false,
-   "position": 9
+   "position": 11
   },
   {
    "id": "pds/limit-theorems#cor-mean-iid-moments",
@@ -2879,7 +2889,17 @@
    "kind": "cor",
    "title": "Mean and variance of a sample mean of IID random variables",
    "external": false,
-   "position": 3
+   "position": 4
+  },
+  {
+   "id": "pds/limit-theorems#def-convergence-in-distribution",
+   "site": "pds",
+   "page": "limit-theorems",
+   "div": "def-convergence-in-distribution",
+   "kind": "def",
+   "title": "Convergence in distribution, convergence in law",
+   "external": false,
+   "position": 0
   },
   {
    "id": "pds/limit-theorems#def-convergence-in-probability",
@@ -2889,7 +2909,7 @@
    "kind": "def",
    "title": "Convergence in probability",
    "external": false,
-   "position": 10
+   "position": 12
   },
   {
    "id": "pds/limit-theorems#lem-hoeffding",
@@ -2899,7 +2919,7 @@
    "kind": "lem",
    "title": "Hoeffding's lemma",
    "external": false,
-   "position": 7
+   "position": 9
   },
   {
    "id": "pds/limit-theorems#thm-chebyshev",
@@ -2909,7 +2929,7 @@
    "kind": "thm",
    "title": "Chebyshev's inequality: a random variable is at least $k$ standard deviations from its mean with probability at most $1/k^2$",
    "external": false,
-   "position": 5
+   "position": 7
   },
   {
    "id": "pds/limit-theorems#thm-chebyshev-sample-mean",
@@ -2919,7 +2939,7 @@
    "kind": "thm",
    "title": "Chebyshev's inequality for a sample mean",
    "external": false,
-   "position": 6
+   "position": 8
   },
   {
    "id": "pds/limit-theorems#thm-clt",
@@ -2929,7 +2949,7 @@
    "kind": "thm",
    "title": "Central Limit Theorem",
    "external": false,
-   "position": 0
+   "position": 1
   },
   {
    "id": "pds/limit-theorems#thm-hoeffding",
@@ -2939,7 +2959,27 @@
    "kind": "thm",
    "title": "Hoeffding's inequality",
    "external": false,
-   "position": 8
+   "position": 10
+  },
+  {
+   "id": "pds/limit-theorems#thm-in-distribution-in-probability",
+   "site": "pds",
+   "page": "limit-theorems",
+   "div": "thm-in-distribution-in-probability",
+   "kind": "thm",
+   "title": "Convergence in distribution to a constant implies convergence in probability to that constant",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "pds/limit-theorems#thm-in-probability-in-distribution",
+   "site": "pds",
+   "page": "limit-theorems",
+   "div": "thm-in-probability-in-distribution",
+   "kind": "thm",
+   "title": "Convergence in probability to a constant implies convergence in distribution to that constant",
+   "external": false,
+   "position": 14
   },
   {
    "id": "pds/limit-theorems#thm-markov",
@@ -2949,7 +2989,7 @@
    "kind": "thm",
    "title": "Markov's inequality: a nonnegative random variable is at least a threshold with probability at most its expectation over the threshold",
    "external": false,
-   "position": 4
+   "position": 6
   },
   {
    "id": "pds/limit-theorems#thm-sum-iid-moments",
@@ -2959,7 +2999,7 @@
    "kind": "thm",
    "title": "Mean and variance of a sum of IID random variables",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "pds/limit-theorems#thm-wlln",
@@ -2969,7 +3009,7 @@
    "kind": "thm",
    "title": "Weak law of large numbers",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "pds/loss-risk#cor-best-constant",
@@ -6860,6 +6900,14 @@
    "pds/joint-conditional#def-joint-pdf"
   ],
   [
+   "pds/limit-theorems#cor-clt-in-distribution",
+   "pds/limit-theorems#def-convergence-in-distribution"
+  ],
+  [
+   "pds/limit-theorems#cor-clt-in-distribution",
+   "pds/limit-theorems#thm-clt"
+  ],
+  [
    "pds/limit-theorems#cor-clt-sum",
    "pds/independence#def-iid"
   ],
@@ -6994,6 +7042,22 @@
   [
    "pds/limit-theorems#thm-hoeffding",
    "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/limit-theorems#thm-in-distribution-in-probability",
+   "pds/limit-theorems#def-convergence-in-distribution"
+  ],
+  [
+   "pds/limit-theorems#thm-in-distribution-in-probability",
+   "pds/limit-theorems#def-convergence-in-probability"
+  ],
+  [
+   "pds/limit-theorems#thm-in-probability-in-distribution",
+   "pds/limit-theorems#def-convergence-in-distribution"
+  ],
+  [
+   "pds/limit-theorems#thm-in-probability-in-distribution",
+   "pds/limit-theorems#def-convergence-in-probability"
   ],
   [
    "pds/limit-theorems#thm-markov",

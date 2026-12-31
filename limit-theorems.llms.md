@@ -14,9 +14,206 @@ Code
 
 Published
 
-Last modified: 2026-12-30 14:55:33 (PST)
+Last modified: 2026-12-30 16:23:18 (PST)
 
-# 1 The Central Limit Theorem
+# 1 Convergence in distribution
+
+> **NOTE:**
+>
+> **Definition 1 (Convergence in distribution, convergence in law)**
+>
+> A [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](random-variables.llms.md#def-random-variable) $X_1, X_2, \ldots$ **converges in distribution**, or **converges in law** [\[1, p. 329\]](#ref-billingsley1995probability), to a random variable $X$ if the [CDF](cumulative-distributions.llms.md#def-cdf) of $X_n$ approaches the CDF of $X$ at every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$ where the CDF of $X$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous):
+>
+> $$\lim_{n \to \infty} {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} = {\Pr\mathopen{}\left(X\le x\right)\mathclose{}}
+> \quad \text{for every such } x
+> \tag{1}$$
+>
+> We [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) that $X_n$ converges in distribution to $X$ by $X_n \overset{\scriptstyle d}{\longrightarrow}X$.
+
+> **NOTE:**
+>
+> *Remark 1* (Convergence in distribution compares CDFs, not values).
+>
+> [Convergence in distribution](#def-convergence-in-distribution) compares [CDFs](cumulative-distributions.llms.md#def-cdf), not values. The [random variables](random-variables.llms.md#def-random-variable) can come from different [random experiments](probability-basics.llms.md#def-random-experiment), and $X_n$ does not have to be close to $X$. Only the [distribution](random-variables.llms.md#def-distribution) of $X$ matters, so the distribution itself can also follow the arrow, as in $X_n \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$.
+
+> **NOTE:**
+>
+> **Example 1 (Evenly spaced values converge in distribution to a uniform random variable)**
+>
+> Let $X_n$ be a number [chosen at random](probability-basics.llms.md#def-random-choice) from the $n$ evenly spaced values $\frac{1}{n}, \frac{2}{n}, \ldots, \frac{n}{n}$. Let $X$ have the [uniform distribution](random-variables.llms.md#def-uniform) $\text{Uniform}(0, 1)$, so that ${\Pr\mathopen{}\left(X\le x\right)\mathclose{}} = x$ for $x\in \mathopen{}\left[0, 1\right]\mathclose{}$.
+>
+> Take any $x\in [0, 1)$. Let $k$ count the values among $\frac{1}{n}, \ldots, \frac{n}{n}$ that are at most $x$. Then $\frac{k}{n}$ is at most $x$, but $\frac{k + 1}{n}$ is not:
+>
+> $$x\in \left[\frac{k}{n}, \frac{k + 1}{n}\right)
+> \tag{2}$$
+>
+> Each value has [probability](probability-basics.llms.md#def-probability) $\frac{1}{n}$, so ${\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} = \frac{k}{n}$. By [Equation 2](#eq-convergence-in-distribution-steps), $\frac{k}{n}$ is at most $x$, and it is less than $\frac{1}{n}$ below $x$:
+>
+> $${\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} \in \left(x- \frac{1}{n}, x\right]
+> \tag{3}$$
+>
+> Both ends of this [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) approach $x$ as $n$ grows, so ${\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}$ approaches $x= {\Pr\mathopen{}\left(X\le x\right)\mathclose{}}$. For $x< 0$, both [CDFs](cumulative-distributions.llms.md#def-cdf) are $0$, and for $x\ge 1$, both are $1$. Therefore $X_n \overset{\scriptstyle d}{\longrightarrow}X$ ([Figure 1](#fig-convergence-in-distribution)).
+>
+> Show code
+>
+> ``` downlit
+> sizes <- c(4, 16)
+> # one flat piece of the staircase per number of values that are at most x
+> choice_pieces <-
+>   tibble::tibble(n = sizes) |>
+>   dplyr::reframe(
+>     .by = n,
+>     count = 0:n,
+>     cdf = count / n,
+>     from = dplyr::if_else(count == 0, -Inf, count / n),
+>     to = dplyr::if_else(count == n, Inf, (count + 1) / n)
+>   )
+> closed_ends <- dplyr::filter(choice_pieces, count > 0)
+> open_ends <- dplyr::filter(choice_pieces, count < n)
+> uniform_cdf <- tibble::tribble(
+>   ~x, ~cdf,
+>   -0.15, 0,
+>   0, 0,
+>   1, 1,
+>   1.15, 1
+> )
+> x_label <- "Value (x)"
+> cdf_label <- "Cumulative probability"
+>
+> spaced_plot <-
+>   choice_pieces |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(y = cdf) +
+>   ggplot2::geom_line(
+>     data = uniform_cdf,
+>     ggplot2::aes(x = x),
+>     linetype = "dashed"
+>   ) +
+>   ggplot2::geom_segment(
+>     ggplot2::aes(
+>       x = from,
+>       xend = to,
+>       yend = cdf
+>     )
+>   ) +
+>   ggplot2::geom_point(
+>     data = closed_ends,
+>     ggplot2::aes(x = from)
+>   ) +
+>   ggplot2::geom_point(
+>     data = open_ends,
+>     ggplot2::aes(x = to),
+>     shape = 21,
+>     fill = "white"
+>   ) +
+>   ggplot2::facet_wrap(~n, labeller = ggplot2::label_both) +
+>   ggplot2::labs(
+>     x = x_label,
+>     y = cdf_label
+>   )
+>
+> print(spaced_plot)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Two panels. Each shows flat steps from height 0 to height 1. Every step between them starts at a closed dot on a dashed diagonal line and ends at an open dot below it. With 4 values the steps are large, and with 16 values they stay close to the line.](limit-theorems_files/figure-html/fig-convergence-in-distribution-1.png)](limit-theorems_files/figure-html/fig-convergence-in-distribution-1.png "Figure 1: CDFs of a random choice from n evenly spaced values (solid), and of the uniform distribution on the interval from 0 to 1 (dashed). At each jump, the closed dot is the value of the CDF")
+> >
+> > Figure 1: CDFs of a random choice from n evenly spaced values (solid), and of the uniform distribution on the interval from 0 to 1 (dashed). At each jump, the closed dot is the value of the CDF
+>
+> Every $X_n$ is [discrete](random-variables.llms.md#def-discrete-rv), but $X$ is [continuous](random-variables.llms.md#def-continuous-rv). This example is adapted from Billingsley [\[1, Example 25.3\]](#ref-billingsley1995probability).
+
+> **NOTE:**
+>
+> **Example 2 (Narrowing uniform distributions converge in distribution to a point mass)**
+>
+> Let $c$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), and let $X_n$ have the [uniform distribution](random-variables.llms.md#def-uniform) $\text{Uniform}(c- \frac{1}{n}, c+ \frac{1}{n})$. Let $X$ have the [point mass](point-masses.llms.md#def-point-mass) at $c$ as its [distribution](random-variables.llms.md#def-distribution). [Example: Uniform densities that narrow toward a point mass](point-masses.llms.md#exm-narrowing-uniform), with $\varepsilon= \frac{1}{n}$, compares the two [CDFs](cumulative-distributions.llms.md#def-cdf):
+>
+> - For $x< c$, ${\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}$ approaches $0 = {\Pr\mathopen{}\left(X\le x\right)\mathclose{}}$.
+> - For $x> c$, ${\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}$ approaches $1 = {\Pr\mathopen{}\left(X\le x\right)\mathclose{}}$.
+> - At $x= c$, ${\Pr\mathopen{}\left(X_n \le c\right)\mathclose{}} = \frac{1}{2}$ for every $n$, but ${\Pr\mathopen{}\left(X\le c\right)\mathclose{}} = 1$.
+>
+> The CDF of $X$ jumps from $0$ to $1$ at $c$, so $c$ is the one number where that CDF is not [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). [Definition 1](#def-convergence-in-distribution) does not use that number, so $X_n \overset{\scriptstyle d}{\longrightarrow}X$ ([Figure 2](#fig-convergence-in-distribution-jump)).
+>
+> Show code
+>
+> ``` downlit
+> center <- 4
+> sizes <- c(1, 2, 8)
+> ramp_cdfs <-
+>   tibble::tibble(n = sizes) |>
+>   dplyr::reframe(
+>     .by = n,
+>     x = center + c(-1.5, -1 / n, 1 / n, 1.5),
+>     cdf = c(0, 0, 1, 1)
+>   ) |>
+>   dplyr::mutate(n = factor(n, levels = sizes))
+> jump_cdf <- tibble::tribble(
+>   ~from, ~to, ~cdf,
+>   2.5, 4, 0,
+>   4, 5.5, 1
+> )
+> jump_ends <- tibble::tribble(
+>   ~x, ~cdf, ~included,
+>   4, 0, "no",
+>   4, 1, "yes"
+> )
+> dot_shapes <- c(
+>   no = 21,
+>   yes = 16
+> )
+> x_label <- "Value (x)"
+> cdf_label <- "Cumulative probability"
+>
+> ramp_plot <-
+>   ramp_cdfs |>
+>   ggplot2::ggplot() +
+>   ggplot2::geom_line(
+>     ggplot2::aes(
+>       x = x,
+>       y = cdf,
+>       colour = n
+>     )
+>   ) +
+>   ggplot2::geom_segment(
+>     data = jump_cdf,
+>     ggplot2::aes(
+>       x = from,
+>       xend = to,
+>       y = cdf,
+>       yend = cdf
+>     ),
+>     linetype = "dashed"
+>   ) +
+>   ggplot2::geom_point(
+>     data = jump_ends,
+>     ggplot2::aes(
+>       x = x,
+>       y = cdf,
+>       shape = included
+>     ),
+>     size = 3,
+>     fill = "white",
+>     show.legend = FALSE
+>   ) +
+>   ggplot2::scale_shape_manual(values = dot_shapes) +
+>   ggplot2::scale_colour_viridis_d(end = 0.85) +
+>   ggplot2::labs(
+>     x = x_label,
+>     y = cdf_label
+>   ) +
+>   ggplot2::theme(legend.position = "bottom")
+>
+> print(ramp_plot)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Three ramps rise from 0 to 1 and all cross the height one half at 4. They get steeper as n grows from 1 to 2 to 8. The dashed CDF of the point mass jumps at 4, from an open dot at 0 to a closed dot at 1.](limit-theorems_files/figure-html/fig-convergence-in-distribution-jump-1.png)](limit-theorems_files/figure-html/fig-convergence-in-distribution-jump-1.png "Figure 2: CDFs of narrowing uniform distributions centered at 4, with the CDF of the point mass at 4 dashed. The closed dot is the value of the dashed CDF at 4")
+> >
+> > Figure 2: CDFs of narrowing uniform distributions centered at 4, with the CDF of the point mass at 4 dashed. The closed dot is the value of the dashed CDF at 4
+
+# 2 The Central Limit Theorem
 
 > **NOTE:**
 >
@@ -24,7 +221,7 @@ Last modified: 2026-12-30 14:55:33 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Central Limit Theorem)** Let $X_1, X_2, \ldots$ be [IID](independence.llms.md#def-iid) random variables with population mean $\mu$ and finite variance $\sigma^2> 0$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. Then for every real number $z$ [\[1\]](#ref-wikipedia_central_limit_theorem):
+> **Theorem 1 (Central Limit Theorem)** Let $X_1, X_2, \ldots$ be [IID](independence.llms.md#def-iid) random variables with population mean $\mu$ and finite variance $\sigma^2> 0$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. Then for every real number $z$ [\[2\]](#ref-wikipedia_central_limit_theorem):
 >
 > $$\lim_{n \to \infty} {\Pr\mathopen{}\left(\frac{\sqrt{n}\,({{\bar{X}}_{n}} - \mu)}{\sigma} \le z\right)\mathclose{}} = \Phi(z)$$
 >
@@ -32,7 +229,7 @@ Last modified: 2026-12-30 14:55:33 (PST)
 
 > **NOTE:**
 >
-> *Remark*. This version is the Lindeberg–Lévy CLT; its proof is beyond these notes’ scope [\[2\]](#ref-billingsley1995probability), Theorem 27.1. Other versions relax the IID assumption, which is why the informal statement asks only that no summand dominate.
+> *Remark*. This version is the Lindeberg–Lévy CLT; its proof is beyond these notes’ scope [\[1\]](#ref-billingsley1995probability), Theorem 27.1. Other versions relax the IID assumption, which is why the informal statement asks only that no summand dominate.
 
 > **NOTE:**
 >
@@ -129,7 +326,7 @@ Last modified: 2026-12-30 14:55:33 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (The sum of five dice)** A single fair die roll has the discrete uniform distribution on ${\mathopen{}\left\{1, \ldots, 6\right\}\mathclose{}}$, which is flat, not bell-shaped ([Figure 1](#fig-clt-1d6)). Its mean is $\mu= 3.5$, and its variance is
+> **Example 3 (The sum of five dice)** A single fair die roll has the discrete uniform distribution on ${\mathopen{}\left\{1, \ldots, 6\right\}\mathclose{}}$, which is flat, not bell-shaped ([Figure 3](#fig-clt-1d6)). Its mean is $\mu= 3.5$, and its variance is
 >
 > $$\begin{aligned}
 > \sigma^2&= \sum_{x=1}^{6} (x - 3.5)^2 / 6 \\
@@ -155,11 +352,11 @@ Last modified: 2026-12-30 14:55:33 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Bar chart of the probability of each outcome of one die: six bars of equal height, 1/6 each, at the values 1 through 6. ](limit-theorems_files/figure-html/fig-clt-1d6-1.png)](limit-theorems_files/figure-html/fig-clt-1d6-1.png "Figure 1: Distribution of the outcome of one die")
+> > [![Bar chart of the probability of each outcome of one die: six bars of equal height, 1/6 each, at the values 1 through 6. ](limit-theorems_files/figure-html/fig-clt-1d6-1.png)](limit-theorems_files/figure-html/fig-clt-1d6-1.png "Figure 3: Distribution of the outcome of one die")
 > >
-> > Figure 1: Distribution of the outcome of one die
+> > Figure 3: Distribution of the outcome of one die
 >
-> The sum of five independent rolls, $S_5$, is already close to bell-shaped ([Figure 2](#fig-clt-5d6)).
+> The sum of five independent rolls, $S_5$, is already close to bell-shaped ([Figure 4](#fig-clt-5d6)).
 >
 > Show code
 >
@@ -186,15 +383,15 @@ Last modified: 2026-12-30 14:55:33 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Bar chart of the probability of each sum of five dice, from 5 to 30: the bars rise to a peak at 17 and 18 and fall symmetrically, in a roughly bell-shaped pattern. ](limit-theorems_files/figure-html/fig-clt-5d6-1.png)](limit-theorems_files/figure-html/fig-clt-5d6-1.png "Figure 2: Distribution of the sum of five dice")
+> > [![Bar chart of the probability of each sum of five dice, from 5 to 30: the bars rise to a peak at 17 and 18 and fall symmetrically, in a roughly bell-shaped pattern. ](limit-theorems_files/figure-html/fig-clt-5d6-1.png)](limit-theorems_files/figure-html/fig-clt-5d6-1.png "Figure 4: Distribution of the sum of five dice")
 > >
-> > Figure 2: Distribution of the sum of five dice
+> > Figure 4: Distribution of the sum of five dice
 >
 > For example, the exact probability that five dice total at most 15 is $\Pr(S_5 \le 15) = 0.3052$. The normal approximation that [Corollary 1](#cor-clt-sum) suggests, with mean $5 \cdot 3.5 = 17.5$ and variance $5 \cdot 35/12 \approx 14.58$, evaluated at $15.5$ to account for $S_5$ taking only integer values, gives $\Phi\mathopen{}\left((15.5 - 17.5)/\sqrt{14.58}\right)\mathclose{} \approx 0.3002$.
 
 > **NOTE:**
 >
-> **Example 2 (Sample means of car horsepower)** The Auto data record the horsepower and fuel economy of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning*, in the Python package [`ISLP`](https://islp.readthedocs.io/) (`ISLP.load_data("Auto")`) and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv), and both code tabs below read that file.
+> **Example 4 (Sample means of car horsepower)** The Auto data record the horsepower and fuel economy of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning*, in the Python package [`ISLP`](https://islp.readthedocs.io/) (`ISLP.load_data("Auto")`) and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv), and both code tabs below read that file.
 >
 > Horsepower is not bell-shaped: a few powerful cars give it a long right tail. To apply [Theorem 1](#thm-clt), treat each draw of one car at random as one IID observation $X_i$, so that $\mu$ and $\sigma^2$ are the population mean and variance of the 392 horsepower values. The sample mean ${{\bar{X}}_{n}} = S_n/n$, where $S_n = \sum_{i=1}^nX_i$, has mean $\mu$ and standard deviation $\sigma/\sqrt{n}$, because $S_n$ has mean $n\mu$ and variance $n\sigma^2$ by [Theorem 2](#thm-sum-iid-moments). The code below draws 10,000 random samples of each size $n \in {\mathopen{}\left\{1, 5, 30\right\}\mathclose{}}$, with replacement, and computes each sample’s sample mean.
 >
@@ -249,7 +446,7 @@ Last modified: 2026-12-30 14:55:33 (PST)
 > )
 > ```
 >
-> [Figure 3](#fig-clt-auto) shows a histogram of the 10,000 sample means for each $n$, with the normal density ${\operatorname{N}\mathopen{}\left(\mu, \sigma^2/n\right)\mathclose{}}$ from [Theorem 1](#thm-clt) drawn over it.
+> [Figure 5](#fig-clt-auto) shows a histogram of the 10,000 sample means for each $n$, with the normal density ${\operatorname{N}\mathopen{}\left(\mu, \sigma^2/n\right)\mathclose{}}$ from [Theorem 1](#thm-clt) drawn over it.
 >
 > Show code
 >
@@ -293,17 +490,136 @@ Last modified: 2026-12-30 14:55:33 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Three histograms side by side. The first, for one car, is skewed to the right with a long tail. The second, for five cars, is less skewed. The third, for thirty cars, is symmetric and bell-shaped. A normal curve drawn over each fits the third closely and the first poorly.](limit-theorems_files/figure-html/fig-clt-auto-1.png)](limit-theorems_files/figure-html/fig-clt-auto-1.png "Figure 3: Histograms of 10,000 sample means of horsepower, for samples of n = 1, 5 and 30 cars drawn with replacement from the Auto data. The curve is the normal density with mean mu and standard deviation sigma over the square root of n.")
+> > [![Three histograms side by side. The first, for one car, is skewed to the right with a long tail. The second, for five cars, is less skewed. The third, for thirty cars, is symmetric and bell-shaped. A normal curve drawn over each fits the third closely and the first poorly.](limit-theorems_files/figure-html/fig-clt-auto-1.png)](limit-theorems_files/figure-html/fig-clt-auto-1.png "Figure 5: Histograms of 10,000 sample means of horsepower, for samples of n = 1, 5 and 30 cars drawn with replacement from the Auto data. The curve is the normal density with mean mu and standard deviation sigma over the square root of n.")
 > >
-> > Figure 3: Histograms of 10,000 sample means of horsepower, for samples of n = 1, 5 and 30 cars drawn with replacement from the Auto data. The curve is the normal density with mean mu and standard deviation sigma over the square root of n.
+> > Figure 5: Histograms of 10,000 sample means of horsepower, for samples of n = 1, 5 and 30 cars drawn with replacement from the Auto data. The curve is the normal density with mean mu and standard deviation sigma over the square root of n.
 >
 > The sample means for $n = 1$ are just single cars, so they are skewed. By $n = 30$ the histogram is close to the normal curve. The standard deviation of the sample means is within 1.2% of $\sigma/\sqrt{n}$ at every $n$, as [Theorem 2](#thm-sum-iid-moments) predicts. The skewness of the sample means, which is zero for a normal distribution, falls from 1.07 at $n = 1$ to 0.48 at $n = 5$ and 0.2 at $n = 30$.
 
 > **NOTE:**
 >
+> **Corollary 3 (The standardized sample mean converges in distribution to a standard Gaussian random variable)**
+>
+> Let $X_1, X_2, \ldots$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable) with [population mean](expectation.llms.md#def-expectation) $\mu$ and [standard deviation](variance-covariance.llms.md#def-sd) $\sigma$, where $\sigma\in (0, \infty)$. Let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. Then ${{\bar{X}}_{n}}$, standardized, [converges in distribution](#def-convergence-in-distribution) to a random variable with the [standard Gaussian distribution](random-variables.llms.md#def-std-normal):
+>
+> $$\frac{\sqrt{n}\,({{\bar{X}}_{n}} - \mu)}{\sigma} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}
+> \tag{4}$$
+
+> **NOTE:**
+>
+> *Proof*. [Theorem 1](#thm-clt) says that the [CDF](cumulative-distributions.llms.md#def-cdf) of the left side of [Equation 4](#eq-clt-in-distribution) approaches the [standard Gaussian](random-variables.llms.md#def-std-normal) CDF $\Phi$ at every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $z$. In particular, it does so at every $z$ where $\Phi$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), which is what [Definition 1](#def-convergence-in-distribution) requires.
+
+> **NOTE:**
+>
+> **Example 5 (The standardized count of eight-cylinder cars converges in distribution to a standard Gaussian random variable)**
+>
+> Draw cars from the [Auto data](#exm-clt-auto) [at random](probability-basics.llms.md#def-random-choice), with replacement. Let $X_i$ be $1$ if the $i$th car has eight cylinders, and $0$ if not. The draws are [IID](independence.llms.md#def-iid) with a [Bernoulli distribution](random-variables.llms.md#def-bernoulli) $\operatorname{Ber}(\pi)$, where $\pi$ is the share of all the cars in the data that have eight cylinders. Their [mean](expectation.llms.md#def-expectation) is $\pi$ and their [variance](variance-covariance.llms.md#def-variance) is $\pi(1 - \pi)$. Let $S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i$ be the number of eight-cylinder cars in the first $n$ draws. Since ${{\bar{X}}_{n}} = S_n / n$, standardizing ${{\bar{X}}_{n}}$ is the same as standardizing $S_n$:
+>
+> $$\frac{\sqrt{n}\,({{\bar{X}}_{n}} - \pi)}{\sqrt{\pi(1 - \pi)}}
+> = \frac{S_n - n\pi}{\sqrt{n\pi(1 - \pi)}}
+> \tag{5}$$
+>
+> As [Theorem: A sum of IID Bernoulli variables is binomial](distributions.llms.md#thm-binomial-sum-bernoulli) shows, $S_n \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$. So the code can calculate the [CDF](cumulative-distributions.llms.md#def-cdf) of the standardized count at any [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $z$ directly, without simulation:
+>
+> $${\Pr\mathopen{}\left(\frac{S_n - n\pi}{\sqrt{n\pi(1 - \pi)}} \le z\right)\mathclose{}}
+> = {\Pr\mathopen{}\left(S_n \le n\pi+ z\sqrt{n\pi(1 - \pi)}\right)\mathclose{}}
+> \tag{6}$$
+>
+> As [Corollary 3](#cor-clt-in-distribution) shows, the standardized count [converges in distribution](#def-convergence-in-distribution) to a [random variable](random-variables.llms.md#def-random-variable) with the [standard Gaussian distribution](random-variables.llms.md#def-std-normal). [Figure 6](#fig-clt-in-distribution) compares the CDF of the standardized count with $\Phi$ for three values of $n$.
+>
+> Show code
+>
+> ``` downlit
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+> eight_share <- mean(auto$cylinders == 8)
+>
+> sizes <- c(10, 100, 1000)
+> # one flat piece of the staircase per count; before the first count it is 0
+> count_pieces <-
+>   tibble::tibble(n = sizes) |>
+>   dplyr::reframe(
+>     .by = n,
+>     count = -1:n,
+>     dot_size = dplyr::if_else(n == 10, 1.5, 0.6),
+>     cdf = pbinom(count, n, eight_share),
+>     count_sd = sqrt(n * eight_share * (1 - eight_share)),
+>     from = dplyr::if_else(
+>       count < 0,
+>       -Inf,
+>       (count - n * eight_share) / count_sd
+>     ),
+>     to = dplyr::if_else(
+>       count == n,
+>       Inf,
+>       (count + 1 - n * eight_share) / count_sd
+>     )
+>   )
+> closed_ends <- dplyr::filter(count_pieces, n < 1000, count >= 0)
+> open_ends <- dplyr::filter(count_pieces, n < 1000, count < n)
+> gaussian_cdf <-
+>   tibble::tibble(z = seq(-300, 300) / 100) |>
+>   dplyr::mutate(cdf = pnorm(z))
+> z_limits <- c(-3, 3)
+> z_label <- "Standardized count (z)"
+> cdf_label <- "Cumulative probability"
+>
+> count_plot <-
+>   count_pieces |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(y = cdf) +
+>   ggplot2::geom_line(
+>     data = gaussian_cdf,
+>     ggplot2::aes(x = z),
+>     linetype = "dashed"
+>   ) +
+>   ggplot2::geom_segment(
+>     ggplot2::aes(
+>       x = from,
+>       xend = to,
+>       yend = cdf
+>     )
+>   ) +
+>   ggplot2::geom_point(
+>     data = closed_ends,
+>     ggplot2::aes(
+>       x = from,
+>       size = dot_size
+>     )
+>   ) +
+>   ggplot2::geom_point(
+>     data = open_ends,
+>     ggplot2::aes(
+>       x = to,
+>       size = dot_size
+>     ),
+>     shape = 21,
+>     stroke = 0.3,
+>     fill = "white"
+>   ) +
+>   ggplot2::facet_wrap(~n, labeller = ggplot2::label_both) +
+>   ggplot2::scale_size_identity() +
+>   ggplot2::coord_cartesian(xlim = z_limits) +
+>   ggplot2::labs(
+>     x = z_label,
+>     y = cdf_label
+>   )
+>
+> print(count_plot)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Three panels for 10, 100, and 1000 draws. In each, flat steps follow a dashed S-shaped curve from 0 to 1. The steps are large for 10 draws, smaller for 100, and so short for 1000 that they cover the curve.](limit-theorems_files/figure-html/fig-clt-in-distribution-1.png)](limit-theorems_files/figure-html/fig-clt-in-distribution-1.png "Figure 6: CDFs of the standardized count of eight-cylinder cars in n draws (solid), and the standard Gaussian CDF (dashed). At each jump, the closed dot is the value of the CDF; the dots are too close to draw for n = 1000")
+> >
+> > Figure 6: CDFs of the standardized count of eight-cylinder cars in n draws (solid), and the standard Gaussian CDF (dashed). At each jump, the closed dot is the value of the CDF; the dots are too close to draw for n = 1000
+>
+> The share is $\pi\approx$ 0.26. The largest vertical gap between the two CDFs falls from 0.16 at $n = 10$ to 0.05 at $n = 100$ and 0.02 at $n = 1000$.
+
+> **NOTE:**
+>
 > 5MinuteAI explains [limit theorems](https://www.youtube.com/watch?v=6sQv1o-ttCw) and gives a [proof of the CLT](https://www.youtube.com/watch?v=-EI96KIYGWw), following the University of Washington’s CSE 312 [\[3\]](#ref-fiveminuteai_probstat).
 
-# 2 Tail bounds
+# 3 Tail bounds
 
 > **NOTE:**
 >
@@ -350,7 +666,7 @@ Last modified: 2026-12-30 14:55:33 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (How loose is Chebyshev’s bound for car horsepower?)** Take the 392 horsepower values in the Auto data described in [Example 2](#exm-clt-auto) as the whole population, and draw one car at random. For each $k$, the code below counts the share of cars whose horsepower is at least $k$ standard deviations from the mean, and sets it beside the bound $1/k^2$ from [Theorem 4](#thm-chebyshev).
+> **Example 6 (How loose is Chebyshev’s bound for car horsepower?)** Take the 392 horsepower values in the Auto data described in [Example 4](#exm-clt-auto) as the whole population, and draw one car at random. For each $k$, the code below counts the share of cars whose horsepower is at least $k$ standard deviations from the mean, and sets it beside the bound $1/k^2$ from [Theorem 4](#thm-chebyshev).
 >
 > ``` downlit
 > hp <- read.csv("data/auto.csv")$horsepower
@@ -444,7 +760,7 @@ Last modified: 2026-12-30 14:55:33 (PST)
 > #> [1] 7.694705e-06
 > ```
 >
-> In [Solution 4](#sol-chebyshev-simulation), the count is far below the 5% (500 samples) the bound allows. The bound is loose because the sample [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of this many cars is nearly [normal](random-variables.llms.md#def-normal) ([Theorem 1](#thm-clt)), and the normal approximation puts the chance of a miss at about 7.7^{-6}. Chebyshev’s inequality must hold for every distribution, as in [Example 3](#exm-chebyshev-auto).
+> In [Solution 4](#sol-chebyshev-simulation), the count is far below the 5% (500 samples) the bound allows. The bound is loose because the sample [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of this many cars is nearly [normal](random-variables.llms.md#def-normal) ([Theorem 1](#thm-clt)), and the normal approximation puts the chance of a miss at about 7.7^{-6}. Chebyshev’s inequality must hold for every distribution, as in [Example 6](#exm-chebyshev-auto).
 
 > **NOTE:**
 >
@@ -555,7 +871,7 @@ Last modified: 2026-12-30 14:55:33 (PST)
 > **Theorem 6 (Hoeffding’s inequality)** Let $X_1, \ldots, X_n$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable) with $X_i \in [0, 1]$ and [population mean](expectation.llms.md#def-expectation) $\mu$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. Then for every $\varepsilon> 0$ [\[11\]](#ref-wikipedia_hoeffdings_inequality),
 >
 > $${\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}} \le e^{-2n\varepsilon^2}.
-> \tag{1}$$
+> \tag{7}$$
 
 > **NOTE:**
 >
@@ -609,12 +925,12 @@ Last modified: 2026-12-30 14:55:33 (PST)
 
 > **NOTE:**
 >
-> **Corollary 3 (Hoeffding’s inequality, two-sided)**
+> **Corollary 4 (Hoeffding’s inequality, two-sided)**
 >
 > Under the assumptions of [Theorem 6](#thm-hoeffding), for every $\varepsilon> 0$,
 >
 > $${\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right)\mathclose{}} \le 2e^{-2n\varepsilon^2}.
-> \tag{2}$$
+> \tag{8}$$
 
 > **NOTE:**
 >
@@ -646,7 +962,7 @@ Last modified: 2026-12-30 14:55:33 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (How loose is Hoeffding’s bound for the share of efficient cars?)** Take the 392 cars in the Auto data described in [Example 2](#exm-clt-auto) as the whole population, and call a car efficient if its fuel economy (`mpg`) is above $25$. Let $X_i = 1$ if the $i$th car drawn at random is efficient and $X_i = 0$ otherwise, so $\mu$ is the share of efficient cars and ${{\bar{X}}_{n}}$ is the share in a sample of $n$ draws. Each $X_i$ lies in $[0, 1]$, and the draws are made with replacement, so the $X_i$ are IID and [Corollary 3](#cor-hoeffding-two-sided) applies. The code below draws $10{,}000$ samples of each size, computes the proportion of samples whose share misses $\mu$ by at least $\varepsilon= 0.1$, and sets that proportion beside the bound $2e^{-2n\varepsilon^2}$ of [Equation 2](#eq-hoeffding) and the bound $\sigma^2/(n\varepsilon^2)$ that Chebyshev’s inequality gives ([Theorem 5](#thm-chebyshev-sample-mean)).
+> **Example 7 (How loose is Hoeffding’s bound for the share of efficient cars?)** Take the 392 cars in the Auto data described in [Example 4](#exm-clt-auto) as the whole population, and call a car efficient if its fuel economy (`mpg`) is above $25$. Let $X_i = 1$ if the $i$th car drawn at random is efficient and $X_i = 0$ otherwise, so $\mu$ is the share of efficient cars and ${{\bar{X}}_{n}}$ is the share in a sample of $n$ draws. Each $X_i$ lies in $[0, 1]$, and the draws are made with replacement, so the $X_i$ are IID and [Corollary 4](#cor-hoeffding-two-sided) applies. The code below draws $10{,}000$ samples of each size, computes the proportion of samples whose share misses $\mu$ by at least $\varepsilon= 0.1$, and sets that proportion beside the bound $2e^{-2n\varepsilon^2}$ of [Equation 8](#eq-hoeffding) and the bound $\sigma^2/(n\varepsilon^2)$ that Chebyshev’s inequality gives ([Theorem 5](#thm-chebyshev-sample-mean)).
 >
 > ``` downlit
 > mpg <- read.csv("data/auto.csv")$mpg
@@ -673,11 +989,11 @@ Last modified: 2026-12-30 14:55:33 (PST)
 >
 > The simulated proportions lie below both bounds at every sample size, as they should: the bounds apply to the true probabilities these proportions estimate. The share of efficient cars is 0.398. For $n = 50$ and $n = 100$ Chebyshev’s bound is the smaller of the two, but the Hoeffding bound falls exponentially in $n$ while the Chebyshev bound falls only like $1/n$, so at $n = 200$ and $n = 400$ Hoeffding’s is the smaller. At $n = 400$ the Hoeffding bound is 0.00067, against 0.06 for Chebyshev, and 0 of the 10,000 samples missed. Both bounds are loose because they must hold for every distribution of this kind, not only for this one.
 
-# 3 The law of large numbers
+# 4 The law of large numbers
 
 > **NOTE:**
 >
-> **Definition 1 (Convergence in probability)** A sequence of random variables $Y_1, Y_2, \ldots$ **converges in probability** to a constant $c$ [\[12\]](#ref-wikipedia_convergence_of_random_variables) if, for every distance $\varepsilon > 0$, the probability that $Y_n$ lies at least $\varepsilon$ away from $c$ goes to zero as $n$ grows:
+> **Definition 2 (Convergence in probability)** A sequence of random variables $Y_1, Y_2, \ldots$ **converges in probability** to a constant $c$ [\[12\]](#ref-wikipedia_convergence_of_random_variables) if, for every distance $\varepsilon > 0$, the probability that $Y_n$ lies at least $\varepsilon$ away from $c$ goes to zero as $n$ grows:
 >
 > $$\lim_{n \to \infty} {\Pr\mathopen{}\left(\mathopen{}\left|Y_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}} = 0$$
 >
@@ -717,7 +1033,7 @@ Last modified: 2026-12-30 14:55:33 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (The average fuel economy of many randomly drawn cars settles near the population mean)** Take the cars in the Auto data described in [Example 2](#exm-clt-auto) as the whole population. Let $X_i$ be the fuel economy (`mpg`) of the $i$th car drawn [at random](probability-basics.llms.md#def-random-choice), with replacement. The draws are [IID](independence.llms.md#def-iid). By [the population-mean proposition](expectation.llms.md#prp-population-mean-expectation), their population mean $\mu$ is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) `mpg` over all the cars. The code for [Figure 4](#fig-wlln-auto) draws $10{,}000$ cars. It then plots the running average ${{\bar{X}}_{n}}$ of the first $n$ draws against $n$.
+> **Example 8 (The average fuel economy of many randomly drawn cars settles near the population mean)** Take the cars in the Auto data described in [Example 4](#exm-clt-auto) as the whole population. Let $X_i$ be the fuel economy (`mpg`) of the $i$th car drawn [at random](probability-basics.llms.md#def-random-choice), with replacement. The draws are [IID](independence.llms.md#def-iid). By [the population-mean proposition](expectation.llms.md#prp-population-mean-expectation), their population mean $\mu$ is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) `mpg` over all the cars. The code for [Figure 7](#fig-wlln-auto) draws $10{,}000$ cars. It then plots the running average ${{\bar{X}}_{n}}$ of the first $n$ draws against $n$.
 >
 > ``` downlit
 > auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
@@ -743,19 +1059,354 @@ Last modified: 2026-12-30 14:55:33 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A line plot with the number of draws on a logarithmic horizontal axis from 1 to 10,000 and the running average miles per gallon on the vertical axis. The line swings by several miles per gallon over the first few draws, then narrows and stays close to a dashed horizontal line at the population mean, about 23.4.](limit-theorems_files/figure-html/fig-wlln-auto-1.png)](limit-theorems_files/figure-html/fig-wlln-auto-1.png "Figure 4: Running average of the fuel economy of cars drawn at random, with replacement, from the Auto data. The dashed line is the population mean.")
+> > [![A line plot with the number of draws on a logarithmic horizontal axis from 1 to 10,000 and the running average miles per gallon on the vertical axis. The line swings by several miles per gallon over the first few draws, then narrows and stays close to a dashed horizontal line at the population mean, about 23.4.](limit-theorems_files/figure-html/fig-wlln-auto-1.png)](limit-theorems_files/figure-html/fig-wlln-auto-1.png "Figure 7: Running average of the fuel economy of cars drawn at random, with replacement, from the Auto data. The dashed line is the population mean.")
 > >
-> > Figure 4: Running average of the fuel economy of cars drawn at random, with replacement, from the Auto data. The dashed line is the population mean.
+> > Figure 7: Running average of the fuel economy of cars drawn at random, with replacement, from the Auto data. The dashed line is the population mean.
 >
 > The population mean is $\mu=$ 23.45 miles per gallon. Over the first $10$ draws, the running average misses it by as much as 5.45 miles per gallon. From draw $1{,}000$ on, it never misses by more than 0.24.
 
 > **NOTE:**
 >
-> *Remark 1* (The expectation is the long-run average of repeated draws). The [weak law of large numbers](#thm-wlln) gives the [expectation](expectation.llms.md#def-expectation) a second reading. Draw $X_1, X_2, \ldots$ independently from the [distribution](random-variables.llms.md#def-distribution) of $X$, so that they are [IID](independence.llms.md#def-iid) with [population mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. The [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first $n$ draws then [converges in probability](#def-convergence-in-probability) to ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$: for a large $n$, the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the draws is very probably close to ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. So the expectation is the value that the average of many repeated draws settles near.
+> *Remark 2* (The expectation is the long-run average of repeated draws). The [weak law of large numbers](#thm-wlln) gives the [expectation](expectation.llms.md#def-expectation) a second reading. Draw $X_1, X_2, \ldots$ independently from the [distribution](random-variables.llms.md#def-distribution) of $X$, so that they are [IID](independence.llms.md#def-iid) with [population mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. The [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first $n$ draws then [converges in probability](#def-convergence-in-probability) to ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$: for a large $n$, the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the draws is very probably close to ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. So the expectation is the value that the average of many repeated draws settles near.
 >
 > For a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) population, the two readings agree. [The population-mean proposition](expectation.llms.md#prp-population-mean-expectation) shows that ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is the average over the whole population when $X$ is the value of one unit [chosen at random](probability-basics.llms.md#def-random-choice). Units drawn [at random](probability-basics.llms.md#def-random-choice) with replacement are IID, so the average over many draws settles near that population average.
 
-# 4 Further reading
+# 5 Convergence to a constant
+
+> **NOTE:**
+>
+> **Exercise 6 (Deriving convergence in distribution from convergence in probability)**
+>
+> Let $X_1, X_2, \ldots$ be [random variables](random-variables.llms.md#def-random-variable) that [converge in probability](#def-convergence-in-probability) to a constant $c$. Let $X$ have the [point mass](point-masses.llms.md#def-point-mass) at $c$ as its [distribution](random-variables.llms.md#def-distribution).
+>
+> Show that $X_n$ [converges in distribution](#def-convergence-in-distribution) to $X$.
+
+> **NOTE:**
+>
+> *Solution 6*.
+>
+> The [CDF](cumulative-distributions.llms.md#def-cdf) of $X$ is $0$ below $c$ and $1$ from $c$ on, so $c$ is the only number where that CDF is not [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). Take any other number $x$, and let $\varepsilon\stackrel{\text{def}}{=}\mathopen{}\left|x- c\right|\mathclose{}$, which is positive.
+>
+> *Below the constant.* Let $x< c$, so that $x= c- \varepsilon$. If $X_n \le x$, then $X_n$ is at least $\varepsilon$ away from $c$. Therefore:
+>
+> $$\begin{aligned}
+> 0 \le {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}
+> &\le {\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
+> && \text{(the first event is part of the second)} \\
+> &\to 0
+> && \text{(convergence in probability)}
+> \end{aligned}
+> \tag{9}$$
+>
+> *Above the constant.* Let $x> c$, so that $x= c+ \varepsilon$. If $X_n > x$, then $X_n$ is again at least $\varepsilon$ away from $c$. Therefore:
+>
+> $$\begin{aligned}
+> 1 \ge {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}
+> &= 1 - {\Pr\mathopen{}\left(X_n > x\right)\mathclose{}}
+> && \text{(complement rule)} \\
+> &\ge 1 - {\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
+> && \text{(the first event is part of the second)} \\
+> &\to 1
+> && \text{(convergence in probability)}
+> \end{aligned}
+> \tag{10}$$
+>
+> Below and above $c$, ${\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}$ approaches ${\Pr\mathopen{}\left(X\le x\right)\mathclose{}}$, so $X_n \overset{\scriptstyle d}{\longrightarrow}X$.
+
+> **NOTE:**
+>
+> **Theorem 8 (Convergence in probability to a constant implies convergence in distribution to that constant)**
+>
+> If the [random variables](random-variables.llms.md#def-random-variable) $X_1, X_2, \ldots$ [converge in probability](#def-convergence-in-probability) to a constant $c$, then they [converge in distribution](#def-convergence-in-distribution) to a random variable $X$ whose [distribution](random-variables.llms.md#def-distribution) is the [point mass](point-masses.llms.md#def-point-mass) at $c$ [\[1, Theorem 25.3\]](#ref-billingsley1995probability):
+>
+> $$\mathopen{}\left(X_n \overset{\scriptstyle p}{\longrightarrow}c\right)\mathclose{} \implies \mathopen{}\left(X_n \overset{\scriptstyle d}{\longrightarrow}X\right)\mathclose{}
+> \quad \text{if } {\Pr\mathopen{}\left(X= c\right)\mathclose{}} = 1
+> \tag{11}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $x$ be any number other than $c$. Suppose that $\mathopen{}\left|X_n - c\right|\mathclose{} < \mathopen{}\left|x- c\right|\mathclose{}$. Then $X_n$ and $c$ are on the same side of $x$, so $X_n \le x$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $c\le x$. The [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of these two [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) can therefore differ only when $\mathopen{}\left|X_n - c\right|\mathclose{} \ge \mathopen{}\left|x- c\right|\mathclose{}$:
+>
+> $$\begin{aligned}
+> \mathopen{}\left|{\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} - {\Pr\mathopen{}\left(X\le x\right)\mathclose{}}\right|\mathclose{}
+> &= \mathopen{}\left|{\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(c\le x\right)\mathclose{}}\right|\mathclose{}
+> && \text{(point mass at } c\text{)} \\
+> &\le {\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \mathopen{}\left|x- c\right|\mathclose{}\right)\mathclose{}}
+> && \text{(the indicators differ only then)} \\
+> &\to 0
+> && \text{(convergence in probability)}
+> \end{aligned}
+> \tag{12}$$
+>
+> The [CDF](cumulative-distributions.llms.md#def-cdf) of $X$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) every number except $c$, so [Equation 12](#eq-in-probability-in-distribution-gap) is what [Definition 1](#def-convergence-in-distribution) requires.
+
+> **NOTE:**
+>
+> **Example 9 (The CDF of a sample share approaches a single jump at the share of all the cars)**
+>
+> Draw cars from the [Auto data](#exm-clt-auto) as in [Example 5](#exm-clt-in-distribution), and let ${{\bar{X}}_{n}} = S_n / n$ be the share of the first $n$ draws that have eight cylinders. [Theorem 7](#thm-wlln) says that ${{\bar{X}}_{n}}$ [converges in probability](#def-convergence-in-probability) to the share $\pi$ of all the cars in the data. Then [Theorem 8](#thm-in-probability-in-distribution) says that ${{\bar{X}}_{n}}$ [converges in distribution](#def-convergence-in-distribution) to the [point mass](point-masses.llms.md#def-point-mass) at $\pi$.
+>
+> Since $S_n \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$, the code can calculate each [CDF](cumulative-distributions.llms.md#def-cdf) exactly:
+>
+> $${\Pr\mathopen{}\left({{\bar{X}}_{n}} \le x\right)\mathclose{}} = {\Pr\mathopen{}\left(S_n \le nx\right)\mathclose{}}
+> \tag{13}$$
+>
+> Show code
+>
+> ``` downlit
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+> eight_share <- mean(auto$cylinders == 8)
+> sizes <- c(10, 100, 1000)
+>
+> # one flat piece of each staircase per count; before the first count it is 0
+> share_pieces <-
+>   tibble::tibble(draws = sizes) |>
+>   dplyr::reframe(
+>     .by = draws,
+>     count = -1:draws,
+>     dot_size = dplyr::if_else(draws == 10, 1.5, 0.6),
+>     cdf = pbinom(count, draws, eight_share),
+>     from = dplyr::if_else(count < 0, -Inf, count / draws),
+>     to = dplyr::if_else(count == draws, Inf, (count + 1) / draws)
+>   ) |>
+>   dplyr::mutate(n = factor(draws, levels = sizes))
+> closed_ends <- dplyr::filter(share_pieces, draws < 1000, count >= 0)
+> open_ends <- dplyr::filter(share_pieces, draws < 1000, count < draws)
+> share_limits <- c(0, 0.7)
+> share_label <- "Share of draws with eight cylinders (x)"
+> cdf_label <- "Cumulative probability"
+>
+> share_plot <-
+>   share_pieces |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(
+>     y = cdf,
+>     colour = n
+>   ) +
+>   ggplot2::geom_vline(
+>     xintercept = eight_share,
+>     linetype = "dashed"
+>   ) +
+>   ggplot2::geom_segment(
+>     ggplot2::aes(
+>       x = from,
+>       xend = to,
+>       yend = cdf
+>     )
+>   ) +
+>   ggplot2::geom_point(
+>     data = closed_ends,
+>     ggplot2::aes(
+>       x = from,
+>       size = dot_size
+>     )
+>   ) +
+>   ggplot2::geom_point(
+>     data = open_ends,
+>     ggplot2::aes(
+>       x = to,
+>       size = dot_size
+>     ),
+>     shape = 21,
+>     stroke = 0.3,
+>     fill = "white"
+>   ) +
+>   ggplot2::scale_colour_viridis_d(end = 0.85) +
+>   ggplot2::scale_size_identity() +
+>   ggplot2::coord_cartesian(xlim = share_limits) +
+>   ggplot2::labs(
+>     x = share_label,
+>     y = cdf_label
+>   ) +
+>   ggplot2::theme(legend.position = "bottom")
+>
+> print(share_plot)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Three sets of flat steps that rise past height one half near a dashed vertical line at 0.26. The steps for 10 draws are wide, from about 0.05 at x equal to 0 to almost 1 at x equal to 0.6. The steps for 1000 draws go from near 0 to near 1 within about 0.05 on each side of the line.](limit-theorems_files/figure-html/fig-in-probability-in-distribution-1.png)](limit-theorems_files/figure-html/fig-in-probability-in-distribution-1.png "Figure 8: CDFs of the share of eight-cylinder cars in n draws, with the share of all the cars dashed. At each jump, the closed dot is the value of the CDF; the dots are too close to draw for n = 1000")
+> >
+> > Figure 8: CDFs of the share of eight-cylinder cars in n draws, with the share of all the cars dashed. At each jump, the closed dot is the value of the CDF; the dots are too close to draw for n = 1000
+>
+> At $n = 1000$, the CDF in [Figure 8](#fig-in-probability-in-distribution) is already 0.0001 at $\pi- 0.05$ and 0.9998 at $\pi+ 0.05$. At $\pi$ itself it is 0.49, far from the value $1$ of the point mass there. [Definition 1](#def-convergence-in-distribution) does not use that number, because the CDF of the point mass jumps there.
+
+> **NOTE:**
+>
+> **Exercise 7 (Deriving convergence in probability from convergence in distribution)**
+>
+> Let $X$ have the [point mass](point-masses.llms.md#def-point-mass) at a constant $c$ as its [distribution](random-variables.llms.md#def-distribution). Let $X_1, X_2, \ldots$ be [random variables](random-variables.llms.md#def-random-variable) that [converge in distribution](#def-convergence-in-distribution) to $X$.
+>
+> Show that $X_n$ [converges in probability](#def-convergence-in-probability) to $c$.
+
+> **NOTE:**
+>
+> *Solution 7*.
+>
+> Let $\varepsilon> 0$. If $X_n$ is at least $\varepsilon$ away from $c$, then $X_n \le c- \varepsilon$ or $X_n > c+ \frac{\varepsilon}{2}$. Therefore:
+>
+> $$\begin{aligned}
+> &{\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}} \\
+> &\;\le {\Pr\mathopen{}\left(X_n \le c- \varepsilon\right)\mathclose{}} + {\Pr\mathopen{}\left(X_n > c+ \tfrac{\varepsilon}{2}\right)\mathclose{}}
+> && \text{(union bound)} \\
+> &\;= {\Pr\mathopen{}\left(X_n \le c- \varepsilon\right)\mathclose{}} + 1 - {\Pr\mathopen{}\left(X_n \le c+ \tfrac{\varepsilon}{2}\right)\mathclose{}}
+> && \text{(complement rule)}
+> \end{aligned}
+> \tag{14}$$
+>
+> The [CDF](cumulative-distributions.llms.md#def-cdf) of $X$ is $0$ at $c- \varepsilon$ and $1$ at $c+ \frac{\varepsilon}{2}$. It is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) both numbers, because its only jump is at $c$. So [convergence in distribution](#def-convergence-in-distribution) gives the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) of each term:
+>
+> $$\begin{aligned}
+> &{\Pr\mathopen{}\left(X_n \le c- \varepsilon\right)\mathclose{}} + 1 - {\Pr\mathopen{}\left(X_n \le c+ \tfrac{\varepsilon}{2}\right)\mathclose{}} \\
+> &\;\to 0 + 1 - 1
+> && \text{(limit of each term)} \\
+> &\;= 0
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{15}$$
+>
+> The [probability](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}$ is never negative, so it approaches $0$ too. The number $\varepsilon> 0$ was arbitrary, so $X_n \overset{\scriptstyle p}{\longrightarrow}c$.
+
+> **NOTE:**
+>
+> **Theorem 9 (Convergence in distribution to a constant implies convergence in probability to that constant)**
+>
+> If the [random variables](random-variables.llms.md#def-random-variable) $X_1, X_2, \ldots$ [converge in distribution](#def-convergence-in-distribution) to a random variable $X$ whose [distribution](random-variables.llms.md#def-distribution) is the [point mass](point-masses.llms.md#def-point-mass) at a constant $c$, then they [converge in probability](#def-convergence-in-probability) to $c$ [\[1, Theorem 25.3\]](#ref-billingsley1995probability):
+>
+> $$\mathopen{}\left(X_n \overset{\scriptstyle d}{\longrightarrow}X\right)\mathclose{} \implies \mathopen{}\left(X_n \overset{\scriptstyle p}{\longrightarrow}c\right)\mathclose{}
+> \quad \text{if } {\Pr\mathopen{}\left(X= c\right)\mathclose{}} = 1
+> \tag{16}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\varepsilon> 0$. The [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $(c- \varepsilon, c+ \varepsilon)$ holds the numbers that are less than $\varepsilon$ away from $c$. It contains the smaller interval $(c- \varepsilon, c+ \frac{\varepsilon}{2}]$. Therefore:
+>
+> $$\begin{aligned}
+> 1 &\ge {\Pr\mathopen{}\left(X_n \in (c- \varepsilon, c+ \varepsilon)\right)\mathclose{}}
+> && \text{(a probability is at most 1)} \\
+> &\ge {\Pr\mathopen{}\left(X_n \in \left(c- \varepsilon, c+ \tfrac{\varepsilon}{2}\right]\right)\mathclose{}}
+> && \text{(a smaller interval)} \\
+> &= {\Pr\mathopen{}\left(X_n \le c+ \tfrac{\varepsilon}{2}\right)\mathclose{}} - {\Pr\mathopen{}\left(X_n \le c- \varepsilon\right)\mathclose{}}
+> && \text{(additivity)} \\
+> &\to 1 - 0
+> && \text{(convergence in distribution)}
+> \end{aligned}
+> \tag{17}$$
+>
+> The [CDF](cumulative-distributions.llms.md#def-cdf) of $X$ is $0$ below $c$ and $1$ from $c$ on, so its values at the two ends of the smaller interval are $0$ and $1$. It is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) both ends, because its only jump is at $c$. So the [probability](probability-basics.llms.md#def-probability) that $X_n$ is less than $\varepsilon$ away from $c$ approaches $1$. The [complement rule](probability-basics.llms.md#cor-p-neg0) then says that ${\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}$ approaches $0$.
+
+> **NOTE:**
+>
+> **Example 10 (The smallest of many uniform random numbers converges in probability to 0)**
+>
+> Let $U_1, U_2, \ldots$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable) with the [uniform distribution](random-variables.llms.md#def-uniform) $\text{Uniform}(0, 1)$. Let $X_n$ be the [smallest](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of $U_1, \ldots, U_n$. The smallest is greater than $x$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) all $n$ of them are. So for $x\in \mathopen{}\left[0, 1\right]\mathclose{}$:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}
+> &= 1 - {\Pr\mathopen{}\left(U_1 > x, \ldots, U_n > x\right)\mathclose{}}
+> && \text{(complement rule)} \\
+> &= 1 - \prod_{i=1}^n{{\Pr\mathopen{}\left(U_i > x\right)\mathclose{}}}
+> && \text{(independence)} \\
+> &= 1 - (1 - x)^n
+> && \text{(uniform distribution)}
+> \end{aligned}
+> \tag{18}$$
+>
+> If $x\in (0, 1]$, then $(1 - x)^n$ approaches $0$, so ${\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}$ approaches $1$. If $x> 1$, then ${\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} = 1$, and if $x< 0$, then ${\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} = 0$. So at every number except $0$, the [CDF](cumulative-distributions.llms.md#def-cdf) of $X_n$ approaches the CDF of the [point mass](point-masses.llms.md#def-point-mass) at $0$ ([Figure 9](#fig-in-distribution-in-probability)). Therefore $X_n$ [converges in distribution](#def-convergence-in-distribution) to that point mass, and [Theorem 9](#thm-in-distribution-in-probability) gives $X_n \overset{\scriptstyle p}{\longrightarrow}0$.
+>
+> Show code
+>
+> ``` downlit
+> sizes <- c(1, 5, 50)
+> minimum_cdfs <-
+>   tidyr::expand_grid(
+>     n = sizes,
+>     step = 0:500
+>   ) |>
+>   dplyr::mutate(
+>     x = step / 500,
+>     cdf = 1 - (1 - x)^n,
+>     n = factor(n, levels = sizes)
+>   )
+> jump_cdf <- tibble::tribble(
+>   ~from, ~to, ~cdf,
+>   -0.2, 0, 0,
+>   0, 1, 1
+> )
+> jump_ends <- tibble::tribble(
+>   ~x, ~cdf, ~included,
+>   0, 0, "no",
+>   0, 1, "yes"
+> )
+> dot_shapes <- c(
+>   no = 21,
+>   yes = 16
+> )
+> x_label <- "Value (x)"
+> cdf_label <- "Cumulative probability"
+>
+> minimum_plot <-
+>   minimum_cdfs |>
+>   ggplot2::ggplot() +
+>   ggplot2::geom_line(
+>     ggplot2::aes(
+>       x = x,
+>       y = cdf,
+>       colour = n
+>     )
+>   ) +
+>   ggplot2::geom_segment(
+>     data = jump_cdf,
+>     ggplot2::aes(
+>       x = from,
+>       xend = to,
+>       y = cdf,
+>       yend = cdf
+>     ),
+>     linetype = "dashed"
+>   ) +
+>   ggplot2::geom_point(
+>     data = jump_ends,
+>     ggplot2::aes(
+>       x = x,
+>       y = cdf,
+>       shape = included
+>     ),
+>     size = 3,
+>     fill = "white",
+>     show.legend = FALSE
+>   ) +
+>   ggplot2::scale_shape_manual(values = dot_shapes) +
+>   ggplot2::scale_colour_viridis_d(end = 0.85) +
+>   ggplot2::labs(
+>     x = x_label,
+>     y = cdf_label
+>   ) +
+>   ggplot2::theme(legend.position = "bottom")
+>
+> print(minimum_plot)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Three curves rise from 0 at x equal to 0 to 1 at x equal to 1. The curve for n equal to 1 is a straight line. The curves for 5 and 50 bend toward the top left corner, and the one for 50 is almost at 1 by x equal to 0.1. The dashed CDF of the point mass jumps at 0, from an open dot at 0 to a closed dot at 1.](limit-theorems_files/figure-html/fig-in-distribution-in-probability-1.png)](limit-theorems_files/figure-html/fig-in-distribution-in-probability-1.png "Figure 9: CDFs of the smallest of n uniform random numbers, with the CDF of the point mass at 0 dashed. The closed dot is the value of the dashed CDF at 0")
+> >
+> > Figure 9: CDFs of the smallest of n uniform random numbers, with the CDF of the point mass at 0 dashed. The closed dot is the value of the dashed CDF at 0
+
+> **NOTE:**
+>
+> **Example 11 (Coin flips converge in distribution but not in probability)**
+>
+> [Theorem 9](#thm-in-distribution-in-probability) applies only when $X$ has a [point mass](point-masses.llms.md#def-point-mass) as its [distribution](random-variables.llms.md#def-distribution). Let $X_1, X_2, \ldots$ be [independent](independence.llms.md#def-indpt) flips of a fair coin, with $1$ for heads and $0$ for tails. This example is adapted from Billingsley [\[1, p. 331\]](#ref-billingsley1995probability). Every flip has the same [CDF](cumulative-distributions.llms.md#def-cdf), so ${\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} = {\Pr\mathopen{}\left(X_1 \le x\right)\mathclose{}}$ for every $n$ and every $x$. Therefore $X_n \overset{\scriptstyle d}{\longrightarrow}X_1$.
+>
+> But the flips do not [converge in probability](#def-convergence-in-probability) to any constant $c$. The numbers $0$ and $1$ differ by $1$, so at least one of them is at least $\frac{1}{2}$ away from $c$. Each flip lands on that number with [probability](probability-basics.llms.md#def-probability) $\frac{1}{2}$, so for every $n$:
+>
+> $${\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \tfrac{1}{2}\right)\mathclose{}} \ge \tfrac{1}{2}
+> \tag{19}$$
+>
+> This probability does not approach $0$.
+
+# 6 Further reading
 
 > **TIP:**
 >
@@ -767,17 +1418,18 @@ Last modified: 2026-12-30 14:55:33 (PST)
 
 # Definitions on this page
 
-- [Definition 1 (Convergence in probability)](#def-convergence-in-probability)
+- [Definition 1 (Convergence in distribution, convergence in law)](#def-convergence-in-distribution)
+- [Definition 2 (Convergence in probability)](#def-convergence-in-probability)
 
 # References
 
 \[1\]
 
-Wikipedia contributors, “Central limit theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Central_limit_theorem>
+P. Billingsley, *Probability and measure*, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.
 
 \[2\]
 
-P. Billingsley, *Probability and measure*, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.
+Wikipedia contributors, “Central limit theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Central_limit_theorem>
 
 \[3\]
 
