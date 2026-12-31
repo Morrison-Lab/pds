@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 10:48:17 (PST)
+Last modified: 2026-12-31 11:10:57 (PST)
 
 # 1 Survival functions
 
@@ -262,104 +262,181 @@ Last modified: 2026-12-31 10:48:17 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Hazard function (hazard rate, hazard rate function))** The **hazard function** (also called the **hazard rate** or **hazard rate function**) of a continuous random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$, typically denoted ${\mathbb{h}}(t)$ or $\lambda(t)$, is the limit of the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ falls in an interval starting at $t$, given $T \ge t$, divided by the width of that interval, as that width shrinks to 0 [\[3\]](#ref-wikipedia_failure_rate):
+> **Definition 2 (Hazard function (hazard rate, hazard rate function))**
 >
-> $${\mathbb{h}}(t) \stackrel{\text{def}}{=}\lim_{\Delta\downarrow 0} \frac{\Pr(t \le T < t + \Delta\mid T \ge t)}{\Delta}$$
+> The **hazard function** (also called the **hazard rate** or **hazard rate function**) of a continuous random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$, typically denoted ${\mathbb{h}}(t)$ or $\lambda(t)$, is the limit of the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ falls in an interval starting at $t$, given $T \ge t$, divided by the width of that interval, as that width shrinks to 0 [\[3\]](#ref-wikipedia_failure_rate):
+>
+> $${\mathbb{h}}(t) \stackrel{\text{def}}{=}\lim_{\Delta\downarrow 0} \frac{{{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid T \ge t\right)\mathclose{}}}}{\Delta}
+> \tag{8}$$
 
 > **NOTE:**
 >
-> *Remark*. Sources differ on the symbol: $\mathbb{h}(t)$ appears in Dobson and Barnett [\[4\]](#ref-dobson4e), Vittinghoff et al. [\[5\]](#ref-vittinghoff2e), Klein and Moeschberger [\[6\]](#ref-klein2003survival), and Kleinbaum and Klein [\[7\]](#ref-kleinbaum2012survival), while $\lambda(t)$ appears in Rothman et al. [\[8\]](#ref-me4) and Kalbfleisch and Prentice [\[9\]](#ref-kalbfleisch2011statistical).
+> *Remark*.
 >
-> If $T$ is the time at which an event occurs, then ${\mathbb{h}}(t)$ is a rate, not a probability: for a small interval width $\Delta> 0$, ${\mathbb{h}}(t) \cdot\Delta$ is approximately the probability that the event occurs in $[t, t + \Delta)$, given that it has not occurred before $t$. Many sources write the hazard as ${\mathbb{h}}(t) = \mathbb{p}(T = t \mid T \ge t)$, reading it as the density of $T$ at $t$, conditional on the event $T \ge t$; that notation abbreviates the limit in [Definition 2](#def-hazard). For a discrete $T$, the analogous quantity is the [discrete-time hazard](#def-discrete-hazard).
+> Sources differ on the symbol: $\mathbb{h}(t)$ appears in Dobson and Barnett [\[4\]](#ref-dobson4e), Vittinghoff et al. [\[5\]](#ref-vittinghoff2e), Klein and Moeschberger [\[6\]](#ref-klein2003survival), and Kleinbaum and Klein [\[7\]](#ref-kleinbaum2012survival), while $\lambda(t)$ appears in Rothman et al. [\[8\]](#ref-me4) and Kalbfleisch and Prentice [\[9\]](#ref-kalbfleisch2011statistical).
+>
+> If $T$ is the time at which an event occurs, then ${\mathbb{h}}(t)$ is a rate, not a probability: for a small interval width $\Delta> 0$, ${\mathbb{h}}(t) \cdot\Delta$ is approximately the probability that the event occurs in $[t, t + \Delta)$, given that it has not occurred before $t$. Many sources write the [hazard](#def-hazard) as ${\mathbb{h}}(t) = {{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}}$, reading it as the [density](random-variables.llms.md#def-pdf) of $T$ at $t$ divided by $\Pr(T \ge t)$. That notation abbreviates the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) in [Definition 2](#def-hazard). For a discrete $T$, the analogous quantity is the [discrete-time hazard](#def-discrete-hazard).
 >
 > The name “hazard” carries a connotation that the event is undesirable — death, relapse, equipment failure, and so on. When the event in question is neutral or desirable (recovery, conception, graduation, response to treatment), the same quantity ${\mathbb{h}}(t)$ is often called the **event incidence rate** instead. This terminology parallels the convention that conditional probabilities of undesirable events are called **risks**, while the same conditional probabilities for neutral or desirable events are simply called **probabilities**. The math is identical; only the name changes with the valence of the event.
 
 > **NOTE:**
 >
-> **Example 3 (A hazard greater than 1)** A hazard can exceed 1, just as a density can ([Example: Normal densities at their centers](random-variables.llms.md#exm-normal)). Let $T$ be [exponential](random-variables.llms.md#def-exponential) with rate ${\lambda}= 2$, so $\mathbb{S}(t) = \text{e}^{-2t}$ for $t \ge 0$ ([Example 1](#exm-exp-survfn)). Since $T$ is continuous, $\Pr(T = s) = 0$ for every $s$, so
+> **Example 3 (A hazard greater than 1)**
+>
+> A [hazard](#def-hazard) can exceed $1$, just as a [density](random-variables.llms.md#def-pdf) can ([Example: Normal densities at their centers](random-variables.llms.md#exm-normal)). Let $T$ be [exponential](random-variables.llms.md#def-exponential) with rate ${\lambda}= 2$, so $\mathbb{S}(t) = \text{e}^{-2t}$ for $t \ge 0$ ([Example 1](#exm-exp-survfn)). $T$ is [continuous](random-variables.llms.md#def-continuous-rv), so $\Pr(T \ge t) = \Pr(T > t) = \mathbb{S}(t)$.
+>
+> For $t \ge 0$ and $\Delta> 0$, $T$ is in $[t, t + \Delta)$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $T \ge t$ but not $T \ge t + \Delta$. So the [conditional probability](probability-basics.llms.md#def-conditional-prob) in the hazard is:
 >
 > $$\begin{aligned}
-> \Pr(T \ge s) &= \Pr(T > s) \\
-> &= \mathbb{S}(s).
-> \end{aligned}$$
->
-> For $t \ge 0$ and $\Delta> 0$, $\{T \ge t\}$ is the disjoint union of $\{t \le T < t + \Delta\}$ and $\{T \ge t + \Delta\}$, so:
->
-> $$\begin{aligned}
-> \Pr(t \le T < t + \Delta\mid T \ge t)
-> &= \frac{\Pr(\{t \le T < t + \Delta\} \cap \{T \ge t\})}{\Pr(T \ge t)}
-> && \text{(definition of conditional probability)} \\
-> &= \frac{\Pr(t \le T < t + \Delta)}{\Pr(T \ge t)}
-> && \text{(subset property)} \\
-> &= \frac{\Pr(T \ge t) - \Pr(T \ge t + \Delta)}{\Pr(T \ge t)}
-> && \text{(additivity)} \\
-> &= \frac{\mathbb{S}(t) - \mathbb{S}(t + \Delta)}{\mathbb{S}(t)}
-> && \text{(} \Pr(T \ge s) = \mathbb{S}(s) \text{)} \\
-> &= \frac{\text{e}^{-2t} - \text{e}^{-2(t + \Delta)}}{\text{e}^{-2t}}
-> && \text{(exponential survival function)} \\
-> &= 1 - \text{e}^{-2\Delta}
+> &{{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid T \ge t\right)\mathclose{}}}
+> \\&= \frac{\Pr(T \in [t, t + \Delta),\, T \ge t)}{\Pr(T \ge t)}
+> && \text{(conditional probability)}
+> \\&= \frac{\Pr(T \in [t, t + \Delta))}{\Pr(T \ge t)}
+> && \text{(subset)}
+> \\&= \frac{\Pr(T \ge t) - \Pr(T \ge t + \Delta)}{\Pr(T \ge t)}
+> && \text{(additivity)}
+> \\&= \frac{\mathbb{S}(t) - \mathbb{S}(t + \Delta)}{\mathbb{S}(t)}
+> && \text{(} T \text{ is continuous)}
+> \\&= \frac{\text{e}^{-2t} - \text{e}^{-2(t + \Delta)}}{\text{e}^{-2t}}
+> && \text{(survival function)}
+> \\&= 1 - \text{e}^{-2\Delta}
 > && \text{(divide by } \text{e}^{-2t} \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{9}$$
 >
-> The [subset property](probability-basics.llms.md#thm-prob-subset) applies because $\{t \le T < t + \Delta\} \subseteq \{T \ge t\}$. Then:
+> The hazard is the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of this [probability](probability-basics.llms.md#def-probability) divided by $\Delta$:
 >
 > $$\begin{aligned}
 > {\mathbb{h}}(t)
 > &= \lim_{\Delta\downarrow 0} \frac{1 - \text{e}^{-2\Delta}}{\Delta}
-> && \text{(definition of the hazard function)} \\
-> &= \left.{\frac{\partial}{\partial \Delta} \mathopen{}\left(1 - \text{e}^{-2\Delta}\right)\mathclose{}}\right|_{\Delta= 0}
-> && \text{(definition of the derivative; } 1 - \text{e}^{0} = 0 \text{)} \\
-> &= 2\text{e}^{0}
-> && \text{(chain rule)} \\
-> &= 2
+> && \text{(}\href{#eq-hazard-exceeds-one-conditional}{\text{Equation~9}}\text{)}
+> \\&= \left.{\frac{\partial}{\partial \Delta} \mathopen{}\left(1 - \text{e}^{-2\Delta}\right)\mathclose{}}\right|_{\Delta= 0}
+> && \text{(derivative at } 0 \text{)}
+> \\&= 2\text{e}^{0}
+> && \text{(chain rule)}
+> \\&= 2
 > && \text{(} \text{e}^{0} = 1 \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{10}$$
 >
-> So ${\mathbb{h}}(t) = 2 > 1$ at every $t \ge 0$: a hazard is a rate, not a probability.
+> So the hazard is $2$ at every $t \ge 0$: a hazard is a rate, not a probability. [Figure 3](#fig-hazard-exceeds-one) draws this hazard beside the density of $T$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > curve_types <- c(
+> >   Density = "dotted",
+> >   Hazard = "solid"
+> > )
+> > exponential_rate <- 2
+> > times <- seq(0, 3, by = 0.02)
+> > densities <- dexp(times, rate = exponential_rate)
+> > exponential_curves <- tibble::tibble(
+> >   `Time (t)` = times,
+> >   Hazard = exponential_rate,
+> >   Density = densities
+> > )
+> > exponential_curves |>
+> >   tidyr::pivot_longer(
+> >     cols = !`Time (t)`,
+> >     names_to = "Curve",
+> >     values_to = "Value"
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `Time (t)`,
+> >     y = Value,
+> >     linetype = Curve
+> >   ) +
+> >   ggplot2::geom_hline(
+> >     yintercept = 1,
+> >     linetype = "dashed",
+> >     color = "gray50"
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::scale_linetype_manual(
+> >     values = curve_types
+> >   ) +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Graph of the hazard and the density against time from 0 to 3. The hazard is a flat solid line at 2. The density is a dotted curve that starts at 2 and falls toward 0. A dashed line marks the value 1, which the hazard is always above.](survival-hazard_files/figure-html/unnamed-chunk-8-1.png)](survival-hazard_files/figure-html/unnamed-chunk-8-1.png "Figure 3: Hazard and density of an exponential time with {\lambda}= 2. The dashed gray line marks the value 1.")
+> >
+> > Figure 3: [Hazard](#def-hazard) and [density](random-variables.llms.md#def-pdf) of an [exponential](random-variables.llms.md#def-exponential) time with ${\lambda}= 2$. The dashed gray line marks the value $1$.
 
 > **NOTE:**
 >
-> **Definition 3 (Discrete-time hazard)** The **discrete-time hazard** of a [discrete](random-variables.llms.md#def-discrete-rv) random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$ is the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ equals $t$, given $T \ge t$:
+> **Definition 3 (Discrete-time hazard)**
 >
-> $$\Pr(T = t \mid T \ge t)$$
+> The **discrete-time hazard** of a [discrete random variable](random-variables.llms.md#def-discrete-rv) $T$ at a value $t$ with $\Pr(T \ge t) > 0$ is the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $T$ equals $t$, given $T \ge t$:
+>
+> $${{\Pr\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}}
+> \tag{11}$$
 
 > **NOTE:**
 >
-> **Example 4 (Rolling until the first six)** Roll a fair die repeatedly, and let $T$ be the number of the roll that first shows a six. Then $T \ge t$ exactly when the first $t - 1$ rolls are not sixes, which has probability $(5/6)^{t-1}$, and $T = t$ when, in addition, roll $t$ is a six. So, for each $t = 1, 2, \ldots$:
+> **Example 4 (Rolling until the first six)**
+>
+> Roll a fair die repeatedly, and let $T$ be the number of the roll that first shows a six.
+>
+> Choose a roll number $t$. The first $t$ rolls have $6^t$ equally likely [outcomes](probability-basics.llms.md#def-experiment-outcome):
+>
+> - $T \ge t$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) none of the first $t - 1$ rolls is a six, which holds for $5^{t-1} \cdot 6$ of the outcomes.
+> - $T = t$ exactly when, in addition, roll $t$ is a six, which holds for $5^{t-1}$ of the outcomes.
+>
+> So the [discrete-time hazard](#def-discrete-hazard) at each $t = 1, 2, \ldots$ is:
 >
 > $$\begin{aligned}
-> \Pr(T = t \mid T \ge t)
+> {{\Pr\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}}
 > &= \frac{\Pr(T = t,\, T \ge t)}{\Pr(T \ge t)}
-> && \text{(definition of conditional probability)} \\
-> &= \frac{\Pr(T = t)}{\Pr(T \ge t)}
-> && \text{(} T = t \text{ implies } T \ge t \text{)} \\
-> &= \frac{(5/6)^{t-1} \cdot(1/6)}{(5/6)^{t-1}}
-> && \text{(rolls are independent)} \\
-> &= \frac{1}{6}
+> && \text{(conditional probability)}
+> \\&= \frac{\Pr(T = t)}{\Pr(T \ge t)}
+> && \text{(if } T = t \text{, then } T \ge t \text{)}
+> \\&= \frac{5^{t-1} / 6^t}{\mathopen{}\left(5^{t-1} \cdot 6\right)\mathclose{} / 6^t}
+> && \text{(count the outcomes)}
+> \\&= \frac{1}{6}
 > && \text{(cancel)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{12}$$
 >
 > The discrete-time hazard is the same at every roll: having gone without a six so far does not change the chance of a six on the next roll.
 
 > **NOTE:**
 >
-> **Corollary 1 (A discrete-time hazard lies in** ${[0, 1]}$) The [discrete-time hazard](#def-discrete-hazard) of a discrete random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$ satisfies:
+> **Corollary 1 (A discrete-time hazard lies in** ${[0, 1]}$)
 >
-> $$0 \le \Pr(T = t \mid T \ge t) \le 1$$
+> Let $T$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv), and let $t$ be a value for which $\Pr(T \ge t)$ is positive. Then the [discrete-time hazard](#def-discrete-hazard) of $T$ at $t$ is a number from $0$ to $1$:
+>
+> $${{\Pr\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}} \in [0, 1]
+> \tag{13}$$
 
 > **NOTE:**
 >
-> *Proof*. $\{T \ge t\}$ is the disjoint union of $\{T = t\}$ and $\{T > t\}$, so, by additivity, $\Pr(T \ge t) = \Pr(T = t) + \Pr(T > t) \ge \Pr(T = t)$. Since $\{T = t\} \subseteq \{T \ge t\}$:
+> *Proof*. The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{T = t\right\}\mathclose{}}$ is a [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) the event ${\mathopen{}\left\{T \ge t\right\}\mathclose{}}$, so:
 >
 > $$\begin{aligned}
-> \Pr(T = t \mid T \ge t)
-> &= \frac{\Pr(\{T = t\} \cap \{T \ge t\})}{\Pr(T \ge t)}
-> && \text{(definition of conditional probability)} \\
-> &= \frac{\Pr(T = t)}{\Pr(T \ge t)}
-> && \text{(subset property)}
-> \end{aligned}$$
+> {{\Pr\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}}
+> &= \frac{\Pr(T = t,\, T \ge t)}{\Pr(T \ge t)}
+> && \text{(conditional probability)}
+> \\&= \frac{\Pr(T = t)}{\Pr(T \ge t)}
+> && \text{(subset)}
+> \end{aligned}
+> \tag{14}$$
 >
-> The numerator is non-negative and at most the positive denominator, so the ratio lies in $[0, 1]$.
+> The [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) is not negative. It is at most the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator), as [Corollary: Probability measures are finitely additive](probability-basics.llms.md#cor-probability-finitely-additive) shows:
+>
+> $$\begin{aligned}
+> \Pr(T \ge t)
+> &= \Pr(T = t) + \Pr(T > t)
+> && \text{(additivity)}
+> \\&\ge \Pr(T = t)
+> && \text{(} \Pr(T > t) \ge 0 \text{)}
+> \end{aligned}
+> \tag{15}$$
+>
+> So the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is from $0$ to $1$.
 
 > **NOTE:**
 >
@@ -367,21 +444,21 @@ Last modified: 2026-12-31 10:48:17 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (A hazard is non-negative)** If ${\mathbb{h}}(t)$ is the [hazard function](#def-hazard) of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $T$ at a value $t$ with $\Pr(T \ge t) > 0$, then:
+> **Theorem 2 (A hazard is non-negative)**
 >
-> $${\mathbb{h}}(t) \ge 0$$
+> Let $T$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv), and let $t$ be a value for which $\Pr(T \ge t)$ is positive. If $T$ has a [hazard](#def-hazard) at $t$, then this hazard is non-negative:
+>
+> $${\mathbb{h}}(t) \ge 0
+> \tag{16}$$
 
 > **NOTE:**
 >
-> *Proof*. For each $\Delta> 0$, the quantity that defines the hazard is non-negative:
+> *Proof*. A [conditional probability](probability-basics.llms.md#def-conditional-prob) is never negative. So for each $\Delta> 0$:
 >
-> $$\begin{aligned}
-> \frac{\Pr(t \le T < t + \Delta\mid T \ge t)}{\Delta}
-> &\ge 0
-> && \text{(a conditional probability is non-negative, and } \Delta> 0 \text{)}
-> \end{aligned}$$
+> $$\frac{{{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid T \ge t\right)\mathclose{}}}}{\Delta} \ge 0
+> \tag{17}$$
 >
-> A [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of non-negative values is non-negative, so ${\mathbb{h}}(t) \ge 0$.
+> The [hazard](#def-hazard) is the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of these [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) as $\Delta\downarrow 0$, and a limit of non-negative values is non-negative.
 
 > **NOTE:**
 >
@@ -393,39 +470,46 @@ Last modified: 2026-12-31 10:48:17 (PST)
 >
 > Let $T$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf) $\mathbb{f}$ and [survival function](#def-surv-fn) $\mathbb{S}$. Let $t$ be a value at which $\mathbb{f}$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and $\mathbb{S}$ is positive. The [hazard](#def-hazard) at $t$ equals the density divided by the survival function:
 >
-> $${\mathbb{h}}(t) = \frac{\mathbb{f}(t)}{\mathbb{S}(t)} \tag{8}$$
+> $${\mathbb{h}}(t) = \frac{\mathbb{f}(t)}{\mathbb{S}(t)} \tag{18}$$
 
 > **NOTE:**
 >
-> *Proof*. The proof uses three facts. First, for $\Delta> 0$ the event $\{t \le T < t + \Delta\}$ is a subset of the event $\{T \ge t\}$, so intersecting them leaves $\{t \le T < t + \Delta\}$ (the [subset property](probability-basics.llms.md#thm-prob-subset)). Second, $\Pr(T = t) = 0$ for a continuous $T$, so
+> *Proof*. The proof uses three facts. First, for $\Delta> 0$ the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{T \in [t, t + \Delta)\right\}\mathclose{}}$ is a [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) the event ${\mathopen{}\left\{T \ge t\right\}\mathclose{}}$, so the two events [occur together with the probability](probability-basics.llms.md#thm-prob-subset) of ${\mathopen{}\left\{T \in [t, t + \Delta)\right\}\mathclose{}}$. Second, $\Pr(T = t) = 0$ for a [continuous](random-variables.llms.md#def-continuous-rv) $T$, so $\Pr(T \ge t)$ equals the [survival function](#def-surv-fn), which is positive at $t$ by assumption:
 >
 > $$\begin{aligned}
-> \Pr(T \ge t) &= \Pr(T > t) \\
-> &= \mathbb{S}(t),
-> \end{aligned}$$
+> \Pr(T \ge t)
+> &= \Pr(T > t) + \Pr(T = t)
+> && \text{(additivity)}
+> \\&= \mathbb{S}(t) + 0
+> && \text{(survival function; } T \text{ is continuous)}
+> \\&= \mathbb{S}(t)
+> && \text{(add)}
+> \end{aligned}
+> \tag{19}$$
 >
-> which is positive. Third, $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) $t$, so [the density there is a limit of interval probabilities](cumulative-distributions.llms.md#thm-density-limit):
+> Third, $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) $t$, so [the density there is a limit of interval probabilities](cumulative-distributions.llms.md#thm-density-limit):
 >
-> $$\mathbb{f}(t) = \lim_{\Delta\downarrow 0} \frac{\Pr(t \le T < t + \Delta)}{\Delta} \tag{9}$$
+> $$\mathbb{f}(t) = \lim_{\Delta\downarrow 0} \frac{\Pr(T \in [t, t + \Delta))}{\Delta}
+> \tag{20}$$
 >
 > Then:
 >
 > $$\begin{aligned}
-> {\mathbb{h}}(t)
-> &\stackrel{\text{def}}{=}\lim_{\Delta\downarrow 0} \frac{\Pr(t \le T < t + \Delta\mid T \ge t)}{\Delta}
-> && \text{(definition of the hazard)} \\
-> &= \lim_{\Delta\downarrow 0} \frac{1}{\Delta} \cdot\frac{\Pr(\{t \le T < t + \Delta\} \cap \{T \ge t\})}{\Pr(T \ge t)}
-> && \text{(conditional probability)} \\
-> &= \lim_{\Delta\downarrow 0} \frac{1}{\Delta} \cdot\frac{\Pr(t \le T < t + \Delta)}{\Pr(T \ge t)}
-> && \text{(subset property)} \\
-> &= \frac{1}{\Pr(T \ge t)} \cdot\lim_{\Delta\downarrow 0} \frac{\Pr(t \le T < t + \Delta)}{\Delta}
-> && \text{(constant factor)} \\
-> &= \frac{\mathbb{f}(t)}{\Pr(T \ge t)}
-> && \text{(}\href{#eq-prf-hazard-density-limit}{\text{Equation~9}}\text{)} \\
-> &= \frac{\mathbb{f}(t)}{\mathbb{S}(t)}
-> && \text{(} \Pr(T \ge t) = \mathbb{S}(t) \text{)}
+> &{\mathbb{h}}(t)
+> \\&= \lim_{\Delta\downarrow 0} \frac{{{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid T \ge t\right)\mathclose{}}}}{\Delta}
+> && \text{(}\href{#eq-def-hazard}{\text{Equation~8}}\text{)}
+> \\&= \lim_{\Delta\downarrow 0} \frac{1}{\Delta} \cdot\frac{\Pr(T \in [t, t + \Delta),\, T \ge t)}{\Pr(T \ge t)}
+> && \text{(conditional probability)}
+> \\&= \lim_{\Delta\downarrow 0} \frac{1}{\Delta} \cdot\frac{\Pr(T \in [t, t + \Delta))}{\Pr(T \ge t)}
+> && \text{(subset)}
+> \\&= \frac{1}{\Pr(T \ge t)} \cdot\lim_{\Delta\downarrow 0} \frac{\Pr(T \in [t, t + \Delta))}{\Delta}
+> && \text{(constant factor)}
+> \\&= \frac{\mathbb{f}(t)}{\Pr(T \ge t)}
+> && \text{(}\href{#eq-prf-hazard-density-limit}{\text{Equation~20}}\text{)}
+> \\&= \frac{\mathbb{f}(t)}{\mathbb{S}(t)}
+> && \text{(}\href{#eq-prf-hazard-survival}{\text{Equation~19}}\text{)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{21}$$
 
 > **NOTE:**
 >
@@ -442,9 +526,9 @@ Last modified: 2026-12-31 10:48:17 (PST)
 > &= {\lambda}
 > && \text{(cancel } \text{e}^{-{\lambda}t} \text{)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{22}$$
 >
-> At $t = 0$, where $\mathbb{f}$ jumps from $0$ to ${\lambda}$, [Definition 2](#def-hazard) gives the same value directly: $\Pr(0 \le T < \Delta\mid T \ge 0) / \Delta= \mathopen{}\left(1 - \text{e}^{-{\lambda}\Delta}\right)\mathclose{} / \Delta\to {\lambda}$ as $\Delta\downarrow 0$. So the exponential distribution has a constant hazard for $t \ge 0$, equal to ${\lambda}$. For $t < 0$, $\mathbb{f}(t) = 0$, so ${\mathbb{h}}(t) = 0$. [Figure 3](#fig-exp-haz) draws this hazard for ${\lambda}= 0.5$.
+> At $t = 0$, where $\mathbb{f}$ jumps from $0$ to ${\lambda}$, [Definition 2](#def-hazard) gives the same value directly: ${{\Pr\mathopen{}\left(T \in [0, \Delta) \mid T \ge 0\right)\mathclose{}}} / \Delta= \mathopen{}\left(1 - \text{e}^{-{\lambda}\Delta}\right)\mathclose{} / \Delta\to {\lambda}$ as $\Delta\downarrow 0$. So the exponential distribution has a constant hazard for $t \ge 0$, equal to ${\lambda}$. For $t < 0$, $\mathbb{f}(t) = 0$, so ${\mathbb{h}}(t) = 0$. [Figure 4](#fig-exp-haz) draws this hazard for ${\lambda}= 0.5$.
 >
 > > **NOTE:**
 > >
@@ -483,9 +567,9 @@ Last modified: 2026-12-31 10:48:17 (PST)
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Graph of the hazard against time from -2 to 6. The hazard is a flat line at 0 before time 0, with an open dot at its end, and a flat line at 0.5 from time 0 on, with a filled dot at its start.](survival-hazard_files/figure-html/unnamed-chunk-8-1.png)](survival-hazard_files/figure-html/unnamed-chunk-8-1.png "Figure 3: Hazard function of an exponential distribution with {\lambda}= 0.5. The value jumps from 0 to 0.5 at time 0, where the filled dot marks the value at that time.")
+> > [![Graph of the hazard against time from -2 to 6. The hazard is a flat line at 0 before time 0, with an open dot at its end, and a flat line at 0.5 from time 0 on, with a filled dot at its start.](survival-hazard_files/figure-html/unnamed-chunk-9-1.png)](survival-hazard_files/figure-html/unnamed-chunk-9-1.png "Figure 4: Hazard function of an exponential distribution with {\lambda}= 0.5. The value jumps from 0 to 0.5 at time 0, where the filled dot marks the value at that time.")
 > >
-> > Figure 3: [Hazard function](#def-hazard) of an [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 0.5$. The value jumps from $0$ to $0.5$ at time $0$, where the filled dot marks the value at that time.
+> > Figure 4: [Hazard function](#def-hazard) of an [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 0.5$. The value jumps from $0$ to $0.5$ at time $0$, where the filled dot marks the value at that time.
 
 # 3 Cumulative hazard functions
 
@@ -509,7 +593,7 @@ Last modified: 2026-12-31 10:48:17 (PST)
 > && \text{(simplify)}
 > \end{aligned}$$
 >
-> and ${\mathbb{H}}(t) = 0$ for $t < 0$. [Figure 4](#fig-exp-cumhaz) [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) this function for ${\lambda}= 0.5$.
+> and ${\mathbb{H}}(t) = 0$ for $t < 0$. [Figure 5](#fig-exp-cumhaz) [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) this function for ${\lambda}= 0.5$.
 >
 > > **NOTE:**
 > >
@@ -529,47 +613,50 @@ Last modified: 2026-12-31 10:48:17 (PST)
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Line graph of the cumulative hazard against time from -2 to 6. The line is flat at 0 until time 0, then rises in a straight line to 3 at time 6.](survival-hazard_files/figure-html/unnamed-chunk-9-1.png)](survival-hazard_files/figure-html/unnamed-chunk-9-1.png "Figure 4: Cumulative hazard function of an exponential distribution with {\lambda}= 0.5. The function is 0 until time 0 and then increases at a constant slope of 0.5.")
+> > [![Line graph of the cumulative hazard against time from -2 to 6. The line is flat at 0 until time 0, then rises in a straight line to 3 at time 6.](survival-hazard_files/figure-html/unnamed-chunk-10-1.png)](survival-hazard_files/figure-html/unnamed-chunk-10-1.png "Figure 5: Cumulative hazard function of an exponential distribution with {\lambda}= 0.5. The function is 0 until time 0 and then increases at a constant slope of 0.5.")
 > >
-> > Figure 4: [Cumulative hazard function](#def-cuhaz) of an [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 0.5$. The function is $0$ until time $0$ and then increases at a constant [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of $0.5$.
+> > Figure 5: [Cumulative hazard function](#def-cuhaz) of an [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 0.5$. The function is $0$ until time $0$ and then increases at a constant [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of $0.5$.
 
 > **NOTE:**
 >
-> **Corollary 2 (Cumulative hazard of a non-negative random variable)** If $T$ is a continuous random variable with $T \ge 0$, such as a time to event, then ${\mathbb{h}}(u) = 0$ for every $u < 0$, and for every $t \ge 0$:
+> **Corollary 2 (Cumulative hazard of a non-negative random variable)**
 >
-> $${\mathbb{H}}(t) = \int_{u=0}^{t} {\mathbb{h}}(u)\,du$$
+> Let $T$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) that is never negative, such as a waiting time. Then the [hazard](#def-hazard) of $T$ is $0$ at every negative value, and the [cumulative hazard](#def-cuhaz) at every $t \ge 0$ where it is defined needs only the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) from $0$:
+>
+> $${\mathbb{H}}(t) = \int_{u=0}^{t} {\mathbb{h}}(u)\,du
+> \tag{23}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $u < 0$. Every outcome has $T(\omega) \ge 0 > u$, so $\{T \ge u\} = \Omega$, which has probability $1 > 0$, and ${\mathbb{h}}(u)$ is defined. For $0 < \Delta\le -u$, the event $\{u \le T < u + \Delta\}$ is empty, because $u + \Delta\le 0$, so:
+> *Proof*. Let $u$ be a negative number. $T$ is always greater than $u$, so the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{T \ge u\right\}\mathclose{}}$ has [probability](probability-basics.llms.md#def-probability) $1$, and $T$ has a [hazard](#def-hazard) at $u$. For every $\Delta$ between $0$ and $-u$, the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[u, u + \Delta)$ holds negative numbers only, so $T$ is never in it, and:
 >
 > $$\begin{aligned}
 > {\mathbb{h}}(u)
-> &= \lim_{\Delta\downarrow 0} \frac{\Pr(u \le T < u + \Delta\mid T \ge u)}{\Delta}
-> && \text{(definition of the hazard function)} \\
-> &= \lim_{\Delta\downarrow 0} \frac{\Pr(\{u \le T < u + \Delta\} \cap \{T \ge u\})}{\Delta\cdot\Pr(T \ge u)}
-> && \text{(definition of conditional probability)} \\
-> &= \lim_{\Delta\downarrow 0} \frac{\Pr(\emptyset \cap \Omega)}{\Delta\cdot\Pr(\Omega)}
-> && \text{(the two events found above)} \\
-> &= \lim_{\Delta\downarrow 0} \frac{0}{\Delta\cdot 1}
-> && \text{(} \emptyset \cap \Omega= \emptyset \text{; } \Pr(\emptyset) = 0 \text{; } \Pr(\Omega) = 1 \text{)} \\
-> &= 0
-> && \text{(simplify)}
-> \end{aligned}$$
+> &= \lim_{\Delta\downarrow 0} \frac{{{\Pr\mathopen{}\left(T \in [u, u + \Delta) \mid T \ge u\right)\mathclose{}}}}{\Delta}
+> && \text{(}\href{#eq-def-hazard}{\text{Equation~8}}\text{)}
+> \\&= \lim_{\Delta\downarrow 0} \frac{\Pr(T \in [u, u + \Delta),\, T \ge u)}{\Delta\cdot\Pr(T \ge u)}
+> && \text{(conditional probability)}
+> \\&= \lim_{\Delta\downarrow 0} \frac{0}{\Delta\cdot 1}
+> && \text{(} T \text{ is never negative)}
+> \\&= 0
+> && \text{(limit of zeros)}
+> \end{aligned}
+> \tag{24}$$
 >
-> Then, for $t \ge 0$:
+> Then, for $t \ge 0$ where the [cumulative hazard](#def-cuhaz) is defined:
 >
 > $$\begin{aligned}
-> {\mathbb{H}}(t)
-> &= \int_{u=-\infty}^{t} {\mathbb{h}}(u)\,du
-> && \text{(definition of the cumulative hazard)} \\
-> &= \int_{u=-\infty}^{0} {\mathbb{h}}(u)\,du + \int_{u=0}^{t} {\mathbb{h}}(u)\,du
-> && \text{(split the integral at } 0 \text{)} \\
-> &= \int_{u=-\infty}^{0} 0\,du + \int_{u=0}^{t} {\mathbb{h}}(u)\,du
-> && \text{(} {\mathbb{h}}(u) = 0 \text{ for } u < 0 \text{)} \\
-> &= \int_{u=0}^{t} {\mathbb{h}}(u)\,du
-> && \text{(integrate)}
-> \end{aligned}$$
+> &{\mathbb{H}}(t)
+> \\&= \int_{u=-\infty}^{t} {\mathbb{h}}(u)\,du
+> && \text{(cumulative hazard)}
+> \\&= \int_{u=-\infty}^{0} {\mathbb{h}}(u)\,du + \int_{u=0}^{t} {\mathbb{h}}(u)\,du
+> && \text{(split at } 0 \text{)}
+> \\&= \int_{u=-\infty}^{0} 0\,du + \int_{u=0}^{t} {\mathbb{h}}(u)\,du
+> && \text{(}\href{#eq-cuhaz-nonneg-hazard}{\text{Equation~24}}\text{)}
+> \\&= \int_{u=0}^{t} {\mathbb{h}}(u)\,du
+> && \text{(integral of } 0 \text{)}
+> \end{aligned}
+> \tag{25}$$
 
 > **NOTE:**
 >
@@ -581,11 +668,11 @@ Last modified: 2026-12-31 10:48:17 (PST)
 >
 > Let $T$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) whose [density](random-variables.llms.md#def-pdf) $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) all but [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values, and let $t$ be a value at which its [survival function](#def-surv-fn) $\mathbb{S}$ is positive. The [cumulative hazard](#def-cuhaz) at $t$ is minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the survival function:
 >
-> $${\mathbb{H}}(t) = -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}} \tag{12}$$
+> $${\mathbb{H}}(t) = -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}} \tag{26}$$
 >
 > The survival function at $t$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of minus the cumulative hazard:
 >
-> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}} \tag{13}$$
+> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}} \tag{27}$$
 
 > **NOTE:**
 >
@@ -602,7 +689,7 @@ Last modified: 2026-12-31 10:48:17 (PST)
 > &= {\mathbb{h}}(u)
 > && \text{(hazard equals density over survival)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{28}$$
 >
 > The function $-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}$ is continuous, because $\mathbb{S}$ is continuous for a continuous $T$, and it has derivative ${\mathbb{h}}(u)$ at all but finitely many points, so it is an antiderivative of ${\mathbb{h}}$ for the fundamental theorem of calculus. As $u \to -\infty$, $\mathbb{S}(u) \to 1$, so $-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}} \to 0$. Therefore:
 >
@@ -617,9 +704,9 @@ Last modified: 2026-12-31 10:48:17 (PST)
 > &= -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}
 > && \text{(simplify)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{29}$$
 >
-> Exponentiating both sides of $-{\mathbb{H}}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$ gives [Equation 13](#eq-surv-int-haz).
+> Exponentiating both sides of $-{\mathbb{H}}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$ gives [Equation 27](#eq-surv-int-haz).
 
 > **NOTE:**
 >
@@ -644,7 +731,7 @@ Last modified: 2026-12-31 10:48:17 (PST)
 > | [Probability density function (PDF)](random-variables.llms.md#def-pdf) | $\mathbb{f}(t), \mathbb{p}(t)$ | $\mathbb{f}\ge 0$ with $\int_a^b \mathbb{f}(u)\,du = {\Pr\mathopen{}\left(T \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}}$ |
 > | [Cumulative distribution function (CDF)](cumulative-distributions.llms.md#def-cdf) | ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}$ | $\Pr(T\leq t)$ |
 > | [Survival function](#def-surv-fn) | $\mathbb{S}(t), \bar{\mathbb{F}}(t)$ | $\Pr(T > t)$ |
-> | [Hazard function](#def-hazard) | ${\mathbb{h}}(t), \lambda(t)$ | $\lim_{\Delta\downarrow 0} {{\Pr\mathopen{}\left(t \le T < t + \Delta \mid T \ge t\right)\mathclose{}}} / \Delta$ |
+> | [Hazard function](#def-hazard) | ${\mathbb{h}}(t), \lambda(t)$ | $\lim_{\Delta\downarrow 0} {{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid T \ge t\right)\mathclose{}}} / \Delta$ |
 > | [Cumulative hazard function](#def-cuhaz) | ${\mathbb{H}}(t), \Lambda(t)$ | $\int_{u=-\infty}^t {\mathbb{h}}(u)\,du$ |
 > | Log-hazard function | $\eta(t)$ | ${\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}}$ |
 >
@@ -670,7 +757,7 @@ Last modified: 2026-12-31 10:48:17 (PST)
 > {\mathbb{h}}(t)
 > \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{\eta(t)\right\}\mathclose{}}}
 > \eta(t)
-> \tag{16}$$
+> \tag{30}$$
 >
 > $$\mathbb{f}(t)
 > \xrightarrow[\int_{u=t}^\infty \mathbb{f}(u)\,du]{\mathbb{f}(t)/{\mathbb{h}}(t)}
@@ -681,7 +768,7 @@ Last modified: 2026-12-31 10:48:17 (PST)
 > {\mathbb{h}}(t)
 > \xrightarrow[{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}}]{}
 > \eta(t)
-> \tag{17}$$
+> \tag{31}$$
 
 # Definitions on this page
 

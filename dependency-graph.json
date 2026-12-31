@@ -802,16 +802,6 @@
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable"
   },
   {
-   "id": "mds/calculus-derivatives#def-limit",
-   "site": "mds",
-   "page": "calculus-derivatives",
-   "div": "def-limit",
-   "kind": "def",
-   "title": "limit",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit"
-  },
-  {
    "id": "mds/calculus-derivatives#thm-chain-rule",
    "site": "mds",
    "page": "calculus-derivatives",
@@ -9106,6 +9096,14 @@
    "pds/random-variables#def-random-variable"
   ],
   [
+   "pds/survival-hazard#cor-cuhaz-nonneg",
+   "pds/survival-hazard#def-cuhaz"
+  ],
+  [
+   "pds/survival-hazard#cor-cuhaz-nonneg",
+   "pds/survival-hazard#def-hazard"
+  ],
+  [
    "pds/survival-hazard#cor-discrete-hazard-unit-interval",
    "pds/survival-hazard#def-discrete-hazard"
   ],
@@ -9126,20 +9124,8 @@
    "pds/survival-hazard#def-hazard"
   ],
   [
-   "pds/survival-hazard#def-discrete-hazard",
-   "pds/probability-basics#def-conditional-prob"
-  ],
-  [
-   "pds/survival-hazard#def-discrete-hazard",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
    "pds/survival-hazard#def-hazard",
    "pds/probability-basics#def-conditional-prob"
-  ],
-  [
-   "pds/survival-hazard#thm-hazard-dens-surv",
-   "pds/probability-basics#thm-prob-subset"
   ],
   [
    "pds/survival-hazard#thm-hazard-dens-surv",
@@ -9148,14 +9134,6 @@
   [
    "pds/survival-hazard#thm-hazard-dens-surv",
    "pds/survival-hazard#def-surv-fn"
-  ],
-  [
-   "pds/survival-hazard#thm-hazard-nonnegative",
-   "mds/calculus-derivatives#def-limit"
-  ],
-  [
-   "pds/survival-hazard#thm-hazard-nonnegative",
-   "pds/random-variables#def-continuous-rv"
   ],
   [
    "pds/survival-hazard#thm-hazard-nonnegative",
