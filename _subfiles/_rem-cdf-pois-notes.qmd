@@ -1,3 +1,0 @@
-::: {.remark .notes}
-(see @fig-pois-cdfs)
-:::

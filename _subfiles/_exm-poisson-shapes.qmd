@@ -1,0 +1,124 @@
+::: {#exm-poisson-shapes}
+#### A larger mean moves a Poisson distribution to larger counts and spreads it out
+
+```{r}
+#| include: false
+smallest_mean_masses <- dpois(0:30, lambda = 0.5)
+largest_mean_masses <- dpois(0:30, lambda = 20)
+tallest <- max(largest_mean_masses)
+near_tallest <- abs(largest_mean_masses - tallest) < 1e-9
+stopifnot(
+  smallest_mean_masses[1] > smallest_mean_masses[-1],
+  which(near_tallest) == c(20, 21)
+)
+mass_at_0 <- smallest_mean_masses[1]
+mass_at_20 <- largest_mean_masses[21]
+first_two_masses <- sum(smallest_mean_masses[1:2])
+best_two_masses <- sum(largest_mean_masses[20:21])
+```
+
+@fig-pois-pmf draws the [mass function](#def-pmf) of the [Poisson distribution](#def-poisson) for six [means](#def-expectation).
+
+- **Mean $0.5$:** the most likely count is 0, with [probability](#def-probability) about `r round(mass_at_0, 2)`.
+  The counts 0 and 1 together have probability about `r round(first_two_masses, 2)`.
+- **Mean $20$:** the most likely counts are 19 and 20, each with probability about `r round(mass_at_20, 2)`.
+  Those two counts together have probability only about `r round(best_two_masses, 2)`,
+  and many other counts share the rest.
+
+::: {#fig-pois-pmf}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: pois-pmf-py
+#| code-fold: true
+#| fig-width: 6.5
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Six panels, one for each mean 0.5, 1, 2, 5, 10 and 20.
+#|   Each has one vertical line per count from 0 to 30,
+#|   as tall as the probability of that count.
+#|   For the mean 0.5 the tallest line is at 0 and reaches about 0.6.
+#|   As the mean grows, the tallest lines move right and get shorter,
+#|   and more counts have visible lines.
+#|   For the mean 20 the tallest lines are at 19 and 20,
+#|   and they reach about 0.09.
+import matplotlib.pyplot as plt
+import numpy as np
+import scipy.stats
+
+poisson_means = [0.5, 1, 2, 5, 10, 20]
+counts = np.arange(31)
+
+fig, axes = plt.subplots(
+    2, 3, figsize=(6.5, 4.2),
+    sharex=True, sharey=True, layout="constrained",
+)
+for panel, poisson_mean in enumerate(poisson_means):
+    ax = axes.flat[panel]
+    masses = scipy.stats.poisson.pmf(counts, poisson_mean)
+    mass_lines = ax.vlines(counts, 0, masses, color="#0072B2")
+    panel_title = ax.set_title(f"mean {poisson_mean}")
+count_label = fig.supxlabel("count")
+mass_label = fig.supylabel("probability of the count")
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: pois-pmf-r
+#| code-fold: true
+#| fig-width: 6.5
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Six panels, one for each mean 0.5, 1, 2, 5, 10 and 20.
+#|   Each has one vertical line per count from 0 to 30,
+#|   as tall as the probability of that count.
+#|   For the mean 0.5 the tallest line is at 0 and reaches about 0.6.
+#|   As the mean grows, the tallest lines move right and get shorter,
+#|   and more counts have visible lines.
+#|   For the mean 20 the tallest lines are at 19 and 20,
+#|   and they reach about 0.09.
+poisson_means <- c(0.5, 1, 2, 5, 10, 20)
+panel_names <- paste("mean", poisson_means)
+poisson_masses <- tibble::tibble(poisson_mean = poisson_means) |>
+  dplyr::reframe(
+    .by = poisson_mean,
+    count = 0:30
+  ) |>
+  dplyr::mutate(
+    mass = dpois(count, lambda = poisson_mean),
+    panel = paste("mean", poisson_mean),
+    panel = factor(panel, levels = panel_names)
+  )
+count_label <- "count"
+mass_label <- "probability of the count"
+
+poisson_masses |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = count,
+    y = mass
+  ) +
+  ggplot2::geom_segment(
+    yend = 0,
+    colour = "#0072B2"
+  ) +
+  ggplot2::facet_wrap("panel") +
+  ggplot2::labs(
+    x = count_label,
+    y = mass_label
+  ) +
+  ggplot2::theme_minimal()
+```
+
+:::
+
+The [mass functions](#def-pmf) of six [Poisson distributions](#def-poisson), for the counts from 0 to 30.
+
+:::
+
+:::
