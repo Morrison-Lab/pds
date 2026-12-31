@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 21:55:11 (PST)
+Last modified: 2026-12-30 22:08:14 (PST)
 
 # 1 Deviation, error, and noise
 
@@ -522,12 +522,11 @@ Last modified: 2026-12-30 21:55:11 (PST)
 >
 > ``` downlit
 > auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
-> average_square <- function(x) mean((x - mean(x))^2)
 > by_count <- auto |>
 >   dplyr::summarize(
 >     models = dplyr::n(),
+>     variance = mean((mpg - mean(mpg))^2),
 >     mean = mean(mpg),
->     variance = average_square(mpg),
 >     .by = cylinders
 >   ) |>
 >   dplyr::mutate(probability = models / sum(models)) |>
@@ -545,7 +544,7 @@ Last modified: 2026-12-30 21:55:11 (PST)
 >     within = sum(probability * variance),
 >     between = sum(probability * (mean - overall_mean)^2)
 >   ) |>
->   dplyr::mutate(total = average_square(auto$mpg))
+>   dplyr::mutate(total = mean((auto$mpg - overall_mean)^2))
 > terms
 > ```
 >
@@ -595,26 +594,53 @@ Last modified: 2026-12-30 21:55:11 (PST)
 > > ``` downlit
 > > set.seed(1)
 > > dots <- auto |>
-> >   dplyr::transmute(cylinders, mpg, kind = "car model")
+> >   dplyr::select(cylinders, mpg) |>
+> >   dplyr::mutate(kind = "car model")
 > > diamonds <- by_count |>
-> >   dplyr::transmute(cylinders, mpg = mean, kind = "mean of its count")
-> > mean_line <- tibble::tibble(mpg = overall_mean, kind = "overall mean")
+> >   dplyr::select(cylinders, mpg = mean) |>
+> >   dplyr::mutate(kind = "mean of its count")
+> > mean_line <- tibble::tibble(
+> >   mpg = overall_mean,
+> >   kind = "overall mean"
+> > )
 > > kinds <- c("car model", "mean of its count", "overall mean")
-> > colors <- purrr::set_names(c("#56B4E9", "#D55E00", "black"), kinds)
+> > colors <- c("#56B4E9", "#D55E00", "black") |>
+> >   purrr::set_names(kinds)
+> > count_label <- "number of cylinders"
+> > economy_label <- "miles per gallon"
 > >
 > > dots |>
 > >   ggplot2::ggplot() +
-> >   ggplot2::aes(x = cylinders, y = mpg, color = kind) +
-> >   ggplot2::geom_jitter(width = 0.2, height = 0, size = 1, alpha = 0.6) +
-> >   ggplot2::geom_point(data = diamonds, shape = 18, size = 4) +
+> >   ggplot2::aes(
+> >     x = cylinders,
+> >     y = mpg,
+> >     color = kind
+> >   ) +
+> >   ggplot2::geom_jitter(
+> >     width = 0.2,
+> >     height = 0,
+> >     size = 1,
+> >     alpha = 0.6
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = diamonds,
+> >     shape = 18,
+> >     size = 4
+> >   ) +
 > >   ggplot2::geom_hline(
 > >     data = mean_line,
-> >     ggplot2::aes(yintercept = mpg, color = kind),
+> >     ggplot2::aes(
+> >       yintercept = mpg,
+> >       color = kind
+> >     ),
 > >     linetype = "dashed"
 > >   ) +
-> >   ggplot2::scale_color_manual(name = NULL, values = colors) +
-> >   ggplot2::xlab("number of cylinders") +
-> >   ggplot2::ylab("miles per gallon") +
+> >   ggplot2::scale_color_manual(
+> >     name = NULL,
+> >     values = colors
+> >   ) +
+> >   ggplot2::xlab(count_label) +
+> >   ggplot2::ylab(economy_label) +
 > >   ggplot2::theme_minimal() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
