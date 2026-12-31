@@ -1,14 +1,34 @@
 :::{#exm-cident}
 #### A shared regression model
+<!-- no-figure: two participants with one probability each -->
+<!-- check-literal-math-letters: ignore-file: Y_i is the response of participant i, X_i is the dose, and G is the function of the definition -->
 
-Suppose each $Y_i$ is binary,
-with $\Pr(Y_i = 1 \mid X_i = x) = \prob(x)$ for one function $\prob$ shared by every $i$
-(for instance, $\prob(x) = x / (1 + x)$ for a dose $x \ge 0$).
-Then $\dsn{Y}$ are conditionally identically distributed given $\Xin$,
-with $G(y \mid x) = 1 - \prob(x)$ for $y \in [0, 1)$
-(and $0$ for $y < 0$, $1$ for $y \ge 1$).
-Their marginal distributions can still differ:
-if participant 1 always receives dose $0$ and participant 2 always receives dose $1$,
+Participant $i$ of a study receives a dose $X_i \in \set{0, 1, 2}$ of a drug.
+Let $Y_i$ be $1$ if the participant responds and $0$ otherwise,
+where one [function](@mcs:def-function) $\prob$ gives the [conditional probability](#def-conditional-prob) of a response
+for every participant and every dose $x$ that the participant can receive:
+
+$$
+\ba
+\condPr{Y_i = 1}{X_i = x} &= \prob(x) \\
+\prob(x) &\eqdef \frac{x}{1 + x}
+\ea
+$$ {#eq-exm-cident-response}
+
+Then $\dsn{Y}$ are [conditionally identically distributed](#def-cident) given $\Xin$.
+Their shared function is:
+
+$$
+G(y \given x) =
+\begin{cases}
+0 & \text{if } y < 0 \\
+1 - \prob(x) & \text{if } y \in [0, 1) \\
+1 & \text{if } y \ge 1
+\end{cases}
+$$ {#eq-exm-cident-shared}
+
+Their [marginal distributions](#def-marginal) can still differ.
+If participant 1 always receives dose $0$ and participant 2 always receives dose $1$,
 then $\Pr(Y_1 = 1) = 0$ but $\Pr(Y_2 = 1) = 1/2$.
 
 :::

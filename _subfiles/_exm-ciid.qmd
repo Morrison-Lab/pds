@@ -1,11 +1,26 @@
 :::{#exm-ciid}
 #### The usual regression assumption
+<!-- no-figure: one formula for a joint probability -->
+<!-- check-literal-math-letters: ignore-file: Y_i is the response of participant i, and X_i is the dose -->
 
-In @exm-cident, if the $Y_i$ are also conditionally independent given all the doses,
-and each $Y_i$ depends on the doses only through its own $X_i$,
-then $Y_i \mid X_i\ \ciid$,
-and the joint conditional PMF is
-$\prodin{\prob(x_i)^{y_i}\paren{1 - \prob(x_i)}^{1 - y_i}}$:
-one shared function evaluated at each $(x_i, y_i)$.
+In @exm-cident, suppose also that the responses $\dsn{Y}$ are [conditionally independent given](#def-cind) all the doses,
+and that each $Y_i$ depends on the doses only through its own dose $X_i$.
+Then the responses are [conditionally independent and identically distributed](#def-ciid) given the doses.
+Their [joint](#def-joint-pmf) [conditional probability](#def-conditional-prob) uses one shared [function](@mcs:def-function) $\prob$ for every participant.
+For responses $y_i \in \set{0, 1}$ and doses that have positive [probability](#def-probability):
+
+$$
+\ba
+&\condPr{\dsvn{Y}{y}}{\Xxin}
+\\&= \prodin{\condPr{Y_i = y_i}{X_i = x_i}}
+&& \text{(@prp-cind-own-covariate)}
+\\&= \prodin{\prob(x_i)^{y_i} \cd \paren{1 - \prob(x_i)}^{1 - y_i}}
+&& \text{(} y_i \text{ is } 0 \text{ or } 1 \text{)}
+\ea
+$$ {#eq-exm-ciid}
+
+Here $0^0 = 1$,
+which matters only for a dose $x_i = 0$,
+where $\prob(x_i) = 0$.
 
 :::
