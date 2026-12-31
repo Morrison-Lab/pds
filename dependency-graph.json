@@ -2107,7 +2107,7 @@
    "page": "distributions",
    "div": "thm-mixture-posterior",
    "kind": "thm",
-   "title": "Which component did an observation come from?",
+   "title": "The conditional probability of a component is its share of the mixture density",
    "external": false,
    "position": 34
   },
@@ -5941,7 +5941,19 @@
   ],
   [
    "pds/distributions#thm-mixture-posterior",
+   "pds/distributions#def-mixture"
+  ],
+  [
+   "pds/distributions#thm-mixture-posterior",
+   "pds/distributions#def-mixture-component"
+  ],
+  [
+   "pds/distributions#thm-mixture-posterior",
    "pds/distributions#thm-mixture-two-stage"
+  ],
+  [
+   "pds/distributions#thm-mixture-two-stage",
+   "pds/distributions#def-mixing-weights"
   ],
   [
    "pds/distributions#thm-mixture-two-stage",
@@ -5949,15 +5961,7 @@
   ],
   [
    "pds/distributions#thm-mixture-two-stage",
-   "pds/joint-conditional#cor-joint-density-mass-marginal"
-  ],
-  [
-   "pds/distributions#thm-mixture-two-stage",
-   "pds/joint-conditional#def-joint-density-mass"
-  ],
-  [
-   "pds/distributions#thm-mixture-two-stage",
-   "pds/random-variables#def-pdf"
+   "pds/distributions#def-mixture-component"
   ],
   [
    "pds/distributions#thm-nb",

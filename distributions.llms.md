@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:10:57 (PST)
+Last modified: 2026-12-31 11:44:29 (PST)
 
 > **NOTE:**
 >
@@ -1376,47 +1376,65 @@ Last modified: 2026-12-31 11:10:57 (PST)
 
 > **NOTE:**
 >
-> **Theorem 16 (A mixture is the density of a two-stage random variable)** Let $C$ be a discrete random variable and $X$ a continuous random variable with [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass)
+> **Theorem 16 (A mixture is the density of a two-stage random variable)**
 >
-> $$\mathbb{p}(C = c,\, X = x) = w_c \, {\mathbb{p}_c}(x), \quad c \in {\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}},$$
+> Let ${\mathbb{p}_{\text{mix}}}$ be the [mixture](#def-mixture) of the [densities](random-variables.llms.md#def-pdf) ${\mathbb{p}_1}, \ldots, {\mathbb{p}_K}$ with [mixing weights](#def-mixing-weights) $w_1, \ldots, w_K$. Let $C$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv), and let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv). Let the value at $c$ and $x$ of their [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) be the $c$th mixing weight times the $c$th [component](#def-mixture-component) at $x$, for every $c \in {\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$:
 >
-> with ${\mathbb{p}_c}$ and $w_c$ as in [Definition 10](#def-mixture). Then:
+> $${\mathbb{p}\mathopen{}\left(C = c,\, X = x\right)\mathclose{}} = w_c \, {\mathbb{p}_c}(x)
+> \tag{24}$$
 >
-> - $\mathbb{P}(C = c) = w_c$,
-> - for each $c$ with $w_c > 0$, the [conditional density](conditional-expectation.llms.md#def-cond-mixed) of $X$ given $C = c$ is ${\mathbb{p}_c}$, and
+> Then:
+>
+> - the [probability mass function](random-variables.llms.md#def-pmf) ${\mathbb{P}\mathopen{}\left(C = c\right)\mathclose{}}$ is the weight $w_c$;
+> - the [conditional density](conditional-expectation.llms.md#def-cond-mixed) ${{\mathbb{p}\mathopen{}\left(X = x \mid C = c\right)\mathclose{}}}$ is the component ${\mathbb{p}_c}(x)$, if the weight $w_c$ is positive;
 > - the mixture ${\mathbb{p}_{\text{mix}}}$ is a density of $X$.
 
 > **NOTE:**
 >
-> *Proof*. By the [marginal PMF from a joint density-mass function](joint-conditional.llms.md#cor-joint-density-mass-marginal),
+> *Proof*. **The [component](#def-mixture-component) number.** Integrate the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) over $x$:
 >
 > $$\begin{aligned}
-> \mathbb{P}(C = c) &= \int_{-\infty}^{\infty} w_c \, {\mathbb{p}_c}(x)\,dx \\
-> &= w_c,
-> \end{aligned}$$
+> {\mathbb{P}\mathopen{}\left(C = c\right)\mathclose{}}
+> &= \int_{-\infty}^{\infty} w_c \, {\mathbb{p}_c}(x)\,dx
+> && \text{(marginal PMF, }\href{#eq-mixture-two-stage}{\text{Equation~24}}\text{)}
+> \\&= w_c \cdot\int_{-\infty}^{\infty} {\mathbb{p}_c}(x)\,dx
+> && \text{(constant factor)}
+> \\&= w_c
+> && \text{(} {\mathbb{p}_c} \text{ is a density)}
+> \end{aligned}
+> \tag{25}$$
 >
-> because ${\mathbb{p}_c}$ is a density and so integrates to 1. Then, by the [definition of the conditional density](conditional-expectation.llms.md#def-cond-mixed),
+> The first line is [Corollary: Marginal PMF from a joint density-mass function](joint-conditional.llms.md#cor-joint-density-mass-marginal).
+>
+> **The value given the component number.** For $w_c > 0$:
 >
 > $$\begin{aligned}
-> \mathbb{p}(X = x \mid C = c) &= w_c \, {\mathbb{p}_c}(x) / w_c \\
-> &= {\mathbb{p}_c}(x).
-> \end{aligned}$$
+> {{\mathbb{p}\mathopen{}\left(X = x \mid C = c\right)\mathclose{}}}
+> &= \frac{{\mathbb{p}\mathopen{}\left(C = c,\, X = x\right)\mathclose{}}}{{\mathbb{P}\mathopen{}\left(C = c\right)\mathclose{}}}
+> && \text{(conditional density)}
+> \\&= \frac{w_c \, {\mathbb{p}_c}(x)}{w_c}
+> && \text{(}\href{#eq-mixture-two-stage}{\text{Equation~24}}\text{, }\href{#eq-mixture-label}{\text{Equation~25}}\text{)}
+> \\&= {\mathbb{p}_c}(x)
+> && \text{(cancel } w_c \text{)}
+> \end{aligned}
+> \tag{26}$$
 >
-> For the last claim, the events ${\mathopen{}\left\{C = 1\right\}\mathclose{}}, \ldots, {\mathopen{}\left\{C = K\right\}\mathclose{}}$ are mutually exclusive, and their union is the whole sample space. So for any interval $B$:
+> **The value.** The [events](probability-basics.llms.md#def-event) ${\mathopen{}\left\{C = 1\right\}\mathclose{}}, \ldots, {\mathopen{}\left\{C = K\right\}\mathclose{}}$ are [mutually exclusive](probability-basics.llms.md#def-mutually-exclusive). Their [probabilities](probability-basics.llms.md#def-probability) $w_1, \ldots, w_K$ add up to $1$, so with probability $1$ one of them happens. For every [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $B$:
 >
 > $$\begin{aligned}
-> \Pr(X \in B)
-> &= \sum_{c=1}^{K} \Pr(C = c,\, X \in B)
-> && \text{(additivity over the events } {\mathopen{}\left\{C = c\right\}\mathclose{}} \text{)} \\
-> &= \sum_{c=1}^{K} \int_B w_c \, {\mathbb{p}_c}(x)\,dx
-> && \text{(definition of a joint density-mass function)} \\
-> &= \int_B \sum_{c=1}^{K} w_c \, {\mathbb{p}_c}(x)\,dx
-> && \text{(a finite sum of integrals is the integral of the sum)} \\
-> &= \int_B {\mathbb{p}_{\text{mix}}}(x)\,dx
-> && \text{(definition of a mixture)}
-> \end{aligned}$$
+> &\Pr(X \in B)
+> \\&= \sum_{c=1}^{K} \Pr(C = c,\, X \in B)
+> && \text{(additivity)}
+> \\&= \sum_{c=1}^{K} \int_B w_c \, {\mathbb{p}_c}(x)\,dx
+> && \text{(joint density-mass function)}
+> \\&= \int_B \sum_{c=1}^{K} w_c \, {\mathbb{p}_c}(x)\,dx
+> && \text{(linearity of the integral)}
+> \\&= \int_B {\mathbb{p}_{\text{mix}}}(x)\,dx
+> && \text{(mixture)}
+> \end{aligned}
+> \tag{27}$$
 >
-> And ${\mathbb{p}_{\text{mix}}} \ge 0$, as a sum of non-negative terms, so ${\mathbb{p}_{\text{mix}}}$ is a [density](random-variables.llms.md#def-pdf) of $X$.
+> The [mixture](#def-mixture) is also non-negative, because every weight and every component is non-negative. So it is a [density](random-variables.llms.md#def-pdf) of $X$.
 
 > **NOTE:**
 >
@@ -1443,27 +1461,35 @@ Last modified: 2026-12-31 11:10:57 (PST)
 > &= \sum_{c=1}^{K} w_c \, \mu_c
 > && \text{(definition of } \mu_c \text{)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{28}$$
 >
 > The first step is the [expectation of a continuous random variable](expectation.llms.md#cor-expectation-continuous).
 
 > **NOTE:**
 >
-> **Theorem 18 (Which component did an observation come from?)** Under the conditions of [Theorem 16](#thm-mixture-two-stage), for each $x$ with ${\mathbb{p}_{\text{mix}}}(x) > 0$:
+> **Theorem 18 (The conditional probability of a component is its share of the mixture density)**
 >
-> $$\mathbb{P}(C = c \mid X = x) = \frac{w_c \, {\mathbb{p}_c}(x)}{\sum_{k=1}^{K} w_k \, {\mathbb{p}_k}(x)}$$
+> Let $C$ and $X$ be the number of the [component](#def-mixture-component) and the value in [Theorem 16](#thm-mixture-two-stage), and let $x$ be a value where the [mixture density](#def-mixture) ${\mathbb{p}_{\text{mix}}}(x)$ is positive. Then the [conditional probability](conditional-expectation.llms.md#def-cond-mixed-pmf) ${{\mathbb{P}\mathopen{}\left(C = c \mid X = x\right)\mathclose{}}}$ of a component is the [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) of that component in ${\mathbb{p}_{\text{mix}}}(x)$ divided by ${\mathbb{p}_{\text{mix}}}(x)$:
+>
+> $${{\mathbb{P}\mathopen{}\left(C = c \mid X = x\right)\mathclose{}}} = \frac{w_c \, {\mathbb{p}_c}(x)}{\sum_{k=1}^{K} w_k \, {\mathbb{p}_k}(x)}
+> \tag{29}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 16](#thm-mixture-two-stage), ${\mathbb{p}_{\text{mix}}}$ is a density of $X$. By the [definition of the conditional PMF](conditional-expectation.llms.md#def-cond-mixed-pmf) (the case $X$ continuous, $C$ discrete):
+> *Proof*. The [conditional probability mass function](conditional-expectation.llms.md#def-cond-mixed-pmf) is the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) divided by its [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the [components](#def-mixture-component):
 >
 > $$\begin{aligned}
-> \mathbb{P}(C = c \mid X = x)
-> &= \frac{\mathbb{p}(C = c,\, X = x)}{\mathbb{p}(X = x)}
-> && \text{(definition of the conditional PMF)} \\
-> &= \frac{w_c \, {\mathbb{p}_c}(x)}{\sum_{k=1}^{K} w_k \, {\mathbb{p}_k}(x)}
-> && \text{(substitute the joint density-mass function and } {\mathbb{p}_{\text{mix}}} \text{)}
-> \end{aligned}$$
+> {{\mathbb{P}\mathopen{}\left(C = c \mid X = x\right)\mathclose{}}}
+> &= \frac{{\mathbb{p}\mathopen{}\left(C = c,\, X = x\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}}
+> && \text{(conditional PMF)}
+> \\&= \frac{{\mathbb{p}\mathopen{}\left(C = c,\, X = x\right)\mathclose{}}}{\sum_{k=1}^{K} {\mathbb{p}\mathopen{}\left(C = k,\, X = x\right)\mathclose{}}}
+> && \text{(sum over the components)}
+> \\&= \frac{w_c \, {\mathbb{p}_c}(x)}{\sum_{k=1}^{K} w_k \, {\mathbb{p}_k}(x)}
+> && \text{(}\href{#eq-mixture-two-stage}{\text{Equation~24}}\text{)}
+> \end{aligned}
+> \tag{30}$$
+>
+> The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) of the last line is ${\mathbb{p}_{\text{mix}}}(x)$, which is positive.
 
 > **NOTE:**
 >
@@ -1474,11 +1500,13 @@ Last modified: 2026-12-31 11:10:57 (PST)
 > **Definition 13 (Responsibility of a mixture component)** In the setting of [Theorem 18](#thm-mixture-posterior), the **responsibility** of [component](#def-mixture-component) $c$ for $x$ is the [conditional probability mass](conditional-expectation.llms.md#def-cond-mixed-pmf) of that component given $x$ [\[9, in section 9.2, equation 9.13, p. 432\]](#ref-bishop2006prml):
 >
 > $$\text{responsibility of } c \text{ for } x \stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(C = c \mid X = x\right)\mathclose{}}.
-> \tag{25}$$
+> \tag{31}$$
 
 > **NOTE:**
 >
-> **Example 21 (A two-component normal mixture)** Let ${\mathbb{p}_1}$ be the ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$ density and ${\mathbb{p}_2}$ the ${\operatorname{N}\mathopen{}\left(6, 1\right)\mathclose{}}$ density, with mixing weights $w_1 = 0.3$ and $w_2 = 0.7$, and let $X$ have density ${\mathbb{p}_{\text{mix}}} = 0.3\,{\mathbb{p}_1} + 0.7\,{\mathbb{p}_2}$. [Figure 6](#fig-mixture-gaussian) plots ${\mathbb{p}_{\text{mix}}}$.
+> **Example 21 (A two-component normal mixture)**
+>
+> Let ${\mathbb{p}_1}$ be the ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$ density and ${\mathbb{p}_2}$ the ${\operatorname{N}\mathopen{}\left(6, 1\right)\mathclose{}}$ density, with mixing weights $w_1 = 0.3$ and $w_2 = 0.7$, and let $X$ have density ${\mathbb{p}_{\text{mix}}} = 0.3\,{\mathbb{p}_1} + 0.7\,{\mathbb{p}_2}$. [Figure 6](#fig-mixture-gaussian) plots ${\mathbb{p}_{\text{mix}}}$.
 >
 > Show code
 >
@@ -1508,16 +1536,20 @@ Last modified: 2026-12-31 11:10:57 (PST)
 >
 > - **Density.** ${\mathbb{p}_{\text{mix}}}$ has peaks near the two component means, ${\mathbb{p}_{\text{mix}}}(0) \approx 0.120$ and ${\mathbb{p}_{\text{mix}}}(6) \approx 0.279$, with a trough between them, ${\mathbb{p}_{\text{mix}}}(3) \approx 0.004$. The density at the mean, ${\mathbb{p}_{\text{mix}}}(4.2) \approx 0.055$, is less than half its value at either peak.
 >
-> - **Responsibilities.** By [Theorem 18](#thm-mixture-posterior), at $x = 3$, halfway between the component means, ${\mathbb{p}_1}(3) = {\mathbb{p}_2}(3)$ by the symmetry of the normal density, so:
+> - **Responsibilities.** The value $x = 3$ is halfway between the two component means, and the two components have the same [variance](variance-covariance.llms.md#def-variance). So ${\mathbb{p}_1}(3) = {\mathbb{p}_2}(3)$, and [Theorem 18](#thm-mixture-posterior) gives:
 >
 >   $$\begin{aligned}
->   \mathbb{P}(C = 2 \mid X = 3)
->   &= \frac{0.7\,{\mathbb{p}_2}(3)}{0.3\,{\mathbb{p}_1}(3) + 0.7\,{\mathbb{p}_2}(3)} \\
->   &= \frac{0.7}{0.3 + 0.7} \\
->   &= 0.7,
->   \end{aligned}$$
+>   {{\mathbb{P}\mathopen{}\left(C = 2 \mid X = 3\right)\mathclose{}}}
+>   &= \frac{0.7\,{\mathbb{p}_2}(3)}{0.3\,{\mathbb{p}_1}(3) + 0.7\,{\mathbb{p}_2}(3)}
+>   && \text{(}\href{#eq-mixture-posterior}{\text{Equation~29}}\text{)}
+>   \\&= \frac{0.7}{0.3 + 0.7}
+>   && \text{(cancel } {\mathbb{p}_1}(3) = {\mathbb{p}_2}(3) \text{)}
+>   \\&= 0.7
+>   && \text{(add)}
+>   \end{aligned}
+>   \tag{32}$$
 >
->   the prior [weight](#def-mixing-weights): an [observed value](random-variables.llms.md#def-realization) equally far from both [components](#def-mixture-component) carries no information about which component it came from. At $x = 4.2$, the same formula gives $\mathbb{P}(C = 2 \mid X = 4.2) \approx 0.9997$.
+>   This [probability](probability-basics.llms.md#def-probability) is the [mixing weight](#def-mixing-weights) of the second component, so the value $3$ says nothing about which [component](#def-mixture-component) it came from. At $x = 4.2$, [Equation 29](#eq-mixture-posterior) gives ${{\mathbb{P}\mathopen{}\left(C = 2 \mid X = 4.2\right)\mathclose{}}} \approx 0.9997$.
 
 > **NOTE:**
 >
