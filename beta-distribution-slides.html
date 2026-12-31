@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 04:07:29 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 04:31:26 (PST)</p>
 </section><section id="sec-beta-function" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The beta function</h2>
 
@@ -841,6 +841,201 @@ Figure&nbsp;3: Two beta densities with the same mean, 0.4, which the dotted vert
 &amp;&amp; \text{(} 0.24 / 51 \text{)}
 \end{aligned}
 \tag{23}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-beta-swiss" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (A beta model for the share of farmers in Swiss provinces)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: the example introduces X and Y in its text -->
+<p>R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/swiss.html"><code>swiss</code></a> data give the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-percent" class="cross-site-xref">percent</a> of men who worked in agriculture in each of 47 French-speaking provinces of Switzerland, around 1888. This site has a copy of those percents at <a href="data/swiss-agriculture.csv"><code>data/swiss-agriculture.csv</code></a>.</p>
+<p>Pick a province <a href="probability-basics.html#def-random-choice">at random</a>, and let <span class="math inline">\(X\)</span> be its share of men in agriculture. A share is between 0 and 1, so a <a href="#/def-beta-dist">beta distribution</a> is a natural model for it. The code finds the two shapes that give the model the same <a href="expectation.html#def-expectation">mean</a> <span class="math inline">\(\mu\)</span> and the same <a href="variance-covariance.html#def-variance">variance</a> as <span class="math inline">\(X\)</span>:</p>
+<ul>
+<li>
+<a href="#/thm-beta-variance" class="quarto-xref">Theorem&nbsp;3</a>, solved for the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the shapes, gives <span class="math inline">\(\alpha+ \beta= \frac{\mu(1 - \mu)}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} - 1\)</span>.</li>
+<li>
+<a href="#/thm-beta-mean" class="quarto-xref">Theorem&nbsp;2</a> then gives <span class="math inline">\(\alpha= \mu(\alpha+ \beta)\)</span>.</li>
+</ul>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">Python</a></li>
+<li><a href="#tabset-1-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb5-2"><a aria-label="2"></a></span>
+<span id="cb5-3"><a aria-label="3"></a>provinces <span class="op">=</span> pd.read_csv(<span class="st">"data/swiss-agriculture.csv"</span>)</span>
+<span id="cb5-4"><a aria-label="4"></a>share <span class="op">=</span> provinces[<span class="st">"agriculture_percent"</span>] <span class="op">/</span> <span class="dv">100</span></span>
+<span id="cb5-5"><a aria-label="5"></a>mean <span class="op">=</span> share.mean()</span>
+<span id="cb5-6"><a aria-label="6"></a>variance <span class="op">=</span> share.var(ddof<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb5-7"><a aria-label="7"></a>shape_sum <span class="op">=</span> mean <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> mean) <span class="op">/</span> variance <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb5-8"><a aria-label="8"></a>first_shape <span class="op">=</span> mean <span class="op">*</span> shape_sum</span>
+<span id="cb5-9"><a aria-label="9"></a>second_shape <span class="op">=</span> shape_sum <span class="op">-</span> first_shape</span>
+<span id="cb5-10"><a aria-label="10"></a><span class="bu">print</span>(<span class="ss">f"mean </span><span class="sc">{</span>mean<span class="sc">:.3f}</span><span class="ss">, variance </span><span class="sc">{</span>variance<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb5-11"><a aria-label="11"></a><span class="co">#&gt; mean 0.507, variance 0.0505</span></span>
+<span id="cb5-12"><a aria-label="12"></a><span class="bu">print</span>(<span class="ss">f"shapes </span><span class="sc">{</span>first_shape<span class="sc">:.2f}</span><span class="ss"> and </span><span class="sc">{</span>second_shape<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb5-13"><a aria-label="13"></a><span class="co">#&gt; shapes 2.00 and 1.95</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>swiss_provinces <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(</span>
+<span id="cb6-2"><a aria-label="2"></a>  <span class="st">"data/swiss-agriculture.csv"</span>,</span>
+<span id="cb6-3"><a aria-label="3"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
+<span id="cb6-4"><a aria-label="4"></a>)</span>
+<span id="cb6-5"><a aria-label="5"></a>farm_beta <span class="ot">&lt;-</span> swiss_provinces <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb6-7"><a aria-label="7"></a>    <span class="at">share =</span> agriculture_percent <span class="sc">/</span> <span class="dv">100</span>,</span>
+<span id="cb6-8"><a aria-label="8"></a>    <span class="at">deviation =</span> share <span class="sc">-</span> <span class="fu">mean</span>(share)</span>
+<span id="cb6-9"><a aria-label="9"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb6-11"><a aria-label="11"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(share),</span>
+<span id="cb6-12"><a aria-label="12"></a>    <span class="at">variance =</span> <span class="fu">mean</span>(deviation<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb6-13"><a aria-label="13"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb6-15"><a aria-label="15"></a>    <span class="at">shape_sum =</span> mean <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> mean) <span class="sc">/</span> variance <span class="sc">-</span> <span class="dv">1</span>,</span>
+<span id="cb6-16"><a aria-label="16"></a>    <span class="at">first_shape =</span> mean <span class="sc">*</span> shape_sum,</span>
+<span id="cb6-17"><a aria-label="17"></a>    <span class="at">second_shape =</span> shape_sum <span class="sc">-</span> first_shape</span>
+<span id="cb6-18"><a aria-label="18"></a>  )</span>
+<span id="cb6-19"><a aria-label="19"></a>farm_beta</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["mean"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["variance"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["shape_sum"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["first_shape"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["second_shape"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"0.5065957","2":"0.0504825","3":"3.95135","4":"2.001737","5":"1.949613"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Let <span class="math inline">\(Y\)</span> be a <a href="random-variables.html#def-random-variable">random variable</a> that has the model’s <a href="random-variables.html#def-distribution">distribution</a>. With the shapes rounded for display only, <span class="math inline">\(Y \sim {\operatorname{Beta}\mathopen{}\left(2, 1.95\right)\mathclose{}}\)</span>. The data enter it only through the mean and the variance. <a href="#/fig-beta-swiss" class="quarto-xref">Figure&nbsp;4</a> is a check of the model, comparing the <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(Y\)</span> with the CDF of <span class="math inline">\(X\)</span>. The largest gap between the two is about 0.08. For example, 17% of the provinces have a share of at most <span class="math inline">\(0.25\)</span>, and the model gives that <a href="probability-basics.html#def-event">event</a> <a href="probability-basics.html#def-probability">probability</a> 0.15.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb7-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-3"><a aria-label="3"></a><span class="im">import</span> scipy.stats</span>
+<span id="cb7-4"><a aria-label="4"></a></span>
+<span id="cb7-5"><a aria-label="5"></a><span class="co"># The CDF of X is flat between two shares that occur in the data.</span></span>
+<span id="cb7-6"><a aria-label="6"></a>jumps <span class="op">=</span> share.value_counts(normalize<span class="op">=</span><span class="va">True</span>).sort_index()</span>
+<span id="cb7-7"><a aria-label="7"></a>totals <span class="op">=</span> jumps.cumsum()</span>
+<span id="cb7-8"><a aria-label="8"></a>heights <span class="op">=</span> np.append(<span class="dv">0</span>, totals)</span>
+<span id="cb7-9"><a aria-label="9"></a>starts <span class="op">=</span> np.append(<span class="dv">0</span>, jumps.index)</span>
+<span id="cb7-10"><a aria-label="10"></a>ends <span class="op">=</span> np.append(jumps.index, <span class="dv">1</span>)</span>
+<span id="cb7-11"><a aria-label="11"></a></span>
+<span id="cb7-12"><a aria-label="12"></a>grid <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">201</span>)</span>
+<span id="cb7-13"><a aria-label="13"></a>model_cdf <span class="op">=</span> scipy.stats.beta.cdf(grid, first_shape, second_shape)</span>
+<span id="cb7-14"><a aria-label="14"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.8</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb7-15"><a aria-label="15"></a>pieces <span class="op">=</span> ax.hlines(</span>
+<span id="cb7-16"><a aria-label="16"></a>    heights, starts, ends, color<span class="op">=</span><span class="st">"#D55E00"</span>, label<span class="op">=</span><span class="st">"47 provinces"</span></span>
+<span id="cb7-17"><a aria-label="17"></a>)</span>
+<span id="cb7-18"><a aria-label="18"></a>dots <span class="op">=</span> ax.plot(starts[<span class="dv">1</span>:], heights[<span class="dv">1</span>:], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb7-19"><a aria-label="19"></a>curve <span class="op">=</span> ax.plot(</span>
+<span id="cb7-20"><a aria-label="20"></a>    grid, model_cdf,</span>
+<span id="cb7-21"><a aria-label="21"></a>    color<span class="op">=</span><span class="st">"#0072B2"</span>, linestyle<span class="op">=</span><span class="st">"dashed"</span>, label<span class="op">=</span><span class="st">"beta model"</span>,</span>
+<span id="cb7-22"><a aria-label="22"></a>)</span>
+<span id="cb7-23"><a aria-label="23"></a>limits <span class="op">=</span> ax.set_xlim(<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb7-24"><a aria-label="24"></a>ax.set_xlabel(<span class="st">"share of men in agriculture"</span>)</span>
+<span id="cb7-25"><a aria-label="25"></a>ax.set_ylabel(<span class="st">"cumulative probability"</span>)</span>
+<span id="cb7-26"><a aria-label="26"></a>legend <span class="op">=</span> fig.legend(loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncols<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb7-27"><a aria-label="27"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="co"># The CDF of X is flat between two shares that occur in the data.</span></span>
+<span id="cb8-2"><a aria-label="2"></a>pieces <span class="ot">&lt;-</span> swiss_provinces <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">start =</span> agriculture_percent <span class="sc">/</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">count</span>(start) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb8-6"><a aria-label="6"></a>    <span class="at">running =</span> <span class="fu">cumsum</span>(n),</span>
+<span id="cb8-7"><a aria-label="7"></a>    <span class="at">height =</span> running <span class="sc">/</span> <span class="fu">sum</span>(n),</span>
+<span id="cb8-8"><a aria-label="8"></a>    <span class="at">end =</span> dplyr<span class="sc">::</span><span class="fu">lead</span>(start, <span class="at">default =</span> <span class="dv">1</span>)</span>
+<span id="cb8-9"><a aria-label="9"></a>  )</span>
+<span id="cb8-10"><a aria-label="10"></a>first_jump <span class="ot">&lt;-</span> <span class="fu">min</span>(pieces<span class="sc">$</span>start)</span>
+<span id="cb8-11"><a aria-label="11"></a>first_piece <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb8-12"><a aria-label="12"></a>  <span class="at">start =</span> <span class="dv">0</span>,</span>
+<span id="cb8-13"><a aria-label="13"></a>  <span class="at">height =</span> <span class="dv">0</span>,</span>
+<span id="cb8-14"><a aria-label="14"></a>  <span class="at">end =</span> first_jump</span>
+<span id="cb8-15"><a aria-label="15"></a>)</span>
+<span id="cb8-16"><a aria-label="16"></a>all_pieces <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(first_piece, pieces)</span>
+<span id="cb8-17"><a aria-label="17"></a>share_grid <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">200</span> <span class="sc">/</span> <span class="dv">200</span></span>
+<span id="cb8-18"><a aria-label="18"></a>model_height <span class="ot">&lt;-</span> <span class="fu">pbeta</span>(</span>
+<span id="cb8-19"><a aria-label="19"></a>  share_grid,</span>
+<span id="cb8-20"><a aria-label="20"></a>  farm_beta<span class="sc">$</span>first_shape,</span>
+<span id="cb8-21"><a aria-label="21"></a>  farm_beta<span class="sc">$</span>second_shape</span>
+<span id="cb8-22"><a aria-label="22"></a>)</span>
+<span id="cb8-23"><a aria-label="23"></a>model_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb8-24"><a aria-label="24"></a>  <span class="at">share =</span> share_grid,</span>
+<span id="cb8-25"><a aria-label="25"></a>  <span class="at">height =</span> model_height</span>
+<span id="cb8-26"><a aria-label="26"></a>)</span>
+<span id="cb8-27"><a aria-label="27"></a>curve_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb8-28"><a aria-label="28"></a>  <span class="st">"47 provinces"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>,</span>
+<span id="cb8-29"><a aria-label="29"></a>  <span class="st">"beta model"</span> <span class="ot">=</span> <span class="st">"#0072B2"</span></span>
+<span id="cb8-30"><a aria-label="30"></a>)</span>
+<span id="cb8-31"><a aria-label="31"></a>share_label <span class="ot">&lt;-</span> <span class="st">"share of men in agriculture"</span></span>
+<span id="cb8-32"><a aria-label="32"></a>cumulative_label <span class="ot">&lt;-</span> <span class="st">"cumulative probability"</span></span>
+<span id="cb8-33"><a aria-label="33"></a></span>
+<span id="cb8-34"><a aria-label="34"></a>pieces <span class="sc">|&gt;</span></span>
+<span id="cb8-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb8-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb8-37"><a aria-label="37"></a>    <span class="at">x =</span> start,</span>
+<span id="cb8-38"><a aria-label="38"></a>    <span class="at">y =</span> height,</span>
+<span id="cb8-39"><a aria-label="39"></a>    <span class="at">color =</span> <span class="st">"47 provinces"</span></span>
+<span id="cb8-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb8-42"><a aria-label="42"></a>    <span class="at">data =</span> all_pieces,</span>
+<span id="cb8-43"><a aria-label="43"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb8-44"><a aria-label="44"></a>      <span class="at">xend =</span> end,</span>
+<span id="cb8-45"><a aria-label="45"></a>      <span class="at">yend =</span> height</span>
+<span id="cb8-46"><a aria-label="46"></a>    )</span>
+<span id="cb8-47"><a aria-label="47"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-48"><a aria-label="48"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb8-49"><a aria-label="49"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb8-50"><a aria-label="50"></a>    <span class="at">data =</span> model_curve,</span>
+<span id="cb8-51"><a aria-label="51"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb8-52"><a aria-label="52"></a>      <span class="at">x =</span> share,</span>
+<span id="cb8-53"><a aria-label="53"></a>      <span class="at">color =</span> <span class="st">"beta model"</span></span>
+<span id="cb8-54"><a aria-label="54"></a>    ),</span>
+<span id="cb8-55"><a aria-label="55"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb8-56"><a aria-label="56"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-57"><a aria-label="57"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(</span>
+<span id="cb8-58"><a aria-label="58"></a>    <span class="at">name =</span> <span class="cn">NULL</span>,</span>
+<span id="cb8-59"><a aria-label="59"></a>    <span class="at">values =</span> curve_colors</span>
+<span id="cb8-60"><a aria-label="60"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-61"><a aria-label="61"></a>  ggplot2<span class="sc">::</span><span class="fu">xlab</span>(share_label) <span class="sc">+</span></span>
+<span id="cb8-62"><a aria-label="62"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(cumulative_label) <span class="sc">+</span></span>
+<span id="cb8-63"><a aria-label="63"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb8-64"><a aria-label="64"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-beta-swiss" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-beta-swiss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The <a href="cumulative-distributions.html#def-cdf">CDF</a> of the share of men in agriculture for the provinces, and the CDF of the beta model.
+</figcaption><div aria-describedby="fig-beta-swiss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">Python</a></li>
+<li><a href="#tabset-2-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="beta-distribution_files/figure-html/beta-swiss-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The CDF of the share of men in agriculture for the provinces, and the CDF of the beta model."><img data-src="beta-distribution_files/figure-html/beta-swiss-py-1.png" alt="Two graphs that rise from 0 to 1 as the share of men in agriculture goes from 0 to 1. The one for the 47 provinces is a set of short flat pieces, each with a dot at its left end. The one for the beta model is a smooth curve, and it stays close to the flat pieces everywhere, with the largest gap about 0.08." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="beta-distribution_files/figure-html/beta-swiss-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4: The CDF of the share of men in agriculture for the provinces, and the CDF of the beta model."><img data-src="beta-distribution_files/figure-html/beta-swiss-r-3.png" alt="Two graphs that rise from 0 to 1 as the share of men in agriculture goes from 0 to 1. The one for the 47 provinces is a set of short flat pieces, each with a dot at its left end. The one for the beta model is a smooth curve, and it stays close to the flat pieces everywhere, with the largest gap about 0.08." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
