@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 20:17:26 (PST)
+Last modified: 2026-12-30 20:47:57 (PST)
 
 [Squared error loss](loss-risk.llms.md#def-squared-error-loss) and [absolute error loss](loss-risk.llms.md#def-absolute-error-loss) charge more for a [prediction](loss-risk.llms.md#def-prediction) that is further from the true value. When the values are categories, such as species or numbers of cylinders, a prediction is either right or wrong.
 

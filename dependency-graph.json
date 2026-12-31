@@ -136,6 +136,10 @@
      "title": "Key distributions"
     },
     {
+     "page": "categorical-multinomial",
+     "title": "Categorical and multinomial distributions"
+    },
+    {
      "page": "multivariate-gaussian",
      "title": "The multivariate Gaussian distribution"
     },
@@ -1124,6 +1128,56 @@
    "title": "Fundamental theorem of Lebesgue integral calculus: a function is absolutely continuous exactly when it is the integral of its derivative",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "pds/categorical-multinomial#def-categorical-dist",
+   "site": "pds",
+   "page": "categorical-multinomial",
+   "div": "def-categorical-dist",
+   "kind": "def",
+   "title": "Categorical distribution",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/categorical-multinomial#def-multinomial-dist",
+   "site": "pds",
+   "page": "categorical-multinomial",
+   "div": "def-multinomial-dist",
+   "kind": "def",
+   "title": "Multinomial distribution",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/categorical-multinomial#thm-multinomial-count-binomial",
+   "site": "pds",
+   "page": "categorical-multinomial",
+   "div": "thm-multinomial-count-binomial",
+   "kind": "thm",
+   "title": "Each count of a multinomial distribution has a binomial distribution",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/categorical-multinomial#thm-multinomial-counts",
+   "site": "pds",
+   "page": "categorical-multinomial",
+   "div": "thm-multinomial-counts",
+   "kind": "thm",
+   "title": "Counts of IID categorical variables have a multinomial distribution",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/categorical-multinomial#thm-multinomial-covariance",
+   "site": "pds",
+   "page": "categorical-multinomial",
+   "div": "thm-multinomial-covariance",
+   "kind": "thm",
+   "title": "Two counts of a multinomial distribution have a covariance of zero or less",
+   "external": false,
+   "position": 4
   },
   {
    "id": "pds/conditional-expectation#cor-cond-expectation-general-y",
@@ -4618,6 +4672,38 @@
   [
    "pds/absolute-continuity#thm-lebesgue-ftc",
    "pds/absolute-continuity#def-absolutely-continuous-function"
+  ],
+  [
+   "pds/categorical-multinomial#thm-multinomial-count-binomial",
+   "pds/categorical-multinomial#def-categorical-dist"
+  ],
+  [
+   "pds/categorical-multinomial#thm-multinomial-count-binomial",
+   "pds/categorical-multinomial#def-multinomial-dist"
+  ],
+  [
+   "pds/categorical-multinomial#thm-multinomial-count-binomial",
+   "pds/categorical-multinomial#thm-multinomial-counts"
+  ],
+  [
+   "pds/categorical-multinomial#thm-multinomial-counts",
+   "pds/categorical-multinomial#def-categorical-dist"
+  ],
+  [
+   "pds/categorical-multinomial#thm-multinomial-counts",
+   "pds/categorical-multinomial#def-multinomial-dist"
+  ],
+  [
+   "pds/categorical-multinomial#thm-multinomial-covariance",
+   "pds/categorical-multinomial#def-categorical-dist"
+  ],
+  [
+   "pds/categorical-multinomial#thm-multinomial-covariance",
+   "pds/categorical-multinomial#def-multinomial-dist"
+  ],
+  [
+   "pds/categorical-multinomial#thm-multinomial-covariance",
+   "pds/categorical-multinomial#thm-multinomial-count-binomial"
   ],
   [
    "pds/conditional-expectation#cor-cond-expectation-general-y",
