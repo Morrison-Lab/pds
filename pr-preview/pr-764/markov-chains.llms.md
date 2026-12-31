@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 22:30:47 (PST)
+Last modified: 2026-12-30 22:50:30 (PST)
 
 # 1 Dependence on the latest value
 
@@ -87,9 +87,11 @@ Last modified: 2026-12-30 22:30:47 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Dots at two heights against the date. The storm is weaker at every record through August 25, is a hurricane at every record from August 26 through August 29, and is weaker again on August 30.](markov-chains_files/figure-html/fig-markov-chain-1.png)](markov-chains_files/figure-html/fig-markov-chain-1.png "Figure 1: The strength of Hurricane Katrina at each six-hourly record from August 23 to August 30, 2005, before it changed to another type of storm")
+> > [![Dots at two heights against the date. The first 9 records are weaker, the next 16 are a hurricane, and the last 4 are weaker again. The hurricane records start on August 26 and end on August 29.](markov-chains_files/figure-html/fig-markov-chain-1.png)](markov-chains_files/figure-html/fig-markov-chain-1.png "Figure 1: The strength of Hurricane Katrina at each six-hourly record from August 23 to August 30, 2005, before it changed to another type of storm")
 > >
 > > Figure 1: The strength of Hurricane Katrina at each six-hourly record from August 23 to August 30, 2005, before it changed to another type of storm
+>
+> Katrina weakened while it crossed Florida early on August 26. Its lowest wind speed there in these data is 65 knots, which still counts as a hurricane.
 
 > **NOTE:**
 >

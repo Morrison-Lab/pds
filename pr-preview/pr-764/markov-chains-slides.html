@@ -379,7 +379,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:30:47 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 22:50:30 (PST)</p>
 </section><section id="sec-markov-dependence" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Dependence on the latest value</h2>
 
@@ -444,16 +444,17 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <span id="cb1-33"><a aria-label="33"></a></span>
 <span id="cb1-34"><a aria-label="34"></a><span class="fu">print</span>(katrina_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div id="fig-markov-chain" class="quarto-float quarto-figure quarto-figure-center" alt="Dots at two heights against the date. The storm is weaker at every record through August 25, is a hurricane at every record from August 26 through August 29, and is weaker again on August 30.">
+<div id="fig-markov-chain" class="quarto-float quarto-figure quarto-figure-center" alt="Dots at two heights against the date. The first 9 records are weaker, the next 16 are a hurricane, and the last 4 are weaker again. The hurricane records start on August 26 and end on August 29.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-markov-chain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The strength of Hurricane Katrina at each six-hourly record from August 23 to August 30, 2005, before it changed to another type of storm
 </figcaption><div aria-describedby="fig-markov-chain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="markov-chains_files/figure-html/fig-markov-chain-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The strength of Hurricane Katrina at each six-hourly record from August 23 to August 30, 2005, before it changed to another type of storm"><img data-src="markov-chains_files/figure-html/fig-markov-chain-1.png" alt="Dots at two heights against the date. The storm is weaker at every record through August 25, is a hurricane at every record from August 26 through August 29, and is weaker again on August 30." width="576"></a>
+<a href="markov-chains_files/figure-html/fig-markov-chain-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The strength of Hurricane Katrina at each six-hourly record from August 23 to August 30, 2005, before it changed to another type of storm"><img data-src="markov-chains_files/figure-html/fig-markov-chain-1.png" alt="Dots at two heights against the date. The first 9 records are weaker, the next 16 are a hurricane, and the last 4 are weaker again. The hurricane records start on August 26 and end on August 29." width="576"></a>
 </div>
 </figure>
 </div>
 </div>
 </div>
+<p>Katrina weakened while it crossed Florida early on August 26. Its lowest wind speed there in these data is 65 knots, which still counts as a hurricane.</p>
 </div>
 </section><section class="slide level2"><div id="exm-markov-check" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Recorded storms are not quite a Markov chain)</strong></span> &nbsp;</p>
