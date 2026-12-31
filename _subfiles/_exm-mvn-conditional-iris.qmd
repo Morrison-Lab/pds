@@ -90,10 +90,10 @@ and the [conditional mean](#def-cond-expectation) is
 
 $$
 \ba
-&\vecf{\mean}_2 + \matr{\covmat}_{21} \inv{\matr{\covmat}_{11}} (x_1 - \vecf{\mean}_1) \\
-&= `{r} round(length_mean, 2)` + \frac{`{r} round(shared, 4)`}{`{r} round(width_variance, 4)`} (x_1 - `{r} round(width_mean, 2)`)
+&\vecf{\mean}_2 + \matr{\covmat}_{21} \inv{\matr{\covmat}_{11}} \devof{x_1}{\vecf{\mean}_1} \\
+&= `{r} round(length_mean, 2)` + \frac{`{r} round(shared, 4)`}{`{r} round(width_variance, 4)`} \devof{x_1}{`{r} round(width_mean, 2)`}
 && \text{(data)} \\
-&\approx `{r} round(length_mean, 2)` + `{r} round(per_width, 2)` (x_1 - `{r} round(width_mean, 2)`).
+&\approx `{r} round(length_mean, 2)` + `{r} round(per_width, 2)` \devof{x_1}{`{r} round(width_mean, 2)`}.
 && \text{(divide)}
 \ea
 $$ {#eq-mvn-conditional-iris-mean}
