@@ -5,9 +5,8 @@
 <!-- local-definition-ok: the case of def-cond-density with a continuous X and a discrete Y -->
 
 Let $X$ be a [continuous random variable](#def-continuous-rv) and $Y$ a [discrete random variable](#def-discrete-rv).
-Let $\p(X = x,\, Y = y)$ be their [joint density-mass function](#def-joint-density-mass),
-with the roles of $X$ and $Y$ exchanged:
-for each fixed $y$, it is a [probability density](#def-pdf) in $x$.
+Let $\p(X = x,\, Y = y)$ be their [joint density-mass function](#def-joint-density-mass).
+For each fixed $y$, it is a [probability density](#def-pdf) in $x$.
 For each value $x$ with $\p(X = x) > 0$,
 the **[conditional probability mass function](#def-cond-density)** of $Y$ given $X = x$ is:
 
