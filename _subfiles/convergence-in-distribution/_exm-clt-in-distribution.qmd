@@ -14,7 +14,7 @@ Since $\samplemean{\Rvar}{n} = S_n / n$,
 standardizing $\samplemean{\Rvar}{n}$ is the same as standardizing $S_n$:
 
 $$
-\frac{\sqrt{n}\,(\samplemean{\Rvar}{n} - \prob)}{\sqrt{\prob(1 - \prob)}}
+\frac{\sqrt{n}\,\devof{\samplemean{\Rvar}{n}}{\prob}}{\sqrt{\prob(1 - \prob)}}
 = \frac{S_n - n\prob}{\sqrt{n\prob(1 - \prob)}}
 $$ {#eq-clt-in-distribution-count}
 

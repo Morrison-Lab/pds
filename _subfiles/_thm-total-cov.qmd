@@ -1,9 +1,16 @@
 :::{#thm-total-cov}
 #### Law of total covariance (covariance decomposition formula, conditional covariance formula)
 
-For [random variables](random-variables.qmd#def-random-variable) $X$, $Y$, and $Z$ with $\E{Y^2} < \infty$ and $\E{Z^2} < \infty$:
+<!-- check-literal-math-letters: ignore-file: X, Y and Z are any three random variables here, not a predictor and an outcome -->
 
-$$\Cov{Y,Z} = \E{\Cov{Y,Z \mid X}} + \Cov{\E{Y \mid X}, \E{Z \mid X}}$$
+Let $X$, $Y$, and $Z$ be [random variables](random-variables.qmd#def-random-variable),
+where $Y^2$ and $Z^2$ have [expectations](#def-expectation) $\E{Y^2}$ and $\E{Z^2}$ that are less than infinity.
+Then the [covariance](#def-cov) of $Y$ and $Z$ is the [mean](#def-expectation) of their [conditional covariance](#def-cond-cov) given $X$,
+plus the covariance of their [conditional means](#def-cond-expectation) given $X$:
+
+$$
+\Cov{Y,Z} = \E{\condCov{Y}{Z}{X}} + \Cov{\condE{Y}{X}, \condE{Z}{X}}
+$$ {#eq-total-cov}
 
 :::
 
@@ -20,18 +27,22 @@ Adding and subtracting $m_Y(X)$ and $m_Z(X)$ inside the deviations:
 $$
 \ba
 \Cov{Y,Z}
-&= \E{\paren{Y - \mean_Y}\paren{Z - \mean_Z}}
+&= \E{\devof{Y}{\mean_Y}\devof{Z}{\mean_Z}}
 && \text{(definition of covariance)} \\
-&= \E{\paren{\sb{Y - m_Y(X)} + \sb{m_Y(X) - \mean_Y}}\paren{\sb{Z - m_Z(X)} + \sb{m_Z(X) - \mean_Z}}}
+&= \Expp\Big[\paren{\sb{Y - m_Y(X)} + \sb{m_Y(X) - \mean_Y}}
+\\&\qquad
+\cd \paren{\sb{Z - m_Z(X)} + \sb{m_Z(X) - \mean_Z}}\Big]
 && \text{(add and subtract)} \\
 &= \E{\sb{Y - m_Y(X)}\sb{Z - m_Z(X)}}
+\\&\quad
 + \E{\sb{Y - m_Y(X)}\sb{m_Z(X) - \mean_Z}}
 \\&\quad
 + \E{\sb{m_Y(X) - \mean_Y}\sb{Z - m_Z(X)}}
+\\&\quad
 + \E{\sb{m_Y(X) - \mean_Y}\sb{m_Z(X) - \mean_Z}}
-&& \text{(expand the product; linearity of expectation)}
+&& \text{(expand; linearity)}
 \ea
-$$
+$$ {#eq-total-cov-expand}
 
 The two middle terms are 0,
 by the same steps as the cross term in the proof of @thm-total-variance:

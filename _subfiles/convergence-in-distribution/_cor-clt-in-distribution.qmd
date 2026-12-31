@@ -11,7 +11,7 @@ Then $\samplemean{\Rvar}{n}$, standardized, [converges in distribution](#def-con
 to a random variable with the [standard Gaussian distribution](#def-std-normal):
 
 $$
-\frac{\sqrt{n}\,(\samplemean{\Rvar}{n} - \mean)}{\sdpar} \indist \ndist{0, 1}
+\frac{\sqrt{n}\,\devof{\samplemean{\Rvar}{n}}{\mean}}{\sdpar} \indist \ndist{0, 1}
 $$ {#eq-clt-in-distribution}
 
 :::

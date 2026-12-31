@@ -1,25 +1,29 @@
 ::: {#sol-constant-prediction-decompose-part2}
 
+<!-- check-literal-math-letters: ignore-file: Y is the burglary count and c is the one predicted number, as in the exercise -->
+
 Add and subtract $\mean$ inside the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square):
 
 $$
 \E{\sqf{Y - c}}
-= \E{\sqf{(Y - \mean) + (\mean - c)}} .
-$$
+= \E{\sqf{\devof{Y}{\mean} + \devof{\mean}{c}}} .
+$$ {#eq-sol-constant-prediction-add-subtract}
 
 Expand the square, using the [square of a sum](https://morrison-lab.github.io/mds/algebra-sums.html#thm-square-of-a-sum):
 
 $$
-= \E{\sqf{Y - \mean} + 2 (Y - \mean)(\mean - c) + \sqf{\mean - c}} .
-$$
+\E{\sqf{Y - c}}
+= \E{\sqf{Y - \mean} + 2 \devof{Y}{\mean}\devof{\mean}{c} + \sqf{\mean - c}} .
+$$ {#eq-sol-constant-prediction-expand}
 
 Apply [linearity of expectation](expectation.qmd#thm-linearity-expectation).
 The numbers $\mean$ and $c$ are [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function)s,
-so $2(\mean - c)$ and $\sqf{\mean - c}$ come outside the expectation:
+so $2\devof{\mean}{c}$ and $\sqf{\mean - c}$ come outside the expectation:
 
 $$
-= \E{\sqf{Y - \mean}} + 2 (\mean - c) \E{Y - \mean} + \sqf{\mean - c} .
-$$
+\E{\sqf{Y - c}}
+= \E{\sqf{Y - \mean}} + 2 \devof{\mean}{c} \E{Y - \mean} + \sqf{\mean - c} .
+$$ {#eq-sol-constant-prediction-linearity}
 
 The middle expectation is zero,
 because
@@ -35,13 +39,15 @@ $$
 so the [squared-error risk](#def-squared-error-risk) reduces to:
 
 $$
+\E{\sqf{Y - c}}
 = \E{\sqf{Y - \mean}} + \sqf{\mean - c} .
-$$
+$$ {#eq-sol-constant-prediction-reduced}
 
 The first term is the [variance of $Y$](variance-covariance.qmd#thm-variance-expanded):
 
 $$
+\E{\sqf{Y - c}}
 = \Var{Y} + \sqf{\mean - c} .
-$$
+$$ {#eq-sol-constant-prediction-variance}
 
 :::

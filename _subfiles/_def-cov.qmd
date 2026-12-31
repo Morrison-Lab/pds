@@ -1,11 +1,15 @@
 :::{#def-cov}
 #### Covariance
 
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome -->
+
 The **covariance** of two [random variables](random-variables.qmd#def-random-variable) $X$ and $Y$
 with $\E{X^2} < \infty$ and $\E{Y^2} < \infty$
-[@wikipedia_covariance]
+[@wikipedia_covariance; @wiktionary_covariance]
 is:
 
-$$\Cov{X,Y} \eqdef \E{(X - \E X)(Y - \E Y)}$$
+$$
+\Cov{X,Y} \eqdef \E{\devof{X}{\E{X}}\devof{Y}{\E{Y}}}
+$$ {#eq-covariance}
 
 :::

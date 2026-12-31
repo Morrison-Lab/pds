@@ -1,7 +1,15 @@
 :::{#thm-variance-expanded}
 #### Variance as expected squared deviation from the mean
 
-$$\Var{X} = \E{(X - \E{X})^2}$$
+<!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor -->
+
+Let $X$ be a [random variable](#def-random-variable),
+where $X^2$ has an [expectation](#def-expectation) $\E{X^2}$ that is less than infinity.
+Then the [variance](#def-variance) of $X$ is the [expected value](#def-expectation) of its squared [deviation from the mean](#def-deviation-pop-mean) $\E{X}$:
+
+$$
+\Var{X} = \E{\devof{X}{\E{X}}^2}
+$$ {#eq-variance-expanded}
 
 :::
 
@@ -11,7 +19,7 @@ Substituting the definition of $\devn(X)$ from @def-deviation-pop-mean
 into @def-variance:
 
 $$
-\Var{X} \eqdef \E{[\devn(X)]^2} = \E{(X - \E{X})^2}.
-$$
+\Var{X} \eqdef \E{[\devn(X)]^2} = \E{\devof{X}{\E{X}}^2}.
+$$ {#eq-variance-expanded-proof}
 
 :::

@@ -3,13 +3,17 @@
 :::{#thm-hoeffding}
 #### Hoeffding's inequality
 
+<!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor, and n counts the variables, i numbers them, s is a positive number, and e is Euler's number -->
+
 Let $X_1, \ldots, X_n$ be [IID](independence.qmd#def-iid) [random variables](random-variables.qmd#def-random-variable) with $X_i \in [0, 1]$ and [population mean](expectation.qmd#def-expectation) $\mean$,
 and let $\samplemean{X}{n} \eqdef \avgin X_i$.
-Then for every $\tolout > 0$
-[@wikipedia_hoeffdings_inequality],
+Let $\tolout$ be a positive number.
+Then the [probability](#def-probability) $\Prf{\samplemean{X}{n} - \mean \ge \tolout}$ that $\samplemean{X}{n}$ is at least $\tolout$ above $\mean$
+is at most $e^{-2n\tolout^2}$
+[@wikipedia_hoeffdings_inequality]:
 
 $$
-\Prf{\samplemean{X}{n} - \mean \ge \tolout} \le e^{-2n\tolout^2}.
+\Prf{\samplemean{X}{n} - \mean \ge \tolout} \le e^{-2n\tolout^2}
 $$ {#eq-hoeffding-one-sided}
 
 :::
@@ -17,32 +21,38 @@ $$ {#eq-hoeffding-one-sided}
 ::: proof
 
 Let the free parameter be $s > 0$.
-The event $\set{\samplemean{X}{n} - \mean \ge \tolout}$ is the event $\set{e^{sn(\samplemean{X}{n} - \mean)} \ge e^{sn\tolout}}$,
-because the exponential is increasing and $sn > 0$.
-The random variable $e^{sn(\samplemean{X}{n} - \mean)}$ is positive,
+The number $sn$ is positive,
+and the [exponential function](@mds:def-exponential-function) is increasing.
+So these two [events](#def-event) are the same:
+
+$$
+\set{\samplemean{X}{n} - \mean \ge \tolout} = \set{e^{sn\devof{\samplemean{X}{n}}{\mean}} \ge e^{sn\tolout}}
+$$ {#eq-hoeffding-same-event}
+
+The [random variable](#def-random-variable) $e^{sn\devof{\samplemean{X}{n}}{\mean}}$ is positive,
 so [Markov's inequality](#thm-markov) applies:
 
 $$
 \ba
 \Prf{\samplemean{X}{n} - \mean \ge \tolout}
-&= \Prf{e^{sn(\samplemean{X}{n} - \mean)} \ge e^{sn\tolout}}
+&= \Prf{e^{sn\devof{\samplemean{X}{n}}{\mean}} \ge e^{sn\tolout}}
 && \text{(the exponential is increasing)} \\
-&\le e^{-sn\tolout} \E{e^{sn(\samplemean{X}{n} - \mean)}}
+&\le e^{-sn\tolout} \E{e^{sn\devof{\samplemean{X}{n}}{\mean}}}
 && \text{(Markov's inequality)}
 \ea
-$$
+$$ {#eq-hoeffding-markov}
 
 Rewrite the exponent as a sum, so that the exponential becomes a product:
 
 $$
 \ba
-e^{sn(\samplemean{X}{n} - \mean)}
-&= e^{s\sumin (X_i - \mean)}
+e^{sn\devof{\samplemean{X}{n}}{\mean}}
+&= e^{s\sumin \devof{X_i}{\mean}}
 && \text{(} n\samplemean{X}{n} = \sumin X_i \text{)} \\
-&= \prod_{i=1}^n e^{s(X_i - \mean)}
+&= \prodto{i}{n} e^{s\devof{X_i}{\mean}}
 && \text{(} e^{a + b} = e^{a} e^{b} \text{)}
 \ea
-$$
+$$ {#eq-hoeffding-product}
 
 Each factor is a function of one of the [independent](independence.qmd#def-indpt) random variables,
 so [the factors are independent](independence.qmd#thm-indpt-functions).
@@ -55,17 +65,17 @@ Then apply @lem-hoeffding to each factor:
 
 $$
 \ba
-\E{e^{sn(\samplemean{X}{n} - \mean)}}
-&= \prod_{i=1}^n \E{e^{s(X_i - \mean)}}
+\E{e^{sn\devof{\samplemean{X}{n}}{\mean}}}
+&= \prodto{i}{n} \E{e^{s\devof{X_i}{\mean}}}
 && \text{(independence)} \\
-&\le \prod_{i=1}^n e^{s^2/8}
+&\le \prodto{i}{n} e^{s^2/8}
 && \text{(Hoeffding's lemma)} \\
 &= e^{ns^2/8}
 && \text{(} n \text{ equal factors)}
 \ea
-$$
+$$ {#eq-hoeffding-factors}
 
-Combining the two displays, for every $s > 0$,
+Combining @eq-hoeffding-markov and @eq-hoeffding-factors, for every $s > 0$,
 
 $$
 \Prf{\samplemean{X}{n} - \mean \ge \tolout} \le e^{-sn\tolout + ns^2/8}.

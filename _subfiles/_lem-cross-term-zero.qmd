@@ -2,45 +2,61 @@
 #### The conditional mean's error is uncorrelated with any function of the input
 
 Let $\truemeanf{\Predvar} \eqdef \E{\Outvar \mid \Predvar}$ be the [conditional expectation function](#def-cond-expectation-function) of $\Outvar$ given $\Predvar$.
-For any [prediction function](#def-prediction-function) $\predfn$ with $\E{\predfnf{\Predvar}^2} < \infty$:
+Suppose $\Outvar^2$ has an [expectation](#def-expectation) $\E{\Outvar^2}$ that is less than infinity.
+Let $\predfn$ be a [prediction function](#def-prediction-function)
+where $\predfnf{\Predvar}^2$ has an expectation $\E{\predfnf{\Predvar}^2}$ that is less than infinity.
+Then the [prediction error](#def-prediction-error) of $\truemean$ times the [difference](@mds:def-signed-difference) between $\predfnf{\Predvar}$ and $\truemeanf{\Predvar}$ has expectation zero:
 
-$$\E{\prederrf{\truemean} \cd \paren{\predfnf{\Predvar} - \truemeanf{\Predvar}}} = 0$$
+$$
+\E{\prederrf{\truemean} \cd \devof{\predfnf{\Predvar}}{\truemeanf{\Predvar}}} = 0
+$$ {#eq-cross-term-zero}
 
 :::
 
 ::: proof
+
+The product has an [expectation](#def-expectation), for the following reason.
+The [law of total variance](#thm-total-variance) gives $\Var{\truemeanf{\Predvar}} \le \Var{\Outvar}$,
+so $\E{\truemeanf{\Predvar}^2}$ is less than infinity,
+as $\E{\Outvar^2}$ and $\E{\predfnf{\Predvar}^2}$ are.
+Each factor is the [difference](@mds:def-signed-difference) of two of these variables,
+so the [square](@mds:def-square) of each factor has an expectation less than infinity.
+The [absolute value](@mds:def-absolute-value) of a product is at most half the [sum](@mds:def-summation) of the two squares,
+so it has an expectation less than infinity too.
 
 Because $\predfnf{\Predvar} - \truemeanf{\Predvar}$ is a function of $\Predvar$,
 by [the pull-out property](#thm-cond-pull-out) it factors out of the [conditional expectation](#def-cond-expectation):
 
 $$
 \ba
-\E{\prederrf{\truemean}\paren{\predfnf{\Predvar} - \truemeanf{\Predvar}} \mid \Predvar}
-&= \paren{\predfnf{\Predvar} - \truemeanf{\Predvar}} \cd \E{\prederrf{\truemean} \mid \Predvar}
-&& \text{(a function of } \Predvar \text{ factors out)} \\
-&= \paren{\predfnf{\Predvar} - \truemeanf{\Predvar}} \cd \E{\truemeanf{\Predvar} - \Outvar \mid \Predvar}
+&\condE{\prederrf{\truemean}\devof{\predfnf{\Predvar}}{\truemeanf{\Predvar}}}{\Predvar} \\
+&= \devof{\predfnf{\Predvar}}{\truemeanf{\Predvar}} \cd \condE{\prederrf{\truemean}}{\Predvar}
+&& \text{(pull-out property)} \\
+&= \devof{\predfnf{\Predvar}}{\truemeanf{\Predvar}} \cd \condE{\truemeanf{\Predvar} - \Outvar}{\Predvar}
 && \text{(definition of } \prederrf{\truemean} \text{)} \\
-&= \paren{\predfnf{\Predvar} - \truemeanf{\Predvar}} \cd \paren{\E{\truemeanf{\Predvar} \mid \Predvar} - \E{\Outvar \mid \Predvar}}
-&& \text{(linearity of conditional expectation)} \\
-&= \paren{\predfnf{\Predvar} - \truemeanf{\Predvar}} \cd \paren{\truemeanf{\Predvar} - \truemeanf{\Predvar}}
-&& \text{(a function of } \Predvar \text{ is its own conditional mean, and definition of } \truemeanf{\Predvar} \text{)} \\
+&= \devof{\predfnf{\Predvar}}{\truemeanf{\Predvar}} \cd \devof{\condE{\truemeanf{\Predvar}}{\Predvar}}{\condE{\Outvar}{\Predvar}}
+&& \text{(linearity)} \\
+&= \devof{\predfnf{\Predvar}}{\truemeanf{\Predvar}} \cd \devof{\truemeanf{\Predvar}}{\condE{\Outvar}{\Predvar}}
+&& \text{(pull-out property)} \\
+&= \devof{\predfnf{\Predvar}}{\truemeanf{\Predvar}} \cd \devof{\truemeanf{\Predvar}}{\truemeanf{\Predvar}}
+&& \text{(definition of } \truemeanf{\Predvar} \text{)} \\
 &= 0
-&& \text{(evaluate)}
+&& \text{(subtract)}
 \ea
-$$
+$$ {#eq-cross-term-zero-conditional}
 
-By [the law of iterated expectations](fubini-tonelli.qmd#thm-lie):
+By [the law of iterated expectations](#thm-lie):
 
 $$
 \ba
-\E{\prederrf{\truemean}\paren{\predfnf{\Predvar} - \truemeanf{\Predvar}}}
-&= \E{\E{\prederrf{\truemean}\paren{\predfnf{\Predvar} - \truemeanf{\Predvar}} \mid \Predvar}}
+&\E{\prederrf{\truemean}\devof{\predfnf{\Predvar}}{\truemeanf{\Predvar}}} \\
+&= \E{\condE{\prederrf{\truemean}\devof{\predfnf{\Predvar}}{\truemeanf{\Predvar}}}{\Predvar}}
 && \text{(law of iterated expectations)} \\
 &= \E{0}
-&& \text{(the conditional expectation is } 0 \text{)} \\
+&& \text{(@eq-cross-term-zero-conditional)} \\
 &= 0
 && \text{(expectation of a constant)}
 \ea
-$$
+$$ {#eq-cross-term-zero-total}
 
 :::

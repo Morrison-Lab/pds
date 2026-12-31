@@ -1,9 +1,16 @@
 :::{#thm-total-variance}
 #### Law of total variance (conditional variance formula, Eve's law, variance decomposition formula)
 
-For [random variables](random-variables.qmd#def-random-variable) $X$ and $Y$ with $\E{Y^2} < \infty$:
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome -->
 
-$$\Var{Y} = \E{\Var{Y \mid X}} + \Var{\E{Y \mid X}}$$
+Let $X$ and $Y$ be [random variables](random-variables.qmd#def-random-variable),
+where $Y^2$ has an [expectation](#def-expectation) $\E{Y^2}$ that is less than infinity.
+Then the [variance](#def-variance) of $Y$ is the [mean](#def-expectation) of its [conditional variance](#def-cond-variance) given $X$,
+plus the variance of its [conditional mean](#def-cond-expectation) given $X$:
+
+$$
+\Var{Y} = \E{\condVar{Y}{X}} + \Var{\condE{Y}{X}}
+$$ {#eq-total-variance}
 
 :::
 
@@ -17,15 +24,16 @@ Adding and subtracting $m(X)$ inside the deviation and expanding the square:
 $$
 \ba
 \Var{Y}
-&= \E{\paren{Y - \mean}^2}
+&= \E{\devof{Y}{\mean}^2}
 && \text{(definition of variance)} \\
 &= \E{\paren{\sb{Y - m(X)} + \sb{m(X) - \mean}}^2}
 && \text{(add and subtract } m(X) \text{)} \\
 &= \E{\sqf{Y - m(X)}} + \E{\sqf{m(X) - \mean}}
-  + 2\E{\sb{Y - m(X)}\sb{m(X) - \mean}}
-&& \text{(expand the square; linearity of expectation)}
+\\&\quad
++ 2\E{\sb{Y - m(X)}\sb{m(X) - \mean}}
+&& \text{(expand; linearity)}
 \ea
-$$
+$$ {#eq-total-variance-expand}
 
 The three terms are handled separately,
 each using the [law of iterated expectations](fubini-tonelli.qmd#thm-lie),

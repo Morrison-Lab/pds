@@ -2,9 +2,11 @@
 
 #### Standardizing a Gaussian random variable
 
+<!-- check-literal-math-letters: ignore-file: X and Z are random variables, not a predictor and a covariate, a and b are numbers, and u is any number other than zero -->
+
 <!-- no-figure: two parameter values computed by substitution; nothing to plot -->
 
-Let $X \sim \ndist{\mean, \ss}$ with $\sdpar > 0$, and let $Z = (X - \mean) / \sdpar$.
+Let $X \sim \ndist{\mean, \ss}$ with $\sdpar > 0$, and let $Z = \devof{X}{\mean} / \sdpar$.
 Then $Z = aX + b$ with $a = 1 / \sdpar$ and $b = -\mean / \sdpar$, and $a \ne 0$.
 By @thm-normal-affine, $Z$ is [Gaussian](random-variables.qmd#def-normal) with parameters:
 

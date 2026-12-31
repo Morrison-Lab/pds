@@ -23,7 +23,7 @@ so $g'(\prob) \ne 0$.
 
 *The [limit in distribution](#def-convergence-in-distribution).*
 Each toss has a [Bernoulli distribution](#def-bernoulli) with [variance](#def-variance) $\prob(1 - \prob)$,
-so $\sqrt{n}\,(\samplemean{\Rvar}{n} - \prob) \indist \ndist{0, \prob(1 - \prob)}$,
+so $\sqrt{n}\,\devof{\samplemean{\Rvar}{n}}{\prob} \indist \ndist{0, \prob(1 - \prob)}$,
 as @exm-indist-scale shows.
 @thm-delta-method then gives:
 

@@ -1,27 +1,36 @@
 :::{#cor-clt-sum}
 #### Central Limit Theorem for a sum
 
+<!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor, and n counts the variables -->
+
 Let $X_1, X_2, \ldots$ be [IID](independence.qmd#def-iid) random variables
 with population mean $\mean$ and finite variance $\ss > 0$,
 and let $S_n \eqdef \sumin X_i$.
-Then for every real number $z$:
+Then the [CDF](#def-cdf) of the standardized [sum](@mds:def-summation) approaches the [standard Gaussian](#def-std-normal) CDF $\normcdf$
+as $n$ grows,
+at every [real number](@mcs:def-real-numbers) $z$:
 
 $$
 \lim_{n \to \infty} \Prf{\frac{S_n - n\mean}{\sdpar\sqrt{n}} \le z} = \normcdf(z)
-$$
+$$ {#eq-clt-sum}
 
 :::
 
 ::: proof
 
-Since $S_n = n\samplemean{X}{n}$,
+Standardizing the [sum](@mds:def-summation) $S_n$ is the same as standardizing the [sample mean](@lads:def-mean) $\samplemean{X}{n}$:
 
 $$
+\ba
 \frac{S_n - n\mean}{\sdpar\sqrt{n}}
-= \frac{n(\samplemean{X}{n} - \mean)}{\sdpar\sqrt{n}}
-= \frac{\sqrt{n}\,(\samplemean{X}{n} - \mean)}{\sdpar},
-$$
+&= \frac{n\devof{\samplemean{X}{n}}{\mean}}{\sdpar\sqrt{n}}
+&& \text{(} S_n = n\samplemean{X}{n} \text{)} \\
+&= \frac{\sqrt{n}\,\devof{\samplemean{X}{n}}{\mean}}{\sdpar}
+&& \text{(divide by } \sqrt{n} \text{)}
+\ea
+$$ {#eq-clt-sum-standardized}
 
-so the event in this corollary is the event in @thm-clt, and the limits agree.
+So the [probability](#def-probability) in @eq-clt-sum is the probability in @eq-clt,
+and @thm-clt gives its [limit](@mds:def-sequence-limit).
 
 :::
