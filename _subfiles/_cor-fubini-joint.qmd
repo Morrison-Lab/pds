@@ -58,8 +58,8 @@ The choice of reference measures covers three cases:
   $f_{X,Y}(x,y) = f_{X \mid Y}(x \mid y)\,\P(Y = y)$
   (or $\P(X = x \mid Y = y)\,f_Y(y)$ if $X$ is discrete and $Y$ continuous),
   and the iterated integrals combine an ordinary integral with a sum.
-  The conditional densities/PMFs here are defined the same way as in
-  [the mixed case](#def-cond-mixed), conditioning on $Y$ instead of $X$.
+  The [conditional density](#def-cond-mixed) and the [conditional mass function](#def-cond-mixed-pmf) here are the mixed cases,
+  with the roles of $X$ and $Y$ exchanged.
 
 :::
 

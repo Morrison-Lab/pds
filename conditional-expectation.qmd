@@ -49,6 +49,18 @@ reticulate::py_require(python_packages)
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/def-cond-expectation/_exm-cond-mixed-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_def-cond-mixed-pmf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_exm-cond-mixed-pmf.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/def-cond-expectation/_cor-cond-expectation-pmf-pdf.qmd >}}
 
 {{< slidebreak >}}

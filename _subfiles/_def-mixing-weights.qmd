@@ -1,0 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: p and w are the letters of the mixture definition -->
+:::{#def-mixing-weights}
+#### Mixing weights
+
+The **mixing weights** of a [mixture](#def-mixture) ${\p_{\text{mix}}}$ are the numbers that multiply its [components](#def-mixture-component):
+
+$$
+\text{mixing weights of } {\p_{\text{mix}}} \eqdef \paren{w_1, \ldots, w_K}.
+$$ {#eq-def-mixing-weights}
+
+:::

@@ -59,7 +59,7 @@ mixture |>
   \end{aligned}
   $$
 
-  the prior [weight](#def-mixture):
+  the prior [weight](#def-mixing-weights):
   an [observed value](random-variables.qmd#def-realization) equally far from both [components](#def-mixture-component)
   carries no information about which component it came from.
   At $x = 4.2$, the same formula gives $\P(C = 2 \mid X = 4.2) \approx 0.9997$.

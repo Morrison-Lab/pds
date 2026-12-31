@@ -6,7 +6,7 @@ Let $C$ be its number of cylinders,
 and let $X$ be its fuel economy in miles per gallon (mpg).
 Model $X$ as a [mixture](#def-mixture) with one [component](#def-mixture-component) for each number of cylinders:
 
-- The [mixing weight](#def-mixture) $w_c$ is the [proportion](@mds:def-proportion) of the models that have $c$ cylinders.
+- The [mixing weight](#def-mixing-weights) $w_c$ is the [proportion](@mds:def-proportion) of the models that have $c$ cylinders.
 - The component [density](#def-pdf) ${\p_c}$ is [Gaussian](#def-normal),
   with the [mean](@lads:def-mean) and the [standard deviation](#def-sd) of the fuel economy of the models that have $c$ cylinders.
 
