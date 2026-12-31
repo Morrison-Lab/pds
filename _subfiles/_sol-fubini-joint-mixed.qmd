@@ -1,0 +1,110 @@
+:::{#sol-fubini-joint-mixed}
+<!-- check-literal-math-letters: ignore-file: X and Y are generic, and x and y are values of them -->
+
+The [joint density-mass function](#def-joint-density-mass) is the [conditional density](#def-cond-mixed) times the [mass](#def-pmf).
+For $y = 0$ and $x \in \sb{0, 1}$:
+
+$$
+\ba
+\pf{X = x,\, Y = 0}
+&= \condp{X = x}{Y = 0} \cd \pmf{Y = 0}
+&& \text{(conditional density)}
+\\&= 1 \cd 0.4
+&& \text{(uniform on } \sb{0, 1} \text{)}
+\\&= 0.4
+&& \text{(multiply)}
+\ea
+$$ {#eq-fubini-joint-mixed-zero}
+
+For $y = 1$ and $x \in \sb{0, 2}$:
+
+$$
+\ba
+\pf{X = x,\, Y = 1}
+&= \condp{X = x}{Y = 1} \cd \pmf{Y = 1}
+&& \text{(conditional density)}
+\\&= \frac{1}{2} \cd 0.6
+&& \text{(uniform on } \sb{0, 2} \text{)}
+\\&= 0.3
+&& \text{(multiply)}
+\ea
+$$ {#eq-fubini-joint-mixed-one}
+
+@cor-fubini-joint, in its mixed case with $h(x, y) = x$, gives the [mean](#def-expectation):
+
+$$
+\ba
+\E{X}
+&= \sum_{y = 0}^{1} \int_0^{y + 1} x \cd \pf{X = x,\, Y = y}\,dx
+&& \text{(iterated integral)}
+\\&= \int_0^1 x \cd 0.4\,dx + \int_0^2 x \cd 0.3\,dx
+&& \text{(@eq-fubini-joint-mixed-zero, @eq-fubini-joint-mixed-one)}
+\\&= 0.4 \cd \frac{1}{2} + 0.3 \cd 2
+&& \text{(integrate } x \text{)}
+\\&= 0.8
+&& \text{(add)}
+\ea
+$$ {#eq-fubini-joint-mixed-mean}
+
+[The law of iterated expectations](#thm-lie) gives the same number.
+It applies,
+because $X$ is never negative and is at most $2$.
+Given $Y = y$,
+the mean of $X$ is the midpoint of its [interval](@mcs:def-interval),
+as @exm-expectation-uniform shows:
+
+$$
+\ba
+\E{X}
+&= \sum_{y = 0}^{1} \condE{X}{Y = y} \cd \pmf{Y = y}
+&& \text{(iterated expectations)}
+\\&= \frac{1}{2} \cd 0.4 + 1 \cd 0.6
+&& \text{(midpoints of the intervals)}
+\\&= 0.8
+&& \text{(add)}
+\ea
+$$ {#eq-fubini-joint-mixed-check}
+
+In @fig-fubini-joint-mixed,
+the area under each line is a [probability](#def-probability) of $Y$:
+
+$$
+\ba
+0.4 \cd 1 &= \pmf{Y = 0}
+\\ 0.3 \cd 2 &= \pmf{Y = 1}
+\ea
+$$ {#eq-fubini-joint-mixed-areas}
+
+:::{#fig-fubini-joint-mixed}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Two flat lines of the joint density-mass function against x.
+#|   The solid line for Y = 0 is at 0.4 from 0 to 1.
+#|   The dashed line for Y = 1 is at 0.3 from 0 to 2.
+joint_lines <- tibble::tribble(
+  ~`Value (x)`, ~`Joint density-mass`, ~`Value of Y`,
+  0, 0.4, "0",
+  1, 0.4, "0",
+  0, 0.3, "1",
+  2, 0.3, "1"
+)
+joint_lines |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `Value (x)`,
+    y = `Joint density-mass`,
+    linetype = `Value of Y`
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [joint density-mass function](#def-joint-density-mass) for each value of $Y$.
+
+:::
+
+:::

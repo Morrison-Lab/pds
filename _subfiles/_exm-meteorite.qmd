@@ -1,0 +1,71 @@
+::: {#exm-meteorite}
+#### Joint probabilities and marginalization
+<!-- no-figure: the table shows the four numbers, and bars for one in a million would not be visible -->
+<!-- check-literal-math-letters: ignore-file: M and D are the first letters of meteorite and day, and m and d are values of them -->
+
+Let $M$ be $1$ if a meteorite hits your house on a given day and $0$ if not.
+Let $D$ be $1$ if that day is a good day for you and $0$ if not.
+Suppose that 9 out of 10 days are good,
+so $\pmf{D = 1} = 0.9$.
+Suppose also that the [probability](#def-probability) of a meteorite hit is 1 in a million,
+so $\pmf{M = 1} = 10^{-6}$.
+@tbl-meteorite gives the [joint probabilities](#def-joint-pmf),
+with the [marginal](#def-marginal) probabilities in its last [row](@lads:def-matrix-row) and [column](@lads:def-matrix-column):
+
+| | $D = 0$ (bad day) | $D = 1$ (good day) | Marginal $\pmf{M = m}$ |
+|:---|---:|---:|---:|
+| $M = 0$ (no meteorite) | $0.09999902$ | $0.89999998$ | $0.999999$ |
+| $M = 1$ (meteorite hit) | $0.00000098$ | $0.00000002$ | $0.000001$ |
+| **Marginal $\pmf{D = d}$** | **$0.10000000$** | **$0.90000000$** | **$1.000000$** |
+
+: [Joint](#def-joint-pmf) and marginal probabilities of a meteorite hit ($M$) and a good day ($D$). {#tbl-meteorite}
+
+The [sum](@mds:def-summation) of each row is a marginal probability of $M$.
+The sum of each column is a marginal probability of $D$.
+
+If a meteorite hits your house,
+the [conditional probability](#def-conditional-prob) of a bad day is 98%:
+
+$$
+\ba
+\condpmf{D = 0}{M = 1}
+&= \frac{\pmf{M = 1,\, D = 0}}{\pmf{M = 1}}
+&& \text{(conditional probability)}
+\\&= \frac{0.00000098}{0.000001}
+&& \text{(entries of the table)}
+\\&= 0.98
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-meteorite-day}
+
+If you have a bad day,
+the conditional probability of a meteorite hit is about 1 in 100,000:
+
+$$
+\ba
+\condpmf{M = 1}{D = 0}
+&= \frac{\pmf{M = 1,\, D = 0}}{\pmf{D = 0}}
+&& \text{(conditional probability)}
+\\&= \frac{0.00000098}{0.1}
+&& \text{(entries of the table)}
+\\&= 0.0000098
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-meteorite-hit}
+
+A bad day makes a meteorite hit about ten times as probable as on an average day.
+The hit is still very improbable,
+because hits are so rare:
+only about 1 in 100,000 bad days has one.
+
+::: {.callout-note collapse="true"}
+#### Source
+
+[This example](#exm-meteorite) is adapted from the handout on probability in @hutchinson2024data471:
+the scenario,
+the numbers in @tbl-meteorite,
+and the two [conditional probabilities](#def-conditional-prob).
+The explanations are new.
+:::
+
+:::
