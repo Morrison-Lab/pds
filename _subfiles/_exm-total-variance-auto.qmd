@@ -1,0 +1,197 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are the letters of the law of total variance -->
+:::{#exm-total-variance-auto}
+#### The variance of fuel economy, within and between cylinder counts
+
+Pick one of the models of the Auto data from the [car model](#exm-random-experiment) example [at random](#def-random-choice).
+Let $X$ be its number of cylinders,
+and let $Y$ be its fuel economy in miles per gallon.
+Each model has the same [probability](#def-probability),
+so the [conditional expectation](#def-cond-expectation) and the [conditional variance](#def-cond-variance) of $Y$ given $X = x$
+are the [mean](@lads:def-mean) and the [variance](#def-variance) among the models with $x$ cylinders.
+The code computes both,
+and then the two terms of @thm-total-variance:
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import pandas as pd
+
+auto = pd.read_csv("data/auto.csv")
+groups = auto.groupby("cylinders")["mpg"]
+by_count = pd.DataFrame({
+    "probability": groups.size() / len(auto),
+    "mean": groups.mean(),
+    "variance": groups.var(ddof=0),
+})
+print(by_count.round(3).to_string())
+
+weight = by_count["probability"]
+overall_mean = auto["mpg"].mean()
+squared_gap = (by_count["mean"] - overall_mean) ** 2
+within = (weight * by_count["variance"]).sum()
+between = (weight * squared_gap).sum()
+total = auto["mpg"].var(ddof=0)
+print(f"mean of the variances: {within:.1f}")
+print(f"variance of the means: {between:.1f}")
+print(f"variance of mpg:       {total:.1f}")
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+average_square <- function(x) mean((x - mean(x))^2)
+by_count <- auto |>
+  dplyr::summarize(
+    models = dplyr::n(),
+    mean = mean(mpg),
+    variance = average_square(mpg),
+    .by = cylinders
+  ) |>
+  dplyr::mutate(probability = models / sum(models)) |>
+  dplyr::arrange(cylinders)
+by_count
+
+overall_mean <- mean(auto$mpg)
+terms <- by_count |>
+  dplyr::summarize(
+    within = sum(probability * variance),
+    between = sum(probability * (mean - overall_mean)^2)
+  ) |>
+  dplyr::mutate(total = average_square(auto$mpg))
+terms
+```
+
+:::
+
+```{r}
+#| include: false
+# The claims that the prose makes, and that both languages agree.
+within <- terms$within
+between <- terms$between
+total <- terms$total
+total_gap <- abs(within + between - total)
+within_gap <- abs(within - reticulate::py$within)
+between_gap <- abs(between - reticulate::py$between)
+rounded_sum <- round(within, 1) + round(between, 1)
+rounded_gap <- abs(rounded_sum - round(total, 1))
+stopifnot(
+  total_gap < 1e-9,
+  within_gap < 1e-9,
+  between_gap < 1e-9,
+  rounded_gap < 1e-9
+)
+```
+
+In squared miles per gallon,
+
+$$
+\ba
+\Var{Y}
+&= \E{\condVar{Y}{X}} + \Var{\condE{Y}{X}}
+\\ &\approx `r round(within, 1)` + `r format(round(between, 1), nsmall = 1)`.
+\ea
+$$ {#eq-exm-total-variance-auto}
+
+The two terms add to `{r} round(total, 1)`,
+the variance that the code computes from all the models at once.
+The second term is `{r} round(100 * between / total)`% of the variance:
+that share is between models with different cylinder counts,
+and the rest is among models with the same count.
+@fig-total-variance-auto shows both.
+The [conditional means](#def-cond-expectation) are far from the overall mean,
+and the models of one count spread around their own mean.
+
+::: {#fig-total-variance-auto}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: total-variance-auto-py
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   Fuel economy against the number of cylinders, one dot per car model.
+#|   Diamonds mark the mean of each count: about 21 at 3 cylinders, 29 at 4,
+#|   27 at 5, 20 at 6, and 15 at 8.
+#|   A dashed line marks the overall mean, about 23.
+#|   The dots at 4 cylinders spread the widest, from 18 to 47.
+import matplotlib.pyplot as plt
+import numpy as np
+
+generator = np.random.default_rng(1)
+models = len(auto)
+jitter = generator.uniform(-0.2, 0.2, size=models)
+fig, ax = plt.subplots(figsize=(6, 3.8), layout="constrained")
+dots = ax.scatter(
+    auto["cylinders"] + jitter, auto["mpg"],
+    s=10, color="#56B4E9", alpha=0.6, label="car model",
+)
+diamonds = ax.scatter(
+    by_count.index, by_count["mean"],
+    s=60, marker="D", color="#D55E00", label="mean of its count",
+)
+mean_line = ax.axhline(
+    overall_mean,
+    color="black", linestyle="dashed", label="overall mean",
+)
+ax.set_xlabel("number of cylinders")
+ax.set_ylabel("miles per gallon")
+legend = fig.legend(loc="outside lower center", ncols=3)
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: total-variance-auto-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   Fuel economy against the number of cylinders, one dot per car model.
+#|   Diamonds mark the mean of each count: about 21 at 3 cylinders, 29 at 4,
+#|   27 at 5, 20 at 6, and 15 at 8.
+#|   A dashed line marks the overall mean, about 23.
+#|   The dots at 4 cylinders spread the widest, from 18 to 47.
+set.seed(1)
+dots <- auto |>
+  dplyr::transmute(cylinders, mpg, kind = "car model")
+diamonds <- by_count |>
+  dplyr::transmute(cylinders, mpg = mean, kind = "mean of its count")
+mean_line <- tibble::tibble(mpg = overall_mean, kind = "overall mean")
+kinds <- c("car model", "mean of its count", "overall mean")
+colors <- purrr::set_names(c("#56B4E9", "#D55E00", "black"), kinds)
+
+dots |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = cylinders, y = mpg, color = kind) +
+  ggplot2::geom_jitter(width = 0.2, height = 0, size = 1, alpha = 0.6) +
+  ggplot2::geom_point(data = diamonds, shape = 18, size = 4) +
+  ggplot2::geom_hline(
+    data = mean_line,
+    ggplot2::aes(yintercept = mpg, color = kind),
+    linetype = "dashed"
+  ) +
+  ggplot2::scale_color_manual(name = NULL, values = colors) +
+  ggplot2::xlab("number of cylinders") +
+  ggplot2::ylab("miles per gallon") +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
+
+The fuel economy of the car models of the Auto data, by number of cylinders.
+The dots are moved sideways by [random](#def-random-choice) amounts so that fewer of them overlap.
+
+:::
+
+:::
