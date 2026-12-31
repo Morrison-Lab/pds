@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:30:06 (PST)
+Last modified: 2026-12-31 14:52:46 (PST)
 
 # 1 Deviation, error, and noise
 
@@ -55,7 +55,7 @@ Last modified: 2026-12-31 14:30:06 (PST)
 
 > **NOTE:**
 >
-> *Remark*. In [probability](probability-basics.llms.md#def-probability) and statistics, “deviation” usually means deviation from a [population mean](expectation.llms.md#def-expectation).
+> *Remark*. In [probability](probability-basics.llms.md#def-probability) and statistics, “[deviation](#def-deviation)” usually refers to [deviation from a population mean](#def-deviation-pop-mean).
 >
 > See: [Wikipedia: Deviation (statistics)](https://en.wikipedia.org/wiki/Deviation_(statistics))
 
@@ -163,7 +163,7 @@ Last modified: 2026-12-31 14:30:06 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Deviation of a die roll from its mean)** A fair die roll $Y$ has ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 3.5$ (computed on the [expectation page](expectation.llms.md#exm-linearity-expectation)), so a roll of $y = 5$ has deviation
+> **Example 3 (Deviation of a die roll from its mean)** A fair die roll $Y$ has ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 3.5$ (computed on the [expectation page](expectation.llms.md#exm-linearity-expectation)), so a roll of $y = 5$ has [deviation](#def-deviation)
 >
 > $$\begin{aligned}
 > \mathbb{d}(5) &= 5 - 3.5 \\
@@ -196,14 +196,14 @@ Last modified: 2026-12-31 14:30:06 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Substituting the definition of $\mathbb{d}(X)$ from [Definition 3](#def-deviation-pop-mean) into [Definition 4](#def-variance):
+> *Proof*. Substituting the [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) of $\mathbb{d}(X)$ from [Definition 3](#def-deviation-pop-mean) into [Definition 4](#def-variance):
 >
 > $${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^2\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(X - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^2\right]\mathclose{}}.
 > \tag{7}$$
 
 > **NOTE:**
 >
-> *Remark*. The expanded form is the more commonly seen definition of the [variance](#def-variance), and the canonical starting point in most treatments; it’s given here as a theorem rather than the primary definition to keep $\mathbb{d}(X)$ as the definition’s single building block, matching the notation of [Definition 3](#def-deviation-pop-mean).
+> *Remark*. The expanded form is the more commonly seen [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) of the [variance](#def-variance), and the canonical starting point in most treatments; it’s given here as a [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) rather than the primary definition to keep $\mathbb{d}(X)$ as the definition’s single building block, matching the notation of [Definition 3](#def-deviation-pop-mean).
 
 > **NOTE:**
 >
@@ -211,7 +211,7 @@ Last modified: 2026-12-31 14:30:06 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Let $\mu= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ be the [population mean](expectation.llms.md#def-expectation) of $X$. It is a constant, so [linearity of expectation](expectation.llms.md#thm-linearity-expectation) applies with $\mu$ as a coefficient:
+> *Proof*. Let $\mu= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ be the [population mean](expectation.llms.md#def-expectation) of $X$. It is a constant, so [linearity of expectation](expectation.llms.md#thm-linearity-expectation) applies with $\mu$ as a [coefficient](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-coefficient):
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
@@ -830,11 +830,11 @@ Last modified: 2026-12-31 14:30:06 (PST)
 
 > **NOTE:**
 >
-> *Remark*. The [standard deviation](#def-sd) is on the same scale as $X$ itself (unlike the [variance](#def-variance), which is on the scale of $X$’s square), which is why it is often the preferred measure of spread when reporting results.
+> *Remark*. The [standard deviation](#def-sd) is on the same scale as $X$ itself (unlike the [variance](#def-variance), which is on the scale of $X$’s square), which is why it is often the preferred measure of spread when reporting [results](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-result).
 
 > **NOTE:**
 >
-> **Example 11 (Precision and standard deviation of a fair coin flip)** In [Example 4](#exm-variance-bernoulli), a fair coin flip has ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 1/4$, so its precision is
+> **Example 11 (Precision and standard deviation of a fair coin flip)** In [Example 4](#exm-variance-bernoulli), a fair coin flip has ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 1/4$, so its [precision](#def-precision) is
 >
 > $$\begin{aligned}
 > \kappa(X) &= 1 / (1/4) \\

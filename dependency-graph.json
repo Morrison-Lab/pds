@@ -396,16 +396,6 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product"
   },
   {
-   "id": "lads/linear-algebra-special-matrices#def-diagonal-matrix",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-diagonal-matrix",
-   "kind": "def",
-   "title": "diagonal matrix",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix"
-  },
-  {
    "id": "lads/linear-algebra-special-matrices#def-matrix-inverse",
    "site": "lads",
    "page": "linear-algebra-special-matrices",
@@ -5100,10 +5090,6 @@
    "pds/expectation#def-expectation"
   ],
   [
-   "pds/covariance#thm-alt-cov",
-   "pds/expectation#thm-linearity-expectation"
-  ],
-  [
    "pds/covariance#thm-indpt-uncorrelated",
    "mds/algebra-basics#def-absolute-value"
   ],
@@ -5114,6 +5100,10 @@
   [
    "pds/covariance#thm-indpt-uncorrelated",
    "mds/measures-measure-spaces#def-lebesgue-measure"
+  ],
+  [
+   "pds/covariance#thm-indpt-uncorrelated",
+   "pds/covariance#def-cov"
   ],
   [
    "pds/covariance#thm-indpt-uncorrelated",
@@ -5185,10 +5175,6 @@
   ],
   [
    "pds/covariance-matrix#cor-vcov-indpt-diagonal",
-   "lads/linear-algebra-special-matrices#def-diagonal-matrix"
-  ],
-  [
-   "pds/covariance-matrix#cor-vcov-indpt-diagonal",
    "pds/covariance-matrix#def-cov-vec-x"
   ],
   [
@@ -5202,10 +5188,6 @@
   [
    "pds/covariance-matrix#cor-vcov-indpt-diagonal",
    "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/covariance-matrix#def-cov-vec-x",
-   "lads/linear-algebra-matrices#def-matrix"
   ],
   [
    "pds/covariance-matrix#def-cov-vec-x",
@@ -9130,10 +9112,6 @@
   [
    "pds/variance-covariance#thm-variance",
    "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/variance-covariance#thm-variance",
-   "pds/expectation#thm-linearity-expectation"
   ],
   [
    "pds/variance-covariance#thm-variance-expanded",

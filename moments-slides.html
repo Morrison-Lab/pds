@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 14:30:06 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 14:52:46 (PST)</p>
 </section><section id="sec-moments" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Powers of a random variable</h2>
 
@@ -652,7 +652,7 @@ M_X(t)
 &amp;&amp; \text{(pass the expectation through the sum; linearity of expectation)}
 \end{aligned}
 \]</span></span></p>
-<p>A <a href="https://morrison-lab.github.io/mds/calculus-taylor-series.html#def-taylor-series">Taylor series</a> can be differentiated one summand at a time inside the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval">open interval</a> where it <a href="https://morrison-lab.github.io/mds/calculus-taylor-series.html#def-taylor-series">converges</a>. The <span class="math inline">\(k\)</span>-th <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> at <span class="math inline">\(0\)</span> keeps only the summand with <span class="math inline">\(t^k\)</span>, and that summand’s coefficient is multiplied by <span class="math inline">\(k!\)</span>. So <span class="math inline">\(M_X^{(k)}(0) = k! \cdot\frac{{\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}}{k!} = {\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}\)</span>.</p>
+<p>A <a href="https://morrison-lab.github.io/mds/calculus-taylor-series.html#def-taylor-series">Taylor series</a> can be differentiated one summand at a time inside the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval">open interval</a> where it <a href="https://morrison-lab.github.io/mds/calculus-taylor-series.html#def-taylor-series">converges</a>. The <span class="math inline">\(k\)</span>-th <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> at <span class="math inline">\(0\)</span> keeps only the summand with <span class="math inline">\(t^k\)</span>, and that summand’s <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-coefficient" class="cross-site-xref">coefficient</a> is multiplied by <span class="math inline">\(k!\)</span>. So <span class="math inline">\(M_X^{(k)}(0) = k! \cdot\frac{{\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}}{k!} = {\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-mgf-bernoulli-moments" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Moments of a Bernoulli random variable from its moment generating function)</strong></span> For <span class="math inline">\(X \sim \operatorname{Ber}(\pi)\)</span>, <a href="#/exm-mgf-bernoulli" class="quarto-xref">Example&nbsp;5</a> gives <span class="math inline">\(M_X(t) = 1 - \pi+ \pi\,\text{e}^{t}\)</span> for every <span class="math inline">\(t\)</span>, so <span class="math inline">\(M_X^{(k)}(t) = \pi\,\text{e}^{t}\)</span> for every <span class="math inline">\(k \ge 1\)</span>. By <a href="#/thm-mgf-moments" class="quarto-xref">Theorem&nbsp;2</a>, for every <span class="math inline">\(k \ge 1\)</span>:</p>

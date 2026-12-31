@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:30:06 (PST)
+Last modified: 2026-12-31 14:52:46 (PST)
 
 # 1 Covariance
 
@@ -29,7 +29,7 @@ Last modified: 2026-12-31 14:30:06 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Positive, zero, and negative covariance)** Let $X$ take the values $-1$, $0$, and $1$ with [probability](probability-basics.llms.md#def-probability) $1/3$ each, so ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 0$. [Table 1](#tbl-cov-signs) lists three choices of a second [random variable](random-variables.llms.md#def-random-variable) $Y$. For each choice it gives the product of the [deviations](variance-covariance.llms.md#def-deviation) of $X$ and $Y$ at each value of $X$. The [covariance](#def-cov) is the average of the three products, since the three values of $X$ are equally likely.
+> **Example 1 (Positive, zero, and negative covariance)** Let $X$ take the values $-1$, $0$, and $1$ with [probability](probability-basics.llms.md#def-probability) $1/3$ each, so ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 0$. [Table 1](#tbl-cov-signs) shows three choices of a second [random variable](random-variables.llms.md#def-random-variable) $Y$. For each choice it gives the product of the [deviations](variance-covariance.llms.md#def-deviation) of $X$ and $Y$ at each value of $X$. The [covariance](#def-cov) is the average of the three products, since the three values of $X$ are equally likely.
 >
 > > **NOTE:**
 > >
@@ -111,7 +111,7 @@ Last modified: 2026-12-31 14:30:06 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Let $\mu_X = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ and $\mu_Y = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ be the [population means](expectation.llms.md#def-expectation) of $X$ and $Y$. They are constants, so [linearity of expectation](expectation.llms.md#thm-linearity-expectation) applies with them as coefficients, analogous to the proof of the [simplified expression for variance](variance-covariance.llms.md#thm-variance):
+> *Proof*. Let $\mu_X = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ and $\mu_Y = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ be the [population means](expectation.llms.md#def-expectation) of $X$ and $Y$. They are [constants](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant), so [linearity of expectation](expectation.llms.md#thm-linearity-expectation) applies with them as [coefficients](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-coefficient), analogous to the [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) of the [simplified expression for variance](variance-covariance.llms.md#thm-variance):
 >
 > $$\begin{aligned}
 > {\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}
@@ -146,15 +146,17 @@ Last modified: 2026-12-31 14:30:06 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Independent random variables have zero covariance)** If $X$ and $Y$ are [independent](independence.llms.md#def-indpt), each [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv), with defined [expectations](expectation.llms.md#def-expectation), then:
+> **Theorem 2 (Independent random variables have zero covariance)**
+>
+> If $X$ and $Y$ are [independent](independence.llms.md#def-indpt), each [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv), with defined [expectations](expectation.llms.md#def-expectation), then the [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}$ of their product is ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ times ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$:
 >
 > $${\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$$
 >
-> If also ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$ and ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$, then ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0$.
+> If also ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} < \infty$ and ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$, then their [covariance](#def-cov) ${\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}$ is zero.
 
 > **NOTE:**
 >
-> *Proof*. Write $f_X$ and $f_Y$ for the PMFs or densities of $X$ and $Y$, with reference measures $\mu_X$ and $\mu_Y$ as in the [joint-distribution form of Fubini–Tonelli](fubini-tonelli.llms.md#cor-fubini-joint) ([counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) for a [discrete variable](random-variables.llms.md#def-discrete-rv), [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) for a [continuous](random-variables.llms.md#def-continuous-rv) one). Because $X$ and $Y$ are [independent](independence.llms.md#def-indpt), $f_{X,Y}(x, y) = f_X(x)\,f_Y(y)$ is their [joint PMF](joint-conditional.llms.md#def-joint-pmf), [density](random-variables.llms.md#def-pdf), or density-mass [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) (the factorization in the notes to the [definition of independence](independence.llms.md#def-indpt)). First, with $h(x, y) = \mathopen{}\left|x\right|\mathclose{}\mathopen{}\left|y\right|\mathclose{} \ge 0$ (condition (a)):
+> *Proof*. Let $f_X$ and $f_Y$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [PMFs](random-variables.llms.md#def-pmf) or [densities](random-variables.llms.md#def-pdf) of $X$ and $Y$, with reference measures $\mu_X$ and $\mu_Y$ as in the [joint-distribution form of Fubini–Tonelli](fubini-tonelli.llms.md#cor-fubini-joint) ([counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) for a [discrete variable](random-variables.llms.md#def-discrete-rv), [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) for a [continuous](random-variables.llms.md#def-continuous-rv) one). Because $X$ and $Y$ are [independent](independence.llms.md#def-indpt), $f_{X,Y}(x, y) = f_X(x)\,f_Y(y)$ is their [joint PMF](joint-conditional.llms.md#def-joint-pmf), [density](random-variables.llms.md#def-pdf), or density-mass [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) (the factorization in the notes to the [definition of independence](independence.llms.md#def-indpt)). First, with $h(x, y) = \mathopen{}\left|x\right|\mathclose{}\mathopen{}\left|y\right|\mathclose{} \ge 0$ ([condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) (a)):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|XY\right|\mathclose{}\right]\mathclose{}}
@@ -261,7 +263,7 @@ Last modified: 2026-12-31 14:30:06 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Correlation)** The **correlation** of two [random variables](random-variables.llms.md#def-random-variable) $X$ and $Y$ with finite, positive [variances](variance-covariance.llms.md#def-variance) is their [covariance](#def-cov) divided by the product of their [standard deviations](variance-covariance.llms.md#def-sd):
+> **Definition 2 (Correlation)** The **correlation** of two [random variables](random-variables.llms.md#def-random-variable) $X$ and $Y$ whose [variances](variance-covariance.llms.md#def-variance) are positive [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) is their [covariance](#def-cov) divided by the product of their [standard deviations](variance-covariance.llms.md#def-sd) [\[3\]](#ref-wiktionary_correlation):
 >
 > $${\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{{\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}}{{\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}}\,{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}}$$
 
@@ -301,7 +303,12 @@ Last modified: 2026-12-31 14:30:06 (PST)
 
 > **NOTE:**
 >
-> **Corollary 1 (Uncorrelated means zero correlation)** If $X$ and $Y$ have finite, positive [variances](variance-covariance.llms.md#def-variance), then $X$ and $Y$ are [uncorrelated](#def-uncorrelated) [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) ${\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} = 0$.
+> **Corollary 1 (Uncorrelated means zero correlation)**
+>
+> Let $X$ and $Y$ be two [random variables](random-variables.llms.md#def-random-variable) whose [variances](variance-covariance.llms.md#def-variance) are positive [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). Then $X$ and $Y$ are [uncorrelated](#def-uncorrelated) [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) their [correlation](#def-correlation) ${\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}$ is zero:
+>
+> $$({\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0) \iff ({\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} = 0)
+> \tag{3}$$
 
 > **NOTE:**
 >
@@ -313,11 +320,11 @@ Last modified: 2026-12-31 14:30:06 (PST)
 >
 > **Definition 4 (Conditional covariance)**
 >
-> The **conditional covariance** of $Y$ and $Z$ given $X = x$ is their [covariance](#def-cov) under their [conditional distribution](joint-conditional.llms.md#def-cond-distribution) given $X = x$ [\[3\]](#ref-wikipedia_conditional_covariance):
+> The **conditional covariance** of $Y$ and $Z$ given $X = x$ is their [covariance](#def-cov) under their [conditional distribution](joint-conditional.llms.md#def-cond-distribution) given $X = x$ [\[4\]](#ref-wikipedia_conditional_covariance):
 >
 > $${{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X = x\right)\mathclose{}}}
 > \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - {{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}\right)\mathclose{}}{\mathopen{}\left(Z - {{\mathbb{E}\mathopen{}\left[Z \mid X = x\right]\mathclose{}}}\right)\mathclose{}} \mid X = x\right]\mathclose{}}}
-> \tag{3}$$
+> \tag{4}$$
 >
 > Evaluating this [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $x$ at $X$ gives the [random variable](random-variables.llms.md#def-random-variable) ${{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}$.
 
@@ -328,7 +335,7 @@ Last modified: 2026-12-31 14:30:06 (PST)
 > With $Z = Y$, the [conditional covariance](#def-cond-cov) of $Y$ and $Z$ is the [conditional variance](variance-covariance.llms.md#def-cond-variance) of $Y$:
 >
 > $${{\operatorname{Cov}\mathopen{}\left(Y, Y \mid X=x\right)\mathclose{}}} = {{\operatorname{Var}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}}
-> \tag{4}$$
+> \tag{5}$$
 >
 > In [Example: Conditional variance of a binary outcome](variance-covariance.llms.md#exm-cond-variance), for example, ${{\operatorname{Cov}\mathopen{}\left(Y, Y \mid X=0\right)\mathclose{}}} = 0.24$.
 
@@ -339,19 +346,19 @@ Last modified: 2026-12-31 14:30:06 (PST)
 > Let $X$, $Y$, and $Z$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Each is [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv). Let ${\mathbb{p}\mathopen{}\left(X=x,\, Y=y,\, Z=z\right)\mathclose{}}$ be a [density](random-variables.llms.md#def-density-measure) of their [joint distribution](joint-conditional.llms.md#def-joint-distribution) with respect to a [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure), with one factor for each variable: [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) if the variable is discrete, and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) if it is continuous. Let the [means](expectation.llms.md#def-expectation) of $Y^2$ and $Z^2$ be less than infinity. Then the [covariance](#def-cov) of $Y$ and $Z$ is the mean of their [conditional covariance](#def-cond-cov) given $X$, plus the covariance of their [conditional expectations](conditional-expectation.llms.md#def-cond-expectation-rv) given $X$:
 >
 > $${\operatorname{Cov}\mathopen{}\left(Y,Z\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
-> \tag{5}$$
+> \tag{6}$$
 
 > **NOTE:**
 >
 > *Proof*. The [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) repeats that of the [law of total variance](variance-covariance.llms.md#thm-total-variance), with $Y \cdot Z$ in place of $Y^2$. Since $\mathopen{}\left|Y \cdot Z\right|\mathclose{} \le Y^2 + Z^2$, the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|Y \cdot Z\right|\mathclose{}$ is less than infinity. [Corollary: The law of iterated expectations holds for a function of](fubini-tonelli.llms.md#cor-lie-function) $X$ and $Y$ for $X$ and the [random vector](random-vectors.llms.md#def-random-vector) $(Y, Z)$, with the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $h(x, (y, z)) = y \cdot z$, gives:
 >
 > $${\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \cdot Z \mid X\right]\mathclose{}}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y \cdot Z\right]\mathclose{}}
-> \tag{6}$$
+> \tag{7}$$
 >
 > **The [conditional covariance](#def-cond-cov).** The [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $(Y, Z)$ given $X=x$ is the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of some two variables, and the [conditional covariance](#def-cond-cov) of $Y$ and $Z$ given $X=x$ is the [covariance](#def-cov) of those two. So [Theorem 1](#thm-alt-cov) holds for the conditional covariance too:
 >
 > $${{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y \cdot Z \mid X\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}
-> \tag{7}$$
+> \tag{8}$$
 >
 > The [means](expectation.llms.md#def-expectation) of ${\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}$ and ${\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}$ are less than infinity, as in the proof of [Theorem: Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula)](variance-covariance.llms.md#thm-total-variance), so the mean of $\mathopen{}\left|{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right|\mathclose{}$ is less than infinity too.
 >
@@ -360,11 +367,11 @@ Last modified: 2026-12-31 14:30:06 (PST)
 > $$\begin{aligned}
 > &{\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\right]\mathclose{}}
 > \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \cdot Z \mid X\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}}
-> && \text{(}\href{#eq-cond-cov-simplified}{\text{Equation~7}}\text{, linearity)}
+> && \text{(}\href{#eq-cond-cov-simplified}{\text{Equation~8}}\text{, linearity)}
 > \\&= {\mathbb{E}\mathopen{}\left[Y \cdot Z\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}}
-> && \text{(}\href{#eq-total-cov-product}{\text{Equation~6}}\text{)}
+> && \text{(}\href{#eq-total-cov-product}{\text{Equation~7}}\text{)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{9}$$
 >
 > **The second term of the law:**
 >
@@ -375,7 +382,7 @@ Last modified: 2026-12-31 14:30:06 (PST)
 > \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
 > && \text{(iterated expectations)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{10}$$
 >
 > **Both terms together:**
 >
@@ -383,11 +390,11 @@ Last modified: 2026-12-31 14:30:06 (PST)
 > &{\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\right]\mathclose{}}
 > \\&\quad + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
 > \\&= {\mathbb{E}\mathopen{}\left[Y \cdot Z\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
-> && \text{(add }\href{#eq-total-cov-within}{\text{Equation~8}}\text{, }\href{#eq-total-cov-between}{\text{Equation~9}}\text{)}
+> && \text{(add }\href{#eq-total-cov-within}{\text{Equation~9}}\text{, }\href{#eq-total-cov-between}{\text{Equation~10}}\text{)}
 > \\&= {\operatorname{Cov}\mathopen{}\left(Y, Z\right)\mathclose{}}
 > && \text{(}\href{#thm-alt-cov}{\text{Theorem~1}}\text{)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{11}$$
 
 > **NOTE:**
 >
@@ -485,7 +492,7 @@ Last modified: 2026-12-31 14:30:06 (PST)
 > \\ &\qquad + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
 > \\ &\quad\approx 103 - 1{,}077.
 > \end{aligned}
-> \tag{11}$$
+> \tag{12}$$
 >
 > The two terms add to $-974$, the covariance that the code computes from all the models at once. They have opposite signs, and [Figure 2](#fig-total-cov-auto) shows why. Averaged over the cylinder counts, the heavier models need more time than the lighter ones with the same number of cylinders. But the models with 8 cylinders are the heaviest and need the least time on average, and those with 4 cylinders are the lightest and need more.
 >
@@ -593,7 +600,7 @@ Last modified: 2026-12-31 14:30:06 (PST)
 
 > **NOTE:**
 >
-> 5MinuteAI explains [covariance and correlation](https://www.youtube.com/watch?v=hiim8HlI81Y) in five minutes, following the University of Washington’s CSE 312 [\[4\]](#ref-fiveminuteai_probstat).
+> 5MinuteAI explains [covariance and correlation](https://www.youtube.com/watch?v=hiim8HlI81Y) in five minutes, following the University of Washington’s CSE 312 [\[5\]](#ref-fiveminuteai_probstat).
 
 # Definitions on this page
 
@@ -614,9 +621,13 @@ Wiktionary contributors, “Covariance — Wiktionary, the free dictionary.” 2
 
 \[3\]
 
-Wikipedia contributors, “Conditional covariance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_covariance>
+Wiktionary contributors, “Correlation — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/correlation>
 
 \[4\]
+
+Wikipedia contributors, “Conditional covariance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_covariance>
+
+\[5\]
 
 5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
 
