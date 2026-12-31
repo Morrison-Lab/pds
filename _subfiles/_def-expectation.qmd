@@ -1,11 +1,15 @@
 :::{#def-expectation}
 #### Expectation, expected value, population mean
+<!-- check-literal-math-letters: ignore-file: the letters stand for any random variables, constants and indices, not a predictor or an outcome to predict -->
 <!-- local-definition-ok: the expectation of a random variable; def-expectation-matrix extends it entrywise to random matrices -->
 
-The **expectation**, **expected value**, or **population mean** of a
-[random variable](random-variables.qmd#def-random-variable) $X$, denoted $\E{X}$, $\mean(X)$, or $\mean_X$,
+The **expectation**, also called the **expected value** or the **population mean**, of a
+[random variable](#def-random-variable) $X$, [denoted](@mcs:def-denotes) $\E{X}$, $\mean(X)$, or $\mean_X$,
 is the mean of $X$'s possible values
-[@wikipedia_expected_value],
+[@wiktionary_expectation;
+@wiktionary_expected_value;
+@wiktionary_population_mean;
+@wikipedia_expected_value],
 each weighted by the [probability](probability-basics.qmd#def-probability) that $X$ lands near it.
 It is the [integral of $x$ against the distribution](random-variables.qmd#def-distribution-integral) of $X$,
 the [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) that gives each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ the probability $\Pr(X \in A)$:
@@ -13,8 +17,8 @@ the [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#de
 $$\E{X} \eqdef \int_{\reals} x \, \Pr(X \in dx)$$ {#eq-expectation}
 
 The expectation is defined
-only when this integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable),
-that is, when it is finite with $\abs{x}$ in place of $x$.
+only when this [integral](@mds:def-integral) [converges absolutely](@mds:def-absolutely-integrable),
+that is, when it is a [real number](@mcs:def-real-numbers) with $\abs{x}$ in place of $x$.
 
 :::
 
@@ -105,6 +109,8 @@ that is, when it is finite with $\abs{x}$ in place of $x$.
 {{< slidebreak >}}
 
 {{< include /pds/_subfiles/def-expectation/_def-expectation-matrix.qmd >}}
+
+{{< include /pds/_subfiles/def-expectation/_rem-expectation-matrix.qmd >}}
 
 {{< slidebreak >}}
 

@@ -1,8 +1,10 @@
 :::{#exm-linearity-expectation}
 #### Expected total of two dice
+<!-- check-literal-math-letters: ignore-file: the letters stand for any random variables, constants and indices, not a predictor or an outcome to predict -->
+<!-- no-figure: two equal expected values are added; there is no data, curve or model to plot -->
 
-Let $X$ and $Y$ be the results of two six-sided die rolls.
-Each has expectation
+Let $X$ and $Y$ be the numbers that two rolls of a six-sided die show.
+Each has [expectation](#def-expectation)
 
 $$
 \begin{aligned}
@@ -25,6 +27,6 @@ $$
 \ea
 $$
 
-This calculation does not need the rolls to be independent.
+This calculation does not need the rolls to be [independent](#def-indpt).
 
 :::

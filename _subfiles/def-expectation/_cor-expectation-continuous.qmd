@@ -2,11 +2,12 @@
 #### The expectation of a continuous random variable is an integral
 
 If $\Rvar$ is a [continuous random variable](#def-continuous-rv) with [PDF](#def-pdf) $\p(\Rvar=\rvar)$,
-then its [expectation](#def-expectation) is the [integral](@mds:def-integral) of its values, each weighted by its [density](#def-density-measure):
+then its [expectation](#def-expectation) is the [integral](@mds:def-integral) of its values, each weighted by its [density](#def-pdf):
 
 $$\E{\Rvar} = \int_{\rvar \in \rangef{\Rvar}} \rvar \cd \p(\Rvar=\rvar)\, \diffl\rvar$$ {#eq-expectation-continuous}
 
-The expectation is defined exactly when the integral [converges absolutely](@mds:def-absolutely-integrable).
+The expectation is defined
+[exactly when](@mcs:def-iff) the integral [converges absolutely](@mds:def-absolutely-integrable).
 The [discrete](#def-discrete-rv) case is compared with this one in @rem-distribution-integral-both-cases.
 
 :::
@@ -16,7 +17,8 @@ The [discrete](#def-discrete-rv) case is compared with this one in @rem-distribu
 The [PDF](#def-pdf) is a [density with respect to](#def-density-measure) [Lebesgue measure](@mds:def-lebesgue-measure),
 and the [Lebesgue integral](@mds:def-integral) agrees with the [Riemann integral](@mds:def-riemann-integral) whenever the latter is defined.
 So @thm-expectation-density gives @eq-expectation-continuous,
-which is defined exactly when the [integral](@mds:def-integral) [converges absolutely](@mds:def-absolutely-integrable).
+which is defined
+[exactly when](@mcs:def-iff) the [integral](@mds:def-integral) [converges absolutely](@mds:def-absolutely-integrable).
 @rem-pmf-pdf-reference-measures compares the two reference [measures](@mds:def-measure).
 
 :::

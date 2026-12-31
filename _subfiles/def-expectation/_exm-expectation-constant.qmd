@@ -1,5 +1,6 @@
 :::{#exm-expectation-constant}
 #### Expectation of a constant random variable
+<!-- check-literal-math-letters: ignore-file: the letters stand for any random variables, constants and indices, not a predictor or an outcome to predict -->
 
 <!-- no-figure: one value with probability one; there is no data, curve or model to plot -->
 
@@ -23,12 +24,12 @@ $$
 \ea
 $$ {#eq-expectation-constant-split}
 
-Any other split has exactly one piece containing $c$,
-which contributes at most $c^{+} \cd 1 = c$,
-and every other piece contributes $0$,
+Any other split has exactly one piece that contains the value $c$,
+and the term of that piece is at most $c$.
+Every other piece contributes $0$,
 because its [probability](probability-basics.qmd#def-probability) is $0$.
-So the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) of the sums, the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg) of $x^{+}$, is $c$.
-The same steps with the [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) $x^{-} = \max(-x, 0)$ give $c^{-} = 0$.
+Therefore, the [supremum](@mds:def-supremum) of the sums, the [integral](@mds:def-integral-nonneg) of $x^{+}$, is $c$.
+The same calculation with the [negative part](@mds:def-negative-part) $x^{-} = \max(-x, 0)$ gives $c^{-} = 0$.
 So, by @def-expectation:
 
 $$

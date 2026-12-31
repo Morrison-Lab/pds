@@ -121,19 +121,19 @@ format:
 # Further reading
 
 ::: {.callout-tip title="Another explanation"}
-Lange's textbook [@lange2024applied] covers conditioning as a tool for computing [expectations](#def-expectation)
+Lange's textbook [@lange2024applied] covers [conditioning](#def-conditional-prob) as a tool for computing [expectations](#def-expectation)
 in Section 2.3 and tail [probability](probability-basics.qmd#def-probability) methods in Section 2.5.
 Evans and Rosenthal's free textbook [@evans2010probability] covers expectation in Chapter 3.
 :::
 
 ::: {.callout-tip title="Formal proofs"}
 [Mathlib](https://leanprover-community.github.io/),
-the library of formalized mathematics for the proof assistant [Lean](https://lean-lang.org),
-states and proves results about [expectation](#def-expectation),
+the library of formalized mathematics for the [proof](@mcs:def-proof) assistant [Lean](https://lean-lang.org),
+states and proves [results](@mcs:def-result) about [expectation](#def-expectation),
 [variance](variance-covariance.qmd#def-variance)
 and [independence](independence.qmd#def-indpt),
-and a computer checks every step.
-Its documentation lists them by topic,
+and a computer checks each proof.
+Its documentation arranges them by topic,
 such as [variance](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/Variance.html)
 and [independence](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Basic.html).
 :::

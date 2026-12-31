@@ -1,8 +1,8 @@
 :::{#thm-linearity-expectation}
 #### Linearity of expectation
 
-For random variables $X$ and $Y$ with defined expectations,
-and constants $a$, $b$, and $c$:
+For [random variables](#def-random-variable) $X$ and $Y$ with defined [expectations](#def-expectation),
+and [constants](@mcs:def-constant) $a$, $b$, and $c$:
 
 $$\E{aX + bY + c} = a\E{X} + b\E{Y} + c$$
 
@@ -10,7 +10,7 @@ $$\E{aX + bY + c} = a\E{X} + b\E{Y} + c$$
 
 ::: proof
 
-We prove the discrete case, applying @thm-lotus to the pair $(X, Y)$,
+We prove the [discrete](#def-discrete-rv) case, applying @thm-lotus to the [pair](@mcs:def-ordered-pair) $(X, Y)$,
 which is a single discrete random object with values $(x, y)$,
 and $g(x, y) = ax + by + c$:
 
@@ -38,16 +38,17 @@ $$
 \ea
 $$ {#eq-linearity-expectation-discrete-proof}
 
-Splitting and exchanging the sums is valid because the sums converge absolutely,
+Splitting and exchanging the [sums](@mds:def-summation) is valid
+because the sums [converge absolutely](@mds:def-absolutely-integrable),
 since $\abs{ax + by + c} \le \abs{a}\abs{x} + \abs{b}\abs{y} + \abs{c}$
 and $\E{X}$ and $\E{Y}$ are defined.
 
-Beyond the discrete case, this proof does not carry over by replacing sums with integrals.
-That replacement would need a joint density for $(X, Y)$,
+Beyond the discrete case, this [proof](@mcs:def-proof) does not carry over by replacing sums with [integrals](@mds:def-integral).
+That replacement would need a [joint density](#def-joint-pdf) for $(X, Y)$,
 and some pairs have none:
-if $X$ is continuous, the pair $(X, X)$ has no joint density.
-In general, expectation is an integral against the probability measure,
-and the theorem is the linearity of that (Lebesgue) integral
+if $X$ is [continuous](#def-continuous-rv), the pair $(X, X)$ has no joint density.
+In general, [expectation](#def-expectation) is an integral against the [probability measure](@mds:def-probability-measure),
+and the [theorem](@mcs:def-theorem) is the linearity of that (Lebesgue) integral
 [@billingsley1995probability],
 which is beyond these notes' scope.
 

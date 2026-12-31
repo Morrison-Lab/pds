@@ -3,9 +3,9 @@
 
 <!-- no-figure: the example is two divergent integrals; the Cauchy density itself is not the point -->
 
-Let $X$ have the standard Cauchy distribution,
-with density $\p(X=x) = \frac{1}{\pi(1 + x^2)}$ for every real $x$.
-For $x \ge 0$, $\frac{1}{2\pi}\log(1 + x^2)$ is an antiderivative of
+Let $X$ have the standard Cauchy [distribution](#def-distribution),
+with [density](#def-pdf) $\p(X=x) = \frac{1}{\pi(1 + x^2)}$ for every [real](@mcs:def-real-numbers) $x$.
+For $x \ge 0$, $\frac{1}{2\pi}\log(1 + x^2)$ is an [antiderivative](@mds:def-antiderivative) of
 $\abs{x} \cd \frac{1}{\pi(1 + x^2)} = \frac{x}{\pi(1 + x^2)}$,
 and for $x \le 0$, $-\frac{1}{2\pi}\log(1 + x^2)$ is an antiderivative of
 $\abs{x} \cd \frac{1}{\pi(1 + x^2)} = \frac{-x}{\pi(1 + x^2)}$.

@@ -3,7 +3,7 @@
 
 Let $X \sim \text{Uniform}(0,1)$ ([uniform distribution](random-variables.qmd#def-uniform)),
 so $\p(X=x) = 1$ for $x \in [0,1]$.
-By LOTUS (@thm-lotus, continuous case):
+By LOTUS (@thm-lotus, [continuous](#def-continuous-rv) case):
 
 $$
 \ba

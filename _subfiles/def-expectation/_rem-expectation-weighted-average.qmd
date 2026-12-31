@@ -15,9 +15,9 @@ As @prp-mean-expectation shows,
 the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of $n$ numbers is the special case
 with every weight equal to $1/n$.
 
-A value with a larger [probability](probability-basics.qmd#def-probability) counts for more in the expectation.
+A value with a larger [probability](#def-probability) counts for more in the [expectation](#def-expectation).
 The expectation is the balance point of the possible values:
 the point where a ruler would balance
-if each value $x$ carried a weight proportional to $\P(X=x)$.
+if each value $x$ carried a weight [proportional](@mds:def-proportional) to $\P(X=x)$.
 
 :::
