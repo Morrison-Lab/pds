@@ -7,6 +7,9 @@ listed_means <- c(2, 5, 10)
 cumulative_at_five <- ppois(5, lambda = listed_means)
 drawn_means <- c(0.5, 1, 2, 5, 10, 20)
 # 1 - CDF keeps its digits where the CDF rounds to 1.
+# It increases with the mean at every count:
+# at the count 5 it is 0.017, 0.38 and 0.93 for the means 2, 5 and 10.
+# So each rise from one mean to the next is positive.
 tail_rises <- tibble::tibble(count = 0:30) |>
   dplyr::reframe(
     .by = count,
