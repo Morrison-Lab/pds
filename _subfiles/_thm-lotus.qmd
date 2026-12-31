@@ -1,16 +1,21 @@
 :::{#thm-lotus}
 #### Law of the Unconscious Statistician (LOTUS)
+<!-- check-literal-math-letters: ignore-file: X is any random variable, x is a value of it, and g is any function of it -->
+
+The [expectation of](#def-expectation) a [function](@mcs:def-function) $g$ of a [random variable](#def-random-variable) $X$
+is the total of $g(x)$ over the values $x$ of $X$,
+each weighted by the [probability](#def-probability) $\P(X=x)$ or the [density](#def-pdf) $\p(X=x)$.
 
 **[Discrete](#def-discrete-rv) case.**
-For any [function](@mcs:def-function) $g$ of a *discrete* [random variable](#def-random-variable) $X$
+For any function $g$ of a *discrete* random variable $X$
 [@wikipedia_law_of_the_unconscious_statistician]:
 
-$$\E{g(X)} = \sum_{x \in \rangef{X}} g(x) \cd \P(X=x)$$
+$$\E{g(X)} = \sum_{x \in \rangef{X}} g(x) \cd \P(X=x)$$ {#eq-lotus-discrete}
 
 **[Continuous](#def-continuous-rv) case.**
-For any function $g$ of a *continuous* random variable $X$ with [density](#def-pdf) $\p(X=x)$:
+For any function $g$ of a *continuous* random variable $X$:
 
-$$\E{g(X)} = \int_{x \in \rangef{X}} g(x) \cd \p(X=x)\, dx$$
+$$\E{g(X)} = \int_{x \in \rangef{X}} g(x) \cd \p(X=x)\, dx$$ {#eq-lotus-continuous}
 
 :::
 
@@ -35,7 +40,9 @@ $$
 $$ {#eq-lotus-discrete-proof}
 
 The last equality regroups a possibly [infinite sum](@mds:def-infinite-sum),
-which is valid because $\E{g(X)}$ is defined only when the [sum](@mds:def-summation) [converges absolutely](@mds:def-absolutely-integrable).
+which is valid
+because $\E{g(X)}$ is defined
+only when the [sum](@mds:def-summation) [converges absolutely](@mds:def-absolutely-integrable).
 
 We prove the case of a [continuous random variable](random-variables.qmd#def-continuous-rv) $X$
 and a [function](@mcs:def-function) $g$ that is [strictly](@mds:def-strict-inequality) increasing

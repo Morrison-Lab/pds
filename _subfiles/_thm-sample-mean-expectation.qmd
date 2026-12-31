@@ -16,7 +16,8 @@ $$\Ep[\bar X] = \mean$$
 ::: proof
 
 This is the solution to @exr-linearity-use, worked in @sol-linearity-use.
-It follows from @thm-linearity-expectation, which needs no [independence](#def-indpt)
+It follows from @thm-linearity-expectation,
+which needs no [independence](#def-indpt)
 and applies because each $\Ep[X_i] = \mean$ is a [real number](@mcs:def-real-numbers).
 
 :::

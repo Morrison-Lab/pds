@@ -31,8 +31,10 @@ $$
 \ea
 $$ {#eq-linearity-affine-proof}
 
-Splitting the [integral](@mds:def-integral) is valid because both pieces [converge absolutely](@mds:def-absolutely-integrable):
+Splitting the [integral](@mds:def-integral) is valid
+because both pieces [converge absolutely](@mds:def-absolutely-integrable):
 the first because $\E{X}$ is defined,
-and the second because its [integrand](@mds:def-integrand) is a non-negative density.
+and the second
+because its [integrand](@mds:def-integrand) is a non-negative density.
 
 :::

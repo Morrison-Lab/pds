@@ -38,7 +38,8 @@ $$
 \ea
 $$ {#eq-linearity-expectation-discrete-proof}
 
-Splitting and exchanging the [sums](@mds:def-summation) is valid because the sums [converge absolutely](@mds:def-absolutely-integrable),
+Splitting and exchanging the [sums](@mds:def-summation) is valid
+because the sums [converge absolutely](@mds:def-absolutely-integrable),
 since $\abs{ax + by + c} \le \abs{a}\abs{x} + \abs{b}\abs{y} + \abs{c}$
 and $\E{X}$ and $\E{Y}$ are defined.
 
