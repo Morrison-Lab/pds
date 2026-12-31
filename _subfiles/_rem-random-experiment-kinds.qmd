@@ -2,6 +2,6 @@
 
 The possible [outcomes](#def-experiment-outcome) are collected in the [sample space](#def-sample-space).
 Physical [procedures](#def-procedure), such as rolling a die, and sampling procedures,
-such as picking a unit from a [list](@mcs:def-list) without looking, are both [random experiments](#def-random-experiment).
+such as picking a unit from a population without looking, are both [random experiments](#def-random-experiment).
 
 :::
