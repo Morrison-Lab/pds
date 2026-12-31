@@ -1,0 +1,8 @@
+::: {#exr-pois-cdf}
+#### The probability of at most seven
+
+Take $\Rvar$ from @exr-pois-dist-funs.
+
+What is $\Prf{\Rvar \le 7}$?
+
+:::

@@ -1,0 +1,11 @@
+::: {#exr-risk-one}
+#### The squared error risk of predicting 1
+<!-- check-literal-math-letters: ignore-file -->
+<!-- c is the constant prediction. -->
+
+Let the [discrete random variable](#def-discrete-rv) $\Outvar$ have $\Prf{\Outvar = 0} = 0.5$ and $\Prf{\Outvar = 4} = 0.5$.
+Use the constant [prediction](#def-prediction) $c = 1$.
+
+What is the [risk](#def-risk) under [squared error loss](#def-squared-error-loss)?
+
+:::

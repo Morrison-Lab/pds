@@ -1,0 +1,17 @@
+::: {#sol-best-predictor-mean}
+
+By [the law of iterated expectations](#thm-lie), the [marginal](#def-marginal) [mean](#def-expectation) is the mean of the values in @eq-sol-best-predictor-zero and @eq-sol-best-predictor-one:
+
+$$
+\ba
+\E{\Outvar}
+&= \E{\condE{\Outvar}{\Predvar}}
+&& \text{(iterated expectations)} \\
+&= 0.5 \cd 1 + 0.5 \cd 5
+&& \text{(expectation)} \\
+&= 3
+&& \text{(calculate)}
+\ea
+$$ {#eq-sol-best-predictor-mean}
+
+:::

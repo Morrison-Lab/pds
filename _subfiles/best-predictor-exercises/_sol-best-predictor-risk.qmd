@@ -1,0 +1,41 @@
+::: {#sol-best-predictor-risk}
+
+By @eq-sol-best-predictor, the [prediction](#def-prediction) $\bestpredfnf{\Predvar}$ is $1$ when $\Predvar = 0$ and $5$ when $\Predvar = 1$.
+
+Given $\Predvar = 0$, the [conditional mean](#def-cond-expectation) of the [squared error loss](#def-squared-error-loss) is:
+
+$$
+\ba
+&\condE{\sqf{\Outvar - 1}}{\Predvar = 0} \\
+&= 0.5 \cd \sqf{0 - 1} + 0.5 \cd \sqf{2 - 1}
+&& \text{(expectation)} \\
+&= 1
+&& \text{(calculate)}
+\ea
+$$ {#eq-sol-best-predictor-risk-zero}
+
+Given $\Predvar = 1$, it is:
+
+$$
+\ba
+&\condE{\sqf{\Outvar - 5}}{\Predvar = 1} \\
+&= 0.5 \cd \sqf{4 - 5} + 0.5 \cd \sqf{6 - 5}
+&& \text{(expectation)} \\
+&= 1
+&& \text{(calculate)}
+\ea
+$$ {#eq-sol-best-predictor-risk-one}
+
+By [the law of iterated expectations](#thm-lie), the [risk](#def-risk) is the mean of these two values:
+
+$$
+\ba
+\E{\sqf{\Outvar - \bestpredfnf{\Predvar}}}
+&= 0.5 \cd 1 + 0.5 \cd 1
+&& \text{(expectation)} \\
+&= 1
+&& \text{(calculate)}
+\ea
+$$ {#eq-sol-best-predictor-risk}
+
+:::

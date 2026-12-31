@@ -1,0 +1,9 @@
+::: {#exr-best-predictor-constant}
+#### The risk of predicting the marginal mean
+
+Take $\Predvar$ and $\Outvar$ from @exr-best-predictor.
+Let $\predfn_1\paren{\Predvar} \eqdef \E{\Outvar}$ be the constant [prediction](#def-prediction) that ignores $\Predvar$.
+
+What is its [risk](#def-risk) under [squared error loss](#def-squared-error-loss)?
+
+:::

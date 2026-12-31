@@ -1,0 +1,41 @@
+::: {#sol-best-predictor-constant}
+
+By @eq-sol-best-predictor-mean, the constant [prediction](#def-prediction) $\predfn_1\paren{\Predvar}$ is always $3$.
+
+Given $\Predvar = 0$, the [conditional mean](#def-cond-expectation) of the [squared error loss](#def-squared-error-loss) is:
+
+$$
+\ba
+&\condE{\sqf{\Outvar - 3}}{\Predvar = 0} \\
+&= 0.5 \cd \sqf{0 - 3} + 0.5 \cd \sqf{2 - 3}
+&& \text{(expectation)} \\
+&= 5
+&& \text{(calculate)}
+\ea
+$$ {#eq-sol-best-predictor-constant-zero}
+
+Given $\Predvar = 1$, it is:
+
+$$
+\ba
+&\condE{\sqf{\Outvar - 3}}{\Predvar = 1} \\
+&= 0.5 \cd \sqf{4 - 3} + 0.5 \cd \sqf{6 - 3}
+&& \text{(expectation)} \\
+&= 5
+&& \text{(calculate)}
+\ea
+$$ {#eq-sol-best-predictor-constant-one}
+
+By [the law of iterated expectations](#thm-lie), the [risk](#def-risk) is the mean of these two values:
+
+$$
+\ba
+\E{\sqf{\Outvar - \predfn_1\paren{\Predvar}}}
+&= 0.5 \cd 5 + 0.5 \cd 5
+&& \text{(expectation)} \\
+&= 5
+&& \text{(calculate)}
+\ea
+$$ {#eq-sol-best-predictor-constant}
+
+:::

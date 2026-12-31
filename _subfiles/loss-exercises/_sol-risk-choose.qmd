@@ -1,0 +1,25 @@
+::: {#sol-risk-choose}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- c is the constant prediction. -->
+
+Under [squared error loss](#def-squared-error-loss),
+the [prediction](#def-prediction) $c = 2$ has the smaller [risk](#def-risk):
+it is $4$ by @eq-sol-risk-two,
+against $5$ by @eq-sol-risk-one.
+Under [absolute error loss](#def-absolute-error-loss), both risks are $2$,
+by @eq-sol-risk-one-absolute and @eq-sol-risk-two-absolute,
+so this loss does not choose between the two predictions.
+
+The prediction that squared error loss chooses is the [expectation of](#def-expectation) $\Outvar$:
+
+$$
+\ba
+\E{\Outvar}
+&= 0.5 \cd 0 + 0.5 \cd 4
+&& \text{(expectation)} \\
+&= 2
+&& \text{(calculate)}
+\ea
+$$ {#eq-sol-risk-choose}
+
+:::

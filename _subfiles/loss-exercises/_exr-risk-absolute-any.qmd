@@ -1,0 +1,11 @@
+::: {#exr-risk-absolute-any}
+#### The absolute error risk of any constant between the two values
+<!-- check-literal-math-letters: ignore-file -->
+<!-- c is the constant prediction. -->
+
+Take $\Outvar$ from @exr-risk-one,
+and let $c \in \sb{0, 4}$ be a constant [prediction](#def-prediction).
+
+What is the [risk](#def-risk) of $c$ under [absolute error loss](#def-absolute-error-loss)?
+
+:::

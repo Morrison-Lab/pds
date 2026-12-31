@@ -1,0 +1,9 @@
+::: {#sol-best-predictor-lowest}
+
+The [conditional expectation function](#def-cond-expectation-function) $\bestpredfn$ has the lowest [risk](#def-risk):
+
+- $\predfn_1$ has risk $5$, by @eq-sol-best-predictor-constant.
+- $\predfn_2$ has risk $2$, by @eq-sol-best-predictor-line.
+- $\bestpredfn$ has risk $1$, by @eq-sol-best-predictor-risk.
+
+:::

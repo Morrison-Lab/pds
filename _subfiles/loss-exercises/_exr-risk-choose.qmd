@@ -1,0 +1,11 @@
+::: {#exr-risk-choose}
+#### The loss that chooses between two predictions
+<!-- check-literal-math-letters: ignore-file -->
+<!-- c is the constant prediction. -->
+
+Take $\Outvar$ from @exr-risk-one.
+The constant [predictions](#def-prediction) $c = 1$ and $c = 2$ each have a [risk](#def-risk) under each loss.
+
+Under which loss, [squared error loss](#def-squared-error-loss) or [absolute error loss](#def-absolute-error-loss), does one of the two predictions have the smaller risk?
+
+:::

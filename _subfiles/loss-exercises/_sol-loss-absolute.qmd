@@ -1,0 +1,15 @@
+::: {#sol-loss-absolute}
+
+The [absolute error loss](#def-absolute-error-loss) is the [absolute value](@mds:def-absolute-value) of the [difference](@mds:def-signed-difference) between the true value and the [prediction](#def-prediction):
+
+$$
+\ba
+\abs{\outvar - \ey}
+&= \abs{3 - 5}
+&& \text{(substitute)} \\
+&= 2
+&& \text{(calculate)}
+\ea
+$$ {#eq-sol-loss-absolute}
+
+:::

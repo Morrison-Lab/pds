@@ -1,18 +1,8 @@
-:::{#exr-pois-dist-funs}
-#### Poisson distribution functions
+::: {#exr-pois-dist-funs}
+#### The probability of one value of a Poisson count
 
-```{r}
-#| label: def-mu-exr-pois
-#| include: false
-mu <- 3.75
-```
+Let the [random variable](#def-random-variable) $\Rvar$ have a [Poisson distribution](#def-poisson) with [mean](#def-expectation) $\mean = 3.75$.
 
-Let $X \sim \Pois(\mean = `r mu`)$.
-
-Compute:
-
-- $\P(X = 4)$
-- $\P(X \le 7)$
-- $\P(X > 5)$
+What is $\Prf{\Rvar = 4}$?
 
 :::

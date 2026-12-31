@@ -1,0 +1,9 @@
+::: {#exr-best-predictor-line}
+#### The risk of a line through the origin
+
+Take $\Predvar$ and $\Outvar$ from @exr-best-predictor.
+Let $\predfn_2\paren{\Predvar} \eqdef 4\Predvar$ be a [prediction](#def-prediction).
+
+What is its [risk](#def-risk) under [squared error loss](#def-squared-error-loss)?
+
+:::

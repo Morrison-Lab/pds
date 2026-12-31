@@ -66,6 +66,62 @@ reticulate::py_require(python_packages)
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/loss-exercises/_exr-loss-absolute.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/loss-exercises/_sol-loss-absolute.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/loss-exercises/_exr-risk-one.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/loss-exercises/_sol-risk-one.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/loss-exercises/_exr-risk-one-absolute.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/loss-exercises/_sol-risk-one-absolute.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/loss-exercises/_exr-risk-two.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/loss-exercises/_sol-risk-two.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/loss-exercises/_exr-risk-two-absolute.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/loss-exercises/_sol-risk-two-absolute.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/loss-exercises/_exr-risk-choose.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/loss-exercises/_sol-risk-choose.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/loss-exercises/_exr-risk-absolute-any.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/loss-exercises/_sol-risk-absolute-any.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/_rem-risk-loss-exercise.qmd >}}
 
 {{< slidebreak >}}
@@ -75,6 +131,46 @@ reticulate::py_require(python_packages)
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_sol-best-predictor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/best-predictor-exercises/_exr-best-predictor-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/best-predictor-exercises/_sol-best-predictor-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/best-predictor-exercises/_exr-best-predictor-constant.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/best-predictor-exercises/_sol-best-predictor-constant.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/best-predictor-exercises/_exr-best-predictor-line.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/best-predictor-exercises/_sol-best-predictor-line.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/best-predictor-exercises/_exr-best-predictor-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/best-predictor-exercises/_sol-best-predictor-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/best-predictor-exercises/_exr-best-predictor-lowest.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/best-predictor-exercises/_sol-best-predictor-lowest.qmd >}}
 
 {{< slidebreak >}}
 
@@ -155,6 +251,10 @@ reticulate::py_require(python_packages)
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_exm-best-predictor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/loss-exercises/_rem-conditional-median.qmd >}}
 
 {{< slidebreak >}}
 

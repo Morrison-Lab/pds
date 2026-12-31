@@ -1,0 +1,8 @@
+::: {#exr-best-predictor-mean}
+#### The marginal mean from the conditional means
+
+Take $\Predvar$ and $\Outvar$ from @exr-best-predictor.
+
+What is the [marginal](#def-marginal) [mean](#def-expectation) $\E{\Outvar}$?
+
+:::

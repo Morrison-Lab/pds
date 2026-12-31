@@ -1,0 +1,9 @@
+::: {#exr-best-predictor-risk}
+#### The risk of the best predictor
+
+Take $\Predvar$ and $\Outvar$ from @exr-best-predictor.
+Use the [conditional expectation function](#def-cond-expectation-function) $\bestpredfnf{\Predvar}$ as the [prediction](#def-prediction).
+
+What is its [risk](#def-risk) under [squared error loss](#def-squared-error-loss)?
+
+:::

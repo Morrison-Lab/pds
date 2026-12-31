@@ -1,0 +1,11 @@
+::: {#exr-risk-two}
+#### The squared error risk of predicting 2
+<!-- check-literal-math-letters: ignore-file -->
+<!-- c is the constant prediction. -->
+
+Take $\Outvar$ from @exr-risk-one,
+but use the constant [prediction](#def-prediction) $c = 2$.
+
+What is the [risk](#def-risk) under [squared error loss](#def-squared-error-loss)?
+
+:::

@@ -1,0 +1,10 @@
+::: {#rem-conditional-median}
+#### The best prediction function under absolute error loss is a median
+
+@thm-best-predictor is about [squared error loss](#def-squared-error-loss).
+For [absolute error loss](#def-absolute-error-loss),
+@hastie2009elements [p. 20] state that the best [prediction function](#def-prediction-function) is a median of the [conditional distribution](#def-cond-distribution),
+instead of its [mean](#def-cond-expectation).
+This statement is given here without proof.
+
+:::
