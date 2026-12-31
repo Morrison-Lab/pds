@@ -1,5 +1,6 @@
 :::{#exm-random-experiment}
 #### Picking a car model from the Auto data
+<!-- no-figure: the example only names the possible outcomes; it has no result to plot -->
 
 The Auto data record the number of engine cylinders and the fuel economy
 (miles per gallon) of
@@ -13,8 +14,8 @@ This site has a copy at [`data/auto.csv`](data/auto.csv).
 
 Pick one car model from the data without looking, and record its number of cylinders.
 Which model comes up is not determined in advance,
-so this procedure is a random experiment.
-Its possible outcomes are the cylinder counts that occur in the data:
+so this [procedure](#def-procedure) is a [random experiment](#def-random-experiment).
+Its possible [outcomes](#def-experiment-outcome) are the cylinder counts that appear in the data:
 
 ```{r}
 #| code-fold: false

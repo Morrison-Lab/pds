@@ -3,7 +3,7 @@
 
 <!-- local-definition-ok: names pairwise disjoint sets mutually exclusive, as probability does for events; mcs defines pairwise disjoint sets (Ezra kept such specializations, lds#3845) -->
 
-Finitely or countably many sets $A_1, A_2, \ldots$,
+Finitely or [countably many](@mcs:def-countable-set) [sets](@mcs:def-set) $A_1, A_2, \ldots$,
 such as [events](#def-event),
 are **mutually exclusive**
 (also called **[disjoint](@mcs:def-disjoint-sets)**, **[pairwise disjoint](@mcs:def-pairwise-disjoint)**, or **mutually disjoint**)

@@ -2,7 +2,7 @@
 #### Probability measures are finitely additive
 
 Every [probability measure](#def-probability) is [finitely additive](https://morrison-lab.github.io/mds/measures-additivity.html#def-finite-additivity):
-for any [mutually exclusive](#def-mutually-exclusive) events $\dsn{A}$,
+for any [mutually exclusive](#def-mutually-exclusive) [events](#def-event) $\dsn{A}$,
 
 $$\Pr(A_1 \cup \cdots \cup A_n) = \sumin \Pr(A_i)$$
 
@@ -10,7 +10,7 @@ $$\Pr(A_1 \cup \cdots \cup A_n) = \sumin \Pr(A_i)$$
 
 ::: proof
 
-A probability measure is a measure (@def-probability),
+A [probability measure](#def-probability) is a measure (@def-probability),
 so [measures are finitely additive](https://morrison-lab.github.io/mds/measures-measure-spaces.html#cor-measure-finitely-additive) applies to it.
 
 :::

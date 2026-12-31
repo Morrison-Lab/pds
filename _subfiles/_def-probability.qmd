@@ -7,7 +7,7 @@ A **[probability measure](@mds:def-probability-measure)**
 (also called a **probability function**
 [@CaseBerg01, Definition 1.2.4])
 on a [sample space](#def-sample-space) $\samplespace$,
-often denoted $\Pr()$ or $\P()$,
+often [denoted](@mcs:def-denotes) $\Pr()$ or $\P()$,
 is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [events](#def-event) of $\samplespace$
 that gives the whole sample space probability 1
 [@wikipedia_probability_space]:

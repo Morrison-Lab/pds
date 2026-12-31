@@ -3,12 +3,12 @@
 
 The Auto data of @exm-random-experiment have
 `{r} nrow(read.csv("data/auto.csv"))` car models.
-Let $S$ be the set of car models in the data.
-Choosing a car at random from $S$ (@def-random-choice),
-with the counting measure, gives each car
-probability $1/\abs{S}$,
+Let $S$ be the [set](@mcs:def-set) of car models in the data.
+Choosing a car [at random](#def-random-choice) from $S$ (@def-random-choice),
+with the [counting measure](@mds:def-counting-measure), gives each car
+[probability](#def-probability) $1/\abs{S}$,
 so the probability that the car has four cylinders
-is the fraction of cars with four cylinders:
+is the [fraction](@mds:def-fraction) of cars with four cylinders:
 
 ```{r}
 #| code-fold: false

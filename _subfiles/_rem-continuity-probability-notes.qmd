@@ -1,7 +1,7 @@
 ::: {.remark .notes}
 
-Requiring countable additivity, not just finite additivity,
-enables results such as @thm-continuity-probability,
-and it is what makes sums over countably infinite [partitions](#def-partition) valid.
+Requiring [countable additivity](@mds:def-countable-additivity), not just [finite additivity](@mds:def-finite-additivity),
+enables [results](@mcs:def-result) such as @thm-continuity-probability,
+and it is what makes [sums](@mds:def-summation) over [countably infinite](@mcs:def-countably-infinite) [partitions](#def-partition) valid.
 
 :::
