@@ -37,7 +37,8 @@ $$
 
 and $h(x, y) = x + y$.
 Since $h(x,y) = x + y \ge 0$ for every $(x,y)$ in this support,
-[condition](@mcs:def-predicate) (a) holds, so @cor-fubini-joint (via Tonelli's [theorem](@mcs:def-theorem))
+[condition](@mcs:def-predicate) (a) holds,
+so @cor-fubini-joint (via Tonelli's [theorem](@mcs:def-theorem))
 guarantees the order of this now-infinite double [sum](@mds:def-summation) is exchangeable
 --- unlike for a sum of [finitely many](@mcs:def-finite-set) terms, elementary algebra alone
 could not establish this.

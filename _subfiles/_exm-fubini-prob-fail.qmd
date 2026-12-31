@@ -5,7 +5,8 @@
 
 Correctly applying @cor-fubini-joint requires the *actual* [joint density](#def-joint-pdf) $f_{X,Y}$
 --- not the product of [marginals](#def-marginal) $f_X(x)\,f_Y(y)$,
-which is valid only when $X$ and $Y$ are [independent](#def-indpt).
+which is valid
+only when $X$ and $Y$ are [independent](#def-indpt).
 Using the wrong joint density gives the wrong answer.
 
 Let $X \sim \mathrm{Uniform}(0, 1)$ and let $Y = X$
@@ -30,7 +31,8 @@ $$
 **Erroneously applying the [product measure](@mds:def-product-measure):**
 
 Note that Fubini--Tonelli's own [conditions](@mcs:def-predicate) still hold here ($h(x,y) = xy$
-is nonnegative and [integrable](@mds:def-absolutely-integrable)), so the error is not a failure of
+is nonnegative and [integrable](@mds:def-absolutely-integrable)),
+so the error is not a failure of
 [Fubini--Tonelli](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) itself.
 Rather, the error is using the *wrong [measure](@mds:def-measure)*: the [joint distribution](#def-joint-distribution)
 of $(X, X)$ is concentrated on the diagonal
@@ -39,7 +41,8 @@ which has [Lebesgue measure](@mds:def-lebesgue-measure) zero in $\reals^2$.
 A joint density would give the diagonal a [probability](#def-probability) of $0$,
 but the diagonal has probability $1$ here.
 The [random vector](#def-random-vector) $(X, X)$ therefore has **no joint density
-$f_{X,Y}$ on $[0, 1]^2$**, although @cor-fubini-joint requires one.
+$f_{X,Y}$ on $[0, 1]^2$**,
+although @cor-fubini-joint requires one.
 
 The following calculation is what someone would *erroneously* write
 if they assumed [independence](#def-indpt) and used $f_X(x)\,f_Y(y)$ as a "joint density"

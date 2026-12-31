@@ -42,9 +42,11 @@ $$
 \ea
 $$ {#eq-surv-mean-proof}
 
-Every equality also holds when $\int_{u=0}^{\infty} u\,\pdf(u)\,du$ is infinite,
+Every equality also holds
+when $\int_{u=0}^{\infty} u\,\pdf(u)\,du$ is infinite,
 because Tonelli's theorem needs only a non-negative integrand.
-Therefore $\int_{t=0}^{\infty} \surv(t)\,dt$ is a [real number](@mcs:def-real-numbers) [exactly when](@mcs:def-iff) $\E{T}$ is defined.
+Therefore $\int_{t=0}^{\infty} \surv(t)\,dt$ is a [real number](@mcs:def-real-numbers)
+[exactly when](@mcs:def-iff) $\E{T}$ is defined.
 
 See [@statproofbook:mean-nnrvar] for an alternative presentation of this [proof](@mcs:def-proof).
 
