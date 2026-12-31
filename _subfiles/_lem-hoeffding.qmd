@@ -3,12 +3,14 @@
 :::{#lem-hoeffding}
 #### Hoeffding's lemma
 
+<!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor, s is a real number, e is Euler's number, and L and p are functions of s -->
+
 Let $X$ be a [random variable](random-variables.qmd#def-random-variable) with $X \in [0, 1]$ and [mean](expectation.qmd#def-expectation) $\mean$.
-Then for every real number $s$,
+Then, for every [real number](@mcs:def-real-numbers) $s$, the [expectation of](#def-expectation) $e^{s\devof{X}{\mean}}$ is at most $e^{s^2/8}$:
 
 $$
-\E{e^{s(X - \mean)}} \le e^{s^2/8}.
-$$
+\E{e^{s\devof{X}{\mean}}} \le e^{s^2/8}
+$$ {#eq-hoeffding-lemma}
 
 :::
 
@@ -48,7 +50,7 @@ Multiply by the constant $e^{-s\mean}$ and write the result as an exponential:
 
 $$
 \ba
-\E{e^{s(X - \mean)}}
+\E{e^{s\devof{X}{\mean}}}
 &= e^{-s\mean} \E{e^{sX}}
 && \text{(} e^{-s\mean} \text{ is a constant)} \\
 &\le e^{-s\mean} \paren{1 - \mean + \mean e^{s}}
@@ -56,7 +58,7 @@ $$
 &= e^{L(s)}
 && \text{(define } L(s) \eqdef -s\mean + \log\paren{1 - \mean + \mean e^{s}} \text{)}
 \ea
-$$
+$$ {#eq-hoeffding-lemma-exponent}
 
 It remains to show $L(s) \le s^2/8$.
 Write
@@ -121,6 +123,16 @@ L(s)
 \ea
 $$
 
-Therefore $\E{e^{s(X - \mean)}} \le e^{L(s)} \le e^{s^2/8}$.
+Therefore:
+
+$$
+\ba
+\E{e^{s\devof{X}{\mean}}}
+&\le e^{L(s)}
+&& \text{(@eq-hoeffding-lemma-exponent)} \\
+&\le e^{s^2/8}
+&& \text{(} L(s) \le s^2/8 \text{)}
+\ea
+$$ {#eq-hoeffding-lemma-proof}
 
 :::

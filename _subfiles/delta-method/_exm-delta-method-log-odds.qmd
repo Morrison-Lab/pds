@@ -31,7 +31,7 @@ $$ {#eq-delta-method-log-odds-derivative}
 
 *The limit in distribution.*
 Each draw has a [Bernoulli distribution](#def-bernoulli) with [variance](#def-variance) $\prob(1 - \prob)$,
-so $\sqrt{n}\,(\samplemean{\Rvar}{n} - \prob) \indist \ndist{0, \prob(1 - \prob)}$,
+so $\sqrt{n}\,\devof{\samplemean{\Rvar}{n}}{\prob} \indist \ndist{0, \prob(1 - \prob)}$,
 as @exm-indist-scale shows.
 The derivative at $\prob$ is not $0$,
 so @thm-delta-method applies.

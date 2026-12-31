@@ -14,7 +14,7 @@ as @thm-normal-affine shows.
 So @lem-indist-scale gives:
 
 $$
-\sqrt{n}\,(\samplemean{\Rvar}{n} - \mean) \indist \ndist{0, \varpar}
+\sqrt{n}\,\devof{\samplemean{\Rvar}{n}}{\mean} \indist \ndist{0, \varpar}
 $$ {#eq-indist-scale-mean}
 
 :::
