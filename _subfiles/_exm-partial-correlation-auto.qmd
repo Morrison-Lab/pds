@@ -76,6 +76,8 @@ horsepower says much less about fuel economy once the weight is known.
 ```{python}
 #| label: partial-correlation-auto-py
 #| code-fold: true
+#| fig-width: 7
+#| fig-height: 3.4
 #| fig-alt: >-
 #|   Two scatterplots of fuel economy against horsepower, one point per model.
 #|   On the left, the points fall steeply from the upper left
@@ -172,6 +174,9 @@ Right: both variables minus their [conditional means](#def-cond-expectation-func
 #| include: false
 # The claims the prose makes: both languages agree,
 # and the points of the right panel have the partial correlation.
+# The data's correlations are -0.778 (horsepower and mpg),
+# 0.865 (horsepower and weight), and -0.832 (mpg and weight),
+# which give a partial correlation of -0.21.
 rest_correlation <- with(cars_rest, cor(horsepower, mpg))
 language_gap <- abs(partial_correlation - reticulate::py$partial_correlation)
 stopifnot(
