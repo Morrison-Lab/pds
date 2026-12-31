@@ -10,7 +10,7 @@ Then $\vecf{d} = \vecf{\mean}_1 - \vecf{\mean}_2 = \tp{(-1, 1)}$.
 The [point](@lads:def-real-coordinate-space) is $\vx = \tp{(0, 1)}$.
 The two [squared Mahalanobis distances](@lads:def-mahalanobis-squared) are $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_1)^2 = 2/3$ and $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_2)^2 = 14/3$, which differ by $4$.
 @fig-mahalanobis-squared-difference shows both.
-@lem-mahalanobis-squared-difference gives the same difference:
+@lem-mahalanobis-squared-difference gives the same [difference](@mds:def-signed-difference):
 
 $$
 \ba

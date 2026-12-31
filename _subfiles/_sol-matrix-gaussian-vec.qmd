@@ -31,8 +31,8 @@ $$ {#eq-matrix-gaussian-vec-mahalanobis}
 
 which is the [trace](@lads:def-trace) in @eq-matrix-gaussian-density.
 
-The step marked "symmetry" uses that $\invn{\colcov}$ is [symmetric](@lads:def-symmetric-matrix).
-The other steps use four results about [matrices](@lads:def-matrix):
+The equality marked "symmetry" uses that $\invn{\colcov}$ is [symmetric](@lads:def-symmetric-matrix).
+The other equalities use four [results](@mcs:def-result) about [matrices](@lads:def-matrix):
 
 - "[inverse](@lads:def-matrix-inverse)": [the inverse of a Kronecker product](@lads:thm-kronecker-inverse)
 - "[product](@lads:def-matrix-mult)": [the vectorization of a product of three matrices](@lads:thm-vec-triple-product)

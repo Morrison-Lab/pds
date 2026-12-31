@@ -6,7 +6,7 @@
 Let $\matr{\covmat}$ be a $p \times p$ [positive definite matrix](@lads:def-positive-definite) with [inverse](@lads:def-matrix-inverse) $\concmat$.
 Let $\vecf{\mean}_1$ and $\vecf{\mean}_2$ be [vectors](@lads:def-real-coordinate-space) in $\reals^p$,
 and let $\vecf{d} = \vecf{\mean}_1 - \vecf{\mean}_2$.
-Then the difference of the two [squared Mahalanobis distances](@lads:def-mahalanobis-squared) is:
+Then the [difference](@mds:def-signed-difference) of the two [squared Mahalanobis distances](@lads:def-mahalanobis-squared) is:
 
 $$
 \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_2)^2 - \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_1)^2

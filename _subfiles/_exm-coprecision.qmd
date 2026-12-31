@@ -5,7 +5,7 @@
 
 Let $\vX = \tp{(X_1, X_2)} \sim \Normal_2\paren{\matr{0}, \pmat{1 & \rho \\ \rho & 1}}$
 with $\abs{\rho} < 1$.
-With no other elements to condition on,
+With no other entries to [condition](@mcs:def-predicate) on,
 the [conditional variances](variance-covariance.qmd#def-cond-variance) of $X_1$ and $X_2$ are both 1
 and their [conditional covariance](variance-covariance.qmd#def-cond-cov) is $\rho$,
 so the [coprecision](#def-coprecision) of $X_1$ and $X_2$ is

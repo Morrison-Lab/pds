@@ -7,7 +7,7 @@ If $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$
 and $\matr{\covmat}$ is diagonal with diagonal elements $\varpar_1, \ldots, \varpar_p$,
 then:
 
-- the joint density of $\vX$ is the product of the
+- the [joint density](#def-joint-pdf) of $\vX$ is the product of the
   [normal densities](random-variables.qmd#def-normal)
   $\ndist{\mean_i, \varpar_i}$, $i = 1, \ldots, p$,
 - each $X_i \sim \ndist{\mean_i, \varpar_i}$, and
@@ -43,7 +43,7 @@ $$
 \ea
 $$ {#eq-mvn-diagonal-density}
 
-which is the product of the $\ndist{\mean_i, \varpar_i}$ densities.
+which is the product of the $\ndist{\mean_i, \varpar_i}$ [densities](#def-pdf).
 Integrating out every coordinate except $x_i$,
 each other factor integrates to 1
 ([the normal density integrates to 1](random-variables.qmd#thm-normal-density)),
@@ -51,7 +51,7 @@ leaving the $\ndist{\mean_i, \varpar_i}$ density as the density of $X_i$
 ([marginal density from a joint density](joint-conditional.qmd#thm-marginal-density),
 with $p$ variables).
 So the joint density is the product of the marginal densities,
-and the components are independent by
+and the entries are [independent](#def-indpt) by
 [the factorization theorem for densities](independence.qmd#thm-indpt-density),
 extended to $p$ variables as its remark describes.
 

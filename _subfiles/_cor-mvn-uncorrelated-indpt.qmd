@@ -2,8 +2,8 @@
 #### For a multivariate normal vector, uncorrelated components are independent
 
 If $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
-then $X_1, \ldots, X_p$ are independent
-if and only if $\matr{\covmat}$ is diagonal,
+then $X_1, \ldots, X_p$ are [independent](#def-indpt)
+[if and only if](@mcs:def-iff) $\matr{\covmat}$ is diagonal,
 that is, if and only if $\Covs{X_i}{X_j} = 0$ for every $i \neq j$.
 
 :::
@@ -14,12 +14,12 @@ By @thm-mvn-moments, $\Varf{\vX} = \matr{\covmat}$,
 whose $(i,j)$-th element is $\Covs{X_i}{X_j}$
 (by the [definition of the variance matrix](variance-covariance.qmd#def-cov-vec-x)).
 If $\matr{\covmat}$ is diagonal,
-the components are independent by @thm-mvn-diagonal-indpt.
-If the components are independent, then:
+the entries are [independent](#def-indpt) by @thm-mvn-diagonal-indpt.
+If the entries are independent, then:
 
-- each pair $X_i, X_j$ with $i \neq j$ is independent,
-- each $X_i$ is continuous, with the density left
-  after integrating out the other coordinates of the joint density
+- each [pair](@mcs:def-ordered-pair) $X_i, X_j$ with $i \neq j$ is independent,
+- each $X_i$ is [continuous](#def-continuous-rv), with the [density](#def-pdf) left
+  after integrating out the other coordinates of the [joint density](#def-joint-pdf)
   ([marginal density from a joint density](joint-conditional.qmd#thm-marginal-density),
   with $p$ variables), and
 - $\E{X_i^2} < \infty$,

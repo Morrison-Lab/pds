@@ -26,7 +26,7 @@ $$
 \ea
 $$ {#eq-exm-matrix-gaussian-vec}
 
-The first line is the definition of the [Kronecker product](@lads:def-kronecker-product).
+The first line is the [definition](@mcs:def-definition) of the [Kronecker product](@lads:def-kronecker-product).
 The second multiplies out each [block](@lads:def-block-matrix).
 
 @fig-matrix-gaussian-vec shows these numbers.
