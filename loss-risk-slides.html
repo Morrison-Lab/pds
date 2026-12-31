@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 04:31:26 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 05:00:05 (PST)</p>
 </section><section id="sec-loss-risk" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Loss, risk, and the best predictor</h2>
 
@@ -1266,8 +1266,8 @@ c &amp;= \mu\\
 <p><a href="#/fig-best-constant-auto" class="quarto-xref">Figure&nbsp;1</a> plots the expected squared error of every constant from 10 to 40 against <span class="math inline">\(c\)</span>, and marks the three constants in the table.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>c_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">40</span>, <span class="at">length.out =</span> <span class="dv">301</span>)</span>
-<span id="cb2-2"><a aria-label="2"></a>grid_deviations <span class="ot">&lt;-</span> <span class="fu">outer</span>(mpg, c_grid, <span class="st">"-"</span>)</span>
-<span id="cb2-3"><a aria-label="3"></a>grid_squared <span class="ot">&lt;-</span> grid_deviations<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb2-2"><a aria-label="2"></a>grid_discrepancies <span class="ot">&lt;-</span> <span class="fu">outer</span>(mpg, c_grid, <span class="st">"-"</span>)</span>
+<span id="cb2-3"><a aria-label="3"></a>grid_squared <span class="ot">&lt;-</span> grid_discrepancies<span class="sc">^</span><span class="dv">2</span></span>
 <span id="cb2-4"><a aria-label="4"></a>grid_errors <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(grid_squared)</span>
 <span id="cb2-5"><a aria-label="5"></a>curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">c =</span> c_grid, <span class="at">expected_squared_error =</span> grid_errors)</span>
 <span id="cb2-6"><a aria-label="6"></a>point_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"median"</span>, <span class="st">"c = 20"</span>)</span>

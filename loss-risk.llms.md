@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 04:31:26 (PST)
+Last modified: 2026-12-31 05:00:05 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -1015,8 +1015,8 @@ Last modified: 2026-12-31 04:31:26 (PST)
 >
 > ``` downlit
 > c_grid <- seq(10, 40, length.out = 301)
-> grid_deviations <- outer(mpg, c_grid, "-")
-> grid_squared <- grid_deviations^2
+> grid_discrepancies <- outer(mpg, c_grid, "-")
+> grid_squared <- grid_discrepancies^2
 > grid_errors <- colMeans(grid_squared)
 > curve <- tibble::tibble(c = c_grid, expected_squared_error = grid_errors)
 > point_labels <- c("mean", "median", "c = 20")

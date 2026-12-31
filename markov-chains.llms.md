@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 04:31:26 (PST)
+Last modified: 2026-12-31 05:00:05 (PST)
 
 # 1 Dependence on the latest value
 

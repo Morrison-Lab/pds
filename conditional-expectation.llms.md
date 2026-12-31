@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 04:31:26 (PST)
+Last modified: 2026-12-31 05:00:05 (PST)
 
 # 1 Conditioning on a value
 
@@ -186,7 +186,7 @@ Last modified: 2026-12-31 04:31:26 (PST)
 >
 > **Definition 3 (Conditional probability mass function of a discrete variable given a continuous one)**
 >
-> Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) and $Y$ a [discrete random variable](random-variables.llms.md#def-discrete-rv). Let $\mathbb{p}(X = x,\, Y = y)$ be their [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass), with the roles of $X$ and $Y$ exchanged: for each fixed $y$, it is a [probability density](random-variables.llms.md#def-pdf) in $x$. For each value $x$ with $\mathbb{p}(X = x) > 0$, the **[conditional probability mass function](joint-conditional.llms.md#def-cond-density)** of $Y$ given $X = x$ is:
+> Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) and $Y$ a [discrete random variable](random-variables.llms.md#def-discrete-rv). Let $\mathbb{p}(X = x,\, Y = y)$ be their [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass). For each fixed $y$, it is a [probability density](random-variables.llms.md#def-pdf) in $x$. For each value $x$ with $\mathbb{p}(X = x) > 0$, the **[conditional probability mass function](joint-conditional.llms.md#def-cond-density)** of $Y$ given $X = x$ is:
 >
 > $$\mathbb{P}(Y = y \mid X = x) \stackrel{\text{def}}{=}\frac{\mathbb{p}(X = x,\, Y = y)}{\mathbb{p}(X = x)}.
 > \tag{6}$$

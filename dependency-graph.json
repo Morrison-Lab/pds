@@ -4609,7 +4609,7 @@
    "kind": "def",
    "title": "Conditional variance",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "pds/variance-covariance#def-deviation",
@@ -4619,7 +4619,7 @@
    "kind": "def",
    "title": "Deviation",
    "external": false,
-   "position": 0
+   "position": 1
   },
   {
    "id": "pds/variance-covariance#def-deviation-pop-mean",
@@ -4629,7 +4629,17 @@
    "kind": "def",
    "title": "Deviation from a population or subpopulation mean",
    "external": false,
-   "position": 1
+   "position": 2
+  },
+  {
+   "id": "pds/variance-covariance#def-discrepancy",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "def-discrepancy",
+   "kind": "def",
+   "title": "Discrepancy",
+   "external": false,
+   "position": 0
   },
   {
    "id": "pds/variance-covariance#def-heterosked",
@@ -4639,7 +4649,7 @@
    "kind": "def",
    "title": "Heteroskedasticity",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "pds/variance-covariance#def-homosked",
@@ -4649,7 +4659,7 @@
    "kind": "def",
    "title": "Homoskedasticity",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "pds/variance-covariance#def-precision",
@@ -4659,7 +4669,7 @@
    "kind": "def",
    "title": "Precision",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "pds/variance-covariance#def-sd",
@@ -4669,7 +4679,7 @@
    "kind": "def",
    "title": "Standard deviation",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "pds/variance-covariance#def-variance",
@@ -4679,7 +4689,7 @@
    "kind": "def",
    "title": "Variance",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "pds/variance-covariance#lem-second-moment-variance",
@@ -4689,7 +4699,7 @@
    "kind": "lem",
    "title": "The second moment is the variance plus the squared mean",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "pds/variance-covariance#thm-total-variance",
@@ -4699,7 +4709,7 @@
    "kind": "thm",
    "title": "Law of total variance (conditional variance formula, Eve's law, variance decomposition formula)",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "pds/variance-covariance#thm-variance",
@@ -4709,7 +4719,7 @@
    "kind": "thm",
    "title": "Simplified expression for variance",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "pds/variance-covariance#thm-variance-expanded",
@@ -4719,7 +4729,7 @@
    "kind": "thm",
    "title": "Variance as expected squared deviation from the mean",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "pds/variance-covariance#thm-variance-shift",
@@ -4729,7 +4739,7 @@
    "kind": "thm",
    "title": "The variance of a random variable is unchanged by adding a constant",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "pds/wasserstein-distance#cor-wasserstein-distance-ordered-cdfs",
@@ -9266,6 +9276,10 @@
   [
    "pds/variance-covariance#def-cond-variance",
    "pds/variance-covariance#def-variance"
+  ],
+  [
+   "pds/variance-covariance#def-deviation",
+   "pds/variance-covariance#def-discrepancy"
   ],
   [
    "pds/variance-covariance#def-deviation-pop-mean",

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 04:31:26 (PST)
+Last modified: 2026-12-31 05:00:05 (PST)
 
 > **NOTE:**
 >
@@ -1200,7 +1200,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 12 (Mixing weights)** The **mixing weights** of a [mixture](#def-mixture) ${\mathbb{p}_{\text{mix}}}$ are the numbers that multiply its [components](#def-mixture-component):
+> **Definition 12 (Mixing weights)** Let ${\mathbb{p}_{\text{mix}}}$ be the [mixture](#def-mixture) of ${\mathbb{p}_1}, \ldots, {\mathbb{p}_K}$ that uses the numbers $w_1, \ldots, w_K$. The **mixing weights** of ${\mathbb{p}_{\text{mix}}}$ are these numbers, which multiply its [components](#def-mixture-component):
 >
 > $$\text{mixing weights of } {\mathbb{p}_{\text{mix}}} \stackrel{\text{def}}{=}\mathopen{}\left(w_1, \ldots, w_K\right)\mathclose{}.
 > \tag{16}$$
