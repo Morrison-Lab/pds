@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 10:16:53 (PST)
+Last modified: 2026-12-31 10:48:17 (PST)
 
 > **NOTE:**
 >
@@ -1471,7 +1471,7 @@ Last modified: 2026-12-31 10:16:53 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Responsibility of a mixture component)** In the setting of [Theorem 18](#thm-mixture-posterior), the **responsibility** of component $c$ for $x$, a name from machine learning, is the [conditional probability mass](conditional-expectation.llms.md#def-cond-mixed-pmf) of that component given $x$:
+> **Definition 13 (Responsibility of a mixture component)** In the setting of [Theorem 18](#thm-mixture-posterior), the **responsibility** of [component](#def-mixture-component) $c$ for $x$ is the [conditional probability mass](conditional-expectation.llms.md#def-cond-mixed-pmf) of that component given $x$ [\[9, in section 9.2, equation 9.13, p. 432\]](#ref-bishop2006prml):
 >
 > $$\text{responsibility of } c \text{ for } x \stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(C = c \mid X = x\right)\mathclose{}}.
 > \tag{25}$$
@@ -1856,5 +1856,9 @@ Wikipedia contributors, “Weibull distribution — Wikipedia, the free encyclop
 \[8\]
 
 Wikipedia contributors, “Mixture distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mixture_distribution>
+
+\[9\]
+
+C. M. Bishop, *Pattern recognition and machine learning*. in Information science and statistics. New York: Springer, 2006.
 
 Back to top

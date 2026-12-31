@@ -5871,6 +5871,10 @@
   ],
   [
    "pds/distributions#def-responsibility",
+   "pds/distributions#def-mixture-component"
+  ],
+  [
+   "pds/distributions#def-responsibility",
    "pds/distributions#thm-mixture-posterior"
   ],
   [
