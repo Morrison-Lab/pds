@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:44:14 (PST)
+Last modified: 2026-12-31 10:16:53 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -569,9 +569,10 @@ Last modified: 2026-12-31 09:44:14 (PST)
 
 > **NOTE:**
 >
-> **Lemma 1 (Prediction error splits at the conditional mean)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. For any [prediction function](#def-prediction-function) $m$, the [prediction error](#def-prediction-error) of $m$ is the prediction error of $\mu$ plus the difference ${\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ between the [prediction](#def-prediction) ${m\mathopen{}\left(X\right)\mathclose{}}$ and ${\mu\mathopen{}\left(X\right)\mathclose{}}$:
+> **Lemma 1 (Prediction error splits at the conditional mean)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. For any [prediction function](#def-prediction-function) $m$, the [prediction error](#def-prediction-error) of $m$ is the prediction error of $\mu$ plus the difference ${\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ between the [prediction](#def-prediction) ${m\mathopen{}\left(X\right)\mathclose{}}$ and ${\mu\mathopen{}\left(X\right)\mathclose{}}$:
 >
-> $${\mathbb{e}\mathopen{}\left(m\right)\mathclose{}} = {\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} + {\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$$
+> $${\mathbb{e}\mathopen{}\left(m\right)\mathclose{}} = {\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} + {\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+> \tag{25}$$
 
 > **NOTE:**
 >
@@ -585,7 +586,8 @@ Last modified: 2026-12-31 09:44:14 (PST)
 > && \text{(add and subtract } {\mu\mathopen{}\left(X\right)\mathclose{}} \text{)} \\
 > &= {\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} + {\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
 > && \text{(prediction error notation)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{26}$$
 
 > **NOTE:**
 >
@@ -593,10 +595,10 @@ Last modified: 2026-12-31 09:44:14 (PST)
 
 > **NOTE:**
 >
-> **Lemma 2 (The conditional mean’s error is uncorrelated with any function of the input)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. Suppose $Y^2$ has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ that is less than infinity. Let $m$ be a [prediction function](#def-prediction-function) where ${m\mathopen{}\left(X\right)\mathclose{}}^2$ has an expectation ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}}$ that is less than infinity. Then the [prediction error](#def-prediction-error) of $\mu$ times the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between ${m\mathopen{}\left(X\right)\mathclose{}}$ and ${\mu\mathopen{}\left(X\right)\mathclose{}}$ has expectation zero:
+> **Lemma 2 (The conditional mean’s error is uncorrelated with any function of the input)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. Suppose $Y^2$ has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ that is less than infinity. Let $m$ be a [prediction function](#def-prediction-function) where ${m\mathopen{}\left(X\right)\mathclose{}}^2$ has an expectation ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}}$ that is less than infinity. Then the [prediction error](#def-prediction-error) of $\mu$ times the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between ${m\mathopen{}\left(X\right)\mathclose{}}$ and ${\mu\mathopen{}\left(X\right)\mathclose{}}$ has expectation zero:
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} \cdot{\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right]\mathclose{}} = 0
-> \tag{25}$$
+> \tag{27}$$
 
 > **NOTE:**
 >
@@ -619,7 +621,7 @@ Last modified: 2026-12-31 09:44:14 (PST)
 > &= 0
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{28}$$
 >
 > By [the law of iterated expectations](fubini-tonelli.llms.md#thm-lie):
 >
@@ -628,11 +630,11 @@ Last modified: 2026-12-31 09:44:14 (PST)
 > &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}{\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} \mid X\right]\mathclose{}}}\right]\mathclose{}}
 > && \text{(law of iterated expectations)} \\
 > &= {\mathbb{E}\mathopen{}\left[0\right]\mathclose{}}
-> && \text{(}\href{#eq-cross-term-zero-conditional}{\text{Equation~26}}\text{)} \\
+> && \text{(}\href{#eq-cross-term-zero-conditional}{\text{Equation~28}}\text{)} \\
 > &= 0
 > && \text{(expectation of a constant)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{29}$$
 
 > **NOTE:**
 >
@@ -642,33 +644,33 @@ Last modified: 2026-12-31 09:44:14 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Squared-error risk decomposition)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. Suppose $Y^2$ has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ that is less than infinity. Let $m$ be a [prediction function](#def-prediction-function) where ${m\mathopen{}\left(X\right)\mathclose{}}^2$ has an expectation ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}}$ that is less than infinity. Then the [squared-error risk](#def-squared-error-risk) of $m$ is the squared-error risk of $\mu$ plus the [expected](expectation.llms.md#def-expectation) squared [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between ${m\mathopen{}\left(X\right)\mathclose{}}$ and ${\mu\mathopen{}\left(X\right)\mathclose{}}$:
+> **Theorem 1 (Squared-error risk decomposition)**
+>
+> Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. Suppose $Y^2$ has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ that is less than infinity. Let $m$ be a [prediction function](#def-prediction-function) where ${m\mathopen{}\left(X\right)\mathclose{}}^2$ has an expectation ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}}$ that is less than infinity. Then the [squared-error risk](#def-squared-error-risk) of $m$ is the squared-error risk of $\mu$ plus the [expected](expectation.llms.md#def-expectation) squared [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between ${m\mathopen{}\left(X\right)\mathclose{}}$ and ${\mu\mathopen{}\left(X\right)\mathclose{}}$:
 >
 > $${R\mathopen{}\left(m\right)\mathclose{}} = {R\mathopen{}\left(\mu\right)\mathclose{}} + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> \tag{28}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
-> *Proof*. The steps use the [squared-error risk](#def-squared-error-risk) definition, [Lemma 1](#lem-prediction-error-split), [Lemma 2](#lem-cross-term-zero), and [linearity of expectation](expectation.llms.md#thm-linearity-expectation):
+> *Proof*. Let $D \stackrel{\text{def}}{=}{m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}$ be the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between ${m\mathopen{}\left(X\right)\mathclose{}}$ and ${\mu\mathopen{}\left(X\right)\mathclose{}}$. [Lemma 1](#lem-prediction-error-split) splits the [prediction error](#def-prediction-error) of $m$ into ${\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} + D$, and [Lemma 2](#lem-cross-term-zero) says that the product ${\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} \cdot D$ has [expectation](expectation.llms.md#def-expectation) zero. The rest is algebra and the [linearity of expectation](expectation.llms.md#thm-linearity-expectation):
 >
 > $$\begin{aligned}
-> {R\mathopen{}\left(m\right)\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(m\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> && \text{(definition of the squared-error risk)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} + {\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> && \text{(the prediction error splits at } \mu\text{)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> + 2 \cdot{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} \cdot{\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right]\mathclose{}}
-> + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> && \text{(expand the square; linearity of expectation)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> + 2 \cdot 0
-> + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> && \text{(the cross term is } 0 \text{)} \\
-> &= {R\mathopen{}\left(\mu\right)\mathclose{}}
-> + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> && \text{(definition of the squared-error risk of } \mu\text{)}
-> \end{aligned}$$
+> &{R\mathopen{}\left(m\right)\mathclose{}}
+> \\&= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(m\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(squared-error risk)}
+> \\&= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} + D\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(}\href{#eq-prediction-error-split}{\text{Equation~25}}\text{)}
+> \\&= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2} + 2 \cdot{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} \cdot D + D^2\right]\mathclose{}}
+> && \text{(expand)}
+> \\&= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} + 2 \cdot{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} \cdot D\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[D^2\right]\mathclose{}}
+> && \text{(linearity)}
+> \\&= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} + 2 \cdot 0 + {\mathbb{E}\mathopen{}\left[D^2\right]\mathclose{}}
+> && \text{(}\href{#eq-cross-term-zero}{\text{Equation~27}}\text{)}
+> \\&= {R\mathopen{}\left(\mu\right)\mathclose{}} + {\mathbb{E}\mathopen{}\left[D^2\right]\mathclose{}}
+> && \text{(squared-error risk)}
+> \end{aligned}
+> \tag{31}$$
 
 > **NOTE:**
 >
@@ -676,25 +678,32 @@ Last modified: 2026-12-31 09:44:14 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Conditional mean minimizes squared-error risk)** Let $X$ and $Y$ be [jointly distributed](joint-conditional.llms.md#def-jointly-distributed) random variables with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$. Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. Write $m^*\stackrel{\text{def}}{=}\mu$ for the [prediction function](#def-prediction-function) that uses it. Then for any prediction function $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$:
+> **Theorem 2 (Conditional mean minimizes squared-error risk)** Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Suppose $Y^2$ has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ that is less than infinity. Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$, and let $m^*\stackrel{\text{def}}{=}\mu$ be the [prediction function](#def-prediction-function) that uses it. Let $m$ be any prediction function where ${m\mathopen{}\left(X\right)\mathclose{}}^2$ has an expectation ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}}$ that is less than infinity. Then the [squared-error risk](#def-squared-error-risk) of $m$ is at least that of $m^*$:
 >
-> $${R\mathopen{}\left(m\right)\mathclose{}} \ge {R\mathopen{}\left(m^*\right)\mathclose{}}$$
+> $${R\mathopen{}\left(m\right)\mathclose{}} \ge {R\mathopen{}\left(m^*\right)\mathclose{}}
+> \tag{32}$$
 >
-> with equality if and only if $\mathbb{P}({m\mathopen{}\left(X\right)\mathclose{}} = {m^*\mathopen{}\left(X\right)\mathclose{}}) = 1$. That is, $m^*$ minimizes the [squared-error risk](#def-squared-error-risk) among all prediction functions of $X$.
+> The two [risks](#def-risk) are equal [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) ${m\mathopen{}\left(X\right)\mathclose{}}$ and ${m^*\mathopen{}\left(X\right)\mathclose{}}$ agree with [probability](probability-basics.llms.md#def-probability) $1$:
+>
+> $${R\mathopen{}\left(m\right)\mathclose{}} = {R\mathopen{}\left(m^*\right)\mathclose{}}
+> \iff
+> {\Pr\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} = {m^*\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} = 1
+> \tag{33}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 1](#thm-risk-decomposition):
+> *Proof*. [Theorem 1](#thm-risk-decomposition) says how much larger the [risk](#def-risk) of $m$ is:
 >
 > $$\begin{aligned}
 > {R\mathopen{}\left(m\right)\mathclose{}} - {R\mathopen{}\left(m^*\right)\mathclose{}}
 > &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {m^*\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> && \text{(squared-error risk decomposition)} \\
-> &\ge 0
-> && \text{(the expectation of a non-negative variable)}
-> \end{aligned}$$
+> && \text{(}\href{#eq-risk-decomposition}{\text{Equation~30}}\text{)}
+> \\&\ge 0
+> && \text{(a square is never negative)}
+> \end{aligned}
+> \tag{34}$$
 >
-> The expectation of the non-negative variable ${\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {m^*\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}$ is zero if and only if the variable is $0$ with probability $1$, meaning $\mathbb{P}({m\mathopen{}\left(X\right)\mathclose{}} = {m^*\mathopen{}\left(X\right)\mathclose{}}) = 1$.
+> The two risks are equal [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [expectation](expectation.llms.md#def-expectation) in [Equation 34](#eq-best-predictor-proof) is zero. The squared variable inside it is never negative, so its expectation is zero exactly when the variable is $0$ with [probability](probability-basics.llms.md#def-probability) $1$, as the [proof about reducible risk](#prp-reducible-risk-zero) shows. The variable is $0$ exactly when ${m\mathopen{}\left(X\right)\mathclose{}} = {m^*\mathopen{}\left(X\right)\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -712,40 +721,88 @@ Last modified: 2026-12-31 09:44:14 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (The residual risk is the expected conditional variance)** Let $X$ and $Y$ be as in [Theorem 2](#thm-best-predictor). Then the [residual risk](#def-irreducible-risk) is the [expectation of](expectation.llms.md#def-expectation) the [conditional variance](variance-covariance.llms.md#def-cond-variance) of $Y$ given $X$:
+> **Theorem 3 (The residual risk is the expected conditional variance)** Let $X$ and $Y$ be as in [Theorem 2](#thm-best-predictor). Then the [residual risk](#def-irreducible-risk) is the [expectation](expectation.llms.md#def-expectation) of the [conditional variance](variance-covariance.llms.md#def-cond-variance) of $Y$ given $X$:
 >
-> $${R\mathopen{}\left(\mu\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}.
-> \tag{29}$$
+> $${R\mathopen{}\left(\mu\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
+> \tag{35}$$
 
 > **NOTE:**
 >
 > *Proof*. $$\begin{aligned}
+> &{R\mathopen{}\left(\mu\right)\mathclose{}}
+> \\&= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(residual risk)}
+> \\&= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - Y\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(prediction error)}
+> \\&= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(same square)}
+> \\&= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(definition of } \mu\text{)}
+> \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2} \mid X\right]\mathclose{}}}\right]\mathclose{}}
+> && \text{(iterated expectations)}
+> \\&= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
+> && \text{(conditional variance)}
+> \end{aligned}
+> \tag{36}$$
+
+> **NOTE:**
+>
+> *Remark 8* (The residual risk does not depend on the prediction function). The [residual risk](#def-irreducible-risk) depends only on the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $(X, Y)$ and not on the prediction function $m$, so no choice of $m$ can achieve a smaller risk. It is the minimum only among [prediction functions](#def-prediction-function) of the given $X$: the [outcome](#def-outcome) may also depend on variables that $X$ leaves out, and those variables are part of the unexplained variation $Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$. Measuring one of them and adding it to the variables in $X$ can lower the residual risk, as in [Example 17](#exm-irreducible-risk-added-predictor). [\[5, Sec. 2.1.1\]](#ref-james2021islr2e), p. 18 makes the same point: the error term “may contain unmeasured variables that are useful in predicting \[$Y$\]”.
+
+> **NOTE:**
+>
+> **Example 16 (Residual risk in the best-predictor exercise)**
+>
+> In [Exercise 9](#exr-best-predictor), the [conditional variance](variance-covariance.llms.md#def-cond-variance) of the [outcome](#def-outcome) is the same for both values of $X$: ${{\operatorname{Var}\mathopen{}\left(Y \mid X= 0\right)\mathclose{}}} = 1$ and ${{\operatorname{Var}\mathopen{}\left(Y \mid X= 1\right)\mathclose{}}} = 1$. Its [expectation](expectation.llms.md#def-expectation) is the [residual risk](#def-irreducible-risk):
+>
+> $$\begin{aligned}
 > {R\mathopen{}\left(\mu\right)\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> && \text{(definition of the residual risk)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - Y\right)\mathclose{}}^{2}\right]\mathclose{}}
-> && \text{(definition of the prediction error)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> && \text{(a square is unchanged by negation)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> && \text{(definition of } \mu\text{)} \\
-> &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}\right)\mathclose{}}^{2} \mid X\right]\mathclose{}}}\right]\mathclose{}}
-> && \text{(law of total expectation)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}
-> && \text{(definition of conditional variance)}
-> \end{aligned}$$
+> &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
+> && \text{(}\href{#eq-irreducible-risk-cond-variance}{\text{Equation~35}}\text{)}
+> \\&= {\mathbb{E}\mathopen{}\left[1\right]\mathclose{}}
+> && \text{(substitute)}
+> \\&= 1
+> && \text{(expectation of a constant)}
+> \end{aligned}
+> \tag{37}$$
 
 > **NOTE:**
 >
-> *Remark 8* (The residual risk does not depend on the prediction function). The [residual risk](#def-irreducible-risk) depends only on the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $(X, Y)$ and not on the prediction function $m$, so no choice of $m$ can achieve a smaller risk. It is the minimum only among [prediction functions](#def-prediction-function) of the given $X$: the [outcome](#def-outcome) may also depend on variables that $X$ leaves out, and those variables are part of the unexplained variation $Y- {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$. Measuring one of them and adding it to the variables in $X$ can lower the residual risk, as in [Example 17](#exm-irreducible-risk-added-predictor). [\[5, Sec. 2.1.1\]](#ref-james2021islr2e), p. 18 makes the same point: the error term “may contain unmeasured variables that are useful in predicting \[$Y$\]”.
-
-> **NOTE:**
+> **Example 17 (Adding a predictor lowers the residual risk)**
 >
-> **Example 16 (Residual risk in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), ${\operatorname{Var}\mathopen{}\left(Y\mid X= 0\right)\mathclose{}} = 1$ and ${\operatorname{Var}\mathopen{}\left(Y\mid X= 1\right)\mathclose{}} = 1$, so the [residual risk](#def-irreducible-risk) is ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}} = 1$.
-
-> **NOTE:**
+> Let $X_1$, $X_2$, and $\varepsilon$ be [independent](independence.llms.md#def-indpt) [random variables](random-variables.llms.md#def-random-variable) that each have [variance](variance-covariance.llms.md#def-variance) $1$, and let $Y= X_1 + X_2 + \varepsilon$.
 >
-> **Example 17 (Adding a predictor lowers the residual risk)** Let $X_1$, $X_2$ and $\varepsilon$ be [independent](independence.llms.md#def-indpt), with ${\operatorname{Var}\mathopen{}\left(X_2\right)\mathclose{}} = 1$ and ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = 1$, and let $Y= X_1 + X_2 + \varepsilon$. A [prediction](#def-prediction) from $X_1$ alone has [conditional variance](variance-covariance.llms.md#def-cond-variance) ${\operatorname{Var}\mathopen{}\left(Y\mid X_1\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X_2\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = 2$, so the [residual risk](#def-irreducible-risk) is $2$. A prediction from $(X_1, X_2)$ has conditional variance ${\operatorname{Var}\mathopen{}\left(Y\mid X_1, X_2\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}} = 1$, so the residual risk is $1$.
+> A [prediction](#def-prediction) from $X_1$ alone leaves $X_2$ and $\varepsilon$ unknown:
+>
+> $$\begin{aligned}
+> {{\operatorname{Var}\mathopen{}\left(Y \mid X_1\right)\mathclose{}}}
+> &= {{\operatorname{Var}\mathopen{}\left(X_2 + \varepsilon \mid X_1\right)\mathclose{}}}
+> && \text{(} X_1 \text{ only shifts } Y\text{)}
+> \\&= {\operatorname{Var}\mathopen{}\left(X_2 + \varepsilon\right)\mathclose{}}
+> && \text{(independence)}
+> \\&= {\operatorname{Var}\mathopen{}\left(X_2\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}}
+> && \text{(independence)}
+> \\&= 1 + 1
+> && \text{(substitute)}
+> \\&= 2
+> && \text{(add)}
+> \end{aligned}
+> \tag{38}$$
+>
+> So the [residual risk](#def-irreducible-risk) is $2$, as [Theorem 3](#thm-irreducible-risk-cond-variance) shows. A prediction from $(X_1, X_2)$ leaves only $\varepsilon$ unknown:
+>
+> $$\begin{aligned}
+> {{\operatorname{Var}\mathopen{}\left(Y \mid X_1, X_2\right)\mathclose{}}}
+> &= {{\operatorname{Var}\mathopen{}\left(\varepsilon \mid X_1, X_2\right)\mathclose{}}}
+> && \text{(} X_1 + X_2 \text{ only shifts } Y\text{)}
+> \\&= {\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}}
+> && \text{(independence)}
+> \\&= 1
+> && \text{(substitute)}
+> \end{aligned}
+> \tag{39}$$
+>
+> So the residual risk falls to $1$.
 
 > **NOTE:**
 >
@@ -755,40 +812,61 @@ Last modified: 2026-12-31 09:44:14 (PST)
 
 > **NOTE:**
 >
-> **Proposition 1 (The reducible risk is zero only for the conditional mean)** The [reducible risk](#def-reducible-risk) is zero [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [prediction function](#def-prediction-function) $m$ equals the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) with [probability](probability-basics.llms.md#def-probability) 1:
+> **Proposition 1 (The reducible risk is zero only for the conditional mean)**
 >
-> $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} = 0
+> The [reducible risk](#def-reducible-risk) is zero [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [prediction function](#def-prediction-function) $m$ equals the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) with [probability](probability-basics.llms.md#def-probability) 1:
+>
+> $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} = 0
 > \iff
-> \mathbb{P}({m\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}) = 1$$
+> {\Pr\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}} = 1
+> \tag{40}$$
 
 > **NOTE:**
 >
-> *Proof*. Write $Z = {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}$. Since $x^2 \ge 0$ for every $x$, with $x^2 = 0$ only at $x = 0$, $Z \ge 0$, and $Z = 0$ exactly when ${m\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$.
+> *Proof*. Let $Z \stackrel{\text{def}}{=}{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}$. A [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is never negative, and it is $0$ only when the squared number is $0$. So $Z \ge 0$, and $Z = 0$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) ${m\mathopen{}\left(X\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$.
 >
-> **(**$\Leftarrow$) If $\mathbb{P}(Z = 0) = 1$, then $Z$ takes the value 0 with [probability](probability-basics.llms.md#def-probability) 1, so ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} = 0$ by the [definition of expectation](expectation.llms.md#def-expectation).
+> **(**$\Leftarrow$) Suppose $\Pr(Z = 0) = 1$. Then the [expectation of](expectation.llms.md#def-expectation) $Z$ is $0$, because $0$ is its only value with positive [probability](probability-basics.llms.md#def-probability).
 >
-> **(**$\Rightarrow$) Suppose ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} = 0$, and fix $a > 0$. Since $Z \ge 0$, and $Z \ge a$ on the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{Z \ge a\right\}\mathclose{}}$:
->
-> $$\begin{aligned}
-> Z &\ge a \cdot\text{1}_{Z \ge a}
-> && \text{(on } {\mathopen{}\left\{Z \ge a\right\}\mathclose{}} \text{ the right side is } a \le Z \text{; elsewhere it is } 0 \le Z \text{)}
-> \\ {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} &\ge {\mathbb{E}\mathopen{}\left[a \cdot\text{1}_{Z \ge a}\right]\mathclose{}}
-> && \text{(expectation preserves inequalities)}
-> \\ &= a \cdot\mathbb{P}(Z \ge a)
-> && \text{(the expectation of an indicator is the probability of its event)}
-> \end{aligned}$$
->
-> With ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} = 0$, the displayed chain gives $a \cdot\mathbb{P}(Z \ge a) \le 0$, so $\mathbb{P}(Z \ge a) = 0$. The events ${\mathopen{}\left\{Z \ge 1/n\right\}\mathclose{}}$ for $n = 1, 2, \ldots$ increase to the event ${\mathopen{}\left\{Z > 0\right\}\mathclose{}}$, so by the [continuity of probability](probability-basics.llms.md#thm-continuity-probability):
+> **(**$\Rightarrow$) Suppose ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} = 0$, and let $a > 0$ be any positive number. When $Z \ge a$, the product $a \cdot\text{1}_{Z \ge a}$ is $a$, which is at most $Z$. Otherwise the product is $0$, which is also at most $Z$. So $a \cdot\text{1}_{Z \ge a} \le Z$, and:
 >
 > $$\begin{aligned}
-> \mathbb{P}(Z > 0)
-> &= \lim_{n \to \infty} \mathbb{P}(Z \ge 1/n)
+> 0
+> &= {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
+> && \text{(assumption)}
+> \\&\ge {\mathbb{E}\mathopen{}\left[a \cdot\text{1}_{Z \ge a}\right]\mathclose{}}
+> && \text{(expectation keeps the order)}
+> \\&= a \cdot{\mathbb{E}\mathopen{}\left[\text{1}_{Z \ge a}\right]\mathclose{}}
+> && \text{(constant factor)}
+> \\&= a \cdot\Pr(Z \ge a)
+> && \text{(expectation of an indicator)}
+> \end{aligned}
+> \tag{41}$$
+>
+> A [probability](probability-basics.llms.md#def-probability) is never negative, so $\Pr(Z \ge a) = 0$ for every $a > 0$. The [events](probability-basics.llms.md#def-event) ${\mathopen{}\left\{Z \ge 1/n\right\}\mathclose{}}$ for $n = 1, 2, \ldots$ increase to the event ${\mathopen{}\left\{Z > 0\right\}\mathclose{}}$, so:
+>
+> $$\begin{aligned}
+> \Pr(Z > 0)
+> &= \lim_{n \to \infty} \Pr(Z \ge 1/n)
 > && \text{(continuity of probability)}
-> \\ &= 0
-> && \text{(each term is 0, taking } a = 1/n \text{)}
-> \end{aligned}$$
+> \\&= \lim_{n \to \infty} 0
+> && \text{(} a = 1/n \text{ above)}
+> \\&= 0
+> && \text{(limit of a constant)}
+> \end{aligned}
+> \tag{42}$$
 >
-> Hence $\mathbb{P}(Z = 0) = 1 - \mathbb{P}(Z > 0) = 1$.
+> The first equality is the [continuity of probability](probability-basics.llms.md#thm-continuity-probability). Because $Z$ is never negative, the only other possibility is $Z = 0$:
+>
+> $$\begin{aligned}
+> \Pr(Z = 0)
+> &= 1 - \Pr(Z > 0)
+> && \text{(complement)}
+> \\&= 1 - 0
+> && \text{(}\href{#eq-reducible-risk-zero-limit}{\text{Equation~42}}\text{)}
+> \\&= 1
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{43}$$
 
 > **NOTE:**
 >
@@ -798,21 +876,23 @@ Last modified: 2026-12-31 09:44:14 (PST)
 >
 > *Remark*. This characterization of the best predictor under squared error loss follows Hastie et al. [\[3, Sec. 2.4\]](#ref-hastie2009elements), eq. 2.11. The risk identity in [Theorem 1](#thm-risk-decomposition)
 >
-> $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
+> $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> \tag{44}$$
 >
 > shows that the total squared-error risk is the sum of the residual risk ([Definition 12](#def-irreducible-risk)) and the reducible risk ([Definition 13](#def-reducible-risk)). James et al. [\[5, Sec. 2.1.1\]](#ref-james2021islr2e), pp. 18–19 calls the squared difference between a [prediction function](#def-prediction-function) and the [conditional mean](conditional-expectation.llms.md#def-cond-expectation-function) the “reducible error”.
 
 > **NOTE:**
 >
-> **Corollary 1 (Conditional mean as the minimizer of squared-error risk)** Let $X$ and $Y$ be [jointly distributed](joint-conditional.llms.md#def-jointly-distributed) random variables with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$. Among [prediction functions](#def-prediction-function) $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$, the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the [squared-error risk](#def-squared-error-risk):
+> **Corollary 1 (Conditional mean as the minimizer of squared-error risk)** Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Suppose $Y^2$ has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ that is less than infinity. Among the [prediction functions](#def-prediction-function) $m$ where ${m\mathopen{}\left(X\right)\mathclose{}}^2$ has an expectation ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}}$ that is less than infinity, the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the [squared-error risk](#def-squared-error-risk):
 >
-> $${\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}} \in \arg \min_{m} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}},$$
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \in \arg \min_{m} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> \tag{45}$$
 >
-> where $\arg \min$ is the [set of minimizers](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin).
+> Here $\arg \min$ is the [set of minimizers](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin).
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 2](#thm-best-predictor), ${m^*\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$ has [risk](#def-risk) no larger than that of any [prediction function](#def-prediction-function) $m$, so it is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer).
+> *Proof*. The [law of total variance](variance-covariance.llms.md#thm-total-variance) gives ${\operatorname{Var}\mathopen{}\left({m^*\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} \le {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, so ${\mathbb{E}\mathopen{}\left[{m^*\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}}$ is less than infinity, and $m^*$ is one of these [prediction functions](#def-prediction-function). The [risk](#def-risk) of ${m^*\mathopen{}\left(X\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ is no larger than that of any other one $m$, as [Theorem 2](#thm-best-predictor) shows. So $m^*$ is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer).
 
 > **NOTE:**
 >
@@ -820,13 +900,14 @@ Last modified: 2026-12-31 09:44:14 (PST)
 
 > **NOTE:**
 >
-> **Corollary 2 (The minimizer of squared-error risk is unique up to probability-1 equality)** Let $X$ and $Y$ be [jointly distributed](joint-conditional.llms.md#def-jointly-distributed) random variables with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$. Every [prediction function](#def-prediction-function) $m$ with ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}} < \infty$ that is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the [squared-error risk](#def-squared-error-risk) (see [Corollary 1](#cor-best-predictor-argmin)) satisfies:
+> **Corollary 2 (The minimizer of squared-error risk is unique up to probability-1 equality)** Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Suppose $Y^2$ has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ that is less than infinity. Let $m$ be a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the [squared-error risk](#def-squared-error-risk) among the [prediction functions](#def-prediction-function) of [Corollary 1](#cor-best-predictor-argmin). Then $m$ equals the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) with [probability](probability-basics.llms.md#def-probability) $1$:
 >
-> $$\mathbb{P}({m\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}) = 1$$
+> $${\Pr\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}} = 1
+> \tag{46}$$
 
 > **NOTE:**
 >
-> *Proof*. If $m$ is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer), its [risk](#def-risk) equals that of $m^*$, so the equality case of [Theorem 2](#thm-best-predictor) gives $\mathbb{P}({m\mathopen{}\left(X\right)\mathclose{}} = {m^*\mathopen{}\left(X\right)\mathclose{}}) = 1$.
+> *Proof*. Both $m$ and $m^*$ are [minimizers](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer), so their [risks](#def-risk) are equal. [Equation 33](#eq-best-predictor-equality) then says that the two agree with [probability](probability-basics.llms.md#def-probability) $1$.
 
 > **NOTE:**
 >
@@ -866,19 +947,19 @@ Last modified: 2026-12-31 09:44:14 (PST)
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
 > = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left(Y - \mu\right)\mathclose{}} + {\mathopen{}\left(\mu - c\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} .
-> \tag{30}$$
+> \tag{47}$$
 >
 > Expand the square, using the [square of a sum](https://morrison-lab.github.io/mds/algebra-sums.html#thm-square-of-a-sum):
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
 > = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2} + 2 {\mathopen{}\left(Y - \mu\right)\mathclose{}}{\mathopen{}\left(\mu - c\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\right]\mathclose{}} .
-> \tag{31}$$
+> \tag{48}$$
 >
 > Apply [linearity of expectation](expectation.llms.md#thm-linearity-expectation). The numbers $\mu$ and $c$ are [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function)s, so $2{\mathopen{}\left(\mu - c\right)\mathclose{}}$ and ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$ come outside the expectation:
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
 > = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + 2 {\mathopen{}\left(\mu - c\right)\mathclose{}} {\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .
-> \tag{32}$$
+> \tag{49}$$
 >
 > The middle expectation is zero, because
 >
@@ -892,13 +973,13 @@ Last modified: 2026-12-31 09:44:14 (PST)
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
 > = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .
-> \tag{33}$$
+> \tag{50}$$
 >
 > The first term is the [variance of](variance-covariance.llms.md#thm-variance-expanded) $Y$:
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
 > = {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .
-> \tag{34}$$
+> \tag{51}$$
 
 > **NOTE:**
 >
@@ -907,7 +988,7 @@ Last modified: 2026-12-31 09:44:14 (PST)
 > Let $Y$ be a [random variable](random-variables.llms.md#def-random-variable) with [mean](expectation.llms.md#def-expectation) $\mu$ and finite [variance](variance-covariance.llms.md#def-variance). Then for every number $c$, the [expected squared error](#def-squared-error-risk) of $c$ is the variance of $Y$ plus the squared [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between $\mu$ and $c$:
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}.
-> \tag{35}$$
+> \tag{52}$$
 
 > **NOTE:**
 >
@@ -928,7 +1009,7 @@ Last modified: 2026-12-31 09:44:14 (PST)
 > &= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
 > && \text{(zero times a number)}
 > \end{aligned}
-> \tag{36}$$
+> \tag{53}$$
 
 > **NOTE:**
 >
@@ -938,11 +1019,11 @@ Last modified: 2026-12-31 09:44:14 (PST)
 >
 > > **TIP:**
 > >
-> > In [Equation 35](#eq-constant-prediction-decompose), ask which term depends on $c$, and when a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is smallest.
+> > In [Equation 52](#eq-constant-prediction-decompose), ask which term depends on $c$, and when a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is smallest.
 
 > **NOTE:**
 >
-> *Solution 17*. In [Equation 35](#eq-constant-prediction-decompose), the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), so it is never negative, and it is zero exactly when $c = \mu$. So
+> *Solution 17*. In [Equation 52](#eq-constant-prediction-decompose), the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), so it is never negative, and it is zero exactly when $c = \mu$. So
 >
 > $$\begin{aligned}
 > c &= \mu\\
@@ -959,7 +1040,7 @@ Last modified: 2026-12-31 09:44:14 (PST)
 >
 > > **TIP:**
 > >
-> > Use [Equation 35](#eq-constant-prediction-decompose) and your answer to [Exercise 17](#exr-best-constant).
+> > Use [Equation 52](#eq-constant-prediction-decompose) and your answer to [Exercise 17](#exr-best-constant).
 
 > **NOTE:**
 >
@@ -979,11 +1060,11 @@ Last modified: 2026-12-31 09:44:14 (PST)
 
 > **NOTE:**
 >
-> *Proof*. In [Equation 35](#eq-constant-prediction-decompose) the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a square, so it is never negative, and it is zero exactly when $c = \mu$. So $c = \mu$ minimizes the expected squared error and no other number does, and at $c = \mu$ the expected squared error is ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$.
+> *Proof*. In [Equation 52](#eq-constant-prediction-decompose) the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a square, so it is never negative, and it is zero exactly when $c = \mu$. So $c = \mu$ minimizes the expected squared error and no other number does, and at $c = \mu$ the expected squared error is ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 21 (The best constant prediction of fuel economy)** Take the 392 cars in the Auto data [described on the limit theorems page](limit-theorems.llms.md#exm-clt-auto) as the whole population, and predict the fuel economy (`mpg`) of a car drawn at random with one number $c$. The code below computes the expected squared error of three constants, and sets each beside the right side of [Equation 35](#eq-constant-prediction-decompose).
+> **Example 21 (The best constant prediction of fuel economy)** Take the 392 cars in the Auto data [described on the limit theorems page](limit-theorems.llms.md#exm-clt-auto) as the whole population, and predict the fuel economy (`mpg`) of a car drawn at random with one number $c$. The code below computes the expected squared error of three constants, and sets each beside the right side of [Equation 52](#eq-constant-prediction-decompose).
 >
 > ``` downlit
 > auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)

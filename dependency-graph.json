@@ -542,16 +542,6 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin"
   },
   {
-   "id": "mds/algebra-basics#def-global-minimizer",
-   "site": "mds",
-   "page": "algebra-basics",
-   "div": "def-global-minimizer",
-   "kind": "def",
-   "title": "global minimizer",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer"
-  },
-  {
    "id": "mds/algebra-basics#def-maximum",
    "site": "mds",
    "page": "algebra-basics",
@@ -7433,18 +7423,6 @@
   ],
   [
    "pds/loss-risk#cor-best-predictor-argmin",
-   "mds/algebra-basics#def-argmin"
-  ],
-  [
-   "pds/loss-risk#cor-best-predictor-argmin",
-   "mds/algebra-basics#def-global-minimizer"
-  ],
-  [
-   "pds/loss-risk#cor-best-predictor-argmin",
-   "pds/joint-conditional#def-jointly-distributed"
-  ],
-  [
-   "pds/loss-risk#cor-best-predictor-argmin",
    "pds/loss-risk#def-prediction-function"
   ],
   [
@@ -7458,14 +7436,6 @@
   [
    "pds/loss-risk#cor-best-predictor-argmin",
    "pds/loss-risk#thm-best-predictor"
-  ],
-  [
-   "pds/loss-risk#cor-best-predictor-unique",
-   "mds/algebra-basics#def-global-minimizer"
-  ],
-  [
-   "pds/loss-risk#cor-best-predictor-unique",
-   "pds/joint-conditional#def-jointly-distributed"
   ],
   [
    "pds/loss-risk#cor-best-predictor-unique",
@@ -7482,10 +7452,6 @@
   [
    "pds/loss-risk#cor-best-predictor-unique",
    "pds/loss-risk#def-squared-error-risk"
-  ],
-  [
-   "pds/loss-risk#cor-best-predictor-unique",
-   "pds/loss-risk#thm-best-predictor"
   ],
   [
    "pds/loss-risk#def-absolute-error-loss",
@@ -7625,10 +7591,6 @@
   ],
   [
    "pds/loss-risk#prp-reducible-risk-zero",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/loss-risk#prp-reducible-risk-zero",
    "pds/loss-risk#def-prediction-function"
   ],
   [
@@ -7636,28 +7598,20 @@
    "pds/loss-risk#def-reducible-risk"
   ],
   [
-   "pds/loss-risk#prp-reducible-risk-zero",
-   "pds/probability-basics#def-event"
-  ],
-  [
-   "pds/loss-risk#prp-reducible-risk-zero",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/loss-risk#prp-reducible-risk-zero",
-   "pds/probability-basics#thm-continuity-probability"
-  ],
-  [
-   "pds/loss-risk#thm-best-predictor",
-   "pds/joint-conditional#def-jointly-distributed"
-  ],
-  [
    "pds/loss-risk#thm-best-predictor",
    "pds/loss-risk#def-prediction-function"
   ],
   [
    "pds/loss-risk#thm-best-predictor",
+   "pds/loss-risk#def-risk"
+  ],
+  [
+   "pds/loss-risk#thm-best-predictor",
    "pds/loss-risk#def-squared-error-risk"
+  ],
+  [
+   "pds/loss-risk#thm-best-predictor",
+   "pds/loss-risk#prp-reducible-risk-zero"
   ],
   [
    "pds/loss-risk#thm-best-predictor",
@@ -7685,10 +7639,6 @@
   ],
   [
    "pds/loss-risk#thm-irreducible-risk-cond-variance",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/loss-risk#thm-irreducible-risk-cond-variance",
    "pds/loss-risk#def-irreducible-risk"
   ],
   [
@@ -7696,12 +7646,8 @@
    "pds/loss-risk#thm-best-predictor"
   ],
   [
-   "pds/loss-risk#thm-irreducible-risk-cond-variance",
-   "pds/variance-covariance#def-cond-variance"
-  ],
-  [
    "pds/loss-risk#thm-risk-decomposition",
-   "pds/expectation#thm-linearity-expectation"
+   "pds/loss-risk#def-prediction-error"
   ],
   [
    "pds/loss-risk#thm-risk-decomposition",
@@ -9261,10 +9207,6 @@
   ],
   [
    "pds/variance-covariance#def-homosked",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#def-homosked",
    "pds/variance-covariance#def-cond-variance"
   ],
   [
@@ -9397,5 +9339,10 @@
   ]
  ],
  "cycles": [],
- "forwardReferences": []
+ "forwardReferences": [
+  [
+   "pds/loss-risk#thm-best-predictor",
+   "pds/loss-risk#prp-reducible-risk-zero"
+  ]
+ ]
 }
