@@ -1,22 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are the coin counts that the example names -->
 :::{#exm-cond-expectation-general}
 
 #### The second flip, given the first
 
 <!-- no-figure: one conditional expectation of a two-valued variable -->
 
-In the [joint PMF of two coin flips](joint-conditional.qmd#exm-joint-pmf),
-write $X$ for the first flip and $Y$ for the total number of heads.
-Given $X = 1$, $Y$ is $1$ or $2$ with conditional probability $1/2$ each,
+In the [joint PMF of two coin flips](#exm-joint-pmf),
+let $X$ be the first flip and $Y$ the total number of heads.
+Given $X = 1$, $Y$ is $1$ or $2$ with [conditional probability](#def-conditional-prob) $1/2$ each,
 and $Y - X$ is the second flip.
 With $h(x, y) = (y - x)^2$,
-@def-cond-expectation-general and [the integral against the conditional density](joint-conditional.qmd#thm-cond-distribution-integral),
-with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure), under which an integral is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), give:
+@def-cond-expectation-general and [the integral against the conditional density](#thm-cond-distribution-integral),
+with [counting measure](@mds:def-counting-measure), under which an integral is a [sum](@mds:def-summation), give:
 
 $$
 \ba
-\E{(Y - X)^2 \mid X = 1}
-&= (1 - 1)^2 \cd \tfrac{1}{2} + (2 - 1)^2 \cd \tfrac{1}{2}
-&& \text{(conditional expectation of a function, as a sum, with } x = 1 \text{)} \\
+&\condE{(Y - X)^2}{X = 1}
+\\&= (1 - 1)^2 \cd \tfrac{1}{2} + (2 - 1)^2 \cd \tfrac{1}{2}
+&& \text{(sum over the values of } Y \text{)} \\
 &= 0 + \tfrac{1}{2}
 && \text{(evaluate each term)} \\
 &= \tfrac{1}{2}

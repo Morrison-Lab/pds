@@ -1,38 +1,54 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome, a and b are constants, and the h_i are any functions -->
 :::{#thm-cond-linearity}
 
-#### Linearity of conditional expectation
+#### Conditional expectation is linear
 
-For jointly distributed $X$ and $Y$,
-functions $h_1$ and $h_2$ whose conditional expectations given $X = x$ are defined,
-and constants $a$ and $b$:
+Let $X$ and $Y$ be [jointly distributed random variables](#def-jointly-distributed),
+and let $a$ and $b$ be [constants](@mcs:def-constant).
+Let $h_1$ and $h_2$ be [functions](@mcs:def-function) whose [conditional expectations](#def-cond-expectation-general) given $X = x$ are defined.
+Then the conditional expectation $\condE{\cdot}{X = x}$ of a [linear combination](@lads:def-linear-combination) of the two functions
+is the same linear combination of their conditional expectations:
 
-$$\E{a h_1(X, Y) + b h_2(X, Y) \mid X = x} = a\E{h_1(X, Y) \mid X = x} + b\E{h_2(X, Y) \mid X = x}$$
+$$
+\ba
+&\condE{a h_1(X, Y) + b h_2(X, Y)}{X = x}
+\\&= a\condE{h_1(X, Y)}{X = x} + b\condE{h_2(X, Y)}{X = x}
+\ea
+$$ {#eq-cond-linearity}
 
-Evaluating both sides at $X$ gives
-$\E{a h_1(X, Y) + b h_2(X, Y) \mid X} = a\E{h_1(X, Y) \mid X} + b\E{h_2(X, Y) \mid X}$.
+Evaluating both sides at $X$ gives the same equation for the [random variables](#def-random-variable):
+
+$$
+\ba
+&\condE{a h_1(X, Y) + b h_2(X, Y)}{X}
+\\&= a\condE{h_1(X, Y)}{X} + b\condE{h_2(X, Y)}{X}
+\ea
+$$ {#eq-cond-linearity-rv}
 
 :::
 
 ::: proof
 
-For discrete $Y$:
+For [discrete](#def-discrete-rv) $Y$:
 
 $$
 \ba
-&\E{a h_1(X, Y) + b h_2(X, Y) \mid X = x}
-\\&= \sum_{y \in \rangef{Y}} \paren{a h_1(x, y) + b h_2(x, y)} \cd \P(Y = y \mid X = x)
-&& \text{(conditional expectation of a function; an integral against counting measure is a sum)} \\
-&= a \sum_{y \in \rangef{Y}} h_1(x, y) \cd \P(Y = y \mid X = x) + b \sum_{y \in \rangef{Y}} h_2(x, y) \cd \P(Y = y \mid X = x)
-&& \text{(distribute the sum over the terms; factor out the constants)} \\
-&= a\E{h_1(X, Y) \mid X = x} + b\E{h_2(X, Y) \mid X = x}
-&& \text{(conditional expectation of a function; an integral against counting measure is a sum)}
+&\condE{a h_1(X, Y) + b h_2(X, Y)}{X = x}
+\\&= \sumover{y \in \rangef{Y}} \paren{a h_1(x, y) + b h_2(x, y)} \cd \condpmf{Y = y}{X = x}
+&& \text{(conditional PMF)}
+\\&= a \sumover{y \in \rangef{Y}} h_1(x, y) \cd \condpmf{Y = y}{X = x}
+\\&\quad + b \sumover{y \in \rangef{Y}} h_2(x, y) \cd \condpmf{Y = y}{X = x}
+&& \text{(linearity of the sum)}
+\\&= a\condE{h_1(X, Y)}{X = x} + b\condE{h_2(X, Y)}{X = x}
+&& \text{(conditional PMF)}
 \ea
 $$ {#eq-cond-linearity-proof}
 
-Splitting the sum is valid because both sums converge absolutely.
-For continuous $Y$, the same steps hold with integrals over $y$ in place of the sums,
-by linearity of the integral:
-unlike @thm-linearity-expectation, only one variable, $y$, is integrated,
-against one conditional density.
+Splitting the [sum](@mds:def-summation) is valid because both sums [converge absolutely](@mds:def-absolutely-integrable).
+For [continuous](#def-continuous-rv) $Y$,
+@eq-cond-linearity-proof holds with [integrals](@mds:def-integral) over $y$ in place of the sums,
+by linearity of the integral.
+Unlike in @thm-linearity-expectation, the integral is over one variable, $y$,
+against one [conditional density](#def-cond-density).
 
 :::

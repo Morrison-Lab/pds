@@ -1,28 +1,38 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are the coin counts of the example it continues -->
 :::{#exm-cond-pull-out}
 
 #### Taking out the first flip
 
-Continuing @exm-cond-linearity, with $g(x) = x$ and $h(x, y) = y$:
+<!-- no-figure: one conditional expectation for each value of the first flip -->
+
+Continue @exm-cond-linearity, with $g(x) = x$ and $h(x, y) = y$.
+Given $X = 1$, @thm-cond-pull-out gives:
 
 $$
 \ba
-\E{XY \mid X = 1}
-&= 1 \cd \E{Y \mid X = 1}
+\condE{XY}{X = 1}
+&= 1 \cd \condE{Y}{X = 1}
 && \text{(a function of } X \text{ factors out)} \\
 &= \tfrac{3}{2}
-&& \text{(substitute } \E{Y \mid X = 1} = \tfrac{3}{2} \text{)}
+&& \text{(@eq-exm-cond-linearity-first)}
 \ea
-$$
+$$ {#eq-exm-cond-pull-out-one}
 
-and
+Given $X = 0$, it gives:
 
 $$
-\begin{aligned}
-\E{XY \mid X = 0} &= 0 \cd \E{Y \mid X = 0} \\
-&= 0.
-\end{aligned}
-$$
+\ba
+\condE{XY}{X = 0}
+&= 0 \cd \condE{Y}{X = 0}
+&& \text{(a function of } X \text{ factors out)} \\
+&= 0
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-cond-pull-out-zero}
 
-As a check, given $X = 1$ the product $XY$ equals $Y$, which is $1$ or $2$ with probability $1/2$ each.
+@eq-exm-cond-pull-out-one can also be checked directly:
+given $X = 1$, the product $XY$ equals $Y$,
+so its [conditional expectation](#def-cond-expectation) is that of $Y$,
+which is $\tfrac{3}{2}$.
 
 :::

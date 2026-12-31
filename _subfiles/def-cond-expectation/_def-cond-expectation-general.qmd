@@ -1,18 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome, and h is any function -->
 :::{#def-cond-expectation-general}
 
 #### Conditional expectation of a function of $X$ and $Y$
 <!-- local-definition-ok: the conditional expectation of a function h(X, Y); def-cond-expectation is the case h(x, y) = y -->
 
-Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.qmd#def-jointly-distributed),
-$h$ a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument),
-and $x$ a value at which the [conditional distribution](joint-conditional.qmd#def-cond-distribution) of $Y$ given $X = x$ is defined.
+Let $X$ and $Y$ be [jointly distributed random variables](#def-jointly-distributed),
+$h$ a [function](@mcs:def-function) of two [arguments](@mcs:def-argument),
+and $x$ a value at which the [conditional distribution](#def-cond-distribution) of $Y$ given $X = x$ is defined.
 The **conditional expectation** of $h(X, Y)$ given $X = x$
-is the [integral of $h(x, y)$ against the conditional distribution](joint-conditional.qmd#def-cond-distribution-integral)
+is the [integral of $h(x, y)$ against the conditional distribution](#def-cond-distribution-integral)
 of $Y$ given $X = x$:
 
-$$\E{h(X, Y) \mid X = x} \eqdef \int_{\rangef{Y}} h(x, y) \, \Pr(Y \in dy \given X = x)$$ {#eq-cond-expectation-general}
+$$\condE{h(X, Y)}{X = x} \eqdef \int_{\rangef{Y}} h(x, y) \, \condPr{Y \in dy}{X = x}$$ {#eq-cond-expectation-general}
 
-when this integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
-Evaluating this function of $x$ at $X$ gives the random variable $\E{h(X, Y) \mid X}$.
+when this integral [converges absolutely](@mds:def-absolutely-integrable).
+Evaluating this function of $x$ at $X$ gives the [random variable](#def-random-variable) $\condE{h(X, Y)}{X}$.
 
 :::

@@ -1,46 +1,71 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are the coin counts of the example it continues -->
 :::{#exm-cond-linearity}
 
 #### Linearity, given the first flip
 
-Continuing @exm-cond-expectation-general,
-given $X = 1$, $Y$ is $1$ or $2$ with probability $1/2$ each,
-so $\E{Y \mid X = 1} = 3/2$ and
+<!-- no-figure: two conditional expectations of a two-valued variable, and their sum -->
 
-$$
-\begin{aligned}
-\E{Y^2 \mid X = 1} &= (1 + 4)/2 \\
-&= 5/2.
-\end{aligned}
-$$
-
-By @thm-cond-linearity with
-
-$$
-\begin{aligned}
-a &= b \\
-&= 1:
-\end{aligned}
-$$
+Take the coin counts from @exm-cond-expectation-general.
+The two values of $Y$ given $X = 1$ each have [conditional probability](#def-conditional-prob) $1/2$.
+The [conditional expectations](#def-cond-expectation-general) of $Y$ and $Y^2$ are:
 
 $$
 \ba
-\E{Y + Y^2 \mid X = 1}
-&= \E{Y \mid X = 1} + \E{Y^2 \mid X = 1}
-&& \text{(linearity of conditional expectation)} \\
+\condE{Y}{X = 1}
+&= 1 \cd \tfrac{1}{2} + 2 \cd \tfrac{1}{2}
+&& \text{(sum over the values of } Y \text{)} \\
+&= \tfrac{3}{2}
+&& \text{(add)}
+\ea
+$$ {#eq-exm-cond-linearity-first}
+
+$$
+\ba
+\condE{Y^2}{X = 1}
+&= 1^2 \cd \tfrac{1}{2} + 2^2 \cd \tfrac{1}{2}
+&& \text{(sum over the values of } Y \text{)} \\
+&= \tfrac{5}{2}
+&& \text{(add)}
+\ea
+$$ {#eq-exm-cond-linearity-second}
+
+Take these [functions](@mcs:def-function) and [constants](@mcs:def-constant) in @thm-cond-linearity:
+
+$$
+\ba
+h_1(x, y) &= y \\
+h_2(x, y) &= y^2 \\
+a &= 1 \\
+b &= 1
+\ea
+$$ {#eq-exm-cond-linearity-functions}
+
+@eq-cond-linearity then gives the conditional expectation of $Y + Y^2$:
+
+$$
+\ba
+\condE{Y + Y^2}{X = 1}
+&= \condE{Y}{X = 1} + \condE{Y^2}{X = 1}
+&& \text{(linearity)} \\
 &= \tfrac{3}{2} + \tfrac{5}{2}
 && \text{(substitute)} \\
 &= 4
 && \text{(add)}
 \ea
-$$
+$$ {#eq-exm-cond-linearity}
 
-As a check, directly:
+The [sum](@mds:def-summation) over the values of $Y$ gives the same number:
 
 $$
-\begin{aligned}
-(1 + 1) \cd \tfrac{1}{2} + (2 + 4) \cd \tfrac{1}{2} &= 1 + 3 \\
-&= 4.
-\end{aligned}
-$$
+\ba
+\condE{Y + Y^2}{X = 1}
+&= (1 + 1^2) \cd \tfrac{1}{2} + (2 + 2^2) \cd \tfrac{1}{2}
+&& \text{(sum over the values of } Y \text{)} \\
+&= 1 + 3
+&& \text{(multiply)} \\
+&= 4
+&& \text{(add)}
+\ea
+$$ {#eq-exm-cond-linearity-direct}
 
 :::

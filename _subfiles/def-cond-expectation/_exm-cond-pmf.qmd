@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are the treatment and the response that the example names -->
 :::{#exm-cond-pmf}
 
 #### Conditional PMF from a vaccine trial
@@ -14,20 +15,20 @@ and $Y$ is the level of response to treatment (small, moderate, or large).
 ```
 
 Choose one of the $n = `r n_vaccine`$ trial participants at random
-(a [random choice](probability-basics.qmd#def-random-choice)),
+(a [random choice](#def-random-choice)),
 and let $(X, Y)$ be that participant's treatment and response.
-The [joint PMF](joint-conditional.qmd#def-joint-pmf) of $(X, Y)$ is then the table of frequencies divided by the total
+The [joint PMF](#def-joint-pmf) of $(X, Y)$ is then the table of frequencies divided by the total
 $n$ trial participants.
-By the [marginal PMF theorem](joint-conditional.qmd#thm-marginal-pmf),
-the [marginal](joint-conditional.qmd#def-marginal) probability $\P(X = \text{placebo})$ is:
+By the [marginal PMF theorem](#thm-marginal-pmf),
+the [marginal](#def-marginal) [probability](#def-probability) $\pmf{X = \text{placebo}}$ is:
 
 $$
 \ba
-\P(X = \text{placebo})
-&= \P(X = \text{placebo},\, Y = \text{small})
- + \P(X = \text{placebo},\, Y = \text{moderate})
- + \P(X = \text{placebo},\, Y = \text{large})
-&& \text{(marginal PMF from the joint PMF)}
+&\pmf{X = \text{placebo}}
+\\&= \pmf{X = \text{placebo},\, Y = \text{small}}
+\\&\quad + \pmf{X = \text{placebo},\, Y = \text{moderate}}
+\\&\quad + \pmf{X = \text{placebo},\, Y = \text{large}}
+&& \text{(marginal PMF)}
 \\&= \tfrac{`r n_placebo[["small"]]`}{`r n_vaccine`}
  + \tfrac{`r n_placebo[["moderate"]]`}{`r n_vaccine`}
  + \tfrac{`r n_placebo[["large"]]`}{`r n_vaccine`}
@@ -35,21 +36,21 @@ $$
 \\&= \tfrac{`r sum(n_placebo)`}{`r n_vaccine`}
 && \text{(add)}
 \ea
-$$
+$$ {#eq-exm-cond-pmf-marginal}
 
 By @def-cond-pmf, the conditional PMF of $Y$ given $X = \text{placebo}$ is:
 
 $$
 \ba
-\P(Y = \text{small} \mid X = \text{placebo})
-&= \frac{\P(X = \text{placebo},\, Y = \text{small})}{\P(X = \text{placebo})}
-&& \text{(definition of conditional PMF)}
+&\condpmf{Y = \text{small}}{X = \text{placebo}}
+\\&= \frac{\pmf{X = \text{placebo},\, Y = \text{small}}}{\pmf{X = \text{placebo}}}
+&& \text{(conditional PMF)}
 \\&= \frac{`r n_placebo[["small"]]`/`r n_vaccine`}{`r sum(n_placebo)`/`r n_vaccine`}
 && \text{(substitute)}
 \\&= \frac{`r n_placebo[["small"]]`}{`r sum(n_placebo)`}
 && \text{(cancel } `r n_vaccine` \text{)}
 \ea
-$$
+$$ {#eq-exm-cond-pmf}
 
 @fig-cond-pmf-vaccine shows this conditional PMF
 next to the one for the vaccine group.
@@ -81,7 +82,7 @@ cond_pmf |>
   ggplot2::facet_wrap(~treatment, labeller = ggplot2::label_both)
 ```
 
-[Conditional PMF](joint-conditional.qmd#def-cond-pmf) of response level given treatment group
+[Conditional PMF](#def-cond-pmf) of response level given treatment group
 :::
 
 :::

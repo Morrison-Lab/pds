@@ -12,8 +12,8 @@ The [density](#def-pdf) of $Y$ at $1/2$ is:
 
 $$
 \ba
-\pf{Y = \tfrac{1}{2}}
-&= \pf{X = 0,\, Y = \tfrac{1}{2}} + \pf{X = 1,\, Y = \tfrac{1}{2}}
+&\pf{Y = \tfrac{1}{2}}
+\\&= \pf{X = 0,\, Y = \tfrac{1}{2}} + \pf{X = 1,\, Y = \tfrac{1}{2}}
 && \text{(sum over the values of } X \text{)}
 \\&= \tfrac{1}{2} + \tfrac{1}{4}
 && \text{(substitute)}
