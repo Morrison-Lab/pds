@@ -57,6 +57,7 @@ stopifnot(
 )
 tallest <- max(heights)
 steepest <- round(tallest, 3)
+most_models <- max(bin_counts)
 first_three <- sum(bin_counts[1:3])
 up_to14 <- (first_three + bin_counts[4] / 2) / models
 data_up_to14 <- bin_share(14)
@@ -68,8 +69,12 @@ with 0 before the first edge and 1 after the last.
 The result is the [CDF](#def-cdf) $\cdf$ of a [random variable](#def-random-variable) $T$.
 
 *The CDF is [absolutely continuous](#def-absolutely-continuous-function).*
-Its steepest segment has [slope](@mds:def-slope) $`{r} steepest`$, after rounding.
-Call that slope $\rate$.
+Its steepest segment covers the bin with the most models, `{r} most_models` of the `{r} models`.
+The [slope](@mds:def-slope) of that segment is the share of these models divided by the width of the bin:
+
+$$\rate = \frac{`{r} most_models`}{2 \cd `{r} models`}$$ {#eq-exm-histogram-absolutely-continuous-rate}
+
+This slope is about `{r} steepest`.
 Over the [interval](@mcs:def-interval) from $s$ to a later time $t$, the change is at most $\rate (t - s)$:
 
 $$\cdff{t} - \cdff{s} \le \rate (t - s)$$ {#eq-exm-histogram-absolutely-continuous-bound}
