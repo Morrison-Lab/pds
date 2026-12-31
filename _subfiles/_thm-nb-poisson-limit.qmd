@@ -54,7 +54,8 @@ $$
 
 so, since the [exponential function](@mds:def-exponential-function) is [continuous](@mds:def-continuous),
 $\paren{1 + \mean/\overdisp}^{-\overdisp} \rightarrow \expf{-\mean}$.
-Each of the three factors has a [limit](@mds:def-limit), so their product does too:
+Each of the three factors has a [limit](@mds:def-limit),
+so their product does too:
 
 $$
 \ba
