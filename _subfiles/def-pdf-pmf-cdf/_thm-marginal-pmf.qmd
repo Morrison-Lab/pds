@@ -1,7 +1,7 @@
 :::{#thm-marginal-pmf}
 #### Marginal PMF from a joint PMF
 
-If $X$ and $Y$ are jointly distributed discrete random variables,
+If $X$ and $Y$ are [jointly distributed](#def-jointly-distributed) [discrete random variables](#def-discrete-rv),
 then for every $x$:
 
 $$\P(X = x) = \sum_{y \in \rangef{Y}} \P(X = x,\, Y = y)$$
@@ -10,8 +10,8 @@ $$\P(X = x) = \sum_{y \in \rangef{Y}} \P(X = x,\, Y = y)$$
 
 ::: proof
 
-The event $\{X = x\}$ is the disjoint union of the events $\{X = x\} \cap \{Y = y\}$
-over the countably many values $y \in \rangef{Y}$, so:
+The [event](#def-event) $\{X = x\}$ is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of the events $\{X = x\} \cap \{Y = y\}$
+over the [countably many](@mcs:def-countable-set) values $y \in \rangef{Y}$, so:
 
 $$
 \ba

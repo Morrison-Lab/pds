@@ -61,7 +61,7 @@ only about 1 in 100,000 bad days has one.
 ::: {.callout-note collapse="true"}
 #### Source
 
-[This example](#exm-meteorite) is adapted from the handout on probability in @hutchinson2024data471:
+[This example](#exm-meteorite) is adapted from the handout on [probability](#def-probability) in @hutchinson2024data471:
 the scenario,
 the numbers in @tbl-meteorite,
 and the two [conditional probabilities](#def-conditional-prob).

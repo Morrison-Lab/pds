@@ -22,8 +22,8 @@ $\mean_X$ and $\mean_Y$ are the means of $X$ and $Y$,
 $\varpar_X$ and $\varpar_Y$ their [variances](variance-covariance.qmd#def-variance),
 and $\corpar$ their [correlation](variance-covariance.qmd#def-correlation)
 (the next page defines the last two).
-The joint density is
-(a standard result; e.g. @CaseBerg01):
+The [joint density](#def-joint-pdf) is
+(a standard [result](@mcs:def-result); e.g. @CaseBerg01):
 
 $$
 \pf{X=x,\,Y=y} = \frac{1}{2\pi\sdpar_X\sdpar_Y\sqrt{1-\corpar^2}}
@@ -34,7 +34,7 @@ $$
 $$ {#eq-exm-cond-pdf-joint}
 
 A further standard fact about the bivariate normal (@CaseBerg01)
-is that the marginal distribution of $X$ is
+is that the [marginal distribution](#def-marginal) of $X$ is
 [normal](#def-normal), $X \sim \ndist{\mean_X, \varpar_X}$.
 At $x = `r x0`$ weeks (a full-term pregnancy),
 $\mean_X = `r round(mu_x, 4)`$ and $\sdpar_X = `r round(sigma_x, 4)`$, so:

@@ -1,8 +1,9 @@
 :::{#exm-marginal-density}
 #### Marginal densities on the triangle
+<!-- no-figure: the two marginal densities are straight lines, given by their formulas -->
 
-For the joint density of @exm-joint-pdf and $x \in [0, 1]$,
-$f_{X,Y}(x, y) = 2$ exactly when $x \le y \le 1$, so:
+For the [joint density](#def-joint-pdf) of @exm-joint-pdf and $x \in [0, 1]$,
+$f_{X,Y}(x, y) = 2$ [exactly when](@mcs:def-iff) $x \le y \le 1$, so:
 
 $$
 \ba
@@ -16,7 +17,7 @@ f_X(x)
 \ea
 $$
 
-The same steps with the roles swapped give
+The same calculation with the roles swapped gives
 
 $$
 \begin{aligned}

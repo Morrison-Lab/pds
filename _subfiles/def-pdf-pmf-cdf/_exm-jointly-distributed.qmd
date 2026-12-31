@@ -4,8 +4,8 @@
 In @exm-random-variable,
 let $X_1$ indicate heads on the first flip (as in @exm-bernoulli-pmf),
 and let $X$ be the total number of heads.
-Both are functions on the same sample space, $\set{HH, HT, TH, TT}$,
-so they are jointly distributed, and, for example:
+Both are [functions](@mcs:def-function) on the same [sample space](#def-sample-space), $\set{HH, HT, TH, TT}$,
+so they are [jointly distributed](#def-jointly-distributed), and, for example:
 
 $$
 \begin{aligned}

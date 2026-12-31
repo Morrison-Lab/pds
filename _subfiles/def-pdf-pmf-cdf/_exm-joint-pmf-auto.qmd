@@ -9,7 +9,7 @@ and let $Y$ be its number of cylinders.
 The data code the regions as 1 (America), 2 (Europe), and 3 (Japan).
 
 Each model has the same [probability](#def-probability).
-So the [joint PMF](#def-joint-pmf) at a pair of values is the share of the models that have both.
+So the [joint PMF](#def-joint-pmf) at a [pair](@mcs:def-ordered-pair) of values is the share of the models that have both.
 The code computes the joint PMF,
 and then adds up its values for each region and for each cylinder count:
 

@@ -2,7 +2,7 @@
 :::{#def-jointly-distributed}
 #### Jointly distributed random variables
 
-Random variables $\Xin$ are **jointly distributed**
+[Random variables](#def-random-variable) $\Xin$ are **jointly distributed**
 when they are defined on the same [sample space](probability-basics.qmd#def-sample-space) $\samplespace$:
 
 $$

@@ -1,5 +1,6 @@
 :::{#exm-cond-density}
 #### The waiting time, given the coin flip
+<!-- check-literal-math-letters: ignore-file: X and Y are general random variables, and x and y are their values -->
 
 <!-- no-figure: the conditional densities are two uniform densities, read off one line each -->
 
@@ -37,6 +38,6 @@ $$ {#eq-cond-density-coin}
 
 for $y \in [0, 2]$, and $0$ elsewhere:
 given $X = 1$, $Y$ is uniform on $[0, 2]$.
-The same steps at $x = 0$ give the [density](random-variables.qmd#def-density-measure) $1$ on $[0, 1]$.
+The same calculation at $x = 0$ gives the [density](#def-pdf) $1$ on $[0, 1]$.
 
 :::

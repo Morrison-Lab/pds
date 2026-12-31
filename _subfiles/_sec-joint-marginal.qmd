@@ -1,15 +1,15 @@
-For a discrete random variable $X$ taking values in $\mathbb{X}$,
-a **probability mass function** (PMF) $\P(x) : \mathbb{X} \to [0, 1]$ gives the probability that $X$ takes the value $x$:
+For a [discrete random variable](#def-discrete-rv) $X$ taking values in $\mathbb{X}$,
+a **[probability mass function](#def-pmf)** (PMF) $\P(x) : \mathbb{X} \to [0, 1]$ gives the [probability](#def-probability) that $X$ takes the value $x$:
 
 $$\sum_{x \in \mathbb{X}} \P(x) = 1$$
 
-The **support** of the distribution is the subset of values where the probability is strictly positive: $\{x \in \mathbb{X} : \P(x) > 0\}$.
-When $\mathbb{X}$ is finite, $\P(x)$ can be written as a probability vector.
+The **support** of the [distribution](#def-distribution) is the [subset of](@mcs:def-subset) values where the probability is [strictly](@mds:def-strict-inequality) positive: $\{x \in \mathbb{X} : \P(x) > 0\}$.
+When $\mathbb{X}$ is [finite](@mcs:def-finite-set), $\P(x)$ can be written as a probability vector.
 
 {{< slidebreak >}}
 
-For two discrete variables $X \in \mathbb{X}$ and $Y \in \mathbb{Y}$,
-their **joint probability distribution** $\P(x, y) : \mathbb{X} \times \mathbb{Y} \to [0, 1]$ satisfies:
+For two [discrete variables](#def-discrete-rv) $X \in \mathbb{X}$ and $Y \in \mathbb{Y}$,
+their **[joint probability](#def-joint-pmf) distribution** $\P(x, y) : \mathbb{X} \times \mathbb{Y} \to [0, 1]$ satisfies:
 
 $$\sum_{x \in \mathbb{X}} \sum_{y \in \mathbb{Y}} \P(x, y) = 1$$
 
@@ -19,7 +19,7 @@ a process called **marginalization**:
 
 $$\P(x) = \sum_{y \in \mathbb{Y}} \P(x, y), \qquad \P(y) = \sum_{x \in \mathbb{X}} \P(x, y)$$
 
-The resulting distributions $\P(x)$ and $\P(y)$ are the **marginal distributions** of $X$ and $Y$.
+The resulting distributions $\P(x)$ and $\P(y)$ are the **[marginal distributions](#def-marginal)** of $X$ and $Y$.
 
 {{< slidebreak >}}
 
