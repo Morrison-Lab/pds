@@ -1,0 +1,40 @@
+::: {#sol-in-distribution-in-probability}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+Let $\smallconst > 0$.
+If $\Rvar_n$ is at least $\smallconst$ away from $\masspt$,
+then $\Rvar_n \le \masspt - \smallconst$ or $\Rvar_n > \masspt + \frac{\smallconst}{2}$.
+Therefore:
+
+$$
+\ba
+&\Prf{\abs{\Rvar_n - \masspt} \ge \smallconst} \\
+&\;\le \Prf{\Rvar_n \le \masspt - \smallconst} + \Prf{\Rvar_n > \masspt + \tfrac{\smallconst}{2}}
+&& \text{(union bound)} \\
+&\;= \Prf{\Rvar_n \le \masspt - \smallconst} + 1 - \Prf{\Rvar_n \le \masspt + \tfrac{\smallconst}{2}}
+&& \text{(complement rule)}
+\ea
+$$ {#eq-in-distribution-in-probability-split}
+
+The [CDF](#def-cdf) of $\Rvar$ is $0$ at $\masspt - \smallconst$ and $1$ at $\masspt + \frac{\smallconst}{2}$.
+It is [continuous at](@mds:def-continuous) both numbers,
+because its only jump is at $\masspt$.
+So [convergence in distribution](#def-convergence-in-distribution) gives the [limit](@mds:def-sequence-limit) of each term:
+
+$$
+\ba
+&\Prf{\Rvar_n \le \masspt - \smallconst} + 1 - \Prf{\Rvar_n \le \masspt + \tfrac{\smallconst}{2}} \\
+&\;\to 0 + 1 - 1
+&& \text{(limit of each term)} \\
+&\;= 0
+&& \text{(subtract)}
+\ea
+$$ {#eq-in-distribution-in-probability-limit}
+
+The [probability](#def-probability) $\Prf{\abs{\Rvar_n - \masspt} \ge \smallconst}$ is never negative,
+so it approaches $0$ too.
+The number $\smallconst > 0$ was arbitrary,
+so $\Rvar_n \inprob \masspt$.
+
+:::

@@ -1,0 +1,48 @@
+::: {#sol-in-probability-in-distribution}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+The [CDF](#def-cdf) of $\Rvar$ is $0$ below $\masspt$ and $1$ from $\masspt$ on,
+so $\masspt$ is the only number where that CDF is not [continuous](@mds:def-continuous).
+Take any other number $\rvar$,
+and let $\smallconst \eqdef \abs{\rvar - \masspt}$,
+which is positive.
+
+*Below the constant.*
+Let $\rvar < \masspt$,
+so that $\rvar = \masspt - \smallconst$.
+If $\Rvar_n \le \rvar$, then $\Rvar_n$ is at least $\smallconst$ away from $\masspt$.
+Therefore:
+
+$$
+\ba
+0 \le \Prf{\Rvar_n \le \rvar}
+&\le \Prf{\abs{\Rvar_n - \masspt} \ge \smallconst}
+&& \text{(the first event is part of the second)} \\
+&\to 0
+&& \text{(convergence in probability)}
+\ea
+$$ {#eq-in-probability-in-distribution-below}
+
+*Above the constant.*
+Let $\rvar > \masspt$,
+so that $\rvar = \masspt + \smallconst$.
+If $\Rvar_n > \rvar$, then $\Rvar_n$ is again at least $\smallconst$ away from $\masspt$.
+Therefore:
+
+$$
+\ba
+1 \ge \Prf{\Rvar_n \le \rvar}
+&= 1 - \Prf{\Rvar_n > \rvar}
+&& \text{(complement rule)} \\
+&\ge 1 - \Prf{\abs{\Rvar_n - \masspt} \ge \smallconst}
+&& \text{(the first event is part of the second)} \\
+&\to 1
+&& \text{(convergence in probability)}
+\ea
+$$ {#eq-in-probability-in-distribution-above}
+
+Below and above $\masspt$, $\Prf{\Rvar_n \le \rvar}$ approaches $\Prf{\Rvar \le \rvar}$,
+so $\Rvar_n \indist \Rvar$.
+
+:::

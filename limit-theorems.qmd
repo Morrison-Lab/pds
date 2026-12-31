@@ -12,9 +12,23 @@ format:
     output-file: limit-theorems.docx
 ---
 
-# The Central Limit Theorem {#sec-clt}
-
 {{< include latex-macros/macros.qmd >}}
+
+# Convergence in distribution {#sec-convergence-in-distribution}
+
+{{< include pds/_subfiles/convergence-in-distribution/_def-convergence-in-distribution.qmd >}}
+
+{{< include pds/_subfiles/convergence-in-distribution/_rem-convergence-in-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/convergence-in-distribution/_exm-convergence-in-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/convergence-in-distribution/_exm-convergence-in-distribution-jump.qmd >}}
+
+# The Central Limit Theorem {#sec-clt}
 
 {{< include pds/_subfiles/_sec-CLT.qmd >}}
 
@@ -24,6 +38,14 @@ reticulate::py_require(c("numpy", "pandas"))
 ```
 
 {{< include pds/_subfiles/_exm-clt-auto.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/convergence-in-distribution/_cor-clt-in-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/convergence-in-distribution/_exm-clt-in-distribution.qmd >}}
 
 ::: {.videos}
 5MinuteAI explains [limit theorems](https://www.youtube.com/watch?v=6sQv1o-ttCw)
@@ -116,6 +138,42 @@ following the University of Washington's CSE 312 [@fiveminuteai_probstat].
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_rem-expectation-long-run-average.qmd >}}
+
+# Convergence to a constant {#sec-convergence-to-a-constant}
+
+{{< include pds/_subfiles/convergence-in-distribution/_exr-in-probability-in-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/convergence-in-distribution/_sol-in-probability-in-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/convergence-in-distribution/_thm-in-probability-in-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/convergence-in-distribution/_exm-in-probability-in-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/convergence-in-distribution/_exr-in-distribution-in-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/convergence-in-distribution/_sol-in-distribution-in-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/convergence-in-distribution/_thm-in-distribution-in-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/convergence-in-distribution/_exm-in-distribution-in-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/convergence-in-distribution/_exm-in-distribution-not-in-probability.qmd >}}
 
 
 # Further reading

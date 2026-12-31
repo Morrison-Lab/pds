@@ -1,0 +1,45 @@
+::: {#thm-in-distribution-in-probability}
+#### Convergence in distribution to a constant implies convergence in probability to that constant
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+
+If the [random variables](#def-random-variable) $\Rvar_1, \Rvar_2, \ldots$ [converge in distribution](#def-convergence-in-distribution) to a random variable $\Rvar$
+whose [distribution](#def-distribution) is the [point mass](#def-point-mass) at a constant $\masspt$,
+then they [converge in probability](#def-convergence-in-probability) to $\masspt$
+[@billingsley1995probability, {Theorem 25.3}]:
+
+$$
+\paren{\Rvar_n \indist \Rvar} \implies \paren{\Rvar_n \inprob \masspt}
+\quad \text{if } \Prf{\Rvar = \masspt} = 1
+$$ {#eq-in-distribution-in-probability}
+
+:::
+
+::: proof
+
+Let $\smallconst > 0$.
+The [interval](@mcs:def-interval) $(\masspt - \smallconst, \masspt + \smallconst)$ holds the numbers that are less than $\smallconst$ away from $\masspt$.
+It contains the smaller interval $(\masspt - \smallconst, \masspt + \frac{\smallconst}{2}]$.
+Therefore:
+
+$$
+\ba
+1 &\ge \Prf{\Rvar_n \in (\masspt - \smallconst, \masspt + \smallconst)}
+&& \text{(a probability is at most 1)} \\
+&\ge \Prf{\Rvar_n \in \left(\masspt - \smallconst, \masspt + \tfrac{\smallconst}{2}\right]}
+&& \text{(a smaller interval)} \\
+&= \Prf{\Rvar_n \le \masspt + \tfrac{\smallconst}{2}} - \Prf{\Rvar_n \le \masspt - \smallconst}
+&& \text{(additivity)} \\
+&\to 1 - 0
+&& \text{(convergence in distribution)}
+\ea
+$$ {#eq-in-distribution-in-probability-interval}
+
+The [CDF](#def-cdf) of $\Rvar$ is $0$ below $\masspt$ and $1$ from $\masspt$ on,
+so its values at the two ends of the smaller interval are $0$ and $1$.
+It is [continuous at](@mds:def-continuous) both ends,
+because its only jump is at $\masspt$.
+So the [probability](#def-probability) that $\Rvar_n$ is less than $\smallconst$ away from $\masspt$ approaches $1$.
+The [complement rule](#cor-p-neg0) then says that $\Prf{\abs{\Rvar_n - \masspt} \ge \smallconst}$ approaches $0$.
+
+:::

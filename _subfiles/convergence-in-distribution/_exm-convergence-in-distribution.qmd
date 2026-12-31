@@ -1,0 +1,109 @@
+::: {#exm-convergence-in-distribution}
+#### Evenly spaced values converge in distribution to a uniform random variable
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence, and k counts values. -->
+
+Let $\Rvar_n$ be a number [chosen at random](#def-random-choice) from the $n$ evenly spaced values
+$\frac{1}{n}, \frac{2}{n}, \ldots, \frac{n}{n}$.
+Let $\Rvar$ have the [uniform distribution](#def-uniform) $\text{Uniform}(0, 1)$,
+so that $\Prf{\Rvar \le \rvar} = \rvar$ for $\rvar \in \sb{0, 1}$.
+
+Take any $\rvar \in [0, 1)$.
+Let $k$ count the values among $\frac{1}{n}, \ldots, \frac{n}{n}$ that are at most $\rvar$.
+Then $\frac{k}{n}$ is at most $\rvar$, but $\frac{k + 1}{n}$ is not:
+
+$$
+\rvar \in \left[\frac{k}{n}, \frac{k + 1}{n}\right)
+$$ {#eq-convergence-in-distribution-steps}
+
+Each value has [probability](#def-probability) $\frac{1}{n}$,
+so $\Prf{\Rvar_n \le \rvar} = \frac{k}{n}$.
+By @eq-convergence-in-distribution-steps, $\frac{k}{n}$ is at most $\rvar$,
+and it is less than $\frac{1}{n}$ below $\rvar$:
+
+$$
+\Prf{\Rvar_n \le \rvar} \in \left(\rvar - \frac{1}{n}, \rvar\right]
+$$ {#eq-convergence-in-distribution-squeeze}
+
+Both ends of this [interval](@mcs:def-interval) approach $\rvar$ as $n$ grows,
+so $\Prf{\Rvar_n \le \rvar}$ approaches $\rvar = \Prf{\Rvar \le \rvar}$.
+For $\rvar < 0$, both [CDFs](#def-cdf) are $0$,
+and for $\rvar \ge 1$, both are $1$.
+Therefore $\Rvar_n \indist \Rvar$ (@fig-convergence-in-distribution).
+
+```{r}
+#| label: fig-convergence-in-distribution
+#| fig-cap: >-
+#|   CDFs of a random choice from n evenly spaced values (solid), and of the
+#|   uniform distribution on the interval from 0 to 1 (dashed). At each jump,
+#|   the closed dot is the value of the CDF
+#| fig-alt: >-
+#|   Two panels. Each shows flat steps from height 0 to height 1. Every step
+#|   between them starts at a closed dot on a dashed diagonal line and ends at
+#|   an open dot below it. With 4 values the steps are large, and with 16
+#|   values they stay close to the line.
+#| code-fold: true
+
+sizes <- c(4, 16)
+# one flat piece of the staircase per number of values that are at most x
+choice_pieces <-
+  tibble::tibble(n = sizes) |>
+  dplyr::reframe(
+    .by = n,
+    count = 0:n,
+    cdf = count / n,
+    from = dplyr::if_else(count == 0, -Inf, count / n),
+    to = dplyr::if_else(count == n, Inf, (count + 1) / n)
+  )
+closed_ends <- dplyr::filter(choice_pieces, count > 0)
+open_ends <- dplyr::filter(choice_pieces, count < n)
+uniform_cdf <- tibble::tribble(
+  ~x, ~cdf,
+  -0.15, 0,
+  0, 0,
+  1, 1,
+  1.15, 1
+)
+x_label <- "Value (x)"
+cdf_label <- "Cumulative probability"
+
+spaced_plot <-
+  choice_pieces |>
+  ggplot2::ggplot() +
+  ggplot2::aes(y = cdf) +
+  ggplot2::geom_line(
+    data = uniform_cdf,
+    ggplot2::aes(x = x),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      x = from,
+      xend = to,
+      yend = cdf
+    )
+  ) +
+  ggplot2::geom_point(
+    data = closed_ends,
+    ggplot2::aes(x = from)
+  ) +
+  ggplot2::geom_point(
+    data = open_ends,
+    ggplot2::aes(x = to),
+    shape = 21,
+    fill = "white"
+  ) +
+  ggplot2::facet_wrap(~n, labeller = ggplot2::label_both) +
+  ggplot2::labs(
+    x = x_label,
+    y = cdf_label
+  )
+
+print(spaced_plot)
+```
+
+Every $\Rvar_n$ is [discrete](#def-discrete-rv),
+but $\Rvar$ is [continuous](#def-continuous-rv).
+This example is adapted from @billingsley1995probability [{Example 25.3}].
+
+:::

@@ -1,0 +1,105 @@
+::: {#exm-convergence-in-distribution-jump}
+#### Narrowing uniform distributions converge in distribution to a point mass
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence. -->
+
+Let $\masspt$ be a [real number](@mcs:def-real-numbers),
+and let $\Rvar_n$ have the [uniform distribution](#def-uniform) $\text{Uniform}(\masspt - \frac{1}{n}, \masspt + \frac{1}{n})$.
+Let $\Rvar$ have the [point mass](#def-point-mass) at $\masspt$ as its [distribution](#def-distribution).
+@exm-narrowing-uniform, with $\smallconst = \frac{1}{n}$, compares the two [CDFs](#def-cdf):
+
+- For $\rvar < \masspt$,
+  $\Prf{\Rvar_n \le \rvar}$ approaches $0 = \Prf{\Rvar \le \rvar}$.
+- For $\rvar > \masspt$,
+  $\Prf{\Rvar_n \le \rvar}$ approaches $1 = \Prf{\Rvar \le \rvar}$.
+- At $\rvar = \masspt$,
+  $\Prf{\Rvar_n \le \masspt} = \frac{1}{2}$ for every $n$,
+  but $\Prf{\Rvar \le \masspt} = 1$.
+
+The CDF of $\Rvar$ jumps from $0$ to $1$ at $\masspt$,
+so $\masspt$ is the one number where that CDF is not [continuous](@mds:def-continuous).
+@def-convergence-in-distribution does not use that number,
+so $\Rvar_n \indist \Rvar$ (@fig-convergence-in-distribution-jump).
+
+```{r}
+#| label: fig-convergence-in-distribution-jump
+#| fig-cap: >-
+#|   CDFs of narrowing uniform distributions centered at 4, with the CDF of
+#|   the point mass at 4 dashed. The closed dot is the value of the dashed CDF
+#|   at 4
+#| fig-alt: >-
+#|   Three ramps rise from 0 to 1 and all cross the height one half at 4. They
+#|   get steeper as n grows from 1 to 2 to 8. The dashed CDF of the point mass
+#|   jumps at 4, from an open dot at 0 to a closed dot at 1.
+#| code-fold: true
+
+center <- 4
+sizes <- c(1, 2, 8)
+ramp_cdfs <-
+  tibble::tibble(n = sizes) |>
+  dplyr::reframe(
+    .by = n,
+    x = center + c(-1.5, -1 / n, 1 / n, 1.5),
+    cdf = c(0, 0, 1, 1)
+  ) |>
+  dplyr::mutate(n = factor(n, levels = sizes))
+jump_cdf <- tibble::tribble(
+  ~from, ~to, ~cdf,
+  2.5, 4, 0,
+  4, 5.5, 1
+)
+jump_ends <- tibble::tribble(
+  ~x, ~cdf, ~included,
+  4, 0, "no",
+  4, 1, "yes"
+)
+dot_shapes <- c(
+  no = 21,
+  yes = 16
+)
+x_label <- "Value (x)"
+cdf_label <- "Cumulative probability"
+
+ramp_plot <-
+  ramp_cdfs |>
+  ggplot2::ggplot() +
+  ggplot2::geom_line(
+    ggplot2::aes(
+      x = x,
+      y = cdf,
+      colour = n
+    )
+  ) +
+  ggplot2::geom_segment(
+    data = jump_cdf,
+    ggplot2::aes(
+      x = from,
+      xend = to,
+      y = cdf,
+      yend = cdf
+    ),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(
+    data = jump_ends,
+    ggplot2::aes(
+      x = x,
+      y = cdf,
+      shape = included
+    ),
+    size = 3,
+    fill = "white",
+    show.legend = FALSE
+  ) +
+  ggplot2::scale_shape_manual(values = dot_shapes) +
+  ggplot2::scale_colour_viridis_d(end = 0.85) +
+  ggplot2::labs(
+    x = x_label,
+    y = cdf_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+
+print(ramp_plot)
+```
+
+:::
