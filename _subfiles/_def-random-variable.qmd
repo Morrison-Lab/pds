@@ -4,7 +4,7 @@
 
 A **random variable** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)
 from a [sample space](probability-basics.qmd#def-sample-space) $\samplespace$
-to the real numbers $\reals$
+to the [real numbers](@mcs:def-real-numbers) $\reals$
 [@wikipedia_random_variable; @wiktionary_random_variable]:
 it assigns a number to each possible [outcome](probability-basics.qmd#def-experiment-outcome) of a [random experiment](probability-basics.qmd#def-random-experiment),
 or in symbols:

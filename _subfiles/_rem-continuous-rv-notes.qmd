@@ -1,8 +1,8 @@
 ::: {.remark .notes}
 
-Every continuous random variable in these notes also has a
+Every [continuous random variable](#def-continuous-rv) in these notes also has a
 [probability density function](#def-pdf).
-Continuous random variables without a density exist,
+Continuous random variables without a [density](#def-pdf) exist,
 but they do not arise in applications.
 
 :::

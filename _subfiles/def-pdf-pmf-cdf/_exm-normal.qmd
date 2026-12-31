@@ -1,7 +1,9 @@
 :::{#exm-normal}
 #### Normal densities at their centers
+<!-- check-literal-math-letters: ignore-file: X is a general random variable and x one of its values -->
+<!-- no-figure: the example evaluates a density at one value; there is no curve or data to compare -->
 
-For $X \sim \ndist{0, 1}$, the density at $x = 0$ is:
+For $X \sim \ndist{0, 1}$, the [density](#def-pdf) at $x = 0$ is:
 
 $$
 \ba
@@ -15,7 +17,7 @@ $$
 \ea
 $$
 
-For $X \sim \ndist{0, 0.1^2}$, the same steps give
+For $X \sim \ndist{0, 0.1^2}$, the same calculation gives
 $\p(X=0) = 1 / (0.1\sqrt{2\pi}) \approx 3.99$,
 a density greater than 1.
 

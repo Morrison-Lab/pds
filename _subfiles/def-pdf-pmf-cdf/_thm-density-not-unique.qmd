@@ -1,8 +1,8 @@
 :::{#thm-density-not-unique}
 #### A density is not unique
 
-If $f$ is a [density](#def-pdf) of a continuous random variable $X$,
-and $g \ge 0$ differs from $f$ at only finitely many points,
+If $f$ is a [density](#def-pdf) of a [continuous random variable](#def-continuous-rv) $X$,
+and $g \ge 0$ differs from $f$ at only [finitely many](@mcs:def-finite-set) points,
 then $g$ is also a density of $X$.
 
 :::
@@ -10,7 +10,7 @@ then $g$ is also a density of $X$.
 ::: proof
 
 For $a \le b$,
-the difference $g - f$ is $0$ at all but finitely many points, so:
+the [difference](@mds:def-signed-difference) $g - f$ is $0$ at all but [finitely many](@mcs:def-finite-set) points, so:
 
 $$
 \ba

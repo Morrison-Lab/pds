@@ -1,10 +1,10 @@
 :::{#exm-mixed-rv}
 #### A random variable that is neither discrete nor continuous
 
-Some random variables are neither discrete nor continuous:
-a time to event that equals exactly $0$ with positive probability,
+Some [random variables](#def-random-variable) are neither [discrete](#def-discrete-rv) nor [continuous](#def-continuous-rv):
+a time to [event](#def-event) that equals exactly $0$ with positive [probability](#def-probability),
 and otherwise spreads over $(0, \infty)$, is one.
-For instance, let $U$ be the continuous random variable of @exm-continuous-rv,
+For instance, let $U$ be the [continuous random variable](#def-continuous-rv) of @exm-continuous-rv,
 and let $T = 1/(1 - U) - 2$ when $U \in (1/2, 1)$, and $T = 0$ otherwise.
 On $\set{U \in (1/2, 1)}$, $T$ is increasing in $U$ and takes values in $(0, \infty)$,
 and solving $t = 1/(1 - u) - 2$ for $u$ gives $u = 1 - 1/(t + 2)$.
@@ -48,8 +48,8 @@ $$
 by the [complement rule](probability-basics.qmd#cor-p-neg0).
 
 $T$ is not discrete either.
-If it were, its range would be countable,
-so $\set{T > 0}$ would be the disjoint union of the countably many events $\set{T = t}$
+If it were, its [range](#def-range) would be [countable](@mcs:def-countable-set),
+so $\set{T > 0}$ would be the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of the [countably many](@mcs:def-countable-set) events $\set{T = t}$
 with $t \in \rangef{T}$ and $t > 0$, and:
 
 $$

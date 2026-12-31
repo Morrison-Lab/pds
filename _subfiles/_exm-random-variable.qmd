@@ -4,8 +4,8 @@
 <!-- no-figure: the four-outcome sample space is listed in full below -->
 
 Flip a fair coin twice.
-The sample space is $\samplespace = \set{HH, HT, TH, TT}$,
-each outcome with probability $1/4$.
+The [sample space](#def-sample-space) is $\samplespace = \set{HH, HT, TH, TT}$,
+each [outcome](#def-experiment-outcome) with [probability](#def-probability) $1/4$.
 Let $\Rvar_1$ equal $1$ if the first flip lands heads and $0$ otherwise,
 and let $\Rvar_2$ be the same for the second flip.
 Let $\Sumsym = \Rvar_1 + \Rvar_2$ be the number of heads:

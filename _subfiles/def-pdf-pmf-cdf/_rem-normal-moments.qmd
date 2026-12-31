@@ -1,7 +1,7 @@
 ::: {.remark .notes}
 
-The proofs of these two theorems evaluate three integrals by calculus:
-the total of the density, the mean integral and the variance integral.
+The [proofs](@mcs:def-proof) of these two [theorems](@mcs:def-theorem) evaluate three [integrals](@mds:def-integral) by calculus:
+the total of the [density](#def-pdf), the mean integral and the variance integral.
 The total is the Gaussian integral.
 This page omits the proofs [@CaseBerg01].
 These facts are where the parameters' names come from.

@@ -3,7 +3,7 @@
 
 A [random variable](#def-random-variable) $T$ has the **exponential [distribution](#def-distribution)** with [rate](distributions.qmd#def-event-rate) $\rate > 0$
 [@wikipedia_exponential_distribution]
-if $T$ is continuous with [density](#def-pdf):
+if $T$ is [continuous](#def-continuous-rv) with [density](#def-pdf):
 
 $$
 f(t) \eqdef \begin{cases}

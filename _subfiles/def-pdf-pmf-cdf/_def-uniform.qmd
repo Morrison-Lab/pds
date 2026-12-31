@@ -4,9 +4,9 @@
 The **uniform [distribution](#def-distribution)** on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[\lowend, \highend]$ (@def-uniform-set
 with $\measure$ the length),
 with $\lowend < \highend$,
-is the distribution of a [random variable](#def-random-variable) $X$,
+is the [distribution](#def-distribution) of a [random variable](#def-random-variable) $X$,
 written $X \sim \text{Uniform}(\lowend, \highend)$,
-that is continuous with [density](#def-pdf)
+that is [continuous](#def-continuous-rv) with [density](#def-pdf)
 [@wikipedia_continuous_uniform_distribution]:
 
 $$

@@ -4,7 +4,7 @@
 
 Let $f(x) = 2x$ for $x \in [0, 1]$,
 and $f(x) = 0$ otherwise.
-The function $f$ is a [density](#def-pdf),
+The [function](@mcs:def-function) $f$ is a [density](#def-pdf),
 because the triangle under it has area $\frac{1}{2} \cd 1 \cd 2 = 1$.
 Let $g(x) = x$ for $x \in [0, 1]$,
 and $g(x) = 0$ otherwise.

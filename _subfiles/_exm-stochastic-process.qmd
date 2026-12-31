@@ -7,7 +7,7 @@ dax_days <- readr::read_csv("data/dax.csv", show_col_types = FALSE)
 n_days <- nrow(dax_days)
 ```
 
-The DAX is an index of German stock prices.
+The DAX summarizes German stock prices.
 R's [`EuStockMarkets`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/EuStockMarkets.html) data give its closing value
 on `{r} n_days` consecutive trading days between 1991 and 1998.
 This site has a copy of those values at [`data/dax.csv`](data/dax.csv).
