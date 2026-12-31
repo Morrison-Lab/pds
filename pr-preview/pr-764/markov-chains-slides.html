@@ -379,7 +379,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 21:59:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 22:30:47 (PST)</p>
 </section><section id="sec-markov-dependence" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Dependence on the latest value</h2>
 
@@ -400,7 +400,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <p><span class="theorem-title"><strong>Example 1 (A Markov chain model for the strength of a storm)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is the chain. -->
-<p>Hurricane forecasters keep a database that gives the status of each Atlantic storm every six hours <span class="citation" data-cites="landsea2013atlantic"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. The <code>storms</code> data in the <code>dplyr</code> package are a part of it. <a href="#/fig-markov-chain" class="quarto-xref">Figure&nbsp;1</a> shows one storm.</p>
+<p>Hurricane forecasters keep a database that gives the status of each Atlantic storm every six hours <span class="citation" data-cites="landsea2013atlantic"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. The <code>storms</code> data in the <code>dplyr</code> package are a part of this Atlantic database. <a href="#/fig-markov-chain" class="quarto-xref">Figure&nbsp;1</a> shows one storm.</p>
 <p>Let <span class="math inline">\(X_k\)</span> be <span class="math inline">\(1\)</span> if the storm is a tropical depression or a tropical storm at its <span class="math inline">\(k\)</span>th record, which we call “weaker”, and let <span class="math inline">\(X_k\)</span> be <span class="math inline">\(2\)</span> if it is a hurricane. Consider this model:</p>
 <ul>
 <li>A weaker storm is a hurricane six hours later with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.04\)</span>.</li>
@@ -444,11 +444,11 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <span id="cb1-33"><a aria-label="33"></a></span>
 <span id="cb1-34"><a aria-label="34"></a><span class="fu">print</span>(katrina_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div id="fig-markov-chain" class="quarto-float quarto-figure quarto-figure-center" alt="Dots at two heights against the date. The storm is weaker through August 25, is a hurricane from August 26 through August 29, and is weaker again on August 30.">
+<div id="fig-markov-chain" class="quarto-float quarto-figure quarto-figure-center" alt="Dots at two heights against the date. The storm is weaker at every record through August 25, is a hurricane at every record from August 26 through August 29, and is weaker again on August 30.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-markov-chain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The strength of Hurricane Katrina at each six-hourly record from August 23 to August 30, 2005, before it changed to another type of storm
 </figcaption><div aria-describedby="fig-markov-chain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="markov-chains_files/figure-html/fig-markov-chain-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The strength of Hurricane Katrina at each six-hourly record from August 23 to August 30, 2005, before it changed to another type of storm"><img data-src="markov-chains_files/figure-html/fig-markov-chain-1.png" alt="Dots at two heights against the date. The storm is weaker through August 25, is a hurricane from August 26 through August 29, and is weaker again on August 30." width="576"></a>
+<a href="markov-chains_files/figure-html/fig-markov-chain-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The strength of Hurricane Katrina at each six-hourly record from August 23 to August 30, 2005, before it changed to another type of storm"><img data-src="markov-chains_files/figure-html/fig-markov-chain-1.png" alt="Dots at two heights against the date. The storm is weaker at every record through August 25, is a hurricane at every record from August 26 through August 29, and is weaker again on August 30." width="576"></a>
 </div>
 </figure>
 </div>
@@ -459,7 +459,7 @@ Figure&nbsp;1: The strength of Hurricane Katrina at each six-hourly record from 
 <p><span class="theorem-title"><strong>Example 2 (Recorded storms are not quite a Markov chain)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is the chain. -->
-<p>In a <a href="#/def-markov-chain">Markov chain</a>, the record before the latest one would not matter. <a href="#/fig-markov-check" class="quarto-xref">Figure&nbsp;2</a> compares storms with the same present strength and different strengths six hours earlier.</p>
+<p>In a <a href="#/def-markov-chain">Markov chain</a>, the record before the latest one would not matter. <a href="#/fig-markov-check" class="quarto-xref">Figure&nbsp;2</a> compares records with the same present strength and different strengths six hours earlier.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>storm_records <span class="ot">&lt;-</span></span>
 <span id="cb2-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span>storms <span class="sc">|&gt;</span></span>
@@ -504,7 +504,7 @@ Figure&nbsp;1: The strength of Hurricane Katrina at each six-hourly record from 
 <span id="cb3-14"><a aria-label="14"></a>  )</span>
 <span id="cb3-15"><a aria-label="15"></a></span>
 <span id="cb3-16"><a aria-label="16"></a>earlier_label <span class="ot">&lt;-</span> <span class="st">"Strength six hours earlier"</span></span>
-<span id="cb3-17"><a aria-label="17"></a>share_label <span class="ot">&lt;-</span> <span class="st">"Share that are a hurricane next"</span></span>
+<span id="cb3-17"><a aria-label="17"></a>share_label <span class="ot">&lt;-</span> <span class="st">"Share with a hurricane next"</span></span>
 <span id="cb3-18"><a aria-label="18"></a></span>
 <span id="cb3-19"><a aria-label="19"></a>next_plot <span class="ot">&lt;-</span></span>
 <span id="cb3-20"><a aria-label="20"></a>  next_shares <span class="sc">|&gt;</span></span>
@@ -530,11 +530,11 @@ Figure&nbsp;1: The strength of Hurricane Katrina at each six-hourly record from 
 <span id="cb3-40"><a aria-label="40"></a></span>
 <span id="cb3-41"><a aria-label="41"></a><span class="fu">print</span>(next_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div id="fig-markov-check" class="quarto-float quarto-figure quarto-figure-center" alt="Two panels with two bars each. For storms that are a hurricane now, the bars are 0.932 if it was a hurricane earlier and 0.955 if it was weaker. For storms that are weaker now, the bars are 0.014 and 0.041.">
+<div id="fig-markov-check" class="quarto-float quarto-figure quarto-figure-center" alt="Two panels with two bars each. For records of a hurricane, the bars are 0.932 if it was a hurricane earlier and 0.955 if it was weaker. For records of a weaker storm, the bars are 0.014 and 0.041.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-markov-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: The share of storms that are a hurricane at the next record, by the present strength (panels) and the strength six hours earlier. The number above each bar is the share, to three decimals
+Figure&nbsp;2: The share of storm records whose next record is of a hurricane, by the present strength (panels) and the strength six hours earlier. The number above each bar is the share, to three decimals
 </figcaption><div aria-describedby="fig-markov-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="markov-chains_files/figure-html/fig-markov-check-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The share of storms that are a hurricane at the next record, by the present strength (panels) and the strength six hours earlier. The number above each bar is the share, to three decimals"><img data-src="markov-chains_files/figure-html/fig-markov-check-1.png" alt="Two panels with two bars each. For storms that are a hurricane now, the bars are 0.932 if it was a hurricane earlier and 0.955 if it was weaker. For storms that are weaker now, the bars are 0.014 and 0.041." width="576"></a>
+<a href="markov-chains_files/figure-html/fig-markov-check-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The share of storm records whose next record is of a hurricane, by the present strength (panels) and the strength six hours earlier. The number above each bar is the share, to three decimals"><img data-src="markov-chains_files/figure-html/fig-markov-check-1.png" alt="Two panels with two bars each. For records of a hurricane, the bars are 0.932 if it was a hurricane earlier and 0.955 if it was weaker. For records of a weaker storm, the bars are 0.014 and 0.041." width="576"></a>
 </div>
 </figure>
 </div>
@@ -573,10 +573,10 @@ Figure&nbsp;2: The share of storms that are a hurricane at the next record, by t
 <p>The equation must hold for every two values <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, and for every time <span class="math inline">\(k\)</span> at which the value <span class="math inline">\(i\)</span> has positive <a href="probability-basics.html#def-probability">probability</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-transition-matrix" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Shares of recorded storms suggest a transition matrix)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 4 (Shares of storm records suggest a transition matrix)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- P is the matrix, and p is one of its entries. -->
-<p><a href="#/lst-storm-steps" class="quarto-xref">Listing&nbsp;1</a> uses the storm records of <a href="#/exm-markov-check" class="quarto-xref">Example&nbsp;2</a>. For each present strength, it finds the share of storms that have each strength six hours later.</p>
+<p><a href="#/lst-storm-steps" class="quarto-xref">Listing&nbsp;1</a> uses the storm records of <a href="#/exm-markov-check" class="quarto-xref">Example&nbsp;2</a>. For each present strength, it finds the share of records with each strength six hours later.</p>
 <div class="cell">
 <div id="lst-storm-steps" class="r cell-code listing quarto-float quarto-figure quarto-figure-left" data-code-fold="show">
 <figure class="quarto-float quarto-float-lst"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-storm-steps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -753,7 +753,7 @@ Figure&nbsp;3: The transition matrix of the storm model. Each arrow goes from th
 &amp;&amp; \text{(}\href{#eq-def-transition-matrix}{\text{Equation~3}}\text{)}
 \end{aligned}
 \tag{5}\]</span></span></p>
-<p>Now take a value <span class="math inline">\(i\)</span> with <span class="math inline">\({\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} = 0\)</span>. The <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{X_{k+ 1} = j, X_k= i\right\}\mathclose{}}\)</span> is part of <span class="math inline">\({\mathopen{}\left\{X_k= i\right\}\mathclose{}}\)</span>, so its <a href="probability-basics.html#def-probability">probability</a> is <span class="math inline">\(0\)</span> too. Then the first and last lines of <a href="#/eq-sol-markov-step-joint" class="quarto-xref">Equation&nbsp;5</a> are both <span class="math inline">\(0\)</span>, so they are equal for every value <span class="math inline">\(i\)</span>.</p>
+<p>Now take a value <span class="math inline">\(i\)</span> with <span class="math inline">\({\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} = 0\)</span>. The <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{X_{k+ 1} = j, X_k= i\right\}\mathclose{}}\)</span> is part of <span class="math inline">\({\mathopen{}\left\{X_k= i\right\}\mathclose{}}\)</span>, so its <a href="probability-basics.html#def-probability">probability</a> is <span class="math inline">\(0\)</span> too. Then the left side and the last line of <a href="#/eq-sol-markov-step-joint" class="quarto-xref">Equation&nbsp;5</a> are both <span class="math inline">\(0\)</span>, so they are equal for every value <span class="math inline">\(i\)</span>.</p>
 <p>The variable <span class="math inline">\(X_k\)</span> takes exactly one of the values <span class="math inline">\(1, \ldots, m\)</span>, so the events <span class="math inline">\({\mathopen{}\left\{X_k= 1\right\}\mathclose{}}, \ldots, {\mathopen{}\left\{X_k= m\right\}\mathclose{}}\)</span> form a <a href="probability-basics.html#def-partition">partition</a>. The <a href="probability-basics.html#thm-total-prob">law of total probability</a> gives:</p>
 <p><span id="eq-sol-markov-step-sum"><span class="math display">\[
 \begin{aligned}
@@ -785,7 +785,7 @@ Figure&nbsp;3: The transition matrix of the storm model. Each arrow goes from th
 &amp;&amp; \text{(}\href{#eq-def-transition-matrix}{\text{Equation~3}}\text{)}
 \end{aligned}
 \tag{8}\]</span></span></p>
-<p>Now take a value <span class="math inline">\(i\)</span> with <span class="math inline">\({\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} = 0\)</span>. The <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{X_{k+ 1} = j, X_k= i\right\}\mathclose{}}\)</span> is part of <span class="math inline">\({\mathopen{}\left\{X_k= i\right\}\mathclose{}}\)</span>, so its <a href="probability-basics.html#def-probability">probability</a> is <span class="math inline">\(0\)</span> too. Then the first and last lines of <a href="#/eq-proof-markov-step-joint" class="quarto-xref">Equation&nbsp;8</a> are both <span class="math inline">\(0\)</span>, so they are equal for every value <span class="math inline">\(i\)</span>.</p>
+<p>Now take a value <span class="math inline">\(i\)</span> with <span class="math inline">\({\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} = 0\)</span>. The <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{X_{k+ 1} = j, X_k= i\right\}\mathclose{}}\)</span> is part of <span class="math inline">\({\mathopen{}\left\{X_k= i\right\}\mathclose{}}\)</span>, so its <a href="probability-basics.html#def-probability">probability</a> is <span class="math inline">\(0\)</span> too. Then the left side and the last line of <a href="#/eq-proof-markov-step-joint" class="quarto-xref">Equation&nbsp;8</a> are both <span class="math inline">\(0\)</span>, so they are equal for every value <span class="math inline">\(i\)</span>.</p>
 <p>The variable <span class="math inline">\(X_k\)</span> takes exactly one of the values <span class="math inline">\(1, \ldots, m\)</span>, so the events <span class="math inline">\({\mathopen{}\left\{X_k= 1\right\}\mathclose{}}, \ldots, {\mathopen{}\left\{X_k= m\right\}\mathclose{}}\)</span> form a <a href="probability-basics.html#def-partition">partition</a>. The <a href="probability-basics.html#thm-total-prob">law of total probability</a> gives:</p>
 <p><span id="eq-proof-markov-step-sum"><span class="math display">\[
 \begin{aligned}
@@ -814,7 +814,7 @@ Figure&nbsp;3: The transition matrix of the storm model. Each arrow goes from th
 &amp;&amp; \text{(multiply and add)}
 \end{aligned}
 \tag{10}\]</span></span></p>
-<p>The <a href="probability-basics.html#cor-p-neg">complement rule</a> gives <span class="math inline">\({\Pr\mathopen{}\left(X_2 = 1\right)\mathclose{}} = 0.96\)</span>. Twelve hours after the first record:</p>
+<p>The <a href="probability-basics.html#cor-p-neg0">complement rule</a> gives <span class="math inline">\({\Pr\mathopen{}\left(X_2 = 1\right)\mathclose{}} = 0.96\)</span>. Twelve hours after the first record:</p>
 <p><span id="eq-storm-step-two"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(X_3 = 2\right)\mathclose{}}
@@ -828,7 +828,7 @@ Figure&nbsp;3: The transition matrix of the storm model. Each arrow goes from th
 &amp;&amp; \text{(add)}
 \end{aligned}
 \tag{11}\]</span></span></p>
-<p>Recorded storms become hurricanes this fast less often, because most of them start as weak depressions. The model does not tell a weak depression from a strong tropical storm.</p>
+<p>The model gives this <a href="probability-basics.html#def-probability">probability</a> to every weaker storm, whether it is a weak depression or a strong tropical storm.</p>
 </div>
 </section><section id="sec-stationary-distributions" class="slide level2" data-number="4"><h2>
 <span class="header-section-number">4</span> Stationary distributions</h2>
@@ -957,7 +957,7 @@ Figure&nbsp;4: In the storm model, the probability of a hurricane at each record
 </div>
 </div>
 </section><section class="slide level2"><div id="cor-stationary-stays" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 1 (A stationary distribution stays the same: the chain has it at every time if the chain starts in it)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Corollary 1 (A Markov chain keeps a stationary distribution that it starts in)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is the chain, P its transition matrix with entries p, m the number of values, and i and j are values. -->
 <p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be a <a href="#/def-time-homogeneous">time-homogeneous Markov chain</a> with values in <span class="math inline">\({\mathopen{}\left\{1, \ldots, m\right\}\mathclose{}}\)</span> and <a href="#/def-transition-matrix">transition matrix</a> <span class="math inline">\(\mathbf{P}\)</span>. Let <span class="math inline">\(\pi_1, \ldots, \pi_m\)</span> be the <a href="probability-basics.html#def-probability">probabilities</a> of a <a href="#/def-stationary-distribution">stationary distribution</a> of <span class="math inline">\(\mathbf{P}\)</span>. If the chain starts in this <a href="random-variables.html#def-distribution">distribution</a>, so that <span class="math inline">\({\Pr\mathopen{}\left(X_1 = j\right)\mathclose{}} = \pi_j\)</span> for every value <span class="math inline">\(j\)</span>, then the chain has this distribution at every time <span class="math inline">\(k\in {\mathbb{Z}_{&gt; 0}}\)</span>:</p>

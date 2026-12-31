@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 21:59:48 (PST)
+Last modified: 2026-12-30 22:30:47 (PST)
 
 # 1 Dependence on the latest value
 
@@ -36,7 +36,7 @@ Last modified: 2026-12-30 21:59:48 (PST)
 >
 > **Example 1 (A Markov chain model for the strength of a storm)**
 >
-> Hurricane forecasters keep a database that gives the status of each Atlantic storm every six hours [\[3\]](#ref-landsea2013atlantic). The `storms` data in the `dplyr` package are a part of it. [Figure 1](#fig-markov-chain) shows one storm.
+> Hurricane forecasters keep a database that gives the status of each Atlantic storm every six hours [\[3\]](#ref-landsea2013atlantic). The `storms` data in the `dplyr` package are a part of this Atlantic database. [Figure 1](#fig-markov-chain) shows one storm.
 >
 > Let $X_k$ be $1$ if the storm is a tropical depression or a tropical storm at its $k$th record, which we call “weaker”, and let $X_k$ be $2$ if it is a hurricane. Consider this model:
 >
@@ -87,7 +87,7 @@ Last modified: 2026-12-30 21:59:48 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Dots at two heights against the date. The storm is weaker through August 25, is a hurricane from August 26 through August 29, and is weaker again on August 30.](markov-chains_files/figure-html/fig-markov-chain-1.png)](markov-chains_files/figure-html/fig-markov-chain-1.png "Figure 1: The strength of Hurricane Katrina at each six-hourly record from August 23 to August 30, 2005, before it changed to another type of storm")
+> > [![Dots at two heights against the date. The storm is weaker at every record through August 25, is a hurricane at every record from August 26 through August 29, and is weaker again on August 30.](markov-chains_files/figure-html/fig-markov-chain-1.png)](markov-chains_files/figure-html/fig-markov-chain-1.png "Figure 1: The strength of Hurricane Katrina at each six-hourly record from August 23 to August 30, 2005, before it changed to another type of storm")
 > >
 > > Figure 1: The strength of Hurricane Katrina at each six-hourly record from August 23 to August 30, 2005, before it changed to another type of storm
 
@@ -95,7 +95,7 @@ Last modified: 2026-12-30 21:59:48 (PST)
 >
 > **Example 2 (Recorded storms are not quite a Markov chain)**
 >
-> In a [Markov chain](#def-markov-chain), the record before the latest one would not matter. [Figure 2](#fig-markov-check) compares storms with the same present strength and different strengths six hours earlier.
+> In a [Markov chain](#def-markov-chain), the record before the latest one would not matter. [Figure 2](#fig-markov-check) compares records with the same present strength and different strengths six hours earlier.
 >
 > Show code
 >
@@ -145,7 +145,7 @@ Last modified: 2026-12-30 21:59:48 (PST)
 >   )
 >
 > earlier_label <- "Strength six hours earlier"
-> share_label <- "Share that are a hurricane next"
+> share_label <- "Share with a hurricane next"
 >
 > next_plot <-
 >   next_shares |>
@@ -174,9 +174,9 @@ Last modified: 2026-12-30 21:59:48 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Two panels with two bars each. For storms that are a hurricane now, the bars are 0.932 if it was a hurricane earlier and 0.955 if it was weaker. For storms that are weaker now, the bars are 0.014 and 0.041.](markov-chains_files/figure-html/fig-markov-check-1.png)](markov-chains_files/figure-html/fig-markov-check-1.png "Figure 2: The share of storms that are a hurricane at the next record, by the present strength (panels) and the strength six hours earlier. The number above each bar is the share, to three decimals")
+> > [![Two panels with two bars each. For records of a hurricane, the bars are 0.932 if it was a hurricane earlier and 0.955 if it was weaker. For records of a weaker storm, the bars are 0.014 and 0.041.](markov-chains_files/figure-html/fig-markov-check-1.png)](markov-chains_files/figure-html/fig-markov-check-1.png "Figure 2: The share of storm records whose next record is of a hurricane, by the present strength (panels) and the strength six hours earlier. The number above each bar is the share, to three decimals")
 > >
-> > Figure 2: The share of storms that are a hurricane at the next record, by the present strength (panels) and the strength six hours earlier. The number above each bar is the share, to three decimals
+> > Figure 2: The share of storm records whose next record is of a hurricane, by the present strength (panels) and the strength six hours earlier. The number above each bar is the share, to three decimals
 >
 > A weaker storm that was a hurricane six hours earlier seldom becomes one again at the next record. Other weaker storms do so about three times as often. So the model of [Example 1](#exm-markov-chain) is a simplification of the recorded storms.
 
@@ -214,9 +214,9 @@ Last modified: 2026-12-30 21:59:48 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Shares of recorded storms suggest a transition matrix)**
+> **Example 4 (Shares of storm records suggest a transition matrix)**
 >
-> [Listing 1](#lst-storm-steps) uses the storm records of [Example 2](#exm-markov-check). For each present strength, it finds the share of storms that have each strength six hours later.
+> [Listing 1](#lst-storm-steps) uses the storm records of [Example 2](#exm-markov-check). For each present strength, it finds the share of records with each strength six hours later.
 >
 > Show code
 >
@@ -393,7 +393,7 @@ Last modified: 2026-12-30 21:59:48 (PST)
 > \end{aligned}
 > \tag{5}$$
 >
-> Now take a value $i$ with ${\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} = 0$. The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X_{k+ 1} = j, X_k= i\right\}\mathclose{}}$ is part of ${\mathopen{}\left\{X_k= i\right\}\mathclose{}}$, so its [probability](probability-basics.llms.md#def-probability) is $0$ too. Then the first and last lines of [Equation 5](#eq-sol-markov-step-joint) are both $0$, so they are equal for every value $i$.
+> Now take a value $i$ with ${\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} = 0$. The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X_{k+ 1} = j, X_k= i\right\}\mathclose{}}$ is part of ${\mathopen{}\left\{X_k= i\right\}\mathclose{}}$, so its [probability](probability-basics.llms.md#def-probability) is $0$ too. Then the left side and the last line of [Equation 5](#eq-sol-markov-step-joint) are both $0$, so they are equal for every value $i$.
 >
 > The variable $X_k$ takes exactly one of the values $1, \ldots, m$, so the events ${\mathopen{}\left\{X_k= 1\right\}\mathclose{}}, \ldots, {\mathopen{}\left\{X_k= m\right\}\mathclose{}}$ form a [partition](probability-basics.llms.md#def-partition). The [law of total probability](probability-basics.llms.md#thm-total-prob) gives:
 >
@@ -428,7 +428,7 @@ Last modified: 2026-12-30 21:59:48 (PST)
 > \end{aligned}
 > \tag{8}$$
 >
-> Now take a value $i$ with ${\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} = 0$. The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X_{k+ 1} = j, X_k= i\right\}\mathclose{}}$ is part of ${\mathopen{}\left\{X_k= i\right\}\mathclose{}}$, so its [probability](probability-basics.llms.md#def-probability) is $0$ too. Then the first and last lines of [Equation 8](#eq-proof-markov-step-joint) are both $0$, so they are equal for every value $i$.
+> Now take a value $i$ with ${\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} = 0$. The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X_{k+ 1} = j, X_k= i\right\}\mathclose{}}$ is part of ${\mathopen{}\left\{X_k= i\right\}\mathclose{}}$, so its [probability](probability-basics.llms.md#def-probability) is $0$ too. Then the left side and the last line of [Equation 8](#eq-proof-markov-step-joint) are both $0$, so they are equal for every value $i$.
 >
 > The variable $X_k$ takes exactly one of the values $1, \ldots, m$, so the events ${\mathopen{}\left\{X_k= 1\right\}\mathclose{}}, \ldots, {\mathopen{}\left\{X_k= m\right\}\mathclose{}}$ form a [partition](probability-basics.llms.md#def-partition). The [law of total probability](probability-basics.llms.md#thm-total-prob) gives:
 >
@@ -458,7 +458,7 @@ Last modified: 2026-12-30 21:59:48 (PST)
 > \end{aligned}
 > \tag{10}$$
 >
-> The [complement rule](probability-basics.llms.md#cor-p-neg) gives ${\Pr\mathopen{}\left(X_2 = 1\right)\mathclose{}} = 0.96$. Twelve hours after the first record:
+> The [complement rule](probability-basics.llms.md#cor-p-neg0) gives ${\Pr\mathopen{}\left(X_2 = 1\right)\mathclose{}} = 0.96$. Twelve hours after the first record:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(X_3 = 2\right)\mathclose{}}
@@ -473,7 +473,7 @@ Last modified: 2026-12-30 21:59:48 (PST)
 > \end{aligned}
 > \tag{11}$$
 >
-> Recorded storms become hurricanes this fast less often, because most of them start as weak depressions. The model does not tell a weak depression from a strong tropical storm.
+> The model gives this [probability](probability-basics.llms.md#def-probability) to every weaker storm, whether it is a weak depression or a strong tropical storm.
 
 # 4 Stationary distributions
 
@@ -608,7 +608,7 @@ Last modified: 2026-12-30 21:59:48 (PST)
 
 > **NOTE:**
 >
-> **Corollary 1 (A stationary distribution stays the same: the chain has it at every time if the chain starts in it)**
+> **Corollary 1 (A Markov chain keeps a stationary distribution that it starts in)**
 >
 > Let $X_1, X_2, \ldots$ be a [time-homogeneous Markov chain](#def-time-homogeneous) with values in ${\mathopen{}\left\{1, \ldots, m\right\}\mathclose{}}$ and [transition matrix](#def-transition-matrix) $\mathbf{P}$. Let $\pi_1, \ldots, \pi_m$ be the [probabilities](probability-basics.llms.md#def-probability) of a [stationary distribution](#def-stationary-distribution) of $\mathbf{P}$. If the chain starts in this [distribution](random-variables.llms.md#def-distribution), so that ${\Pr\mathopen{}\left(X_1 = j\right)\mathclose{}} = \pi_j$ for every value $j$, then the chain has this distribution at every time $k\in {\mathbb{Z}_{> 0}}$:
 >
