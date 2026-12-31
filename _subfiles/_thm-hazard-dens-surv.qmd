@@ -39,17 +39,17 @@ $$
 \ba
 \haz(t)
 &\eqdef \lim_{\change \downarrow 0} \frac{\Pr(t \le T < t + \change \mid T \ge t)}{\change}
-&& \text{(definition of the hazard function)} \\
+&& \text{(definition of the hazard)} \\
 &= \lim_{\change \downarrow 0} \frac{1}{\change} \cd \frac{\Pr(\{t \le T < t + \change\} \cap \{T \ge t\})}{\Pr(T \ge t)}
-&& \text{(definition of conditional probability)} \\
+&& \text{(conditional probability)} \\
 &= \lim_{\change \downarrow 0} \frac{1}{\change} \cd \frac{\Pr(t \le T < t + \change)}{\Pr(T \ge t)}
 && \text{(subset property)} \\
 &= \frac{1}{\Pr(T \ge t)} \cd \lim_{\change \downarrow 0} \frac{\Pr(t \le T < t + \change)}{\change}
-&& \text{(} \Pr(T \ge t) \text{ does not depend on } \change \text{)} \\
+&& \text{(constant factor)} \\
 &= \frac{\pdf(t)}{\Pr(T \ge t)}
 && \text{(@eq-prf-hazard-density-limit)} \\
 &= \frac{\pdf(t)}{\surv(t)}
-&& \text{(} \Pr(T = t) = 0 \text{ for continuous } T \text{)}
+&& \text{(the second fact)}
 \ea
 $$ {#eq-prf-hazard-dens-surv}
 

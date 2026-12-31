@@ -72,7 +72,7 @@ hazard_pieces |>
 of an [exponential distribution](#def-exponential)
 with $\rate = 0.5$.
 The value jumps from $0$ to $0.5$ at time $0$,
-where the filled dot marks the hazard at that time.
+where the filled dot marks the value at that time.
 
 :::
 
