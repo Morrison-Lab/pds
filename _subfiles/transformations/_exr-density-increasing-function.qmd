@@ -10,7 +10,8 @@ whose values fall in an [open interval](@mcs:def-open-interval) $I$,
 which may be [unbounded](@mcs:def-unbounded-interval).
 Let its [density](#def-pdf) $f$ be [continuous on](@mds:def-continuous-on-interval) $I$.
 Let $g$ [map](@mcs:def-function) $I$ onto another [open interval](@mcs:def-open-interval) $J$ and be increasing:
-if $x_1 < x_2$, then $g(x_1) < g(x_2)$.
+if $x_1 < x_2$,
+then $g(x_1) < g(x_2)$.
 Let the [inverse function](@mcs:def-inverse-function) $h : J \to I$ of $g$ have a [derivative](@mds:def-derivative) $h'$ that is continuous on $J$.
 
 Find a density of $Y \eqdef g(X)$.

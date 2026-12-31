@@ -7,7 +7,8 @@ Let $Z \sim \ndist{0, 1}$ and $Y \eqdef Z^2$.
 The [square](@mds:def-square) is neither increasing nor decreasing on the [real numbers](@mcs:def-real-numbers),
 so @thm-density-monotone-function does not apply.
 Start from the [CDF](#def-cdf) instead.
-A square is never negative, and it is $0$ with [probability](#def-probability) $0$,
+A square is never negative,
+and it is $0$ with [probability](#def-probability) $0$,
 so the CDF is $0$ up to and including $y = 0$.
 For $y > 0$:
 
@@ -27,7 +28,8 @@ The last line approaches $2 \cd \frac{1}{2} - 1 = 0$ as $y$ falls to $0$,
 so the CDF is [continuous](@mds:def-continuous) everywhere.
 Its [derivative](@mds:def-derivative) is continuous everywhere except at $0$,
 so @thm-cdf-derivative-density shows that the derivative is a [density](#def-pdf) of $Y$.
-The derivative is $0$ for $y < 0$, and for $y > 0$ it is:
+The derivative is $0$ for $y < 0$,
+and for $y > 0$ it is:
 
 $$
 \ba
@@ -40,7 +42,8 @@ f_Y(y)
 $$ {#eq-density-square}
 
 The density has no [upper bound](@mds:def-upper-bound) near $0$ (@fig-density-square).
-The bin width is 0.2 because wider bins hide the rise near $0$.
+The bin width is 0.2
+because wider bins hide the rise near $0$.
 This example is adapted from @billingsley1995probability [{Example 20.1}].
 
 ```{r}

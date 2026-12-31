@@ -3,7 +3,8 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is a random variable, f a density, and y an argument. -->
 
-Let $X \sim \text{Uniform}(0, 1)$, so that $f(x) = 1$ for $x \in (0, 1)$.
+Let $X \sim \text{Uniform}(0, 1)$,
+so that $f(x) = 1$ for $x \in (0, 1)$.
 Take $a = 2$ and $b = 0$ in @cor-density-linear-function:
 
 $$

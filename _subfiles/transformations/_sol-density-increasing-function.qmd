@@ -4,7 +4,8 @@
 <!-- The letters are those of the exercise, and F is the CDF of X. -->
 Let $\cdf$ be the [CDF](#def-cdf) of $X$.
 Take any two numbers $c < d$ in $J$.
-Since $g$ is increasing, so is $h$.
+Since $g$ is increasing,
+so is $h$.
 Therefore $Y \in (c, d]$ [exactly when](@mcs:def-iff) $X \in (h(c), h(d)]$:
 
 $$
@@ -22,7 +23,8 @@ $$
 $$ {#eq-density-increasing-function-steps}
 
 The last line uses $\cdf' = f$ on $I$,
-which @thm-cdf-derivative-is-density gives because $f$ is [continuous on](@mds:def-continuous-on-interval) $I$.
+which @thm-cdf-derivative-is-density gives
+because $f$ is [continuous on](@mds:def-continuous-on-interval) $I$.
 
 The [random variable](#def-random-variable) $Y$ never falls outside $J$,
 so its [density](#def-pdf) can be $0$ there.

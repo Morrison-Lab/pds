@@ -26,7 +26,8 @@ $$ {#eq-density-monotone-function}
 
 Let $\cdf$ be the [CDF](#def-cdf) of $X$,
 and take any two numbers $c < d$ in $J$.
-Since $f$ is [continuous on](@mds:def-continuous-on-interval) $I$, @thm-cdf-derivative-is-density gives $\cdf' = f$ there.
+Since $f$ is [continuous on](@mds:def-continuous-on-interval) $I$,
+@thm-cdf-derivative-is-density gives $\cdf' = f$ there.
 So by the [chain rule](@mds:thm-chain-rule):
 
 $$
@@ -71,7 +72,8 @@ $$ {#eq-density-monotone-function-chain}
 
 A single number has [probability](#def-probability) $0$ under $X$, by @thm-zero-point-prob,
 so it has probability $0$ under $Y$ too.
-Whether the ends $c$ and $d$ are included therefore does not matter, and in both cases:
+Whether the ends $c$ and $d$ are included therefore does not matter,
+and in both cases:
 
 $$
 \Prf{Y \in \sb{c, d}} = \int_c^d f_Y(y) \, dy
@@ -96,7 +98,8 @@ $$
 \ea
 $$ {#eq-density-monotone-function-ends}
 
-If $[a, b]$ does not overlap $J$, both sides are $0$.
+If $[a, b]$ does not overlap $J$,
+both sides are $0$.
 So $f_Y$ gives the probability of every interval,
 as @def-pdf requires.
 

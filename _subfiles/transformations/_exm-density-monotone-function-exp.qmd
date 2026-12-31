@@ -87,7 +87,9 @@ with $\mean$ and $\sdpar$ estimated from the logs in the data.
 The density of $X$ is highest at $\mean$,
 but the figure shows that the density of $Y$ is not highest at $\ef{\mean}$, the dashed line.
 The factor $\frac{1}{y}$ in @eq-density-monotone-function-exp moves the peak to the left.
-The bin width is 2.5 miles per gallon because it puts about 25 cars in the average bin:
-narrower bins make the outline jagged, and wider bins hide the long right tail.
+The bin width is 2.5 miles per gallon
+because it puts about 25 cars in the average bin:
+narrower bins make the outline jagged,
+and wider bins hide the long right tail.
 
 :::
