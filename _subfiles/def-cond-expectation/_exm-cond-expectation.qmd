@@ -88,7 +88,7 @@ $$
 $$ {#eq-cond-expectation-birthweight}
 
 matching the fitted regression line's prediction at $x=`r x0`$ weeks exactly,
-because the [conditional mean](#def-cond-expectation) in this model
+because the [conditional mean](#def-cond-expectation) in this bivariate Gaussian model <!-- check-term-links: allow: the multivariate Gaussian distribution is defined on a later page -->
 *is* the linear regression of $Y$ on $X$.
 
 @fig-cond-expectation-birthweight marks the [conditional expectation](#def-cond-expectation) on the conditional density.

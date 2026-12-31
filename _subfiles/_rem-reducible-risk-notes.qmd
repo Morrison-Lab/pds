@@ -1,6 +1,6 @@
 ::: {.remark .notes}
 
-This characterization of the best [predictor](#def-input) under [squared error loss](#def-squared-error-loss) follows @hastie2009elements [Section 2.4, eq. 2.11].
+This characterization of the best [prediction function](#def-prediction-function) under [squared error loss](#def-squared-error-loss) follows @hastie2009elements [Section 2.4, eq. 2.11].
 The [risk](#def-risk) [identity](@mds:def-identity) in @thm-risk-decomposition
 
 $$
