@@ -65,7 +65,7 @@ stopifnot(
 )
 ```
 
-@thm-marginal-pmf says what the sums are.
+@thm-marginal-pmf says what the [sums](@mds:def-summation) are.
 The sums over the cylinder counts are the [marginal](#def-marginal) [PMF](#def-pmf) of $X$,
 and the sums over the regions are the marginal PMF of $Y$.
 For example, the entries for America add up to
