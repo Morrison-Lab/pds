@@ -9,7 +9,7 @@ When $\mathbb{X}$ is [finite](@mcs:def-finite-set), $\P(x)$ can be written as a 
 {{< slidebreak >}}
 
 For two [discrete variables](#def-discrete-rv) $X \in \mathbb{X}$ and $Y \in \mathbb{Y}$,
-their **[joint probability](#def-joint-pmf) distribution** $\P(x, y) : \mathbb{X} \times \mathbb{Y} \to [0, 1]$ satisfies:
+their **[joint probability distribution](#def-joint-distribution)** $\P(x, y) : \mathbb{X} \times \mathbb{Y} \to [0, 1]$ satisfies:
 
 $$\sum_{x \in \mathbb{X}} \sum_{y \in \mathbb{Y}} \P(x, y) = 1$$
 
