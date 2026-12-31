@@ -1,62 +1,85 @@
 :::{#thm-mixture-two-stage}
 #### A mixture is the density of a two-stage random variable
+<!-- check-literal-math-letters: ignore-file: p, w, c and x are the letters of the mixture definition, and C and X are the component number and the value of a draw -->
 
-Let $C$ be a discrete random variable
-and $X$ a continuous random variable
-with [joint density-mass function](joint-conditional.qmd#def-joint-density-mass)
+Let ${\p_{\text{mix}}}$ be the [mixture](#def-mixture) of the [densities](#def-pdf) ${\p_1}, \ldots, {\p_K}$ with [mixing weights](#def-mixing-weights) $w_1, \ldots, w_K$.
+Let $C$ be a [discrete random variable](#def-discrete-rv),
+and let $X$ be a [continuous random variable](#def-continuous-rv).
+Let the value at $c$ and $x$ of their [joint density-mass function](#def-joint-density-mass)
+be the $c$th mixing weight times the $c$th [component](#def-mixture-component) at $x$,
+for every $c \in \set{1, \ldots, K}$:
 
-$$\p(C = c,\, X = x) = w_c \, {\p_c}(x), \quad c \in \set{1, \ldots, K},$$
+$$
+\pf{C = c,\, X = x} = w_c \, {\p_c}(x)
+$$ {#eq-mixture-two-stage}
 
-with ${\p_c}$ and $w_c$ as in @def-mixture.
 Then:
 
-- $\P(C = c) = w_c$,
-- for each $c$ with $w_c > 0$,
-  the [conditional density](#def-cond-mixed) of $X$ given $C = c$ is ${\p_c}$, and
+- the [probability mass function](#def-pmf) $\pmf{C = c}$ is the weight $w_c$;
+- the [conditional density](#def-cond-mixed) $\condp{X = x}{C = c}$ is the component ${\p_c}(x)$,
+  if the weight $w_c$ is positive;
 - the mixture ${\p_{\text{mix}}}$ is a density of $X$.
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
 
-By the [marginal PMF from a joint density-mass function](joint-conditional.qmd#cor-joint-density-mass-marginal),
-
-$$
-\begin{aligned}
-\P(C = c) &= \int_{-\infty}^{\infty} w_c \, {\p_c}(x)\,dx \\
-&= w_c,
-\end{aligned}
-$$
-
-because ${\p_c}$ is a density and so integrates to 1.
-Then, by the [definition of the conditional density](#def-cond-mixed),
-
-$$
-\begin{aligned}
-\p(X = x \mid C = c) &= w_c \, {\p_c}(x) / w_c \\
-&= {\p_c}(x).
-\end{aligned}
-$$
-
-For the last claim, the events $\set{C = 1}, \ldots, \set{C = K}$
-are mutually exclusive, and their union is the whole sample space.
-So for any interval $B$:
+**The [component](#def-mixture-component) number.**
+Integrate the [joint density-mass function](#def-joint-density-mass) over $x$:
 
 $$
 \ba
-\Pr(X \in B)
-&= \sumto{c}{K} \Pr(C = c,\, X \in B)
-&& \text{(additivity over the events } \set{C = c} \text{)} \\
-&= \sumto{c}{K} \int_B w_c \, {\p_c}(x)\,dx
-&& \text{(definition of a joint density-mass function)} \\
-&= \int_B \sumto{c}{K} w_c \, {\p_c}(x)\,dx
-&& \text{(a finite sum of integrals is the integral of the sum)} \\
-&= \int_B {\p_{\text{mix}}}(x)\,dx
-&& \text{(definition of a mixture)}
+\pmf{C = c}
+&= \int_{-\infty}^{\infty} w_c \, {\p_c}(x)\,dx
+&& \text{(marginal PMF, @eq-mixture-two-stage)}
+\\&= w_c \cd \int_{-\infty}^{\infty} {\p_c}(x)\,dx
+&& \text{(constant factor)}
+\\&= w_c
+&& \text{(} {\p_c} \text{ is a density)}
 \ea
-$$
+$$ {#eq-mixture-label}
 
-And ${\p_{\text{mix}}} \ge 0$, as a sum of non-negative terms,
-so ${\p_{\text{mix}}}$ is a [density](random-variables.qmd#def-pdf) of $X$.
+The first line is @cor-joint-density-mass-marginal.
+
+**The value given the component number.**
+For $w_c > 0$:
+
+$$
+\ba
+\condp{X = x}{C = c}
+&= \frac{\pf{C = c,\, X = x}}{\pmf{C = c}}
+&& \text{(conditional density)}
+\\&= \frac{w_c \, {\p_c}(x)}{w_c}
+&& \text{(@eq-mixture-two-stage, @eq-mixture-label)}
+\\&= {\p_c}(x)
+&& \text{(cancel } w_c \text{)}
+\ea
+$$ {#eq-mixture-given-label}
+
+**The value.**
+The [events](#def-event) $\set{C = 1}, \ldots, \set{C = K}$ are [mutually exclusive](#def-mutually-exclusive).
+Their [probabilities](#def-probability) $w_1, \ldots, w_K$ add up to $1$,
+so with probability $1$ one of them happens.
+For every [interval](@mcs:def-interval) $B$:
+
+$$
+\ba
+&\Pr(X \in B)
+\\&= \sumto{c}{K} \Pr(C = c,\, X \in B)
+&& \text{(additivity)}
+\\&= \sumto{c}{K} \int_B w_c \, {\p_c}(x)\,dx
+&& \text{(joint density-mass function)}
+\\&= \int_B \sumto{c}{K} w_c \, {\p_c}(x)\,dx
+&& \text{(linearity of the integral)}
+\\&= \int_B {\p_{\text{mix}}}(x)\,dx
+&& \text{(mixture)}
+\ea
+$$ {#eq-mixture-density}
+
+The [mixture](#def-mixture) is also non-negative,
+because every weight and every component is non-negative.
+So it is a [density](#def-pdf) of $X$.
 
 :::

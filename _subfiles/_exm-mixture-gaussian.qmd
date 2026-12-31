@@ -1,5 +1,6 @@
 :::{#exm-mixture-gaussian}
 #### A two-component normal mixture
+<!-- check-literal-math-letters: ignore-file: p, w, c and x are the letters of the mixture definition, and C and X are the component number and the value of a draw -->
 
 Let ${\p_1}$ be the $\ndist{0, 1}$ density and ${\p_2}$ the $\ndist{6, 1}$ density,
 with mixing weights $w_1 = 0.3$ and $w_2 = 0.7$,
@@ -46,22 +47,25 @@ mixture |>
   The density at the mean, ${\p_{\text{mix}}}(4.2) \approx 0.055$,
   is less than half its value at either peak.
 - **Responsibilities.**
-  By @thm-mixture-posterior,
-  at $x = 3$, halfway between the component means,
-  ${\p_1}(3) = {\p_2}(3)$ by the symmetry of the normal density, so:
+  The value $x = 3$ is halfway between the two component means,
+  and the two components have the same [variance](#def-variance).
+  So ${\p_1}(3) = {\p_2}(3)$,
+  and @thm-mixture-posterior gives:
 
   $$
-  \begin{aligned}
-  \P(C = 2 \mid X = 3)
-  &= \frac{0.7\,{\p_2}(3)}{0.3\,{\p_1}(3) + 0.7\,{\p_2}(3)} \\
-  &= \frac{0.7}{0.3 + 0.7} \\
-  &= 0.7,
-  \end{aligned}
-  $$
+  \ba
+  \condpmf{C = 2}{X = 3}
+  &= \frac{0.7\,{\p_2}(3)}{0.3\,{\p_1}(3) + 0.7\,{\p_2}(3)}
+  && \text{(@eq-mixture-posterior)}
+  \\&= \frac{0.7}{0.3 + 0.7}
+  && \text{(cancel } {\p_1}(3) = {\p_2}(3) \text{)}
+  \\&= 0.7
+  && \text{(add)}
+  \ea
+  $$ {#eq-mixture-gaussian-halfway}
 
-  the prior [weight](#def-mixing-weights):
-  an [observed value](random-variables.qmd#def-realization) equally far from both [components](#def-mixture-component)
-  carries no information about which component it came from.
-  At $x = 4.2$, the same formula gives $\P(C = 2 \mid X = 4.2) \approx 0.9997$.
+  This [probability](#def-probability) is the [mixing weight](#def-mixing-weights) of the second component,
+  so the value $3$ says nothing about which [component](#def-mixture-component) it came from.
+  At $x = 4.2$, @eq-mixture-posterior gives $\condpmf{C = 2}{X = 4.2} \approx 0.9997$.
 
 :::
