@@ -49,13 +49,13 @@ adults <- dplyr::mutate(
   adults,
   Adults = factor(Adults, levels = Adults),
   `Fraction of all adults` = width / 2,
-  `Fraction of adults who exercise regularly` = height / 2
+  `Fraction of the people in the strip` = height / 2
 )
 adults |>
   ggplot2::ggplot() +
   ggplot2::aes(
     x = `Fraction of all adults`,
-    y = `Fraction of adults who exercise regularly`,
+    y = `Fraction of the people in the strip`,
     width = width,
     height = height,
     fill = Adults
