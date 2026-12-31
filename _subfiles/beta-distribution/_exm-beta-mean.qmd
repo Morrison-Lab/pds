@@ -1,0 +1,80 @@
+::: {#exm-beta-mean}
+#### Multiplying both shapes by 10 keeps the mean and narrows the density
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are the two random variables, and x is the argument of a density. -->
+
+Let $X \sim \dBetaf{2, 3}$ and $Y \sim \dBetaf{20, 30}$ have [beta distributions](#def-beta-dist).
+@thm-beta-mean gives both the same [expectation](#def-expectation):
+
+$$
+\ba
+\E{X}
+&= \frac{2}{2 + 3} \\
+&= 0.4 \\
+\E{Y}
+&= \frac{20}{20 + 30} \\
+&= 0.4
+\ea
+$$ {#eq-beta-mean-equal}
+
+The two [densities](#def-pdf) differ:
+the density of $Y$ is concentrated much closer to $0.4$ (@fig-beta-mean).
+
+```{r}
+#| label: fig-beta-mean
+#| fig-cap: >-
+#|   Two beta densities with the same mean, 0.4, which the dotted
+#|   vertical line marks
+#| fig-alt: >-
+#|   Two curves over the interval from 0 to 1, with a dotted vertical line at
+#|   0.4. The curve with shapes 2 and 3 is low and wide. The curve with shapes
+#|   20 and 30 is a narrow peak about 5.7 high, close to the dotted line.
+#| fig-width: 6
+#| fig-height: 3.5
+#| code-fold: true
+
+same_mean_shapes <- dplyr::tribble(
+  ~shape_1, ~shape_2,
+  2, 3,
+  20, 30
+)
+value_grid <- 0:200 / 200
+
+same_mean_densities <-
+  same_mean_shapes |>
+  dplyr::reframe(
+    .by = c(shape_1, shape_2),
+    value = value_grid
+  ) |>
+  dplyr::mutate(
+    density = dbeta(value, shape_1, shape_2),
+    Shapes = paste(shape_1, "and", shape_2)
+  )
+
+value_label <- "Value (x)"
+height_label <- "Density"
+
+same_mean_plot <-
+  same_mean_densities |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = value,
+    y = density,
+    colour = Shapes
+  ) +
+  ggplot2::geom_vline(
+    xintercept = 0.4,
+    linetype = "dotted",
+    colour = "black"
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = value_label,
+    y = height_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+
+print(same_mean_plot)
+```
+
+:::

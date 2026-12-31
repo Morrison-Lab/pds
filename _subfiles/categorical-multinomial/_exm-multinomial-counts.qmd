@@ -3,7 +3,7 @@
 <!-- no-figure: the table lists the orders -->
 
 Spin the wheel of @exm-multinomial-dist four times,
-with [independent](#def-indpt) [outcomes](#def-experiment-outcome).
+with [IID](#def-iid) [outcomes](#def-experiment-outcome).
 @thm-multinomial-counts shows that the counts of the three colors have the [multinomial distribution](#def-multinomial-dist) of that example.
 
 @tbl-multinomial-counts shows every order of two red outcomes (R), one blue (B), and one green (G).

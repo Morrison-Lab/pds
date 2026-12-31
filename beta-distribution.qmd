@@ -1,0 +1,74 @@
+---
+title: "Beta distribution"
+format:
+  html: default
+  revealjs:
+    output-file: beta-distribution-slides.html
+  pdf:
+    output-file: beta-distribution-handout.pdf
+  docx:
+    output-file: beta-distribution.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# The beta function {#sec-beta-function}
+
+{{< include pds/_subfiles/beta-distribution/_def-beta-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/beta-distribution/_exm-beta-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/beta-distribution/_thm-beta-function-gamma.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/beta-distribution/_exm-beta-function-gamma.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/beta-distribution/_lem-beta-function-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/beta-distribution/_exm-beta-function-step.qmd >}}
+
+# The beta distribution {#sec-beta-dist}
+
+{{< include pds/_subfiles/beta-distribution/_def-beta-dist.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/beta-distribution/_exm-beta-dist.qmd >}}
+
+# Mean and variance {#sec-beta-moments}
+
+{{< include pds/_subfiles/beta-distribution/_exr-beta-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/beta-distribution/_sol-beta-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/beta-distribution/_thm-beta-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/beta-distribution/_exm-beta-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/beta-distribution/_thm-beta-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/beta-distribution/_exm-beta-variance.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

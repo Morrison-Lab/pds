@@ -1,0 +1,11 @@
+::: {#exr-beta-mean}
+#### Finding the mean of a beta distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the random variable. -->
+<!-- no-figure: the answer is a formula, and the example after the theorem marks a mean on a density -->
+
+Let $X \sim \dBetaf{\shape, \shapeb}$ have a [beta distribution](#def-beta-dist).
+
+Find the [expectation](#def-expectation) $\E{X}$.
+
+:::

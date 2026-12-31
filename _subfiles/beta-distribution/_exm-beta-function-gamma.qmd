@@ -1,0 +1,24 @@
+::: {#exm-beta-function-gamma}
+#### R gives the same value of the beta function in two ways
+<!-- check-literal-math-letters: ignore-file -->
+<!-- B is the beta function. -->
+<!-- no-figure: the output is a pair of equal numbers -->
+
+In R, `beta()` computes the [beta function](#def-beta-function) $B$,
+and `gamma()` computes the [gamma function](@mds:def-gamma-function) $\gammafn$.
+@lst-beta-function-two-ways computes $B(2, 3)$ with each of them,
+using @thm-beta-function-gamma for the second.
+Both numbers are $\frac{1}{12}$, as in @exm-beta-function.
+
+```{r}
+#| label: beta-function-two-ways
+#| lst-label: lst-beta-function-two-ways
+#| lst-cap: The beta function at 2 and 3, computed in two ways
+#| code-fold: show
+
+directly <- beta(2, 3)
+from_gamma <- gamma(2) * gamma(3) / gamma(5)
+c(directly, from_gamma)
+```
+
+:::

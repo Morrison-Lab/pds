@@ -1,0 +1,57 @@
+::: {#thm-beta-variance}
+#### The variance of a beta distribution depends on its mean and the sum of its shapes
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the random variable, x is its argument, and B is the beta function. -->
+
+Let $X \sim \dBetaf{\shape, \shapeb}$ have a [beta distribution](#def-beta-dist),
+and let $\mean$ be its [expectation](#def-expectation).
+Then the [variance](#def-variance) of $X$ is $\mean (1 - \mean)$ divided by $\shape + \shapeb + 1$:
+
+$$
+\Var{X} = \frac{\mean (1 - \mean)}{\shape + \shapeb + 1}
+$$ {#eq-beta-variance}
+
+:::
+
+::: proof
+
+First find $\E{X^2}$,
+with $\mean = \frac{\shape}{\shape + \shapeb}$ from @thm-beta-mean:
+
+$$
+\ba
+\E{X^2}
+&= \int_0^1 x^2 \cd \frac{1}{B(\shape, \shapeb)} \, x^{\shape - 1} (1 - x)^{\shapeb - 1} \, dx
+&& \text{(@thm-lotus)} \\
+&= \frac{1}{B(\shape, \shapeb)} \int_0^1 x^{\shape + 1} (1 - x)^{\shapeb - 1} \, dx
+&& \text{(constant factor)} \\
+&= \frac{B(\shape + 2, \shapeb)}{B(\shape, \shapeb)}
+&& \text{(@eq-def-beta-function)} \\
+&= \frac{\shape + 1}{\shape + \shapeb + 1} \cd \frac{B(\shape + 1, \shapeb)}{B(\shape, \shapeb)}
+&& \text{(@lem-beta-function-step at } \shape + 1 \text{)} \\
+&= \frac{\shape + 1}{\shape + \shapeb + 1} \cd \mean
+&& \text{(@lem-beta-function-step at } \shape \text{)}
+\ea
+$$ {#eq-beta-variance-second-moment}
+
+Then @thm-variance gives the [variance](#def-variance):
+
+$$
+\ba
+\Var{X}
+&= \E{X^2} - \mean^2
+&& \text{(variance formula)} \\
+&= \frac{\shape + 1}{\shape + \shapeb + 1} \cd \mean - \mean^2
+&& \text{(@eq-beta-variance-second-moment)} \\
+&= \mean \paren{\frac{\shape + 1}{\shape + \shapeb + 1} - \mean}
+&& \text{(common factor)} \\
+&= \mean \cd \frac{\shape + 1 - (\shape + \shapeb) \mean - \mean}{\shape + \shapeb + 1}
+&& \text{(common denominator)} \\
+&= \mean \cd \frac{\shape + 1 - \shape - \mean}{\shape + \shapeb + 1}
+&& \text{(} (\shape + \shapeb) \mean = \shape \text{)} \\
+&= \frac{\mean (1 - \mean)}{\shape + \shapeb + 1}
+&& \text{(} \shape - \shape = 0 \text{)}
+\ea
+$$ {#eq-beta-variance-steps}
+
+:::

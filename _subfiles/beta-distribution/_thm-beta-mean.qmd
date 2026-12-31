@@ -1,0 +1,35 @@
+::: {#thm-beta-mean}
+#### The mean of a beta distribution is the first shape divided by the sum of the shapes
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the random variable, x is its argument, and B is the beta function. -->
+
+If $X \sim \dBetaf{\shape, \shapeb}$ has a [beta distribution](#def-beta-dist),
+then its [expectation](#def-expectation) $\E{X}$ is the first shape $\shape$
+divided by the [sum](@mds:def-summation) $\shape + \shapeb$ of the two shapes:
+
+$$
+\E{X} = \frac{\shape}{\shape + \shapeb}
+$$ {#eq-beta-mean}
+
+:::
+
+::: proof
+
+The [expectation](#def-expectation) $\E{X}$ is the [integral](@mds:def-integral) of $x$ times the [density](#def-pdf).
+It is a [ratio](@mds:def-ratio) of two values of the [beta function](#def-beta-function) $B$:
+
+$$
+\ba
+\E{X}
+&= \int_0^1 x \cd \frac{1}{B(\shape, \shapeb)} \, x^{\shape - 1} (1 - x)^{\shapeb - 1} \, dx
+&& \text{(@cor-expectation-continuous)} \\
+&= \frac{1}{B(\shape, \shapeb)} \int_0^1 x^{\shape} (1 - x)^{\shapeb - 1} \, dx
+&& \text{(constant factor)} \\
+&= \frac{B(\shape + 1, \shapeb)}{B(\shape, \shapeb)}
+&& \text{(@eq-def-beta-function)} \\
+&= \frac{\shape}{\shape + \shapeb}
+&& \text{(@lem-beta-function-step)}
+\ea
+$$ {#eq-beta-mean-proof}
+
+:::

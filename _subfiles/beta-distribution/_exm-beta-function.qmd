@@ -1,0 +1,60 @@
+::: {#exm-beta-function}
+#### The beta function at 2 and 3 is one twelfth
+<!-- check-literal-math-letters: ignore-file -->
+<!-- B is the beta function, and x is the variable of integration. -->
+
+Put $\shape = 2$ and $\shapeb = 3$ in @eq-def-beta-function:
+
+$$
+\ba
+B(2, 3)
+&= \int_0^1 x (1 - x)^2 \, dx
+&& \text{(@eq-def-beta-function)} \\
+&= \int_0^1 \paren{x - 2x^2 + x^3} \, dx
+&& \text{(multiply out)} \\
+&= \frac{1}{2} - \frac{2}{3} + \frac{1}{4}
+&& \text{(integrate each power)} \\
+&= \frac{1}{12}
+&& \text{(common denominator)}
+\ea
+$$ {#eq-beta-function-two-three}
+
+So the shaded area in @fig-beta-function is $B(2, 3) = \frac{1}{12}$,
+where $B$ is the [beta function](#def-beta-function).
+
+```{r}
+#| label: fig-beta-function
+#| fig-cap: >-
+#|   The curve of the integrand x(1 - x)^2 from 0 to 1.
+#|   The shaded area under it is one twelfth
+#| fig-alt: >-
+#|   A curve over the interval from 0 to 1 that starts at 0, peaks at a
+#|   height of about 0.15 where x is one third, and falls back to 0. The
+#|   region between the curve and the horizontal axis is shaded.
+#| fig-width: 6
+#| fig-height: 3
+#| code-fold: true
+
+integrand_curve <-
+  tibble::tibble(x = 0:200 / 200) |>
+  dplyr::mutate(height = x * (1 - x)^2)
+
+height_axis_label <- "Integrand"
+
+integrand_plot <-
+  integrand_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = height
+  ) +
+  ggplot2::geom_area(
+    fill = "grey75",
+    colour = "black"
+  ) +
+  ggplot2::labs(y = height_axis_label)
+
+print(integrand_plot)
+```
+
+:::
