@@ -1,51 +1,74 @@
 :::{#exm-cond-variance}
 #### Conditional variance of a binary outcome
 <!-- no-figure: the bar chart of this joint PMF is in the linked exercise -->
+<!-- check-literal-math-letters: ignore-file: X and Y are the letters of the exercise that this example continues -->
 
-<!-- check-equation-runs: allow: the four cells of one small joint PMF, read in a row -->
-Let $(X, Y)$ have the [joint PMF](joint-conditional.qmd#def-joint-pmf)
-$\P(X=0, Y=0) = 0.2$, $\P(X=0, Y=1) = 0.3$,
-$\P(X=1, Y=0) = 0.1$, $\P(X=1, Y=1) = 0.4$
-(the table in the [Fubini--Tonelli page's exercise](fubini-tonelli.qmd#exr-fubini-joint-disc)).
-Given $X = 0$, $Y$ is binary with
-
-$$
-\begin{aligned}
-\P(Y = 1 \mid X = 0) &= 0.3/0.5 \\
-&= 0.6,
-\end{aligned}
-$$
-
-so $\E{Y \mid X = 0} = 0.6$, and by @def-cond-variance:
+Let $X$ and $Y$ have the [joint PMF](#def-joint-pmf) of @exr-fubini-joint-disc:
 
 $$
 \ba
-\Var{Y \mid X = 0}
-&= (0 - 0.6)^2 \cd 0.4 + (1 - 0.6)^2 \cd 0.6
-&& \text{(definition of conditional variance)} \\
-&= 0.144 + 0.096
-&& \text{(multiply)} \\
-&= 0.24
+\pmf{X=0,\, Y=0} &= 0.2 \\
+\pmf{X=0,\, Y=1} &= 0.3 \\
+\pmf{X=1,\, Y=0} &= 0.1 \\
+\pmf{X=1,\, Y=1} &= 0.4
+\ea
+$$ {#eq-exm-cond-variance-pmf}
+
+**Given $X=0$.**
+$Y$ is $0$ or $1$,
+so its [conditional expectation](#def-cond-expectation) is the [conditional probability](#def-cond-pmf) that it is $1$:
+
+$$
+\ba
+&\condE{Y}{X=0}
+\\&= \condpmf{Y=1}{X=0}
+&& \text{(} Y \text{ is } 0 \text{ or } 1 \text{)}
+\\&= \frac{0.3}{0.2 + 0.3}
+&& \text{(@eq-exm-cond-variance-pmf)}
+\\&= 0.6
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-cond-variance-mean-0}
+
+@def-cond-variance then gives the [conditional variance](#def-cond-variance):
+
+$$
+\ba
+&\condVar{Y}{X=0}
+\\&= (0 - 0.6)^2 \cd 0.4 + (1 - 0.6)^2 \cd 0.6
+&& \text{(@eq-cond-variance)}
+\\&= 0.144 + 0.096
+&& \text{(multiply)}
+\\&= 0.24
 && \text{(add)}
 \ea
-$$
+$$ {#eq-exm-cond-variance-0}
 
-The same steps with
-
-$$
-\begin{aligned}
-\P(Y = 1 \mid X = 1) &= 0.4/0.5 \\
-&= 0.8
-\end{aligned}
-$$
-
-give
+**Given $X=1$.**
+The conditional expectation is larger:
 
 $$
-\begin{aligned}
-\Var{Y \mid X = 1} &= (0.2)^2 \cd 0.8 + (0.8)^2 \cd 0.2 \\
-&= 0.16.
-\end{aligned}
+\ba
+&\condE{Y}{X=1}
+\\&= \frac{0.4}{0.1 + 0.4}
+&& \text{(@eq-exm-cond-variance-pmf)}
+\\&= 0.8
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-cond-variance-mean-1}
+
+The conditional variance is smaller:
+
 $$
+\ba
+&\condVar{Y}{X=1}
+\\&= (0 - 0.8)^2 \cd 0.2 + (1 - 0.8)^2 \cd 0.8
+&& \text{(@eq-cond-variance)}
+\\&= 0.128 + 0.032
+&& \text{(multiply)}
+\\&= 0.16
+&& \text{(add)}
+\ea
+$$ {#eq-exm-cond-variance-1}
 
 :::

@@ -3,10 +3,12 @@
 
 <!-- check-literal-math-letters: ignore-file: X, Y and Z are any three random variables here, not a predictor and an outcome -->
 
-Let $X$, $Y$, and $Z$ be [random variables](random-variables.qmd#def-random-variable),
-where $Y^2$ and $Z^2$ have [expectations](#def-expectation) $\E{Y^2}$ and $\E{Z^2}$ that are less than infinity.
-Then the [covariance](#def-cov) of $Y$ and $Z$ is the [mean](#def-expectation) of their [conditional covariance](#def-cond-cov) given $X$,
-plus the covariance of their [conditional means](#def-cond-expectation) given $X$:
+Let $X$, $Y$, and $Z$ be [jointly distributed random variables](#def-jointly-distributed),
+either all [discrete](#def-discrete-rv) or all [continuous](#def-continuous-rv).
+Let $\pf{X=x,\, Y=y,\, Z=z}$ be their [joint PMF](#def-joint-pmf) or [joint density](#def-joint-pdf).
+Let the [means](#def-expectation) of $Y^2$ and $Z^2$ be less than infinity.
+Then the [covariance](#def-cov) of $Y$ and $Z$ is the mean of their [conditional covariance](#def-cond-cov) given $X$,
+plus the covariance of their [conditional expectations](#def-cond-expectation-rv) given $X$:
 
 $$
 \Cov{Y,Z} = \E{\condCov{Y}{Z}{X}} + \Cov{\condE{Y}{X}, \condE{Z}{X}}
@@ -18,65 +20,64 @@ $$ {#eq-total-cov}
 
 ::: proof
 
-The proof follows the proof of the [law of total variance](#thm-total-variance),
-which is the special case $Z = Y$.
-Write $m_Y(X) \eqdef \E{Y \mid X}$, $m_Z(X) \eqdef \E{Z \mid X}$,
-$\mean_Y \eqdef \E{Y}$, and $\mean_Z \eqdef \E{Z}$.
-Adding and subtracting $m_Y(X)$ and $m_Z(X)$ inside the deviations:
+The [proof](@mcs:def-proof) repeats that of the [law of total variance](#thm-total-variance),
+with $Y \cd Z$ in place of $Y^2$.
+Since $\abs{Y \cd Z} \le Y^2 + Z^2$,
+the [mean](#def-expectation) of $\abs{Y \cd Z}$ is less than infinity.
+@cor-lie-function holds for the [function](@mcs:def-function) $Y \cd Z$ of the [pair](@mcs:def-ordered-pair) $(Y, Z)$,
+because its proof is the same with $(Y, Z)$ in place of $Y$:
+
+$$
+\E{\condE{Y \cd Z}{X}} = \E{Y \cd Z}
+$$ {#eq-total-cov-product}
+
+**The [conditional covariance](#def-cond-cov).**
+The [conditional distribution](#def-cond-distribution) of $(Y, Z)$ given $X=x$ is a [joint distribution](#def-joint-distribution),
+so @thm-alt-cov holds for the [conditional covariance](#def-cond-cov) too:
+
+$$
+\condCov{Y}{Z}{X} = \condE{Y \cd Z}{X} - \condE{Y}{X} \cd \condE{Z}{X}
+$$ {#eq-cond-cov-simplified}
+
+The [means](#def-expectation) of $\sqf{\condE{Y}{X}}$ and $\sqf{\condE{Z}{X}}$ are less than infinity,
+as in the proof of @thm-total-variance,
+so the mean of $\abs{\condE{Y}{X} \cd \condE{Z}{X}}$ is less than infinity too.
+
+**The first [term](@mds:def-term) of the law:**
 
 $$
 \ba
-\Cov{Y,Z}
-&= \E{\devof{Y}{\mean_Y}\devof{Z}{\mean_Z}}
-&& \text{(definition of covariance)} \\
-&= \Expp\Big[\paren{\sb{Y - m_Y(X)} + \sb{m_Y(X) - \mean_Y}}
-\\&\qquad
-\cd \paren{\sb{Z - m_Z(X)} + \sb{m_Z(X) - \mean_Z}}\Big]
-&& \text{(add and subtract)} \\
-&= \E{\sb{Y - m_Y(X)}\sb{Z - m_Z(X)}}
-\\&\quad
-+ \E{\sb{Y - m_Y(X)}\sb{m_Z(X) - \mean_Z}}
-\\&\quad
-+ \E{\sb{m_Y(X) - \mean_Y}\sb{Z - m_Z(X)}}
-\\&\quad
-+ \E{\sb{m_Y(X) - \mean_Y}\sb{m_Z(X) - \mean_Z}}
-&& \text{(expand; linearity)}
+&\E{\condCov{Y}{Z}{X}}
+\\&= \E{\condE{Y \cd Z}{X}} - \E{\condE{Y}{X} \cd \condE{Z}{X}}
+&& \text{(@eq-cond-cov-simplified, linearity)}
+\\&= \E{Y \cd Z} - \E{\condE{Y}{X} \cd \condE{Z}{X}}
+&& \text{(@eq-total-cov-product)}
 \ea
-$$ {#eq-total-cov-expand}
+$$ {#eq-total-cov-within}
 
-The two middle terms are 0,
-by the same steps as the cross term in the proof of @thm-total-variance:
-condition on $X$ by the [law of iterated expectations](fubini-tonelli.qmd#thm-lie),
-factor out the function of $X$ ([pull-out property](#thm-cond-pull-out)),
-and use $\E{Y - m_Y(X) \mid X} = 0$ (or $\E{Z - m_Z(X) \mid X} = 0$),
-which follows from [linearity of conditional expectation](#thm-cond-linearity).
-For the first term:
+**The second term of the law:**
 
 $$
 \ba
-\E{\sb{Y - m_Y(X)}\sb{Z - m_Z(X)}}
-&= \E{\E{\sb{Y - m_Y(X)}\sb{Z - m_Z(X)} \mid X}}
-&& \text{(law of iterated expectations)} \\
-&= \E{\Cov{Y,Z \mid X}}
-&& \text{(definition of conditional covariance)}
+&\Cov{\condE{Y}{X}, \condE{Z}{X}}
+\\&= \E{\condE{Y}{X} \cd \condE{Z}{X}} - \E{\condE{Y}{X}} \cd \E{\condE{Z}{X}}
+&& \text{(@thm-alt-cov)}
+\\&= \E{\condE{Y}{X} \cd \condE{Z}{X}} - \E{Y} \cd \E{Z}
+&& \text{(iterated expectations)}
 \ea
-$$
+$$ {#eq-total-cov-between}
 
-For the last term, the [law of iterated expectations](fubini-tonelli.qmd#thm-lie) gives
-$\E{m_Y(X)} = \mean_Y$ and $\E{m_Z(X)} = \mean_Z$, so:
+**Both terms together:**
 
 $$
 \ba
-\E{\sb{m_Y(X) - \mean_Y}\sb{m_Z(X) - \mean_Z}}
-&= \E{\sb{m_Y(X) - \E{m_Y(X)}}\sb{m_Z(X) - \E{m_Z(X)}}}
-&& \text{(substitute the means)} \\
-&= \Cov{m_Y(X), m_Z(X)}
-&& \text{(definition of covariance)} \\
-&= \Cov{\E{Y \mid X}, \E{Z \mid X}}
-&& \text{(definitions of } m_Y, m_Z \text{)}
+&\E{\condCov{Y}{Z}{X}}
+\\&\quad + \Cov{\condE{Y}{X}, \condE{Z}{X}}
+\\&= \E{Y \cd Z} - \E{Y} \cd \E{Z}
+&& \text{(add @eq-total-cov-within, @eq-total-cov-between)}
+\\&= \Cov{Y, Z}
+&& \text{(@thm-alt-cov)}
 \ea
-$$
-
-Adding the four terms gives the result.
+$$ {#eq-total-cov-sum}
 
 :::

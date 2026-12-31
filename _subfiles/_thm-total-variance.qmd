@@ -3,10 +3,12 @@
 
 <!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome -->
 
-Let $X$ and $Y$ be [random variables](random-variables.qmd#def-random-variable),
-where $Y^2$ has an [expectation](#def-expectation) $\E{Y^2}$ that is less than infinity.
-Then the [variance](#def-variance) of $Y$ is the [mean](#def-expectation) of its [conditional variance](#def-cond-variance) given $X$,
-plus the variance of its [conditional mean](#def-cond-expectation) given $X$:
+Let $X$ and $Y$ be [jointly distributed random variables](#def-jointly-distributed).
+Each is [discrete](#def-discrete-rv) or [continuous](#def-continuous-rv).
+Let $\pf{X=x,\, Y=y}$ be their [joint PMF](#def-joint-pmf), [joint density](#def-joint-pdf), or [joint density-mass function](#def-joint-density-mass).
+Let the [mean](#def-expectation) of $Y^2$ be less than infinity.
+Then the [variance](#def-variance) $\Var{Y}$ is the mean of the [conditional variance](#def-cond-variance) $\condVar{Y}{X}$,
+plus the variance of the [conditional expectation](#def-cond-expectation-rv) $\condE{Y}{X}$:
 
 $$
 \Var{Y} = \E{\condVar{Y}{X}} + \Var{\condE{Y}{X}}
@@ -18,96 +20,57 @@ $$ {#eq-total-variance}
 
 ::: proof
 
-Write $\mean \eqdef \E{Y}$ and $m(X) \eqdef \E{Y \mid X}$.
-Adding and subtracting $m(X)$ inside the deviation and expanding the square:
+Since $\abs{Y} \le 1 + Y^2$,
+the [mean](#def-expectation) of $\abs{Y}$ is less than infinity.
+
+**The [conditional variance](#def-cond-variance).**
+The [conditional distribution](#def-cond-distribution) of $Y$ given $X=x$ is a [distribution](#def-distribution),
+so @thm-variance holds for the [conditional variance](#def-cond-variance) too:
+
+$$
+\condVar{Y}{X} = \condE{Y^2}{X} - \sqf{\condE{Y}{X}}
+$$ {#eq-cond-variance-simplified}
+
+The left side is at least $0$,
+so $\sqf{\condE{Y}{X}}$ on the right is at most $\condE{Y^2}{X}$.
+By @cor-lie-function with $h(x, y) = y^2$,
+the mean of $\condE{Y^2}{X}$ is $\E{Y^2}$.
+So both [terms](@mds:def-term) on the right of @eq-cond-variance-simplified have a mean that is less than infinity.
+
+**The first term of the law:**
 
 $$
 \ba
-\Var{Y}
-&= \E{\devof{Y}{\mean}^2}
-&& \text{(definition of variance)} \\
-&= \E{\paren{\sb{Y - m(X)} + \sb{m(X) - \mean}}^2}
-&& \text{(add and subtract } m(X) \text{)} \\
-&= \E{\sqf{Y - m(X)}} + \E{\sqf{m(X) - \mean}}
-\\&\quad
-+ 2\E{\sb{Y - m(X)}\sb{m(X) - \mean}}
-&& \text{(expand; linearity)}
+&\E{\condVar{Y}{X}}
+\\&= \E{\condE{Y^2}{X}} - \E{\sqf{\condE{Y}{X}}}
+&& \text{(@eq-cond-variance-simplified, linearity)}
+\\&= \E{Y^2} - \E{\sqf{\condE{Y}{X}}}
+&& \text{(iterated expectations)}
 \ea
-$$ {#eq-total-variance-expand}
+$$ {#eq-total-variance-within}
 
-The three terms are handled separately,
-each using the [law of iterated expectations](fubini-tonelli.qmd#thm-lie),
-applied to a function of $X$ and $Y$
-([conditional expectation of a function](#def-cond-expectation-general)).
-The third [term](@mds:def-term) also uses two facts about [conditional expectations](#def-cond-expectation):
-a [function of $X$ factors out of a conditional expectation given $X$](#thm-cond-pull-out),
-and [conditional expectation is linear](#thm-cond-linearity).
-
-First term:
+**The second term of the law:**
 
 $$
 \ba
-\E{\sqf{Y - m(X)}}
-&= \E{\E{\sqf{Y - m(X)} \mid X}}
-&& \text{(law of iterated expectations)} \\
-&= \E{\Var{Y \mid X}}
-&& \text{(definition of conditional variance)}
+&\Var{\condE{Y}{X}}
+\\&= \E{\sqf{\condE{Y}{X}}} - \sqf{\E{\condE{Y}{X}}}
+&& \text{(@thm-variance)}
+\\&= \E{\sqf{\condE{Y}{X}}} - \sqf{\E{Y}}
+&& \text{(iterated expectations)}
 \ea
-$$
+$$ {#eq-total-variance-between}
 
-Second term: by the [law of iterated expectations](fubini-tonelli.qmd#thm-lie),
-
-$$
-\begin{aligned}
-\E{m(X)} &= \E{\E{Y \mid X}} \\
-&= \mean,
-\end{aligned}
-$$
-
-so:
+**Both terms together:**
 
 $$
 \ba
-\E{\sqf{m(X) - \mean}}
-&= \E{\sqf{m(X) - \E{m(X)}}}
-&& \text{(} \mean = \E{m(X)} \text{)} \\
-&= \Var{m(X)}
-&& \text{(definition of variance)} \\
-&= \Var{\E{Y \mid X}}
-&& \text{(definition of } m(X) \text{)}
+&\E{\condVar{Y}{X}} + \Var{\condE{Y}{X}}
+\\&= \E{Y^2} - \sqf{\E{Y}}
+&& \text{(add @eq-total-variance-within and @eq-total-variance-between)}
+\\&= \Var{Y}
+&& \text{(@thm-variance)}
 \ea
-$$
-
-Third term:
-
-$$
-\ba
-\E{\sb{Y - m(X)}\sb{m(X) - \mean}}
-&= \E{\E{\sb{Y - m(X)}\sb{m(X) - \mean} \mid X}}
-&& \text{(law of iterated expectations)} \\
-&= \E{\sb{m(X) - \mean} \cd \E{Y - m(X) \mid X}}
-&& \text{(a function of } X \text{ factors out, with } g(X) = m(X) - \mean \text{)} \\
-&= \E{\sb{m(X) - \mean} \cd \sb{\E{Y \mid X} - \E{m(X) \mid X}}}
-&& \text{(linearity of conditional expectation)} \\
-&= \E{\sb{m(X) - \mean} \cd \sb{\E{Y \mid X} - m(X)}}
-&& \text{(} \E{g(X) \mid X} = g(X) \text{, with } g = m \text{)} \\
-&= \E{\sb{m(X) - \mean} \cd 0}
-&& \text{(} \E{Y \mid X} = m(X) \text{)} \\
-&= 0
-&& \text{(expectation of a constant)}
-\ea
-$$
-
-Substituting the three terms:
-
-$$
-\ba
-\Var{Y}
-&= \E{\Var{Y \mid X}} + \Var{\E{Y \mid X}} + 2 \cd 0
-&& \text{(substitute the three terms)} \\
-&= \E{\Var{Y \mid X}} + \Var{\E{Y \mid X}}
-&& \text{(simplify)}
-\ea
-$$
+$$ {#eq-total-variance-sum}
 
 :::

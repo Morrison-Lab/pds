@@ -1,0 +1,47 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome, h is any function of them, and S is a set of values of X -->
+:::{#cor-lie-function}
+#### The law of iterated expectations holds for a function of $X$ and $Y$
+
+Let $X$ and $Y$ be [jointly distributed random variables](#def-jointly-distributed).
+Each is [discrete](#def-discrete-rv) or [continuous](#def-continuous-rv).
+Let $\pf{X=x,\, Y=y}$ be their [joint PMF](#def-joint-pmf), [joint density](#def-joint-pdf), or [joint density-mass function](#def-joint-density-mass).
+Let $h$ be a [measurable function](@mds:def-measurable-function) of $X$ and $Y$,
+where the [mean](#def-expectation) of $\abs{h(X, Y)}$ is less than infinity.
+Then the mean of the [conditional expectation of $h(X, Y)$ given $X$](#def-cond-expectation-general) is the mean of $h(X, Y)$:
+
+$$
+\E{\condE{h(X, Y)}{X}} = \E{h(X, Y)}
+$$ {#eq-lie-function}
+
+:::
+
+::: proof
+
+$\pf{X=x,\, Y=y}$ is a [density with respect to a measure](#def-density-measure),
+the [product measure](@mds:def-product-measure) $\measure \otimes \measureb$.
+Its factors are $\measure$ for $X$ and $\measureb$ for $Y$:
+[counting measure](@mds:def-counting-measure) for a [discrete random variable](#def-discrete-rv)
+and [Lebesgue measure](@mds:def-lebesgue-measure) for a [continuous](#def-continuous-rv) one.
+Let $S$ be the [set](@mcs:def-set) of values $x$ where $\pf{X=x}$ is positive and less than infinity.
+The values outside $S$ add nothing to the [integrals](@mds:def-integral) over $x$,
+as in the [proof](@mcs:def-proof) of @thm-lie.
+By @cor-fubini-joint with $\abs{h}$ in place of $h$,
+$\condE{h(X, Y)}{X=x}$ is defined for [almost every](@mds:def-almost-everywhere) $x$ in $S$.
+@thm-cond-distribution-integral writes it as an integral against the [conditional density](#def-cond-density),
+and @cor-fubini-joint gives the last line:
+
+$$
+\ba
+&\E{\condE{h(X, Y)}{X}}
+\\&= \int_{S} \condE{h(X, Y)}{X=x} \cd \pf{X=x}\, d\measure(x)
+&& \text{(LOTUS)}
+\\&= \int_{S} \paren{\int_{\rangef{Y}} h(x, y) \cd \condp{Y=y}{X=x}\, d\measureb(y)} \cd \pf{X=x}\, d\measure(x)
+&& \text{(expand)}
+\\&= \int_{S} \int_{\rangef{Y}} h(x, y) \cd \pf{X=x,\, Y=y}\, d\measureb(y)\, d\measure(x)
+&& \text{(multiply)}
+\\&= \E{h(X, Y)}
+&& \text{(Fubini)}
+\ea
+$$ {#eq-lie-function-proof}
+
+:::

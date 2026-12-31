@@ -43,6 +43,14 @@ reticulate::py_require(c("numpy", "pandas"))
 
 {{< slidebreak >}}
 
+{{< include /pds/_subfiles/_cor-lie-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/_exm-lie-function.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /pds/_subfiles/_exr-fubini-joint-disc-infinite.qmd >}}
 
 {{< slidebreak >}}
