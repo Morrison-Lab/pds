@@ -1,0 +1,165 @@
+:::{#exm-discrete-point-masses-auto}
+#### The number of cylinders as five point masses
+
+Pick one of the models of the Auto data from the [car model](#exm-random-experiment) example [at random](#def-random-choice),
+and let $\Rvar$ be its number of cylinders.
+The [PMF](#def-pmf) of $\Rvar$ gives each number of cylinders its share of the models.
+The code computes these shares:
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import pandas as pd
+
+auto = pd.read_csv("data/auto.csv")
+counts = auto["cylinders"].value_counts()
+weights = counts.sort_index() / len(auto)
+print(weights.round(3).to_string())
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+weights <- auto |>
+  dplyr::count(cylinders) |>
+  dplyr::mutate(weight = n / sum(n))
+weights
+```
+
+:::
+
+```{r}
+#| include: false
+# Both languages agree, and the prose names the five values.
+python_weights <- as.numeric(reticulate::py$weights)
+weight_gap <- abs(weights$weight - python_weights)
+total_gap <- abs(sum(weights$weight) - 1)
+stopifnot(
+  weight_gap < 1e-12,
+  total_gap < 1e-12,
+  weights$cylinders == c(3, 4, 5, 6, 8)
+)
+six <- dplyr::filter(weights, cylinders == 6)
+eight <- dplyr::filter(weights, cylinders == 8)
+models <- nrow(auto)
+large_count <- six$n + eight$n
+```
+
+So the [distribution](#def-distribution) of $\Rvar$ is a [weighted sum](@lads:def-weighted-sum) of the [point masses](#def-point-mass) at $3$, $4$, $5$, $6$, and $8$,
+with these shares as the weights (@fig-discrete-point-masses-auto).
+
+Let $\rvset = \set{6, 7, 8}$,
+so that $\Rvar \in \rvset$
+when the model has six to eight cylinders.
+In @eq-discrete-point-masses,
+only the point masses at $6$ and $8$ have an [indicator](@mds:def-indicator-function) of $1$:
+
+$$
+\ba
+\Pr(\Rvar \in \rvset)
+&= \pdf_{\Rvar}(6) + \pdf_{\Rvar}(8)
+&& \text{(keep)} \\
+&= \tfrac{`{r} six$n`}{`{r} models`} + \tfrac{`{r} eight$n`}{`{r} models`}
+&& \text{(insert)} \\
+&= \tfrac{`{r} large_count`}{`{r} models`}
+&& \text{(add)} \\
+&\approx `{r} round(large_count / models, 2)`
+&& \text{(divide)}
+\ea
+$$ {#eq-discrete-point-masses-auto}
+
+The number $7$ is in $\rvset$ too,
+but no model has seven cylinders,
+so it adds no [probability](#def-probability).
+
+::: {#fig-discrete-point-masses-auto}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: discrete-point-masses-auto-py
+#| code-fold: true
+#| code-summary: "Code: plot the weights of the point masses"
+#| fig-width: 5
+#| fig-height: 3.6
+#| fig-alt: >-
+#|   Five vertical lines with a dot on top, one for each number of cylinders.
+#|   Their heights are 0.01 at 3, 0.51 at 4, 0.01 at 5, 0.21 at 6, and 0.26
+#|   at 8. The lines at 6 and 8 are orange, for the numbers in the set A, and
+#|   the others are blue. There is no line at 7.
+import matplotlib.pyplot as plt
+
+in_set = weights[weights.index >= 6]
+not_in_set = weights[weights.index < 6]
+groups = [
+    ("no", not_in_set, "#0072B2"),
+    ("yes", in_set, "#D55E00"),
+]
+fig, ax = plt.subplots(figsize=(5, 3.6), layout="constrained")
+for name, group, color in groups:
+    lines = ax.vlines(group.index, 0, group, color=color)
+    dots = ax.plot(group.index, group, "o", color=color, label=name)
+label = ax.set_xlabel("number of cylinders")
+label = ax.set_ylabel("weight")
+legend = fig.legend(title="in A", loc="outside lower center", ncols=2)
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: discrete-point-masses-auto-r
+#| code-fold: true
+#| code-summary: "Code: plot the weights of the point masses"
+#| fig-width: 5
+#| fig-height: 3.6
+#| fig-alt: >-
+#|   Five vertical lines with a dot on top, one for each number of cylinders.
+#|   Their heights are 0.01 at 3, 0.51 at 4, 0.01 at 5, 0.21 at 6, and 0.26
+#|   at 8. The lines at 6 and 8 are orange, for the numbers in the set A, and
+#|   the others are blue. There is no line at 7.
+count_label <- "number of cylinders"
+weight_label <- "weight"
+set_label <- "in A"
+set_colors <- c(
+  no = "#0072B2",
+  yes = "#D55E00"
+)
+
+weights |>
+  dplyr::mutate(
+    in_set = dplyr::if_else(cylinders >= 6, "yes", "no")
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = cylinders,
+    y = weight,
+    color = in_set
+  ) +
+  ggplot2::geom_segment(ggplot2::aes(yend = 0)) +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::scale_color_manual(
+    name = set_label,
+    values = set_colors
+  ) +
+  ggplot2::xlab(count_label) +
+  ggplot2::ylab(weight_label) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
+
+The weights of the five [point masses](#def-point-mass) in the [distribution](#def-distribution) of the number of cylinders.
+The [set](@mcs:def-set) $\rvset$ is $\set{6, 7, 8}$.
+
+:::
+
+:::

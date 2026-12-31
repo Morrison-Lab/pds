@@ -1,5 +1,7 @@
 ---
 title: "Point masses"
+resources:
+  - data/auto.csv
 format:
   html: default
   revealjs:
@@ -14,7 +16,13 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-<!-- No slidebreak here: the first slide after the title slide holds the def-point-mass div. -->
+```{r}
+#| include: false
+python_packages <- c("pandas", "matplotlib")
+reticulate::py_require(python_packages)
+```
+
+# One value with certainty {#sec-point-mass-definition}
 
 {{< include pds/_subfiles/point-masses/_def-point-mass.qmd >}}
 
@@ -26,7 +34,7 @@ format:
 
 {{< include pds/_subfiles/point-masses/_exm-narrowing-uniform.qmd >}}
 
-{{< slidebreak >}}
+# Point masses and densities {#sec-point-mass-density}
 
 {{< include pds/_subfiles/point-masses/_thm-point-probability-no-density.qmd >}}
 
@@ -34,7 +42,7 @@ format:
 
 {{< include pds/_subfiles/point-masses/_exm-point-probability-no-density.qmd >}}
 
-{{< slidebreak >}}
+# Discrete distributions {#sec-discrete-point-masses}
 
 {{< include pds/_subfiles/point-masses/_thm-discrete-point-masses.qmd >}}
 
@@ -43,6 +51,10 @@ format:
 {{< include pds/_subfiles/point-masses/_exm-discrete-point-masses.qmd >}}
 
 {{< slidebreak >}}
+
+{{< include pds/_subfiles/point-masses/_exm-discrete-point-masses-auto.qmd >}}
+
+# Densities and integrals at a point mass {#sec-point-mass-integrals}
 
 {{< include pds/_subfiles/point-masses/_rem-point-mass-singularity.qmd >}}
 
