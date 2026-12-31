@@ -1,0 +1,48 @@
+---
+title: "Functions of a random variable"
+resources:
+  - data/auto.csv
+format:
+  html: default
+  revealjs:
+    output-file: transformations-slides.html
+  pdf:
+    output-file: transformations-handout.pdf
+  docx:
+    output-file: transformations.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Increasing and decreasing functions {#sec-density-monotone-function}
+
+{{< include pds/_subfiles/transformations/_exr-density-increasing-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/transformations/_sol-density-increasing-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/transformations/_thm-density-monotone-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/transformations/_exm-density-monotone-function-exp.qmd >}}
+
+# Linear functions {#sec-density-linear-function}
+
+{{< include pds/_subfiles/transformations/_cor-density-linear-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/transformations/_exm-density-linear-function.qmd >}}
+
+# Functions that are not monotone {#sec-density-not-monotone}
+
+{{< include pds/_subfiles/transformations/_exm-density-square.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

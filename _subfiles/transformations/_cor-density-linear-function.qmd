@@ -1,0 +1,26 @@
+::: {#cor-density-linear-function}
+#### Multiplying a random variable by a constant divides its density by the size of the constant
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a random variable, f a density, a and b constants, and y an argument. -->
+
+Let $X$ be a [continuous random variable](#def-continuous-rv) whose values fall in an [open interval](@mcs:def-open-interval),
+with a [density](#def-pdf) $f$ that is [continuous](@mds:def-continuous-on-interval) there and $0$ elsewhere.
+Then for any [constants](@mcs:def-constant) $a \ne 0$ and $b$, a density of $Y \eqdef aX + b$ is:
+
+$$
+f_Y(y) = \frac{1}{\abs{a}} f\paren{\frac{y - b}{a}}
+$$ {#eq-density-linear-function}
+
+:::
+
+::: proof
+
+The [function](@mcs:def-function) $g(x) = ax + b$ is increasing if $a > 0$ and decreasing if $a < 0$.
+Its [inverse function](@mcs:def-inverse-function) is $h(y) = \frac{y - b}{a}$,
+with $h'(y) = \frac{1}{a}$.
+It [maps](@mcs:def-function) the [open interval](@mcs:def-open-interval) onto another one.
+Since the [density](#def-pdf) $f$ is $0$ outside the first,
+@eq-density-linear-function gives $0$ outside the second.
+Substitute both into @thm-density-monotone-function.
+
+:::

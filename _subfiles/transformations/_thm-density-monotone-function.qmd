@@ -1,0 +1,106 @@
+::: {#thm-density-monotone-function}
+#### The density of an increasing or decreasing function of a random variable includes the derivative of the inverse function
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are the two random variables, I and J the intervals they fall in, f a density, g a function, h its inverse, x and y their arguments, and c and d the ends of an interval. -->
+
+Let $X$ be a [continuous random variable](#def-continuous-rv)
+whose values fall in an [open interval](@mcs:def-open-interval) $I$,
+which may be [unbounded](@mcs:def-unbounded-interval).
+Let $X$ have a [density](#def-pdf) $f$ that is [continuous on](@mds:def-continuous-on-interval) $I$.
+Let $g$ [map](@mcs:def-function) $I$ onto another [open interval](@mcs:def-open-interval) $J$.
+Let $g$ be either increasing (a larger number $x_2 > x_1$ gives a larger value $g(x_2) > g(x_1)$)
+or decreasing (a larger number $x_2 > x_1$ gives a smaller value $g(x_2) < g(x_1)$).
+If the [inverse function](@mcs:def-inverse-function) $h : J \to I$ of $g$ has a [derivative](@mds:def-derivative) $h'$ that is continuous on $J$,
+then $Y \eqdef g(X)$ has the density [@billingsley1995probability, {Equation 20.16}]:
+
+$$
+f_Y(y) = \begin{cases}
+f(h(y)) \, \abs{h'(y)}, & y \in J \\
+0, & \text{otherwise}
+\end{cases}
+$$ {#eq-density-monotone-function}
+
+:::
+
+::: proof
+
+Let $\cdf$ be the [CDF](#def-cdf) of $X$,
+and take any two numbers $c < d$ in $J$.
+Since $f$ is [continuous on](@mds:def-continuous-on-interval) $I$,
+@thm-cdf-derivative-is-density gives $\cdf' = f$ there.
+So by the [chain rule](@mds:thm-chain-rule):
+
+$$
+\deriv{y} \cdff{h(y)} = f(h(y)) \, h'(y)
+$$ {#eq-density-monotone-function-chain}
+
+- **Increasing $g$.**
+  Then $h$ is increasing too,
+  so $h'(y) \ge 0$:
+
+  $$
+  \ba
+  \Prf{Y \in (c, d]}
+  &= \Prf{X \in (h(c), h(d)]}
+  && \text{(} h \text{ is increasing)} \\
+  &= \cdff{h(d)} - \cdff{h(c)}
+  && \text{(additivity)} \\
+  &= \int_c^d f(h(y)) \, h'(y) \, dy
+  && \text{(fundamental theorem of calculus)} \\
+  &= \int_c^d f(h(y)) \, \abs{h'(y)} \, dy
+  && \text{(} h'(y) \ge 0 \text{)}
+  \ea
+  $$ {#eq-density-monotone-function-increasing}
+
+- **Decreasing $g$.**
+  Then $h$ is decreasing too,
+  so $h'(y) \le 0$:
+
+  $$
+  \ba
+  \Prf{Y \in [c, d)}
+  &= \Prf{X \in (h(d), h(c)]}
+  && \text{(} h \text{ is decreasing)} \\
+  &= \cdff{h(c)} - \cdff{h(d)}
+  && \text{(additivity)} \\
+  &= -\int_c^d f(h(y)) \, h'(y) \, dy
+  && \text{(fundamental theorem of calculus)} \\
+  &= \int_c^d f(h(y)) \, \abs{h'(y)} \, dy
+  && \text{(} h'(y) \le 0 \text{)}
+  \ea
+  $$ {#eq-density-monotone-function-decreasing}
+
+A single number has [probability](#def-probability) $0$ under $X$, by @thm-zero-point-prob,
+so it has probability $0$ under $Y$ too.
+Whether the ends $c$ and $d$ are included therefore does not matter,
+and in both cases:
+
+$$
+\Prf{Y \in \sb{c, d}} = \int_c^d f_Y(y) \, dy
+$$ {#eq-density-monotone-function-interval}
+
+Now let $[a, b]$ be any [interval](@mcs:def-interval) that reaches or passes an end of $J$ and overlaps $J$.
+The part of $[a, b]$ inside $J$ is the [union](@mcs:def-union) of growing intervals $\sb{c_n, d_n}$ inside $J$.
+As $n$ grows,
+the part of $J \cap [a, b]$ that $\sb{c_n, d_n}$ leaves out shrinks to nothing,
+so @thm-continuity-probability gives the first line,
+and $f_Y$ is $0$ outside $J$:
+
+$$
+\ba
+\Prf{Y \in \sb{a, b}}
+&= \lim_{n \to \infty} \Prf{Y \in \sb{c_n, d_n}}
+&& \text{(continuity of probability)} \\
+&= \lim_{n \to \infty} \int_{c_n}^{d_n} f_Y(y) \, dy
+&& \text{(the case inside } J \text{)} \\
+&= \int_a^b f_Y(y) \, dy
+&& \text{(monotone convergence, since } f_Y \ge 0 \text{)}
+\ea
+$$ {#eq-density-monotone-function-ends}
+
+If $[a, b]$ does not overlap $J$,
+both sides are $0$.
+So $f_Y$ gives the probability of every interval,
+as @def-pdf requires.
+
+:::

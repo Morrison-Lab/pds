@@ -16,7 +16,7 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
   dropdowns:
 
   - Foundations: `notation.qmd`, `probability-basics.qmd`,
-    `random-variables.qmd`, `cumulative-distributions.qmd`,
+    `random-variables.qmd`, `cumulative-distributions.qmd`, `transformations.qmd`,
     `absolute-continuity.qmd`, `joint-conditional.qmd`, `survival-hazard.qmd`,
     `independence.qmd`
   - Expectation: `expectation.qmd`, `conditional-expectation.qmd`,

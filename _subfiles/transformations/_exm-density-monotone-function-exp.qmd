@@ -1,0 +1,95 @@
+::: {#exm-density-monotone-function-exp}
+#### If the log of a car's fuel economy is Gaussian, then the fuel economy has a skewed density
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are the two random variables, f a density, g a function, h its inverse, and x and y their arguments. -->
+
+Model the natural log $X$ of a car's fuel economy in the Auto data with a [Gaussian distribution](#def-normal) $\ndist{\mean, \ss}$,
+and let $f$ be its [density](#def-pdf).
+The fuel economy itself is $Y = \ef{X}$, in miles per gallon.
+Here $g(x) = \ef{x}$ is increasing and [maps](@mcs:def-function) all the [real numbers](@mcs:def-real-numbers) onto $(0, \infty)$.
+Its [inverse function](@mcs:def-inverse-function) is $h(y) = \logf{y}$, with $h'(y) = \frac{1}{y}$.
+Then @thm-density-monotone-function gives the density of $Y$ for $y > 0$:
+
+$$
+\ba
+f_Y(y)
+&= f(\logf{y}) \, \abs{\frac{1}{y}}
+&& \text{(substitute } h \text{ and } h' \text{)} \\
+&= \frac{1}{y} \cd \frac{1}{\sdpar\sqrt{2\pi}} \ef{-\frac{(\logf{y} - \mean)^2}{2\ss}}
+&& \text{(Gaussian density, } y > 0 \text{)}
+\ea
+$$ {#eq-density-monotone-function-exp}
+
+```{r}
+#| label: fig-density-monotone-function-exp
+#| fig-cap: >-
+#|   Histogram of fuel economy in the Auto data, with the density from the
+#|   Gaussian model of its natural log. The dashed line is at the exponential
+#|   of the mean log
+#| fig-alt: >-
+#|   A histogram of miles per gallon from about 9 to 47, with its
+#|   tallest bars near 14 and 19 and a long right tail. A smooth curve
+#|   follows it, peaks near 20, and falls slowly to the right. A dashed
+#|   vertical line near 22 is to the right of the peak.
+#| code-fold: true
+
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+log_economy <- log(auto$mpg)
+log_mean <- mean(log_economy)
+log_sd <- sd(log_economy)
+mean_log_economy <- exp(log_mean)
+
+economy_density <-
+  tibble::tibble(economy = 50:500 / 10) |>
+  dplyr::mutate(
+    log_value = log(economy),
+    density = dnorm(log_value, log_mean, log_sd) / economy
+  )
+
+x_label <- "Fuel economy (miles per gallon)"
+density_label <- "Density"
+
+economy_plot <-
+  auto |>
+  ggplot2::ggplot() +
+  ggplot2::geom_histogram(
+    ggplot2::aes(
+      x = mpg,
+      y = ggplot2::after_stat(density)
+    ),
+    binwidth = 2.5,
+    boundary = 0,
+    fill = "grey75",
+    colour = "white"
+  ) +
+  ggplot2::geom_line(
+    data = economy_density,
+    ggplot2::aes(
+      x = economy,
+      y = density
+    )
+  ) +
+  ggplot2::geom_vline(
+    xintercept = mean_log_economy,
+    linetype = "dashed"
+  ) +
+  ggplot2::expand_limits(x = 0) +
+  ggplot2::labs(
+    x = x_label,
+    y = density_label
+  )
+
+print(economy_plot)
+```
+
+@fig-density-monotone-function-exp draws this density,
+with $\mean$ and $\sdpar$ estimated from the logs in the data.
+The density of $X$ is highest at $\mean$,
+but the figure shows that the density of $Y$ is not highest at $\ef{\mean}$, the dashed line.
+The factor $\frac{1}{y}$ in @eq-density-monotone-function-exp moves the peak to the left.
+The bin width is 2.5 miles per gallon
+because it puts about 25 cars in the average bin:
+narrower bins make the outline jagged,
+and wider bins hide the long right tail.
+
+:::
