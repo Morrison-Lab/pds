@@ -11,17 +11,17 @@ stopifnot(
   smallest_mean_masses[1] > smallest_mean_masses[-1],
   which(near_tallest) == c(20, 21)
 )
-mass_at_0 <- smallest_mean_masses[1]
-mass_at_20 <- largest_mean_masses[21]
+mass_at_zero <- smallest_mean_masses[1]
+mass_at_twenty <- largest_mean_masses[21]
 first_two_masses <- sum(smallest_mean_masses[1:2])
 best_two_masses <- sum(largest_mean_masses[20:21])
 ```
 
 @fig-pois-pmf draws the [mass function](#def-pmf) of the [Poisson distribution](#def-poisson) for six [means](#def-expectation).
 
-- **Mean $0.5$:** the most likely count is 0, with [probability](#def-probability) about `r round(mass_at_0, 2)`.
+- **Mean $0.5$:** the most likely count is 0, with [probability](#def-probability) about `r round(mass_at_zero, 2)`.
   The counts 0 and 1 together have probability about `r round(first_two_masses, 2)`.
-- **Mean $20$:** the most likely counts are 19 and 20, each with probability about `r round(mass_at_20, 2)`.
+- **Mean $20$:** the most likely counts are 19 and 20, each with probability about `r round(mass_at_twenty, 2)`.
   Those two counts together have probability only about `r round(best_two_masses, 2)`,
   and many other counts share the rest.
 

@@ -4,7 +4,7 @@
 ```{r}
 #| include: false
 listed_means <- c(2, 5, 10)
-cumulative_at_5 <- ppois(5, lambda = listed_means)
+cumulative_at_five <- ppois(5, lambda = listed_means)
 drawn_means <- c(0.5, 1, 2, 5, 10, 20)
 # 1 - CDF keeps its digits where the CDF rounds to 1.
 tail_rises <- tibble::tibble(count = 0:30) |>
@@ -25,9 +25,9 @@ stopifnot(tail_rises$rise > 0)
 The dashed line in each panel marks the count 5.
 The [probability](#def-probability) of a count of at most 5 is about:
 
-- `r format(cumulative_at_5[1], digits = 2)` for the mean $2$,
-- `r format(cumulative_at_5[2], digits = 2)` for the mean $5$, and
-- `r format(cumulative_at_5[3], digits = 1)` for the mean $10$.
+- `r format(cumulative_at_five[1], digits = 2)` for the mean $2$,
+- `r format(cumulative_at_five[2], digits = 2)` for the mean $5$, and
+- `r format(cumulative_at_five[3], digits = 1)` for the mean $10$.
 
 At every count in the figure, a larger mean gives a lower CDF. <!-- check-term-links: allow: "lower" is the ordinary word here -->
 
