@@ -1,5 +1,7 @@
+<!-- check-literal-math-letters: ignore-file: t and u are times, as in the definition of the survival function -->
+
 $$
-f(t)
+\pdf(t)
 \xleftarrow[\surv(t)\haz(t)]{-\surv'(t)}
 \surv(t)
 \xleftarrow[]{\expf{-\cuhaz(t)}}
@@ -8,11 +10,11 @@ f(t)
 \haz(t)
 \xleftarrow[]{\expf{\loghaz(t)}}
 \loghaz(t)
-$$
+$$ {#eq-survival-conversions-left}
 
 $$
-f(t)
-\xrightarrow[\int_{u=t}^\infty f(u)\,du]{f(t)/\haz(t)}
+\pdf(t)
+\xrightarrow[\int_{u=t}^\infty \pdf(u)\,du]{\pdf(t)/\haz(t)}
 \surv(t)
 \xrightarrow[-\logf{\surv(t)}]{}
 \cuhaz(t)
@@ -20,4 +22,4 @@ f(t)
 \haz(t)
 \xrightarrow[\logf{\haz(t)}]{}
 \loghaz(t)
-$$
+$$ {#eq-survival-conversions-right}

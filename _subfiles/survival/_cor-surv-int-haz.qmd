@@ -1,13 +1,18 @@
 :::{#cor-surv-int-haz}
-#### Survival function from the cumulative hazard
+#### The survival function is the exponential of minus the cumulative hazard
+<!-- check-literal-math-letters: ignore-file: T is a time, and t and u are values of it, as in the definition of the survival function -->
 
-If $T$ is a continuous random variable
-whose density $f$ is continuous at all but finitely many points,
-then for every $t$ with $\surv(t) > 0$:
+Let $T$ be a [continuous random variable](#def-continuous-rv)
+whose [density](#def-pdf) $\pdf$ is [continuous at](@mds:def-continuous)
+all but [finitely many](@mcs:def-finite-set) values,
+and let $t$ be a value at which its [survival function](#def-surv-fn) $\surv$ is positive.
+The [cumulative hazard](#def-cuhaz) at $t$ is minus the [logarithm](@mds:def-natural-log)
+of the survival function:
 
-$$\cuhaz(t) = -\logf{\surv(t)}$$
+$$\cuhaz(t) = -\logf{\surv(t)}$$ {#eq-cuhaz-log-surv}
 
-and therefore:
+The survival function at $t$ is
+the [exponential](@mds:def-exponential-function) of minus the cumulative hazard:
 
 $$\surv(t) = \expf{-\cuhaz(t)}$$ {#eq-surv-int-haz}
 
@@ -15,9 +20,10 @@ $$\surv(t) = \expf{-\cuhaz(t)}$$ {#eq-surv-int-haz}
 
 ::: proof
 
-Since $\surv(t) = 1 - F(t)$ (@thm-survival-expressions-1)
-and $F$ has derivative $f$ wherever $f$ is continuous (@thm-cdf-derivative-is-density),
-$\surv$ has derivative $-f$ at those points.
+@thm-survival-expressions-1 gives the [survival function](#def-surv-fn) as $1 - \cdf$,
+where $\cdf$ is the [CDF](#def-cdf) of $T$,
+and @thm-cdf-derivative-is-density gives $\cdf$ the [derivative](@mds:def-derivative) $\pdf$ wherever $\pdf$ is [continuous](@mds:def-continuous).
+So $\surv$ has derivative $-\pdf$ wherever $\pdf$ is continuous.
 At each such $u$ with $\surv(u) > 0$:
 
 $$
@@ -25,14 +31,14 @@ $$
 \frac{d}{du}\paren{-\logf{\surv(u)}}
 &= -\frac{1}{\surv(u)} \cd \frac{d}{du}\surv(u)
 && \text{(chain rule)} \\
-&= -\frac{1}{\surv(u)} \cd \paren{-f(u)}
-&& \text{(} \surv' = -f \text{)} \\
-&= \frac{f(u)}{\surv(u)}
+&= -\frac{1}{\surv(u)} \cd \paren{-\pdf(u)}
+&& \text{(} \surv' = -\pdf \text{)} \\
+&= \frac{\pdf(u)}{\surv(u)}
 && \text{(simplify)} \\
 &= \haz(u)
 && \text{(hazard equals density over survival)}
 \ea
-$$
+$$ {#eq-prf-surv-int-haz-derivative}
 
 The function $-\logf{\surv(u)}$ is continuous,
 because $\surv$ is continuous for a continuous $T$,
@@ -54,7 +60,7 @@ $$
 &= -\logf{\surv(t)}
 && \text{(simplify)}
 \ea
-$$
+$$ {#eq-prf-surv-int-haz-integral}
 
 Exponentiating both sides of $-\cuhaz(t) = \logf{\surv(t)}$
 gives @eq-surv-int-haz.

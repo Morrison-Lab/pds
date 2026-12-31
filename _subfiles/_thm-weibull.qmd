@@ -1,52 +1,52 @@
 :::{#thm-weibull}
-#### Weibull density and hazard
+#### The Weibull hazard is a multiple of a power of time
+<!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the Weibull distribution -->
 
-If $T$ has the Weibull distribution with shape $\shape$ and rate $\rate$, then for $t > 0$:
+Let $T$ have the [Weibull distribution](#def-weibull) with shape $\shape$ and rate $\rate$. <!-- check-term-links: allow: the Weibull rate is a parameter, not an event rate -->
+At every time $t > 0$,
+the [hazard](#def-hazard) of $T$ is $\shape\rate$ times the [power](@mds:def-power) $t^{\shape-1}$,
+and the [density](#def-pdf) of $T$ is the hazard times the [survival function](#def-surv-fn):
 
 $$
-\begin{aligned}
-f(t) &= \shape\rate t^{\shape-1}\text{e}^{-\rate t^\shape}\\
-\h(t) &= \shape\rate t^{\shape-1}
-\end{aligned}
-$$
+\ba
+\pdf(t) &= \shape\rate t^{\shape-1}\ef{-\rate t^\shape} \\
+\haz(t) &= \shape\rate t^{\shape-1}
+\ea
+$$ {#eq-weibull-density-hazard}
 
 :::
 
 ::: proof
 
-The CDF of $T$ is $F(t) = 1 - \surv(t)$
-([survival function and CDF](survival-hazard.qmd#thm-survival-expressions-1)),
-which is $0$ for $t < 0$ and $1 - \text{e}^{-\rate t^\shape}$ for $t \ge 0$.
-This $F$ is continuous everywhere,
+@thm-survival-expressions-1 gives the [CDF](#def-cdf) of $T$ as $\cdff{t} = 1 - \surv(t)$,
+which is $0$ for $t < 0$ and $1 - \ef{-\rate t^\shape}$ for $t \ge 0$.
+This $\cdf$ is [continuous](@mds:def-continuous) everywhere,
 with a continuous derivative everywhere except possibly $t = 0$,
-so
-
-$$
-\begin{aligned}
-f &= F' \\
-&= -\surv'
-\end{aligned}
-$$
-
-is a density of $T$
-([a piecewise-smooth CDF has its derivative as a density](cumulative-distributions.qmd#thm-cdf-derivative-density)).
-This density is continuous at every $t > 0$,
-so there the hazard is $f(t)/\surv(t)$
-([hazard equals density over survival](survival-hazard.qmd#thm-hazard-dens-surv)):
+so [its derivative is a density](#thm-cdf-derivative-density) of $T$:
 
 $$
 \ba
-f(t)
-&= -\frac{d}{dt}\text{e}^{-\rate t^\shape}
-&& (f = -\surv') \\
-&= \shape\rate t^{\shape-1}\text{e}^{-\rate t^\shape}
-&& (\text{chain rule}) \\
-\h(t)
-&= \frac{\shape\rate t^{\shape-1}\text{e}^{-\rate t^\shape}}{\text{e}^{-\rate t^\shape}}
-&& (\text{hazard is density over survival}) \\
-&= \shape\rate t^{\shape-1}
-&& (\text{cancel})
+\pdf &= \cdf' \\
+&= -\surv'
 \ea
+$$ {#eq-prf-weibull-derivative}
+
+This density is continuous at every $t > 0$,
+so @thm-hazard-dens-surv gives the [hazard](#def-hazard) there:
+
 $$
+\ba
+\pdf(t)
+&= -\frac{d}{dt}\ef{-\rate t^\shape}
+&& \text{(} \pdf = -\surv' \text{)} \\
+&= \shape\rate t^{\shape-1}\ef{-\rate t^\shape}
+&& \text{(chain rule)} \\
+\haz(t)
+&= \frac{\shape\rate t^{\shape-1}\ef{-\rate t^\shape}}{\ef{-\rate t^\shape}}
+&& \text{(hazard is density over survival)} \\
+&= \shape\rate t^{\shape-1}
+&& \text{(cancel)}
+\ea
+$$ {#eq-prf-weibull-density-hazard}
 
 :::

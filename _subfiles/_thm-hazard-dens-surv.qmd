@@ -1,11 +1,13 @@
 :::{#thm-hazard-dens-surv}
-#### Hazard equals density over survival
+#### The hazard equals the density over the survival function
+<!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the survival function -->
 
-If $T$ is a continuous random variable with [density](random-variables.qmd#def-pdf) $f(t)$
-and [survival function](#def-surv-fn) $\surv(t)$,
-then for every $t$ with $\surv(t) > 0$ at which $f$ is continuous:
+Let $T$ be a [continuous random variable](#def-continuous-rv)
+with [density](#def-pdf) $\pdf$ and [survival function](#def-surv-fn) $\surv$.
+Let $t$ be a value at which $\pdf$ is [continuous](@mds:def-continuous) and $\surv$ is positive.
+The [hazard](#def-hazard) at $t$ equals the density divided by the survival function:
 
-$$\haz(t) = \frac{f(t)}{\surv(t)}$$
+$$\haz(t) = \frac{\pdf(t)}{\surv(t)}$$ {#eq-hazard-dens-surv}
 
 :::
 
@@ -26,8 +28,12 @@ $$
 $$
 
 which is positive.
-Third, because $f$ is continuous at $t$,
-@thm-density-limit gives $f(t)$ as the limit of $\Pr(t \le T < t + \change) / \change$.
+Third, $\pdf$ is [continuous at](@mds:def-continuous) $t$,
+so [the density there is a limit of interval probabilities](#thm-density-limit):
+
+$$\pdf(t) = \lim_{\change \downarrow 0} \frac{\Pr(T \in [t, t + \change))}{\change}$$ {#eq-prf-hazard-density-limit}
+
+Then:
 
 $$
 \ba
@@ -40,11 +46,11 @@ $$
 && \text{(subset property)} \\
 &= \frac{1}{\Pr(T \ge t)} \cd \lim_{\change \downarrow 0} \frac{\Pr(t \le T < t + \change)}{\change}
 && \text{(} \Pr(T \ge t) \text{ does not depend on } \change \text{)} \\
-&= \frac{f(t)}{\Pr(T \ge t)}
-&& \text{(density as a limit; } f \text{ is continuous at } t \text{)} \\
-&= \frac{f(t)}{\surv(t)}
+&= \frac{\pdf(t)}{\Pr(T \ge t)}
+&& \text{(density as a limit; } \pdf \text{ is continuous at } t \text{)} \\
+&= \frac{\pdf(t)}{\surv(t)}
 && \text{(} \Pr(T = t) = 0 \text{ for continuous } T \text{)}
 \ea
-$$
+$$ {#eq-prf-hazard-dens-surv}
 
 :::
