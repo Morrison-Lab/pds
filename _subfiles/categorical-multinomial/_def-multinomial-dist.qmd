@@ -17,6 +17,7 @@ $$ {#eq-def-multinomial-dist}
 
 Here $0^0$ is $1$.
 
-See also @blitzstein2019introduction [chap. 7].
+See also @blitzstein2019introduction [chap. 7]
+and @wikipedia_multinomial_distribution.
 
 :::

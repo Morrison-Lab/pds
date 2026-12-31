@@ -12,6 +12,7 @@ $$
 \Prf{C = k} = \prob_k, \quad k \in \set{1, \dots, K}
 $$ {#eq-def-categorical-dist}
 
-See also @murphy2012mlpp [chap. 2].
+See also @murphy2012mlpp [chap. 2]
+and @wikipedia_categorical_distribution.
 
 :::
