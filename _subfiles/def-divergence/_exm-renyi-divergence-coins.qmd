@@ -1,7 +1,7 @@
 ::: {#exm-renyi-divergence-coins}
 #### Rényi divergences of two coins
 
-<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and alpha is the order -->
+<!-- check-literal-math-letters: ignore-file: X is the side that a coin lands on, p and q are any two mass functions, alpha is the order, and u is any positive number -->
 
 Take the fair coin $p = (\tfrac{1}{2}, \tfrac{1}{2})$ and the biased coin $q = (\tfrac{9}{10}, \tfrac{1}{10})$ of @exm-divergence-kl.
 With [logarithms](@mds:def-logarithm) to [base](@mds:def-power-base) 2,
@@ -10,8 +10,12 @@ the [Rényi divergence](#def-renyi-divergence) of order $2$ is:
 $$
 \ba
 \renyidivf{2}{p}{q}
-&= \frac{1}{2 - 1} \log_2 \paren{\frac{(1/2)^2}{9/10} + \frac{(1/2)^2}{1/10}}
+&= \frac{1}{2 - 1} \log_2 \Expfc{X \sim p}{\frac{p(X)}{q(X)}}
 && \text{(@def-renyi-divergence)} \\
+&= \log_2 \Expfc{X \sim p}{\frac{p(X)}{q(X)}}
+&& \text{(} 2 - 1 = 1 \text{)} \\
+&= \log_2 \paren{\frac{1}{2} \cd \frac{1/2}{9/10} + \frac{1}{2} \cd \frac{1/2}{1/10}}
+&& \text{(} p \text{ gives each side } 1/2 \text{)} \\
 &= \log_2 \frac{25}{9}
 && \text{(add the fractions)} \\
 &\approx 1.474
@@ -24,10 +28,14 @@ The Rényi divergence of order $\tfrac{1}{2}$ is:
 $$
 \ba
 \renyidivf{1/2}{p}{q}
-&= \frac{1}{1/2 - 1} \log_2 \paren{\sqrt{\frac{1}{2} \cd \frac{9}{10}} + \sqrt{\frac{1}{2} \cd \frac{1}{10}}}
+&= \frac{1}{1/2 - 1} \log_2 \Expfc{X \sim p}{\paren{\frac{p(X)}{q(X)}}^{-1/2}}
 && \text{(@def-renyi-divergence)} \\
-&= -2 \log_2 \paren{\sqrt{0.45} + \sqrt{0.05}}
-&& \text{(multiply)} \\
+&= -2 \log_2 \Expfc{X \sim p}{\paren{\frac{p(X)}{q(X)}}^{-1/2}}
+&& \text{(} 1/2 - 1 = -1/2 \text{)} \\
+&= -2 \log_2 \Expfc{X \sim p}{\sqrt{\frac{q(X)}{p(X)}}}
+&& \text{(} u^{-1/2} = \sqrt{1/u} \text{)} \\
+&= -2 \log_2 \paren{\frac{1}{2} \sqrt{\frac{9/10}{1/2}} + \frac{1}{2} \sqrt{\frac{1/10}{1/2}}}
+&& \text{(} p \text{ gives each side } 1/2 \text{)} \\
 &\approx 0.322
 && \text{(evaluate)}
 \ea

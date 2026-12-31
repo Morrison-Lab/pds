@@ -1,0 +1,26 @@
+::: {#exm-renyi-divergence-three-outcomes}
+#### Rényi divergence of two mass functions on three outcomes
+
+<!-- no-figure: the example computes one number -->
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions -->
+
+Let $p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})$ and $q = (\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{1}{4})$,
+the [mass functions](#def-pmf) of @exr-cross-entropy-numeric-definition.
+With [logarithms](@mds:def-logarithm) to [base](@mds:def-power-base) 2,
+the [Rényi divergence](#def-renyi-divergence) of order $2$ is:
+
+$$
+\ba
+\renyidivf{2}{p}{q}
+&= \frac{1}{2 - 1} \log_2 \paren{\frac{(1/2)^2}{1/4} + \frac{(1/4)^2}{1/2} + \frac{(1/4)^2}{1/4}}
+&& \text{(@thm-renyi-divergence-discrete)} \\
+&= \log_2 \paren{1 + \frac{1}{8} + \frac{1}{4}}
+&& \text{(simplify each fraction)} \\
+&= \log_2 \frac{11}{8}
+&& \text{(add)} \\
+&\approx 0.459
+&& \text{(evaluate)}
+\ea
+$$ {#eq-renyi-divergence-three-outcomes}
+
+:::

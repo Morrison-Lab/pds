@@ -1,0 +1,40 @@
+::: {#thm-renyi-divergence-discrete}
+#### The Rényi divergence of two mass functions is a multiple of the logarithm of a sum of products of powers
+
+<!-- check-literal-math-letters: ignore-file: X is any random variable, p and q are any two mass functions, and alpha is the order -->
+
+Let $\alpha$ be a positive number other than $1$.
+Let $p$ and $q$ be [probability mass functions](#def-pmf) on $\set{1, \ldots, K}$,
+whose values $p_k = p(k)$ and $q_k = q(k)$ are all positive.
+The [Rényi divergence](#def-renyi-divergence) of order $\alpha$ of $q$ from $p$
+is $1 / (\alpha - 1)$ times the [logarithm](@mds:def-logarithm) of a [sum](@mds:def-summation),
+and each term of the sum is $p_k$ to the [power](@mds:def-power) $\alpha$ times $q_k$ to the power $1 - \alpha$:
+
+$$
+\renyidivf{\alpha}{p}{q} = \frac{1}{\alpha - 1} \log \sumto{k}{K} p_k^{\alpha} \, q_k^{1 - \alpha}
+$$ {#eq-renyi-divergence-discrete}
+
+:::
+
+::: proof
+
+Let $X$ be a [random variable](#def-random-variable) with [mass function](#def-pmf) $p$.
+The [law of the unconscious statistician](#thm-lotus) (LOTUS) gives the [expectation](#def-expectation) in the [definition of the Rényi divergence](#def-renyi-divergence):
+
+$$
+\ba
+\Expfc{X \sim p}{\paren{\frac{p(X)}{q(X)}}^{\alpha - 1}}
+&= \sumto{k}{K} p_k \paren{\frac{p_k}{q_k}}^{\alpha - 1}
+&& \text{(LOTUS)} \\
+&= \sumto{k}{K} p_k \, p_k^{\alpha - 1} \, q_k^{-(\alpha - 1)}
+&& \text{(power of a ratio)} \\
+&= \sumto{k}{K} p_k^{\alpha} \, q_k^{-(\alpha - 1)}
+&& \text{(add the exponents of } p_k \text{)} \\
+&= \sumto{k}{K} p_k^{\alpha} \, q_k^{1 - \alpha}
+&& \text{(} -(\alpha - 1) = 1 - \alpha \text{)}
+\ea
+$$ {#eq-renyi-divergence-discrete-expectation}
+
+Writing this [sum](@mds:def-summation) in place of the expectation in @eq-renyi-divergence gives @eq-renyi-divergence-discrete.
+
+:::
