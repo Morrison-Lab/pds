@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:55:30 (PST)
+Last modified: 2026-12-31 15:34:28 (PST)
 
 # 1 Defining expectation
 
@@ -59,7 +59,9 @@ Last modified: 2026-12-31 14:55:30 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (The expectation is the integral of** $x$ times a density) Let $X$ be a [random variable](random-variables.llms.md#def-random-variable), and let $f_X$ be a [density](random-variables.llms.md#def-density-measure) of the [distribution](random-variables.llms.md#def-distribution) of $X$ with respect to a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ on $\mathbb{R}$. Then the [expectation of](#def-expectation) $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $x$ times the density, against $\mu$, and one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the other does:
+> **Theorem 1 (The expectation is the integral of** $x$ times a density)
+>
+> Let $X$ be a [random variable](random-variables.llms.md#def-random-variable), and let $f_X$ be a [density](random-variables.llms.md#def-density-measure) of the [distribution](random-variables.llms.md#def-distribution) of $X$ with respect to a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ on $\mathbb{R}$. Then the [expectation of](#def-expectation) $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $x$ times the density, against $\mu$, and one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the other does:
 >
 > $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \int_{\mathbb{R}} x \, f_X(x) \, d\mu(x)
 > \tag{4}$$
@@ -466,13 +468,17 @@ Last modified: 2026-12-31 14:55:30 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (Law of the Unconscious Statistician (LOTUS))** **[Discrete](random-variables.llms.md#def-discrete-rv) case.** For any [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ of a *discrete* [random variable](random-variables.llms.md#def-random-variable) $X$ [\[6\]](#ref-wikipedia_law_of_the_unconscious_statistician):
+> **Theorem 3 (Law of the Unconscious Statistician (LOTUS))**
 >
-> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x)$$
+> The [expectation of](#def-expectation) a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ of a [random variable](random-variables.llms.md#def-random-variable) $X$ is the total of $g(x)$ over the values $x$ of $X$, each weighted by the [probability](probability-basics.llms.md#def-probability) $\mathbb{P}(X=x)$ or the [density](random-variables.llms.md#def-pdf) $\mathbb{p}(X=x)$.
 >
-> **[Continuous](random-variables.llms.md#def-continuous-rv) case.** For any function $g$ of a *continuous* random variable $X$ with [density](random-variables.llms.md#def-pdf) $\mathbb{p}(X=x)$:
+> **[Discrete](random-variables.llms.md#def-discrete-rv) case.** For any function $g$ of a *discrete* random variable $X$ [\[6\]](#ref-wikipedia_law_of_the_unconscious_statistician):
 >
-> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \int_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{p}(X=x)\, dx$$
+> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x) \tag{17}$$
+>
+> **[Continuous](random-variables.llms.md#def-continuous-rv) case.** For any function $g$ of a *continuous* random variable $X$:
+>
+> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \int_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{p}(X=x)\, dx \tag{18}$$
 
 > **NOTE:**
 >
@@ -487,7 +493,7 @@ Last modified: 2026-12-31 14:55:30 (PST)
 > \\&= \sum_{y \in \mathcal{R}(Y)} \sum_{\substack{x \in \mathcal{R}(X) \\ g(x) = y}} g(x) \cdot\mathbb{P}(X=x) && \text{(} y = g(x) \text{ for every term of the inner sum)}
 > \\&= \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x) && \text{(the groups partition } \mathcal{R}(X) \text{)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{19}$$
 >
 > The last equality regroups a possibly [infinite sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum), which is valid because ${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}}$ is defined only when the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
 >
@@ -500,7 +506,7 @@ Last modified: 2026-12-31 14:55:30 (PST)
 > \\&= \int y \cdot\mathbb{p}(X=h(y)) \cdot h'(y)\,dy && \text{(density of } Y \text{)}
 > \\&= \int g(x) \cdot\mathbb{p}(X=x)\,dx && \text{(substitute } y = g(x) \text{, so } h(y) = x \text{ and } h'(y)\,dy = dx \text{)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{20}$$
 >
 > Each [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) runs over the [range of](random-variables.llms.md#def-range) its variable, and $g$ carries $\mathcal{R}(X)$ onto $\mathcal{R}(Y)$. For a strictly decreasing $g$, the same calculation holds with $\Pr(Y \le y) = \Pr(X \ge h(y))$ and $\mathopen{}\left|h'(y)\right|\mathclose{}$ in place of $h'(y)$.
 
@@ -643,7 +649,7 @@ Last modified: 2026-12-31 14:55:30 (PST)
 > &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + c
 > && \text{(expectation of a discrete random variable)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{21}$$
 >
 > Splitting and exchanging the [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is valid because the sums [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), since $\mathopen{}\left|ax + by + c\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{}\mathopen{}\left|x\right|\mathclose{} + \mathopen{}\left|b\right|\mathclose{}\mathopen{}\left|y\right|\mathclose{} + \mathopen{}\left|c\right|\mathclose{}$ and ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ and ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ are defined.
 >
@@ -698,7 +704,7 @@ Last modified: 2026-12-31 14:55:30 (PST)
 > &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c
 > && \text{(simplify)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{22}$$
 >
 > Splitting the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) is valid because both pieces [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable): the first because ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is defined, and the second because its [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is a non-negative density.
 
@@ -846,7 +852,7 @@ Last modified: 2026-12-31 14:55:30 (PST)
 > &= 1
 > && \text{(1 is positive)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{23}$$
 >
 > The [expectation of](#def-expectation) the absolute value is:
 >
@@ -859,7 +865,7 @@ Last modified: 2026-12-31 14:55:30 (PST)
 > &= 2
 > && \text{(add)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{24}$$
 >
 > The second is larger, because the loss is subtracted from the win in ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ and added to it in ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$.
 
@@ -870,7 +876,7 @@ Last modified: 2026-12-31 14:55:30 (PST)
 > Let $Z$ be a [random variable](random-variables.llms.md#def-random-variable) whose [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) has a mean ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$ that is less than $\infty$. The absolute value of the [expectation of](#def-expectation) $Z$ is at most the expectation of its absolute value:
 >
 > $$\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{} \le {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}
-> \tag{23}$$
+> \tag{25}$$
 
 > **NOTE:**
 >
@@ -880,7 +886,7 @@ Last modified: 2026-12-31 14:55:30 (PST)
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{} - Z\right]\mathclose{}} \ge 0 \\
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{} + Z\right]\mathclose{}} \ge 0
 > \end{aligned}
-> \tag{24}$$
+> \tag{26}$$
 >
 > The first says that ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$. The second says that $-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$. One of ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ and $-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}$, so $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$ too.
 
@@ -897,7 +903,7 @@ Last modified: 2026-12-31 14:55:30 (PST)
 > &= -\tfrac{1}{19}
 > && \text{(add)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{27}$$
 >
 > The bet loses about 5 cents on average, so $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{} = \frac{1}{19}$. But every spin moves exactly 1 dollar, so ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} = 1$. The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the mean is the smaller of the two, as [Theorem 6](#thm-abs-expectation) says. [Figure 1](#fig-abs-expectation) draws both.
 >

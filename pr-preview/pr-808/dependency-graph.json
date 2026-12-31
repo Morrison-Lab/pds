@@ -6431,6 +6431,10 @@
   ],
   [
    "pds/expectation#thm-lotus",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/expectation#thm-lotus",
    "pds/random-variables#def-continuous-rv"
   ],
   [
