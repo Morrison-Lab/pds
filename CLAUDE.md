@@ -29,7 +29,8 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
     `zero-one-loss.qmd`
   - Distributions: `distributions.qmd`, `categorical-multinomial.qmd`,
     `beta-distribution.qmd`, `multivariate-gaussian.qmd`,
-    `gaussian-concentration.qmd`, `matrix-gaussian.qmd`, `limit-theorems.qmd`
+    `gaussian-concentration.qmd`, `matrix-gaussian.qmd`, `limit-theorems.qmd`,
+    `delta-method.qmd`
 
   The navbar's `left` menus mirror the sidebar's `contents` one-for-one, so
   a page added, renamed, or moved must be edited in both.

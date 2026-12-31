@@ -98,6 +98,7 @@ website:
           - gaussian-concentration.qmd
           - matrix-gaussian.qmd
           - limit-theorems.qmd
+          - delta-method.qmd
       - text: "Overview"
         href: dependency-tree.qmd
     right:
@@ -165,6 +166,7 @@ website:
           - gaussian-concentration.qmd
           - matrix-gaussian.qmd
           - limit-theorems.qmd
+          - delta-method.qmd
       - text: "Overview"
         href: dependency-tree.qmd
 

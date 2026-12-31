@@ -1,0 +1,42 @@
+::: {#exm-delta-method-fair-coin}
+#### For a fair coin, the scaled error of the estimated entropy converges in probability to zero
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of tosses, and g is the entropy as a function of the probability of heads. -->
+<!-- no-figure: the figure of the solution shows the level tangent line -->
+
+Let the coin of @exr-delta-method-entropy be fair,
+so that $\prob = \frac{1}{2}$.
+The [derivative](@mds:def-derivative) $g'(\prob)$ is then $0$.
+So @thm-delta-method does not apply,
+but @lem-delta-method-linear still does.
+The second term in @eq-delta-method-linear is $0$,
+so $\sqrt{n}\,(g(\samplemean{\Rvar}{n}) - g(\prob))$ [converges in probability](#def-convergence-in-probability) to $0$.
+The code calculates the [probability](#def-probability) that this scaled error is at least $0.1$ away from $0$:
+
+```{r}
+#| label: delta-method-fair-coin
+#| code-fold: show
+tosses <- c(10, 100, 1000)
+fair_coin <-
+  tibble::tibble(n = tosses) |>
+  dplyr::reframe(
+    .by = n,
+    heads = 0:n,
+    share = heads / n,
+    entropy = dplyr::if_else(
+      share > 0 & share < 1,
+      -share * log(share) - (1 - share) * log(1 - share),
+      0
+    ),
+    scaled_error = sqrt(n) * (entropy - log(2)),
+    is_far = abs(scaled_error) >= 0.1,
+    probability = dbinom(heads, n, 0.5)
+  ) |>
+  dplyr::summarize(
+    .by = n,
+    far_from_zero = sum(probability[is_far])
+  )
+fair_coin
+```
+
+:::

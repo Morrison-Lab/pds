@@ -1,0 +1,25 @@
+::: {#exm-delta-method-linear}
+#### For a square, the gap is the scaled error times the error
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence, Z is the scaled error, g is a function of a real number, and t is its argument. -->
+<!-- no-figure: the example is a short calculation -->
+
+Let $g(t) \eqdef t^2$,
+whose [derivative](@mds:def-derivative) at $\th$ is $2\th$.
+With the scaled error $Z_n \eqdef \sqrt{n}\,(\Rvar_n - \th)$, the gap in @lem-delta-method-linear is:
+
+$$
+\ba
+\sqrt{n}\,(\Rvar_n^2 - \th^2) - 2\th Z_n
+&= Z_n (\Rvar_n + \th) - 2\th Z_n
+&& \text{(difference of squares)} \\
+&= (\Rvar_n - \th) \, Z_n
+&& \text{(collect terms)}
+\ea
+$$ {#eq-exm-delta-method-linear}
+
+The error $\Rvar_n - \th$ [converges in probability](#def-convergence-in-probability) to $0$,
+and the scaled error $Z_n$ [converges in distribution](#def-convergence-in-distribution).
+So their product converges in probability to $0$.
+
+:::

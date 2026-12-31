@@ -1,0 +1,98 @@
+::: {#sol-delta-method-entropy}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of tosses, g is the entropy as a function of the probability of heads, and t is its argument. -->
+
+*The [derivative](@mds:def-derivative).*
+For $t \in (0, 1)$, the [product rule](@mds:thm-product-rule) gives:
+
+$$
+\ba
+g'(t)
+&= -\log t - 1 + \logf{1 - t} + 1
+&& \text{(product rule)} \\
+&= \logf{1 - t} - \log t
+&& \text{(cancel)} \\
+&= -\logf{\frac{t}{1 - t}}
+&& \text{(log of a quotient)}
+\ea
+$$ {#eq-delta-method-entropy-derivative}
+
+The derivative is minus the [log-odds](#def-log-odds) of $t$.
+The log-odds are $0$ only at $t = \frac{1}{2}$,
+so $g'(\prob) \ne 0$.
+
+*The [limit in distribution](#def-convergence-in-distribution).*
+Each toss has a [Bernoulli distribution](#def-bernoulli) with [variance](#def-variance) $\prob(1 - \prob)$,
+so $\sqrt{n}\,(\samplemean{\Rvar}{n} - \prob) \indist \ndist{0, \prob(1 - \prob)}$,
+as @exm-indist-scale shows.
+@thm-delta-method then gives:
+
+$$
+\sqrt{n}\,(g(\samplemean{\Rvar}{n}) - g(\prob))
+\indist \ndist{0, \prob(1 - \prob) \paren{\logf{\frac{\prob}{1 - \prob}}}^2}
+$$ {#eq-delta-method-entropy}
+
+@fig-delta-method-entropy shows what the delta method does:
+near $\prob$, it replaces the curve $g$ by its [tangent line](@mds:def-tangent-line).
+
+```{r}
+#| label: fig-delta-method-entropy
+#| fig-cap: >-
+#|   The entropy of a coin (solid) for each probability of heads, with its
+#|   tangent lines (dashed) at the probabilities 0.1 and 0.5
+#| fig-alt: >-
+#|   An arch that is 0 at both ends and highest at 0.5, where it is about
+#|   0.69. A dashed line touches the arch at 0.1 and rises steeply. A level
+#|   dashed line touches the top of the arch at 0.5.
+#| fig-width: 6
+#| fig-height: 3.5
+#| code-fold: true
+
+arch <-
+  tibble::tibble(p = seq(1, 999) / 1000) |>
+  dplyr::mutate(entropy = -p * log(p) - (1 - p) * log(1 - p))
+touching_points <- c(0.1, 0.5)
+touching <-
+  tibble::tibble(p = touching_points) |>
+  dplyr::mutate(
+    entropy = -p * log(p) - (1 - p) * log(1 - p),
+    slope = -log(p / (1 - p)),
+    from = p - 0.09,
+    to = p + 0.2,
+    entropy_from = entropy + slope * (from - p),
+    entropy_to = entropy + slope * (to - p)
+  )
+p_label <- "Probability of heads"
+entropy_label <- "Entropy"
+
+arch_plot <-
+  arch |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = p,
+    y = entropy
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_segment(
+    data = touching,
+    ggplot2::aes(
+      x = from,
+      xend = to,
+      y = entropy_from,
+      yend = entropy_to
+    ),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(
+    data = touching,
+    size = 2
+  ) +
+  ggplot2::labs(
+    x = p_label,
+    y = entropy_label
+  )
+
+print(arch_plot)
+```
+
+:::

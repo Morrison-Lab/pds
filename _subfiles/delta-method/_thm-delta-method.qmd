@@ -1,0 +1,42 @@
+::: {#thm-delta-method}
+#### Delta method: a smooth function of an estimate with a Gaussian limit has a Gaussian limit too
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence, and g is a function of a real number. -->
+
+Let $\Rvar_1, \Rvar_2, \ldots$ be [random variables](#def-random-variable),
+let $\th$ be a [real number](@mcs:def-real-numbers),
+and let $\sdpar$ be a positive real number.
+Suppose that $\sqrt{n}\,(\Rvar_n - \th) \indist \ndist{0, \varpar}$.
+Let $g$ be a [function](@mcs:def-function) from the real numbers to the real numbers
+that is [differentiable at](@mds:def-differentiable) $\th$ with a nonzero [derivative](@mds:def-derivative) $g'(\th)$.
+Then the scaled change in $g$ [converges in distribution](#def-convergence-in-distribution) to a [Gaussian](#def-normal) random variable,
+whose [variance](#def-variance) is $\varpar$ times the [square](@mds:def-square) of $g'(\th)$
+[@CaseBerg01 {Theorem 5.5.24}; @wikipedia_delta_method]:
+
+$$
+\sqrt{n}\,(g(\Rvar_n) - g(\th)) \indist \ndist{0, g'(\th)^2 \, \varpar}
+$$ {#eq-delta-method}
+
+:::
+
+::: proof
+
+Split the scaled change in $g$ into two terms:
+
+$$
+\sqrt{n}\,(g(\Rvar_n) - g(\th))
+= g'(\th) \cdot \sqrt{n}\,(\Rvar_n - \th) + R_n
+$$ {#eq-delta-method-split}
+
+Here $R_n$ is the gap in @lem-delta-method-linear,
+which [converges in probability](#def-convergence-in-probability) to $0$.
+Let $\Rvar \sim \ndist{0, \varpar}$.
+Since $g'(\th)$ is not $0$,
+the first term [converges in distribution](#def-convergence-in-distribution) to $g'(\th) \Rvar$,
+as @lem-indist-scale says.
+The [distribution](#def-distribution) of $g'(\th) \Rvar$ is $\ndist{0, g'(\th)^2 \, \varpar}$,
+as @thm-normal-affine shows.
+Adding $R_n$ does not change the [limit in distribution](#def-convergence-in-distribution),
+as @lem-indist-plus-small says.
+
+:::

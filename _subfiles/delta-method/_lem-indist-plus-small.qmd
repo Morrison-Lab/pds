@@ -1,0 +1,50 @@
+::: {#lem-indist-plus-small}
+#### A sum has the same limit in distribution when the added term converges in probability to zero
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence, and R is the added term. -->
+
+Let the [random variables](#def-random-variable) $\Rvar_1, \Rvar_2, \ldots$ [converge in distribution](#def-convergence-in-distribution) to a [continuous random variable](#def-continuous-rv) $\Rvar$.
+Let the random variables $R_1, R_2, \ldots$ [converge in probability](#def-convergence-in-probability) to $0$,
+where $R_n$ comes from the same [random experiment](#def-random-experiment) as $\Rvar_n$.
+Then the [sums](@mds:def-summation) converge in distribution to the same random variable $\Rvar$:
+
+$$
+\Rvar_n + R_n \indist \Rvar
+$$ {#eq-indist-plus-small}
+
+:::
+
+::: proof
+
+Take any [real number](@mcs:def-real-numbers) $\rvar$ and any $\smallconst > 0$.
+A [sum](@mds:def-summation) of at most $\rvar$ needs a first term of at most $\rvar + \smallconst$ or a second term of at most $-\smallconst$.
+Therefore:
+
+$$
+\ba
+\Prf{\Rvar_n + R_n \le \rvar}
+&\le \Prf{\Rvar_n \le \rvar + \smallconst} + \Prf{\abs{R_n} \ge \smallconst}
+&& \text{(union bound)} \\
+&\to \Prf{\Rvar \le \rvar + \smallconst}
+&& \text{(convergence)}
+\ea
+$$ {#eq-indist-plus-small-upper}
+
+A first term of at most $\rvar - \smallconst$ gives a sum of at most $\rvar$, unless the second term is more than $\smallconst$.
+Therefore:
+
+$$
+\ba
+\Prf{\Rvar_n + R_n \le \rvar}
+&\ge \Prf{\Rvar_n \le \rvar - \smallconst} - \Prf{\abs{R_n} \ge \smallconst}
+&& \text{(union bound)} \\
+&\to \Prf{\Rvar \le \rvar - \smallconst}
+&& \text{(convergence)}
+\ea
+$$ {#eq-indist-plus-small-lower}
+
+The [CDF](#def-cdf) of the [continuous random variable](#def-continuous-rv) $\Rvar$ is [continuous](@mds:def-continuous).
+So both [limits](@mds:def-sequence-limit) are as close to $\Prf{\Rvar \le \rvar}$ as we like, once $\smallconst$ is small enough.
+Hence $\Prf{\Rvar_n + R_n \le \rvar}$ approaches $\Prf{\Rvar \le \rvar}$.
+
+:::

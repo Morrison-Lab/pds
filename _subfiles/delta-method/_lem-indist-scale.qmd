@@ -1,0 +1,78 @@
+::: {#lem-indist-scale}
+#### Multiplying by a nonzero constant multiplies the limit in distribution by that constant
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the position in the sequence, and a is the constant. -->
+
+Let the [random variables](#def-random-variable) $\Rvar_1, \Rvar_2, \ldots$ [converge in distribution](#def-convergence-in-distribution) to a [continuous random variable](#def-continuous-rv) $\Rvar$,
+and let $a$ be a nonzero constant.
+Then the products converge in distribution to $a\Rvar$:
+
+$$
+a\Rvar_n \indist a\Rvar
+$$ {#eq-indist-scale}
+
+:::
+
+::: proof
+
+Take any [real number](@mcs:def-real-numbers) $\rvar$.
+
+*A positive constant.*
+If $a > 0$,
+then dividing by $a$ keeps the direction of the [inequality](@mcs:def-inequality):
+
+$$
+\ba
+\Prf{a\Rvar_n \le \rvar}
+&= \Prf{\Rvar_n \le \tfrac{\rvar}{a}}
+&& \text{(divide by } a \text{)} \\
+&\to \Prf{\Rvar \le \tfrac{\rvar}{a}}
+&& \text{(convergence in distribution)} \\
+&= \Prf{a\Rvar \le \rvar}
+&& \text{(multiply by } a \text{)}
+\ea
+$$ {#eq-indist-scale-positive}
+
+*A negative constant.*
+If $a < 0$,
+then dividing by $a$ turns the inequality around:
+
+$$
+\ba
+\Prf{a\Rvar_n \le \rvar}
+&= \Prf{\Rvar_n \ge \tfrac{\rvar}{a}}
+&& \text{(divide by } a \text{)} \\
+&= 1 - \Prf{\Rvar_n < \tfrac{\rvar}{a}}
+&& \text{(complement rule)}
+\ea
+$$ {#eq-indist-scale-negative}
+
+For any $\smallconst > 0$, the last [probability](#def-probability) is between two values of a [CDF](#def-cdf):
+
+$$
+\Prf{\Rvar_n < \tfrac{\rvar}{a}}
+\in \sb{\Prf{\Rvar_n \le \tfrac{\rvar}{a} - \smallconst}, \Prf{\Rvar_n \le \tfrac{\rvar}{a}}}
+$$ {#eq-indist-scale-between}
+
+The two ends approach $\Prf{\Rvar \le \frac{\rvar}{a} - \smallconst}$ and $\Prf{\Rvar \le \frac{\rvar}{a}}$ as $n$ grows.
+The CDF of $\Rvar$ is [continuous](@mds:def-continuous),
+so these two [limits](@mds:def-sequence-limit) are as close together as we like
+once $\smallconst$ is small enough.
+Hence $\Prf{\Rvar_n < \frac{\rvar}{a}}$ approaches $\Prf{\Rvar \le \frac{\rvar}{a}}$,
+and:
+
+$$
+\ba
+\Prf{a\Rvar_n \le \rvar}
+&\to 1 - \Prf{\Rvar \le \tfrac{\rvar}{a}}
+&& \text{(the limit that we found)} \\
+&= \Prf{\Rvar > \tfrac{\rvar}{a}}
+&& \text{(complement rule)} \\
+&= \Prf{\Rvar \ge \tfrac{\rvar}{a}}
+&& \text{(} \Rvar \text{ is continuous)} \\
+&= \Prf{a\Rvar \le \rvar}
+&& \text{(multiply by } a \text{)}
+\ea
+$$ {#eq-indist-scale-negative-limit}
+
+:::
