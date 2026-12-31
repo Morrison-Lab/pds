@@ -23,6 +23,10 @@
      "title": "Cumulative distributions and quantiles"
     },
     {
+     "page": "transformations",
+     "title": "Functions of a random variable"
+    },
+    {
      "page": "absolute-continuity",
      "title": "Absolute continuity"
     },
@@ -4300,6 +4304,26 @@
    "title": "Survival function and CDF",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "pds/transformations#cor-density-linear-function",
+   "site": "pds",
+   "page": "transformations",
+   "div": "cor-density-linear-function",
+   "kind": "cor",
+   "title": "Multiplying a random variable by a constant divides its density by the size of the constant",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/transformations#thm-density-monotone-function",
+   "site": "pds",
+   "page": "transformations",
+   "div": "thm-density-monotone-function",
+   "kind": "thm",
+   "title": "The density of an increasing or decreasing function of a random variable includes the derivative of the inverse function",
+   "external": false,
+   "position": 0
   },
   {
    "id": "pds/variance-covariance#def-cond-variance",
@@ -8798,6 +8822,10 @@
   [
    "pds/survival-hazard#thm-survival-expressions-1",
    "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/transformations#cor-density-linear-function",
+   "pds/transformations#thm-density-monotone-function"
   ],
   [
    "pds/variance-covariance#def-cond-variance",

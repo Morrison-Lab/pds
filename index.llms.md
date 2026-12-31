@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 19:54:04 (PST)
+Last modified: 2026-12-30 20:17:26 (PST)
 
 # Welcome
 
@@ -16,6 +16,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Probability basics](probability-basics.llms.md): sample spaces and events, probability axioms, conditional probability, and Bayes’ theorem
 - [Random variables](random-variables.llms.md): [probability mass functions](random-variables.llms.md#def-pmf), [probability density functions](random-variables.llms.md#def-pdf), and the [Gaussian](random-variables.llms.md#def-normal) and [exponential distributions](random-variables.llms.md#def-exponential)
 - [Cumulative distributions and quantiles](cumulative-distributions.llms.md): [CDFs](cumulative-distributions.llms.md#def-cdf), [quantile functions](cumulative-distributions.llms.md#def-quantile-function), and [densities](random-variables.llms.md#def-pdf) from CDFs
+- [Functions of a random variable](transformations.llms.md): the [density of an increasing or decreasing function](transformations.llms.md#thm-density-monotone-function), and the [density of a linear function](transformations.llms.md#cor-density-linear-function)
 - [Absolute continuity](absolute-continuity.llms.md): the [fundamental theorem of Lebesgue integral calculus](absolute-continuity.llms.md#thm-lebesgue-ftc), and [densities from absolutely continuous CDFs](absolute-continuity.llms.md#cor-cdf-absolutely-continuous)
 - [Joint and conditional distributions](joint-conditional.llms.md): [joint](joint-conditional.llms.md#def-joint-distribution), [marginal](joint-conditional.llms.md#def-marginal), and [conditional](joint-conditional.llms.md#def-cond-distribution) distributions
 - [Survival and hazard functions](survival-hazard.llms.md): [survival](survival-hazard.llms.md#def-surv-fn), [hazard](survival-hazard.llms.md#def-hazard), and [cumulative hazard functions](survival-hazard.llms.md#def-cuhaz)
