@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 01:42:20 (PST)
+Last modified: 2026-12-31 02:15:12 (PST)
 
 > **NOTE:**
 >
@@ -337,21 +337,81 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Exercise 2 (Poisson distribution functions)** Let $X \sim \operatorname{Pois}(\mu= 3.75)$.
+> **Exercise 2 (The probability of one value of a Poisson count)** Let the [random variable](random-variables.llms.md#def-random-variable) $X$ have a [Poisson distribution](#def-poisson) with [mean](expectation.llms.md#def-expectation) $\mu= 3.75$.
 >
-> Compute:
->
-> - $\mathbb{P}(X = 4)$
-> - $\mathbb{P}(X \le 7)$
-> - $\mathbb{P}(X > 5)$
+> What is ${\Pr\mathopen{}\left(X= 4\right)\mathclose{}}$?
 
 > **NOTE:**
 >
-> *Solution*.
+> *Solution 2*. The [probability](probability-basics.llms.md#def-probability) is a value of the [Poisson](#def-poisson) [mass function](random-variables.llms.md#def-pmf):
 >
-> - $\mathbb{P}(X=4) = 0.1937803$
-> - $\mathbb{P}(X\le 7) = 0.9623787$
-> - $\mathbb{P}(X > 5) = 0.1771172$
+> $${\Pr\mathopen{}\left(X= 4\right)\mathclose{}} = \frac{\mu^4 \, {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}}{4!}
+> \tag{5}$$
+>
+> The R [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [`dpois()`](https://rdrr.io/r/stats/Poisson.html) calculates it:
+>
+> Show code
+>
+> ``` downlit
+> dpois(
+>   x = 4,
+>   lambda = 3.75
+> )
+> #> [1] 0.1937803
+> ```
+
+> **NOTE:**
+>
+> **Exercise 3 (The probability of at most seven)** Take $X$ from [Exercise 2](#exr-pois-dist-funs).
+>
+> What is ${\Pr\mathopen{}\left(X\le 7\right)\mathclose{}}$?
+
+> **NOTE:**
+>
+> *Solution 3*.
+>
+> The [probability](probability-basics.llms.md#def-probability) is a value of the [CDF](cumulative-distributions.llms.md#def-cdf), which adds the probabilities of the values up to $7$:
+>
+> $${\Pr\mathopen{}\left(X\le 7\right)\mathclose{}} = \sum_{k = 0}^{7} \frac{\mu^k \, {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}}{k!}
+> \tag{6}$$
+>
+> The R [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [`ppois()`](https://rdrr.io/r/stats/Poisson.html) calculates it:
+>
+> Show code
+>
+> ``` downlit
+> ppois(
+>   q = 7,
+>   lambda = 3.75
+> )
+> #> [1] 0.9623787
+> ```
+
+> **NOTE:**
+>
+> **Exercise 4 (The probability of more than five)** Take $X$ from [Exercise 2](#exr-pois-dist-funs).
+>
+> What is ${\Pr\mathopen{}\left(X> 5\right)\mathclose{}}$?
+
+> **NOTE:**
+>
+> *Solution 4*. A [Poisson](#def-poisson) count is either at most $5$ or more than $5$, so the two [probabilities](probability-basics.llms.md#def-probability) add up to $1$:
+>
+> $${\Pr\mathopen{}\left(X> 5\right)\mathclose{}} = 1 - {\Pr\mathopen{}\left(X\le 5\right)\mathclose{}}
+> \tag{7}$$
+>
+> The R [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [`ppois()`](https://rdrr.io/r/stats/Poisson.html) calculates the left side when `lower.tail = FALSE`:
+>
+> Show code
+>
+> ``` downlit
+> ppois(
+>   q = 5,
+>   lambda = 3.75,
+>   lower.tail = FALSE
+> )
+> #> [1] 0.1771172
+> ```
 
 > **NOTE:**
 >
@@ -432,11 +492,11 @@ print(plot2)
 > For many count outcomes, there is some sense of an **exposure magnitude**, such as population size or duration of observation, which multiplicatively rescales the [expected](expectation.llms.md#def-expectation) (mean) count. For a count $Y$ with exposure magnitude $t$, the expected count is $t$ times a factor ${\lambda}$ that does not depend on $t$:
 >
 > $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\lambda}\, t.
-> \tag{5}$$
+> \tag{8}$$
 
 > **NOTE:**
 >
-> **Exercise 3** What are some examples of exposure magnitudes?
+> **Exercise 5** What are some examples of exposure magnitudes?
 
 > **NOTE:**
 >
@@ -463,7 +523,7 @@ print(plot2)
 >
 > **Definition 4 (Event rate)** For a count $Y$ observed over a fixed, known [exposure magnitude](#def-exposure) $t > 0$, the **event rate**, denoted ${\lambda}$, is the mean of $Y$ divided by the exposure magnitude:
 >
-> $${\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{6}$$
+> $${\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{9}$$
 
 > **NOTE:**
 >
@@ -473,7 +533,7 @@ print(plot2)
 >
 > **Theorem 6 (Transformation function from event rate to mean)** If a count $Y$ is observed over exposure magnitude $t > 0$ with event rate ${\lambda}$, then its mean $\mu\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is:
 >
-> $$\mu= {\lambda}\cdot t \tag{7}$$
+> $$\mu= {\lambda}\cdot t \tag{10}$$
 
 > **NOTE:**
 >
@@ -727,7 +787,7 @@ print(plot2)
 >
 > **Definition 7 (Laplace distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **Laplace [distribution](random-variables.llms.md#def-distribution)** with location parameter $\mu\in \mathbb{R}$ and scale parameter $b > 0$, written $Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$ [\[6\]](#ref-wikipedia_laplace_distribution), if $Y$ is continuous with [density](random-variables.llms.md#def-pdf):
 >
-> $$\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{8}$$
+> $$\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{11}$$
 
 > **NOTE:**
 >
@@ -761,11 +821,11 @@ print(plot2)
 >
 > **Theorem 12 (Mean and variance of the Laplace distribution)** If $Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$ ([Definition 7](#def-laplace)), then
 >
-> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{9}$$
+> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{12}$$
 
 > **NOTE:**
 >
-> *Proof*. Write $U = Y - \mu$. By [Equation 8](#eq-laplace-pdf), $U$ has density $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
+> *Proof*. Write $U = Y - \mu$. By [Equation 11](#eq-laplace-pdf), $U$ has density $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
 >
 > For the [mean](expectation.llms.md#def-expectation), the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [odd function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function), so its [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over $\mathbb{R}$ is $0$, by the improper-integral form of [the theorem on integrals of odd functions over symmetric intervals](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-odd-function). The improper-integral form applies because the integrand decays exponentially. Therefore ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$, and
 >
@@ -824,7 +884,7 @@ print(plot2)
 > >
 > > Figure 3: Laplace and standard normal densities with the same mean (0) and variance (1)
 >
-> The probability of landing more than $3$ standard deviations from the mean shows the difference in the tails. For the Laplace distribution, $\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} > t) = \text{e}^{-t/b}$, because each tail has probability $\frac{1}{2}\text{e}^{-t/b}$ by integrating [Equation 8](#eq-laplace-pdf).
+> The probability of landing more than $3$ standard deviations from the mean shows the difference in the tails. For the Laplace distribution, $\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} > t) = \text{e}^{-t/b}$, because each tail has probability $\frac{1}{2}\text{e}^{-t/b}$ by integrating [Equation 11](#eq-laplace-pdf).
 >
 > ``` downlit
 > t <- 3
@@ -915,7 +975,7 @@ print(plot2)
 > &= \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}
 > && ({\lambda}^{\alpha} / {\lambda}^{\alpha+ k} = {\lambda}^{-k})
 > \end{aligned}
-> \tag{10}$$
+> \tag{13}$$
 
 > **NOTE:**
 >
@@ -1133,7 +1193,7 @@ print(plot2)
 > **Definition 11 (Mixture component)** The **components** of a [mixture](#def-mixture) ${\mathbb{p}_{\text{mix}}}$ are the [densities](random-variables.llms.md#def-pdf) that it combines:
 >
 > $$\text{components of } {\mathbb{p}_{\text{mix}}} \stackrel{\text{def}}{=}{\mathopen{}\left\{{\mathbb{p}_1}, \ldots, {\mathbb{p}_K}\right\}\mathclose{}}.
-> \tag{11}$$
+> \tag{14}$$
 
 > **NOTE:**
 >
@@ -1204,7 +1264,7 @@ print(plot2)
 > &= \sum_{c=1}^{K} w_c \, \mu_c
 > && \text{(definition of } \mu_c \text{)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{15}$$
 >
 > The first step is the [expectation of a continuous random variable](expectation.llms.md#cor-expectation-continuous).
 
@@ -1235,7 +1295,7 @@ print(plot2)
 > **Definition 12 (Responsibility of a mixture component)** In the setting of [Theorem 18](#thm-mixture-posterior), the **responsibility** of component $c$ for $x$, a name from machine learning, is the [conditional probability mass](conditional-expectation.llms.md#def-cond-mixed) of that component given $x$:
 >
 > $$\text{responsibility of } c \text{ for } x \stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(C = c \mid X = x\right)\mathclose{}}.
-> \tag{13}$$
+> \tag{16}$$
 
 > **NOTE:**
 >
@@ -1475,11 +1535,11 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Exercise 4 (Choosing a family for a research question)** A clinic wants to describe the number of emergency visits it receives each week. Which of the families named on this page fits this research question, and why?
+> **Exercise 6 (Choosing a family for a research question)** A clinic wants to describe the number of emergency visits it receives each week. Which of the families named on this page fits this research question, and why?
 
 > **NOTE:**
 >
-> *Solution 2*. A weekly visit count is a non-negative whole number with no largest value. The [Poisson distribution](#def-poisson) is a natural first choice for such a count, because its values are $0, 1, 2, \ldots$. A [Bernoulli](random-variables.llms.md#def-bernoulli) variable takes only the values $0$ and $1$, and a [Gaussian](random-variables.llms.md#def-normal) count can be negative or fractional, so neither matches the weekly count.
+> *Solution 5*. A weekly visit count is a non-negative whole number with no largest value. The [Poisson distribution](#def-poisson) is a natural first choice for such a count, because its values are $0, 1, 2, \ldots$. A [Bernoulli](random-variables.llms.md#def-bernoulli) variable takes only the values $0$ and $1$, and a [Gaussian](random-variables.llms.md#def-normal) count can be negative or fractional, so neither matches the weekly count.
 >
 > If the weekly counts vary more than a [Poisson](#def-poisson) count allows, the [negative binomial distribution](#def-nb) is the next candidate.
 

@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-31 01:42:20 (PST)
+Last modified: 2026-12-31 02:15:12 (PST)
 
 # 1 Absolutely continuous functions
 
@@ -159,7 +169,7 @@ Last modified: 2026-12-31 01:42:20 (PST)
 > >
 > > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
 > > ax.plot(t_cf, height_cf, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f47211742d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f6a288a02d0>]
 > > ax.set_xlabel("input, t")
 > > #> Text(0.5, 0, 'input, t')
 > > ax.set_ylabel("Cantor function, C(t)")
@@ -348,17 +358,17 @@ Last modified: 2026-12-31 01:42:20 (PST)
 > > fig, (top, bottom) = plt.subplots(2, 1, figsize=(5, 4.5), sharex=True,
 > >                                   layout="constrained")
 > > top.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f472112b750>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f6a289f3750>]
 > > top.plot(after_ac, 1 - slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f472112b890>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f6a289f3890>]
 > > top.set_ylabel("CDF, F(t)")
 > > #> Text(0, 0.5, 'CDF, F(t)')
 > > bottom.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f472112b9d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f6a289f39d0>]
 > > bottom.plot(after_ac, slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f472112bb10>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f6a289f3b10>]
 > > bottom.plot([0, 0], [0, 1], "o", color="#0072B2", markerfacecolor="white")
-> > #> [<matplotlib.lines.Line2D object at 0x7f472112bc50>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f6a289f3c50>]
 > > bottom.set_ylabel("derivative, F'(t)")
 > > #> Text(0, 0.5, "derivative, F'(t)")
 > > bottom.set_xlabel("time, t")
@@ -427,6 +437,172 @@ Last modified: 2026-12-31 01:42:20 (PST)
 > > [![Two graphs against time from minus 1 to 4, one above the other. The upper one is the cumulative distribution function: 0 up to time 0, where it has a corner, and then rising ever more slowly toward 1. The lower one is its derivative: 0 for negative times, and for positive times a curve falling from 1 toward 0. Open circles at heights 0 and 1 mark that the derivative does not exist at time 0.](absolute-continuity_files/figure-html/cdf-absolutely-continuous-r-3.png)](absolute-continuity_files/figure-html/cdf-absolutely-continuous-r-3.png "Figure 2: The CDF of the exponential distribution with {\lambda}= 1 (top) and its derivative (bottom). The CDF has a corner at time 0, the only time at which the derivative does not exist.")
 > >
 > > Figure 2: The [CDF](cumulative-distributions.llms.md#def-cdf) of the [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 1$ (top) and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) (bottom). The CDF has a corner at time 0, the only time at which the derivative does not exist.
+
+> **NOTE:**
+>
+> **Example 5 (A histogram is the derivative of an absolutely continuous CDF)**
+>
+> In the Auto data of the [car model](probability-basics.llms.md#exm-random-experiment) example, each model has an acceleration time: the number of seconds that it takes to go from 0 to 60 miles per hour. Cut the times from 7 to 25 seconds into nine bins of 2 seconds. The code computes the share of models at or below each edge:
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import numpy as np
+> import pandas as pd
+>
+> auto = pd.read_csv("data/auto.csv")
+> times = np.sort(auto["acceleration"])
+> edges = np.arange(7, 26, 2)
+> at_or_below = np.searchsorted(times, edges, side="right")
+> edge_shares = at_or_below / times.size
+> edge_shares.round(3).tolist()
+> #> [0.0, 0.01, 0.046, 0.181, 0.459, 0.75, 0.906, 0.972, 0.99, 1.0]
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+> edges <- seq(7, 25, by = 2)
+> bin_share <- stats::ecdf(auto$acceleration)
+> edge_shares <- bin_share(edges)
+> round(edge_shares, 3)
+> #>  [1] 0.000 0.010 0.046 0.181 0.459 0.750 0.906 0.972 0.990 1.000
+> ```
+>
+> Join these shares by [line segments](https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment), with 0 before the first edge and 1 after the last. The result is the [CDF](cumulative-distributions.llms.md#def-cdf) $\mathbb{F}$ of a [random variable](random-variables.llms.md#def-random-variable) $T$.
+>
+> *The CDF is [absolutely continuous](#def-absolutely-continuous-function).* Its steepest segment covers the bin with the most models, 114 of the 392. The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of that segment is the share of these models divided by the width of the bin:
+>
+> $${\lambda}= \frac{114}{2 \cdot 392} \tag{20}$$
+>
+> This slope is about 0.145. Over the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) from $s$ to a later time $t$, the change is at most ${\lambda}(t - s)$:
+>
+> $${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(s\right)\mathclose{}} \le {\lambda}(t - s) \tag{21}$$
+>
+> So the choice $\delta = \varepsilon/ {\lambda}$ of [Example 4](#exm-cdf-absolutely-continuous) works here too.
+>
+> *The [density](random-variables.llms.md#def-pdf) is a histogram.* Between two edges, the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\mathbb{F}'(t)$ is the slope of the segment: the share of models in the bin divided by its width of 2 seconds. At an edge where the slope changes, $\mathbb{F}$ has no derivative, and the density is 0 there by [Equation 10](#eq-cor-cdf-absolutely-continuous). [Figure 3](#fig-histogram-absolutely-continuous) shows $\mathbb{F}$ and its derivative.
+>
+> *A [probability](probability-basics.llms.md#def-probability).* [The CDF is the integral of its derivative](#thm-lebesgue-ftc). Up to 14 seconds, that integral covers three whole bins and half of the fourth:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(T \le 14\right)\mathclose{}}
+> &= \int_7^{14} \mathbb{F}'(t)\,dt
+> && \text{(area)} \\
+> &= \tfrac{71}{392}
+> + \tfrac{1}{2} \cdot\tfrac{109}{392}
+> && \text{(insert)} \\
+> &\approx 0.32
+> && \text{(add)}
+> \end{aligned}
+> \tag{22}$$
+>
+> In the data, the share of models at or below 14 seconds is 0.30. The two numbers differ because the segments spread the models of a bin evenly over it.
+>
+> *The data themselves.* Pick one of the models [at random](probability-basics.llms.md#def-random-choice). The CDF of its acceleration time jumps at each time in the data, like the [step](probability-basics.llms.md#def-step) in [Example 1](#exm-absolutely-continuous-function). So that CDF is not absolutely continuous.
+>
+> > **NOTE:**
+> >
+> > Code: plot the CDF and its derivative
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > bin_heights = np.diff(edge_shares) / 2
+> > fig, (top, bottom) = plt.subplots(
+> >     2,
+> >     1,
+> >     figsize=(5, 4.5),
+> >     sharex=True,
+> >     layout="constrained",
+> > )
+> > line = top.plot(edges, edge_shares, "o-", color="#0072B2", markersize=4)
+> > label = top.set_ylabel("CDF, F(t)")
+> > bars = bottom.bar(
+> >     edges[:-1],
+> >     bin_heights,
+> >     width=2,
+> >     align="edge",
+> >     color="#9ECAE1",
+> >     edgecolor="#0072B2",
+> > )
+> > label = bottom.set_ylabel("derivative, F'(t)")
+> > label = bottom.set_xlabel("acceleration time, t (seconds)")
+> > plt.show()
+> > ```
+> >
+> > Code: plot the CDF and its derivative
+> >
+> > ``` downlit
+> > time_label <- "acceleration time, t (seconds)"
+> > panel_names <- c("CDF, F(t)", "derivative, F'(t)")
+> > cdf_points <- tibble::tibble(
+> >   time = edges,
+> >   value = edge_shares,
+> >   panel = panel_names[1]
+> > )
+> > bin_shares <- diff(edge_shares)
+> > left_edges <- head(edges, -1)
+> > bars <- tibble::tibble(
+> >   left = left_edges,
+> >   height = bin_shares / 2,
+> >   panel = panel_names[2]
+> > )
+> >
+> > ggplot2::ggplot() +
+> >   ggplot2::geom_rect(
+> >     data = bars,
+> >     ggplot2::aes(
+> >       xmin = left,
+> >       xmax = left + 2,
+> >       ymin = 0,
+> >       ymax = height
+> >     ),
+> >     fill = "#9ECAE1",
+> >     colour = "#0072B2"
+> >   ) +
+> >   ggplot2::geom_line(
+> >     data = cdf_points,
+> >     ggplot2::aes(
+> >       x = time,
+> >       y = value
+> >     ),
+> >     colour = "#0072B2"
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = cdf_points,
+> >     ggplot2::aes(
+> >       x = time,
+> >       y = value
+> >     ),
+> >     colour = "#0072B2"
+> >   ) +
+> >   ggplot2::facet_wrap(
+> >     ggplot2::vars(panel),
+> >     ncol = 1,
+> >     scales = "free_y",
+> >     strip.position = "left"
+> >   ) +
+> >   ggplot2::xlab(time_label) +
+> >   ggplot2::ylab(NULL) +
+> >   ggplot2::theme_minimal() +
+> >   ggplot2::theme(strip.placement = "outside")
+> > ```
+> >
+> > ## Python
+> >
+> > [![Two graphs against time from 7 to 25 seconds, one above the other. The upper one is a CDF made of nine line segments that rise from 0 to 1, with a dot at each edge. The lower one is a histogram with nine bars. Its bars rise to a peak of about 0.15 between 15 and 17 seconds, where the CDF is steepest, and then fall.](absolute-continuity_files/figure-html/histogram-absolutely-continuous-py-1.png)](absolute-continuity_files/figure-html/histogram-absolutely-continuous-py-1.png "Figure 3: The CDF that joins the shares of models at the edges (top), and its derivative, a histogram of the acceleration times (bottom).")
+> >
+> > ## R
+> >
+> > [![Two graphs against time from 7 to 25 seconds, one above the other. The upper one is a CDF made of nine line segments that rise from 0 to 1, with a dot at each edge. The lower one is a histogram with nine bars. Its bars rise to a peak of about 0.15 between 15 and 17 seconds, where the CDF is steepest, and then fall.](absolute-continuity_files/figure-html/histogram-absolutely-continuous-r-3.png)](absolute-continuity_files/figure-html/histogram-absolutely-continuous-r-3.png "Figure 3: The CDF that joins the shares of models at the edges (top), and its derivative, a histogram of the acceleration times (bottom).")
+> >
+> > Figure 3: The [CDF](cumulative-distributions.llms.md#def-cdf) that joins the shares of models at the edges (top), and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), a histogram of the acceleration times (bottom).
 
 # Definitions on this page
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 01:42:20 (PST)
+Last modified: 2026-12-31 02:15:12 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -111,144 +111,391 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1 (Squared and absolute loss)**
+> **Exercise 1 (The squared error loss of one prediction)** Suppose that a quantity has the true value $y= 3$, and that its [prediction](#def-prediction) is $\hat{y}= 5$.
 >
-> 1.  For a true value $y = 3$ and a prediction $\hat y= 5$, compute the [squared error loss](#def-squared-error-loss) ${\mathopen{}\left(y - \hat y\right)\mathclose{}}^{2}$ and the [absolute error loss](#def-absolute-error-loss) $\mathopen{}\left|y - \hat y\right|\mathclose{}$.
->
-> 2.  A random variable $Y$ has $\mathbb{P}(Y = 0) = 0.5$ and $\mathbb{P}(Y = 4) = 0.5$. For the constant [prediction](#def-prediction) $c = 1$, compute the [risk](#def-risk) under squared error loss ${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}$ and the risk under absolute error loss ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y - c\right|\mathclose{}\right]\mathclose{}}$.
->
-> 3.  Repeat part 2 for $c = 2$.
->
-> 4.  Which of $c = 1$ and $c = 2$ gives the smaller risk under each loss?
+> What is the [squared error loss](#def-squared-error-loss)?
 
 > **NOTE:**
 >
-> *Solution 1*.
->
-> 1.  For squared error loss: $${\mathopen{}\left(3 - 5\right)\mathclose{}}^{2} = 4$$ For absolute error loss: $$\mathopen{}\left|3 - 5\right|\mathclose{} = 2$$
->
-> 2.  For $c = 1$: The risk under squared error loss is: $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - 1\right)\mathclose{}}^{2}\right]\mathclose{}}
->     &= 0.5 \cdot{\mathopen{}\left(0 - 1\right)\mathclose{}}^{2} + 0.5 \cdot{\mathopen{}\left(4 - 1\right)\mathclose{}}^{2} \\
->     &= 0.5 \cdot 1 + 0.5 \cdot 9 \\
->     &= 5
->     \end{aligned}$$ The risk under absolute error loss is: $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y - 1\right|\mathclose{}\right]\mathclose{}}
->     &= 0.5 \cdot\mathopen{}\left|0 - 1\right|\mathclose{} + 0.5 \cdot\mathopen{}\left|4 - 1\right|\mathclose{} \\
->     &= 0.5 \cdot 1 + 0.5 \cdot 3 \\
->     &= 2
->     \end{aligned}$$
->
-> 3.  For $c = 2$: The risk under squared error loss is: $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - 2\right)\mathclose{}}^{2}\right]\mathclose{}}
->     &= 0.5 \cdot{\mathopen{}\left(0 - 2\right)\mathclose{}}^{2} + 0.5 \cdot{\mathopen{}\left(4 - 2\right)\mathclose{}}^{2} \\
->     &= 0.5 \cdot 4 + 0.5 \cdot 4 \\
->     &= 4
->     \end{aligned}$$ The risk under absolute error loss is: $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y - 2\right|\mathclose{}\right]\mathclose{}}
->     &= 0.5 \cdot\mathopen{}\left|0 - 2\right|\mathclose{} + 0.5 \cdot\mathopen{}\left|4 - 2\right|\mathclose{} \\
->     &= 0.5 \cdot 2 + 0.5 \cdot 2 \\
->     &= 2
->     \end{aligned}$$
->
-> 4.  The prediction $c = 2$ has the smaller risk under squared error loss ($4$ versus $5$). The two predictions have the same risk under absolute error loss ($2$), so under absolute error loss this exercise does not choose one of them. The prediction $c = 2$ equals the expectation: $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
->     &= 0.5 \cdot 0 + 0.5 \cdot 4 \\
->     &= 2
->     \end{aligned}$$
-
-> **NOTE:**
->
-> *Remark 4* (The best prediction depends on the loss). In [Exercise 1](#exr-loss) (parts 2 and 3), the [risk](#def-risk) of the prediction $c = 1$ is $5$ for squared error loss and $2$ for absolute error loss. The risk of the prediction $c = 2$ is $4$ for squared error loss and $2$ for absolute error loss.
->
-> The prediction with the smallest risk depends on the loss. In [Exercise 1](#exr-loss), every constant $c$ from $0$ to $4$ has absolute error risk $2$, because
+> *Solution 1*. The [squared error loss](#def-squared-error-loss) is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the true value and the [prediction](#def-prediction):
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y - c\right|\mathclose{}\right]\mathclose{}} &= 0.5\,c + 0.5\,(4 - c) \\
-> &= 2.
-> \end{aligned}$$
->
-> Only $c = 2$ has the smallest squared error risk. Under squared error loss, the prediction function that minimizes risk is the conditional mean ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$, proved below ([Theorem 2](#thm-best-predictor)). Hastie et al. [\[3, p. 20\]](#ref-hastie2009elements) state that, for absolute error loss, the best prediction function is the conditional median instead of the conditional mean. This statement is given here without proof.
+> {\mathopen{}\left(y- \hat{y}\right)\mathclose{}}^{2}
+> &= {\mathopen{}\left(3 - 5\right)\mathclose{}}^{2}
+> && \text{(substitute)} \\
+> &= 4
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{2}$$
 
 > **NOTE:**
 >
-> **Exercise 2 (Comparing prediction functions under squared-error loss)** Let $(X, Y)$ be [jointly distributed](joint-conditional.llms.md#def-jointly-distributed) [discrete random variables](random-variables.llms.md#def-discrete-rv). $X$ takes values in $\{0, 1\}$ with $\mathbb{P}(X= 0) = 0.5$ and $\mathbb{P}(X= 1) = 0.5$. Given $X= 0$, $Y$ takes values in $\{0, 2\}$ with conditional probabilities $\mathbb{P}(Y= 0 \mid X= 0) = 0.5$ and $\mathbb{P}(Y= 2 \mid X= 0) = 0.5$. Given $X= 1$, $Y$ takes values in $\{4, 6\}$ with conditional probabilities $\mathbb{P}(Y= 4 \mid X= 1) = 0.5$ and $\mathbb{P}(Y= 6 \mid X= 1) = 0.5$.
+> **Exercise 2 (The absolute error loss of one prediction)** Take the true value and the [prediction](#def-prediction) of [Exercise 1](#exr-loss).
 >
-> 1.  Compute the [marginal](joint-conditional.llms.md#def-marginal) [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ and the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) ${m^*\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$.
->
-> 2.  Consider the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 3$, which ignores $X$. Compute its [squared-error risk](#def-risk) ${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- m_1\mathopen{}\left(X\right)\mathclose{}\right)\mathclose{}}^{2}\right]\mathclose{}}$.
->
-> 3.  Consider the alternate prediction $m_2\mathopen{}\left(X\right)\mathclose{} \stackrel{\text{def}}{=}4X$. Compute its squared-error risk ${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- m_2\mathopen{}\left(X\right)\mathclose{}\right)\mathclose{}}^{2}\right]\mathclose{}}$.
->
-> 4.  Compute the squared-error risk ${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {m^*\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$ of the conditional mean predictor ${m^*\mathopen{}\left(X\right)\mathclose{}}$. Which of $m_1$, $m_2$, and $m^*$ achieves the lowest risk?
+> What is the [absolute error loss](#def-absolute-error-loss)?
 
 > **NOTE:**
 >
-> *Solution 2*.
+> *Solution 2*. The [absolute error loss](#def-absolute-error-loss) is the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the true value and the [prediction](#def-prediction):
 >
-> 1.  For each value of $X$, compute the conditional expectation: $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[Y\mid X= 0\right]\mathclose{}}
->     &= 0 \cdot 0.5 + 2 \cdot 0.5 \\
->     &= 1
->     \end{aligned}$$ $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[Y\mid X= 1\right]\mathclose{}}
->     &= 4 \cdot 0.5 + 6 \cdot 0.5 \\
->     &= 5
->     \end{aligned}$$ By [the law of iterated expectations](fubini-tonelli.llms.md#thm-lie), the [marginal](joint-conditional.llms.md#def-marginal) [mean](expectation.llms.md#def-expectation) is: $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
->     &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}\right]\mathclose{}} \\
->     &= 1 \cdot 0.5 + 5 \cdot 0.5 \\
->     &= 3
->     \end{aligned}$$ The conditional expectation function is ${m^*\mathopen{}\left(0\right)\mathclose{}} = 1$ and ${m^*\mathopen{}\left(1\right)\mathclose{}} = 5$, which can also be written ${m^*\mathopen{}\left(X\right)\mathclose{}} = 1 + 4X$.
+> $$\begin{aligned}
+> \mathopen{}\left|y- \hat{y}\right|\mathclose{}
+> &= \mathopen{}\left|3 - 5\right|\mathclose{}
+> && \text{(substitute)} \\
+> &= 2
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{3}$$
+
+> **NOTE:**
 >
-> 2.  For the constant prediction $m_1\mathopen{}\left(X\right)\mathclose{} = 3$: Given $X= 0$: $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 3\right)\mathclose{}}^{2} \mid X= 0\right]\mathclose{}}
->     &= {\mathopen{}\left(0 - 3\right)\mathclose{}}^{2} \cdot 0.5 + {\mathopen{}\left(2 - 3\right)\mathclose{}}^{2} \cdot 0.5 \\
->     &= 9 \cdot 0.5 + 1 \cdot 0.5 \\
->     &= 5
->     \end{aligned}$$ Given $X= 1$: $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 3\right)\mathclose{}}^{2} \mid X= 1\right]\mathclose{}}
->     &= {\mathopen{}\left(4 - 3\right)\mathclose{}}^{2} \cdot 0.5 + {\mathopen{}\left(6 - 3\right)\mathclose{}}^{2} \cdot 0.5 \\
->     &= 1 \cdot 0.5 + 9 \cdot 0.5 \\
->     &= 5
->     \end{aligned}$$ By [the law of iterated expectations](fubini-tonelli.llms.md#thm-lie): $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- m_1\mathopen{}\left(X\right)\mathclose{}\right)\mathclose{}}^{2}\right]\mathclose{}}
->     &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 3\right)\mathclose{}}^{2} \mid X\right]\mathclose{}}\right]\mathclose{}} \\
->     &= 5 \cdot 0.5 + 5 \cdot 0.5 \\
->     &= 5
->     \end{aligned}$$
+> **Exercise 3 (The squared error risk of predicting 1)**
 >
-> 3.  For the prediction $m_2\mathopen{}\left(X\right)\mathclose{} = 4X$: Here $m_2\mathopen{}\left(0\right)\mathclose{} = 0$ and $m_2\mathopen{}\left(1\right)\mathclose{} = 4$. Given $X= 0$: $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 0\right)\mathclose{}}^{2} \mid X= 0\right]\mathclose{}}
->     &= {\mathopen{}\left(0 - 0\right)\mathclose{}}^{2} \cdot 0.5 + {\mathopen{}\left(2 - 0\right)\mathclose{}}^{2} \cdot 0.5 \\
->     &= 0 \cdot 0.5 + 4 \cdot 0.5 \\
->     &= 2
->     \end{aligned}$$ Given $X= 1$: $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 4\right)\mathclose{}}^{2} \mid X= 1\right]\mathclose{}}
->     &= {\mathopen{}\left(4 - 4\right)\mathclose{}}^{2} \cdot 0.5 + {\mathopen{}\left(6 - 4\right)\mathclose{}}^{2} \cdot 0.5 \\
->     &= 0 \cdot 0.5 + 4 \cdot 0.5 \\
->     &= 2
->     \end{aligned}$$ By [the law of iterated expectations](fubini-tonelli.llms.md#thm-lie): $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- m_2\mathopen{}\left(X\right)\mathclose{}\right)\mathclose{}}^{2}\right]\mathclose{}}
->     &= 2 \cdot 0.5 + 2 \cdot 0.5 \\
->     &= 2
->     \end{aligned}$$
+> Let the [discrete random variable](random-variables.llms.md#def-discrete-rv) $Y$ have ${\Pr\mathopen{}\left(Y= 0\right)\mathclose{}} = 0.5$ and ${\Pr\mathopen{}\left(Y= 4\right)\mathclose{}} = 0.5$. Use the constant [prediction](#def-prediction) $c = 1$.
 >
-> 4.  For the conditional mean predictor ${m^*\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$: Given $X= 0$, ${m^*\mathopen{}\left(0\right)\mathclose{}} = 1$: $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 1\right)\mathclose{}}^{2} \mid X= 0\right]\mathclose{}}
->     &= {\mathopen{}\left(0 - 1\right)\mathclose{}}^{2} \cdot 0.5 + {\mathopen{}\left(2 - 1\right)\mathclose{}}^{2} \cdot 0.5 \\
->     &= 1 \cdot 0.5 + 1 \cdot 0.5 \\
->     &= 1
->     \end{aligned}$$ Given $X= 1$, ${m^*\mathopen{}\left(1\right)\mathclose{}} = 5$: $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 5\right)\mathclose{}}^{2} \mid X= 1\right]\mathclose{}}
->     &= {\mathopen{}\left(4 - 5\right)\mathclose{}}^{2} \cdot 0.5 + {\mathopen{}\left(6 - 5\right)\mathclose{}}^{2} \cdot 0.5 \\
->     &= 1 \cdot 0.5 + 1 \cdot 0.5 \\
->     &= 1
->     \end{aligned}$$ By [the law of iterated expectations](fubini-tonelli.llms.md#thm-lie): $$\begin{aligned}
->     {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {m^*\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
->     &= 1 \cdot 0.5 + 1 \cdot 0.5 \\
->     &= 1
->     \end{aligned}$$ The conditional mean predictor $m^*$ achieves the lowest risk ($1$), strictly outperforming $m_2$ ($2$) and the constant prediction $m_1$ ($5$).
+> What is the [risk](#def-risk) under [squared error loss](#def-squared-error-loss)?
+
+> **NOTE:**
+>
+> *Solution 3*. The [risk](#def-risk) under [squared error loss](#def-squared-error-loss) is an [expectation](expectation.llms.md#def-expectation) over the two values of $Y$:
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 1\right)\mathclose{}}^{2}\right]\mathclose{}} \\
+> &= 0.5 \cdot{\mathopen{}\left(0 - 1\right)\mathclose{}}^{2} + 0.5 \cdot{\mathopen{}\left(4 - 1\right)\mathclose{}}^{2}
+> && \text{(expectation)} \\
+> &= 0.5 \cdot 1 + 0.5 \cdot 9
+> && \text{(calculate)} \\
+> &= 5
+> && \text{(add)}
+> \end{aligned}
+> \tag{4}$$
+
+> **NOTE:**
+>
+> **Exercise 4 (The absolute error risk of predicting 1)**
+>
+> Take $Y$ from [Exercise 3](#exr-risk-one), with the same constant [prediction](#def-prediction) $c = 1$.
+>
+> What is the [risk](#def-risk) under [absolute error loss](#def-absolute-error-loss)?
+
+> **NOTE:**
+>
+> *Solution 4*. The [risk](#def-risk) under [absolute error loss](#def-absolute-error-loss) is an [expectation](expectation.llms.md#def-expectation) over the two values of $Y$:
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y- 1\right|\mathclose{}\right]\mathclose{}} \\
+> &= 0.5 \cdot\mathopen{}\left|0 - 1\right|\mathclose{} + 0.5 \cdot\mathopen{}\left|4 - 1\right|\mathclose{}
+> && \text{(expectation)} \\
+> &= 0.5 \cdot 1 + 0.5 \cdot 3
+> && \text{(calculate)} \\
+> &= 2
+> && \text{(add)}
+> \end{aligned}
+> \tag{5}$$
+
+> **NOTE:**
+>
+> **Exercise 5 (The squared error risk of predicting 2)**
+>
+> Take $Y$ from [Exercise 3](#exr-risk-one), but use the constant [prediction](#def-prediction) $c = 2$.
+>
+> What is the [risk](#def-risk) under [squared error loss](#def-squared-error-loss)?
+
+> **NOTE:**
+>
+> *Solution 5*. The [risk](#def-risk) under [squared error loss](#def-squared-error-loss) is an [expectation](expectation.llms.md#def-expectation) over the two values of $Y$:
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 2\right)\mathclose{}}^{2}\right]\mathclose{}} \\
+> &= 0.5 \cdot{\mathopen{}\left(0 - 2\right)\mathclose{}}^{2} + 0.5 \cdot{\mathopen{}\left(4 - 2\right)\mathclose{}}^{2}
+> && \text{(expectation)} \\
+> &= 0.5 \cdot 4 + 0.5 \cdot 4
+> && \text{(calculate)} \\
+> &= 4
+> && \text{(add)}
+> \end{aligned}
+> \tag{6}$$
+
+> **NOTE:**
+>
+> **Exercise 6 (The absolute error risk of predicting 2)**
+>
+> Take $Y$ from [Exercise 3](#exr-risk-one), but use the constant [prediction](#def-prediction) $c = 2$.
+>
+> What is the [risk](#def-risk) under [absolute error loss](#def-absolute-error-loss)?
+
+> **NOTE:**
+>
+> *Solution 6*. The [risk](#def-risk) under [absolute error loss](#def-absolute-error-loss) is an [expectation](expectation.llms.md#def-expectation) over the two values of $Y$:
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y- 2\right|\mathclose{}\right]\mathclose{}} \\
+> &= 0.5 \cdot\mathopen{}\left|0 - 2\right|\mathclose{} + 0.5 \cdot\mathopen{}\left|4 - 2\right|\mathclose{}
+> && \text{(expectation)} \\
+> &= 0.5 \cdot 2 + 0.5 \cdot 2
+> && \text{(calculate)} \\
+> &= 2
+> && \text{(add)}
+> \end{aligned}
+> \tag{7}$$
+
+> **NOTE:**
+>
+> **Exercise 7 (The loss that chooses between two predictions)**
+>
+> Take $Y$ from [Exercise 3](#exr-risk-one). The constant [predictions](#def-prediction) $c = 1$ and $c = 2$ each have a [risk](#def-risk) under each loss.
+>
+> Under which loss, [squared error loss](#def-squared-error-loss) or [absolute error loss](#def-absolute-error-loss), does one of the two predictions have the smaller risk?
+
+> **NOTE:**
+>
+> *Solution 7*.
+>
+> Under [squared error loss](#def-squared-error-loss), the [prediction](#def-prediction) $c = 2$ has the smaller [risk](#def-risk): it is $4$ by [Equation 6](#eq-sol-risk-two), against $5$ by [Equation 4](#eq-sol-risk-one). Under [absolute error loss](#def-absolute-error-loss), both risks are $2$, by [Equation 5](#eq-sol-risk-one-absolute) and [Equation 7](#eq-sol-risk-two-absolute), so this loss does not choose between the two predictions.
+>
+> The prediction that squared error loss chooses is the [expectation of](expectation.llms.md#def-expectation) $Y$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> &= 0.5 \cdot 0 + 0.5 \cdot 4
+> && \text{(expectation)} \\
+> &= 2
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{8}$$
+
+> **NOTE:**
+>
+> **Exercise 8 (The absolute error risk of any constant between the two values)**
+>
+> Take $Y$ from [Exercise 3](#exr-risk-one), and let $c \in \mathopen{}\left[0, 4\right]\mathclose{}$ be a constant [prediction](#def-prediction).
+>
+> What is the [risk](#def-risk) of $c$ under [absolute error loss](#def-absolute-error-loss)?
+
+> **NOTE:**
+>
+> *Solution 8*.
+>
+> Since $c \in \mathopen{}\left[0, 4\right]\mathclose{}$, the two [absolute](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) errors are $c$ and $4 - c$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y- c\right|\mathclose{}\right]\mathclose{}}
+> &= 0.5 \cdot\mathopen{}\left|0 - c\right|\mathclose{} + 0.5 \cdot\mathopen{}\left|4 - c\right|\mathclose{}
+> && \text{(expectation)} \\
+> &= 0.5 \cdot c + 0.5 \cdot\mathopen{}\left(4 - c\right)\mathclose{}
+> && \text{(simplify)} \\
+> &= 2
+> && \text{(add)}
+> \end{aligned}
+> \tag{9}$$
+>
+> The [risk](#def-risk) is $2$ for every such $c$.
+
+> **NOTE:**
+>
+> *Remark 4* (The ranking of two predictions depends on the loss). The two constant [predictions](#def-prediction) of [Exercise 7](#exr-risk-choose) have different [risks](#def-risk) under [squared error loss](#def-squared-error-loss), but the same risk under [absolute error loss](#def-absolute-error-loss). Under absolute error loss, every constant prediction from $0$ to $4$ has that same risk, by [Equation 9](#eq-sol-risk-absolute-any). So a prediction that is worse than another under one loss can be just as good under another loss.
+
+> **NOTE:**
+>
+> **Exercise 9 (The best predictor of a small joint distribution)** Let $(X, Y)$ be [jointly distributed](joint-conditional.llms.md#def-jointly-distributed) [discrete random variables](random-variables.llms.md#def-discrete-rv). Let ${\Pr\mathopen{}\left(X= 0\right)\mathclose{}} = 0.5$ and ${\Pr\mathopen{}\left(X= 1\right)\mathclose{}} = 0.5$.
+>
+> - Given $X= 0$, $Y$ is $0$ or $2$, each with [conditional probability](probability-basics.llms.md#def-conditional-prob) $0.5$.
+> - Given $X= 1$, $Y$ is $4$ or $6$, each with conditional probability $0.5$.
+>
+> What is the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) ${m^*\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$?
+
+> **NOTE:**
+>
+> *Solution 9*. Given $X= 0$, the [conditional mean](conditional-expectation.llms.md#def-cond-expectation) is:
+>
+> $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[Y \mid X= 0\right]\mathclose{}}}
+> &= 0.5 \cdot 0 + 0.5 \cdot 2
+> && \text{(expectation)} \\
+> &= 1
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{10}$$
+>
+> Given $X= 1$, it is:
+>
+> $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[Y \mid X= 1\right]\mathclose{}}}
+> &= 0.5 \cdot 4 + 0.5 \cdot 6
+> && \text{(expectation)} \\
+> &= 5
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{11}$$
+>
+> So, for both values of $X$:
+>
+> $${m^*\mathopen{}\left(X\right)\mathclose{}} = 1 + 4X
+> \tag{12}$$
+
+> **NOTE:**
+>
+> **Exercise 10 (The marginal mean from the conditional means)** Take $X$ and $Y$ from [Exercise 9](#exr-best-predictor).
+>
+> What is the [marginal](joint-conditional.llms.md#def-marginal) [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$?
+
+> **NOTE:**
+>
+> *Solution 10*. By [the law of iterated expectations](fubini-tonelli.llms.md#thm-lie), the [marginal](joint-conditional.llms.md#def-marginal) [mean](expectation.llms.md#def-expectation) is the mean of the values in [Equation 10](#eq-sol-best-predictor-zero) and [Equation 11](#eq-sol-best-predictor-one):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}
+> && \text{(iterated expectations)} \\
+> &= 0.5 \cdot 1 + 0.5 \cdot 5
+> && \text{(expectation)} \\
+> &= 3
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{13}$$
+
+> **NOTE:**
+>
+> **Exercise 11 (The risk of predicting the marginal mean)** Take $X$ and $Y$ from [Exercise 9](#exr-best-predictor). Let $m_1\mathopen{}\left(X\right)\mathclose{} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ be the constant [prediction](#def-prediction) that ignores $X$.
+>
+> What is its [risk](#def-risk) under [squared error loss](#def-squared-error-loss)?
+
+> **NOTE:**
+>
+> *Solution 11*. By [Equation 13](#eq-sol-best-predictor-mean), the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{}$ is always $3$.
+>
+> Given $X= 0$, the [conditional mean](conditional-expectation.llms.md#def-cond-expectation) of the [squared error loss](#def-squared-error-loss) is:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 3\right)\mathclose{}}^{2} \mid X= 0\right]\mathclose{}}} \\
+> &= 0.5 \cdot{\mathopen{}\left(0 - 3\right)\mathclose{}}^{2} + 0.5 \cdot{\mathopen{}\left(2 - 3\right)\mathclose{}}^{2}
+> && \text{(expectation)} \\
+> &= 5
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{14}$$
+>
+> Given $X= 1$, it is:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 3\right)\mathclose{}}^{2} \mid X= 1\right]\mathclose{}}} \\
+> &= 0.5 \cdot{\mathopen{}\left(4 - 3\right)\mathclose{}}^{2} + 0.5 \cdot{\mathopen{}\left(6 - 3\right)\mathclose{}}^{2}
+> && \text{(expectation)} \\
+> &= 5
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{15}$$
+>
+> By [the law of iterated expectations](fubini-tonelli.llms.md#thm-lie), the [risk](#def-risk) is the mean of these two values:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- m_1\mathopen{}\left(X\right)\mathclose{}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> &= 0.5 \cdot 5 + 0.5 \cdot 5
+> && \text{(expectation)} \\
+> &= 5
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{16}$$
+
+> **NOTE:**
+>
+> **Exercise 12 (The risk of a line through the origin)** Take $X$ and $Y$ from [Exercise 9](#exr-best-predictor). Let $m_2\mathopen{}\left(X\right)\mathclose{} \stackrel{\text{def}}{=}4X$ be a [prediction](#def-prediction).
+>
+> What is its [risk](#def-risk) under [squared error loss](#def-squared-error-loss)?
+
+> **NOTE:**
+>
+> *Solution 12*. The [prediction](#def-prediction) $m_2\mathopen{}\left(X\right)\mathclose{} = 4X$ is $0$ when $X= 0$ and $4$ when $X= 1$.
+>
+> Given $X= 0$, the [conditional mean](conditional-expectation.llms.md#def-cond-expectation) of the [squared error loss](#def-squared-error-loss) is:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 0\right)\mathclose{}}^{2} \mid X= 0\right]\mathclose{}}} \\
+> &= 0.5 \cdot{\mathopen{}\left(0 - 0\right)\mathclose{}}^{2} + 0.5 \cdot{\mathopen{}\left(2 - 0\right)\mathclose{}}^{2}
+> && \text{(expectation)} \\
+> &= 2
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{17}$$
+>
+> Given $X= 1$, it is:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 4\right)\mathclose{}}^{2} \mid X= 1\right]\mathclose{}}} \\
+> &= 0.5 \cdot{\mathopen{}\left(4 - 4\right)\mathclose{}}^{2} + 0.5 \cdot{\mathopen{}\left(6 - 4\right)\mathclose{}}^{2}
+> && \text{(expectation)} \\
+> &= 2
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{18}$$
+>
+> By [the law of iterated expectations](fubini-tonelli.llms.md#thm-lie), the [risk](#def-risk) is the mean of these two values:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- m_2\mathopen{}\left(X\right)\mathclose{}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> &= 0.5 \cdot 2 + 0.5 \cdot 2
+> && \text{(expectation)} \\
+> &= 2
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{19}$$
+
+> **NOTE:**
+>
+> **Exercise 13 (The risk of the best predictor)** Take $X$ and $Y$ from [Exercise 9](#exr-best-predictor). Use the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) ${m^*\mathopen{}\left(X\right)\mathclose{}}$ as the [prediction](#def-prediction).
+>
+> What is its [risk](#def-risk) under [squared error loss](#def-squared-error-loss)?
+
+> **NOTE:**
+>
+> *Solution 13*. By [Equation 12](#eq-sol-best-predictor), the [prediction](#def-prediction) ${m^*\mathopen{}\left(X\right)\mathclose{}}$ is $1$ when $X= 0$ and $5$ when $X= 1$.
+>
+> Given $X= 0$, the [conditional mean](conditional-expectation.llms.md#def-cond-expectation) of the [squared error loss](#def-squared-error-loss) is:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 1\right)\mathclose{}}^{2} \mid X= 0\right]\mathclose{}}} \\
+> &= 0.5 \cdot{\mathopen{}\left(0 - 1\right)\mathclose{}}^{2} + 0.5 \cdot{\mathopen{}\left(2 - 1\right)\mathclose{}}^{2}
+> && \text{(expectation)} \\
+> &= 1
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{20}$$
+>
+> Given $X= 1$, it is:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- 5\right)\mathclose{}}^{2} \mid X= 1\right]\mathclose{}}} \\
+> &= 0.5 \cdot{\mathopen{}\left(4 - 5\right)\mathclose{}}^{2} + 0.5 \cdot{\mathopen{}\left(6 - 5\right)\mathclose{}}^{2}
+> && \text{(expectation)} \\
+> &= 1
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{21}$$
+>
+> By [the law of iterated expectations](fubini-tonelli.llms.md#thm-lie), the [risk](#def-risk) is the mean of these two values:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {m^*\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> &= 0.5 \cdot 1 + 0.5 \cdot 1
+> && \text{(expectation)} \\
+> &= 1
+> && \text{(calculate)}
+> \end{aligned}
+> \tag{22}$$
+
+> **NOTE:**
+>
+> **Exercise 14 (The predictor with the lowest risk)** Take the [predictions](#def-prediction) $m_1$ of [Exercise 11](#exr-best-predictor-constant), $m_2$ of [Exercise 12](#exr-best-predictor-line), and $m^*$ of [Exercise 9](#exr-best-predictor).
+>
+> Which one has the lowest [risk](#def-risk) under [squared error loss](#def-squared-error-loss)?
+
+> **NOTE:**
+>
+> *Solution 14*. The [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) $m^*$ has the lowest [risk](#def-risk):
+>
+> - $m_1$ has risk $5$, by [Equation 16](#eq-sol-best-predictor-constant).
+> - $m_2$ has risk $2$, by [Equation 19](#eq-sol-best-predictor-line).
+> - $m^*$ has risk $1$, by [Equation 22](#eq-sol-best-predictor-risk).
 
 > **NOTE:**
 >
@@ -256,7 +503,7 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (The outcome in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), the outcome $Y$ takes the values $0$ and $2$ when the input is $0$, and the values $4$ and $6$ when the input is $1$.
+> **Example 6 (The outcome in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), the outcome $Y$ takes the values $0$ and $2$ when the input is $0$, and the values $4$ and $6$ when the input is $1$.
 
 > **NOTE:**
 >
@@ -264,29 +511,29 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (The input in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), the input $X$ takes the values $0$ and $1$, each with probability $0.5$.
+> **Example 7 (The input in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), the input $X$ takes the values $0$ and $1$, each with probability $0.5$.
 
 > **NOTE:**
 >
 > **Definition 8 (Prediction function)** A **prediction function** $m$ is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that takes a value $x$ of the [input](#def-input) and returns a [prediction](#def-prediction) $\hat{y}$ of the [outcome](#def-outcome):
 >
 > $$\hat{y}= {m\mathopen{}\left(x\right)\mathclose{}}
-> \tag{2}$$
+> \tag{23}$$
 
 > **NOTE:**
 >
-> **Example 8 (A constant prediction function)** In [Exercise 2](#exr-best-predictor), the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $m_1\mathopen{}\left(x\right)\mathclose{} = 3$ is a [prediction function](#def-prediction-function): it returns the [prediction](#def-prediction) $3$ for every value of the [input](#def-input).
+> **Example 8 (A constant prediction function)** In [Exercise 9](#exr-best-predictor), the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $m_1\mathopen{}\left(x\right)\mathclose{} = 3$ is a [prediction function](#def-prediction-function): it returns the [prediction](#def-prediction) $3$ for every value of the [input](#def-input).
 
 > **NOTE:**
 >
 > **Definition 9 (New observation)** A **new observation** is an [input](#def-input) and [outcome](#def-outcome) pair $(X, Y)$ with the same [joint distribution](joint-conditional.llms.md#def-joint-distribution) as the observations used to choose the prediction, [statistically independent](independence.llms.md#def-indpt) of them, whose input is observed and whose outcome is not yet observed. When the observations used to choose the prediction are $(X_1, Y_1), \ldots, (X_{n}, Y_{n})$, having the same joint distribution is the condition that, for every observation $i\in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$ and every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ of [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of values:
 >
 > $${\Pr\mathopen{}\left((X, Y) \in A\right)\mathclose{}} = {\Pr\mathopen{}\left((X_{i}, Y_{i}) \in A\right)\mathclose{}}
-> \tag{3}$$
+> \tag{24}$$
 
 > **NOTE:**
 >
-> **Example 9 (A new observation in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), suppose the new observation $(X, Y)$ satisfies the suppositions of its [definition](#def-new-observation), with the joint distribution given in the exercise as the population it is drawn from. Suppose also that its input is observed to be $X= 1$. Then its unobserved outcome is $4$ or $6$ with equal probability, and a [prediction](#def-prediction) of $5$ is a guess for that outcome.
+> **Example 9 (A new observation in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), suppose the new observation $(X, Y)$ satisfies the suppositions of its [definition](#def-new-observation), with the joint distribution given in the exercise as the population it is drawn from. Suppose also that its input is observed to be $X= 1$. Then its unobserved outcome is $4$ or $6$ with equal probability, and a [prediction](#def-prediction) of $5$ is a guess for that outcome.
 
 > **NOTE:**
 >
@@ -296,7 +543,7 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Prediction error in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), consider the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$. Its [prediction error](#def-prediction-error) is ${\mathbb{e}\mathopen{}\left(m_1\right)\mathclose{}} = 3 - Y$. This is $3$ when $Y= 0$. It is $-3$ when $Y= 6$.
+> **Example 10 (Prediction error in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), consider the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$. Its [prediction error](#def-prediction-error) is ${\mathbb{e}\mathopen{}\left(m_1\right)\mathclose{}} = 3 - Y$. This is $3$ when $Y= 0$. It is $-3$ when $Y= 6$.
 
 > **NOTE:**
 >
@@ -314,7 +561,7 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Squared-error risk in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), consider the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$. Its [squared-error risk](#def-squared-error-risk) is ${R\mathopen{}\left(m_1\right)\mathclose{}} = 5$.
+> **Example 11 (Squared-error risk in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), consider the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$. Its [squared-error risk](#def-squared-error-risk) is ${R\mathopen{}\left(m_1\right)\mathclose{}} = 5$.
 
 > **NOTE:**
 >
@@ -342,7 +589,7 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (The split in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), when $X= 0$ and $Y= 0$, the constant [prediction function](#def-prediction-function) $m_1$, with $m_1\mathopen{}\left(X\right)\mathclose{} = 3$, has [prediction error](#def-prediction-error) ${\mathbb{e}\mathopen{}\left(m_1\right)\mathclose{}} = 3$. The conditional mean is ${\mu\mathopen{}\left(0\right)\mathclose{}} = 1$, so ${\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} = 1$ and ${\mathopen{}\left(m_1\mathopen{}\left(0\right)\mathclose{} - {\mu\mathopen{}\left(0\right)\mathclose{}}\right)\mathclose{}} = 2$, and $3 = 1 + 2$.
+> **Example 12 (The split in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), when $X= 0$ and $Y= 0$, the constant [prediction function](#def-prediction-function) $m_1$, with $m_1\mathopen{}\left(X\right)\mathclose{} = 3$, has [prediction error](#def-prediction-error) ${\mathbb{e}\mathopen{}\left(m_1\right)\mathclose{}} = 3$. The conditional mean is ${\mu\mathopen{}\left(0\right)\mathclose{}} = 1$, so ${\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} = 1$ and ${\mathopen{}\left(m_1\mathopen{}\left(0\right)\mathclose{} - {\mu\mathopen{}\left(0\right)\mathclose{}}\right)\mathclose{}} = 2$, and $3 = 1 + 2$.
 
 > **NOTE:**
 >
@@ -384,7 +631,7 @@ Last modified: 2026-12-31 01:42:20 (PST)
 >
 > **Example 13 (The vanishing cross term in the best-predictor exercise)**
 >
-> In [Exercise 2](#exr-best-predictor), take the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$. When $X= 0$, ${\mu\mathopen{}\left(0\right)\mathclose{}} = 1$, so $m_1\mathopen{}\left(0\right)\mathclose{} - {\mu\mathopen{}\left(0\right)\mathclose{}} = 2$, and ${\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} = 1 - Y$ is $1$ or $-1$ with equal [probability](probability-basics.llms.md#def-probability), so the product has conditional mean $0$. The same cancellation happens when $X= 1$, so the expectation of the product is $0$.
+> In [Exercise 9](#exr-best-predictor), take the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$. When $X= 0$, ${\mu\mathopen{}\left(0\right)\mathclose{}} = 1$, so $m_1\mathopen{}\left(0\right)\mathclose{} - {\mu\mathopen{}\left(0\right)\mathclose{}} = 2$, and ${\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} = 1 - Y$ is $1$ or $-1$ with equal [probability](probability-basics.llms.md#def-probability), so the product has conditional mean $0$. The same cancellation happens when $X= 1$, so the expectation of the product is $0$.
 
 > **NOTE:**
 >
@@ -417,7 +664,7 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (The risk decomposition in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$ has [squared-error risk](#def-squared-error-risk) ${R\mathopen{}\left(m_1\right)\mathclose{}} = 5$, which [Theorem 1](#thm-risk-decomposition) splits as $5 = 1 + 4$: the [risk](#def-risk) $1$ of the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) plus the excess $4$ from using $m_1$.
+> **Example 14 (The risk decomposition in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$ has [squared-error risk](#def-squared-error-risk) ${R\mathopen{}\left(m_1\right)\mathclose{}} = 5$, which [Theorem 1](#thm-risk-decomposition) splits as $5 = 1 + 4$: the [risk](#def-risk) $1$ of the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) plus the excess $4$ from using $m_1$.
 
 > **NOTE:**
 >
@@ -443,7 +690,11 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (The best predictor in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), consider the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$. Its [squared-error risk](#def-squared-error-risk) is ${R\mathopen{}\left(m_1\right)\mathclose{}} = 5$. The risk of the conditional mean is ${R\mathopen{}\left(m^*\right)\mathclose{}} = 1$. So $m_1$ has the larger risk. The inequality is strict because $m_1\mathopen{}\left(X\right)\mathclose{} \ne {m^*\mathopen{}\left(X\right)\mathclose{}}$.
+> **Example 15 (The best predictor in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), consider the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$. Its [squared-error risk](#def-squared-error-risk) is ${R\mathopen{}\left(m_1\right)\mathclose{}} = 5$. The risk of the conditional mean is ${R\mathopen{}\left(m^*\right)\mathclose{}} = 1$. So $m_1$ has the larger risk. The inequality is strict because $m_1\mathopen{}\left(X\right)\mathclose{} \ne {m^*\mathopen{}\left(X\right)\mathclose{}}$.
+
+> **NOTE:**
+>
+> *Remark 7* (The best prediction function under absolute error loss is a median). [Theorem 2](#thm-best-predictor) is about [squared error loss](#def-squared-error-loss). For [absolute error loss](#def-absolute-error-loss), Hastie et al. [\[3, p. 20\]](#ref-hastie2009elements) state that the best [prediction function](#def-prediction-function) is a median of the [conditional distribution](joint-conditional.llms.md#def-cond-distribution), instead of its [mean](conditional-expectation.llms.md#def-cond-expectation). This statement is given here without proof.
 
 > **NOTE:**
 >
@@ -456,7 +707,7 @@ Last modified: 2026-12-31 01:42:20 (PST)
 > **Theorem 3 (The residual risk is the expected conditional variance)** Let $X$ and $Y$ be as in [Theorem 2](#thm-best-predictor). Then the [residual risk](#def-irreducible-risk) is the [expectation of](expectation.llms.md#def-expectation) the [conditional variance](variance-covariance.llms.md#def-cond-variance) of $Y$ given $X$:
 >
 > $${R\mathopen{}\left(\mu\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}.
-> \tag{4}$$
+> \tag{25}$$
 
 > **NOTE:**
 >
@@ -478,11 +729,11 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> *Remark 7* (The residual risk does not depend on the prediction function). The [residual risk](#def-irreducible-risk) depends only on the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $(X, Y)$ and not on the prediction function $m$, so no choice of $m$ can achieve a smaller risk. It is the minimum only among [prediction functions](#def-prediction-function) of the given $X$: the [outcome](#def-outcome) may also depend on variables that $X$ leaves out, and those variables are part of the unexplained variation $Y- {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$. Measuring one of them and adding it to the variables in $X$ can lower the residual risk, as in [Example 17](#exm-irreducible-risk-added-predictor). [\[5, Sec. 2.1.1\]](#ref-james2021islr2e), p. 18 makes the same point: the error term “may contain unmeasured variables that are useful in predicting \[$Y$\]”.
+> *Remark 8* (The residual risk does not depend on the prediction function). The [residual risk](#def-irreducible-risk) depends only on the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $(X, Y)$ and not on the prediction function $m$, so no choice of $m$ can achieve a smaller risk. It is the minimum only among [prediction functions](#def-prediction-function) of the given $X$: the [outcome](#def-outcome) may also depend on variables that $X$ leaves out, and those variables are part of the unexplained variation $Y- {\mathbb{E}\mathopen{}\left[Y\mid X\right]\mathclose{}}$. Measuring one of them and adding it to the variables in $X$ can lower the residual risk, as in [Example 17](#exm-irreducible-risk-added-predictor). [\[5, Sec. 2.1.1\]](#ref-james2021islr2e), p. 18 makes the same point: the error term “may contain unmeasured variables that are useful in predicting \[$Y$\]”.
 
 > **NOTE:**
 >
-> **Example 16 (Residual risk in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), ${\operatorname{Var}\mathopen{}\left(Y\mid X= 0\right)\mathclose{}} = 1$ and ${\operatorname{Var}\mathopen{}\left(Y\mid X= 1\right)\mathclose{}} = 1$, so the [residual risk](#def-irreducible-risk) is ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}} = 1$.
+> **Example 16 (Residual risk in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), ${\operatorname{Var}\mathopen{}\left(Y\mid X= 0\right)\mathclose{}} = 1$ and ${\operatorname{Var}\mathopen{}\left(Y\mid X= 1\right)\mathclose{}} = 1$, so the [residual risk](#def-irreducible-risk) is ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}} = 1$.
 
 > **NOTE:**
 >
@@ -533,7 +784,7 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> **Example 18 (Reducible risk in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), the constant [prediction function](#def-prediction-function) $m_1$, with $m_1\mathopen{}\left(X\right)\mathclose{} = 3$, has [reducible risk](#def-reducible-risk) $5 - 1 = 4$, and the prediction function $m_2$, with $m_2\mathopen{}\left(X\right)\mathclose{} = 4X$, has reducible risk $2 - 1 = 1$.
+> **Example 18 (Reducible risk in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), the constant [prediction function](#def-prediction-function) $m_1$, with $m_1\mathopen{}\left(X\right)\mathclose{} = 3$, has [reducible risk](#def-reducible-risk) $5 - 1 = 4$, and the prediction function $m_2$, with $m_2\mathopen{}\left(X\right)\mathclose{} = 4X$, has reducible risk $2 - 1 = 1$.
 
 > **NOTE:**
 >
@@ -557,7 +808,7 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> **Example 19 (The minimizer in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) ${m^*\mathopen{}\left(X\right)\mathclose{}}$ has [risk](#def-risk) $1$. The constant [prediction function](#def-prediction-function) $m_1$, with $m_1\mathopen{}\left(X\right)\mathclose{} = 3$, has risk $5$ and $m_2\mathopen{}\left(X\right)\mathclose{} = 4X$ has risk $2$, both larger than $1$. So $m^*$ is the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) among the three.
+> **Example 19 (The minimizer in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) ${m^*\mathopen{}\left(X\right)\mathclose{}}$ has [risk](#def-risk) $1$. The constant [prediction function](#def-prediction-function) $m_1$, with $m_1\mathopen{}\left(X\right)\mathclose{} = 3$, has risk $5$ and $m_2\mathopen{}\left(X\right)\mathclose{} = 4X$ has risk $2$, both larger than $1$. So $m^*$ is the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) among the three.
 
 > **NOTE:**
 >
@@ -571,13 +822,13 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> **Example 20 (Uniqueness in the best-predictor exercise)** In [Exercise 2](#exr-best-predictor), $m_2\mathopen{}\left(X\right)\mathclose{} = 4X$ differs from ${m^*\mathopen{}\left(X\right)\mathclose{}}$ when $X= 0$, which has probability $0.5$. So $m_2$ is not a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer), which matches its [risk](#def-risk) $2$ being larger than $1$.
+> **Example 20 (Uniqueness in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), $m_2\mathopen{}\left(X\right)\mathclose{} = 4X$ differs from ${m^*\mathopen{}\left(X\right)\mathclose{}}$ when $X= 0$, which has probability $0.5$. So $m_2$ is not a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer), which matches its [risk](#def-risk) $2$ being larger than $1$.
 
 # 2 The best constant prediction
 
 > **NOTE:**
 >
-> **Exercise 3 (Predicting with one number)** A city must predict how many burglaries $Y$ a randomly chosen neighborhood will have next year, using no [input](#def-input) at all: it predicts the same number $c$ for every neighborhood. Let $\mu$ be the [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ of $Y$. The [expected squared error](#def-squared-error-risk) of $c$ says how far that one number misses on [average](expectation.llms.md#def-expectation), so it is the quantity the city wants to make small.
+> **Exercise 15 (Predicting with one number)** A city must predict how many burglaries $Y$ a randomly chosen neighborhood will have next year, using no [input](#def-input) at all: it predicts the same number $c$ for every neighborhood. Let $\mu$ be the [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ of $Y$. The [expected squared error](#def-squared-error-risk) of $c$ says how far that one number misses on [average](expectation.llms.md#def-expectation), so it is the quantity the city wants to make small.
 >
 > Express the expected squared error of the [prediction](#def-prediction) $c$ as a function of $c$.
 >
@@ -587,11 +838,11 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> *Solution 3*. The [squared error](#def-squared-error-loss) of the [prediction](#def-prediction) $c$ is ${\mathopen{}\left(Y - c\right)\mathclose{}}^{2}$, so its [expectation](expectation.llms.md#def-expectation) is ${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}$.
+> *Solution 15*. The [squared error](#def-squared-error-loss) of the [prediction](#def-prediction) $c$ is ${\mathopen{}\left(Y - c\right)\mathclose{}}^{2}$, so its [expectation](expectation.llms.md#def-expectation) is ${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Exercise 4 (Predicting with one number (part 2))** Again, $Y$ is next year’s burglary count in a randomly chosen neighborhood, $c$ is a single number predicted for every neighborhood, and $\mu$ is the [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ of $Y$.
+> **Exercise 16 (Predicting with one number (part 2))** Again, $Y$ is next year’s burglary count in a randomly chosen neighborhood, $c$ is a single number predicted for every neighborhood, and $\mu$ is the [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ of $Y$.
 >
 > Split ${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}$ into two parts: one that does not depend on $c$, and one that grows as $c$ moves away from $\mu$.
 >
@@ -601,7 +852,7 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> *Solution 4*. Add and subtract $\mu$ inside the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square):
+> *Solution 16*. Add and subtract $\mu$ inside the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square):
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
 > = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left((Y - \mu) + (\mu- c)\right)\mathclose{}}^{2}\right]\mathclose{}} .$$
@@ -635,7 +886,7 @@ Last modified: 2026-12-31 01:42:20 (PST)
 > **Theorem 4 (Expected squared error of a constant prediction)** Let $Y$ be a [random variable](random-variables.llms.md#def-random-variable) with [mean](expectation.llms.md#def-expectation) $\mu$ and finite [variance](variance-covariance.llms.md#def-variance). Then for every number $c$,
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}.
-> \tag{5}$$
+> \tag{26}$$
 
 > **NOTE:**
 >
@@ -659,17 +910,17 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> **Exercise 5 (The best single number)** Use [Theorem 4](#thm-constant-prediction-decompose).
+> **Exercise 17 (The best single number)** Use [Theorem 4](#thm-constant-prediction-decompose).
 >
 > Which number $c$ minimizes ${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}$?
 >
 > > **TIP:**
 > >
-> > In [Equation 5](#eq-constant-prediction-decompose), ask which term depends on $c$, and when a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is smallest.
+> > In [Equation 26](#eq-constant-prediction-decompose), ask which term depends on $c$, and when a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is smallest.
 
 > **NOTE:**
 >
-> *Solution 5*. In [Equation 5](#eq-constant-prediction-decompose), the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), so it is never negative, and it is zero exactly when $c = \mu$. So
+> *Solution 17*. In [Equation 26](#eq-constant-prediction-decompose), the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), so it is never negative, and it is zero exactly when $c = \mu$. So
 >
 > $$\begin{aligned}
 > c &= \mu\\
@@ -680,17 +931,17 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> **Exercise 6 (The best single number (part 2))** Again, $Y$ is next year’s burglary count in a randomly chosen neighborhood, and $c$ is a single number predicted for every neighborhood.
+> **Exercise 18 (The best single number (part 2))** Again, $Y$ is next year’s burglary count in a randomly chosen neighborhood, and $c$ is a single number predicted for every neighborhood.
 >
 > What is the smallest [expected squared error](#def-squared-error-risk) that any [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) [prediction](#def-prediction) can achieve?
 >
 > > **TIP:**
 > >
-> > Use [Equation 5](#eq-constant-prediction-decompose) and your answer to [Exercise 5](#exr-best-constant).
+> > Use [Equation 26](#eq-constant-prediction-decompose) and your answer to [Exercise 17](#exr-best-constant).
 
 > **NOTE:**
 >
-> *Solution 6*. At $c = \mu$, the second term is zero, so the smallest [expected squared error](#def-squared-error-risk) is ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$.
+> *Solution 18*. At $c = \mu$, the second term is zero, so the smallest [expected squared error](#def-squared-error-risk) is ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$.
 >
 > Under [squared error](#def-squared-error-loss), the best [prediction](#def-prediction) made without any [input](#def-input) is the [mean](expectation.llms.md#def-expectation), and what remains is the [variance](variance-covariance.llms.md#def-variance). A prediction that uses an input $X$ can improve on ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$ only through how the mean of $Y$ changes with $X$. The [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) describes that change.
 
@@ -706,11 +957,11 @@ Last modified: 2026-12-31 01:42:20 (PST)
 
 > **NOTE:**
 >
-> *Proof*. In [Equation 5](#eq-constant-prediction-decompose) the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a square, so it is never negative, and it is zero exactly when $c = \mu$. So $c = \mu$ minimizes the expected squared error and no other number does, and at $c = \mu$ the expected squared error is ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$.
+> *Proof*. In [Equation 26](#eq-constant-prediction-decompose) the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a square, so it is never negative, and it is zero exactly when $c = \mu$. So $c = \mu$ minimizes the expected squared error and no other number does, and at $c = \mu$ the expected squared error is ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 21 (The best constant prediction of fuel economy)** Take the 392 cars in the Auto data [described on the limit theorems page](limit-theorems.llms.md#exm-clt-auto) as the whole population, and predict the fuel economy (`mpg`) of a car drawn at random with one number $c$. The code below computes the expected squared error of three constants, and sets each beside the right side of [Equation 5](#eq-constant-prediction-decompose).
+> **Example 21 (The best constant prediction of fuel economy)** Take the 392 cars in the Auto data [described on the limit theorems page](limit-theorems.llms.md#exm-clt-auto) as the whole population, and predict the fuel economy (`mpg`) of a car drawn at random with one number $c$. The code below computes the expected squared error of three constants, and sets each beside the right side of [Equation 26](#eq-constant-prediction-decompose).
 >
 > ``` downlit
 > auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
