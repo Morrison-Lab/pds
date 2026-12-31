@@ -1,5 +1,7 @@
 ---
 title: "Deviations and variance"
+resources:
+  - data/auto.csv
 format:
   html: default
   revealjs:
@@ -103,6 +105,10 @@ reticulate::py_require(python_packages)
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_exm-total-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-total-variance-auto.qmd >}}
 
 {{< slidebreak >}}
 
