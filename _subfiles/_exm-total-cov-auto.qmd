@@ -1,0 +1,229 @@
+<!-- check-literal-math-letters: ignore-file: X, Y and Z are the letters of the law of total covariance -->
+:::{#exm-total-cov-auto}
+#### Heavier cars are faster overall and slower at a given cylinder count
+
+Pick one of the models of the Auto data from the [car model](#exm-random-experiment) example [at random](#def-random-choice).
+Let $X$ be its number of cylinders,
+let $Y$ be its weight in pounds,
+and let $Z$ be the time in seconds that it needs to go from 0 to 60 miles per hour.
+Each model has the same [probability](#def-probability),
+so each [conditional covariance](#def-cond-cov) of $Y$ and $Z$ given $X = x$
+is the [covariance](#def-cov) among the models with $x$ cylinders.
+The code computes these covariances and the [conditional means](#def-cond-expectation),
+and then the two terms of @thm-total-cov:
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import pandas as pd
+
+auto = pd.read_csv("data/auto.csv")
+counts = auto["cylinders"]
+columns = ["weight", "acceleration"]
+means = auto.groupby("cylinders")[columns].mean()
+own_mean = auto.groupby("cylinders")[columns].transform("mean")
+deviation = auto[columns] - own_mean
+product = deviation["weight"] * deviation["acceleration"]
+covariances = product.groupby(counts).mean()
+probabilities = counts.value_counts(normalize=True)
+by_count = means.assign(
+    probability=probabilities,
+    covariance=covariances,
+)
+print(by_count.round(2).to_string())
+
+mean_gap = own_mean - auto[columns].mean()
+within = product.mean()
+between = (mean_gap["weight"] * mean_gap["acceleration"]).mean()
+total = auto[columns].cov(ddof=0).loc["weight", "acceleration"]
+print(f"mean of the covariances: {within:.0f}")
+print(f"covariance of the means: {between:.0f}")
+print(f"covariance:              {total:.0f}")
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+by_count <- auto |>
+  dplyr::summarize(
+    models = dplyr::n(),
+    covariance = mean(
+      (weight - mean(weight)) * (acceleration - mean(acceleration))
+    ),
+    weight = mean(weight),
+    acceleration = mean(acceleration),
+    .by = cylinders
+  ) |>
+  dplyr::mutate(probability = models / sum(models)) |>
+  dplyr::arrange(cylinders)
+by_count
+
+weight_gap <- by_count$weight - mean(auto$weight)
+time_gap <- by_count$acceleration - mean(auto$acceleration)
+within <- sum(by_count$probability * by_count$covariance)
+between <- sum(by_count$probability * weight_gap * time_gap)
+total <- mean(
+  (auto$weight - mean(auto$weight)) *
+    (auto$acceleration - mean(auto$acceleration))
+)
+terms <- c(
+  within = within,
+  between = between,
+  total = total
+)
+round(terms)
+```
+
+:::
+
+```{r}
+#| include: false
+# The claims that the prose makes, and that both languages agree.
+total_gap <- abs(within + between - total)
+within_gap <- abs(within - reticulate::py$within)
+between_gap <- abs(between - reticulate::py$between)
+rounded_sum <- round(within) + round(between)
+common <- by_count$models > 50
+stopifnot(
+  total_gap < 1e-6,
+  within_gap < 1e-6,
+  between_gap < 1e-6,
+  rounded_sum == round(total),
+  within > 0,
+  between < 0,
+  by_count$covariance[common] > 0,
+  diff(by_count$weight[common]) > 0,
+  diff(by_count$acceleration[common]) < 0
+)
+```
+
+In pound-seconds,
+
+$$
+\ba
+&\Cov{Y, Z}
+\\ &\quad= \E{\condCov{Y}{Z}{X}}
+\\ &\qquad + \Cov{\condE{Y}{X}, \condE{Z}{X}}
+\\ &\quad\approx `r round(within)` - `r format(abs(round(between)), big.mark = "{,}")`.
+\ea
+$$ {#eq-exm-total-cov-auto}
+
+The two terms add to $`r round(total)`$,
+the covariance that the code computes from all the models at once.
+They have opposite signs, and @fig-total-cov-auto shows why.
+Averaged over the cylinder counts,
+a heavier model tends to need more time than the others with its number of cylinders.
+But the models with 8 cylinders are the heaviest and need the least time on average,
+and those with 4 cylinders are the lightest and need more.
+
+::: {#fig-total-cov-auto}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: total-cov-auto-py
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: >-
+#|   Acceleration time against weight, one dot per car model,
+#|   colored by number of cylinders.
+#|   Models with 4 cylinders are at the upper left, those with 6 in the middle,
+#|   and those with 8 at the lower right.
+#|   Within the 4-cylinder and the 6-cylinder dots the time rises with weight.
+#|   Diamonds at the group means fall from left to right
+#|   for 4, 6, and 8 cylinders.
+import matplotlib.pyplot as plt
+
+palette = {
+    3: "#CC79A7", 4: "#56B4E9", 5: "#F0E442", 6: "#E69F00", 8: "#0072B2",
+}
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+for number, models in auto.groupby("cylinders"):
+    dots = ax.scatter(
+        models["weight"], models["acceleration"],
+        s=12, color=palette[number], alpha=0.6,
+    )
+    diamond = ax.scatter(
+        means.loc[number, "weight"], means.loc[number, "acceleration"],
+        s=80, marker="D", color=palette[number],
+        edgecolor="black", label=number,
+    )
+ax.set_xlabel("weight (pounds)")
+ax.set_ylabel("time from 0 to 60 mph (seconds)")
+legend = fig.legend(
+    title="number of cylinders", loc="outside lower center", ncols=5,
+)
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: total-cov-auto-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: >-
+#|   Acceleration time against weight, one dot per car model,
+#|   colored by number of cylinders.
+#|   Models with 4 cylinders are at the upper left, those with 6 in the middle,
+#|   and those with 8 at the lower right.
+#|   Within the 4-cylinder and the 6-cylinder dots the time rises with weight.
+#|   Diamonds at the group means fall from left to right
+#|   for 4, 6, and 8 cylinders.
+palette <- c(
+  "3" = "#CC79A7",
+  "4" = "#56B4E9",
+  "5" = "#F0E442",
+  "6" = "#E69F00",
+  "8" = "#0072B2"
+)
+count_label <- "number of cylinders"
+weight_label <- "weight (pounds)"
+time_label <- "time from 0 to 60 mph (seconds)"
+
+auto |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = weight,
+    y = acceleration,
+    fill = factor(cylinders)
+  ) +
+  ggplot2::geom_point(
+    shape = 21,
+    color = "transparent",
+    size = 1.5,
+    alpha = 0.6,
+    show.legend = FALSE
+  ) +
+  ggplot2::geom_point(
+    data = by_count,
+    shape = 23,
+    size = 4
+  ) +
+  ggplot2::scale_fill_manual(
+    name = count_label,
+    values = palette
+  ) +
+  ggplot2::xlab(weight_label) +
+  ggplot2::ylab(time_label) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
+
+The weight and the acceleration time of the car models of the Auto data.
+Each diamond is at the two [means](@lads:def-mean) of the models with that number of cylinders.
+
+:::
+
+:::
