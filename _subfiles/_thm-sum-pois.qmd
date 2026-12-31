@@ -1,16 +1,16 @@
 :::{#thm-sum-pois}
 #### Sum of independent Poisson random variables
 
-If $X$ and $Y$ are [independent](independence.qmd#def-indpt) Poisson random variables with means
-$\mean_X$ and $\mean_Y$, their sum, $Z=X+Y$, is also a Poisson random variable, with mean 
+If $X$ and $Y$ are [independent](#def-indpt) [Poisson](#def-poisson) [random variables](#def-random-variable) with [means](#def-expectation)
+$\mean_X$ and $\mean_Y$, their [sum](@mds:def-summation), $Z=X+Y$, is also a Poisson random variable, with mean 
 $\mean_Z = \mean_X + \mean_Y$.
 
 :::
 
 ::: proof
-The event $\{Z = z\}$ is the disjoint union of the events $\{X = k, Y = z - k\}$
+The [event](#def-event) $\{Z = z\}$ is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of the events $\{X = k, Y = z - k\}$
 for $k = 0, 1, \ldots, z$
-(since $X$ and $Y$ are non-negative integers), so:
+(since $X$ and $Y$ are [non-negative integers](@mcs:def-nonnegative-integers)), so:
 
 $$
 \ba
@@ -24,6 +24,6 @@ $$
 \ea
 $$
 
-This probability expression matches the PMF of a $\Pois(\mean_X + \mean_Y)$ random variable
+This [probability](#def-probability) [expression](@mcs:def-expression) matches the [PMF](#def-pmf) of a $\Pois(\mean_X + \mean_Y)$ [random variable](#def-random-variable)
 (see also <https://web.stanford.edu/class/archive/cs/cs109/cs109.1206/lectureNotes/LN12_independent_rvs.pdf>, Example 3).
 :::

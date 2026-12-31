@@ -5,16 +5,16 @@ If $X \sim \Pois(\mean)$, then:
 
 * $\P(X=x) = \frac{\mean}{x} \P(X = x-1)$ for $x \in \set{1, 2, \dots}$
 * For $x \in \set{1, 2, \dots}$ with $x < \mean$, $\P(X=x) > \P(X = x-1)$
-* For $x = \mean$ (possible only when $\mean$ is an integer), $\P(X=x) = \P(X = x-1)$
+* For $x = \mean$ (possible only when $\mean$ is an [integer](@mcs:def-integers)), $\P(X=x) = \P(X = x-1)$
 * For $x \in \set{1, 2, \dots}$ with $x > \mean$, $\P(X=x) < \P(X = x-1)$
 * If $\mean$ is not an integer, $\argmax_{x} \P(X=x) = \floor{\mean}$;
-  if $\mean$ is an integer, the maximum is attained at both $x = \mean - 1$ and $x = \mean$
+  if $\mean$ is an integer, the [maximum](@mds:def-maximum) is attained at both $x = \mean - 1$ and $x = \mean$
 
 :::
 
 ::: proof
 
-**Ratio of consecutive probabilities.**
+**[Ratio](@mds:def-ratio) of consecutive [probabilities](#def-probability).**
 For $x \in \set{1, 2, \dots}$:
 
 $$
@@ -29,8 +29,8 @@ This ratio is greater than, equal to, or less than 1
 as $x$ is less than, equal to, or greater than $\mean$,
 which gives the three comparisons.
 So $\P(X = x)$ increases while $x < \mean$ and decreases once $x > \mean$.
-If $\mean$ is not an integer, the last increase is at $x = \floor{\mean}$,
-which is therefore the unique mode.
+If $\mean$ is not an [integer](@mcs:def-integers), the last increase is at $x = \floor{\mean}$,
+which is therefore the unique [mode](#def-mode).
 If $\mean$ is an integer, $\P(X = \mean) = \P(X = \mean - 1)$,
 and both are modes.
 

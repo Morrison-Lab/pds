@@ -10,7 +10,7 @@ if:
 $$\P(Y = y) \eqdef \frac{\mean^{y} \euler^{-\mean}}{y!} \, \1{y \in \nonnegints}, \quad y \in \reals$$ {#eq-pois-pmf}
 
 where $\nonnegints = \set{0, 1, 2, \dots}$ is the [set](@mcs:def-set) of [non-negative integers](@mcs:def-nonnegative-integers).
-The [indicator](@mds:def-indicator-function) makes the mass $0$ outside $\nonnegints$,
+The [indicator](@mds:def-indicator-function) makes the [mass](#def-pmf) $0$ outside $\nonnegints$,
 where $y!$ is undefined.
 
 :::

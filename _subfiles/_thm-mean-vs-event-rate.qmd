@@ -1,7 +1,7 @@
 :::{#thm-mean-vs-event-rate}
 #### Transformation function from event rate to mean
 
-If a count $Y$ is observed over exposure magnitude $t > 0$ with event rate $\rate$,
+If a count $Y$ is observed over [exposure magnitude](#def-exposure) $t > 0$ with [event rate](#def-event-rate) $\rate$,
 then its mean $\mean \eqdef \E{Y}$ is:
 
 $$\mean = \rate \cdot t$$ {#eq-lambda-to-mu}

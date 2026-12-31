@@ -1,7 +1,9 @@
 :::{#exm-exposure-log-scale}
 #### Log-linear representation of expected counts
+<!-- check-literal-math-letters: ignore-file: t is the length of the observation period in days -->
+<!-- no-figure: the example computes one expected count, which is a single number -->
 
-If a clinic sees an event rate of $\rate = 0.02$ events/day and $t = 30$ days of observation:
+If a clinic sees an [event rate](#def-event-rate) of $\rate = 0.02$ events/day and $t = 30$ days of observation: <!-- check-term-links: allow: an event that happens during follow-up, not a set of outcomes -->
 
 $$
 \ba
@@ -12,5 +14,5 @@ $$
 \ea
 $$
 
-Exponentiating yields $\mean = \expf{-0.511} \approx 0.60$ expected events.
+Exponentiating yields $\mean = \expf{-0.511} \approx 0.60$ [expected](#def-expectation) events.
 :::

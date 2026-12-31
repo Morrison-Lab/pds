@@ -1,7 +1,7 @@
 :::: {.remark .notes}
 Exposure units are similar to
-the number of trials in a binomial distribution,
-but **in non-binomial count outcomes, there can be more than one event per unit of exposure**.
+the number of trials in a [binomial distribution](#def-binomial),
+but **in non-binomial count [outcomes](#def-outcome), there can be more than one event per unit of exposure**. <!-- check-term-links: allow: an event that happens during follow-up, not a set of outcomes -->
 
 We can use $t$ to represent continuous-valued exposures/observation durations,
 and $n$ to represent discrete-valued exposures.

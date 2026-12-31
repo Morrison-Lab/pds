@@ -1,8 +1,9 @@
 :::{#exm-cdf-pois}
 #### Computing Poisson cumulative probabilities
+<!-- no-figure: the example computes one probability, which is a single number -->
 
-For a Poisson random variable $X \sim \Pois(\mean = 2)$,
-the probability of observing at most 2 events is computed as:
+For a [Poisson](#def-poisson) [random variable](#def-random-variable) $X \sim \Pois(\mean = 2)$,
+the [probability](#def-probability) of observing at most 2 events is computed as: <!-- check-term-links: allow: an event that happens during follow-up, not a set of outcomes -->
 
 $$
 \ba

@@ -1,6 +1,6 @@
 ::: {.solution .smaller}
 
-outcome                      | exposure units
+[outcome](#def-outcome)                      | exposure units
 -----------------------------| -------------
 disease incidence            | number of individuals exposed; time at risk
 car accidents                | miles driven
