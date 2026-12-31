@@ -49,6 +49,10 @@
     {
      "page": "independence",
      "title": "Independence"
+    },
+    {
+     "page": "markov-chains",
+     "title": "Markov chains"
     }
    ]
   },
@@ -3362,6 +3366,66 @@
    "title": "Squared-error risk decomposition",
    "external": false,
    "position": 13
+  },
+  {
+   "id": "pds/markov-chains#cor-stationary-stays",
+   "site": "pds",
+   "page": "markov-chains",
+   "div": "cor-stationary-stays",
+   "kind": "cor",
+   "title": "A Markov chain keeps a stationary distribution that it starts in",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/markov-chains#def-markov-chain",
+   "site": "pds",
+   "page": "markov-chains",
+   "div": "def-markov-chain",
+   "kind": "def",
+   "title": "Markov chain",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/markov-chains#def-stationary-distribution",
+   "site": "pds",
+   "page": "markov-chains",
+   "div": "def-stationary-distribution",
+   "kind": "def",
+   "title": "Stationary distribution",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/markov-chains#def-time-homogeneous",
+   "site": "pds",
+   "page": "markov-chains",
+   "div": "def-time-homogeneous",
+   "kind": "def",
+   "title": "Time-homogeneous Markov chain",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/markov-chains#def-transition-matrix",
+   "site": "pds",
+   "page": "markov-chains",
+   "div": "def-transition-matrix",
+   "kind": "def",
+   "title": "Transition matrix",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/markov-chains#thm-markov-step",
+   "site": "pds",
+   "page": "markov-chains",
+   "div": "thm-markov-step",
+   "kind": "thm",
+   "title": "The next probability of a value is a weighted sum of the present probabilities",
+   "external": false,
+   "position": 3
   },
   {
    "id": "pds/matrix-gaussian#def-matrix-gaussian",
@@ -7612,6 +7676,42 @@
   [
    "pds/loss-risk#thm-risk-decomposition",
    "pds/loss-risk#lem-prediction-error-split"
+  ],
+  [
+   "pds/markov-chains#cor-stationary-stays",
+   "pds/markov-chains#def-stationary-distribution"
+  ],
+  [
+   "pds/markov-chains#cor-stationary-stays",
+   "pds/markov-chains#def-time-homogeneous"
+  ],
+  [
+   "pds/markov-chains#cor-stationary-stays",
+   "pds/markov-chains#def-transition-matrix"
+  ],
+  [
+   "pds/markov-chains#cor-stationary-stays",
+   "pds/markov-chains#thm-markov-step"
+  ],
+  [
+   "pds/markov-chains#def-stationary-distribution",
+   "pds/markov-chains#def-transition-matrix"
+  ],
+  [
+   "pds/markov-chains#def-time-homogeneous",
+   "pds/markov-chains#def-markov-chain"
+  ],
+  [
+   "pds/markov-chains#def-transition-matrix",
+   "pds/markov-chains#def-time-homogeneous"
+  ],
+  [
+   "pds/markov-chains#thm-markov-step",
+   "pds/markov-chains#def-time-homogeneous"
+  ],
+  [
+   "pds/markov-chains#thm-markov-step",
+   "pds/markov-chains#def-transition-matrix"
   ],
   [
    "pds/matrix-gaussian#def-matrix-gaussian",

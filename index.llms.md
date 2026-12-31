@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 23:03:28 (PST)
+Last modified: 2026-12-30 23:34:26 (PST)
 
 # Welcome
 
@@ -21,6 +21,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Joint and conditional distributions](joint-conditional.llms.md): [joint](joint-conditional.llms.md#def-joint-distribution), [marginal](joint-conditional.llms.md#def-marginal), and [conditional](joint-conditional.llms.md#def-cond-distribution) distributions
 - [Survival and hazard functions](survival-hazard.llms.md): [survival](survival-hazard.llms.md#def-surv-fn), [hazard](survival-hazard.llms.md#def-hazard), and [cumulative hazard functions](survival-hazard.llms.md#def-cuhaz)
 - [Independence](independence.llms.md): independence, conditional independence, and (conditionally) IID random variables
+- [Markov chains](markov-chains.llms.md): the [definition](markov-chains.llms.md#def-markov-chain), the [transition matrix](markov-chains.llms.md#def-transition-matrix), and [stationary distributions](markov-chains.llms.md#def-stationary-distribution)
 - [Expectation](expectation.llms.md): expectation, LOTUS, and linearity
 - [Conditional expectation](conditional-expectation.llms.md): the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) given a value, the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function), and their properties
 - [Fubini–Tonelli for expectations](fubini-tonelli.llms.md): the Fubini–Tonelli theorem, the law of iterated expectations, and expectations of time-to-event variables
