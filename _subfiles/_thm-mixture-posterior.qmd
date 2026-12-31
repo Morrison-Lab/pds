@@ -1,29 +1,38 @@
 :::{#thm-mixture-posterior}
-#### Which component did an observation come from?
+#### The conditional probability of a component is its share of the mixture density
+<!-- check-literal-math-letters: ignore-file: p, w, c, k and x are the letters of the mixture definition, and C and X are the component number and the value of a draw -->
 
-Under the conditions of @thm-mixture-two-stage,
-for each $x$ with ${\p_{\text{mix}}}(x) > 0$:
+Let $C$ and $X$ be the number of the [component](#def-mixture-component) and the value in @thm-mixture-two-stage,
+and let $x$ be a value where the [mixture density](#def-mixture) ${\p_{\text{mix}}}(x)$ is positive.
+Then the [conditional probability](#def-cond-mixed-pmf) $\condpmf{C = c}{X = x}$ of a component
+is the [term](@mds:def-term) of that component in ${\p_{\text{mix}}}(x)$ divided by ${\p_{\text{mix}}}(x)$:
 
 $$
-\P(C = c \mid X = x) = \frac{w_c \, {\p_c}(x)}{\sumto{k}{K} w_k \, {\p_k}(x)}
-$$
+\condpmf{C = c}{X = x} = \frac{w_c \, {\p_c}(x)}{\sumto{k}{K} w_k \, {\p_k}(x)}
+$$ {#eq-mixture-posterior}
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
 
-By @thm-mixture-two-stage, ${\p_{\text{mix}}}$ is a density of $X$.
-By the [definition of the conditional PMF](#def-cond-mixed-pmf)
-(the case $X$ continuous, $C$ discrete):
+The [conditional probability mass function](#def-cond-mixed-pmf)
+is the [joint density-mass function](#def-joint-density-mass) divided by its [sum](@mds:def-summation) over the [components](#def-mixture-component):
 
 $$
 \ba
-\P(C = c \mid X = x)
-&= \frac{\p(C = c,\, X = x)}{\p(X = x)}
-&& \text{(definition of the conditional PMF)} \\
-&= \frac{w_c \, {\p_c}(x)}{\sumto{k}{K} w_k \, {\p_k}(x)}
-&& \text{(substitute the joint density-mass function and } {\p_{\text{mix}}} \text{)}
+\condpmf{C = c}{X = x}
+&= \frac{\pf{C = c,\, X = x}}{\pf{X = x}}
+&& \text{(conditional PMF)}
+\\&= \frac{\pf{C = c,\, X = x}}{\sumto{k}{K} \pf{C = k,\, X = x}}
+&& \text{(sum over the components)}
+\\&= \frac{w_c \, {\p_c}(x)}{\sumto{k}{K} w_k \, {\p_k}(x)}
+&& \text{(@eq-mixture-two-stage)}
 \ea
-$$
+$$ {#eq-mixture-posterior-proof}
+
+The [denominator](@mds:def-denominator) of the last line is ${\p_{\text{mix}}}(x)$,
+which is positive.
 
 :::
