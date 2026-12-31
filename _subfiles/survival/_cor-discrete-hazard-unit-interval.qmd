@@ -29,7 +29,18 @@ $$ {#eq-discrete-hazard-ratio}
 
 The [numerator](@mds:def-numerator) is not negative.
 It is at most the [denominator](@mds:def-denominator),
-because [a subset is at most as probable](#thm-prob-subset) as the event that contains it.
+as @cor-probability-finitely-additive shows:
+
+$$
+\ba
+\Pr(T \ge t)
+&= \Pr(T = t) + \Pr(T > t)
+&& \text{(additivity)}
+\\&\ge \Pr(T = t)
+&& \text{(} \Pr(T > t) \ge 0 \text{)}
+\ea
+$$ {#eq-discrete-hazard-denominator}
+
 So the [ratio](@mds:def-ratio) is from $0$ to $1$.
 
 :::

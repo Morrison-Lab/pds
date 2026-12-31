@@ -18,7 +18,7 @@ First, for $\change > 0$ the [event](#def-event) $\set{T \in [t, t + \change)}$ 
 so the [intersection](@mcs:def-intersection) of the two is $\set{T \in [t, t + \change)}$.
 Second, $\Pr(T = t) = 0$ for a [continuous](#def-continuous-rv) $T$,
 so $\Pr(T \ge t)$ equals the [survival function](#def-surv-fn),
-which is positive at $t$:
+which is positive at $t$ by assumption:
 
 $$
 \ba
