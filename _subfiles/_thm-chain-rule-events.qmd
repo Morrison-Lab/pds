@@ -1,15 +1,17 @@
 :::{#thm-chain-rule-events}
 #### Chain rule for several events: the probability of an intersection is a product of conditional probabilities
+<!-- check-literal-math-letters: ignore-file: the A_i and B are events, i is an index and n is a number of events -->
 
-The [probability](#def-probability) that several [events](#def-event) all [occur](#def-occurs)
+Let $A_1, \dots, A_n$ be [events](#def-event) for which
+$A_1 \cap \dots \cap A_{n-1}$ has a positive [probability](#def-probability).
+The probability $\Pr(A_1 \cap \dots \cap A_n)$ that all $n$ events [occur](#def-occurs)
 is the probability of the first event,
 times the [conditional probability](#def-conditional-prob) of each later event
-given all the events before it.
-For any events $A_1, \dots, A_n$ with $\Pr(A_1 \cap \dots \cap A_{n-1}) > 0$:
+given all the events before it:
 
 $$
 \Pr(A_1 \cap \dots \cap A_n)
-= \Pr(A_1) \prod_{i=2}^{n} \Pr(A_i \mid A_1 \cap \dots \cap A_{i-1})
+= \Pr(A_1) \prod_{i=2}^{n} \condPr{A_i}{A_1 \cap \dots \cap A_{i-1}}
 $$ {#eq-chain-rule-events}
 
 :::
@@ -27,7 +29,7 @@ $$
 \Pr(A_1 \cap \dots \cap A_n)
 &= \Pr(A_n \cap B)
 && \text{(definition of } B \text{)}
-\\ &= \Pr(A_n \mid B) \cd \Pr(B)
+\\ &= \condPr{A_n}{B} \cd \Pr(B)
 && \text{(law of conditional probability)}
 \ea
 $$ {#eq-chain-rule-events-step}

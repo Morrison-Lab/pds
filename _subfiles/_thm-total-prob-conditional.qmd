@@ -1,25 +1,32 @@
 :::{#thm-total-prob-conditional}
-#### Law of total probability with conditional probabilities
+#### Law of total probability: the probability of an event is a weighted sum of conditional probabilities
+<!-- check-literal-math-letters: ignore-file: A and the B_i are events and i is an index, as in the law of total probability -->
 
-If $B_1, B_2, \ldots$ is a [partition of](#def-partition) the [sample space](#def-sample-space)
-with $\Pr(B_i) > 0$ for every $i$,
-then for any [event](#def-event) $A$:
+Let $A$ be an [event](#def-event),
+and let $B_1, B_2, \ldots$ be a [partition of](#def-partition) the [sample space](#def-sample-space),
+with [finitely many](@mcs:def-finite-set) or infinitely many parts,
+whose events each have a positive [probability](#def-probability).
+The probability of $A$ is the [sum](@mds:def-infinite-sum) of its [conditional probabilities](#def-conditional-prob) given the parts,
+each times the probability of its part:
 
-$$\Pr(A) = \sumto{i}{\infty} \Pr(A \mid B_i) \cd \Pr(B_i)$$
+$$\Pr(A) = \sum_{i} \condPr{A}{B_i} \cd \Pr(B_i)$$ {#eq-total-prob-conditional}
 
 :::
 
 ::: proof
 
-Apply @thm-law-conditional-prob to each summand of @thm-total-prob,
-which needs $\Pr(B_i) > 0$:
+Every $B_i$ has a positive [probability](#def-probability),
+so @thm-law-conditional-prob applies to each summand of @thm-total-prob.
+If there are only [finitely many](@mcs:def-finite-set) parts,
+let every later $B_i$ in @thm-total-prob be $\emptyset$,
+which adds $\Pr(\emptyset) = 0$:
 
 $$
 \ba
 \Pr(A)
-&= \sumto{i}{\infty} \Pr(A \cap B_i) && \text{(law of total probability)}
-\\&= \sumto{i}{\infty} \Pr(A \mid B_i) \cd \Pr(B_i) && \text{(law of conditional probability; } \Pr(B_i) > 0 \text{)}
+&= \sum_{i} \Pr(A \cap B_i) && \text{(law of total probability)}
+\\&= \sum_{i} \condPr{A}{B_i} \cd \Pr(B_i) && \text{(law of conditional probability)}
 \ea
-$$
+$$ {#eq-prf-total-prob-conditional}
 
 :::

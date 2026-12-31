@@ -1,33 +1,44 @@
 ::: {#sol-base-rate}
+<!-- check-literal-math-letters: ignore-file: S is the event that a person has the disease -->
 
-Write $S$ for having the disease and $\posclass$ for a positive test.
-The three given numbers are
+Let $S$ be the [event](#def-event) that the person has the disease,
+and let $\posclass$ be the event that the test is positive.
+The three given numbers are:
 
-$$\Pr(\posclass \mid S) = 0.99, \qquad \Pr(\posclass \mid \text{not } S) = 0.01, \qquad \Pr(S) = 0.001$$
+$$\condPr{\posclass}{S} = 0.99, \qquad \condPr{\posclass}{\neg S} = 0.01, \qquad \Pr(S) = 0.001$$ {#eq-base-rate-given}
 
-@eq-bayes needs $\Pr(\posclass)$, the overall chance of a positive result.
-Assemble it with @thm-total-prob-conditional, splitting on whether the person is
-sick:
+@eq-bayes needs the [probability](#def-probability) $\Pr(\posclass)$ of a positive test.
+@thm-total-prob-conditional gives it, with one part for the people who have the disease and one for the people who do not:
 
-$$\begin{aligned}
-\Pr(\posclass) &= \Pr(\posclass \mid S)\Pr(S) + \Pr(\posclass \mid \text{not } S)\Pr(\text{not } S) \\
-&= (0.99)(0.001) + (0.01)(0.999) \\
-&= 0.00099 + 0.00999 \\
+$$
+\ba
+\Pr(\posclass)
+&= \condPr{\posclass}{S} \cd \Pr(S) + \condPr{\posclass}{\neg S} \cd \Pr(\neg S)
+&& \text{(law of total probability)} \\
+&= 0.99 \cd 0.001 + 0.01 \cd 0.999
+&& \text{(substitute the given numbers)} \\
+&= 0.00099 + 0.00999
+&& \text{(multiply)} \\
 &= 0.01098
-\end{aligned}$$
+&& \text{(add)}
+\ea
+$$ {#eq-base-rate-positive}
 
-Then
+The [conditional probability](#def-conditional-prob) of the disease given a positive test is then:
 
 $$
-\begin{aligned}
-\Pr(S \mid \posclass)
-&= \frac{\Pr(\posclass \mid S)\,\Pr(S)}{\Pr(\posclass)} \\
-&= \frac{0.00099}{0.01098} \\
+\ba
+\condPr{S}{\posclass}
+&= \frac{\condPr{\posclass}{S} \cd \Pr(S)}{\Pr(\posclass)}
+&& \text{(Bayes' theorem)} \\
+&= \frac{0.00099}{0.01098}
+&& \text{(substitute)} \\
 &\approx 0.0902
-\end{aligned}
-$$
+&& \text{(divide)}
+\ea
+$$ {#eq-base-rate-posterior}
 
-About **9%**, not the $99\%$ most people guess.
+About **9%**, not the 99% most people guess.
 
 The reason is the **base rate** [@wikipedia_base_rate_fallacy].
 Out of $100{,}000$ people screened, about $100$ have the disease and $99$ of
