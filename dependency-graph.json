@@ -162,6 +162,10 @@
     {
      "page": "limit-theorems",
      "title": "Limit theorems"
+    },
+    {
+     "page": "delta-method",
+     "title": "The delta method"
     }
    ]
   }
@@ -1786,6 +1790,66 @@
    "title": "Gaussian distributions are closed under affine transformations",
    "external": false,
    "position": 11
+  },
+  {
+   "id": "pds/delta-method#cor-estimated-entropy-limit",
+   "site": "pds",
+   "page": "delta-method",
+   "div": "cor-estimated-entropy-limit",
+   "kind": "cor",
+   "title": "The scaled error of the estimated entropy of an unfair coin converges in distribution to a Gaussian random variable",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/delta-method#lem-delta-method-linear",
+   "site": "pds",
+   "page": "delta-method",
+   "div": "lem-delta-method-linear",
+   "kind": "lem",
+   "title": "The scaled change in a differentiable function is close to its derivative times the scaled error",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/delta-method#lem-indist-plus-small",
+   "site": "pds",
+   "page": "delta-method",
+   "div": "lem-indist-plus-small",
+   "kind": "lem",
+   "title": "A sum has the same limit in distribution when the added term converges in probability to zero",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/delta-method#lem-indist-scale",
+   "site": "pds",
+   "page": "delta-method",
+   "div": "lem-indist-scale",
+   "kind": "lem",
+   "title": "Multiplying by a nonzero constant multiplies the limit in distribution by that constant",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/delta-method#lem-indist-times-small",
+   "site": "pds",
+   "page": "delta-method",
+   "div": "lem-indist-times-small",
+   "kind": "lem",
+   "title": "A product converges in probability to zero when one factor does and the other converges in distribution",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/delta-method#thm-delta-method",
+   "site": "pds",
+   "page": "delta-method",
+   "div": "thm-delta-method",
+   "kind": "thm",
+   "title": "Delta method: a function with a nonzero derivative turns a Gaussian limit into another Gaussian limit",
+   "external": false,
+   "position": 4
   },
   {
    "id": "pds/distributions#cor-gamma-exponential",
@@ -5712,6 +5776,26 @@
   [
    "pds/cumulative-distributions#thm-normal-affine",
    "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/delta-method#cor-estimated-entropy-limit",
+   "pds/delta-method#thm-delta-method"
+  ],
+  [
+   "pds/delta-method#lem-delta-method-linear",
+   "pds/delta-method#lem-indist-times-small"
+  ],
+  [
+   "pds/delta-method#thm-delta-method",
+   "pds/delta-method#lem-delta-method-linear"
+  ],
+  [
+   "pds/delta-method#thm-delta-method",
+   "pds/delta-method#lem-indist-plus-small"
+  ],
+  [
+   "pds/delta-method#thm-delta-method",
+   "pds/delta-method#lem-indist-scale"
   ],
   [
    "pds/distributions#cor-gamma-exponential",

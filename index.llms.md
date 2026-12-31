@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 00:42:54 (PST)
+Last modified: 2026-12-31 01:15:54 (PST)
 
 # Welcome
 
@@ -43,6 +43,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Concentration matrices of Gaussian vectors](gaussian-concentration.llms.md): the [concentration matrix](covariance-matrix.llms.md#def-precision-matrix) and [partial correlation](gaussian-concentration.llms.md#def-partial-correlation)
 - [Matrix Gaussian distribution](matrix-gaussian.llms.md): the [definition](matrix-gaussian.llms.md#def-matrix-gaussian) and [when its rows are independent](matrix-gaussian.llms.md#thm-matrix-gaussian-indpt-rows)
 - [Limit theorems](limit-theorems.llms.md): the Central Limit Theorem
+- [The delta method](delta-method.llms.md): the [limit in distribution](limit-theorems.llms.md#def-convergence-in-distribution) of a function of an estimate
 
 Most of this material should be review from an introductory probability or mathematical statistics course (e.g., UC Davis’s Epi 202). These notes began as the probability chapter of the Morrison Lab’s [*Regression Models for Epidemiology*](https://morrison-lab.github.io/rme/), which applies them to regression and survival models (see [Additional resources](#sec-additional-resources)).
 
