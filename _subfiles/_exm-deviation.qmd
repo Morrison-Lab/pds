@@ -3,7 +3,7 @@
 
 Three trips took 10, 12, and 20 minutes.
 Their [mean](@lads:def-mean) is $14$ minutes.
-Their median, the middle time, is $12$ minutes.
+Their median is the middle time, $12$ minutes.
 The [deviation](#def-deviation) of the longest trip from the mean is:
 
 $$
