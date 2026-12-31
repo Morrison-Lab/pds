@@ -89,7 +89,7 @@ stopifnot(
 ```
 
 Let $Y$ be a [random variable](#def-random-variable) that has the model's [distribution](#def-distribution).
-With rounded shapes, $Y \sim \dBetaf{`r round(first_shape, 2)`, `r round(second_shape, 2)`}$.
+With the shapes rounded for display only, $Y \sim \dBetaf{`r round(first_shape, 2)`, `r round(second_shape, 2)`}$.
 The data enter it only through the mean and the variance.
 @fig-beta-swiss is a check of the model,
 comparing the [CDF](#def-cdf) of $Y$ with the CDF of $X$.
@@ -198,7 +198,10 @@ pieces |>
   ) +
   ggplot2::geom_segment(
     data = all_pieces,
-    ggplot2::aes(xend = end)
+    ggplot2::aes(
+      xend = end,
+      yend = height
+    )
   ) +
   ggplot2::geom_point(size = 1) +
   ggplot2::geom_line(
