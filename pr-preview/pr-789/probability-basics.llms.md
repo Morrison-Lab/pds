@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 06:49:34 (PST)
+Last modified: 2026-12-31 07:16:29 (PST)
 
 # 1 Defining probabilities
 
@@ -708,13 +708,13 @@ Last modified: 2026-12-31 06:49:34 (PST)
 > >   adults,
 > >   Adults = factor(Adults, levels = Adults),
 > >   `Fraction of all adults` = width / 2,
-> >   `Fraction of adults who exercise regularly` = height / 2
+> >   `Fraction of the people in the strip` = height / 2
 > > )
 > > adults |>
 > >   ggplot2::ggplot() +
 > >   ggplot2::aes(
 > >     x = `Fraction of all adults`,
-> >     y = `Fraction of adults who exercise regularly`,
+> >     y = `Fraction of the people in the strip`,
 > >     width = width,
 > >     height = height,
 > >     fill = Adults
@@ -924,44 +924,125 @@ Last modified: 2026-12-31 06:49:34 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1 (Turn a conditional around)** [Definition 16](#def-conditional-prob) defines $\Pr(A \mid B)$ in terms of $\Pr(A \cap B)$. Write the same definition with $A$ and $B$ swapped, then eliminate $\Pr(A \cap B)$ between the two.
+> **Definition 17 (Prior probability)**
 >
-> Your result should express $\Pr(A \mid B)$ using $\Pr(B \mid A)$, $\Pr(A)$ and $\Pr(B)$, and none of them jointly.
+> Let $A$ and $B$ be [events](#def-event), where $B$ is evidence about whether $A$ [occurs](#def-occurs). The **prior probability** of $A$, or **prior**, is the [probability](#def-probability) of $A$ before the evidence is taken into account [\[18\]](#ref-wiktionary_prior_probability), [\[19\]](#ref-wikipedia_prior_probability):
+>
+> $$\text{prior probability of } A \stackrel{\text{def}}{=}\Pr(A) \tag{23}$$
 
 > **NOTE:**
 >
-> *Solution 1*. Multiply [Definition 16](#def-conditional-prob) through by $\Pr(B)$, swap $A$ and $B$, and apply the definition again, multiplied through by $\Pr(A)$:
+> **Definition 18 (Posterior probability)**
+>
+> Let $A$ and $B$ be [events](#def-event), where $B$ is evidence about whether $A$ [occurs](#def-occurs) and has a positive [probability](#def-probability). The **posterior probability** of $A$, or **posterior**, is the [conditional probability](#def-conditional-prob) of $A$ given the evidence [\[20\]](#ref-wiktionary_posterior_probability), [\[21\]](#ref-wikipedia_posterior_probability):
+>
+> $$\text{posterior probability of } A \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \tag{24}$$
+
+> **NOTE:**
+>
+> **Example 30 (The probability of disease before and after a test)**
+>
+> In [Example 29](#exm-bayes), the [event](#def-event) $D$ is that a person has the disease, and a positive or a negative test is the evidence. The [prior probability](#def-prior-probability) of the disease is its prevalence, $\Pr(D) = 0.07$. The [posterior probability](#def-posterior-probability) depends on the test. After a positive test, it is ${{\Pr\mathopen{}\left(D \mid{+}\right)\mathclose{}}} \approx 0.88$. After a negative test, it is:
 >
 > $$\begin{aligned}
-> \Pr(A \mid B) \cdot\Pr(B)
+> {{\Pr\mathopen{}\left(D \mid{-}\right)\mathclose{}}}
+> &= \frac{{{\Pr\mathopen{}\left({-} \mid D\right)\mathclose{}}} \cdot\Pr(D)}{\Pr({-})}
+> && \text{(Bayes' theorem)} \\
+> &= \frac{\mathopen{}\left(1 - 0.99\right)\mathclose{} \cdot 0.07}{1 - 0.0786}
+> && \text{(substitute)} \\
+> &= \frac{0.0007}{0.9214}
+> && \text{(simplify)} \\
+> &\approx 0.0008
+> && \text{(divide)}
+> \end{aligned}
+> \tag{25}$$
+>
+> A positive test raises the [probability](#def-probability) of the disease from 7% to about 88%, and a negative test reduces it to less than 0.1%. [Figure 5](#fig-prior-posterior) compares the three probabilities.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > sick_positive <- 0.99 * 0.07
+> > sick_negative <- 0.01 * 0.07
+> > healthy_positive <- 0.01 * 0.93
+> > healthy_negative <- 0.99 * 0.93
+> > after_positive <- sick_positive / (sick_positive + healthy_positive)
+> > after_negative <- sick_negative / (sick_negative + healthy_negative)
+> > disease_probs <- tibble::tribble(
+> >   ~Evidence, ~`Probability of the disease`,
+> >   "None (prior)", 0.07,
+> >   "Positive test (posterior)", after_positive,
+> >   "Negative test (posterior)", after_negative
+> > )
+> > disease_probs <- dplyr::mutate(
+> >   disease_probs,
+> >   Evidence = factor(Evidence, levels = Evidence),
+> >   label = signif(`Probability of the disease`, 2)
+> > )
+> > disease_probs |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = Evidence,
+> >     y = `Probability of the disease`,
+> >     label = label
+> >   ) +
+> >   ggplot2::geom_col() +
+> >   ggplot2::geom_text(vjust = -0.5) +
+> >   ggplot2::ylim(0, 1) +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Bar chart of the probability of the disease. The bar before the test reaches 0.07, the bar after a positive test reaches 0.88, and the bar after a negative test is too short to see, at 0.0008.](probability-basics_files/figure-html/unnamed-chunk-11-1.png)](probability-basics_files/figure-html/unnamed-chunk-11-1.png "Figure 5: Prior probability and posterior probabilities of the disease in Example 29.")
+> >
+> > Figure 5: [Prior probability](#def-prior-probability) and [posterior probabilities](#def-posterior-probability) of the disease in [Example 29](#exm-bayes).
+
+> **NOTE:**
+>
+> **Exercise 1 (Turn a conditional around)**
+>
+> Let $A$ and $B$ be [events](#def-event) that both have a positive [probability](#def-probability). [Definition 16](#def-conditional-prob) writes ${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}$ with the probability $\Pr(A \cap B)$. The [conditional probability](#def-conditional-prob) ${{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}}$ contains it too.
+>
+> Express ${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}$ with only ${{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}}$, $\Pr(A)$, and $\Pr(B)$.
+
+> **NOTE:**
+>
+> *Solution 1*.
+>
+> Multiply both sides of [Definition 16](#def-conditional-prob) by $\Pr(B)$, and do the same with $A$ and $B$ swapped:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \cdot\Pr(B)
 > &= \Pr(A \cap B)
-> && \text{(definition of } \Pr(A \mid B) \text{, times } \Pr(B) \text{)} \\
+> && \text{(definition, times } \Pr(B) \text{)} \\
 > &= \Pr(B \cap A)
-> && \text{(intersection is commutative: } A \cap B = B \cap A \text{)} \\
-> &= \Pr(B \mid A) \cdot\Pr(A)
-> && \text{(definition of } \Pr(B \mid A) \text{, times } \Pr(A) \text{)}
-> \end{aligned}$$
+> && \text{(intersection is commutative)} \\
+> &= {{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)
+> && \text{(definition, times } \Pr(A) \text{)}
+> \end{aligned}
+> \tag{26}$$
 >
-> Dividing both sides by $\Pr(B)$ gives [Bayes’ rule](#thm-bayes):
+> Dividing both sides by $\Pr(B)$ gives [Bayes’ theorem](#thm-bayes):
 >
-> $$\Pr(A \mid B) = \frac{\Pr(B \mid A) \cdot\Pr(A)}{\Pr(B)} \tag{23}$$
+> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{27}$$
 >
-> Nothing was assumed beyond $\Pr(A) > 0$ and $\Pr(B) > 0$, which the two conditionals need in order to be defined at all.
+> The two [conditional probabilities](#def-conditional-prob) exist because $\Pr(A)$ and $\Pr(B)$ are positive, and the solution uses no other assumption.
 >
-> As Hutchinson emphasizes [\[18\]](#ref-hutchinson2024data471), each component carries standard Bayesian terminology:
+> When $B$ is evidence about $A$, each factor has a name [\[22\]](#ref-hutchinson2024data471):
 >
-> - $\Pr(A \mid B)$ is the **posterior probability** of $A$ given the observed evidence $B$.
-> - $\Pr(B \mid A)$ is the **likelihood** of the evidence $B$ given $A$.
-> - $\Pr(A)$ is the **prior probability** of $A$ before seeing $B$.
-> - $\Pr(B)$ is the marginal probability of the **evidence**.
+> - ${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}$ is the [posterior probability](#def-posterior-probability) of $A$.
+> - ${{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}}$ is called the likelihood of the evidence $B$ given $A$.
+> - $\Pr(A)$ is the [prior probability](#def-prior-probability) of $A$.
+> - $\Pr(B)$ is the [probability](#def-probability) of the evidence.
 >
-> From this formula, the direction of effects is transparent: increasing the prior $\Pr(A)$ or the likelihood $\Pr(B \mid A)$ increases the posterior $\Pr(A \mid B)$, while increasing the probability of the evidence $\Pr(B)$ decreases it.
+> [Equation 27](#eq-bayes) also shows how the [posterior](#def-posterior-probability) changes when one factor changes and the others stay fixed. A larger [prior](#def-prior-probability) or a larger likelihood raises the posterior, and a larger probability of the evidence reduces it.
 
 > **NOTE:**
 >
 > **Exercise 2 (A test that is right 99% of the time)** A screening test for a disease is positive for $99\%$ of people who have it and negative for $99\%$ of people who do not. One person in a thousand has the disease.
 >
-> A randomly screened person tests positive. What is the probability that they have the disease? Guess first, then compute it with [Equation 23](#eq-bayes).
+> A randomly screened person tests positive. What is the probability that they have the disease? Guess first, then compute it with [Equation 27](#eq-bayes).
 
 > **NOTE:**
 >
@@ -969,9 +1050,9 @@ Last modified: 2026-12-31 06:49:34 (PST)
 >
 > Let $S$ be the [event](#def-event) that the person has the disease, and let ${+}$ be the event that the test is positive. The three given numbers are:
 >
-> $${{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{24}$$
+> $${{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{28}$$
 >
-> [Equation 23](#eq-bayes) needs the [probability](#def-probability) $\Pr({+})$ of a positive test. [Theorem 8](#thm-total-prob-conditional) gives it, with one part for the people who have the disease and one for the people who do not:
+> [Equation 27](#eq-bayes) needs the [probability](#def-probability) $\Pr({+})$ of a positive test. [Theorem 8](#thm-total-prob-conditional) gives it, with one part for the people who have the disease and one for the people who do not:
 >
 > $$\begin{aligned}
 > &\Pr({+})
@@ -984,7 +1065,7 @@ Last modified: 2026-12-31 06:49:34 (PST)
 > &= 0.01098
 > && \text{(add)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{29}$$
 >
 > The [conditional probability](#def-conditional-prob) of the disease given a positive test is then:
 >
@@ -997,11 +1078,11 @@ Last modified: 2026-12-31 06:49:34 (PST)
 > &\approx 0.0902
 > && \text{(divide)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{30}$$
 >
 > About **9%**, not the 99% most people guess.
 >
-> The reason is the **base rate** [\[19\]](#ref-wikipedia_base_rate_fallacy). Out of $100{,}000$ people screened, about $100$ have the disease and $99$ of them test positive, while $99{,}900$ do not have it and about $999$ of them test positive anyway. The false positives outnumber the true positives ten to one, because there are a thousand times more people available to produce them.
+> The reason is the **base rate** [\[23\]](#ref-wikipedia_base_rate_fallacy). Out of $100{,}000$ people screened, about $100$ have the disease and $99$ of them test positive, while $99{,}900$ do not have it and about $999$ of them test positive anyway. The false positives outnumber the true positives ten to one, because there are a thousand times more people available to produce them.
 >
 > The base rate is fundamental to evaluating screening tests and binary classifiers, and it illustrates why raw accuracy can be misleading on rare events.
 
@@ -1079,11 +1160,11 @@ brFP = (brN - brSick) * (1 - brSpec)
 > })
 > ```
 >
-> Figure 5: The chance of disease after a positive test, as counts out of 100,000 people screened and as a function of the prevalence.
+> Figure 6: The chance of disease after a positive test, as counts out of 100,000 people screened and as a function of the prevalence.
 
 > **TIP:**
 >
-> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers conditional distributions, the law of total probability, the chain rule of probability, and Bayes’ rule [\[20\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
+> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers conditional distributions, the law of total probability, the chain rule of probability, and Bayes’ rule [\[24\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
 
 > **TIP:**
 >
@@ -1091,21 +1172,21 @@ brFP = (brN - brSick) * (1 - brSpec)
 
 > **NOTE:**
 >
-> 5MinuteAI’s five-minute videos follow the same course [\[21\]](#ref-fiveminuteai_probstat): [introduction to discrete probability](https://www.youtube.com/watch?v=LfdTIvLfdtA) and [conditional probability](https://www.youtube.com/watch?v=c-yB3q7zYlU).
+> 5MinuteAI’s five-minute videos follow the same course [\[25\]](#ref-fiveminuteai_probstat): [introduction to discrete probability](https://www.youtube.com/watch?v=LfdTIvLfdtA) and [conditional probability](https://www.youtube.com/watch?v=c-yB3q7zYlU).
 
 > **TIP:**
 >
-> Lange’s textbook [\[22\]](#ref-lange2024applied) reviews [probability](#def-probability) and [expectation](expectation.llms.md#def-expectation) in Section 1.2 and [conditional probability](#def-conditional-prob) in Section 1.3.
+> Lange’s textbook [\[26\]](#ref-lange2024applied) reviews [probability](#def-probability) and [expectation](expectation.llms.md#def-expectation) in Section 1.2 and [conditional probability](#def-conditional-prob) in Section 1.3.
 
 # 4 Further reading
 
 > **TIP:**
 >
-> Evans and Rosenthal’s free textbook [\[23\]](#ref-evans2010probability) covers [probability](#def-probability) models, [conditional probability](#def-conditional-prob) and independence in Chapter 1.
+> Evans and Rosenthal’s free textbook [\[27\]](#ref-evans2010probability) covers [probability](#def-probability) models, [conditional probability](#def-conditional-prob) and independence in Chapter 1.
 
 > **TIP:**
 >
-> Silver [\[24\]](#ref-silver2012signal), a book for a general audience, uses [Bayes’ theorem](#thm-bayes) to update forecasts in many fields as new [evidence](#sol-bayes) arrives.
+> Silver [\[28\]](#ref-silver2012signal), a book for a general audience, uses [Bayes’ theorem](#thm-bayes) to update forecasts in many fields as new [evidence](#sol-bayes) arrives.
 
 > **TIP:**
 >
@@ -1134,6 +1215,8 @@ brFP = (brN - brSick) * (1 - brSpec)
 - [Definition 14 (Odds)](#def-odds)
 - [Definition 15 (Log-odds (also called the logit))](#def-log-odds)
 - [Definition 16 (Conditional probability)](#def-conditional-prob)
+- [Definition 17 (Prior probability)](#def-prior-probability)
+- [Definition 18 (Posterior probability)](#def-posterior-probability)
 
 # References
 
@@ -1207,29 +1290,45 @@ Wikipedia contributors, “Bayes’ theorem — Wikipedia, the free encyclopedia
 
 \[18\]
 
-B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
+Wiktionary contributors, “Prior probability — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/prior_probability>
 
 \[19\]
 
-Wikipedia contributors, “Base rate fallacy — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Base_rate_fallacy>
+Wikipedia contributors, “Prior probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prior_probability>
 
 \[20\]
 
-B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
+Wiktionary contributors, “Posterior probability — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/posterior_probability>
 
 \[21\]
 
-5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
+Wikipedia contributors, “Posterior probability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Posterior_probability>
 
 \[22\]
 
-K. Lange, *Applied probability*, 3rd ed. in Springer texts in statistics. Springer, 2024. doi: [10.1007/978-1-0716-4172-9](https://doi.org/10.1007/978-1-0716-4172-9).
+B. Hutchinson, “DATA 471/571: Machine learning.” Western Washington University, 2024.
 
 \[23\]
 
-M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
+Wikipedia contributors, “Base rate fallacy — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Base_rate_fallacy>
 
 \[24\]
+
+B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
+
+\[25\]
+
+5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
+
+\[26\]
+
+K. Lange, *Applied probability*, 3rd ed. in Springer texts in statistics. Springer, 2024. doi: [10.1007/978-1-0716-4172-9](https://doi.org/10.1007/978-1-0716-4172-9).
+
+\[27\]
+
+M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
+
+\[28\]
 
 N. Silver, *The signal and the noise: Why so many predictions fail—but some don’t*. Penguin Press, 2012. Available: <https://www.penguinrandomhouse.com/books/305826/the-signal-and-the-noise-by-nate-silver/>
 

@@ -385,7 +385,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 06:49:34 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 07:16:29 (PST)</p>
 </section><section id="defining-probabilities" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Defining probabilities</h2>
 </section><section class="slide level2"><p><span id="sec-prob-axioms"></span></p>
@@ -1043,13 +1043,13 @@ Figure&nbsp;2: <a href="#/def-probability">Probability</a> of each roll of a fai
 <span id="cb9-10"><a aria-label="10"></a>  adults,</span>
 <span id="cb9-11"><a aria-label="11"></a>  <span class="at">Adults =</span> <span class="fu">factor</span>(Adults, <span class="at">levels =</span> Adults),</span>
 <span id="cb9-12"><a aria-label="12"></a>  <span class="st">`</span><span class="at">Fraction of all adults</span><span class="st">`</span> <span class="ot">=</span> width <span class="sc">/</span> <span class="dv">2</span>,</span>
-<span id="cb9-13"><a aria-label="13"></a>  <span class="st">`</span><span class="at">Fraction of adults who exercise regularly</span><span class="st">`</span> <span class="ot">=</span> height <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb9-13"><a aria-label="13"></a>  <span class="st">`</span><span class="at">Fraction of the people in the strip</span><span class="st">`</span> <span class="ot">=</span> height <span class="sc">/</span> <span class="dv">2</span></span>
 <span id="cb9-14"><a aria-label="14"></a>)</span>
 <span id="cb9-15"><a aria-label="15"></a>adults <span class="sc">|&gt;</span></span>
 <span id="cb9-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
 <span id="cb9-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
 <span id="cb9-18"><a aria-label="18"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">Fraction of all adults</span><span class="st">`</span>,</span>
-<span id="cb9-19"><a aria-label="19"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">Fraction of adults who exercise regularly</span><span class="st">`</span>,</span>
+<span id="cb9-19"><a aria-label="19"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">Fraction of the people in the strip</span><span class="st">`</span>,</span>
 <span id="cb9-20"><a aria-label="20"></a>    <span class="at">width =</span> width,</span>
 <span id="cb9-21"><a aria-label="21"></a>    <span class="at">height =</span> height,</span>
 <span id="cb9-22"><a aria-label="22"></a>    <span class="at">fill =</span> Adults</span>
@@ -1253,49 +1253,128 @@ Figure&nbsp;4: Positive tests among 10,000 people, when every percentage of the 
 </figure>
 </div>
 </div>
+</section><section class="slide level2"><div id="def-prior-probability" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17 (Prior probability)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of conditional probability -->
+<p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be <a href="#/def-event">events</a>, where <span class="math inline">\(B\)</span> is evidence about whether <span class="math inline">\(A\)</span> <a href="#/def-occurs">occurs</a>. The <strong>prior probability</strong> of <span class="math inline">\(A\)</span>, or <strong>prior</strong>, is the <a href="#/def-probability">probability</a> of <span class="math inline">\(A\)</span> before the evidence is taken into account <span class="citation" data-cites="wiktionary_prior_probability wikipedia_prior_probability"><a href="#/references" role="doc-biblioref" onclick="">[18]</a>, <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>:</p>
+<p><span id="eq-def-prior-probability"><span class="math display">\[\text{prior probability of } A \stackrel{\text{def}}{=}\Pr(A) \tag{23}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="def-posterior-probability" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 18 (Posterior probability)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of conditional probability -->
+<p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be <a href="#/def-event">events</a>, where <span class="math inline">\(B\)</span> is evidence about whether <span class="math inline">\(A\)</span> <a href="#/def-occurs">occurs</a> and has a positive <a href="#/def-probability">probability</a>. The <strong>posterior probability</strong> of <span class="math inline">\(A\)</span>, or <strong>posterior</strong>, is the <a href="#/def-conditional-prob">conditional probability</a> of <span class="math inline">\(A\)</span> given the evidence <span class="citation" data-cites="wiktionary_posterior_probability wikipedia_posterior_probability"><a href="#/references" role="doc-biblioref" onclick="">[20]</a>, <a href="#/references" role="doc-biblioref" onclick="">[21]</a></span>:</p>
+<p><span id="eq-def-posterior-probability"><span class="math display">\[\text{posterior probability of } A \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \tag{24}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-prior-posterior" class="theorem example">
+<p><span class="theorem-title"><strong>Example 30 (The probability of disease before and after a test)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: D is the event that a person has the disease, as in the example of the medical test -->
+<p>In <a href="#/exm-bayes" class="quarto-xref">Example&nbsp;29</a>, the <a href="#/def-event">event</a> <span class="math inline">\(D\)</span> is that a person has the disease, and a positive or a negative test is the evidence. The <a href="#/def-prior-probability">prior probability</a> of the disease is its prevalence, <span class="math inline">\(\Pr(D) = 0.07\)</span>. The <a href="#/def-posterior-probability">posterior probability</a> depends on the test. After a positive test, it is <span class="math inline">\({{\Pr\mathopen{}\left(D \mid{+}\right)\mathclose{}}} \approx 0.88\)</span>. After a negative test, it is:</p>
+<p><span id="eq-exm-prior-posterior"><span class="math display">\[
+\begin{aligned}
+{{\Pr\mathopen{}\left(D \mid{-}\right)\mathclose{}}}
+&amp;= \frac{{{\Pr\mathopen{}\left({-} \mid D\right)\mathclose{}}} \cdot\Pr(D)}{\Pr({-})}
+&amp;&amp; \text{(Bayes' theorem)} \\
+&amp;= \frac{\mathopen{}\left(1 - 0.99\right)\mathclose{} \cdot 0.07}{1 - 0.0786}
+&amp;&amp; \text{(substitute)} \\
+&amp;= \frac{0.0007}{0.9214}
+&amp;&amp; \text{(simplify)} \\
+&amp;\approx 0.0008
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{25}\]</span></span></p>
+<p>A positive test raises the <a href="#/def-probability">probability</a> of the disease from 7% to about 88%, and a negative test reduces it to less than 0.1%. <a href="#/fig-prior-posterior" class="quarto-xref">Figure&nbsp;5</a> compares the three probabilities.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>sick_positive <span class="ot">&lt;-</span> <span class="fl">0.99</span> <span class="sc">*</span> <span class="fl">0.07</span></span>
+<span id="cb11-2"><a aria-label="2"></a>sick_negative <span class="ot">&lt;-</span> <span class="fl">0.01</span> <span class="sc">*</span> <span class="fl">0.07</span></span>
+<span id="cb11-3"><a aria-label="3"></a>healthy_positive <span class="ot">&lt;-</span> <span class="fl">0.01</span> <span class="sc">*</span> <span class="fl">0.93</span></span>
+<span id="cb11-4"><a aria-label="4"></a>healthy_negative <span class="ot">&lt;-</span> <span class="fl">0.99</span> <span class="sc">*</span> <span class="fl">0.93</span></span>
+<span id="cb11-5"><a aria-label="5"></a>after_positive <span class="ot">&lt;-</span> sick_positive <span class="sc">/</span> (sick_positive <span class="sc">+</span> healthy_positive)</span>
+<span id="cb11-6"><a aria-label="6"></a>after_negative <span class="ot">&lt;-</span> sick_negative <span class="sc">/</span> (sick_negative <span class="sc">+</span> healthy_negative)</span>
+<span id="cb11-7"><a aria-label="7"></a>disease_probs <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb11-8"><a aria-label="8"></a>  <span class="sc">~</span>Evidence, <span class="sc">~</span><span class="st">`</span><span class="at">Probability of the disease</span><span class="st">`</span>,</span>
+<span id="cb11-9"><a aria-label="9"></a>  <span class="st">"None (prior)"</span>, <span class="fl">0.07</span>,</span>
+<span id="cb11-10"><a aria-label="10"></a>  <span class="st">"Positive test (posterior)"</span>, after_positive,</span>
+<span id="cb11-11"><a aria-label="11"></a>  <span class="st">"Negative test (posterior)"</span>, after_negative</span>
+<span id="cb11-12"><a aria-label="12"></a>)</span>
+<span id="cb11-13"><a aria-label="13"></a>disease_probs <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb11-14"><a aria-label="14"></a>  disease_probs,</span>
+<span id="cb11-15"><a aria-label="15"></a>  <span class="at">Evidence =</span> <span class="fu">factor</span>(Evidence, <span class="at">levels =</span> Evidence),</span>
+<span id="cb11-16"><a aria-label="16"></a>  <span class="at">label =</span> <span class="fu">signif</span>(<span class="st">`</span><span class="at">Probability of the disease</span><span class="st">`</span>, <span class="dv">2</span>)</span>
+<span id="cb11-17"><a aria-label="17"></a>)</span>
+<span id="cb11-18"><a aria-label="18"></a>disease_probs <span class="sc">|&gt;</span></span>
+<span id="cb11-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb11-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb11-21"><a aria-label="21"></a>    <span class="at">x =</span> Evidence,</span>
+<span id="cb11-22"><a aria-label="22"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">Probability of the disease</span><span class="st">`</span>,</span>
+<span id="cb11-23"><a aria-label="23"></a>    <span class="at">label =</span> label</span>
+<span id="cb11-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb11-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(<span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb11-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb11-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-prior-posterior" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-prior-posterior-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: <a href="#/def-prior-probability">Prior probability</a> and <a href="#/def-posterior-probability">posterior probabilities</a> of the disease in <a href="#/exm-bayes" class="quarto-xref">Example&nbsp;29</a>.
+</figcaption><div aria-describedby="fig-prior-posterior-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="probability-basics_files/figure-html/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;5: Prior probability and posterior probabilities of the disease in Example&nbsp;29."><img data-src="probability-basics_files/figure-html/unnamed-chunk-11-1.png" alt="Bar chart of the probability of the disease. The bar before the test reaches 0.07, the bar after a positive test reaches 0.88, and the bar after a negative test is too short to see, at 0.0008." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section class="slide level2"><div id="exr-bayes" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Turn a conditional around)</strong></span> <a href="#/def-conditional-prob" class="quarto-xref">Definition&nbsp;16</a> defines <span class="math inline">\(\Pr(A \mid B)\)</span> in terms of <span class="math inline">\(\Pr(A \cap B)\)</span>. Write the same definition with <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> swapped, then eliminate <span class="math inline">\(\Pr(A \cap B)\)</span> between the two.</p>
-<p>Your result should express <span class="math inline">\(\Pr(A \mid B)\)</span> using <span class="math inline">\(\Pr(B \mid A)\)</span>, <span class="math inline">\(\Pr(A)\)</span> and <span class="math inline">\(\Pr(B)\)</span>, and none of them jointly.</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Turn a conditional around)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of conditional probability -->
+<p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be <a href="#/def-event">events</a> that both have a positive <a href="#/def-probability">probability</a>. <a href="#/def-conditional-prob" class="quarto-xref">Definition&nbsp;16</a> writes <span class="math inline">\({{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}\)</span> with the probability <span class="math inline">\(\Pr(A \cap B)\)</span>. The <a href="#/def-conditional-prob">conditional probability</a> <span class="math inline">\({{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}}\)</span> contains it too.</p>
+<p>Express <span class="math inline">\({{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}\)</span> with only <span class="math inline">\({{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}}\)</span>, <span class="math inline">\(\Pr(A)\)</span>, and <span class="math inline">\(\Pr(B)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-bayes" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>Multiply <a href="#/def-conditional-prob" class="quarto-xref">Definition&nbsp;16</a> through by <span class="math inline">\(\Pr(B)\)</span>, swap <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, and apply the definition again, multiplied through by <span class="math inline">\(\Pr(A)\)</span>:</p>
-<p><span id="eqn-b01e7410" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 1</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of conditional probability -->
+<!-- restated-ok: @thm-bayes, before the exercise, states this result -->
+<p>Multiply both sides of <a href="#/def-conditional-prob" class="quarto-xref">Definition&nbsp;16</a> by <span class="math inline">\(\Pr(B)\)</span>, and do the same with <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> swapped:</p>
+<p><span id="eq-sol-bayes-product"><span class="math display">\[
 \begin{aligned}
-\Pr(A \mid B) \cdot\Pr(B)
+{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \cdot\Pr(B)
 &amp;= \Pr(A \cap B)
-&amp;&amp; \text{(definition of } \Pr(A \mid B) \text{, times } \Pr(B) \text{)} \\
+&amp;&amp; \text{(definition, times } \Pr(B) \text{)} \\
 &amp;= \Pr(B \cap A)
-&amp;&amp; \text{(intersection is commutative: } A \cap B = B \cap A \text{)} \\
-&amp;= \Pr(B \mid A) \cdot\Pr(A)
-&amp;&amp; \text{(definition of } \Pr(B \mid A) \text{, times } \Pr(A) \text{)}
+&amp;&amp; \text{(intersection is commutative)} \\
+&amp;= {{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)
+&amp;&amp; \text{(definition, times } \Pr(A) \text{)}
 \end{aligned}
-\]</span></span></p>
-<p>Dividing both sides by <span class="math inline">\(\Pr(B)\)</span> gives <a href="#/thm-bayes">Bayes’ rule</a>:</p>
-<p><span id="eq-bayes"><span class="math display">\[\Pr(A \mid B) = \frac{\Pr(B \mid A) \cdot\Pr(A)}{\Pr(B)} \tag{23}\]</span></span></p>
-<p>Nothing was assumed beyond <span class="math inline">\(\Pr(A) &gt; 0\)</span> and <span class="math inline">\(\Pr(B) &gt; 0\)</span>, which the two conditionals need in order to be defined at all.</p>
-<p>As Hutchinson emphasizes <span class="citation" data-cites="hutchinson2024data471"><a href="#/references" role="doc-biblioref" onclick="">[18]</a></span>, each component carries standard Bayesian terminology:</p>
+\tag{26}\]</span></span></p>
+<p>Dividing both sides by <span class="math inline">\(\Pr(B)\)</span> gives <a href="#/thm-bayes">Bayes’ theorem</a>:</p>
+<p><span id="eq-bayes"><span class="math display">\[{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{27}\]</span></span></p>
+<p>The two <a href="#/def-conditional-prob">conditional probabilities</a> exist because <span class="math inline">\(\Pr(A)\)</span> and <span class="math inline">\(\Pr(B)\)</span> are positive, and the solution uses no other assumption.</p>
+<p>When <span class="math inline">\(B\)</span> is evidence about <span class="math inline">\(A\)</span>, each factor has a name <span class="citation" data-cites="hutchinson2024data471"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>:</p>
 <ul>
 <li>
-<span class="math inline">\(\Pr(A \mid B)\)</span> is the <strong>posterior probability</strong> of <span class="math inline">\(A\)</span> given the observed evidence <span class="math inline">\(B\)</span>.</li>
+<span class="math inline">\({{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}\)</span> is the <a href="#/def-posterior-probability">posterior probability</a> of <span class="math inline">\(A\)</span>.</li>
 <li>
-<span class="math inline">\(\Pr(B \mid A)\)</span> is the <strong>likelihood</strong> of the evidence <span class="math inline">\(B\)</span> given <span class="math inline">\(A\)</span>.</li>
+<span class="math inline">\({{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}}\)</span> is called the likelihood of the evidence <span class="math inline">\(B\)</span> given <span class="math inline">\(A\)</span>.</li>
 <li>
-<span class="math inline">\(\Pr(A)\)</span> is the <strong>prior probability</strong> of <span class="math inline">\(A\)</span> before seeing <span class="math inline">\(B\)</span>.</li>
+<span class="math inline">\(\Pr(A)\)</span> is the <a href="#/def-prior-probability">prior probability</a> of <span class="math inline">\(A\)</span>.</li>
 <li>
-<span class="math inline">\(\Pr(B)\)</span> is the marginal probability of the <strong>evidence</strong>.</li>
+<span class="math inline">\(\Pr(B)\)</span> is the <a href="#/def-probability">probability</a> of the evidence.</li>
 </ul>
-<p>From this formula, the direction of effects is transparent: increasing the prior <span class="math inline">\(\Pr(A)\)</span> or the likelihood <span class="math inline">\(\Pr(B \mid A)\)</span> increases the posterior <span class="math inline">\(\Pr(A \mid B)\)</span>, while increasing the probability of the evidence <span class="math inline">\(\Pr(B)\)</span> decreases it.</p>
+<p><a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;27</a> also shows how the <a href="#/def-posterior-probability">posterior</a> changes when one factor changes and the others stay fixed. A larger <a href="#/def-prior-probability">prior</a> or a larger likelihood raises the posterior, and a larger probability of the evidence reduces it.</p>
 </div>
 </section><section class="slide level2"><div id="exr-base-rate" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (A test that is right 99% of the time)</strong></span> A screening test for a disease is positive for <span class="math inline">\(99\%\)</span> of people who have it and negative for <span class="math inline">\(99\%\)</span> of people who do not. One person in a thousand has the disease.</p>
-<p>A randomly screened person tests positive. What is the probability that they have the disease? Guess first, then compute it with <a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;23</a>.</p>
+<p>A randomly screened person tests positive. What is the probability that they have the disease? Guess first, then compute it with <a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;27</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-base-rate" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file: S is the event that a person has the disease -->
 <p>Let <span class="math inline">\(S\)</span> be the <a href="#/def-event">event</a> that the person has the disease, and let <span class="math inline">\({+}\)</span> be the event that the test is positive. The three given numbers are:</p>
-<p><span id="eq-base-rate-given"><span class="math display">\[{{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{24}\]</span></span></p>
-<p><a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;23</a> needs the <a href="#/def-probability">probability</a> <span class="math inline">\(\Pr({+})\)</span> of a positive test. <a href="#/thm-total-prob-conditional" class="quarto-xref">Theorem&nbsp;8</a> gives it, with one part for the people who have the disease and one for the people who do not:</p>
+<p><span id="eq-base-rate-given"><span class="math display">\[{{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{28}\]</span></span></p>
+<p><a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;27</a> needs the <a href="#/def-probability">probability</a> <span class="math inline">\(\Pr({+})\)</span> of a positive test. <a href="#/thm-total-prob-conditional" class="quarto-xref">Theorem&nbsp;8</a> gives it, with one part for the people who have the disease and one for the people who do not:</p>
 <p><span id="eq-base-rate-positive"><span class="math display">\[
 \begin{aligned}
 &amp;\Pr({+})
@@ -1308,7 +1387,7 @@ Figure&nbsp;4: Positive tests among 10,000 people, when every percentage of the 
 &amp;= 0.01098
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{25}\]</span></span></p>
+\tag{29}\]</span></span></p>
 <p>The <a href="#/def-conditional-prob">conditional probability</a> of the disease given a positive test is then:</p>
 <p><span id="eq-base-rate-posterior"><span class="math display">\[
 \begin{aligned}
@@ -1320,18 +1399,18 @@ Figure&nbsp;4: Positive tests among 10,000 people, when every percentage of the 
 &amp;\approx 0.0902
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{26}\]</span></span></p>
+\tag{30}\]</span></span></p>
 <p>About <strong>9%</strong>, not the 99% most people guess.</p>
-<p>The reason is the <strong>base rate</strong> <span class="citation" data-cites="wikipedia_base_rate_fallacy"><a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>. Out of <span class="math inline">\(100{,}000\)</span> people screened, about <span class="math inline">\(100\)</span> have the disease and <span class="math inline">\(99\)</span> of them test positive, while <span class="math inline">\(99{,}900\)</span> do not have it and about <span class="math inline">\(999\)</span> of them test positive anyway. The false positives outnumber the true positives ten to one, because there are a thousand times more people available to produce them.</p>
+<p>The reason is the <strong>base rate</strong> <span class="citation" data-cites="wikipedia_base_rate_fallacy"><a href="#/references" role="doc-biblioref" onclick="">[23]</a></span>. Out of <span class="math inline">\(100{,}000\)</span> people screened, about <span class="math inline">\(100\)</span> have the disease and <span class="math inline">\(99\)</span> of them test positive, while <span class="math inline">\(99{,}900\)</span> do not have it and about <span class="math inline">\(999\)</span> of them test positive anyway. The false positives outnumber the true positives ten to one, because there are a thousand times more people available to produce them.</p>
 <p>The base rate is fundamental to evaluating screening tests and binary classifiers, and it illustrates why raw accuracy can be misleading on rare events.</p>
 </div>
 </section><section class="slide level2"><div class="cell hidden">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11" data-startfrom="2" data-source-offset="-83"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1;"><span id="cb11-2"><a aria-label="2"></a>brPost <span class="op">=</span> (prev) <span class="kw">=&gt;</span> brSens <span class="op">*</span> prev <span class="op">/</span> (brSens <span class="op">*</span> prev <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> brSpec) <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> prev))</span>
-<span id="cb11-3"><a aria-label="3"></a><span class="co">// The same people as counts, out of 100,000 screened.</span></span>
-<span id="cb11-4"><a aria-label="4"></a>brN <span class="op">=</span> <span class="dv">100000</span></span>
-<span id="cb11-5"><a aria-label="5"></a>brSick <span class="op">=</span> brN <span class="op">*</span> brPrev</span>
-<span id="cb11-6"><a aria-label="6"></a>brTP <span class="op">=</span> brSick <span class="op">*</span> brSens</span>
-<span id="cb11-7"><a aria-label="7"></a>brFP <span class="op">=</span> (brN <span class="op">-</span> brSick) <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> brSpec)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12" data-startfrom="2" data-source-offset="-83"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1;"><span id="cb12-2"><a aria-label="2"></a>brPost <span class="op">=</span> (prev) <span class="kw">=&gt;</span> brSens <span class="op">*</span> prev <span class="op">/</span> (brSens <span class="op">*</span> prev <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> brSpec) <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> prev))</span>
+<span id="cb12-3"><a aria-label="3"></a><span class="co">// The same people as counts, out of 100,000 screened.</span></span>
+<span id="cb12-4"><a aria-label="4"></a>brN <span class="op">=</span> <span class="dv">100000</span></span>
+<span id="cb12-5"><a aria-label="5"></a>brSick <span class="op">=</span> brN <span class="op">*</span> brPrev</span>
+<span id="cb12-6"><a aria-label="6"></a>brTP <span class="op">=</span> brSick <span class="op">*</span> brSens</span>
+<span id="cb12-7"><a aria-label="7"></a>brFP <span class="op">=</span> (brN <span class="op">-</span> brSick) <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> brSpec)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-display hidden">
 <div>
 <div id="ojs-cell-1-1" data-nodetype="declaration">
@@ -1368,50 +1447,50 @@ Figure&nbsp;4: Positive tests among 10,000 people, when every percentage of the 
 </div>
 </div>
 </div>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12" data-startfrom="0" data-source-offset="-0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line -1;"><span id="cb12-0"><a aria-label="0"></a>viewof brSens <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.5</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.99</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.001</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"P(+ | S), sensitivity"</span>})</span>
-<span id="cb12-1"><a aria-label="1"></a>viewof brSpec <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.5</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.99</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.001</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"P(</span><span class="sc">\u2212</span><span class="st"> | not S), specificity"</span>})</span>
-<span id="cb12-2"><a aria-label="2"></a>viewof brPrev <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.0001</span><span class="op">,</span> <span class="fl">0.5</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.001</span><span class="op">,</span> <span class="dt">transform</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">log</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">format</span>(<span class="st">".4~f"</span>)<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"P(S), prevalence"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" data-startfrom="-1" data-source-offset="0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line -2;"><span id="cb13--1"><a aria-label="-1"></a>{</span>
-<span id="cb13-0"><a aria-label="0"></a>  <span class="kw">const</span> n <span class="op">=</span> (v) <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(v)<span class="op">.</span><span class="fu">toLocaleString</span>(<span class="st">"en-US"</span>)<span class="op">;</span></span>
-<span id="cb13-1"><a aria-label="1"></a>  <span class="cf">return</span> <span class="fu">md</span><span class="vs">`Out of </span><span class="sc">${</span><span class="fu">n</span>(brN)<span class="sc">}</span><span class="vs"> people screened, </span><span class="sc">${</span><span class="fu">n</span>(brSick)<span class="sc">}</span><span class="vs"> have the disease and </span><span class="sc">${</span><span class="fu">n</span>(brTP)<span class="sc">}</span><span class="vs"> of them test positive;</span></span>
-<span id="cb13-2"><a aria-label="2"></a><span class="vs">of the </span><span class="sc">${</span><span class="fu">n</span>(brN <span class="op">-</span> brSick)<span class="sc">}</span><span class="vs"> who do not, </span><span class="sc">${</span><span class="fu">n</span>(brFP)<span class="sc">}</span><span class="vs"> test positive anyway.</span></span>
-<span id="cb13-3"><a aria-label="3"></a><span class="vs">So of the </span><span class="sc">${</span><span class="fu">n</span>(brTP <span class="op">+</span> brFP)<span class="sc">}</span><span class="vs"> positives, </span><span class="sc">${</span><span class="fu">n</span>(brTP)<span class="sc">}</span><span class="vs"> are sick:</span></span>
-<span id="cb13-4"><a aria-label="4"></a><span class="vs">P(S | +) = **</span><span class="sc">${</span>(<span class="dv">100</span> <span class="op">*</span> <span class="fu">brPost</span>(brPrev))<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%**.`</span><span class="op">;</span></span>
-<span id="cb13-5"><a aria-label="5"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14" data-startfrom="-1" data-source-offset="0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line -2;"><span id="cb14--1"><a aria-label="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
-<span id="cb14-0"><a aria-label="0"></a>  <span class="dt">ariaLabel</span><span class="op">:</span> <span class="st">'Of 100,000 people screened, '</span> <span class="op">+</span></span>
-<span id="cb14-1"><a aria-label="1"></a>    <span class="st">'the ones who test positive, '</span> <span class="op">+</span></span>
-<span id="cb14-2"><a aria-label="2"></a>    <span class="st">'as one bar split into the sick, '</span> <span class="op">+</span></span>
-<span id="cb14-3"><a aria-label="3"></a>    <span class="st">'in orange, '</span> <span class="op">+</span></span>
-<span id="cb14-4"><a aria-label="4"></a>    <span class="st">'and the healthy, '</span> <span class="op">+</span></span>
-<span id="cb14-5"><a aria-label="5"></a>    <span class="st">'in blue.'</span><span class="op">,</span></span>
-<span id="cb14-6"><a aria-label="6"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">380</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">120</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span></span>
-<span id="cb14-7"><a aria-label="7"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"people who test positive, out of 100,000 screened"</span>}<span class="op">,</span></span>
-<span id="cb14-8"><a aria-label="8"></a>  <span class="dt">color</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="st">"sick"</span><span class="op">,</span> <span class="st">"not sick"</span>]<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [<span class="st">"#ff7f0e"</span><span class="op">,</span> <span class="st">"#1f77b4"</span>]<span class="op">,</span> <span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
-<span id="cb14-9"><a aria-label="9"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
-<span id="cb14-10"><a aria-label="10"></a>    Plot<span class="op">.</span><span class="fu">barX</span>([{<span class="dt">who</span><span class="op">:</span> <span class="st">"sick"</span><span class="op">,</span> <span class="dt">n</span><span class="op">:</span> brTP}<span class="op">,</span> {<span class="dt">who</span><span class="op">:</span> <span class="st">"not sick"</span><span class="op">,</span> <span class="dt">n</span><span class="op">:</span> brFP}]<span class="op">,</span></span>
-<span id="cb14-11"><a aria-label="11"></a>              {<span class="dt">x</span><span class="op">:</span> <span class="st">"n"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"who"</span><span class="op">,</span> <span class="dt">insetTop</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">insetBottom</span><span class="op">:</span> <span class="dv">10</span>})<span class="op">,</span></span>
-<span id="cb14-12"><a aria-label="12"></a>    Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>])</span>
-<span id="cb14-13"><a aria-label="13"></a>  ]</span>
-<span id="cb14-14"><a aria-label="14"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" data-startfrom="0" data-source-offset="-0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line -1;"><span id="cb13-0"><a aria-label="0"></a>viewof brSens <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.5</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.99</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.001</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"P(+ | S), sensitivity"</span>})</span>
+<span id="cb13-1"><a aria-label="1"></a>viewof brSpec <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.5</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.99</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.001</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"P(</span><span class="sc">\u2212</span><span class="st"> | not S), specificity"</span>})</span>
+<span id="cb13-2"><a aria-label="2"></a>viewof brPrev <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.0001</span><span class="op">,</span> <span class="fl">0.5</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.001</span><span class="op">,</span> <span class="dt">transform</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">log</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">format</span>(<span class="st">".4~f"</span>)<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"P(S), prevalence"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14" data-startfrom="-1" data-source-offset="0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line -2;"><span id="cb14--1"><a aria-label="-1"></a>{</span>
+<span id="cb14-0"><a aria-label="0"></a>  <span class="kw">const</span> n <span class="op">=</span> (v) <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(v)<span class="op">.</span><span class="fu">toLocaleString</span>(<span class="st">"en-US"</span>)<span class="op">;</span></span>
+<span id="cb14-1"><a aria-label="1"></a>  <span class="cf">return</span> <span class="fu">md</span><span class="vs">`Out of </span><span class="sc">${</span><span class="fu">n</span>(brN)<span class="sc">}</span><span class="vs"> people screened, </span><span class="sc">${</span><span class="fu">n</span>(brSick)<span class="sc">}</span><span class="vs"> have the disease and </span><span class="sc">${</span><span class="fu">n</span>(brTP)<span class="sc">}</span><span class="vs"> of them test positive;</span></span>
+<span id="cb14-2"><a aria-label="2"></a><span class="vs">of the </span><span class="sc">${</span><span class="fu">n</span>(brN <span class="op">-</span> brSick)<span class="sc">}</span><span class="vs"> who do not, </span><span class="sc">${</span><span class="fu">n</span>(brFP)<span class="sc">}</span><span class="vs"> test positive anyway.</span></span>
+<span id="cb14-3"><a aria-label="3"></a><span class="vs">So of the </span><span class="sc">${</span><span class="fu">n</span>(brTP <span class="op">+</span> brFP)<span class="sc">}</span><span class="vs"> positives, </span><span class="sc">${</span><span class="fu">n</span>(brTP)<span class="sc">}</span><span class="vs"> are sick:</span></span>
+<span id="cb14-4"><a aria-label="4"></a><span class="vs">P(S | +) = **</span><span class="sc">${</span>(<span class="dv">100</span> <span class="op">*</span> <span class="fu">brPost</span>(brPrev))<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%**.`</span><span class="op">;</span></span>
+<span id="cb14-5"><a aria-label="5"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15" data-startfrom="-1" data-source-offset="0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line -2;"><span id="cb15--1"><a aria-label="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
-<span id="cb15-0"><a aria-label="0"></a>  <span class="dt">ariaLabel</span><span class="op">:</span> <span class="st">'The chance of disease after a positive test, '</span> <span class="op">+</span></span>
-<span id="cb15-1"><a aria-label="1"></a>    <span class="st">'plotted against the prevalence on a log scale, '</span> <span class="op">+</span></span>
-<span id="cb15-2"><a aria-label="2"></a>    <span class="st">'for the chosen sensitivity and specificity, '</span> <span class="op">+</span></span>
-<span id="cb15-3"><a aria-label="3"></a>    <span class="st">'with the chosen prevalence marked.'</span><span class="op">,</span></span>
-<span id="cb15-4"><a aria-label="4"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">380</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">230</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span></span>
-<span id="cb15-5"><a aria-label="5"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"log"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="fl">0.0001</span><span class="op">,</span> <span class="fl">0.5</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"P(S), prevalence (log scale)"</span><span class="op">,</span></span>
-<span id="cb15-6"><a aria-label="6"></a>      <span class="dt">ticks</span><span class="op">:</span> [<span class="fl">0.0001</span><span class="op">,</span> <span class="fl">0.001</span><span class="op">,</span> <span class="fl">0.01</span><span class="op">,</span> <span class="fl">0.1</span><span class="op">,</span> <span class="fl">0.5</span>]<span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">format</span>(<span class="st">".2~%"</span>)}<span class="op">,</span></span>
-<span id="cb15-7"><a aria-label="7"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"P(S | +)"</span>}<span class="op">,</span></span>
-<span id="cb15-8"><a aria-label="8"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
-<span id="cb15-9"><a aria-label="9"></a>    Plot<span class="op">.</span><span class="fu">line</span>(d3<span class="op">.</span><span class="fu">range</span>(<span class="op">-</span><span class="dv">4</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">log10</span>(<span class="fl">0.5</span>) <span class="op">+</span> <span class="fl">0.001</span><span class="op">,</span> <span class="fl">0.02</span>)<span class="op">.</span><span class="fu">map</span>((e) <span class="kw">=&gt;</span> <span class="dv">10</span> <span class="op">**</span> e)<span class="op">,</span></span>
-<span id="cb15-10"><a aria-label="10"></a>              {<span class="dt">x</span><span class="op">:</span> (p) <span class="kw">=&gt;</span> p<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> brPost<span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#555"</span>})<span class="op">,</span></span>
-<span id="cb15-11"><a aria-label="11"></a>    Plot<span class="op">.</span><span class="fu">dot</span>([brPrev]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> (p) <span class="kw">=&gt;</span> p<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> brPost<span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#ff7f0e"</span>})</span>
-<span id="cb15-12"><a aria-label="12"></a>  ]</span>
-<span id="cb15-13"><a aria-label="13"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-0"><a aria-label="0"></a>  <span class="dt">ariaLabel</span><span class="op">:</span> <span class="st">'Of 100,000 people screened, '</span> <span class="op">+</span></span>
+<span id="cb15-1"><a aria-label="1"></a>    <span class="st">'the ones who test positive, '</span> <span class="op">+</span></span>
+<span id="cb15-2"><a aria-label="2"></a>    <span class="st">'as one bar split into the sick, '</span> <span class="op">+</span></span>
+<span id="cb15-3"><a aria-label="3"></a>    <span class="st">'in orange, '</span> <span class="op">+</span></span>
+<span id="cb15-4"><a aria-label="4"></a>    <span class="st">'and the healthy, '</span> <span class="op">+</span></span>
+<span id="cb15-5"><a aria-label="5"></a>    <span class="st">'in blue.'</span><span class="op">,</span></span>
+<span id="cb15-6"><a aria-label="6"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">380</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">120</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span></span>
+<span id="cb15-7"><a aria-label="7"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"people who test positive, out of 100,000 screened"</span>}<span class="op">,</span></span>
+<span id="cb15-8"><a aria-label="8"></a>  <span class="dt">color</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="st">"sick"</span><span class="op">,</span> <span class="st">"not sick"</span>]<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [<span class="st">"#ff7f0e"</span><span class="op">,</span> <span class="st">"#1f77b4"</span>]<span class="op">,</span> <span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb15-9"><a aria-label="9"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb15-10"><a aria-label="10"></a>    Plot<span class="op">.</span><span class="fu">barX</span>([{<span class="dt">who</span><span class="op">:</span> <span class="st">"sick"</span><span class="op">,</span> <span class="dt">n</span><span class="op">:</span> brTP}<span class="op">,</span> {<span class="dt">who</span><span class="op">:</span> <span class="st">"not sick"</span><span class="op">,</span> <span class="dt">n</span><span class="op">:</span> brFP}]<span class="op">,</span></span>
+<span id="cb15-11"><a aria-label="11"></a>              {<span class="dt">x</span><span class="op">:</span> <span class="st">"n"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"who"</span><span class="op">,</span> <span class="dt">insetTop</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">insetBottom</span><span class="op">:</span> <span class="dv">10</span>})<span class="op">,</span></span>
+<span id="cb15-12"><a aria-label="12"></a>    Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>])</span>
+<span id="cb15-13"><a aria-label="13"></a>  ]</span>
+<span id="cb15-14"><a aria-label="14"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" data-startfrom="-1" data-source-offset="0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line -2;"><span id="cb16--1"><a aria-label="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb16-0"><a aria-label="0"></a>  <span class="dt">ariaLabel</span><span class="op">:</span> <span class="st">'The chance of disease after a positive test, '</span> <span class="op">+</span></span>
+<span id="cb16-1"><a aria-label="1"></a>    <span class="st">'plotted against the prevalence on a log scale, '</span> <span class="op">+</span></span>
+<span id="cb16-2"><a aria-label="2"></a>    <span class="st">'for the chosen sensitivity and specificity, '</span> <span class="op">+</span></span>
+<span id="cb16-3"><a aria-label="3"></a>    <span class="st">'with the chosen prevalence marked.'</span><span class="op">,</span></span>
+<span id="cb16-4"><a aria-label="4"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">380</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">230</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span></span>
+<span id="cb16-5"><a aria-label="5"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"log"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="fl">0.0001</span><span class="op">,</span> <span class="fl">0.5</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"P(S), prevalence (log scale)"</span><span class="op">,</span></span>
+<span id="cb16-6"><a aria-label="6"></a>      <span class="dt">ticks</span><span class="op">:</span> [<span class="fl">0.0001</span><span class="op">,</span> <span class="fl">0.001</span><span class="op">,</span> <span class="fl">0.01</span><span class="op">,</span> <span class="fl">0.1</span><span class="op">,</span> <span class="fl">0.5</span>]<span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">format</span>(<span class="st">".2~%"</span>)}<span class="op">,</span></span>
+<span id="cb16-7"><a aria-label="7"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"P(S | +)"</span>}<span class="op">,</span></span>
+<span id="cb16-8"><a aria-label="8"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb16-9"><a aria-label="9"></a>    Plot<span class="op">.</span><span class="fu">line</span>(d3<span class="op">.</span><span class="fu">range</span>(<span class="op">-</span><span class="dv">4</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">log10</span>(<span class="fl">0.5</span>) <span class="op">+</span> <span class="fl">0.001</span><span class="op">,</span> <span class="fl">0.02</span>)<span class="op">.</span><span class="fu">map</span>((e) <span class="kw">=&gt;</span> <span class="dv">10</span> <span class="op">**</span> e)<span class="op">,</span></span>
+<span id="cb16-10"><a aria-label="10"></a>              {<span class="dt">x</span><span class="op">:</span> (p) <span class="kw">=&gt;</span> p<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> brPost<span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#555"</span>})<span class="op">,</span></span>
+<span id="cb16-11"><a aria-label="11"></a>    Plot<span class="op">.</span><span class="fu">dot</span>([brPrev]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> (p) <span class="kw">=&gt;</span> p<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> brPost<span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"#ff7f0e"</span>})</span>
+<span id="cb16-12"><a aria-label="12"></a>  ]</span>
+<span id="cb16-13"><a aria-label="13"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-base-rate" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-base-rate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: The chance of disease after a positive test, as counts out of 100,000 people screened and as a function of the prevalence.
+Figure&nbsp;6: The chance of disease after a positive test, as counts out of 100,000 people screened and as a function of the prevalence.
 </figcaption><div aria-describedby="fig-base-rate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="columns widget-panel" style="display:flex; gap:1rem; align-items:flex-start; background-color:#fbfbfb; color:#222; color-scheme:light; padding:0.5rem; border-radius:6px; font-size:min(1em, 18px)">
 <div class="column" style="width:40%;">
@@ -1473,7 +1552,7 @@ Figure&nbsp;5: The chance of disease after a positive test, as counts out of 100
 <p><strong>Video lecture</strong></p>
 </div>
 <div class="callout-content">
-<p>Hutchinson’s <a href="https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher">Probability Refresher</a> (27 min) covers conditional distributions, the law of total probability, the chain rule of probability, and Bayes’ rule <span class="citation" data-cites="hutchinson_wwu_ml_videos"><a href="#/references" role="doc-biblioref" onclick=""><mark class="preview-text-changed">[20]</mark></a></span><mark class="preview-text-changed">.</mark> The login for the video site is posted <a href="https://wwu.instructure.com/courses/1906010/modules#module_3922392">on Canvas</a>.</p>
+<p>Hutchinson’s <a href="https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher">Probability Refresher</a> (27 min) covers conditional distributions, the law of total probability, the chain rule of probability, and Bayes’ rule <span class="citation" data-cites="hutchinson_wwu_ml_videos"><a href="#/references" role="doc-biblioref" onclick=""><mark class="preview-text-changed">[24]</mark></a></span><mark class="preview-text-changed">.</mark> The login for the video site is posted <a href="https://wwu.instructure.com/courses/1906010/modules#module_3922392">on Canvas</a>.</p>
 </div>
 </div>
 </div>
@@ -1491,7 +1570,7 @@ Figure&nbsp;5: The chance of disease after a positive test, as counts out of 100
 </div>
 </div>
 <div class="videos">
-<p>5MinuteAI’s five-minute videos follow the same course <span class="citation" data-cites="fiveminuteai_probstat"><a href="#/references" role="doc-biblioref" onclick="">[21]</a></span>: <a href="https://www.youtube.com/watch?v=LfdTIvLfdtA">introduction to discrete probability</a> and <a href="https://www.youtube.com/watch?v=c-yB3q7zYlU">conditional probability</a>.</p>
+<p>5MinuteAI’s five-minute videos follow the same course <span class="citation" data-cites="fiveminuteai_probstat"><a href="#/references" role="doc-biblioref" onclick="">[25]</a></span>: <a href="https://www.youtube.com/watch?v=LfdTIvLfdtA">introduction to discrete probability</a> and <a href="https://www.youtube.com/watch?v=c-yB3q7zYlU">conditional probability</a>.</p>
 </div>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -1502,7 +1581,7 @@ Figure&nbsp;5: The chance of disease after a positive test, as counts out of 100
 <p><strong>Another explanation</strong></p>
 </div>
 <div class="callout-content">
-<p>Lange’s textbook <span class="citation" data-cites="lange2024applied"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span> reviews <a href="#/def-probability">probability</a> and <a href="./expectation.html#def-expectation">expectation</a> in Section 1.2 and <a href="#/def-conditional-prob">conditional probability</a> in Section 1.3.</p>
+<p>Lange’s textbook <span class="citation" data-cites="lange2024applied"><a href="#/references" role="doc-biblioref" onclick="">[26]</a></span> reviews <a href="#/def-probability">probability</a> and <a href="./expectation.html#def-expectation">expectation</a> in Section 1.2 and <a href="#/def-conditional-prob">conditional probability</a> in Section 1.3.</p>
 </div>
 </div>
 </div>
@@ -1517,7 +1596,7 @@ Figure&nbsp;5: The chance of disease after a positive test, as counts out of 100
 <p><strong>Another explanation</strong></p>
 </div>
 <div class="callout-content">
-<p>Evans and Rosenthal’s free textbook <span class="citation" data-cites="evans2010probability"><a href="#/references" role="doc-biblioref" onclick="">[23]</a></span> covers <a href="#/def-probability">probability</a> models, <a href="#/def-conditional-prob">conditional probability</a> and independence in Chapter 1.</p>
+<p>Evans and Rosenthal’s free textbook <span class="citation" data-cites="evans2010probability"><a href="#/references" role="doc-biblioref" onclick="">[27]</a></span> covers <a href="#/def-probability">probability</a> models, <a href="#/def-conditional-prob">conditional probability</a> and independence in Chapter 1.</p>
 </div>
 </div>
 </div>
@@ -1530,7 +1609,7 @@ Figure&nbsp;5: The chance of disease after a positive test, as counts out of 100
 <p><strong>Another explanation</strong></p>
 </div>
 <div class="callout-content">
-<p><span class="citation" data-cites="silver2012signal">Silver <a href="#/references" role="doc-biblioref" onclick="">[24]</a></span>, a book for a general audience, uses <a href="#/thm-bayes">Bayes’ theorem</a> to update forecasts in many fields as new <a href="#/sol-bayes">evidence</a> arrives.</p>
+<p><span class="citation" data-cites="silver2012signal">Silver <a href="#/references" role="doc-biblioref" onclick="">[28]</a></span>, a book for a general audience, uses <a href="#/thm-bayes">Bayes’ theorem</a> to update forecasts in many fields as new <a href="#/sol-bayes">evidence</a> arrives.</p>
 </div>
 </div>
 </div>
@@ -1652,36 +1731,56 @@ Figure&nbsp;5: The chance of disease after a positive test, as counts out of 100
 <div class="csl-right-inline">Wikipedia contributors, <span>“Bayes’ theorem — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Bayes%27_theorem">https://en.wikipedia.org/wiki/Bayes%27_theorem</a>
 </div>
 </div>
-<div id="ref-hutchinson2024data471" class="csl-entry" role="listitem">
+<div id="ref-wiktionary_prior_probability" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[18] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Prior probability — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/prior_probability">https://en.wiktionary.org/wiki/prior_probability</a>
+</div>
+</div>
+<div id="ref-wikipedia_prior_probability" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[19] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Prior probability — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Prior_probability">https://en.wikipedia.org/wiki/Prior_probability</a>
+</div>
+</div>
+<div id="ref-wiktionary_posterior_probability" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[20] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Posterior probability — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/posterior_probability">https://en.wiktionary.org/wiki/posterior_probability</a>
+</div>
+</div>
+<div id="ref-wikipedia_posterior_probability" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[21] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Posterior probability — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Posterior_probability">https://en.wikipedia.org/wiki/Posterior_probability</a>
+</div>
+</div>
+<div id="ref-hutchinson2024data471" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[22] </div>
 <div class="csl-right-inline">B. Hutchinson, <span>“<span>DATA</span> 471/571: Machine learning.”</span> Western Washington University, 2024.</div>
 </div>
 <div id="ref-wikipedia_base_rate_fallacy" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[19] </div>
+<div class="csl-left-margin">[23] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Base rate fallacy — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Base_rate_fallacy">https://en.wikipedia.org/wiki/Base_rate_fallacy</a>
 </div>
 </div>
 <div id="ref-hutchinson_wwu_ml_videos" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[20] </div>
+<div class="csl-left-margin">[24] </div>
 <div class="csl-right-inline">B. Hutchinson, <span>“<span>DATA</span> 471/571 (machine learning) and <span>CSCI</span> 481/581 (deep learning) video lectures.”</span> Western Washington University. Accessed: Sep. 28, 2026. [Online]. Available: <a href="https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/">https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/</a>
 </div>
 </div>
 <div id="ref-fiveminuteai_probstat" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[21] </div>
+<div class="csl-left-margin">[25] </div>
 <div class="csl-right-inline">5MinuteAI, <span>“Probability &amp; statistics.”</span> Video playlist on YouTube. Accessed: Oct. 12, 2026. [Online]. Available: <a href="https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK">https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK</a>
 </div>
 </div>
 <div id="ref-lange2024applied" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[22] </div>
+<div class="csl-left-margin">[26] </div>
 <div class="csl-right-inline">K. Lange, <em>Applied probability</em>, 3rd ed. in Springer texts in statistics. Springer, 2024. doi: <a href="https://doi.org/10.1007/978-1-0716-4172-9">10.1007/978-1-0716-4172-9</a>.</div>
 </div>
 <div id="ref-evans2010probability" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[23] </div>
+<div class="csl-left-margin">[27] </div>
 <div class="csl-right-inline">M. J. Evans and J. S. Rosenthal, <em>Probability and statistics: The science of uncertainty</em>, 2nd ed. Freeman, 2010. Available: <a href="https://utstat.utoronto.ca/mikevans/jeffrosenthal/">https://utstat.utoronto.ca/mikevans/jeffrosenthal/</a>
 </div>
 </div>
 <div id="ref-silver2012signal" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[24] </div>
+<div class="csl-left-margin">[28] </div>
 <div class="csl-right-inline">N. Silver, <em>The signal and the noise: Why so many predictions fail—but some don’t</em>. Penguin Press, 2012. Available: <a href="https://www.penguinrandomhouse.com/books/305826/the-signal-and-the-noise-by-nate-silver/">https://www.penguinrandomhouse.com/books/305826/the-signal-and-the-noise-by-nate-silver/</a>
 </div>
 </div>

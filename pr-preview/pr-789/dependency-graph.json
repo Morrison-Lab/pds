@@ -3952,6 +3952,26 @@
    "position": 12
   },
   {
+   "id": "pds/probability-basics#def-posterior-probability",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-posterior-probability",
+   "kind": "def",
+   "title": "Posterior probability",
+   "external": false,
+   "position": 35
+  },
+  {
+   "id": "pds/probability-basics#def-prior-probability",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-prior-probability",
+   "kind": "def",
+   "title": "Prior probability",
+   "external": false,
+   "position": 34
+  },
+  {
    "id": "pds/probability-basics#def-probability",
    "site": "pds",
    "page": "probability-basics",
@@ -8488,6 +8508,34 @@
   [
    "pds/probability-basics#def-partition",
    "pds/probability-basics#def-mutually-exclusive"
+  ],
+  [
+   "pds/probability-basics#def-posterior-probability",
+   "pds/probability-basics#def-conditional-prob"
+  ],
+  [
+   "pds/probability-basics#def-posterior-probability",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#def-posterior-probability",
+   "pds/probability-basics#def-occurs"
+  ],
+  [
+   "pds/probability-basics#def-posterior-probability",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/probability-basics#def-prior-probability",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#def-prior-probability",
+   "pds/probability-basics#def-occurs"
+  ],
+  [
+   "pds/probability-basics#def-prior-probability",
+   "pds/probability-basics#def-probability"
   ],
   [
    "pds/probability-basics#def-probability",
