@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 20:47:57 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 21:25:19 (PST)</p>
 </section><section id="sec-joint-marginal" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Joint distributions and marginalization</h2>
 <p><span id="sec-joint-conditional"></span></p>
@@ -660,7 +660,9 @@ f_Y(y) &amp;= \int_0^y 2\,dx \\
 <p><span id="eqn-540aa3f4" class="equation-anchor-auto"><span class="math display">\[\mathbb{P}(x) = \sum_{y \in \mathbb{Y}} \mathbb{P}(x, y), \qquad \mathbb{P}(y) = \sum_{x \in \mathbb{X}} \mathbb{P}(x, y)\]</span></span></p>
 <p>The resulting distributions <span class="math inline">\(\mathbb{P}(x)\)</span> and <span class="math inline">\(\mathbb{P}(y)\)</span> are the <strong>marginal distributions</strong> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>.</p>
 </section><section class="slide level2"><div id="exm-meteorite" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Joint probabilities and marginalization)</strong></span> Consider an example adapted from Brian Hutchinson’s notes <span class="citation" data-cites="hutchinson2024data471"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. Let <span class="math inline">\(m \in \{0, 1\}\)</span> indicate whether a meteorite hits your house on a given day (<span class="math inline">\(m = 1\)</span>), and let <span class="math inline">\(d \in \{0, 1\}\)</span> indicate whether you have a good day (<span class="math inline">\(d = 1\)</span>). In this distribution, 9 out of 10 days are good days (<span class="math inline">\(\mathbb{P}(d=1) = 0.9\)</span>), and the probability of a meteorite strike is 1 in a million (<span class="math inline">\(\mathbb{P}(m=1) = 10^{-6}\)</span>):</p>
+<p><span class="theorem-title"><strong>Example 9 (Joint probabilities and marginalization)</strong></span> &nbsp;</p>
+<!-- no-figure: the table shows the four numbers, and bars for one in a million would not be visible -->
+<p>Let <span class="math inline">\(m \in \{0, 1\}\)</span> indicate whether a meteorite hits your house on a given day (<span class="math inline">\(m = 1\)</span>), and let <span class="math inline">\(d \in \{0, 1\}\)</span> indicate whether you have a good day (<span class="math inline">\(d = 1\)</span>). In this distribution, 9 out of 10 days are good days (<span class="math inline">\(\mathbb{P}(d=1) = 0.9\)</span>), and the probability of a meteorite strike is 1 in a million (<span class="math inline">\(\mathbb{P}(m=1) = 10^{-6}\)</span>):</p>
 <div id="tbl-meteorite" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-meteorite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: Joint distribution of a meteorite strike (<span class="math inline">\(m\)</span>) and day quality (<span class="math inline">\(d\)</span>), with marginals.
@@ -726,6 +728,19 @@ Table&nbsp;1: Joint distribution of a meteorite strike (<span class="math inline
 \end{aligned}
 \]</span></span></p>
 <p>Given that you are having a bad day, the probability of a meteorite hit is roughly 1 in 100,000. Bad days are common (<span class="math inline">\(\mathbb{P}(d=0) = 0.1\)</span>), so having one is very weak evidence that an astronomical rarity occurred.</p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Source</strong></p>
+</div>
+<div class="callout-content">
+<p><a href="#/exm-meteorite">This example</a> is adapted from the handout on <a href="probability-basics.html#def-probability">probability</a> in <span class="citation" data-cites="hutchinson2024data471">Hutchinson <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>: the scenario, the <a href="#/def-joint-pmf">joint probabilities</a> in <a href="#/tbl-meteorite" class="quarto-xref">Table&nbsp;1</a>, and the two <a href="probability-basics.html#def-conditional-prob">conditional probabilities</a>. The explanations are new.</p>
+</div>
+</div>
+</div>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome --><p>Every rule developed for <a href="./random-variables.html#def-discrete-rv">discrete variables</a> carries over to <a href="./random-variables.html#def-continuous-rv">continuous variables</a> by replacing <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sums</a> <span class="math inline">\(\sum_{x \in \mathcal{R}(X)}\)</span> with <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integrals</a> <span class="math inline">\(\int_{\mathcal{R}(X)} \mathrm{d}x\)</span>. For example, marginalizing out <span class="math inline">\(X\)</span> from a <a href="#/def-joint-pdf">joint density</a> <span class="math inline">\(\mathbb{p}(x, y)\)</span> to find the <a href="#/def-marginal">marginal density</a> <span class="math inline">\(\mathbb{p}(y)\)</span> becomes:</p>
 <p><span id="eq-marginal-density"><span class="math display">\[\mathbb{p}(y) = \int_{\mathcal{R}(X)} \mathbb{p}(x, y)\,\mathrm{d}x \tag{4}\]</span></span></p>

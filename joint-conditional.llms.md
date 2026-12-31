@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 20:47:57 (PST)
+Last modified: 2026-12-30 21:25:19 (PST)
 
 # 1 Joint distributions and marginalization
 
@@ -289,7 +289,9 @@ The resulting distributions $\mathbb{P}(x)$ and $\mathbb{P}(y)$ are the **margin
 
 > **NOTE:**
 >
-> **Example 9 (Joint probabilities and marginalization)** Consider an example adapted from Brian Hutchinson’s notes [\[5\]](#ref-hutchinson2024data471). Let $m \in \{0, 1\}$ indicate whether a meteorite hits your house on a given day ($m = 1$), and let $d \in \{0, 1\}$ indicate whether you have a good day ($d = 1$). In this distribution, 9 out of 10 days are good days ($\mathbb{P}(d=1) = 0.9$), and the probability of a meteorite strike is 1 in a million ($\mathbb{P}(m=1) = 10^{-6}$):
+> **Example 9 (Joint probabilities and marginalization)**
+>
+> Let $m \in \{0, 1\}$ indicate whether a meteorite hits your house on a given day ($m = 1$), and let $d \in \{0, 1\}$ indicate whether you have a good day ($d = 1$). In this distribution, 9 out of 10 days are good days ($\mathbb{P}(d=1) = 0.9$), and the probability of a meteorite strike is 1 in a million ($\mathbb{P}(m=1) = 10^{-6}$):
 >
 > > **NOTE:**
 > >
@@ -320,6 +322,10 @@ The resulting distributions $\mathbb{P}(x)$ and $\mathbb{P}(y)$ are the **margin
 > \end{aligned}$$
 >
 > Given that you are having a bad day, the probability of a meteorite hit is roughly 1 in 100,000. Bad days are common ($\mathbb{P}(d=0) = 0.1$), so having one is very weak evidence that an astronomical rarity occurred.
+>
+> > **NOTE:**
+> >
+> > [This example](#exm-meteorite) is adapted from the handout on [probability](probability-basics.llms.md#def-probability) in Hutchinson [\[5\]](#ref-hutchinson2024data471): the scenario, the [joint probabilities](#def-joint-pmf) in [Table 1](#tbl-meteorite), and the two [conditional probabilities](probability-basics.llms.md#def-conditional-prob). The explanations are new.
 
 Every rule developed for [discrete variables](random-variables.llms.md#def-discrete-rv) carries over to [continuous variables](random-variables.llms.md#def-continuous-rv) by replacing [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $\sum_{x \in \mathcal{R}(X)}$ with [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) $\int_{\mathcal{R}(X)} \mathrm{d}x$. For example, marginalizing out $X$ from a [joint density](#def-joint-pdf) $\mathbb{p}(x, y)$ to find the [marginal density](#def-marginal) $\mathbb{p}(y)$ becomes:
 
