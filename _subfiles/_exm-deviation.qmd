@@ -1,7 +1,84 @@
 :::{#exm-deviation}
-#### Deviation from a reference weight
+#### Deviations of a travel time from the mean and from the median
 
-A newborn weighing 3,200 g deviates from a reference weight of 3,500 g
-by $3200 - 3500 = -300$ g.
+Three trips took 10, 12, and 20 minutes.
+Their [mean](@lads:def-mean) is $14$ minutes.
+Their median, the middle time, is $12$ minutes.
+The [deviation](#def-deviation) of the longest trip from the mean is:
+
+$$
+\ba
+\text{deviation of } 20 \text{ from } 14
+&= 20 - 14
+&& \text{(@eq-def-deviation)}
+\\&= 6 \text{ minutes}
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-deviation-mean}
+
+The deviation of the longest trip from the median is:
+
+$$
+\ba
+\text{deviation of } 20 \text{ from } 12
+&= 20 - 12
+&& \text{(@eq-def-deviation)}
+\\&= 8 \text{ minutes}
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-deviation-median}
+
+@fig-deviation draws both deviations as arrows.
+
+:::{#fig-deviation}
+
+```{r}
+#| label: deviation-plot
+#| fig-alt: >-
+#|   Three dots at travel times of 10, 12, and 20 minutes in each of two rows.
+#|   In the top row an arrow runs from the median, 12, to the dot at 20.
+#|   In the bottom row an arrow runs from the mean, 14, to the dot at 20.
+#| fig-height: 2.5
+#| code-fold: true
+trips <- c(10, 12, 20)
+trip_mean <- mean(trips)
+trip_median <- median(trips)
+arrows <- tibble::tribble(
+  ~Center, ~`Travel time (minutes)`, ~longest,
+  "Mean", trip_mean, 20,
+  "Median", trip_median, 20
+)
+dots <- tidyr::expand_grid(
+  Center = arrows$Center,
+  `Travel time (minutes)` = trips
+)
+head_length <- ggplot2::unit(0.3, "cm")
+arrow_head <- ggplot2::arrow(length = head_length)
+center_colors <- c("#0072B2", "#D55E00")
+ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `Travel time (minutes)`,
+    y = Center
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      xend = longest,
+      color = Center
+    ),
+    data = arrows,
+    arrow = arrow_head,
+    linewidth = 1,
+    show.legend = FALSE
+  ) +
+  ggplot2::geom_point(
+    data = dots,
+    size = 3
+  ) +
+  ggplot2::scale_color_manual(values = center_colors)
+```
+
+Each arrow starts at a center and ends at the longest trip.
+Its length is the [deviation](#def-deviation) of the longest trip from that center.
+:::
 
 :::

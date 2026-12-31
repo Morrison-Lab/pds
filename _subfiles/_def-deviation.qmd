@@ -1,9 +1,17 @@
 :::{#def-deviation}
 #### Deviation
 
-A **deviation** is the difference between a value and a reference value.
-For any quantity $z$ and reference value $r$, the deviation of $z$ from $r$ is:
+<!-- check-literal-math-letters: ignore-file: z is any real number and c is the center -->
 
-$$z - r$$
+Let $c$ be the center of a group of values or of a [distribution](#def-distribution),
+such as its [mean](#def-expectation) or its median, the [quantile](#def-quantile-function) at $1/2$. <!-- check-prose-symbols: allow: c stands for whichever center is used -->
+The **deviation** of a value $z$ from the center $c$ is the [discrepancy](#def-discrepancy) of $z$ from $c$ [@wiktionary_deviation]:
+
+$$
+\text{deviation of } z \text{ from } c \eqdef z - c.
+$$ {#eq-def-deviation}
+
+When the text names no center,
+the center is the mean.
 
 :::

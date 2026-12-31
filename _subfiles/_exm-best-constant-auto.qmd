@@ -70,8 +70,8 @@ and marks the three constants in the table.
 #| fig-width: 6
 #| code-fold: true
 c_grid <- seq(10, 40, length.out = 301)
-grid_deviations <- outer(mpg, c_grid, "-")
-grid_squared <- grid_deviations^2
+grid_discrepancies <- outer(mpg, c_grid, "-")
+grid_squared <- grid_discrepancies^2
 grid_errors <- colMeans(grid_squared)
 curve <- tibble::tibble(c = c_grid, expected_squared_error = grid_errors)
 point_labels <- c("mean", "median", "c = 20")

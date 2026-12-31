@@ -1,0 +1,18 @@
+:::{#exm-discrepancy}
+#### Discrepancy of a birth weight from a reference weight
+<!-- no-figure: the example is one subtraction of two numbers -->
+
+A newborn weighs 3,200 g, and the reference weight is 3,500 g.
+The [discrepancy](#def-discrepancy) of the newborn's weight from the reference weight is:
+
+$$
+\ba
+\text{discrepancy of } 3200 \text{ from } 3500
+&= 3200 - 3500
+&& \text{(@eq-def-discrepancy)}
+\\&= -300 \text{ g}
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-discrepancy}
+
+:::
