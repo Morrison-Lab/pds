@@ -15,11 +15,13 @@ $$\Pr(A) = \sumover{i} \condPr{A}{B_i} \cd \Pr(B_i)$$ {#eq-total-prob-conditiona
 
 ::: proof
 
-Every $B_i$ has a positive [probability](#def-probability),
-so @thm-law-conditional-prob applies to each summand of @thm-total-prob.
-If there are only [finitely many](@mcs:def-finite-set) parts,
-let every later $B_i$ in @thm-total-prob be $\emptyset$,
-which adds $\Pr(\emptyset) = 0$:
+@thm-total-prob needs infinitely many parts.
+If there are only [finitely many](@mcs:def-finite-set),
+follow them with empty [events](#def-event).
+Each empty event adds $\Pr(A \cap \emptyset) = 0$,
+so the [sum](@mds:def-infinite-sum) below runs over the given parts only.
+Every given part $B_i$ has a positive [probability](#def-probability),
+so @thm-law-conditional-prob applies to its summand:
 
 $$
 \ba

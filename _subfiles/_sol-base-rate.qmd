@@ -12,8 +12,8 @@ $$\condPr{\posclass}{S} = 0.99, \qquad \condPr{\posclass}{\neg S} = 0.01, \qquad
 
 $$
 \ba
-\Pr(\posclass)
-&= \condPr{\posclass}{S} \cd \Pr(S) + \condPr{\posclass}{\neg S} \cd \Pr(\neg S)
+&\Pr(\posclass)
+\\&= \condPr{\posclass}{S} \cd \Pr(S) + \condPr{\posclass}{\neg S} \cd \Pr(\neg S)
 && \text{(law of total probability)} \\
 &= 0.99 \cd 0.001 + 0.01 \cd 0.999
 && \text{(substitute the given numbers)} \\
