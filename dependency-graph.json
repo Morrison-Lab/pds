@@ -3647,7 +3647,7 @@
    "page": "multivariate-gaussian",
    "div": "thm-mvn-conditional",
    "kind": "thm",
-   "title": "The conditional distribution of a block of a multivariate Gaussian vector",
+   "title": "A block of a multivariate Gaussian vector is multivariate Gaussian given the other block",
    "external": false,
    "position": 6
   },

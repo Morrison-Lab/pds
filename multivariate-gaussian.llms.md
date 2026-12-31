@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:15:12 (PST)
+Last modified: 2026-12-31 02:48:56 (PST)
 
 # 1 Definition and density
 
@@ -163,16 +163,18 @@ Last modified: 2026-12-31 02:15:12 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (The univariate normal is the case** $p = 1$) With $p = 1$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} = (\mu)$, and $\mathbf{\Sigma} = (\sigma^2)$ for $\sigma^2> 0$, the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of $\mathbf{\Sigma}$ is $\mathbf{K}= (1/\sigma^2)$, so $\mathbf{K}/ \tau = (1 / (\tau \sigma^2))$ and ${\det\mathopen{}\left(\mathbf{K}/ \tau\right)\mathclose{}} = 1 / (\tau \sigma^2)$ ([determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant), $p = 1$). The [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) satisfies $\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^2 = (x - \mu)^2 / \sigma^2$, so the [density](random-variables.llms.md#def-pdf) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is:
+> **Example 2 (The univariate normal is the case** $p = 1$)
+>
+> With $p = 1$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} = (\mu)$, and $\mathbf{\Sigma} = (\sigma^2)$ for $\sigma^2> 0$, the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of $\mathbf{\Sigma}$ is $\mathbf{K}= (1/\sigma^2)$, so $\mathbf{K}/ \tau = (1 / (\tau \sigma^2))$ and ${\det\mathopen{}\left(\mathbf{K}/ \tau\right)\mathclose{}} = 1 / (\tau \sigma^2)$ ([determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant), $p = 1$). The [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) satisfies $\Delta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^2 = {\mathopen{}\left(x - \mu\right)\mathclose{}}^2 / \sigma^2$, so the [density](random-variables.llms.md#def-pdf) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is:
 >
 > $$\begin{aligned}
 > \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > &= {\mathopen{}\left(\frac{1}{\tau \sigma^2}\right)\mathclose{}}^{1/2}
-> \text{e}^{-\frac{1}{2} \cdot\frac{(x - \mu)^2}{\sigma^2}}
+> \text{e}^{-\frac{1}{2} \cdot\frac{{\mathopen{}\left(x - \mu\right)\mathclose{}}^2}{\sigma^2}}
 > && \text{(multivariate Gaussian density)} \\
-> &= \frac{1}{\sigma\sqrt{\tau}} \text{e}^{-\frac{(x - \mu)^2}{2\sigma^2}}
+> &= \frac{1}{\sigma\sqrt{\tau}} \text{e}^{-\frac{{\mathopen{}\left(x - \mu\right)\mathclose{}}^2}{2\sigma^2}}
 > && \text{(simplify)} \\
-> &= \frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{(x - \mu)^2}{2\sigma^2}}
+> &= \frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{{\mathopen{}\left(x - \mu\right)\mathclose{}}^2}{2\sigma^2}}
 > && \text{(} \tau = 2\pi \text{)}
 > \end{aligned}
 > \tag{4}$$
@@ -291,11 +293,20 @@ Last modified: 2026-12-31 02:15:12 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (A multivariate normal vector with diagonal variance has independent normal components)** If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}$ and $\mathbf{\Sigma}$ is diagonal with diagonal elements $\sigma^2_1, \ldots, \sigma^2_p$, then:
+> **Theorem 3 (A multivariate normal vector with diagonal variance has independent normal components)**
+>
+> If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}$ and $\mathbf{\Sigma}$ is diagonal with diagonal elements $\sigma^2_1, \ldots, \sigma^2_p$, then:
 >
 > - the joint density of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is the product of the [normal densities](random-variables.llms.md#def-normal) ${\operatorname{N}\mathopen{}\left(\mu_i, \sigma^2_i\right)\mathclose{}}$, $i = 1, \ldots, p$,
 > - each $X_i \sim {\operatorname{N}\mathopen{}\left(\mu_i, \sigma^2_i\right)\mathclose{}}$, and
 > - $X_1, \ldots, X_p$ are [independent](independence.llms.md#def-indpt).
+>
+> In symbols:
+>
+> $$\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \prod_{i=1}^{p} \mathbb{p}(X_i = x_i),
+> \quad X_i \sim {\operatorname{N}\mathopen{}\left(\mu_i, \sigma^2_i\right)\mathclose{}},
+> \quad \forall\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p
+> \tag{7}$$
 
 > **NOTE:**
 >
@@ -304,12 +315,13 @@ Last modified: 2026-12-31 02:15:12 (PST)
 > $$\begin{aligned}
 > \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > &= \frac{1}{(2\pi)^{p/2} \prod_{i=1}^p \sigma_i}
-> \text{e}^{-\frac{1}{2} \sum_{i=1}^p\frac{(x_i - \mu_i)^2}{\sigma^2_i}}
+> \text{e}^{-\frac{1}{2} \sum_{i=1}^p\frac{{\mathopen{}\left(x_i - \mu_i\right)\mathclose{}}^2}{\sigma^2_i}}
 > && \text{(substitute)} \\
 > &= \prod_{i=1}^p \frac{1}{\sigma_i \sqrt{2\pi}}
-> \text{e}^{-\frac{(x_i - \mu_i)^2}{2\sigma^2_i}}
+> \text{e}^{-\frac{{\mathopen{}\left(x_i - \mu_i\right)\mathclose{}}^2}{2\sigma^2_i}}
 > && \text{(} \text{e}^{a + b} = \text{e}^{a}\text{e}^{b} \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{8}$$
 >
 > which is the product of the ${\operatorname{N}\mathopen{}\left(\mu_i, \sigma^2_i\right)\mathclose{}}$ densities. Integrating out every coordinate except $x_i$, each other factor integrates to 1 ([the normal density integrates to 1](random-variables.llms.md#thm-normal-density)), leaving the ${\operatorname{N}\mathopen{}\left(\mu_i, \sigma^2_i\right)\mathclose{}}$ density as the density of $X_i$ ([marginal density from a joint density](joint-conditional.llms.md#thm-marginal-density), with $p$ variables). So the joint density is the product of the marginal densities, and the components are independent by [the factorization theorem for densities](independence.llms.md#thm-indpt-density), extended to $p$ variables as its remark describes.
 
@@ -335,7 +347,9 @@ Last modified: 2026-12-31 02:15:12 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (The conditional distribution of a block of a multivariate Gaussian vector)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ have the [multivariate normal distribution](#def-mvn) $\operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}$, cut into $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \begin{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_1 \\ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_2 \end{bmatrix}$ with $k$ and $m$ elements, and cut $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ and $\mathbf{\Sigma}$ to match:
+> **Theorem 4 (A block of a multivariate Gaussian vector is multivariate Gaussian given the other block)**
+>
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ have the [multivariate normal distribution](#def-mvn) $\operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}$, cut into $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \begin{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_1 \\ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_2 \end{bmatrix}$ with $k$ and $m$ elements, and cut $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ and $\mathbf{\Sigma}$ to match:
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} = \begin{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1 \\ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 \end{bmatrix},
 > \quad
@@ -345,12 +359,14 @@ Last modified: 2026-12-31 02:15:12 (PST)
 > \mathbf{\Sigma}_{21} & \mathbf{\Sigma}_{22}
 > \end{bmatrix}.$$
 >
-> Let $\mathbf{S} = \mathbf{\Sigma}_{22} - \mathbf{\Sigma}_{21}{\mathopen{}\left(\mathbf{\Sigma}_{11}\right)\mathclose{}}^{-1}\mathbf{\Sigma}_{12}$. Then, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_1 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1$,
+> Let $\mathbf{S} = \mathbf{\Sigma}_{22} - \mathbf{\Sigma}_{21}{\mathopen{}\left(\mathbf{\Sigma}_{11}\right)\mathclose{}}^{-1}\mathbf{\Sigma}_{12}$. Then, given the value of the first [block](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#def-block-matrix), the second block has a [multivariate Gaussian distribution](#def-mvn):
 >
-> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_2 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_1 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_2 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_1 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1
 > \sim \operatorname{N}_m\mathopen{}\left(
-> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 + \mathbf{\Sigma}_{21}{\mathopen{}\left(\mathbf{\Sigma}_{11}\right)\mathclose{}}^{-1}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1),
-> \mathbf{S}\right)\mathclose{}.$$
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 + \mathbf{\Sigma}_{21}{\mathopen{}\left(\mathbf{\Sigma}_{11}\right)\mathclose{}}^{-1}{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right)\mathclose{}},
+> \mathbf{S}\right)\mathclose{},
+> \quad \forall\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 \in \mathbb{R}^k.
+> \tag{9}$$
 
 > **NOTE:**
 >
@@ -385,9 +401,8 @@ Last modified: 2026-12-31 02:15:12 (PST)
 > The last summand does not involve $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2$ either. Since $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_2 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2 - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\right)\mathclose{}$, the conditional density of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_2$ equals a factor that does not change with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2$, times
 >
 > $$\text{e}^{-\frac{1}{2}
-> {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2 - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\right)\mathclose{}\right)\mathclose{}}^{\top}
-> {\mathopen{}\left(\mathbf{S}\right)\mathclose{}}^{-1}
-> \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2 - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\right)\mathclose{}\right)\mathclose{}},$$
+> {{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2 - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\right)\mathclose{}\right)\mathclose{}}}^{\top} {\mathopen{}\left(\mathbf{S}\right)\mathclose{}}^{-1} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2 - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\right)\mathclose{}\right)\mathclose{}}},
+> \tag{10}$$
 >
 > which has the form of the $\operatorname{N}_m\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}, \mathbf{S}\right)\mathclose{}$ [density](random-variables.llms.md#def-pdf). A conditional density integrates to 1, so the factor that does not change with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2$ must be the normalizing factor of that density.
 
@@ -455,18 +470,18 @@ Last modified: 2026-12-31 02:15:12 (PST)
 > &\approx 0.056
 > && \text{(compute)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{11}$$
 >
 > and the [conditional mean](conditional-expectation.llms.md#def-cond-expectation) is
 >
 > $$\begin{aligned}
-> &\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 + \mathbf{\Sigma}_{21} {\mathopen{}\left(\mathbf{\Sigma}_{11}\right)\mathclose{}}^{-1} (x_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1) \\
-> &= 5.01 + \frac{0.0992}{0.1437} (x_1 - 3.43)
+> &\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 + \mathbf{\Sigma}_{21} {\mathopen{}\left(\mathbf{\Sigma}_{11}\right)\mathclose{}}^{-1} {\mathopen{}\left(x_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right)\mathclose{}} \\
+> &= 5.01 + \frac{0.0992}{0.1437} {\mathopen{}\left(x_1 - 3.43\right)\mathclose{}}
 > && \text{(data)} \\
-> &\approx 5.01 + 0.69 (x_1 - 3.43).
+> &\approx 5.01 + 0.69 {\mathopen{}\left(x_1 - 3.43\right)\mathclose{}}.
 > && \text{(divide)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{12}$$
 >
 > - **Without the width,** the model gives the length a mean of 5.01 cm and a [standard deviation](variance-covariance.llms.md#def-sd) of 0.35 cm.
 > - **Given a width of 3 cm,** the mean is 4.71 cm and the standard deviation is 0.24 cm. Six of the flowers have this width, and the mean of their lengths is 4.7 cm.
@@ -629,7 +644,7 @@ Last modified: 2026-12-31 02:15:12 (PST)
 >
 > > **TIP:**
 > >
-> > Let $X$ have the [density](random-variables.llms.md#def-pdf) $f_1$. Then $X - \mu_2 = (X - \mu_1) + (\mu_1 - \mu_2)$.
+> > Let $X$ have the [density](random-variables.llms.md#def-pdf) $f_1$. Then $X - \mu_2 = {\mathopen{}\left(X - \mu_1\right)\mathclose{}} + {\mathopen{}\left(\mu_1 - \mu_2\right)\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -639,29 +654,29 @@ Last modified: 2026-12-31 02:15:12 (PST)
 >
 > $$\begin{aligned}
 > \log \frac{f_1(x)}{f_2(x)}
-> &= \log \frac{\text{e}^{-\frac{(x - \mu_1)^2}{2\sigma^2}}}{\text{e}^{-\frac{(x - \mu_2)^2}{2\sigma^2}}}
+> &= \log \frac{\text{e}^{-\frac{{\mathopen{}\left(x - \mu_1\right)\mathclose{}}^2}{2\sigma^2}}}{\text{e}^{-\frac{{\mathopen{}\left(x - \mu_2\right)\mathclose{}}^2}{2\sigma^2}}}
 > && \text{(divide out the normalizing factor)} \\
-> &= \log \text{e}^{-\frac{(x - \mu_1)^2}{2\sigma^2}} - \log \text{e}^{-\frac{(x - \mu_2)^2}{2\sigma^2}}
+> &= \log \text{e}^{-\frac{{\mathopen{}\left(x - \mu_1\right)\mathclose{}}^2}{2\sigma^2}} - \log \text{e}^{-\frac{{\mathopen{}\left(x - \mu_2\right)\mathclose{}}^2}{2\sigma^2}}
 > && \text{(log of a quotient)} \\
-> &= -\frac{(x - \mu_1)^2}{2\sigma^2} + \frac{(x - \mu_2)^2}{2\sigma^2}
+> &= -\frac{{\mathopen{}\left(x - \mu_1\right)\mathclose{}}^2}{2\sigma^2} + \frac{{\mathopen{}\left(x - \mu_2\right)\mathclose{}}^2}{2\sigma^2}
 > && \text{(log of an exponential)} \\
-> &= \frac{(x - \mu_2)^2 - (x - \mu_1)^2}{2\sigma^2}
+> &= \frac{{\mathopen{}\left(x - \mu_2\right)\mathclose{}}^2 - {\mathopen{}\left(x - \mu_1\right)\mathclose{}}^2}{2\sigma^2}
 > && \text{(common denominator)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{13}$$
 >
-> Its [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) is:
+> Let $d \stackrel{\text{def}}{=}\mu_1 - \mu_2$, so that $x - \mu_2 = {\mathopen{}\left(x - \mu_1\right)\mathclose{}} + d$. Then the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) is:
 >
 > $$\begin{aligned}
-> &(x - \mu_2)^2 - (x - \mu_1)^2 \\
-> &\quad = \mathopen{}\left((x - \mu_1) + (\mu_1 - \mu_2)\right)\mathclose{}^2 - (x - \mu_1)^2
+> &{\mathopen{}\left(x - \mu_2\right)\mathclose{}}^2 - {\mathopen{}\left(x - \mu_1\right)\mathclose{}}^2 \\
+> &\quad = \mathopen{}\left({\mathopen{}\left(x - \mu_1\right)\mathclose{}} + d\right)\mathclose{}^2 - {\mathopen{}\left(x - \mu_1\right)\mathclose{}}^2
 > && \text{(split } x - \mu_2 \text{)} \\
-> &\quad = (x - \mu_1)^2 + 2 (\mu_1 - \mu_2)(x - \mu_1) + (\mu_1 - \mu_2)^2 - (x - \mu_1)^2
+> &\quad = {\mathopen{}\left(x - \mu_1\right)\mathclose{}}^2 + 2 d {\mathopen{}\left(x - \mu_1\right)\mathclose{}} + d^2 - {\mathopen{}\left(x - \mu_1\right)\mathclose{}}^2
 > && \text{(square of a sum)} \\
-> &\quad = 2 (\mu_1 - \mu_2)(x - \mu_1) + (\mu_1 - \mu_2)^2
-> && \text{(subtract } (x - \mu_1)^2 \text{)}
+> &\quad = 2 d {\mathopen{}\left(x - \mu_1\right)\mathclose{}} + d^2
+> && \text{(subtract } {\mathopen{}\left(x - \mu_1\right)\mathclose{}}^2 \text{)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{14}$$
 >
 > The [KL divergence](cross-entropy.llms.md#def-kl-divergence) is the [expected](expectation.llms.md#def-expectation) log-likelihood ratio when $X$ has density $f_1$, so $X$ has mean $\mu_1$. By [linearity of expectation](expectation.llms.md#thm-linearity-expectation), with the [means](expectation.llms.md#def-expectation) and the [variance](variance-covariance.llms.md#def-variance) as constants:
 >
@@ -669,16 +684,18 @@ Last modified: 2026-12-31 02:15:12 (PST)
 > {{D_{\mathrm{KL}}}\mathopen{}\left(f_1 \,\Vert\, f_2\right)\mathclose{}}
 > &= {\mathbb{E}_{X \sim f_1}\mathopen{}\left[\log \frac{f_1(X)}{f_2(X)}\right]\mathclose{}}
 > && \text{(definition of KL divergence)} \\
-> &= {\mathbb{E}_{X \sim f_1}\mathopen{}\left[\frac{2 (\mu_1 - \mu_2)(X - \mu_1) + (\mu_1 - \mu_2)^2}{2\sigma^2}\right]\mathclose{}}
-> && \text{(the log-likelihood ratio and its numerator)} \\
-> &= \frac{2 (\mu_1 - \mu_2) \, {\mathbb{E}_{X \sim f_1}\mathopen{}\left[X - \mu_1\right]\mathclose{}} + (\mu_1 - \mu_2)^2}{2\sigma^2}
+> &= {\mathbb{E}_{X \sim f_1}\mathopen{}\left[\frac{2 d {\mathopen{}\left(X - \mu_1\right)\mathclose{}} + d^2}{2\sigma^2}\right]\mathclose{}}
+> && \text{(substitute the log ratio)} \\
+> &= \frac{2 d \, {\mathbb{E}_{X \sim f_1}\mathopen{}\left[X - \mu_1\right]\mathclose{}} + d^2}{2\sigma^2}
 > && \text{(linearity of expectation)} \\
-> &= \frac{2 (\mu_1 - \mu_2) \cdot 0 + (\mu_1 - \mu_2)^2}{2\sigma^2}
+> &= \frac{2 d \cdot 0 + d^2}{2\sigma^2}
 > && \text{(} X \text{ has mean } \mu_1 \text{)} \\
-> &= \frac{(\mu_1 - \mu_2)^2}{2\sigma^2}
-> && \text{(multiply and add)}
+> &= \frac{d^2}{2\sigma^2}
+> && \text{(multiply and add)} \\
+> &= \frac{{\mathopen{}\left(\mu_1 - \mu_2\right)\mathclose{}}^2}{2\sigma^2}
+> && \text{(} d = \mu_1 - \mu_2 \text{)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
@@ -687,9 +704,9 @@ Last modified: 2026-12-31 02:15:12 (PST)
 > Let $\mathbf{\Sigma}$ be a $p \times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) with [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) $\mathbf{K}$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2$ be [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) in $\mathbb{R}^p$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2$. Then the difference of the two [squared Mahalanobis distances](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) is:
 >
 > $$\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2 - \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1)^2
-> = 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1) + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}},
+> = 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right)\mathclose{}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}},
 > \quad \forall\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p
-> \tag{12}$$
+> \tag{16}$$
 
 > **NOTE:**
 >
@@ -707,10 +724,10 @@ Last modified: 2026-12-31 02:15:12 (PST)
 > && \text{(} \mathbf{K}\text{ is symmetric)} \\
 > &\quad = 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
 > && \text{(add the two equal terms)} \\
-> &\quad = 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1) + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> &\quad = 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right)\mathclose{}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
 > && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1 \text{)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -719,13 +736,13 @@ Last modified: 2026-12-31 02:15:12 (PST)
 > Let $\mathbf{\Sigma} = \begin{pmatrix}2 & 1 \\ 1 & 2\end{pmatrix}$. Its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) is $\mathbf{K}= \frac{1}{3} \begin{pmatrix}2 & -1 \\ -1 & 2\end{pmatrix}$. Put one mean at the origin, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, and the other at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 = {(1, -1)}^{\top}$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2 = {(-1, 1)}^{\top}$. The [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 1)}^{\top}$. The two [squared Mahalanobis distances](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) are $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1)^2 = 2/3$ and $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2 = 14/3$, which differ by $4$. [Figure 4](#fig-mahalanobis-squared-difference) shows both. [Lemma 1](#lem-mahalanobis-squared-difference) gives the same difference:
 >
 > $$\begin{aligned}
-> 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1) + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right)\mathclose{}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
 > &= 2 \cdot 1 + 2
 > && \text{(multiply the matrices)} \\
 > &= 4
 > && \text{(multiply and add)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{18}$$
 >
 > Show code
 >
@@ -778,7 +795,7 @@ Last modified: 2026-12-31 02:15:12 (PST)
 > Let $f_1$ be the [density](random-variables.llms.md#def-pdf) of the [multivariate Gaussian distribution](#def-mvn) $\operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1, \mathbf{\Sigma}\right)\mathclose{}$, and let $f_2$ be the density of $\operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2, \mathbf{\Sigma}\right)\mathclose{}$, with the same variance parameter $\mathbf{\Sigma}$. The [KL divergence](cross-entropy.llms.md#def-kl-divergence) of $f_2$ from $f_1$, in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat), is half the [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) between the two mean parameters:
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left(f_1 \,\Vert\, f_2\right)\mathclose{}} = \frac{1}{2} \, \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2
-> \tag{15}$$
+> \tag{19}$$
 
 > **NOTE:**
 >
@@ -794,10 +811,10 @@ Last modified: 2026-12-31 02:15:12 (PST)
 > && \text{(log of an exponential)} \\
 > &= \frac{1}{2} \mathopen{}\left(\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2 - \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1)^2\right)\mathclose{}
 > && \text{(factor out } \tfrac{1}{2} \text{)} \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1) + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right)\mathclose{}} + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
 > && \text{(}\href{#lem-mahalanobis-squared-difference}{\text{Lemma~1}}\text{)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{20}$$
 >
 > The [KL divergence](cross-entropy.llms.md#def-kl-divergence) is the [expected](expectation.llms.md#def-expectation) log-likelihood ratio when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has density $f_1$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ has mean $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1$. By [linearity of expectation](expectation.llms.md#thm-linearity-expectation), with the [means](expectation.llms.md#def-expectation) and the [variance matrix](covariance-matrix.llms.md#def-cov-vec-x) as constants:
 >
@@ -805,8 +822,8 @@ Last modified: 2026-12-31 02:15:12 (PST)
 > {{D_{\mathrm{KL}}}\mathopen{}\left(f_1 \,\Vert\, f_2\right)\mathclose{}}
 > &= {\mathbb{E}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim f_1}\mathopen{}\left[\log \frac{f_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})}{f_2(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})}\right]\mathclose{}}
 > && \text{(definition of KL divergence)} \\
-> &= {\mathbb{E}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim f_1}\mathopen{}\left[{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1) + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right]\mathclose{}}
-> && \text{(}\href{#eq-kl-gaussian-log-ratio}{\text{Equation~16}}\text{)} \\
+> &= {\mathbb{E}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim f_1}\mathopen{}\left[{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right)\mathclose{}} + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right]\mathclose{}}
+> && \text{(}\href{#eq-kl-gaussian-log-ratio}{\text{Equation~20}}\text{)} \\
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} {\mathbb{E}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim f_1}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1\right]\mathclose{}} + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
 > && \text{(linearity of expectation)} \\
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} + \frac{1}{2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
@@ -816,7 +833,7 @@ Last modified: 2026-12-31 02:15:12 (PST)
 > &= \frac{1}{2} \, \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_2)^2
 > && \text{(squared distance)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{21}$$
 
 > **NOTE:**
 >
@@ -829,7 +846,7 @@ Last modified: 2026-12-31 02:15:12 (PST)
 > \\
 > {{D_{\mathrm{KL}}}\mathopen{}\left(f_0 \,\Vert\, f_2\right)\mathclose{}} &= \frac{1}{2} \cdot 2 = 1
 > \end{aligned}
-> \tag{18}$$
+> \tag{22}$$
 >
 > The two coordinates have positive [covariance](covariance.llms.md#def-cov), so $f_0$ is spread out along the line $x_2 = x_1$. [Figure 5](#fig-kl-gaussian-mahalanobis) shows both shifts. The shift to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ is along that line, where the squared Mahalanobis distance is smaller, so its KL divergence is smaller. In the picture, its two [ellipses](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-ellipse) overlap more.
 >
@@ -895,12 +912,12 @@ Last modified: 2026-12-31 02:15:12 (PST)
 >
 > Let $f_1$ be the [density](random-variables.llms.md#def-pdf) of the [Gaussian distribution](random-variables.llms.md#def-normal) $\operatorname{N}\mathopen{}\left(\mu_1, \sigma^2\right)\mathclose{}$, and let $f_2$ be the density of $\operatorname{N}\mathopen{}\left(\mu_2, \sigma^2\right)\mathclose{}$, with the same [variance](variance-covariance.llms.md#def-variance) $\sigma^2$. The [KL divergence](cross-entropy.llms.md#def-kl-divergence) of $f_2$ from $f_1$, in [nats](https://morrison-lab.github.io/itds/entropy.html#def-nat), is:
 >
-> $${{D_{\mathrm{KL}}}\mathopen{}\left(f_1 \,\Vert\, f_2\right)\mathclose{}} = \frac{(\mu_1 - \mu_2)^2}{2\sigma^2}
-> \tag{19}$$
+> $${{D_{\mathrm{KL}}}\mathopen{}\left(f_1 \,\Vert\, f_2\right)\mathclose{}} = \frac{{\mathopen{}\left(\mu_1 - \mu_2\right)\mathclose{}}^2}{2\sigma^2}
+> \tag{23}$$
 
 > **NOTE:**
 >
-> *Proof*. Take $p = 1$ in [Theorem 6](#thm-kl-gaussian-mahalanobis). The [variance matrix](covariance-matrix.llms.md#def-cov-vec-x) is then the $1 \times 1$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with entry $\sigma^2$, so its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) has entry $1/\sigma^2$, and the [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) between the [means](expectation.llms.md#def-expectation) is $(\mu_1 - \mu_2)^2 / \sigma^2$. Half of it is [Equation 19](#eq-kl-gaussian-univariate-result).
+> *Proof*. Take $p = 1$ in [Theorem 6](#thm-kl-gaussian-mahalanobis). The [variance matrix](covariance-matrix.llms.md#def-cov-vec-x) is then the $1 \times 1$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with entry $\sigma^2$, so its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) has entry $1/\sigma^2$, and the [squared Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis-squared) between the [means](expectation.llms.md#def-expectation) is ${\mathopen{}\left(\mu_1 - \mu_2\right)\mathclose{}}^2 / \sigma^2$. Half of it is [Equation 23](#eq-kl-gaussian-univariate-result).
 
 > **NOTE:**
 >
@@ -913,7 +930,7 @@ Last modified: 2026-12-31 02:15:12 (PST)
 > \\
 > {{D_{\mathrm{KL}}}\mathopen{}\left(f_0 \,\Vert\, f_2\right)\mathclose{}} &= \frac{(0 - 6)^2}{2 \cdot 9} = \frac{36}{18} = 2
 > \end{aligned}
-> \tag{20}$$
+> \tag{24}$$
 >
 > Doubling the difference between the [means](expectation.llms.md#def-expectation) multiplies the KL divergence by four. [Figure 6](#fig-kl-gaussian-univariate) shows the three densities.
 >
