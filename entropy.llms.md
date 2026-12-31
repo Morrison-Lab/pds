@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 13:11:58 (PST)
+Last modified: 2026-12-31 13:41:49 (PST)
 
 # 1 Surprisal
 
@@ -42,7 +42,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 >
 > $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \ge 0. \tag{2}$$
 >
-> Equality holds exactly when $\mathbb{P}(X=x) = 1$.
+> Equality holds [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $\mathbb{P}(X=x) = 1$.
 
 > **NOTE:**
 >
@@ -59,7 +59,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 > \end{aligned}
 > \tag{3}$$
 >
-> Since $-\log$ is strictly decreasing, the middle step is an equality exactly when $\mathbb{P}(X=x) = 1$.
+> Since $-\log$ is [strictly](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) decreasing, the middle [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) is an equality [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $\mathbb{P}(X=x) = 1$.
 
 > **NOTE:**
 >
@@ -69,7 +69,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (Rarer values are more surprising). A possible value $x$ with [probability](probability-basics.llms.md#def-probability) $\mathbb{P}(X=x) = 1$ has [surprisal](#def-surprisal) $0$, and the surprisal grows without bound as $\mathbb{P}(X=x) \to 0$.
+> *Remark 1* (Rarer values are more surprising). A possible value $x$ with [probability](probability-basics.llms.md#def-probability) $\mathbb{P}(X=x) = 1$ has [surprisal](#def-surprisal) $0$, and the surprisal grows without [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) as $\mathbb{P}(X=x) \to 0$.
 
 > **NOTE:**
 >
@@ -83,17 +83,17 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Surprisal of a value of a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) on the interval from $0$ to $a > 0$, so that its [density](random-variables.llms.md#def-pdf) is $\mathbb{p}(X=x) = 1/a$ for $x \in (0, a)$. Every value in the interval has [surprisal](#def-surprisal-continuous)
+> **Example 3 (Surprisal of a value of a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) on the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) from $0$ to $a > 0$, so that its [density](random-variables.llms.md#def-pdf) is $\mathbb{p}(X=x) = 1/a$ for $x \in (0, a)$. Every value in the interval has [surprisal](#def-surprisal-continuous)
 >
 > $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log \tfrac{1}{a} = \log a.$$
 >
-> With $a = \tfrac{1}{2}$ and logarithms to base 2, the surprisal of every value is $\log_2 \tfrac{1}{2} = -1$ bit. A density value can exceed $1$, so unlike the surprisal of a [discrete](random-variables.llms.md#def-discrete-rv) value, it can be negative.
+> With $a = \tfrac{1}{2}$ and [logarithms to base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2, the surprisal of every value is $\log_2 \tfrac{1}{2} = -1$ bit. A density value can exceed $1$, so unlike the surprisal of a [discrete](random-variables.llms.md#def-discrete-rv) value, it can be negative.
 
 # 2 Entropy
 
 > **NOTE:**
 >
-> **Definition 3 (Entropy (differential entropy, for continuous random variables))** The **entropy** of a [discrete](random-variables.llms.md#def-discrete-rv) or [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ is the [expectation of](expectation.llms.md#def-expectation) its [surprisal](#def-surprisal) ([discrete](random-variables.llms.md#def-discrete-rv) or [continuous](#def-surprisal-continuous)) [\[4\]](#ref-wikipedia_entropy_information_theory), [\[5, Sec. 8.1\]](#ref-cover2006elements), when that expectation exists:
+> **Definition 3 (Entropy (differential entropy, for continuous random variables))** The **entropy** of a [discrete](random-variables.llms.md#def-discrete-rv) or [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ is the [expectation of](expectation.llms.md#def-expectation) its [surprisal](#def-surprisal) ([discrete](random-variables.llms.md#def-discrete-rv) or [continuous](#def-surprisal-continuous)) [\[4\]](#ref-wikipedia_entropy_information_theory), [\[5, Sec. 8.1\]](#ref-cover2006elements), when that [expectation](expectation.llms.md#def-expectation) is defined:
 >
 > $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}. \tag{4}$$
 >
@@ -101,7 +101,9 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Entropy of a discrete random variable)** Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv) with [probability mass function](random-variables.llms.md#def-pmf) $\mathbb{P}(X=x)$. Then
+> **Theorem 1 (Entropy of a discrete random variable)**
+>
+> Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv) with [probability mass function](random-variables.llms.md#def-pmf) $\mathbb{P}(X=x)$. Then
 >
 > $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = -\sum_{x \in \mathcal{R}(X)} \mathbb{P}(X=x) \log \mathbb{P}(X=x).$$
 >
@@ -109,7 +111,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Let $g(x) \stackrel{\text{def}}{=}{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log \mathbb{P}(X=x)$, which is finite for each value $x$ with $\mathbb{P}(X=x) > 0$. Then [LOTUS](expectation.llms.md#thm-lotus) gives
+> *Proof*. Let $g(x) \stackrel{\text{def}}{=}{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log \mathbb{P}(X=x)$, which is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) for each value $x$ with $\mathbb{P}(X=x) > 0$. Then [LOTUS](expectation.llms.md#thm-lotus) gives
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}
@@ -126,7 +128,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 >
 > $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = -\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x) \log \mathbb{p}(X=x) \, dx.$$
 >
-> The integrand is taken to be $0$ where $\mathbb{p}(X=x) = 0$, because $p \log p \to 0$ as $p \to 0$.
+> The [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is taken to be $0$ where $\mathbb{p}(X=x) = 0$, because $p \log p \to 0$ as $p \to 0$.
 
 > **NOTE:**
 >
@@ -142,7 +144,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Entropy of a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) on the interval from $0$ to $a > 0$, as in [Example 3](#exm-surprisal-uniform). By [Theorem 2](#thm-entropy-continuous),
+> **Example 4 (Entropy of a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) on the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) from $0$ to $a > 0$, as in [Example 3](#exm-surprisal-uniform). By [Theorem 2](#thm-entropy-continuous),
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}
@@ -150,15 +152,15 @@ Last modified: 2026-12-31 13:11:58 (PST)
 > &= \log a.
 > \end{aligned}$$
 >
-> Every value has the same [surprisal](#def-surprisal-continuous) $\log a$, so its [expectation](expectation.llms.md#def-expectation) is also $\log a$. With $a = \tfrac{1}{2}$ and logarithms to base 2, the [entropy](#def-entropy) is $-1$ bit. The entropy of a [continuous random variable](random-variables.llms.md#def-continuous-rv) can be negative [\[5\]](#ref-cover2006elements), Example 8.1.1.
+> Every value has the same [surprisal](#def-surprisal-continuous) $\log a$, so its [expectation](expectation.llms.md#def-expectation) is also $\log a$. With $a = \tfrac{1}{2}$ and [logarithms to base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2, the [entropy](#def-entropy) is $-1$ bit. The entropy of a [continuous random variable](random-variables.llms.md#def-continuous-rv) can be negative [\[5\]](#ref-cover2006elements), Example 8.1.1.
 
 > **NOTE:**
 >
-> *Remark 2* (The base of the logarithm is a unit). With the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), [entropy](#def-entropy) is measured in [*nats*](https://morrison-lab.github.io/itds/entropy.html#def-nat). With [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2, it is measured in [*bits*](https://morrison-lab.github.io/itds/entropy.html#def-bit). Changing the base multiplies every entropy by the same positive constant. It does not change which distribution has the larger entropy.
+> *Remark 2* (The base of the logarithm is a unit). With the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), [entropy](#def-entropy) is measured in [*nats*](https://morrison-lab.github.io/itds/entropy.html#def-nat). With [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2, it is measured in [*bits*](https://morrison-lab.github.io/itds/entropy.html#def-bit). Changing the base multiplies every entropy by the same positive constant. It does not change which [distribution](random-variables.llms.md#def-distribution) has the larger entropy.
 
 > **NOTE:**
 >
-> **Example 5 (Entropy of a coin flip)** Let $X$ be the result of one flip of a coin with $\mathbb{P}(X=1) = \pi$ and $\mathbb{P}(X=0) = 1 - \pi$ ([Bernoulli distribution](random-variables.llms.md#def-bernoulli)). By [Theorem 1](#thm-entropy-discrete), using logarithms to base 2,
+> **Example 5 (Entropy of a coin flip)** Flip a coin once, and let $X$ be $1$ if it lands heads and $0$ if it lands tails, with $\mathbb{P}(X=1) = \pi$ and $\mathbb{P}(X=0) = 1 - \pi$ ([Bernoulli distribution](random-variables.llms.md#def-bernoulli)). By [Theorem 1](#thm-entropy-discrete), using [logarithms to base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2,
 >
 > $$H(X) = -\pi\log_2 \pi- (1 - \pi) \log_2 (1 - \pi). \tag{6}$$
 >
@@ -218,7 +220,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 > &= 0.
 > \end{aligned}$$
 >
-> The outcome is known in advance, so there is no uncertainty to measure. An entropy of $0$ means that all of the probability is on one outcome.
+> The [outcome](probability-basics.llms.md#def-experiment-outcome) is known in advance, so there is no uncertainty. When the [entropy](#def-entropy) is $0$, all of the [probability](probability-basics.llms.md#def-probability) is on one outcome.
 
 > **NOTE:**
 >
@@ -337,7 +339,9 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Rescaling changes entropy by the log of the scale)** Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [entropy](#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, and let $a \ne 0$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). Then
+> **Theorem 4 (Rescaling changes entropy by the log of the scale)**
+>
+> Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [entropy](#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, and let $a$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) that is not zero. Then the entropy of $aX$ is the entropy of $X$ plus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of $a$:
 >
 > $${\mathbb{H}\mathopen{}\left(aX\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + \log \mathopen{}\left|a\right|\mathclose{}.$$
 >
@@ -349,7 +353,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 >
 > $$\mathbb{p}(Y=y) = \frac{1}{\mathopen{}\left|a\right|\mathclose{}} {\mathbb{p}\mathopen{}\left(X = \frac{y}{a}\right)\mathclose{}}.$$
 >
-> At the value $y = ax$, the density of $Y$ is therefore $1/\mathopen{}\left|a\right|\mathclose{}$ times the density of $X$ at $x$. That relation holds at every value $x$, so it holds between the [random variables](random-variables.llms.md#def-random-variable). Taking $-\log$ of both sides turns this relation into one between [surprisals](#def-surprisal):
+> At the value $y = ax$, the density of $Y$ is therefore $1/\mathopen{}\left|a\right|\mathclose{}$ times the density of $X$ at $x$. That equation holds at every value $x$, so it holds between the [random variables](random-variables.llms.md#def-random-variable). Taking $-\log$ of both sides turns this relation into one between [surprisals](#def-surprisal):
 >
 > $${\mathbb{s}\mathopen{}\left(aX\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(X\right)\mathclose{}} + \log \mathopen{}\left|a\right|\mathclose{}.$$
 >
@@ -365,7 +369,9 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> **Theorem 5 (Shifting does not change entropy)** Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [entropy](#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, and let $c$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). Then
+> **Theorem 5 (Shifting does not change entropy)**
+>
+> Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [entropy](#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, and let $c$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). Then $X + c$ has the same entropy as $X$:
 >
 > $${\mathbb{H}\mathopen{}\left(X + c\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}.$$
 >
@@ -377,7 +383,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 >
 > $$\mathbb{p}(Y=y) = \mathbb{p}(X=y-c).$$
 >
-> At the value $y = x + c$, the density of $Y$ therefore matches the density of $X$ at $x$. That relation holds at every value $x$, so it holds between the [random variables](random-variables.llms.md#def-random-variable). So the [surprisal](#def-surprisal) of $X + c$ matches the surprisal of $X$:
+> At the value $y = x + c$, the density of $Y$ therefore matches the density of $X$ at $x$. That equation holds at every value $x$, so it holds between the [random variables](random-variables.llms.md#def-random-variable). So the [surprisal](#def-surprisal) of $X + c$ matches the surprisal of $X$:
 >
 > $${\mathbb{s}\mathopen{}\left(X + c\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}.$$
 >
@@ -408,7 +414,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Only [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) bins meet the [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), so ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}}$ is a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over those bins. Because the [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), in every bin it takes the value $\mathbb{P}(i\Delta \le X < (i+1)\Delta)/\Delta$ at some point $x_i$ of that bin. If the density is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) on the bin, any point of the bin takes that value. Otherwise $\mathbb{P}(i\Delta \le X < (i+1)\Delta)/\Delta$ equals $\frac{1}{\Delta}\int_{i\Delta}^{(i+1)\Delta} \mathbb{p}(X=x)\,dx$, the density’s [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over the bin divided by the bin’s width, so the value lies strictly between the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) and the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the density on the closed bin, so by [continuity](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) the density takes it at a point strictly between the two, which is inside the bin. By the choice of $x_i$, the [probability mass](random-variables.llms.md#def-pmf) of $X^\Delta$ at $i$ is $\mathbb{P}(X^\Delta = i) = \mathbb{p}(X=x_i)\,\Delta$. By [Theorem 1](#thm-entropy-discrete), with each sum over the bins of positive [probability](probability-basics.llms.md#def-probability) (a bin of probability $0$ adds nothing to the [entropy](#def-entropy)),
+> *Proof*. Only [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) bins meet the [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), so ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}}$ is a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over those bins. Because the [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), in every bin it takes the value $\mathbb{P}(i\Delta \le X < (i+1)\Delta)/\Delta$ at some point $x_i$ of that bin. If the density is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) on the bin, any point of the bin takes that value. Otherwise $\mathbb{P}(i\Delta \le X < (i+1)\Delta)/\Delta$ equals $\frac{1}{\Delta}\int_{i\Delta}^{(i+1)\Delta} \mathbb{p}(X=x)\,dx$, the density’s [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over the bin divided by the bin’s width, so the value lies [strictly](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) between the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) and the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the density on the closed bin, so by [continuity](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) the density takes it at a point strictly between the two, which is inside the bin. By the choice of $x_i$, the [probability mass](random-variables.llms.md#def-pmf) of $X^\Delta$ at $i$ is $\mathbb{P}(X^\Delta = i) = \mathbb{p}(X=x_i)\,\Delta$. By [Theorem 1](#thm-entropy-discrete), with each sum over the bins of positive [probability](probability-basics.llms.md#def-probability) (a bin of probability $0$ adds nothing to the [entropy](#def-entropy)),
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}}
@@ -421,7 +427,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> **Corollary 2 (Entropy of a quantized random variable grows without bound)** In the setting of [Theorem 6](#thm-entropy-quantization), the [entropy](#def-entropy) of the quantized variable tends to $\infty$ as the bin width shrinks:
+> **Corollary 2 (Entropy of a quantized random variable grows without bound)** In the setting of [Theorem 6](#thm-entropy-quantization), the [entropy](#def-entropy) of the quantized variable [tends to](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) $\infty$ as the bin width shrinks:
 >
 > $${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} \to \infty \quad \text{as } \Delta \to 0.$$
 
@@ -431,7 +437,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 >
 > $${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} = \mathopen{}\left({\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta\right)\mathclose{} - \log \Delta.$$
 >
-> The first quantity on the right tends to ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, not $\pm\infty$: the [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and $0$ outside a [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), so $-\mathbb{p}(X=x) \log \mathbb{p}(X=x)$ is continuous there, with the convention $0 \log 0 = 0$, and a [continuous function](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) has an [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over a bounded interval. Also, $-\log \Delta \to \infty$ as $\Delta \to 0$, so ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} \to \infty$.
+> The first quantity on the right [tends to](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, not $\pm\infty$: the [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and $0$ outside a [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), so $-\mathbb{p}(X=x) \log \mathbb{p}(X=x)$ is continuous there, with the convention $0 \log 0 = 0$, and a [continuous function](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) has an [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over a bounded interval. Also, $-\log \Delta \to \infty$ as $\Delta \to 0$, so ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} \to \infty$.
 
 > **NOTE:**
 >
@@ -439,11 +445,11 @@ Last modified: 2026-12-31 13:11:58 (PST)
 >
 > $${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} = -n \cdot \tfrac{1}{n} \log \tfrac{1}{n} = \log n = -\log \Delta.$$
 >
-> Hence ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta = 0$, which equals ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 0$. The [density](random-variables.llms.md#def-pdf) of $X$ jumps at $0$ and $1$, so it is not [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), and [Theorem 6](#thm-entropy-quantization) does not apply as stated. Its conclusion still holds here, because the density takes one value on every bin. Measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), with $n = 2^k$, the entropy is $k$. It tends to $\infty$ as $k$ grows [\[5\]](#ref-cover2006elements), Example 8.3.1, which agrees with [Corollary 2](#cor-entropy-quantization-diverges).
+> Hence ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta = 0$, which equals ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 0$. The [density](random-variables.llms.md#def-pdf) of $X$ jumps at $0$ and $1$, so it is not [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), and [Theorem 6](#thm-entropy-quantization) does not apply as stated. Its [conclusion](https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-conclusion) still holds here, because the density takes one value on every bin. Measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), with $n = 2^k$, the entropy is $k$. It [tends to](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) $\infty$ as $k$ grows [\[5\]](#ref-cover2006elements), Example 8.3.1, which agrees with [Corollary 2](#cor-entropy-quantization-diverges).
 
 > **NOTE:**
 >
-> *Remark 3* (Where the discrete formula comes from). Murphy [\[6, Sec. 2.8.1\]](#ref-murphy2012mlpp), p. 56 gives the [discrete](random-variables.llms.md#def-discrete-rv) formula of [Theorem 1](#thm-entropy-discrete) as the definition, and notes that among distributions on $K$ outcomes it is largest, $\log K$, for the uniform distribution.
+> *Remark 3* (Where the discrete formula comes from). Murphy [\[6, Sec. 2.8.1\]](#ref-murphy2012mlpp), p. 56 gives the [discrete](random-variables.llms.md#def-discrete-rv) form of [Theorem 1](#thm-entropy-discrete) as the [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition), and notes that among [distributions](random-variables.llms.md#def-distribution) on $K$ [outcomes](probability-basics.llms.md#def-experiment-outcome) it is largest, $\log K$, for the [uniform distribution](random-variables.llms.md#def-uniform-set).
 
 # Definitions on this page
 

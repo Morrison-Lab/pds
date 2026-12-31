@@ -556,16 +556,6 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum"
   },
   {
-   "id": "mds/algebra-basics#def-minimum",
-   "site": "mds",
-   "page": "algebra-basics",
-   "div": "def-minimum",
-   "kind": "def",
-   "title": "minimum",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum"
-  },
-  {
    "id": "mds/algebra-basics#def-negative-part",
    "site": "mds",
    "page": "algebra-basics",
@@ -5531,10 +5521,6 @@
   ],
   [
    "pds/cross-entropy#thm-cross-entropy-discrete",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/cross-entropy#thm-cross-entropy-discrete",
    "pds/random-variables#def-pmf"
   ],
   [
@@ -6204,14 +6190,6 @@
   [
    "pds/entropy#thm-entropy-discrete-nonnegative",
    "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/entropy#thm-entropy-quantization",
-   "mds/algebra-basics#def-maximum"
-  ],
-  [
-   "pds/entropy#thm-entropy-quantization",
-   "mds/algebra-basics#def-minimum"
   ],
   [
    "pds/entropy#thm-entropy-quantization",

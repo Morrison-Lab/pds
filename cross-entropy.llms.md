@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 13:11:58 (PST)
+Last modified: 2026-12-31 13:41:49 (PST)
 
 # 1 Surprisal under another distribution
 
@@ -77,11 +77,11 @@ Last modified: 2026-12-31 13:11:58 (PST)
 >
 > **Exercise 3 (Cross-entropy of two mass functions from the definition)** Let $p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})$ and $q = (\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{1}{4})$ be [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$.
 >
-> Compute the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ in bits from its definition.
+> Compute the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ in bits from its [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition).
 
 > **NOTE:**
 >
-> *Solution 3*. Let $X$ have [mass function](random-variables.llms.md#def-pmf) $p$. The definition gives the [cross-entropy](#def-cross-entropy) as an [expectation](expectation.llms.md#def-expectation), and [LOTUS](expectation.llms.md#thm-lotus) turns that expectation into a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the three [outcomes](probability-basics.llms.md#def-experiment-outcome):
+> *Solution 3*. Let $X$ have [mass function](random-variables.llms.md#def-pmf) $p$. The [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) gives the [cross-entropy](#def-cross-entropy) as an [expectation](expectation.llms.md#def-expectation), and [LOTUS](expectation.llms.md#thm-lotus) turns that expectation into a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the three [outcomes](probability-basics.llms.md#def-experiment-outcome):
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
@@ -110,7 +110,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 >
 > *Solution 5*.
 >
-> Let $g(k) \stackrel{\text{def}}{=}-\log q_k$, so that $-\log q_X = g(X)$. Since $q_k > 0$ whenever $p_k > 0$, $g(k)$ is finite for every value $k$ that $X$ takes with positive [probability](probability-basics.llms.md#def-probability). By [LOTUS](expectation.llms.md#thm-lotus),
+> Let $g(k) \stackrel{\text{def}}{=}-\log q_k$, so that $-\log q_X = g(X)$. Since $q_k > 0$ whenever $p_k > 0$, $g(k)$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) for every value $k$ that $X$ takes with positive [probability](probability-basics.llms.md#def-probability). By [LOTUS](expectation.llms.md#thm-lotus),
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
@@ -143,7 +143,9 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Cross-entropy of two mass functions)** Let $p$ and $q$ be [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, with $p_k$ and $q_k$ the probabilities of outcome $k$. Then the [cross-entropy](#def-cross-entropy) is
+> **Theorem 1 (Cross-entropy of two mass functions)**
+>
+> Let $p$ and $q$ be [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, with $p_k$ and $q_k$ the [probabilities](probability-basics.llms.md#def-probability) of [outcome](probability-basics.llms.md#def-experiment-outcome) $k$. Then the [cross-entropy](#def-cross-entropy) is
 >
 > $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = -\sum_{k=1}^{K} p_k \log q_k.$$
 >
@@ -151,7 +153,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Let $X$ have [mass function](random-variables.llms.md#def-pmf) $p$, and let $g(k) \stackrel{\text{def}}{=}-\log q_k$, so that $-\log q(X) = g(X)$. First suppose $q_k > 0$ whenever $p_k > 0$. Then $g(k)$ is finite for every value $k$ that $X$ takes with positive [probability](probability-basics.llms.md#def-probability), and [LOTUS](expectation.llms.md#thm-lotus) gives
+> *Proof*. Let $X$ have [mass function](random-variables.llms.md#def-pmf) $p$, and let $g(k) \stackrel{\text{def}}{=}-\log q_k$, so that $-\log q(X) = g(X)$. First suppose $q_k > 0$ whenever $p_k > 0$. Then $g(k)$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) for every value $k$ that $X$ takes with positive [probability](probability-basics.llms.md#def-probability), and [LOTUS](expectation.llms.md#thm-lotus) gives
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
@@ -169,7 +171,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 >
 > $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = -\int_{x \in \mathcal{R}(X)} p(x) \log q(x) \, dx.$$
 >
-> The integrand is taken to be $0$ where $p(x) = 0$. If $\mathbb{P}(q(X) = 0) > 0$, both sides are $\infty$.
+> The [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is taken to be $0$ where $p(x) = 0$. If $\mathbb{P}(q(X) = 0) > 0$, both sides are $\infty$.
 
 > **NOTE:**
 >
@@ -182,11 +184,11 @@ Last modified: 2026-12-31 13:11:58 (PST)
 > &= -\int_{x \in \mathcal{R}(X)} p(x) \log q(x) \, dx. && \text{(definition of } g \text{)}
 > \end{aligned}$$
 >
-> Now suppose $\mathbb{P}(q(X) = 0) > 0$. Then $-\log q(X) \ge 0$, and $-\log q(X) = \infty$ with positive [probability](probability-basics.llms.md#def-probability), so ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = \infty$. The integrand $-p(x) \log q(x)$ is $\infty$ wherever $q(x) = 0$ and $p(x) > 0$, which is a region of positive probability under $p$, and it is never $-\infty$, so the right side is also $\infty$.
+> Now suppose $\mathbb{P}(q(X) = 0) > 0$. Then $-\log q(X) \ge 0$, and $-\log q(X) = \infty$ with positive [probability](probability-basics.llms.md#def-probability), so ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = \infty$. The [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $-p(x) \log q(x)$ is $\infty$ wherever $q(x) = 0$ and $p(x) > 0$, which is a region of positive probability under $p$, and it is never $-\infty$, so the right side is also $\infty$.
 
 > **NOTE:**
 >
-> **Example 2 (Cross-entropy of two densities on the unit interval)** Let $p(x) = 1$ and $q(x) = 2x$ for $x \in (0, 1)$ be [densities](random-variables.llms.md#def-pdf). By [Theorem 2](#thm-cross-entropy-continuous), using the natural logarithm,
+> **Example 2 (Cross-entropy of two densities on the unit interval)** Let $p(x) = 1$ and $q(x) = 2x$ for $x \in (0, 1)$ be [densities](random-variables.llms.md#def-pdf). By [Theorem 2](#thm-cross-entropy-continuous), using the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
@@ -208,7 +210,9 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Cross-entropy of two densities can be negative)** The proof of [Theorem 3](#thm-cross-entropy-discrete-nonnegative) uses $q(x) \le 1$, which holds for a [mass function](random-variables.llms.md#def-pmf) but not for a [density](random-variables.llms.md#def-pdf). For a [counterexample](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-counterexample), halve the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) in [Example 2](#exm-cross-entropy-continuous): let $p(x) = 2$ and $q(x) = 8x$ for $x \in (0, \tfrac{1}{2})$. Both $p$ and $q$ are densities, since $\int_0^{1/2} 2 \, dx = 1$ and $\int_0^{1/2} 8x \, dx = 4 \cdot\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^2 = 1$. An [antiderivative](https://morrison-lab.github.io/mds/calculus-integration.html#def-antiderivative) of $\log x$ is $x \log x - x$, so $\int_0^{1/2} \log x \, dx = \tfrac{1}{2} \log \tfrac{1}{2} - \tfrac{1}{2} = -\tfrac{1}{2} \log 2 - \tfrac{1}{2}$. By [Theorem 2](#thm-cross-entropy-continuous), using the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
+> **Example 3 (Cross-entropy of two densities can be negative)**
+>
+> The [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) of [Theorem 3](#thm-cross-entropy-discrete-nonnegative) uses $q(x) \le 1$, which holds for a [mass function](random-variables.llms.md#def-pmf) but not for a [density](random-variables.llms.md#def-pdf). For a [counterexample](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-counterexample), halve the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) in [Example 2](#exm-cross-entropy-continuous): let $p(x) = 2$ and $q(x) = 8x$ for $x \in (0, \tfrac{1}{2})$. Both $p$ and $q$ are densities, since $\int_0^{1/2} 2 \, dx = 1$ and $\int_0^{1/2} 8x \, dx = 4 \cdot\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^2 = 1$. An [antiderivative](https://morrison-lab.github.io/mds/calculus-integration.html#def-antiderivative) of $\log x$ is $x \log x - x$, so $\int_0^{1/2} \log x \, dx = \tfrac{1}{2} \log \tfrac{1}{2} - \tfrac{1}{2} = -\tfrac{1}{2} \log 2 - \tfrac{1}{2}$. By [Theorem 2](#thm-cross-entropy-continuous), using the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
@@ -220,7 +224,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 > \end{aligned}
 > \tag{3}$$
 >
-> This [cross-entropy](#def-cross-entropy) is negative because $q(x) > 1$ for $x > \tfrac{1}{8}$, where the [surprisal under](#def-surprisal-under) $q$ of $x$ is negative. The value $1 - 2 \log 2$ is $\log 2$ less than the value $1 - \log 2$ in [Example 2](#exm-cross-entropy-continuous). Halving the interval lowers the [entropy](entropy.llms.md#def-entropy) of $p$ by the same amount $\log 2$, as [Example: Rescaling and shifting a uniform random variable](entropy.llms.md#exm-entropy-rescaled-uniform) shows for a rescaled uniform [random variable](random-variables.llms.md#def-random-variable).
+> This [cross-entropy](#def-cross-entropy) is negative because $q(x) > 1$ for $x > \tfrac{1}{8}$, where the [surprisal under](#def-surprisal-under) $q$ of $x$ is negative. The value $1 - 2 \log 2$ is $\log 2$ less than the value $1 - \log 2$ in [Example 2](#exm-cross-entropy-continuous). Halving the interval reduces the [entropy](entropy.llms.md#def-entropy) of $p$ by the same amount $\log 2$, as [Example: Rescaling and shifting a uniform random variable](entropy.llms.md#exm-entropy-rescaled-uniform) shows for a rescaled uniform [random variable](random-variables.llms.md#def-random-variable).
 
 > **NOTE:**
 >
@@ -242,7 +246,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 >
 > **Exercise 9 (Entropy of a random variable with a given mass function)** Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv) with [probability mass function](random-variables.llms.md#def-pmf) $p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})$ on ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$.
 >
-> Compute the [entropy](entropy.llms.md#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ in bits from its definition.
+> Compute the [entropy](entropy.llms.md#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ in bits from its [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition).
 
 > **NOTE:**
 >
@@ -269,7 +273,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> *Solution 11*. By definition, ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[-\log p(X)\right]\mathclose{}}$. Since $\mathbb{P}(X = k) = p_k$, we have $-\log p(X) = {\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}$, the [surprisal](entropy.llms.md#def-surprisal) of $X$. So ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ by the definition of [entropy](entropy.llms.md#def-entropy).
+> *Solution 11*. By [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition), ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[-\log p(X)\right]\mathclose{}}$. Since $\mathbb{P}(X = k) = p_k$, we have $-\log p(X) = {\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}$, the [surprisal](entropy.llms.md#def-surprisal) of $X$. So ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ by the definition of [entropy](entropy.llms.md#def-entropy).
 
 > **NOTE:**
 >
@@ -279,11 +283,11 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By the definition of [cross-entropy](#def-cross-entropy) with $q = p$, ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[-\log p(X)\right]\mathclose{}}$. The [random variable](random-variables.llms.md#def-random-variable) $-\log p(X)$ is the [surprisal](entropy.llms.md#def-surprisal) ${\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}$ when $X$ is [discrete](random-variables.llms.md#def-discrete-rv), and its [continuous](entropy.llms.md#def-surprisal-continuous) form when $X$ is continuous. So ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}}$ is the [expectation of](expectation.llms.md#def-expectation) that surprisal, which is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ by the definition of [entropy](entropy.llms.md#def-entropy).
+> *Proof*. By the [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) of [cross-entropy](#def-cross-entropy) with $q = p$, ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[-\log p(X)\right]\mathclose{}}$. The [random variable](random-variables.llms.md#def-random-variable) $-\log p(X)$ is the [surprisal](entropy.llms.md#def-surprisal) ${\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}$ when $X$ is [discrete](random-variables.llms.md#def-discrete-rv), and its [continuous](entropy.llms.md#def-surprisal-continuous) form when $X$ is continuous. So ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}}$ is the [expectation of](expectation.llms.md#def-expectation) that surprisal, which is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ by the definition of [entropy](entropy.llms.md#def-entropy).
 
 > **NOTE:**
 >
-> *Remark 1* (Cross-entropy is an expected surprisal). By definition, the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ is the [average](expectation.llms.md#def-expectation) [surprisal under](#def-surprisal-under) $q$ of the values drawn from $p$. By [Corollary 1](#cor-cross-entropy-entropy), the average surprisal under $p$ itself is the [entropy](entropy.llms.md#def-entropy).
+> *Remark 1* (Cross-entropy is an expected surprisal). By [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition), the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ is the [average](expectation.llms.md#def-expectation) [surprisal under](#def-surprisal-under) $q$ of the values drawn from $p$. By [Corollary 1](#cor-cross-entropy-entropy), the average surprisal under $p$ itself is the [entropy](entropy.llms.md#def-entropy).
 
 > **NOTE:**
 >
@@ -376,11 +380,11 @@ Last modified: 2026-12-31 13:11:58 (PST)
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}.$$
 >
-> This result does not cover the case $\mathbb{P}(q(X) = 0) > 0$, in which the cross-entropy is $\infty$.
+> This [result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-result) does not cover the case $\mathbb{P}(q(X) = 0) > 0$, in which the cross-entropy is $\infty$.
 
 > **NOTE:**
 >
-> *Proof*. By the definition of [cross-entropy](#def-cross-entropy), ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}$. By [Corollary 1](#cor-cross-entropy-entropy), ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{s}_{p}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}$. By assumption, both of these [expectations](expectation.llms.md#def-expectation) exist, so [linearity of expectation](expectation.llms.md#thm-linearity-expectation) applies:
+> *Proof*. By the [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) of [cross-entropy](#def-cross-entropy), ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}$. By [Corollary 1](#cor-cross-entropy-entropy), ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{s}_{p}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}$. By assumption, both of these [expectations](expectation.llms.md#def-expectation) exist, so [linearity of expectation](expectation.llms.md#thm-linearity-expectation) applies:
 >
 > $$\begin{aligned}
 > {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
@@ -545,14 +549,14 @@ Last modified: 2026-12-31 13:11:58 (PST)
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge 0,$$
 >
-> with ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0$ exactly when $p_k = q_k$ for every $k$. The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is natural here. Any other logarithm multiplies the divergence by a positive number.
+> with ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $p_k = q_k$ for every $k$. The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is natural here. Any other logarithm multiplies the [KL divergence](#def-kl-divergence) by a positive number.
 
 > **NOTE:**
 >
 > *Proof*. Every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) below runs over the $k$ with $p_k > 0$. By [Theorem 5](#thm-kl-divergence-discrete), ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = \sum_k p_k \log \frac{p_k}{q_k}
 > = -\sum_k p_k \log \frac{q_k}{p_k}$.
 >
-> By [the bound on the logarithm](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent), $\log t \le t - 1$ for every $t > 0$, with equality exactly when $t = 1$. Take $t = q_k / p_k$, and multiply by $p_k > 0$:
+> By [the bound on the logarithm](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent), $\log t \le t - 1$ for every $t > 0$, with equality [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $t = 1$. Take $t = q_k / p_k$, and multiply by $p_k > 0$:
 >
 > $$p_k \log \frac{q_k}{p_k} \le q_k - p_k,$$
 >
@@ -567,7 +571,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 >
 > Hence ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = -\sum_k p_k \log \frac{q_k}{p_k} \ge 0$.
 >
-> Suppose ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0$. Then both relations above hold with equality. Equality in the first forces $q_k = p_k$ whenever $p_k > 0$. Equality in the second then gives $\sum_k q_k = 1$, so $q_k = 0$ whenever $p_k = 0$. Hence $q_k = p_k$ for every $k$. Conversely, if $q_k = p_k$ for every $k$, every [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) $p_k \log \frac{p_k}{q_k}$ is $0$.
+> Suppose ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0$. Then both [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) above hold with equality. Equality in the first forces $q_k = p_k$ whenever $p_k > 0$. Equality in the second then gives $\sum_k q_k = 1$, so $q_k = 0$ whenever $p_k = 0$. Hence $q_k = p_k$ for every $k$. Conversely, if $q_k = p_k$ for every $k$, every [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) $p_k \log \frac{p_k}{q_k}$ is $0$.
 
 > **NOTE:**
 >
@@ -575,7 +579,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Cross-entropy and divergence for two coins)** Let $p = (\tfrac{1}{2}, \tfrac{1}{2})$ be a fair coin and $q = (\tfrac{1}{4}, \tfrac{3}{4})$ a coin biased toward the second outcome. Using logarithms to base 2, $\log_2 \tfrac{1}{4} = -2$ and $\log_2 \tfrac{3}{4} = \log_2 3 - 2$, so
+> **Example 7 (Cross-entropy and divergence for two coins)** Let $p = (\tfrac{1}{2}, \tfrac{1}{2})$ be a fair coin and $q = (\tfrac{1}{4}, \tfrac{3}{4})$ a coin biased toward the second [outcome](probability-basics.llms.md#def-experiment-outcome). Using [logarithms to base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2, $\log_2 \tfrac{1}{4} = -2$ and $\log_2 \tfrac{3}{4} = \log_2 3 - 2$, so
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} &= -\tfrac{1}{2} \log_2 \tfrac{1}{4} - \tfrac{1}{2} \log_2 \tfrac{3}{4} \\
@@ -587,7 +591,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 > {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} &= {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = 1 - \tfrac{1}{2} \log_2 3 \approx 0.208.
 > \end{aligned}$$
 >
-> Here the cross-entropy is larger than the entropy of $p$, and by [Theorem 4](#thm-kl-divergence-cross-entropy) the divergence is the difference. It is positive, as [Theorem 6](#thm-kl-divergence-nonnegative) requires for $p \ne q$.
+> Here the [cross-entropy](#def-cross-entropy) is larger than the [entropy](entropy.llms.md#def-entropy) of $p$, and by [Theorem 4](#thm-kl-divergence-cross-entropy) the [KL divergence](#def-kl-divergence) is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference). It is positive, as [Theorem 6](#thm-kl-divergence-nonnegative) requires for $p \ne q$.
 >
 > [Figure 2](#fig-cross-entropy-coins) lets the second coin vary: it plots ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ against the [probability](probability-basics.llms.md#def-probability) $q_1$ that $q$ puts on the first outcome. The curve reaches its lowest value, ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = 1$ bit, at $q_1 = \tfrac{1}{2}$. At each $q_1$, the curve’s height above that value is ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$.
 >
@@ -638,7 +642,9 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> **Theorem 7 (Cross-entropy is not symmetric)** Let $p$ be the [mass function](random-variables.llms.md#def-pmf) with $p_k = \tfrac{1}{K}$ for every $k \in {\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, and let $q$ be a mass function on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$ that differs from $p$ ($q \ne p$). Then the [cross-entropy](#def-cross-entropy) of $q$ relative to $p$ is larger than the cross-entropy of $p$ relative to $q$:
+> **Theorem 7 (Cross-entropy is not symmetric)**
+>
+> Let $p$ be the [mass function](random-variables.llms.md#def-pmf) with $p_k = \tfrac{1}{K}$ for every $k \in {\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, and let $q$ be a mass function on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$ that differs from $p$ ($q \ne p$). Then the [cross-entropy](#def-cross-entropy) of $q$ relative to $p$ is larger than the cross-entropy of $p$ relative to $q$:
 >
 > $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} > {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}. \tag{11}$$
 
@@ -654,7 +660,7 @@ Last modified: 2026-12-31 13:11:58 (PST)
 > \end{aligned}
 > \tag{12}$$
 >
-> The same steps with $q = p$ give ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = \log K$, so the [entropy](entropy.llms.md#def-entropy) of $X$ is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log K$ by [Corollary 1](#cor-cross-entropy-entropy).
+> The same calculation with $q = p$ gives ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = \log K$, so the [entropy](entropy.llms.md#def-entropy) of $X$ is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log K$ by [Corollary 1](#cor-cross-entropy-entropy).
 >
 > Suppose first that $q_k > 0$ for every $k$. Then each term $-p_k \log q_k$ in [Theorem 1](#thm-cross-entropy-discrete) is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), so their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ is a real number too, and [Theorem 4](#thm-kl-divergence-cross-entropy) applies:
 >
@@ -699,7 +705,9 @@ Last modified: 2026-12-31 13:11:58 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Where the definitions come from). Murphy [\[4, Sec. 2.8.2\]](#ref-murphy2012mlpp), pp. 57–58 defines the KL divergence and the cross-entropy as above, and gives the coding interpretation: the cross-entropy is the average number of bits needed to encode data from a source with distribution $p$ using a code designed for $q$.
+> *Remark 3* (Where the definitions come from).
+>
+> Murphy [\[4, Sec. 2.8.2\]](#ref-murphy2012mlpp), pp. 57–58 defines the [KL divergence](#def-kl-divergence) and the [cross-entropy](#def-cross-entropy) as above, and gives the coding interpretation: the cross-entropy is the average number of bits needed to encode data with [distribution](random-variables.llms.md#def-distribution) $p$ using a code designed for $q$.
 
 # Definitions on this page
 
