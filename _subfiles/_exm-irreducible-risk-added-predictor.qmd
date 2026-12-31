@@ -1,12 +1,44 @@
 :::{#exm-irreducible-risk-added-predictor}
 #### Adding a predictor lowers the residual risk
+<!-- no-figure: two residual risks, 2 and 1 -->
 
-Let $\Predvar_1$, $\Predvar_2$ and $\noise$ be [independent](independence.qmd#def-indpt), with $\Var{\Predvar_2} = 1$
-and $\Var{\noise} = 1$,
+Let $\Predvar_1$, $\Predvar_2$, and $\noise$ be [independent](#def-indpt) [random variables](#def-random-variable) that each have [variance](#def-variance) $1$,
 and let $\Outvar = \Predvar_1 + \Predvar_2 + \noise$.
-A [prediction](#def-prediction) from $\Predvar_1$ alone has [conditional variance](variance-covariance.qmd#def-cond-variance) $\Var{\Outvar \mid \Predvar_1} = \Var{\Predvar_2} + \Var{\noise} = 2$,
-so the [residual risk](#def-irreducible-risk) is $2$.
-A prediction from $(\Predvar_1, \Predvar_2)$ has conditional variance $\Var{\Outvar \mid \Predvar_1, \Predvar_2} = \Var{\noise} = 1$,
-so the residual risk is $1$.
+
+A [prediction](#def-prediction) from $\Predvar_1$ alone leaves $\Predvar_2$ and $\noise$ unknown:
+
+$$
+\ba
+\condVar{\Outvar}{\Predvar_1}
+&= \condVar{\Predvar_2 + \noise}{\Predvar_1}
+&& \text{(} \Predvar_1 \text{ only shifts } \Outvar \text{)}
+\\&= \Var{\Predvar_2 + \noise}
+&& \text{(independence)}
+\\&= \Var{\Predvar_2} + \Var{\noise}
+&& \text{(independence)}
+\\&= 1 + 1
+&& \text{(substitute)}
+\\&= 2
+&& \text{(add)}
+\ea
+$$ {#eq-irreducible-risk-one-predictor}
+
+So the [residual risk](#def-irreducible-risk) is $2$,
+as @thm-irreducible-risk-cond-variance shows.
+A prediction from $(\Predvar_1, \Predvar_2)$ leaves only $\noise$ unknown:
+
+$$
+\ba
+\condVar{\Outvar}{\Predvar_1, \Predvar_2}
+&= \condVar{\noise}{\Predvar_1, \Predvar_2}
+&& \text{(} \Predvar_1 + \Predvar_2 \text{ only shifts } \Outvar \text{)}
+\\&= \Var{\noise}
+&& \text{(independence)}
+\\&= 1
+&& \text{(substitute)}
+\ea
+$$ {#eq-irreducible-risk-two-predictors}
+
+So the residual risk falls to $1$.
 
 :::

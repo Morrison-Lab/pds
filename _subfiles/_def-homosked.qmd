@@ -1,13 +1,15 @@
 :::{#def-homosked}
 #### Homoskedasticity
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables -->
 
-A [random variable](random-variables.qmd#def-random-variable) $Y$ is **homoskedastic**
-with respect to a random variable (or vector) $X$
+A [random variable](#def-random-variable) $Y$ is **homoskedastic**
+with respect to a random variable or [random vector](#def-random-vector) $X$
 if the [conditional variance](#def-cond-variance) of $Y$ given $X = x$
-is the same for every $x$:
+is the same number $\ss$ [for all](@mcs:def-universal-quantifier) values $x$
+[@wiktionary_homoskedasticity; @wikipedia_homoskedasticity]:
 
-$$\Var{Y \mid X = x} = \ss \quad \text{for all } x$$
-
-for some constant $\ss$.
+$$
+\condVar{Y}{X = x} = \ss
+$$ {#eq-def-homosked}
 
 :::
