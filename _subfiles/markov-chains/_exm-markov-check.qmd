@@ -5,7 +5,7 @@
 
 In a [Markov chain](#def-markov-chain),
 the record before the latest one would not matter.
-@fig-markov-check compares storms with the same present strength
+@fig-markov-check compares records with the same present strength
 and different strengths six hours earlier.
 
 ```{r}
@@ -17,13 +17,13 @@ and different strengths six hours earlier.
 ```{r}
 #| label: fig-markov-check
 #| fig-cap: >-
-#|   The share of storms that are a hurricane at the next record,
+#|   The share of storm records whose next record is of a hurricane,
 #|   by the present strength (panels) and the strength six hours earlier.
 #|   The number above each bar is the share, to three decimals
 #| fig-alt: >-
-#|   Two panels with two bars each. For storms that are a hurricane now, the
-#|   bars are 0.932 if it was a hurricane earlier and 0.955 if it was weaker.
-#|   For storms that are weaker now, the bars are 0.014 and 0.041.
+#|   Two panels with two bars each. For records of a hurricane, the bars are
+#|   0.932 if it was a hurricane earlier and 0.955 if it was weaker.
+#|   For records of a weaker storm, the bars are 0.014 and 0.041.
 #| fig-width: 6
 #| fig-height: 3.5
 #| code-fold: true
@@ -44,7 +44,7 @@ next_shares <-
   )
 
 earlier_label <- "Strength six hours earlier"
-share_label <- "Share that are a hurricane next"
+share_label <- "Share with a hurricane next"
 
 next_plot <-
   next_shares |>

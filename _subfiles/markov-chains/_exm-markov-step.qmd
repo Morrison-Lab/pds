@@ -20,7 +20,7 @@ $$
 \ea
 $$ {#eq-storm-step-one}
 
-The [complement rule](#cor-p-neg) gives $\Prf{X_2 = 1} = 0.96$.
+The [complement rule](#cor-p-neg0) gives $\Prf{X_2 = 1} = 0.96$.
 Twelve hours after the first record:
 
 $$
@@ -37,8 +37,7 @@ $$
 \ea
 $$ {#eq-storm-step-two}
 
-Recorded storms become hurricanes this fast less often,
-because most of them start as weak depressions.
-The model does not tell a weak depression from a strong tropical storm.
+The model gives this [probability](#def-probability) to every weaker storm,
+whether it is a weak depression or a strong tropical storm.
 
 :::

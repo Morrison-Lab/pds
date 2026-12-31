@@ -1,11 +1,11 @@
 ::: {#exm-transition-matrix}
-#### Shares of recorded storms suggest a transition matrix
+#### Shares of storm records suggest a transition matrix
 <!-- check-literal-math-letters: ignore-file -->
 <!-- P is the matrix, and p is one of its entries. -->
 
 @lst-storm-steps uses the storm records of @exm-markov-check.
 For each present strength,
-it finds the share of storms that have each strength six hours later.
+it finds the share of records with each strength six hours later.
 
 ```{r}
 #| label: storm-records-again

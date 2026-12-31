@@ -1,5 +1,5 @@
 ::: {#cor-stationary-stays}
-#### A stationary distribution stays the same: the chain has it at every time if the chain starts in it
+#### A Markov chain keeps a stationary distribution that it starts in
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is the chain, P its transition matrix with entries p, m the number of values, and i and j are values. -->
 
