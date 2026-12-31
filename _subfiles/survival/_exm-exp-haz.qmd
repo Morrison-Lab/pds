@@ -3,7 +3,8 @@
 <!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the survival function -->
 
 Let $T$ have the [exponential distribution with rate](#def-exponential) $\rate > 0$, as in @exm-exp-survfn.
-Its [density function](#def-pdf) $\pdf$ is [continuous at](@mds:def-continuous) every $t > 0$, so there:
+Its [density function](#def-pdf) $\pdf$ is [continuous at](@mds:def-continuous) every $t > 0$,
+so there:
 
 $$
 \ba
@@ -11,7 +12,7 @@ $$
 &= \frac{\pdf(t)}{\surv(t)}
 && \text{(hazard equals density over survival)} \\
 &= \frac{\rate \ef{-\rate t}}{\ef{-\rate t}}
-&& \text{(substitute the exponential density and survival function)} \\
+&& \text{(substitute the formulas for both)} \\
 &= \rate
 && \text{(cancel } \ef{-\rate t} \text{)}
 \ea
@@ -23,7 +24,8 @@ $\Pr(0 \le T < \change \mid T \ge 0) / \change = \paren{1 - \ef{-\rate \change}}
 as $\change \downarrow 0$.
 So the exponential distribution has a constant hazard for $t \ge 0$,
 equal to $\rate$.
-For $t < 0$, $\pdf(t) = 0$, so $\haz(t) = 0$.
+For $t < 0$, $\pdf(t) = 0$,
+so $\haz(t) = 0$.
 @fig-exp-haz draws this hazard for $\rate = 0.5$.
 
 :::{#fig-exp-haz}
@@ -46,8 +48,16 @@ hazard_dots <- tibble::tribble(
 )
 hazard_pieces |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = `Time (t)`, y = Hazard) +
-  ggplot2::geom_segment(ggplot2::aes(xend = end, yend = Hazard)) +
+  ggplot2::aes(
+    x = `Time (t)`,
+    y = Hazard
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      xend = end,
+      yend = Hazard
+    )
+  ) +
   ggplot2::geom_point(
     ggplot2::aes(fill = fill),
     data = hazard_dots,

@@ -42,19 +42,28 @@ With $\rate = 0.5$, for example, $\surv(2) = \ef{-1} \approx 0.368$.
 #|   The line is flat at 1 until time 0,
 #|   then falls in a curve, through 0.37 at time 2, to 0.05 at time 6.
 rate <- 0.5
+exp_time <- seq(-2, 6, by = 0.02)
+exp_hazard_sum <- rate * pmax(exp_time, 0)
+exp_surv <- exp(-exp_hazard_sum)
 exp_surv_data <- tibble::tibble(
-  `Time (t)` = seq(-2, 6, by = 0.02),
-  `Survival function` = exp(-rate * pmax(`Time (t)`, 0))
+  `Time (t)` = exp_time,
+  `Survival function` = exp_surv
 )
-marked_time <- tibble::tibble(
-  `Time (t)` = 2,
-  `Survival function` = exp(-1)
+marked_time <- dplyr::filter(
+  exp_surv_data,
+  dplyr::near(`Time (t)`, 2)
 )
 exp_surv_data |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = `Time (t)`, y = `Survival function`) +
+  ggplot2::aes(
+    x = `Time (t)`,
+    y = `Survival function`
+  ) +
   ggplot2::geom_line() +
-  ggplot2::geom_point(data = marked_time, size = 3) +
+  ggplot2::geom_point(
+    data = marked_time,
+    size = 3
+  ) +
   ggplot2::expand_limits(y = 0) +
   ggplot2::theme_bw()
 ```

@@ -31,7 +31,7 @@ $$
 \ea
 $$ {#eq-prf-weibull-derivative}
 
-The [density function](#def-pdf) $\pdf$ is continuous at every $t > 0$,
+The [density function](#def-pdf) $\pdf$ is [continuous at](@mds:def-continuous) every $t > 0$,
 so @thm-hazard-dens-surv gives the [hazard](#def-hazard) there:
 
 $$
