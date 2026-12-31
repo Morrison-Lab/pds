@@ -1,19 +1,29 @@
 :::{#exm-heterosked}
 #### A heteroskedastic binary outcome
+<!-- no-figure: two conditional variances that @exm-cond-variance computes -->
+<!-- check-literal-math-letters: ignore-file: X and Y are the letters of the example that this one continues -->
 
-In @exm-cond-variance,
+In @exm-cond-variance, the [conditional variance](#def-cond-variance) of $Y$ changes with the value of $X$:
 
 $$
-\begin{aligned}
-\Var{Y \mid X = 0} &= 0.24 \\
-&\ne 0.16 \\
-&= \Var{Y \mid X = 1},
-\end{aligned}
-$$
+\ba
+\condVar{Y}{X = 0} &= 0.24 \\
+\condVar{Y}{X = 1} &= 0.16
+\ea
+$$ {#eq-exm-heterosked}
 
-so $Y$ is heteroskedastic with respect to $X$.
-More generally, a binary outcome with $\P(Y = 1 \mid X = x) = \prob(x)$
-has [conditional variance](#def-cond-variance) $\prob(x)(1 - \prob(x))$,
-so it is homoskedastic only if $\prob(x)$ takes at most two values, $\prob$ and $1 - \prob$, for some $\prob$.
+So $Y$ is [heteroskedastic](#def-heterosked) with respect to $X$.
+
+Now let $Y$ be any [random variable](#def-random-variable) that is always $0$ or $1$.
+Let $\prob(x) \eqdef \condPr{Y = 1}{X = x}$ be its [conditional probability](#def-conditional-prob) of being $1$.
+Its conditional variance is that of a [Bernoulli](#def-bernoulli) variable:
+
+$$
+\condVar{Y}{X = x} = \prob(x) \cd \paren{1 - \prob(x)}
+$$ {#eq-exm-heterosked-binary}
+
+The right side is the same for two values of $x$ only if their two [probabilities](#def-probability) are equal or add up to $1$.
+If some two values of $x$ do neither,
+then $Y$ is heteroskedastic with respect to $X$.
 
 :::

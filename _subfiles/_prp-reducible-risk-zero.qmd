@@ -1,53 +1,82 @@
 ::: {#prp-reducible-risk-zero}
 #### The reducible risk is zero only for the conditional mean
+<!-- check-literal-math-letters: ignore-file: Z is a helper variable of the proof -->
 
 The [reducible risk](#def-reducible-risk) is zero [if and only if](@mcs:def-iff) the [prediction function](#def-prediction-function) $\predfn$ equals the [conditional expectation function](#def-cond-expectation-function) with [probability](#def-probability) 1: <!-- check-term-links: allow: "equals" is everyday equality of two functions -->
 
 $$
-\E{\sqf{\E{\Outvar \mid \Predvar} - \predfnf{\Predvar}}} = 0
+\E{\sqf{\condE{\Outvar}{\Predvar} - \predfnf{\Predvar}}} = 0
 \iff
-\P(\predfnf{\Predvar} = \E{\Outvar \mid \Predvar}) = 1
-$$
+\Prf{\predfnf{\Predvar} = \condE{\Outvar}{\Predvar}} = 1
+$$ {#eq-reducible-risk-zero}
 
 :::
 
 ::: proof
 
-Write $Z = \sqf{\E{\Outvar \mid \Predvar} - \predfnf{\Predvar}}$.
-Since $x^2 \ge 0$ for every $x$, with $x^2 = 0$ only at $x = 0$,
-$Z \ge 0$,
-and $Z = 0$ exactly when $\predfnf{\Predvar} = \E{\Outvar \mid \Predvar}$.
+Let $Z \eqdef \sqf{\condE{\Outvar}{\Predvar} - \predfnf{\Predvar}}$.
+A [square](@mds:def-square) is never negative,
+and it is $0$ only when the squared number is $0$.
+So $Z \ge 0$,
+and $Z = 0$ [exactly when](@mcs:def-iff) $\predfnf{\Predvar} = \condE{\Outvar}{\Predvar}$.
 
-**($\Leftarrow$)** If $\P(Z = 0) = 1$, then $Z$ takes the value 0 with [probability](probability-basics.qmd#def-probability) 1, so $\E{Z} = 0$ by the [definition of expectation](expectation.qmd#def-expectation).
+**($\Leftarrow$)** Suppose $\Pr(Z = 0) = 1$.
+Then the [expectation of](#def-expectation) $Z$ is $0$,
+because $0$ is its only value with positive [probability](#def-probability).
 
-**($\Rightarrow$)** Suppose $\E{Z} = 0$, and fix $a > 0$.
-Since $Z \ge 0$, and $Z \ge a$ on the [event](probability-basics.qmd#def-event) $\set{Z \ge a}$:
+**($\Rightarrow$)** Suppose $\E{Z} = 0$,
+and let $a > 0$ be any positive number.
+When $Z \ge a$,
+the product $a \cd \1{Z \ge a}$ is $a$,
+which is at most $Z$.
+Otherwise the product is $0$,
+which is also at most $Z$.
+So $a \cd \1{Z \ge a} \le Z$, and:
 
 $$
 \ba
-Z &\ge a \cd \1{Z \ge a}
-&& \text{(on } \set{Z \ge a} \text{ the right side is } a \le Z \text{; elsewhere it is } 0 \le Z \text{)}
-\\ \E{Z} &\ge \E{a \cd \1{Z \ge a}}
-&& \text{(expectation preserves inequalities)}
-\\ &= a \cd \P(Z \ge a)
-&& \text{(the expectation of an indicator is the probability of its event)}
+0
+&= \E{Z}
+&& \text{(assumption)}
+\\&\ge \E{a \cd \1{Z \ge a}}
+&& \text{(expectation keeps the order)}
+\\&= a \cd \E{\1{Z \ge a}}
+&& \text{(constant factor)}
+\\&= a \cd \Pr(Z \ge a)
+&& \text{(expectation of an indicator)}
 \ea
-$$
+$$ {#eq-reducible-risk-zero-bound}
 
-With $\E{Z} = 0$, the displayed chain gives $a \cd \P(Z \ge a) \le 0$, so $\P(Z \ge a) = 0$.
-The events $\set{Z \ge 1/n}$ for $n = 1, 2, \ldots$ increase to the event $\set{Z > 0}$,
-so by the [continuity of probability](probability-basics.qmd#thm-continuity-probability):
+A [probability](#def-probability) is never negative,
+so $\Pr(Z \ge a) = 0$ for every $a > 0$.
+The [events](#def-event) $\set{Z \ge 1/n}$ for $n = 1, 2, \ldots$ increase to the event $\set{Z > 0}$,
+so:
 
 $$
 \ba
-\P(Z > 0)
-&= \lim_{n \to \infty} \P(Z \ge 1/n)
+\Pr(Z > 0)
+&= \lim_{n \to \infty} \Pr(Z \ge 1/n)
 && \text{(continuity of probability)}
-\\ &= 0
-&& \text{(each term is 0, taking } a = 1/n \text{)}
+\\&= \lim_{n \to \infty} 0
+&& \text{(} a = 1/n \text{ above)}
+\\&= 0
+&& \text{(limit of a constant)}
 \ea
-$$
+$$ {#eq-reducible-risk-zero-limit}
 
-Hence $\P(Z = 0) = 1 - \P(Z > 0) = 1$.
+The first equality is the [continuity of probability](#thm-continuity-probability).
+Because $Z$ is never negative, the only other possibility is $Z = 0$:
+
+$$
+\ba
+\Pr(Z = 0)
+&= 1 - \Pr(Z > 0)
+&& \text{(complement)}
+\\&= 1 - 0
+&& \text{(@eq-reducible-risk-zero-limit)}
+\\&= 1
+&& \text{(subtract)}
+\ea
+$$ {#eq-reducible-risk-zero-final}
 
 :::

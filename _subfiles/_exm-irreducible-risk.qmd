@@ -1,8 +1,21 @@
 :::{#exm-irreducible-risk}
 #### Residual risk in the best-predictor exercise
+<!-- no-figure: one expectation of a constant -->
 
-In @exr-best-predictor,
-$\Var{\Outvar \mid \Predvar = 0} = 1$ and $\Var{\Outvar \mid \Predvar = 1} = 1$,
-so the [residual risk](#def-irreducible-risk) is $\E{\Var{\Outvar \mid \Predvar}} = 1$.
+In @exr-best-predictor, the [conditional variance](#def-cond-variance) of the [outcome](#def-outcome) is the same for both values of $\Predvar$:
+$\condVar{\Outvar}{\Predvar = 0} = 1$ and $\condVar{\Outvar}{\Predvar = 1} = 1$.
+Its [expectation](#def-expectation) is the [residual risk](#def-irreducible-risk):
+
+$$
+\ba
+\popriskf{\truemean}
+&= \E{\condVar{\Outvar}{\Predvar}}
+&& \text{(@eq-irreducible-risk-cond-variance)}
+\\&= \E{1}
+&& \text{(substitute)}
+\\&= 1
+&& \text{(expectation of a constant)}
+\ea
+$$ {#eq-exm-irreducible-risk}
 
 :::
