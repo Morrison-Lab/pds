@@ -1,0 +1,25 @@
+::: {#exm-multinomial-count-binomial}
+#### The number of European cars in a sample of ten
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is a count. -->
+<!-- no-figure: the example is one short calculation -->
+
+[Choose ten cars at random](#def-random-choice) from the [Auto data](#exm-random-choice-auto) [@james2021islr2e],
+one after another,
+and put each car back before the next choice.
+These choices are [IID](#def-iid),
+so @thm-multinomial-counts shows that the counts of the three origins have a [multinomial distribution](#def-multinomial-dist).
+The data have `r origin_shares$n[[2]]` European cars among `r nrow(auto)`.
+Let $N_2$ be the number of European cars chosen.
+@thm-multinomial-count-binomial shows that $N_2$ has the [binomial distribution](#def-binomial)
+with $10$ trials and [probability](#def-probability) $\frac{68}{392}$.
+Its [expectation](#def-expectation) is given by @thm-binomial-moments:
+
+$$
+\Ef{N_2} = 10 \cd \frac{68}{392} \approx 1.73
+$$ {#eq-multinomial-count-binomial-mean}
+
+The two other origins do not matter for $N_2$.
+Each chosen car is either European or not.
+
+:::

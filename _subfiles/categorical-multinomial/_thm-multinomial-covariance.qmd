@@ -1,0 +1,72 @@
+::: {#thm-multinomial-covariance}
+#### Two counts of a multinomial distribution have a covariance of zero or less
+<!-- check-literal-math-letters: ignore-file -->
+<!-- C is a categorical variable, D an indicator of two categories, N a count, n the number of trials, K the number of categories, j and k two of them, and i an index. -->
+
+Let $N_1, \dots, N_K$ have the [multinomial distribution](#def-multinomial-dist)
+with $n$ trials and [probabilities](#def-probability) $\prob_1, \dots, \prob_K$.
+Then the [covariance](#def-cov) $\Covf{N_j, N_k}$ of any two of the counts is zero or less.
+For $j$ and $k$ in $\set{1, \dots, K}$:
+
+$$
+\Covf{N_j, N_k} = -n \prob_j \prob_k, \quad j \ne k
+$$ {#eq-multinomial-covariance}
+
+:::
+
+::: proof
+
+As for @thm-multinomial-count-binomial,
+we can take $N_j$ and $N_k$ to be counts of [IID](#def-iid) variables $C_1, \dots, C_n$
+that have the [categorical distribution](#def-categorical-dist) with [probabilities](#def-probability) $\prob_1, \dots, \prob_K$.
+For each $i$,
+let $D_i$ be $1$ if $C_i$ is $j$ or $k$, and $0$ otherwise.
+No $C_i$ is both $j$ and $k$,
+so the two probabilities add:
+
+$$
+\Prf{D_i = 1} = \prob_j + \prob_k
+$$ {#eq-multinomial-covariance-indicator}
+
+Each $D_i$ depends only on $C_i$,
+so @thm-indpt-functions shows that $D_1, \dots, D_n$ are [independent](#def-indpt).
+The [sum](@mds:def-summation) of $D_1, \dots, D_n$ is $N_j + N_k$.
+So @thm-binomial-sum-bernoulli shows that $N_j + N_k$ has the [binomial distribution](#def-binomial) $\dBinf{n, \prob_j + \prob_k}$.
+Its [variance](#def-variance) can be written in two ways.
+The first uses @thm-binomial-moments for the sum:
+
+$$
+\ba
+\Varf{N_j + N_k}
+&= n (\prob_j + \prob_k)(1 - \prob_j - \prob_k)
+&& \text{(binomial variance)} \\
+&= n \paren{\prob_j - \prob_j^2 + \prob_k - \prob_k^2 - 2 \prob_j \prob_k}
+&& \text{(multiply out)} \\
+&= n \prob_j (1 - \prob_j) + n \prob_k (1 - \prob_k) - 2 n \prob_j \prob_k
+&& \text{(group by } j \text{ and } k \text{)}
+\ea
+$$ {#eq-multinomial-covariance-sum}
+
+The second uses @cor-var-lincom2,
+and then @thm-binomial-moments for each count:
+
+$$
+\ba
+\Varf{N_j + N_k}
+&= \Varf{N_j} + \Varf{N_k} + 2 \Covf{N_j, N_k}
+&& \text{(variance of a sum)} \\
+&= n \prob_j (1 - \prob_j) + n \prob_k (1 - \prob_k) + 2 \Covf{N_j, N_k}
+&& \text{(binomial variances)}
+\ea
+$$ {#eq-multinomial-covariance-parts}
+
+The last lines of @eq-multinomial-covariance-sum and @eq-multinomial-covariance-parts are equal.
+Remove the parts that they share:
+
+$$
+2 \Covf{N_j, N_k} = -2 n \prob_j \prob_k
+$$ {#eq-multinomial-covariance-difference}
+
+Half of each side gives @eq-multinomial-covariance.
+
+:::

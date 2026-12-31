@@ -1,0 +1,68 @@
+---
+title: "Categorical and multinomial distributions"
+resources:
+  - data/auto.csv
+format:
+  html: default
+  revealjs:
+    output-file: categorical-multinomial-slides.html
+  pdf:
+    output-file: categorical-multinomial-handout.pdf
+  docx:
+    output-file: categorical-multinomial.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# The categorical distribution {#sec-categorical-dist}
+
+{{< include pds/_subfiles/categorical-multinomial/_def-categorical-dist.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/categorical-multinomial/_exm-categorical-dist.qmd >}}
+
+# The multinomial distribution {#sec-multinomial-dist}
+
+{{< include pds/_subfiles/categorical-multinomial/_def-multinomial-dist.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/categorical-multinomial/_exm-multinomial-dist.qmd >}}
+
+# Counting categorical variables {#sec-multinomial-counts}
+
+{{< include pds/_subfiles/categorical-multinomial/_exr-multinomial-counts.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/categorical-multinomial/_sol-multinomial-counts.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/categorical-multinomial/_thm-multinomial-counts.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/categorical-multinomial/_exm-multinomial-counts.qmd >}}
+
+# One count at a time {#sec-multinomial-count-binomial}
+
+{{< include pds/_subfiles/categorical-multinomial/_thm-multinomial-count-binomial.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/categorical-multinomial/_exm-multinomial-count-binomial.qmd >}}
+
+# Two counts together {#sec-multinomial-covariance}
+
+{{< include pds/_subfiles/categorical-multinomial/_thm-multinomial-covariance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/categorical-multinomial/_exm-multinomial-covariance.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

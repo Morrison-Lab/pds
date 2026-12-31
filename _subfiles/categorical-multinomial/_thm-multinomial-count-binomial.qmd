@@ -1,0 +1,31 @@
+::: {#thm-multinomial-count-binomial}
+#### Each count of a multinomial distribution has a binomial distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- C is a categorical variable, B an indicator of one category, N a count, n the number of trials, K the number of categories, k one of them, and i an index. -->
+
+Let $N_1, \dots, N_K$ have the [multinomial distribution](#def-multinomial-dist)
+with $n$ trials and [probabilities](#def-probability) $\prob_1, \dots, \prob_K$.
+Then each count has a [binomial distribution](#def-binomial):
+
+$$
+N_k \sim \dBinf{n, \prob_k}, \quad k \in \set{1, \dots, K}
+$$ {#eq-multinomial-count-binomial}
+
+:::
+
+::: proof
+
+The [distribution](#def-distribution) of $N_k$ depends only on the [joint distribution](#def-joint-distribution) of $N_1, \dots, N_K$.
+So by @thm-multinomial-counts,
+we can take $N_k$ to be the number of [IID](#def-iid) variables $C_1, \dots, C_n$ that equal $k$,
+where each $C_i$ has the [categorical distribution](#def-categorical-dist) with [probabilities](#def-probability) $\prob_1, \dots, \prob_K$.
+For each $i$,
+let $B_i$ be $1$ if $C_i = k$ and $0$ otherwise.
+Each $B_i$ depends only on $C_i$,
+so @thm-indpt-functions shows that $B_1, \dots, B_n$ are [independent](#def-indpt).
+Each has the distribution $\Ber(\prob_k)$,
+because $\Prf{C_i = k} = \prob_k$.
+Their [sum](@mds:def-summation) is $N_k$,
+so @thm-binomial-sum-bernoulli gives @eq-multinomial-count-binomial.
+
+:::

@@ -1,0 +1,17 @@
+::: {#def-categorical-dist}
+#### Categorical distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- C is the random variable, K the number of its values, and k one of them. -->
+
+Let $K$ be a [positive integer](@mcs:def-positive-integer).
+Let $\prob_1, \dots, \prob_K$ be numbers in $[0, 1]$ whose [sum](@mds:def-summation) is $1$.
+A [discrete random variable](#def-discrete-rv) $C$
+has the **categorical [distribution](#def-distribution)** with [probabilities](#def-probability) $\prob_1, \dots, \prob_K$ if:
+
+$$
+\Prf{C = k} = \prob_k, \quad k \in \set{1, \dots, K}
+$$ {#eq-def-categorical-dist}
+
+See also @murphy2012mlpp [chap. 2].
+
+:::
