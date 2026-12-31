@@ -1,5 +1,7 @@
 ---
 title: "Conditional expectation"
+resources:
+  - data/auto.csv
 format:
   html: default
   revealjs:
@@ -25,6 +27,12 @@ format:
 ```{r}
 #| include: false
 #| file: pds/_subfiles/def-cond-expectation/_birthweight-bvn.R
+```
+
+```{r}
+#| include: false
+python_packages <- c("numpy", "pandas", "matplotlib")
+reticulate::py_require(python_packages)
 ```
 
 <!-- No slidebreak here: the heading shares its slide with the def-cond-expectation div. -->
@@ -60,6 +68,10 @@ format:
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/def-cond-expectation/_exm-cond-expectation-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-cond-expectation/_exm-cond-expectation-function-auto.qmd >}}
 
 {{< slidebreak >}}
 
