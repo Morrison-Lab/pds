@@ -1,4 +1,5 @@
 ::: {.remark .notes}
+<!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the hazard -->
 
 Sources differ on the symbol:
 $\h(t)$ appears in
@@ -12,9 +13,9 @@ for a small interval width $\change > 0$,
 $\haz(t) \cd \change$ is approximately the probability
 that the event occurs in $[t, t + \change)$,
 given that it has not occurred before $t$.
-Many sources write the hazard as $\haz(t) = \p(T = t \mid T \ge t)$,
-reading it as the density of $T$ at $t$, conditional on the event $T \ge t$;
-that notation abbreviates the limit in @def-hazard.
+Many sources write the [hazard](#def-hazard) as $\haz(t) = \condp{T = t}{T \ge t}$,
+reading it as the [density](#def-pdf) of $T$ at $t$ divided by $\Pr(T \ge t)$.
+That notation abbreviates the [limit](@mds:def-limit) in @def-hazard.
 For a discrete $T$, the analogous quantity is the
 [discrete-time hazard](#def-discrete-hazard).
 

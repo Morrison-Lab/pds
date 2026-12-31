@@ -1,6 +1,6 @@
 :::{#thm-hazard-dens-surv}
 #### The hazard equals the density over the survival function
-<!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the survival function -->
+<!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the hazard -->
 
 Let $T$ be a [continuous random variable](#def-continuous-rv)
 with [density](#def-pdf) $\pdf$ and [survival function](#def-surv-fn) $\surv$.
@@ -14,42 +14,48 @@ $$\haz(t) = \frac{\pdf(t)}{\surv(t)}$$ {#eq-hazard-dens-surv}
 ::: proof
 
 The proof uses three facts.
-First, for $\change > 0$ the event $\{t \le T < t + \change\}$ is a subset of the event $\{T \ge t\}$,
-so intersecting them leaves $\{t \le T < t + \change\}$
-(the [subset property](probability-basics.qmd#thm-prob-subset)).
-Second, $\Pr(T = t) = 0$ for a continuous $T$,
-so
+First, for $\change > 0$ the [event](#def-event) $\set{T \in [t, t + \change)}$ is a [subset of](@mcs:def-subset) the event $\set{T \ge t}$,
+so the [intersection](@mcs:def-intersection) of the two is $\set{T \in [t, t + \change)}$.
+Second, $\Pr(T = t) = 0$ for a [continuous](#def-continuous-rv) $T$,
+so $\Pr(T \ge t)$ equals the [survival function](#def-surv-fn),
+which is positive at $t$:
 
 $$
-\begin{aligned}
-\Pr(T \ge t) &= \Pr(T > t) \\
-&= \surv(t),
-\end{aligned}
-$$
+\ba
+\Pr(T \ge t)
+&= \Pr(T > t) + \Pr(T = t)
+&& \text{(additivity)}
+\\&= \surv(t) + 0
+&& \text{(survival function; } T \text{ is continuous)}
+\\&= \surv(t)
+&& \text{(add)}
+\ea
+$$ {#eq-prf-hazard-survival}
 
-which is positive.
 Third, $\pdf$ is [continuous at](@mds:def-continuous) $t$,
 so [the density there is a limit of interval probabilities](#thm-density-limit):
 
-$$\pdf(t) = \lim_{\change \downarrow 0} \frac{\Pr(t \le T < t + \change)}{\change}$$ {#eq-prf-hazard-density-limit} <!-- check-double-inequalities: allow: matches the event as written in the definition of the hazard (#def-hazard) -->
+$$
+\pdf(t) = \lim_{\change \downarrow 0} \frac{\Pr(T \in [t, t + \change))}{\change}
+$$ {#eq-prf-hazard-density-limit}
 
 Then:
 
 $$
 \ba
-\haz(t)
-&\eqdef \lim_{\change \downarrow 0} \frac{\Pr(t \le T < t + \change \mid T \ge t)}{\change}
-&& \text{(definition of the hazard)} \\
-&= \lim_{\change \downarrow 0} \frac{1}{\change} \cd \frac{\Pr(\{t \le T < t + \change\} \cap \{T \ge t\})}{\Pr(T \ge t)}
-&& \text{(conditional probability)} \\
-&= \lim_{\change \downarrow 0} \frac{1}{\change} \cd \frac{\Pr(t \le T < t + \change)}{\Pr(T \ge t)}
-&& \text{(subset property)} \\
-&= \frac{1}{\Pr(T \ge t)} \cd \lim_{\change \downarrow 0} \frac{\Pr(t \le T < t + \change)}{\change}
-&& \text{(constant factor)} \\
-&= \frac{\pdf(t)}{\Pr(T \ge t)}
-&& \text{(@eq-prf-hazard-density-limit)} \\
-&= \frac{\pdf(t)}{\surv(t)}
-&& \text{(} \Pr(T \ge t) = \surv(t) \text{)}
+&\haz(t)
+\\&= \lim_{\change \downarrow 0} \frac{\condPr{T \in [t, t + \change)}{T \ge t}}{\change}
+&& \text{(@eq-def-hazard)}
+\\&= \lim_{\change \downarrow 0} \frac{1}{\change} \cd \frac{\Pr(T \in [t, t + \change),\, T \ge t)}{\Pr(T \ge t)}
+&& \text{(conditional probability)}
+\\&= \lim_{\change \downarrow 0} \frac{1}{\change} \cd \frac{\Pr(T \in [t, t + \change))}{\Pr(T \ge t)}
+&& \text{(subset)}
+\\&= \frac{1}{\Pr(T \ge t)} \cd \lim_{\change \downarrow 0} \frac{\Pr(T \in [t, t + \change))}{\change}
+&& \text{(constant factor)}
+\\&= \frac{\pdf(t)}{\Pr(T \ge t)}
+&& \text{(@eq-prf-hazard-density-limit)}
+\\&= \frac{\pdf(t)}{\surv(t)}
+&& \text{(@eq-prf-hazard-survival)}
 \ea
 $$ {#eq-prf-hazard-dens-surv}
 

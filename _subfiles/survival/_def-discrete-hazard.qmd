@@ -1,11 +1,14 @@
 :::{#def-discrete-hazard}
 #### Discrete-time hazard
+<!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the hazard -->
 
-The **discrete-time hazard** of a [discrete](random-variables.qmd#def-discrete-rv) random variable $T$
+The **discrete-time hazard** of a [discrete random variable](#def-discrete-rv) $T$
 at a value $t$ with $\Pr(T \ge t) > 0$
-is the [conditional probability](probability-basics.qmd#def-conditional-prob)
+is the [conditional probability](#def-conditional-prob)
 that $T$ equals $t$, given $T \ge t$:
 
-$$\Pr(T = t \mid T \ge t)$$
+$$
+\condPr{T = t}{T \ge t}
+$$ {#eq-def-discrete-hazard}
 
 :::
