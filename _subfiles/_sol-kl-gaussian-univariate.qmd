@@ -19,7 +19,8 @@ $$
 \ea
 $$ {#eq-kl-gaussian-univariate-log-ratio}
 
-Let $d \eqdef \mean_1 - \mean_2$, so that $x - \mean_2 = \devof{x}{\mean_1} + d$.
+Let $d \eqdef \mean_1 - \mean_2$,
+so that $x - \mean_2 = \devof{x}{\mean_1} + d$.
 Then the [numerator](@mds:def-numerator) is:
 
 $$
