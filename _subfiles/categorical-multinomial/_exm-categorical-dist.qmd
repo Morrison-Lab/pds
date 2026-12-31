@@ -3,13 +3,15 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- C is the random variable. -->
 
+The [Auto data](#exm-random-choice-auto) record the origin of each car [@james2021islr2e].
+
 ```{r}
-#| include: false
-auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+#| label: origin-shares
+#| code-fold: true
+#| file: pds/_subfiles/categorical-multinomial/_origin-shares.R
 ```
 
-The [Auto data](#exm-random-choice-auto) record the origin of `r nrow(auto)` cars [@james2021islr2e].
-[Choose one of the cars at random](#def-random-choice),
+[Choose one of the `r nrow(auto)` cars at random](#def-random-choice),
 and let $C$ be $1$ if it is American, $2$ if it is European, and $3$ if it is Japanese.
 Then $C$ has a [categorical distribution](#def-categorical-dist),
 whose three [probabilities](#def-probability) are the shares of the cars (@fig-categorical-dist).
@@ -25,16 +27,6 @@ whose three [probabilities](#def-probability) are the shares of the cars (@fig-c
 #| fig-width: 6
 #| fig-height: 3.5
 #| code-fold: true
-
-origin_names <- c("American", "European", "Japanese")
-origin_shares <-
-  auto |>
-  dplyr::count(origin) |>
-  dplyr::mutate(
-    probability = n / sum(n),
-    probability_text = format(probability, digits = 3),
-    origin = factor(origin, labels = origin_names)
-  )
 
 origin_label <- "Origin of the car"
 probability_label <- "Probability"

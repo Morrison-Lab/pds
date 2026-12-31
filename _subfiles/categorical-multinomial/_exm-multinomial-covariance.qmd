@@ -3,6 +3,11 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- N is a count. -->
 
+```{r}
+#| include: false
+#| file: pds/_subfiles/categorical-multinomial/_origin-shares.R
+```
+
 [Choose ten cars at random](#def-random-choice) from the [Auto data](#exm-random-choice-auto) [@james2021islr2e],
 one after another,
 and put each car back before the next choice.
