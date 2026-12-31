@@ -2,9 +2,9 @@
 :::{#thm-cdf-derivative-density}
 #### A piecewise-smooth CDF has its derivative as a density
 
-If the [CDF](#def-cdf) $\cdf$ of a [random variable](#def-random-variable) $X$ is [continuous](#def-continuous-rv) everywhere,
+If the [CDF](#def-cdf) $\cdf$ of a [random variable](#def-random-variable) $X$ is [continuous](@mds:def-continuous) everywhere,
 and has a continuous [derivative](@mds:def-derivative) at all but [finitely many](@mcs:def-finite-set) points,
-then $X$ is continuous,
+then $X$ is [continuous](#def-continuous-rv),
 and $\cdf'$ (given any values at the finitely many exceptional points)
 is a [density](#def-pdf) of $X$.
 

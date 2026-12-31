@@ -1,7 +1,7 @@
 :::{#thm-cdf-properties}
 #### Properties of a CDF
 
-The [CDF](#def-cdf) $\cdf$ of any [random variable](#def-random-variable) $X$ is [non-decreasing](@mds:def-non-decreasing),
+The [CDF](#def-cdf) $\cdf$ of any random variable $X$ is non-decreasing,
 and:
 
 $$\lim_{t \to -\infty} \cdff{t} = 0, \qquad \lim_{t \to \infty} \cdff{t} = 1$$
@@ -10,7 +10,7 @@ $$\lim_{t \to -\infty} \cdff{t} = 0, \qquad \lim_{t \to \infty} \cdff{t} = 1$$
 
 ::: proof
 
-*[Non-decreasing](@mds:def-non-decreasing).*
+*Non-decreasing.*
 For $s < t$, $\{X \le t\}$ is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of $\{X \le s\}$ and $\{s < X \le t\}$,
 so [finite additivity](probability-basics.qmd#cor-probability-finitely-additive) gives:
 
@@ -26,7 +26,7 @@ $$
 \ea
 $$
 
-*[Limit](@mds:def-limit) at $-\infty$.*
+*Limit at $-\infty$.*
 The [events](#def-event) $A_n = \{X \le -n\}$, $n = 1, 2, \ldots$, are decreasing,
 and their [intersection](@mcs:def-intersection) is empty,
 because every [outcome](#def-experiment-outcome) $\outcome$ has $X(\outcome) > -n$ once $n > -X(\outcome)$.

@@ -7,7 +7,7 @@ $\h(t)$ appears in
 while $\lambda(t)$ appears in
 @me4 and @kalbfleisch2011statistical.
 
-If $T$ is the time at which an [event](#def-event) [occurs](#def-occurs),
+If $T$ is the time at which an event occurs, <!-- check-term-links: allow: an event that happens during follow-up, not a set of outcomes -->
 then $\haz(t)$ is a [rate](@mds:def-rate), not a [probability](#def-probability):
 for a small [interval](@mcs:def-interval) width $\change > 0$,
 $\haz(t) \cd \change$ is approximately the probability
