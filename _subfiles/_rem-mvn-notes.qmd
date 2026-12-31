@@ -6,7 +6,8 @@ a non-negative [function](@mcs:def-function) on $\reals^p$
 whose [integral](@mds:def-integral) over any region $A \subseteq \reals^p$
 is $\Pr(\vX \in A)$.
 
-The [density](#def-pdf) is well defined because $\matr{\covmat}$ [is positive definite](@lads:def-positive-definite):
+The [density](#def-pdf) is well defined
+because $\matr{\covmat}$ [is positive definite](@lads:def-positive-definite):
 
 - $\matr{\covmat}$ has an [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) $\concmat$,
   and $\concmat$ is positive definite
