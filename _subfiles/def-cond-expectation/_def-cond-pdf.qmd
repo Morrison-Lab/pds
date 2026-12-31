@@ -7,7 +7,8 @@ Let $X$ and $Y$ be [jointly distributed](#def-jointly-distributed) [continuous r
 with [joint density](#def-joint-pdf) $\pf{X = x,\, Y = y}$
 and [marginal density](#thm-marginal-density) $\pf{X = x}$.
 For each value $x$ with $\pf{X = x} > 0$,
-the **conditional probability density function** of $Y$ given $X = x$ is:
+the **conditional probability density function** of $Y$ given $X = x$ is
+[@wikipedia_conditional_probability_density_function]:
 
 $$
 \condp{Y = y}{X = x} \eqdef \frac{\pf{X = x,\, Y = y}}{\pf{X = x}}
