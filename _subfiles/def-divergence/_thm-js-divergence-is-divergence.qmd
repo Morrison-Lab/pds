@@ -8,7 +8,7 @@ $$
 \jsdivf{p}{q} \in [0, \infty),
 $$ {#eq-js-divergence-finite}
 
-with $\jsdivf{p}{q} = 0$ exactly when $p = q$.
+with $\jsdivf{p}{q} = 0$ [exactly when](@mcs:def-iff) $p = q$.
 
 :::
 
@@ -21,7 +21,7 @@ So @thm-kl-divergence-discrete writes $\kldivf{p}{m}$ and $\kldivf{q}{m}$ as [su
 and @thm-kl-divergence-nonnegative gives $\kldivf{p}{m} \ge 0$ and $\kldivf{q}{m} \ge 0$.
 Their average $\jsdivf{p}{q}$ is then in $[0, \infty)$.
 
-The average is $0$ exactly when $\kldivf{p}{m} = 0$ and $\kldivf{q}{m} = 0$,
+The average is $0$ [exactly when](@mcs:def-iff) $\kldivf{p}{m} = 0$ and $\kldivf{q}{m} = 0$,
 which by @thm-kl-divergence-nonnegative holds exactly when $p = m$ and $q = m$.
 Since $p_k = m_k$ holds exactly when $p_k = q_k$,
 both hold exactly when $p = q$.

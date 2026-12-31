@@ -4,7 +4,7 @@
 <!-- one-point-remark-ok: it sorts this page's divergences into families -->
 
 The [KL divergence](#def-kl-divergence), the [Jensen--Shannon divergence](#def-js-divergence), and the [total variation distance](#def-tv-distance)
-all belong to one family, the $f$-divergences
+all belong to one [family](@mcs:def-indexed-family), the $f$-divergences
 [@wikipedia_f_divergence].
 Each $f$-divergence [averages](@lads:def-mean), under $q$, a [convex function](@mds:def-convex-function) $f$ of the [ratio](@mds:def-ratio) $p_k / q_k$, with $f(1) = 0$,
 and each choice of $f$ gives a different member.

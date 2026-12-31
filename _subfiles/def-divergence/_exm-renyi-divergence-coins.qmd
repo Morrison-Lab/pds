@@ -42,7 +42,7 @@ $$
 $$ {#eq-renyi-divergence-coins-half}
 
 @fig-renyi-divergence-coins shows the Rényi divergence of the two coins at every order from $0.05$ to $4$.
-Near order $1$, where the definition divides by zero,
+Near order $1$, where the [denominator](@mds:def-denominator) in the [definition](@mcs:def-definition) is near zero,
 the curve passes close to $0.737$, the [KL divergence](#def-kl-divergence) $\kldivf{p}{q}$ of the same coins.
 
 {{< include /pds/_subfiles/def-divergence/_fig-renyi-divergence-coins.qmd >}}

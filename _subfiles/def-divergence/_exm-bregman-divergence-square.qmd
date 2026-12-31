@@ -3,7 +3,7 @@
 
 <!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
 
-Let $\genfnf{x} = x^2$, a function of one number.
+Let $\genfnf{x} = x^2$, a [function](@mcs:def-function) of one number.
 Its [derivative](@mds:def-derivative) at $y$ is $2y$.
 The [Bregman divergence](#def-bregman-divergence) of $y = 1$ from $x = 3$ is:
 

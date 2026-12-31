@@ -10,6 +10,6 @@ after checking that $m_k > 0$ wherever $p_k > 0$ or $q_k > 0$.
 :::
 
 Show that $\jsdivf{p}{q}$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) in $[0, \infty)$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in $\pmfset{K}$,
-and that $\jsdivf{p}{q} = 0$ exactly when $p = q$.
+and that $\jsdivf{p}{q} = 0$ [exactly when](@mcs:def-iff) $p = q$.
 
 :::
