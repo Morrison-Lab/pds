@@ -2,10 +2,11 @@
 :::{#exm-entropy-coin}
 #### Entropy of a coin flip
 
-Let $X$ be the result of one flip of a coin
+Flip a coin once,
+and let $X$ be $1$ if it lands heads and $0$ if it lands tails,
 with $\P(X=1) = \prob$ and $\P(X=0) = 1 - \prob$
 ([Bernoulli distribution](random-variables.qmd#def-bernoulli)).
-By @thm-entropy-discrete, using logarithms to base 2,
+By @thm-entropy-discrete, using [logarithms to base](@mds:def-logarithm) 2,
 
 $$H(X) = -\prob \log_2 \prob - (1 - \prob) \log_2 (1 - \prob).$$ {#eq-entropy-coin}
 
@@ -70,7 +71,9 @@ H(X) &= -1 \cdot \log_2 1 - 0 \\
 \end{aligned}
 $$
 
-The outcome is known in advance, so there is no uncertainty to measure.
-An entropy of $0$ means that all of the probability is on one outcome.
+The [outcome](#def-experiment-outcome) is known in advance,
+so there is no uncertainty.
+When the [entropy](#def-entropy) is $0$,
+all of the [probability](#def-probability) is on one outcome.
 
 :::

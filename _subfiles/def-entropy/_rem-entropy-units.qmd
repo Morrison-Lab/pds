@@ -4,6 +4,6 @@
 With the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), [entropy](#def-entropy) is measured in [*nats*](https://morrison-lab.github.io/itds/entropy.html#def-nat).
 With [base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2, it is measured in [*bits*](https://morrison-lab.github.io/itds/entropy.html#def-bit).
 Changing the base multiplies every entropy by the same positive constant.
-It does not change which distribution has the larger entropy.
+It does not change which [distribution](#def-distribution) has the larger entropy.
 
 :::

@@ -2,7 +2,7 @@
 :::{#sol-cross-entropy-numeric-definition}
 
 Let $X$ have [mass function](random-variables.qmd#def-pmf) $p$.
-The definition gives the [cross-entropy](#def-cross-entropy) as an [expectation](expectation.qmd#def-expectation),
+The [definition](@mcs:def-definition) gives the [cross-entropy](#def-cross-entropy) as an [expectation](#def-expectation),
 and [LOTUS](expectation.qmd#thm-lotus) turns that expectation into a [sum](@mds:def-summation) over the three [outcomes](probability-basics.qmd#def-experiment-outcome):
 
 $$

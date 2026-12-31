@@ -13,11 +13,11 @@ which equals $\entropyf{X} = 0$.
 The [density](random-variables.qmd#def-pdf) of $X$ jumps at $0$ and $1$,
 so it is not [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous),
 and @thm-entropy-quantization does not apply as stated.
-Its conclusion still holds here,
+Its [conclusion](@mcs:def-conclusion) still holds here,
 because the density takes one value on every bin.
 Measured in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit), with $n = 2^k$,
 the entropy is $k$.
-It tends to $\infty$ as $k$ grows [@cover2006elements, Example 8.3.1],
+It [tends to](@mds:def-limit) $\infty$ as $k$ grows [@cover2006elements, Example 8.3.1],
 which agrees with @cor-entropy-quantization-diverges.
 
 <!-- no-figure: closed-form values -->

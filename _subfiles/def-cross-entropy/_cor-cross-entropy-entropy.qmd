@@ -10,7 +10,7 @@ $$\crossentropyf{p}{p} = \entropyf{X}.$$
 
 ::: proof
 
-By the definition of [cross-entropy](#def-cross-entropy) with $q = p$, $\crossentropyf{p}{p} = \E{-\log p(X)}$.
+By the [definition](@mcs:def-definition) of [cross-entropy](#def-cross-entropy) with $q = p$, $\crossentropyf{p}{p} = \E{-\log p(X)}$.
 The [random variable](random-variables.qmd#def-random-variable) $-\log p(X)$ is the [surprisal](#def-surprisal) $\surprisalf{X}$
 when $X$ is [discrete](random-variables.qmd#def-discrete-rv),
 and its [continuous](#def-surprisal-continuous) form

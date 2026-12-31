@@ -2,7 +2,7 @@
 #### Entropy of a quantized random variable grows without bound
 
 In the setting of @thm-entropy-quantization,
-the [entropy](#def-entropy) of the quantized variable tends to $\infty$ as the bin width shrinks:
+the [entropy](#def-entropy) of the quantized variable [tends to](@mds:def-limit) $\infty$ as the bin width shrinks:
 
 $$\entropyf{X^\Delta} \to \infty \quad \text{as } \Delta \to 0.$$
 
@@ -16,7 +16,7 @@ Moving $\log \Delta$ to the other side,
 
 $$\entropyf{X^\Delta} = \paren{\entropyf{X^\Delta} + \log \Delta} - \log \Delta.$$
 
-The first quantity on the right tends to $\entropyf{X}$,
+The first quantity on the right [tends to](@mds:def-limit) $\entropyf{X}$,
 not $\pm\infty$:
 the [density](random-variables.qmd#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and $0$ outside a [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval),
 so $-\p(X=x) \log \p(X=x)$ is continuous there, with the convention $0 \log 0 = 0$,

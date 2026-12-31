@@ -9,14 +9,14 @@ Then the [KL divergence](#def-kl-divergence) is
 
 $$\kldivf{p}{q} = \crossentropyf{p}{q} - \entropyf{X}.$$
 
-This result does not cover the case $\P(q(X) = 0) > 0$,
+This [result](@mcs:def-result) does not cover the case $\P(q(X) = 0) > 0$,
 in which the cross-entropy is $\infty$.
 
 :::
 
 ::: proof
 
-By the definition of [cross-entropy](#def-cross-entropy),
+By the [definition](@mcs:def-definition) of [cross-entropy](#def-cross-entropy),
 $\crossentropyf{p}{q} = \E{\surprisalunderf{q}{X}}$.
 By @cor-cross-entropy-entropy,
 $\crossentropyf{p}{p} = \entropyf{X} = \E{\surprisalunderf{p}{X}}$.

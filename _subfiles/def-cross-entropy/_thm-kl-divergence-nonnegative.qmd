@@ -6,9 +6,9 @@ the [KL divergence](#def-kl-divergence) satisfies
 
 $$\kldivf{p}{q} \ge 0,$$
 
-with $\kldivf{p}{q} = 0$ exactly when $p_k = q_k$ for every $k$.
+with $\kldivf{p}{q} = 0$ [exactly when](@mcs:def-iff) $p_k = q_k$ for every $k$.
 The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is natural here.
-Any other logarithm multiplies the divergence by a positive number.
+Any other logarithm multiplies the [KL divergence](#def-kl-divergence) by a positive number.
 
 :::
 
@@ -21,7 +21,7 @@ $\kldivf{p}{q} = \sum_k p_k \log \frac{p_k}{q_k}
 
 By [the bound on the logarithm](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent),
 $\log t \le t - 1$ for every $t > 0$,
-with equality exactly when $t = 1$.
+with equality [exactly when](@mcs:def-iff) $t = 1$.
 Take $t = q_k / p_k$,
 and multiply by $p_k > 0$:
 
@@ -42,7 +42,7 @@ $$
 Hence $\kldivf{p}{q} = -\sum_k p_k \log \frac{q_k}{p_k} \ge 0$.
 
 Suppose $\kldivf{p}{q} = 0$.
-Then both relations above hold with equality.
+Then both [inequalities](@mcs:def-inequality) above hold with equality.
 Equality in the first forces $q_k = p_k$ whenever $p_k > 0$.
 Equality in the second then gives $\sum_k q_k = 1$,
 so $q_k = 0$ whenever $p_k = 0$.

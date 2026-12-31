@@ -1,7 +1,8 @@
 :::{#exm-cross-entropy-negative-density}
 #### Cross-entropy of two densities can be negative
+<!-- check-literal-math-letters: ignore-file: p and q are the two densities of the example, and x is a value -->
 
-The proof of @thm-cross-entropy-discrete-nonnegative uses $q(x) \le 1$,
+The [proof](@mcs:def-proof) of @thm-cross-entropy-discrete-nonnegative uses $q(x) \le 1$,
 which holds for a [mass function](random-variables.qmd#def-pmf) but not for a [density](random-variables.qmd#def-pdf).
 For a [counterexample](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-counterexample),
 halve the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) in @exm-cross-entropy-continuous:
@@ -26,7 +27,7 @@ $$ {#eq-cross-entropy-negative-density}
 This [cross-entropy](#def-cross-entropy) is negative because $q(x) > 1$ for $x > \tfrac{1}{8}$,
 where the [surprisal under $q$](#def-surprisal-under) of $x$ is negative.
 The value $1 - 2 \log 2$ is $\log 2$ less than the value $1 - \log 2$ in @exm-cross-entropy-continuous.
-Halving the interval lowers the [entropy](#def-entropy) of $p$ by the same amount $\log 2$,
+Halving the interval reduces the [entropy](#def-entropy) of $p$ by the same amount $\log 2$,
 as @exm-entropy-rescaled-uniform shows for a rescaled uniform [random variable](random-variables.qmd#def-random-variable).
 
 <!-- no-figure: a single closed-form value -->

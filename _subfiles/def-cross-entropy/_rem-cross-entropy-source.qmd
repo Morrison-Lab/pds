@@ -1,11 +1,12 @@
 ::: {#rem-cross-entropy-source}
 #### Where the definitions come from
+<!-- check-literal-math-letters: ignore-file: p and q are the two distributions, as in the definition of cross-entropy -->
 
-@murphy2012mlpp [section 2.8.2, pp. 57--58] defines the KL divergence
-and the cross-entropy as above,
+@murphy2012mlpp [section 2.8.2, pp. 57--58] defines the [KL divergence](#def-kl-divergence)
+and the [cross-entropy](#def-cross-entropy) as above,
 and gives the coding interpretation:
 the cross-entropy is the average number of bits needed
-to encode data from a source with distribution $p$
+to encode data with [distribution](#def-distribution) $p$
 using a code designed for $q$.
 
 :::

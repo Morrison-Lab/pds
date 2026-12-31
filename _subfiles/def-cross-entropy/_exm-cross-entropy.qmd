@@ -3,8 +3,8 @@
 #### Cross-entropy and divergence for two coins
 
 Let $p = (\tfrac{1}{2}, \tfrac{1}{2})$ be a fair coin
-and $q = (\tfrac{1}{4}, \tfrac{3}{4})$ a coin biased toward the second outcome.
-Using logarithms to base 2, $\log_2 \tfrac{1}{4} = -2$
+and $q = (\tfrac{1}{4}, \tfrac{3}{4})$ a coin biased toward the second [outcome](#def-experiment-outcome).
+Using [logarithms to base](@mds:def-logarithm) 2, $\log_2 \tfrac{1}{4} = -2$
 and $\log_2 \tfrac{3}{4} = \log_2 3 - 2$, so
 
 $$
@@ -19,8 +19,8 @@ $$
 \ea
 $$
 
-Here the cross-entropy is larger than the entropy of $p$,
-and by @thm-kl-divergence-cross-entropy the divergence is the difference.
+Here the [cross-entropy](#def-cross-entropy) is larger than the [entropy](#def-entropy) of $p$,
+and by @thm-kl-divergence-cross-entropy the [KL divergence](#def-kl-divergence) is the [difference](@mds:def-signed-difference).
 It is positive,
 as @thm-kl-divergence-nonnegative requires for $p \ne q$.
 

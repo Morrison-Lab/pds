@@ -1,5 +1,6 @@
 :::{#thm-cross-entropy-asymmetric}
 #### Cross-entropy is not symmetric
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions on K values, and X has mass function p -->
 
 Let $p$ be the [mass function](random-variables.qmd#def-pmf) with $p_k = \tfrac{1}{K}$ for every $k \in \set{1, \ldots, K}$,
 and let $q$ be a mass function on $\set{1, \ldots, K}$ that differs from $p$ ($q \ne p$).
@@ -23,7 +24,7 @@ $$
 \ea
 $$ {#eq-cross-entropy-asymmetric-uniform-second}
 
-The same steps with $q = p$ give $\crossentropyf{p}{p} = \log K$,
+The same calculation with $q = p$ gives $\crossentropyf{p}{p} = \log K$,
 so the [entropy](#def-entropy) of $X$ is $\entropyf{X} = \log K$ by @cor-cross-entropy-entropy.
 
 Suppose first that $q_k > 0$ for every $k$.
