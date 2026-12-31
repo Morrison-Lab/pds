@@ -2207,7 +2207,7 @@
    "page": "distributions",
    "div": "thm-weibull",
    "kind": "thm",
-   "title": "Weibull density and hazard",
+   "title": "The Weibull hazard is a multiple of a power of time",
    "external": false,
    "position": 25
   },
@@ -4507,7 +4507,7 @@
    "page": "survival-hazard",
    "div": "cor-surv-int-haz",
    "kind": "cor",
-   "title": "Survival function from the cumulative hazard",
+   "title": "The survival function is the exponential of minus the cumulative hazard",
    "external": false,
    "position": 9
   },
@@ -4557,7 +4557,7 @@
    "page": "survival-hazard",
    "div": "thm-hazard-dens-surv",
    "kind": "thm",
-   "title": "Hazard equals density over survival",
+   "title": "The hazard equals the density over the survival function",
    "external": false,
    "position": 6
   },
@@ -4577,7 +4577,7 @@
    "page": "survival-hazard",
    "div": "thm-survival-expressions-1",
    "kind": "thm",
-   "title": "Survival function and CDF",
+   "title": "The survival function is one minus the CDF",
    "external": false,
    "position": 1
   },
@@ -5878,10 +5878,6 @@
    "pds/distributions#thm-weibull"
   ],
   [
-   "pds/distributions#cor-weibull-exponential",
-   "pds/random-variables#def-exponential"
-  ],
-  [
    "pds/distributions#cor-weibull-hazard-monotone",
    "pds/distributions#def-weibull"
   ],
@@ -6123,15 +6119,7 @@
   ],
   [
    "pds/distributions#thm-weibull",
-   "pds/cumulative-distributions#thm-cdf-derivative-density"
-  ],
-  [
-   "pds/distributions#thm-weibull",
-   "pds/survival-hazard#thm-hazard-dens-surv"
-  ],
-  [
-   "pds/distributions#thm-weibull",
-   "pds/survival-hazard#thm-survival-expressions-1"
+   "pds/distributions#def-weibull"
   ],
   [
    "pds/distributions#thm-weibull-mean",
@@ -9211,6 +9199,14 @@
   ],
   [
    "pds/survival-hazard#cor-surv-int-haz",
+   "pds/survival-hazard#def-cuhaz"
+  ],
+  [
+   "pds/survival-hazard#cor-surv-int-haz",
+   "pds/survival-hazard#def-surv-fn"
+  ],
+  [
+   "pds/survival-hazard#cor-surv-int-haz",
    "pds/survival-hazard#thm-survival-expressions-1"
   ],
   [
@@ -9235,7 +9231,7 @@
   ],
   [
    "pds/survival-hazard#thm-hazard-dens-surv",
-   "pds/random-variables#def-pdf"
+   "pds/survival-hazard#def-hazard"
   ],
   [
    "pds/survival-hazard#thm-hazard-dens-surv",
@@ -9255,15 +9251,11 @@
   ],
   [
    "pds/survival-hazard#thm-survival-expressions-1",
-   "pds/cumulative-distributions#def-cdf"
-  ],
-  [
-   "pds/survival-hazard#thm-survival-expressions-1",
    "pds/probability-basics#cor-p-neg0"
   ],
   [
    "pds/survival-hazard#thm-survival-expressions-1",
-   "pds/random-variables#def-pdf"
+   "pds/survival-hazard#def-surv-fn"
   ],
   [
    "pds/transformations#cor-density-linear-function",

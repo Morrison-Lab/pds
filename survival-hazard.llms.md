@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 05:34:18 (PST)
+Last modified: 2026-12-31 06:09:41 (PST)
 
 # 1 Survival functions
 
@@ -30,13 +30,15 @@ Last modified: 2026-12-31 05:34:18 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Survival function and CDF)** For any random variable $T$ with [CDF](cumulative-distributions.llms.md#def-cdf) $F(t)$:
+> **Theorem 1 (The survival function is one minus the CDF)**
 >
-> $$\mathbb{S}(t) = 1 - F(t)$$
+> Let $T$ be a [random variable](random-variables.llms.md#def-random-variable), and let $t$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). The [survival function](#def-surv-fn) of $T$ is one minus its [CDF](cumulative-distributions.llms.md#def-cdf) $\mathbb{F}$:
 >
-> If $T$ is continuous with [density](random-variables.llms.md#def-pdf) $f(t)$, then also:
+> $$\mathbb{S}(t) = 1 - {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} \tag{1}$$
 >
-> $$\mathbb{S}(t) = \int_{u=t}^{\infty} f(u)\,du$$
+> If $T$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf) $\mathbb{f}$, then the survival function is also the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of the density above $t$:
+>
+> $$\mathbb{S}(t) = \int_{u=t}^{\infty} \mathbb{f}(u)\,du \tag{2}$$
 
 > **NOTE:**
 >
@@ -48,23 +50,27 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > && \text{(definition of the survival function)} \\
 > &= 1 - \Pr(T \le t)
 > && \text{(complement rule)} \\
-> &= 1 - F(t)
+> &= 1 - {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}
 > && \text{(definition of the CDF)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{3}$$
 >
-> For continuous $T$, the density integrates to 1 over the real line ([Theorem: Density functions integrate to 1](cumulative-distributions.llms.md#thm-density-sums-to-one)), and $F$ is the integral of the density up to $t$ ([Theorem: A density integrates to the CDF](cumulative-distributions.llms.md#thm-density-vs-CDF)), so:
+> For [continuous](random-variables.llms.md#def-continuous-rv) $T$, [the density integrates to 1 over the real line](cumulative-distributions.llms.md#thm-density-sums-to-one), and [the CDF is the integral of the density up to](cumulative-distributions.llms.md#thm-density-vs-CDF) $t$, so:
 >
 > $$\begin{aligned}
-> 1 - F(t)
-> &= \int_{u=-\infty}^{\infty} f(u)\,du - \int_{u=-\infty}^{t} f(u)\,du
-> && \text{(total integral is 1; } F \text{ is the integral of } f \text{)} \\
-> &= \int_{u=t}^{\infty} f(u)\,du
+> 1 - {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}
+> &= \int_{u=-\infty}^{\infty} \mathbb{f}(u)\,du - \int_{u=-\infty}^{t} \mathbb{f}(u)\,du
+> && \text{(total integral is 1; } \mathbb{F}\text{ is the integral of } \mathbb{f}\text{)} \\
+> &= \int_{u=t}^{\infty} \mathbb{f}(u)\,du
 > && \text{(split the first integral at } t \text{ and cancel)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{4}$$
 
 > **NOTE:**
 >
-> **Example 1 (Survival function of an exponential distribution)** Let $T$ be exponential with rate ${\lambda}> 0$ ([Definition: Exponential distribution](random-variables.llms.md#def-exponential)), so $T$ has density $f(t) = {\lambda}\text{e}^{-{\lambda}t}$ for $t \ge 0$. For $t \ge 0$, by [Theorem 1](#thm-survival-expressions-1):
+> **Example 1 (Survival function of an exponential distribution)**
+>
+> Let $T$ have the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}> 0$, so $T$ has [density](random-variables.llms.md#def-pdf) $\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t}$ for $t \ge 0$. For $t \ge 0$, [the survival function is the integral of the density above](#thm-survival-expressions-1) $t$:
 >
 > $$\begin{aligned}
 > \mathbb{S}(t)
@@ -76,7 +82,8 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > && \text{(evaluate at the bounds; } \text{e}^{-{\lambda}u} \to 0 \text{ as } u \to \infty \text{)} \\
 > &= \text{e}^{-{\lambda}t}
 > && \text{(simplify)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{5}$$
 >
 > For $t < 0$,
 >
@@ -85,7 +92,43 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > &= 1,
 > \end{aligned}$$
 >
-> since $T \ge 0$. With ${\lambda}= 0.5$, for example, $\mathbb{S}(2) = \text{e}^{-1} \approx 0.368$.
+> since $T \ge 0$. With ${\lambda}= 0.5$, for example, $\mathbb{S}(2) = \text{e}^{-1} \approx 0.368$. [Figure 1](#fig-exp-survfn) draws this survival function.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > rate <- 0.5
+> > exp_time <- seq(-2, 6, by = 0.02)
+> > exp_cumhaz <- rate * pmax(exp_time, 0)
+> > exp_surv <- exp(-exp_cumhaz)
+> > exp_surv_data <- tibble::tibble(
+> >   `Time (t)` = exp_time,
+> >   `Survival function` = exp_surv
+> > )
+> > marked_time <- dplyr::filter(
+> >   exp_surv_data,
+> >   dplyr::near(`Time (t)`, 2)
+> > )
+> > exp_surv_data |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `Time (t)`,
+> >     y = `Survival function`
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_point(
+> >     data = marked_time,
+> >     size = 3
+> >   ) +
+> >   ggplot2::expand_limits(y = 0) +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Line graph of the survival function against time from -2 to 6. The line is flat at 1 until time 0, then falls in a curve, through 0.37 at time 2, to 0.05 at time 6.](survival-hazard_files/figure-html/unnamed-chunk-2-1.png)](survival-hazard_files/figure-html/unnamed-chunk-2-1.png "Figure 1: Survival function of an exponential distribution with {\lambda}= 0.5. The dot marks \mathbb{S}(2) = \text{e}^{-1}.")
+> >
+> > Figure 1: [Survival function](#def-surv-fn) of an [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 0.5$. The dot marks $\mathbb{S}(2) = \text{e}^{-1}$.
 
 > **NOTE:**
 >
@@ -94,7 +137,7 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > Let $T$ be the age at death of a newborn from this group, picked [at random](probability-basics.llms.md#def-random-choice). Suppose that nobody dies exactly on a birthday. At a whole age $t$, the [survival function](#def-surv-fn) of $T$ is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the group that is still alive:
 >
 > $$\mathbb{S}(t) = \frac{\text{number alive at age } t}{100{,}000}.
-> \tag{1}$$
+> \tag{6}$$
 >
 > ## Python
 >
@@ -151,11 +194,11 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > &= \frac{\mathbb{S}(80)}{\mathbb{S}(65)}
 > && \text{(survival)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{7}$$
 >
 > So about 67% of those who live past 65 also live past 80.
 >
-> [Figure 1](#fig-surv-life-table) shows the whole function. It falls slowly until about age 60 and then steeply. More than half of the group is alive at age 81, and less than half at age 82.
+> [Figure 2](#fig-surv-life-table) shows the whole function. It falls slowly until about age 60 and then steeply. More than half of the group is alive at age 81, and less than half at age 82.
 >
 > > **NOTE:**
 > >
@@ -207,13 +250,13 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > >
 > > ## Python
 > >
-> > [![A curve of the proportion still alive against age, from 0 to 100 years. The curve starts at 1, stays above 0.85 until age 60, and then falls steeply to almost 0 at age 100. Dots mark about 0.82 at age 65 and 0.55 at age 80.](survival-hazard_files/figure-html/unnamed-chunk-5-1.png)](survival-hazard_files/figure-html/unnamed-chunk-5-1.png "Figure 1: Survival function of the age at death, from the 2022 life table of the United States. The dots are at ages 65 and 80.")
+> > [![A curve of the proportion still alive against age, from 0 to 100 years. The curve starts at 1, stays above 0.85 until age 60, and then falls steeply to almost 0 at age 100. Dots mark about 0.82 at age 65 and 0.55 at age 80.](survival-hazard_files/figure-html/unnamed-chunk-6-1.png)](survival-hazard_files/figure-html/unnamed-chunk-6-1.png "Figure 2: Survival function of the age at death, from the 2022 life table of the United States. The dots are at ages 65 and 80.")
 > >
 > > ## R
 > >
-> > [![A curve of the proportion still alive against age, from 0 to 100 years. The curve starts at 1, stays above 0.85 until age 60, and then falls steeply to almost 0 at age 100. Dots mark about 0.82 at age 65 and 0.55 at age 80.](survival-hazard_files/figure-html/unnamed-chunk-6-3.png)](survival-hazard_files/figure-html/unnamed-chunk-6-3.png "Figure 1: Survival function of the age at death, from the 2022 life table of the United States. The dots are at ages 65 and 80.")
+> > [![A curve of the proportion still alive against age, from 0 to 100 years. The curve starts at 1, stays above 0.85 until age 60, and then falls steeply to almost 0 at age 100. Dots mark about 0.82 at age 65 and 0.55 at age 80.](survival-hazard_files/figure-html/unnamed-chunk-7-3.png)](survival-hazard_files/figure-html/unnamed-chunk-7-3.png "Figure 2: Survival function of the age at death, from the 2022 life table of the United States. The dots are at ages 65 and 80.")
 > >
-> > Figure 1: [Survival function](#def-surv-fn) of the age at death, from the 2022 life table of the United States. The dots are at ages 65 and 80.
+> > Figure 2: [Survival function](#def-surv-fn) of the age at death, from the 2022 life table of the United States. The dots are at ages 65 and 80.
 
 # 2 Hazard functions
 
@@ -346,9 +389,11 @@ Last modified: 2026-12-31 05:34:18 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (Hazard equals density over survival)** If $T$ is a continuous random variable with [density](random-variables.llms.md#def-pdf) $f(t)$ and [survival function](#def-surv-fn) $\mathbb{S}(t)$, then for every $t$ with $\mathbb{S}(t) > 0$ at which $f$ is continuous:
+> **Theorem 3 (The hazard equals the density over the survival function)**
 >
-> $${\mathbb{h}}(t) = \frac{f(t)}{\mathbb{S}(t)}$$
+> Let $T$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf) $\mathbb{f}$ and [survival function](#def-surv-fn) $\mathbb{S}$. Let $t$ be a value at which $\mathbb{f}$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and $\mathbb{S}$ is positive. The [hazard](#def-hazard) at $t$ equals the density divided by the survival function:
+>
+> $${\mathbb{h}}(t) = \frac{\mathbb{f}(t)}{\mathbb{S}(t)} \tag{8}$$
 
 > **NOTE:**
 >
@@ -359,39 +404,88 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > &= \mathbb{S}(t),
 > \end{aligned}$$
 >
-> which is positive. Third, because $f$ is continuous at $t$, [Theorem: A density as a limit of interval probabilities](cumulative-distributions.llms.md#thm-density-limit) gives $f(t)$ as the limit of $\Pr(t \le T < t + \Delta) / \Delta$.
+> which is positive. Third, $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) $t$, so [the density there is a limit of interval probabilities](cumulative-distributions.llms.md#thm-density-limit):
+>
+> $$\mathbb{f}(t) = \lim_{\Delta\downarrow 0} \frac{\Pr(t \le T < t + \Delta)}{\Delta} \tag{9}$$
+>
+> Then:
 >
 > $$\begin{aligned}
 > {\mathbb{h}}(t)
 > &\stackrel{\text{def}}{=}\lim_{\Delta\downarrow 0} \frac{\Pr(t \le T < t + \Delta\mid T \ge t)}{\Delta}
-> && \text{(definition of the hazard function)} \\
+> && \text{(definition of the hazard)} \\
 > &= \lim_{\Delta\downarrow 0} \frac{1}{\Delta} \cdot\frac{\Pr(\{t \le T < t + \Delta\} \cap \{T \ge t\})}{\Pr(T \ge t)}
-> && \text{(definition of conditional probability)} \\
+> && \text{(conditional probability)} \\
 > &= \lim_{\Delta\downarrow 0} \frac{1}{\Delta} \cdot\frac{\Pr(t \le T < t + \Delta)}{\Pr(T \ge t)}
 > && \text{(subset property)} \\
 > &= \frac{1}{\Pr(T \ge t)} \cdot\lim_{\Delta\downarrow 0} \frac{\Pr(t \le T < t + \Delta)}{\Delta}
-> && \text{(} \Pr(T \ge t) \text{ does not depend on } \Delta\text{)} \\
-> &= \frac{f(t)}{\Pr(T \ge t)}
-> && \text{(density as a limit; } f \text{ is continuous at } t \text{)} \\
-> &= \frac{f(t)}{\mathbb{S}(t)}
-> && \text{(} \Pr(T = t) = 0 \text{ for continuous } T \text{)}
-> \end{aligned}$$
+> && \text{(constant factor)} \\
+> &= \frac{\mathbb{f}(t)}{\Pr(T \ge t)}
+> && \text{(}\href{#eq-prf-hazard-density-limit}{\text{Equation~9}}\text{)} \\
+> &= \frac{\mathbb{f}(t)}{\mathbb{S}(t)}
+> && \text{(the second fact)}
+> \end{aligned}
+> \tag{10}$$
 
 > **NOTE:**
 >
-> **Example 5 (Hazard function of an exponential distribution)** Continuing [Example 1](#exm-exp-survfn), for $t > 0$, where $f$ is continuous:
+> **Example 5 (Hazard function of an exponential distribution)**
+>
+> Let $T$ have the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}> 0$, as in [Example 1](#exm-exp-survfn). Its [density function](random-variables.llms.md#def-pdf) $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) every $t > 0$, so there:
 >
 > $$\begin{aligned}
 > {\mathbb{h}}(t)
-> &= \frac{f(t)}{\mathbb{S}(t)}
+> &= \frac{\mathbb{f}(t)}{\mathbb{S}(t)}
 > && \text{(hazard equals density over survival)} \\
 > &= \frac{{\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}
-> && \text{(substitute the exponential density and survival function)} \\
+> && \text{(substitute the density and survival formulas)} \\
 > &= {\lambda}
 > && \text{(cancel } \text{e}^{-{\lambda}t} \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{11}$$
 >
-> At $t = 0$, where $f$ jumps from $0$ to ${\lambda}$, [Definition 2](#def-hazard) gives the same value directly: $\Pr(0 \le T < \Delta\mid T \ge 0) / \Delta= \mathopen{}\left(1 - \text{e}^{-{\lambda}\Delta}\right)\mathclose{} / \Delta\to {\lambda}$ as $\Delta\downarrow 0$. So the exponential distribution has a constant hazard for $t \ge 0$, equal to its rate parameter; for $t < 0$, $f(t) = 0$, so ${\mathbb{h}}(t) = 0$.
+> At $t = 0$, where $\mathbb{f}$ jumps from $0$ to ${\lambda}$, [Definition 2](#def-hazard) gives the same value directly: $\Pr(0 \le T < \Delta\mid T \ge 0) / \Delta= \mathopen{}\left(1 - \text{e}^{-{\lambda}\Delta}\right)\mathclose{} / \Delta\to {\lambda}$ as $\Delta\downarrow 0$. So the exponential distribution has a constant hazard for $t \ge 0$, equal to ${\lambda}$. For $t < 0$, $\mathbb{f}(t) = 0$, so ${\mathbb{h}}(t) = 0$. [Figure 3](#fig-exp-haz) draws this hazard for ${\lambda}= 0.5$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > hazard_pieces <- tibble::tribble(
+> >   ~`Time (t)`, ~end, ~Hazard,
+> >   -2, 0, 0,
+> >   0, 6, 0.5
+> > )
+> > hazard_dots <- tibble::tribble(
+> >   ~`Time (t)`, ~Hazard, ~fill,
+> >   0, 0, "white",
+> >   0, 0.5, "black"
+> > )
+> > hazard_pieces |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `Time (t)`,
+> >     y = Hazard
+> >   ) +
+> >   ggplot2::geom_segment(
+> >     ggplot2::aes(
+> >       xend = end,
+> >       yend = Hazard
+> >     )
+> >   ) +
+> >   ggplot2::geom_point(
+> >     ggplot2::aes(fill = fill),
+> >     data = hazard_dots,
+> >     shape = 21,
+> >     size = 3
+> >   ) +
+> >   ggplot2::scale_fill_identity() +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Graph of the hazard against time from -2 to 6. The hazard is a flat line at 0 before time 0, with an open dot at its end, and a flat line at 0.5 from time 0 on, with a filled dot at its start.](survival-hazard_files/figure-html/unnamed-chunk-8-1.png)](survival-hazard_files/figure-html/unnamed-chunk-8-1.png "Figure 3: Hazard function of an exponential distribution with {\lambda}= 0.5. The value jumps from 0 to 0.5 at time 0, where the filled dot marks the value at that time.")
+> >
+> > Figure 3: [Hazard function](#def-hazard) of an [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 0.5$. The value jumps from $0$ to $0.5$ at time $0$, where the filled dot marks the value at that time.
 
 # 3 Cumulative hazard functions
 
@@ -415,7 +509,7 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > && \text{(simplify)}
 > \end{aligned}$$
 >
-> and ${\mathbb{H}}(t) = 0$ for $t < 0$. [Figure 2](#fig-exp-cumhaz) [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) this function for ${\lambda}= 0.5$.
+> and ${\mathbb{H}}(t) = 0$ for $t < 0$. [Figure 4](#fig-exp-cumhaz) [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) this function for ${\lambda}= 0.5$.
 >
 > > **NOTE:**
 > >
@@ -435,9 +529,9 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Line graph of the cumulative hazard against time from -2 to 6. The line is flat at 0 until time 0, then rises in a straight line to 3 at time 6.](survival-hazard_files/figure-html/unnamed-chunk-7-1.png)](survival-hazard_files/figure-html/unnamed-chunk-7-1.png "Figure 2: Cumulative hazard function of an exponential distribution with {\lambda}= 0.5. The function is 0 until time 0 and then increases at a constant slope of 0.5.")
+> > [![Line graph of the cumulative hazard against time from -2 to 6. The line is flat at 0 until time 0, then rises in a straight line to 3 at time 6.](survival-hazard_files/figure-html/unnamed-chunk-9-1.png)](survival-hazard_files/figure-html/unnamed-chunk-9-1.png "Figure 4: Cumulative hazard function of an exponential distribution with {\lambda}= 0.5. The function is 0 until time 0 and then increases at a constant slope of 0.5.")
 > >
-> > Figure 2: [Cumulative hazard function](#def-cuhaz) of an [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 0.5$. The function is $0$ until time $0$ and then increases at a constant [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of $0.5$.
+> > Figure 4: [Cumulative hazard function](#def-cuhaz) of an [exponential distribution](random-variables.llms.md#def-exponential) with ${\lambda}= 0.5$. The function is $0$ until time $0$ and then increases at a constant [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of $0.5$.
 
 > **NOTE:**
 >
@@ -483,29 +577,32 @@ Last modified: 2026-12-31 05:34:18 (PST)
 
 > **NOTE:**
 >
-> **Corollary 3 (Survival function from the cumulative hazard)** If $T$ is a continuous random variable whose density $f$ is continuous at all but finitely many points, then for every $t$ with $\mathbb{S}(t) > 0$:
+> **Corollary 3 (The survival function is the exponential of minus the cumulative hazard)**
 >
-> $${\mathbb{H}}(t) = -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$$
+> Let $T$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) whose [density](random-variables.llms.md#def-pdf) $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) all but [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values, and let $t$ be a value at which its [survival function](#def-surv-fn) $\mathbb{S}$ is positive. The [cumulative hazard](#def-cuhaz) at $t$ is minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the survival function:
 >
-> and therefore:
+> $${\mathbb{H}}(t) = -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}} \tag{12}$$
 >
-> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}} \tag{3}$$
+> The survival function at $t$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of minus the cumulative hazard:
+>
+> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}} \tag{13}$$
 
 > **NOTE:**
 >
-> *Proof*. Since $\mathbb{S}(t) = 1 - F(t)$ ([Theorem 1](#thm-survival-expressions-1)) and $F$ has derivative $f$ wherever $f$ is continuous ([Theorem: The derivative of the CDF is the density where the density is continuous](cumulative-distributions.llms.md#thm-cdf-derivative-is-density)), $\mathbb{S}$ has derivative $-f$ at those points. At each such $u$ with $\mathbb{S}(u) > 0$:
+> *Proof*. [Theorem 1](#thm-survival-expressions-1) gives the [survival function](#def-surv-fn) as $1 - \mathbb{F}$, where $\mathbb{F}$ is the [CDF](cumulative-distributions.llms.md#def-cdf) of $T$, and [Theorem: The derivative of the CDF is the density where the density is continuous](cumulative-distributions.llms.md#thm-cdf-derivative-is-density) gives $\mathbb{F}$ the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\mathbb{f}$ wherever $\mathbb{f}$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). So $\mathbb{S}$ has derivative $-\mathbb{f}$ wherever $\mathbb{f}$ is continuous. At each such $u$ with $\mathbb{S}(u) > 0$:
 >
 > $$\begin{aligned}
 > \frac{d}{du}\mathopen{}\left(-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}\right)\mathclose{}
 > &= -\frac{1}{\mathbb{S}(u)} \cdot\frac{d}{du}\mathbb{S}(u)
 > && \text{(chain rule)} \\
-> &= -\frac{1}{\mathbb{S}(u)} \cdot\mathopen{}\left(-f(u)\right)\mathclose{}
-> && \text{(} \mathbb{S}' = -f \text{)} \\
-> &= \frac{f(u)}{\mathbb{S}(u)}
+> &= -\frac{1}{\mathbb{S}(u)} \cdot\mathopen{}\left(-\mathbb{f}(u)\right)\mathclose{}
+> && \text{(} \mathbb{S}' = -\mathbb{f}\text{)} \\
+> &= \frac{\mathbb{f}(u)}{\mathbb{S}(u)}
 > && \text{(simplify)} \\
 > &= {\mathbb{h}}(u)
 > && \text{(hazard equals density over survival)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{14}$$
 >
 > The function $-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}$ is continuous, because $\mathbb{S}$ is continuous for a continuous $T$, and it has derivative ${\mathbb{h}}(u)$ at all but finitely many points, so it is an antiderivative of ${\mathbb{h}}$ for the fundamental theorem of calculus. As $u \to -\infty$, $\mathbb{S}(u) \to 1$, so $-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}} \to 0$. Therefore:
 >
@@ -519,9 +616,10 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > && \text{(evaluate at the bounds)} \\
 > &= -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}
 > && \text{(simplify)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{15}$$
 >
-> Exponentiating both sides of $-{\mathbb{H}}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$ gives [Equation 3](#eq-surv-int-haz).
+> Exponentiating both sides of $-{\mathbb{H}}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$ gives [Equation 13](#eq-surv-int-haz).
 
 > **NOTE:**
 >
@@ -543,9 +641,9 @@ Last modified: 2026-12-31 05:34:18 (PST)
 >
 > | Name | Symbols | Definition |
 > |:---|----|----|
-> | [Probability density function (PDF)](random-variables.llms.md#def-pdf) | $f(t), \mathbb{p}(t)$ | $f \ge 0$ with $\int_a^b f(u)\,du = \Pr(a \le T \le b)$ |
-> | [Cumulative distribution function (CDF)](cumulative-distributions.llms.md#def-cdf) | $F(t)$ | $\Pr(T\leq t)$ |
-> | [Survival function](#def-surv-fn) | $\mathbb{S}(t), \bar{F}(t)$ | $\Pr(T > t)$ |
+> | [Probability density function (PDF)](random-variables.llms.md#def-pdf) | $\mathbb{f}(t), \mathbb{p}(t)$ | $\mathbb{f}\ge 0$ with $\int_a^b \mathbb{f}(u)\,du = {\Pr\mathopen{}\left(T \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}}$ |
+> | [Cumulative distribution function (CDF)](cumulative-distributions.llms.md#def-cdf) | ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}$ | $\Pr(T\leq t)$ |
+> | [Survival function](#def-surv-fn) | $\mathbb{S}(t), \bar{\mathbb{F}}(t)$ | $\Pr(T > t)$ |
 > | [Hazard function](#def-hazard) | ${\mathbb{h}}(t), \lambda(t)$ | $\lim_{\Delta\downarrow 0} {{\Pr\mathopen{}\left(t \le T < t + \Delta \mid T \ge t\right)\mathclose{}}} / \Delta$ |
 > | [Cumulative hazard function](#def-cuhaz) | ${\mathbb{H}}(t), \Lambda(t)$ | $\int_{u=-\infty}^t {\mathbb{h}}(u)\,du$ |
 > | Log-hazard function | $\eta(t)$ | ${\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}}$ |
@@ -563,7 +661,7 @@ Last modified: 2026-12-31 05:34:18 (PST)
 >
 > Each arrow in the following diagram converts one function into the next:
 >
-> $$f(t)
+> $$\mathbb{f}(t)
 > \xleftarrow[\mathbb{S}(t){\mathbb{h}}(t)]{-\mathbb{S}'(t)}
 > \mathbb{S}(t)
 > \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}}}
@@ -571,17 +669,19 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > \xleftarrow[]{\int_{u=0}^t {\mathbb{h}}(u)\,du}
 > {\mathbb{h}}(t)
 > \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{\eta(t)\right\}\mathclose{}}}
-> \eta(t)$$
+> \eta(t)
+> \tag{16}$$
 >
-> $$f(t)
-> \xrightarrow[\int_{u=t}^\infty f(u)\,du]{f(t)/{\mathbb{h}}(t)}
+> $$\mathbb{f}(t)
+> \xrightarrow[\int_{u=t}^\infty \mathbb{f}(u)\,du]{\mathbb{f}(t)/{\mathbb{h}}(t)}
 > \mathbb{S}(t)
 > \xrightarrow[-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}]{}
 > {\mathbb{H}}(t)
 > \xrightarrow[{\mathbb{H}}'(t)]{}
 > {\mathbb{h}}(t)
 > \xrightarrow[{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}}]{}
-> \eta(t)$$
+> \eta(t)
+> \tag{17}$$
 
 # Definitions on this page
 

@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 05:34:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 06:09:41 (PST)</p>
 </section><section id="sec-prob-haz" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Survival functions</h2>
 <p><span id="sec-survival-hazard"></span></p>
@@ -381,38 +381,42 @@
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="thm-survival-expressions-1" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (Survival function and CDF)</strong></span> For any random variable <span class="math inline">\(T\)</span> with <a href="./cumulative-distributions.html#def-cdf">CDF</a> <span class="math inline">\(F(t)\)</span>:</p>
-<p><span id="eqn-2284f534" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}(t) = 1 - F(t)\]</span></span></p>
-<p>If <span class="math inline">\(T\)</span> is continuous with <a href="./random-variables.html#def-pdf">density</a> <span class="math inline">\(f(t)\)</span>, then also:</p>
-<p><span id="eqn-0b8bd18b" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}(t) = \int_{u=t}^{\infty} f(u)\,du\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 1 (The survival function is one minus the CDF)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: T is any random variable, and t and u are values of it, as in the definition of the survival function -->
+<p>Let <span class="math inline">\(T\)</span> be a <a href="random-variables.html#def-random-variable">random variable</a>, and let <span class="math inline">\(t\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>. The <a href="#/def-surv-fn">survival function</a> of <span class="math inline">\(T\)</span> is one minus its <a href="cumulative-distributions.html#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}\)</span>:</p>
+<p><span id="eq-survival-one-minus-cdf"><span class="math display">\[\mathbb{S}(t) = 1 - {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} \tag{1}\]</span></span></p>
+<p>If <span class="math inline">\(T\)</span> is a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span>, then the survival function is also the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> of the density above <span class="math inline">\(t\)</span>:</p>
+<p><span id="eq-survival-density-integral"><span class="math display">\[\mathbb{S}(t) = \int_{u=t}^{\infty} \mathbb{f}(u)\,du \tag{2}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The event <span class="math inline">\(\{T &gt; t\}\)</span> is the complement of the event <span class="math inline">\(\{T \le t\}\)</span>, so the <a href="./probability-basics.html#cor-p-neg0">complement rule</a> gives:</p>
-<p><span id="eqn-87a09eee" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-prf-survival-one-minus-cdf"><span class="math display">\[
 \begin{aligned}
 \mathbb{S}(t)
 &amp;\stackrel{\text{def}}{=}\Pr(T &gt; t)
 &amp;&amp; \text{(definition of the survival function)} \\
 &amp;= 1 - \Pr(T \le t)
 &amp;&amp; \text{(complement rule)} \\
-&amp;= 1 - F(t)
+&amp;= 1 - {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}
 &amp;&amp; \text{(definition of the CDF)}
 \end{aligned}
-\]</span></span></p>
-<p>For continuous <span class="math inline">\(T\)</span>, the density integrates to 1 over the real line (<a href="cumulative-distributions.html#thm-density-sums-to-one">Theorem: Density functions integrate to 1</a>), and <span class="math inline">\(F\)</span> is the integral of the density up to <span class="math inline">\(t\)</span> (<a href="cumulative-distributions.html#thm-density-vs-CDF">Theorem: A density integrates to the CDF</a>), so:</p>
-<p><span id="eqn-46bcc1b2" class="equation-anchor-auto"><span class="math display">\[
+\tag{3}\]</span></span></p>
+<p>For <a href="random-variables.html#def-continuous-rv">continuous</a> <span class="math inline">\(T\)</span>, <a href="cumulative-distributions.html#thm-density-sums-to-one">the density integrates to 1 over the real line</a>, and <a href="cumulative-distributions.html#thm-density-vs-CDF">the CDF is the integral of the density up to <span class="math inline">\(t\)</span></a>, so:</p>
+<p><span id="eq-prf-survival-density-integral"><span class="math display">\[
 \begin{aligned}
-1 - F(t)
-&amp;= \int_{u=-\infty}^{\infty} f(u)\,du - \int_{u=-\infty}^{t} f(u)\,du
-&amp;&amp; \text{(total integral is 1; } F \text{ is the integral of } f \text{)} \\
-&amp;= \int_{u=t}^{\infty} f(u)\,du
+1 - {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}
+&amp;= \int_{u=-\infty}^{\infty} \mathbb{f}(u)\,du - \int_{u=-\infty}^{t} \mathbb{f}(u)\,du
+&amp;&amp; \text{(total integral is 1; } \mathbb{F}\text{ is the integral of } \mathbb{f}\text{)} \\
+&amp;= \int_{u=t}^{\infty} \mathbb{f}(u)\,du
 &amp;&amp; \text{(split the first integral at } t \text{ and cancel)}
 \end{aligned}
-\]</span></span></p>
+\tag{4}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-survfn" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Survival function of an exponential distribution)</strong></span> Let <span class="math inline">\(T\)</span> be exponential with rate <span class="math inline">\({\lambda}&gt; 0\)</span> (<a href="random-variables.html#def-exponential">Definition: Exponential distribution</a>), so <span class="math inline">\(T\)</span> has density <span class="math inline">\(f(t) = {\lambda}\text{e}^{-{\lambda}t}\)</span> for <span class="math inline">\(t \ge 0\)</span>. For <span class="math inline">\(t \ge 0\)</span>, by <a href="#/thm-survival-expressions-1" class="quarto-xref">Theorem&nbsp;1</a>:</p>
-<p><span id="eqn-d4a98f6a" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 1 (Survival function of an exponential distribution)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: T is a time, and t and u are values of it, as in the definition of the survival function -->
+<p>Let <span class="math inline">\(T\)</span> have the <a href="random-variables.html#def-exponential">exponential distribution with rate</a> <span class="math inline">\({\lambda}&gt; 0\)</span>, so <span class="math inline">\(T\)</span> has <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t}\)</span> for <span class="math inline">\(t \ge 0\)</span>. For <span class="math inline">\(t \ge 0\)</span>, <a href="#/thm-survival-expressions-1">the survival function is the integral of the density above <span class="math inline">\(t\)</span></a>:</p>
+<p><span id="eq-exp-survfn"><span class="math display">\[
 \begin{aligned}
 \mathbb{S}(t)
 &amp;= \int_{u=t}^{\infty} {\lambda}\text{e}^{-{\lambda}u}\,du
@@ -424,7 +428,7 @@
 &amp;= \text{e}^{-{\lambda}t}
 &amp;&amp; \text{(simplify)}
 \end{aligned}
-\]</span></span></p>
+\tag{5}\]</span></span></p>
 <p>For <span class="math inline">\(t &lt; 0\)</span>,</p>
 <p><span id="eqn-57b6fa11" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -432,14 +436,54 @@
 &amp;= 1,
 \end{aligned}
 \]</span></span></p>
-<p>since <span class="math inline">\(T \ge 0\)</span>. With <span class="math inline">\({\lambda}= 0.5\)</span>, for example, <span class="math inline">\(\mathbb{S}(2) = \text{e}^{-1} \approx 0.368\)</span>.</p>
+<p>since <span class="math inline">\(T \ge 0\)</span>. With <span class="math inline">\({\lambda}= 0.5\)</span>, for example, <span class="math inline">\(\mathbb{S}(2) = \text{e}^{-1} \approx 0.368\)</span>. <a href="#/fig-exp-survfn" class="quarto-xref">Figure&nbsp;1</a> draws this survival function.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>rate <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
+<span id="cb1-2"><a aria-label="2"></a>exp_time <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">6</span>, <span class="at">by =</span> <span class="fl">0.02</span>)</span>
+<span id="cb1-3"><a aria-label="3"></a>exp_cumhaz <span class="ot">&lt;-</span> rate <span class="sc">*</span> <span class="fu">pmax</span>(exp_time, <span class="dv">0</span>)</span>
+<span id="cb1-4"><a aria-label="4"></a>exp_surv <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span>exp_cumhaz)</span>
+<span id="cb1-5"><a aria-label="5"></a>exp_surv_data <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb1-6"><a aria-label="6"></a>  <span class="st">`</span><span class="at">Time (t)</span><span class="st">`</span> <span class="ot">=</span> exp_time,</span>
+<span id="cb1-7"><a aria-label="7"></a>  <span class="st">`</span><span class="at">Survival function</span><span class="st">`</span> <span class="ot">=</span> exp_surv</span>
+<span id="cb1-8"><a aria-label="8"></a>)</span>
+<span id="cb1-9"><a aria-label="9"></a>marked_time <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(</span>
+<span id="cb1-10"><a aria-label="10"></a>  exp_surv_data,</span>
+<span id="cb1-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">near</span>(<span class="st">`</span><span class="at">Time (t)</span><span class="st">`</span>, <span class="dv">2</span>)</span>
+<span id="cb1-12"><a aria-label="12"></a>)</span>
+<span id="cb1-13"><a aria-label="13"></a>exp_surv_data <span class="sc">|&gt;</span></span>
+<span id="cb1-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb1-16"><a aria-label="16"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">Time (t)</span><span class="st">`</span>,</span>
+<span id="cb1-17"><a aria-label="17"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">Survival function</span><span class="st">`</span></span>
+<span id="cb1-18"><a aria-label="18"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb1-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb1-21"><a aria-label="21"></a>    <span class="at">data =</span> marked_time,</span>
+<span id="cb1-22"><a aria-label="22"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb1-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb1-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-exp-survfn" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exp-survfn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: <a href="#/def-surv-fn">Survival function</a> of an <a href="random-variables.html#def-exponential">exponential distribution</a> with <span class="math inline">\({\lambda}= 0.5\)</span>. The dot marks <span class="math inline">\(\mathbb{S}(2) = \text{e}^{-1}\)</span>.
+</figcaption><div aria-describedby="fig-exp-survfn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="survival-hazard_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Survival function of an exponential distribution with {\lambda}= 0.5. The dot marks \mathbb{S}(2) = \text{e}^{-1}."><img data-src="survival-hazard_files/figure-html/unnamed-chunk-2-1.png" alt="Line graph of the survival function against time from -2 to 6. The line is flat at 1 until time 0, then falls in a curve, through 0.37 at time 2, to 0.05 at time 6." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="exm-surv-life-table" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Living past age 80 in the United States)</strong></span> The <a href="https://www.cdc.gov/nchs/products/life_tables.htm">life tables of the National Center for Health Statistics</a> follow an imaginary group of 100,000 newborns, who die at each age as often as people in the country did that year. The table for 2022 lists how many of them are alive at each birthday <span class="citation" data-cites="arias2025lifetables"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>. This site has a copy of those counts at <a href="data/life-table-2022.csv"><code>data/life-table-2022.csv</code></a>.</p>
 <p>Let <span class="math inline">\(T\)</span> be the age at death of a newborn from this group, picked <a href="probability-basics.html#def-random-choice">at random</a>. Suppose that nobody dies exactly on a birthday. At a whole age <span class="math inline">\(t\)</span>, the <a href="#/def-surv-fn">survival function</a> of <span class="math inline">\(T\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportion</a> of the group that is still alive:</p>
 <p><span id="eq-surv-life-table"><span class="math display">\[
 \mathbb{S}(t) = \frac{\text{number alive at age } t}{100{,}000}.
-\tag{1}\]</span></span></p>
+\tag{6}\]</span></span></p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Python</a></li>
@@ -448,30 +492,30 @@
 <div class="tab-content" data-group="language">
 <div id="tabset-1-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb1-2"><a aria-label="2"></a></span>
-<span id="cb1-3"><a aria-label="3"></a>life_table <span class="op">=</span> pd.read_csv(<span class="st">"data/life-table-2022.csv"</span>)</span>
-<span id="cb1-4"><a aria-label="4"></a>survival <span class="op">=</span> life_table.set_index(<span class="st">"age"</span>)[<span class="st">"survivors"</span>] <span class="op">/</span> <span class="dv">100_000</span></span>
-<span id="cb1-5"><a aria-label="5"></a><span class="bu">print</span>(survival.loc[[<span class="dv">65</span>, <span class="dv">80</span>, <span class="dv">90</span>]].<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span>
-<span id="cb1-6"><a aria-label="6"></a><span class="co">#&gt; age</span></span>
-<span id="cb1-7"><a aria-label="7"></a><span class="co">#&gt; 65    0.817</span></span>
-<span id="cb1-8"><a aria-label="8"></a><span class="co">#&gt; 80    0.550</span></span>
-<span id="cb1-9"><a aria-label="9"></a><span class="co">#&gt; 90    0.224</span></span>
-<span id="cb1-10"><a aria-label="10"></a></span>
-<span id="cb1-11"><a aria-label="11"></a>past_80_given_65 <span class="op">=</span> survival[<span class="dv">80</span>] <span class="op">/</span> survival[<span class="dv">65</span>]</span>
-<span id="cb1-12"><a aria-label="12"></a><span class="bu">print</span>(<span class="ss">f"past 80, given past 65: </span><span class="sc">{</span>past_80_given_65<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb1-13"><a aria-label="13"></a><span class="co">#&gt; past 80, given past 65: 0.673</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-2"><a aria-label="2"></a></span>
+<span id="cb2-3"><a aria-label="3"></a>life_table <span class="op">=</span> pd.read_csv(<span class="st">"data/life-table-2022.csv"</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a>survival <span class="op">=</span> life_table.set_index(<span class="st">"age"</span>)[<span class="st">"survivors"</span>] <span class="op">/</span> <span class="dv">100_000</span></span>
+<span id="cb2-5"><a aria-label="5"></a><span class="bu">print</span>(survival.loc[[<span class="dv">65</span>, <span class="dv">80</span>, <span class="dv">90</span>]].<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span>
+<span id="cb2-6"><a aria-label="6"></a><span class="co">#&gt; age</span></span>
+<span id="cb2-7"><a aria-label="7"></a><span class="co">#&gt; 65    0.817</span></span>
+<span id="cb2-8"><a aria-label="8"></a><span class="co">#&gt; 80    0.550</span></span>
+<span id="cb2-9"><a aria-label="9"></a><span class="co">#&gt; 90    0.224</span></span>
+<span id="cb2-10"><a aria-label="10"></a></span>
+<span id="cb2-11"><a aria-label="11"></a>past_80_given_65 <span class="op">=</span> survival[<span class="dv">80</span>] <span class="op">/</span> survival[<span class="dv">65</span>]</span>
+<span id="cb2-12"><a aria-label="12"></a><span class="bu">print</span>(<span class="ss">f"past 80, given past 65: </span><span class="sc">{</span>past_80_given_65<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb2-13"><a aria-label="13"></a><span class="co">#&gt; past 80, given past 65: 0.673</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 <div id="tabset-1-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>life_table <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(</span>
-<span id="cb2-2"><a aria-label="2"></a>  <span class="st">"data/life-table-2022.csv"</span>,</span>
-<span id="cb2-3"><a aria-label="3"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
-<span id="cb2-4"><a aria-label="4"></a>)</span>
-<span id="cb2-5"><a aria-label="5"></a>survival <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(life_table, <span class="at">alive =</span> survivors <span class="sc">/</span> <span class="dv">100000</span>)</span>
-<span id="cb2-6"><a aria-label="6"></a>dplyr<span class="sc">::</span><span class="fu">filter</span>(survival, age <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">65</span>, <span class="dv">80</span>, <span class="dv">90</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>life_table <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(</span>
+<span id="cb3-2"><a aria-label="2"></a>  <span class="st">"data/life-table-2022.csv"</span>,</span>
+<span id="cb3-3"><a aria-label="3"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
+<span id="cb3-4"><a aria-label="4"></a>)</span>
+<span id="cb3-5"><a aria-label="5"></a>survival <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(life_table, <span class="at">alive =</span> survivors <span class="sc">/</span> <span class="dv">100000</span>)</span>
+<span id="cb3-6"><a aria-label="6"></a>dplyr<span class="sc">::</span><span class="fu">filter</span>(survival, age <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">65</span>, <span class="dv">80</span>, <span class="dv">90</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -479,11 +523,11 @@
   </script>
 </div>
 </div>
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a></span>
-<span id="cb3-2"><a aria-label="2"></a>alive <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">set_names</span>(survival<span class="sc">$</span>alive, survival<span class="sc">$</span>age)</span>
-<span id="cb3-3"><a aria-label="3"></a>past_eighty_given <span class="ot">&lt;-</span> alive[[<span class="st">"80"</span>]] <span class="sc">/</span> alive[[<span class="st">"65"</span>]]</span>
-<span id="cb3-4"><a aria-label="4"></a><span class="fu">round</span>(past_eighty_given, <span class="dv">3</span>)</span>
-<span id="cb3-5"><a aria-label="5"></a><span class="co">#&gt; [1] 0.673</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a></span>
+<span id="cb4-2"><a aria-label="2"></a>alive <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">set_names</span>(survival<span class="sc">$</span>alive, survival<span class="sc">$</span>age)</span>
+<span id="cb4-3"><a aria-label="3"></a>past_eighty_given <span class="ot">&lt;-</span> alive[[<span class="st">"80"</span>]] <span class="sc">/</span> alive[[<span class="st">"65"</span>]]</span>
+<span id="cb4-4"><a aria-label="4"></a><span class="fu">round</span>(past_eighty_given, <span class="dv">3</span>)</span>
+<span id="cb4-5"><a aria-label="5"></a><span class="co">#&gt; [1] 0.673</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -505,48 +549,48 @@
 &amp;= \frac{\mathbb{S}(80)}{\mathbb{S}(65)}
 &amp;&amp; \text{(survival)}
 \end{aligned}
-\tag{2}\]</span></span></p>
+\tag{7}\]</span></span></p>
 <p>So about 67% of those who live past 65 also live past 80.</p>
-<p><a href="#/fig-surv-life-table" class="quarto-xref">Figure&nbsp;1</a> shows the whole function. It falls slowly until about age 60 and then steeply. More than half of the group is alive at age 81, and less than half at age 82.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb4-2"><a aria-label="2"></a></span>
-<span id="cb4-3"><a aria-label="3"></a>marked_ages <span class="op">=</span> [<span class="dv">65</span>, <span class="dv">80</span>]</span>
-<span id="cb4-4"><a aria-label="4"></a>fig, axes <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb4-5"><a aria-label="5"></a>curve <span class="op">=</span> axes.plot(survival.index, survival, color<span class="op">=</span><span class="st">"black"</span>)</span>
-<span id="cb4-6"><a aria-label="6"></a>marked <span class="op">=</span> survival[marked_ages]</span>
-<span id="cb4-7"><a aria-label="7"></a>dots <span class="op">=</span> axes.plot(marked, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"firebrick"</span>)</span>
-<span id="cb4-8"><a aria-label="8"></a>x_label <span class="op">=</span> axes.set_xlabel(<span class="st">"Age, t (years)"</span>)</span>
-<span id="cb4-9"><a aria-label="9"></a>y_label <span class="op">=</span> axes.set_ylabel(<span class="st">"Proportion alive, S(t)"</span>)</span>
-<span id="cb4-10"><a aria-label="10"></a>limits <span class="op">=</span> axes.axis([<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">0</span>, <span class="fl">1.02</span>])</span>
-<span id="cb4-11"><a aria-label="11"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>marked <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(survival, age <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">65</span>, <span class="dv">80</span>))</span>
-<span id="cb5-2"><a aria-label="2"></a>age_limits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>)</span>
-<span id="cb5-3"><a aria-label="3"></a>alive_limits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.02</span>)</span>
-<span id="cb5-4"><a aria-label="4"></a>age_label <span class="ot">&lt;-</span> <span class="st">"Age, t (years)"</span></span>
-<span id="cb5-5"><a aria-label="5"></a>alive_label <span class="ot">&lt;-</span> <span class="st">"Proportion alive, S(t)"</span></span>
-<span id="cb5-6"><a aria-label="6"></a>survival <span class="sc">|&gt;</span></span>
-<span id="cb5-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb5-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb5-9"><a aria-label="9"></a>    <span class="at">x =</span> age,</span>
-<span id="cb5-10"><a aria-label="10"></a>    <span class="at">y =</span> alive</span>
-<span id="cb5-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb5-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
-<span id="cb5-14"><a aria-label="14"></a>    <span class="at">data =</span> marked,</span>
-<span id="cb5-15"><a aria-label="15"></a>    <span class="at">color =</span> <span class="st">"firebrick"</span>,</span>
-<span id="cb5-16"><a aria-label="16"></a>    <span class="at">size =</span> <span class="fl">2.5</span></span>
-<span id="cb5-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(</span>
-<span id="cb5-19"><a aria-label="19"></a>    <span class="at">xlim =</span> age_limits,</span>
-<span id="cb5-20"><a aria-label="20"></a>    <span class="at">ylim =</span> alive_limits,</span>
-<span id="cb5-21"><a aria-label="21"></a>    <span class="at">expand =</span> <span class="cn">FALSE</span></span>
-<span id="cb5-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">xlab</span>(age_label) <span class="sc">+</span></span>
-<span id="cb5-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(alive_label) <span class="sc">+</span></span>
-<span id="cb5-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#/fig-surv-life-table" class="quarto-xref">Figure&nbsp;2</a> shows the whole function. It falls slowly until about age 60 and then steeply. More than half of the group is alive at age 81, and less than half at age 82.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb5-2"><a aria-label="2"></a></span>
+<span id="cb5-3"><a aria-label="3"></a>marked_ages <span class="op">=</span> [<span class="dv">65</span>, <span class="dv">80</span>]</span>
+<span id="cb5-4"><a aria-label="4"></a>fig, axes <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb5-5"><a aria-label="5"></a>curve <span class="op">=</span> axes.plot(survival.index, survival, color<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb5-6"><a aria-label="6"></a>marked <span class="op">=</span> survival[marked_ages]</span>
+<span id="cb5-7"><a aria-label="7"></a>dots <span class="op">=</span> axes.plot(marked, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"firebrick"</span>)</span>
+<span id="cb5-8"><a aria-label="8"></a>x_label <span class="op">=</span> axes.set_xlabel(<span class="st">"Age, t (years)"</span>)</span>
+<span id="cb5-9"><a aria-label="9"></a>y_label <span class="op">=</span> axes.set_ylabel(<span class="st">"Proportion alive, S(t)"</span>)</span>
+<span id="cb5-10"><a aria-label="10"></a>limits <span class="op">=</span> axes.axis([<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">0</span>, <span class="fl">1.02</span>])</span>
+<span id="cb5-11"><a aria-label="11"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>marked <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(survival, age <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">65</span>, <span class="dv">80</span>))</span>
+<span id="cb6-2"><a aria-label="2"></a>age_limits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>)</span>
+<span id="cb6-3"><a aria-label="3"></a>alive_limits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.02</span>)</span>
+<span id="cb6-4"><a aria-label="4"></a>age_label <span class="ot">&lt;-</span> <span class="st">"Age, t (years)"</span></span>
+<span id="cb6-5"><a aria-label="5"></a>alive_label <span class="ot">&lt;-</span> <span class="st">"Proportion alive, S(t)"</span></span>
+<span id="cb6-6"><a aria-label="6"></a>survival <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb6-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb6-9"><a aria-label="9"></a>    <span class="at">x =</span> age,</span>
+<span id="cb6-10"><a aria-label="10"></a>    <span class="at">y =</span> alive</span>
+<span id="cb6-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb6-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb6-14"><a aria-label="14"></a>    <span class="at">data =</span> marked,</span>
+<span id="cb6-15"><a aria-label="15"></a>    <span class="at">color =</span> <span class="st">"firebrick"</span>,</span>
+<span id="cb6-16"><a aria-label="16"></a>    <span class="at">size =</span> <span class="fl">2.5</span></span>
+<span id="cb6-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(</span>
+<span id="cb6-19"><a aria-label="19"></a>    <span class="at">xlim =</span> age_limits,</span>
+<span id="cb6-20"><a aria-label="20"></a>    <span class="at">ylim =</span> alive_limits,</span>
+<span id="cb6-21"><a aria-label="21"></a>    <span class="at">expand =</span> <span class="cn">FALSE</span></span>
+<span id="cb6-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">xlab</span>(age_label) <span class="sc">+</span></span>
+<span id="cb6-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(alive_label) <span class="sc">+</span></span>
+<span id="cb6-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-life-table" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-life-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: <a href="#/def-surv-fn">Survival function</a> of the age at death, from the 2022 life table of the United States. The dots are at ages 65 and 80.
+Figure&nbsp;2: <a href="#/def-surv-fn">Survival function</a> of the age at death, from the 2022 life table of the United States. The dots are at ages 65 and 80.
 </figcaption><div aria-describedby="fig-surv-life-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-2" class="panel-tabset-tabby">
@@ -558,7 +602,7 @@ Figure&nbsp;1: <a href="#/def-surv-fn">Survival function</a> of the age at death
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="survival-hazard_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Survival function of the age at death, from the 2022 life table of the United States. The dots are at ages 65 and 80."><img data-src="survival-hazard_files/figure-html/unnamed-chunk-5-1.png" alt="A curve of the proportion still alive against age, from 0 to 100 years. The curve starts at 1, stays above 0.85 until age 60, and then falls steeply to almost 0 at age 100. Dots mark about 0.82 at age 65 and 0.55 at age 80." width="672"></a></p>
+<figure><p><a href="survival-hazard_files/figure-html/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Survival function of the age at death, from the 2022 life table of the United States. The dots are at ages 65 and 80."><img data-src="survival-hazard_files/figure-html/unnamed-chunk-6-1.png" alt="A curve of the proportion still alive against age, from 0 to 100 years. The curve starts at 1, stays above 0.85 until age 60, and then falls steeply to almost 0 at age 100. Dots mark about 0.82 at age 65 and 0.55 at age 80." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -568,7 +612,7 @@ Figure&nbsp;1: <a href="#/def-surv-fn">Survival function</a> of the age at death
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="survival-hazard_files/figure-html/unnamed-chunk-6-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: Survival function of the age at death, from the 2022 life table of the United States. The dots are at ages 65 and 80."><img data-src="survival-hazard_files/figure-html/unnamed-chunk-6-3.png" alt="A curve of the proportion still alive against age, from 0 to 100 years. The curve starts at 1, stays above 0.85 until age 60, and then falls steeply to almost 0 at age 100. Dots mark about 0.82 at age 65 and 0.55 at age 80." width="672"></a></p>
+<figure><p><a href="survival-hazard_files/figure-html/unnamed-chunk-7-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: Survival function of the age at death, from the 2022 life table of the United States. The dots are at ages 65 and 80."><img data-src="survival-hazard_files/figure-html/unnamed-chunk-7-3.png" alt="A curve of the proportion still alive against age, from 0 to 100 years. The curve starts at 1, stays above 0.85 until age 60, and then falls steeply to almost 0 at age 100. Dots mark about 0.82 at age 65 and 0.55 at age 80." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -710,8 +754,10 @@ Figure&nbsp;1: <a href="#/def-surv-fn">Survival function</a> of the age at death
 <p><span class="proof-title"><em>Remark 1</em> (The range of a hazard). </span>A hazard can exceed <span class="math inline">\(1\)</span>: <a href="#/exm-hazard-exceeds-one" class="quarto-xref">Example&nbsp;3</a> has <span class="math inline">\({\mathbb{h}}(t) = 2\)</span>. Together with <a href="#/thm-hazard-nonnegative" class="quarto-xref">Theorem&nbsp;2</a>, the hazards of a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a> take values in <span class="math inline">\([0, \infty)\)</span>. The <a href="#/def-discrete-hazard">discrete-time hazard</a> differs: it lies in <span class="math inline">\([0, 1]\)</span> by <a href="#/cor-discrete-hazard-unit-interval" class="quarto-xref">Corollary&nbsp;1</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-hazard-dens-surv" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (Hazard equals density over survival)</strong></span> If <span class="math inline">\(T\)</span> is a continuous random variable with <a href="./random-variables.html#def-pdf">density</a> <span class="math inline">\(f(t)\)</span> and <a href="#/def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}(t)\)</span>, then for every <span class="math inline">\(t\)</span> with <span class="math inline">\(\mathbb{S}(t) &gt; 0\)</span> at which <span class="math inline">\(f\)</span> is continuous:</p>
-<p><span id="eqn-9c58e862" class="equation-anchor-auto"><span class="math display">\[{\mathbb{h}}(t) = \frac{f(t)}{\mathbb{S}(t)}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 3 (The hazard equals the density over the survival function)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the survival function -->
+<p>Let <span class="math inline">\(T\)</span> be a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> and <a href="#/def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}\)</span>. Let <span class="math inline">\(t\)</span> be a value at which <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a> and <span class="math inline">\(\mathbb{S}\)</span> is positive. The <a href="#/def-hazard">hazard</a> at <span class="math inline">\(t\)</span> equals the density divided by the survival function:</p>
+<p><span id="eq-hazard-dens-surv"><span class="math display">\[{\mathbb{h}}(t) = \frac{\mathbb{f}(t)}{\mathbb{S}(t)} \tag{8}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The proof uses three facts. First, for <span class="math inline">\(\Delta&gt; 0\)</span> the event <span class="math inline">\(\{t \le T &lt; t + \Delta\}\)</span> is a subset of the event <span class="math inline">\(\{T \ge t\}\)</span>, so intersecting them leaves <span class="math inline">\(\{t \le T &lt; t + \Delta\}\)</span> (the <a href="./probability-basics.html#thm-prob-subset">subset property</a>). Second, <span class="math inline">\(\Pr(T = t) = 0\)</span> for a continuous <span class="math inline">\(T\)</span>, so</p>
@@ -721,39 +767,88 @@ Figure&nbsp;1: <a href="#/def-surv-fn">Survival function</a> of the age at death
 &amp;= \mathbb{S}(t),
 \end{aligned}
 \]</span></span></p>
-<p>which is positive. Third, because <span class="math inline">\(f\)</span> is continuous at <span class="math inline">\(t\)</span>, <a href="cumulative-distributions.html#thm-density-limit">Theorem: A density as a limit of interval probabilities</a> gives <span class="math inline">\(f(t)\)</span> as the limit of <span class="math inline">\(\Pr(t \le T &lt; t + \Delta) / \Delta\)</span>.</p>
-<p><span id="eqn-e32c16a1" class="equation-anchor-auto"><span class="math display">\[
+<p>which is positive. Third, <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> <span class="math inline">\(t\)</span>, so <a href="cumulative-distributions.html#thm-density-limit">the density there is a limit of interval probabilities</a>:</p>
+<p><span id="eq-prf-hazard-density-limit"><span class="math display">\[\mathbb{f}(t) = \lim_{\Delta\downarrow 0} \frac{\Pr(t \le T &lt; t + \Delta)}{\Delta} \tag{9}\]</span></span> <!-- check-double-inequalities: allow: matches the event as written in the definition of the hazard (#def-hazard) --></p>
+<p>Then:</p>
+<p><span id="eq-prf-hazard-dens-surv"><span class="math display">\[
 \begin{aligned}
 {\mathbb{h}}(t)
 &amp;\stackrel{\text{def}}{=}\lim_{\Delta\downarrow 0} \frac{\Pr(t \le T &lt; t + \Delta\mid T \ge t)}{\Delta}
-&amp;&amp; \text{(definition of the hazard function)} \\
+&amp;&amp; \text{(definition of the hazard)} \\
 &amp;= \lim_{\Delta\downarrow 0} \frac{1}{\Delta} \cdot\frac{\Pr(\{t \le T &lt; t + \Delta\} \cap \{T \ge t\})}{\Pr(T \ge t)}
-&amp;&amp; \text{(definition of conditional probability)} \\
+&amp;&amp; \text{(conditional probability)} \\
 &amp;= \lim_{\Delta\downarrow 0} \frac{1}{\Delta} \cdot\frac{\Pr(t \le T &lt; t + \Delta)}{\Pr(T \ge t)}
 &amp;&amp; \text{(subset property)} \\
 &amp;= \frac{1}{\Pr(T \ge t)} \cdot\lim_{\Delta\downarrow 0} \frac{\Pr(t \le T &lt; t + \Delta)}{\Delta}
-&amp;&amp; \text{(} \Pr(T \ge t) \text{ does not depend on } \Delta\text{)} \\
-&amp;= \frac{f(t)}{\Pr(T \ge t)}
-&amp;&amp; \text{(density as a limit; } f \text{ is continuous at } t \text{)} \\
-&amp;= \frac{f(t)}{\mathbb{S}(t)}
-&amp;&amp; \text{(} \Pr(T = t) = 0 \text{ for continuous } T \text{)}
+&amp;&amp; \text{(constant factor)} \\
+&amp;= \frac{\mathbb{f}(t)}{\Pr(T \ge t)}
+&amp;&amp; \text{(}\href{#eq-prf-hazard-density-limit}{\text{Equation~9}}\text{)} \\
+&amp;= \frac{\mathbb{f}(t)}{\mathbb{S}(t)}
+&amp;&amp; \text{(the second fact)}
 \end{aligned}
-\]</span></span></p>
+\tag{10}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-haz" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Hazard function of an exponential distribution)</strong></span> Continuing <a href="#/exm-exp-survfn" class="quarto-xref">Example&nbsp;1</a>, for <span class="math inline">\(t &gt; 0\)</span>, where <span class="math inline">\(f\)</span> is continuous:</p>
-<p><span id="eqn-04f967e7" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 5 (Hazard function of an exponential distribution)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the survival function -->
+<p>Let <span class="math inline">\(T\)</span> have the <a href="random-variables.html#def-exponential">exponential distribution with rate</a> <span class="math inline">\({\lambda}&gt; 0\)</span>, as in <a href="#/exm-exp-survfn" class="quarto-xref">Example&nbsp;1</a>. Its <a href="random-variables.html#def-pdf">density function</a> <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> every <span class="math inline">\(t &gt; 0\)</span>, so there:</p>
+<p><span id="eq-exp-haz"><span class="math display">\[
 \begin{aligned}
 {\mathbb{h}}(t)
-&amp;= \frac{f(t)}{\mathbb{S}(t)}
+&amp;= \frac{\mathbb{f}(t)}{\mathbb{S}(t)}
 &amp;&amp; \text{(hazard equals density over survival)} \\
 &amp;= \frac{{\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}
-&amp;&amp; \text{(substitute the exponential density and survival function)} \\
+&amp;&amp; \text{(substitute the density and survival formulas)} \\
 &amp;= {\lambda}
 &amp;&amp; \text{(cancel } \text{e}^{-{\lambda}t} \text{)}
 \end{aligned}
-\]</span></span></p>
-<p>At <span class="math inline">\(t = 0\)</span>, where <span class="math inline">\(f\)</span> jumps from <span class="math inline">\(0\)</span> to <span class="math inline">\({\lambda}\)</span>, <a href="#/def-hazard" class="quarto-xref">Definition&nbsp;2</a> gives the same value directly: <span class="math inline">\(\Pr(0 \le T &lt; \Delta\mid T \ge 0) / \Delta= \mathopen{}\left(1 - \text{e}^{-{\lambda}\Delta}\right)\mathclose{} / \Delta\to {\lambda}\)</span> as <span class="math inline">\(\Delta\downarrow 0\)</span>. So the exponential distribution has a constant hazard for <span class="math inline">\(t \ge 0\)</span>, equal to its rate parameter; for <span class="math inline">\(t &lt; 0\)</span>, <span class="math inline">\(f(t) = 0\)</span>, so <span class="math inline">\({\mathbb{h}}(t) = 0\)</span>.</p>
+\tag{11}\]</span></span></p>
+<p>At <span class="math inline">\(t = 0\)</span>, where <span class="math inline">\(\mathbb{f}\)</span> jumps from <span class="math inline">\(0\)</span> to <span class="math inline">\({\lambda}\)</span>, <a href="#/def-hazard" class="quarto-xref">Definition&nbsp;2</a> gives the same value directly: <span class="math inline">\(\Pr(0 \le T &lt; \Delta\mid T \ge 0) / \Delta= \mathopen{}\left(1 - \text{e}^{-{\lambda}\Delta}\right)\mathclose{} / \Delta\to {\lambda}\)</span> as <span class="math inline">\(\Delta\downarrow 0\)</span>. So the exponential distribution has a constant hazard for <span class="math inline">\(t \ge 0\)</span>, equal to <span class="math inline">\({\lambda}\)</span>. For <span class="math inline">\(t &lt; 0\)</span>, <span class="math inline">\(\mathbb{f}(t) = 0\)</span>, so <span class="math inline">\({\mathbb{h}}(t) = 0\)</span>. <a href="#/fig-exp-haz" class="quarto-xref">Figure&nbsp;3</a> draws this hazard for <span class="math inline">\({\lambda}= 0.5\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>hazard_pieces <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb7-2"><a aria-label="2"></a>  <span class="sc">~</span><span class="st">`</span><span class="at">Time (t)</span><span class="st">`</span>, <span class="sc">~</span>end, <span class="sc">~</span>Hazard,</span>
+<span id="cb7-3"><a aria-label="3"></a>  <span class="sc">-</span><span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">0</span>,</span>
+<span id="cb7-4"><a aria-label="4"></a>  <span class="dv">0</span>, <span class="dv">6</span>, <span class="fl">0.5</span></span>
+<span id="cb7-5"><a aria-label="5"></a>)</span>
+<span id="cb7-6"><a aria-label="6"></a>hazard_dots <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb7-7"><a aria-label="7"></a>  <span class="sc">~</span><span class="st">`</span><span class="at">Time (t)</span><span class="st">`</span>, <span class="sc">~</span>Hazard, <span class="sc">~</span>fill,</span>
+<span id="cb7-8"><a aria-label="8"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="st">"white"</span>,</span>
+<span id="cb7-9"><a aria-label="9"></a>  <span class="dv">0</span>, <span class="fl">0.5</span>, <span class="st">"black"</span></span>
+<span id="cb7-10"><a aria-label="10"></a>)</span>
+<span id="cb7-11"><a aria-label="11"></a>hazard_pieces <span class="sc">|&gt;</span></span>
+<span id="cb7-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb7-14"><a aria-label="14"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">Time (t)</span><span class="st">`</span>,</span>
+<span id="cb7-15"><a aria-label="15"></a>    <span class="at">y =</span> Hazard</span>
+<span id="cb7-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb7-18"><a aria-label="18"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb7-19"><a aria-label="19"></a>      <span class="at">xend =</span> end,</span>
+<span id="cb7-20"><a aria-label="20"></a>      <span class="at">yend =</span> Hazard</span>
+<span id="cb7-21"><a aria-label="21"></a>    )</span>
+<span id="cb7-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb7-24"><a aria-label="24"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">fill =</span> fill),</span>
+<span id="cb7-25"><a aria-label="25"></a>    <span class="at">data =</span> hazard_dots,</span>
+<span id="cb7-26"><a aria-label="26"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
+<span id="cb7-27"><a aria-label="27"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb7-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_identity</span>() <span class="sc">+</span></span>
+<span id="cb7-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-exp-haz" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exp-haz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: <a href="#/def-hazard">Hazard function</a> of an <a href="random-variables.html#def-exponential">exponential distribution</a> with <span class="math inline">\({\lambda}= 0.5\)</span>. The value jumps from <span class="math inline">\(0\)</span> to <span class="math inline">\(0.5\)</span> at time <span class="math inline">\(0\)</span>, where the filled dot marks the value at that time.
+</figcaption><div aria-describedby="fig-exp-haz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="survival-hazard_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;3: Hazard function of an exponential distribution with {\lambda}= 0.5. The value jumps from 0 to 0.5 at time 0, where the filled dot marks the value at that time."><img data-src="survival-hazard_files/figure-html/unnamed-chunk-8-1.png" alt="Graph of the hazard against time from -2 to 6. The hazard is a flat line at 0 before time 0, with an open dot at its end, and a flat line at 0.5 from time 0 on, with a filled dot at its start." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section id="cumulative-hazard-functions" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Cumulative hazard functions</h2>
@@ -774,26 +869,26 @@ Figure&nbsp;1: <a href="#/def-surv-fn">Survival function</a> of the age at death
 &amp;&amp; \text{(simplify)}
 \end{aligned}
 \]</span></span></p>
-<p>and <span class="math inline">\({\mathbb{H}}(t) = 0\)</span> for <span class="math inline">\(t &lt; 0\)</span>. <a href="#/fig-exp-cumhaz" class="quarto-xref">Figure&nbsp;2</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph" class="cross-site-xref">graphs</a> this function for <span class="math inline">\({\lambda}= 0.5\)</span>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>rate <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
-<span id="cb6-2"><a aria-label="2"></a>time <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">6</span>, <span class="at">by =</span> <span class="fl">0.02</span>)</span>
-<span id="cb6-3"><a aria-label="3"></a>cumhaz <span class="ot">&lt;-</span> rate <span class="sc">*</span> <span class="fu">pmax</span>(time, <span class="dv">0</span>)</span>
-<span id="cb6-4"><a aria-label="4"></a><span class="fu">attr</span>(time, <span class="st">"label"</span>) <span class="ot">&lt;-</span> <span class="st">"Time, t"</span></span>
-<span id="cb6-5"><a aria-label="5"></a><span class="fu">attr</span>(cumhaz, <span class="st">"label"</span>) <span class="ot">&lt;-</span> <span class="st">"Cumulative hazard, H(t)"</span></span>
-<span id="cb6-6"><a aria-label="6"></a>cumhaz_data <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(time, cumhaz)</span>
-<span id="cb6-7"><a aria-label="7"></a>cumhaz_data <span class="sc">|&gt;</span></span>
-<span id="cb6-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb6-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> cumhaz) <span class="sc">+</span></span>
-<span id="cb6-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb6-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>and <span class="math inline">\({\mathbb{H}}(t) = 0\)</span> for <span class="math inline">\(t &lt; 0\)</span>. <a href="#/fig-exp-cumhaz" class="quarto-xref">Figure&nbsp;4</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph" class="cross-site-xref">graphs</a> this function for <span class="math inline">\({\lambda}= 0.5\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>rate <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
+<span id="cb8-2"><a aria-label="2"></a>time <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">6</span>, <span class="at">by =</span> <span class="fl">0.02</span>)</span>
+<span id="cb8-3"><a aria-label="3"></a>cumhaz <span class="ot">&lt;-</span> rate <span class="sc">*</span> <span class="fu">pmax</span>(time, <span class="dv">0</span>)</span>
+<span id="cb8-4"><a aria-label="4"></a><span class="fu">attr</span>(time, <span class="st">"label"</span>) <span class="ot">&lt;-</span> <span class="st">"Time, t"</span></span>
+<span id="cb8-5"><a aria-label="5"></a><span class="fu">attr</span>(cumhaz, <span class="st">"label"</span>) <span class="ot">&lt;-</span> <span class="st">"Cumulative hazard, H(t)"</span></span>
+<span id="cb8-6"><a aria-label="6"></a>cumhaz_data <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(time, cumhaz)</span>
+<span id="cb8-7"><a aria-label="7"></a>cumhaz_data <span class="sc">|&gt;</span></span>
+<span id="cb8-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb8-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> cumhaz) <span class="sc">+</span></span>
+<span id="cb8-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb8-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-exp-cumhaz" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exp-cumhaz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: <a href="#/def-cuhaz">Cumulative hazard function</a> of an <a href="./random-variables.html#def-exponential">exponential distribution</a> with <span class="math inline">\({\lambda}= 0.5\)</span>. The function is <span class="math inline">\(0\)</span> until time <span class="math inline">\(0\)</span> and then increases at a constant <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> of <span class="math inline">\(0.5\)</span>.
+Figure&nbsp;4: <a href="#/def-cuhaz">Cumulative hazard function</a> of an <a href="./random-variables.html#def-exponential">exponential distribution</a> with <span class="math inline">\({\lambda}= 0.5\)</span>. The function is <span class="math inline">\(0\)</span> until time <span class="math inline">\(0\)</span> and then increases at a constant <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> of <span class="math inline">\(0.5\)</span>.
 </figcaption><div aria-describedby="fig-exp-cumhaz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="survival-hazard_files/figure-html/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: Cumulative hazard function of an exponential distribution with {\lambda}= 0.5. The function is 0 until time 0 and then increases at a constant slope of 0.5."><img data-src="survival-hazard_files/figure-html/unnamed-chunk-7-1.png" alt="Line graph of the cumulative hazard against time from -2 to 6. The line is flat at 0 until time 0, then rises in a straight line to 3 at time 6." width="672"></a></p>
+<figure><p><a href="survival-hazard_files/figure-html/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4: Cumulative hazard function of an exponential distribution with {\lambda}= 0.5. The function is 0 until time 0 and then increases at a constant slope of 0.5."><img data-src="survival-hazard_files/figure-html/unnamed-chunk-9-1.png" alt="Line graph of the cumulative hazard against time from -2 to 6. The line is flat at 0 until time 0, then rises in a straight line to 3 at time 6." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -850,28 +945,30 @@ Figure&nbsp;2: <a href="#/def-cuhaz">Cumulative hazard function</a> of an <a hre
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="cor-surv-int-haz" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 3 (Survival function from the cumulative hazard)</strong></span> If <span class="math inline">\(T\)</span> is a continuous random variable whose density <span class="math inline">\(f\)</span> is continuous at all but finitely many points, then for every <span class="math inline">\(t\)</span> with <span class="math inline">\(\mathbb{S}(t) &gt; 0\)</span>:</p>
-<p><span id="eqn-a5b0d825" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}}(t) = -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}\]</span></span></p>
-<p>and therefore:</p>
-<p><span id="eq-surv-int-haz"><span class="math display">\[\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}} \tag{3}\]</span></span></p>
+<p><span class="theorem-title"><strong>Corollary 3 (The survival function is the exponential of minus the cumulative hazard)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: T is a time, and t and u are values of it, as in the definition of the survival function -->
+<p>Let <span class="math inline">\(T\)</span> be a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> whose <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> all but <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a> values, and let <span class="math inline">\(t\)</span> be a value at which its <a href="#/def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}\)</span> is positive. The <a href="#/def-cuhaz">cumulative hazard</a> at <span class="math inline">\(t\)</span> is minus the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the survival function:</p>
+<p><span id="eq-cuhaz-log-surv"><span class="math display">\[{\mathbb{H}}(t) = -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}} \tag{12}\]</span></span></p>
+<p>The survival function at <span class="math inline">\(t\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of minus the cumulative hazard:</p>
+<p><span id="eq-surv-int-haz"><span class="math display">\[\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}} \tag{13}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Since <span class="math inline">\(\mathbb{S}(t) = 1 - F(t)\)</span> (<a href="#/thm-survival-expressions-1" class="quarto-xref">Theorem&nbsp;1</a>) and <span class="math inline">\(F\)</span> has derivative <span class="math inline">\(f\)</span> wherever <span class="math inline">\(f\)</span> is continuous (<a href="cumulative-distributions.html#thm-cdf-derivative-is-density">Theorem: The derivative of the CDF is the density where the density is continuous</a>), <span class="math inline">\(\mathbb{S}\)</span> has derivative <span class="math inline">\(-f\)</span> at those points. At each such <span class="math inline">\(u\)</span> with <span class="math inline">\(\mathbb{S}(u) &gt; 0\)</span>:</p>
-<p><span id="eqn-6b5d9cc3" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span><a href="#/thm-survival-expressions-1" class="quarto-xref">Theorem&nbsp;1</a> gives the <a href="#/def-surv-fn">survival function</a> as <span class="math inline">\(1 - \mathbb{F}\)</span>, where <span class="math inline">\(\mathbb{F}\)</span> is the <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(T\)</span>, and <a href="cumulative-distributions.html#thm-cdf-derivative-is-density">Theorem: The derivative of the CDF is the density where the density is continuous</a> gives <span class="math inline">\(\mathbb{F}\)</span> the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(\mathbb{f}\)</span> wherever <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>. So <span class="math inline">\(\mathbb{S}\)</span> has derivative <span class="math inline">\(-\mathbb{f}\)</span> wherever <span class="math inline">\(\mathbb{f}\)</span> is continuous. At each such <span class="math inline">\(u\)</span> with <span class="math inline">\(\mathbb{S}(u) &gt; 0\)</span>:</p>
+<p><span id="eq-prf-surv-int-haz-derivative"><span class="math display">\[
 \begin{aligned}
 \frac{d}{du}\mathopen{}\left(-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}\right)\mathclose{}
 &amp;= -\frac{1}{\mathbb{S}(u)} \cdot\frac{d}{du}\mathbb{S}(u)
 &amp;&amp; \text{(chain rule)} \\
-&amp;= -\frac{1}{\mathbb{S}(u)} \cdot\mathopen{}\left(-f(u)\right)\mathclose{}
-&amp;&amp; \text{(} \mathbb{S}' = -f \text{)} \\
-&amp;= \frac{f(u)}{\mathbb{S}(u)}
+&amp;= -\frac{1}{\mathbb{S}(u)} \cdot\mathopen{}\left(-\mathbb{f}(u)\right)\mathclose{}
+&amp;&amp; \text{(} \mathbb{S}' = -\mathbb{f}\text{)} \\
+&amp;= \frac{\mathbb{f}(u)}{\mathbb{S}(u)}
 &amp;&amp; \text{(simplify)} \\
 &amp;= {\mathbb{h}}(u)
 &amp;&amp; \text{(hazard equals density over survival)}
 \end{aligned}
-\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p>The function <span class="math inline">\(-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}\)</span> is continuous, because <span class="math inline">\(\mathbb{S}\)</span> is continuous for a continuous <span class="math inline">\(T\)</span>, and it has derivative <span class="math inline">\({\mathbb{h}}(u)\)</span> at all but finitely many points, so it is an antiderivative of <span class="math inline">\({\mathbb{h}}\)</span> for the fundamental theorem of calculus. As <span class="math inline">\(u \to -\infty\)</span>, <span class="math inline">\(\mathbb{S}(u) \to 1\)</span>, so <span class="math inline">\(-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}} \to 0\)</span>. Therefore:</p>
-<p><span id="eqn-17dff939" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-prf-surv-int-haz-integral"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}}(t)
 &amp;\stackrel{\text{def}}{=}\int_{u=-\infty}^{t} {\mathbb{h}}(u)\,du
@@ -883,8 +980,8 @@ Figure&nbsp;2: <a href="#/def-cuhaz">Cumulative hazard function</a> of an <a hre
 &amp;= -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}
 &amp;&amp; \text{(simplify)}
 \end{aligned}
-\]</span></span></p>
-<p>Exponentiating both sides of <span class="math inline">\(-{\mathbb{H}}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}\)</span> gives <a href="#/eq-surv-int-haz" class="quarto-xref">Equation&nbsp;3</a>.</p>
+\tag{15}\]</span></span></p>
+<p>Exponentiating both sides of <span class="math inline">\(-{\mathbb{H}}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}\)</span> gives <a href="#/eq-surv-int-haz" class="quarto-xref">Equation&nbsp;13</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-surv-int-haz" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Recovering the exponential survival function from its cumulative hazard)</strong></span> Continuing <a href="#/exm-exp-cumhaz" class="quarto-xref">Example&nbsp;6</a>, for <span class="math inline">\(t \ge 0\)</span>:</p>
@@ -915,19 +1012,19 @@ Table&nbsp;1: Probability distribution functions of a continuous random variable
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><a href="./random-variables.html#def-pdf">Probability density function (PDF)</a></td>
-<td><span class="math inline">\(f(t), \mathbb{p}(t)\)</span></td>
+<td><span class="math inline">\(\mathbb{f}(t), \mathbb{p}(t)\)</span></td>
 <td>
-<span class="math inline">\(f \ge 0\)</span> with <span class="math inline">\(\int_a^b f(u)\,du = \Pr(a \le T \le b)\)</span>
+<span class="math inline">\(\mathbb{f}\ge 0\)</span> with <span class="math inline">\(\int_a^b \mathbb{f}(u)\,du = {\Pr\mathopen{}\left(T \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}}\)</span>
 </td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="./cumulative-distributions.html#def-cdf">Cumulative distribution function (CDF)</a></td>
-<td><span class="math inline">\(F(t)\)</span></td>
+<td><span class="math inline">\({\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}\)</span></td>
 <td><span class="math inline">\(\Pr(T\leq t)\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="#/def-surv-fn">Survival function</a></td>
-<td><span class="math inline">\(\mathbb{S}(t), \bar{F}(t)\)</span></td>
+<td><span class="math inline">\(\mathbb{S}(t), \bar{\mathbb{F}}(t)\)</span></td>
 <td><span class="math inline">\(\Pr(T &gt; t)\)</span></td>
 </tr>
 <tr class="even">
@@ -962,8 +1059,9 @@ Table&nbsp;1: Probability distribution functions of a continuous random variable
 <li><a href="#/cor-surv-int-haz" class="quarto-xref">Corollary&nbsp;3</a></li>
 </ul>
 <p>Each arrow in the following diagram converts one function into the next:</p>
-<p><span id="eqn-0fc4b25f" class="equation-anchor-auto"><span class="math display">\[
-f(t)
+<!-- check-literal-math-letters: ignore-file: t and u are times, as in the definition of the survival function -->
+<p><span id="eq-survival-conversions-left"><span class="math display">\[
+\mathbb{f}(t)
 \xleftarrow[\mathbb{S}(t){\mathbb{h}}(t)]{-\mathbb{S}'(t)}
 \mathbb{S}(t)
 \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}}}
@@ -972,10 +1070,10 @@ f(t)
 {\mathbb{h}}(t)
 \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{\eta(t)\right\}\mathclose{}}}
 \eta(t)
-\]</span></span></p>
-<p><span id="eqn-9ab8b0f1" class="equation-anchor-auto"><span class="math display">\[
-f(t)
-\xrightarrow[\int_{u=t}^\infty f(u)\,du]{f(t)/{\mathbb{h}}(t)}
+\tag{16}\]</span></span></p>
+<p><span id="eq-survival-conversions-right"><span class="math display">\[
+\mathbb{f}(t)
+\xrightarrow[\int_{u=t}^\infty \mathbb{f}(u)\,du]{\mathbb{f}(t)/{\mathbb{h}}(t)}
 \mathbb{S}(t)
 \xrightarrow[-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}]{}
 {\mathbb{H}}(t)
@@ -983,7 +1081,7 @@ f(t)
 {\mathbb{h}}(t)
 \xrightarrow[{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}}]{}
 \eta(t)
-\]</span></span></p>
+\tag{17}\]</span></span></p>
 </div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">

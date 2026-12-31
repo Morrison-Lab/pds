@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 05:34:18 (PST)
+Last modified: 2026-12-31 06:09:41 (PST)
 
 > **NOTE:**
 >
@@ -1061,36 +1061,41 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Theorem 14 (Weibull density and hazard)** If $T$ has the Weibull distribution with shape $\alpha$ and rate ${\lambda}$, then for $t > 0$:
+> **Theorem 14 (The Weibull hazard is a multiple of a power of time)**
+>
+> Let $T$ have the [Weibull distribution](#def-weibull) with shape $\alpha$ and rate ${\lambda}$. At every time $t > 0$, the [hazard](survival-hazard.llms.md#def-hazard) of $T$ is $\alpha{\lambda}$ times the [power](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-real-power) $t^{\alpha-1}$, and the [density](random-variables.llms.md#def-pdf) of $T$ is the hazard times the [survival function](survival-hazard.llms.md#def-surv-fn):
 >
 > $$\begin{aligned}
-> f(t) &= \alpha{\lambda}t^{\alpha-1}\text{e}^{-{\lambda}t^\alpha}\\
-> \mathbb{h}(t) &= \alpha{\lambda}t^{\alpha-1}
-> \end{aligned}$$
+> \mathbb{f}(t) &= \alpha{\lambda}t^{\alpha-1}\text{e}^{-{\lambda}t^\alpha} \\
+> {\mathbb{h}}(t) &= \alpha{\lambda}t^{\alpha-1}
+> \end{aligned}
+> \tag{14}$$
 
 > **NOTE:**
 >
-> *Proof*. The CDF of $T$ is $F(t) = 1 - \mathbb{S}(t)$ ([survival function and CDF](survival-hazard.llms.md#thm-survival-expressions-1)), which is $0$ for $t < 0$ and $1 - \text{e}^{-{\lambda}t^\alpha}$ for $t \ge 0$. This $F$ is continuous everywhere, with a continuous derivative everywhere except possibly $t = 0$, so
+> *Proof*. [Theorem: The survival function is one minus the CDF](survival-hazard.llms.md#thm-survival-expressions-1) gives the [CDF](cumulative-distributions.llms.md#def-cdf) of $T$ as ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 1 - \mathbb{S}(t)$, which is $0$ for $t < 0$ and $1 - \text{e}^{-{\lambda}t^\alpha}$ for $t \ge 0$. This $\mathbb{F}$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) everywhere, with a continuous derivative everywhere except possibly $t = 0$, so [its derivative is a density](cumulative-distributions.llms.md#thm-cdf-derivative-density) of $T$:
 >
 > $$\begin{aligned}
-> f &= F' \\
+> \mathbb{f}&= \mathbb{F}' \\
 > &= -\mathbb{S}'
-> \end{aligned}$$
+> \end{aligned}
+> \tag{15}$$
 >
-> is a density of $T$ ([a piecewise-smooth CDF has its derivative as a density](cumulative-distributions.llms.md#thm-cdf-derivative-density)). This density is continuous at every $t > 0$, so there the hazard is $f(t)/\mathbb{S}(t)$ ([hazard equals density over survival](survival-hazard.llms.md#thm-hazard-dens-surv)):
+> The [density function](random-variables.llms.md#def-pdf) $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) every $t > 0$, so [Theorem: The hazard equals the density over the survival function](survival-hazard.llms.md#thm-hazard-dens-surv) gives the [hazard](survival-hazard.llms.md#def-hazard) there:
 >
 > $$\begin{aligned}
-> f(t)
+> \mathbb{f}(t)
 > &= -\frac{d}{dt}\text{e}^{-{\lambda}t^\alpha}
-> && (f = -\mathbb{S}') \\
+> && \text{(} \mathbb{f}= -\mathbb{S}' \text{)} \\
 > &= \alpha{\lambda}t^{\alpha-1}\text{e}^{-{\lambda}t^\alpha}
-> && (\text{chain rule}) \\
-> \mathbb{h}(t)
+> && \text{(chain rule)} \\
+> {\mathbb{h}}(t)
 > &= \frac{\alpha{\lambda}t^{\alpha-1}\text{e}^{-{\lambda}t^\alpha}}{\text{e}^{-{\lambda}t^\alpha}}
-> && (\text{hazard is density over survival}) \\
+> && \text{(hazard is density over survival)} \\
 > &= \alpha{\lambda}t^{\alpha-1}
-> && (\text{cancel})
-> \end{aligned}$$
+> && \text{(cancel)}
+> \end{aligned}
+> \tag{16}$$
 
 > **NOTE:**
 >
@@ -1116,23 +1121,28 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Corollary 4 (The Weibull with shape 1 is the exponential)** If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha= 1$ and rate ${\lambda}$, then $T$ has the [exponential distribution](random-variables.llms.md#def-exponential) with rate ${\lambda}$.
+> **Corollary 4 (The Weibull with shape 1 is the exponential)**
+>
+> If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha= 1$ and rate ${\lambda}$, then $T$ has the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}$, whose [density](random-variables.llms.md#def-pdf) at $t \ge 0$ is:
+>
+> $$\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{17}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 14](#thm-weibull) with $\alpha= 1$, for $t > 0$:
+> *Proof*. [Theorem 14](#thm-weibull) with $\alpha= 1$ gives the [density](random-variables.llms.md#def-pdf) $\mathbb{f}$ of $T$ at every $t > 0$:
 >
 > $$\begin{aligned}
-> f(t)
+> \mathbb{f}(t)
 > &= \alpha{\lambda}t^{\alpha-1}\text{e}^{-{\lambda}t^\alpha}
 > && (\text{Weibull density}) \\
 > &= 1 \cdot {\lambda}t^{0}\text{e}^{-{\lambda}t^1}
 > && (\text{substitute } \alpha= 1) \\
 > &= {\lambda}\text{e}^{-{\lambda}t}
 > && (t^0 = 1 \text{ and } t^1 = t)
-> \end{aligned}$$
+> \end{aligned}
+> \tag{18}$$
 >
-> and $f(t) = 0$ for $t < 0$, since $T$ is non-negative. This density matches the exponential density at every $t \ne 0$. Changing a density at the single point $t = 0$ does not change its integral over any set, so $T$ has the exponential distribution with rate ${\lambda}$.
+> For $t < 0$, the density is $\mathbb{f}(t) = 0$, because $T$ is non-negative. This density matches the exponential density at every $t \ne 0$. Changing a density at the single point $t = 0$ does not change its integral over any set, so $T$ has the exponential distribution with rate ${\lambda}$.
 
 > **NOTE:**
 >
@@ -1189,41 +1199,41 @@ print(plot2)
 > The **mixture** of ${\mathbb{p}_1}, \ldots, {\mathbb{p}_K}$ that uses the numbers $w_1, \ldots, w_K$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [\[8\]](#ref-wikipedia_mixture_distribution):
 >
 > $${\mathbb{p}_{\text{mix}}}(x) \stackrel{\text{def}}{=}\sum_{c=1}^{K} w_c \, {\mathbb{p}_c}(x), \quad x \in \mathbb{R}.
-> \tag{14}$$
+> \tag{19}$$
 
 > **NOTE:**
 >
 > **Definition 11 (Mixture component)** The **components** of a [mixture](#def-mixture) ${\mathbb{p}_{\text{mix}}}$ are the [densities](random-variables.llms.md#def-pdf) that it combines:
 >
 > $$\text{components of } {\mathbb{p}_{\text{mix}}} \stackrel{\text{def}}{=}{\mathopen{}\left\{{\mathbb{p}_1}, \ldots, {\mathbb{p}_K}\right\}\mathclose{}}.
-> \tag{15}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
 > **Definition 12 (Mixing weights)** Let ${\mathbb{p}_{\text{mix}}}$ be the [mixture](#def-mixture) of ${\mathbb{p}_1}, \ldots, {\mathbb{p}_K}$ that uses the numbers $w_1, \ldots, w_K$. The **mixing weights** of ${\mathbb{p}_{\text{mix}}}$ are these numbers, which multiply its [components](#def-mixture-component):
 >
 > $$\text{mixing weights of } {\mathbb{p}_{\text{mix}}} \stackrel{\text{def}}{=}\mathopen{}\left(w_1, \ldots, w_K\right)\mathclose{}.
-> \tag{16}$$
+> \tag{21}$$
 
 > **NOTE:**
 >
 > **Example 18 (The components and the mixing weights of a mixture of two uniform densities)** Let ${\mathbb{p}_1}$ be the [uniform density](random-variables.llms.md#def-uniform) on $\mathopen{}\left[0, 1\right]\mathclose{}$, and let ${\mathbb{p}_2}$ be the uniform density on $\mathopen{}\left[0, 2\right]\mathclose{}$. Consider the [mixture](#def-mixture)
 >
 > $${\mathbb{p}_{\text{mix}}}(x) = \tfrac{1}{4} {\mathbb{p}_1}(x) + \tfrac{3}{4} {\mathbb{p}_2}(x).
-> \tag{17}$$
+> \tag{22}$$
 >
 > Its [components](#def-mixture-component) are ${\mathbb{p}_1}$ and ${\mathbb{p}_2}$, and its [mixing weights](#def-mixing-weights) are $w_1 = 1/4$ and $w_2 = 3/4$. The value of the mixture at $x = 1/2$ is:
 >
 > $$\begin{aligned}
 > {\mathbb{p}_{\text{mix}}}\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}
 > &= \tfrac{1}{4} {\mathbb{p}_1}\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{} + \tfrac{3}{4} {\mathbb{p}_2}\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}
-> && \text{(}\href{#eq-exm-mixing-weights}{\text{Equation~17}}\text{)}
+> && \text{(}\href{#eq-exm-mixing-weights}{\text{Equation~22}}\text{)}
 > \\&= \tfrac{1}{4} \cdot 1 + \tfrac{3}{4} \cdot\tfrac{1}{2}
 > && \text{(uniform densities)}
 > \\&= \tfrac{5}{8}
 > && \text{(add)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{23}$$
 >
 > [Figure 5](#fig-mixing-weights) stacks the two weighted components. The area of each part is its mixing weight.
 >
@@ -1324,7 +1334,7 @@ print(plot2)
 > &= \sum_{c=1}^{K} w_c \, \mu_c
 > && \text{(definition of } \mu_c \text{)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{24}$$
 >
 > The first step is the [expectation of a continuous random variable](expectation.llms.md#cor-expectation-continuous).
 
@@ -1355,7 +1365,7 @@ print(plot2)
 > **Definition 13 (Responsibility of a mixture component)** In the setting of [Theorem 18](#thm-mixture-posterior), the **responsibility** of component $c$ for $x$, a name from machine learning, is the [conditional probability mass](conditional-expectation.llms.md#def-cond-mixed-pmf) of that component given $x$:
 >
 > $$\text{responsibility of } c \text{ for } x \stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(C = c \mid X = x\right)\mathclose{}}.
-> \tag{20}$$
+> \tag{25}$$
 
 > **NOTE:**
 >

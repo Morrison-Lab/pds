@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 05:34:18 (PST)
+Last modified: 2026-12-31 06:09:41 (PST)
 
 # 1 Independent random variables
 
@@ -602,13 +602,15 @@ Last modified: 2026-12-31 05:34:18 (PST)
 
 > **NOTE:**
 >
-> **Theorem 5 (Identically distributed discrete random variables have the same PMF)** Discrete random variables $X_1, \ldots, X_n$ are [identically distributed](#def-ident) if and only if they all have the same [PMF](random-variables.llms.md#def-pmf): for every $i \in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$ and every real number $x$,
+> **Theorem 5 (Identically distributed discrete random variables have the same PMF)**
+>
+> Discrete random variables $X_1, \ldots, X_n$ are [identically distributed](#def-ident) if and only if they all have the same [PMF](random-variables.llms.md#def-pmf): for every $i \in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$ and every real number $x$,
 >
 > $$\mathbb{P}(X_i = x) = \mathbb{P}(X_1 = x)$$
 
 > **NOTE:**
 >
-> *Proof*. Write $F_i(t) \stackrel{\text{def}}{=}\Pr(X_i \le t)$ for the CDF of $X_i$.
+> *Proof*. Let $\mathbb{F}_i$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [CDF](cumulative-distributions.llms.md#def-cdf) of $X_i$, so $\mathbb{F}_i\mathopen{}\left(t\right)\mathclose{} = \Pr(X_i \le t)$ for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$.
 >
 > **Only if: the CDF determines the PMF through its jumps.** Choose an index $i$ and a value $x$ of $X_i$. Every number below $x$ lies in exactly one of the intervals $(-\infty, x - 1]$, $(x - 1, x - \tfrac{1}{2}]$, $(x - \tfrac{1}{2}, x - \tfrac{1}{3}]$, $\ldots$, so the event ${\mathopen{}\left\{X_i < x\right\}\mathclose{}}$ is the disjoint union of the events $B_1 \stackrel{\text{def}}{=}{\mathopen{}\left\{X_i \le x - 1\right\}\mathclose{}}$ and $B_k \stackrel{\text{def}}{=}{\mathopen{}\left\{x - \tfrac{1}{k - 1} < X_i \le x - \tfrac{1}{k}\right\}\mathclose{}}$ for $k \ge 2$, and for each $K$, the events $B_1, \ldots, B_K$ have union ${\mathopen{}\left\{X_i \le x - \tfrac{1}{K}\right\}\mathclose{}}$:
 >
@@ -620,9 +622,10 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > && \text{(definition of an infinite series)} \\
 > &= \lim_{K \to \infty} \Pr(X_i \le x - \tfrac{1}{K})
 > && \text{(finite additivity)} \\
-> &= \lim_{K \to \infty} F_i(x - \tfrac{1}{K})
+> &= \lim_{K \to \infty} \mathbb{F}_i\mathopen{}\left(x - \tfrac{1}{K}\right)\mathclose{}
 > && \text{(definition of the CDF)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{10}$$
 >
 > The event ${\mathopen{}\left\{X_i \le x\right\}\mathclose{}}$ is the disjoint union of ${\mathopen{}\left\{X_i < x\right\}\mathclose{}}$ and ${\mathopen{}\left\{X_i = x\right\}\mathclose{}}$, so:
 >
@@ -630,20 +633,21 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > \mathbb{P}(X_i = x)
 > &= \Pr(X_i \le x) - \Pr(X_i < x)
 > && \text{(finite additivity)} \\
-> &= F_i(x) - \Pr(X_i < x)
+> &= \mathbb{F}_i\mathopen{}\left(x\right)\mathclose{} - \Pr(X_i < x)
 > && \text{(definition of the CDF)} \\
-> &= F_i(x) - \lim_{K \to \infty} F_i(x - \tfrac{1}{K})
-> && \text{(the display above)} \\
-> &= F_1(x) - \lim_{K \to \infty} F_1(x - \tfrac{1}{K})
-> && \text{(} F_i = F_1 \text{)} \\
+> &= \mathbb{F}_i\mathopen{}\left(x\right)\mathclose{} - \lim_{K \to \infty} \mathbb{F}_i\mathopen{}\left(x - \tfrac{1}{K}\right)\mathclose{}
+> && \text{(}\href{#eq-prf-ident-pmf-below}{\text{Equation~10}}\text{)} \\
+> &= \mathbb{F}_1\mathopen{}\left(x\right)\mathclose{} - \lim_{K \to \infty} \mathbb{F}_1\mathopen{}\left(x - \tfrac{1}{K}\right)\mathclose{}
+> && \text{(} \mathbb{F}_i = \mathbb{F}_1 \text{)} \\
 > &= \mathbb{P}(X_1 = x)
 > && \text{(the same two steps, for } X_1 \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{11}$$
 >
 > **If: the PMF determines the CDF through sums.** Let $S$ be the set of values $u$ with $\mathbb{P}(X_1 = u) > 0$. Since the PMFs are equal, $S$ is also the set of $u$ with $\mathbb{P}(X_i = u) > 0$, so $S \subseteq \mathcal{R}(X_i)$ and $S \subseteq \mathcal{R}(X_1)$. For every real $t$, the event ${\mathopen{}\left\{X_i \le t\right\}\mathclose{}}$ is the disjoint union of the events ${\mathopen{}\left\{X_i = u\right\}\mathclose{}}$ over the countably many $u \in \mathcal{R}(X_i)$ with $u \le t$, so:
 >
 > $$\begin{aligned}
-> F_i(t)
+> \mathbb{F}_i\mathopen{}\left(t\right)\mathclose{}
 > &= \sum_{u \in \mathcal{R}(X_i),\, u \le t} \mathbb{P}(X_i = u)
 > && \text{(countable additivity)} \\
 > &= \sum_{u \in S,\, u \le t} \mathbb{P}(X_i = u)
@@ -652,9 +656,10 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > && \text{(the PMFs are equal)} \\
 > &= \sum_{u \in \mathcal{R}(X_1),\, u \le t} \mathbb{P}(X_1 = u)
 > && \text{(restore the terms that are } 0 \text{)} \\
-> &= F_1(t)
+> &= \mathbb{F}_1\mathopen{}\left(t\right)\mathclose{}
 > && \text{(countable additivity)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{12}$$
 
 > **NOTE:**
 >
@@ -688,7 +693,7 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > Together, the two conditions say that, [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) sets of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $A_1, \ldots, A_n$:
 >
 > $${\Pr\mathopen{}\left(X_1 \in A_1, \ldots, X_n \in A_n\right)\mathclose{}} = \prod_{i=1}^n{{\Pr\mathopen{}\left(X_1 \in A_i\right)\mathclose{}}}.
-> \tag{10}$$
+> \tag{13}$$
 
 > **NOTE:**
 >
@@ -709,7 +714,7 @@ Last modified: 2026-12-31 05:34:18 (PST)
 > Let $G$ be the shared [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in [Definition 5](#def-cident). Together, the three conditions say that, [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $y_1, \ldots, y_n$ and all values $x_1, \ldots, x_n$ with ${\Pr\mathopen{}\left(X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}} > 0$:
 >
 > $${{\Pr\mathopen{}\left(Y_1 \le y_1, \ldots, Y_n \le y_n \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}} = \prod_{i=1}^n{G(y_i \mid x_i)}.
-> \tag{11}$$
+> \tag{14}$$
 >
 > When $X_1, \ldots, X_n$ are [continuous](random-variables.llms.md#def-continuous-rv), the equation applies at all values with $\mathbb{p}(X_1=x_1, \ldots, X_n = x_n) > 0$, with its left side computed from [densities](random-variables.llms.md#def-pdf), as in [Definition 5](#def-cident).
 
