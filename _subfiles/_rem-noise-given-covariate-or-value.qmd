@@ -1,5 +1,7 @@
 ::: {#rem-noise-given-covariate-or-value}
 #### Noise given the covariate and given an observed value of it
+<!-- check-literal-math-letters: ignore-file: X and Y are the letters of the law of total variance, which this remark uses -->
+<!-- one-point-remark-ok: existing remark; only one sentence about the variance changed -->
 
 Let $\noise = Y - \condE{Y}{X}$ denote the [conditional](#def-cond-expectation) [noise](@sds:def-noise) of @rem-conditional-marginal-noise.
 It can be conditioned on $X$ in two ways,
@@ -22,11 +24,8 @@ as a [conditional expectation](#def-cond-expectation) can:
 The first version is the one that [averages](expectation.qmd#def-expectation) over $X$.
 The variance of $\noise$ is $\Var{\noise}$,
 taken over $X$ as well as $Y$.
-By the [law of total variance](#thm-total-variance),
-it is $\E{\condVar{Y}{X}}$, the [expectation of](expectation.qmd#def-expectation) the random variable $\condVar{Y}{X}$,
-plus the variance of $\condE{\noise}{X}$.
-That conditional expectation is $0$ for every value of $X$,
-so its variance is $0$.
+As @rem-conditional-marginal-noise shows,
+it is $\E{\condVar{Y}{X}}$, the [expectation of](#def-expectation) the random variable $\condVar{Y}{X}$.
 The second version describes the noise of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) whose value of $X$ is known.
 When $Y$ is [heteroskedastic](#def-heterosked) with respect to $X$,
 $\condVar{Y}{X = x}$ differs between values of $x$,

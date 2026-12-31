@@ -3,8 +3,7 @@
 :::{#exm-lie-auto}
 #### Fuel economy by number of cylinders
 <!-- no-figure: existing example, moved by this PR; its code tabs print the table of values -->
-<!-- check-literal-math-letters: ignore-file -->
-<!-- X, Y, x, y and g are generic here; only a cross-page link changed. -->
+<!-- check-literal-math-letters: ignore-file: X and Y are the number of cylinders and the fuel economy that the example names -->
 
 The Auto data record the number of engine cylinders and the fuel economy
 (miles per gallon) of
@@ -87,8 +86,8 @@ stopifnot(
 )
 ```
 
-The conditional mean $\E{Y \mid X = x}$ is the function $g(x)$ of
-[the conditional expectation function](#def-cond-expectation-function).
+The [conditional mean](#def-cond-expectation) $\condE{Y}{X = x}$ at each $x$
+is a value of [the conditional expectation function](#def-cond-expectation-function).
 Four-cylinder cars average
 `{r} sprintf("%.1f", by_cyl["4", "E(Y | X = x)"])`
 miles per gallon, and eight-cylinder cars average
@@ -97,6 +96,6 @@ Weighting the `{r} nrow(by_cyl)` conditional means by $\P(X = x)$ gives
 `{r} round(lie_rhs, 3)`,
 which equals the overall average miles per gallon,
 `{r} round(lie_lhs, 3)`,
-as @thm-lie states: $\E{\E{Y \mid X}} = \E{Y}$.
+as @eq-lie states.
 
 :::

@@ -11,8 +11,7 @@ $$
 \condVar{Y}{X = x} \eqdef \condE{\devof{Y}{\condE{Y}{X = x}}^2}{X = x}
 $$ {#eq-cond-variance}
 
-Evaluating this [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $x$ at $X$ gives the [random variable](random-variables.qmd#def-random-variable) $\Var{Y \mid X}$,
-just as the [conditional expectation function](#def-cond-expectation-function)
-$\E{Y \mid X}$ comes from $\E{Y \mid X = x}$.
+Evaluating this [function](@mcs:def-function) of $x$ at $X$ gives the [random variable](#def-random-variable) $\condVar{Y}{X}$,
+just as the [conditional expectation function](#def-cond-expectation-function) at $X$ gives $\condE{Y}{X}$.
 
 :::

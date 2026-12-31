@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are the treatment and the outcome of the example it continues -->
+:::{#exm-lie-function}
+#### The mean of a product from its means in two groups
+
+<!-- no-figure: two conditional means and their average -->
+
+In @exm-lie, take the [function](@mcs:def-function) $h(X, Y) = X \cd Y$.
+The product $X \cd Y$ is $Y$ for a treated person and $0$ for an untreated person.
+Its [conditional expectations](#def-cond-expectation-general) are:
+
+$$
+\ba
+\condE{X \cd Y}{X=1} &= 10 \\
+\condE{X \cd Y}{X=0} &= 0
+\ea
+$$ {#eq-exm-lie-function-given}
+
+@cor-lie-function gives the [mean](#def-expectation) of the product:
+
+$$
+\ba
+&\E{X \cd Y}
+\\&= \E{\condE{X \cd Y}{X}}
+&& \text{(@eq-lie-function)}
+\\&= \condE{X \cd Y}{X=1} \cd \pmf{X=1}
+\\&\quad + \condE{X \cd Y}{X=0} \cd \pmf{X=0}
+&& \text{(LOTUS)}
+\\&= 10 \cd 0.5 + 0 \cd 0.5
+&& \text{(substitute)}
+\\&= 5
+&& \text{(multiply and add)}
+\ea
+$$ {#eq-exm-lie-function}
+
+:::

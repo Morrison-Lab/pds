@@ -1,0 +1,53 @@
+<!-- check-literal-math-letters: ignore-file: X is any random variable and Y any random variable or vector here, not a predictor and an outcome, h is any function of them, and S is a set of values of X -->
+:::{#cor-lie-function}
+#### The law of iterated expectations holds for a function of $X$ and $Y$
+
+Let $X$ be a [random variable](#def-random-variable),
+and let $Y$ be a random variable or a [random vector](#def-random-vector).
+Let $X$ and every coordinate of $Y$ be [discrete](#def-discrete-rv) or [continuous](#def-continuous-rv).
+Let $\pf{X=x,\, Y=y}$ be a [density](#def-density-measure) of the [joint distribution](#def-joint-distribution) of $X$ and $Y$
+with respect to a [product measure](@mds:def-product-measure),
+with one factor for $X$ and one for each coordinate of $Y$:
+[counting measure](@mds:def-counting-measure) for a discrete one,
+and [Lebesgue measure](@mds:def-lebesgue-measure) for a continuous one.
+If $Y$ is a random variable, this density is the [joint PMF](#def-joint-pmf), [joint density](#def-joint-pdf), or [joint density-mass function](#def-joint-density-mass).
+Let $h$ be a [measurable function](@mds:def-measurable-function) of $X$ and $Y$,
+where the [mean](#def-expectation) of $\abs{h(X, Y)}$ is less than infinity.
+Then the mean of the [conditional expectation of $h(X, Y)$ given $X$](#def-cond-expectation-general) is the mean of $h(X, Y)$:
+
+$$
+\E{\condE{h(X, Y)}{X}} = \E{h(X, Y)}
+$$ {#eq-lie-function}
+
+:::
+
+::: proof
+
+Let $\measure$ be the factor of the [product measure](@mds:def-product-measure) for $X$,
+and let $\measureb$ be the product of the factors for the coordinates of $Y$.
+Then $\pf{X=x,\, Y=y}$ is a [density with respect to a measure](#def-density-measure), the product $\measure \otimes \measureb$.
+The rest of this [proof](@mcs:def-proof) uses only this [density](#def-density-measure), the two [measures](@mds:def-measure), and the [ranges](#def-range) of $X$ and $Y$.
+So it holds for a [random vector](#def-random-vector) $Y$ as it does for a [random variable](#def-random-variable).
+Let $S$ be the [set](@mcs:def-set) of values $x$ where $\pf{X=x}$ is positive and less than infinity.
+The values outside $S$ add nothing to the [integrals](@mds:def-integral) over $x$,
+as in the [proof](@mcs:def-proof) of @thm-lie.
+By @cor-fubini-joint with $\abs{h}$ in place of $h$,
+$\condE{h(X, Y)}{X=x}$ is defined for [almost every](@mds:def-almost-everywhere) $x$ in $S$.
+@thm-cond-distribution-integral writes it as an integral against the [conditional density](#def-cond-density),
+and @cor-fubini-joint gives the last line:
+
+$$
+\ba
+&\E{\condE{h(X, Y)}{X}}
+\\&= \int_{S} \condE{h(X, Y)}{X=x} \cd \pf{X=x}\, d\measure(x)
+&& \text{(LOTUS)}
+\\&= \int_{S} \paren{\int_{\rangef{Y}} h(x, y) \cd \condp{Y=y}{X=x}\, d\measureb(y)} \cd \pf{X=x}\, d\measure(x)
+&& \text{(expand)}
+\\&= \int_{S} \int_{\rangef{Y}} h(x, y) \cd \pf{X=x,\, Y=y}\, d\measureb(y)\, d\measure(x)
+&& \text{(multiply)}
+\\&= \E{h(X, Y)}
+&& \text{(Fubini)}
+\ea
+$$ {#eq-lie-function-proof}
+
+:::
