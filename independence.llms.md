@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:08:25 (PST)
+Last modified: 2026-12-31 09:44:14 (PST)
 
 # 1 Independent random variables
 
@@ -462,9 +462,14 @@ Last modified: 2026-12-31 09:08:25 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Conditional independence)** Random variables $Y_1, \ldots, Y_n$ are **conditionally independent** [\[4\]](#ref-wikipedia_conditional_independence) given a discrete random variable (or vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ if, for every value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) > 0$ and all sets of real numbers $A_1, \ldots, A_n$, the conditional probability that every $Y_i$ falls in its set is the product of the individual conditional probabilities:
+> **Definition 2 (Conditional independence)**
 >
-> $$\Pr(Y_1 \in A_1, \ldots, Y_n \in A_n \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \prod_{i=1}^n{\Pr(Y_i \in A_i \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$$
+> [Random variables](random-variables.llms.md#def-random-variable) $Y_1, \ldots, Y_n$ are **conditionally independent** given a [discrete random variable](random-variables.llms.md#def-discrete-rv) or a [random vector](random-vectors.llms.md#def-random-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ of discrete random variables if the [conditional probability](probability-basics.llms.md#def-conditional-prob) that every $Y_i$ falls in its [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A_i$ is the product of their separate conditional probabilities [\[4\]](#ref-wikipedia_conditional_independence):
+>
+> $${{\Pr\mathopen{}\left(Y_1 \in A_1, \ldots, Y_n \in A_n \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = \prod_{i=1}^n{{{\Pr\mathopen{}\left(Y_i \in A_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
+> \tag{10}$$
+>
+> [Equation 10](#eq-def-cind) must hold [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) sets $A_1, \ldots, A_n$ of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), and for every value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ that has positive [probability](probability-basics.llms.md#def-probability).
 
 > **NOTE:**
 >
@@ -478,17 +483,18 @@ Last modified: 2026-12-31 09:08:25 (PST)
 >
 > **Example 6 (Two measurements of the same continuous quantity)**
 >
-> Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf) $\mathbb{p}(X = x)$, and suppose that, given $X = x$, the measurements $Y_1$ and $Y_2$ are [independent](#def-indpt), each with density $\mathbb{p}(Y_i = y_i \mid X = x)$. Then $Y_1$ and $Y_2$ are [conditionally independent given a continuous random vector](#def-cind-continuous) $X$:
+> Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf) ${\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}$. Let $Y_1$ and $Y_2$ be two measurements of $X$ that are [independent](#def-indpt) once $X = x$ is given, each with [conditional density](joint-conditional.llms.md#def-cond-pdf) ${{\mathbb{p}\mathopen{}\left(Y_i = y_i \mid X = x\right)\mathclose{}}}$. Then $Y_1$ and $Y_2$ are [conditionally independent given a continuous random vector](#def-cind-continuous) $X$:
 >
 > $$\begin{aligned}
-> \frac{\mathbb{p}(X = x, Y_1 = y_1, Y_2 = y_2)}{\mathbb{p}(X = x)}
-> &= \mathbb{p}(Y_1 = y_1, Y_2 = y_2 \mid X = x)
-> && \text{(definition of a conditional density)} \\
-> &= \mathbb{p}(Y_1 = y_1 \mid X = x) \cdot\mathbb{p}(Y_2 = y_2 \mid X = x)
-> && \text{(independence given } X = x \text{)} \\
-> &= \frac{\mathbb{p}(X = x, Y_1 = y_1)}{\mathbb{p}(X = x)} \cdot\frac{\mathbb{p}(X = x, Y_2 = y_2)}{\mathbb{p}(X = x)}
-> && \text{(definition of a conditional density)}
-> \end{aligned}$$
+> &\frac{{\mathbb{p}\mathopen{}\left(X = x,\, Y_1 = y_1,\, Y_2 = y_2\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}}
+> \\&= {{\mathbb{p}\mathopen{}\left(Y_1 = y_1,\, Y_2 = y_2 \mid X = x\right)\mathclose{}}}
+> && \text{(conditional density)}
+> \\&= {{\mathbb{p}\mathopen{}\left(Y_1 = y_1 \mid X = x\right)\mathclose{}}} \cdot{{\mathbb{p}\mathopen{}\left(Y_2 = y_2 \mid X = x\right)\mathclose{}}}
+> && \text{(independence given } X = x \text{)}
+> \\&= \frac{{\mathbb{p}\mathopen{}\left(X = x,\, Y_1 = y_1\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}} \cdot\frac{{\mathbb{p}\mathopen{}\left(X = x,\, Y_2 = y_2\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}}
+> && \text{(conditional density)}
+> \end{aligned}
+> \tag{11}$$
 
 > **NOTE:**
 >
@@ -519,33 +525,39 @@ Last modified: 2026-12-31 09:08:25 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Two coins, given their total)** Let $Y_1$ and $Y_2$ indicate heads on two fair coin flips, which are independent ([Example 1](#exm-indpt)), and let $X = Y_1 + Y_2$ be the number of heads. Given $X = 1$, which has probability $1/2$, exactly one coin is heads, so:
+> **Example 8 (Two coins, given their total)**
+>
+> Flip two fair coins. Let $Y_1$ be $1$ if the first coin lands heads and $0$ otherwise, and let $Y_2$ be the same for the second coin. They are [independent](#def-indpt), as [Example 1](#exm-indpt) shows. Let $X = Y_1 + Y_2$ be the number of heads. If $X = 1$, then exactly one coin lands heads, and the [probability](probability-basics.llms.md#def-probability) of $X = 1$ is $1/2$.
+>
+> Two heads are impossible given $X = 1$:
 >
 > $$\begin{aligned}
-> \Pr(Y_1 = 1, Y_2 = 1 \mid X = 1)
-> &= \frac{\Pr(Y_1 = 1, Y_2 = 1, X = 1)}{\Pr(X = 1)}
-> && \text{(definition of conditional probability)} \\
-> &= \frac{0}{1/2}
-> && \text{(two heads make } X = 2 \text{, not } 1 \text{)} \\
-> &= 0
+> &{{\Pr\mathopen{}\left(Y_1 = 1, Y_2 = 1 \mid X = 1\right)\mathclose{}}}
+> \\&= \frac{\Pr(Y_1 = 1, Y_2 = 1, X = 1)}{\Pr(X = 1)}
+> && \text{(conditional probability)}
+> \\&= \frac{0}{1/2}
+> && \text{(two heads make } X = 2 \text{)}
+> \\&= 0
 > && \text{(divide)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{12}$$
 >
-> but
+> The first coin alone lands heads half of the time given $X = 1$:
 >
 > $$\begin{aligned}
-> \Pr(Y_1 = 1 \mid X = 1)
-> &= \frac{\Pr(Y_1 = 1, X = 1)}{\Pr(X = 1)}
-> && \text{(definition of conditional probability)} \\
-> &= \frac{\Pr(Y_1 = 1, Y_2 = 0)}{\Pr(X = 1)}
-> && \text{(} Y_1 = 1 \text{ and } X = 1 \text{ means } Y_2 = 0 \text{)} \\
-> &= \frac{1/4}{1/2}
-> && \text{(substitute)} \\
-> &= \tfrac{1}{2}
+> &{{\Pr\mathopen{}\left(Y_1 = 1 \mid X = 1\right)\mathclose{}}}
+> \\&= \frac{\Pr(Y_1 = 1, X = 1)}{\Pr(X = 1)}
+> && \text{(conditional probability)}
+> \\&= \frac{\Pr(Y_1 = 1, Y_2 = 0)}{\Pr(X = 1)}
+> && \text{(one head, so } Y_2 = 0 \text{)}
+> \\&= \frac{1/4}{1/2}
+> && \text{(substitute)}
+> \\&= \tfrac{1}{2}
 > && \text{(divide)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{13}$$
 >
-> and likewise $\Pr(Y_2 = 1 \mid X = 1) = 1/2$, so the product of the conditional probabilities is $1/4 \ne 0$: $Y_1$ and $Y_2$ are independent, but not conditionally independent given $X$.
+> The second coin is the same, so ${{\Pr\mathopen{}\left(Y_2 = 1 \mid X = 1\right)\mathclose{}}} = 1/2$. The product of the two [conditional probabilities](probability-basics.llms.md#def-conditional-prob) is $1/4$, not $0$. Therefore $Y_1$ and $Y_2$ are independent, but not [conditionally independent given](#def-cind) $X$.
 
 > **NOTE:**
 >
@@ -557,36 +569,54 @@ Last modified: 2026-12-31 09:08:25 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (Wet roads, umbrellas, and rain)** Consider Brian Hutchinson’s intuitive illustration of conditional independence [\[5\]](#ref-hutchinson2024data471):
+> **Example 9 (Wet roads, umbrellas, and rain)**
 >
-> Let $w$ denote wet roads, $u$ denote people carrying umbrellas, and $r$ denote rain.
+> Rain explains why wet roads and open umbrellas appear together [\[5\]](#ref-hutchinson2024data471). Look out of a window at one moment, and let three [random variables](random-variables.llms.md#def-random-variable) describe the view:
 >
-> - **Marginally, wet roads and umbrellas are not independent (**$w \not\perp u$). If you look out a window and see people holding open umbrellas, that increases the probability that the pavement outside is wet.
-> - **Conditionally on rain, they are independent (**$w \perp u \mid r$). Once you know with certainty whether it is currently raining, learning whether pedestrians are carrying umbrellas tells you nothing more about the state of the roads:
+> - $W$ is $1$ if the roads are wet and $0$ otherwise.
+> - $U$ is $1$ if people carry open umbrellas and $0$ otherwise.
+> - $R$ is $1$ if it is raining and $0$ otherwise.
 >
-> $$\Pr(w, u \mid r) = \Pr(w \mid r)\,\Pr(u \mid r), \qquad \Pr(w \mid u, r) = \Pr(w \mid r)$$
+> Suppose that rain makes both wet roads and open umbrellas more probable. Suppose also that wet roads and umbrellas are [conditionally independent given](#def-cind) rain, or $W \perp\!\!\!\perp U \mid R$ in symbols:
+>
+> $${{\Pr\mathopen{}\left(W = w, U = u \mid R = r\right)\mathclose{}}} = {{\Pr\mathopen{}\left(W = w \mid R = r\right)\mathclose{}}} \cdot{{\Pr\mathopen{}\left(U = u \mid R = r\right)\mathclose{}}}
+> \tag{14}$$
+>
+> Dividing both sides by ${{\Pr\mathopen{}\left(U = u \mid R = r\right)\mathclose{}}}$, where it is positive, says the same in another way:
+>
+> $${{\Pr\mathopen{}\left(W = w \mid U = u, R = r\right)\mathclose{}}} = {{\Pr\mathopen{}\left(W = w \mid R = r\right)\mathclose{}}}
+> \tag{15}$$
+>
+> Once you know whether it is raining, the umbrellas tell you nothing more about the roads.
+>
+> If you do not know whether it is raining, the umbrellas do tell you something about the roads. Open umbrellas make rain more probable, and so they make wet roads more probable. In this example, $W$ and $U$ are conditionally independent given $R$, but they are not [independent](#def-indpt).
 
 > **NOTE:**
 >
-> **Proposition 2 (Conditional independence when each** $Y_i$ depends only on its own $X_i$) Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= (X_1, \ldots, X_n)$ be a discrete random vector, and let $Y_1, \ldots, Y_n$ be [conditionally independent](#def-cind) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$. Suppose also that each $Y_i$ depends on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ only through $X_i$: for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_n)$ with $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) > 0$ and every set of real numbers $A_i$,
+> **Proposition 2 (Conditional independence when each** $Y_i$ depends only on its own $X_i$)
 >
-> $$\Pr(Y_i \in A_i \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \Pr(Y_i \in A_i \mid X_i = x_i)$$
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= (X_1, \ldots, X_n)$ be a [discrete](random-variables.llms.md#def-discrete-rv) [random vector](random-vectors.llms.md#def-random-vector), and let $Y_1, \ldots, Y_n$ be [conditionally independent](#def-cind) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$. Suppose also that each $Y_i$ depends on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ only through $X_i$:
 >
-> Then, for every such $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and all sets of real numbers $A_1, \ldots, A_n$:
+> $${{\Pr\mathopen{}\left(Y_i \in A_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = {{\Pr\mathopen{}\left(Y_i \in A_i \mid X_i = x_i\right)\mathclose{}}}
+> \tag{16}$$
 >
-> $$\Pr(Y_1 \in A_1, \ldots, Y_n \in A_n \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \prod_{i=1}^n{\Pr(Y_i \in A_i \mid X_i = x_i)}$$
+> for every value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_n)$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ that has positive [probability](probability-basics.llms.md#def-probability) and every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $A_i$. Then, for every such $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and all sets of real numbers $A_1, \ldots, A_n$, the [conditional probability](probability-basics.llms.md#def-conditional-prob) that every $Y_i$ falls in its set $A_i$ is a product whose factor $i$ is conditioned on $X_i$ alone:
+>
+> $${{\Pr\mathopen{}\left(Y_1 \in A_1, \ldots, Y_n \in A_n \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = \prod_{i=1}^n{{{\Pr\mathopen{}\left(Y_i \in A_i \mid X_i = x_i\right)\mathclose{}}}}
+> \tag{17}$$
 
 > **NOTE:**
 >
-> *Proof*. Each conditional probability given $X_i = x_i$ is defined, because $\Pr(X_i = x_i) \ge \Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) > 0$. So:
+> *Proof*. Each [conditional probability](probability-basics.llms.md#def-conditional-prob) given $X_i = x_i$ is defined, because $\Pr(X_i = x_i)$ is at least $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, which is positive. Then:
 >
 > $$\begin{aligned}
-> \Pr(Y_1 \in A_1, \ldots, Y_n \in A_n \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> &= \prod_{i=1}^n{\Pr(Y_i \in A_i \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}
-> && \text{(conditional independence given } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
-> &= \prod_{i=1}^n{\Pr(Y_i \in A_i \mid X_i = x_i)}
-> && \text{(each } Y_i \text{ depends on } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{ only through } X_i \text{)}
-> \end{aligned}$$
+> &{{\Pr\mathopen{}\left(Y_1 \in A_1, \ldots, Y_n \in A_n \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
+> \\&= \prod_{i=1}^n{{{\Pr\mathopen{}\left(Y_i \in A_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
+> && \text{(}\href{#eq-def-cind}{\text{Equation~10}}\text{)}
+> \\&= \prod_{i=1}^n{{{\Pr\mathopen{}\left(Y_i \in A_i \mid X_i = x_i\right)\mathclose{}}}}
+> && \text{(}\href{#eq-cind-own-covariate-given}{\text{Equation~16}}\text{)}
+> \end{aligned}
+> \tag{18}$$
 
 > **NOTE:**
 >
@@ -625,7 +655,7 @@ Last modified: 2026-12-31 09:08:25 (PST)
 > &= \lim_{K \to \infty} \mathbb{F}_i\mathopen{}\left(x - \tfrac{1}{K}\right)\mathclose{}
 > && \text{(definition of the CDF)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{19}$$
 >
 > The event ${\mathopen{}\left\{X_i \le x\right\}\mathclose{}}$ is the disjoint union of ${\mathopen{}\left\{X_i < x\right\}\mathclose{}}$ and ${\mathopen{}\left\{X_i = x\right\}\mathclose{}}$, so:
 >
@@ -636,13 +666,13 @@ Last modified: 2026-12-31 09:08:25 (PST)
 > &= \mathbb{F}_i\mathopen{}\left(x\right)\mathclose{} - \Pr(X_i < x)
 > && \text{(definition of the CDF)} \\
 > &= \mathbb{F}_i\mathopen{}\left(x\right)\mathclose{} - \lim_{K \to \infty} \mathbb{F}_i\mathopen{}\left(x - \tfrac{1}{K}\right)\mathclose{}
-> && \text{(}\href{#eq-prf-ident-pmf-below}{\text{Equation~10}}\text{)} \\
+> && \text{(}\href{#eq-prf-ident-pmf-below}{\text{Equation~19}}\text{)} \\
 > &= \mathbb{F}_1\mathopen{}\left(x\right)\mathclose{} - \lim_{K \to \infty} \mathbb{F}_1\mathopen{}\left(x - \tfrac{1}{K}\right)\mathclose{}
 > && \text{(} \mathbb{F}_i = \mathbb{F}_1 \text{)} \\
 > &= \mathbb{P}(X_1 = x)
 > && \text{(the same two steps, for } X_1 \text{)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{20}$$
 >
 > **If: the PMF determines the CDF through sums.** Let $S$ be the set of values $u$ with $\mathbb{P}(X_1 = u) > 0$. Since the PMFs are equal, $S$ is also the set of $u$ with $\mathbb{P}(X_i = u) > 0$, so $S \subseteq \mathcal{R}(X_i)$ and $S \subseteq \mathcal{R}(X_1)$. For every real $t$, the event ${\mathopen{}\left\{X_i \le t\right\}\mathclose{}}$ is the disjoint union of the events ${\mathopen{}\left\{X_i = u\right\}\mathclose{}}$ over the countably many $u \in \mathcal{R}(X_i)$ with $u \le t$, so:
 >
@@ -659,7 +689,7 @@ Last modified: 2026-12-31 09:08:25 (PST)
 > &= \mathbb{F}_1\mathopen{}\left(t\right)\mathclose{}
 > && \text{(countable additivity)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{21}$$
 
 > **NOTE:**
 >
@@ -671,15 +701,38 @@ Last modified: 2026-12-31 09:08:25 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Conditionally identically distributed)** Random variables $Y_1, \ldots, Y_n$ are **conditionally identically distributed** given random variables $X_1, \ldots, X_n$ if the conditional CDF of each $Y_i$ given $X_i = x$ is one shared function $G(y \mid x)$ of $y$ and $x$: for every $i \in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$, every $y$, and every $x$ with $\Pr(X_i = x) > 0$,
+> **Definition 5 (Conditionally identically distributed)**
 >
-> $$\Pr(Y_i \le y \mid X_i = x) = G(y \mid x)$$
+> [Random variables](random-variables.llms.md#def-random-variable) $Y_1, \ldots, Y_n$ are **conditionally identically distributed** given random variables $X_1, \ldots, X_n$ if one shared [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $G(y \mid x)$ is the [conditional](joint-conditional.llms.md#def-cond-distribution) [CDF](cumulative-distributions.llms.md#def-cdf) of every $Y_i$ given $X_i = x$:
 >
-> When $X_i$ is continuous, the condition applies at every $x$ with $\mathbb{p}(X_i = x) > 0$, with $\Pr(Y_i \le y \mid X_i = x)$ computed from densities: the integral of $\mathbb{p}(X_i = x, Y_i = u) / \mathbb{p}(X_i = x)$ over $u \le y$ (a sum over values $u \le y$ when $Y_i$ is discrete).
+> $${{\Pr\mathopen{}\left(Y_i \le y \mid X_i = x\right)\mathclose{}}} = G(y \mid x)
+> \tag{22}$$
+>
+> [Equation 22](#eq-def-cident) must hold for every $i \in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$, every $y$, and every $x$ with $\Pr(X_i = x) > 0$. When $X_i$ is [continuous](random-variables.llms.md#def-continuous-rv), it must hold at every $x$ with ${\mathbb{p}\mathopen{}\left(X_i = x\right)\mathclose{}} > 0$, and the left side is computed from the [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $Y_i$ given $X_i = x$.
 
 > **NOTE:**
 >
-> **Example 11 (A shared regression model)** Suppose each $Y_i$ is binary, with $\Pr(Y_i = 1 \mid X_i = x) = \pi(x)$ for one function $\pi$ shared by every $i$ (for instance, $\pi(x) = x / (1 + x)$ for a dose $x \ge 0$). Then $Y_1, \ldots, Y_n$ are conditionally identically distributed given $X_1, \ldots, X_n$, with $G(y \mid x) = 1 - \pi(x)$ for $y \in [0, 1)$ (and $0$ for $y < 0$, $1$ for $y \ge 1$). Their marginal distributions can still differ: if participant 1 always receives dose $0$ and participant 2 always receives dose $1$, then $\Pr(Y_1 = 1) = 0$ but $\Pr(Y_2 = 1) = 1/2$.
+> **Example 11 (A shared regression model)**
+>
+> Participant $i$ of a study receives a dose $X_i \in {\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}$ of a drug. Let $Y_i$ be $1$ if the participant responds and $0$ otherwise, where one [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\pi$ gives the [conditional probability](probability-basics.llms.md#def-conditional-prob) of a response for every participant and every dose $x$ that the participant can receive:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(Y_i = 1 \mid X_i = x\right)\mathclose{}}} &= \pi(x) \\
+> \pi(x) &\stackrel{\text{def}}{=}\frac{x}{1 + x}
+> \end{aligned}
+> \tag{23}$$
+>
+> Then $Y_1, \ldots, Y_n$ are [conditionally identically distributed](#def-cident) given $X_1, \ldots, X_n$. Their shared function is:
+>
+> $$G(y \mid x) =
+> \begin{cases}
+> 0 & \text{if } y < 0 \\
+> 1 - \pi(x) & \text{if } y \in [0, 1) \\
+> 1 & \text{if } y \ge 1
+> \end{cases}
+> \tag{24}$$
+>
+> Their [marginal distributions](joint-conditional.llms.md#def-marginal) can still differ. If participant 1 always receives dose $0$ and participant 2 always receives dose $1$, then $\Pr(Y_1 = 1) = 0$ but $\Pr(Y_2 = 1) = 1/2$.
 
 # 5 Independent and identically distributed random variables
 
@@ -693,7 +746,7 @@ Last modified: 2026-12-31 09:08:25 (PST)
 > Together, the two conditions say that, [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) sets of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $A_1, \ldots, A_n$:
 >
 > $${\Pr\mathopen{}\left(X_1 \in A_1, \ldots, X_n \in A_n\right)\mathclose{}} = \prod_{i=1}^n{{\Pr\mathopen{}\left(X_1 \in A_i\right)\mathclose{}}}.
-> \tag{13}$$
+> \tag{25}$$
 
 > **NOTE:**
 >
@@ -705,7 +758,7 @@ Last modified: 2026-12-31 09:08:25 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Conditionally independent and identically distributed)** Random variables $Y_1, \ldots, Y_n$ are **conditionally independent and identically distributed** given $X_1, \ldots, X_n$ (shorthand: “$Y_i \mid X_i\ \operatorname{ciid}$” or just “$Y_i \mid X_i\ \operatorname{iid}$”) if:
+> **Definition 7 (Conditionally independent and identically distributed)** Random variables $Y_1, \ldots, Y_n$ are **conditionally independent and identically distributed** given $X_1, \ldots, X_n$ (shorthand: “$Y_i \mid X_i\ \operatorname{ciid}$” or “$Y_i \mid X_i\ \operatorname{iid}$”) if:
 >
 > - $Y_1, \ldots, Y_n$ are [conditionally independent](#def-cind) given $(X_1, \ldots, X_n)$,
 > - each $Y_i$ depends on $(X_1, \ldots, X_n)$ only through $X_i$, and
@@ -714,13 +767,26 @@ Last modified: 2026-12-31 09:08:25 (PST)
 > Let $G$ be the shared [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in [Definition 5](#def-cident). Together, the three conditions say that, [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $y_1, \ldots, y_n$ and all values $x_1, \ldots, x_n$ with ${\Pr\mathopen{}\left(X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}} > 0$:
 >
 > $${{\Pr\mathopen{}\left(Y_1 \le y_1, \ldots, Y_n \le y_n \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}} = \prod_{i=1}^n{G(y_i \mid x_i)}.
-> \tag{14}$$
+> \tag{26}$$
 >
-> When $X_1, \ldots, X_n$ are [continuous](random-variables.llms.md#def-continuous-rv), the equation applies at all values with $\mathbb{p}(X_1=x_1, \ldots, X_n = x_n) > 0$, with its left side computed from [densities](random-variables.llms.md#def-pdf), as in [Definition 5](#def-cident).
+> When $X_1, \ldots, X_n$ are [continuous](random-variables.llms.md#def-continuous-rv), the equation applies at all values with $\mathbb{p}(X_1=x_1, \ldots, X_n = x_n) > 0$, with its left side computed from the [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $(Y_1, \ldots, Y_n)$ given $X_1=x_1, \ldots, X_n = x_n$.
 
 > **NOTE:**
 >
-> **Example 13 (The usual regression assumption)** In [Example 11](#exm-cident), if the $Y_i$ are also conditionally independent given all the doses, and each $Y_i$ depends on the doses only through its own $X_i$, then $Y_i \mid X_i\ \operatorname{ciid}$, and the joint conditional PMF is $\prod_{i=1}^n{\pi(x_i)^{y_i}\mathopen{}\left(1 - \pi(x_i)\right)\mathclose{}^{1 - y_i}}$: one shared function evaluated at each $(x_i, y_i)$.
+> **Example 13 (The usual regression assumption)**
+>
+> In [Example 11](#exm-cident), suppose also that the responses $Y_1, \ldots, Y_n$ are [conditionally independent given](#def-cind) all the doses, and that each $Y_i$ depends on the doses only through its own dose $X_i$. Then the responses are [conditionally independent and identically distributed](#def-ciid) given the doses. Their [joint](joint-conditional.llms.md#def-joint-pmf) [conditional probability](probability-basics.llms.md#def-conditional-prob) uses one shared [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\pi$ for every participant. For responses $y_i \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}$ and doses that have positive [probability](probability-basics.llms.md#def-probability):
+>
+> $$\begin{aligned}
+> &{{\Pr\mathopen{}\left(Y_1=y_1, \ldots, Y_n = y_n \mid X_1=x_1, \ldots, X_n = x_n\right)\mathclose{}}}
+> \\&= \prod_{i=1}^n{{{\Pr\mathopen{}\left(Y_i = y_i \mid X_i = x_i\right)\mathclose{}}}}
+> && \text{(}\href{#prp-cind-own-covariate}{\text{Proposition~2}}\text{)}
+> \\&= \prod_{i=1}^n{\pi(x_i)^{y_i} \cdot\mathopen{}\left(1 - \pi(x_i)\right)\mathclose{}^{1 - y_i}}
+> && \text{(} y_i \text{ is } 0 \text{ or } 1 \text{)}
+> \end{aligned}
+> \tag{27}$$
+>
+> Here $0^0 = 1$, which matters only for a dose $x_i = 0$, where $\pi(x_i) = 0$.
 
 > **TIP:**
 >
