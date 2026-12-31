@@ -1,41 +1,61 @@
 :::{#thm-precision-zero-cind}
-#### An off-diagonal element of the concentration matrix is zero exactly when two elements are conditionally independent
+#### An off-diagonal entry of the concentration matrix is zero exactly when two entries are conditionally independent
+<!-- check-literal-math-letters: ignore-file: X is any Gaussian vector, S is the variance matrix of two of its entries given the others, and v and c are the entries of S -->
 
-Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$ be a [Gaussian](multivariate-gaussian.qmd#def-mvn) vector with at least two elements ($p \ge 2$),
-and let $i$ and $j$ be two different indices ($i \ne j$).
-The $(i, j)$ element of the [concentration matrix](variance-covariance.qmd#def-precision-matrix) $\concmat(\vX)$ is zero
-[if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $X_i$ and $X_j$ are [conditionally independent given the continuous random vector](independence.qmd#def-cind-continuous) $\vX_{-ij}$,
-that is, $\vX$ without its $i$th and $j$th elements:
+Let $\vX$ be a [Gaussian vector](#def-mvn) with three or more entries.
+Let $X_i$ and $X_j$ be two different entries of $\vX$.
+Let $\vX_{-ij}$ be $\vX$ without its $i$th and $j$th entries.
+The $(i, j)$ entry of the [concentration matrix](#def-precision-matrix) $\concmat(\vX)$ is zero
+[if and only if](@mcs:def-iff) $X_i$ and $X_j$ are [conditionally independent given the continuous random vector](#def-cind-continuous) $\vX_{-ij}$:
 
 $$
 \concmat(\vX)_{ij} = 0
 \iff
-X_i \ind X_j \mid \vX_{-ij}.
+X_i \ind X_j \given \vX_{-ij}.
 $$ {#eq-concentration-zero-cind}
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
 
-By @thm-precision-matrix-entries, the $(i, j)$ element of $\concmat(\vX)$ is the [coprecision](#def-coprecision) of $X_i$ and $X_j$ given $\vX_{-ij} = \vx_{-ij}$.
-Write $v_i$ and $v_j$ for the [conditional variances](variance-covariance.qmd#def-cond-variance) of $X_i$ and $X_j$ given $\vX_{-ij} = \vx_{-ij}$,
-and $c_{ij}$ for their [conditional covariance](variance-covariance.qmd#def-cond-cov).
-By @thm-mvn-conditional, given $\vX_{-ij} = \vx_{-ij}$,
-$\tp{(X_i, X_j)}$ has a bivariate [Gaussian distribution](random-variables.qmd#def-normal) whose [variance matrix](variance-covariance.qmd#def-cov-vec-x) $\matr{S}$ [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
-with diagonal elements $v_i$ and $v_j$ and off-diagonal element $c_{ij}$,
-and $\matr{S}$ does not depend on $\vx_{-ij}$.
-A [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) has a positive [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant),
-so $v_i v_j - c_{ij}^2 > 0$,
-and the coprecision $-c_{ij} / (v_i v_j - c_{ij}^2)$ is zero exactly when $c_{ij} = 0$.
+Given $\vX_{-ij} = \vx_{-ij}$,
+$\tp{(X_i, X_j)}$ has a [bivariate Gaussian distribution](#def-mvn),
+as @thm-mvn-conditional shows.
+Its [variance matrix](#def-cov-vec-x) $\matr{S}$ [is positive definite](@lads:def-positive-definite),
+and is the same for every $\vx_{-ij}$.
+The [diagonal entries](@lads:def-diagonal-entry) $v_i$ and $v_j$ of $\matr{S}$ are the [conditional variances](#def-cond-variance) of $X_i$ and $X_j$,
+and the entry $c$ off the diagonal is their [conditional covariance](#def-cond-cov).
+So @thm-precision-matrix-entries gives the $(i, j)$ entry of the [concentration matrix](#def-precision-matrix):
 
-If $c_{ij} = 0$,
-then $\matr{S}$ is diagonal,
-so by @cor-mvn-uncorrelated-indpt $X_i$ and $X_j$ are [independent](independence.qmd#def-indpt) given $\vX_{-ij} = \vx_{-ij}$,
-for every $\vx_{-ij}$.
-That is, the [conditional density](joint-conditional.qmd#def-cond-pdf) of $\tp{(X_i, X_j)}$ equals the conditional density of $X_i$ times the conditional density of $X_j$, <!-- check-term-links: allow: equality of two density functions, not the matrix equality the term links to -->
-which is the factorization in the definition of [conditional independence](independence.qmd#def-cind-continuous).
-Conversely, if $X_i$ and $X_j$ are [conditionally independent](independence.qmd#def-cind-continuous),
-then they are independent given each $\vX_{-ij} = \vx_{-ij}$,
-so by @cor-mvn-uncorrelated-indpt $c_{ij} = 0$.
+$$
+\concmat(\vX)_{ij} = \frac{-c}{v_i v_j - c^2}
+$$ {#eq-precision-zero-cind-coprecision}
+
+The [denominator](@mds:def-denominator) is the [determinant](@lads:def-determinant) of $\matr{S}$,
+which is positive,
+because $\matr{S}$ is positive definite.
+So $\concmat(\vX)_{ij} = 0$ [exactly when](@mcs:def-iff) $c = 0$.
+
+It is left to show that $c = 0$ exactly when $X_i$ and $X_j$ are [conditionally independent](#def-cind-continuous).
+Choose a value $\vx_{-ij}$.
+Given $\vX_{-ij} = \vx_{-ij}$,
+$X_i$ and $X_j$ are [independent](#def-indpt) exactly when $c = 0$,
+as @cor-mvn-uncorrelated-indpt shows.
+They are independent exactly when their [conditional density](#def-cond-pdf) is a product [for all](@mcs:def-universal-quantifier) [real numbers](@mcs:def-real-numbers) $x_i$ and $x_j$,
+as @thm-indpt-density shows:
+
+$$
+\ba
+&\condp{X_i = x_i,\, X_j = x_j}{\vX_{-ij} = \vx_{-ij}}
+\\&= \condp{X_i = x_i}{\vX_{-ij} = \vx_{-ij}} \cd \condp{X_j = x_j}{\vX_{-ij} = \vx_{-ij}}
+\ea
+$$ {#eq-precision-zero-cind-product}
+
+The number $c$ is the same for every $\vx_{-ij}$.
+So $c = 0$ exactly when @eq-precision-zero-cind-product holds for all $x_i$, $x_j$, and $\vx_{-ij}$.
+The [density](#def-pdf) of $\vX_{-ij}$ is positive at every $\vx_{-ij}$,
+so @def-cind-continuous asks for the same equation.
 
 :::
