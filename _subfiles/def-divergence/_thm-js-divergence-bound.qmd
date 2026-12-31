@@ -8,7 +8,7 @@ $$
 $$ {#eq-js-divergence-bound}
 
 which is $1$ bit with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2.
-Equality holds exactly when no $k$ has both $p_k > 0$ and $q_k > 0$.
+Equality holds [exactly when](@mcs:def-iff) no $k$ has both $p_k > 0$ and $q_k > 0$.
 
 :::
 
@@ -18,7 +18,7 @@ Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vect
 Every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) below runs over the $k$ with $p_k > 0$.
 For each such $k$, $m_k \ge \tfrac{1}{2} p_k$,
 so $\log \paren{p_k / m_k} \le \log 2$,
-with equality exactly when $q_k = 0$.
+with equality [exactly when](@mcs:def-iff) $q_k = 0$.
 By @thm-kl-divergence-discrete,
 
 $$

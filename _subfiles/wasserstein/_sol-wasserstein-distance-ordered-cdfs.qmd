@@ -3,7 +3,7 @@
 <!-- check-literal-math-letters: ignore-file: p and q are any two distributions, x and y are any two numbers, and D is the difference this solution defines -->
 
 Let $\indicp{X \le t}$ [denote](@mcs:def-denotes) the [indicator](@mds:def-indicator-function) that $X \le t$.
-For two numbers $x \le y$, the difference $\indicp{x \le t} - \indicp{y \le t}$ is 1 for $t$ in $[x, y)$
+For two numbers $x \le y$, the [difference](@mds:def-signed-difference) $\indicp{x \le t} - \indicp{y \le t}$ is 1 for $t$ in $[x, y)$
 and 0 elsewhere.
 For $y < x$, it is $-1$ for $t$ in $[y, x)$
 and 0 elsewhere.

@@ -7,7 +7,7 @@ A **[divergence](https://en.wiktionary.org/wiki/divergence)** on $\pmfset{K}$
 [@wikipedia_divergence_statistics]
 is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)
 $\divergence : \pmfset{K} \times \pmfset{K} \to [0, \infty]$
-that is zero exactly when its two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) are the same [PMF](random-variables.qmd#def-pmf):
+that is zero [exactly when](@mcs:def-iff) its two [arguments](@mcs:def-argument) are the same [PMF](#def-pmf):
 [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in $\pmfset{K}$,
 
 $$

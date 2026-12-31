@@ -7,7 +7,7 @@ Let $p$ be the [probability mass function](#def-pmf) of the number of cylinders 
 and let $q$ be the same for a Japanese model.
 @fig-tv-distance-cylinders shows both.
 @thm-tv-distance-half-sum gives the [total variation distance](#def-tv-distance) $\tvdistf{p}{q}$
-as half the [sum](@mds:def-summation) of the differences in height:
+as half the [sum](@mds:def-summation) of the [differences](@mds:def-signed-difference) in height:
 
 ::: {.panel-tabset group="language"}
 

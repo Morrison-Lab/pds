@@ -4,7 +4,7 @@ Let $m$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vect
 For each $k$ with $p_k > 0$,
 $m_k = \tfrac{1}{2} \paren{p_k + q_k} \ge \tfrac{1}{2} p_k$,
 so $p_k / m_k \le 2$,
-with equality exactly when $q_k = 0$.
+with equality [exactly when](@mcs:def-iff) $q_k = 0$.
 The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is increasing,
 so by @thm-kl-divergence-discrete,
 with every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the $k$ with $p_k > 0$,

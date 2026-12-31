@@ -71,6 +71,6 @@ $$
 \ea
 $$ {#eq-renyi-divergence-limit-proof}
 
-The last step is @thm-kl-divergence-discrete.
+The last equality is @thm-kl-divergence-discrete.
 
 :::

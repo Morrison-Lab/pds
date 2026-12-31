@@ -3,10 +3,10 @@
 Let $p$, $q$ and $r$ be in $\pmfset{K}$.
 By @thm-tv-distance-half-sum, $\tvdistf{p}{q} = \tfrac{1}{2} \sumto{k}{K} \abs{p_k - q_k}$,
 which is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
-The three conditions of a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) hold:
+The three [conditions](@mcs:def-predicate) of a [metric](@lads:def-distance-metric) hold:
 
 - **Zero exactly at equality:**
-  a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of nonnegative terms is $0$ exactly when every term is $0$,
+  a [sum](@mds:def-summation) of nonnegative terms is $0$ [exactly when](@mcs:def-iff) every term is $0$,
   so $\tvdistf{p}{q} = 0$ exactly when $p_k = q_k$ for every $k$.
 - **Symmetry:** <!-- check-term-links: allow: a label naming the metric condition in eq-metric-symmetric, not inner-product symmetry -->
   $\abs{p_k - q_k} = \abs{q_k - p_k}$ for every $k$,

@@ -8,5 +8,5 @@ let $\genfnf{p} = p_1 \log p_1 + p_2 \log p_2$, the negative [entropy](#def-entr
 Its [partial derivative](@vcods:def-partial-derivative) with respect to $p_k$ is $\log p_k + 1$.
 Take the two coins of @exm-bregman-divergence-norm-coins.
 
-Calculate the [Bregman divergence](#def-bregman-divergence) $\bregdivf{\genfn}{p}{q}$ from its definition.
+Calculate the [Bregman divergence](#def-bregman-divergence) $\bregdivf{\genfn}{p}{q}$ from its [definition](@mcs:def-definition).
 :::

@@ -5,7 +5,7 @@
 
 The [KL divergence](#def-kl-divergence) is a [divergence](#def-divergence) on $\pmfset{K}$.
 Its values are in $[0, \infty]$,
-and it is zero exactly when $p = q$:
+and it is zero [exactly when](@mcs:def-iff) $p = q$:
 
 - **When $q_k > 0$ whenever $p_k > 0$:**
   @thm-kl-divergence-nonnegative gives $\kldivf{p}{q} \ge 0$,

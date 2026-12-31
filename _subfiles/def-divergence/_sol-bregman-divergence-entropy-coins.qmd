@@ -2,7 +2,7 @@
 
 <!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, and x and y are any two inputs -->
 
-By the definition of the [Bregman divergence](#def-bregman-divergence), we need $\genfn$ and its [gradient](@vcods:def-vector-derivative) at the coins.
+By the [definition](@mcs:def-definition) of the [Bregman divergence](#def-bregman-divergence), we need $\genfn$ and its [gradient](@vcods:def-vector-derivative) at the coins.
 At the two coins, $\genfn$ is:
 
 $$

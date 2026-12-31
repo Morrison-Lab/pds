@@ -7,7 +7,7 @@
 Let $X$, $Y$, $p$, $q$, $F$, and $G$ be as in @thm-wasserstein-distance-cdf.
 Let $F(t) \ge G(t)$ for every $t$.
 
-Show that the [Wasserstein distance](#def-wasserstein-distance) is the difference of the [expectations](#def-expectation),
+Show that the [Wasserstein distance](#def-wasserstein-distance) is the [difference](@mds:def-signed-difference) of the [expectations](#def-expectation),
 $\wassdistf{1}{p}{q} = \E{Y} - \E{X}$.
 
 :::

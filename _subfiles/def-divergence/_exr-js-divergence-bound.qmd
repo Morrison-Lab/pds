@@ -10,6 +10,6 @@ and [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) 
 :::
 
 Show that $\jsdivf{p}{q} \le \log 2$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$ and $q$ in $\pmfset{K}$,
-with equality exactly when no $k$ has both $p_k > 0$ and $q_k > 0$.
+with equality [exactly when](@mcs:def-iff) no $k$ has both $p_k > 0$ and $q_k > 0$.
 
 :::

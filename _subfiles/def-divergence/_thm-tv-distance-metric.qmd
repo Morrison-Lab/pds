@@ -3,7 +3,7 @@
 
 The [total variation distance](#def-tv-distance) $\tvdist$ is a [metric](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-distance-metric) on $\pmfset{K}$:
 [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $p$, $q$ and $r$ in $\pmfset{K}$,
-$\tvdistf{p}{q} = 0$ exactly when $p = q$,
+$\tvdistf{p}{q} = 0$ [exactly when](@mcs:def-iff) $p = q$,
 $\tvdistf{p}{q} = \tvdistf{q}{p}$,
 and
 
@@ -17,7 +17,7 @@ $$ {#eq-tv-distance-triangle}
 
 By @thm-tv-distance-half-sum,
 $\tvdistf{p}{q} = \tfrac{1}{2} \sumto{k}{K} \abs{p_k - q_k}$.
-This [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of nonnegative terms is $0$ exactly when every term is $0$,
+This [sum](@mds:def-summation) of nonnegative terms is $0$ [exactly when](@mcs:def-iff) every term is $0$,
 that is, exactly when $p = q$.
 Each term is unchanged when $p$ and $q$ swap,
 so $\tvdistf{p}{q} = \tvdistf{q}{p}$.

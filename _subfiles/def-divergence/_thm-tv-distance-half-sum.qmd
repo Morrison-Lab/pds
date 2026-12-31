@@ -8,7 +8,7 @@ $$
 \tvdistf{p}{q} = \tfrac{1}{2} \sumto{k}{K} \abs{p_k - q_k}.
 $$ {#eq-tv-distance-half-sum}
 
-The largest difference in @eq-tv-distance is attained by the [event](probability-basics.qmd#def-event) $B = \setbuild{k}{p_k > q_k}$.
+The largest [difference](@mds:def-signed-difference) in @eq-tv-distance is attained by the [event](#def-event) $B = \setbuild{k}{p_k > q_k}$.
 
 :::
 

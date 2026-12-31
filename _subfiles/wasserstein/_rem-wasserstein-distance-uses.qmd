@@ -6,6 +6,6 @@ The [Wasserstein distance](#def-wasserstein-distance) is a [metric](@lads:def-di
 Some generative models are trained to make the Wasserstein distance between their output and the training data small,
 because it still changes when the two distributions share no values
 [@arjovsky2017wasserstein].
-@peyre2019computational cover higher dimensions, other orders, and algorithms.
+@peyre2019computational cover higher dimensions, other orders, and [algorithms](@mcs:def-algorithm).
 
 :::
