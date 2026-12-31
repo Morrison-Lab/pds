@@ -1,0 +1,239 @@
+:::{#exm-histogram-absolutely-continuous}
+#### A histogram is the derivative of an absolutely continuous CDF
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is a random time, s and t are times, and delta is the bound from the definition of absolute continuity. -->
+
+In the Auto data of the [car model](#exm-random-experiment) example,
+each model has an acceleration time:
+the number of seconds that it takes to go from 0 to 60 miles per hour.
+Cut the times from 7 to 25 seconds into nine bins of 2 seconds.
+The code computes the share of models at or below each edge:
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| code-fold: show
+import numpy as np
+import pandas as pd
+
+auto = pd.read_csv("data/auto.csv")
+times = np.sort(auto["acceleration"])
+edges = np.arange(7, 26, 2)
+at_or_below = np.searchsorted(times, edges, side="right")
+edge_shares = at_or_below / times.size
+edge_shares.round(3).tolist()
+```
+
+#### R
+
+```{r}
+#| code-fold: show
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+edges <- seq(7, 25, by = 2)
+bin_share <- stats::ecdf(auto$acceleration)
+edge_shares <- bin_share(edges)
+round(edge_shares, 3)
+```
+
+:::
+
+```{r}
+#| include: false
+# Both languages agree, and the prose and the alt text name these values.
+python_shares <- as.numeric(reticulate::py$edge_shares)
+share_gap <- abs(edge_shares - python_shares)
+models <- nrow(auto)
+at_or_below <- models * edge_shares
+bin_counts <- diff(at_or_below)
+heights <- diff(edge_shares) / 2
+stopifnot(
+  share_gap < 1e-12,
+  edge_shares[1] == 0,
+  edge_shares[10] == 1,
+  which.max(heights) == 5
+)
+tallest <- max(heights)
+steepest <- round(tallest, 3)
+most_models <- max(bin_counts)
+first_three <- sum(bin_counts[1:3])
+up_to14 <- (first_three + bin_counts[4] / 2) / models
+data_up_to14 <- bin_share(14)
+data_text <- sprintf("%.2f", data_up_to14)
+```
+
+Join these shares by [line segments](@mds:def-line-segment),
+with 0 before the first edge and 1 after the last.
+The result is the [CDF](#def-cdf) $\cdf$ of a [random variable](#def-random-variable) $T$.
+
+*The CDF is [absolutely continuous](#def-absolutely-continuous-function).*
+Its steepest segment covers the bin with the most models, `{r} most_models` of the `{r} models`.
+The [slope](@mds:def-slope) of that segment is the share of these models divided by the width of the bin:
+
+$$\rate = \frac{`{r} most_models`}{2 \cd `{r} models`}$$ {#eq-exm-histogram-absolutely-continuous-rate}
+
+This slope is about `{r} steepest`.
+Over the [interval](@mcs:def-interval) from $s$ to a later time $t$, the change is at most $\rate (t - s)$:
+
+$$\cdff{t} - \cdff{s} \le \rate (t - s)$$ {#eq-exm-histogram-absolutely-continuous-bound}
+
+So the choice $\delta = \smallconst / \rate$ of @exm-cdf-absolutely-continuous works here too.
+
+*The [density](#def-pdf) is a histogram.*
+Between two edges,
+the [derivative](@mds:def-derivative) $\cdf'(t)$ is the slope of the segment:
+the share of models in the bin divided by its width of 2 seconds.
+At an edge where the slope changes,
+$\cdf$ has no derivative,
+and the density is 0 there by @eq-cor-cdf-absolutely-continuous.
+@fig-histogram-absolutely-continuous shows $\cdf$ and its derivative.
+
+*A [probability](#def-probability).*
+[The CDF is the integral of its derivative](#thm-lebesgue-ftc).
+Up to 14 seconds, that integral covers three whole bins and half of the fourth:
+
+$$
+\ba
+\Prf{T \le 14}
+&= \int_7^{14} \cdf'(t)\,\diffl t
+&& \text{(area)} \\
+&= \tfrac{`{r} first_three`}{`{r} models`}
++ \tfrac{1}{2} \cd \tfrac{`{r} bin_counts[4]`}{`{r} models`}
+&& \text{(insert)} \\
+&\approx `{r} round(up_to14, 2)`
+&& \text{(add)}
+\ea
+$$ {#eq-exm-histogram-absolutely-continuous-probability}
+
+In the data, the share of models at or below 14 seconds is `{r} data_text`.
+The two numbers differ
+because the segments spread the models of a bin evenly over it.
+
+*The data themselves.*
+Pick one of the models [at random](#def-random-choice).
+The CDF of its acceleration time jumps at each time in the data,
+like the [step](#def-step) in @exm-absolutely-continuous-function.
+So that CDF is not absolutely continuous.
+
+::: {#fig-histogram-absolutely-continuous}
+
+::: {.panel-tabset group="language"}
+
+#### Python
+
+```{python}
+#| label: histogram-absolutely-continuous-py
+#| code-fold: true
+#| code-summary: "Code: plot the CDF and its derivative"
+#| fig-width: 5
+#| fig-height: 4.5
+#| fig-alt: >-
+#|   Two graphs against time from 7 to 25 seconds, one above the other.
+#|   The upper one is a CDF made of nine line segments that rise from 0 to 1,
+#|   with a dot at each edge. The lower one is a histogram with nine bars.
+#|   Its bars rise to a peak of about 0.15 between 15 and 17 seconds,
+#|   where the CDF is steepest, and then fall.
+import matplotlib.pyplot as plt
+
+bin_heights = np.diff(edge_shares) / 2
+fig, (top, bottom) = plt.subplots(
+    2,
+    1,
+    figsize=(5, 4.5),
+    sharex=True,
+    layout="constrained",
+)
+line = top.plot(edges, edge_shares, "o-", color="#0072B2", markersize=4)
+label = top.set_ylabel("CDF, F(t)")
+bars = bottom.bar(
+    edges[:-1],
+    bin_heights,
+    width=2,
+    align="edge",
+    color="#9ECAE1",
+    edgecolor="#0072B2",
+)
+label = bottom.set_ylabel("derivative, F'(t)")
+label = bottom.set_xlabel("acceleration time, t (seconds)")
+plt.show()
+```
+
+#### R
+
+```{r}
+#| label: histogram-absolutely-continuous-r
+#| code-fold: true
+#| code-summary: "Code: plot the CDF and its derivative"
+#| fig-width: 5
+#| fig-height: 4.5
+#| fig-alt: >-
+#|   Two graphs against time from 7 to 25 seconds, one above the other.
+#|   The upper one is a CDF made of nine line segments that rise from 0 to 1,
+#|   with a dot at each edge. The lower one is a histogram with nine bars.
+#|   Its bars rise to a peak of about 0.15 between 15 and 17 seconds,
+#|   where the CDF is steepest, and then fall.
+time_label <- "acceleration time, t (seconds)"
+panel_names <- c("CDF, F(t)", "derivative, F'(t)")
+cdf_points <- tibble::tibble(
+  time = edges,
+  value = edge_shares,
+  panel = panel_names[1]
+)
+bin_shares <- diff(edge_shares)
+left_edges <- head(edges, -1)
+bars <- tibble::tibble(
+  left = left_edges,
+  height = bin_shares / 2,
+  panel = panel_names[2]
+)
+
+ggplot2::ggplot() +
+  ggplot2::geom_rect(
+    data = bars,
+    ggplot2::aes(
+      xmin = left,
+      xmax = left + 2,
+      ymin = 0,
+      ymax = height
+    ),
+    fill = "#9ECAE1",
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_line(
+    data = cdf_points,
+    ggplot2::aes(
+      x = time,
+      y = value
+    ),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_point(
+    data = cdf_points,
+    ggplot2::aes(
+      x = time,
+      y = value
+    ),
+    colour = "#0072B2"
+  ) +
+  ggplot2::facet_wrap(
+    ggplot2::vars(panel),
+    ncol = 1,
+    scales = "free_y",
+    strip.position = "left"
+  ) +
+  ggplot2::xlab(time_label) +
+  ggplot2::ylab(NULL) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(strip.placement = "outside")
+```
+
+:::
+
+The [CDF](#def-cdf) that joins the shares of models at the edges (top),
+and its [derivative](@mds:def-derivative), a histogram of the acceleration times (bottom).
+
+:::
+
+:::
