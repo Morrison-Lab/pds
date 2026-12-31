@@ -9,7 +9,7 @@ and let $\prob$ be their share in the data.
 The [log-odds](#def-log-odds) of a [probability](#def-probability) $t \in (0, 1)$ are $g(t) \eqdef \logf{\frac{t}{1 - t}}$.
 A sample can have a share of $0$ or $1$,
 where the log-odds do not exist.
-Let $g(t) \eqdef 0$ there.
+Let $g(t) \eqdef 0$ for those and every other [real number](@mcs:def-real-numbers) $t$.
 Any other value gives the same [limit in distribution](#def-convergence-in-distribution),
 because the [distribution](#def-distribution) in @eq-delta-method depends on $g$ only through its [derivative](@mds:def-derivative) at $\prob$.
 The calculations in the code use the value $0$.

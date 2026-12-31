@@ -11,7 +11,7 @@ Let $g$ be a [function](@mcs:def-function) from the real numbers to the real num
 that is [differentiable at](@mds:def-differentiable) $\th$ with a nonzero [derivative](@mds:def-derivative) $g'(\th)$.
 Then the scaled change in $g$ [converges in distribution](#def-convergence-in-distribution) to a [Gaussian](#def-normal) random variable,
 whose [variance](#def-variance) is $\varpar$ times the [square](@mds:def-square) of $g'(\th)$
-[@CaseBerg01 {Theorem 5.5.24}; @wikipedia_delta_method]:
+[@CaseBerg01, {Theorem 5.5.24}; @wikipedia_delta_method]:
 
 $$
 \sqrt{n}\,(g(\Rvar_n) - g(\th)) \indist \ndist{0, g'(\th)^2 \, \varpar}
