@@ -1,0 +1,45 @@
+:::{#thm-survival-expressions-1}
+#### Survival function and CDF
+
+For any random variable $T$ with [CDF](cumulative-distributions.qmd#def-cdf) $F(t)$:
+
+$$\surv(t) = 1 - F(t)$$
+
+If $T$ is continuous with [density](random-variables.qmd#def-pdf) $f(t)$, then also:
+
+$$\surv(t) = \int_{u=t}^{\infty} f(u)\,du$$
+
+:::
+
+::: proof
+
+The event $\{T > t\}$ is the complement of the event $\{T \le t\}$,
+so the [complement rule](probability-basics.qmd#cor-p-neg0) gives:
+
+$$
+\ba
+\surv(t)
+&\eqdef \Pr(T > t)
+&& \text{(definition of the survival function)} \\
+&= 1 - \Pr(T \le t)
+&& \text{(complement rule)} \\
+&= 1 - F(t)
+&& \text{(definition of the CDF)}
+\ea
+$$
+
+For continuous $T$, the density integrates to 1 over the real line
+(@thm-density-sums-to-one),
+and $F$ is the integral of the density up to $t$ (@thm-density-vs-CDF), so:
+
+$$
+\ba
+1 - F(t)
+&= \int_{u=-\infty}^{\infty} f(u)\,du - \int_{u=-\infty}^{t} f(u)\,du
+&& \text{(total integral is 1; } F \text{ is the integral of } f \text{)} \\
+&= \int_{u=t}^{\infty} f(u)\,du
+&& \text{(split the first integral at } t \text{ and cancel)}
+\ea
+$$
+
+:::
