@@ -12,6 +12,12 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
+```{r}
+#| include: false
+python_packages <- c("numpy", "scipy", "matplotlib")
+reticulate::py_require(python_packages)
+```
+
 []{#sec-distributions}
 
 {{< include pds/_subfiles/_sec-distributions.qmd >}}
