@@ -6,7 +6,7 @@ Roll a fair die ten times,
 with [independent](#def-indpt) rolls $\Rvar_1, \ldots, \Rvar_{10}$.
 Let $\fnRvar_1$ be the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first five rolls
 and $\fnRvar_2$ the mean of the last five.
-$\fnRvar_1$ is a function of $\Rvar_1, \ldots, \Rvar_5$,
+$\fnRvar_1$ is a [function](@mcs:def-function) of $\Rvar_1, \ldots, \Rvar_5$,
 and $\fnRvar_2$ is a function of $\Rvar_6, \ldots, \Rvar_{10}$.
 The two groups share no roll,
 so $\fnRvar_1 \ind \fnRvar_2$ by @thm-indpt-groups:

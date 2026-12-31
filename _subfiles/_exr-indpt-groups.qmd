@@ -3,7 +3,7 @@
 #### Heads in the first two flips and heads in the last two
 
 Flip four fair coins,
-whose results are [independent](#def-indpt),
+whose flips are [independent](#def-indpt),
 and let $\Rvar_1$, $\Rvar_2$, $\Rvar_3$, and $\Rvar_4$ indicate heads.
 Let $\fnRvar_1 = \Rvar_1 + \Rvar_2$ and $\fnRvar_2 = \Rvar_3 + \Rvar_4$.
 

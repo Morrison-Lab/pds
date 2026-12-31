@@ -28,7 +28,7 @@ $$ {#eq-indpt-groups}
 ::: proof
 
 **Each group is [independent](#def-indpt) on its own.**
-Let $\dsn{\rvset}$ be sets of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), with $\rvset_{\rvidx} = \reals$ for every $\rvidx > \splitidx$.
+Let $\dsn{\rvset}$ be [sets](@mcs:def-set) of [real numbers](@mcs:def-real-numbers), with $\rvset_{\rvidx} = \reals$ for every $\rvidx > \splitidx$.
 Then $\Pr(\Rvar_{\rvidx} \in \rvset_{\rvidx}) = 1$ for every $\rvidx > \splitidx$,
 so @def-indpt gives
 
@@ -70,7 +70,7 @@ $$
 \ea
 $$ {#eq-indpt-groups-joint}
 
-The second step is @thm-indpt-pmf applied to $\Xin$.
+The second equality is @thm-indpt-pmf applied to $\Xin$.
 In the last step, the first $\splitidx$ probabilities do not depend on $(\rvar_{\splitidx+1}, \ldots, \rvar_{\nrvars})$,
 so they come out of the sum over $\tupset_2$.
 
@@ -91,8 +91,8 @@ The same two steps for the second group show that the second factor is $\P(\fnRv
 which proves @eq-indpt-groups.
 
 $\fnRvar_1$ and $\fnRvar_2$ are [discrete](random-variables.qmd#def-discrete-rv),
-because each takes at most one value for each tuple of a countable set.
-So @thm-indpt-pmf applies to the pair $\fnRvar_1$, $\fnRvar_2$,
+because each takes at most one value for each [tuple](@mcs:def-tuple) of a [countable set](@mcs:def-countable-set).
+So @thm-indpt-pmf applies to the [pair](@mcs:def-ordered-pair) $\fnRvar_1$, $\fnRvar_2$,
 and $\fnRvar_1 \ind \fnRvar_2$ by @eq-indpt-groups.
 
 :::

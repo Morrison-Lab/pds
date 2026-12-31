@@ -1,7 +1,7 @@
 ::: {.remark .notes}
 
-We write $X \ind Y$ for "$X$ and $Y$ are independent".
+We write $X \ind Y$ for "$X$ and $Y$ are [independent](#def-indpt)".
 The symbol $\ind$ is essentially $\prod$ upside-down,
-which can remind you of the definition.
+which can remind you of the [definition](@mcs:def-definition).
 
 :::

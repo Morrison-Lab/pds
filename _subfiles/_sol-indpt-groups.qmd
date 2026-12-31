@@ -14,7 +14,7 @@ so $\P(\fnRvar_2 = 2) = 1/4$.
 Together, $\P(\fnRvar_1 = 1)\,\P(\fnRvar_2 = 2) = \tfrac{1}{2} \cd \tfrac{1}{4} = \tfrac{1}{8}$,
 the same as the [joint PMF](joint-conditional.qmd#def-joint-pmf) at $(1, 2)$.
 
-Each of the $2$ results with $\fnRvar_1 = 1$ goes with the $1$ result with $\fnRvar_2 = 2$,
+Each of the $2$ [pairs](@mcs:def-ordered-pair) with $\fnRvar_1 = 1$ goes with the $1$ pair with $\fnRvar_2 = 2$,
 so the count for the event is $2 \cd 1$.
 
 :::
