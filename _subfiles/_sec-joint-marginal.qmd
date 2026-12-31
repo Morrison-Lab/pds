@@ -27,7 +27,8 @@ The resulting distributions $\P(x)$ and $\P(y)$ are the **marginal distributions
 
 #### Joint probabilities and marginalization
 
-Consider an example adapted from Brian Hutchinson's notes [@hutchinson2024data471].
+<!-- no-figure: the table shows the four numbers, and bars for one in a million would not be visible -->
+
 Let $m \in \{0, 1\}$ indicate whether a meteorite hits your house on a given day ($m = 1$),
 and let $d \in \{0, 1\}$ indicate whether you have a good day ($d = 1$).
 In this distribution, 9 out of 10 days are good days ($\P(d=1) = 0.9$),
@@ -68,5 +69,13 @@ $$
 
 Given that you are having a bad day, the probability of a meteorite hit is roughly 1 in 100,000.
 Bad days are common ($\P(d=0) = 0.1$), so having one is very weak evidence that an astronomical rarity occurred.
+
+::: {.callout-note collapse="true"}
+#### Source
+
+[This example](#exm-meteorite) is adapted from the handout on [probability](#def-probability) in @hutchinson2024data471:
+the scenario, the [joint probabilities](#def-joint-pmf) in @tbl-meteorite, and the two [conditional probabilities](#def-conditional-prob).
+The explanations are new.
+:::
 
 :::
