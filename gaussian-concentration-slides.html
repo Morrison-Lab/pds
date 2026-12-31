@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 16:23:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 19:54:04 (PST)</p>
 </section><section id="sec-conditional-precision" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Conditional precision and coprecision</h2>
 
@@ -746,6 +746,163 @@ X_i \perp\!\!\!\perp X_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scr
 \tag{17}\]</span></span></p>
 <p>and the partial correlation of <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_3\)</span> given <span class="math inline">\(X_2\)</span> is <span class="math inline">\(-0 / \sqrt{2 \cdot 2} = 0\)</span>, as <a href="#/thm-precision-zero-cind" class="quarto-xref">Theorem&nbsp;4</a> says for a zero element, although their <a href="covariance.html#def-correlation">correlation</a> is not zero.</p>
 </div>
+</section><section class="slide level2"><div id="exm-partial-correlation-auto" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (The partial correlation of horsepower and fuel economy given weight)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: X_1, X_2 and X_3 are the three elements of the vector on this page -->
+<p>Take the models in <code>data/auto.csv</code>, the data of the <a href="probability-basics.html#exm-random-experiment">car model</a> example. Pick a model <a href="probability-basics.html#def-random-choice">at random</a>. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}\)</span> be a <a href="multivariate-gaussian.html#def-mvn">Gaussian vector</a> with the same <a href="expectation.html#def-expectation">means</a>, <a href="variance-covariance.html#def-variance">variances</a>, and <a href="covariance.html#def-cov">covariances</a> as the model’s horsepower, its fuel economy in miles per gallon, and its weight in thousands of pounds. The code computes the <a href="covariance.html#def-correlation">correlation</a> of <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span>, and then their <a href="#/def-partial-correlation">partial correlation</a> given <span class="math inline">\(X_3\)</span> from <a href="#/eq-thm-partial-correlation-precision-1" class="quarto-xref">Equation&nbsp;14</a>:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">Python</a></li>
+<li><a href="#tabset-1-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-3"><a aria-label="3"></a></span>
+<span id="cb3-4"><a aria-label="4"></a>auto <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)</span>
+<span id="cb3-5"><a aria-label="5"></a>cars <span class="op">=</span> auto[[<span class="st">"horsepower"</span>, <span class="st">"mpg"</span>, <span class="st">"weight"</span>]].astype(<span class="bu">float</span>)</span>
+<span id="cb3-6"><a aria-label="6"></a>cars[<span class="st">"weight"</span>] <span class="op">=</span> cars[<span class="st">"weight"</span>] <span class="op">/</span> <span class="dv">1000</span></span>
+<span id="cb3-7"><a aria-label="7"></a></span>
+<span id="cb3-8"><a aria-label="8"></a>variance_matrix <span class="op">=</span> cars.cov(ddof<span class="op">=</span><span class="dv">0</span>).to_numpy()</span>
+<span id="cb3-9"><a aria-label="9"></a>concentration <span class="op">=</span> np.linalg.inv(variance_matrix)</span>
+<span id="cb3-10"><a aria-label="10"></a></span>
+<span id="cb3-11"><a aria-label="11"></a>correlation <span class="op">=</span> cars[<span class="st">"horsepower"</span>].corr(cars[<span class="st">"mpg"</span>])</span>
+<span id="cb3-12"><a aria-label="12"></a>scale <span class="op">=</span> np.sqrt(concentration[<span class="dv">0</span>, <span class="dv">0</span>] <span class="op">*</span> concentration[<span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb3-13"><a aria-label="13"></a>partial_correlation <span class="op">=</span> <span class="op">-</span>concentration[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">/</span> scale</span>
+<span id="cb3-14"><a aria-label="14"></a><span class="bu">print</span>(<span class="ss">f"correlation: </span><span class="sc">{</span>correlation<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb3-15"><a aria-label="15"></a><span class="co">#&gt; correlation: -0.78</span></span>
+<span id="cb3-16"><a aria-label="16"></a><span class="bu">print</span>(<span class="ss">f"partial correlation given weight: </span><span class="sc">{</span>partial_correlation<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb3-17"><a aria-label="17"></a><span class="co">#&gt; partial correlation given weight: -0.21</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-2"><a aria-label="2"></a>cars <span class="ot">&lt;-</span> auto <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(horsepower, mpg, weight) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">weight =</span> weight <span class="sc">/</span> <span class="dv">1000</span>)</span>
+<span id="cb4-5"><a aria-label="5"></a></span>
+<span id="cb4-6"><a aria-label="6"></a>variance_matrix <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">cov.wt</span>(cars, <span class="at">method =</span> <span class="st">"ML"</span>)<span class="sc">$</span>cov</span>
+<span id="cb4-7"><a aria-label="7"></a>concentration <span class="ot">&lt;-</span> <span class="fu">solve</span>(variance_matrix)</span>
+<span id="cb4-8"><a aria-label="8"></a></span>
+<span id="cb4-9"><a aria-label="9"></a>correlation <span class="ot">&lt;-</span> <span class="fu">with</span>(cars, <span class="fu">cor</span>(horsepower, mpg))</span>
+<span id="cb4-10"><a aria-label="10"></a>scale <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(concentration[<span class="dv">1</span>, <span class="dv">1</span>] <span class="sc">*</span> concentration[<span class="dv">2</span>, <span class="dv">2</span>])</span>
+<span id="cb4-11"><a aria-label="11"></a>partial_correlation <span class="ot">&lt;-</span> <span class="sc">-</span>concentration[<span class="dv">1</span>, <span class="dv">2</span>] <span class="sc">/</span> scale</span>
+<span id="cb4-12"><a aria-label="12"></a><span class="fu">c</span>(</span>
+<span id="cb4-13"><a aria-label="13"></a>  <span class="at">correlation =</span> correlation,</span>
+<span id="cb4-14"><a aria-label="14"></a>  <span class="st">`</span><span class="at">partial correlation given weight</span><span class="st">`</span> <span class="ot">=</span> partial_correlation</span>
+<span id="cb4-15"><a aria-label="15"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb4-16"><a aria-label="16"></a>  <span class="fu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt;                      correlation partial correlation given weight </span></span>
+<span id="cb4-18"><a aria-label="18"></a><span class="co">#&gt;                            -0.78                            -0.21</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+<p>Heavy models tend to have more horsepower and lower fuel economy than light ones. <!-- check-term-links: allow: "lower" is the ordinary word here --> So horsepower and fuel economy have a strong negative correlation, -0.78. Given the weight, the partial correlation is only -0.21: in this Gaussian vector, horsepower says much less about fuel economy once the weight is known.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb5-2"><a aria-label="2"></a></span>
+<span id="cb5-3"><a aria-label="3"></a>means <span class="op">=</span> cars.mean()</span>
+<span id="cb5-4"><a aria-label="4"></a>slopes <span class="op">=</span> variance_matrix[:, <span class="dv">2</span>] <span class="op">/</span> variance_matrix[<span class="dv">2</span>, <span class="dv">2</span>]</span>
+<span id="cb5-5"><a aria-label="5"></a>weight_gaps <span class="op">=</span> cars[<span class="st">"weight"</span>] <span class="op">-</span> means[<span class="st">"weight"</span>]</span>
+<span id="cb5-6"><a aria-label="6"></a>horsepower_mean <span class="op">=</span> means[<span class="st">"horsepower"</span>] <span class="op">+</span> slopes[<span class="dv">0</span>] <span class="op">*</span> weight_gaps</span>
+<span id="cb5-7"><a aria-label="7"></a>mpg_mean <span class="op">=</span> means[<span class="st">"mpg"</span>] <span class="op">+</span> slopes[<span class="dv">1</span>] <span class="op">*</span> weight_gaps</span>
+<span id="cb5-8"><a aria-label="8"></a>horsepower_rest <span class="op">=</span> cars[<span class="st">"horsepower"</span>] <span class="op">-</span> horsepower_mean</span>
+<span id="cb5-9"><a aria-label="9"></a>mpg_rest <span class="op">=</span> cars[<span class="st">"mpg"</span>] <span class="op">-</span> mpg_mean</span>
+<span id="cb5-10"><a aria-label="10"></a></span>
+<span id="cb5-11"><a aria-label="11"></a>fig, (ax_raw, ax_rest) <span class="op">=</span> plt.subplots(</span>
+<span id="cb5-12"><a aria-label="12"></a>    <span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.4</span>), layout<span class="op">=</span><span class="st">"constrained"</span></span>
+<span id="cb5-13"><a aria-label="13"></a>)</span>
+<span id="cb5-14"><a aria-label="14"></a>raw_points <span class="op">=</span> ax_raw.scatter(</span>
+<span id="cb5-15"><a aria-label="15"></a>    cars[<span class="st">"horsepower"</span>], cars[<span class="st">"mpg"</span>], s<span class="op">=</span><span class="dv">10</span>, alpha<span class="op">=</span><span class="fl">0.4</span>, color<span class="op">=</span><span class="st">"black"</span></span>
+<span id="cb5-16"><a aria-label="16"></a>)</span>
+<span id="cb5-17"><a aria-label="17"></a>raw_title <span class="op">=</span> ax_raw.set_title(<span class="st">"as measured"</span>, fontsize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb5-18"><a aria-label="18"></a>rest_points <span class="op">=</span> ax_rest.scatter(</span>
+<span id="cb5-19"><a aria-label="19"></a>    horsepower_rest, mpg_rest, s<span class="op">=</span><span class="dv">10</span>, alpha<span class="op">=</span><span class="fl">0.4</span>, color<span class="op">=</span><span class="st">"black"</span></span>
+<span id="cb5-20"><a aria-label="20"></a>)</span>
+<span id="cb5-21"><a aria-label="21"></a>rest_title <span class="op">=</span> ax_rest.set_title(</span>
+<span id="cb5-22"><a aria-label="22"></a>    <span class="st">"minus the conditional mean</span><span class="ch">\n</span><span class="st">given the weight"</span>, fontsize<span class="op">=</span><span class="dv">10</span></span>
+<span id="cb5-23"><a aria-label="23"></a>)</span>
+<span id="cb5-24"><a aria-label="24"></a>x_title <span class="op">=</span> fig.supxlabel(<span class="st">"horsepower"</span>, fontsize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb5-25"><a aria-label="25"></a>y_title <span class="op">=</span> fig.supylabel(<span class="st">"miles per gallon"</span>, fontsize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb5-26"><a aria-label="26"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>weight_column <span class="ot">&lt;-</span> variance_matrix[, <span class="st">"weight"</span>] <span class="co"># nolint: base_subset_linter.</span></span>
+<span id="cb6-2"><a aria-label="2"></a>slopes <span class="ot">&lt;-</span> weight_column <span class="sc">/</span> weight_column[[<span class="st">"weight"</span>]]</span>
+<span id="cb6-3"><a aria-label="3"></a>cars_rest <span class="ot">&lt;-</span> cars <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb6-5"><a aria-label="5"></a>    <span class="at">weight_gap =</span> weight <span class="sc">-</span> <span class="fu">mean</span>(weight),</span>
+<span id="cb6-6"><a aria-label="6"></a>    <span class="at">horsepower_mean =</span> <span class="fu">mean</span>(horsepower) <span class="sc">+</span></span>
+<span id="cb6-7"><a aria-label="7"></a>      slopes[[<span class="st">"horsepower"</span>]] <span class="sc">*</span> weight_gap,</span>
+<span id="cb6-8"><a aria-label="8"></a>    <span class="at">mpg_mean =</span> <span class="fu">mean</span>(mpg) <span class="sc">+</span> slopes[[<span class="st">"mpg"</span>]] <span class="sc">*</span> weight_gap,</span>
+<span id="cb6-9"><a aria-label="9"></a>    <span class="at">horsepower =</span> horsepower <span class="sc">-</span> horsepower_mean,</span>
+<span id="cb6-10"><a aria-label="10"></a>    <span class="at">mpg =</span> mpg <span class="sc">-</span> mpg_mean</span>
+<span id="cb6-11"><a aria-label="11"></a>  )</span>
+<span id="cb6-12"><a aria-label="12"></a>panel_titles <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb6-13"><a aria-label="13"></a>  <span class="st">"as measured"</span>,</span>
+<span id="cb6-14"><a aria-label="14"></a>  <span class="st">"minus the conditional mean</span><span class="sc">\n</span><span class="st">given the weight"</span></span>
+<span id="cb6-15"><a aria-label="15"></a>)</span>
+<span id="cb6-16"><a aria-label="16"></a>panels <span class="ot">&lt;-</span> <span class="fu">list</span>(cars, cars_rest) <span class="sc">|&gt;</span></span>
+<span id="cb6-17"><a aria-label="17"></a>  rlang<span class="sc">::</span><span class="fu">set_names</span>(panel_titles) <span class="sc">|&gt;</span></span>
+<span id="cb6-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"panel"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-19"><a aria-label="19"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(<span class="st">`</span><span class="at">miles per gallon</span><span class="st">`</span> <span class="ot">=</span> mpg)</span>
+<span id="cb6-20"><a aria-label="20"></a></span>
+<span id="cb6-21"><a aria-label="21"></a>panels <span class="sc">|&gt;</span></span>
+<span id="cb6-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb6-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb6-24"><a aria-label="24"></a>    <span class="at">x =</span> horsepower,</span>
+<span id="cb6-25"><a aria-label="25"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">miles per gallon</span><span class="st">`</span></span>
+<span id="cb6-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb6-28"><a aria-label="28"></a>    <span class="at">size =</span> <span class="fl">1.2</span>,</span>
+<span id="cb6-29"><a aria-label="29"></a>    <span class="at">alpha =</span> <span class="fl">0.4</span></span>
+<span id="cb6-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(</span>
+<span id="cb6-32"><a aria-label="32"></a>    ggplot2<span class="sc">::</span><span class="fu">vars</span>(panel),</span>
+<span id="cb6-33"><a aria-label="33"></a>    <span class="at">scales =</span> <span class="st">"free"</span></span>
+<span id="cb6-34"><a aria-label="34"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-partial-correlation-auto" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-partial-correlation-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Fuel economy against horsepower. Left: the models as measured. Right: both variables minus their <a href="conditional-expectation.html#def-cond-expectation-function">conditional means</a> given the model’s weight.
+</figcaption><div aria-describedby="fig-partial-correlation-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">Python</a></li>
+<li><a href="#tabset-2-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="gaussian-concentration_files/figure-html/partial-correlation-auto-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: Fuel economy against horsepower. Left: the models as measured. Right: both variables minus their conditional means given the model’s weight."><img data-src="gaussian-concentration_files/figure-html/partial-correlation-auto-py-1.png" alt="Two scatterplots of fuel economy against horsepower, one point per model. On the left, the points fall steeply from the upper left to the lower right. On the right, after the conditional mean given the weight is subtracted from both variables, they form a wide cloud that slopes down only slightly." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="gaussian-concentration_files/figure-html/partial-correlation-auto-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;2: Fuel economy against horsepower. Left: the models as measured. Right: both variables minus their conditional means given the model’s weight."><img data-src="gaussian-concentration_files/figure-html/partial-correlation-auto-r-3.png" alt="Two scatterplots of fuel economy against horsepower, one point per model. On the left, the points fall steeply from the upper left to the lower right. On the right, after the conditional mean given the weight is subtracted from both variables, they form a wide cloud that slopes down only slightly." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p><a href="#/fig-partial-correlation-auto" class="quarto-xref">Figure&nbsp;2</a> shows the difference. <a href="multivariate-gaussian.html#thm-mvn-conditional">Conditioning a Gaussian vector on one element</a> gives a <a href="covariance-matrix.html#def-cov-vec-x">variance matrix</a> of <span class="math inline">\({(X_1, X_2)}^{\top}\)</span> that is the same for every weight. Only the <a href="conditional-expectation.html#def-cond-expectation-function">conditional means</a> change with the weight. Subtracting the conditional means takes out this change, and what remains of the two variables has exactly the partial correlation.</p>
+<p>In the left plot, fuel economy falls along a curve, but the conditional mean of one element of a Gaussian vector given another is a straight line. So the partial correlation is exact for the Gaussian vector, and only an approximate summary of the car models.</p>
+</div>
 </section><section class="slide level2"><div id="thm-conditional-mean-precision" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (The conditional mean of one element is linear in the others, with coefficients from the concentration matrix)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}\)</span> be a <a href="./multivariate-gaussian.html#def-mvn">Gaussian</a> vector with at least two elements (<span class="math inline">\(p \ge 2\)</span>), let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i}\)</span> be <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> without its <span class="math inline">\(i\)</span>th element, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-i}\)</span> be a fixed value of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i}\)</span>. Then</p>
 <p><span id="eq-thm-conditional-mean-precision-1"><span class="math display">\[
@@ -783,7 +940,7 @@ X_i \perp\!\!\!\perp X_j \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scr
 \tag{20}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-conditional-mean-precision" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (The conditional mean and variance of the middle element of a chain of three Gaussian variables)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 11 (The conditional mean and variance of the middle element of a chain of three Gaussian variables)</strong></span> &nbsp;</p>
 <!-- no-figure: arithmetic on one 3 x 3 matrix; nothing to plot -->
 <p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}\)</span> be the <a href="./random-variables.html#def-normal">Gaussian</a> vector of <a href="#/exm-precision-zero-cind" class="quarto-xref">Example&nbsp;7</a>, with <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right]\mathclose{}} = \mathbf{0}\)</span> and</p>
 <p><span id="eq-exm-conditional-mean-precision"><span class="math display">\[

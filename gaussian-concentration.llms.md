@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-30 16:23:18 (PST)
+Last modified: 2026-12-30 19:54:04 (PST)
 
 # 1 Conditional precision and coprecision
 
@@ -406,6 +416,150 @@ Last modified: 2026-12-30 16:23:18 (PST)
 
 > **NOTE:**
 >
+> **Example 10 (The partial correlation of horsepower and fuel economy given weight)**
+>
+> Take the models in `data/auto.csv`, the data of the [car model](probability-basics.llms.md#exm-random-experiment) example. Pick a model [at random](probability-basics.llms.md#def-random-choice). Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}$ be a [Gaussian vector](multivariate-gaussian.llms.md#def-mvn) with the same [means](expectation.llms.md#def-expectation), [variances](variance-covariance.llms.md#def-variance), and [covariances](covariance.llms.md#def-cov) as the model’s horsepower, its fuel economy in miles per gallon, and its weight in thousands of pounds. The code computes the [correlation](covariance.llms.md#def-correlation) of $X_1$ and $X_2$, and then their [partial correlation](#def-partial-correlation) given $X_3$ from [Equation 14](#eq-thm-partial-correlation-precision-1):
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import numpy as np
+> import pandas as pd
+>
+> auto = pd.read_csv("data/auto.csv")
+> cars = auto[["horsepower", "mpg", "weight"]].astype(float)
+> cars["weight"] = cars["weight"] / 1000
+>
+> variance_matrix = cars.cov(ddof=0).to_numpy()
+> concentration = np.linalg.inv(variance_matrix)
+>
+> correlation = cars["horsepower"].corr(cars["mpg"])
+> scale = np.sqrt(concentration[0, 0] * concentration[1, 1])
+> partial_correlation = -concentration[0, 1] / scale
+> print(f"correlation: {correlation:.2f}")
+> #> correlation: -0.78
+> print(f"partial correlation given weight: {partial_correlation:.2f}")
+> #> partial correlation given weight: -0.21
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+> cars <- auto |>
+>   dplyr::select(horsepower, mpg, weight) |>
+>   dplyr::mutate(weight = weight / 1000)
+>
+> variance_matrix <- stats::cov.wt(cars, method = "ML")$cov
+> concentration <- solve(variance_matrix)
+>
+> correlation <- with(cars, cor(horsepower, mpg))
+> scale <- sqrt(concentration[1, 1] * concentration[2, 2])
+> partial_correlation <- -concentration[1, 2] / scale
+> c(
+>   correlation = correlation,
+>   `partial correlation given weight` = partial_correlation
+> ) |>
+>   round(2)
+> #>                      correlation partial correlation given weight 
+> #>                            -0.78                            -0.21
+> ```
+>
+> Heavy models tend to have more horsepower and lower fuel economy than light ones. So horsepower and fuel economy have a strong negative correlation, -0.78. Given the weight, the partial correlation is only -0.21: in this Gaussian vector, horsepower says much less about fuel economy once the weight is known.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > means = cars.mean()
+> > slopes = variance_matrix[:, 2] / variance_matrix[2, 2]
+> > weight_gaps = cars["weight"] - means["weight"]
+> > horsepower_mean = means["horsepower"] + slopes[0] * weight_gaps
+> > mpg_mean = means["mpg"] + slopes[1] * weight_gaps
+> > horsepower_rest = cars["horsepower"] - horsepower_mean
+> > mpg_rest = cars["mpg"] - mpg_mean
+> >
+> > fig, (ax_raw, ax_rest) = plt.subplots(
+> >     1, 2, figsize=(7, 3.4), layout="constrained"
+> > )
+> > raw_points = ax_raw.scatter(
+> >     cars["horsepower"], cars["mpg"], s=10, alpha=0.4, color="black"
+> > )
+> > raw_title = ax_raw.set_title("as measured", fontsize=10)
+> > rest_points = ax_rest.scatter(
+> >     horsepower_rest, mpg_rest, s=10, alpha=0.4, color="black"
+> > )
+> > rest_title = ax_rest.set_title(
+> >     "minus the conditional mean\ngiven the weight", fontsize=10
+> > )
+> > x_title = fig.supxlabel("horsepower", fontsize=10)
+> > y_title = fig.supylabel("miles per gallon", fontsize=10)
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > weight_column <- variance_matrix[, "weight"] # nolint: base_subset_linter.
+> > slopes <- weight_column / weight_column[["weight"]]
+> > cars_rest <- cars |>
+> >   dplyr::mutate(
+> >     weight_gap = weight - mean(weight),
+> >     horsepower_mean = mean(horsepower) +
+> >       slopes[["horsepower"]] * weight_gap,
+> >     mpg_mean = mean(mpg) + slopes[["mpg"]] * weight_gap,
+> >     horsepower = horsepower - horsepower_mean,
+> >     mpg = mpg - mpg_mean
+> >   )
+> > panel_titles <- c(
+> >   "as measured",
+> >   "minus the conditional mean\ngiven the weight"
+> > )
+> > panels <- list(cars, cars_rest) |>
+> >   rlang::set_names(panel_titles) |>
+> >   dplyr::bind_rows(.id = "panel") |>
+> >   dplyr::rename(`miles per gallon` = mpg)
+> >
+> > panels |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = horsepower,
+> >     y = `miles per gallon`
+> >   ) +
+> >   ggplot2::geom_point(
+> >     size = 1.2,
+> >     alpha = 0.4
+> >   ) +
+> >   ggplot2::facet_wrap(
+> >     ggplot2::vars(panel),
+> >     scales = "free"
+> >   ) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > ## Python
+> >
+> > [![Two scatterplots of fuel economy against horsepower, one point per model. On the left, the points fall steeply from the upper left to the lower right. On the right, after the conditional mean given the weight is subtracted from both variables, they form a wide cloud that slopes down only slightly.](gaussian-concentration_files/figure-html/partial-correlation-auto-py-1.png)](gaussian-concentration_files/figure-html/partial-correlation-auto-py-1.png "Figure 2: Fuel economy against horsepower. Left: the models as measured. Right: both variables minus their conditional means given the model’s weight.")
+> >
+> > ## R
+> >
+> > [![Two scatterplots of fuel economy against horsepower, one point per model. On the left, the points fall steeply from the upper left to the lower right. On the right, after the conditional mean given the weight is subtracted from both variables, they form a wide cloud that slopes down only slightly.](gaussian-concentration_files/figure-html/partial-correlation-auto-r-3.png)](gaussian-concentration_files/figure-html/partial-correlation-auto-r-3.png "Figure 2: Fuel economy against horsepower. Left: the models as measured. Right: both variables minus their conditional means given the model’s weight.")
+> >
+> > Figure 2: Fuel economy against horsepower. Left: the models as measured. Right: both variables minus their [conditional means](conditional-expectation.llms.md#def-cond-expectation-function) given the model’s weight.
+>
+> [Figure 2](#fig-partial-correlation-auto) shows the difference. [Conditioning a Gaussian vector on one element](multivariate-gaussian.llms.md#thm-mvn-conditional) gives a [variance matrix](covariance-matrix.llms.md#def-cov-vec-x) of ${(X_1, X_2)}^{\top}$ that is the same for every weight. Only the [conditional means](conditional-expectation.llms.md#def-cond-expectation-function) change with the weight. Subtracting the conditional means takes out this change, and what remains of the two variables has exactly the partial correlation.
+>
+> In the left plot, fuel economy falls along a curve, but the conditional mean of one element of a Gaussian vector given another is a straight line. So the partial correlation is exact for the Gaussian vector, and only an approximate summary of the car models.
+
+> **NOTE:**
+>
 > **Theorem 7 (The conditional mean of one element is linear in the others, with coefficients from the concentration matrix)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathbf{\Sigma}\right)\mathclose{}$ be a [Gaussian](multivariate-gaussian.llms.md#def-mvn) vector with at least two elements ($p \ge 2$), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i}$ be $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ without its $i$th element, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-i}$ be a fixed value of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i}$. Then
 >
 > $${{\mathbb{E}\mathopen{}\left[X_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{-i} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{-i}\right]\mathclose{}}}
@@ -446,7 +600,7 @@ Last modified: 2026-12-30 16:23:18 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (The conditional mean and variance of the middle element of a chain of three Gaussian variables)**
+> **Example 11 (The conditional mean and variance of the middle element of a chain of three Gaussian variables)**
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {(X_1, X_2, X_3)}^{\top}$ be the [Gaussian](random-variables.llms.md#def-normal) vector of [Example 7](#exm-precision-zero-cind), with ${\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right]\mathclose{}} = \mathbf{0}$ and
 >
