@@ -12,7 +12,8 @@ $$ {#eq-def-cident}
 
 @eq-def-cident must hold for every $i \in \set{1, \ldots, n}$, every $y$,
 and every $x$ with $\Pr(X_i = x) > 0$.
-When $X_i$ is [continuous](#def-continuous-rv), it must hold at every $x$ with $\pf{X_i = x} > 0$,
+When $X_i$ is [continuous](#def-continuous-rv),
+it must hold at every $x$ with $\pf{X_i = x} > 0$,
 and the left side is computed from the [conditional distribution](#def-cond-distribution) of $Y_i$ given $X_i = x$.
 
 :::

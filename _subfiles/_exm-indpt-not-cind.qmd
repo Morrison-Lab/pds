@@ -6,9 +6,11 @@
 Flip two fair coins.
 Let $Y_1$ be $1$ if the first coin lands heads and $0$ otherwise,
 and let $Y_2$ be the same for the second coin.
-They are [independent](#def-indpt), as @exm-indpt shows.
+They are [independent](#def-indpt),
+as @exm-indpt shows.
 Let $X = Y_1 + Y_2$ be the number of heads.
-If $X = 1$, then exactly one coin lands heads,
+If $X = 1$,
+then exactly one coin lands heads,
 and the [probability](#def-probability) of $X = 1$ is $1/2$.
 
 Two heads are impossible given $X = 1$:
@@ -41,7 +43,8 @@ $$
 \ea
 $$ {#eq-exm-indpt-not-cind-one}
 
-The second coin is the same, so $\condPr{Y_2 = 1}{X = 1} = 1/2$.
+The second coin is the same,
+so $\condPr{Y_2 = 1}{X = 1} = 1/2$.
 The product of the two [conditional probabilities](#def-conditional-prob) is $1/4$, not $0$.
 Therefore $Y_1$ and $Y_2$ are independent, but not [conditionally independent given](#def-cind) $X$.
 

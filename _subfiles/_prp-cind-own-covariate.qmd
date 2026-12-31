@@ -25,7 +25,8 @@ $$ {#eq-cind-own-covariate}
 ::: proof
 
 Each [conditional probability](#def-conditional-prob) given $X_i = x_i$ is defined,
-because $\Pr(X_i = x_i)$ is at least $\Pr(\vX = \vx)$, which is positive.
+because $\Pr(X_i = x_i)$ is at least $\Pr(\vX = \vx)$,
+which is positive.
 Then:
 
 $$

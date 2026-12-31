@@ -19,6 +19,8 @@ $$
 \ea
 $$ {#eq-exm-ciid}
 
-Here $0^0 = 1$, which matters only for a dose $x_i = 0$, where $\prob(x_i) = 0$.
+Here $0^0 = 1$,
+which matters only for a dose $x_i = 0$,
+where $\prob(x_i) = 0$.
 
 :::
