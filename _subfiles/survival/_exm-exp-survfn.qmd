@@ -1,9 +1,10 @@
 :::{#exm-exp-survfn}
 #### Survival function of an exponential distribution
+<!-- check-literal-math-letters: ignore-file: T is a time, and t and u are values of it, as in the definition of the survival function -->
 
-Let $T$ be exponential with rate $\rate > 0$ (@def-exponential),
-so $T$ has density $f(t) = \rate \ef{-\rate t}$ for $t \ge 0$.
-For $t \ge 0$, by @thm-survival-expressions-1:
+Let $T$ have the [exponential distribution with rate](#def-exponential) $\rate > 0$,
+so $T$ has [density](#def-pdf) $\pdf(t) = \rate \ef{-\rate t}$ for $t \ge 0$.
+For $t \ge 0$, [the survival function is the integral of the density above $t$](#thm-survival-expressions-1):
 
 $$
 \ba
@@ -17,7 +18,7 @@ $$
 &= \ef{-\rate t}
 && \text{(simplify)}
 \ea
-$$
+$$ {#eq-exp-survfn}
 
 For $t < 0$,
 
@@ -30,5 +31,48 @@ $$
 
 since $T \ge 0$.
 With $\rate = 0.5$, for example, $\surv(2) = \ef{-1} \approx 0.368$.
+@fig-exp-survfn draws this survival function.
+
+:::{#fig-exp-survfn}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Line graph of the survival function against time from -2 to 6.
+#|   The line is flat at 1 until time 0,
+#|   then falls in a curve, through 0.37 at time 2, to 0.05 at time 6.
+rate <- 0.5
+exp_time <- seq(-2, 6, by = 0.02)
+exp_cumhaz <- rate * pmax(exp_time, 0)
+exp_surv <- exp(-exp_cumhaz)
+exp_surv_data <- tibble::tibble(
+  `Time (t)` = exp_time,
+  `Survival function` = exp_surv
+)
+marked_time <- dplyr::filter(
+  exp_surv_data,
+  dplyr::near(`Time (t)`, 2)
+)
+exp_surv_data |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `Time (t)`,
+    y = `Survival function`
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(
+    data = marked_time,
+    size = 3
+  ) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::theme_bw()
+```
+
+[Survival function](#def-surv-fn)
+of an [exponential distribution](#def-exponential)
+with $\rate = 0.5$.
+The dot marks $\surv(2) = \ef{-1}$.
+
+:::
 
 :::

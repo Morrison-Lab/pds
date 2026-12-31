@@ -1,27 +1,79 @@
 :::{#exm-exp-haz}
 #### Hazard function of an exponential distribution
+<!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the survival function -->
 
-Continuing @exm-exp-survfn,
-for $t > 0$, where $f$ is continuous:
+Let $T$ have the [exponential distribution with rate](#def-exponential) $\rate > 0$, as in @exm-exp-survfn.
+Its [density function](#def-pdf) $\pdf$ is [continuous at](@mds:def-continuous) every $t > 0$,
+so there:
 
 $$
 \ba
 \haz(t)
-&= \frac{f(t)}{\surv(t)}
+&= \frac{\pdf(t)}{\surv(t)}
 && \text{(hazard equals density over survival)} \\
 &= \frac{\rate \ef{-\rate t}}{\ef{-\rate t}}
-&& \text{(substitute the exponential density and survival function)} \\
+&& \text{(substitute the density and survival formulas)} \\
 &= \rate
 && \text{(cancel } \ef{-\rate t} \text{)}
 \ea
-$$
+$$ {#eq-exp-haz}
 
-At $t = 0$, where $f$ jumps from $0$ to $\rate$,
+At $t = 0$, where $\pdf$ jumps from $0$ to $\rate$,
 @def-hazard gives the same value directly:
 $\Pr(0 \le T < \change \mid T \ge 0) / \change = \paren{1 - \ef{-\rate \change}} / \change \to \rate$
 as $\change \downarrow 0$.
 So the exponential distribution has a constant hazard for $t \ge 0$,
-equal to its rate parameter;
-for $t < 0$, $f(t) = 0$, so $\haz(t) = 0$.
+equal to $\rate$.
+For $t < 0$, $\pdf(t) = 0$,
+so $\haz(t) = 0$.
+@fig-exp-haz draws this hazard for $\rate = 0.5$.
+
+:::{#fig-exp-haz}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Graph of the hazard against time from -2 to 6.
+#|   The hazard is a flat line at 0 before time 0, with an open dot at its end,
+#|   and a flat line at 0.5 from time 0 on, with a filled dot at its start.
+hazard_pieces <- tibble::tribble(
+  ~`Time (t)`, ~end, ~Hazard,
+  -2, 0, 0,
+  0, 6, 0.5
+)
+hazard_dots <- tibble::tribble(
+  ~`Time (t)`, ~Hazard, ~fill,
+  0, 0, "white",
+  0, 0.5, "black"
+)
+hazard_pieces |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `Time (t)`,
+    y = Hazard
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      xend = end,
+      yend = Hazard
+    )
+  ) +
+  ggplot2::geom_point(
+    ggplot2::aes(fill = fill),
+    data = hazard_dots,
+    shape = 21,
+    size = 3
+  ) +
+  ggplot2::scale_fill_identity() +
+  ggplot2::theme_bw()
+```
+
+[Hazard function](#def-hazard)
+of an [exponential distribution](#def-exponential)
+with $\rate = 0.5$.
+The value jumps from $0$ to $0.5$ at time $0$,
+where the filled dot marks the value at that time.
+
+:::
 
 :::
