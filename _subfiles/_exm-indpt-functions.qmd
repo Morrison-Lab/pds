@@ -3,7 +3,7 @@
 #### Fuel use of two randomly chosen cars
 
 Pick two car models from the Auto data of [the random experiment](probability-basics.qmd#exm-random-experiment),
-each [at random](#def-random-choice) from the whole [list](@mcs:def-list),
+each [at random](#def-random-choice) from all the models,
 so that the two picks are [independent](#def-indpt).
 Let $\Rvar_1$ and $\Rvar_2$ be their fuel economies in miles per gallon.
 Their fuel use, in gallons per 100 miles, is $100 / \Rvar_1$ and $100 / \Rvar_2$.
