@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 08:31:06 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 09:08:25 (PST)</p>
 </section><section id="covariance" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Covariance</h2>
 
@@ -710,60 +710,64 @@ XY &amp;= X^3 \\
 <p>Evaluating this <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> of <span class="math inline">\(x\)</span> at <span class="math inline">\(X\)</span> gives the <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\({{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-cond-cov" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Conditional covariance of a variable with itself)</strong></span> Taking <span class="math inline">\(Z = Y\)</span> in <a href="#/def-cond-cov" class="quarto-xref">Definition&nbsp;4</a> gives the <a href="variance-covariance.html#def-cond-variance">conditional variance</a>: <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = x\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}\)</span>. In <a href="variance-covariance.html#exm-cond-variance">Example: Conditional variance of a binary outcome</a>, for example, <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = 0\right)\mathclose{}} = 0.24\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 7 (Conditional covariance of a variable with itself)</strong></span> &nbsp;</p>
+<!-- no-figure: one number from another example -->
+<!-- check-literal-math-letters: ignore-file: X and Y are the letters of the example that this one uses -->
+<p>With <span class="math inline">\(Z = Y\)</span>, the <a href="#/def-cond-cov">conditional covariance</a> of <span class="math inline">\(Y\)</span> and <span class="math inline">\(Z\)</span> is the <a href="variance-covariance.html#def-cond-variance">conditional variance</a> of <span class="math inline">\(Y\)</span>:</p>
+<p><span id="eq-exm-cond-cov"><span class="math display">\[
+{{\operatorname{Cov}\mathopen{}\left(Y, Y \mid X=x\right)\mathclose{}}} = {{\operatorname{Var}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}}
+\tag{4}\]</span></span></p>
+<p>In <a href="variance-covariance.html#exm-cond-variance">Example: Conditional variance of a binary outcome</a>, for example, <span class="math inline">\({{\operatorname{Cov}\mathopen{}\left(Y, Y \mid X=0\right)\mathclose{}}} = 0.24\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-total-cov" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Law of total covariance (covariance decomposition formula, conditional covariance formula))</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X, Y and Z are any three random variables here, not a predictor and an outcome -->
-<p>Let <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, and <span class="math inline">\(Z\)</span> be <a href="./random-variables.html#def-random-variable">random variables</a>, where <span class="math inline">\(Y^2\)</span> and <span class="math inline">\(Z^2\)</span> have <a href="expectation.html#def-expectation">expectations</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}}\)</span> that are less than infinity. Then the <a href="#/def-cov">covariance</a> of <span class="math inline">\(Y\)</span> and <span class="math inline">\(Z\)</span> is the <a href="expectation.html#def-expectation">mean</a> of their <a href="#/def-cond-cov">conditional covariance</a> given <span class="math inline">\(X\)</span>, plus the covariance of their <a href="conditional-expectation.html#def-cond-expectation">conditional means</a> given <span class="math inline">\(X\)</span>:</p>
+<p>Let <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, and <span class="math inline">\(Z\)</span> be <a href="joint-conditional.html#def-jointly-distributed">jointly distributed random variables</a>. Each is <a href="random-variables.html#def-discrete-rv">discrete</a> or <a href="random-variables.html#def-continuous-rv">continuous</a>. Let <span class="math inline">\({\mathbb{p}\mathopen{}\left(X=x,\, Y=y,\, Z=z\right)\mathclose{}}\)</span> be a <a href="random-variables.html#def-density-measure">density</a> of their <a href="joint-conditional.html#def-joint-distribution">joint distribution</a> with respect to a <a href="https://morrison-lab.github.io/mds/measures-product.html#def-product-measure" class="cross-site-xref">product measure</a>, with one factor for each variable: <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure" class="cross-site-xref">counting measure</a> if the variable is discrete, and <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure" class="cross-site-xref">Lebesgue measure</a> if it is continuous. Let the <a href="expectation.html#def-expectation">means</a> of <span class="math inline">\(Y^2\)</span> and <span class="math inline">\(Z^2\)</span> be less than infinity. Then the <a href="#/def-cov">covariance</a> of <span class="math inline">\(Y\)</span> and <span class="math inline">\(Z\)</span> is the mean of their <a href="#/def-cond-cov">conditional covariance</a> given <span class="math inline">\(X\)</span>, plus the covariance of their <a href="conditional-expectation.html#def-cond-expectation-rv">conditional expectations</a> given <span class="math inline">\(X\)</span>:</p>
 <p><span id="eq-total-cov"><span class="math display">\[
 {\operatorname{Cov}\mathopen{}\left(Y,Z\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
-\tag{4}\]</span></span></p>
+\tag{5}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The proof follows the proof of the <a href="variance-covariance.html#thm-total-variance">law of total variance</a>, which is the special case <span class="math inline">\(Z = Y\)</span>. Write <span class="math inline">\(m_Y(X) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\)</span>, <span class="math inline">\(m_Z(X) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}\)</span>, <span class="math inline">\(\mu_Y \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span>, and <span class="math inline">\(\mu_Z \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\)</span>. Adding and subtracting <span class="math inline">\(m_Y(X)\)</span> and <span class="math inline">\(m_Z(X)\)</span> inside the deviations:</p>
-<p><span id="eq-total-cov-expand"><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof" class="cross-site-xref">proof</a> repeats that of the <a href="variance-covariance.html#thm-total-variance">law of total variance</a>, with <span class="math inline">\(Y \cdot Z\)</span> in place of <span class="math inline">\(Y^2\)</span>. Since <span class="math inline">\(\mathopen{}\left|Y \cdot Z\right|\mathclose{} \le Y^2 + Z^2\)</span>, the <a href="expectation.html#def-expectation">mean</a> of <span class="math inline">\(\mathopen{}\left|Y \cdot Z\right|\mathclose{}\)</span> is less than infinity. <a href="fubini-tonelli.html#cor-lie-function">Corollary: The law of iterated expectations holds for a function of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span></a> for <span class="math inline">\(X\)</span> and the <a href="random-vectors.html#def-random-vector">random vector</a> <span class="math inline">\((Y, Z)\)</span>, with the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(h(x, (y, z)) = y \cdot z\)</span>, gives:</p>
+<p><span id="eq-total-cov-product"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \cdot Z \mid X\right]\mathclose{}}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y \cdot Z\right]\mathclose{}}
+\tag{6}\]</span></span></p>
+<p><strong>The <a href="#/def-cond-cov">conditional covariance</a>.</strong> The <a href="joint-conditional.html#def-cond-distribution">conditional distribution</a> of <span class="math inline">\((Y, Z)\)</span> given <span class="math inline">\(X=x\)</span> is the <a href="joint-conditional.html#def-joint-distribution">joint distribution</a> of some two variables, and the <a href="#/def-cond-cov">conditional covariance</a> of <span class="math inline">\(Y\)</span> and <span class="math inline">\(Z\)</span> given <span class="math inline">\(X=x\)</span> is the <a href="#/def-cov">covariance</a> of those two. So <a href="#/thm-alt-cov" class="quarto-xref">Theorem&nbsp;1</a> holds for the conditional covariance too:</p>
+<p><span id="eq-cond-cov-simplified"><span class="math display">\[
+{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y \cdot Z \mid X\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}
+\tag{7}\]</span></span></p>
+<p>The <a href="expectation.html#def-expectation">means</a> of <span class="math inline">\({\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\)</span> and <span class="math inline">\({\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\)</span> are less than infinity, as in the proof of <a href="variance-covariance.html#thm-total-variance">Theorem: Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula)</a>, so the mean of <span class="math inline">\(\mathopen{}\left|{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right|\mathclose{}\)</span> is less than infinity too.</p>
+<p><strong>The first <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-term" class="cross-site-xref">term</a> of the law:</strong></p>
+<p><span id="eq-total-cov-within"><span class="math display">\[
 \begin{aligned}
-{\operatorname{Cov}\mathopen{}\left(Y,Z\right)\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu_Y\right)\mathclose{}}{\mathopen{}\left(Z - \mu_Z\right)\mathclose{}}\right]\mathclose{}}
-&amp;&amp; \text{(definition of covariance)} \\
-&amp;= \mathbb{E}\Big[\mathopen{}\left(\mathopen{}\left[Y - m_Y(X)\right]\mathclose{} + \mathopen{}\left[m_Y(X) - \mu_Y\right]\mathclose{}\right)\mathclose{}
-\\&amp;\qquad
-\cdot\mathopen{}\left(\mathopen{}\left[Z - m_Z(X)\right]\mathclose{} + \mathopen{}\left[m_Z(X) - \mu_Z\right]\mathclose{}\right)\mathclose{}\Big]
-&amp;&amp; \text{(add and subtract)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m_Y(X)\right]\mathclose{}\mathopen{}\left[Z - m_Z(X)\right]\mathclose{}\right]\mathclose{}}
-\\&amp;\quad
-+ {\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m_Y(X)\right]\mathclose{}\mathopen{}\left[m_Z(X) - \mu_Z\right]\mathclose{}\right]\mathclose{}}
-\\&amp;\quad
-+ {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m_Y(X) - \mu_Y\right]\mathclose{}\mathopen{}\left[Z - m_Z(X)\right]\mathclose{}\right]\mathclose{}}
-\\&amp;\quad
-+ {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m_Y(X) - \mu_Y\right]\mathclose{}\mathopen{}\left[m_Z(X) - \mu_Z\right]\mathclose{}\right]\mathclose{}}
-&amp;&amp; \text{(expand; linearity)}
+&amp;{\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\right]\mathclose{}}
+\\&amp;= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \cdot Z \mid X\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}}
+&amp;&amp; \text{(}\href{#eq-cond-cov-simplified}{\text{Equation~7}}\text{, linearity)}
+\\&amp;= {\mathbb{E}\mathopen{}\left[Y \cdot Z\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}}
+&amp;&amp; \text{(}\href{#eq-total-cov-product}{\text{Equation~6}}\text{)}
 \end{aligned}
-\tag{5}\]</span></span></p>
-<p>The two middle terms are 0, by the same steps as the cross term in the proof of <a href="variance-covariance.html#thm-total-variance">Theorem: Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula)</a>: condition on <span class="math inline">\(X\)</span> by the <a href="./fubini-tonelli.html#thm-lie">law of iterated expectations</a>, factor out the function of <span class="math inline">\(X\)</span> (<a href="conditional-expectation.html#thm-cond-pull-out">pull-out property</a>), and use <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y - m_Y(X) \mid X\right]\mathclose{}} = 0\)</span> (or <span class="math inline">\({\mathbb{E}\mathopen{}\left[Z - m_Z(X) \mid X\right]\mathclose{}} = 0\)</span>), which follows from <a href="conditional-expectation.html#thm-cond-linearity">linearity of conditional expectation</a>. For the first term:</p>
-<p><span id="eqn-0091f490" class="equation-anchor-auto"><span class="math display">\[
+\tag{8}\]</span></span></p>
+<p><strong>The second term of the law:</strong></p>
+<p><span id="eq-total-cov-between"><span class="math display">\[
 \begin{aligned}
-{\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m_Y(X)\right]\mathclose{}\mathopen{}\left[Z - m_Z(X)\right]\mathclose{}\right]\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m_Y(X)\right]\mathclose{}\mathopen{}\left[Z - m_Z(X)\right]\mathclose{} \mid X\right]\mathclose{}}\right]\mathclose{}}
-&amp;&amp; \text{(law of iterated expectations)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[{\operatorname{Cov}\mathopen{}\left(Y,Z \mid X\right)\mathclose{}}\right]\mathclose{}}
-&amp;&amp; \text{(definition of conditional covariance)}
+&amp;{\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
+\\&amp;= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-alt-cov}{\text{Theorem~1}}\text{)}
+\\&amp;= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
+&amp;&amp; \text{(iterated expectations)}
 \end{aligned}
-\]</span></span></p>
-<p>For the last term, the <a href="./fubini-tonelli.html#thm-lie">law of iterated expectations</a> gives <span class="math inline">\({\mathbb{E}\mathopen{}\left[m_Y(X)\right]\mathclose{}} = \mu_Y\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[m_Z(X)\right]\mathclose{}} = \mu_Z\)</span>, so:</p>
-<p><span id="eqn-f6886879" class="equation-anchor-auto"><span class="math display">\[
+\tag{9}\]</span></span></p>
+<p><strong>Both terms together:</strong></p>
+<p><span id="eq-total-cov-sum"><span class="math display">\[
 \begin{aligned}
-{\mathbb{E}\mathopen{}\left[\mathopen{}\left[m_Y(X) - \mu_Y\right]\mathclose{}\mathopen{}\left[m_Z(X) - \mu_Z\right]\mathclose{}\right]\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m_Y(X) - {\mathbb{E}\mathopen{}\left[m_Y(X)\right]\mathclose{}}\right]\mathclose{}\mathopen{}\left[m_Z(X) - {\mathbb{E}\mathopen{}\left[m_Z(X)\right]\mathclose{}}\right]\mathclose{}\right]\mathclose{}}
-&amp;&amp; \text{(substitute the means)} \\
-&amp;= {\operatorname{Cov}\mathopen{}\left(m_Y(X), m_Z(X)\right)\mathclose{}}
-&amp;&amp; \text{(definition of covariance)} \\
-&amp;= {\operatorname{Cov}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}, {\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}\right)\mathclose{}}
-&amp;&amp; \text{(definitions of } m_Y, m_Z \text{)}
+&amp;{\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\right]\mathclose{}}
+\\&amp;\quad + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
+\\&amp;= {\mathbb{E}\mathopen{}\left[Y \cdot Z\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
+&amp;&amp; \text{(add }\href{#eq-total-cov-within}{\text{Equation~8}}\text{, }\href{#eq-total-cov-between}{\text{Equation~9}}\text{)}
+\\&amp;= {\operatorname{Cov}\mathopen{}\left(Y, Z\right)\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-alt-cov}{\text{Theorem~1}}\text{)}
 \end{aligned}
-\]</span></span></p>
-<p>Adding the four terms gives the result.</p>
+\tag{10}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X, Y and Z are the letters of the law of total covariance --><div id="exm-total-cov-auto" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Heavier cars are faster overall and slower at a given cylinder count)</strong></span> Pick one of the models of the Auto data from the <a href="probability-basics.html#exm-random-experiment">car model</a> example <a href="probability-basics.html#def-random-choice">at random</a>. Let <span class="math inline">\(X\)</span> be its number of cylinders, let <span class="math inline">\(Y\)</span> be its weight in pounds, and let <span class="math inline">\(Z\)</span> be the time in seconds that it needs to go from 0 to 60 miles per hour. Each model has the same <a href="probability-basics.html#def-probability">probability</a>, so each <a href="#/def-cond-cov">conditional covariance</a> of <span class="math inline">\(Y\)</span> and <span class="math inline">\(Z\)</span> given <span class="math inline">\(X = x\)</span> is the <a href="#/def-cov">covariance</a> among the models with <span class="math inline">\(x\)</span> cylinders. The code computes these covariances and the <a href="conditional-expectation.html#def-cond-expectation">conditional means</a>, and then the two terms of <a href="#/thm-total-cov" class="quarto-xref">Theorem&nbsp;3</a>:</p>
@@ -865,7 +869,7 @@ XY &amp;= X^3 \\
 \\ &amp;\qquad + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
 \\ &amp;\quad\approx 103 - 1{,}077.
 \end{aligned}
-\tag{6}\]</span></span></p>
+\tag{11}\]</span></span></p>
 <p>The two terms add to <span class="math inline">\(-974\)</span>, the covariance that the code computes from all the models at once. They have opposite signs, and <a href="#/fig-total-cov-auto" class="quarto-xref">Figure&nbsp;2</a> shows why. Averaged over the cylinder counts, the heavier models need more time than the lighter ones with the same number of cylinders. But the models with 8 cylinders are the heaviest and need the least time on average, and those with 4 cylinders are the lightest and need more.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb5-2"><a aria-label="2"></a></span>

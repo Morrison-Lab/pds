@@ -2612,12 +2612,22 @@
    "position": 1
   },
   {
+   "id": "pds/fubini-tonelli#cor-lie-function",
+   "site": "pds",
+   "page": "fubini-tonelli",
+   "div": "cor-lie-function",
+   "kind": "cor",
+   "title": "The law of iterated expectations holds for a function of $X$ and $Y$",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "pds/fubini-tonelli#thm-conditional-lie",
    "site": "pds",
    "page": "fubini-tonelli",
    "div": "thm-conditional-lie",
    "kind": "thm",
-   "title": "Conditional law of iterated expectations",
+   "title": "Conditional law of iterated expectations: conditioning on more variables first changes nothing",
    "external": false,
    "position": 3
   },
@@ -2637,7 +2647,7 @@
    "page": "fubini-tonelli",
    "div": "thm-lie",
    "kind": "thm",
-   "title": "Law of iterated expectations",
+   "title": "Law of iterated expectations: the mean of a conditional expectation is the mean",
    "external": false,
    "position": 2
   },
@@ -2649,7 +2659,7 @@
    "kind": "thm",
    "title": "Expectation of time-to-event variables",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "pds/gaussian-concentration#cor-normal-density-precision",
@@ -5162,10 +5172,6 @@
    "pds/covariance#def-cov"
   ],
   [
-   "pds/covariance#thm-total-cov",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
    "pds/covariance-matrix#cor-var-lincom2",
    "pds/covariance-matrix#thm-var-lincom"
   ],
@@ -6588,6 +6594,14 @@
   [
    "pds/fubini-tonelli#cor-fubini-joint",
    "pds/joint-conditional#def-joint-density-mass"
+  ],
+  [
+   "pds/fubini-tonelli#cor-lie-function",
+   "pds/fubini-tonelli#cor-fubini-joint"
+  ],
+  [
+   "pds/fubini-tonelli#cor-lie-function",
+   "pds/fubini-tonelli#thm-lie"
   ],
   [
    "pds/fubini-tonelli#thm-surv-mean",
@@ -9211,10 +9225,6 @@
   ],
   [
    "pds/variance-covariance#def-cond-variance",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/variance-covariance#def-cond-variance",
    "pds/variance-covariance#def-variance"
   ],
   [
@@ -9296,10 +9306,6 @@
   [
    "pds/variance-covariance#lem-second-moment-variance",
    "pds/variance-covariance#thm-variance"
-  ],
-  [
-   "pds/variance-covariance#thm-total-variance",
-   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/variance-covariance#thm-total-variance",

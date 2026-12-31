@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 08:31:06 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 09:08:25 (PST)</p>
 </section><section id="sec-deviation" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Deviation, error, and noise</h2>
 </section><section class="slide level2"><p><span id="sec-variance-covariance"></span></p>
@@ -761,45 +761,67 @@ Figure&nbsp;3: The <a href="./random-variables.html#def-pmf">probability mass fu
 <p><span id="eq-cond-variance"><span class="math display">\[
 {{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - {{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}\right)\mathclose{}}^2 \mid X = x\right]\mathclose{}}}
 \tag{11}\]</span></span></p>
-<p>Evaluating this <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> of <span class="math inline">\(x\)</span> at <span class="math inline">\(X\)</span> gives the <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\)</span>, just as the <a href="conditional-expectation.html#def-cond-expectation-function">conditional expectation function</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\)</span> comes from <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}\)</span>.</p>
+<p>Evaluating this <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> of <span class="math inline">\(x\)</span> at <span class="math inline">\(X\)</span> gives the <a href="random-variables.html#def-random-variable">random variable</a> <span class="math inline">\({{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\)</span>, just as the <a href="conditional-expectation.html#def-cond-expectation-function">conditional expectation function</a> at <span class="math inline">\(X\)</span> gives <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-cond-variance" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Conditional variance of a binary outcome)</strong></span> &nbsp;</p>
 <!-- no-figure: the bar chart of this joint PMF is in the linked exercise -->
-<!-- check-equation-runs: allow: the four cells of one small joint PMF, read in a row -->
-<p>Let <span class="math inline">\((X, Y)\)</span> have the <a href="./joint-conditional.html#def-joint-pmf">joint PMF</a> <span class="math inline">\(\mathbb{P}(X=0, Y=0) = 0.2\)</span>, <span class="math inline">\(\mathbb{P}(X=0, Y=1) = 0.3\)</span>, <span class="math inline">\(\mathbb{P}(X=1, Y=0) = 0.1\)</span>, <span class="math inline">\(\mathbb{P}(X=1, Y=1) = 0.4\)</span> (the table in the <a href="./fubini-tonelli.html#exr-fubini-joint-disc">Fubini–Tonelli page’s exercise</a>). Given <span class="math inline">\(X = 0\)</span>, <span class="math inline">\(Y\)</span> is binary with</p>
-<p><span id="eqn-489bf199" class="equation-anchor-auto"><span class="math display">\[
+<!-- check-literal-math-letters: ignore-file: X and Y are the letters of the exercise that this example continues -->
+<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have the <a href="joint-conditional.html#def-joint-pmf">joint PMF</a> of <a href="fubini-tonelli.html#exr-fubini-joint-disc">Exercise: Expectation of a sum, given a joint PMF</a>:</p>
+<p><span id="eq-exm-cond-variance-pmf"><span class="math display">\[
 \begin{aligned}
-\mathbb{P}(Y = 1 \mid X = 0) &amp;= 0.3/0.5 \\
-&amp;= 0.6,
+{\mathbb{P}\mathopen{}\left(X=0,\, Y=0\right)\mathclose{}} &amp;= 0.2 \\
+{\mathbb{P}\mathopen{}\left(X=0,\, Y=1\right)\mathclose{}} &amp;= 0.3 \\
+{\mathbb{P}\mathopen{}\left(X=1,\, Y=0\right)\mathclose{}} &amp;= 0.1 \\
+{\mathbb{P}\mathopen{}\left(X=1,\, Y=1\right)\mathclose{}} &amp;= 0.4
 \end{aligned}
-\]</span></span></p>
-<p>so <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X = 0\right]\mathclose{}} = 0.6\)</span>, and by <a href="#/def-cond-variance" class="quarto-xref">Definition&nbsp;5</a>:</p>
-<p><span id="eqn-977d0c1b" class="equation-anchor-auto"><span class="math display">\[
+\tag{12}\]</span></span></p>
+<p><strong>Given <span class="math inline">\(X=0\)</span>.</strong> <span class="math inline">\(Y\)</span> is <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>, so its <a href="conditional-expectation.html#def-cond-expectation">conditional expectation</a> is the <a href="joint-conditional.html#def-cond-pmf">conditional probability</a> that it is <span class="math inline">\(1\)</span>:</p>
+<p><span id="eq-exm-cond-variance-mean-0"><span class="math display">\[
 \begin{aligned}
-{\operatorname{Var}\mathopen{}\left(Y \mid X = 0\right)\mathclose{}}
-&amp;= (0 - 0.6)^2 \cdot 0.4 + (1 - 0.6)^2 \cdot 0.6
-&amp;&amp; \text{(definition of conditional variance)} \\
-&amp;= 0.144 + 0.096
-&amp;&amp; \text{(multiply)} \\
-&amp;= 0.24
+&amp;{{\mathbb{E}\mathopen{}\left[Y \mid X=0\right]\mathclose{}}}
+\\&amp;= {{\mathbb{P}\mathopen{}\left(Y=1 \mid X=0\right)\mathclose{}}}
+&amp;&amp; \text{(} Y \text{ is } 0 \text{ or } 1 \text{)}
+\\&amp;= \frac{0.3}{0.2 + 0.3}
+&amp;&amp; \text{(}\href{#eq-exm-cond-variance-pmf}{\text{Equation~12}}\text{)}
+\\&amp;= 0.6
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{13}\]</span></span></p>
+<p><a href="#/def-cond-variance" class="quarto-xref">Definition&nbsp;5</a> then gives the <a href="#/def-cond-variance">conditional variance</a>:</p>
+<p><span id="eq-exm-cond-variance-0"><span class="math display">\[
+\begin{aligned}
+&amp;{{\operatorname{Var}\mathopen{}\left(Y \mid X=0\right)\mathclose{}}}
+\\&amp;= (0 - 0.6)^2 \cdot 0.4 + (1 - 0.6)^2 \cdot 0.6
+&amp;&amp; \text{(}\href{#eq-cond-variance}{\text{Equation~11}}\text{)}
+\\&amp;= 0.144 + 0.096
+&amp;&amp; \text{(multiply)}
+\\&amp;= 0.24
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></span></p>
-<p>The same steps with</p>
-<p><span id="eqn-ca268369" class="equation-anchor-auto"><span class="math display">\[
+\tag{14}\]</span></span></p>
+<p><strong>Given <span class="math inline">\(X=1\)</span>.</strong> The conditional expectation is larger:</p>
+<p><span id="eq-exm-cond-variance-mean-1"><span class="math display">\[
 \begin{aligned}
-\mathbb{P}(Y = 1 \mid X = 1) &amp;= 0.4/0.5 \\
-&amp;= 0.8
+&amp;{{\mathbb{E}\mathopen{}\left[Y \mid X=1\right]\mathclose{}}}
+\\&amp;= \frac{0.4}{0.1 + 0.4}
+&amp;&amp; \text{(}\href{#eq-exm-cond-variance-pmf}{\text{Equation~12}}\text{)}
+\\&amp;= 0.8
+&amp;&amp; \text{(divide)}
 \end{aligned}
-\]</span></span></p>
-<p>give</p>
-<p><span id="eqn-a9dddca6" class="equation-anchor-auto"><span class="math display">\[
+\tag{15}\]</span></span></p>
+<p>The conditional variance is smaller:</p>
+<p><span id="eq-exm-cond-variance-1"><span class="math display">\[
 \begin{aligned}
-{\operatorname{Var}\mathopen{}\left(Y \mid X = 1\right)\mathclose{}} &amp;= (0.2)^2 \cdot 0.8 + (0.8)^2 \cdot 0.2 \\
-&amp;= 0.16.
+&amp;{{\operatorname{Var}\mathopen{}\left(Y \mid X=1\right)\mathclose{}}}
+\\&amp;= (0 - 0.8)^2 \cdot 0.2 + (1 - 0.8)^2 \cdot 0.8
+&amp;&amp; \text{(}\href{#eq-cond-variance}{\text{Equation~11}}\text{)}
+\\&amp;= 0.128 + 0.032
+&amp;&amp; \text{(multiply)}
+\\&amp;= 0.16
+&amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></span></p>
+\tag{16}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-homosked" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Homoskedasticity)</strong></span> A <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> is <strong>homoskedastic</strong> with respect to a random variable (or vector) <span class="math inline">\(X\)</span> if the <a href="#/def-cond-variance">conditional variance</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> is the same for every <span class="math inline">\(x\)</span>:</p>
@@ -820,7 +842,7 @@ Figure&nbsp;3: The <a href="./random-variables.html#def-pmf">probability mass fu
 <p><span class="theorem-title"><strong>Definition 7 (Heteroskedasticity)</strong></span> A <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> is <strong>heteroskedastic</strong> with respect to <span class="math inline">\(X\)</span> if it is not <a href="#/def-homosked">homoskedastic</a> with respect to <span class="math inline">\(X\)</span>: that is, if the <a href="#/def-cond-variance">conditional variance</a> differs between some two values <span class="math inline">\(x\)</span> and <span class="math inline">\(x'\)</span> of <span class="math inline">\(X\)</span>:</p>
 <p><span id="eq-def-heterosked"><span class="math display">\[
 {{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}} \ne {{\operatorname{Var}\mathopen{}\left(Y \mid X = x'\right)\mathclose{}}}.
-\tag{12}\]</span></span></p>
+\tag{17}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-heterosked" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (A heteroskedastic binary outcome)</strong></span> In <a href="#/exm-cond-variance" class="quarto-xref">Example&nbsp;6</a>,</p>
@@ -836,124 +858,94 @@ Figure&nbsp;3: The <a href="./random-variables.html#def-pmf">probability mass fu
 </section><section class="slide level2"><div id="thm-total-variance" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula))</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome -->
-<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be <a href="./random-variables.html#def-random-variable">random variables</a>, where <span class="math inline">\(Y^2\)</span> has an <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}\)</span> that is less than infinity. Then the <a href="#/def-variance">variance</a> of <span class="math inline">\(Y\)</span> is the <a href="expectation.html#def-expectation">mean</a> of its <a href="#/def-cond-variance">conditional variance</a> given <span class="math inline">\(X\)</span>, plus the variance of its <a href="conditional-expectation.html#def-cond-expectation">conditional mean</a> given <span class="math inline">\(X\)</span>:</p>
+<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be <a href="joint-conditional.html#def-jointly-distributed">jointly distributed random variables</a>. Each is <a href="random-variables.html#def-discrete-rv">discrete</a> or <a href="random-variables.html#def-continuous-rv">continuous</a>. Let <span class="math inline">\({\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}\)</span> be their <a href="joint-conditional.html#def-joint-pmf">joint PMF</a>, <a href="joint-conditional.html#def-joint-pdf">joint density</a>, or <a href="joint-conditional.html#def-joint-density-mass">joint density-mass function</a>. Let the <a href="expectation.html#def-expectation">mean</a> of <span class="math inline">\(Y^2\)</span> be less than infinity. Then the <a href="#/def-variance">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span> is the mean of the <a href="#/def-cond-variance">conditional variance</a> <span class="math inline">\({{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\)</span>, plus the variance of the <a href="conditional-expectation.html#def-cond-expectation-rv">conditional expectation</a> <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\)</span>:</p>
 <p><span id="eq-total-variance"><span class="math display">\[
 {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
-\tag{13}\]</span></span></p>
+\tag{18}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(\mu\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> and <span class="math inline">\(m(X) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\)</span>. Adding and subtracting <span class="math inline">\(m(X)\)</span> inside the deviation and expanding the square:</p>
-<p><span id="eq-total-variance-expand"><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>Since <span class="math inline">\(\mathopen{}\left|Y\right|\mathclose{} \le 1 + Y^2\)</span>, the <a href="expectation.html#def-expectation">mean</a> of <span class="math inline">\(\mathopen{}\left|Y\right|\mathclose{}\)</span> is less than infinity.</p>
+<p><strong>The <a href="#/def-cond-variance">conditional variance</a>.</strong> The <a href="joint-conditional.html#def-cond-distribution">conditional distribution</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X=x\)</span> is a <a href="random-variables.html#def-distribution">distribution</a>, so <a href="#/thm-variance" class="quarto-xref">Theorem&nbsp;2</a> holds for the <a href="#/def-cond-variance">conditional variance</a> too:</p>
+<p><span id="eq-cond-variance-simplified"><span class="math display">\[
+{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}} - {\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}
+\tag{19}\]</span></span></p>
+<p>The left side is at least <span class="math inline">\(0\)</span>, so <span class="math inline">\({\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\)</span> on the right is at most <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}}\)</span>. By <a href="fubini-tonelli.html#cor-lie-function">Corollary: The law of iterated expectations holds for a function of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span></a> with <span class="math inline">\(h(x, y) = y^2\)</span>, the mean of <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}}\)</span> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}\)</span>. So both <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-term" class="cross-site-xref">terms</a> on the right of <a href="#/eq-cond-variance-simplified" class="quarto-xref">Equation&nbsp;19</a> have a mean that is less than infinity.</p>
+<p><strong>The first term of the law:</strong></p>
+<p><span id="eq-total-variance-within"><span class="math display">\[
 \begin{aligned}
-{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^2\right]\mathclose{}}
-&amp;&amp; \text{(definition of variance)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[\mathopen{}\left(\mathopen{}\left[Y - m(X)\right]\mathclose{} + \mathopen{}\left[m(X) - \mu\right]\mathclose{}\right)\mathclose{}^2\right]\mathclose{}}
-&amp;&amp; \text{(add and subtract } m(X) \text{)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - m(X)\right)\mathclose{}}^{2}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(m(X) - \mu\right)\mathclose{}}^{2}\right]\mathclose{}}
-\\&amp;\quad
-+ 2{\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m(X)\right]\mathclose{}\mathopen{}\left[m(X) - \mu\right]\mathclose{}\right]\mathclose{}}
-&amp;&amp; \text{(expand; linearity)}
+&amp;{\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
+\\&amp;= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+&amp;&amp; \text{(}\href{#eq-cond-variance-simplified}{\text{Equation~19}}\text{, linearity)}
+\\&amp;= {\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+&amp;&amp; \text{(iterated expectations)}
 \end{aligned}
-\tag{14}\]</span></span></p>
-<p>The three terms are handled separately, each using the <a href="./fubini-tonelli.html#thm-lie">law of iterated expectations</a>, applied to a function of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> (<a href="conditional-expectation.html#def-cond-expectation-general">conditional expectation of a function</a>). The third <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-term" class="cross-site-xref">term</a> also uses two facts about <a href="conditional-expectation.html#def-cond-expectation">conditional expectations</a>: a <a href="conditional-expectation.html#thm-cond-pull-out">function of <span class="math inline">\(X\)</span> factors out of a conditional expectation given <span class="math inline">\(X\)</span></a>, and <a href="conditional-expectation.html#thm-cond-linearity">conditional expectation is linear</a>.</p>
-<p>First term:</p>
-<p><span id="eqn-a64bf5df" class="equation-anchor-auto"><span class="math display">\[
+\tag{20}\]</span></span></p>
+<p><strong>The second term of the law:</strong></p>
+<p><span id="eq-total-variance-between"><span class="math display">\[
 \begin{aligned}
-{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - m(X)\right)\mathclose{}}^{2}\right]\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - m(X)\right)\mathclose{}}^{2} \mid X\right]\mathclose{}}\right]\mathclose{}}
-&amp;&amp; \text{(law of iterated expectations)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}
-&amp;&amp; \text{(definition of conditional variance)}
+&amp;{\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+\\&amp;= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}\right)\mathclose{}}^{2}
+&amp;&amp; \text{(}\href{#thm-variance}{\text{Theorem~2}}\text{)}
+\\&amp;= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\right)\mathclose{}}^{2}
+&amp;&amp; \text{(iterated expectations)}
 \end{aligned}
-\]</span></span></p>
-<p>Second term: by the <a href="./fubini-tonelli.html#thm-lie">law of iterated expectations</a>,</p>
-<p><span id="eqn-a717a544" class="equation-anchor-auto"><span class="math display">\[
+\tag{21}\]</span></span></p>
+<p><strong>Both terms together:</strong></p>
+<p><span id="eq-total-variance-sum"><span class="math display">\[
 \begin{aligned}
-{\mathbb{E}\mathopen{}\left[m(X)\right]\mathclose{}} &amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}} \\
-&amp;= \mu,
+&amp;{\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+\\&amp;= {\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\right)\mathclose{}}^{2}
+&amp;&amp; \text{(add }\href{#eq-total-variance-within}{\text{Equation~20}}\text{ and }\href{#eq-total-variance-between}{\text{Equation~21}}\text{)}
+\\&amp;= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-variance}{\text{Theorem~2}}\text{)}
 \end{aligned}
-\]</span></span></p>
-<p>so:</p>
-<p><span id="eqn-c50ac223" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(m(X) - \mu\right)\mathclose{}}^{2}\right]\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(m(X) - {\mathbb{E}\mathopen{}\left[m(X)\right]\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-&amp;&amp; \text{(} \mu= {\mathbb{E}\mathopen{}\left[m(X)\right]\mathclose{}} \text{)} \\
-&amp;= {\operatorname{Var}\mathopen{}\left(m(X)\right)\mathclose{}}
-&amp;&amp; \text{(definition of variance)} \\
-&amp;= {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}
-&amp;&amp; \text{(definition of } m(X) \text{)}
-\end{aligned}
-\]</span></span></p>
-<p>Third term:</p>
-<p><span id="eqn-0fac5a16" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-{\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m(X)\right]\mathclose{}\mathopen{}\left[m(X) - \mu\right]\mathclose{}\right]\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m(X)\right]\mathclose{}\mathopen{}\left[m(X) - \mu\right]\mathclose{} \mid X\right]\mathclose{}}\right]\mathclose{}}
-&amp;&amp; \text{(law of iterated expectations)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m(X) - \mu\right]\mathclose{} \cdot{\mathbb{E}\mathopen{}\left[Y - m(X) \mid X\right]\mathclose{}}\right]\mathclose{}}
-&amp;&amp; \text{(a function of } X \text{ factors out, with } g(X) = m(X) - \mu\text{)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m(X) - \mu\right]\mathclose{} \cdot\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[m(X) \mid X\right]\mathclose{}}\right]\mathclose{}\right]\mathclose{}}
-&amp;&amp; \text{(linearity of conditional expectation)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m(X) - \mu\right]\mathclose{} \cdot\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} - m(X)\right]\mathclose{}\right]\mathclose{}}
-&amp;&amp; \text{(} {\mathbb{E}\mathopen{}\left[g(X) \mid X\right]\mathclose{}} = g(X) \text{, with } g = m \text{)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m(X) - \mu\right]\mathclose{} \cdot 0\right]\mathclose{}}
-&amp;&amp; \text{(} {\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} = m(X) \text{)} \\
-&amp;= 0
-&amp;&amp; \text{(expectation of a constant)}
-\end{aligned}
-\]</span></span></p>
-<p>Substituting the three terms:</p>
-<p><span id="eqn-5589e98e" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
-&amp;= {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}} + 2 \cdot 0
-&amp;&amp; \text{(substitute the three terms)} \\
-&amp;= {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}
-&amp;&amp; \text{(simplify)}
-\end{aligned}
-\]</span></span></p>
+\tag{22}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-total-variance" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Decomposing the variance of a binary outcome)</strong></span> Continuing <a href="#/exm-cond-variance" class="quarto-xref">Example&nbsp;6</a>,</p>
-<p><span id="eqn-7c49c182" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 9 (Decomposing the variance of a binary outcome)</strong></span> &nbsp;</p>
+<!-- no-figure: arithmetic with the numbers of the conditional variance example -->
+<!-- check-literal-math-letters: ignore-file: X and Y are the letters of the example that this one continues -->
+<p>In <a href="#/exm-cond-variance" class="quarto-xref">Example&nbsp;6</a>, <span class="math inline">\(X\)</span> is <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span> with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> each. The <a href="fubini-tonelli.html#thm-lie">law of iterated expectations</a> gives the <a href="expectation.html#def-expectation">mean</a> of <span class="math inline">\(Y\)</span>:</p>
+<p><span id="eq-exm-total-variance-mean"><span class="math display">\[
 \begin{aligned}
-\mathbb{P}(X = 0) &amp;= \mathbb{P}(X = 1) \\
-&amp;= 0.5,
+&amp;{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+\\&amp;= 0.6 \cdot 0.5 + 0.8 \cdot 0.5
+&amp;&amp; \text{(mean of the conditional means)}
+\\&amp;= 0.7
+&amp;&amp; \text{(multiply and add)}
 \end{aligned}
-\]</span></span></p>
-<p><span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X = 0\right]\mathclose{}} = 0.6\)</span>, and <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 0.8\)</span>, so <span class="math inline">\({\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}} = 0.7\)</span>, and by <a href="#/thm-total-variance" class="quarto-xref">Theorem&nbsp;4</a>:</p>
-<p><span id="eqn-90e5f2c0" class="equation-anchor-auto"><span class="math display">\[
+\tag{23}\]</span></span></p>
+<p>The mean of the <a href="#/def-cond-variance">conditional variances</a> is:</p>
+<p><span id="eq-exm-total-variance-within"><span class="math display">\[
 \begin{aligned}
-{\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}
-&amp;= 0.5 \cdot 0.24 + 0.5 \cdot 0.16
-&amp;&amp; \text{(average the conditional variances)} \\
-&amp;= 0.20 \\
-{\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}
-&amp;= 0.5 \cdot(0.6 - 0.7)^2 + 0.5 \cdot(0.8 - 0.7)^2
-&amp;&amp; \text{(variance of the conditional means)} \\
-&amp;= 0.01 \\
-{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
-&amp;= 0.20 + 0.01
-&amp;&amp; \text{(law of total variance)} \\
-&amp;= 0.21
+&amp;{\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
+\\&amp;= 0.24 \cdot 0.5 + 0.16 \cdot 0.5
+&amp;&amp; \text{(LOTUS)}
+\\&amp;= 0.20
+&amp;&amp; \text{(multiply and add)}
 \end{aligned}
-\]</span></span></p>
-<p>As a check, <span class="math inline">\(Y\)</span> is <a href="./random-variables.html#def-bernoulli">Bernoulli</a> with</p>
-<p><span id="eqn-d69ac54b" class="equation-anchor-auto"><span class="math display">\[
+\tag{24}\]</span></span></p>
+<p>The <a href="#/def-variance">variance</a> of the <a href="conditional-expectation.html#def-cond-expectation">conditional expectations</a> is:</p>
+<p><span id="eq-exm-total-variance-between"><span class="math display">\[
 \begin{aligned}
-\mathbb{P}(Y = 1) &amp;= 0.3 + 0.4 \\
-&amp;= 0.7,
+&amp;{\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+\\&amp;= (0.6 - 0.7)^2 \cdot 0.5 + (0.8 - 0.7)^2 \cdot 0.5
+&amp;&amp; \text{(LOTUS)}
+\\&amp;= 0.01
+&amp;&amp; \text{(multiply and add)}
 \end{aligned}
-\]</span></span></p>
-<p>so by <a href="#/exm-variance-bernoulli" class="quarto-xref">Example&nbsp;4</a>,</p>
-<p><span id="eqn-de1d1fa7" class="equation-anchor-auto"><span class="math display">\[
+\tag{25}\]</span></span></p>
+<p><a href="#/thm-total-variance" class="quarto-xref">Theorem&nbsp;4</a> adds the two:</p>
+<p><span id="eq-exm-total-variance"><span class="math display">\[
 \begin{aligned}
-{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} &amp;= 0.7 \cdot 0.3 \\
-&amp;= 0.21.
+&amp;{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
+\\&amp;= 0.20 + 0.01
+&amp;&amp; \text{(}\href{#eq-total-variance}{\text{Equation~18}}\text{)}
+\\&amp;= 0.21
+&amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></span></p>
+\tag{26}\]</span></span></p>
+<p>As a check, <span class="math inline">\(Y\)</span> is <a href="random-variables.html#def-bernoulli">Bernoulli</a> with success probability <span class="math inline">\(0.7\)</span>, and <a href="#/exm-variance-bernoulli" class="quarto-xref">Example&nbsp;4</a> gives the same variance, <span class="math inline">\(0.7 \cdot 0.3 = 0.21\)</span>.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X and Y are the letters of the law of total variance --><div id="exm-total-variance-auto" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (The variance of fuel economy, within and between cylinder counts)</strong></span> Pick one of the models of the Auto data from the <a href="probability-basics.html#exm-random-experiment">car model</a> example <a href="probability-basics.html#def-random-choice">at random</a>. Let <span class="math inline">\(X\)</span> be its number of cylinders, and let <span class="math inline">\(Y\)</span> be its fuel economy in miles per gallon. Each model has the same <a href="probability-basics.html#def-probability">probability</a>, so the <a href="conditional-expectation.html#def-cond-expectation">conditional expectation</a> and the <a href="#/def-cond-variance">conditional variance</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X = x\)</span> are the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">mean</a> and the <a href="#/def-variance">variance</a> among the models with <span class="math inline">\(x\)</span> cylinders. The code computes both, and then the two terms of <a href="#/thm-total-variance" class="quarto-xref">Theorem&nbsp;4</a>:</p>
@@ -1045,7 +1037,7 @@ Figure&nbsp;3: The <a href="./random-variables.html#def-pmf">probability mass fu
 &amp;= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
 \\ &amp;\approx 21.8 + 39.0.
 \end{aligned}
-\tag{15}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p>The two terms add to 60.8, the variance that the code computes from all the models at once. The second term is 64% of the variance: that share is between models with different cylinder counts, and the rest is among models with the same count. <a href="#/fig-total-variance-auto" class="quarto-xref">Figure&nbsp;4</a> shows both. The <a href="conditional-expectation.html#def-cond-expectation">conditional means</a> are far from the overall mean, and the models of one count spread around their own mean.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb9-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1159,25 +1151,29 @@ Figure&nbsp;4: The fuel economy of the car models of the Auto data, by number of
 </div>
 </section><section class="slide level2"><div id="rem-conditional-marginal-noise" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Conditional and marginal noise). </span></p>
+<!-- check-literal-math-letters: ignore-file: X and Y are the letters of the law of total variance, which this remark uses -->
 <!-- one-point-remark-ok: existing remark; only a cross-page link changed -->
 <p>For a <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> and a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a> <span class="math inline">\(X\)</span>, “<a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a>” can name either of two <a href="#/def-deviation">deviations</a> of <span class="math inline">\(Y\)</span>:</p>
 <ul>
 <li>
 <strong><a href="./joint-conditional.html#def-marginal">Marginal</a> noise:</strong> the <a href="#/def-deviation-pop-mean">deviation from the mean</a> <span class="math inline">\(Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span>, measured from <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span>, which <a href="./expectation.html#def-expectation">averages</a> over every value of <span class="math inline">\(X\)</span>.</li>
 <li>
-<strong><a href="conditional-expectation.html#def-cond-expectation">Conditional</a> noise:</strong> the deviation <span class="math inline">\(Y - {\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\)</span>, measured from the <a href="conditional-expectation.html#def-cond-expectation">conditional expectation</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span>. The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">statistics notes</a> use “noise” for this deviation.</li>
+<strong><a href="conditional-expectation.html#def-cond-expectation">Conditional</a> noise:</strong> the deviation <span class="math inline">\(Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\)</span>, measured from the <a href="conditional-expectation.html#def-cond-expectation">conditional expectation</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span>. The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">statistics notes</a> use “noise” for this deviation.</li>
 </ul>
-<p>The two deviations differ by <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span>, the part of the deviation of <span class="math inline">\(Y\)</span> that varies with <span class="math inline">\(X\)</span>. Both have <a href="./expectation.html#def-expectation">expectation</a> zero, by the <a href="./fubini-tonelli.html#thm-lie">law of iterated expectations</a>. Their <a href="#/def-variance">variances</a> differ, as the proof of <a href="#/thm-total-variance" class="quarto-xref">Theorem&nbsp;4</a> shows: the marginal noise has variance <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span>, and the conditional noise has variance <span class="math inline">\({\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}\)</span>, which is smaller by <span class="math inline">\({\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}\)</span>. In <a href="#/exm-total-variance" class="quarto-xref">Example&nbsp;9</a>, those variances are <span class="math inline">\(0.21\)</span> and <span class="math inline">\(0.20\)</span>.</p>
+<p>The two deviations differ by <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span>, the part of the deviation of <span class="math inline">\(Y\)</span> that varies with <span class="math inline">\(X\)</span>. Both have <a href="./expectation.html#def-expectation">expectation</a> zero, by the <a href="./fubini-tonelli.html#thm-lie">law of iterated expectations</a>. Their <a href="#/def-variance">variances</a> differ. The marginal noise has variance <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span>. The conditional noise has variance <span class="math inline">\({\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}\)</span>, as <a href="fubini-tonelli.html#cor-lie-function">Corollary: The law of iterated expectations holds for a function of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span></a> gives with <span class="math inline">\(h(X, Y) = {\mathopen{}\left(Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^2\)</span>. The two variances differ by <span class="math inline">\({\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}\)</span>, as <a href="#/thm-total-variance" class="quarto-xref">Theorem&nbsp;4</a> says. In <a href="#/exm-total-variance" class="quarto-xref">Example&nbsp;9</a>, those variances are <span class="math inline">\(0.21\)</span> and <span class="math inline">\(0.20\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-noise-given-covariate-or-value" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Noise given the covariate and given an observed value of it). </span>Let <span class="math inline">\(\varepsilon= Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\)</span> denote the <a href="conditional-expectation.html#def-cond-expectation">conditional</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">noise</a> of <a href="#/rem-conditional-marginal-noise" class="quarto-xref">Remark&nbsp;1</a>. It can be conditioned on <span class="math inline">\(X\)</span> in two ways, as a <a href="conditional-expectation.html#def-cond-expectation">conditional expectation</a> can:</p>
+<p><span class="proof-title"><em>Remark 2</em> (Noise given the covariate and given an observed value of it). </span></p>
+<!-- check-literal-math-letters: ignore-file: X and Y are the letters of the law of total variance, which this remark uses -->
+<!-- one-point-remark-ok: existing remark; only one sentence about the variance changed -->
+<p>Let <span class="math inline">\(\varepsilon= Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\)</span> denote the <a href="conditional-expectation.html#def-cond-expectation">conditional</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">noise</a> of <a href="#/rem-conditional-marginal-noise" class="quarto-xref">Remark&nbsp;1</a>. It can be conditioned on <span class="math inline">\(X\)</span> in two ways, as a <a href="conditional-expectation.html#def-cond-expectation">conditional expectation</a> can:</p>
 <ul>
 <li>
 <strong>Given the <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span>:</strong> <span class="math inline">\(\varepsilon\)</span> is measured from the <a href="conditional-expectation.html#def-cond-expectation-function">conditional expectation function</a> evaluated at <span class="math inline">\(X\)</span>. Its conditional expectation given <span class="math inline">\(X\)</span> is the random variable <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\)</span>, which is <span class="math inline">\(0\)</span> for every value of <span class="math inline">\(X\)</span>, by <a href="conditional-expectation.html#thm-cond-linearity">linearity of conditional expectation</a> and the <a href="conditional-expectation.html#thm-cond-pull-out">pull-out property</a>. Its <a href="#/def-cond-variance">conditional variance</a> given <span class="math inline">\(X\)</span> is <span class="math inline">\({{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\)</span>, which is also a random variable.</li>
 <li>
 <strong>Given an <a href="./random-variables.html#def-realization">observed value</a> <span class="math inline">\(x\)</span> of <span class="math inline">\(X\)</span>:</strong> <span class="math inline">\(\varepsilon\)</span> is <span class="math inline">\(Y - {{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}\)</span>, measured from the number <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}\)</span>. Given <span class="math inline">\(X = x\)</span>, its <a href="./expectation.html#def-expectation">expectation</a> is the number <span class="math inline">\(0\)</span>, and its <a href="#/def-variance">variance</a> is the number <span class="math inline">\({{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}}\)</span>.</li>
 </ul>
-<p>The first version is the one that <a href="./expectation.html#def-expectation">averages</a> over <span class="math inline">\(X\)</span>. The variance of <span class="math inline">\(\varepsilon\)</span> is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}}\)</span>, taken over <span class="math inline">\(X\)</span> as well as <span class="math inline">\(Y\)</span>. By the <a href="#/thm-total-variance">law of total variance</a>, it is <span class="math inline">\({\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}\)</span>, the <a href="./expectation.html#def-expectation">expectation of</a> the random variable <span class="math inline">\({{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\)</span>, plus the variance of <span class="math inline">\({{\mathbb{E}\mathopen{}\left[\varepsilon \mid X\right]\mathclose{}}}\)</span>. That conditional expectation is <span class="math inline">\(0\)</span> for every value of <span class="math inline">\(X\)</span>, so its variance is <span class="math inline">\(0\)</span>. The second version describes the noise of one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observation</a> whose value of <span class="math inline">\(X\)</span> is known. When <span class="math inline">\(Y\)</span> is <a href="#/def-heterosked">heteroskedastic</a> with respect to <span class="math inline">\(X\)</span>, <span class="math inline">\({{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}}\)</span> differs between values of <span class="math inline">\(x\)</span>, so that noise has a different variance for different observed values of <span class="math inline">\(X\)</span>.</p>
+<p>The first version is the one that <a href="./expectation.html#def-expectation">averages</a> over <span class="math inline">\(X\)</span>. The variance of <span class="math inline">\(\varepsilon\)</span> is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}}\)</span>, taken over <span class="math inline">\(X\)</span> as well as <span class="math inline">\(Y\)</span>. As <a href="#/rem-conditional-marginal-noise" class="quarto-xref">Remark&nbsp;1</a> shows, it is <span class="math inline">\({\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}\)</span>, the <a href="expectation.html#def-expectation">expectation of</a> the random variable <span class="math inline">\({{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\)</span>. The second version describes the noise of one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observation</a> whose value of <span class="math inline">\(X\)</span> is known. When <span class="math inline">\(Y\)</span> is <a href="#/def-heterosked">heteroskedastic</a> with respect to <span class="math inline">\(X\)</span>, <span class="math inline">\({{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}}\)</span> differs between values of <span class="math inline">\(x\)</span>, so that noise has a different variance for different observed values of <span class="math inline">\(X\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-precision" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Precision)</strong></span> The <strong>precision</strong> of a <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span>, written <span class="math inline">\(\kappa(X)\)</span>, <span class="math inline">\(\kappa_X\)</span>, or <span class="math inline">\(\kappa\)</span> for short, is the inverse of that random variable’s <a href="#/def-variance">variance</a> (for <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} &gt; 0\)</span>); that is:</p>

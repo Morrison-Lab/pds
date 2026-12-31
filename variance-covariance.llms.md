@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 08:31:06 (PST)
+Last modified: 2026-12-31 09:08:25 (PST)
 
 # 1 Deviation, error, and noise
 
@@ -385,44 +385,71 @@ Last modified: 2026-12-31 08:31:06 (PST)
 > $${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - {{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}\right)\mathclose{}}^2 \mid X = x\right]\mathclose{}}}
 > \tag{11}$$
 >
-> Evaluating this [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $x$ at $X$ gives the [random variable](random-variables.llms.md#def-random-variable) ${\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}$, just as the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$ comes from ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$.
+> Evaluating this [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $x$ at $X$ gives the [random variable](random-variables.llms.md#def-random-variable) ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$, just as the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) at $X$ gives ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$.
 
 > **NOTE:**
 >
 > **Example 6 (Conditional variance of a binary outcome)**
 >
-> Let $(X, Y)$ have the [joint PMF](joint-conditional.llms.md#def-joint-pmf) $\mathbb{P}(X=0, Y=0) = 0.2$, $\mathbb{P}(X=0, Y=1) = 0.3$, $\mathbb{P}(X=1, Y=0) = 0.1$, $\mathbb{P}(X=1, Y=1) = 0.4$ (the table in the [Fubini–Tonelli page’s exercise](fubini-tonelli.llms.md#exr-fubini-joint-disc)). Given $X = 0$, $Y$ is binary with
+> Let $X$ and $Y$ have the [joint PMF](joint-conditional.llms.md#def-joint-pmf) of [Exercise: Expectation of a sum, given a joint PMF](fubini-tonelli.llms.md#exr-fubini-joint-disc):
 >
 > $$\begin{aligned}
-> \mathbb{P}(Y = 1 \mid X = 0) &= 0.3/0.5 \\
-> &= 0.6,
-> \end{aligned}$$
+> {\mathbb{P}\mathopen{}\left(X=0,\, Y=0\right)\mathclose{}} &= 0.2 \\
+> {\mathbb{P}\mathopen{}\left(X=0,\, Y=1\right)\mathclose{}} &= 0.3 \\
+> {\mathbb{P}\mathopen{}\left(X=1,\, Y=0\right)\mathclose{}} &= 0.1 \\
+> {\mathbb{P}\mathopen{}\left(X=1,\, Y=1\right)\mathclose{}} &= 0.4
+> \end{aligned}
+> \tag{12}$$
 >
-> so ${\mathbb{E}\mathopen{}\left[Y \mid X = 0\right]\mathclose{}} = 0.6$, and by [Definition 5](#def-cond-variance):
+> **Given** $X=0$. $Y$ is $0$ or $1$, so its [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) is the [conditional probability](joint-conditional.llms.md#def-cond-pmf) that it is $1$:
 >
 > $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(Y \mid X = 0\right)\mathclose{}}
-> &= (0 - 0.6)^2 \cdot 0.4 + (1 - 0.6)^2 \cdot 0.6
-> && \text{(definition of conditional variance)} \\
-> &= 0.144 + 0.096
-> && \text{(multiply)} \\
-> &= 0.24
+> &{{\mathbb{E}\mathopen{}\left[Y \mid X=0\right]\mathclose{}}}
+> \\&= {{\mathbb{P}\mathopen{}\left(Y=1 \mid X=0\right)\mathclose{}}}
+> && \text{(} Y \text{ is } 0 \text{ or } 1 \text{)}
+> \\&= \frac{0.3}{0.2 + 0.3}
+> && \text{(}\href{#eq-exm-cond-variance-pmf}{\text{Equation~12}}\text{)}
+> \\&= 0.6
+> && \text{(divide)}
+> \end{aligned}
+> \tag{13}$$
+>
+> [Definition 5](#def-cond-variance) then gives the [conditional variance](#def-cond-variance):
+>
+> $$\begin{aligned}
+> &{{\operatorname{Var}\mathopen{}\left(Y \mid X=0\right)\mathclose{}}}
+> \\&= (0 - 0.6)^2 \cdot 0.4 + (1 - 0.6)^2 \cdot 0.6
+> && \text{(}\href{#eq-cond-variance}{\text{Equation~11}}\text{)}
+> \\&= 0.144 + 0.096
+> && \text{(multiply)}
+> \\&= 0.24
 > && \text{(add)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{14}$$
 >
-> The same steps with
->
-> $$\begin{aligned}
-> \mathbb{P}(Y = 1 \mid X = 1) &= 0.4/0.5 \\
-> &= 0.8
-> \end{aligned}$$
->
-> give
+> **Given** $X=1$. The conditional expectation is larger:
 >
 > $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(Y \mid X = 1\right)\mathclose{}} &= (0.2)^2 \cdot 0.8 + (0.8)^2 \cdot 0.2 \\
-> &= 0.16.
-> \end{aligned}$$
+> &{{\mathbb{E}\mathopen{}\left[Y \mid X=1\right]\mathclose{}}}
+> \\&= \frac{0.4}{0.1 + 0.4}
+> && \text{(}\href{#eq-exm-cond-variance-pmf}{\text{Equation~12}}\text{)}
+> \\&= 0.8
+> && \text{(divide)}
+> \end{aligned}
+> \tag{15}$$
+>
+> The conditional variance is smaller:
+>
+> $$\begin{aligned}
+> &{{\operatorname{Var}\mathopen{}\left(Y \mid X=1\right)\mathclose{}}}
+> \\&= (0 - 0.8)^2 \cdot 0.2 + (1 - 0.8)^2 \cdot 0.8
+> && \text{(}\href{#eq-cond-variance}{\text{Equation~11}}\text{)}
+> \\&= 0.128 + 0.032
+> && \text{(multiply)}
+> \\&= 0.16
+> && \text{(add)}
+> \end{aligned}
+> \tag{16}$$
 
 > **NOTE:**
 >
@@ -448,7 +475,7 @@ Last modified: 2026-12-31 08:31:06 (PST)
 > **Definition 7 (Heteroskedasticity)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ is **heteroskedastic** with respect to $X$ if it is not [homoskedastic](#def-homosked) with respect to $X$: that is, if the [conditional variance](#def-cond-variance) differs between some two values $x$ and $x'$ of $X$:
 >
 > $${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}} \ne {{\operatorname{Var}\mathopen{}\left(Y \mid X = x'\right)\mathclose{}}}.
-> \tag{12}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -466,126 +493,104 @@ Last modified: 2026-12-31 08:31:06 (PST)
 >
 > **Theorem 4 (Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula))**
 >
-> Let $X$ and $Y$ be [random variables](random-variables.llms.md#def-random-variable), where $Y^2$ has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ that is less than infinity. Then the [variance](#def-variance) of $Y$ is the [mean](expectation.llms.md#def-expectation) of its [conditional variance](#def-cond-variance) given $X$, plus the variance of its [conditional mean](conditional-expectation.llms.md#def-cond-expectation) given $X$:
+> Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Each is [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv). Let ${\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}$ be their [joint PMF](joint-conditional.llms.md#def-joint-pmf), [joint density](joint-conditional.llms.md#def-joint-pdf), or [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass). Let the [mean](expectation.llms.md#def-expectation) of $Y^2$ be less than infinity. Then the [variance](#def-variance) ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$ is the mean of the [conditional variance](#def-cond-variance) ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$, plus the variance of the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation-rv) ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$:
 >
 > $${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
-> \tag{13}$$
+> \tag{18}$$
 
 > **NOTE:**
 >
-> *Proof*. Write $\mu\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ and $m(X) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$. Adding and subtracting $m(X)$ inside the deviation and expanding the square:
+> *Proof*. Since $\mathopen{}\left|Y\right|\mathclose{} \le 1 + Y^2$, the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|Y\right|\mathclose{}$ is less than infinity.
+>
+> **The [conditional variance](#def-cond-variance).** The [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $Y$ given $X=x$ is a [distribution](random-variables.llms.md#def-distribution), so [Theorem 2](#thm-variance) holds for the [conditional variance](#def-cond-variance) too:
+>
+> $${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}} - {\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}
+> \tag{19}$$
+>
+> The left side is at least $0$, so ${\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}$ on the right is at most ${{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}}$. By [Corollary: The law of iterated expectations holds for a function of](fubini-tonelli.llms.md#cor-lie-function) $X$ and $Y$ with $h(x, y) = y^2$, the mean of ${{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}}$ is ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$. So both [terms](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) on the right of [Equation 19](#eq-cond-variance-simplified) have a mean that is less than infinity.
+>
+> **The first term of the law:**
 >
 > $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^2\right]\mathclose{}}
-> && \text{(definition of variance)} \\
-> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left(\mathopen{}\left[Y - m(X)\right]\mathclose{} + \mathopen{}\left[m(X) - \mu\right]\mathclose{}\right)\mathclose{}^2\right]\mathclose{}}
-> && \text{(add and subtract } m(X) \text{)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - m(X)\right)\mathclose{}}^{2}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(m(X) - \mu\right)\mathclose{}}^{2}\right]\mathclose{}}
-> \\&\quad
-> + 2{\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m(X)\right]\mathclose{}\mathopen{}\left[m(X) - \mu\right]\mathclose{}\right]\mathclose{}}
-> && \text{(expand; linearity)}
+> &{\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
+> \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(}\href{#eq-cond-variance-simplified}{\text{Equation~19}}\text{, linearity)}
+> \\&= {\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(iterated expectations)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{20}$$
 >
-> The three terms are handled separately, each using the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie), applied to a function of $X$ and $Y$ ([conditional expectation of a function](conditional-expectation.llms.md#def-cond-expectation-general)). The third [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) also uses two facts about [conditional expectations](conditional-expectation.llms.md#def-cond-expectation): a [function of](conditional-expectation.llms.md#thm-cond-pull-out) $X$ factors out of a conditional expectation given $X$, and [conditional expectation is linear](conditional-expectation.llms.md#thm-cond-linearity).
->
-> First term:
+> **The second term of the law:**
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - m(X)\right)\mathclose{}}^{2}\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - m(X)\right)\mathclose{}}^{2} \mid X\right]\mathclose{}}\right]\mathclose{}}
-> && \text{(law of iterated expectations)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}
-> && \text{(definition of conditional variance)}
-> \end{aligned}$$
+> &{\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\&= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}\right)\mathclose{}}^{2}
+> && \text{(}\href{#thm-variance}{\text{Theorem~2}}\text{)}
+> \\&= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\right)\mathclose{}}^{2}
+> && \text{(iterated expectations)}
+> \end{aligned}
+> \tag{21}$$
 >
-> Second term: by the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie),
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[m(X)\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}} \\
-> &= \mu,
-> \end{aligned}$$
->
-> so:
+> **Both terms together:**
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(m(X) - \mu\right)\mathclose{}}^{2}\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(m(X) - {\mathbb{E}\mathopen{}\left[m(X)\right]\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> && \text{(} \mu= {\mathbb{E}\mathopen{}\left[m(X)\right]\mathclose{}} \text{)} \\
-> &= {\operatorname{Var}\mathopen{}\left(m(X)\right)\mathclose{}}
-> && \text{(definition of variance)} \\
-> &= {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}
-> && \text{(definition of } m(X) \text{)}
-> \end{aligned}$$
->
-> Third term:
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m(X)\right]\mathclose{}\mathopen{}\left[m(X) - \mu\right]\mathclose{}\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m(X)\right]\mathclose{}\mathopen{}\left[m(X) - \mu\right]\mathclose{} \mid X\right]\mathclose{}}\right]\mathclose{}}
-> && \text{(law of iterated expectations)} \\
-> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m(X) - \mu\right]\mathclose{} \cdot{\mathbb{E}\mathopen{}\left[Y - m(X) \mid X\right]\mathclose{}}\right]\mathclose{}}
-> && \text{(a function of } X \text{ factors out, with } g(X) = m(X) - \mu\text{)} \\
-> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m(X) - \mu\right]\mathclose{} \cdot\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[m(X) \mid X\right]\mathclose{}}\right]\mathclose{}\right]\mathclose{}}
-> && \text{(linearity of conditional expectation)} \\
-> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m(X) - \mu\right]\mathclose{} \cdot\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} - m(X)\right]\mathclose{}\right]\mathclose{}}
-> && \text{(} {\mathbb{E}\mathopen{}\left[g(X) \mid X\right]\mathclose{}} = g(X) \text{, with } g = m \text{)} \\
-> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m(X) - \mu\right]\mathclose{} \cdot 0\right]\mathclose{}}
-> && \text{(} {\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} = m(X) \text{)} \\
-> &= 0
-> && \text{(expectation of a constant)}
-> \end{aligned}$$
->
-> Substituting the three terms:
->
-> $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}} + 2 \cdot 0
-> && \text{(substitute the three terms)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}
-> && \text{(simplify)}
-> \end{aligned}$$
+> &{\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\&= {\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\right)\mathclose{}}^{2}
+> && \text{(add }\href{#eq-total-variance-within}{\text{Equation~20}}\text{ and }\href{#eq-total-variance-between}{\text{Equation~21}}\text{)}
+> \\&= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
+> && \text{(}\href{#thm-variance}{\text{Theorem~2}}\text{)}
+> \end{aligned}
+> \tag{22}$$
 
 > **NOTE:**
 >
-> **Example 9 (Decomposing the variance of a binary outcome)** Continuing [Example 6](#exm-cond-variance),
+> **Example 9 (Decomposing the variance of a binary outcome)**
+>
+> In [Example 6](#exm-cond-variance), $X$ is $0$ or $1$ with [probability](probability-basics.llms.md#def-probability) $0.5$ each. The [law of iterated expectations](fubini-tonelli.llms.md#thm-lie) gives the [mean](expectation.llms.md#def-expectation) of $Y$:
 >
 > $$\begin{aligned}
-> \mathbb{P}(X = 0) &= \mathbb{P}(X = 1) \\
-> &= 0.5,
-> \end{aligned}$$
+> &{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> \\&= 0.6 \cdot 0.5 + 0.8 \cdot 0.5
+> && \text{(mean of the conditional means)}
+> \\&= 0.7
+> && \text{(multiply and add)}
+> \end{aligned}
+> \tag{23}$$
 >
-> ${\mathbb{E}\mathopen{}\left[Y \mid X = 0\right]\mathclose{}} = 0.6$, and ${\mathbb{E}\mathopen{}\left[Y \mid X = 1\right]\mathclose{}} = 0.8$, so ${\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right]\mathclose{}} = 0.7$, and by [Theorem 4](#thm-total-variance):
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}
-> &= 0.5 \cdot 0.24 + 0.5 \cdot 0.16
-> && \text{(average the conditional variances)} \\
-> &= 0.20 \\
-> {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}
-> &= 0.5 \cdot(0.6 - 0.7)^2 + 0.5 \cdot(0.8 - 0.7)^2
-> && \text{(variance of the conditional means)} \\
-> &= 0.01 \\
-> {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
-> &= 0.20 + 0.01
-> && \text{(law of total variance)} \\
-> &= 0.21
-> \end{aligned}$$
->
-> As a check, $Y$ is [Bernoulli](random-variables.llms.md#def-bernoulli) with
+> The mean of the [conditional variances](#def-cond-variance) is:
 >
 > $$\begin{aligned}
-> \mathbb{P}(Y = 1) &= 0.3 + 0.4 \\
-> &= 0.7,
-> \end{aligned}$$
+> &{\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
+> \\&= 0.24 \cdot 0.5 + 0.16 \cdot 0.5
+> && \text{(LOTUS)}
+> \\&= 0.20
+> && \text{(multiply and add)}
+> \end{aligned}
+> \tag{24}$$
 >
-> so by [Example 4](#exm-variance-bernoulli),
+> The [variance](#def-variance) of the [conditional expectations](conditional-expectation.llms.md#def-cond-expectation) is:
 >
 > $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} &= 0.7 \cdot 0.3 \\
-> &= 0.21.
-> \end{aligned}$$
+> &{\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\&= (0.6 - 0.7)^2 \cdot 0.5 + (0.8 - 0.7)^2 \cdot 0.5
+> && \text{(LOTUS)}
+> \\&= 0.01
+> && \text{(multiply and add)}
+> \end{aligned}
+> \tag{25}$$
+>
+> [Theorem 4](#thm-total-variance) adds the two:
+>
+> $$\begin{aligned}
+> &{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
+> \\&= 0.20 + 0.01
+> && \text{(}\href{#eq-total-variance}{\text{Equation~18}}\text{)}
+> \\&= 0.21
+> && \text{(add)}
+> \end{aligned}
+> \tag{26}$$
+>
+> As a check, $Y$ is [Bernoulli](random-variables.llms.md#def-bernoulli) with success probability $0.7$, and [Example 4](#exm-variance-bernoulli) gives the same variance, $0.7 \cdot 0.3 = 0.21$.
 
 > **NOTE:**
 >
@@ -667,7 +672,7 @@ Last modified: 2026-12-31 08:31:06 (PST)
 > &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
 > \\ &\approx 21.8 + 39.0.
 > \end{aligned}
-> \tag{15}$$
+> \tag{27}$$
 >
 > The two terms add to 60.8, the variance that the code computes from all the models at once. The second term is 64% of the variance: that share is between models with different cylinder counts, and the rest is among models with the same count. [Figure 4](#fig-total-variance-auto) shows both. The [conditional means](conditional-expectation.llms.md#def-cond-expectation) are far from the overall mean, and the models of one count spread around their own mean.
 >
@@ -774,18 +779,20 @@ Last modified: 2026-12-31 08:31:06 (PST)
 > For a [random variable](random-variables.llms.md#def-random-variable) $Y$ and a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $X$, “[noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise)” can name either of two [deviations](#def-deviation) of $Y$:
 >
 > - **[Marginal](joint-conditional.llms.md#def-marginal) noise:** the [deviation from the mean](#def-deviation-pop-mean) $Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, measured from ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, which [averages](expectation.llms.md#def-expectation) over every value of $X$.
-> - **[Conditional](conditional-expectation.llms.md#def-cond-expectation) noise:** the deviation $Y - {\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$, measured from the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) of $Y$ given $X$. The [statistics notes](https://morrison-lab.github.io/sds/model-validation.html#def-noise) use “noise” for this deviation.
+> - **[Conditional](conditional-expectation.llms.md#def-cond-expectation) noise:** the deviation $Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$, measured from the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) of $Y$ given $X$. The [statistics notes](https://morrison-lab.github.io/sds/model-validation.html#def-noise) use “noise” for this deviation.
 >
-> The two deviations differ by ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, the part of the deviation of $Y$ that varies with $X$. Both have [expectation](expectation.llms.md#def-expectation) zero, by the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie). Their [variances](#def-variance) differ, as the proof of [Theorem 4](#thm-total-variance) shows: the marginal noise has variance ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, and the conditional noise has variance ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}$, which is smaller by ${\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}$. In [Example 9](#exm-total-variance), those variances are $0.21$ and $0.20$.
+> The two deviations differ by ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, the part of the deviation of $Y$ that varies with $X$. Both have [expectation](expectation.llms.md#def-expectation) zero, by the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie). Their [variances](#def-variance) differ. The marginal noise has variance ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$. The conditional noise has variance ${\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}$, as [Corollary: The law of iterated expectations holds for a function of](fubini-tonelli.llms.md#cor-lie-function) $X$ and $Y$ gives with $h(X, Y) = {\mathopen{}\left(Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^2$. The two variances differ by ${\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}$, as [Theorem 4](#thm-total-variance) says. In [Example 9](#exm-total-variance), those variances are $0.21$ and $0.20$.
 
 > **NOTE:**
 >
-> *Remark 2* (Noise given the covariate and given an observed value of it). Let $\varepsilon= Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ denote the [conditional](conditional-expectation.llms.md#def-cond-expectation) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) of [Remark 1](#rem-conditional-marginal-noise). It can be conditioned on $X$ in two ways, as a [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) can:
+> *Remark 2* (Noise given the covariate and given an observed value of it).
+>
+> Let $\varepsilon= Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ denote the [conditional](conditional-expectation.llms.md#def-cond-expectation) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) of [Remark 1](#rem-conditional-marginal-noise). It can be conditioned on $X$ in two ways, as a [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) can:
 >
 > - **Given the [random variable](random-variables.llms.md#def-random-variable)** $X$: $\varepsilon$ is measured from the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) evaluated at $X$. Its conditional expectation given $X$ is the random variable ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$, which is $0$ for every value of $X$, by [linearity of conditional expectation](conditional-expectation.llms.md#thm-cond-linearity) and the [pull-out property](conditional-expectation.llms.md#thm-cond-pull-out). Its [conditional variance](#def-cond-variance) given $X$ is ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$, which is also a random variable.
 > - **Given an [observed value](random-variables.llms.md#def-realization)** $x$ of $X$: $\varepsilon$ is $Y - {{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$, measured from the number ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$. Given $X = x$, its [expectation](expectation.llms.md#def-expectation) is the number $0$, and its [variance](#def-variance) is the number ${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}}$.
 >
-> The first version is the one that [averages](expectation.llms.md#def-expectation) over $X$. The variance of $\varepsilon$ is ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}}$, taken over $X$ as well as $Y$. By the [law of total variance](#thm-total-variance), it is ${\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}$, the [expectation of](expectation.llms.md#def-expectation) the random variable ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$, plus the variance of ${{\mathbb{E}\mathopen{}\left[\varepsilon \mid X\right]\mathclose{}}}$. That conditional expectation is $0$ for every value of $X$, so its variance is $0$. The second version describes the noise of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) whose value of $X$ is known. When $Y$ is [heteroskedastic](#def-heterosked) with respect to $X$, ${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}}$ differs between values of $x$, so that noise has a different variance for different observed values of $X$.
+> The first version is the one that [averages](expectation.llms.md#def-expectation) over $X$. The variance of $\varepsilon$ is ${\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}}$, taken over $X$ as well as $Y$. As [Remark 1](#rem-conditional-marginal-noise) shows, it is ${\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}$, the [expectation of](expectation.llms.md#def-expectation) the random variable ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$. The second version describes the noise of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) whose value of $X$ is known. When $Y$ is [heteroskedastic](#def-heterosked) with respect to $X$, ${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}}$ differs between values of $x$, so that noise has a different variance for different observed values of $X$.
 
 > **NOTE:**
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 08:31:06 (PST)
+Last modified: 2026-12-31 09:08:25 (PST)
 
 # 1 Covariance
 
@@ -323,63 +323,71 @@ Last modified: 2026-12-31 08:31:06 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Conditional covariance of a variable with itself)** Taking $Z = Y$ in [Definition 4](#def-cond-cov) gives the [conditional variance](variance-covariance.llms.md#def-cond-variance): ${\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = x\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}$. In [Example: Conditional variance of a binary outcome](variance-covariance.llms.md#exm-cond-variance), for example, ${\operatorname{Cov}\mathopen{}\left(Y,Y \mid X = 0\right)\mathclose{}} = 0.24$.
+> **Example 7 (Conditional covariance of a variable with itself)**
+>
+> With $Z = Y$, the [conditional covariance](#def-cond-cov) of $Y$ and $Z$ is the [conditional variance](variance-covariance.llms.md#def-cond-variance) of $Y$:
+>
+> $${{\operatorname{Cov}\mathopen{}\left(Y, Y \mid X=x\right)\mathclose{}}} = {{\operatorname{Var}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}}
+> \tag{4}$$
+>
+> In [Example: Conditional variance of a binary outcome](variance-covariance.llms.md#exm-cond-variance), for example, ${{\operatorname{Cov}\mathopen{}\left(Y, Y \mid X=0\right)\mathclose{}}} = 0.24$.
 
 > **NOTE:**
 >
 > **Theorem 3 (Law of total covariance (covariance decomposition formula, conditional covariance formula))**
 >
-> Let $X$, $Y$, and $Z$ be [random variables](random-variables.llms.md#def-random-variable), where $Y^2$ and $Z^2$ have [expectations](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ and ${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}}$ that are less than infinity. Then the [covariance](#def-cov) of $Y$ and $Z$ is the [mean](expectation.llms.md#def-expectation) of their [conditional covariance](#def-cond-cov) given $X$, plus the covariance of their [conditional means](conditional-expectation.llms.md#def-cond-expectation) given $X$:
+> Let $X$, $Y$, and $Z$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Each is [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv). Let ${\mathbb{p}\mathopen{}\left(X=x,\, Y=y,\, Z=z\right)\mathclose{}}$ be a [density](random-variables.llms.md#def-density-measure) of their [joint distribution](joint-conditional.llms.md#def-joint-distribution) with respect to a [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure), with one factor for each variable: [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) if the variable is discrete, and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) if it is continuous. Let the [means](expectation.llms.md#def-expectation) of $Y^2$ and $Z^2$ be less than infinity. Then the [covariance](#def-cov) of $Y$ and $Z$ is the mean of their [conditional covariance](#def-cond-cov) given $X$, plus the covariance of their [conditional expectations](conditional-expectation.llms.md#def-cond-expectation-rv) given $X$:
 >
 > $${\operatorname{Cov}\mathopen{}\left(Y,Z\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
-> \tag{4}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
-> *Proof*. The proof follows the proof of the [law of total variance](variance-covariance.llms.md#thm-total-variance), which is the special case $Z = Y$. Write $m_Y(X) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$, $m_Z(X) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}$, $\mu_Y \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, and $\mu_Z \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$. Adding and subtracting $m_Y(X)$ and $m_Z(X)$ inside the deviations:
+> *Proof*. The [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) repeats that of the [law of total variance](variance-covariance.llms.md#thm-total-variance), with $Y \cdot Z$ in place of $Y^2$. Since $\mathopen{}\left|Y \cdot Z\right|\mathclose{} \le Y^2 + Z^2$, the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|Y \cdot Z\right|\mathclose{}$ is less than infinity. [Corollary: The law of iterated expectations holds for a function of](fubini-tonelli.llms.md#cor-lie-function) $X$ and $Y$ for $X$ and the [random vector](random-vectors.llms.md#def-random-vector) $(Y, Z)$, with the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $h(x, (y, z)) = y \cdot z$, gives:
+>
+> $${\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \cdot Z \mid X\right]\mathclose{}}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y \cdot Z\right]\mathclose{}}
+> \tag{6}$$
+>
+> **The [conditional covariance](#def-cond-cov).** The [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $(Y, Z)$ given $X=x$ is the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of some two variables, and the [conditional covariance](#def-cond-cov) of $Y$ and $Z$ given $X=x$ is the [covariance](#def-cov) of those two. So [Theorem 1](#thm-alt-cov) holds for the conditional covariance too:
+>
+> $${{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y \cdot Z \mid X\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}
+> \tag{7}$$
+>
+> The [means](expectation.llms.md#def-expectation) of ${\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}$ and ${\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}$ are less than infinity, as in the proof of [Theorem: Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula)](variance-covariance.llms.md#thm-total-variance), so the mean of $\mathopen{}\left|{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right|\mathclose{}$ is less than infinity too.
+>
+> **The first [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) of the law:**
 >
 > $$\begin{aligned}
-> {\operatorname{Cov}\mathopen{}\left(Y,Z\right)\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu_Y\right)\mathclose{}}{\mathopen{}\left(Z - \mu_Z\right)\mathclose{}}\right]\mathclose{}}
-> && \text{(definition of covariance)} \\
-> &= \mathbb{E}\Big[\mathopen{}\left(\mathopen{}\left[Y - m_Y(X)\right]\mathclose{} + \mathopen{}\left[m_Y(X) - \mu_Y\right]\mathclose{}\right)\mathclose{}
-> \\&\qquad
-> \cdot\mathopen{}\left(\mathopen{}\left[Z - m_Z(X)\right]\mathclose{} + \mathopen{}\left[m_Z(X) - \mu_Z\right]\mathclose{}\right)\mathclose{}\Big]
-> && \text{(add and subtract)} \\
-> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m_Y(X)\right]\mathclose{}\mathopen{}\left[Z - m_Z(X)\right]\mathclose{}\right]\mathclose{}}
-> \\&\quad
-> + {\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m_Y(X)\right]\mathclose{}\mathopen{}\left[m_Z(X) - \mu_Z\right]\mathclose{}\right]\mathclose{}}
-> \\&\quad
-> + {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m_Y(X) - \mu_Y\right]\mathclose{}\mathopen{}\left[Z - m_Z(X)\right]\mathclose{}\right]\mathclose{}}
-> \\&\quad
-> + {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m_Y(X) - \mu_Y\right]\mathclose{}\mathopen{}\left[m_Z(X) - \mu_Z\right]\mathclose{}\right]\mathclose{}}
-> && \text{(expand; linearity)}
+> &{\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\right]\mathclose{}}
+> \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \cdot Z \mid X\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}}
+> && \text{(}\href{#eq-cond-cov-simplified}{\text{Equation~7}}\text{, linearity)}
+> \\&= {\mathbb{E}\mathopen{}\left[Y \cdot Z\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}}
+> && \text{(}\href{#eq-total-cov-product}{\text{Equation~6}}\text{)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{8}$$
 >
-> The two middle terms are 0, by the same steps as the cross term in the proof of [Theorem: Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula)](variance-covariance.llms.md#thm-total-variance): condition on $X$ by the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie), factor out the function of $X$ ([pull-out property](conditional-expectation.llms.md#thm-cond-pull-out)), and use ${\mathbb{E}\mathopen{}\left[Y - m_Y(X) \mid X\right]\mathclose{}} = 0$ (or ${\mathbb{E}\mathopen{}\left[Z - m_Z(X) \mid X\right]\mathclose{}} = 0$), which follows from [linearity of conditional expectation](conditional-expectation.llms.md#thm-cond-linearity). For the first term:
->
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m_Y(X)\right]\mathclose{}\mathopen{}\left[Z - m_Z(X)\right]\mathclose{}\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[\mathopen{}\left[Y - m_Y(X)\right]\mathclose{}\mathopen{}\left[Z - m_Z(X)\right]\mathclose{} \mid X\right]\mathclose{}}\right]\mathclose{}}
-> && \text{(law of iterated expectations)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\operatorname{Cov}\mathopen{}\left(Y,Z \mid X\right)\mathclose{}}\right]\mathclose{}}
-> && \text{(definition of conditional covariance)}
-> \end{aligned}$$
->
-> For the last term, the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie) gives ${\mathbb{E}\mathopen{}\left[m_Y(X)\right]\mathclose{}} = \mu_Y$ and ${\mathbb{E}\mathopen{}\left[m_Z(X)\right]\mathclose{}} = \mu_Z$, so:
+> **The second term of the law:**
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m_Y(X) - \mu_Y\right]\mathclose{}\mathopen{}\left[m_Z(X) - \mu_Z\right]\mathclose{}\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left[m_Y(X) - {\mathbb{E}\mathopen{}\left[m_Y(X)\right]\mathclose{}}\right]\mathclose{}\mathopen{}\left[m_Z(X) - {\mathbb{E}\mathopen{}\left[m_Z(X)\right]\mathclose{}}\right]\mathclose{}\right]\mathclose{}}
-> && \text{(substitute the means)} \\
-> &= {\operatorname{Cov}\mathopen{}\left(m_Y(X), m_Z(X)\right)\mathclose{}}
-> && \text{(definition of covariance)} \\
-> &= {\operatorname{Cov}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}, {\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}\right)\mathclose{}}
-> && \text{(definitions of } m_Y, m_Z \text{)}
-> \end{aligned}$$
+> &{\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}}
+> && \text{(}\href{#thm-alt-cov}{\text{Theorem~1}}\text{)}
+> \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
+> && \text{(iterated expectations)}
+> \end{aligned}
+> \tag{9}$$
 >
-> Adding the four terms gives the result.
+> **Both terms together:**
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\right]\mathclose{}}
+> \\&\quad + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\&= {\mathbb{E}\mathopen{}\left[Y \cdot Z\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
+> && \text{(add }\href{#eq-total-cov-within}{\text{Equation~8}}\text{, }\href{#eq-total-cov-between}{\text{Equation~9}}\text{)}
+> \\&= {\operatorname{Cov}\mathopen{}\left(Y, Z\right)\mathclose{}}
+> && \text{(}\href{#thm-alt-cov}{\text{Theorem~1}}\text{)}
+> \end{aligned}
+> \tag{10}$$
 
 > **NOTE:**
 >
@@ -477,7 +485,7 @@ Last modified: 2026-12-31 08:31:06 (PST)
 > \\ &\qquad + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
 > \\ &\quad\approx 103 - 1{,}077.
 > \end{aligned}
-> \tag{6}$$
+> \tag{11}$$
 >
 > The two terms add to $-974$, the covariance that the code computes from all the models at once. They have opposite signs, and [Figure 2](#fig-total-cov-auto) shows why. Averaged over the cylinder counts, the heavier models need more time than the lighter ones with the same number of cylinders. But the models with 8 cylinders are the heaviest and need the least time on average, and those with 4 cylinders are the lightest and need more.
 >
