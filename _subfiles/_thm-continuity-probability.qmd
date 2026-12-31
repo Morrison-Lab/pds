@@ -4,7 +4,7 @@
 
 If the [events](#def-event) $A_1 \supseteq A_2 \supseteq \cdots$ have an empty [intersection](@mcs:def-intersection),
 $\bigcap_{i=1}^{\infty} A_i = \emptyset$,
-then their [probabilities](#def-probability) [tend to](@mds:def-limit) zero:
+then their [probabilities](#def-probability) [converge to](@mds:def-sequence-limit) zero:
 
 $$\lim_{n \to \infty} \Pr(A_n) = 0$$
 
@@ -50,7 +50,7 @@ $$
 \ea
 $$
 
-*The [limit](@mds:def-limit).*
+*The [limit](@mds:def-sequence-limit).*
 For each $n$:
 
 $$
