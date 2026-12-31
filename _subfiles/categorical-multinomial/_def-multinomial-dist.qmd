@@ -1,0 +1,23 @@
+::: {#def-multinomial-dist}
+#### Multinomial distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is a count, n the number of trials, K the number of categories, and k one of them. -->
+<!-- no-figure: the figure in the covariance example draws a multinomial distribution -->
+
+Let $n$ and $K$ be [positive integers](@mcs:def-positive-integer).
+Let $\prob_1, \dots, \prob_K$ be numbers in $[0, 1]$ whose [sum](@mds:def-summation) is $1$.
+[Discrete random variables](#def-discrete-rv) $N_1, \dots, N_K$
+have the **multinomial [distribution](#def-distribution)** with $n$ trials and [probabilities](#def-probability) $\prob_1, \dots, \prob_K$ if,
+[for all](@mcs:def-universal-quantifier) $n_1, \dots, n_K \in \set{0, 1, \dots, n}$ whose sum is $n$:
+
+$$
+\Prf{N_1 = n_1, \dots, N_K = n_K}
+= \frac{n!}{n_1! \cdots n_K!} \, \prob_1^{n_1} \cdots \prob_K^{n_K}
+$$ {#eq-def-multinomial-dist}
+
+Here $0^0$ is $1$.
+
+See also @blitzstein2019introduction [chap. 7]
+and @wikipedia_multinomial_distribution.
+
+:::

@@ -1,0 +1,49 @@
+::: {#sol-multinomial-counts}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The letters are those of the exercise, and c is a value of C. -->
+Take one [sequence](@mcs:def-finite-sequence) $c_1, \dots, c_n$ in which each $k$ appears exactly $n_k$ times.
+Its [probability](#def-probability) is:
+
+$$
+\ba
+\Prf{C_1 = c_1, \dots, C_n = c_n}
+&= \prodin{\Prf{C_i = c_i}}
+&& \text{(independence)} \\
+&= \prodin{\prob_{c_i}}
+&& \text{(@eq-def-categorical-dist)} \\
+&= \prob_1^{n_1} \cdots \prob_K^{n_K}
+&& \text{(each } \prob_k \text{ appears } n_k \text{ times)}
+\ea
+$$ {#eq-multinomial-counts-one-sequence}
+
+Next, count the sequences of this kind.
+The $n$ positions of one sequence can be put in $n!$ [orders](@mcs:thm-permutations-count).
+Swapping positions that hold the same value does not change the sequence,
+so each different sequence appears $n_1! \cdots n_K!$ times among the $n!$ orders.
+The number of different sequences is therefore:
+
+$$
+\frac{n!}{n_1! \cdots n_K!}
+$$ {#eq-multinomial-counts-number}
+
+The counts are $n_1, \dots, n_K$ [exactly when](@mcs:def-iff) $C_1, \dots, C_n$ is one of these sequences.
+Two different sequences cannot both [occur](#def-occurs),
+so their [events](#def-event) are [mutually exclusive](#def-mutually-exclusive),
+and @cor-probability-finitely-additive says that their probabilities add.
+In the [sums](@mds:def-summation) below,
+$(c_1, \dots, c_n)$ runs over these sequences:
+
+$$
+\ba
+&\Prf{N_1 = n_1, \dots, N_K = n_K} \\
+&\quad = \sum_{(c_1, \dots, c_n)} \Prf{C_1 = c_1, \dots, C_n = c_n}
+&& \text{(probabilities add)} \\
+&\quad = \sum_{(c_1, \dots, c_n)} \prob_1^{n_1} \cdots \prob_K^{n_K}
+&& \text{(@eq-multinomial-counts-one-sequence)} \\
+&\quad = \frac{n!}{n_1! \cdots n_K!} \, \prob_1^{n_1} \cdots \prob_K^{n_K}
+&& \text{(number of sequences)}
+\ea
+$$ {#eq-multinomial-counts}
+
+:::

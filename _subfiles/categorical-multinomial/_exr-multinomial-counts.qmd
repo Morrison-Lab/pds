@@ -1,0 +1,15 @@
+::: {#exr-multinomial-counts}
+#### Finding the distribution of the counts
+<!-- check-literal-math-letters: ignore-file -->
+<!-- C is a categorical variable, N a count, n the number of variables, K the number of categories, k one of them, and i an index. -->
+<!-- no-figure: the example after the theorem lists the orders -->
+
+Let $C_1, \dots, C_n$ be [IID](#def-iid) [random variables](#def-random-variable)
+that have the [categorical distribution](#def-categorical-dist) with [probabilities](#def-probability) $\prob_1, \dots, \prob_K$.
+For each $k \in \set{1, \dots, K}$,
+let $N_k$ be the number of the variables $C_1, \dots, C_n$ that equal $k$.
+Let $n_1, \dots, n_K \in \set{0, 1, \dots, n}$ have [sum](@mds:def-summation) $n$.
+
+Find $\Prf{N_1 = n_1, \dots, N_K = n_K}$.
+
+:::

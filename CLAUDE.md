@@ -27,8 +27,9 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
     `covariance-matrix.qmd`, `moments.qmd`
   - Loss and Risk: `loss-risk.qmd`, `noise-models.qmd`,
     `zero-one-loss.qmd`
-  - Distributions: `distributions.qmd`, `multivariate-gaussian.qmd`,
-    `gaussian-concentration.qmd`, `matrix-gaussian.qmd`, `limit-theorems.qmd`
+  - Distributions: `distributions.qmd`, `categorical-multinomial.qmd`,
+    `multivariate-gaussian.qmd`, `gaussian-concentration.qmd`,
+    `matrix-gaussian.qmd`, `limit-theorems.qmd`
 
   The navbar's `left` menus mirror the sidebar's `contents` one-for-one, so
   a page added, renamed, or moved must be edited in both.

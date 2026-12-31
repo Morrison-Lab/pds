@@ -91,6 +91,7 @@ website:
       - text: "Distributions"
         menu:
           - distributions.qmd
+          - categorical-multinomial.qmd
           - multivariate-gaussian.qmd
           - gaussian-concentration.qmd
           - matrix-gaussian.qmd
@@ -155,6 +156,7 @@ website:
       - section: "Distributions"
         contents:
           - distributions.qmd
+          - categorical-multinomial.qmd
           - multivariate-gaussian.qmd
           - gaussian-concentration.qmd
           - matrix-gaussian.qmd

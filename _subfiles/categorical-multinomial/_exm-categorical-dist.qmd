@@ -1,0 +1,58 @@
+::: {#exm-categorical-dist}
+#### The origin of a randomly chosen car has a categorical distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- C is the random variable. -->
+
+The [Auto data](#exm-random-choice-auto) record the origin of each car [@james2021islr2e].
+
+```{r}
+#| label: origin-shares
+#| code-fold: true
+#| file: pds/_subfiles/categorical-multinomial/_origin-shares.R
+```
+
+[Choose one of the `r nrow(auto)` cars at random](#def-random-choice),
+and let $C$ be $1$ if it is American, $2$ if it is European, and $3$ if it is Japanese.
+Then $C$ has a [categorical distribution](#def-categorical-dist),
+whose three [probabilities](#def-probability) are the shares of the cars (@fig-categorical-dist).
+
+```{r}
+#| label: fig-categorical-dist
+#| fig-cap: >-
+#|   The categorical distribution of the origin of a randomly chosen car.
+#|   The number above each bar is its probability, to three decimals
+#| fig-alt: >-
+#|   Three bars. The bar for American cars is 0.625 high, and the bars
+#|   for European and Japanese cars are about 0.173 and 0.202 high.
+#| fig-width: 6
+#| fig-height: 3.5
+#| code-fold: true
+
+origin_label <- "Origin of the car"
+probability_label <- "Probability"
+
+origin_plot <-
+  origin_shares |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = origin,
+    y = probability
+  ) +
+  ggplot2::geom_col(
+    fill = "grey75",
+    colour = "black"
+  ) +
+  ggplot2::geom_text(
+    ggplot2::aes(label = probability_text),
+    vjust = -0.5
+  ) +
+  ggplot2::expand_limits(y = 0.7) +
+  ggplot2::labs(
+    x = origin_label,
+    y = probability_label
+  )
+
+print(origin_plot)
+```
+
+:::

@@ -1,0 +1,25 @@
+::: {#exm-multinomial-dist}
+#### Four spins of a wheel with three colors
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is a count. -->
+<!-- no-figure: the example is one short calculation -->
+
+A wheel is half red, one quarter blue, and one quarter green.
+Let $N_1$, $N_2$, and $N_3$ be the numbers of red, blue, and green [outcomes](#def-experiment-outcome) in four spins.
+Suppose that they have the [multinomial distribution](#def-multinomial-dist)
+with $4$ trials and [probabilities](#def-probability) $\frac{1}{2}$, $\frac{1}{4}$, and $\frac{1}{4}$.
+The probability of two red outcomes, one blue, and one green is:
+
+$$
+\ba
+\Prf{N_1 = 2, N_2 = 1, N_3 = 1}
+&= \frac{4!}{2! \, 1! \, 1!} \paren{\frac{1}{2}}^2 \paren{\frac{1}{4}}^1 \paren{\frac{1}{4}}^1
+&& \text{(@eq-def-multinomial-dist)} \\
+&= 12 \cd \frac{1}{4} \cd \frac{1}{4} \cd \frac{1}{4}
+&& \text{(simplify)} \\
+&= \frac{3}{16}
+&& \text{(multiply)}
+\ea
+$$ {#eq-multinomial-dist-wheel}
+
+:::

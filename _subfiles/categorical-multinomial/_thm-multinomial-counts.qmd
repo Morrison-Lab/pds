@@ -1,0 +1,39 @@
+::: {#thm-multinomial-counts}
+#### Counts of IID categorical variables have a multinomial distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- C is a categorical variable, N a count, n the number of variables, K the number of categories, and k one of them. -->
+
+Let $C_1, \dots, C_n$ be [IID](#def-iid) [random variables](#def-random-variable)
+that have the [categorical distribution](#def-categorical-dist) with [probabilities](#def-probability) $\prob_1, \dots, \prob_K$.
+For each $k \in \set{1, \dots, K}$,
+let $N_k$ be the number of the variables $C_1, \dots, C_n$ that equal $k$.
+Then the counts have the [multinomial distribution](#def-multinomial-dist)
+with $n$ trials and probabilities $\prob_1, \dots, \prob_K$.
+[For all](@mcs:def-universal-quantifier) $n_1, \dots, n_K \in \set{0, 1, \dots, n}$ whose [sum](@mds:def-summation) is $n$:
+
+$$
+\Prf{N_1 = n_1, \dots, N_K = n_K}
+= \frac{n!}{n_1! \cdots n_K!} \, \prob_1^{n_1} \cdots \prob_K^{n_K}
+$$ {#eq-multinomial-counts-pmf}
+
+:::
+
+::: proof
+
+Let $(c_1, \dots, c_n)$ be a [sequence](@mcs:def-finite-sequence) in which each $k$ appears exactly $n_k$ times.
+The variables are [independent](#def-indpt),
+so the [probability](#def-probability) of this sequence is a product of $n$ factors.
+The factor $\prob_k$ appears $n_k$ times:
+
+$$
+\Prf{C_1 = c_1, \dots, C_n = c_n} = \prob_1^{n_1} \cdots \prob_K^{n_K}
+$$ {#eq-multinomial-counts-proof-sequence}
+
+There are $\frac{n!}{n_1! \cdots n_K!}$ such sequences,
+because the $n$ positions have $n!$ [orders](@mcs:thm-permutations-count),
+and $n_1! \cdots n_K!$ of these orders give the same sequence.
+The [events](#def-event) of different sequences are [mutually exclusive](#def-mutually-exclusive),
+and together they make up the event that the counts are $n_1, \dots, n_K$.
+Add their equal probabilities to get @eq-multinomial-counts-pmf.
+
+:::

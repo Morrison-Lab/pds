@@ -1,0 +1,86 @@
+::: {#exm-multinomial-covariance}
+#### More American cars leave less room for Japanese cars
+<!-- check-literal-math-letters: ignore-file -->
+<!-- N is a count. -->
+
+```{r}
+#| include: false
+#| file: pds/_subfiles/categorical-multinomial/_origin-shares.R
+```
+
+[Choose ten cars at random](#def-random-choice) from the [Auto data](#exm-random-choice-auto) [@james2021islr2e],
+one after another,
+and put each car back before the next choice.
+These choices are [IID](#def-iid),
+so @thm-multinomial-counts shows that the counts of the three origins have a [multinomial distribution](#def-multinomial-dist).
+The data have `r origin_shares$n[[1]]` American and `r origin_shares$n[[3]]` Japanese cars among `r nrow(auto)`.
+Let $N_1$ and $N_3$ be the numbers of American and Japanese cars chosen.
+@thm-multinomial-covariance gives their [covariance](#def-cov):
+
+$$
+\Covf{N_1, N_3} = -10 \cd \frac{245}{392} \cd \frac{79}{392} \approx -1.26
+$$ {#eq-multinomial-covariance-auto}
+
+@fig-multinomial-covariance shows why the covariance is negative.
+The two counts add up to at most $10$,
+so a large value of one goes with a small value of the other.
+
+```{r}
+#| label: fig-multinomial-covariance
+#| fig-cap: >-
+#|   Probabilities of the numbers of American and Japanese cars among ten
+#|   randomly chosen cars. Darker squares are more probable
+#| fig-alt: >-
+#|   A grid of squares on and under the diagonal line where the two counts add
+#|   up to 10. The dark squares form a band that slopes down to the right,
+#|   centered near 6 or 7 American cars and 2 Japanese cars.
+#| fig-width: 6
+#| fig-height: 4.5
+#| code-fold: true
+
+n_chosen <- 10
+counts <- 0:n_chosen
+shares <- dplyr::pull(origin_shares, probability)
+
+count_grid <-
+  tidyr::expand_grid(
+    american = counts,
+    japanese = counts
+  ) |>
+  dplyr::mutate(european = n_chosen - american - japanese) |>
+  dplyr::filter(european >= 0) |>
+  dplyr::mutate(
+    orders = factorial(n_chosen) /
+      (factorial(american) * factorial(european) * factorial(japanese)),
+    Probability = orders *
+      shares[[1]]^american * shares[[2]]^european * shares[[3]]^japanese
+  )
+
+american_label <- "Number of American cars"
+japanese_label <- "Number of Japanese cars"
+
+count_plot <-
+  count_grid |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = american,
+    y = japanese,
+    fill = Probability
+  ) +
+  ggplot2::geom_tile(colour = "grey60") +
+  ggplot2::scale_fill_gradient(
+    low = "white",
+    high = "black"
+  ) +
+  ggplot2::scale_x_continuous(breaks = counts) +
+  ggplot2::scale_y_continuous(breaks = counts) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(
+    x = american_label,
+    y = japanese_label
+  )
+
+print(count_plot)
+```
+
+:::
