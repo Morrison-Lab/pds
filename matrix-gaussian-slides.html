@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 01:15:54 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 01:42:20 (PST)</p>
 </section><section id="sec-matrix-gaussian" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Definition</h2>
 
@@ -595,6 +595,164 @@ Figure&nbsp;2: The 300 rows of one draw of a 300 by 2 matrix Gaussian matrix wit
 </div>
 <p><a href="https://morrison-lab.github.io/lds/chapters/multivariate-regression.html#def-multivariate-regression">Multivariate linear regression</a> assumes this <a href="./random-variables.html#def-distribution">distribution</a>, with <a href="https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix">identity</a> <a href="#/def-matrix-gaussian">row covariance</a>, for the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a> matrix, one row per <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observation</a>.</p>
 </div>
+</section><section class="slide level2"><div id="exm-matrix-gaussian-auto" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Fuel economy and weight of 199 cars as one draw of a matrix Gaussian matrix)</strong></span> The Auto data of the <a href="probability-basics.html#exm-random-experiment">car model</a> example hold 199 models with four cylinders, made from 1970 to 1982. Let <span class="math inline">\(\mathbf{x}\)</span> be the <span class="math inline">\(199 \times 2\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> with one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> for each of these models: the first <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column</a> holds the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithm</a> of its miles per gallon, and the second holds the natural logarithm of its weight in pounds. Treat <span class="math inline">\(\mathbf{x}\)</span> as one draw of <span class="math inline">\(\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{199}, \mathbf{V}\right)\mathclose{}}\)</span>, where every row of <span class="math inline">\(\mathbf{M}\)</span> is the same <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}}^{\top}\)</span>. The code estimates <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\)</span> by the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">averages</a> of the two columns, and <span class="math inline">\(\mathbf{V}\)</span> by their sample <a href="covariance-matrix.html#def-cov-vec-x">covariance matrix</a>, with divisor 198:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">Python</a></li>
+<li><a href="#tabset-1-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-3"><a aria-label="3"></a></span>
+<span id="cb3-4"><a aria-label="4"></a>auto <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)</span>
+<span id="cb3-5"><a aria-label="5"></a>four <span class="op">=</span> auto[auto[<span class="st">"cylinders"</span>] <span class="op">==</span> <span class="dv">4</span>]</span>
+<span id="cb3-6"><a aria-label="6"></a>columns <span class="op">=</span> [<span class="st">"mpg"</span>, <span class="st">"weight"</span>]</span>
+<span id="cb3-7"><a aria-label="7"></a>log_cars <span class="op">=</span> np.log(four[columns])</span>
+<span id="cb3-8"><a aria-label="8"></a>mean_row <span class="op">=</span> log_cars.mean()</span>
+<span id="cb3-9"><a aria-label="9"></a>col_cov <span class="op">=</span> log_cars.cov()</span>
+<span id="cb3-10"><a aria-label="10"></a><span class="bu">print</span>(mean_row.<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span>
+<span id="cb3-11"><a aria-label="11"></a><span class="co">#&gt; mpg       3.359</span></span>
+<span id="cb3-12"><a aria-label="12"></a><span class="co">#&gt; weight    7.732</span></span>
+<span id="cb3-13"><a aria-label="13"></a><span class="bu">print</span>(col_cov.<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span>
+<span id="cb3-14"><a aria-label="14"></a><span class="co">#&gt;           mpg  weight</span></span>
+<span id="cb3-15"><a aria-label="15"></a><span class="co">#&gt; mpg     0.037  -0.016</span></span>
+<span id="cb3-16"><a aria-label="16"></a><span class="co">#&gt; weight -0.016   0.021</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-2"><a aria-label="2"></a>four <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(auto, cylinders <span class="sc">==</span> <span class="dv">4</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a>log_cars <span class="ot">&lt;-</span> four <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(mpg, weight) <span class="sc">|&gt;</span></span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="fu">log</span>()</span>
+<span id="cb4-6"><a aria-label="6"></a>mean_row <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(log_cars)</span>
+<span id="cb4-7"><a aria-label="7"></a>col_cov <span class="ot">&lt;-</span> <span class="fu">cov</span>(log_cars)</span>
+<span id="cb4-8"><a aria-label="8"></a><span class="fu">round</span>(mean_row, <span class="dv">3</span>)</span>
+<span id="cb4-9"><a aria-label="9"></a><span class="co">#&gt;    mpg weight </span></span>
+<span id="cb4-10"><a aria-label="10"></a><span class="co">#&gt;  3.359  7.732</span></span>
+<span id="cb4-11"><a aria-label="11"></a><span class="fu">round</span>(col_cov, <span class="dv">3</span>)</span>
+<span id="cb4-12"><a aria-label="12"></a><span class="co">#&gt;           mpg weight</span></span>
+<span id="cb4-13"><a aria-label="13"></a><span class="co">#&gt; mpg     0.037 -0.016</span></span>
+<span id="cb4-14"><a aria-label="14"></a><span class="co">#&gt; weight -0.016  0.021</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+<p>The estimates are, after rounding:</p>
+<p><span id="eq-matrix-gaussian-auto-estimates"><span class="math display">\[
+\begin{aligned}
+\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}} &amp;= \begin{pmatrix}3.36 \\ 7.73\end{pmatrix} \\
+\hat{\mathbf{V}} &amp;= \begin{pmatrix}
+0.037 &amp; -0.016 \\
+-0.016 &amp; 0.021
+\end{pmatrix}
+\end{aligned}
+\tag{9}\]</span></span></p>
+<p>A draw from the model with these estimates is <a href="#/thm-matrix-gaussian-indpt-rows">199 independent rows</a>, each from <span class="math inline">\(\operatorname{N}_2\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}}, \hat{\mathbf{V}}\right)\mathclose{}\)</span>. <a href="#/fig-matrix-gaussian-auto" class="quarto-xref">Figure&nbsp;3</a> shows such a draw beside the data. The two clouds have a similar center, spread, and downward tilt: heavier cars go fewer miles on a gallon.</p>
+<details class="code-fold"><summary>Code: plot the data beside one draw of the model</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb5-2"><a aria-label="2"></a></span>
+<span id="cb5-3"><a aria-label="3"></a>generator <span class="op">=</span> np.random.default_rng(<span class="dv">2320</span>)</span>
+<span id="cb5-4"><a aria-label="4"></a>n_cars <span class="op">=</span> <span class="bu">len</span>(log_cars)</span>
+<span id="cb5-5"><a aria-label="5"></a>fitted_draw <span class="op">=</span> generator.multivariate_normal(</span>
+<span id="cb5-6"><a aria-label="6"></a>    mean_row,</span>
+<span id="cb5-7"><a aria-label="7"></a>    col_cov,</span>
+<span id="cb5-8"><a aria-label="8"></a>    size<span class="op">=</span>n_cars,</span>
+<span id="cb5-9"><a aria-label="9"></a>)</span>
+<span id="cb5-10"><a aria-label="10"></a>panels <span class="op">=</span> [</span>
+<span id="cb5-11"><a aria-label="11"></a>    (<span class="st">"the 199 cars"</span>, log_cars.to_numpy()),</span>
+<span id="cb5-12"><a aria-label="12"></a>    (<span class="st">"one draw of the model"</span>, fitted_draw),</span>
+<span id="cb5-13"><a aria-label="13"></a>]</span>
+<span id="cb5-14"><a aria-label="14"></a>fig, axes <span class="op">=</span> plt.subplots(</span>
+<span id="cb5-15"><a aria-label="15"></a>    <span class="dv">1</span>,</span>
+<span id="cb5-16"><a aria-label="16"></a>    <span class="dv">2</span>,</span>
+<span id="cb5-17"><a aria-label="17"></a>    figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.6</span>),</span>
+<span id="cb5-18"><a aria-label="18"></a>    sharex<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb5-19"><a aria-label="19"></a>    sharey<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb5-20"><a aria-label="20"></a>    layout<span class="op">=</span><span class="st">"constrained"</span>,</span>
+<span id="cb5-21"><a aria-label="21"></a>)</span>
+<span id="cb5-22"><a aria-label="22"></a><span class="cf">for</span> ax, (name, rows) <span class="kw">in</span> <span class="bu">zip</span>(axes, panels, strict<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb5-23"><a aria-label="23"></a>    points <span class="op">=</span> ax.scatter(rows[:, <span class="dv">1</span>], rows[:, <span class="dv">0</span>], s<span class="op">=</span><span class="dv">12</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb5-24"><a aria-label="24"></a>    title <span class="op">=</span> ax.set_title(name)</span>
+<span id="cb5-25"><a aria-label="25"></a>    label <span class="op">=</span> ax.set_xlabel(<span class="st">"log of weight in pounds"</span>)</span>
+<span id="cb5-26"><a aria-label="26"></a>label <span class="op">=</span> axes[<span class="dv">0</span>].set_ylabel(<span class="st">"log of miles per gallon"</span>)</span>
+<span id="cb5-27"><a aria-label="27"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>Code: plot the data beside one draw of the model</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">2320</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a>n_cars <span class="ot">&lt;-</span> <span class="fu">nrow</span>(log_cars)</span>
+<span id="cb6-3"><a aria-label="3"></a>std_normals <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">2</span> <span class="sc">*</span> n_cars)</span>
+<span id="cb6-4"><a aria-label="4"></a>std_rows <span class="ot">&lt;-</span> <span class="fu">matrix</span>(std_normals, <span class="at">ncol =</span> <span class="dv">2</span>)</span>
+<span id="cb6-5"><a aria-label="5"></a>centered_draw <span class="ot">&lt;-</span> std_rows <span class="sc">%*%</span> <span class="fu">chol</span>(col_cov)</span>
+<span id="cb6-6"><a aria-label="6"></a>fitted_matrix <span class="ot">&lt;-</span> <span class="fu">sweep</span>(centered_draw, <span class="dv">2</span>, mean_row, <span class="at">FUN =</span> <span class="st">"+"</span>)</span>
+<span id="cb6-7"><a aria-label="7"></a>fitted_draw <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">as_tibble</span>(fitted_matrix)</span>
+<span id="cb6-8"><a aria-label="8"></a>panel_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"the 199 cars"</span>, <span class="st">"one draw of the model"</span>)</span>
+<span id="cb6-9"><a aria-label="9"></a>both_clouds <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb6-10"><a aria-label="10"></a>  log_cars,</span>
+<span id="cb6-11"><a aria-label="11"></a>  fitted_draw</span>
+<span id="cb6-12"><a aria-label="12"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb6-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb6-14"><a aria-label="14"></a>    <span class="at">panel =</span> <span class="fu">rep</span>(panel_names, <span class="at">each =</span> n_cars),</span>
+<span id="cb6-15"><a aria-label="15"></a>    <span class="at">panel =</span> <span class="fu">factor</span>(panel, <span class="at">levels =</span> panel_names)</span>
+<span id="cb6-16"><a aria-label="16"></a>  )</span>
+<span id="cb6-17"><a aria-label="17"></a>weight_label <span class="ot">&lt;-</span> <span class="st">"log of weight in pounds"</span></span>
+<span id="cb6-18"><a aria-label="18"></a>mpg_label <span class="ot">&lt;-</span> <span class="st">"log of miles per gallon"</span></span>
+<span id="cb6-19"><a aria-label="19"></a></span>
+<span id="cb6-20"><a aria-label="20"></a>both_clouds <span class="sc">|&gt;</span></span>
+<span id="cb6-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb6-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb6-23"><a aria-label="23"></a>    <span class="at">x =</span> weight,</span>
+<span id="cb6-24"><a aria-label="24"></a>    <span class="at">y =</span> mpg</span>
+<span id="cb6-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb6-27"><a aria-label="27"></a>    <span class="at">alpha =</span> <span class="fl">0.5</span>,</span>
+<span id="cb6-28"><a aria-label="28"></a>    <span class="at">color =</span> <span class="st">"#0072B2"</span></span>
+<span id="cb6-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(panel)) <span class="sc">+</span></span>
+<span id="cb6-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">xlab</span>(weight_label) <span class="sc">+</span></span>
+<span id="cb6-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(mpg_label) <span class="sc">+</span></span>
+<span id="cb6-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-matrix-gaussian-auto" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-matrix-gaussian-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The 199 four-cylinder cars of the Auto data, beside one draw from the <a href="#/def-matrix-gaussian">matrix Gaussian</a> model with the estimates in <a href="#/eq-matrix-gaussian-auto-estimates" class="quarto-xref">Equation&nbsp;9</a>.
+</figcaption><div aria-describedby="fig-matrix-gaussian-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">Python</a></li>
+<li><a href="#tabset-2-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="matrix-gaussian_files/figure-html/matrix-gaussian-auto-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The 199 four-cylinder cars of the Auto data, beside one draw from the matrix Gaussian model with the estimates in Equation&nbsp;9."><img data-src="matrix-gaussian_files/figure-html/matrix-gaussian-auto-py-1.png" alt="Two scatter plots of 199 points, with the same axes. The left one shows the four-cylinder cars, and the right one shows one draw of the model. Both clouds tilt downward, and they cover about the same region." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="matrix-gaussian_files/figure-html/matrix-gaussian-auto-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;3: The 199 four-cylinder cars of the Auto data, beside one draw from the matrix Gaussian model with the estimates in Equation&nbsp;9."><img data-src="matrix-gaussian_files/figure-html/matrix-gaussian-auto-r-3.png" alt="Two scatter plots of 199 points, with the same axes. The left one shows the four-cylinder cars, and the right one shows one draw of the model. Both clouds tilt downward, and they cover about the same region." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>The model gives every row the same <a href="expectation.html#def-expectation">mean</a>. In the data, the average of the first column rises from 3.23 for the cars of 1970 to 3.47 for the cars of 1982. A model with a different row of <span class="math inline">\(\mathbf{M}\)</span> for each year would describe that trend too.</p>
+</div>
 </section><section id="sec-matrix-gaussian-vec" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Vectorization</h2>
 </section><section class="slide level2"><div id="exr-matrix-gaussian-vec" class="theorem exercise">
@@ -605,7 +763,7 @@ Figure&nbsp;2: The 300 rows of one draw of a 300 by 2 matrix Gaussian matrix wit
 <p><span class="proof-title"><em>Solution 2</em>. </span>Let <span class="math inline">\({\Delta\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}\right)\mathclose{}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis" class="cross-site-xref">Mahalanobis distance</a> from <span class="math inline">\({\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}\)</span> to <span class="math inline">\({\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}}\)</span> with respect to <span class="math inline">\(\mathbf{V}\otimes \mathbf{U}\)</span>. Let <span class="math inline">\(\mathbf{D}\)</span> denote the <a href="variance-covariance.html#def-deviation">deviation</a> of <span class="math inline">\(\mathbf{x}\)</span> from its mean:</p>
 <p><span id="eq-matrix-gaussian-vec-deviation"><span class="math display">\[
 \mathbf{D}\stackrel{\text{def}}{=}\mathbf{x}- \mathbf{M}
-\tag{9}\]</span></span></p>
+\tag{10}\]</span></span></p>
 <p>Vectorizing takes the entries one by one, so <span class="math inline">\({\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}} - {\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}} = {\operatorname{vec}\mathopen{}\left(\mathbf{D}\right)\mathclose{}}\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> of the <a href="https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis" class="cross-site-xref">distance</a> is</p>
 <p><span id="eq-matrix-gaussian-vec-mahalanobis"><span class="math display">\[
 \begin{aligned}
@@ -623,7 +781,7 @@ Figure&nbsp;2: The 300 rows of one draw of a 300 by 2 matrix Gaussian matrix wit
 &amp;= {\operatorname{tr}\mathopen{}\left({\mathbf{V}^{-1}} {\mathbf{D}}^{\top} {\mathbf{U}^{-1}} \mathbf{D}\right)\mathclose{}}
 &amp;&amp; \text{(cycle)}
 \end{aligned}
-\tag{10}\]</span></span></p>
+\tag{11}\]</span></span></p>
 <p>which is the <a href="https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace" class="cross-site-xref">trace</a> in <a href="#/eq-matrix-gaussian-density" class="quarto-xref">Equation&nbsp;1</a>.</p>
 <p>The step marked “symmetry” uses that <span class="math inline">\({\mathbf{V}^{-1}}\)</span> is <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix" class="cross-site-xref">symmetric</a>. The other steps use four results about <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrices</a>:</p>
 <ul>
@@ -644,14 +802,14 @@ Figure&nbsp;2: The 300 rows of one draw of a 300 by 2 matrix Gaussian matrix wit
 \mathbf{X}&amp;\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbf{U}, \mathbf{V}\right)\mathclose{}} \\
 \iff {\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}} &amp;\sim \operatorname{N}_{np}\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}}, \mathbf{V}\otimes \mathbf{U}\right)\mathclose{}
 \end{aligned}
-\tag{11}\]</span></span></p>
+\tag{12}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/lads/linear-algebra-kronecker.html#cor-kronecker-pd" class="cross-site-xref">Kronecker product of two positive definite matrices is positive definite</a>, so <span class="math inline">\(\mathbf{V}\otimes \mathbf{U}\)</span> can be the <a href="covariance-matrix.html#def-cov-vec-x">variance</a> parameter of a <a href="multivariate-gaussian.html#def-mvn">multivariate Gaussian distribution</a>.</p>
 <p>The <a href="random-vectors.html#def-random-vector">random vector</a> <span class="math inline">\({\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}}\)</span> holds the same <span class="math inline">\(np\)</span> entries as <span class="math inline">\(\mathbf{X}\)</span>, in a set order. The two have the same <a href="joint-conditional.html#def-joint-pdf">joint density</a>:</p>
 <p><span id="eq-matrix-gaussian-vec-same-density"><span class="math display">\[
 {\mathbb{p}\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}} = {\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}\right)\mathclose{}} = {\mathbb{p}\mathopen{}\left(\mathbf{X}= \mathbf{x}\right)\mathclose{}}
-\tag{12}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p>Suppose <span class="math inline">\(\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbf{U}, \mathbf{V}\right)\mathclose{}}\)</span>. Its <a href="random-variables.html#def-pdf">density</a> is</p>
 <p><span id="eq-matrix-gaussian-vec-density"><span class="math display">\[
 \begin{aligned}
@@ -675,19 +833,19 @@ Figure&nbsp;2: The 300 rows of one draw of a 300 by 2 matrix Gaussian matrix wit
 }.
 &amp;&amp; \text{(determinant)}
 \end{aligned}
-\tag{13}\]</span></span></p>
-<p>The second step is <a href="#/eq-matrix-gaussian-vec-mahalanobis" class="quarto-xref">Equation&nbsp;10</a>. The last step is <a href="https://morrison-lab.github.io/lads/linear-algebra-kronecker.html#thm-kronecker-det" class="cross-site-xref">the determinant of a Kronecker product</a>, <span class="math inline">\({\det\mathopen{}\left(\mathbf{V}\otimes \mathbf{U}\right)\mathclose{}} = {\det\mathopen{}\left(\mathbf{V}\right)\mathclose{}}^{n} {\det\mathopen{}\left(\mathbf{U}\right)\mathclose{}}^{p}\)</span>. The last line is the <a href="multivariate-gaussian.html#cor-mvn-mahalanobis">multivariate Gaussian density, written with the squared Mahalanobis distance</a>, of <span class="math inline">\(\operatorname{N}_{np}\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}}, \mathbf{V}\otimes \mathbf{U}\right)\mathclose{}\)</span> at <span class="math inline">\({\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}\)</span>.</p>
-<p>Conversely, suppose <span class="math inline">\({\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}}\)</span> has that multivariate Gaussian distribution. Its density is the last line of <a href="#/eq-matrix-gaussian-vec-density" class="quarto-xref">Equation&nbsp;13</a>, and its first line is the <a href="#/def-matrix-gaussian">matrix Gaussian density</a> of <span class="math inline">\(\mathbf{X}\)</span>.</p>
+\tag{14}\]</span></span></p>
+<p>The second step is <a href="#/eq-matrix-gaussian-vec-mahalanobis" class="quarto-xref">Equation&nbsp;11</a>. The last step is <a href="https://morrison-lab.github.io/lads/linear-algebra-kronecker.html#thm-kronecker-det" class="cross-site-xref">the determinant of a Kronecker product</a>, <span class="math inline">\({\det\mathopen{}\left(\mathbf{V}\otimes \mathbf{U}\right)\mathclose{}} = {\det\mathopen{}\left(\mathbf{V}\right)\mathclose{}}^{n} {\det\mathopen{}\left(\mathbf{U}\right)\mathclose{}}^{p}\)</span>. The last line is the <a href="multivariate-gaussian.html#cor-mvn-mahalanobis">multivariate Gaussian density, written with the squared Mahalanobis distance</a>, of <span class="math inline">\(\operatorname{N}_{np}\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}}, \mathbf{V}\otimes \mathbf{U}\right)\mathclose{}\)</span> at <span class="math inline">\({\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}\)</span>.</p>
+<p>Conversely, suppose <span class="math inline">\({\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}}\)</span> has that multivariate Gaussian distribution. Its density is the last line of <a href="#/eq-matrix-gaussian-vec-density" class="quarto-xref">Equation&nbsp;14</a>, and its first line is the <a href="#/def-matrix-gaussian">matrix Gaussian density</a> of <span class="math inline">\(\mathbf{X}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-matrix-gaussian-vec" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (The variance of a vectorized <span class="math inline">\(2 \times 2\)</span> matrix Gaussian matrix)</strong></span> Let <span class="math inline">\(\mathbf{X}\)</span> be a <span class="math inline">\(2 \times 2\)</span> <a href="random-vectors.html#def-random-matrix">random matrix</a> that has a <a href="#/def-matrix-gaussian">matrix Gaussian distribution</a> with <a href="#/def-matrix-gaussian">row covariance</a> and <a href="#/def-matrix-gaussian">column covariance</a></p>
+<p><span class="theorem-title"><strong>Example 4 (The variance of a vectorized <span class="math inline">\(2 \times 2\)</span> matrix Gaussian matrix)</strong></span> Let <span class="math inline">\(\mathbf{X}\)</span> be a <span class="math inline">\(2 \times 2\)</span> <a href="random-vectors.html#def-random-matrix">random matrix</a> that has a <a href="#/def-matrix-gaussian">matrix Gaussian distribution</a> with <a href="#/def-matrix-gaussian">row covariance</a> and <a href="#/def-matrix-gaussian">column covariance</a></p>
 <p><span id="eq-exm-matrix-gaussian-vec-parameters"><span class="math display">\[
 \begin{aligned}
 \mathbf{U}&amp;= \begin{pmatrix}1 &amp; 0.5 \\ 0.5 &amp; 2\end{pmatrix},
 &amp;
 \mathbf{V}&amp;= \begin{pmatrix}1 &amp; -0.6 \\ -0.6 &amp; 1\end{pmatrix}.
 \end{aligned}
-\tag{14}\]</span></span></p>
+\tag{15}\]</span></span></p>
 <p>The <a href="#/thm-matrix-gaussian-vec">variance of its vectorization is a Kronecker product</a>:</p>
 <p><span id="eq-exm-matrix-gaussian-vec"><span class="math display">\[
 \begin{aligned}
@@ -700,51 +858,51 @@ Figure&nbsp;2: The 300 rows of one draw of a 300 by 2 matrix Gaussian matrix wit
 -0.3 &amp; -1.2 &amp; 0.5 &amp; 2
 \end{pmatrix}
 \end{aligned}
-\tag{15}\]</span></span></p>
+\tag{16}\]</span></span></p>
 <p>The first line is the definition of the <a href="https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-kronecker-product" class="cross-site-xref">Kronecker product</a>. The second multiplies out each <a href="https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#def-block-matrix" class="cross-site-xref">block</a>.</p>
-<p><a href="#/fig-matrix-gaussian-vec" class="quarto-xref">Figure&nbsp;3</a> shows these numbers. Each block on the diagonal holds the <a href="covariance.html#def-cov">covariances</a> within one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column</a> of <span class="math inline">\(\mathbf{X}\)</span>, and the other two blocks hold the covariances between its two <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">columns</a>. The two entries in <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> 2 of <span class="math inline">\(\mathbf{X}\)</span> have <a href="covariance.html#def-cov">covariance</a> <span class="math inline">\(-1.2\)</span>, which is the row 2 variance, 2, times the covariance of the two columns, <span class="math inline">\(-0.6\)</span>.</p>
+<p><a href="#/fig-matrix-gaussian-vec" class="quarto-xref">Figure&nbsp;4</a> shows these numbers. Each block on the diagonal holds the <a href="covariance.html#def-cov">covariances</a> within one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column</a> of <span class="math inline">\(\mathbf{X}\)</span>, and the other two blocks hold the covariances between its two <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">columns</a>. The two entries in <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> 2 of <span class="math inline">\(\mathbf{X}\)</span> have <a href="covariance.html#def-cov">covariance</a> <span class="math inline">\(-1.2\)</span>, which is the row 2 variance, 2, times the covariance of the two columns, <span class="math inline">\(-0.6\)</span>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>row_cov_entries <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="dv">2</span>)</span>
-<span id="cb3-2"><a aria-label="2"></a>row_cov <span class="ot">&lt;-</span> <span class="fu">matrix</span>(row_cov_entries, <span class="at">nrow =</span> <span class="dv">2</span>)</span>
-<span id="cb3-3"><a aria-label="3"></a>col_cov_entries <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="sc">-</span><span class="fl">0.6</span>, <span class="sc">-</span><span class="fl">0.6</span>, <span class="dv">1</span>)</span>
-<span id="cb3-4"><a aria-label="4"></a>col_cov <span class="ot">&lt;-</span> <span class="fu">matrix</span>(col_cov_entries, <span class="at">nrow =</span> <span class="dv">2</span>)</span>
-<span id="cb3-5"><a aria-label="5"></a>vec_cov <span class="ot">&lt;-</span> <span class="fu">kronecker</span>(col_cov, row_cov)</span>
-<span id="cb3-6"><a aria-label="6"></a></span>
-<span id="cb3-7"><a aria-label="7"></a>entry_names <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb3-8"><a aria-label="8"></a>  <span class="st">"row 1,</span><span class="sc">\n</span><span class="st">column 1"</span>,</span>
-<span id="cb3-9"><a aria-label="9"></a>  <span class="st">"row 2,</span><span class="sc">\n</span><span class="st">column 1"</span>,</span>
-<span id="cb3-10"><a aria-label="10"></a>  <span class="st">"row 1,</span><span class="sc">\n</span><span class="st">column 2"</span>,</span>
-<span id="cb3-11"><a aria-label="11"></a>  <span class="st">"row 2,</span><span class="sc">\n</span><span class="st">column 2"</span></span>
-<span id="cb3-12"><a aria-label="12"></a>)</span>
-<span id="cb3-13"><a aria-label="13"></a>vec_cov_table <span class="ot">&lt;-</span></span>
-<span id="cb3-14"><a aria-label="14"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
-<span id="cb3-15"><a aria-label="15"></a>    <span class="st">`</span><span class="at">One entry</span><span class="st">`</span> <span class="ot">=</span> entry_names,</span>
-<span id="cb3-16"><a aria-label="16"></a>    <span class="st">`</span><span class="at">Another entry</span><span class="st">`</span> <span class="ot">=</span> entry_names</span>
-<span id="cb3-17"><a aria-label="17"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb3-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb3-19"><a aria-label="19"></a>    <span class="at">Covariance =</span> <span class="fu">as.vector</span>(vec_cov),</span>
-<span id="cb3-20"><a aria-label="20"></a>    <span class="st">`</span><span class="at">One entry</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(<span class="st">`</span><span class="at">One entry</span><span class="st">`</span>, <span class="at">levels =</span> entry_names),</span>
-<span id="cb3-21"><a aria-label="21"></a>    <span class="st">`</span><span class="at">Another entry</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(<span class="st">`</span><span class="at">Another entry</span><span class="st">`</span>, <span class="at">levels =</span> <span class="fu">rev</span>(entry_names))</span>
-<span id="cb3-22"><a aria-label="22"></a>  )</span>
-<span id="cb3-23"><a aria-label="23"></a></span>
-<span id="cb3-24"><a aria-label="24"></a>vec_cov_plot <span class="ot">&lt;-</span></span>
-<span id="cb3-25"><a aria-label="25"></a>  vec_cov_table <span class="sc">|&gt;</span></span>
-<span id="cb3-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb3-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">One entry</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">Another entry</span><span class="st">`</span>, <span class="at">fill =</span> Covariance) <span class="sc">+</span></span>
-<span id="cb3-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_tile</span>(<span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
-<span id="cb3-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> Covariance)) <span class="sc">+</span></span>
-<span id="cb3-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">2.5</span>, <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
-<span id="cb3-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">2.5</span>, <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
-<span id="cb3-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_gradient2</span>(<span class="at">low =</span> <span class="st">"#e6a08c"</span>, <span class="at">high =</span> <span class="st">"#8fa3e6"</span>) <span class="sc">+</span></span>
-<span id="cb3-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span>
-<span id="cb3-34"><a aria-label="34"></a></span>
-<span id="cb3-35"><a aria-label="35"></a><span class="fu">print</span>(vec_cov_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>row_cov_entries <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="dv">2</span>)</span>
+<span id="cb7-2"><a aria-label="2"></a>row_cov <span class="ot">&lt;-</span> <span class="fu">matrix</span>(row_cov_entries, <span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb7-3"><a aria-label="3"></a>col_cov_entries <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="sc">-</span><span class="fl">0.6</span>, <span class="sc">-</span><span class="fl">0.6</span>, <span class="dv">1</span>)</span>
+<span id="cb7-4"><a aria-label="4"></a>col_cov <span class="ot">&lt;-</span> <span class="fu">matrix</span>(col_cov_entries, <span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb7-5"><a aria-label="5"></a>vec_cov <span class="ot">&lt;-</span> <span class="fu">kronecker</span>(col_cov, row_cov)</span>
+<span id="cb7-6"><a aria-label="6"></a></span>
+<span id="cb7-7"><a aria-label="7"></a>entry_names <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb7-8"><a aria-label="8"></a>  <span class="st">"row 1,</span><span class="sc">\n</span><span class="st">column 1"</span>,</span>
+<span id="cb7-9"><a aria-label="9"></a>  <span class="st">"row 2,</span><span class="sc">\n</span><span class="st">column 1"</span>,</span>
+<span id="cb7-10"><a aria-label="10"></a>  <span class="st">"row 1,</span><span class="sc">\n</span><span class="st">column 2"</span>,</span>
+<span id="cb7-11"><a aria-label="11"></a>  <span class="st">"row 2,</span><span class="sc">\n</span><span class="st">column 2"</span></span>
+<span id="cb7-12"><a aria-label="12"></a>)</span>
+<span id="cb7-13"><a aria-label="13"></a>vec_cov_table <span class="ot">&lt;-</span></span>
+<span id="cb7-14"><a aria-label="14"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb7-15"><a aria-label="15"></a>    <span class="st">`</span><span class="at">One entry</span><span class="st">`</span> <span class="ot">=</span> entry_names,</span>
+<span id="cb7-16"><a aria-label="16"></a>    <span class="st">`</span><span class="at">Another entry</span><span class="st">`</span> <span class="ot">=</span> entry_names</span>
+<span id="cb7-17"><a aria-label="17"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-19"><a aria-label="19"></a>    <span class="at">Covariance =</span> <span class="fu">as.vector</span>(vec_cov),</span>
+<span id="cb7-20"><a aria-label="20"></a>    <span class="st">`</span><span class="at">One entry</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(<span class="st">`</span><span class="at">One entry</span><span class="st">`</span>, <span class="at">levels =</span> entry_names),</span>
+<span id="cb7-21"><a aria-label="21"></a>    <span class="st">`</span><span class="at">Another entry</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(<span class="st">`</span><span class="at">Another entry</span><span class="st">`</span>, <span class="at">levels =</span> <span class="fu">rev</span>(entry_names))</span>
+<span id="cb7-22"><a aria-label="22"></a>  )</span>
+<span id="cb7-23"><a aria-label="23"></a></span>
+<span id="cb7-24"><a aria-label="24"></a>vec_cov_plot <span class="ot">&lt;-</span></span>
+<span id="cb7-25"><a aria-label="25"></a>  vec_cov_table <span class="sc">|&gt;</span></span>
+<span id="cb7-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">One entry</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">Another entry</span><span class="st">`</span>, <span class="at">fill =</span> Covariance) <span class="sc">+</span></span>
+<span id="cb7-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_tile</span>(<span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb7-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> Covariance)) <span class="sc">+</span></span>
+<span id="cb7-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">2.5</span>, <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb7-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">2.5</span>, <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb7-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_gradient2</span>(<span class="at">low =</span> <span class="st">"#e6a08c"</span>, <span class="at">high =</span> <span class="st">"#8fa3e6"</span>) <span class="sc">+</span></span>
+<span id="cb7-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span>
+<span id="cb7-34"><a aria-label="34"></a></span>
+<span id="cb7-35"><a aria-label="35"></a><span class="fu">print</span>(vec_cov_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-matrix-gaussian-vec" class="quarto-float quarto-figure quarto-figure-center" alt="A four by four grid of covariances, cut into four two by two blocks. The two blocks on the diagonal both hold the row covariance matrix, with entries 1, 0.5, 0.5, and 2. The other two blocks hold the same matrix times negative 0.6.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-matrix-gaussian-vec-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: The variance matrix of the four entries of a vectorized 2 by 2 matrix Gaussian matrix: thick lines separate its first column from its second
+Figure&nbsp;4: The variance matrix of the four entries of a vectorized 2 by 2 matrix Gaussian matrix: thick lines separate its first column from its second
 </figcaption><div aria-describedby="fig-matrix-gaussian-vec-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="matrix-gaussian_files/figure-html/fig-matrix-gaussian-vec-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The variance matrix of the four entries of a vectorized 2 by 2 matrix Gaussian matrix: thick lines separate its first column from its second"><img data-src="matrix-gaussian_files/figure-html/fig-matrix-gaussian-vec-1.png" alt="A four by four grid of covariances, cut into four two by two blocks. The two blocks on the diagonal both hold the row covariance matrix, with entries 1, 0.5, 0.5, and 2. The other two blocks hold the same matrix times negative 0.6." width="672"></a>
+<a href="matrix-gaussian_files/figure-html/fig-matrix-gaussian-vec-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4: The variance matrix of the four entries of a vectorized 2 by 2 matrix Gaussian matrix: thick lines separate its first column from its second"><img data-src="matrix-gaussian_files/figure-html/fig-matrix-gaussian-vec-1.png" alt="A four by four grid of covariances, cut into four two by two blocks. The two blocks on the diagonal both hold the row covariance matrix, with entries 1, 0.5, 0.5, and 2. The other two blocks hold the same matrix times negative 0.6." width="672"></a>
 </div>
 </figure>
 </div>

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 01:15:54 (PST)
+Last modified: 2026-12-31 01:42:20 (PST)
 
 # 1 Definition
 
@@ -255,6 +255,151 @@ Last modified: 2026-12-31 01:15:54 (PST)
 >
 > [Multivariate linear regression](https://morrison-lab.github.io/lds/chapters/multivariate-regression.html#def-multivariate-regression) assumes this [distribution](random-variables.llms.md#def-distribution), with [identity](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix) [row covariance](#def-matrix-gaussian), for the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) matrix, one row per [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
 
+> **NOTE:**
+>
+> **Example 3 (Fuel economy and weight of 199 cars as one draw of a matrix Gaussian matrix)** The Auto data of the [car model](probability-basics.llms.md#exm-random-experiment) example hold 199 models with four cylinders, made from 1970 to 1982. Let $\mathbf{x}$ be the $199 \times 2$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each of these models: the first [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) holds the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of its miles per gallon, and the second holds the natural logarithm of its weight in pounds. Treat $\mathbf{x}$ as one draw of $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbb{I}_{199}, \mathbf{V}\right)\mathclose{}}$, where every row of $\mathbf{M}$ is the same [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}}^{\top}$. The code estimates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ by the [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the two columns, and $\mathbf{V}$ by their sample [covariance matrix](covariance-matrix.llms.md#def-cov-vec-x), with divisor 198:
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import numpy as np
+> import pandas as pd
+>
+> auto = pd.read_csv("data/auto.csv")
+> four = auto[auto["cylinders"] == 4]
+> columns = ["mpg", "weight"]
+> log_cars = np.log(four[columns])
+> mean_row = log_cars.mean()
+> col_cov = log_cars.cov()
+> print(mean_row.round(3).to_string())
+> #> mpg       3.359
+> #> weight    7.732
+> print(col_cov.round(3).to_string())
+> #>           mpg  weight
+> #> mpg     0.037  -0.016
+> #> weight -0.016   0.021
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+> four <- dplyr::filter(auto, cylinders == 4)
+> log_cars <- four |>
+>   dplyr::select(mpg, weight) |>
+>   log()
+> mean_row <- colMeans(log_cars)
+> col_cov <- cov(log_cars)
+> round(mean_row, 3)
+> #>    mpg weight 
+> #>  3.359  7.732
+> round(col_cov, 3)
+> #>           mpg weight
+> #> mpg     0.037 -0.016
+> #> weight -0.016  0.021
+> ```
+>
+> The estimates are, after rounding:
+>
+> $$\begin{aligned}
+> \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}} &= \begin{pmatrix}3.36 \\ 7.73\end{pmatrix} \\
+> \hat{\mathbf{V}} &= \begin{pmatrix}
+> 0.037 & -0.016 \\
+> -0.016 & 0.021
+> \end{pmatrix}
+> \end{aligned}
+> \tag{9}$$
+>
+> A draw from the model with these estimates is [199 independent rows](#thm-matrix-gaussian-indpt-rows), each from $\operatorname{N}_2\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}}, \hat{\mathbf{V}}\right)\mathclose{}$. [Figure 3](#fig-matrix-gaussian-auto) shows such a draw beside the data. The two clouds have a similar center, spread, and downward tilt: heavier cars go fewer miles on a gallon.
+>
+> > **NOTE:**
+> >
+> > Code: plot the data beside one draw of the model
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > generator = np.random.default_rng(2320)
+> > n_cars = len(log_cars)
+> > fitted_draw = generator.multivariate_normal(
+> >     mean_row,
+> >     col_cov,
+> >     size=n_cars,
+> > )
+> > panels = [
+> >     ("the 199 cars", log_cars.to_numpy()),
+> >     ("one draw of the model", fitted_draw),
+> > ]
+> > fig, axes = plt.subplots(
+> >     1,
+> >     2,
+> >     figsize=(7, 3.6),
+> >     sharex=True,
+> >     sharey=True,
+> >     layout="constrained",
+> > )
+> > for ax, (name, rows) in zip(axes, panels, strict=True):
+> >     points = ax.scatter(rows[:, 1], rows[:, 0], s=12, alpha=0.5)
+> >     title = ax.set_title(name)
+> >     label = ax.set_xlabel("log of weight in pounds")
+> > label = axes[0].set_ylabel("log of miles per gallon")
+> > plt.show()
+> > ```
+> >
+> > Code: plot the data beside one draw of the model
+> >
+> > ``` downlit
+> > set.seed(2320)
+> > n_cars <- nrow(log_cars)
+> > std_normals <- rnorm(2 * n_cars)
+> > std_rows <- matrix(std_normals, ncol = 2)
+> > centered_draw <- std_rows %*% chol(col_cov)
+> > fitted_matrix <- sweep(centered_draw, 2, mean_row, FUN = "+")
+> > fitted_draw <- tibble::as_tibble(fitted_matrix)
+> > panel_names <- c("the 199 cars", "one draw of the model")
+> > both_clouds <- dplyr::bind_rows(
+> >   log_cars,
+> >   fitted_draw
+> > ) |>
+> >   dplyr::mutate(
+> >     panel = rep(panel_names, each = n_cars),
+> >     panel = factor(panel, levels = panel_names)
+> >   )
+> > weight_label <- "log of weight in pounds"
+> > mpg_label <- "log of miles per gallon"
+> >
+> > both_clouds |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = weight,
+> >     y = mpg
+> >   ) +
+> >   ggplot2::geom_point(
+> >     alpha = 0.5,
+> >     color = "#0072B2"
+> >   ) +
+> >   ggplot2::facet_wrap(ggplot2::vars(panel)) +
+> >   ggplot2::xlab(weight_label) +
+> >   ggplot2::ylab(mpg_label) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > ## Python
+> >
+> > [![Two scatter plots of 199 points, with the same axes. The left one shows the four-cylinder cars, and the right one shows one draw of the model. Both clouds tilt downward, and they cover about the same region.](matrix-gaussian_files/figure-html/matrix-gaussian-auto-py-1.png)](matrix-gaussian_files/figure-html/matrix-gaussian-auto-py-1.png "Figure 3: The 199 four-cylinder cars of the Auto data, beside one draw from the matrix Gaussian model with the estimates in Equation 9.")
+> >
+> > ## R
+> >
+> > [![Two scatter plots of 199 points, with the same axes. The left one shows the four-cylinder cars, and the right one shows one draw of the model. Both clouds tilt downward, and they cover about the same region.](matrix-gaussian_files/figure-html/matrix-gaussian-auto-r-3.png)](matrix-gaussian_files/figure-html/matrix-gaussian-auto-r-3.png "Figure 3: The 199 four-cylinder cars of the Auto data, beside one draw from the matrix Gaussian model with the estimates in Equation 9.")
+> >
+> > Figure 3: The 199 four-cylinder cars of the Auto data, beside one draw from the [matrix Gaussian](#def-matrix-gaussian) model with the estimates in [Equation 9](#eq-matrix-gaussian-auto-estimates).
+>
+> The model gives every row the same [mean](expectation.llms.md#def-expectation). In the data, the average of the first column rises from 3.23 for the cars of 1970 to 3.47 for the cars of 1982. A model with a different row of $\mathbf{M}$ for each year would describe that trend too.
+
 # 3 Vectorization
 
 > **NOTE:**
@@ -268,7 +413,7 @@ Last modified: 2026-12-31 01:15:54 (PST)
 > *Solution 2*. Let ${\Delta\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}\right)\mathclose{}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) from ${\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}$ to ${\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}}$ with respect to $\mathbf{V}\otimes \mathbf{U}$. Let $\mathbf{D}$ denote the [deviation](variance-covariance.llms.md#def-deviation) of $\mathbf{x}$ from its mean:
 >
 > $$\mathbf{D}\stackrel{\text{def}}{=}\mathbf{x}- \mathbf{M}
-> \tag{9}$$
+> \tag{10}$$
 >
 > Vectorizing takes the entries one by one, so ${\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}} - {\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}} = {\operatorname{vec}\mathopen{}\left(\mathbf{D}\right)\mathclose{}}$. The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) is
 >
@@ -287,7 +432,7 @@ Last modified: 2026-12-31 01:15:54 (PST)
 > &= {\operatorname{tr}\mathopen{}\left({\mathbf{V}^{-1}} {\mathbf{D}}^{\top} {\mathbf{U}^{-1}} \mathbf{D}\right)\mathclose{}}
 > && \text{(cycle)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{11}$$
 >
 > which is the [trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace) in [Equation 1](#eq-matrix-gaussian-density).
 >
@@ -306,7 +451,7 @@ Last modified: 2026-12-31 01:15:54 (PST)
 > \mathbf{X}&\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbf{U}, \mathbf{V}\right)\mathclose{}} \\
 > \iff {\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}} &\sim \operatorname{N}_{np}\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}}, \mathbf{V}\otimes \mathbf{U}\right)\mathclose{}
 > \end{aligned}
-> \tag{11}$$
+> \tag{12}$$
 
 > **NOTE:**
 >
@@ -315,7 +460,7 @@ Last modified: 2026-12-31 01:15:54 (PST)
 > The [random vector](random-vectors.llms.md#def-random-vector) ${\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}}$ holds the same $np$ entries as $\mathbf{X}$, in a set order. The two have the same [joint density](joint-conditional.llms.md#def-joint-pdf):
 >
 > $${\mathbb{p}\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}} = {\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}\right)\mathclose{}} = {\mathbb{p}\mathopen{}\left(\mathbf{X}= \mathbf{x}\right)\mathclose{}}
-> \tag{12}$$
+> \tag{13}$$
 >
 > Suppose $\mathbf{X}\sim {\operatorname{MN}\mathopen{}\left(\mathbf{M}, \mathbf{U}, \mathbf{V}\right)\mathclose{}}$. Its [density](random-variables.llms.md#def-pdf) is
 >
@@ -340,22 +485,22 @@ Last modified: 2026-12-31 01:15:54 (PST)
 > }.
 > && \text{(determinant)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{14}$$
 >
-> The second step is [Equation 10](#eq-matrix-gaussian-vec-mahalanobis). The last step is [the determinant of a Kronecker product](https://morrison-lab.github.io/lads/linear-algebra-kronecker.html#thm-kronecker-det), ${\det\mathopen{}\left(\mathbf{V}\otimes \mathbf{U}\right)\mathclose{}} = {\det\mathopen{}\left(\mathbf{V}\right)\mathclose{}}^{n} {\det\mathopen{}\left(\mathbf{U}\right)\mathclose{}}^{p}$. The last line is the [multivariate Gaussian density, written with the squared Mahalanobis distance](multivariate-gaussian.llms.md#cor-mvn-mahalanobis), of $\operatorname{N}_{np}\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}}, \mathbf{V}\otimes \mathbf{U}\right)\mathclose{}$ at ${\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}$.
+> The second step is [Equation 11](#eq-matrix-gaussian-vec-mahalanobis). The last step is [the determinant of a Kronecker product](https://morrison-lab.github.io/lads/linear-algebra-kronecker.html#thm-kronecker-det), ${\det\mathopen{}\left(\mathbf{V}\otimes \mathbf{U}\right)\mathclose{}} = {\det\mathopen{}\left(\mathbf{V}\right)\mathclose{}}^{n} {\det\mathopen{}\left(\mathbf{U}\right)\mathclose{}}^{p}$. The last line is the [multivariate Gaussian density, written with the squared Mahalanobis distance](multivariate-gaussian.llms.md#cor-mvn-mahalanobis), of $\operatorname{N}_{np}\mathopen{}\left({\operatorname{vec}\mathopen{}\left(\mathbf{M}\right)\mathclose{}}, \mathbf{V}\otimes \mathbf{U}\right)\mathclose{}$ at ${\operatorname{vec}\mathopen{}\left(\mathbf{x}\right)\mathclose{}}$.
 >
-> Conversely, suppose ${\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}}$ has that multivariate Gaussian distribution. Its density is the last line of [Equation 13](#eq-matrix-gaussian-vec-density), and its first line is the [matrix Gaussian density](#def-matrix-gaussian) of $\mathbf{X}$.
+> Conversely, suppose ${\operatorname{vec}\mathopen{}\left(\mathbf{X}\right)\mathclose{}}$ has that multivariate Gaussian distribution. Its density is the last line of [Equation 14](#eq-matrix-gaussian-vec-density), and its first line is the [matrix Gaussian density](#def-matrix-gaussian) of $\mathbf{X}$.
 
 > **NOTE:**
 >
-> **Example 3 (The variance of a vectorized** $2 \times 2$ matrix Gaussian matrix) Let $\mathbf{X}$ be a $2 \times 2$ [random matrix](random-vectors.llms.md#def-random-matrix) that has a [matrix Gaussian distribution](#def-matrix-gaussian) with [row covariance](#def-matrix-gaussian) and [column covariance](#def-matrix-gaussian)
+> **Example 4 (The variance of a vectorized** $2 \times 2$ matrix Gaussian matrix) Let $\mathbf{X}$ be a $2 \times 2$ [random matrix](random-vectors.llms.md#def-random-matrix) that has a [matrix Gaussian distribution](#def-matrix-gaussian) with [row covariance](#def-matrix-gaussian) and [column covariance](#def-matrix-gaussian)
 >
 > $$\begin{aligned}
 > \mathbf{U}&= \begin{pmatrix}1 & 0.5 \\ 0.5 & 2\end{pmatrix},
 > &
 > \mathbf{V}&= \begin{pmatrix}1 & -0.6 \\ -0.6 & 1\end{pmatrix}.
 > \end{aligned}
-> \tag{14}$$
+> \tag{15}$$
 >
 > The [variance of its vectorization is a Kronecker product](#thm-matrix-gaussian-vec):
 >
@@ -369,11 +514,11 @@ Last modified: 2026-12-31 01:15:54 (PST)
 > -0.3 & -1.2 & 0.5 & 2
 > \end{pmatrix}
 > \end{aligned}
-> \tag{15}$$
+> \tag{16}$$
 >
 > The first line is the definition of the [Kronecker product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-kronecker-product). The second multiplies out each [block](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#def-block-matrix).
 >
-> [Figure 3](#fig-matrix-gaussian-vec) shows these numbers. Each block on the diagonal holds the [covariances](covariance.llms.md#def-cov) within one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of $\mathbf{X}$, and the other two blocks hold the covariances between its two [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column). The two entries in [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) 2 of $\mathbf{X}$ have [covariance](covariance.llms.md#def-cov) $-1.2$, which is the row 2 variance, 2, times the covariance of the two columns, $-0.6$.
+> [Figure 4](#fig-matrix-gaussian-vec) shows these numbers. Each block on the diagonal holds the [covariances](covariance.llms.md#def-cov) within one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of $\mathbf{X}$, and the other two blocks hold the covariances between its two [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column). The two entries in [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) 2 of $\mathbf{X}$ have [covariance](covariance.llms.md#def-cov) $-1.2$, which is the row 2 variance, 2, times the covariance of the two columns, $-0.6$.
 >
 > Show code
 >
@@ -417,9 +562,9 @@ Last modified: 2026-12-31 01:15:54 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A four by four grid of covariances, cut into four two by two blocks. The two blocks on the diagonal both hold the row covariance matrix, with entries 1, 0.5, 0.5, and 2. The other two blocks hold the same matrix times negative 0.6.](matrix-gaussian_files/figure-html/fig-matrix-gaussian-vec-1.png)](matrix-gaussian_files/figure-html/fig-matrix-gaussian-vec-1.png "Figure 3: The variance matrix of the four entries of a vectorized 2 by 2 matrix Gaussian matrix: thick lines separate its first column from its second")
+> > [![A four by four grid of covariances, cut into four two by two blocks. The two blocks on the diagonal both hold the row covariance matrix, with entries 1, 0.5, 0.5, and 2. The other two blocks hold the same matrix times negative 0.6.](matrix-gaussian_files/figure-html/fig-matrix-gaussian-vec-1.png)](matrix-gaussian_files/figure-html/fig-matrix-gaussian-vec-1.png "Figure 4: The variance matrix of the four entries of a vectorized 2 by 2 matrix Gaussian matrix: thick lines separate its first column from its second")
 > >
-> > Figure 3: The variance matrix of the four entries of a vectorized 2 by 2 matrix Gaussian matrix: thick lines separate its first column from its second
+> > Figure 4: The variance matrix of the four entries of a vectorized 2 by 2 matrix Gaussian matrix: thick lines separate its first column from its second
 
 # Definitions on this page
 
