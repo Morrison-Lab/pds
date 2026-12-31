@@ -379,7 +379,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 00:32:07 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 00:50:24 (PST)</p>
 </section><section class="slide level2"><p>The <a href="limit-theorems.html#thm-clt">central limit theorem</a> describes the error of a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">sample mean</a>. The delta method describes the error of a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> of that mean, such as the <a href="probability-basics.html#def-log-odds">log-odds</a> of an estimated <a href="probability-basics.html#def-probability">probability</a>.</p>
 </section><section id="sec-indist-small-terms" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Small terms and factors</h2>
@@ -670,65 +670,70 @@ g'(\pi)^2 \, \pi(1 - \pi)
 <span id="cb1-21"><a aria-label="21"></a>log_odds_pieces <span class="ot">&lt;-</span></span>
 <span id="cb1-22"><a aria-label="22"></a>  log_odds_values <span class="sc">|&gt;</span></span>
 <span id="cb1-23"><a aria-label="23"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(n, z) <span class="sc">|&gt;</span></span>
-<span id="cb1-24"><a aria-label="24"></a>  dplyr<span class="sc">::</span><span class="fu">reframe</span>(</span>
+<span id="cb1-24"><a aria-label="24"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
 <span id="cb1-25"><a aria-label="25"></a>    <span class="at">.by =</span> n,</span>
-<span id="cb1-26"><a aria-label="26"></a>    <span class="at">cdf =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">cumsum</span>(probability)),</span>
-<span id="cb1-27"><a aria-label="27"></a>    <span class="at">from =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, z),</span>
-<span id="cb1-28"><a aria-label="28"></a>    <span class="at">to =</span> <span class="fu">c</span>(z, <span class="cn">Inf</span>)</span>
-<span id="cb1-29"><a aria-label="29"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb1-30"><a aria-label="30"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(from <span class="sc">&lt;</span> to) <span class="sc">|&gt;</span></span>
-<span id="cb1-31"><a aria-label="31"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">dot_size =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(n <span class="sc">==</span> <span class="dv">20</span>, <span class="fl">1.5</span>, <span class="fl">0.6</span>))</span>
-<span id="cb1-32"><a aria-label="32"></a>closed_ends <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(log_odds_pieces, n <span class="sc">&lt;</span> <span class="dv">500</span>, from <span class="sc">&gt;</span> <span class="sc">-</span><span class="cn">Inf</span>)</span>
-<span id="cb1-33"><a aria-label="33"></a>open_ends <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(log_odds_pieces, n <span class="sc">&lt;</span> <span class="dv">500</span>, to <span class="sc">&lt;</span> <span class="cn">Inf</span>)</span>
-<span id="cb1-34"><a aria-label="34"></a>gaussian_cdf <span class="ot">&lt;-</span></span>
-<span id="cb1-35"><a aria-label="35"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">z =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">300</span>, <span class="dv">300</span>) <span class="sc">/</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-36"><a aria-label="36"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">cdf =</span> <span class="fu">pnorm</span>(z))</span>
-<span id="cb1-37"><a aria-label="37"></a>z_limits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">3</span>)</span>
-<span id="cb1-38"><a aria-label="38"></a>z_label <span class="ot">&lt;-</span> <span class="st">"Standardized log-odds (z)"</span></span>
-<span id="cb1-39"><a aria-label="39"></a>cdf_label <span class="ot">&lt;-</span> <span class="st">"Cumulative probability"</span></span>
-<span id="cb1-40"><a aria-label="40"></a></span>
-<span id="cb1-41"><a aria-label="41"></a>log_odds_plot <span class="ot">&lt;-</span></span>
-<span id="cb1-42"><a aria-label="42"></a>  log_odds_pieces <span class="sc">|&gt;</span></span>
-<span id="cb1-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb1-44"><a aria-label="44"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> cdf) <span class="sc">+</span></span>
-<span id="cb1-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
-<span id="cb1-46"><a aria-label="46"></a>    <span class="at">data =</span> gaussian_cdf,</span>
-<span id="cb1-47"><a aria-label="47"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> z),</span>
-<span id="cb1-48"><a aria-label="48"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb1-49"><a aria-label="49"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-50"><a aria-label="50"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb1-51"><a aria-label="51"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb1-52"><a aria-label="52"></a>      <span class="at">x =</span> from,</span>
-<span id="cb1-53"><a aria-label="53"></a>      <span class="at">xend =</span> to,</span>
-<span id="cb1-54"><a aria-label="54"></a>      <span class="at">yend =</span> cdf</span>
-<span id="cb1-55"><a aria-label="55"></a>    )</span>
-<span id="cb1-56"><a aria-label="56"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-57"><a aria-label="57"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
-<span id="cb1-58"><a aria-label="58"></a>    <span class="at">data =</span> closed_ends,</span>
-<span id="cb1-59"><a aria-label="59"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb1-60"><a aria-label="60"></a>      <span class="at">x =</span> from,</span>
-<span id="cb1-61"><a aria-label="61"></a>      <span class="at">size =</span> dot_size</span>
-<span id="cb1-62"><a aria-label="62"></a>    )</span>
-<span id="cb1-63"><a aria-label="63"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-64"><a aria-label="64"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
-<span id="cb1-65"><a aria-label="65"></a>    <span class="at">data =</span> open_ends,</span>
-<span id="cb1-66"><a aria-label="66"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb1-67"><a aria-label="67"></a>      <span class="at">x =</span> to,</span>
-<span id="cb1-68"><a aria-label="68"></a>      <span class="at">size =</span> dot_size</span>
-<span id="cb1-69"><a aria-label="69"></a>    ),</span>
-<span id="cb1-70"><a aria-label="70"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
-<span id="cb1-71"><a aria-label="71"></a>    <span class="at">stroke =</span> <span class="fl">0.3</span>,</span>
-<span id="cb1-72"><a aria-label="72"></a>    <span class="at">fill =</span> <span class="st">"white"</span></span>
-<span id="cb1-73"><a aria-label="73"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-74"><a aria-label="74"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>n, <span class="at">labeller =</span> ggplot2<span class="sc">::</span>label_both) <span class="sc">+</span></span>
-<span id="cb1-75"><a aria-label="75"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_size_identity</span>() <span class="sc">+</span></span>
-<span id="cb1-76"><a aria-label="76"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> z_limits) <span class="sc">+</span></span>
-<span id="cb1-77"><a aria-label="77"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb1-78"><a aria-label="78"></a>    <span class="at">x =</span> z_label,</span>
-<span id="cb1-79"><a aria-label="79"></a>    <span class="at">y =</span> cdf_label</span>
-<span id="cb1-80"><a aria-label="80"></a>  )</span>
-<span id="cb1-81"><a aria-label="81"></a></span>
-<span id="cb1-82"><a aria-label="82"></a><span class="fu">print</span>(log_odds_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-26"><a aria-label="26"></a>    <span class="at">running_sum =</span> <span class="fu">cumsum</span>(probability)</span>
+<span id="cb1-27"><a aria-label="27"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-28"><a aria-label="28"></a>  dplyr<span class="sc">::</span><span class="fu">reframe</span>(</span>
+<span id="cb1-29"><a aria-label="29"></a>    <span class="at">.by =</span> n,</span>
+<span id="cb1-30"><a aria-label="30"></a>    <span class="at">cdf =</span> <span class="fu">c</span>(<span class="dv">0</span>, running_sum),</span>
+<span id="cb1-31"><a aria-label="31"></a>    <span class="at">from =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, z),</span>
+<span id="cb1-32"><a aria-label="32"></a>    <span class="at">to =</span> <span class="fu">c</span>(z, <span class="cn">Inf</span>)</span>
+<span id="cb1-33"><a aria-label="33"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-34"><a aria-label="34"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(from <span class="sc">&lt;</span> to) <span class="sc">|&gt;</span></span>
+<span id="cb1-35"><a aria-label="35"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">dot_size =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(n <span class="sc">==</span> <span class="dv">20</span>, <span class="fl">1.5</span>, <span class="fl">0.6</span>))</span>
+<span id="cb1-36"><a aria-label="36"></a>closed_ends <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(log_odds_pieces, n <span class="sc">&lt;</span> <span class="dv">500</span>, from <span class="sc">&gt;</span> <span class="sc">-</span><span class="cn">Inf</span>)</span>
+<span id="cb1-37"><a aria-label="37"></a>open_ends <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(log_odds_pieces, n <span class="sc">&lt;</span> <span class="dv">500</span>, to <span class="sc">&lt;</span> <span class="cn">Inf</span>)</span>
+<span id="cb1-38"><a aria-label="38"></a>z_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">300</span>, <span class="dv">300</span>) <span class="sc">/</span> <span class="dv">100</span></span>
+<span id="cb1-39"><a aria-label="39"></a>gaussian_cdf <span class="ot">&lt;-</span></span>
+<span id="cb1-40"><a aria-label="40"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">z =</span> z_grid) <span class="sc">|&gt;</span></span>
+<span id="cb1-41"><a aria-label="41"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">cdf =</span> <span class="fu">pnorm</span>(z))</span>
+<span id="cb1-42"><a aria-label="42"></a>z_limits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">3</span>)</span>
+<span id="cb1-43"><a aria-label="43"></a>z_label <span class="ot">&lt;-</span> <span class="st">"Standardized log-odds (z)"</span></span>
+<span id="cb1-44"><a aria-label="44"></a>cdf_label <span class="ot">&lt;-</span> <span class="st">"Cumulative probability"</span></span>
+<span id="cb1-45"><a aria-label="45"></a></span>
+<span id="cb1-46"><a aria-label="46"></a>log_odds_plot <span class="ot">&lt;-</span></span>
+<span id="cb1-47"><a aria-label="47"></a>  log_odds_pieces <span class="sc">|&gt;</span></span>
+<span id="cb1-48"><a aria-label="48"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-49"><a aria-label="49"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> cdf) <span class="sc">+</span></span>
+<span id="cb1-50"><a aria-label="50"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb1-51"><a aria-label="51"></a>    <span class="at">data =</span> gaussian_cdf,</span>
+<span id="cb1-52"><a aria-label="52"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> z),</span>
+<span id="cb1-53"><a aria-label="53"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb1-54"><a aria-label="54"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-55"><a aria-label="55"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb1-56"><a aria-label="56"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb1-57"><a aria-label="57"></a>      <span class="at">x =</span> from,</span>
+<span id="cb1-58"><a aria-label="58"></a>      <span class="at">xend =</span> to,</span>
+<span id="cb1-59"><a aria-label="59"></a>      <span class="at">yend =</span> cdf</span>
+<span id="cb1-60"><a aria-label="60"></a>    )</span>
+<span id="cb1-61"><a aria-label="61"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-62"><a aria-label="62"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb1-63"><a aria-label="63"></a>    <span class="at">data =</span> closed_ends,</span>
+<span id="cb1-64"><a aria-label="64"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb1-65"><a aria-label="65"></a>      <span class="at">x =</span> from,</span>
+<span id="cb1-66"><a aria-label="66"></a>      <span class="at">size =</span> dot_size</span>
+<span id="cb1-67"><a aria-label="67"></a>    )</span>
+<span id="cb1-68"><a aria-label="68"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-69"><a aria-label="69"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb1-70"><a aria-label="70"></a>    <span class="at">data =</span> open_ends,</span>
+<span id="cb1-71"><a aria-label="71"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb1-72"><a aria-label="72"></a>      <span class="at">x =</span> to,</span>
+<span id="cb1-73"><a aria-label="73"></a>      <span class="at">size =</span> dot_size</span>
+<span id="cb1-74"><a aria-label="74"></a>    ),</span>
+<span id="cb1-75"><a aria-label="75"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
+<span id="cb1-76"><a aria-label="76"></a>    <span class="at">stroke =</span> <span class="fl">0.3</span>,</span>
+<span id="cb1-77"><a aria-label="77"></a>    <span class="at">fill =</span> <span class="st">"white"</span></span>
+<span id="cb1-78"><a aria-label="78"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-79"><a aria-label="79"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>n, <span class="at">labeller =</span> ggplot2<span class="sc">::</span>label_both) <span class="sc">+</span></span>
+<span id="cb1-80"><a aria-label="80"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_size_identity</span>() <span class="sc">+</span></span>
+<span id="cb1-81"><a aria-label="81"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> z_limits) <span class="sc">+</span></span>
+<span id="cb1-82"><a aria-label="82"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb1-83"><a aria-label="83"></a>    <span class="at">x =</span> z_label,</span>
+<span id="cb1-84"><a aria-label="84"></a>    <span class="at">y =</span> cdf_label</span>
+<span id="cb1-85"><a aria-label="85"></a>  )</span>
+<span id="cb1-86"><a aria-label="86"></a></span>
+<span id="cb1-87"><a aria-label="87"></a><span class="fu">print</span>(log_odds_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-delta-method-log-odds" class="quarto-float quarto-figure quarto-figure-center" alt="Three panels for 20, 100, and 500 draws. In each, flat steps follow a dashed S-shaped curve from 0 to 1. The steps are large for 20 draws, smaller for 100, and close to the curve for 500.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-delta-method-log-odds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -779,51 +784,52 @@ g'(t)
 \tag{28}\]</span></span></p>
 <p><a href="#/fig-delta-method-entropy" class="quarto-xref">Figure&nbsp;2</a> shows what the delta method does: near <span class="math inline">\(\pi\)</span>, it replaces the curve <span class="math inline">\(g\)</span> by its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line" class="cross-site-xref">tangent line</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>arch <span class="ot">&lt;-</span></span>
-<span id="cb2-2"><a aria-label="2"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">p =</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">999</span>) <span class="sc">/</span> <span class="dv">1000</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">entropy =</span> <span class="sc">-</span>p <span class="sc">*</span> <span class="fu">log</span>(p) <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> p))</span>
-<span id="cb2-4"><a aria-label="4"></a>touching_points <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.5</span>)</span>
-<span id="cb2-5"><a aria-label="5"></a>touching <span class="ot">&lt;-</span></span>
-<span id="cb2-6"><a aria-label="6"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">p =</span> touching_points) <span class="sc">|&gt;</span></span>
-<span id="cb2-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb2-8"><a aria-label="8"></a>    <span class="at">entropy =</span> <span class="sc">-</span>p <span class="sc">*</span> <span class="fu">log</span>(p) <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> p),</span>
-<span id="cb2-9"><a aria-label="9"></a>    <span class="at">slope =</span> <span class="sc">-</span><span class="fu">log</span>(p <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> p)),</span>
-<span id="cb2-10"><a aria-label="10"></a>    <span class="at">from =</span> p <span class="sc">-</span> <span class="fl">0.09</span>,</span>
-<span id="cb2-11"><a aria-label="11"></a>    <span class="at">to =</span> p <span class="sc">+</span> <span class="fl">0.2</span>,</span>
-<span id="cb2-12"><a aria-label="12"></a>    <span class="at">entropy_from =</span> entropy <span class="sc">+</span> slope <span class="sc">*</span> (from <span class="sc">-</span> p),</span>
-<span id="cb2-13"><a aria-label="13"></a>    <span class="at">entropy_to =</span> entropy <span class="sc">+</span> slope <span class="sc">*</span> (to <span class="sc">-</span> p)</span>
-<span id="cb2-14"><a aria-label="14"></a>  )</span>
-<span id="cb2-15"><a aria-label="15"></a>p_label <span class="ot">&lt;-</span> <span class="st">"Probability of heads"</span></span>
-<span id="cb2-16"><a aria-label="16"></a>entropy_label <span class="ot">&lt;-</span> <span class="st">"Entropy"</span></span>
-<span id="cb2-17"><a aria-label="17"></a></span>
-<span id="cb2-18"><a aria-label="18"></a>arch_plot <span class="ot">&lt;-</span></span>
-<span id="cb2-19"><a aria-label="19"></a>  arch <span class="sc">|&gt;</span></span>
-<span id="cb2-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb2-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb2-22"><a aria-label="22"></a>    <span class="at">x =</span> p,</span>
-<span id="cb2-23"><a aria-label="23"></a>    <span class="at">y =</span> entropy</span>
-<span id="cb2-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb2-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb2-27"><a aria-label="27"></a>    <span class="at">data =</span> touching,</span>
-<span id="cb2-28"><a aria-label="28"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb2-29"><a aria-label="29"></a>      <span class="at">x =</span> from,</span>
-<span id="cb2-30"><a aria-label="30"></a>      <span class="at">xend =</span> to,</span>
-<span id="cb2-31"><a aria-label="31"></a>      <span class="at">y =</span> entropy_from,</span>
-<span id="cb2-32"><a aria-label="32"></a>      <span class="at">yend =</span> entropy_to</span>
-<span id="cb2-33"><a aria-label="33"></a>    ),</span>
-<span id="cb2-34"><a aria-label="34"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb2-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
-<span id="cb2-37"><a aria-label="37"></a>    <span class="at">data =</span> touching,</span>
-<span id="cb2-38"><a aria-label="38"></a>    <span class="at">size =</span> <span class="dv">2</span></span>
-<span id="cb2-39"><a aria-label="39"></a>  ) <span class="sc">+</span></span>
-<span id="cb2-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb2-41"><a aria-label="41"></a>    <span class="at">x =</span> p_label,</span>
-<span id="cb2-42"><a aria-label="42"></a>    <span class="at">y =</span> entropy_label</span>
-<span id="cb2-43"><a aria-label="43"></a>  )</span>
-<span id="cb2-44"><a aria-label="44"></a></span>
-<span id="cb2-45"><a aria-label="45"></a><span class="fu">print</span>(arch_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>p_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">999</span>) <span class="sc">/</span> <span class="dv">1000</span></span>
+<span id="cb2-2"><a aria-label="2"></a>arch <span class="ot">&lt;-</span></span>
+<span id="cb2-3"><a aria-label="3"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">p =</span> p_grid) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">entropy =</span> <span class="sc">-</span>p <span class="sc">*</span> <span class="fu">log</span>(p) <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> p))</span>
+<span id="cb2-5"><a aria-label="5"></a>touching_points <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.5</span>)</span>
+<span id="cb2-6"><a aria-label="6"></a>touching <span class="ot">&lt;-</span></span>
+<span id="cb2-7"><a aria-label="7"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">p =</span> touching_points) <span class="sc">|&gt;</span></span>
+<span id="cb2-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb2-9"><a aria-label="9"></a>    <span class="at">entropy =</span> <span class="sc">-</span>p <span class="sc">*</span> <span class="fu">log</span>(p) <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> p),</span>
+<span id="cb2-10"><a aria-label="10"></a>    <span class="at">slope =</span> <span class="sc">-</span><span class="fu">log</span>(p <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> p)),</span>
+<span id="cb2-11"><a aria-label="11"></a>    <span class="at">from =</span> p <span class="sc">-</span> <span class="fl">0.09</span>,</span>
+<span id="cb2-12"><a aria-label="12"></a>    <span class="at">to =</span> p <span class="sc">+</span> <span class="fl">0.2</span>,</span>
+<span id="cb2-13"><a aria-label="13"></a>    <span class="at">entropy_from =</span> entropy <span class="sc">+</span> slope <span class="sc">*</span> (from <span class="sc">-</span> p),</span>
+<span id="cb2-14"><a aria-label="14"></a>    <span class="at">entropy_to =</span> entropy <span class="sc">+</span> slope <span class="sc">*</span> (to <span class="sc">-</span> p)</span>
+<span id="cb2-15"><a aria-label="15"></a>  )</span>
+<span id="cb2-16"><a aria-label="16"></a>p_label <span class="ot">&lt;-</span> <span class="st">"Probability of heads"</span></span>
+<span id="cb2-17"><a aria-label="17"></a>entropy_label <span class="ot">&lt;-</span> <span class="st">"Entropy"</span></span>
+<span id="cb2-18"><a aria-label="18"></a></span>
+<span id="cb2-19"><a aria-label="19"></a>arch_plot <span class="ot">&lt;-</span></span>
+<span id="cb2-20"><a aria-label="20"></a>  arch <span class="sc">|&gt;</span></span>
+<span id="cb2-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb2-23"><a aria-label="23"></a>    <span class="at">x =</span> p,</span>
+<span id="cb2-24"><a aria-label="24"></a>    <span class="at">y =</span> entropy</span>
+<span id="cb2-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb2-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb2-28"><a aria-label="28"></a>    <span class="at">data =</span> touching,</span>
+<span id="cb2-29"><a aria-label="29"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb2-30"><a aria-label="30"></a>      <span class="at">x =</span> from,</span>
+<span id="cb2-31"><a aria-label="31"></a>      <span class="at">xend =</span> to,</span>
+<span id="cb2-32"><a aria-label="32"></a>      <span class="at">y =</span> entropy_from,</span>
+<span id="cb2-33"><a aria-label="33"></a>      <span class="at">yend =</span> entropy_to</span>
+<span id="cb2-34"><a aria-label="34"></a>    ),</span>
+<span id="cb2-35"><a aria-label="35"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb2-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb2-38"><a aria-label="38"></a>    <span class="at">data =</span> touching,</span>
+<span id="cb2-39"><a aria-label="39"></a>    <span class="at">size =</span> <span class="dv">2</span></span>
+<span id="cb2-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb2-42"><a aria-label="42"></a>    <span class="at">x =</span> p_label,</span>
+<span id="cb2-43"><a aria-label="43"></a>    <span class="at">y =</span> entropy_label</span>
+<span id="cb2-44"><a aria-label="44"></a>  )</span>
+<span id="cb2-45"><a aria-label="45"></a></span>
+<span id="cb2-46"><a aria-label="46"></a><span class="fu">print</span>(arch_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-delta-method-entropy" class="quarto-float quarto-figure quarto-figure-center" alt="An arch that is 0 at both ends and highest at 0.5, where it is about 0.69. A dashed line touches the arch at 0.1 and rises steeply. A level dashed line touches the top of the arch at 0.5.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-delta-method-entropy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

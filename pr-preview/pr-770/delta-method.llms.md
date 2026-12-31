@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 00:32:07 (PST)
+Last modified: 2026-12-31 00:50:24 (PST)
 
 The [central limit theorem](limit-theorems.llms.md#thm-clt) describes the error of a [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean). The delta method describes the error of a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of that mean, such as the [log-odds](probability-basics.llms.md#def-log-odds) of an estimated [probability](probability-basics.llms.md#def-probability).
 
@@ -335,9 +335,13 @@ The [central limit theorem](limit-theorems.llms.md#thm-clt) describes the error 
 > log_odds_pieces <-
 >   log_odds_values |>
 >   dplyr::arrange(n, z) |>
+>   dplyr::mutate(
+>     .by = n,
+>     running_sum = cumsum(probability)
+>   ) |>
 >   dplyr::reframe(
 >     .by = n,
->     cdf = c(0, cumsum(probability)),
+>     cdf = c(0, running_sum),
 >     from = c(-Inf, z),
 >     to = c(z, Inf)
 >   ) |>
@@ -345,8 +349,9 @@ The [central limit theorem](limit-theorems.llms.md#thm-clt) describes the error 
 >   dplyr::mutate(dot_size = dplyr::if_else(n == 20, 1.5, 0.6))
 > closed_ends <- dplyr::filter(log_odds_pieces, n < 500, from > -Inf)
 > open_ends <- dplyr::filter(log_odds_pieces, n < 500, to < Inf)
+> z_grid <- seq(-300, 300) / 100
 > gaussian_cdf <-
->   tibble::tibble(z = seq(-300, 300) / 100) |>
+>   tibble::tibble(z = z_grid) |>
 >   dplyr::mutate(cdf = pnorm(z))
 > z_limits <- c(-3, 3)
 > z_label <- "Standardized log-odds (z)"
@@ -448,8 +453,9 @@ The [central limit theorem](limit-theorems.llms.md#thm-clt) describes the error 
 > Show code
 >
 > ``` downlit
+> p_grid <- seq(1, 999) / 1000
 > arch <-
->   tibble::tibble(p = seq(1, 999) / 1000) |>
+>   tibble::tibble(p = p_grid) |>
 >   dplyr::mutate(entropy = -p * log(p) - (1 - p) * log(1 - p))
 > touching_points <- c(0.1, 0.5)
 > touching <-
