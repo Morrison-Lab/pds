@@ -22,7 +22,7 @@ At $t = 0$, where $\pdf$ jumps from $0$ to $\rate$,
 $\Pr(0 \le T < \change \mid T \ge 0) / \change = \paren{1 - \ef{-\rate \change}} / \change \to \rate$
 as $\change \downarrow 0$.
 So the exponential distribution has a constant hazard for $t \ge 0$,
-equal to its rate parameter.
+equal to $\rate$.
 For $t < 0$, $\pdf(t) = 0$, so $\haz(t) = 0$.
 @fig-exp-haz draws this hazard for $\rate = 0.5$.
 
