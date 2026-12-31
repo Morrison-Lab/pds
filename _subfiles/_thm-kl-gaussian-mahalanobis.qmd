@@ -32,7 +32,7 @@ $$
 && \text{(log of an exponential)} \\
 &= \frac{1}{2} \paren{\mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_2)^2 - \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_1)^2}
 && \text{(factor out } \tfrac{1}{2} \text{)} \\
-&= \bform{\concmat}{\vecf{d}}{(\vx - \vecf{\mean}_1)} + \frac{1}{2} \qform{\concmat}{\vecf{d}}
+&= \bform{\concmat}{\vecf{d}}{\devof{\vx}{\vecf{\mean}_1}} + \frac{1}{2} \qform{\concmat}{\vecf{d}}
 && \text{(@lem-mahalanobis-squared-difference)}
 \ea
 $$ {#eq-kl-gaussian-log-ratio}
@@ -46,7 +46,7 @@ $$
 \kldivf{f_1}{f_2}
 &= \Expfc{\vX \sim f_1}{\log \frac{f_1(\vX)}{f_2(\vX)}}
 && \text{(definition of KL divergence)} \\
-&= \Expfc{\vX \sim f_1}{\bform{\concmat}{\vecf{d}}{(\vX - \vecf{\mean}_1)} + \frac{1}{2} \qform{\concmat}{\vecf{d}}}
+&= \Expfc{\vX \sim f_1}{\bform{\concmat}{\vecf{d}}{\devof{\vX}{\vecf{\mean}_1}} + \frac{1}{2} \qform{\concmat}{\vecf{d}}}
 && \text{(@eq-kl-gaussian-log-ratio)} \\
 &= \bform{\concmat}{\vecf{d}}{\Expfc{\vX \sim f_1}{\vX - \vecf{\mean}_1}} + \frac{1}{2} \qform{\concmat}{\vecf{d}}
 && \text{(linearity of expectation)} \\

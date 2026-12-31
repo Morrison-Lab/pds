@@ -1,6 +1,6 @@
 ::: {#sol-kl-gaussian-univariate}
 
-<!-- check-literal-math-letters: ignore-file: X is any random variable and x its value, not a predictor -->
+<!-- check-literal-math-letters: ignore-file: X is any random variable and x its value, not a predictor; d is a difference of means -->
 
 The two [densities](#def-pdf) have the same normalizing factor.
 At a value $x$, the [log-likelihood ratio](#def-log-likelihood-ratio) is:
@@ -8,28 +8,29 @@ At a value $x$, the [log-likelihood ratio](#def-log-likelihood-ratio) is:
 $$
 \ba
 \log \frac{f_1(x)}{f_2(x)}
-&= \log \frac{\ef{-\frac{(x - \mean_1)^2}{2\ss}}}{\ef{-\frac{(x - \mean_2)^2}{2\ss}}}
+&= \log \frac{\ef{-\frac{\devof{x}{\mean_1}^2}{2\ss}}}{\ef{-\frac{\devof{x}{\mean_2}^2}{2\ss}}}
 && \text{(divide out the normalizing factor)} \\
-&= \log \ef{-\frac{(x - \mean_1)^2}{2\ss}} - \log \ef{-\frac{(x - \mean_2)^2}{2\ss}}
+&= \log \ef{-\frac{\devof{x}{\mean_1}^2}{2\ss}} - \log \ef{-\frac{\devof{x}{\mean_2}^2}{2\ss}}
 && \text{(log of a quotient)} \\
-&= -\frac{(x - \mean_1)^2}{2\ss} + \frac{(x - \mean_2)^2}{2\ss}
+&= -\frac{\devof{x}{\mean_1}^2}{2\ss} + \frac{\devof{x}{\mean_2}^2}{2\ss}
 && \text{(log of an exponential)} \\
-&= \frac{(x - \mean_2)^2 - (x - \mean_1)^2}{2\ss}
+&= \frac{\devof{x}{\mean_2}^2 - \devof{x}{\mean_1}^2}{2\ss}
 && \text{(common denominator)}
 \ea
 $$ {#eq-kl-gaussian-univariate-log-ratio}
 
-Its [numerator](@mds:def-numerator) is:
+Let $d \eqdef \mean_1 - \mean_2$, so that $x - \mean_2 = \devof{x}{\mean_1} + d$.
+Then the [numerator](@mds:def-numerator) is:
 
 $$
 \ba
-&(x - \mean_2)^2 - (x - \mean_1)^2 \\
-&\quad = \paren{(x - \mean_1) + (\mean_1 - \mean_2)}^2 - (x - \mean_1)^2
+&\devof{x}{\mean_2}^2 - \devof{x}{\mean_1}^2 \\
+&\quad = \paren{\devof{x}{\mean_1} + d}^2 - \devof{x}{\mean_1}^2
 && \text{(split } x - \mean_2 \text{)} \\
-&\quad = (x - \mean_1)^2 + 2 (\mean_1 - \mean_2)(x - \mean_1) + (\mean_1 - \mean_2)^2 - (x - \mean_1)^2
+&\quad = \devof{x}{\mean_1}^2 + 2 d \devof{x}{\mean_1} + d^2 - \devof{x}{\mean_1}^2
 && \text{(square of a sum)} \\
-&\quad = 2 (\mean_1 - \mean_2)(x - \mean_1) + (\mean_1 - \mean_2)^2
-&& \text{(subtract } (x - \mean_1)^2 \text{)}
+&\quad = 2 d \devof{x}{\mean_1} + d^2
+&& \text{(subtract } \devof{x}{\mean_1}^2 \text{)}
 \ea
 $$ {#eq-kl-gaussian-univariate-numerator}
 
@@ -42,14 +43,16 @@ $$
 \kldivf{f_1}{f_2}
 &= \Expfc{X \sim f_1}{\log \frac{f_1(X)}{f_2(X)}}
 && \text{(definition of KL divergence)} \\
-&= \Expfc{X \sim f_1}{\frac{2 (\mean_1 - \mean_2)(X - \mean_1) + (\mean_1 - \mean_2)^2}{2\ss}}
-&& \text{(the log-likelihood ratio and its numerator)} \\
-&= \frac{2 (\mean_1 - \mean_2) \, \Expfc{X \sim f_1}{X - \mean_1} + (\mean_1 - \mean_2)^2}{2\ss}
+&= \Expfc{X \sim f_1}{\frac{2 d \devof{X}{\mean_1} + d^2}{2\ss}}
+&& \text{(substitute the log ratio)} \\
+&= \frac{2 d \, \Expfc{X \sim f_1}{X - \mean_1} + d^2}{2\ss}
 && \text{(linearity of expectation)} \\
-&= \frac{2 (\mean_1 - \mean_2) \cd 0 + (\mean_1 - \mean_2)^2}{2\ss}
+&= \frac{2 d \cd 0 + d^2}{2\ss}
 && \text{(} X \text{ has mean } \mean_1 \text{)} \\
-&= \frac{(\mean_1 - \mean_2)^2}{2\ss}
-&& \text{(multiply and add)}
+&= \frac{d^2}{2\ss}
+&& \text{(multiply and add)} \\
+&= \frac{\devof{\mean_1}{\mean_2}^2}{2\ss}
+&& \text{(} d = \mean_1 - \mean_2 \text{)}
 \ea
 $$ {#eq-kl-gaussian-univariate}
 
