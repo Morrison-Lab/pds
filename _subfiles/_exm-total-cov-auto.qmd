@@ -115,7 +115,8 @@ $$ {#eq-exm-total-cov-auto}
 
 The two terms add to $`r round(total)`$,
 the covariance that the code computes from all the models at once.
-They have opposite signs, and @fig-total-cov-auto shows why.
+They have opposite signs,
+and @fig-total-cov-auto shows why.
 Averaged over the cylinder counts,
 the heavier models need more time than the lighter ones with the same number of cylinders.
 But the models with 8 cylinders are the heaviest and need the least time on average,
