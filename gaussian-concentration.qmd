@@ -1,5 +1,7 @@
 ---
 title: "Concentration matrices of Gaussian vectors"
+resources:
+  - data/auto.csv
 format:
   html: default
   revealjs:
@@ -11,6 +13,12 @@ format:
 ---
 
 {{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+python_packages <- c("numpy", "pandas", "matplotlib")
+reticulate::py_require(python_packages)
+```
 
 # Conditional precision and coprecision {#sec-conditional-precision}
 
@@ -87,6 +95,10 @@ format:
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/_exm-partial-correlation-precision.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/_exm-partial-correlation-auto.qmd >}}
 
 {{< slidebreak >}}
 
