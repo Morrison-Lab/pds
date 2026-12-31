@@ -117,7 +117,7 @@ The two terms add to $`r round(total)`$,
 the covariance that the code computes from all the models at once.
 They have opposite signs, and @fig-total-cov-auto shows why.
 Averaged over the cylinder counts,
-a heavier model tends to need more time than the others with its number of cylinders.
+the heavier models need more time than the lighter ones with the same number of cylinders.
 But the models with 8 cylinders are the heaviest and need the least time on average,
 and those with 4 cylinders are the lightest and need more.
 
