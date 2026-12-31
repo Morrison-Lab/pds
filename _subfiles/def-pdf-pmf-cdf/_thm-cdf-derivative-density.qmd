@@ -30,7 +30,8 @@ $$
 \ea
 $$
 
-and $\cdff{x} - \cdff{x - \change} \to 0$ as $\change \downarrow 0$, because $\cdf$ is [continuous](@mds:def-continuous).
+and $\cdff{x} - \cdff{x - \change} \to 0$ as $\change \downarrow 0$,
+because $\cdf$ is [continuous](@mds:def-continuous).
 So $\Pr(X = x) = 0$ for every $x$, and $X$ is continuous.
 Then, for $a \le b$:
 
@@ -50,7 +51,8 @@ The last equality applies the fundamental [theorem](@mcs:def-theorem) of calculu
 on each piece of $[a, b]$ between exceptional points,
 where $\cdf'$ is continuous,
 and joins the pieces using the [continuity](@mds:def-continuous) of $\cdf$ at the exceptional points.
-Finally, $\cdf' \ge 0$ wherever it is defined, because [every CDF is non-decreasing](#thm-cdf-properties).
+Finally, $\cdf' \ge 0$ wherever it is defined,
+because [every CDF is non-decreasing](#thm-cdf-properties).
 
 In detail, let $a = t_0 < t_1 < \cdots < t_m = b$ be $a$, $b$, and the exceptional points between them.
 The [derivative](@mds:def-derivative) $\cdf'$ can have no [upper bound](@mds:def-upper-bound) next to an exceptional point,
