@@ -148,6 +148,10 @@
      "title": "Beta distribution"
     },
     {
+     "page": "mixture-distributions",
+     "title": "Mixture distributions"
+    },
+    {
      "page": "multivariate-gaussian",
      "title": "The multivariate Gaussian distribution"
     },
@@ -1849,7 +1853,7 @@
    "kind": "cor",
    "title": "The gamma distribution with shape 1 is the exponential",
    "external": false,
-   "position": 23
+   "position": 20
   },
   {
    "id": "pds/distributions#cor-gamma-mean",
@@ -1859,7 +1863,7 @@
    "kind": "cor",
    "title": "Mean of the gamma distribution",
    "external": false,
-   "position": 21
+   "position": 18
   },
   {
    "id": "pds/distributions#cor-gamma-variance",
@@ -1869,7 +1873,7 @@
    "kind": "cor",
    "title": "Variance of the gamma distribution",
    "external": false,
-   "position": 22
+   "position": 19
   },
   {
    "id": "pds/distributions#cor-weibull-exponential",
@@ -1879,7 +1883,7 @@
    "kind": "cor",
    "title": "The Weibull with shape 1 is the exponential",
    "external": false,
-   "position": 27
+   "position": 24
   },
   {
    "id": "pds/distributions#cor-weibull-hazard-monotone",
@@ -1889,7 +1893,7 @@
    "kind": "cor",
    "title": "The Weibull shape sets the direction of the hazard",
    "external": false,
-   "position": 28
+   "position": 25
   },
   {
    "id": "pds/distributions#def-binomial",
@@ -1929,7 +1933,7 @@
    "kind": "def",
    "title": "Gamma distribution",
    "external": false,
-   "position": 19
+   "position": 16
   },
   {
    "id": "pds/distributions#def-laplace",
@@ -1938,46 +1942,6 @@
    "div": "def-laplace",
    "kind": "def",
    "title": "Laplace distribution",
-   "external": false,
-   "position": 17
-  },
-  {
-   "id": "pds/distributions#def-mixing-weights",
-   "site": "pds",
-   "page": "distributions",
-   "div": "def-mixing-weights",
-   "kind": "def",
-   "title": "Mixing weights",
-   "external": false,
-   "position": 31
-  },
-  {
-   "id": "pds/distributions#def-mixture",
-   "site": "pds",
-   "page": "distributions",
-   "div": "def-mixture",
-   "kind": "def",
-   "title": "Mixture density",
-   "external": false,
-   "position": 29
-  },
-  {
-   "id": "pds/distributions#def-mixture-component",
-   "site": "pds",
-   "page": "distributions",
-   "div": "def-mixture-component",
-   "kind": "def",
-   "title": "Mixture component",
-   "external": false,
-   "position": 30
-  },
-  {
-   "id": "pds/distributions#def-nb",
-   "site": "pds",
-   "page": "distributions",
-   "div": "def-nb",
-   "kind": "def",
-   "title": "Negative binomial distribution",
    "external": false,
    "position": 14
   },
@@ -2002,16 +1966,6 @@
    "position": 3
   },
   {
-   "id": "pds/distributions#def-responsibility",
-   "site": "pds",
-   "page": "distributions",
-   "div": "def-responsibility",
-   "kind": "def",
-   "title": "Responsibility of a mixture component",
-   "external": false,
-   "position": 35
-  },
-  {
    "id": "pds/distributions#def-weibull",
    "site": "pds",
    "page": "distributions",
@@ -2019,7 +1973,7 @@
    "kind": "def",
    "title": "Weibull distribution",
    "external": false,
-   "position": 24
+   "position": 21
   },
   {
    "id": "pds/distributions#thm-binomial-moments",
@@ -2069,7 +2023,7 @@
    "kind": "thm",
    "title": "Moments of the gamma distribution",
    "external": false,
-   "position": 20
+   "position": 17
   },
   {
    "id": "pds/distributions#thm-laplace-moments",
@@ -2079,7 +2033,7 @@
    "kind": "thm",
    "title": "Mean and variance of the Laplace distribution",
    "external": false,
-   "position": 18
+   "position": 15
   },
   {
    "id": "pds/distributions#thm-mean-vs-event-rate",
@@ -2090,56 +2044,6 @@
    "title": "Transformation function from event rate to mean",
    "external": false,
    "position": 9
-  },
-  {
-   "id": "pds/distributions#thm-mixture-mean",
-   "site": "pds",
-   "page": "distributions",
-   "div": "thm-mixture-mean",
-   "kind": "thm",
-   "title": "The mean of a mixture is the weighted mean of the component means",
-   "external": false,
-   "position": 33
-  },
-  {
-   "id": "pds/distributions#thm-mixture-posterior",
-   "site": "pds",
-   "page": "distributions",
-   "div": "thm-mixture-posterior",
-   "kind": "thm",
-   "title": "The conditional probability of a component is its share of the mixture density",
-   "external": false,
-   "position": 34
-  },
-  {
-   "id": "pds/distributions#thm-mixture-two-stage",
-   "site": "pds",
-   "page": "distributions",
-   "div": "thm-mixture-two-stage",
-   "kind": "thm",
-   "title": "A mixture is the density of a two-stage random variable",
-   "external": false,
-   "position": 32
-  },
-  {
-   "id": "pds/distributions#thm-nb",
-   "site": "pds",
-   "page": "distributions",
-   "div": "thm-nb",
-   "kind": "thm",
-   "title": "Mean and variance of the negative binomial distribution",
-   "external": false,
-   "position": 16
-  },
-  {
-   "id": "pds/distributions#thm-nb-poisson-limit",
-   "site": "pds",
-   "page": "distributions",
-   "div": "thm-nb-poisson-limit",
-   "kind": "thm",
-   "title": "The negative binomial converges to the Poisson",
-   "external": false,
-   "position": 15
   },
   {
    "id": "pds/distributions#thm-non-exposed",
@@ -2189,7 +2093,7 @@
    "kind": "thm",
    "title": "The Weibull hazard is a multiple of a power of time",
    "external": false,
-   "position": 25
+   "position": 22
   },
   {
    "id": "pds/distributions#thm-weibull-mean",
@@ -2199,7 +2103,7 @@
    "kind": "thm",
    "title": "Weibull mean",
    "external": false,
-   "position": 26
+   "position": 23
   },
   {
    "id": "pds/divergences#def-bregman-divergence",
@@ -3540,6 +3444,106 @@
    "title": "A random matrix is matrix Gaussian exactly when its vectorization is multivariate Gaussian",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "pds/mixture-distributions#def-mixing-weights",
+   "site": "pds",
+   "page": "mixture-distributions",
+   "div": "def-mixing-weights",
+   "kind": "def",
+   "title": "Mixing weights",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/mixture-distributions#def-mixture",
+   "site": "pds",
+   "page": "mixture-distributions",
+   "div": "def-mixture",
+   "kind": "def",
+   "title": "Mixture density",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/mixture-distributions#def-mixture-component",
+   "site": "pds",
+   "page": "mixture-distributions",
+   "div": "def-mixture-component",
+   "kind": "def",
+   "title": "Mixture component",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/mixture-distributions#def-nb",
+   "site": "pds",
+   "page": "mixture-distributions",
+   "div": "def-nb",
+   "kind": "def",
+   "title": "Negative binomial distribution",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "pds/mixture-distributions#def-responsibility",
+   "site": "pds",
+   "page": "mixture-distributions",
+   "div": "def-responsibility",
+   "kind": "def",
+   "title": "Responsibility of a mixture component",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "pds/mixture-distributions#thm-mixture-mean",
+   "site": "pds",
+   "page": "mixture-distributions",
+   "div": "thm-mixture-mean",
+   "kind": "thm",
+   "title": "The mean of a mixture is the weighted mean of the component means",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/mixture-distributions#thm-mixture-posterior",
+   "site": "pds",
+   "page": "mixture-distributions",
+   "div": "thm-mixture-posterior",
+   "kind": "thm",
+   "title": "The conditional probability of a component is its share of the mixture density",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/mixture-distributions#thm-mixture-two-stage",
+   "site": "pds",
+   "page": "mixture-distributions",
+   "div": "thm-mixture-two-stage",
+   "kind": "thm",
+   "title": "A mixture is the density of a two-stage random variable",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/mixture-distributions#thm-nb",
+   "site": "pds",
+   "page": "mixture-distributions",
+   "div": "thm-nb",
+   "kind": "thm",
+   "title": "Mean and variance of the negative binomial distribution",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "pds/mixture-distributions#thm-nb-poisson-limit",
+   "site": "pds",
+   "page": "mixture-distributions",
+   "div": "thm-nb-poisson-limit",
+   "kind": "thm",
+   "title": "The negative binomial converges to the Poisson",
+   "external": false,
+   "position": 8
   },
   {
    "id": "pds/moments#def-central-moment",
@@ -5812,34 +5816,6 @@
    "pds/random-variables#def-random-variable"
   ],
   [
-   "pds/distributions#def-mixing-weights",
-   "pds/distributions#def-mixture"
-  ],
-  [
-   "pds/distributions#def-mixing-weights",
-   "pds/distributions#def-mixture-component"
-  ],
-  [
-   "pds/distributions#def-mixture-component",
-   "pds/distributions#def-mixture"
-  ],
-  [
-   "pds/distributions#def-mixture-component",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/distributions#def-nb",
-   "mds/calculus-ftc#def-gamma-function"
-  ],
-  [
-   "pds/distributions#def-nb",
-   "pds/random-variables#def-distribution"
-  ],
-  [
-   "pds/distributions#def-nb",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
    "pds/distributions#def-offset",
    "pds/distributions#thm-exposure-log-scale"
   ],
@@ -5858,14 +5834,6 @@
   [
    "pds/distributions#def-poisson",
    "pds/random-variables#def-random-variable"
-  ],
-  [
-   "pds/distributions#def-responsibility",
-   "pds/distributions#def-mixture-component"
-  ],
-  [
-   "pds/distributions#def-responsibility",
-   "pds/distributions#thm-mixture-posterior"
   ],
   [
    "pds/distributions#def-weibull",
@@ -5934,58 +5902,6 @@
   [
    "pds/distributions#thm-mean-vs-event-rate",
    "pds/distributions#def-event-rate"
-  ],
-  [
-   "pds/distributions#thm-mixture-mean",
-   "pds/distributions#def-mixture"
-  ],
-  [
-   "pds/distributions#thm-mixture-posterior",
-   "pds/distributions#def-mixture"
-  ],
-  [
-   "pds/distributions#thm-mixture-posterior",
-   "pds/distributions#def-mixture-component"
-  ],
-  [
-   "pds/distributions#thm-mixture-posterior",
-   "pds/distributions#thm-mixture-two-stage"
-  ],
-  [
-   "pds/distributions#thm-mixture-two-stage",
-   "pds/distributions#def-mixing-weights"
-  ],
-  [
-   "pds/distributions#thm-mixture-two-stage",
-   "pds/distributions#def-mixture"
-  ],
-  [
-   "pds/distributions#thm-mixture-two-stage",
-   "pds/distributions#def-mixture-component"
-  ],
-  [
-   "pds/distributions#thm-nb",
-   "pds/distributions#thm-poisson-properties"
-  ],
-  [
-   "pds/distributions#thm-nb",
-   "pds/fubini-tonelli#thm-lie"
-  ],
-  [
-   "pds/distributions#thm-nb",
-   "pds/variance-covariance#thm-total-variance"
-  ],
-  [
-   "pds/distributions#thm-nb-poisson-limit",
-   "pds/distributions#def-nb"
-  ],
-  [
-   "pds/distributions#thm-nb-poisson-limit",
-   "pds/distributions#def-poisson"
-  ],
-  [
-   "pds/distributions#thm-nb-poisson-limit",
-   "pds/expectation#def-expectation"
   ],
   [
    "pds/distributions#thm-poisson-properties",
@@ -7822,6 +7738,86 @@
   [
    "pds/matrix-gaussian#thm-matrix-gaussian-vec",
    "pds/matrix-gaussian#def-matrix-gaussian"
+  ],
+  [
+   "pds/mixture-distributions#def-mixing-weights",
+   "pds/mixture-distributions#def-mixture"
+  ],
+  [
+   "pds/mixture-distributions#def-mixing-weights",
+   "pds/mixture-distributions#def-mixture-component"
+  ],
+  [
+   "pds/mixture-distributions#def-mixture-component",
+   "pds/mixture-distributions#def-mixture"
+  ],
+  [
+   "pds/mixture-distributions#def-mixture-component",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "pds/mixture-distributions#def-nb",
+   "mds/calculus-ftc#def-gamma-function"
+  ],
+  [
+   "pds/mixture-distributions#def-nb",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "pds/mixture-distributions#def-nb",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/mixture-distributions#def-responsibility",
+   "pds/mixture-distributions#def-mixture-component"
+  ],
+  [
+   "pds/mixture-distributions#def-responsibility",
+   "pds/mixture-distributions#thm-mixture-posterior"
+  ],
+  [
+   "pds/mixture-distributions#thm-mixture-mean",
+   "pds/mixture-distributions#def-mixture"
+  ],
+  [
+   "pds/mixture-distributions#thm-mixture-posterior",
+   "pds/mixture-distributions#def-mixture"
+  ],
+  [
+   "pds/mixture-distributions#thm-mixture-posterior",
+   "pds/mixture-distributions#def-mixture-component"
+  ],
+  [
+   "pds/mixture-distributions#thm-mixture-posterior",
+   "pds/mixture-distributions#thm-mixture-two-stage"
+  ],
+  [
+   "pds/mixture-distributions#thm-mixture-two-stage",
+   "pds/mixture-distributions#def-mixing-weights"
+  ],
+  [
+   "pds/mixture-distributions#thm-mixture-two-stage",
+   "pds/mixture-distributions#def-mixture"
+  ],
+  [
+   "pds/mixture-distributions#thm-mixture-two-stage",
+   "pds/mixture-distributions#def-mixture-component"
+  ],
+  [
+   "pds/mixture-distributions#thm-nb",
+   "pds/fubini-tonelli#thm-lie"
+  ],
+  [
+   "pds/mixture-distributions#thm-nb",
+   "pds/variance-covariance#thm-total-variance"
+  ],
+  [
+   "pds/mixture-distributions#thm-nb-poisson-limit",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/mixture-distributions#thm-nb-poisson-limit",
+   "pds/mixture-distributions#def-nb"
   ],
   [
    "pds/moments#def-central-moment",

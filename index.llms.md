@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:44:29 (PST)
+Last modified: 2026-12-31 12:11:53 (PST)
 
 # Welcome
 
@@ -36,9 +36,10 @@ These notes collect the probability that data science courses assume. Some key r
 - [Loss and risk](loss-risk.llms.md): [loss functions](loss-risk.llms.md#def-loss-function), [risk](loss-risk.llms.md#def-risk), the [best predictor](loss-risk.llms.md#thm-best-predictor), and [irreducible risk](loss-risk.llms.md#def-irreducible-risk)
 - [Additive noise](noise-models.llms.md): the [additive noise decomposition](noise-models.llms.md#def-additive-noise-decomposition), the [distribution of the noise](noise-models.llms.md#thm-noise-distribution-shift), and the [second moment of noise plus a random variable](noise-models.llms.md#thm-second-moment-noise-sum)
 - [Zero-one loss](zero-one-loss.llms.md): the [definition](zero-one-loss.llms.md#def-zero-one-loss) and [its risk](zero-one-loss.llms.md#thm-zero-one-risk)
-- [Key distributions](distributions.llms.md): Bernoulli, binomial, Poisson, negative binomial, and Weibull distributions
+- [Key distributions](distributions.llms.md): the [Bernoulli distribution](random-variables.llms.md#def-bernoulli), [binomial distribution](distributions.llms.md#def-binomial), [Poisson distribution](distributions.llms.md#def-poisson), [Laplace distribution](distributions.llms.md#def-laplace), [gamma distribution](distributions.llms.md#def-gamma), and [Weibull distribution](distributions.llms.md#def-weibull)
 - [Categorical and multinomial distributions](categorical-multinomial.llms.md): the [categorical](categorical-multinomial.llms.md#def-categorical-dist) and [multinomial](categorical-multinomial.llms.md#def-multinomial-dist) distributions, and the [covariance of two counts](categorical-multinomial.llms.md#thm-multinomial-covariance)
 - [Beta distribution](beta-distribution.llms.md): the [definition](beta-distribution.llms.md#def-beta-dist), its [mean](beta-distribution.llms.md#thm-beta-mean), and its [variance](beta-distribution.llms.md#thm-beta-variance)
+- [Mixture distributions](mixture-distributions.llms.md): the [mixture of densities](mixture-distributions.llms.md#def-mixture), its [mean](mixture-distributions.llms.md#thm-mixture-mean), and the [negative binomial distribution](mixture-distributions.llms.md#def-nb)
 - [Multivariate Gaussian distribution](multivariate-gaussian.llms.md): [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis), and [conditional](joint-conditional.llms.md#def-cond-density) and [marginal distributions](joint-conditional.llms.md#def-marginal)
 - [Concentration matrices of Gaussian vectors](gaussian-concentration.llms.md): the [concentration matrix](covariance-matrix.llms.md#def-precision-matrix) and [partial correlation](gaussian-concentration.llms.md#def-partial-correlation)
 - [Matrix Gaussian distribution](matrix-gaussian.llms.md): the [definition](matrix-gaussian.llms.md#def-matrix-gaussian) and [when its rows are independent](matrix-gaussian.llms.md#thm-matrix-gaussian-indpt-rows)
