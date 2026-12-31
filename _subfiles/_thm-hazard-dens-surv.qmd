@@ -48,33 +48,3 @@ $$
 $$
 
 :::
-
-{{< slidebreak >}}
-
-:::{#exm-exp-haz}
-#### Hazard function of an exponential distribution
-
-Continuing @exm-exp-survfn,
-for $t > 0$, where $f$ is continuous:
-
-$$
-\ba
-\haz(t)
-&= \frac{f(t)}{\surv(t)}
-&& \text{(hazard equals density over survival)} \\
-&= \frac{\rate \ef{-\rate t}}{\ef{-\rate t}}
-&& \text{(substitute the exponential density and survival function)} \\
-&= \rate
-&& \text{(cancel } \ef{-\rate t} \text{)}
-\ea
-$$
-
-At $t = 0$, where $f$ jumps from $0$ to $\rate$,
-@def-hazard gives the same value directly:
-$\Pr(0 \le T < \change \mid T \ge 0) / \change = \paren{1 - \ef{-\rate \change}} / \change \to \rate$
-as $\change \downarrow 0$.
-So the exponential distribution has a constant hazard for $t \ge 0$,
-equal to its rate parameter;
-for $t < 0$, $f(t) = 0$, so $\haz(t) = 0$.
-
-:::

@@ -1,0 +1,19 @@
+:::{#exm-exp-surv-int-haz}
+#### Recovering the exponential survival function from its cumulative hazard
+
+Continuing @exm-exp-cumhaz, for $t \ge 0$:
+
+$$
+\ba
+\surv(t)
+&= \expf{-\cuhaz(t)}
+&& \text{(survival function from the cumulative hazard)} \\
+&= \expf{-\rate t}
+&& \text{(substitute } \cuhaz(t) = \rate t \text{)}
+\ea
+$$
+
+which matches the survival function computed directly
+in @exm-exp-survfn.
+
+:::
