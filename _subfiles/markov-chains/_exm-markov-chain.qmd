@@ -5,7 +5,7 @@
 
 Hurricane forecasters keep a database that gives the status of each Atlantic storm
 every six hours [@landsea2013atlantic].
-The `storms` data in the `dplyr` package are a part of it.
+The `storms` data in the `dplyr` package are a part of this Atlantic database.
 @fig-markov-chain shows one storm.
 
 Let $X_\tidx$ be $1$ if the storm is a tropical depression or a tropical storm at its $\tidx$th record,
@@ -27,9 +27,9 @@ so $X_1, X_2, \ldots$ is a [Markov chain](#def-markov-chain).
 #|   The strength of Hurricane Katrina at each six-hourly record from August 23
 #|   to August 30, 2005, before it changed to another type of storm
 #| fig-alt: >-
-#|   Dots at two heights against the date. The storm is weaker through
-#|   August 25, is a hurricane from August 26 through August 29, and is
-#|   weaker again on August 30.
+#|   Dots at two heights against the date. The storm is weaker at every
+#|   record through August 25, is a hurricane at every record from August 26
+#|   through August 29, and is weaker again on August 30.
 #| fig-width: 6
 #| fig-height: 2.8
 #| code-fold: true

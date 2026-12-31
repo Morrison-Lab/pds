@@ -33,7 +33,7 @@ $$ {#eq-proof-markov-step-joint}
 Now take a value $i$ with $\Prf{X_\tidx = i} = 0$.
 The [event](#def-event) $\set{X_{\tidx + 1} = j, X_\tidx = i}$ is part of $\set{X_\tidx = i}$,
 so its [probability](#def-probability) is $0$ too.
-Then the first and last lines of @eq-proof-markov-step-joint are both $0$,
+Then the left side and the last line of @eq-proof-markov-step-joint are both $0$,
 so they are equal for every value $i$.
 
 The variable $X_\tidx$ takes exactly one of the values $1, \ldots, m$,
