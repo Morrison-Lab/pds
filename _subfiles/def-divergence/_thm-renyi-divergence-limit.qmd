@@ -59,7 +59,7 @@ $$
 \ba
 \lim_{\alpha \to 1} \renyidivf{\alpha}{p}{q}
 &= \lim_{\alpha \to 1} \frac{g(\alpha)}{\alpha - 1}
-&& \text{(@def-renyi-divergence)} \\
+&& \text{(@thm-renyi-divergence-discrete)} \\
 &= \lim_{\alpha \to 1} \frac{g(\alpha) - g(1)}{\alpha - 1}
 && \text{(@eq-renyi-divergence-limit-zero)} \\
 &= g'(1)
