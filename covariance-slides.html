@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:38:37 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 23:03:28 (PST)</p>
 </section><section id="covariance" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Covariance</h2>
 
@@ -747,6 +747,204 @@ XY &amp;= X^3 \\
 \end{aligned}
 \]</span></span></p>
 <p>Adding the four terms gives the result.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X, Y and Z are the letters of the law of total covariance --><div id="exm-total-cov-auto" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Heavier cars are faster overall and slower at a given cylinder count)</strong></span> Pick one of the models of the Auto data from the <a href="probability-basics.html#exm-random-experiment">car model</a> example <a href="probability-basics.html#def-random-choice">at random</a>. Let <span class="math inline">\(X\)</span> be its number of cylinders, let <span class="math inline">\(Y\)</span> be its weight in pounds, and let <span class="math inline">\(Z\)</span> be the time in seconds that it needs to go from 0 to 60 miles per hour. Each model has the same <a href="probability-basics.html#def-probability">probability</a>, so each <a href="#/def-cond-cov">conditional covariance</a> of <span class="math inline">\(Y\)</span> and <span class="math inline">\(Z\)</span> given <span class="math inline">\(X = x\)</span> is the <a href="#/def-cov">covariance</a> among the models with <span class="math inline">\(x\)</span> cylinders. The code computes these covariances and the <a href="conditional-expectation.html#def-cond-expectation">conditional means</a>, and then the two terms of <a href="#/thm-total-cov" class="quarto-xref">Theorem&nbsp;3</a>:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">Python</a></li>
+<li><a href="#tabset-1-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-2"><a aria-label="2"></a></span>
+<span id="cb2-3"><a aria-label="3"></a>auto <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a>counts <span class="op">=</span> auto[<span class="st">"cylinders"</span>]</span>
+<span id="cb2-5"><a aria-label="5"></a>columns <span class="op">=</span> [<span class="st">"weight"</span>, <span class="st">"acceleration"</span>]</span>
+<span id="cb2-6"><a aria-label="6"></a>means <span class="op">=</span> auto.groupby(<span class="st">"cylinders"</span>)[columns].mean()</span>
+<span id="cb2-7"><a aria-label="7"></a>own_mean <span class="op">=</span> auto.groupby(<span class="st">"cylinders"</span>)[columns].transform(<span class="st">"mean"</span>)</span>
+<span id="cb2-8"><a aria-label="8"></a>deviation <span class="op">=</span> auto[columns] <span class="op">-</span> own_mean</span>
+<span id="cb2-9"><a aria-label="9"></a>product <span class="op">=</span> deviation[<span class="st">"weight"</span>] <span class="op">*</span> deviation[<span class="st">"acceleration"</span>]</span>
+<span id="cb2-10"><a aria-label="10"></a>covariances <span class="op">=</span> product.groupby(counts).mean()</span>
+<span id="cb2-11"><a aria-label="11"></a>probabilities <span class="op">=</span> counts.value_counts(normalize<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-12"><a aria-label="12"></a>by_count <span class="op">=</span> means.assign(</span>
+<span id="cb2-13"><a aria-label="13"></a>    probability<span class="op">=</span>probabilities,</span>
+<span id="cb2-14"><a aria-label="14"></a>    covariance<span class="op">=</span>covariances,</span>
+<span id="cb2-15"><a aria-label="15"></a>)</span>
+<span id="cb2-16"><a aria-label="16"></a><span class="bu">print</span>(by_count.<span class="bu">round</span>(<span class="dv">2</span>).to_string())</span>
+<span id="cb2-17"><a aria-label="17"></a><span class="co">#&gt;             weight  acceleration  probability  covariance</span></span>
+<span id="cb2-18"><a aria-label="18"></a><span class="co">#&gt; cylinders                                                </span></span>
+<span id="cb2-19"><a aria-label="19"></a><span class="co">#&gt; 3          2398.50         13.25         0.01       -5.38</span></span>
+<span id="cb2-20"><a aria-label="20"></a><span class="co">#&gt; 4          2305.11         16.58         0.51       19.50</span></span>
+<span id="cb2-21"><a aria-label="21"></a><span class="co">#&gt; 5          3103.33         18.63         0.01      392.89</span></span>
+<span id="cb2-22"><a aria-label="22"></a><span class="co">#&gt; 6          3202.12         16.25         0.21      405.15</span></span>
+<span id="cb2-23"><a aria-label="23"></a><span class="co">#&gt; 8          4114.72         12.96         0.26       17.25</span></span>
+<span id="cb2-24"><a aria-label="24"></a></span>
+<span id="cb2-25"><a aria-label="25"></a>mean_gap <span class="op">=</span> own_mean <span class="op">-</span> auto[columns].mean()</span>
+<span id="cb2-26"><a aria-label="26"></a>within <span class="op">=</span> product.mean()</span>
+<span id="cb2-27"><a aria-label="27"></a>between <span class="op">=</span> (mean_gap[<span class="st">"weight"</span>] <span class="op">*</span> mean_gap[<span class="st">"acceleration"</span>]).mean()</span>
+<span id="cb2-28"><a aria-label="28"></a>total <span class="op">=</span> auto[columns].cov(ddof<span class="op">=</span><span class="dv">0</span>).loc[<span class="st">"weight"</span>, <span class="st">"acceleration"</span>]</span>
+<span id="cb2-29"><a aria-label="29"></a><span class="bu">print</span>(<span class="ss">f"mean of the covariances: </span><span class="sc">{</span>within<span class="sc">:.0f}</span><span class="ss">"</span>)</span>
+<span id="cb2-30"><a aria-label="30"></a><span class="co">#&gt; mean of the covariances: 103</span></span>
+<span id="cb2-31"><a aria-label="31"></a><span class="bu">print</span>(<span class="ss">f"covariance of the means: </span><span class="sc">{</span>between<span class="sc">:.0f}</span><span class="ss">"</span>)</span>
+<span id="cb2-32"><a aria-label="32"></a><span class="co">#&gt; covariance of the means: -1077</span></span>
+<span id="cb2-33"><a aria-label="33"></a><span class="bu">print</span>(<span class="ss">f"covariance:              </span><span class="sc">{</span>total<span class="sc">:.0f}</span><span class="ss">"</span>)</span>
+<span id="cb2-34"><a aria-label="34"></a><span class="co">#&gt; covariance:              -974</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a>by_count <span class="ot">&lt;-</span> auto <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb3-4"><a aria-label="4"></a>    <span class="at">models =</span> dplyr<span class="sc">::</span><span class="fu">n</span>(),</span>
+<span id="cb3-5"><a aria-label="5"></a>    <span class="at">covariance =</span> <span class="fu">mean</span>(</span>
+<span id="cb3-6"><a aria-label="6"></a>      (weight <span class="sc">-</span> <span class="fu">mean</span>(weight)) <span class="sc">*</span> (acceleration <span class="sc">-</span> <span class="fu">mean</span>(acceleration))</span>
+<span id="cb3-7"><a aria-label="7"></a>    ),</span>
+<span id="cb3-8"><a aria-label="8"></a>    <span class="at">weight =</span> <span class="fu">mean</span>(weight),</span>
+<span id="cb3-9"><a aria-label="9"></a>    <span class="at">acceleration =</span> <span class="fu">mean</span>(acceleration),</span>
+<span id="cb3-10"><a aria-label="10"></a>    <span class="at">.by =</span> cylinders</span>
+<span id="cb3-11"><a aria-label="11"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">probability =</span> models <span class="sc">/</span> <span class="fu">sum</span>(models)) <span class="sc">|&gt;</span></span>
+<span id="cb3-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(cylinders)</span>
+<span id="cb3-14"><a aria-label="14"></a>by_count</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["cylinders"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["models"],"name":[2],"type":["int"],"align":["right"]},{"label":["covariance"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["weight"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["acceleration"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["probability"],"name":[6],"type":["dbl"],"align":["right"]}],"data":[{"1":"3","2":"4","3":"-5.37500","4":"2398.500","5":"13.25000","6":"0.010204082"},{"1":"4","2":"199","3":"19.50049","4":"2305.111","5":"16.58191","6":"0.507653061"},{"1":"5","2":"3","3":"392.88889","4":"3103.333","5":"18.63333","6":"0.007653061"},{"1":"6","2":"83","3":"405.15009","4":"3202.120","5":"16.25422","6":"0.211734694"},{"1":"8","2":"103","3":"17.24956","4":"4114.718","5":"12.95534","6":"0.262755102"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a></span>
+<span id="cb4-2"><a aria-label="2"></a>weight_gap <span class="ot">&lt;-</span> by_count<span class="sc">$</span>weight <span class="sc">-</span> <span class="fu">mean</span>(auto<span class="sc">$</span>weight)</span>
+<span id="cb4-3"><a aria-label="3"></a>time_gap <span class="ot">&lt;-</span> by_count<span class="sc">$</span>acceleration <span class="sc">-</span> <span class="fu">mean</span>(auto<span class="sc">$</span>acceleration)</span>
+<span id="cb4-4"><a aria-label="4"></a>within <span class="ot">&lt;-</span> <span class="fu">sum</span>(by_count<span class="sc">$</span>probability <span class="sc">*</span> by_count<span class="sc">$</span>covariance)</span>
+<span id="cb4-5"><a aria-label="5"></a>between <span class="ot">&lt;-</span> <span class="fu">sum</span>(by_count<span class="sc">$</span>probability <span class="sc">*</span> weight_gap <span class="sc">*</span> time_gap)</span>
+<span id="cb4-6"><a aria-label="6"></a>total <span class="ot">&lt;-</span> <span class="fu">mean</span>(</span>
+<span id="cb4-7"><a aria-label="7"></a>  (auto<span class="sc">$</span>weight <span class="sc">-</span> <span class="fu">mean</span>(auto<span class="sc">$</span>weight)) <span class="sc">*</span></span>
+<span id="cb4-8"><a aria-label="8"></a>    (auto<span class="sc">$</span>acceleration <span class="sc">-</span> <span class="fu">mean</span>(auto<span class="sc">$</span>acceleration))</span>
+<span id="cb4-9"><a aria-label="9"></a>)</span>
+<span id="cb4-10"><a aria-label="10"></a>terms <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb4-11"><a aria-label="11"></a>  <span class="at">within =</span> within,</span>
+<span id="cb4-12"><a aria-label="12"></a>  <span class="at">between =</span> between,</span>
+<span id="cb4-13"><a aria-label="13"></a>  <span class="at">total =</span> total</span>
+<span id="cb4-14"><a aria-label="14"></a>)</span>
+<span id="cb4-15"><a aria-label="15"></a><span class="fu">round</span>(terms)</span>
+<span id="cb4-16"><a aria-label="16"></a><span class="co">#&gt;  within between   total </span></span>
+<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt;     103   -1077    -974</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+<p>In pound-seconds,</p>
+<p><span id="eq-exm-total-cov-auto"><span class="math display">\[
+\begin{aligned}
+&amp;{\operatorname{Cov}\mathopen{}\left(Y, Z\right)\mathclose{}}
+\\ &amp;\quad= {\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\right]\mathclose{}}
+\\ &amp;\qquad + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
+\\ &amp;\quad\approx 103 - 1{,}077.
+\end{aligned}
+\tag{2}\]</span></span></p>
+<p>The two terms add to <span class="math inline">\(-974\)</span>, the covariance that the code computes from all the models at once. They have opposite signs, and <a href="#/fig-total-cov-auto" class="quarto-xref">Figure&nbsp;2</a> shows why. Averaged over the cylinder counts, the heavier models need more time than the lighter ones with the same number of cylinders. But the models with 8 cylinders are the heaviest and need the least time on average, and those with 4 cylinders are the lightest and need more.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb5-2"><a aria-label="2"></a></span>
+<span id="cb5-3"><a aria-label="3"></a>palette <span class="op">=</span> {</span>
+<span id="cb5-4"><a aria-label="4"></a>    <span class="dv">3</span>: <span class="st">"#CC79A7"</span>, <span class="dv">4</span>: <span class="st">"#56B4E9"</span>, <span class="dv">5</span>: <span class="st">"#F0E442"</span>, <span class="dv">6</span>: <span class="st">"#E69F00"</span>, <span class="dv">8</span>: <span class="st">"#0072B2"</span>,</span>
+<span id="cb5-5"><a aria-label="5"></a>}</span>
+<span id="cb5-6"><a aria-label="6"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb5-7"><a aria-label="7"></a><span class="cf">for</span> number, models <span class="kw">in</span> auto.groupby(<span class="st">"cylinders"</span>):</span>
+<span id="cb5-8"><a aria-label="8"></a>    dots <span class="op">=</span> ax.scatter(</span>
+<span id="cb5-9"><a aria-label="9"></a>        models[<span class="st">"weight"</span>], models[<span class="st">"acceleration"</span>],</span>
+<span id="cb5-10"><a aria-label="10"></a>        s<span class="op">=</span><span class="dv">12</span>, color<span class="op">=</span>palette[number], alpha<span class="op">=</span><span class="fl">0.6</span>,</span>
+<span id="cb5-11"><a aria-label="11"></a>    )</span>
+<span id="cb5-12"><a aria-label="12"></a>    diamond <span class="op">=</span> ax.scatter(</span>
+<span id="cb5-13"><a aria-label="13"></a>        means.loc[number, <span class="st">"weight"</span>], means.loc[number, <span class="st">"acceleration"</span>],</span>
+<span id="cb5-14"><a aria-label="14"></a>        s<span class="op">=</span><span class="dv">80</span>, marker<span class="op">=</span><span class="st">"D"</span>, color<span class="op">=</span>palette[number],</span>
+<span id="cb5-15"><a aria-label="15"></a>        edgecolor<span class="op">=</span><span class="st">"black"</span>, label<span class="op">=</span>number,</span>
+<span id="cb5-16"><a aria-label="16"></a>    )</span>
+<span id="cb5-17"><a aria-label="17"></a>ax.set_xlabel(<span class="st">"weight (pounds)"</span>)</span>
+<span id="cb5-18"><a aria-label="18"></a>ax.set_ylabel(<span class="st">"time from 0 to 60 mph (seconds)"</span>)</span>
+<span id="cb5-19"><a aria-label="19"></a>legend <span class="op">=</span> fig.legend(</span>
+<span id="cb5-20"><a aria-label="20"></a>    title<span class="op">=</span><span class="st">"number of cylinders"</span>, loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncols<span class="op">=</span><span class="dv">5</span>,</span>
+<span id="cb5-21"><a aria-label="21"></a>)</span>
+<span id="cb5-22"><a aria-label="22"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>palette <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb6-2"><a aria-label="2"></a>  <span class="st">"3"</span> <span class="ot">=</span> <span class="st">"#CC79A7"</span>,</span>
+<span id="cb6-3"><a aria-label="3"></a>  <span class="st">"4"</span> <span class="ot">=</span> <span class="st">"#56B4E9"</span>,</span>
+<span id="cb6-4"><a aria-label="4"></a>  <span class="st">"5"</span> <span class="ot">=</span> <span class="st">"#F0E442"</span>,</span>
+<span id="cb6-5"><a aria-label="5"></a>  <span class="st">"6"</span> <span class="ot">=</span> <span class="st">"#E69F00"</span>,</span>
+<span id="cb6-6"><a aria-label="6"></a>  <span class="st">"8"</span> <span class="ot">=</span> <span class="st">"#0072B2"</span></span>
+<span id="cb6-7"><a aria-label="7"></a>)</span>
+<span id="cb6-8"><a aria-label="8"></a>count_label <span class="ot">&lt;-</span> <span class="st">"number of cylinders"</span></span>
+<span id="cb6-9"><a aria-label="9"></a>weight_label <span class="ot">&lt;-</span> <span class="st">"weight (pounds)"</span></span>
+<span id="cb6-10"><a aria-label="10"></a>time_label <span class="ot">&lt;-</span> <span class="st">"time from 0 to 60 mph (seconds)"</span></span>
+<span id="cb6-11"><a aria-label="11"></a></span>
+<span id="cb6-12"><a aria-label="12"></a>auto <span class="sc">|&gt;</span></span>
+<span id="cb6-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb6-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb6-15"><a aria-label="15"></a>    <span class="at">x =</span> weight,</span>
+<span id="cb6-16"><a aria-label="16"></a>    <span class="at">y =</span> acceleration,</span>
+<span id="cb6-17"><a aria-label="17"></a>    <span class="at">fill =</span> <span class="fu">factor</span>(cylinders)</span>
+<span id="cb6-18"><a aria-label="18"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb6-20"><a aria-label="20"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
+<span id="cb6-21"><a aria-label="21"></a>    <span class="at">color =</span> <span class="st">"transparent"</span>,</span>
+<span id="cb6-22"><a aria-label="22"></a>    <span class="at">size =</span> <span class="fl">1.5</span>,</span>
+<span id="cb6-23"><a aria-label="23"></a>    <span class="at">alpha =</span> <span class="fl">0.6</span>,</span>
+<span id="cb6-24"><a aria-label="24"></a>    <span class="at">show.legend =</span> <span class="cn">FALSE</span></span>
+<span id="cb6-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb6-27"><a aria-label="27"></a>    <span class="at">data =</span> by_count,</span>
+<span id="cb6-28"><a aria-label="28"></a>    <span class="at">shape =</span> <span class="dv">23</span>,</span>
+<span id="cb6-29"><a aria-label="29"></a>    <span class="at">size =</span> <span class="dv">4</span></span>
+<span id="cb6-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(</span>
+<span id="cb6-32"><a aria-label="32"></a>    <span class="at">name =</span> count_label,</span>
+<span id="cb6-33"><a aria-label="33"></a>    <span class="at">values =</span> palette</span>
+<span id="cb6-34"><a aria-label="34"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">xlab</span>(weight_label) <span class="sc">+</span></span>
+<span id="cb6-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(time_label) <span class="sc">+</span></span>
+<span id="cb6-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb6-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-total-cov-auto" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-total-cov-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The weight and the acceleration time of the car models of the Auto data. Each diamond is at the two <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">means</a> of the models with that number of cylinders.
+</figcaption><div aria-describedby="fig-total-cov-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">Python</a></li>
+<li><a href="#tabset-2-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="covariance_files/figure-html/total-cov-auto-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The weight and the acceleration time of the car models of the Auto data. Each diamond is at the two means of the models with that number of cylinders."><img data-src="covariance_files/figure-html/total-cov-auto-py-1.png" alt="Acceleration time against weight, one dot per car model, colored by number of cylinders. Models with 4 cylinders are at the upper left, those with 6 in the middle, and those with 8 at the lower right. Within the 4-cylinder and the 6-cylinder dots the time rises with weight. Diamonds at the group means fall from left to right for 4, 6, and 8 cylinders." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="covariance_files/figure-html/total-cov-auto-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: The weight and the acceleration time of the car models of the Auto data. Each diamond is at the two means of the models with that number of cylinders."><img data-src="covariance_files/figure-html/total-cov-auto-r-3.png" alt="Acceleration time against weight, one dot per car model, colored by number of cylinders. Models with 4 cylinders are at the upper left, those with 6 in the middle, and those with 8 at the lower right. Within the 4-cylinder and the 6-cylinder dots the time rises with weight. Diamonds at the group means fall from left to right for 4, 6, and 8 cylinders." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="lem-cov-xx" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 1 (The covariance of a variable with itself is its variance)</strong></span> For any <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> with <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} &lt; \infty\)</span>:</p>

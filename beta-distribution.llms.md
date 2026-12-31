@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 22:38:37 (PST)
+Last modified: 2026-12-30 23:03:28 (PST)
 
 # 1 The beta function
 

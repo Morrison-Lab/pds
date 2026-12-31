@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 22:38:37 (PST)
+Last modified: 2026-12-30 23:03:28 (PST)
 
 # 1 Covariance
 
@@ -365,6 +365,188 @@ Last modified: 2026-12-30 22:38:37 (PST)
 > \end{aligned}$$
 >
 > Adding the four terms gives the result.
+
+> **NOTE:**
+>
+> **Example 8 (Heavier cars are faster overall and slower at a given cylinder count)** Pick one of the models of the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example [at random](probability-basics.llms.md#def-random-choice). Let $X$ be its number of cylinders, let $Y$ be its weight in pounds, and let $Z$ be the time in seconds that it needs to go from 0 to 60 miles per hour. Each model has the same [probability](probability-basics.llms.md#def-probability), so each [conditional covariance](#def-cond-cov) of $Y$ and $Z$ given $X = x$ is the [covariance](#def-cov) among the models with $x$ cylinders. The code computes these covariances and the [conditional means](conditional-expectation.llms.md#def-cond-expectation), and then the two terms of [Theorem 3](#thm-total-cov):
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import pandas as pd
+>
+> auto = pd.read_csv("data/auto.csv")
+> counts = auto["cylinders"]
+> columns = ["weight", "acceleration"]
+> means = auto.groupby("cylinders")[columns].mean()
+> own_mean = auto.groupby("cylinders")[columns].transform("mean")
+> deviation = auto[columns] - own_mean
+> product = deviation["weight"] * deviation["acceleration"]
+> covariances = product.groupby(counts).mean()
+> probabilities = counts.value_counts(normalize=True)
+> by_count = means.assign(
+>     probability=probabilities,
+>     covariance=covariances,
+> )
+> print(by_count.round(2).to_string())
+> #>             weight  acceleration  probability  covariance
+> #> cylinders                                                
+> #> 3          2398.50         13.25         0.01       -5.38
+> #> 4          2305.11         16.58         0.51       19.50
+> #> 5          3103.33         18.63         0.01      392.89
+> #> 6          3202.12         16.25         0.21      405.15
+> #> 8          4114.72         12.96         0.26       17.25
+>
+> mean_gap = own_mean - auto[columns].mean()
+> within = product.mean()
+> between = (mean_gap["weight"] * mean_gap["acceleration"]).mean()
+> total = auto[columns].cov(ddof=0).loc["weight", "acceleration"]
+> print(f"mean of the covariances: {within:.0f}")
+> #> mean of the covariances: 103
+> print(f"covariance of the means: {between:.0f}")
+> #> covariance of the means: -1077
+> print(f"covariance:              {total:.0f}")
+> #> covariance:              -974
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+> by_count <- auto |>
+>   dplyr::summarize(
+>     models = dplyr::n(),
+>     covariance = mean(
+>       (weight - mean(weight)) * (acceleration - mean(acceleration))
+>     ),
+>     weight = mean(weight),
+>     acceleration = mean(acceleration),
+>     .by = cylinders
+>   ) |>
+>   dplyr::mutate(probability = models / sum(models)) |>
+>   dplyr::arrange(cylinders)
+> by_count
+> ```
+>
+> Show code
+>
+> ``` downlit
+>
+> weight_gap <- by_count$weight - mean(auto$weight)
+> time_gap <- by_count$acceleration - mean(auto$acceleration)
+> within <- sum(by_count$probability * by_count$covariance)
+> between <- sum(by_count$probability * weight_gap * time_gap)
+> total <- mean(
+>   (auto$weight - mean(auto$weight)) *
+>     (auto$acceleration - mean(auto$acceleration))
+> )
+> terms <- c(
+>   within = within,
+>   between = between,
+>   total = total
+> )
+> round(terms)
+> #>  within between   total 
+> #>     103   -1077    -974
+> ```
+>
+> In pound-seconds,
+>
+> $$\begin{aligned}
+> &{\operatorname{Cov}\mathopen{}\left(Y, Z\right)\mathclose{}}
+> \\ &\quad= {\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\right]\mathclose{}}
+> \\ &\qquad + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad\approx 103 - 1{,}077.
+> \end{aligned}
+> \tag{2}$$
+>
+> The two terms add to $-974$, the covariance that the code computes from all the models at once. They have opposite signs, and [Figure 2](#fig-total-cov-auto) shows why. Averaged over the cylinder counts, the heavier models need more time than the lighter ones with the same number of cylinders. But the models with 8 cylinders are the heaviest and need the least time on average, and those with 4 cylinders are the lightest and need more.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > palette = {
+> >     3: "#CC79A7", 4: "#56B4E9", 5: "#F0E442", 6: "#E69F00", 8: "#0072B2",
+> > }
+> > fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+> > for number, models in auto.groupby("cylinders"):
+> >     dots = ax.scatter(
+> >         models["weight"], models["acceleration"],
+> >         s=12, color=palette[number], alpha=0.6,
+> >     )
+> >     diamond = ax.scatter(
+> >         means.loc[number, "weight"], means.loc[number, "acceleration"],
+> >         s=80, marker="D", color=palette[number],
+> >         edgecolor="black", label=number,
+> >     )
+> > ax.set_xlabel("weight (pounds)")
+> > ax.set_ylabel("time from 0 to 60 mph (seconds)")
+> > legend = fig.legend(
+> >     title="number of cylinders", loc="outside lower center", ncols=5,
+> > )
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > palette <- c(
+> >   "3" = "#CC79A7",
+> >   "4" = "#56B4E9",
+> >   "5" = "#F0E442",
+> >   "6" = "#E69F00",
+> >   "8" = "#0072B2"
+> > )
+> > count_label <- "number of cylinders"
+> > weight_label <- "weight (pounds)"
+> > time_label <- "time from 0 to 60 mph (seconds)"
+> >
+> > auto |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = weight,
+> >     y = acceleration,
+> >     fill = factor(cylinders)
+> >   ) +
+> >   ggplot2::geom_point(
+> >     shape = 21,
+> >     color = "transparent",
+> >     size = 1.5,
+> >     alpha = 0.6,
+> >     show.legend = FALSE
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = by_count,
+> >     shape = 23,
+> >     size = 4
+> >   ) +
+> >   ggplot2::scale_fill_manual(
+> >     name = count_label,
+> >     values = palette
+> >   ) +
+> >   ggplot2::xlab(weight_label) +
+> >   ggplot2::ylab(time_label) +
+> >   ggplot2::theme_minimal() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > ## Python
+> >
+> > [![Acceleration time against weight, one dot per car model, colored by number of cylinders. Models with 4 cylinders are at the upper left, those with 6 in the middle, and those with 8 at the lower right. Within the 4-cylinder and the 6-cylinder dots the time rises with weight. Diamonds at the group means fall from left to right for 4, 6, and 8 cylinders.](covariance_files/figure-html/total-cov-auto-py-1.png)](covariance_files/figure-html/total-cov-auto-py-1.png "Figure 2: The weight and the acceleration time of the car models of the Auto data. Each diamond is at the two means of the models with that number of cylinders.")
+> >
+> > ## R
+> >
+> > [![Acceleration time against weight, one dot per car model, colored by number of cylinders. Models with 4 cylinders are at the upper left, those with 6 in the middle, and those with 8 at the lower right. Within the 4-cylinder and the 6-cylinder dots the time rises with weight. Diamonds at the group means fall from left to right for 4, 6, and 8 cylinders.](covariance_files/figure-html/total-cov-auto-r-3.png)](covariance_files/figure-html/total-cov-auto-r-3.png "Figure 2: The weight and the acceleration time of the car models of the Auto data. Each diamond is at the two means of the models with that number of cylinders.")
+> >
+> > Figure 2: The weight and the acceleration time of the car models of the Auto data. Each diamond is at the two [means](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the models with that number of cylinders.
 
 > **NOTE:**
 >
