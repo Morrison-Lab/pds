@@ -1,12 +1,16 @@
 ::: {.remark .notes}
+<!-- check-literal-math-letters: ignore-file: X and Y are the variables of the exercise, and x is a value of X -->
 
-$Y$ takes only finitely many values here (two), so
-$\sum_{y \in \{0,1\}} \int_0^{y+1} x\,f_{X,Y}(x,\,y)\,dx$
-is just linearity of the integral applied to a two-term sum
---- $\int g + \int k = \int (g + k)$ ---
-not a genuine interchange of summation and integration order.
-If $Y$ had a countably infinite range instead,
-the sum of integrals would be an infinite series,
-and @cor-fubini-joint's guarantee would be load-bearing.
+@sol-fubini-joint-mixed integrates over $x$ first,
+and then adds over the two values of $Y$.
+The other order adds first,
+and then integrates over $x$.
+Here the two orders give the same number without @cor-fubini-joint.
+The [joint density-mass function](#def-joint-density-mass) is $0$ outside each [interval](@mcs:def-interval),
+so both [integrals](@mds:def-integral) can run over $\sb{0, 2}$.
+Then the integral of a [sum](@mds:def-summation) of two [functions](@mcs:def-function) is the sum of their integrals.
+If $Y$ had infinitely many values,
+the sum would have infinitely many terms,
+and the change of order would need @cor-fubini-joint.
 
 :::

@@ -1,0 +1,126 @@
+:::{#sol-fubini-joint-mixed-infinite}
+<!-- check-literal-math-letters: ignore-file: X and Y are generic, x and y are values of them, q is the ratio of the geometric series, and k is a second index of a sum -->
+
+For $x \in \sb{0, y + 1}$,
+the [joint density-mass function](#def-joint-density-mass) is:
+
+$$
+\ba
+\pf{X = x,\, Y = y}
+&= \condp{X = x}{Y = y} \cd \pmf{Y = y}
+&& \text{(conditional density)}
+\\&= \frac{1}{y + 1} \cd (1 - q) \cd q^y
+&& \text{(uniform, @eq-fubini-joint-mixed-infinite-mass)}
+\ea
+$$ {#eq-fubini-joint-mixed-infinite-joint}
+
+$Y$ has infinitely many values,
+so the [mean](#def-expectation) of $X$ is an [infinite sum](@mds:def-infinite-sum) of [integrals](@mds:def-integral).
+@cor-fubini-joint with $h(x, y) = x$ allows this form,
+because $X$ is never negative:
+
+$$
+\ba
+\E{X}
+&= \sum_{y = 0}^{\infty} \int_0^{y + 1} x \cd \pf{X = x,\, Y = y}\,dx
+&& \text{(iterated integral)}
+\\&= \sum_{y = 0}^{\infty} \frac{(1 - q) \cd q^y}{y + 1} \int_0^{y + 1} x\,dx
+&& \text{(@eq-fubini-joint-mixed-infinite-joint)}
+\\&= \sum_{y = 0}^{\infty} \frac{(1 - q) \cd q^y}{y + 1} \cd \frac{(y + 1)^2}{2}
+&& \text{(integrate } x \text{)}
+\\&= \frac{1 - q}{2} \sum_{y = 0}^{\infty} (y + 1) \cd q^y
+&& \text{(cancel } y + 1 \text{)}
+\\&= \frac{1 - q}{2} \cd \frac{1}{(1 - q)^2}
+&& \text{(@eq-fubini-joint-mixed-infinite-series)}
+\\&= \frac{1}{2(1 - q)}
+&& \text{(cancel } 1 - q \text{)}
+\ea
+$$ {#eq-fubini-joint-mixed-infinite-mean}
+
+The infinite sum in the fourth line follows from a change of order.
+All its terms are positive,
+so @thm-fubini-tonelli-measure allows the change.
+Then two geometric [series](@mds:def-infinite-sum) give the value [@CaseBerg01]:
+
+$$
+\ba
+\sum_{y = 0}^{\infty} (y + 1) \cd q^y
+&= \sum_{y = 0}^{\infty} \sum_{k = 0}^{y} q^y
+&& \text{(} y + 1 \text{ equal terms)}
+\\&= \sum_{k = 0}^{\infty} \sum_{y = k}^{\infty} q^y
+&& \text{(change the order)}
+\\&= \sum_{k = 0}^{\infty} \frac{q^k}{1 - q}
+&& \text{(geometric series from } q^k \text{)}
+\\&= \frac{1}{(1 - q)^2}
+&& \text{(geometric series)}
+\ea
+$$ {#eq-fubini-joint-mixed-infinite-series}
+
+[The law of iterated expectations](#thm-lie) gives the same mean.
+It applies,
+because $X$ is never negative and its mean is less than infinity.
+The calculation uses the mean of $Y$:
+
+$$
+\ba
+\E{Y}
+&= \sum_{y = 0}^{\infty} y \cd (1 - q) \cd q^y
+&& \text{(mean of a discrete variable)}
+\\&= \sumto{y}{\infty} y \cd (1 - q) \cd q^y
+&& \text{(the term at } 0 \text{ is } 0 \text{)}
+\\&= \sum_{y = 0}^{\infty} (y + 1) \cd (1 - q) \cd q^{y + 1}
+&& \text{(count from } 0 \text{)}
+\\&= (1 - q) \cd q \sum_{y = 0}^{\infty} (y + 1) \cd q^y
+&& \text{(constant factor)}
+\\&= (1 - q) \cd q \cd \frac{1}{(1 - q)^2}
+&& \text{(@eq-fubini-joint-mixed-infinite-series)}
+\\&= \frac{q}{1 - q}
+&& \text{(cancel } 1 - q \text{)}
+\ea
+$$ {#eq-fubini-joint-mixed-infinite-count}
+
+Given $Y = y$,
+the mean of $X$ is the midpoint of its [interval](@mcs:def-interval),
+as @exm-expectation-uniform shows.
+Then [linearity of expectation](#cor-linearity-affine) gives:
+
+$$
+\ba
+\E{X}
+&= \E{\condE{X}{Y}}
+&& \text{(iterated expectations)}
+\\&= \E{\frac{Y + 1}{2}}
+&& \text{(midpoint of the interval)}
+\\&= \frac{\E{Y} + 1}{2}
+&& \text{(linearity)}
+\\&= \frac{1}{2} \cd \paren{\frac{q}{1 - q} + 1}
+&& \text{(@eq-fubini-joint-mixed-infinite-count)}
+\\&= \frac{1}{2(1 - q)}
+&& \text{(common denominator)}
+\ea
+$$ {#eq-fubini-joint-mixed-infinite-check}
+
+@tbl-fubini-joint-mixed-infinite compares @eq-fubini-joint-mixed-infinite-mean for $q = 1/2$ with the first 2001 terms of the infinite sum in its third line:
+
+```{r}
+#| label: tbl-fubini-joint-mixed-infinite
+#| tbl-cap: "The mean of X for q = 1/2, from two calculations."
+#| code-fold: true
+#| message: false
+q <- 0.5
+formula_mean <- 1 / (2 * (1 - q))
+
+counts <- 0:2000
+masses <- (1 - q) * q^counts
+conditional_means <- (counts + 1) / 2
+partial_sum <- sum(conditional_means * masses)
+
+tibble::tribble(
+  ~Calculation, ~Mean,
+  "Formula", formula_mean,
+  "Sum of 2001 terms", partial_sum
+) |>
+  pander::pander()
+```
+
+:::
