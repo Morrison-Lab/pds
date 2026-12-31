@@ -3,6 +3,6 @@
 
 @murphy2012mlpp [section 2.8.1, p. 56] gives the [discrete](#def-discrete-rv) form of @thm-entropy-discrete as the [definition](@mcs:def-definition),
 and notes that among [distributions](#def-distribution) on $K$ [outcomes](#def-experiment-outcome)
-it is largest, $\log K$, for the [uniform distribution](#def-uniform).
+it is largest, $\log K$, for the [uniform distribution](#def-uniform-set).
 
 :::
