@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 21:25:19 (PST)
+Last modified: 2026-12-30 21:50:35 (PST)
 
 # 1 The categorical distribution
 
@@ -198,7 +198,7 @@ Last modified: 2026-12-30 21:25:19 (PST)
 >
 > **Example 3 (Twelve orders give two red outcomes, one blue, and one green)**
 >
-> Spin the wheel of [Example 2](#exm-multinomial-dist) four times, with [independent](independence.llms.md#def-indpt) [outcomes](probability-basics.llms.md#def-experiment-outcome). [Theorem 1](#thm-multinomial-counts) shows that the counts of the three colors have the [multinomial distribution](#def-multinomial-dist) of that example.
+> Spin the wheel of [Example 2](#exm-multinomial-dist) four times, with [IID](independence.llms.md#def-iid) [outcomes](probability-basics.llms.md#def-experiment-outcome). [Theorem 1](#thm-multinomial-counts) shows that the counts of the three colors have the [multinomial distribution](#def-multinomial-dist) of that example.
 >
 > [Table 1](#tbl-multinomial-counts) shows every order of two red outcomes (R), one blue (B), and one green (G). Each order has the same [probability](probability-basics.llms.md#def-probability):
 >

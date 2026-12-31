@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 21:25:19 (PST)
+Last modified: 2026-12-30 21:50:35 (PST)
 
 # Welcome
 
@@ -37,6 +37,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Zero-one loss](zero-one-loss.llms.md): the [definition](zero-one-loss.llms.md#def-zero-one-loss) and [its risk](zero-one-loss.llms.md#thm-zero-one-risk)
 - [Key distributions](distributions.llms.md): Bernoulli, binomial, Poisson, negative binomial, and Weibull distributions
 - [Categorical and multinomial distributions](categorical-multinomial.llms.md): the [categorical](categorical-multinomial.llms.md#def-categorical-dist) and [multinomial](categorical-multinomial.llms.md#def-multinomial-dist) distributions, and the [covariance of two counts](categorical-multinomial.llms.md#thm-multinomial-covariance)
+- [Beta distribution](beta-distribution.llms.md): the [definition](beta-distribution.llms.md#def-beta-dist), its [mean](beta-distribution.llms.md#thm-beta-mean), and its [variance](beta-distribution.llms.md#thm-beta-variance)
 - [Multivariate Gaussian distribution](multivariate-gaussian.llms.md): [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis), and [conditional](joint-conditional.llms.md#def-cond-density) and [marginal distributions](joint-conditional.llms.md#def-marginal)
 - [Concentration matrices of Gaussian vectors](gaussian-concentration.llms.md): the [concentration matrix](covariance-matrix.llms.md#def-precision-matrix) and [partial correlation](gaussian-concentration.llms.md#def-partial-correlation)
 - [Matrix Gaussian distribution](matrix-gaussian.llms.md): the [definition](matrix-gaussian.llms.md#def-matrix-gaussian) and [when its rows are independent](matrix-gaussian.llms.md#thm-matrix-gaussian-indpt-rows)

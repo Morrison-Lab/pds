@@ -140,6 +140,10 @@
      "title": "Categorical and multinomial distributions"
     },
     {
+     "page": "beta-distribution",
+     "title": "Beta distribution"
+    },
+    {
      "page": "multivariate-gaussian",
      "title": "The multivariate Gaussian distribution"
     },
@@ -1128,6 +1132,66 @@
    "title": "Fundamental theorem of Lebesgue integral calculus: a function is absolutely continuous exactly when it is the integral of its derivative",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "pds/beta-distribution#def-beta-dist",
+   "site": "pds",
+   "page": "beta-distribution",
+   "div": "def-beta-dist",
+   "kind": "def",
+   "title": "Beta distribution",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/beta-distribution#def-beta-function",
+   "site": "pds",
+   "page": "beta-distribution",
+   "div": "def-beta-function",
+   "kind": "def",
+   "title": "Beta function",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/beta-distribution#lem-beta-function-step",
+   "site": "pds",
+   "page": "beta-distribution",
+   "div": "lem-beta-function-step",
+   "kind": "lem",
+   "title": "Adding 1 to the first argument of the beta function multiplies its value by that argument's share of the sum",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/beta-distribution#thm-beta-function-gamma",
+   "site": "pds",
+   "page": "beta-distribution",
+   "div": "thm-beta-function-gamma",
+   "kind": "thm",
+   "title": "The beta function is a ratio of gamma functions",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/beta-distribution#thm-beta-mean",
+   "site": "pds",
+   "page": "beta-distribution",
+   "div": "thm-beta-mean",
+   "kind": "thm",
+   "title": "The mean of a beta distribution is the first shape divided by the sum of the shapes",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/beta-distribution#thm-beta-variance",
+   "site": "pds",
+   "page": "beta-distribution",
+   "div": "thm-beta-variance",
+   "kind": "thm",
+   "title": "The variance of a beta distribution depends on its mean and the sum of its shapes",
+   "external": false,
+   "position": 5
   },
   {
    "id": "pds/categorical-multinomial#def-categorical-dist",
@@ -4672,6 +4736,50 @@
   [
    "pds/absolute-continuity#thm-lebesgue-ftc",
    "pds/absolute-continuity#def-absolutely-continuous-function"
+  ],
+  [
+   "pds/beta-distribution#def-beta-dist",
+   "pds/beta-distribution#def-beta-function"
+  ],
+  [
+   "pds/beta-distribution#def-beta-dist",
+   "pds/beta-distribution#thm-beta-function-gamma"
+  ],
+  [
+   "pds/beta-distribution#lem-beta-function-step",
+   "pds/beta-distribution#def-beta-function"
+  ],
+  [
+   "pds/beta-distribution#lem-beta-function-step",
+   "pds/beta-distribution#thm-beta-function-gamma"
+  ],
+  [
+   "pds/beta-distribution#thm-beta-function-gamma",
+   "pds/beta-distribution#def-beta-function"
+  ],
+  [
+   "pds/beta-distribution#thm-beta-mean",
+   "pds/beta-distribution#def-beta-dist"
+  ],
+  [
+   "pds/beta-distribution#thm-beta-mean",
+   "pds/beta-distribution#def-beta-function"
+  ],
+  [
+   "pds/beta-distribution#thm-beta-mean",
+   "pds/beta-distribution#lem-beta-function-step"
+  ],
+  [
+   "pds/beta-distribution#thm-beta-variance",
+   "pds/beta-distribution#def-beta-dist"
+  ],
+  [
+   "pds/beta-distribution#thm-beta-variance",
+   "pds/beta-distribution#lem-beta-function-step"
+  ],
+  [
+   "pds/beta-distribution#thm-beta-variance",
+   "pds/beta-distribution#thm-beta-mean"
   ],
   [
    "pds/categorical-multinomial#thm-multinomial-count-binomial",
