@@ -1,8 +1,10 @@
 :::{#thm-cor-bounds}
 #### Correlation lies between $-1$ and $1$
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables -->
 
-If $X$ and $Y$ have finite, positive [variances](#def-variance),
-then their [correlation](#def-correlation) lies in $[-1, 1]$ [@CaseBerg01]:
+Let $X$ and $Y$ be two [random variables](#def-random-variable)
+whose [variances](#def-variance) are positive [real numbers](@mcs:def-real-numbers).
+Then their [correlation](#def-correlation) $\Cor{X,Y}$ lies in $[-1, 1]$ [@CaseBerg01]:
 
 $$-1 \le \Cor{X,Y} \le 1$$
 

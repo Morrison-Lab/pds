@@ -9,7 +9,7 @@ $\Varf{\vX}$ is
 [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix)
 and
 [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite):
-for every $p \times 1$ vector of constants $\va$,
+for every $p \times 1$ vector of [constants](@mcs:def-constant) $\va$,
 
 $$\qform{\Varf{\vX}}{\va} \ge 0$$
 
@@ -17,7 +17,7 @@ $$\qform{\Varf{\vX}}{\va} \ge 0$$
 
 ::: proof
 
-By @def-cov-vec-x, the $(i,j)$-th element of $\Varf{\vX}$ is $\Covs{X_i}{X_j}$,
+By @def-cov-vec-x, the $(i,j)$-th entry of $\Varf{\vX}$ is $\Covs{X_i}{X_j}$,
 and by @def-cov, with $\mean_i = \E{X_i}$:
 
 $$
@@ -32,8 +32,8 @@ $$
 \ea
 $$ {#eq-vcov-symmetric}
 
-so the $(i,j)$-th and $(j,i)$-th elements are equal,
-and $\Varf{\vX}$ is symmetric.
+so the $(i,j)$-th and $(j,i)$-th entries are equal,
+and $\Varf{\vX}$ is [symmetric](@lads:def-symmetric-matrix).
 
 For positive semidefiniteness, let $Y = \tprod{\va}{\vX}$.
 Then:

@@ -1,7 +1,7 @@
 ::: {.remark .notes}
 
 In [probability](probability-basics.qmd#def-probability) and statistics, <!-- check-term-links: allow -->
-"deviation" usually means deviation from a [population mean](expectation.qmd#def-expectation).
+"[deviation](#def-deviation)" usually refers to [deviation from a population mean](#def-deviation-pop-mean).
 
 See: [Wikipedia: Deviation (statistics)](https://en.wikipedia.org/wiki/Deviation_(statistics))
 

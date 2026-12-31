@@ -3,7 +3,7 @@
 
 A fair die roll $Y$ has $\E{Y} = 3.5$
 (computed on the [expectation page](expectation.qmd#exm-linearity-expectation)),
-so a roll of $y = 5$ has deviation
+so a roll of $y = 5$ has [deviation](#def-deviation)
 
 $$
 \begin{aligned}

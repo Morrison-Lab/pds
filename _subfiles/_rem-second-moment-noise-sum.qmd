@@ -3,7 +3,7 @@
 #### Link to the bias, variance, and noise decomposition
 
 Let $\noise$ be the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) in a new [outcome](#def-outcome),
-and let $\Rvar$ be the difference between the true mean and a [prediction](#def-prediction) of that outcome,
+and let $\Rvar$ be the [difference](@mds:def-signed-difference) between the true mean and a [prediction](#def-prediction) of that outcome,
 where the prediction is [independent](independence.qmd#def-indpt) of $\noise$.
 Then @thm-second-moment-noise-sum gives the [expected](expectation.qmd#def-expectation) squared [prediction error](#def-prediction-error)
 as the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error)

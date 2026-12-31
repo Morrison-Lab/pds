@@ -15,7 +15,7 @@ $$ {#eq-variance-expanded}
 
 ::: proof
 
-Substituting the definition of $\devn(X)$ from @def-deviation-pop-mean
+Substituting the [definition](@mcs:def-definition) of $\devn(X)$ from @def-deviation-pop-mean
 into @def-variance:
 
 $$
