@@ -29,7 +29,7 @@ The [probability](#def-probability) of a count of at most 5 is about:
 - `r format(cumulative_at_5[2], digits = 2)` for the mean $5$, and
 - `r format(cumulative_at_5[3], digits = 1)` for the mean $10$.
 
-At every count in the figure, a larger mean gives a lower CDF.
+At every count in the figure, a larger mean gives a lower CDF. <!-- check-term-links: allow: "lower" is the ordinary word here -->
 
 ::: {#fig-pois-cdfs}
 
