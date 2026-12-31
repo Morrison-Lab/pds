@@ -1,14 +1,18 @@
 :::{#def-cind}
 #### Conditional independence
+<!-- check-literal-math-letters: ignore-file: the Y_i are any random variables, X is the discrete random vector that they are conditioned on, and the A_i are sets -->
 
-Random variables $\dsn{Y}$ are **conditionally independent**
-[@wikipedia_conditional_independence]
-given a discrete random variable (or vector) $\vX$
-if, for every value $\vx$ with $\Pr(\vX = \vx) > 0$
-and all sets of real numbers $\dsn{A}$,
-the conditional probability that every $Y_i$ falls in its set
-is the product of the individual conditional probabilities:
+[Random variables](#def-random-variable) $\dsn{Y}$ are **conditionally independent**
+given a [discrete random variable](#def-discrete-rv) or a [random vector](#def-random-vector) $\vX$ of discrete random variables
+if the [conditional probability](#def-conditional-prob) that every $Y_i$ falls in its [set](@mcs:def-set) $A_i$
+is the product of their separate conditional probabilities
+[@wikipedia_conditional_independence]:
 
-$$\Pr(Y_1 \in A_1, \ldots, Y_n \in A_n \mid \vX = \vx) = \prodin{\Pr(Y_i \in A_i \mid \vX = \vx)}$$
+$$
+\condPr{Y_1 \in A_1, \ldots, Y_n \in A_n}{\vX = \vx} = \prodin{\condPr{Y_i \in A_i}{\vX = \vx}}
+$$ {#eq-def-cind}
+
+@eq-def-cind must hold [for all](@mcs:def-universal-quantifier) sets $\dsn{A}$ of [real numbers](@mcs:def-real-numbers),
+and for every value $\vx$ of $\vX$ that has positive [probability](#def-probability).
 
 :::

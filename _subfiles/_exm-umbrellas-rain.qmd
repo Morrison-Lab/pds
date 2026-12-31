@@ -1,18 +1,37 @@
 ::: {#exm-umbrellas-rain}
 
 #### Wet roads, umbrellas, and rain
+<!-- no-figure: the example has no numbers to plot -->
+<!-- check-literal-math-letters: ignore-file: W, U and R stand for wet roads, umbrellas and rain -->
 
-Consider Brian Hutchinson's intuitive illustration of conditional independence [@hutchinson2024data471]:
+Rain explains why wet roads and open umbrellas appear together [@hutchinson2024data471].
+Look out of a window at one moment, and let three [random variables](#def-random-variable) describe the view:
 
-Let $w$ denote wet roads, $u$ denote people carrying umbrellas, and $r$ denote rain.
+- $W$ is $1$ if the roads are wet and $0$ otherwise.
+- $U$ is $1$ if people carry open umbrellas and $0$ otherwise.
+- $R$ is $1$ if it is raining and $0$ otherwise.
 
--   **Marginally, wet roads and umbrellas are not independent ($w \not\perp u$).**
-    If you look out a window and see people holding open umbrellas,
-    that increases the probability that the pavement outside is wet.
--   **Conditionally on rain, they are independent ($w \perp u \mid r$).**
-    Once you know with certainty whether it is currently raining,
-    learning whether pedestrians are carrying umbrellas tells you nothing more about the state of the roads:
+Suppose that rain makes both wet roads and open umbrellas more probable.
+Suppose also that wet roads and umbrellas are [conditionally independent given](#def-cind) rain,
+or $W \ind U \given R$ in symbols:
 
-$$\Pr(w, u \mid r) = \Pr(w \mid r)\,\Pr(u \mid r), \qquad \Pr(w \mid u, r) = \Pr(w \mid r)$$
+$$
+\condPr{W = w, U = u}{R = r} = \condPr{W = w}{R = r} \cd \condPr{U = u}{R = r}
+$$ {#eq-umbrellas-product}
+
+Dividing both sides by $\condPr{U = u}{R = r}$, where it is positive, says the same in another way:
+
+$$
+\condPr{W = w}{U = u, R = r} = \condPr{W = w}{R = r}
+$$ {#eq-umbrellas-given}
+
+Once you know whether it is raining,
+the umbrellas tell you nothing more about the roads.
+
+If you do not know whether it is raining,
+the umbrellas do tell you something about the roads.
+Open umbrellas make rain more probable,
+and so they make wet roads more probable.
+Therefore $W$ and $U$ are conditionally independent given $R$, but they are not [independent](#def-indpt).
 
 :::
