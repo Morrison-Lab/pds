@@ -1,5 +1,7 @@
 ---
 title: "Absolute continuity"
+resources:
+  - data/auto.csv
 format:
   html: default
   revealjs:
@@ -14,7 +16,7 @@ format:
 
 ```{r}
 #| include: false
-python_packages <- c("numpy", "matplotlib")
+python_packages <- c("numpy", "pandas", "matplotlib")
 reticulate::py_require(python_packages)
 ```
 
@@ -53,6 +55,10 @@ reticulate::py_require(python_packages)
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/absolute-continuity/_exm-cdf-absolutely-continuous.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/absolute-continuity/_exm-histogram-absolutely-continuous.qmd >}}
 
 # References {.unnumbered}
 
