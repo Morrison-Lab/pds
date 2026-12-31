@@ -1,0 +1,53 @@
+::: {#thm-markov-step}
+#### The next probability of a value is a weighted sum of the present probabilities
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, P its transition matrix with entries p, m the number of values, and i and j are values. -->
+
+Let $X_1, X_2, \ldots$ be a [time-homogeneous Markov chain](#def-time-homogeneous)
+with values in $\set{1, \ldots, m}$ and [transition matrix](#def-transition-matrix) $\matr{P}$.
+For every time $\tidx \in \posints$,
+the next [probability](#def-probability) of a value $j$ is a [weighted sum](@lads:def-weighted-sum) of the present probabilities,
+and the weights are the entries $p_{ij}$ in [column](@lads:def-matrix-column) $j$ of $\matr{P}$:
+
+$$
+\Prf{X_{\tidx + 1} = j} = \sumto{i}{m} \Prf{X_\tidx = i} \, p_{ij}
+$$ {#eq-markov-step}
+
+:::
+
+::: proof
+
+Take a value $i$ with $\Prf{X_\tidx = i} > 0$.
+The [law of conditional probability](#thm-law-conditional-prob) gives:
+
+$$
+\ba
+\Prf{X_{\tidx + 1} = j, X_\tidx = i}
+&= \Prf{X_\tidx = i} \, \condPr{X_{\tidx + 1} = j}{X_\tidx = i}
+&& \text{(law of conditional probability)} \\
+&= \Prf{X_\tidx = i} \, p_{ij}
+&& \text{(@eq-def-transition-matrix)}
+\ea
+$$ {#eq-proof-markov-step-joint}
+
+Now take a value $i$ with $\Prf{X_\tidx = i} = 0$.
+The [event](#def-event) $\set{X_{\tidx + 1} = j, X_\tidx = i}$ is part of $\set{X_\tidx = i}$,
+so its [probability](#def-probability) is $0$ too.
+Then the left side and the last line of @eq-proof-markov-step-joint are both $0$,
+so they are equal for every value $i$.
+
+The variable $X_\tidx$ takes exactly one of the values $1, \ldots, m$,
+so the events $\set{X_\tidx = 1}, \ldots, \set{X_\tidx = m}$ form a [partition](#def-partition).
+The [law of total probability](#thm-total-prob) gives:
+
+$$
+\ba
+\Prf{X_{\tidx + 1} = j}
+&= \sumto{i}{m} \Prf{X_{\tidx + 1} = j, X_\tidx = i}
+&& \text{(law of total probability)} \\
+&= \sumto{i}{m} \Prf{X_\tidx = i} \, p_{ij}
+&& \text{(@eq-proof-markov-step-joint)}
+\ea
+$$ {#eq-proof-markov-step-sum}
+
+:::

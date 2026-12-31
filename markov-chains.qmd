@@ -1,0 +1,82 @@
+---
+title: "Markov chains"
+format:
+  html: default
+  revealjs:
+    output-file: markov-chains-slides.html
+  pdf:
+    output-file: markov-chains-handout.pdf
+  docx:
+    output-file: markov-chains.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Dependence on the latest value {#sec-markov-dependence}
+
+{{< include pds/_subfiles/markov-chains/_def-markov-chain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-chains/_exm-markov-chain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-chains/_exm-markov-check.qmd >}}
+
+# Transition matrices {#sec-transition-matrices}
+
+{{< include pds/_subfiles/markov-chains/_def-time-homogeneous.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-chains/_exm-time-homogeneous.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-chains/_def-transition-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-chains/_exm-transition-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-chains/_rem-transition-matrix.qmd >}}
+
+# One step ahead {#sec-markov-step}
+
+{{< include pds/_subfiles/markov-chains/_exr-markov-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-chains/_sol-markov-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-chains/_thm-markov-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-chains/_exm-markov-step.qmd >}}
+
+# Stationary distributions {#sec-stationary-distributions}
+
+{{< include pds/_subfiles/markov-chains/_def-stationary-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-chains/_exm-stationary-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-chains/_cor-stationary-stays.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/markov-chains/_exm-stationary-stays.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

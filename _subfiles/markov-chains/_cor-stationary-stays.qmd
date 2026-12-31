@@ -1,0 +1,41 @@
+::: {#cor-stationary-stays}
+#### A Markov chain keeps a stationary distribution that it starts in
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, P its transition matrix with entries p, m the number of values, and i and j are values. -->
+
+Let $X_1, X_2, \ldots$ be a [time-homogeneous Markov chain](#def-time-homogeneous)
+with values in $\set{1, \ldots, m}$ and [transition matrix](#def-transition-matrix) $\matr{P}$.
+Let $\stationary_1, \ldots, \stationary_m$ be the [probabilities](#def-probability)
+of a [stationary distribution](#def-stationary-distribution) of $\matr{P}$.
+If the chain starts in this [distribution](#def-distribution),
+so that $\Prf{X_1 = j} = \stationary_j$ for every value $j$,
+then the chain has this distribution at every time $\tidx \in \posints$:
+
+$$
+\Prf{X_\tidx = j} = \stationary_j, \quad j \in \set{1, \ldots, m}
+$$ {#eq-stationary-stays}
+
+:::
+
+::: proof
+
+Use [induction](@mcs:def-proof-by-induction) on $\tidx$.
+For $\tidx = 1$, @eq-stationary-stays is what we assumed about $X_1$.
+Suppose that @eq-stationary-stays holds at time $\tidx$.
+Then:
+
+$$
+\ba
+\Prf{X_{\tidx + 1} = j}
+&= \sumto{i}{m} \Prf{X_\tidx = i} \, p_{ij}
+&& \text{(@thm-markov-step)} \\
+&= \sumto{i}{m} \stationary_i \, p_{ij}
+&& \text{(@eq-stationary-stays at time } \tidx \text{)} \\
+&= \stationary_j
+&& \text{(@eq-def-stationary-distribution)}
+\ea
+$$ {#eq-stationary-stays-step}
+
+So @eq-stationary-stays holds at time $\tidx + 1$.
+
+:::

@@ -1,0 +1,43 @@
+::: {#exm-markov-chain}
+#### A Markov chain model for the strength of a storm
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain. -->
+
+Hurricane forecasters keep a database that gives the status of each Atlantic storm
+every six hours [@landsea2013atlantic].
+The `storms` data in the `dplyr` package are a part of this Atlantic database.
+@fig-markov-chain shows one storm.
+
+Let $X_\tidx$ be $1$ if the storm is a tropical depression or a tropical storm at its $\tidx$th record,
+which we call "weaker",
+and let $X_\tidx$ be $2$ if it is a hurricane.
+Consider this model:
+
+- A weaker storm is a hurricane six hours later with [probability](#def-probability) $0.04$.
+- A hurricane is weaker six hours later with probability $0.07$.
+- Both probabilities stay the same whatever the earlier records were.
+
+In this model, both sides of @eq-def-markov-chain are the same number,
+so $X_1, X_2, \ldots$ is a [Markov chain](#def-markov-chain).
+@exm-transition-matrix finds the two numbers from the data. <!-- check-forward-crossrefs: allow: the source of two numbers, which this example does not need -->
+
+```{r}
+#| label: fig-markov-chain
+#| fig-cap: >-
+#|   The strength of Hurricane Katrina at each six-hourly record from August 23
+#|   to August 30, 2005, before it changed to another type of storm
+#| fig-alt: >-
+#|   Dots at two heights against the date. The first 9 records are weaker,
+#|   the next 16 are a hurricane, and the last 4 are weaker again. The
+#|   hurricane records start on August 26 and end on August 29.
+#| fig-width: 6
+#| fig-height: 2.8
+#| code-fold: true
+#| file: pds/_subfiles/markov-chains/_katrina-plot.R
+```
+
+Katrina weakened while it crossed Florida early on August 26.
+Its lowest wind speed there in these data is 65 knots,
+which still counts as a hurricane.
+
+:::

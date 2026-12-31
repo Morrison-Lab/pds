@@ -1,0 +1,22 @@
+::: {#def-transition-matrix}
+#### Transition matrix
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, P its transition matrix with entries p, m the number of values, and i and j are values. -->
+
+Let $X_1, X_2, \ldots$ be a [time-homogeneous Markov chain](#def-time-homogeneous)
+with values in $\set{1, \ldots, m}$.
+A **transition matrix** of the chain
+is an $m \times m$ [matrix](@lads:def-matrix) $\matr{P}$
+whose entries $p_{ij}$ are in $[0, 1]$,
+whose [rows](@lads:def-matrix-row) each have [sum](@mds:def-summation) $1$,
+and which holds the [conditional probabilities](#def-conditional-prob) of the next value
+[@wikipedia_stochastic_matrix; @wiktionary_transition_matrix]:
+
+$$
+\condPr{X_{\tidx + 1} = j}{X_\tidx = i} = p_{ij}
+$$ {#eq-def-transition-matrix}
+
+The equation must hold for every two values $i$ and $j$,
+and for every time $\tidx$ at which the value $i$ has positive [probability](#def-probability).
+
+:::

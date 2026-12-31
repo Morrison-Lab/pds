@@ -1,0 +1,66 @@
+::: {#exm-transition-matrix}
+#### Shares of storm records suggest a transition matrix
+<!-- check-literal-math-letters: ignore-file -->
+<!-- P is the matrix, and p is one of its entries. -->
+
+@lst-storm-steps uses the storm records of @exm-markov-check.
+For each present strength,
+it finds the share of records with each strength six hours later.
+
+```{r}
+#| label: storm-records-again
+#| include: false
+#| file: pds/_subfiles/markov-chains/_storm-records.R
+```
+
+```{r}
+#| label: lst-storm-steps
+#| lst-label: lst-storm-steps
+#| lst-cap: Shares of the next strength, for each present strength
+#| code-fold: show
+
+step_shares <-
+  storm_records |>
+  dplyr::filter(hours_until == 6) |>
+  dplyr::count(present, later) |>
+  dplyr::mutate(
+    .by = present,
+    share = n / sum(n)
+  )
+
+print(step_shares)
+```
+
+Rounded to two decimals,
+these shares are the entries of the [transition matrix](#def-transition-matrix) of the storm model:
+
+$$
+\matr{P} = \begin{bmatrix}
+0.96 & 0.04 \\
+0.07 & 0.93
+\end{bmatrix}
+$$ {#eq-storm-transition-matrix}
+
+For example, $p_{12} = 0.04$ is for a weaker storm that becomes a hurricane.
+@fig-transition-matrix draws the same four numbers as arrows.
+
+```{r}
+#| label: fig-transition-matrix
+#| fig-cap: >-
+#|   The transition matrix of the storm model. Each arrow goes from the present
+#|   value to the next value, and its label is the probability
+#| fig-alt: >-
+#|   Two circles, 1 (weaker) and 2 (hurricane). An arrow from 1 to 2 is
+#|   labeled 0.04, an arrow from 2 to 1 is labeled 0.07, a loop at 1 is
+#|   labeled 0.96, and a loop at 2 is labeled 0.93.
+#| fig-width: 6
+#| fig-height: 2.6
+#| code-fold: true
+#| file: pds/_subfiles/markov-chains/_transition-diagram.R
+```
+
+The shares use only records in which the storm is a depression, a tropical storm, or a hurricane,
+both now and six hours later.
+So the model has no value for a storm that has ended.
+
+:::

@@ -1,0 +1,12 @@
+::: {#exr-markov-step}
+#### Probability of a value after one more step
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, P its transition matrix with entries p, m the number of values, and i and j are values. -->
+<!-- no-figure: the answer is a formula -->
+
+Let $X_1, X_2, \ldots$ be a [time-homogeneous Markov chain](#def-time-homogeneous)
+with values in $\set{1, \ldots, m}$ and [transition matrix](#def-transition-matrix) $\matr{P}$.
+
+Express $\Prf{X_{\tidx + 1} = j}$ in terms of the [probabilities](#def-probability) $\Prf{X_\tidx = i}$.
+
+:::

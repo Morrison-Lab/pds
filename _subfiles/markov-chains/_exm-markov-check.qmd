@@ -1,0 +1,78 @@
+::: {#exm-markov-check}
+#### Recorded storms are not quite a Markov chain
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain. -->
+
+In a [Markov chain](#def-markov-chain),
+the record before the latest one would not matter.
+@fig-markov-check compares records with the same present strength
+and different strengths six hours earlier.
+
+```{r}
+#| label: storm-records
+#| code-fold: true
+#| file: pds/_subfiles/markov-chains/_storm-records.R
+```
+
+```{r}
+#| label: fig-markov-check
+#| fig-cap: >-
+#|   The share of storm records whose next record is of a hurricane,
+#|   by the present strength (panels) and the strength six hours earlier.
+#|   The number above each bar is the share, to three decimals
+#| fig-alt: >-
+#|   Two panels with two bars each. For records of a hurricane, the bars are
+#|   0.932 if it was a hurricane earlier and 0.955 if it was weaker.
+#|   For records of a weaker storm, the bars are 0.014 and 0.041.
+#| fig-width: 6
+#| fig-height: 3.5
+#| code-fold: true
+
+next_shares <-
+  storm_records |>
+  dplyr::filter(
+    hours_since == 6,
+    hours_until == 6
+  ) |>
+  dplyr::summarise(
+    .by = c(earlier, present),
+    share = mean(later == "Hurricane")
+  ) |>
+  dplyr::mutate(
+    share_text = sprintf("%.3f", share),
+    panel = paste("Now:", tolower(present))
+  )
+
+earlier_label <- "Strength six hours earlier"
+share_label <- "Share with a hurricane next"
+
+next_plot <-
+  next_shares |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = earlier,
+    y = share
+  ) +
+  ggplot2::geom_col(
+    fill = "grey75",
+    colour = "black"
+  ) +
+  ggplot2::geom_text(
+    ggplot2::aes(label = share_text),
+    vjust = -0.5
+  ) +
+  ggplot2::facet_wrap(ggplot2::vars(panel)) +
+  ggplot2::expand_limits(y = 1.1) +
+  ggplot2::labs(
+    x = earlier_label,
+    y = share_label
+  )
+
+print(next_plot)
+```
+
+A weaker storm that was a hurricane six hours earlier seldom becomes one again at the next record.
+Other weaker storms do so about three times as often.
+So the model of @exm-markov-chain is a simplification of the recorded storms.
+
+:::
