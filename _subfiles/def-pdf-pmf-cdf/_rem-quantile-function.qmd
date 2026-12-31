@@ -1,7 +1,8 @@
 ::: {.remark .notes}
+<!-- check-literal-math-letters: ignore-file: p is the level at which the quantile is taken -->
 
-The restriction to $p \in (0, 1)$ keeps $\quantilef{p}$ finite:
-for $p = 1$, the set $\set{t : \cdff{t} \ge 1}$ is empty whenever $\cdff{t} < 1$ for every $t$,
-as for a [normal distribution](random-variables.qmd#def-normal), and the infimum of the empty set is $+\infty$.
+The restriction to $p \in (0, 1)$ makes $\quantilef{p}$ a [real number](@mcs:def-real-numbers):
+for $p = 1$, the [set](@mcs:def-set) $\set{t : \cdff{t} \ge 1}$ is empty whenever $\cdff{t} < 1$ for every $t$,
+as for a [normal distribution](#def-normal), and the [infimum](@mds:def-infimum) of the [empty set](@mcs:def-empty-set) is $+\infty$.
 
 :::

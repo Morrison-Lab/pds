@@ -1,7 +1,7 @@
 :::{#thm-density-vs-CDF}
 #### A density integrates to the CDF
 
-If $X$ is a continuous random variable with density $f$ and CDF $\cdf$,
+If $X$ is a [continuous random variable](#def-continuous-rv) with [density](#def-pdf) $f$ and [CDF](#def-cdf) $\cdf$,
 then for every $t$:
 
 $$\cdff{t} = \int_{-\infty}^{t} f(x)\,dx$$
@@ -11,8 +11,8 @@ $$\cdff{t} = \int_{-\infty}^{t} f(x)\,dx$$
 ::: proof
 
 For any $a < t$,
-$\{X \le t\}$ is the disjoint union of $\{X \le a\}$ and $\{a < X \le t\}$,
-and $\Pr(X = a) = 0$ because $X$ is continuous.
+$\{X \le t\}$ is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of $\{X \le a\}$ and $\{a < X \le t\}$,
+and $\Pr(X = a) = 0$ because $X$ is [continuous](#def-continuous-rv).
 So:
 
 $$

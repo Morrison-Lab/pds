@@ -4,7 +4,7 @@
 The [life tables of the National Center for Health Statistics](https://www.cdc.gov/nchs/products/life_tables.htm)
 follow an imaginary group of 100,000 newborns,
 who die at each age as often as people in the country did that year.
-The table for 2022 lists how many of them are alive at each birthday [@arias2025lifetables].
+The table for 2022 gives how many of them are alive at each birthday [@arias2025lifetables].
 This site has a copy of those counts at [`data/life-table-2022.csv`](data/life-table-2022.csv).
 
 Let $T$ be the age at death of a newborn from this group, picked [at random](#def-random-choice).
@@ -84,7 +84,7 @@ $$ {#eq-surv-life-table-conditional}
 
 So about `{r} percent_given`% of those who live past 65 also live past 80.
 
-@fig-surv-life-table shows the whole function.
+@fig-surv-life-table shows the whole [function](@mcs:def-function).
 It falls slowly until about age 60 and then steeply.
 More than half of the group is alive at age `{r} half_age`,
 and less than half at age `{r} half_age + 1`.

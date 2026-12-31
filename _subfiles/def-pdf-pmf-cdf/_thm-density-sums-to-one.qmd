@@ -1,7 +1,7 @@
 :::{#thm-density-sums-to-one}
 #### Density functions integrate to 1
 
-If $X$ is a continuous random variable with density $f$:
+If $X$ is a [continuous random variable](#def-continuous-rv) with [density](#def-pdf) $f$:
 
 $$\int_{-\infty}^{\infty} f(x)\, dx = 1$$
 
@@ -21,6 +21,6 @@ $$
 \ea
 $$
 
-The last step is @thm-cdf-properties.
+The last equality is @thm-cdf-properties.
 
 :::

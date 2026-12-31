@@ -13,7 +13,7 @@ $$\haz(t) = \frac{\pdf(t)}{\surv(t)}$$ {#eq-hazard-dens-surv}
 
 ::: proof
 
-The proof uses three facts.
+The [proof](@mcs:def-proof) uses three facts.
 First, for $\change > 0$ the [event](#def-event) $\set{T \in [t, t + \change)}$ is a [subset of](@mcs:def-subset) the event $\set{T \ge t}$,
 so the two events [occur together with the probability](#thm-prob-subset) of $\set{T \in [t, t + \change)}$.
 Second, $\Pr(T = t) = 0$ for a [continuous](#def-continuous-rv) $T$,

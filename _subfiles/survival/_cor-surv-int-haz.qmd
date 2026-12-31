@@ -40,11 +40,11 @@ $$
 \ea
 $$ {#eq-prf-surv-int-haz-derivative}
 
-The function $-\logf{\surv(u)}$ is continuous,
+The [function](@mcs:def-function) $-\logf{\surv(u)}$ is continuous,
 because $\surv$ is continuous for a continuous $T$,
-and it has derivative $\haz(u)$ at all but finitely many points,
-so it is an antiderivative of $\haz$
-for the fundamental theorem of calculus.
+and it has derivative $\haz(u)$ at all but [finitely many](@mcs:def-finite-set) points,
+so it is an [antiderivative](@mds:def-antiderivative) of $\haz$
+for the fundamental [theorem](@mcs:def-theorem) of calculus.
 As $u \to -\infty$, $\surv(u) \to 1$, so $-\logf{\surv(u)} \to 0$.
 Therefore:
 

@@ -1,7 +1,7 @@
 :::{#exm-cdf}
 #### CDF of the number of heads
 
-Summing the PMF in @exm-pmf over values at or below $t$:
+Summing the [PMF](#def-pmf) in @exm-pmf over values at or below $t$:
 
 $$
 \cdff{t} = \begin{cases}

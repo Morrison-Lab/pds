@@ -12,7 +12,7 @@ f(x)
 \end{aligned}
 $$
 
-For $x < 0$ or $x > 1$, the interval eventually misses $[0, 1]$, so the limit is $0$.
-Both agree with the density of @def-uniform.
+For $x < 0$ or $x > 1$, the [interval](@mcs:def-interval) eventually misses $[0, 1]$, so the [limit](@mds:def-limit) is $0$.
+Both agree with the [density](#def-pdf) of @def-uniform.
 
 :::

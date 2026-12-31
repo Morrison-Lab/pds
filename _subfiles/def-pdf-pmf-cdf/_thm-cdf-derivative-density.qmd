@@ -2,18 +2,18 @@
 :::{#thm-cdf-derivative-density}
 #### A piecewise-smooth CDF has its derivative as a density
 
-If the CDF $\cdf$ of a random variable $X$ is continuous everywhere,
-and has a continuous derivative at all but finitely many points,
+If the [CDF](#def-cdf) $\cdf$ of a [random variable](#def-random-variable) $X$ is [continuous](#def-continuous-rv) everywhere,
+and has a continuous [derivative](@mds:def-derivative) at all but [finitely many](@mcs:def-finite-set) points,
 then $X$ is continuous,
 and $\cdf'$ (given any values at the finitely many exceptional points)
-is a density of $X$.
+is a [density](#def-pdf) of $X$.
 
 :::
 
 ::: proof
 
-For events $A \subseteq B$,
-$B$ is the disjoint union of $A$ and $B \setminus A$,
+For [events](#def-event) $A \subseteq B$,
+$B$ is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of $A$ and $B \setminus A$,
 so additivity gives $\Pr(A) \le \Pr(B)$.
 For any $x$ and $\change > 0$,
 $\{X = x\} \subseteq \{x - \change < X \le x\}$, so:
@@ -30,7 +30,7 @@ $$
 \ea
 $$
 
-and $\cdff{x} - \cdff{x - \change} \to 0$ as $\change \downarrow 0$, because $\cdf$ is continuous.
+and $\cdff{x} - \cdff{x - \change} \to 0$ as $\change \downarrow 0$, because $\cdf$ is [continuous](@mds:def-continuous).
 So $\Pr(X = x) = 0$ for every $x$, and $X$ is continuous.
 Then, for $a \le b$:
 
@@ -46,11 +46,11 @@ $$
 \ea
 $$
 
-The last step applies the fundamental theorem of calculus
+The last equality applies the fundamental [theorem](@mcs:def-theorem) of calculus
 on each piece of $[a, b]$ between exceptional points,
 where $\cdf'$ is continuous,
-and joins the pieces using the continuity of $\cdf$ at the exceptional points.
-Finally, $\cdf' \ge 0$ wherever it exists, because $\cdf$ is non-decreasing (@thm-cdf-properties).
+and joins the pieces using the [continuity](@mds:def-continuous) of $\cdf$ at the exceptional points.
+Finally, $\cdf' \ge 0$ wherever it is defined, because [every CDF is non-decreasing](#thm-cdf-properties).
 
 In detail, let $a = t_0 < t_1 < \cdots < t_m = b$ be $a$, $b$, and the exceptional points between them.
 The [derivative](@mds:def-derivative) $\cdf'$ can have no [upper bound](@mds:def-upper-bound) next to an exceptional point,

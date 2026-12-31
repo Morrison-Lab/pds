@@ -17,7 +17,7 @@ $$\surv(t) = \int_{u=t}^{\infty} \pdf(u)\,du$$ {#eq-survival-density-integral}
 
 ::: proof
 
-The event $\{T > t\}$ is the complement of the event $\{T \le t\}$,
+The [event](#def-event) $\{T > t\}$ is the [complement](#def-complement) of the event $\{T \le t\}$,
 so the [complement rule](probability-basics.qmd#cor-p-neg0) gives:
 
 $$

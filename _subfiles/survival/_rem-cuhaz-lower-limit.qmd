@@ -1,6 +1,6 @@
 ::: {.remark .notes}
 
-The form in @cor-cuhaz-nonneg, with lower limit $0$,
+The form in @cor-cuhaz-nonneg, with [lower limit](@mds:def-lower-upper-limits) $0$,
 is the form most survival-analysis texts use.
 
 :::

@@ -182,12 +182,12 @@ local({
 })
 ```
 
-A probability mass function, cumulative distribution function and quantile function
-for a discrete random variable
+A [probability mass function](#def-pmf), [cumulative distribution function](#def-cdf) and [quantile function](#def-quantile-function)
+for a [discrete random variable](#def-discrete-rv)
 (top row: the number of heads in two fair coin flips)
-and a continuous one
-(bottom row: the standard normal distribution).
-The shaded area under the normal density up to a point equals the CDF at that point.
+and a [continuous](#def-continuous-rv) one
+(bottom row: the [standard normal distribution](#def-std-normal)).
+The shaded area under the [normal density](#def-normal) up to a point equals the [CDF](#def-cdf) at that point.
 The quantile function reverses the CDF:
 its axes are the CDF's, swapped.
 At each jump of a [discrete](random-variables.qmd#def-discrete-rv) CDF,

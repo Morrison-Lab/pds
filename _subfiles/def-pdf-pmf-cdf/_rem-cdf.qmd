@@ -1,5 +1,5 @@
 ::: {.remark .notes}
 
-The CDF is always defined, whether $X$ is discrete or continuous.
+The [CDF](#def-cdf) is always defined, whether $X$ is [discrete](#def-discrete-rv) or [continuous](#def-continuous-rv).
 
 :::

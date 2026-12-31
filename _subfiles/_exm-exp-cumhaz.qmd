@@ -2,7 +2,7 @@
 #### Cumulative hazard function of an exponential distribution
 
 Continuing @exm-exp-haz,
-the hazard is $\haz(u) = \rate$ for $u \ge 0$ and $0$ for $u < 0$,
+the [hazard](#def-hazard) is $\haz(u) = \rate$ for $u \ge 0$ and $0$ for $u < 0$,
 so for $t \ge 0$:
 
 $$
@@ -18,7 +18,7 @@ $$
 $$
 
 and $\cuhaz(t) = 0$ for $t < 0$.
-@fig-exp-cumhaz [graphs](@mcs:def-graph) this function for $\rate = 0.5$.
+@fig-exp-cumhaz draws this [function](@mcs:def-function) for $\rate = 0.5$.
 
 :::{#fig-exp-cumhaz}
 
@@ -44,7 +44,7 @@ cumhaz_data |>
 [Cumulative hazard function](#def-cuhaz)
 of an [exponential distribution](random-variables.qmd#def-exponential)
 with $\rate = 0.5$.
-The function is $0$ until time $0$ and then increases at a constant [slope](@mds:def-slope) of $0.5$.
+The [function](@mcs:def-function) is $0$ until time $0$ and then increases at a constant [slope](@mds:def-slope) of $0.5$.
 
 :::
 

@@ -1,7 +1,7 @@
 :::{#def-cdf}
 #### Cumulative distribution function (CDF)
 
-For a random variable $X$ (discrete or continuous),
+For a [random variable](#def-random-variable) $X$ ([discrete](#def-discrete-rv) or [continuous](#def-continuous-rv)),
 its **cumulative distribution function**
 [@wikipedia_cumulative_distribution_function]
 is:

@@ -2,9 +2,9 @@
 #### Survival function (survivor function)
 
 The **survival function** (or **survivor function**)
-of a random variable $T$,
-denoted $\surv(t)$,
-is the probability that $T$ exceeds $t$
+of a [random variable](#def-random-variable) $T$,
+[denoted](@mcs:def-denotes) $\surv(t)$,
+is the [probability](#def-probability) that $T$ exceeds $t$
 [@wikipedia_survival_function]:
 
 $$\surv(t) \eqdef \Pr(T > t)$$
@@ -15,7 +15,7 @@ $$\surv(t) \eqdef \Pr(T > t)$$
 
 The name comes from time-to-event analysis:
 if $T$ is the time at which a participant dies,
-then $\surv(t)$ is the probability that the participant is still alive at time $t$.
-The definition itself applies to any random variable.
+then $\surv(t)$ is the [probability](#def-probability) that the participant is still alive at time $t$.
+The [definition](@mcs:def-definition) itself applies to any [random variable](#def-random-variable).
 
 :::

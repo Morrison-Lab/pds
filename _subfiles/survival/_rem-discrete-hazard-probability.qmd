@@ -1,7 +1,7 @@
 ::: {.remark .notes}
 
 Unlike the continuous-time [hazard function](#def-hazard),
-which is a rate and can exceed 1 (@exm-hazard-exceeds-one),
-the discrete-time hazard is a probability.
+which is a [rate](@mds:def-rate) and can exceed 1 (@exm-hazard-exceeds-one),
+the [discrete-time hazard](#def-discrete-hazard) is a [probability](#def-probability).
 
 :::
