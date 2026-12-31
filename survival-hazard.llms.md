@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 06:33:10 (PST)
+Last modified: 2026-12-31 07:38:47 (PST)
 
 # 1 Survival functions
 
@@ -423,7 +423,7 @@ Last modified: 2026-12-31 06:33:10 (PST)
 > &= \frac{\mathbb{f}(t)}{\Pr(T \ge t)}
 > && \text{(}\href{#eq-prf-hazard-density-limit}{\text{Equation~9}}\text{)} \\
 > &= \frac{\mathbb{f}(t)}{\mathbb{S}(t)}
-> && \text{(the second fact)}
+> && \text{(} \Pr(T \ge t) = \mathbb{S}(t) \text{)}
 > \end{aligned}
 > \tag{10}$$
 

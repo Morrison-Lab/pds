@@ -3952,6 +3952,26 @@
    "position": 12
   },
   {
+   "id": "pds/probability-basics#def-posterior-probability",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-posterior-probability",
+   "kind": "def",
+   "title": "Posterior probability",
+   "external": false,
+   "position": 35
+  },
+  {
+   "id": "pds/probability-basics#def-prior-probability",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-prior-probability",
+   "kind": "def",
+   "title": "Prior probability",
+   "external": false,
+   "position": 34
+  },
+  {
    "id": "pds/probability-basics#def-probability",
    "site": "pds",
    "page": "probability-basics",
@@ -4077,7 +4097,7 @@
    "page": "probability-basics",
    "div": "thm-bayes",
    "kind": "thm",
-   "title": "Bayes' theorem",
+   "title": "Bayes' theorem: reversing a conditional probability multiplies it by a ratio of probabilities",
    "external": false,
    "position": 33
   },
@@ -4117,7 +4137,7 @@
    "page": "probability-basics",
    "div": "thm-law-conditional-prob",
    "kind": "thm",
-   "title": "Law of conditional probability (probability chain rule, general product rule)",
+   "title": "Law of conditional probability: the probability of an intersection is a conditional probability times a probability",
    "external": false,
    "position": 29
   },
@@ -4157,7 +4177,7 @@
    "page": "probability-basics",
    "div": "thm-total-prob-conditional",
    "kind": "thm",
-   "title": "Law of total probability with conditional probabilities",
+   "title": "Law of total probability: the probability of an event is a weighted sum of conditional probabilities",
    "external": false,
    "position": 32
   },
@@ -8430,6 +8450,14 @@
    "pds/probability-basics#def-sample-space"
   ],
   [
+   "pds/probability-basics#def-conditional-prob",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#def-conditional-prob",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "pds/probability-basics#def-event",
    "pds/probability-basics#def-experiment-outcome"
   ],
@@ -8480,6 +8508,34 @@
   [
    "pds/probability-basics#def-partition",
    "pds/probability-basics#def-mutually-exclusive"
+  ],
+  [
+   "pds/probability-basics#def-posterior-probability",
+   "pds/probability-basics#def-conditional-prob"
+  ],
+  [
+   "pds/probability-basics#def-posterior-probability",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#def-posterior-probability",
+   "pds/probability-basics#def-occurs"
+  ],
+  [
+   "pds/probability-basics#def-posterior-probability",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/probability-basics#def-prior-probability",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#def-prior-probability",
+   "pds/probability-basics#def-occurs"
+  ],
+  [
+   "pds/probability-basics#def-prior-probability",
+   "pds/probability-basics#def-probability"
   ],
   [
    "pds/probability-basics#def-probability",
@@ -8643,6 +8699,14 @@
   ],
   [
    "pds/probability-basics#thm-bayes",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#thm-bayes",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/probability-basics#thm-bayes",
    "pds/probability-basics#thm-law-conditional-prob"
   ],
   [
@@ -8706,6 +8770,10 @@
    "pds/probability-basics#def-event"
   ],
   [
+   "pds/probability-basics#thm-law-conditional-prob",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "pds/probability-basics#thm-total-prob",
    "mds/measures-additivity#def-countable-additivity"
   ],
@@ -8731,11 +8799,19 @@
   ],
   [
    "pds/probability-basics#thm-total-prob-conditional",
+   "pds/probability-basics#def-conditional-prob"
+  ],
+  [
+   "pds/probability-basics#thm-total-prob-conditional",
    "pds/probability-basics#def-event"
   ],
   [
    "pds/probability-basics#thm-total-prob-conditional",
    "pds/probability-basics#def-partition"
+  ],
+  [
+   "pds/probability-basics#thm-total-prob-conditional",
+   "pds/probability-basics#def-probability"
   ],
   [
    "pds/probability-basics#thm-total-prob-conditional",
