@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 07:38:47 (PST)
+Last modified: 2026-12-31 08:01:16 (PST)
 
 > **NOTE:**
 >
@@ -226,7 +226,82 @@ Last modified: 2026-12-31 07:38:47 (PST)
 
 > **NOTE:**
 >
-> *Remark*. (see [Figure 1](#fig-pois-pmf))
+> **Example 6 (A larger mean moves a Poisson distribution to larger counts and spreads it out)** [Figure 1](#fig-pois-pmf) draws the [mass function](random-variables.llms.md#def-pmf) of the [Poisson distribution](#def-poisson) for six [means](expectation.llms.md#def-expectation).
+>
+> - **Mean** $0.5$: the most likely count is 0, with [probability](probability-basics.llms.md#def-probability) about 0.61. The counts 0 and 1 together have probability about 0.91.
+> - **Mean** $20$: the most likely counts are 19 and 20, each with probability about 0.09. Those two counts together have probability only about 0.18, and many other counts share the rest.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> > import scipy.stats
+> >
+> > poisson_means = [0.5, 1, 2, 5, 10, 20]
+> > counts = np.arange(31)
+> >
+> > fig, axes = plt.subplots(
+> >     2, 3, figsize=(6.5, 4.2),
+> >     sharex=True, sharey=True, layout="constrained",
+> > )
+> > for panel, poisson_mean in enumerate(poisson_means):
+> >     ax = axes.flat[panel]
+> >     masses = scipy.stats.poisson.pmf(counts, poisson_mean)
+> >     mass_lines = ax.vlines(counts, 0, masses, color="#0072B2")
+> >     panel_title = ax.set_title(f"mean {poisson_mean}")
+> > count_label = fig.supxlabel("count")
+> > mass_label = fig.supylabel("probability of the count")
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > poisson_means <- c(0.5, 1, 2, 5, 10, 20)
+> > panel_names <- paste("mean", poisson_means)
+> > poisson_masses <- tibble::tibble(poisson_mean = poisson_means) |>
+> >   dplyr::reframe(
+> >     .by = poisson_mean,
+> >     count = 0:30
+> >   ) |>
+> >   dplyr::mutate(
+> >     mass = dpois(count, lambda = poisson_mean),
+> >     panel = paste("mean", poisson_mean),
+> >     panel = factor(panel, levels = panel_names)
+> >   )
+> > count_label <- "count"
+> > mass_label <- "probability of the count"
+> >
+> > poisson_masses |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = count,
+> >     y = mass
+> >   ) +
+> >   ggplot2::geom_segment(
+> >     yend = 0,
+> >     colour = "#0072B2"
+> >   ) +
+> >   ggplot2::facet_wrap("panel") +
+> >   ggplot2::labs(
+> >     x = count_label,
+> >     y = mass_label
+> >   ) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > ## Python
+> >
+> > [![Six panels, one for each mean 0.5, 1, 2, 5, 10 and 20. Each has one vertical line per count from 0 to 30, as tall as the probability of that count. For the mean 0.5 the tallest line is at 0 and reaches about 0.6. As the mean grows, the tallest lines move right and get shorter, and more counts have visible lines. For the mean 20 the tallest lines are at 19 and 20, and they reach about 0.09.](distributions_files/figure-html/pois-pmf-py-1.png)](distributions_files/figure-html/pois-pmf-py-1.png "Figure 1: The mass functions of six Poisson distributions, for the counts from 0 to 30.")
+> >
+> > ## R
+> >
+> > [![Six panels, one for each mean 0.5, 1, 2, 5, 10 and 20. Each has one vertical line per count from 0 to 30, as tall as the probability of that count. For the mean 0.5 the tallest line is at 0 and reaches about 0.6. As the mean grows, the tallest lines move right and get shorter, and more counts have visible lines. For the mean 20 the tallest lines are at 19 and 20, and they reach about 0.09.](distributions_files/figure-html/pois-pmf-r-3.png)](distributions_files/figure-html/pois-pmf-r-3.png "Figure 1: The mass functions of six Poisson distributions, for the counts from 0 to 30.")
+> >
+> > Figure 1: The [mass functions](random-variables.llms.md#def-pmf) of six [Poisson distributions](#def-poisson), for the counts from 0 to 30.
 
 > **NOTE:**
 >
@@ -260,7 +335,7 @@ Last modified: 2026-12-31 07:38:47 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Computing Poisson cumulative probabilities)** For a Poisson random variable $X \sim \operatorname{Pois}(\mu= 2)$, the probability of observing at most 2 events is computed as:
+> **Example 7 (Computing Poisson cumulative probabilities)** For a Poisson random variable $X \sim \operatorname{Pois}(\mu= 2)$, the probability of observing at most 2 events is computed as:
 >
 > $$\begin{aligned}
 > \mathbb{P}(X \le 2)
@@ -272,68 +347,102 @@ Last modified: 2026-12-31 07:38:47 (PST)
 
 > **NOTE:**
 >
-> *Remark*. (see [Figure 2](#fig-pois-cdfs))
-
-Show code
-
-``` downlit
-pois_dists <-
-  dplyr::tibble(mu = c(0.5, 1, 2, 5, 10, 20)) |>
-  dplyr::reframe(.by = mu, x = 0:30) |>
-  dplyr::mutate(
-    `P(X = x)` = dpois(x, lambda = mu),
-    `P(X <= x)` = ppois(x, lambda = mu),
-    mu = factor(mu)
-  )
-
-plot0 <-
-  pois_dists |>
-  ggplot2::ggplot(
-    ggplot2::aes(
-      x = x,
-      y = `P(X = x)`,
-      fill = mu,
-      col = mu
-    )
-  ) +
-  ggplot2::theme(legend.position = "bottom") +
-  ggplot2::labs(
-    fill = latex2exp::TeX("$\\mu$"),
-    col = latex2exp::TeX("$\\mu$"),
-    y = latex2exp::TeX("$\\Pr_{\\mu}(X = x)$")
-  )
-
-plot1 <-
-  plot0 +
-  ggplot2::geom_segment(yend = 0) +
-  ggplot2::facet_wrap(~mu)
-
-print(plot1)
-```
-
-> **NOTE:**
+> **Example 8 (A larger mean lowers every cumulative probability of a Poisson count)** [Figure 2](#fig-pois-cdfs) draws the [CDF](cumulative-distributions.llms.md#def-cdf) of the [Poisson distribution](#def-poisson) for the six [means](expectation.llms.md#def-expectation) in [Example 6](#exm-poisson-shapes). The dashed line in each panel marks the count 5. The [probability](probability-basics.llms.md#def-probability) of a count of at most 5 is about:
 >
-> [![Six panels, one for each mean 0.5, 1, 2, 5, 10 and 20, each with vertical segments giving the probability of each count x from 0 to 30. For small means the mass sits at the lowest counts; as the mean grows, the peak moves right and the distribution spreads out and flattens.](distributions_files/figure-html/fig-pois-pmf-1.png)](distributions_files/figure-html/fig-pois-pmf-1.png "Figure 1: Poisson PMFs, by mean parameter \mu")
+> - 0.98 for the mean $2$,
+> - 0.62 for the mean $5$, and
+> - 0.07 for the mean $10$.
 >
-> Figure 1: Poisson PMFs, by mean parameter $\mu$
-
-Show code
-
-``` downlit
-plot2 <-
-  plot0 +
-  ggplot2::geom_step(alpha = 0.75) +
-  ggplot2::aes(y = `P(X <= x)`) +
-  ggplot2::labs(y = latex2exp::TeX("$\\Pr_{\\mu}(X \\leq x)$"))
-
-print(plot2)
-```
-
-> **NOTE:**
+> At every count in the figure, a larger mean gives a lower CDF.
 >
-> [![Six step functions on one set of axes, one for each mean 0.5, 1, 2, 5, 10 and 20, each rising to 1 as x goes from 0 to 30. The larger the mean, the lower its step function starts at x = 0 and the farther right and more gradually it rises.](distributions_files/figure-html/fig-pois-cdfs-1.png)](distributions_files/figure-html/fig-pois-cdfs-1.png "Figure 2: Poisson CDFs")
->
-> Figure 2: Poisson CDFs
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> > import scipy.stats
+> >
+> > poisson_means = [0.5, 1, 2, 5, 10, 20]
+> > counts = np.arange(31)
+> > next_counts = counts + 1
+> >
+> > fig, axes = plt.subplots(
+> >     2, 3, figsize=(6.5, 4.2),
+> >     sharex=True, sharey=True, layout="constrained",
+> > )
+> > for panel, poisson_mean in enumerate(poisson_means):
+> >     ax = axes.flat[panel]
+> >     heights = scipy.stats.poisson.cdf(counts, poisson_mean)
+> >     pieces = ax.hlines(heights, counts, next_counts, color="#0072B2")
+> >     dots = ax.scatter(counts, heights, s=5, color="#0072B2")
+> >     marker = ax.axvline(5, color="#D55E00", linestyle="dashed")
+> >     panel_title = ax.set_title(f"mean {poisson_mean}")
+> > count_label = fig.supxlabel("count")
+> > height_label = fig.supylabel("cumulative probability")
+> > plt.show()
+> > ```
+> >
+> > Show code
+> >
+> > ``` downlit
+> > poisson_means <- c(0.5, 1, 2, 5, 10, 20)
+> > panel_names <- paste("mean", poisson_means)
+> > cdf_pieces <- tibble::tibble(poisson_mean = poisson_means) |>
+> >   dplyr::reframe(
+> >     .by = poisson_mean,
+> >     count = 0:30
+> >   ) |>
+> >   dplyr::mutate(
+> >     next_count = count + 1,
+> >     height = ppois(count, lambda = poisson_mean),
+> >     panel = paste("mean", poisson_mean),
+> >     panel = factor(panel, levels = panel_names)
+> >   )
+> >
+> > count_label <- "count"
+> > height_label <- "cumulative probability"
+> >
+> > cdf_pieces |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = count,
+> >     y = height
+> >   ) +
+> >   ggplot2::geom_vline(
+> >     xintercept = 5,
+> >     colour = "#D55E00",
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_segment(
+> >     ggplot2::aes(
+> >       xend = next_count,
+> >       yend = height
+> >     ),
+> >     colour = "#0072B2"
+> >   ) +
+> >   ggplot2::geom_point(
+> >     colour = "#0072B2",
+> >     size = 0.8
+> >   ) +
+> >   ggplot2::facet_wrap("panel") +
+> >   ggplot2::labs(
+> >     x = count_label,
+> >     y = height_label
+> >   ) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > ## Python
+> >
+> > [![Six panels, one for each mean 0.5, 1, 2, 5, 10 and 20. Each shows flat pieces that rise toward 1 as the count goes from 0 to 30, with a dot at the left end of each piece and a dashed vertical line at 5. At the dashed line the pieces are almost at 1 for the means 0.5, 1 and 2, at about 0.6 for the mean 5, at about 0.07 for the mean 10, and almost at 0 for the mean 20.](distributions_files/figure-html/pois-cdfs-py-1.png)](distributions_files/figure-html/pois-cdfs-py-1.png "Figure 2: The CDFs of six Poisson distributions, for the counts from 0 to 30.")
+> >
+> > ## R
+> >
+> > [![Six panels, one for each mean 0.5, 1, 2, 5, 10 and 20. Each shows flat pieces that rise toward 1 as the count goes from 0 to 30, with a dot at the left end of each piece and a dashed vertical line at 5. At the dashed line the pieces are almost at 1 for the means 0.5, 1 and 2, at about 0.6 for the mean 5, at about 0.07 for the mean 10, and almost at 0 for the mean 20.](distributions_files/figure-html/pois-cdfs-r-3.png)](distributions_files/figure-html/pois-cdfs-r-3.png "Figure 2: The CDFs of six Poisson distributions, for the counts from 0 to 30.")
+> >
+> > Figure 2: The [CDFs](cumulative-distributions.llms.md#def-cdf) of six [Poisson distributions](#def-poisson), for the counts from 0 to 30.
 
 > **NOTE:**
 >
@@ -483,7 +592,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 7 (Mode of a Poisson distribution)** For $X \sim \operatorname{Pois}(2.5)$, $\mathbb{P}(X = 2) = \frac{2.5}{2}\mathbb{P}(X = 1) > \mathbb{P}(X = 1)$ and $\mathbb{P}(X = 3) = \frac{2.5}{3}\mathbb{P}(X = 2) < \mathbb{P}(X = 2)$, so the mode is $\mathopen{}\left\lfloor 2.5\right\rfloor\mathclose{} = 2$. For $X \sim \operatorname{Pois}(2)$, $\mathbb{P}(X = 2) = \frac{2}{2}\mathbb{P}(X = 1)$, so $1$ and $2$ are both modes, each with probability $2 e^{-2} \approx 0.271$.
+> **Example 9 (Mode of a Poisson distribution)** For $X \sim \operatorname{Pois}(2.5)$, $\mathbb{P}(X = 2) = \frac{2.5}{2}\mathbb{P}(X = 1) > \mathbb{P}(X = 1)$ and $\mathbb{P}(X = 3) = \frac{2.5}{3}\mathbb{P}(X = 2) < \mathbb{P}(X = 2)$, so the mode is $\mathopen{}\left\lfloor 2.5\right\rfloor\mathclose{} = 2$. For $X \sim \operatorname{Pois}(2)$, $\mathbb{P}(X = 2) = \frac{2}{2}\mathbb{P}(X = 1)$, so $1$ and $2$ are both modes, each with probability $2 e^{-2} \approx 0.271$.
 
 > **NOTE:**
 >
@@ -547,7 +656,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 8 (Calculating expected counts from event rates)** Suppose a city records a disease event rate of ${\lambda}= 0.05$ cases per person-year. For a [subpopulation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation) with an [exposure magnitude](#def-exposure) of $t = 100$ [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), the expected count of cases is, by [Theorem 6](#thm-mean-vs-event-rate):
+> **Example 10 (Calculating expected counts from event rates)** Suppose a city records a disease event rate of ${\lambda}= 0.05$ cases per person-year. For a [subpopulation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation) with an [exposure magnitude](#def-exposure) of $t = 100$ [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), the expected count of cases is, by [Theorem 6](#thm-mean-vs-event-rate):
 >
 > $$\begin{aligned}
 > \mu&= {\lambda}\cdot t && (\text{transformation from event rate to mean}) \\
@@ -575,7 +684,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 9 (Zero exposure time)** If a subject is observed for $t = 0$ person-years, no follow-up time has elapsed, so under a constant-rate model the expected number of incident events is ${\mathbb{E}\mathopen{}\left[Y_0\right]\mathclose{}} = 0$.
+> **Example 11 (Zero exposure time)** If a subject is observed for $t = 0$ person-years, no follow-up time has elapsed, so under a constant-rate model the expected number of incident events is ${\mathbb{E}\mathopen{}\left[Y_0\right]\mathclose{}} = 0$.
 
 > **IMPORTANT:**
 >
@@ -597,7 +706,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 10 (Log-linear representation of expected counts)** If a clinic sees an event rate of ${\lambda}= 0.02$ events/day and $t = 30$ days of observation:
+> **Example 12 (Log-linear representation of expected counts)** If a clinic sees an event rate of ${\lambda}= 0.02$ events/day and $t = 30$ days of observation:
 >
 > $$\begin{aligned}
 > \log{\mu}
@@ -620,7 +729,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 11 (The offset for a clinic’s event count)** In [Example 10](#exm-exposure-log-scale), the clinic was observed for $t = 30$ days, so the offset is $\log{30} \approx 3.401$. Only $\log{{\lambda}}$ is unknown before the data are seen; the offset is fixed by the length of observation. A clinic observed for $t = 60$ days has offset $\log{60} \approx 4.094$, which raises $\log{\mu}$ by $\log{2} \approx 0.693$ at the same event rate.
+> **Example 13 (The offset for a clinic’s event count)** In [Example 12](#exm-exposure-log-scale), the clinic was observed for $t = 30$ days, so the offset is $\log{30} \approx 3.401$. Only $\log{{\lambda}}$ is unknown before the data are seen; the offset is fixed by the length of observation. A clinic observed for $t = 60$ days has offset $\log{60} \approx 4.094$, which raises $\log{\mu}$ by $\log{2} \approx 0.693$ at the same event rate.
 
 > **NOTE:**
 >
@@ -644,7 +753,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 12 (Aggregating independent region counts)** Suppose Region A records $X \sim \operatorname{Pois}(\mu_X = 12)$ cases and Region B records $Y \sim \operatorname{Pois}(\mu_Y = 18)$ cases independently. By [Theorem 9](#thm-sum-pois), the combined total count $Z = X + Y$ follows a Poisson distribution:
+> **Example 14 (Aggregating independent region counts)** Suppose Region A records $X \sim \operatorname{Pois}(\mu_X = 12)$ cases and Region B records $Y \sim \operatorname{Pois}(\mu_Y = 18)$ cases independently. By [Theorem 9](#thm-sum-pois), the combined total count $Z = X + Y$ follows a Poisson distribution:
 >
 > $$\begin{aligned}
 > Z &\sim \operatorname{Pois}(\mu_X + \mu_Y) && (\text{sum of independent Poissons}) \\
@@ -772,7 +881,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 13 (Overdispersion relative to the Poisson)** With $\mu= 4$ and $\rho= 2$,
+> **Example 15 (Overdispersion relative to the Poisson)** With $\mu= 4$ and $\rho= 2$,
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} &= 4 + 16/2 \\
@@ -797,7 +906,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 14 (Laplace density values)** Let $Y \sim {\operatorname{Laplace}\mathopen{}\left(3, 2\right)\mathclose{}}$, so $\mu= 3$ and $b = 2$ ([Definition 7](#def-laplace)). At the location, $\mathopen{}\left|y - \mu\right|\mathclose{} = 0$, so the density is $\frac{1}{2b}$. At a point $y = 5$, the distance is
+> **Example 16 (Laplace density values)** Let $Y \sim {\operatorname{Laplace}\mathopen{}\left(3, 2\right)\mathclose{}}$, so $\mu= 3$ and $b = 2$ ([Definition 7](#def-laplace)). At the location, $\mathopen{}\left|y - \mu\right|\mathclose{} = 0$, so the density is $\frac{1}{2b}$. At a point $y = 5$, the distance is
 >
 > $$\begin{aligned}
 > \mathopen{}\left|5 - 3\right|\mathclose{} &= 2 \\
@@ -861,7 +970,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 15 (Laplace and normal tails with the same mean and variance)** A Laplace variable $Y \sim {\operatorname{Laplace}\mathopen{}\left(0, b\right)\mathclose{}}$ has variance $2b^2$ ([Theorem 12](#thm-laplace-moments)). Choosing $b = 1/\sqrt{2}$ gives variance $1$, the same mean and variance as a standard normal. [Figure 3](#fig-laplace-vs-normal) compares the two densities. The Laplace density is higher at the center and in the far tails, and lower in between.
+> **Example 17 (Laplace and normal tails with the same mean and variance)** A Laplace variable $Y \sim {\operatorname{Laplace}\mathopen{}\left(0, b\right)\mathclose{}}$ has variance $2b^2$ ([Theorem 12](#thm-laplace-moments)). Choosing $b = 1/\sqrt{2}$ gives variance $1$, the same mean and variance as a standard normal. [Figure 3](#fig-laplace-vs-normal) compares the two densities. The Laplace density is higher at the center and in the far tails, and lower in between.
 >
 > Show code
 >
@@ -915,7 +1024,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 16 (Gamma density with shape 2)** If $T \sim {\operatorname{Gam}\mathopen{}\left(2, {\lambda}\right)\mathclose{}}$, then $\Gamma(2) = 1$, so the [density](#def-gamma) is:
+> **Example 18 (Gamma density with shape 2)** If $T \sim {\operatorname{Gam}\mathopen{}\left(2, {\lambda}\right)\mathclose{}}$, then $\Gamma(2) = 1$, so the [density](#def-gamma) is:
 >
 > $$f(t) = {\lambda}^2 \, t \, \text{e}^{-{\lambda}t}, \quad t > 0$$
 >
@@ -1172,7 +1281,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 17 (Exponential as a special case)** With $\alpha= 1$, [Theorem 14](#thm-weibull) gives $\mathbb{h}(t) = {\lambda}$ and
+> **Example 19 (Exponential as a special case)** With $\alpha= 1$, [Theorem 14](#thm-weibull) gives $\mathbb{h}(t) = {\lambda}$ and
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} &= \Gamma(2){\lambda}^{-1} \\
@@ -1217,7 +1326,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 18 (The components and the mixing weights of a mixture of two uniform densities)** Let ${\mathbb{p}_1}$ be the [uniform density](random-variables.llms.md#def-uniform) on $\mathopen{}\left[0, 1\right]\mathclose{}$, and let ${\mathbb{p}_2}$ be the uniform density on $\mathopen{}\left[0, 2\right]\mathclose{}$. Consider the [mixture](#def-mixture)
+> **Example 20 (The components and the mixing weights of a mixture of two uniform densities)** Let ${\mathbb{p}_1}$ be the [uniform density](random-variables.llms.md#def-uniform) on $\mathopen{}\left[0, 1\right]\mathclose{}$, and let ${\mathbb{p}_2}$ be the uniform density on $\mathopen{}\left[0, 2\right]\mathclose{}$. Consider the [mixture](#def-mixture)
 >
 > $${\mathbb{p}_{\text{mix}}}(x) = \tfrac{1}{4} {\mathbb{p}_1}(x) + \tfrac{3}{4} {\mathbb{p}_2}(x).
 > \tag{22}$$
@@ -1369,7 +1478,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 19 (A two-component normal mixture)** Let ${\mathbb{p}_1}$ be the ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$ density and ${\mathbb{p}_2}$ the ${\operatorname{N}\mathopen{}\left(6, 1\right)\mathclose{}}$ density, with mixing weights $w_1 = 0.3$ and $w_2 = 0.7$, and let $X$ have density ${\mathbb{p}_{\text{mix}}} = 0.3\,{\mathbb{p}_1} + 0.7\,{\mathbb{p}_2}$. [Figure 6](#fig-mixture-gaussian) plots ${\mathbb{p}_{\text{mix}}}$.
+> **Example 21 (A two-component normal mixture)** Let ${\mathbb{p}_1}$ be the ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$ density and ${\mathbb{p}_2}$ the ${\operatorname{N}\mathopen{}\left(6, 1\right)\mathclose{}}$ density, with mixing weights $w_1 = 0.3$ and $w_2 = 0.7$, and let $X$ have density ${\mathbb{p}_{\text{mix}}} = 0.3\,{\mathbb{p}_1} + 0.7\,{\mathbb{p}_2}$. [Figure 6](#fig-mixture-gaussian) plots ${\mathbb{p}_{\text{mix}}}$.
 >
 > Show code
 >
@@ -1412,11 +1521,11 @@ print(plot2)
 
 > **NOTE:**
 >
-> *Remark*. [Example 19](#exm-mixture-gaussian) shows that the mean of a mixture can fall where an [observed value](random-variables.llms.md#def-realization) is unlikely to land, so a single normal distribution fitted to such data would describe them poorly.
+> *Remark*. [Example 21](#exm-mixture-gaussian) shows that the mean of a mixture can fall where an [observed value](random-variables.llms.md#def-realization) is unlikely to land, so a single normal distribution fitted to such data would describe them poorly.
 
 > **NOTE:**
 >
-> **Example 20 (The fuel economy of cars as a mixture)** Pick one of the models with 4, 6, or 8 cylinders in the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example [at random](probability-basics.llms.md#def-random-choice). Let $C$ be its number of cylinders, and let $X$ be its fuel economy in miles per gallon (mpg). Model $X$ as a [mixture](#def-mixture) with one [component](#def-mixture-component) for each number of cylinders:
+> **Example 22 (The fuel economy of cars as a mixture)** Pick one of the models with 4, 6, or 8 cylinders in the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example [at random](probability-basics.llms.md#def-random-choice). Let $C$ be its number of cylinders, and let $X$ be its fuel economy in miles per gallon (mpg). Model $X$ as a [mixture](#def-mixture) with one [component](#def-mixture-component) for each number of cylinders:
 >
 > - The [mixing weight](#def-mixing-weights) $w_c$ is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the models that have $c$ cylinders.
 > - The component [density](random-variables.llms.md#def-pdf) ${\mathbb{p}_c}$ is [Gaussian](random-variables.llms.md#def-normal), with the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) and the [standard deviation](variance-covariance.llms.md#def-sd) of the fuel economy of the models that have $c$ cylinders.
@@ -1601,7 +1710,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Example 21 (The negative binomial as a continuous mixture)** The [negative binomial distribution](#def-nb) is a mixture of Poisson distributions with a continuum of components, one for each mean ${\lambda}> 0$: its PMF is $\mathbb{P}(Y = y) = \int_0^\infty g({\lambda})\,\frac{{\lambda}^y e^{-{\lambda}}}{y!}\,d{\lambda}$, where the gamma density $g$ plays the role of the mixing weights and the integral replaces the sum in [Definition 10](#def-mixture) (see the proof of [Theorem 11](#thm-nb)).
+> **Example 23 (The negative binomial as a continuous mixture)** The [negative binomial distribution](#def-nb) is a mixture of Poisson distributions with a continuum of components, one for each mean ${\lambda}> 0$: its PMF is $\mathbb{P}(Y = y) = \int_0^\infty g({\lambda})\,\frac{{\lambda}^y e^{-{\lambda}}}{y!}\,d{\lambda}$, where the gamma density $g$ plays the role of the mixing weights and the integral replaces the sum in [Definition 10](#def-mixture) (see the proof of [Theorem 11](#thm-nb)).
 
 > **NOTE:**
 >
