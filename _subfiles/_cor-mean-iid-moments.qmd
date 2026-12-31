@@ -1,14 +1,16 @@
 :::{#cor-mean-iid-moments}
 #### Mean and variance of a sample mean of IID random variables
+<!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor, n counts the variables -->
 
 Let $\dsn{X}$ be [IID](independence.qmd#def-iid)
 [random variables](random-variables.qmd#def-random-variable),
 each [discrete](random-variables.qmd#def-discrete-rv)
 or [continuous](random-variables.qmd#def-continuous-rv),
 with [population mean](expectation.qmd#def-expectation) $\mean$
-and finite [variance](variance-covariance.qmd#def-variance) $\ss$,
+and [variance](#def-variance) $\ss < \infty$,
 and let $\samplemean{X}{n} \eqdef \avgin X_i$.
-Then:
+Then the mean of the [sample mean](@lads:def-mean) $\samplemean{X}{n}$ is $\mean$,
+and its variance is $\ss$ divided by $n$:
 
 $$
 \ba

@@ -3,6 +3,6 @@
 <!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor, s is a real number, and e is Euler's number -->
 
 @hoeffding1963 controls the [moment generating function](variance-covariance.qmd#def-mgf) $\E{e^{s\devof{X}{\mean}}}$
-in a step that the literature calls Hoeffding's [lemma](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma).
+in a [lemma](@mcs:def-lemma) that the literature calls Hoeffding's lemma.
 
 :::

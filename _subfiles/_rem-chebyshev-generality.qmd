@@ -1,8 +1,9 @@
 ::: {.remark .notes}
+<!-- check-literal-math-letters: ignore-file: k is a number of standard deviations -->
 
-@thm-chebyshev needs only a mean and a variance, not a distribution,
+@thm-chebyshev needs only a mean and a [variance](#def-variance), not a [distribution](#def-distribution),
 so it holds for every distribution that has them.
 That generality makes it loose:
-for a normal distribution, the chance of landing more than two standard deviations from the mean is about 5%, but the bound at $k = 2$ is 25%.
+for a [Gaussian distribution](#def-normal), the chance of landing more than two [standard deviations](#def-sd) from the mean is about 5%, but the [bound](@mcs:def-bound) at $k = 2$ is 25%.
 
 :::

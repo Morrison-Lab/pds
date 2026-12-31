@@ -2,13 +2,15 @@
 
 :::{#exm-chebyshev-auto}
 #### How loose is Chebyshev's bound for car horsepower?
+<!-- no-figure: the result is a short table of shares and bounds, which the text compares number by number -->
+<!-- check-literal-math-letters: ignore-file: k is a number of standard deviations -->
 
 Take the 392 horsepower values in the Auto data
 described in @exm-clt-auto as the whole population,
-and draw one car at random.
+and draw one car [at random](#def-random-choice).
 For each $k$, the code below counts the share of cars whose horsepower
-is at least $k$ standard deviations from the mean,
-and sets it beside the bound $1/k^2$ from @thm-chebyshev.
+is at least $k$ [standard deviations](#def-sd) from the mean,
+and compares it with the [bound](@mcs:def-bound) $1/k^2$ from @thm-chebyshev.
 
 ```{r}
 #| label: chebyshev-auto
@@ -39,6 +41,6 @@ At $k = 2$ the share of cars is
 against a bound of `{r} round(100 / k[2]^2)`%,
 and at $k = 3$ it is `{r} round(100 * share_beyond[3], 1)`%
 against `{r} round(100 / k[3]^2, 1)`%.
-The bound is loose because it must hold for every distribution with this mean and variance.
+The bound is loose because it must hold for every [distribution](#def-distribution) with this mean and [variance](#def-variance).
 
 :::

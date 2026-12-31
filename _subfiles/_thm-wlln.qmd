@@ -1,8 +1,8 @@
 :::{#thm-wlln}
 #### Weak law of large numbers
 
-Let $X_1, X_2, \ldots$ be [IID](independence.qmd#def-iid) random variables
-with population mean $\mean$ and finite variance $\ss > 0$,
+Let $X_1, X_2, \ldots$ be [IID](#def-iid) [random variables](#def-random-variable)
+with [population mean](#def-expectation) $\mean$ and [variance](#def-variance) $\ss \in (0, \infty)$,
 and let $\samplemean{X}{n} \eqdef \avgin X_i$ be the sample mean.
 Then the sample mean [converges in probability](#def-convergence-in-probability) to $\mean$
 [@wikipedia_law_of_large_numbers]:
@@ -26,7 +26,7 @@ By @cor-mean-iid-moments, $\E{\samplemean{X}{n}} = \mean$ and $\Var{\samplemean{
 Let the tolerance be $\varepsilon > 0$ and let the multiplier be $k \eqdef \varepsilon \sqrt{n} / \sdpar$,
 so that $k \sdpar / \sqrt{n} = \varepsilon$.
 [Chebyshev's inequality](#thm-chebyshev) for $\samplemean{X}{n}$,
-whose standard deviation is $\sdpar / \sqrt{n}$, gives
+whose [standard deviation](#def-sd) is $\sdpar / \sqrt{n}$, gives
 
 $$
 \ba
@@ -40,8 +40,8 @@ $$
 \ea
 $$
 
-The bound goes to zero as $n \to \infty$,
-so the probability, squeezed between zero and the bound, goes to zero.
+The [bound](@mcs:def-bound) goes to zero as $n \to \infty$,
+so the [probability](#def-probability), squeezed between zero and the bound, goes to zero.
 This holds for every $\varepsilon > 0$.
 
 :::

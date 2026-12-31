@@ -1,10 +1,13 @@
 ::: {#thm-chebyshev-sample-mean}
 #### Chebyshev's inequality for a sample mean
+<!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor, n counts the variables, and epsilon is a positive number -->
 
-Let $\dsn{X}$ be [IID](independence.qmd#def-iid) random variables
-with population mean $\mean$ and finite variance $\varpar > 0$,
+Let $\dsn{X}$ be [IID](#def-iid) [random variables](#def-random-variable)
+with [population mean](#def-expectation) $\mean$ and [variance](#def-variance) $\varpar \in (0, \infty)$,
 and let $\samplemean{X}{n} \eqdef \avgin X_i$.
-Then for every $\epsilon > 0$:
+Then, for every positive number $\epsilon$,
+the [probability](#def-probability) that the [sample mean](@lads:def-mean) $\samplemean{X}{n}$ lies at least $\epsilon$ away from $\mean$
+is at most $\varpar$ divided by $n\epsilon^2$:
 
 $$
 \Prf{\abs{\samplemean{X}{n} - \mean} \ge \epsilon} \le \frac{\varpar}{n\epsilon^2}

@@ -3,10 +3,10 @@
 
 <!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor, n counts the variables, and z is a real number -->
 
-Let $X_1, X_2, \ldots$ be [IID](independence.qmd#def-iid) random variables
-with population mean $\mean$ and finite variance $\ss > 0$,
+Let $X_1, X_2, \ldots$ be [IID](#def-iid) [random variables](#def-random-variable)
+with [population mean](#def-expectation) $\mean$ and [variance](#def-variance) $\ss \in (0, \infty)$,
 and let $\samplemean{X}{n} \eqdef \avgin X_i$.
-Then for every real number $z$
+Then for every [real number](@mcs:def-real-numbers) $z$
 [@wikipedia_central_limit_theorem]:
 
 $$
@@ -14,6 +14,6 @@ $$
 $$ {#eq-clt}
 
 where $\normcdf(z) \eqdef \int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}} \text{e}^{-u^2/2}\,du$
-is the CDF of the [standard normal distribution](random-variables.qmd#def-std-normal) $\ndist{0, 1}$.
+is the [CDF](#def-cdf) of the [standard Gaussian distribution](#def-std-normal) $\ndist{0, 1}$.
 
 :::

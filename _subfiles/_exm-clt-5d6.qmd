@@ -1,10 +1,10 @@
 :::{#exm-clt-5d6}
 #### The sum of five dice
 
-A single fair die roll has the discrete uniform distribution on $\set{1, \ldots, 6}$,
+A single fair die roll has the [discrete](#def-discrete-rv) [uniform distribution](#def-uniform) on $\set{1, \ldots, 6}$,
 which is flat, not bell-shaped (@fig-clt-1d6).
 Its mean is $\mean = 3.5$,
-and its variance is
+and its [variance](#def-variance) is
 
 $$
 \begin{aligned}
@@ -34,7 +34,7 @@ pmf_one_die |>
   ggplot2::geom_col()
 ```
 
-The sum of five independent rolls, $S_5$, is already close to bell-shaped
+The [sum](@mds:def-summation) of five [independent](#def-indpt) rolls, $S_5$, is already close to bell-shaped
 (@fig-clt-5d6).
 
 ```{r}
@@ -76,11 +76,11 @@ five_dice_sd <- sqrt(5 * 35 / 12)
 p_normal <- pnorm(15.5, mean = 5 * 3.5, sd = five_dice_sd)
 ```
 
-For example, the exact probability that five dice total at most 15 is
+For example, the exact [probability](#def-probability) that five dice total at most 15 is
 $\Pr(S_5 \le 15) = `r round(p_exact, 4)`$.
-The normal approximation that @cor-clt-sum suggests,
+The [Gaussian](#def-normal) approximation that @cor-clt-sum suggests,
 with mean $5 \cd 3.5 = 17.5$ and variance $5 \cd 35/12 \approx 14.58$,
-evaluated at $15.5$ to account for $S_5$ taking only integer values,
+evaluated at $15.5$ to account for $S_5$ taking only [integer](@mcs:def-integers) values,
 gives $\normcdf\paren{(15.5 - 17.5)/\sqrt{14.58}} \approx `r round(p_normal, 4)`$.
 
 :::

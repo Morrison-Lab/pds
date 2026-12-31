@@ -1,8 +1,8 @@
 ::: remark
 
-The sample mean of many independent random variables,
-none of which dominates the others,
-has a distribution that is approximately bell-shaped,
+The sample mean of many [independent](#def-indpt) [random variables](#def-random-variable),
+none of which is much larger than the others,
+has a [distribution](#def-distribution) that is approximately bell-shaped,
 whatever the distributions of the individual variables.
 @thm-clt makes this precise.
 

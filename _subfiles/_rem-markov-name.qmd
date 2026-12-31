@@ -1,6 +1,6 @@
 ::: {.remark .notes}
 
-The inequality carries Markov's name by convention.
+The [inequality](@mcs:def-inequality) carries Markov's name by convention.
 Chebyshev's inequality, which follows from it,
 is older [@bienayme1853; @tchebichef1867];
 see [@seneta2013] for the history of the attribution.
