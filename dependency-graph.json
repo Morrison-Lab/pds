@@ -3531,7 +3531,17 @@
    "page": "mixture-distributions",
    "div": "thm-nb",
    "kind": "thm",
-   "title": "Mean and variance of the negative binomial distribution",
+   "title": "The variance of a negative binomial count is greater than its mean",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "pds/mixture-distributions#thm-nb-gamma-mixture",
+   "site": "pds",
+   "page": "mixture-distributions",
+   "div": "thm-nb-gamma-mixture",
+   "kind": "thm",
+   "title": "A gamma mixture of Poisson distributions is a negative binomial distribution",
    "external": false,
    "position": 9
   },
@@ -7805,11 +7815,11 @@
   ],
   [
    "pds/mixture-distributions#thm-nb",
-   "pds/fubini-tonelli#thm-lie"
+   "pds/mixture-distributions#def-nb"
   ],
   [
-   "pds/mixture-distributions#thm-nb",
-   "pds/variance-covariance#thm-total-variance"
+   "pds/mixture-distributions#thm-nb-gamma-mixture",
+   "pds/mixture-distributions#def-nb"
   ],
   [
    "pds/mixture-distributions#thm-nb-poisson-limit",

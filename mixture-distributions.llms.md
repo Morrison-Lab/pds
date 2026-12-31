@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 12:11:53 (PST)
+Last modified: 2026-12-31 12:40:01 (PST)
 
 # 1 Mixtures of densities
 
@@ -460,7 +460,7 @@ Last modified: 2026-12-31 12:11:53 (PST)
 > >
 > > Figure 3: The fuel economy of the models with 4, 6, or 8 cylinders, with the [mixture density](#def-mixture) and its three weighted [components](#def-mixture-component).
 
-# 2 The Negative-Binomial distribution
+# 2 The negative binomial distribution
 
 > **NOTE:**
 >
@@ -525,62 +525,193 @@ Last modified: 2026-12-31 12:11:53 (PST)
 
 > **NOTE:**
 >
-> **Theorem 5 (Mean and variance of the negative binomial distribution)** If $Y \sim \operatorname{NegBin}(\mu, \rho)$, then:
+> **Theorem 5 (A gamma mixture of Poisson distributions is a negative binomial distribution)**
 >
-> - $\mathbb{E}[Y] = \mu$
-> - ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \mu+ \frac{\mu^2}{\rho} > \mu$
+> Let the mean $\mu$ and the overdispersion parameter $\rho$ be positive numbers. Let the [random variable](random-variables.llms.md#def-random-variable) $\Lambda$ have the [gamma distribution](distributions.llms.md#def-gamma) with shape $\rho$ and [rate](distributions.llms.md#def-event-rate) $\rho/ \mu$. Let $Y$ be a random variable whose [conditional distribution](joint-conditional.llms.md#def-cond-distribution) given $\Lambda= {\lambda}$ is the [Poisson distribution](distributions.llms.md#def-poisson) with mean ${\lambda}$, for every positive number ${\lambda}$. Then $Y$ has the [negative binomial distribution](#def-nb) with mean $\mu$ and overdispersion parameter $\rho$:
+>
+> $$Y \sim \operatorname{NegBin}(\mu, \rho)
+> \tag{15}$$
 
 > **NOTE:**
 >
-> *Proof*. The negative binomial distribution is a gamma mixture of Poisson distributions: if $\Lambda$ has the gamma density $g({\lambda}) = \frac{(\rho/\mu)^\rho}{\Gamma(\rho)} {\lambda}^{\rho- 1} e^{-\rho{\lambda}/\mu}$ for ${\lambda}> 0$, which has mean $\mu$ and variance $\mu^2/\rho$ [\[4\]](#ref-CaseBerg01), and $Y \mid \Lambda= {\lambda}\sim \operatorname{Pois}({\lambda})$, then $Y \sim \operatorname{NegBin}(\mu, \rho)$. To check this, integrate the joint density over ${\lambda}$:
+> *Proof*. Let $y$ be a [non-negative integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers). The [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) of $Y$ and $\Lambda$ is the [Poisson](distributions.llms.md#def-poisson) [mass](random-variables.llms.md#def-pmf) at $y$ times the [gamma](distributions.llms.md#def-gamma) [density](random-variables.llms.md#def-pdf) at ${\lambda}$:
 >
 > $$\begin{aligned}
-> \mathbb{P}(Y = y)
-> &= \int_0^\infty \frac{{\lambda}^y e^{-{\lambda}}}{y!} \cdot\frac{(\rho/\mu)^\rho}{\Gamma(\rho)} {\lambda}^{\rho- 1} e^{-\rho{\lambda}/\mu}\,d{\lambda}
-> && (\text{marginalize over } \Lambda) \\
-> &= \frac{(\rho/\mu)^\rho}{y!\,\Gamma(\rho)} \int_0^\infty {\lambda}^{y + \rho- 1} e^{-{\lambda}(1 + \rho/\mu)}\,d{\lambda}
-> && (\text{collect powers of } {\lambda}\text{ and exponents}) \\
-> &= \frac{(\rho/\mu)^\rho}{y!\,\Gamma(\rho)} \cdot\frac{\Gamma(y + \rho)}{(1 + \rho/\mu)^{y + \rho}}
-> && (\textstyle\int_0^\infty {\lambda}^{a-1} e^{-b{\lambda}}\,d{\lambda}= \Gamma(a)/b^a) \\
-> &= \frac{\Gamma(y + \rho)}{y!\,\Gamma(\rho)} \mathopen{}\left(\frac{\rho}{\mu}\right)\mathclose{}^\rho\mathopen{}\left(\frac{\mu}{\mu+ \rho}\right)\mathclose{}^{y + \rho}
-> && (1 + \rho/\mu= (\mu+ \rho)/\mu) \\
-> &= \frac{\Gamma(y + \rho)}{y!\,\Gamma(\rho)} \mathopen{}\left(\frac{\rho}{\mu+ \rho}\right)\mathclose{}^{\rho} \mathopen{}\left(\frac{\mu}{\mu+ \rho}\right)\mathclose{}^{y}
-> && (\text{combine the } \mu^\rho\text{ factors}) \\
-> &= \frac{\mu^y}{y!} \cdot\frac{\Gamma(\rho+ y)}{\Gamma(\rho)\,(\rho+ \mu)^y} \cdot\mathopen{}\left(1 + \frac{\mu}{\rho}\right)\mathclose{}^{-\rho}
-> && (\text{rearrange into the form of the definition})
-> \end{aligned}$$
+> &{\mathbb{p}\mathopen{}\left(Y = y,\, \Lambda= {\lambda}\right)\mathclose{}}
+> \\&= {{\mathbb{P}\mathopen{}\left(Y = y \mid\Lambda= {\lambda}\right)\mathclose{}}} \cdot{\mathbb{p}\mathopen{}\left(\Lambda= {\lambda}\right)\mathclose{}}
+> && \text{(conditional PMF)}
+> \\&= \frac{{\lambda}^y \text{e}^{-{\lambda}}}{y!} \cdot\frac{(\rho/\mu)^\rho}{\Gamma(\rho)} {\lambda}^{\rho- 1} \text{e}^{-\rho{\lambda}/\mu}
+> && \text{(Poisson, gamma)}
+> \\&= \frac{(\rho/\mu)^\rho}{y!\,\Gamma(\rho)} \cdot{\lambda}^{y + \rho- 1} \text{e}^{-(1 + \rho/\mu){\lambda}}
+> && \text{(collect powers)}
+> \end{aligned}
+> \tag{16}$$
 >
-> Then, by the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie) and the [law of total variance](variance-covariance.llms.md#thm-total-variance), using
+> Let $a = (\rho/\mu)^\rho/ \mathopen{}\left(y!\,\Gamma(\rho)\right)\mathclose{}$ be the first factor, and let $b = 1 + \rho/\mu$. Integrate over ${\lambda}$ with the substitution $u = b{\lambda}$:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[Y \mid \Lambda\right]\mathclose{}} &= \operatorname{Var}(Y \mid \Lambda) \\
-> &= \Lambda
-> \end{aligned}$$
+> &{\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}}
+> \\&= \int_0^\infty a \cdot{\lambda}^{y + \rho- 1} \text{e}^{-b{\lambda}}\,d{\lambda}
+> && \text{(marginal PMF, }\href{#eq-nb-joint}{\text{Equation~16}}\text{)}
+> \\&= a \cdot\int_0^\infty \mathopen{}\left(\frac{u}{b}\right)\mathclose{}^{y + \rho- 1} \text{e}^{-u} \cdot\frac{1}{b}\,du
+> && \text{(} {\lambda}= u/b \text{)}
+> \\&= \frac{a}{b^{y + \rho}} \cdot\int_0^\infty u^{y + \rho- 1} \text{e}^{-u}\,du
+> && \text{(collect powers of } b \text{)}
+> \\&= \frac{a \cdot\Gamma(y + \rho)}{b^{y + \rho}}
+> && \text{(gamma function)}
+> \end{aligned}
+> \tag{17}$$
 >
-> ([Theorem: Mean and variance of the Poisson distribution](distributions.llms.md#thm-poisson-properties)):
+> Since $b = (\mu+ \rho)/\mu$, the factors that hold $\mu$ and $\rho$ combine:
 >
 > $$\begin{aligned}
-> \mathbb{E}[Y]
-> &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid \Lambda\right]\mathclose{}}\right]\mathclose{}}
-> && (\text{law of iterated expectations}) \\
-> &= {\mathbb{E}\mathopen{}\left[\Lambda\right]\mathclose{}}
-> && ({\mathbb{E}\mathopen{}\left[Y \mid \Lambda\right]\mathclose{}} = \Lambda) \\
-> &= \mu
-> && (\text{mean of the gamma distribution}) \\
+> &\mathopen{}\left(\frac{\rho}{\mu}\right)\mathclose{}^{\rho} \cdot\frac{1}{b^{y + \rho}}
+> \\&= \mathopen{}\left(\frac{\rho}{\mu}\right)\mathclose{}^{\rho} \cdot\mathopen{}\left(\frac{\mu}{\mu+ \rho}\right)\mathclose{}^{\rho} \cdot\mathopen{}\left(\frac{\mu}{\mu+ \rho}\right)\mathclose{}^{y}
+> && \text{(split the power)}
+> \\&= \mathopen{}\left(\frac{\rho}{\mu+ \rho}\right)\mathclose{}^{\rho} \cdot\mathopen{}\left(\frac{\mu}{\mu+ \rho}\right)\mathclose{}^{y}
+> && \text{(cancel } \mu\text{)}
+> \\&= \mathopen{}\left(1 + \frac{\mu}{\rho}\right)\mathclose{}^{-\rho} \cdot\frac{\mu^y}{(\rho+ \mu)^y}
+> && \text{(divide by } \rho\text{)}
+> \end{aligned}
+> \tag{18}$$
+>
+> Put this product into [Equation 17](#eq-nb-marginal):
+>
+> $${\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}} = \frac{\mu^y}{y!} \cdot\frac{\Gamma(\rho+ y)}{\Gamma(\rho) \cdot(\rho+ \mu)^y} \cdot\mathopen{}\left(1 + \frac{\mu}{\rho}\right)\mathclose{}^{-\rho}
+> \tag{19}$$
+>
+> This [mass function](random-variables.llms.md#def-pmf) is the one in [Definition 5](#def-nb).
+
+> **NOTE:**
+>
+> **Example 4 (Counts from people with different means)**
+>
+> Suppose that the number of colds that a person has in ten years is a [Poisson](distributions.llms.md#def-poisson) count. Suppose also that its mean $\Lambda$ differs from person to person, with a [gamma distribution](distributions.llms.md#def-gamma) of shape $2$ and [rate](distributions.llms.md#def-event-rate) $1/2$. The shape is $\rho$ in [Theorem 5](#thm-nb-gamma-mixture), so $\rho= 2$. The rate is $\rho/\mu$, so $\mu= 4$. The count $Y$ of a person [chosen at random](probability-basics.llms.md#def-random-choice) is then $\operatorname{NegBin}(4, 2)$. [Figure 4](#fig-nb-gamma-mixture) checks this claim with simulated people:
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > set.seed(556)
+> > people <- 100000
+> > person_means <- rgamma(
+> >   people,
+> >   shape = 2,
+> >   rate = 1 / 2
+> > )
+> > person_counts <- rpois(people, lambda = person_means)
+> > simulated <- tibble::tibble(`Count (y)` = person_counts) |>
+> >   dplyr::count(`Count (y)`) |>
+> >   dplyr::mutate(Probability = n / people) |>
+> >   dplyr::filter(`Count (y)` <= 20)
+> >
+> > counts <- 0:20
+> > nb_mass <- dnbinom(
+> >   counts,
+> >   size = 2,
+> >   mu = 4
+> > )
+> > poisson_mass <- dpois(counts, lambda = 4)
+> > mass_functions <- tibble::tibble(
+> >   `Count (y)` = counts,
+> >   `Negative binomial` = nb_mass,
+> >   Poisson = poisson_mass
+> > ) |>
+> >   tidyr::pivot_longer(
+> >     cols = !`Count (y)`,
+> >     names_to = "Distribution",
+> >     values_to = "Probability"
+> >   )
+> >
+> > simulated |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `Count (y)`,
+> >     y = Probability
+> >   ) +
+> >   ggplot2::geom_col(fill = "gray80") +
+> >   ggplot2::geom_point(
+> >     data = mass_functions,
+> >     mapping = ggplot2::aes(shape = Distribution)
+> >   ) +
+> >   ggplot2::theme_bw() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Bars show the share of simulated people with each count from 0 to 20. Dots for the negative binomial distribution sit on top of the bars. Triangles for the Poisson distribution are lower than the bars at 0 to 1 and above 8, and higher than the bars at 3 to 6.](mixture-distributions_files/figure-html/unnamed-chunk-5-1.png)](mixture-distributions_files/figure-html/unnamed-chunk-5-1.png "Figure 4: The gray bars show the proportion of 100,000 simulated people with each count. The dots and the triangles are the negative binomial and Poisson mass functions with mean 4.")
+> >
+> > Figure 4: The gray bars show the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of 100,000 simulated people with each count. The dots and the triangles are the [negative binomial](#def-nb) and [Poisson](distributions.llms.md#def-poisson) [mass functions](random-variables.llms.md#def-pmf) with mean $4$.
+>
+> The simulated counts follow the [negative binomial distribution](#def-nb). They spread wider than a Poisson count with the same mean: people with few colds and people with many colds are both more common.
+
+> **NOTE:**
+>
+> **Theorem 6 (The variance of a negative binomial count is greater than its mean)**
+>
+> Let $Y$ have the [negative binomial distribution](#def-nb) $\operatorname{NegBin}(\mu, \rho)$. Then its [mean](expectation.llms.md#def-expectation) is $\mu$:
+>
+> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu
+> \tag{20}$$
+>
+> Its [variance](variance-covariance.llms.md#def-variance) ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$ is greater than its mean:
+>
+> $${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \mu+ \frac{\mu^2}{\rho} > \mu
+> \tag{21}$$
+
+> **NOTE:**
+>
+> *Proof*. The [mean](expectation.llms.md#def-expectation) and the [variance](variance-covariance.llms.md#def-variance) depend only on the [distribution](random-variables.llms.md#def-distribution) of $Y$. So let $\Lambda$ have the [gamma distribution](distributions.llms.md#def-gamma) with shape $\rho$ and [rate](distributions.llms.md#def-event-rate) $\rho/\mu$, and let $Y$ be [Poisson](distributions.llms.md#def-poisson) with mean ${\lambda}$ given $\Lambda= {\lambda}$, as in [Theorem 5](#thm-nb-gamma-mixture).
+>
+> **The mean and the variance of** $\Lambda$. [Corollary: Mean of the gamma distribution](distributions.llms.md#cor-gamma-mean) and [Corollary: Variance of the gamma distribution](distributions.llms.md#cor-gamma-variance) give its mean and its variance:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\Lambda\right]\mathclose{}}
+> &= \frac{\rho}{\rho/ \mu}
+> && \text{(shape over rate)}
+> \\&= \mu
+> && \text{(cancel } \rho\text{)}
+> \\ {\operatorname{Var}\mathopen{}\left(\Lambda\right)\mathclose{}}
+> &= \frac{\rho}{(\rho/ \mu)^2}
+> && \text{(shape over squared rate)}
+> \\&= \frac{\mu^2}{\rho}
+> && \text{(cancel } \rho\text{)}
+> \end{aligned}
+> \tag{22}$$
+>
+> **The count given its mean.** As [Theorem: Mean and variance of the Poisson distribution](distributions.llms.md#thm-poisson-properties) shows, the mean and the variance of a Poisson count are equal, so ${{\mathbb{E}\mathopen{}\left[Y \mid\Lambda\right]\mathclose{}}} = \Lambda$ and ${{\operatorname{Var}\mathopen{}\left(Y \mid\Lambda\right)\mathclose{}}} = \Lambda$. The mean of $Y^2$ given $\Lambda$ is therefore $\Lambda+ \Lambda^2$. The mean of $\Lambda+ \Lambda^2$ is less than infinity, because the mean and the variance of $\Lambda$ are. Since $Y^2 \ge 0$, [Corollary: Joint-distribution form (without independence; corollary of Fubini–Tonelli)](fubini-tonelli.llms.md#cor-fubini-joint) shows that ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ equals the mean of $\Lambda+ \Lambda^2$. So ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ is less than infinity, as [Theorem: Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula)](variance-covariance.llms.md#thm-total-variance) needs. Since $\mathopen{}\left|Y\right|\mathclose{} \le 1 + Y^2$, ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}}$ is also less than infinity, as [Theorem: Law of iterated expectations: the mean of a conditional expectation is the mean](fubini-tonelli.llms.md#thm-lie) needs.
+>
+> **The mean.** [Theorem: Law of iterated expectations: the mean of a conditional expectation is the mean](fubini-tonelli.llms.md#thm-lie) gives the first equality:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid\Lambda\right]\mathclose{}}}\right]\mathclose{}}
+> && \text{(iterated expectations)}
+> \\&= {\mathbb{E}\mathopen{}\left[\Lambda\right]\mathclose{}}
+> && \text{(Poisson mean)}
+> \\&= \mu
+> && \text{(}\href{#eq-nb-gamma-moments}{\text{Equation~22}}\text{)}
+> \end{aligned}
+> \tag{23}$$
+>
+> **The variance.** [Theorem: Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula)](variance-covariance.llms.md#thm-total-variance) gives the first equality:
+>
+> $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid \Lambda\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid \Lambda\right]\mathclose{}}\right)\mathclose{}}
-> && (\text{law of total variance}) \\
-> &= {\mathbb{E}\mathopen{}\left[\Lambda\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\Lambda\right)\mathclose{}}
-> && ({\operatorname{Var}\mathopen{}\left(Y \mid \Lambda\right)\mathclose{}} = \Lambda\text{ and } {\mathbb{E}\mathopen{}\left[Y \mid \Lambda\right]\mathclose{}} = \Lambda) \\
-> &= \mu+ \frac{\mu^2}{\rho}
-> && (\text{mean and variance of the gamma distribution})
-> \end{aligned}$$
+> &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid\Lambda\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\Lambda\right]\mathclose{}}}\right)\mathclose{}}
+> && \text{(total variance)}
+> \\&= {\mathbb{E}\mathopen{}\left[\Lambda\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\Lambda\right)\mathclose{}}
+> && \text{(Poisson variance and mean)}
+> \\&= \mu+ \frac{\mu^2}{\rho}
+> && \text{(}\href{#eq-nb-gamma-moments}{\text{Equation~22}}\text{)}
+> \end{aligned}
+> \tag{24}$$
 >
-> and $\mu^2/\rho> 0$ gives ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} > \mu$.
+> The second term is positive, so the variance is greater than the mean.
 
 > **NOTE:**
 >
-> **Example 4 (Overdispersion relative to the Poisson)** With $\mu= 4$ and $\rho= 2$,
+> **Example 5 (Overdispersion relative to the Poisson)** With $\mu= 4$ and $\rho= 2$,
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} &= 4 + 16/2 \\
@@ -591,7 +722,14 @@ Last modified: 2026-12-31 12:11:53 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (The negative binomial as a continuous mixture)** The [negative binomial distribution](#def-nb) is a mixture of Poisson distributions with a continuum of components, one for each mean ${\lambda}> 0$: its PMF is $\mathbb{P}(Y = y) = \int_0^\infty g({\lambda})\,\frac{{\lambda}^y e^{-{\lambda}}}{y!}\,d{\lambda}$, where the gamma density $g$ plays the role of the mixing weights and the integral replaces the sum in [Definition 1](#def-mixture) (see the proof of [Theorem 5](#thm-nb)).
+> **Example 6 (The negative binomial as a continuous mixture)**
+>
+> Let $Y$ and $\Lambda$ be the variables of [Theorem 5](#thm-nb-gamma-mixture), so that $Y$ has a [negative binomial distribution](#def-nb). Its [mass function](random-variables.llms.md#def-pmf) has the form of a [mixture](#def-mixture), but it combines one [Poisson](distributions.llms.md#def-poisson) mass function for each positive number ${\lambda}$:
+>
+> $${\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}} = \int_0^\infty {\mathbb{p}\mathopen{}\left(\Lambda= {\lambda}\right)\mathclose{}} \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid\Lambda= {\lambda}\right)\mathclose{}}}\,d{\lambda}
+> \tag{25}$$
+>
+> The [gamma](distributions.llms.md#def-gamma) [density](random-variables.llms.md#def-pdf) ${\mathbb{p}\mathopen{}\left(\Lambda= {\lambda}\right)\mathclose{}}$ plays the role of the [mixing weights](#def-mixing-weights), and the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) replaces the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Definition 1](#def-mixture).
 
 > **NOTE:**
 >
@@ -626,9 +764,5 @@ C. M. Bishop, *Pattern recognition and machine learning*. in Information science
 \[3\]
 
 Wikipedia contributors, “Negative binomial distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Negative_binomial_distribution>
-
-\[4\]
-
-G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
 
 Back to top
