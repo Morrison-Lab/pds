@@ -80,7 +80,7 @@ $$
 \ea
 $$ {#eq-matrix-gaussian-auto-estimates}
 
-A draw from the [fitted model](@sds:def-fitted-model) is
+A draw from the model with these estimates is
 [199 independent rows](#thm-matrix-gaussian-indpt-rows),
 each from $\Normal_2\paren{\est{\vecf{\mean}}, \est{\colcov}}$.
 @fig-matrix-gaussian-auto shows such a draw beside the data.
@@ -96,13 +96,13 @@ heavier cars go fewer miles on a gallon.
 ```{python}
 #| label: matrix-gaussian-auto-py
 #| code-fold: true
-#| code-summary: "Code: plot the data beside one draw of the fitted model"
+#| code-summary: "Code: plot the data beside one draw of the model"
 #| fig-width: 7
 #| fig-height: 3.6
 #| fig-alt: >-
 #|   Two scatter plots of 199 points, with the same axes.
 #|   The left one shows the four-cylinder cars,
-#|   and the right one shows one draw of the fitted model.
+#|   and the right one shows one draw of the model.
 #|   Both clouds tilt downward, and they cover about the same region.
 import matplotlib.pyplot as plt
 
@@ -115,7 +115,7 @@ fitted_draw = generator.multivariate_normal(
 )
 panels = [
     ("the 199 cars", log_cars.to_numpy()),
-    ("one draw of the fitted model", fitted_draw),
+    ("one draw of the model", fitted_draw),
 ]
 fig, axes = plt.subplots(
     1,
@@ -138,13 +138,13 @@ plt.show()
 ```{r}
 #| label: matrix-gaussian-auto-r
 #| code-fold: true
-#| code-summary: "Code: plot the data beside one draw of the fitted model"
+#| code-summary: "Code: plot the data beside one draw of the model"
 #| fig-width: 7
 #| fig-height: 3.6
 #| fig-alt: >-
 #|   Two scatter plots of 199 points, with the same axes.
 #|   The left one shows the four-cylinder cars,
-#|   and the right one shows one draw of the fitted model.
+#|   and the right one shows one draw of the model.
 #|   Both clouds tilt downward, and they cover about the same region.
 set.seed(2320)
 n_cars <- nrow(log_cars)
@@ -153,7 +153,7 @@ std_rows <- matrix(std_normals, ncol = 2)
 centered_draw <- std_rows %*% chol(col_cov)
 fitted_matrix <- sweep(centered_draw, 2, mean_row, FUN = "+")
 fitted_draw <- tibble::as_tibble(fitted_matrix)
-panel_names <- c("the 199 cars", "one draw of the fitted model")
+panel_names <- c("the 199 cars", "one draw of the model")
 both_clouds <- dplyr::bind_rows(
   log_cars,
   fitted_draw
