@@ -76,7 +76,7 @@ $$ {#eq-exm-cdf-absolutely-continuous-density}
 The [exponential distribution](random-variables.qmd#def-exponential) with [rate](distributions.qmd#def-event-rate) $\rate$ is defined by a density <!-- check-forward-crossrefs: allow: the definition of the exponential distribution links its rate the same way -->
 that differs from this one only at $t = 0$, where it is $\rate$ instead of 0.
 [Changing a density at one number gives another density of the same random variable](random-variables.qmd#thm-density-not-unique),
-so $T$ has that exponential distribution.
+so $T$ has that [exponential distribution](#def-exponential).
 
 ::: {#fig-cdf-absolutely-continuous}
 

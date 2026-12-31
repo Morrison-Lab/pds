@@ -76,6 +76,6 @@ $$
 \ea
 $$ {#eq-cor-cdf-absolutely-continuous-density}
 
-So $\pdf$ meets both conditions for a density.
+So $\pdf$ meets both [conditions](@mcs:def-predicate) for a density.
 
 :::
