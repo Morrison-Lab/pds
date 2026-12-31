@@ -1,0 +1,17 @@
+::: {#def-stationary-distribution}
+#### Stationary distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- P is the transition matrix with entries p, m is the number of values, and i and j are values. -->
+
+Let $\matr{P}$ be an $m \times m$ [transition matrix](#def-transition-matrix) with entries $p_{ij}$.
+Let $\stationary_1, \ldots, \stationary_m$ be numbers in $[0, 1]$ whose [sum](@mds:def-summation) is $1$,
+so that they are the [probabilities](#def-probability) of the values $1, \ldots, m$ under some [distribution](#def-distribution).
+That distribution is a **stationary distribution** of $\matr{P}$
+if every probability is the same at the next time
+[@wikipedia_markov_chain; @wiktionary_stationary_distribution]:
+
+$$
+\stationary_j = \sumto{i}{m} \stationary_i \, p_{ij}, \quad j \in \set{1, \ldots, m}
+$$ {#eq-def-stationary-distribution}
+
+:::

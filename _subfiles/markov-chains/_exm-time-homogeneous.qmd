@@ -1,0 +1,15 @@
+::: {#exm-time-homogeneous}
+#### The storm model is time-homogeneous
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example only compares the model's fixed numbers across times -->
+
+In the storm model of @exm-markov-chain,
+a weaker storm is a hurricane six hours later with [probability](#def-probability) $0.04$,
+whether the present record is its first or its fiftieth.
+The probability $0.07$ is also the same at every record.
+So the model is a [time-homogeneous Markov chain](#def-time-homogeneous).
+
+A model that made storms weaken more often after their first week
+would not have this property.
+
+:::

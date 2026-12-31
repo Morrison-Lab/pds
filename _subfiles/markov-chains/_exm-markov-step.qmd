@@ -1,0 +1,44 @@
+::: {#exm-markov-step}
+#### In the storm model, a weaker storm is a hurricane 12 hours later with probability 0.0756
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, and p is an entry of its transition matrix. -->
+<!-- no-figure: the example is a calculation of one number by hand -->
+
+Suppose the storm in the model of @exm-transition-matrix is weaker at its first record,
+so $\Prf{X_1 = 1} = 1$ and $\Prf{X_1 = 2} = 0$.
+Six hours later:
+
+$$
+\ba
+\Prf{X_2 = 2}
+&= \Prf{X_1 = 1} \, p_{12} + \Prf{X_1 = 2} \, p_{22}
+&& \text{(@thm-markov-step)} \\
+&= 1 \cd 0.04 + 0 \cd 0.93
+&& \text{(substitute the values)} \\
+&= 0.04
+&& \text{(multiply and add)}
+\ea
+$$ {#eq-storm-step-one}
+
+The [complement rule](#cor-p-neg) gives $\Prf{X_2 = 1} = 0.96$.
+Twelve hours after the first record:
+
+$$
+\ba
+\Prf{X_3 = 2}
+&= \Prf{X_2 = 1} \, p_{12} + \Prf{X_2 = 2} \, p_{22}
+&& \text{(@thm-markov-step)} \\
+&= 0.96 \cd 0.04 + 0.04 \cd 0.93
+&& \text{(substitute the values)} \\
+&= 0.0384 + 0.0372
+&& \text{(multiply)} \\
+&= 0.0756
+&& \text{(add)}
+\ea
+$$ {#eq-storm-step-two}
+
+Recorded storms become hurricanes this fast less often,
+because most of them start as weak depressions.
+The model does not tell a weak depression from a strong tropical storm.
+
+:::

@@ -1,0 +1,13 @@
+::: {#rem-transition-matrix .remark}
+#### Rows and columns of a transition matrix
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, P its transition matrix with entries p, m the number of values, and i and j are values. -->
+
+In a [transition matrix](#def-transition-matrix) $\matr{P}$ with values $1, \ldots, m$,
+[row](@lads:def-matrix-row) $i$ is for the present value $i$,
+and [column](@lads:def-matrix-column) $j$ is for the next value $j$.
+If the chain never takes the value $i$,
+then @eq-def-transition-matrix says nothing about row $i$.
+Such a row may hold any numbers in $[0, 1]$ with [sum](@mds:def-summation) $1$.
+
+:::

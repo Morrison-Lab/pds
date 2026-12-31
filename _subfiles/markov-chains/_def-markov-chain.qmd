@@ -1,0 +1,27 @@
+::: {#def-markov-chain}
+#### Markov chain
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, m is the number of values, and i and j are values. -->
+
+Let $m$ be a [positive integer](@mcs:def-positive-integer).
+Let $X_1, X_2, \ldots$ be a [stochastic process](#def-stochastic-process)
+whose [random variables](#def-random-variable) all take values in $\set{1, \ldots, m}$.
+The process is a **Markov chain**
+if giving the whole history,
+and not only the latest value,
+leaves the [conditional probability](#def-conditional-prob) $\condPr{X_{\tidx + 1} = j}{X_\tidx = i}$ of each next value $j$ the same
+[@wikipedia_markov_chain; @wiktionary_markov_chain]:
+
+$$
+\ba
+& \condPr{X_{\tidx + 1} = j}{X_\tidx = i, X_{\tidx - 1} = i_{\tidx - 1}, \ldots, X_1 = i_1} \\
+& \quad = \condPr{X_{\tidx + 1} = j}{X_\tidx = i}
+\ea
+$$ {#eq-def-markov-chain}
+
+The equation must hold for every time $\tidx \ge 2$,
+every value $j$,
+and every history $i_1, \ldots, i_{\tidx - 1}, i$
+whose [event](#def-event) $\set{X_\tidx = i, \ldots, X_1 = i_1}$ has positive [probability](#def-probability).
+
+:::

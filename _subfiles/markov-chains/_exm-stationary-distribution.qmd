@@ -1,0 +1,139 @@
+::: {#exm-stationary-distribution}
+#### The storm model settles at a hurricane probability of 4/11
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, p is an entry of its transition matrix, and q is the probability of a hurricane. -->
+
+Suppose the storm model of @exm-transition-matrix has a [stationary distribution](#def-stationary-distribution),
+with [probabilities](#def-probability) $\stationary_1$ and $\stationary_2$.
+Then:
+
+$$
+\ba
+\stationary_2
+&= \stationary_1 \, p_{12} + \stationary_2 \, p_{22}
+&& \text{(@eq-def-stationary-distribution)} \\
+&= (1 - \stationary_2) \, p_{12} + \stationary_2 \, p_{22}
+&& \text{(the two numbers have sum 1)} \\
+&= (1 - \stationary_2) \cd 0.04 + \stationary_2 \cd 0.93
+&& \text{(substitute the values)} \\
+&= 0.04 + 0.89 \, \stationary_2
+&& \text{(collect terms)}
+\ea
+$$ {#eq-storm-stationary}
+
+So $0.11 \, \stationary_2 = 0.04$.
+The only candidate is therefore $\stationary_2 = \frac{4}{11}$ with $\stationary_1 = \frac{7}{11}$.
+To three decimals, $\frac{4}{11}$ is $0.364$.
+
+The candidate satisfies @eq-def-stationary-distribution for both values:
+
+$$
+\ba
+\stationary_1 \, p_{11} + \stationary_2 \, p_{21}
+&= \tfrac{7}{11} \cd 0.96 + \tfrac{4}{11} \cd 0.07
+&& \text{(substitute the values)} \\
+&= \tfrac{6.72 + 0.28}{11}
+&& \text{(multiply)} \\
+&= \tfrac{7}{11}
+&& \text{(add)}
+\ea
+$$ {#eq-storm-check-one}
+
+$$
+\ba
+\stationary_1 \, p_{12} + \stationary_2 \, p_{22}
+&= \tfrac{7}{11} \cd 0.04 + \tfrac{4}{11} \cd 0.93
+&& \text{(substitute the values)} \\
+&= \tfrac{0.28 + 3.72}{11}
+&& \text{(multiply)} \\
+&= \tfrac{4}{11}
+&& \text{(add)}
+\ea
+$$ {#eq-storm-check-two}
+
+So the model has exactly one stationary distribution.
+
+Now let $q_\tidx = \Prf{X_\tidx = 2}$ be the probability of a hurricane at record $\tidx$.
+The calculation in @eq-storm-stationary, with @thm-markov-step as its first reason, gives:
+
+$$
+q_{\tidx + 1} = 0.04 + 0.89 \, q_\tidx
+$$ {#eq-storm-hurricane-step}
+
+Subtract $\stationary_2$ from both sides:
+
+$$
+\ba
+q_{\tidx + 1} - \stationary_2
+&= (0.04 + 0.89 \, q_\tidx) - \stationary_2
+&& \text{(@eq-storm-hurricane-step)} \\
+&= (0.04 + 0.89 \, q_\tidx) - (0.04 + 0.89 \, \stationary_2)
+&& \text{(@eq-storm-stationary)} \\
+&= 0.89 \, (q_\tidx - \stationary_2)
+&& \text{(collect terms)}
+\ea
+$$ {#eq-storm-gap}
+
+Each record multiplies the gap between $q_\tidx$ and $\stationary_2$ by $0.89$,
+so the gap goes to $0$ as $\tidx$ grows.
+@fig-stationary-distribution shows the gap closing for both first values.
+
+```{r}
+#| label: fig-stationary-distribution
+#| fig-cap: >-
+#|   In the storm model, the probability of a hurricane at each record, for a
+#|   storm that starts as a hurricane and for one that starts weaker. The
+#|   dashed line is the stationary probability, 4/11
+#| fig-alt: >-
+#|   Two sets of dots against the record number. One falls from 1 and the
+#|   other rises from 0. Both flatten out at a dashed line at height 0.36,
+#|   and are close to it by record 40.
+#| fig-width: 6
+#| fig-height: 3.5
+#| code-fold: true
+
+stationary_probability <- 4 / 11
+records <- 1:40
+
+storm_paths <-
+  dplyr::tribble(
+    ~first_strength, ~first_probability,
+    "Hurricane", 1,
+    "Weaker", 0
+  ) |>
+  dplyr::reframe(
+    .by = c(first_strength, first_probability),
+    record = records
+  ) |>
+  dplyr::mutate(
+    first_gap = first_probability - stationary_probability,
+    probability = stationary_probability + first_gap * 0.89^(record - 1)
+  )
+
+record_label <- "Record number (k)"
+probability_label <- "Probability of a hurricane"
+first_strength_label <- "First record"
+
+storm_path_plot <-
+  storm_paths |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = record,
+    y = probability,
+    shape = first_strength
+  ) +
+  ggplot2::geom_hline(
+    yintercept = stationary_probability,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point() +
+  ggplot2::labs(
+    x = record_label,
+    y = probability_label,
+    shape = first_strength_label
+  )
+
+print(storm_path_plot)
+```
+
+:::

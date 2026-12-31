@@ -1,0 +1,14 @@
+::: {#exm-stationary-stays}
+#### A storm model that starts at 4/11 stays at 4/11
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain. -->
+<!-- no-figure: the probability is the same at every record, so a plot would be a flat line -->
+
+Suppose the first record in the storm model of @exm-transition-matrix is a hurricane with [probability](#def-probability) $\frac{4}{11}$.
+The [stationary distribution](#def-stationary-distribution) in @exm-stationary-distribution has the probabilities $\frac{7}{11}$ and $\frac{4}{11}$.
+@cor-stationary-stays shows that $\Prf{X_\tidx = 2} = \frac{4}{11}$ at every record $\tidx$.
+
+The strength of a storm still changes from record to record.
+Only the probability of each strength stays the same.
+
+:::

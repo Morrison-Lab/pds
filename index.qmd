@@ -46,6 +46,9 @@ Some key results are listed here, organized by topic:
   and [cumulative hazard functions](survival-hazard.qmd#def-cuhaz)
 - [Independence](independence.qmd):
   independence, conditional independence, and (conditionally) IID random variables
+- [Markov chains](markov-chains.qmd): <!-- check-title-references: allow: this list names pages -->
+  the [definition](#def-markov-chain), the [transition matrix](#def-transition-matrix),
+  and [stationary distributions](#def-stationary-distribution)
 - [Expectation](expectation.qmd):
   expectation, LOTUS, and linearity
 - [Conditional expectation](conditional-expectation.qmd): <!-- check-title-references: allow: this list names pages -->

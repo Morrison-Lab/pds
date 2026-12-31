@@ -1,0 +1,20 @@
+::: {#def-time-homogeneous}
+#### Time-homogeneous Markov chain
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, i and j are values, and ell is a second time. -->
+<!-- no-figure: the definition compares numbers at two times, and the figure of the transition matrix draws them -->
+
+A [Markov chain](#def-markov-chain) $X_1, X_2, \ldots$
+is **time-homogeneous**
+if the [conditional probability](#def-conditional-prob) $\condPr{X_{\tidx + 1} = j}{X_\tidx = i}$
+of moving from a value $i$ to a value $j$ is the same at every time $\tidx$
+[@wikipedia_markov_chain]:
+
+$$
+\condPr{X_{\tidx + 1} = j}{X_\tidx = i} = \condPr{X_{\ell + 1} = j}{X_\ell = i}
+$$ {#eq-def-time-homogeneous}
+
+The equation must hold for every two values $i$ and $j$,
+and for every two times $\tidx$ and $\ell$ at which the value $i$ has positive [probability](#def-probability).
+
+:::
