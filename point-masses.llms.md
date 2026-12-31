@@ -14,7 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-31 00:11:16 (PST)
+Last modified: 2026-12-31 00:42:54 (PST)
+
+# 1 One value with certainty
 
 > **NOTE:**
 >
@@ -135,6 +137,8 @@ Last modified: 2026-12-31 00:11:16 (PST)
 > - If $x> c$, then $\Pr(X\le x) = 1$ as soon as $\varepsilon\le x- c$.
 > - At $x= c$, $\Pr(X\le c) = \frac{1}{2}$ for every $\varepsilon$, because $c$ is the middle of the interval, but the point mass gives $1$ there.
 
+# 2 Point masses and densities
+
 > **NOTE:**
 >
 > **Theorem 1 (A distribution with a positive probability at one point does not have a density with respect to Lebesgue measure)** Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) that takes the value $c$, a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), with positive [probability](probability-basics.llms.md#def-probability) $\Pr(X= c) > 0$. Then the [distribution](random-variables.llms.md#def-distribution) of $X$ does not have a [density](random-variables.llms.md#def-density-measure) $\mathbb{f}$ with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) $\lambda$. In symbols, every non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $\mathbb{f}$ on the [range](random-variables.llms.md#def-range) $\mathcal{R}(X)$ fails at some [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A\subseteq \mathcal{R}(X)$:
@@ -168,6 +172,8 @@ Last modified: 2026-12-31 00:11:16 (PST)
 > **Example 3 (Neither the all-4 die nor the number of heads has a density with respect to Lebesgue measure)**
 >
 > The die in [Example 1](#exm-point-mass) has $\Pr(X= 4) = 1 > 0$. The [number of heads in two fair coin flips](random-variables.llms.md#exm-pmf) has $\Pr(X= 0) = \frac{1}{4} > 0$. So by [Theorem 1](#thm-point-probability-no-density), neither [distribution](random-variables.llms.md#def-distribution) has a [density with respect to](random-variables.llms.md#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure).
+
+# 3 Discrete distributions
 
 > **NOTE:**
 >
@@ -241,6 +247,128 @@ Last modified: 2026-12-31 00:11:16 (PST)
 > \tag{8}$$
 >
 > The first step is [Theorem 2](#thm-discrete-point-masses), and the second uses $0 \notin A$, $1 \in A$, and $2 \in A$. The total agrees with [counting the outcomes with at least one head](random-variables.llms.md#exm-distribution).
+
+> **NOTE:**
+>
+> **Example 5 (The number of cylinders as five point masses)** Pick one of the models of the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example [at random](probability-basics.llms.md#def-random-choice), and let $X$ be its number of cylinders. The [PMF](random-variables.llms.md#def-pmf) of $X$ gives each number of cylinders its share of the models. The code computes these shares:
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import pandas as pd
+>
+> auto = pd.read_csv("data/auto.csv")
+> counts = auto["cylinders"].value_counts()
+> weights = counts.sort_index() / len(auto)
+> print(weights.round(3).to_string())
+> #> cylinders
+> #> 3    0.010
+> #> 4    0.508
+> #> 5    0.008
+> #> 6    0.212
+> #> 8    0.263
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+> weights <- auto |>
+>   dplyr::count(cylinders) |>
+>   dplyr::mutate(weight = n / sum(n))
+> weights
+> ```
+>
+> So the [distribution](random-variables.llms.md#def-distribution) of $X$ is a [weighted sum](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum) of the [point masses](#def-point-mass) at $3$, $4$, $5$, $6$, and $8$, with these shares as the weights ([Figure 4](#fig-discrete-point-masses-auto)).
+>
+> Let $A= {\mathopen{}\left\{6, 7, 8\right\}\mathclose{}}$, so that $X\in A$ when the model has six to eight cylinders. In [Equation 6](#eq-discrete-point-masses), only the point masses at $6$ and $8$ have an [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $1$:
+>
+> $$\begin{aligned}
+> \Pr(X\in A)
+> &= \mathbb{f}_{X}(6) + \mathbb{f}_{X}(8)
+> && \text{(keep)} \\
+> &= \tfrac{83}{392} + \tfrac{103}{392}
+> && \text{(insert)} \\
+> &= \tfrac{186}{392}
+> && \text{(add)} \\
+> &\approx 0.47
+> && \text{(divide)}
+> \end{aligned}
+> \tag{9}$$
+>
+> The number $7$ is in $A$ too, but no model has seven cylinders, so it adds no [probability](probability-basics.llms.md#def-probability).
+>
+> > **NOTE:**
+> >
+> > Code: plot the weights of the point masses
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > in_set = weights[weights.index >= 6]
+> > not_in_set = weights[weights.index < 6]
+> > groups = [
+> >     ("no", not_in_set, "#0072B2"),
+> >     ("yes", in_set, "#D55E00"),
+> > ]
+> > fig, ax = plt.subplots(figsize=(5, 3.6), layout="constrained")
+> > for name, group, color in groups:
+> >     lines = ax.vlines(group.index, 0, group, color=color)
+> >     dots = ax.plot(group.index, group, "o", color=color, label=name)
+> > label = ax.set_xlabel("number of cylinders")
+> > label = ax.set_ylabel("weight")
+> > legend = fig.legend(title="in A", loc="outside lower center", ncols=2)
+> > plt.show()
+> > ```
+> >
+> > Code: plot the weights of the point masses
+> >
+> > ``` downlit
+> > count_label <- "number of cylinders"
+> > weight_label <- "weight"
+> > set_label <- "in A"
+> > set_colors <- c(
+> >   no = "#0072B2",
+> >   yes = "#D55E00"
+> > )
+> >
+> > weights |>
+> >   dplyr::mutate(
+> >     in_set = dplyr::if_else(cylinders >= 6, "yes", "no")
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = cylinders,
+> >     y = weight,
+> >     color = in_set
+> >   ) +
+> >   ggplot2::geom_segment(ggplot2::aes(yend = 0)) +
+> >   ggplot2::geom_point(size = 2) +
+> >   ggplot2::scale_color_manual(
+> >     name = set_label,
+> >     values = set_colors
+> >   ) +
+> >   ggplot2::xlab(count_label) +
+> >   ggplot2::ylab(weight_label) +
+> >   ggplot2::theme_minimal() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > ## Python
+> >
+> > [![Five vertical lines with a dot on top, one for each number of cylinders. Their heights are 0.01 at 3, 0.51 at 4, 0.01 at 5, 0.21 at 6, and 0.26 at 8. The lines at 6 and 8 are orange, for the numbers in the set A, and the others are blue. There is no line at 7.](point-masses_files/figure-html/discrete-point-masses-auto-py-1.png)](point-masses_files/figure-html/discrete-point-masses-auto-py-1.png "Figure 4: The weights of the five point masses in the distribution of the number of cylinders. The set A is {\mathopen{}\left\{6, 7, 8\right\}\mathclose{}}.")
+> >
+> > ## R
+> >
+> > [![Five vertical lines with a dot on top, one for each number of cylinders. Their heights are 0.01 at 3, 0.51 at 4, 0.01 at 5, 0.21 at 6, and 0.26 at 8. The lines at 6 and 8 are orange, for the numbers in the set A, and the others are blue. There is no line at 7.](point-masses_files/figure-html/discrete-point-masses-auto-r-3.png)](point-masses_files/figure-html/discrete-point-masses-auto-r-3.png "Figure 4: The weights of the five point masses in the distribution of the number of cylinders. The set A is {\mathopen{}\left\{6, 7, 8\right\}\mathclose{}}.")
+> >
+> > Figure 4: The weights of the five [point masses](#def-point-mass) in the [distribution](random-variables.llms.md#def-distribution) of the number of cylinders. The [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ is ${\mathopen{}\left\{6, 7, 8\right\}\mathclose{}}$.
+
+# 4 Densities and integrals at a point mass
 
 > **NOTE:**
 >

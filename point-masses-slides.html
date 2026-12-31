@@ -360,10 +360,11 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 00:11:16 (PST)</p>
-</section><section class="slide level2"><p><span id="sec-point-masses"></span></p>
-<!-- No slidebreak here: the first slide after the title slide holds the def-point-mass div. -->
-<div id="def-point-mass" class="theorem definition">
+  <p class="date">Last modified: 2026-12-31 00:42:54 (PST)</p>
+</section><section id="sec-point-mass-definition" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> One value with certainty</h2>
+<p><span id="sec-point-masses"></span></p>
+</section><section class="slide level2"><div id="def-point-mass" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Point mass, Dirac measure)</strong></span> Let <span class="math inline">\(c\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real number</a>. The <strong>point mass</strong> at <span class="math inline">\(c\)</span>, or <strong>Dirac measure</strong> at <span class="math inline">\(c\)</span>, is the <a href="./random-variables.html#def-distribution">distribution</a> that assigns <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(1\)</span> to every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> that contains <span class="math inline">\(c\)</span> and probability <span class="math inline">\(0\)</span> to every set that does not <span class="citation" data-cites="wiktionary_point_mass wikipedia_dirac_measure"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>. In symbols, a <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> has this distribution when, for every set <span class="math inline">\(A\)</span> for which <span class="math inline">\({\mathopen{}\left\{X\in A\right\}\mathclose{}}\)</span> is an <a href="./probability-basics.html#def-event">event</a>, its probability is the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator</a> of <span class="math inline">\(c\in A\)</span>:</p>
 <p><span id="eq-point-mass"><span class="math display">\[
 \Pr(X\in A) = {\mathbb{1}\mathopen{}\left(c\in A\right)\mathclose{}}
@@ -479,6 +480,8 @@ Figure&nbsp;2: Uniform densities centered at 4, by half-width <span class="math 
 <li>At <span class="math inline">\(x= c\)</span>, <span class="math inline">\(\Pr(X\le c) = \frac{1}{2}\)</span> for every <span class="math inline">\(\varepsilon\)</span>, because <span class="math inline">\(c\)</span> is the middle of the interval, but the point mass gives <span class="math inline">\(1\)</span> there.</li>
 </ul>
 </div>
+</section><section id="sec-point-mass-density" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Point masses and densities</h2>
 </section><section class="slide level2"><div id="thm-point-probability-no-density" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (A distribution with a positive probability at one point does not have a density with respect to Lebesgue measure)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> that takes the value <span class="math inline">\(c\)</span>, a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real number</a>, with positive <a href="./probability-basics.html#def-probability">probability</a> <span class="math inline">\(\Pr(X= c) &gt; 0\)</span>. Then the <a href="./random-variables.html#def-distribution">distribution</a> of <span class="math inline">\(X\)</span> does not have a <a href="./random-variables.html#def-density-measure">density <span class="math inline">\(\mathbb{f}\)</span> with respect to</a> <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a> <span class="math inline">\(\lambda\)</span>. In symbols, every non-negative <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function">measurable function</a> <span class="math inline">\(\mathbb{f}\)</span> on the <a href="./random-variables.html#def-range">range</a> <span class="math inline">\(\mathcal{R}(X)\)</span> fails at some <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set">measurable set</a> <span class="math inline">\(A\subseteq \mathcal{R}(X)\)</span>:</p>
 <p><span id="eq-no-lebesgue-density"><span class="math display">\[
@@ -509,6 +512,8 @@ Figure&nbsp;2: Uniform densities centered at 4, by half-width <span class="math 
 <!-- no-figure: two probabilities compared with zero; there is no data, curve or model to plot -->
 <p>The die in <a href="#/exm-point-mass" class="quarto-xref">Example&nbsp;1</a> has <span class="math inline">\(\Pr(X= 4) = 1 &gt; 0\)</span>. The <a href="./random-variables.html#exm-pmf">number of heads in two fair coin flips</a> has <span class="math inline">\(\Pr(X= 0) = \frac{1}{4} &gt; 0\)</span>. So by <a href="#/thm-point-probability-no-density" class="quarto-xref">Theorem&nbsp;1</a>, neither <a href="./random-variables.html#def-distribution">distribution</a> has a <a href="./random-variables.html#def-density-measure">density with respect to</a> <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a>.</p>
 </div>
+</section><section id="sec-discrete-point-masses" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Discrete distributions</h2>
 </section><section class="slide level2"><div id="thm-discrete-point-masses" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (A discrete distribution is a weighted sum of point masses)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-discrete-rv">discrete random variable</a> with <a href="./random-variables.html#def-pmf">PMF</a> <span class="math inline">\(\mathbb{f}_{X}\)</span>. Then for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> <span class="math inline">\(A\)</span> for which <span class="math inline">\({\mathopen{}\left\{X\in A\right\}\mathclose{}}\)</span> is an <a href="./probability-basics.html#def-event">event</a>:</p>
 <p><span id="eq-discrete-point-masses"><span class="math display">\[
@@ -576,6 +581,147 @@ Figure&nbsp;3: The three point masses that make up the distribution of the numbe
 \tag{8}\]</span></span></p>
 <p>The first step is <a href="#/thm-discrete-point-masses" class="quarto-xref">Theorem&nbsp;2</a>, and the second uses <span class="math inline">\(0 \notin A\)</span>, <span class="math inline">\(1 \in A\)</span>, and <span class="math inline">\(2 \in A\)</span>. The total agrees with <a href="./random-variables.html#exm-distribution">counting the outcomes with at least one head</a>.</p>
 </div>
+</section><section class="slide level2"><div id="exm-discrete-point-masses-auto" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (The number of cylinders as five point masses)</strong></span> Pick one of the models of the Auto data from the <a href="probability-basics.html#exm-random-experiment">car model</a> example <a href="probability-basics.html#def-random-choice">at random</a>, and let <span class="math inline">\(X\)</span> be its number of cylinders. The <a href="random-variables.html#def-pmf">PMF</a> of <span class="math inline">\(X\)</span> gives each number of cylinders its share of the models. The code computes these shares:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">Python</a></li>
+<li><a href="#tabset-1-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb4-2"><a aria-label="2"></a></span>
+<span id="cb4-3"><a aria-label="3"></a>auto <span class="op">=</span> pd.read_csv(<span class="st">"data/auto.csv"</span>)</span>
+<span id="cb4-4"><a aria-label="4"></a>counts <span class="op">=</span> auto[<span class="st">"cylinders"</span>].value_counts()</span>
+<span id="cb4-5"><a aria-label="5"></a>weights <span class="op">=</span> counts.sort_index() <span class="op">/</span> <span class="bu">len</span>(auto)</span>
+<span id="cb4-6"><a aria-label="6"></a><span class="bu">print</span>(weights.<span class="bu">round</span>(<span class="dv">3</span>).to_string())</span>
+<span id="cb4-7"><a aria-label="7"></a><span class="co">#&gt; cylinders</span></span>
+<span id="cb4-8"><a aria-label="8"></a><span class="co">#&gt; 3    0.010</span></span>
+<span id="cb4-9"><a aria-label="9"></a><span class="co">#&gt; 4    0.508</span></span>
+<span id="cb4-10"><a aria-label="10"></a><span class="co">#&gt; 5    0.008</span></span>
+<span id="cb4-11"><a aria-label="11"></a><span class="co">#&gt; 6    0.212</span></span>
+<span id="cb4-12"><a aria-label="12"></a><span class="co">#&gt; 8    0.263</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>auto <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/auto.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-2"><a aria-label="2"></a>weights <span class="ot">&lt;-</span> auto <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">count</span>(cylinders) <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">weight =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n))</span>
+<span id="cb5-5"><a aria-label="5"></a>weights</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["cylinders"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]},{"label":["weight"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"3","2":"4","3":"0.010204082"},{"1":"4","2":"199","3":"0.507653061"},{"1":"5","2":"3","3":"0.007653061"},{"1":"6","2":"83","3":"0.211734694"},{"1":"8","2":"103","3":"0.262755102"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>So the <a href="random-variables.html#def-distribution">distribution</a> of <span class="math inline">\(X\)</span> is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum" class="cross-site-xref">weighted sum</a> of the <a href="#/def-point-mass">point masses</a> at <span class="math inline">\(3\)</span>, <span class="math inline">\(4\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(6\)</span>, and <span class="math inline">\(8\)</span>, with these shares as the weights (<a href="#/fig-discrete-point-masses-auto" class="quarto-xref">Figure&nbsp;4</a>).</p>
+<p>Let <span class="math inline">\(A= {\mathopen{}\left\{6, 7, 8\right\}\mathclose{}}\)</span>, so that <span class="math inline">\(X\in A\)</span> when the model has six to eight cylinders. In <a href="#/eq-discrete-point-masses" class="quarto-xref">Equation&nbsp;6</a>, only the point masses at <span class="math inline">\(6\)</span> and <span class="math inline">\(8\)</span> have an <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function" class="cross-site-xref">indicator</a> of <span class="math inline">\(1\)</span>:</p>
+<p><span id="eq-discrete-point-masses-auto"><span class="math display">\[
+\begin{aligned}
+\Pr(X\in A)
+&amp;= \mathbb{f}_{X}(6) + \mathbb{f}_{X}(8)
+&amp;&amp; \text{(keep)} \\
+&amp;= \tfrac{83}{392} + \tfrac{103}{392}
+&amp;&amp; \text{(insert)} \\
+&amp;= \tfrac{186}{392}
+&amp;&amp; \text{(add)} \\
+&amp;\approx 0.47
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{9}\]</span></span></p>
+<p>The number <span class="math inline">\(7\)</span> is in <span class="math inline">\(A\)</span> too, but no model has seven cylinders, so it adds no <a href="probability-basics.html#def-probability">probability</a>.</p>
+<details class="code-fold"><summary>Code: plot the weights of the point masses</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb6-2"><a aria-label="2"></a></span>
+<span id="cb6-3"><a aria-label="3"></a>in_set <span class="op">=</span> weights[weights.index <span class="op">&gt;=</span> <span class="dv">6</span>]</span>
+<span id="cb6-4"><a aria-label="4"></a>not_in_set <span class="op">=</span> weights[weights.index <span class="op">&lt;</span> <span class="dv">6</span>]</span>
+<span id="cb6-5"><a aria-label="5"></a>groups <span class="op">=</span> [</span>
+<span id="cb6-6"><a aria-label="6"></a>    (<span class="st">"no"</span>, not_in_set, <span class="st">"#0072B2"</span>),</span>
+<span id="cb6-7"><a aria-label="7"></a>    (<span class="st">"yes"</span>, in_set, <span class="st">"#D55E00"</span>),</span>
+<span id="cb6-8"><a aria-label="8"></a>]</span>
+<span id="cb6-9"><a aria-label="9"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">3.6</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb6-10"><a aria-label="10"></a><span class="cf">for</span> name, group, color <span class="kw">in</span> groups:</span>
+<span id="cb6-11"><a aria-label="11"></a>    lines <span class="op">=</span> ax.vlines(group.index, <span class="dv">0</span>, group, color<span class="op">=</span>color)</span>
+<span id="cb6-12"><a aria-label="12"></a>    dots <span class="op">=</span> ax.plot(group.index, group, <span class="st">"o"</span>, color<span class="op">=</span>color, label<span class="op">=</span>name)</span>
+<span id="cb6-13"><a aria-label="13"></a>label <span class="op">=</span> ax.set_xlabel(<span class="st">"number of cylinders"</span>)</span>
+<span id="cb6-14"><a aria-label="14"></a>label <span class="op">=</span> ax.set_ylabel(<span class="st">"weight"</span>)</span>
+<span id="cb6-15"><a aria-label="15"></a>legend <span class="op">=</span> fig.legend(title<span class="op">=</span><span class="st">"in A"</span>, loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncols<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb6-16"><a aria-label="16"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>Code: plot the weights of the point masses</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>count_label <span class="ot">&lt;-</span> <span class="st">"number of cylinders"</span></span>
+<span id="cb7-2"><a aria-label="2"></a>weight_label <span class="ot">&lt;-</span> <span class="st">"weight"</span></span>
+<span id="cb7-3"><a aria-label="3"></a>set_label <span class="ot">&lt;-</span> <span class="st">"in A"</span></span>
+<span id="cb7-4"><a aria-label="4"></a>set_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb7-5"><a aria-label="5"></a>  <span class="at">no =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb7-6"><a aria-label="6"></a>  <span class="at">yes =</span> <span class="st">"#D55E00"</span></span>
+<span id="cb7-7"><a aria-label="7"></a>)</span>
+<span id="cb7-8"><a aria-label="8"></a></span>
+<span id="cb7-9"><a aria-label="9"></a>weights <span class="sc">|&gt;</span></span>
+<span id="cb7-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-11"><a aria-label="11"></a>    <span class="at">in_set =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(cylinders <span class="sc">&gt;=</span> <span class="dv">6</span>, <span class="st">"yes"</span>, <span class="st">"no"</span>)</span>
+<span id="cb7-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb7-15"><a aria-label="15"></a>    <span class="at">x =</span> cylinders,</span>
+<span id="cb7-16"><a aria-label="16"></a>    <span class="at">y =</span> weight,</span>
+<span id="cb7-17"><a aria-label="17"></a>    <span class="at">color =</span> in_set</span>
+<span id="cb7-18"><a aria-label="18"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">yend =</span> <span class="dv">0</span>)) <span class="sc">+</span></span>
+<span id="cb7-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb7-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(</span>
+<span id="cb7-22"><a aria-label="22"></a>    <span class="at">name =</span> set_label,</span>
+<span id="cb7-23"><a aria-label="23"></a>    <span class="at">values =</span> set_colors</span>
+<span id="cb7-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">xlab</span>(count_label) <span class="sc">+</span></span>
+<span id="cb7-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(weight_label) <span class="sc">+</span></span>
+<span id="cb7-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb7-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-discrete-point-masses-auto" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-discrete-point-masses-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The weights of the five <a href="#/def-point-mass">point masses</a> in the <a href="random-variables.html#def-distribution">distribution</a> of the number of cylinders. The <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> <span class="math inline">\(A\)</span> is <span class="math inline">\({\mathopen{}\left\{6, 7, 8\right\}\mathclose{}}\)</span>.
+</figcaption><div aria-describedby="fig-discrete-point-masses-auto-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">Python</a></li>
+<li><a href="#tabset-2-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="point-masses_files/figure-html/discrete-point-masses-auto-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The weights of the five point masses in the distribution of the number of cylinders. The set A is {\mathopen{}\left\{6, 7, 8\right\}\mathclose{}}."><img data-src="point-masses_files/figure-html/discrete-point-masses-auto-py-1.png" alt="Five vertical lines with a dot on top, one for each number of cylinders. Their heights are 0.01 at 3, 0.51 at 4, 0.01 at 5, 0.21 at 6, and 0.26 at 8. The lines at 6 and 8 are orange, for the numbers in the set A, and the others are blue. There is no line at 7." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="point-masses_files/figure-html/discrete-point-masses-auto-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4: The weights of the five point masses in the distribution of the number of cylinders. The set A is {\mathopen{}\left\{6, 7, 8\right\}\mathclose{}}."><img data-src="point-masses_files/figure-html/discrete-point-masses-auto-r-3.png" alt="Five vertical lines with a dot on top, one for each number of cylinders. Their heights are 0.01 at 3, 0.51 at 4, 0.01 at 5, 0.21 at 6, and 0.26 at 8. The lines at 6 and 8 are orange, for the numbers in the set A, and the others are blue. There is no line at 7." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="sec-point-mass-integrals" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Densities and integrals at a point mass</h2>
 </section><section class="slide level2"><div id="rem-point-mass-singularity" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (A point mass is a singularity, like the center of a black hole). </span>In the standard model of a black hole that does not rotate, all of its mass sits at a single point, the singularity. <!-- check-term-links: allow: a location in physical space --> A positive mass in a region of zero volume can be thought of as having infinite <a href="https://en.wikipedia.org/wiki/Density">density</a> <span class="citation" data-cites="wikipedia_gravitational_singularity"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 <p>A <a href="#/def-point-mass">point mass</a> does the same with <a href="./probability-basics.html#def-probability">probability</a>. It puts a probability of <span class="math inline">\(1\)</span> on a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> of length <span class="math inline">\(0\)</span>. The narrowing <a href="./random-variables.html#def-pdf">densities</a> in <a href="#/exm-narrowing-uniform" class="quarto-xref">Example&nbsp;2</a> show the density growing past every limit as their probability closes in on one value. <!-- check-term-links: allow: limit in the everyday sense --> By <a href="#/thm-discrete-point-masses" class="quarto-xref">Theorem&nbsp;2</a>, a <a href="./random-variables.html#def-discrete-rv">discrete distribution</a> has one such singularity at each value of positive probability.</p>
