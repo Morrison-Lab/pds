@@ -30,7 +30,7 @@ $$
 **Erroneously applying the [product measure](@mds:def-product-measure):**
 
 Note that Fubini--Tonelli's own [conditions](@mcs:def-predicate) still hold here ($h(x,y) = xy$
-is nonnegative and [integrable](@mds:def-integrable)), so the error is not a failure of
+is nonnegative and [integrable](@mds:def-absolutely-integrable)), so the error is not a failure of
 [Fubini--Tonelli](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) itself.
 Rather, the error is using the *wrong [measure](@mds:def-measure)*: the [joint distribution](#def-joint-distribution)
 of $(X, X)$ is concentrated on the diagonal
@@ -39,7 +39,7 @@ which has [Lebesgue measure](@mds:def-lebesgue-measure) zero in $\reals^2$.
 A joint density would give the diagonal a [probability](#def-probability) of $0$,
 but the diagonal has probability $1$ here.
 The [random vector](#def-random-vector) $(X, X)$ therefore has **no joint density
-$f_{X,Y}$ on $[0, 1]^2$**, which @cor-fubini-joint requires.
+$f_{X,Y}$ on $[0, 1]^2$**, although @cor-fubini-joint requires one.
 
 The following calculation is what someone would *erroneously* write
 if they assumed [independence](#def-indpt) and used $f_X(x)\,f_Y(y)$ as a "joint density"
@@ -55,7 +55,8 @@ f_X &= f_Y \\
 $$
 
 but the *product* $f_X(x)\,f_Y(y) = 1$ on $[0, 1]^2$
-is the density of an *independent* [pair](@mcs:def-ordered-pair), not of $(X, X)$, as @fig-fubini-prob-fail shows:
+is the density of an *independent* [pair](@mcs:def-ordered-pair), not of $(X, X)$, as @fig-fubini-prob-fail shows.
+Integrating $xy$ against that product gives:
 
 $$
 \ba
