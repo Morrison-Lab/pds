@@ -23,8 +23,8 @@ Some key results are listed here, organized by topic:
 
 - [Notation](notation.qmd)
 - [Probability basics](probability-basics.qmd):
-  sample spaces and events, probability axioms, conditional probability,
-  and Bayes' theorem
+  [sample spaces](#def-sample-space) and [events](#def-event), probability [axioms](@mcs:def-axiom), [conditional probability](#def-conditional-prob),
+  and Bayes' [theorem](@mcs:def-theorem)
 - [Random variables](random-variables.qmd):
   [probability mass functions](random-variables.qmd#def-pmf),
   [probability density functions](random-variables.qmd#def-pdf),
@@ -45,7 +45,7 @@ Some key results are listed here, organized by topic:
   [survival](survival-hazard.qmd#def-surv-fn), [hazard](survival-hazard.qmd#def-hazard),
   and [cumulative hazard functions](survival-hazard.qmd#def-cuhaz)
 - [Independence](independence.qmd):
-  independence, conditional independence, and (conditionally) IID random variables
+  independence, [conditional independence](#def-cind), and (conditionally) [IID](#def-iid) random variables
 - [Markov chains](markov-chains.qmd): <!-- check-title-references: allow: this list names pages -->
   the [definition](#def-markov-chain), the [transition matrix](#def-transition-matrix),
   and [stationary distributions](#def-stationary-distribution)

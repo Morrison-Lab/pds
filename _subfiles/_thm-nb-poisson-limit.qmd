@@ -52,9 +52,9 @@ $$
 \ea
 $$
 
-so, since the exponential function is continuous,
+so, since the [exponential function](@mds:def-exponential-function) is [continuous](@mds:def-continuous),
 $\paren{1 + \mean/\overdisp}^{-\overdisp} \rightarrow \expf{-\mean}$.
-Each of the three factors has a limit, so their product does too:
+Each of the three factors has a [limit](@mds:def-limit), so their product does too:
 
 $$
 \ba
@@ -66,6 +66,6 @@ $$
 \ea
 $$
 
-which is the $\Pois(\mean)$ PMF.
+which is the $\Pois(\mean)$ [PMF](#def-pmf).
 
 :::

@@ -110,7 +110,7 @@ stopifnot(
   @fig-mixture-mpg compares the mixture with the data.
   The component for 8 cylinders makes the peak near 16 mpg,
   and the component for 4 cylinders makes the long right side.
-- **Responsibilities.**
+- **[Responsibilities](#def-responsibility).**
   Suppose that a model gets 20 mpg.
   [The probability of each number of cylinders is that component's responsibility](#thm-mixture-posterior).
   The largest [responsibility](#def-responsibility) is `{r} round(model_percent["6"])`%,

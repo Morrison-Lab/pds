@@ -15,6 +15,6 @@ $$
 $$
 
 where $\gammafn$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function),
-which satisfies $\gammafn(x) = (x-1)!$ for positive integers $x$.
+which satisfies $\gammafn(x) = (x-1)!$ for [positive integers](@mcs:def-positive-integer) $x$.
 
 :::

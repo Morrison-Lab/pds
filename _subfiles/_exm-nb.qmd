@@ -10,6 +10,6 @@ $$
 \end{aligned}
 $$
 
-three times the variance of a $\Pois(4)$ count with the same mean.
+three times the [variance](#def-variance) of a $\Pois(4)$ count with the same mean.
 
 :::
