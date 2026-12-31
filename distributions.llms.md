@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 03:32:30 (PST)
+Last modified: 2026-12-31 04:07:29 (PST)
 
 > **NOTE:**
 >
@@ -1181,21 +1181,79 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 10 (Mixture density)** Let ${\mathbb{p}_1}, \ldots, {\mathbb{p}_K}$ be densities on $\mathbb{R}$, and let $w_1, \ldots, w_K$ be numbers with:
+> **Definition 10 (Mixture density)** Let ${\mathbb{p}_1}, \ldots, {\mathbb{p}_K}$ be [densities](random-variables.llms.md#def-pdf) on $\mathbb{R}$, and let $w_1, \ldots, w_K$ be numbers with:
 >
 > - $w_c \ge 0$ for every $c$, and
 > - $\sum_{c=1}^{K} w_c = 1$.
 >
-> The **mixture** of ${\mathbb{p}_1}, \ldots, {\mathbb{p}_K}$ with **mixing weights** $w_1, \ldots, w_K$ is the function [\[8\]](#ref-wikipedia_mixture_distribution):
+> The **mixture** of ${\mathbb{p}_1}, \ldots, {\mathbb{p}_K}$ that uses the numbers $w_1, \ldots, w_K$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [\[8\]](#ref-wikipedia_mixture_distribution):
 >
-> $${\mathbb{p}_{\text{mix}}}(x) \stackrel{\text{def}}{=}\sum_{c=1}^{K} w_c \, {\mathbb{p}_c}(x), \quad x \in \mathbb{R}$$
+> $${\mathbb{p}_{\text{mix}}}(x) \stackrel{\text{def}}{=}\sum_{c=1}^{K} w_c \, {\mathbb{p}_c}(x), \quad x \in \mathbb{R}.
+> \tag{14}$$
 
 > **NOTE:**
 >
 > **Definition 11 (Mixture component)** The **components** of a [mixture](#def-mixture) ${\mathbb{p}_{\text{mix}}}$ are the [densities](random-variables.llms.md#def-pdf) that it combines:
 >
 > $$\text{components of } {\mathbb{p}_{\text{mix}}} \stackrel{\text{def}}{=}{\mathopen{}\left\{{\mathbb{p}_1}, \ldots, {\mathbb{p}_K}\right\}\mathclose{}}.
-> \tag{14}$$
+> \tag{15}$$
+
+> **NOTE:**
+>
+> **Definition 12 (Mixing weights)** The **mixing weights** of a [mixture](#def-mixture) ${\mathbb{p}_{\text{mix}}}$ are the numbers that multiply its [components](#def-mixture-component):
+>
+> $$\text{mixing weights of } {\mathbb{p}_{\text{mix}}} \stackrel{\text{def}}{=}\mathopen{}\left(w_1, \ldots, w_K\right)\mathclose{}.
+> \tag{16}$$
+
+> **NOTE:**
+>
+> **Example 18 (The components and the mixing weights of a mixture of two uniform densities)** Let ${\mathbb{p}_1}$ be the [uniform density](random-variables.llms.md#def-uniform) on $\mathopen{}\left[0, 1\right]\mathclose{}$, and let ${\mathbb{p}_2}$ be the uniform density on $\mathopen{}\left[0, 2\right]\mathclose{}$. Consider the [mixture](#def-mixture)
+>
+> $${\mathbb{p}_{\text{mix}}}(x) = \tfrac{1}{4} {\mathbb{p}_1}(x) + \tfrac{3}{4} {\mathbb{p}_2}(x).
+> \tag{17}$$
+>
+> Its [components](#def-mixture-component) are ${\mathbb{p}_1}$ and ${\mathbb{p}_2}$, and its [mixing weights](#def-mixing-weights) are $w_1 = 1/4$ and $w_2 = 3/4$. The value of the mixture at $x = 1/2$ is:
+>
+> $$\begin{aligned}
+> {\mathbb{p}_{\text{mix}}}\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}
+> &= \tfrac{1}{4} {\mathbb{p}_1}\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{} + \tfrac{3}{4} {\mathbb{p}_2}\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}
+> && \text{(}\href{#eq-exm-mixing-weights}{\text{Equation~17}}\text{)}
+> \\&= \tfrac{1}{4} \cdot 1 + \tfrac{3}{4} \cdot\tfrac{1}{2}
+> && \text{(uniform densities)}
+> \\&= \tfrac{5}{8}
+> && \text{(add)}
+> \end{aligned}
+> \tag{18}$$
+>
+> [Figure 5](#fig-mixing-weights) stacks the two weighted components. The area of each part is its mixing weight.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > parts <- tibble::tribble(
+> >   ~Component, ~`Value (x)`, ~Density, ~width, ~height,
+> >   "First, weight 1/4", 0.5, 1 / 2, 1, 1 / 4,
+> >   "Second, weight 3/4", 1, 3 / 16, 2, 3 / 8
+> > )
+> > component_colors <- c("#D55E00", "#0072B2")
+> > parts |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `Value (x)`,
+> >     y = Density,
+> >     width = width,
+> >     height = height,
+> >     fill = Component
+> >   ) +
+> >   ggplot2::geom_tile() +
+> >   ggplot2::scale_fill_manual(values = component_colors)
+> > ```
+> >
+> > [![A wide low block of height three eighths from 0 to 2, with a narrow block of height one quarter on top of it from 0 to 1.](distributions_files/figure-html/mixing-weights-plot-1.png)](distributions_files/figure-html/mixing-weights-plot-1.png "Figure 5: The mixture density is the top edge of the stack.")
+> >
+> > Figure 5: The [mixture density](#def-mixture) is the top edge of the stack.
 
 > **NOTE:**
 >
@@ -1266,7 +1324,7 @@ print(plot2)
 > &= \sum_{c=1}^{K} w_c \, \mu_c
 > && \text{(definition of } \mu_c \text{)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{19}$$
 >
 > The first step is the [expectation of a continuous random variable](expectation.llms.md#cor-expectation-continuous).
 
@@ -1278,7 +1336,7 @@ print(plot2)
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 16](#thm-mixture-two-stage), ${\mathbb{p}_{\text{mix}}}$ is a density of $X$. By the [definition of the conditional PMF](conditional-expectation.llms.md#def-cond-mixed) (the case $X$ continuous, $C$ discrete):
+> *Proof*. By [Theorem 16](#thm-mixture-two-stage), ${\mathbb{p}_{\text{mix}}}$ is a density of $X$. By the [definition of the conditional PMF](conditional-expectation.llms.md#def-cond-mixed-pmf) (the case $X$ continuous, $C$ discrete):
 >
 > $$\begin{aligned}
 > \mathbb{P}(C = c \mid X = x)
@@ -1294,14 +1352,14 @@ print(plot2)
 
 > **NOTE:**
 >
-> **Definition 12 (Responsibility of a mixture component)** In the setting of [Theorem 18](#thm-mixture-posterior), the **responsibility** of component $c$ for $x$, a name from machine learning, is the [conditional probability mass](conditional-expectation.llms.md#def-cond-mixed) of that component given $x$:
+> **Definition 13 (Responsibility of a mixture component)** In the setting of [Theorem 18](#thm-mixture-posterior), the **responsibility** of component $c$ for $x$, a name from machine learning, is the [conditional probability mass](conditional-expectation.llms.md#def-cond-mixed-pmf) of that component given $x$:
 >
 > $$\text{responsibility of } c \text{ for } x \stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(C = c \mid X = x\right)\mathclose{}}.
-> \tag{16}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
-> **Example 18 (A two-component normal mixture)** Let ${\mathbb{p}_1}$ be the ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$ density and ${\mathbb{p}_2}$ the ${\operatorname{N}\mathopen{}\left(6, 1\right)\mathclose{}}$ density, with mixing weights $w_1 = 0.3$ and $w_2 = 0.7$, and let $X$ have density ${\mathbb{p}_{\text{mix}}} = 0.3\,{\mathbb{p}_1} + 0.7\,{\mathbb{p}_2}$. [Figure 5](#fig-mixture-gaussian) plots ${\mathbb{p}_{\text{mix}}}$.
+> **Example 19 (A two-component normal mixture)** Let ${\mathbb{p}_1}$ be the ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$ density and ${\mathbb{p}_2}$ the ${\operatorname{N}\mathopen{}\left(6, 1\right)\mathclose{}}$ density, with mixing weights $w_1 = 0.3$ and $w_2 = 0.7$, and let $X$ have density ${\mathbb{p}_{\text{mix}}} = 0.3\,{\mathbb{p}_1} + 0.7\,{\mathbb{p}_2}$. [Figure 6](#fig-mixture-gaussian) plots ${\mathbb{p}_{\text{mix}}}$.
 >
 > Show code
 >
@@ -1318,9 +1376,9 @@ print(plot2)
 >
 > > **NOTE:**
 > >
-> > [![A curve over x from minus 3 to 9 with two bell-shaped peaks, a lower one at 0 and a taller one at 6, and a trough near zero density around 3. A dashed vertical line at 4.2 marks the mean, on the left slope of the taller peak, where the density is low.](distributions_files/figure-html/fig-mixture-gaussian-1.png)](distributions_files/figure-html/fig-mixture-gaussian-1.png "Figure 5: Density of the two-component normal mixture with weights 0.3 on N(0, 1) and 0.7 on N(6, 1); the dashed line marks the mean, 4.2")
+> > [![A curve over x from minus 3 to 9 with two bell-shaped peaks, a lower one at 0 and a taller one at 6, and a trough near zero density around 3. A dashed vertical line at 4.2 marks the mean, on the left slope of the taller peak, where the density is low.](distributions_files/figure-html/fig-mixture-gaussian-1.png)](distributions_files/figure-html/fig-mixture-gaussian-1.png "Figure 6: Density of the two-component normal mixture with weights 0.3 on N(0, 1) and 0.7 on N(6, 1); the dashed line marks the mean, 4.2")
 > >
-> > Figure 5: Density of the two-component normal mixture with weights 0.3 on N(0, 1) and 0.7 on N(6, 1); the dashed line marks the mean, 4.2
+> > Figure 6: Density of the two-component normal mixture with weights 0.3 on N(0, 1) and 0.7 on N(6, 1); the dashed line marks the mean, 4.2
 >
 > - **Mean.** By [Theorem 17](#thm-mixture-mean) and the [normal means](random-variables.llms.md#thm-normal-moments),
 >
@@ -1340,17 +1398,17 @@ print(plot2)
 >   &= 0.7,
 >   \end{aligned}$$
 >
->   the prior [weight](#def-mixture): an [observed value](random-variables.llms.md#def-realization) equally far from both [components](#def-mixture-component) carries no information about which component it came from. At $x = 4.2$, the same formula gives $\mathbb{P}(C = 2 \mid X = 4.2) \approx 0.9997$.
+>   the prior [weight](#def-mixing-weights): an [observed value](random-variables.llms.md#def-realization) equally far from both [components](#def-mixture-component) carries no information about which component it came from. At $x = 4.2$, the same formula gives $\mathbb{P}(C = 2 \mid X = 4.2) \approx 0.9997$.
 
 > **NOTE:**
 >
-> *Remark*. [Example 18](#exm-mixture-gaussian) shows that the mean of a mixture can fall where an [observed value](random-variables.llms.md#def-realization) is unlikely to land, so a single normal distribution fitted to such data would describe them poorly.
+> *Remark*. [Example 19](#exm-mixture-gaussian) shows that the mean of a mixture can fall where an [observed value](random-variables.llms.md#def-realization) is unlikely to land, so a single normal distribution fitted to such data would describe them poorly.
 
 > **NOTE:**
 >
-> **Example 19 (The fuel economy of cars as a mixture)** Pick one of the models with 4, 6, or 8 cylinders in the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example [at random](probability-basics.llms.md#def-random-choice). Let $C$ be its number of cylinders, and let $X$ be its fuel economy in miles per gallon (mpg). Model $X$ as a [mixture](#def-mixture) with one [component](#def-mixture-component) for each number of cylinders:
+> **Example 20 (The fuel economy of cars as a mixture)** Pick one of the models with 4, 6, or 8 cylinders in the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example [at random](probability-basics.llms.md#def-random-choice). Let $C$ be its number of cylinders, and let $X$ be its fuel economy in miles per gallon (mpg). Model $X$ as a [mixture](#def-mixture) with one [component](#def-mixture-component) for each number of cylinders:
 >
-> - The [mixing weight](#def-mixture) $w_c$ is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the models that have $c$ cylinders.
+> - The [mixing weight](#def-mixing-weights) $w_c$ is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the models that have $c$ cylinders.
 > - The component [density](random-variables.llms.md#def-pdf) ${\mathbb{p}_c}$ is [Gaussian](random-variables.llms.md#def-normal), with the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) and the [standard deviation](variance-covariance.llms.md#def-sd) of the fuel economy of the models that have $c$ cylinders.
 >
 > ## Python
@@ -1431,7 +1489,7 @@ print(plot2)
 > ```
 >
 > - **Mean.** ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is the weighted average of the component means. Here ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is 23.45 mpg. The mixture therefore has the same mean as the data: the mean fuel economy of the 385 models.
-> - **Density.** [Figure 6](#fig-mixture-mpg) compares the mixture with the data. The component for 8 cylinders makes the peak near 16 mpg, and the component for 4 cylinders makes the long right side.
+> - **Density.** [Figure 7](#fig-mixture-mpg) compares the mixture with the data. The component for 8 cylinders makes the peak near 16 mpg, and the component for 4 cylinders makes the long right side.
 > - **Responsibilities.** Suppose that a model gets 20 mpg. [The probability of each number of cylinders is that component’s responsibility](#thm-mixture-posterior). The largest [responsibility](#def-responsibility) is 57%, for 6 cylinders. Among the 45 models that get between 19 and 21 mpg, 64% have 6 cylinders.
 >
 > Each bin of the histogram is 2.5 mpg wide, because then a bin holds about 24 models on [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean), enough for its height to be compared with a curve.
@@ -1523,17 +1581,17 @@ print(plot2)
 > >
 > > ## Python
 > >
-> > [![Histogram of fuel economy from 7.5 to 47.5 mpg with four curves. The solid black curve, the mixture, peaks near 16 mpg and falls slowly to the right. Below it are the three weighted components: a narrow one for 8 cylinders with its peak at 15, a low one for 6 cylinders with its peak at 20, and a wide one for 4 cylinders with its peak at 29.](distributions_files/figure-html/mixture-mpg-py-1.png)](distributions_files/figure-html/mixture-mpg-py-1.png "Figure 6: The fuel economy of the models with 4, 6, or 8 cylinders, with the mixture density and its three weighted components.")
+> > [![Histogram of fuel economy from 7.5 to 47.5 mpg with four curves. The solid black curve, the mixture, peaks near 16 mpg and falls slowly to the right. Below it are the three weighted components: a narrow one for 8 cylinders with its peak at 15, a low one for 6 cylinders with its peak at 20, and a wide one for 4 cylinders with its peak at 29.](distributions_files/figure-html/mixture-mpg-py-1.png)](distributions_files/figure-html/mixture-mpg-py-1.png "Figure 7: The fuel economy of the models with 4, 6, or 8 cylinders, with the mixture density and its three weighted components.")
 > >
 > > ## R
 > >
-> > [![Histogram of fuel economy from 7.5 to 47.5 mpg with four curves. The solid black curve, the mixture, peaks near 16 mpg and falls slowly to the right. Below it are the three weighted components: a narrow one for 8 cylinders with its peak at 15, a low one for 6 cylinders with its peak at 20, and a wide one for 4 cylinders with its peak at 29.](distributions_files/figure-html/mixture-mpg-r-3.png)](distributions_files/figure-html/mixture-mpg-r-3.png "Figure 6: The fuel economy of the models with 4, 6, or 8 cylinders, with the mixture density and its three weighted components.")
+> > [![Histogram of fuel economy from 7.5 to 47.5 mpg with four curves. The solid black curve, the mixture, peaks near 16 mpg and falls slowly to the right. Below it are the three weighted components: a narrow one for 8 cylinders with its peak at 15, a low one for 6 cylinders with its peak at 20, and a wide one for 4 cylinders with its peak at 29.](distributions_files/figure-html/mixture-mpg-r-3.png)](distributions_files/figure-html/mixture-mpg-r-3.png "Figure 7: The fuel economy of the models with 4, 6, or 8 cylinders, with the mixture density and its three weighted components.")
 > >
-> > Figure 6: The fuel economy of the models with 4, 6, or 8 cylinders, with the [mixture density](#def-mixture) and its three weighted [components](#def-mixture-component).
+> > Figure 7: The fuel economy of the models with 4, 6, or 8 cylinders, with the [mixture density](#def-mixture) and its three weighted [components](#def-mixture-component).
 
 > **NOTE:**
 >
-> **Example 20 (The negative binomial as a continuous mixture)** The [negative binomial distribution](#def-nb) is a mixture of Poisson distributions with a continuum of components, one for each mean ${\lambda}> 0$: its PMF is $\mathbb{P}(Y = y) = \int_0^\infty g({\lambda})\,\frac{{\lambda}^y e^{-{\lambda}}}{y!}\,d{\lambda}$, where the gamma density $g$ plays the role of the mixing weights and the integral replaces the sum in [Definition 10](#def-mixture) (see the proof of [Theorem 11](#thm-nb)).
+> **Example 21 (The negative binomial as a continuous mixture)** The [negative binomial distribution](#def-nb) is a mixture of Poisson distributions with a continuum of components, one for each mean ${\lambda}> 0$: its PMF is $\mathbb{P}(Y = y) = \int_0^\infty g({\lambda})\,\frac{{\lambda}^y e^{-{\lambda}}}{y!}\,d{\lambda}$, where the gamma density $g$ plays the role of the mixing weights and the integral replaces the sum in [Definition 10](#def-mixture) (see the proof of [Theorem 11](#thm-nb)).
 
 > **NOTE:**
 >
@@ -1643,7 +1701,8 @@ The value of `dbinom(2, size = 3, prob = 1 / 2)` is $3/8 = 0.375$, which matches
 - [Definition 9 (Weibull distribution)](#def-weibull)
 - [Definition 10 (Mixture density)](#def-mixture)
 - [Definition 11 (Mixture component)](#def-mixture-component)
-- [Definition 12 (Responsibility of a mixture component)](#def-responsibility)
+- [Definition 12 (Mixing weights)](#def-mixing-weights)
+- [Definition 13 (Responsibility of a mixture component)](#def-responsibility)
 
 # References
 
