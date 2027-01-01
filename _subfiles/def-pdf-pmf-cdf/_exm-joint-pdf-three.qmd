@@ -3,7 +3,8 @@
 <!-- check-literal-math-letters: ignore-file: the X_i are three random numbers, the x_i are their values, and b is a bound -->
 
 Let $X_1$, $X_2$, and $X_3$ be [random](#def-random) numbers between 0 and 1,
-where $X_1$ is never larger than $X_2$, and $X_2$ is never larger than $X_3$.
+where $X_1$ is never larger than $X_2$,
+and $X_2$ is never larger than $X_3$.
 Let their [joint density](#def-joint-pdf) be:
 
 $$
