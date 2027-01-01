@@ -3,6 +3,6 @@ The [event rate](#def-event-rate) is a [transformation](@mcs:def-function) of th
 it removes the [exposure magnitude](#def-exposure) from the mean,
 so counts observed over different exposures can be compared on one scale.
 Regression models for counts use the same decomposition,
-with the [rate](@mds:def-rate) depending on [covariates](#def-input) and the exposure magnitude known
+with the [rate](#def-event-rate) depending on [covariates](#def-input) and the exposure magnitude known
 (see [rme's count-regression chapter](https://morrison-lab.github.io/rme/chapters/count-regression.html)).
 :::
