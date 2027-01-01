@@ -1,11 +1,13 @@
 :::{#exm-jointly-distributed}
 #### The first flip and the total
+<!-- no-figure: the example finds one probability from four equally likely outcomes; there is no data to plot -->
 
 In @exm-random-variable,
 let $X_1$ indicate heads on the first flip (as in @exm-bernoulli-pmf),
 and let $X$ be the total number of heads.
 Both are [functions](@mcs:def-function) on the same [sample space](#def-sample-space), $\set{HH, HT, TH, TT}$,
-so they are [jointly distributed](#def-jointly-distributed), and, for example:
+so they are [jointly distributed](#def-jointly-distributed).
+For example:
 
 $$
 \begin{aligned}

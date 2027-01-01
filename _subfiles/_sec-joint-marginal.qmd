@@ -1,10 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: X and Y are any two discrete random variables, and x and y are their values -->
 For a [discrete random variable](#def-discrete-rv) $X$ taking values in $\mathbb{X}$,
 a **[probability mass function](#def-pmf)** (PMF) $\P(x) : \mathbb{X} \to [0, 1]$ gives the [probability](#def-probability) that $X$ takes the value $x$:
 
 $$\sum_{x \in \mathbb{X}} \P(x) = 1$$
 
-The **support** of the [distribution](#def-distribution) is the [subset of](@mcs:def-subset) values where the probability is [strictly](@mds:def-strict-inequality) positive: $\{x \in \mathbb{X} : \P(x) > 0\}$.
-When $\mathbb{X}$ is [finite](@mcs:def-finite-set), $\P(x)$ can be written as a probability vector.
+The **[support](@mds:def-support)** of the [distribution](#def-distribution) is the [subset of](@mcs:def-subset) values
+where the probability is [strictly](@mds:def-strict-inequality) positive: $\{x \in \mathbb{X} : \P(x) > 0\}$.
+When $\mathbb{X}$ is [finite](@mcs:def-finite-set),
+$\P(x)$ can be written as a [vector](@lads:def-real-coordinate-space) of probabilities.
 
 {{< slidebreak >}}
 

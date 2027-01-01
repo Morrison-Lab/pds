@@ -14,8 +14,7 @@ and $Y$ is the level of response to treatment (small, moderate, or large).
 #| file: pds/_subfiles/def-cond-expectation/_vaccine-tab.R
 ```
 
-Choose one of the $n = `r n_vaccine`$ trial participants [at random](#def-random-choice)
-(a [random choice](#def-random-choice)),
+Choose one of the $n = `r n_vaccine`$ trial participants [at random](#def-random-choice),
 and let $(X, Y)$ be that participant's treatment and response.
 The [joint PMF](#def-joint-pmf) of $(X, Y)$ is then the table of frequencies divided by the total
 $n$ trial participants.
