@@ -43,7 +43,7 @@ Then $dx = s \, dt$:
 
 $$
 \ba
-\int_0^s x^{\shape - 1} (s - x)^{\shapeb - 1} \, dx
+&\int_0^s x^{\shape - 1} (s - x)^{\shapeb - 1} \, dx \\
 &= \int_0^1 (s t)^{\shape - 1} (s - s t)^{\shapeb - 1} s \, dt
 && \text{(} x = s t \text{)} \\
 &= s^{\shape + \shapeb - 1} \int_0^1 t^{\shape - 1} (1 - t)^{\shapeb - 1} \, dt

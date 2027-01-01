@@ -64,9 +64,9 @@ for $\change \in (0, (t_j - t_{j - 1}) / 2)$:
 
 $$
 \ba
-\cdff{t_j} - \cdff{t_{j - 1}}
+&\cdff{t_j} - \cdff{t_{j - 1}} \\
 &= \lim_{\change \downarrow 0} \sb{\cdff{t_j - \change} - \cdff{t_{j - 1} + \change}}
-&& \text{(} \cdf \text{ is continuous at } t_{j - 1} \text{ and } t_j \text{)} \\
+&& \text{(continuity of } \cdf \text{)} \\
 &= \lim_{\change \downarrow 0} \int_{t_{j - 1} + \change}^{t_j - \change} \cdf'(x)\,dx
 && \text{(fundamental theorem of calculus)} \\
 &= \int_{t_{j - 1}}^{t_j} \cdf'(x)\,dx
@@ -87,7 +87,7 @@ $$
 &= \sumto{j}{m} \int_{t_{j - 1}}^{t_j} \cdf'(x)\,dx
 && \text{(the result for each piece)} \\
 &= \int_a^b \cdf'(x)\,dx
-&& \text{(additivity of the integral over adjacent intervals)}
+&& \text{(additivity over intervals)}
 \ea
 $$ {#eq-cdf-derivative-density-sum}
 

@@ -5,13 +5,13 @@ Moving that constant across the inequality turns a statement about the [noise](v
 
 $$
 \begin{aligned}
-\condPr{\Noise \le t}{\Predvar = \predvar}
+&\condPr{\Noise \le t}{\Predvar = \predvar} \\
 &= \condPr{\Outvar - \truemeanf{\Predvar} \le t}{\Predvar = \predvar}
 && \text{(definition of the noise)} \\
 &= \condPr{\Outvar - \truemeanf{\predvar} \le t}{\Predvar = \predvar}
-&& \text{(given } \Predvar = \predvar \text{, } \truemeanf{\Predvar} = \truemeanf{\predvar} \text{)} \\
+&& \text{(substitute } \Predvar = \predvar \text{)} \\
 &= \condPr{\Outvar \le \truemeanf{\predvar} + t}{\Predvar = \predvar}
-&& \text{(add } \truemeanf{\predvar} \text{ to both sides of the inequality)}
+&& \text{(add } \truemeanf{\predvar} \text{ to both sides)}
 \end{aligned}
 $$ {#eq-noise-distribution-shift}
 

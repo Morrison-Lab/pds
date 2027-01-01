@@ -7,7 +7,7 @@ and then write each [conditional probability](probability-basics.qmd#def-conditi
 
 $$
 \ba
-\Pr(\vX \in B)
+&\Pr(\vX \in B) \\
 &= \sum_{\outvar = 0}^{1} \Pr(\vX \in B,\, \Outvar = \outvar)
 && \text{(law of total probability)} \\
 &= \sum_{\outvar = 0}^{1} \condPr{\vX \in B}{\Outvar = \outvar}\,\P(\Outvar = \outvar)

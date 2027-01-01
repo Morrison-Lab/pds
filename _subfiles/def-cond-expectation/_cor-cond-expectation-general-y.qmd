@@ -20,7 +20,7 @@ $$
 \ba
 &\condE{h(X, Y)}{X = x}
 \\&= \int_{\rangef{Y}} h(x, y) \, \condPr{Y \in dy}{X = x}
-&& \text{(conditional expectation of a function)} \\
+&& \text{(@def-cond-expectation-general)} \\
 &= \int_{\rangef{Y}} y \, \condPr{Y \in dy}{X = x}
 && \text{(} h(x, y) = y \text{)} \\
 &= \condE{Y}{X = x}

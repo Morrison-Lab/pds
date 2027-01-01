@@ -27,8 +27,9 @@ $$
 &\log \frac{\pdf_1(\vx)}{\pdf_2(\vx)} \\
 &= \log \frac{\ef{-\frac{1}{2} \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_1)^2}}{\ef{-\frac{1}{2} \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_2)^2}}
 && \text{(divide out the factor)} \\
-&= \log \ef{-\frac{1}{2} \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_1)^2} - \log \ef{-\frac{1}{2} \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_2)^2}
+&= \log \ef{-\frac{1}{2} \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_1)^2}
 && \text{(log of a quotient)} \\
+&\quad - \log \ef{-\frac{1}{2} \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_2)^2} \\
 &= -\frac{1}{2} \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_1)^2 + \frac{1}{2} \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_2)^2
 && \text{(log of an exponential)} \\
 &= \frac{1}{2} \paren{\mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_2)^2 - \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}_1)^2}
@@ -49,7 +50,7 @@ $$
 &= \Expfc{\vX \sim \pdf_1}{\log \frac{\pdf_1(\vX)}{\pdf_2(\vX)}}
 && \text{(KL divergence)} \\
 &= \Expfc{\vX \sim \pdf_1}{\bform{\concmat}{\vecf{d}}{\devof{\vX}{\vecf{\mean}_1}} + \frac{1}{2} \qform{\concmat}{\vecf{d}}}
-&& \text{(@eq-kl-gaussian-log-ratio)} \\
+&& \text{(log ratio)} \\
 &= \bform{\concmat}{\vecf{d}}{\Expfc{\vX \sim \pdf_1}{\vX - \vecf{\mean}_1}} + \frac{1}{2} \qform{\concmat}{\vecf{d}}
 && \text{(linearity)} \\
 &= \bform{\concmat}{\vecf{d}}{\vzero} + \frac{1}{2} \qform{\concmat}{\vecf{d}}

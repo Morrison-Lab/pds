@@ -1,5 +1,6 @@
 :::{#thm-mvn-marginal}
 #### The marginal distribution of a subvector of a multivariate Gaussian vector
+<!-- check-literal-math-letters: ignore-file: S is a block's variance matrix given the other block, d is a deviation from a mean, c is a shift of a mean, J is a set of indices, and k and m are block sizes -->
 <!-- check-result-titles: allow-statement: the statement predates this PR, which changed only link URLs on its lines -->
 
 Let $\vX \sim \Normal_p\paren{\vecf{\mean}, \matr{\covmat}}$,
@@ -24,7 +25,7 @@ $$
 \matr{\Omega}_{22} = \inv{\matr{S}},
 \quad
 \matr{\Omega}_{21} = -\inv{\matr{S}}\matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}.
-$$
+$$ {#eq-mvn-marginal-inverse-blocks}
 
 The first block row of $\matr{\covmat}\matr{\Omega} = \matr{I}$ gives
 $\matr{\covmat}_{11}\matr{\Omega}_{11} + \matr{\covmat}_{12}\matr{\Omega}_{21} = \matr{I}$,
@@ -34,7 +35,7 @@ $$
 \matr{\Omega}_{11}
 = \inv{\matr{\covmat}_{11}} - \inv{\matr{\covmat}_{11}}\matr{\covmat}_{12}\matr{\Omega}_{21}
 = \inv{\matr{\covmat}_{11}} + \inv{\matr{\covmat}_{11}}\matr{\covmat}_{12}\inv{\matr{S}}\matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}.
-$$
+$$ {#eq-mvn-marginal-first-block}
 
 Write $\vecf{d}_1 = \vx_1 - \vecf{\mean}_1$, $\vecf{d}_2 = \vx_2 - \vecf{\mean}_2$ and $\vecf{c} = \matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}\vecf{d}_1$.
 The [joint density](joint-conditional.qmd#def-joint-pdf) in @def-mvn is a normalizing factor times $e$ raised to $-1/2$ times
@@ -46,14 +47,14 @@ $$
 + \tp{\vecf{d}_2}\matr{\Omega}_{22}\vecf{d}_2 \\
 &= \tp{\vecf{d}_1}\inv{\matr{\covmat}_{11}}\vecf{d}_1
 + \tp{\vecf{c}}\inv{\matr{S}}\vecf{c}
-- 2\tp{\vecf{d}_2}\inv{\matr{S}}\vecf{c}
-+ \tp{\vecf{d}_2}\inv{\matr{S}}\vecf{d}_2
-&& \text{(substitute } \matr{\Omega}_{11}\text{, } \matr{\Omega}_{21}\text{, } \matr{\Omega}_{22} \text{)} \\
+&& \text{(substitute the blocks)} \\
+&\quad - 2\bform{\inv{\matr{S}}}{\vecf{d}_2}{\vecf{c}}
++ \qform{\inv{\matr{S}}}{\vecf{d}_2} \\
 &= \tp{\vecf{d}_1}\inv{\matr{\covmat}_{11}}\vecf{d}_1
 + \tp{\paren{\vecf{d}_2 - \vecf{c}}}\inv{\matr{S}}\paren{\vecf{d}_2 - \vecf{c}}.
 && \text{(complete the square)}
 \ea
-$$
+$$ {#eq-mvn-marginal-square}
 
 The [marginal density](joint-conditional.qmd#def-marginal) of $\vX_1$ is the joint density [integrated](@mds:def-riemann-integral) over $\vx_2$.
 The first summand does not involve $\vx_2$,
@@ -63,7 +64,7 @@ So the marginal density of $\vX_1$ equals a factor free of $\vx_1$ times
 
 $$
 \ef{-\frac{1}{2}\tp{\vecf{d}_1}\inv{\matr{\covmat}_{11}}\vecf{d}_1},
-$$
+$$ {#eq-mvn-marginal-kernel}
 
 which has the form of the $\Normal_k\paren{\vecf{\mean}_1, \matr{\covmat}_{11}}$ [density](random-variables.qmd#def-pdf).
 A marginal density integrates to 1,
