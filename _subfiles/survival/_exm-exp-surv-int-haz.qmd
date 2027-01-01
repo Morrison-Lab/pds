@@ -13,7 +13,7 @@ $$
 \ea
 $$
 
-which matches the survival function computed directly
+which matches the [survival function](#def-surv-fn) computed directly
 in @exm-exp-survfn.
 
 :::

@@ -1,8 +1,8 @@
 ::: {.remark .notes}
 
 For small $\change > 0$, $f(x) \cd \change \approx \Pr(x \le X < x + \change)$.
-Although a density is not unique (@thm-density-not-unique),
-this limit pins down its value at every point where it is continuous.
+Although a [density](#def-pdf) is not unique (@thm-density-not-unique),
+this [limit](@mds:def-limit) pins down its value at every point where it is [continuous](@mds:def-continuous).
 
 See also @me4 (Chapter 22, p. 535).
 

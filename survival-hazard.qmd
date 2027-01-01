@@ -114,9 +114,9 @@ reticulate::py_require(python_packages)
 
 ::: remark
 
-For a continuous random variable $T \ge 0$
-whose density is continuous at all but finitely many points,
-the following results connect the functions in @tbl-prob-dist-fns:
+For a [continuous random variable](#def-continuous-rv) $T \ge 0$
+whose [density](#def-pdf) is [continuous at](@mds:def-continuous) all but [finitely many](@mcs:def-finite-set) points,
+the following [results](@mcs:def-result) connect the [functions](@mcs:def-function) in @tbl-prob-dist-fns:
 
 - @thm-survival-expressions-1
 - @thm-hazard-dens-surv

@@ -1,10 +1,12 @@
 :::{#exm-density-limit-jump}
 #### The density limit at a jump
+<!-- check-literal-math-letters: ignore-file: X is a general random variable, f its density and x one of its values -->
+<!-- no-figure: the example computes one limit, which is a single number -->
 
-At a point where $f$ is not continuous,
-the limit can differ from the chosen value $f(x)$.
-For $X \sim \text{Uniform}(0, 1)$ with the density $f$ of @def-uniform,
-which sets $f(1) = 1$ and $f(x) = 0$ for $x > 1$,
+At a point where $f$ is not [continuous](@mds:def-continuous),
+the [limit](@mds:def-limit) can differ from the chosen value $f(x)$.
+For $X \sim \text{Uniform}(0, 1)$ with the [density](#def-pdf) $f$ of @def-uniform,
+which has $f(1) = 1$ and $f(x) = 0$ for $x > 1$,
 and for $\change > 0$:
 
 $$
@@ -22,7 +24,7 @@ $$
 So the limit of $\Pr(1 \le X < 1 + \change) / \change$ at $x = 1$ is 0,
 although $f(1) = 1$.
 By @prp-density-limit-right-derivative,
-0 is also the right derivative of $\cdf$ at 1,
-matching the slope of 0 on the right in @exm-density-vs-CDF.
+0 is also the right [derivative](@mds:def-derivative) of $\cdf$ at 1,
+matching the [slope](@mds:def-slope) of 0 on the right in @exm-density-vs-CDF.
 
 :::

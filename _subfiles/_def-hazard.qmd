@@ -3,10 +3,10 @@
 <!-- check-literal-math-letters: ignore-file: T is a time and t is a value of it, and the definition names the symbols that sources use -->
 
 The **hazard function** (also called the **hazard rate** or **hazard rate function**)
-of a continuous random variable $T$ at a value $t$ with $\Pr(T \ge t) > 0$,
-typically denoted $\haz(t)$ or $\lambda(t)$,
-is the limit of the [conditional probability](probability-basics.qmd#def-conditional-prob)
-that $T$ falls in an interval starting at $t$, given $T \ge t$,
+of a [continuous random variable](#def-continuous-rv) $T$ at a value $t$ with $\Pr(T \ge t) > 0$,
+typically [denoted](@mcs:def-denotes) $\haz(t)$ or $\lambda(t)$,
+is the [limit](@mds:def-limit) of the [conditional probability](#def-conditional-prob)
+that $T$ falls in an [interval](@mcs:def-interval) starting at $t$, given $T \ge t$,
 divided by the width of that interval,
 as that width shrinks to 0
 [@wikipedia_failure_rate]:

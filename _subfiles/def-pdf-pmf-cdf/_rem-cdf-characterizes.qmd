@@ -1,6 +1,6 @@
 ::: {.remark .notes}
 
-The proof needs measure theory beyond these notes
+The [proof](@mcs:def-proof) needs [measure](@mds:def-measure) theory beyond these notes
 [@billingsley1995probability;
 @wikipedia_cumulative_distribution_function].
 

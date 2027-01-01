@@ -1,7 +1,7 @@
 ::: {.remark}
 
-@fig-pmf-cdf-quantile shows the mass function, CDF and quantile function
+@fig-pmf-cdf-quantile shows the [mass function](#def-pmf), [CDF](#def-cdf) and [quantile function](#def-quantile-function)
 of the number of heads in two fair coin flips (top row),
-beside the density, CDF and quantile function of a standard normal variable (bottom row).
+beside the [density](#def-pdf), CDF and quantile function of a standard [normal](#def-normal) variable (bottom row).
 
 :::

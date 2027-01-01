@@ -1,14 +1,14 @@
 ::: {.notation}
 
-Name | Symbols | Definition
+Name | Symbols | [Definition](@mcs:def-definition)
 :-------------- | ------ | ----------
 [Probability density function (PDF)](random-variables.qmd#def-pdf) | $\pdf(t), \p(t)$ | $\pdf \ge 0$ with $\int_a^b \pdf(u)\,du = \Prf{T \in \sb{a, b}}$
 [Cumulative distribution function (CDF)](cumulative-distributions.qmd#def-cdf) | $\cdff{t}$ | $\Pr(T\leq t)$
 [Survival function](#def-surv-fn) | $\surv(t), \bar{\cdf}(t)$ | $\Pr(T > t)$
 [Hazard function](#def-hazard) | $\haz(t), \lambda(t)$ | $\lim_{\change \downarrow 0} \condPr{T \in [t, t + \change)}{T \ge t} / \change$
 [Cumulative hazard function](#def-cuhaz) | $\cuhaz(t), \Lambda(t)$ | $\int_{u=-\infty}^t \haz(u)\,du$
-Log-hazard function | $\loghaz(t)$ | $\logf{\haz(t)}$
+Log-hazard [function](@mcs:def-function) | $\loghaz(t)$ | $\logf{\haz(t)}$
 
-: Probability distribution functions of a continuous random variable $T$ {#tbl-prob-dist-fns}
+: [Probability distribution](#def-distribution) functions of a [continuous random variable](#def-continuous-rv) $T$ {#tbl-prob-dist-fns}
 
 :::

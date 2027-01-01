@@ -7,16 +7,16 @@ $\h(t)$ appears in
 while $\lambda(t)$ appears in
 @me4 and @kalbfleisch2011statistical.
 
-If $T$ is the time at which an event occurs,
-then $\haz(t)$ is a rate, not a probability:
-for a small interval width $\change > 0$,
+If $T$ is the time at which an event occurs, <!-- check-term-links: allow: an event that happens during follow-up, not a set of outcomes -->
+then $\haz(t)$ is a [rate](@mds:def-rate), not a [probability](#def-probability):
+for a small [interval](@mcs:def-interval) width $\change > 0$,
 $\haz(t) \cd \change$ is approximately the probability
 that the event occurs in $[t, t + \change)$,
 given that it has not occurred before $t$.
 Many sources write the [hazard](#def-hazard) as $\haz(t) = \condp{T = t}{T \ge t}$,
 reading it as the [density](#def-pdf) of $T$ at $t$ divided by $\Pr(T \ge t)$.
 That notation abbreviates the [limit](@mds:def-limit) in @def-hazard.
-For a discrete $T$, the analogous quantity is the
+For a [discrete](#def-discrete-rv) $T$, the analogous quantity is the
 [discrete-time hazard](#def-discrete-hazard).
 
 The name "hazard" carries a connotation that the event is undesirable ---
@@ -25,7 +25,7 @@ When the event in question is neutral or desirable
 (recovery, conception, graduation, response to treatment),
 the same quantity $\haz(t)$ is often called the
 **event incidence rate** instead.
-This terminology parallels the convention that conditional probabilities of
+This terminology parallels the convention that [conditional probabilities](#def-conditional-prob) of
 undesirable events are called **risks**,
 while the same conditional probabilities for neutral or desirable events
 are simply called **probabilities**.

@@ -1,9 +1,9 @@
 :::{#def-cuhaz}
 #### Cumulative hazard function
 
-The **cumulative hazard function** of a continuous random variable $T$,
+The **cumulative hazard function** of a [continuous random variable](#def-continuous-rv) $T$,
 <!-- check-literal-math-letters: allow: this sentence names the symbols that sources use -->
-often denoted $\cuhaz(t)$ or $\Lambda(t)$,
+often [denoted](@mcs:def-denotes) $\cuhaz(t)$ or $\Lambda(t)$,
 is the [integral](@mds:def-riemann-integral)
 of its [hazard function](#def-hazard) up to
 <!-- check-literal-math-letters: allow: t is the time at which the function is evaluated -->
