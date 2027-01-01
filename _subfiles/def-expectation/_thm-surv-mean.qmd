@@ -15,7 +15,8 @@ $$\E{T} = \int_{t=0}^{\infty} \surv(t)\,dt$$
 
 ::: proof
 
-We prove the [continuous](#def-continuous-rv) case, in which $T$ has a [density](#def-pdf) $\pdf$.
+We prove the [continuous](#def-continuous-rv) case,
+in which $T$ has a [density](#def-pdf) $\pdf$.
 The [integrand](@mds:def-integrand) $\pdf(u) \cd \indicp{0 \le t \le u}$ is non-negative
 on $[0, \infty) \times [0, \infty)$,
 so Tonelli's [theorem](@mcs:def-theorem)

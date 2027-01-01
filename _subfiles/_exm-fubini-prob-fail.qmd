@@ -34,7 +34,8 @@ Note that Fubini--Tonelli's own [conditions](@mcs:def-predicate) still hold here
 is nonnegative and [integrable](@mds:def-absolutely-integrable)),
 so the error is not a failure of
 [Fubini--Tonelli](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) itself.
-Rather, the error is using the *wrong [measure](@mds:def-measure)*: the [joint distribution](#def-joint-distribution)
+Rather, the error is using the *wrong [measure](@mds:def-measure)*:
+the [joint distribution](#def-joint-distribution)
 of $(X, X)$ is concentrated on the diagonal
 $\{(x, x) : x \in [0, 1]\} \subset [0, 1]^2$,
 which has [Lebesgue measure](@mds:def-lebesgue-measure) zero in $\reals^2$.
@@ -58,7 +59,8 @@ f_X &= f_Y \\
 $$
 
 but the *product* $f_X(x)\,f_Y(y) = 1$ on $[0, 1]^2$
-is the density of an *independent* [pair](@mcs:def-ordered-pair), not of $(X, X)$, as @fig-fubini-prob-fail shows.
+is the density of an *independent* [pair](@mcs:def-ordered-pair), not of $(X, X)$,
+as @fig-fubini-prob-fail shows.
 Integrating $xy$ against that product gives:
 
 $$

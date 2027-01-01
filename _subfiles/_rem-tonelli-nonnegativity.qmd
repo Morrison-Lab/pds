@@ -15,13 +15,15 @@ let $a_{m,n} = 1$ if $m = n$,
 $a_{m,n} = -1$ if $m = n+1$,
 and $a_{m,n} = 0$ otherwise,
 for $m, n = 0, 1, 2, \dots$.
-Summing each row $m$ first: row $0$ has only the term $a_{0,0}=1$
+Summing each row $m$ first:
+row $0$ has only the term $a_{0,0}=1$
 (there is no valid $n = -1$),
 so its row sum is $1$.
 Every row $m \ge 1$ has $a_{m,m} = 1$ and $a_{m,m-1} = -1$,
 so its row sum is $0$.
 Summing the rows then gives $1 + 0 + 0 + \cdots = 1$.
-Summing each column $n$ first: every column $n \ge 0$
+Summing each column $n$ first:
+every column $n \ge 0$
 has $a_{n,n} = 1$ and $a_{n+1,n} = -1$,
 so its column sum is always $0$,
 and summing the columns then gives $0 + 0 + \cdots = 0$.
