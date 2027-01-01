@@ -8563,10 +8563,6 @@
   ],
   [
    "pds/random-variables#def-density-measure",
-   "mds/measures-integrals#def-measurable-function"
-  ],
-  [
-   "pds/random-variables#def-density-measure",
    "mds/measures-measure-spaces#def-measurable-set"
   ],
   [
@@ -8779,14 +8775,6 @@
   ],
   [
    "pds/random-variables#prp-pmf-density-counting",
-   "mds/measures-measure-spaces#def-counting-measure"
-  ],
-  [
-   "pds/random-variables#prp-pmf-density-counting",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "pds/random-variables#prp-pmf-density-counting",
    "pds/random-variables#def-density-measure"
   ],
   [
@@ -8828,6 +8816,10 @@
   [
    "pds/random-variables#thm-kernel-same-mode",
    "pds/random-variables#def-mode"
+  ],
+  [
+   "pds/random-variables#thm-kernel-same-mode",
+   "pds/random-variables#def-pdf"
   ],
   [
    "pds/random-variables#thm-kernel-same-mode",
