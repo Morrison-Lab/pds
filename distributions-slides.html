@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 03:55:48 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 04:30:12 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-distributions"></span></p>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>Some <a href="random-variables.html#def-distribution">distributions</a> are typically used for <a href="loss-risk.html#def-outcome">outcome</a> models (<a href="#/tbl-outcome-distns" class="quarto-xref">Table&nbsp;1</a>); other distributions are typically used for test statistics (<a href="#/tbl-test-stat-distns" class="quarto-xref">Table&nbsp;2</a>).</p>
 <style type="text/css">
@@ -398,8 +398,8 @@ Table&nbsp;1: Distributions typically used for outcome models
 <td>Unbounded count outcomes</td>
 </tr>
 <tr class="even">
-<td>Geometric</td>
-<td>Counts of non-events before an <a href="probability-basics.html#def-event">event</a> <a href="probability-basics.html#def-occurs">occurs</a>
+<td><a href="geometric-distribution.html#def-geometric-dist">Geometric</a></td>
+<td>Numbers of trials until an <a href="probability-basics.html#def-event">event</a> <a href="probability-basics.html#def-occurs">occurs</a> <!-- check-forward-crossrefs: allow: this table lists distributions that later pages define -->
 </td>
 </tr>
 <tr class="odd">
@@ -511,9 +511,9 @@ Table&nbsp;2: Distributions typically used for test statistics
 &amp;= \binom{3}{2} \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^2 \mathopen{}\left(1 - \frac{1}{2}\right)\mathclose{}^{3 - 2}
 &amp;&amp; \text{(binomial PMF)} \\
 &amp;= \frac{3!}{2!\,1!} \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^2 \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^1
-&amp;&amp; \text{(definition of } \tbinom{3}{2} \text{; } 1 - 1/2 = 1/2 \text{)} \\
+&amp;&amp; \text{(factorials; } 1 - 1/2 = 1/2 \text{)} \\
 &amp;= 3 \cdot\frac{1}{4} \cdot\frac{1}{2}
-&amp;&amp; \text{(evaluate the factorials and powers)} \\
+&amp;&amp; \text{(evaluate each factor)} \\
 &amp;= \frac{3}{8}
 &amp;&amp; \text{(multiply)}
 \end{aligned}
@@ -1635,7 +1635,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 </div>
 </section><section class="slide level2"><div id="thm-weibull-mean" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 13 (Weibull mean)</strong></span> &nbsp;</p>
-<!-- check-literal-math-letters: ignore-file: T is a time to an event, and t is a time -->
+<!-- check-literal-math-letters: ignore-file: T is a time to an event, t is a time, u is a variable of integration, and a is any positive number -->
 <p>If <span class="math inline">\(T\)</span> has the <a href="#/def-weibull">Weibull distribution</a> with shape <span class="math inline">\(\alpha\)</span> and rate <span class="math inline">\({\lambda}\)</span>, <!-- check-term-links: allow: rate is the name of a parameter here, not a rate of events --> then the <a href="expectation.html#def-expectation">mean</a> of <span class="math inline">\(T\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">gamma function</a> at <span class="math inline">\(1 + 1/\alpha\)</span>, times <span class="math inline">\({\lambda}\)</span> to the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent" class="cross-site-xref">power</a> <span class="math inline">\(-1/\alpha\)</span>:</p>
 <p><span id="eq-weibull-mean"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \Gamma(1 + 1/\alpha) \cdot{\lambda}^{-1/\alpha}
@@ -1643,7 +1643,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For the mean, use the <a href="./fubini-tonelli.html#thm-surv-mean">survival-function formula for the mean</a> and substitute <span class="math inline">\(u = {\lambda}t^\alpha\)</span>, so that <span class="math inline">\(t = (u/{\lambda})^{1/\alpha}\)</span> and <span class="math inline">\(dt = \frac{1}{\alpha}{\lambda}^{-1/\alpha} u^{1/\alpha- 1}\,du\)</span>:</p>
-<p><span id="eqn-d65d59f4" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-weibull-mean-proof"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
 &amp;= \int_0^\infty \text{e}^{-{\lambda}t^\alpha}\,dt
@@ -1655,13 +1655,13 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 &amp;= \Gamma(1 + 1/\alpha)\,{\lambda}^{-1/\alpha}
 &amp;&amp; (\Gamma(1 + a) = a\,\Gamma(a))
 \end{aligned}
-\]</span></span></p>
+\tag{39}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-weibull-exponential" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 4 (The Weibull with shape 1 is the exponential)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the Weibull distribution -->
 <p>If <span class="math inline">\(T\)</span> has the <a href="#/def-weibull">Weibull distribution</a> with shape <span class="math inline">\(\alpha= 1\)</span> and <a href="#/def-event-rate">rate</a> <span class="math inline">\({\lambda}\)</span>, then <span class="math inline">\(T\)</span> has the <a href="random-variables.html#def-exponential">exponential distribution with rate</a> <span class="math inline">\({\lambda}\)</span>, whose <a href="random-variables.html#def-pdf">density</a> at <span class="math inline">\(t \ge 0\)</span> is:</p>
-<p><span id="eq-weibull-exponential"><span class="math display">\[\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{39}\]</span></span></p>
+<p><span id="eq-weibull-exponential"><span class="math display">\[\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{40}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><a href="#/thm-weibull" class="quarto-xref">Theorem&nbsp;12</a> with <span class="math inline">\(\alpha= 1\)</span> gives the <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> of <span class="math inline">\(T\)</span> at every <span class="math inline">\(t &gt; 0\)</span>:</p>
@@ -1675,7 +1675,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 &amp;= {\lambda}\text{e}^{-{\lambda}t}
 &amp;&amp; (t^0 = 1 \text{ and } t^1 = t)
 \end{aligned}
-\tag{40}\]</span></span></p>
+\tag{41}\]</span></span></p>
 <p>For <span class="math inline">\(t &lt; 0\)</span>, the density is <span class="math inline">\(\mathbb{f}(t) = 0\)</span>, because <span class="math inline">\(T\)</span> is non-negative. This density matches the <a href="random-variables.html#def-exponential">exponential density</a> at every <span class="math inline">\(t \ne 0\)</span>. Changing a density at the single point <span class="math inline">\(t = 0\)</span> does not change its <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> over any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a>, so <span class="math inline">\(T\)</span> has the <a href="random-variables.html#def-exponential">exponential distribution with rate</a> <span class="math inline">\({\lambda}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="cor-weibull-hazard-monotone" class="theorem corollary">
@@ -1688,7 +1688,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 \mathbb{h}(s) &amp;= \mathbb{h}(t) &amp;&amp; \text{if } \alpha= 1 \\
 \mathbb{h}(s) &amp;&gt; \mathbb{h}(t) &amp;&amp; \text{if } \alpha&lt; 1
 \end{aligned}
-\tag{41}\]</span></span></p>
+\tag{42}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-weibull" class="quarto-xref">Theorem&nbsp;12</a>, <span class="math inline">\(\mathbb{h}(t) = \alpha{\lambda}t^{\alpha-1}\)</span> for <span class="math inline">\(t &gt; 0\)</span>, so:</p>

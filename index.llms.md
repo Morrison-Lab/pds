@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 03:55:48 (PST)
+Last modified: 2027-01-01 04:30:12 (PST)
 
 # Welcome
 
@@ -38,6 +38,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Zero-one loss](zero-one-loss.llms.md): the [definition](zero-one-loss.llms.md#def-zero-one-loss) and [its risk](zero-one-loss.llms.md#thm-zero-one-risk)
 - [Key distributions](distributions.llms.md): the [Bernoulli distribution](random-variables.llms.md#def-bernoulli), [binomial distribution](distributions.llms.md#def-binomial), [Poisson distribution](distributions.llms.md#def-poisson), [Laplace distribution](distributions.llms.md#def-laplace), [gamma distribution](distributions.llms.md#def-gamma), and [Weibull distribution](distributions.llms.md#def-weibull)
 - [Categorical and multinomial distributions](categorical-multinomial.llms.md): the [categorical](categorical-multinomial.llms.md#def-categorical-dist) and [multinomial](categorical-multinomial.llms.md#def-multinomial-dist) distributions, and the [covariance of two counts](categorical-multinomial.llms.md#thm-multinomial-covariance)
+- [Geometric distribution](geometric-distribution.llms.md): the [definition](geometric-distribution.llms.md#def-geometric-dist), its [memoryless property](geometric-distribution.llms.md#thm-geometric-memoryless), its [mean](geometric-distribution.llms.md#thm-geometric-mean), and its [entropy](geometric-distribution.llms.md#thm-geometric-entropy)
 - [Beta distribution](beta-distribution.llms.md): the [definition](beta-distribution.llms.md#def-beta-dist), its [mean](beta-distribution.llms.md#thm-beta-mean), and its [variance](beta-distribution.llms.md#thm-beta-variance)
 - [Chaos and probability](chaos.llms.md): the [doubling map](chaos.llms.md#def-doubling-map), [sensitive dependence on the start](chaos.llms.md#def-sensitive-dependence), and [how a rule without chance gives coin flips](chaos.llms.md#thm-doubling-coin-flips)
 - [Mixture distributions](mixture-distributions.llms.md): the [mixture of densities](mixture-distributions.llms.md#def-mixture), its [mean](mixture-distributions.llms.md#thm-mixture-mean), and the [negative binomial distribution](mixture-distributions.llms.md#def-nb)

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 03:55:48 (PST)
+Last modified: 2027-01-01 04:30:12 (PST)
 
 > **NOTE:**
 >
@@ -27,7 +27,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > | [Bernoulli](random-variables.llms.md#def-bernoulli) | Binary [outcomes](loss-risk.llms.md#def-outcome) |
 > | [Binomial](#def-binomial) | [Sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of Bernoulli outcomes |
 > | [Poisson](#def-poisson) | Unbounded count outcomes |
-> | Geometric | Counts of non-events before an [event](probability-basics.llms.md#def-event) [occurs](probability-basics.llms.md#def-occurs) |
+> | [Geometric](geometric-distribution.llms.md#def-geometric-dist) | Numbers of trials until an [event](probability-basics.llms.md#def-event) [occurs](probability-basics.llms.md#def-occurs) |
 > | [Negative binomial](mixture-distributions.llms.md) | Count outcomes with a [variance](variance-covariance.llms.md#def-variance) greater than their mean, counts of non-events until a given number of events occurs |
 > | [Normal (Gaussian)](random-variables.llms.md#def-normal) | [Continuous](random-variables.llms.md#def-continuous-rv) outcomes without a more specific distribution |
 > | [Multivariate normal](multivariate-gaussian.llms.md) | Vectors of continuous outcomes |
@@ -83,9 +83,9 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > &= \binom{3}{2} \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^2 \mathopen{}\left(1 - \frac{1}{2}\right)\mathclose{}^{3 - 2}
 > && \text{(binomial PMF)} \\
 > &= \frac{3!}{2!\,1!} \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^2 \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^1
-> && \text{(definition of } \tbinom{3}{2} \text{; } 1 - 1/2 = 1/2 \text{)} \\
+> && \text{(factorials; } 1 - 1/2 = 1/2 \text{)} \\
 > &= 3 \cdot\frac{1}{4} \cdot\frac{1}{2}
-> && \text{(evaluate the factorials and powers)} \\
+> && \text{(evaluate each factor)} \\
 > &= \frac{3}{8}
 > && \text{(multiply)}
 > \end{aligned}
@@ -1212,7 +1212,8 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > && (\text{definition of the gamma function}) \\
 > &= \Gamma(1 + 1/\alpha)\,{\lambda}^{-1/\alpha}
 > && (\Gamma(1 + a) = a\,\Gamma(a))
-> \end{aligned}$$
+> \end{aligned}
+> \tag{39}$$
 
 > **NOTE:**
 >
@@ -1220,7 +1221,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 >
 > If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha= 1$ and [rate](#def-event-rate) ${\lambda}$, then $T$ has the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}$, whose [density](random-variables.llms.md#def-pdf) at $t \ge 0$ is:
 >
-> $$\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{39}$$
+> $$\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{40}$$
 
 > **NOTE:**
 >
@@ -1235,7 +1236,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > &= {\lambda}\text{e}^{-{\lambda}t}
 > && (t^0 = 1 \text{ and } t^1 = t)
 > \end{aligned}
-> \tag{40}$$
+> \tag{41}$$
 >
 > For $t < 0$, the density is $\mathbb{f}(t) = 0$, because $T$ is non-negative. This density matches the [exponential density](random-variables.llms.md#def-exponential) at every $t \ne 0$. Changing a density at the single point $t = 0$ does not change its [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over any [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set), so $T$ has the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}$.
 
@@ -1250,7 +1251,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > \mathbb{h}(s) &= \mathbb{h}(t) && \text{if } \alpha= 1 \\
 > \mathbb{h}(s) &> \mathbb{h}(t) && \text{if } \alpha< 1
 > \end{aligned}
-> \tag{41}$$
+> \tag{42}$$
 
 > **NOTE:**
 >

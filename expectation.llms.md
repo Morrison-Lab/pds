@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 03:55:48 (PST)
+Last modified: 2027-01-01 04:30:12 (PST)
 
 # 1 Defining expectation
 
@@ -348,7 +348,9 @@ Last modified: 2027-01-01 03:55:48 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (The expectation extends the population mean to populations without a finite size). Group the units of a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) population by their values, as in the [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) of [Proposition 2](#prp-population-mean-expectation), so that $n_y$ of the $n$ units have value $y$. Then the [population mean](#def-expectation) is
+> *Remark 1* (The expectation extends the population mean to populations without a finite size).
+>
+> Group the units of a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) population by their values, as in the [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) of [Proposition 2](#prp-population-mean-expectation), so that $n_y$ of the $n$ units have value $y$. Then the [population mean](#def-expectation) is
 >
 > $$\frac{1}{n}\sum_{i=1}^na_i = \sum_{y} y \cdot\frac{n_y}{n},$$
 >
@@ -363,7 +365,9 @@ Last modified: 2027-01-01 03:55:48 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Population means of finer and finer grids approach the expectation of a uniform variable)** For a whole number $n \ge 1$, take the [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) population of $n$ evenly spaced values $\frac{1}{n}, \frac{2}{n}, \ldots, \frac{n}{n}$ in the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $(0, 1]$. By [Proposition 2](#prp-population-mean-expectation), the [expectation](#def-expectation) of one value [chosen at random](probability-basics.llms.md#def-random-choice) is the [population mean](#def-expectation):
+> **Example 7 (Population means of finer and finer grids approach the expectation of a uniform variable)**
+>
+> For a whole number $n \ge 1$, take the [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) population of $n$ evenly spaced values $\frac{1}{n}, \frac{2}{n}, \ldots, \frac{n}{n}$ in the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $(0, 1]$. By [Proposition 2](#prp-population-mean-expectation), the [expectation](#def-expectation) of one value [chosen at random](probability-basics.llms.md#def-random-choice) is the [population mean](#def-expectation):
 >
 > $$\begin{aligned}
 > \frac{1}{n}\sum_{i=1}^n\frac{i}{n}
@@ -410,26 +414,28 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > Let $X$ have the standard Cauchy [distribution](random-variables.llms.md#def-distribution), with [density](random-variables.llms.md#def-pdf) $\mathbb{p}(X=x) = \frac{1}{\pi(1 + x^2)}$ for every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$. For $x \ge 0$, $\frac{1}{2\pi}\log(1 + x^2)$ is an [antiderivative](https://morrison-lab.github.io/mds/calculus-integration.html#def-antiderivative) of $\mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)} = \frac{x}{\pi(1 + x^2)}$, and for $x \le 0$, $-\frac{1}{2\pi}\log(1 + x^2)$ is an antiderivative of $\mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)} = \frac{-x}{\pi(1 + x^2)}$. So, integrating over each half-line:
 >
 > $$\begin{aligned}
-> \int_{0}^{\infty} \mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)}\,dx
+> &\int_{0}^{\infty} \mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)}\,dx \\
 > &= \lim_{b \to \infty} \mathopen{}\left[\frac{1}{2\pi}\log(1 + x^2)\right]\mathclose{}_{0}^{b}
 > && \text{(antiderivative on } [0, \infty) \text{)} \\
 > &= \lim_{b \to \infty} \frac{1}{2\pi}\log(1 + b^2)
 > && \text{(evaluate at the bounds; } \log 1 = 0 \text{)} \\
 > &= \infty
 > && \text{(} \log(1 + b^2) \to \infty \text{ as } b \to \infty \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{17}$$
 >
 > $$\begin{aligned}
-> \int_{-\infty}^{0} \mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)}\,dx
+> &\int_{-\infty}^{0} \mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)}\,dx \\
 > &= \lim_{a \to -\infty} \mathopen{}\left[-\frac{1}{2\pi}\log(1 + x^2)\right]\mathclose{}_{a}^{0}
 > && \text{(antiderivative on } (-\infty, 0] \text{)} \\
 > &= \lim_{a \to -\infty} \frac{1}{2\pi}\log(1 + a^2)
 > && \text{(evaluate at the bounds; } \log 1 = 0 \text{)} \\
 > &= \infty
 > && \text{(} \log(1 + a^2) \to \infty \text{ as } a \to -\infty \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{18}$$
 >
-> Both halves diverge, so $\int_{-\infty}^{\infty} \mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)}\,dx$ diverges, and by [Theorem 1](#thm-expectation-density), $X$ has no [expectation](#def-expectation).
+> Both halves are infinite, so $\int_{-\infty}^{\infty} \mathopen{}\left|x\right|\mathclose{} \cdot\frac{1}{\pi(1 + x^2)}\,dx$ is infinite, and by [Theorem 1](#thm-expectation-density), $X$ has no [expectation](#def-expectation).
 
 > **NOTE:**
 >
@@ -437,7 +443,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 >
 > Let $X$ have the [Bernoulli distribution](random-variables.llms.md#def-bernoulli) $\operatorname{Ber}(\pi)$, so that $\mathbb{P}(X = 1) = \pi$ and $\mathbb{P}(X = 0) = 1 - \pi$. The [expectation of](#def-expectation) $X$ is $\pi$:
 >
-> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi \tag{17}$$
+> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi \tag{19}$$
 
 > **NOTE:**
 >
@@ -450,7 +456,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > \\&= 0 + \pi&& \text{(multiplication by 0 and 1)}
 > \\&= \pi&& \text{(addition of 0)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
@@ -491,11 +497,11 @@ Last modified: 2027-01-01 03:55:48 (PST)
 >
 > **[Discrete](random-variables.llms.md#def-discrete-rv) case.** For any function $g$ of a *discrete* random variable $X$ [\[6\]](#ref-wikipedia_law_of_the_unconscious_statistician):
 >
-> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x) \tag{19}$$
+> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x) \tag{21}$$
 >
 > **[Continuous](random-variables.llms.md#def-continuous-rv) case.** For any function $g$ of a *continuous* random variable $X$:
 >
-> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \int_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{p}(X=x)\, dx \tag{20}$$
+> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \int_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{p}(X=x)\, dx \tag{22}$$
 
 > **NOTE:**
 >
@@ -510,7 +516,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > \\&= \sum_{y \in \mathcal{R}(Y)} \sum_{\substack{x \in \mathcal{R}(X) \\ g(x) = y}} g(x) \cdot\mathbb{P}(X=x) && \text{(} y = g(x) \text{ in each term)}
 > \\&= \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x) && \text{(groups partition } \mathcal{R}(X) \text{)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{23}$$
 >
 > The third equality uses [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity) over the disjoint events $\{X = x\}$.
 >
@@ -525,7 +531,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > \\&= \int y \cdot\mathbb{p}(X=h(y)) \cdot h'(y)\,dy && \text{(density of } Y \text{)}
 > \\&= \int g(x) \cdot\mathbb{p}(X=x)\,dx && \text{(substitute } y = g(x) \text{)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{24}$$
 >
 > Each [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) runs over the [range of](random-variables.llms.md#def-range) its variable, and $g$ carries $\mathcal{R}(X)$ onto $\mathcal{R}(Y)$. For a strictly decreasing $g$, the same calculation holds with $\Pr(Y \le y) = \Pr(X \ge h(y))$ and $\mathopen{}\left|h'(y)\right|\mathclose{}$ in place of $h'(y)$.
 
@@ -553,7 +559,9 @@ Last modified: 2027-01-01 03:55:48 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Expected value of** $X^2$ for a Uniform(0,1) variable) Let $X \sim \text{Uniform}(0,1)$ ([uniform distribution](random-variables.llms.md#def-uniform)), so $\mathbb{p}(X=x) = 1$ for $x \in [0,1]$. By LOTUS ([Theorem 3](#thm-lotus), [continuous](random-variables.llms.md#def-continuous-rv) case):
+> **Example 11 (Expected value of** $X^2$ for a Uniform(0,1) variable)
+>
+> Let $X \sim \text{Uniform}(0,1)$ ([uniform distribution](random-variables.llms.md#def-uniform)), so $\mathbb{p}(X=x) = 1$ for $x \in [0,1]$. By LOTUS ([Theorem 3](#thm-lotus), [continuous](random-variables.llms.md#def-continuous-rv) case):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}
@@ -563,9 +571,10 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > && \text{(}\mathbb{p}(X=x) = 1\text{ on } [0,1]\text{)}
 > \\&= \mathopen{}\left[\frac{x^3}{3}\right]\mathclose{}_0^1
 > && \text{(antiderivative of } x^2\text{)}
-> \\&= \frac{1}{3}.
+> \\&= \frac{1}{3}
 > && \text{(evaluate at the bounds)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{25}$$
 
 > **NOTE:**
 >
@@ -586,13 +595,15 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > \\&= \int_{x \in \mathcal{R}(X)} \mathopen{}\left[\mathbb{p}(X=x)\right]\mathclose{}^2\,dx.
 > && \text{(combine the two factors)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{26}$$
 >
 > The [expectation](#def-expectation) of the [density](random-variables.llms.md#def-pdf) is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the squared density. It is large when the density is concentrated, because then $X$ lands more often where the density is high.
 
 > **NOTE:**
 >
-> **Exercise 4 (Expected value of a uniform density)** By [Solution 3](#sol-expected-density), the [expectation](#def-expectation) of the [density](random-variables.llms.md#def-pdf) of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ is $\int_{x \in \mathcal{R}(X)} \mathopen{}\left[\mathbb{p}(X=x)\right]\mathclose{}^2\,dx$.
+> **Exercise 4 (Expected value of a uniform density)**
+>
+> By [Solution 3](#sol-expected-density), the [expectation of](#def-expectation) the [density](random-variables.llms.md#def-pdf) of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ is $\int_{x \in \mathcal{R}(X)} \mathopen{}\left[\mathbb{p}(X=x)\right]\mathclose{}^2\,dx$.
 >
 > Evaluate ${\mathbb{E}\mathopen{}\left[\mathbb{p}(X=X)\right]\mathclose{}}$ when $X \sim \text{Uniform}(a, b)$ ([uniform distribution](random-variables.llms.md#def-uniform)).
 
@@ -611,13 +622,15 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > \\&= \frac{1}{b-a}.
 > && \text{(cancel one factor of } b-a \text{)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{27}$$
 >
 > The density takes the single value $\tfrac{1}{b-a}$ on $[a, b]$, so its [expectation](#def-expectation) is that same value.
 
 > **NOTE:**
 >
-> **Exercise 5 (Expected value of a normal density)** By [Solution 3](#sol-expected-density), the [expectation](#def-expectation) of the [density](random-variables.llms.md#def-pdf) of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ is $\int_{x \in \mathcal{R}(X)} \mathopen{}\left[\mathbb{p}(X=x)\right]\mathclose{}^2\,dx$.
+> **Exercise 5 (Expected value of a normal density)**
+>
+> By [Solution 3](#sol-expected-density), the [expectation of](#def-expectation) the [density](random-variables.llms.md#def-pdf) of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ is $\int_{x \in \mathcal{R}(X)} \mathopen{}\left[\mathbb{p}(X=x)\right]\mathclose{}^2\,dx$.
 >
 > Evaluate ${\mathbb{E}\mathopen{}\left[\mathbb{p}(X=X)\right]\mathclose{}}$ when $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ ([normal distribution](random-variables.llms.md#def-normal)), using the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) $\int_{-\infty}^{\infty} {\operatorname{exp}\mathopen{}\left\{-u^2\right\}\mathclose{}}\,du = \sqrt{\pi}$.
 
@@ -638,7 +651,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > \\&= \frac{1}{2\sigma\sqrt{\pi}}.
 > && \text{(simplify)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{28}$$
 >
 > A larger [standard deviation](variance-covariance.llms.md#def-sd) $\sigma$ spreads the density out and lowers its [expected value](#def-expectation).
 
@@ -650,7 +663,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 >
 > For [random variables](random-variables.llms.md#def-random-variable) $X$ and $Y$ with defined [expectations](#def-expectation), and [constants](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant) $a$, $b$, and $c$, the [expectation of](#def-expectation) $aX + bY + c$ is $a$ times the expectation of $X$, plus $b$ times the expectation of $Y$, plus $c$:
 >
-> $${\mathbb{E}\mathopen{}\left[aX + bY + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + c \tag{26}$$
+> $${\mathbb{E}\mathopen{}\left[aX + bY + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + c \tag{29}$$
 
 > **NOTE:**
 >
@@ -682,7 +695,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + c
 > && \text{(expected values)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{30}$$
 >
 > Splitting and exchanging the [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is valid because the sums [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), since $\mathopen{}\left|ax + by + c\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{}\mathopen{}\left|x\right|\mathclose{} + \mathopen{}\left|b\right|\mathclose{}\mathopen{}\left|y\right|\mathclose{} + \mathopen{}\left|c\right|\mathclose{}$ and ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ and ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ are defined.
 >
@@ -719,7 +732,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 >
 > For a [random variable](random-variables.llms.md#def-random-variable) $X$ with a defined [expectation](#def-expectation), and [constants](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant) $a$ and $c$, the [expectation of](#def-expectation) $aX + c$ is $a$ times the expectation of $X$, plus $c$:
 >
-> $${\mathbb{E}\mathopen{}\left[aX + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c \tag{28}$$
+> $${\mathbb{E}\mathopen{}\left[aX + c\right]\mathclose{}} = a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c \tag{31}$$
 
 > **NOTE:**
 >
@@ -739,18 +752,21 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c
 > && \text{(simplify)}
 > \end{aligned}
-> \tag{29}$$
+> \tag{32}$$
 >
 > Splitting the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) is valid because both pieces [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable): the first because ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is defined, and the second because its [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is a non-negative density.
 
 > **NOTE:**
 >
-> **Example 13 (Expectation of a rescaled uniform variable)** Let $X \sim \text{Uniform}(0,1)$, so
+> **Example 13 (Expectation of a rescaled uniform variable)**
+>
+> Let $X \sim \text{Uniform}(0,1)$. Then:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &= \int_0^1 x\,dx \\
-> &= \tfrac{1}{2}.
-> \end{aligned}$$
+> &= \tfrac{1}{2}
+> \end{aligned}
+> \tag{33}$$
 >
 > By [Corollary 3](#cor-linearity-affine) with $a = 2$ and $c = 1$:
 >
@@ -762,7 +778,8 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > && \text{(substitute } {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \tfrac{1}{2} \text{)} \\
 > &= 2
 > && \text{(evaluate)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{34}$$
 
 > **NOTE:**
 >
@@ -770,7 +787,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 >
 > For [random variables](random-variables.llms.md#def-random-variable) $X_1, \ldots, X_n$ with defined [expectations](expectation.llms.md#def-expectation), and [constants](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant) $a_1, \ldots, a_n$, the [expectation of](#def-expectation) the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the terms $a_i X_i$ is the sum of their expectations $a_i {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}}$:
 >
-> $${\mathbb{E}\mathopen{}\left[\sum_{i=1}^na_i X_i\right]\mathclose{}} = \sum_{i=1}^na_i {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}} \tag{30}$$
+> $${\mathbb{E}\mathopen{}\left[\sum_{i=1}^na_i X_i\right]\mathclose{}} = \sum_{i=1}^na_i {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}} \tag{35}$$
 
 > **NOTE:**
 >
@@ -791,7 +808,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > &= a_1 {\mathbb{E}\mathopen{}\left[X_1\right]\mathclose{}}
 > && \text{(} v + 0 = v \text{)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{36}$$
 >
 > For the inductive step, assume the [lemma](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma) holds for $n - 1$ variables, and let $W \stackrel{\text{def}}{=}\sum_{i=1}^{n-1} a_i X_i$:
 >
@@ -814,7 +831,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > &= \sum_{i=1}^na_i {\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}}
 > && \text{(include the last term)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{37}$$
 
 > **NOTE:**
 >
@@ -891,7 +908,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > &= 1
 > && \text{(1 is positive)}
 > \end{aligned}
-> \tag{33}$$
+> \tag{38}$$
 >
 > The [expectation of](#def-expectation) the absolute value is:
 >
@@ -904,7 +921,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > &= 2
 > && \text{(add)}
 > \end{aligned}
-> \tag{34}$$
+> \tag{39}$$
 >
 > The second is larger, because the loss is subtracted from the win in ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ and added to it in ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$.
 
@@ -915,7 +932,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > Let $Z$ be a [random variable](random-variables.llms.md#def-random-variable) whose [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) has a mean ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$ that is less than $\infty$. The absolute value of the [expectation of](#def-expectation) $Z$ is at most the expectation of its absolute value:
 >
 > $$\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{} \le {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}
-> \tag{35}$$
+> \tag{40}$$
 
 > **NOTE:**
 >
@@ -925,7 +942,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{} - Z\right]\mathclose{}} \ge 0 \\
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{} + Z\right]\mathclose{}} \ge 0
 > \end{aligned}
-> \tag{36}$$
+> \tag{41}$$
 >
 > The first says that ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$. The second says that $-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$. One of ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ and $-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}$, so $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$ too.
 
@@ -942,7 +959,7 @@ Last modified: 2027-01-01 03:55:48 (PST)
 > &= -\tfrac{1}{19}
 > && \text{(add)}
 > \end{aligned}
-> \tag{37}$$
+> \tag{42}$$
 >
 > The bet loses about 5 cents on average, so $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{} = \frac{1}{19}$. But every spin moves exactly 1 dollar, so ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} = 1$. The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the mean is the smaller of the two, as [Theorem 6](#thm-abs-expectation) says. [Figure 1](#fig-abs-expectation) draws both.
 >

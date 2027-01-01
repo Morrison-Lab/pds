@@ -144,6 +144,10 @@
      "title": "Categorical and multinomial distributions"
     },
     {
+     "page": "geometric-distribution",
+     "title": "Geometric distribution"
+    },
+    {
      "page": "beta-distribution",
      "title": "Beta distribution"
     },
@@ -2628,6 +2632,86 @@
    "title": "A zero off-diagonal element of the variance matrix means independence",
    "external": false,
    "position": 7
+  },
+  {
+   "id": "pds/geometric-distribution#def-geometric-dist",
+   "site": "pds",
+   "page": "geometric-distribution",
+   "div": "def-geometric-dist",
+   "kind": "def",
+   "title": "Geometric distribution",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/geometric-distribution#lem-geometric-partial-sum",
+   "site": "pds",
+   "page": "geometric-distribution",
+   "div": "lem-geometric-partial-sum",
+   "kind": "lem",
+   "title": "The geometric probabilities add up to one",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/geometric-distribution#thm-geometric-entropy",
+   "site": "pds",
+   "page": "geometric-distribution",
+   "div": "thm-geometric-entropy",
+   "kind": "thm",
+   "title": "The entropy of a geometric distribution is its mean times the entropy of one trial",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "pds/geometric-distribution#thm-geometric-first-success",
+   "site": "pds",
+   "page": "geometric-distribution",
+   "div": "thm-geometric-first-success",
+   "kind": "thm",
+   "title": "The number of trials until the first success has a geometric distribution",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/geometric-distribution#thm-geometric-mean",
+   "site": "pds",
+   "page": "geometric-distribution",
+   "div": "thm-geometric-mean",
+   "kind": "thm",
+   "title": "The mean of a geometric distribution is one divided by its success probability",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/geometric-distribution#thm-geometric-memoryless",
+   "site": "pds",
+   "page": "geometric-distribution",
+   "div": "thm-geometric-memoryless",
+   "kind": "thm",
+   "title": "The geometric distribution is memoryless",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/geometric-distribution#thm-geometric-tail",
+   "site": "pds",
+   "page": "geometric-distribution",
+   "div": "thm-geometric-tail",
+   "kind": "thm",
+   "title": "The probability of a wait longer than a given number of trials is a power",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/geometric-distribution#thm-geometric-variance",
+   "site": "pds",
+   "page": "geometric-distribution",
+   "div": "thm-geometric-variance",
+   "kind": "thm",
+   "title": "The variance of a geometric distribution is the failure probability over the squared success probability",
+   "external": false,
+   "position": 6
   },
   {
    "id": "pds/independence#def-cident",
@@ -6534,6 +6618,62 @@
   [
    "pds/gaussian-concentration#thm-vcov-zero-indpt",
    "pds/random-variables#def-normal"
+  ],
+  [
+   "pds/geometric-distribution#lem-geometric-partial-sum",
+   "pds/geometric-distribution#def-geometric-dist"
+  ],
+  [
+   "pds/geometric-distribution#thm-geometric-entropy",
+   "pds/geometric-distribution#def-geometric-dist"
+  ],
+  [
+   "pds/geometric-distribution#thm-geometric-entropy",
+   "pds/geometric-distribution#thm-geometric-mean"
+  ],
+  [
+   "pds/geometric-distribution#thm-geometric-first-success",
+   "pds/geometric-distribution#def-geometric-dist"
+  ],
+  [
+   "pds/geometric-distribution#thm-geometric-first-success",
+   "pds/geometric-distribution#lem-geometric-partial-sum"
+  ],
+  [
+   "pds/geometric-distribution#thm-geometric-mean",
+   "pds/geometric-distribution#def-geometric-dist"
+  ],
+  [
+   "pds/geometric-distribution#thm-geometric-mean",
+   "pds/geometric-distribution#lem-geometric-partial-sum"
+  ],
+  [
+   "pds/geometric-distribution#thm-geometric-mean",
+   "pds/geometric-distribution#thm-geometric-tail"
+  ],
+  [
+   "pds/geometric-distribution#thm-geometric-memoryless",
+   "pds/geometric-distribution#def-geometric-dist"
+  ],
+  [
+   "pds/geometric-distribution#thm-geometric-memoryless",
+   "pds/geometric-distribution#thm-geometric-tail"
+  ],
+  [
+   "pds/geometric-distribution#thm-geometric-tail",
+   "pds/geometric-distribution#def-geometric-dist"
+  ],
+  [
+   "pds/geometric-distribution#thm-geometric-tail",
+   "pds/geometric-distribution#lem-geometric-partial-sum"
+  ],
+  [
+   "pds/geometric-distribution#thm-geometric-variance",
+   "pds/geometric-distribution#def-geometric-dist"
+  ],
+  [
+   "pds/geometric-distribution#thm-geometric-variance",
+   "pds/geometric-distribution#thm-geometric-mean"
   ],
   [
    "pds/independence#def-ciid",
