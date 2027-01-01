@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 14:02:31 (PST)
+Last modified: 2027-01-01 14:26:25 (PST)
 
 # 1 Vectors of random variables
 

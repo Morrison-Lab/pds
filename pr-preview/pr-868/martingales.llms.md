@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 14:02:31 (PST)
+Last modified: 2027-01-01 14:26:25 (PST)
 
 In a fair game, your mean winnings after the next round are what you have now, no matter how the earlier rounds went. A [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](random-variables.llms.md#def-random-variable) with this property is a [martingale](#def-martingale). Shares, forecasts, and fair bets can all be martingales.
 
@@ -428,7 +428,7 @@ In a fair game, your mean winnings after the next round are what you have now, n
 >
 > **Definition 2 (Doob martingale)**
 >
-> Let $X_1, \ldots, X_n$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed), and let $Y \stackrel{\text{def}}{=}h(X_1, \ldots, X_n)$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) of them, where the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|Y\right|\mathclose{}$ is less than infinity. The **Doob martingale** of $Y$ is the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of its [conditional expectations](conditional-expectation.llms.md#def-cond-expectation-general) given more and more of the variables [\[1\]](#ref-wikipedia_martingale):
+> Let $X_1, \ldots, X_n$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed), and let $Y \stackrel{\text{def}}{=}h(X_1, \ldots, X_n)$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) of them, where the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|Y\right|\mathclose{}$ is less than infinity. The **Doob martingale** of $Y$ is the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of its [conditional expectations](conditional-expectation.llms.md#def-cond-expectation-general) given more and more of the variables [\[1\]](#ref-wikipedia_martingale), [\[4\]](#ref-wikipedia_doob_martingale):
 >
 > $$\begin{aligned}
 > M_{0} &\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
@@ -591,5 +591,9 @@ Wiktionary contributors, “Martingale — Wiktionary, the free dictionary.” 2
 \[3\]
 
 P. Billingsley, *Probability and measure*, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.
+
+\[4\]
+
+Wikipedia contributors, “Doob martingale — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Doob_martingale>
 
 Back to top
