@@ -5,7 +5,7 @@
 If $X$ and $Y$ have [joint density](#def-joint-pdf) $\pdf_{X,Y}$,
 then the [integral](@mds:def-integral) of $\pdf_{X,Y}$ over $y$ is a [density](#def-pdf) $\pdf_X$ of $X$:
 
-$$\pdf_X(x) = \int_{-\infty}^{\infty} \pdf_{X,Y}(x, y)\,dy$$ {#eq-marginal-density}
+$$\pdf_X(x) = \int_{-\infty}^{\infty} \pdf_{X,Y}(x, y)\,dy$$ {#eq-thm-marginal-density}
 
 :::
 
