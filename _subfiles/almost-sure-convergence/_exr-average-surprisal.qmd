@@ -1,0 +1,14 @@
+::: {#exr-average-surprisal}
+#### Finding the limit of the average surprisal of coin flips
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X_i are coin flips, i numbers them, and n counts them. -->
+<!-- no-figure: the answer is one number -->
+
+A coin lands heads with [probability](#def-probability) $\frac{1}{4}$.
+The flips of the coin are [independent](#def-indpt) of each other,
+and $X_i$ is the side that flip $i$ shows.
+The [surprisal](#def-surprisal) $\surprisalf{X_i}$ of each flip is in [bits](@itds:def-bit).
+
+To which number does the average surprisal $\avgin \surprisalf{X_i}$ [converge almost surely](#def-almost-sure-convergence)?
+
+:::

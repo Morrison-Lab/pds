@@ -1,0 +1,39 @@
+::: {#sol-average-surprisal}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X_i are coin flips, i numbers them, and n counts them. -->
+
+The [surprisal](#def-surprisal) of a flip has two possible values:
+
+- $-\log_2 \frac{1}{4} = 2$ [bits](@itds:def-bit) for heads
+- $-\log_2 \frac{3}{4} \approx 0.415$ bits for tails
+
+The surprisals of the flips are [IID](#def-iid),
+because the flips are,
+and their values are in $\sb{0, 2}$.
+@thm-strong-law-bounded shows
+that their average [converges almost surely](#def-almost-sure-convergence) to their [expectation](#def-expectation),
+which is the [entropy](#def-entropy) of one flip:
+
+$$
+\ba
+\E{\surprisalf{X_1}}
+&= \entropyf{X_1}
+&& \text{(definition of entropy)} \\
+&= \tfrac{1}{4} \cd 2 + \tfrac{3}{4} \cd \paren{-\log_2 \tfrac{3}{4}}
+&& \text{(weight by probability)} \\
+&\approx 0.811 \text{ bits}
+&& \text{(compute)}
+\ea
+$$ {#eq-sol-average-surprisal}
+
+```{r}
+#| include: false
+tails_surprisal <- -log2(3 / 4)
+flip_entropy <- 2 / 4 + tails_surprisal * 3 / 4
+stopifnot(
+  round(tails_surprisal, 3) == 0.415,
+  round(flip_entropy, 3) == 0.811
+)
+```
+
+:::

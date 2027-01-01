@@ -1,0 +1,12 @@
+::: {#rem-strong-law-general}
+#### The strong law without bounds on the values
+<!-- check-literal-math-letters: ignore-file -->
+
+@thm-strong-law-bounded asks for values in an [interval](@mcs:def-interval) $\sb{a, b}$
+to make the [proof](@mcs:def-proof) short.
+The same [limit](@mds:def-sequence-limit) holds [for all](@mcs:def-universal-quantifier) [IID](#def-iid) variables
+whose [mean](#def-expectation) is a [real number](@mcs:def-real-numbers)
+[@billingsley1995probability, p. 282],
+with a longer proof.
+
+:::

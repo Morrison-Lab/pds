@@ -12,6 +12,11 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
+The [weak law](#thm-wlln) is about one large number of draws at a time:
+the [sample mean](@lads:def-mean) is close to the [population mean](#def-expectation) with high [probability](#def-probability).
+This page asks about one whole [sequence](@mcs:def-sequence) of draws:
+does the sample mean settle at the population mean and stay there?
+
 # Converging with probability one {#sec-almost-sure-convergence}
 
 {{< include pds/_subfiles/almost-sure-convergence/_def-almost-surely.qmd >}}
@@ -71,6 +76,26 @@ format:
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/almost-sure-convergence/_exm-almost-sure-summable.qmd >}}
+
+# The strong law of large numbers {#sec-strong-law}
+
+{{< include pds/_subfiles/almost-sure-convergence/_thm-strong-law-bounded.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_exm-strong-law-bounded.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_rem-strong-law-general.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_exr-average-surprisal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_sol-average-surprisal.qmd >}}
 
 # References {.unnumbered}
 
