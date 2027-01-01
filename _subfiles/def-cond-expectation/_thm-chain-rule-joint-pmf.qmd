@@ -1,0 +1,40 @@
+::: {#thm-chain-rule-joint-pmf}
+#### Chain rule for a joint PMF: the joint PMF is a product of conditional probabilities
+<!-- check-literal-math-letters: ignore-file: the X_i are any discrete random variables, x_i are their values, A_i is an event, and n counts the variables -->
+
+Let $\Xin$ be $n \ge 2$ [jointly distributed](#def-jointly-distributed) [discrete random variables](#def-discrete-rv),
+and let $(\dsn{x})$ be [real numbers](@mcs:def-real-numbers)
+for which $\P(X_1 = x_1, \ldots, X_{n-1} = x_{n-1})$ is positive.
+The [joint PMF](#def-joint-pmf) $\P(\Xxin)$ is the [probability](#def-probability) of the first value,
+times the [conditional probability](#def-conditional-prob) of each later value
+given all the values before it:
+
+$$
+\ba
+&\P(\Xxin) \\
+&= \P(X_1 = x_1) \prod_{i=2}^{n} \condPr{X_i = x_i}{X_1 = x_1, \ldots, X_{i-1} = x_{i-1}}
+\ea
+$$ {#eq-chain-rule-joint-pmf}
+
+:::
+
+::: proof
+
+Let $A_i$ be the [event](#def-event) $\set{X_i = x_i}$.
+The [intersection](@mcs:def-intersection) $A_1 \cap \cdots \cap A_{n-1}$ has a positive [probability](#def-probability),
+so @thm-chain-rule-events applies:
+
+$$
+\ba
+&\P(\Xxin) \\
+&= \Pr(A_1 \cap \cdots \cap A_n)
+&& \text{(definition of the joint PMF)} \\
+&= \Pr(A_1) \prod_{i=2}^{n} \condPr{A_i}{A_1 \cap \cdots \cap A_{i-1}}
+&& \text{(chain rule for events)}
+\ea
+$$ {#eq-prf-chain-rule-joint-pmf}
+
+The event $A_1 \cap \cdots \cap A_{i-1}$ is $\set{X_1 = x_1, \ldots, X_{i-1} = x_{i-1}}$,
+so the last line is the right side of @eq-chain-rule-joint-pmf.
+
+:::
