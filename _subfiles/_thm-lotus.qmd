@@ -31,13 +31,15 @@ $$
 \ba
 \E{g(X)}
 &= \E{Y} && \text{(substitution } Y = g(X) \text{)}
-\\&= \sum_{y \in \rangef{Y}} y \cd \P(Y=y) && \text{(expectation of a discrete random variable)}
-\\&= \sum_{y \in \rangef{Y}} y \cd \sum_{\substack{x \in \rangef{X} \\ g(x) = y}} \P(X=x) && \text{(countable additivity over the disjoint events } \{X = x\} \text{)}
-\\&= \sum_{y \in \rangef{Y}} \sum_{\substack{x \in \rangef{X} \\ g(x) = y}} y \cd \P(X=x) && \text{(distribute } y \text{ into the inner sum)}
-\\&= \sum_{y \in \rangef{Y}} \sum_{\substack{x \in \rangef{X} \\ g(x) = y}} g(x) \cd \P(X=x) && \text{(} y = g(x) \text{ for every term of the inner sum)}
-\\&= \sum_{x \in \rangef{X}} g(x) \cd \P(X=x) && \text{(the groups partition } \rangef{X} \text{)}
+\\&= \sum_{y \in \rangef{Y}} y \cd \P(Y=y) && \text{(expectation from a PMF)}
+\\&= \sum_{y \in \rangef{Y}} y \cd \sum_{\substack{x \in \rangef{X} \\ g(x) = y}} \P(X=x) && \text{(countable additivity)}
+\\&= \sum_{y \in \rangef{Y}} \sum_{\substack{x \in \rangef{X} \\ g(x) = y}} y \cd \P(X=x) && \text{(move } y \text{ inside)}
+\\&= \sum_{y \in \rangef{Y}} \sum_{\substack{x \in \rangef{X} \\ g(x) = y}} g(x) \cd \P(X=x) && \text{(} y = g(x) \text{ in each term)}
+\\&= \sum_{x \in \rangef{X}} g(x) \cd \P(X=x) && \text{(groups partition } \rangef{X} \text{)}
 \ea
 $$ {#eq-lotus-discrete-proof}
+
+The third equality uses [countable additivity](@mds:def-countable-additivity) over the disjoint events $\{X = x\}$.
 
 The last equality regroups a possibly [infinite sum](@mds:def-infinite-sum),
 which is valid
@@ -54,14 +56,16 @@ $\{Y \le y\} = \{X \le h(y)\}$,
 so the [CDF](cumulative-distributions.qmd#def-cdf) of $Y$ is $\Pr(Y \le y) = \Pr(X \le h(y))$.
 Differentiating with the chain rule gives the [density](random-variables.qmd#def-pdf) of $Y$:
 $\p(Y=y) = \p(X=h(y)) \cd h'(y)$.
+The calculation substitutes $y = g(x)$,
+so that $h(y) = x$ and $h'(y)\,dy = dx$.
 
 $$
 \ba
 \E{g(X)}
 &= \E{Y} && \text{(substitution } Y = g(X) \text{)}
-\\&= \int y \cd \p(Y=y)\,dy && \text{(expectation of a continuous random variable)}
+\\&= \int y \cd \p(Y=y)\,dy && \text{(expectation from a density)}
 \\&= \int y \cd \p(X=h(y)) \cd h'(y)\,dy && \text{(density of } Y \text{)}
-\\&= \int g(x) \cd \p(X=x)\,dx && \text{(substitute } y = g(x) \text{, so } h(y) = x \text{ and } h'(y)\,dy = dx \text{)}
+\\&= \int g(x) \cd \p(X=x)\,dx && \text{(substitute } y = g(x) \text{)}
 \ea
 $$ {#eq-lotus-continuous-proof}
 

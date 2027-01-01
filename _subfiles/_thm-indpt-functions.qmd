@@ -23,7 +23,7 @@ Apply @def-indpt to the sets $\preimage{\genfn_1}{\rvset_1}, \ldots, \preimage{\
 
 $$
 \ba
-\Pr(\genfn_1(\Rvar_1) \in \rvset_1, \ldots, \genfn_{\nrvars}(\Rvar_{\nrvars}) \in \rvset_{\nrvars})
+&\Pr(\genfn_1(\Rvar_1) \in \rvset_1, \ldots, \genfn_{\nrvars}(\Rvar_{\nrvars}) \in \rvset_{\nrvars}) \\
 &= \Pr(\Rvar_1 \in \preimage{\genfn_1}{\rvset_1}, \ldots, \Rvar_{\nrvars} \in \preimage{\genfn_{\nrvars}}{\rvset_{\nrvars}})
 && \text{(definition of a preimage)} \\
 &= \prodin{\Pr(\Rvar_{\rvidx} \in \preimage{\genfn_{\rvidx}}{\rvset_{\rvidx}})}

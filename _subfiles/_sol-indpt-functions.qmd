@@ -7,7 +7,7 @@ Take the first roll even and the second at least $5$:
 
 $$
 \ba
-\P(\fnRvar_1 = 1, \fnRvar_2 = 1)
+&\P(\fnRvar_1 = 1, \fnRvar_2 = 1) \\
 &= \Pr(\Rvar_1 \in \set{2, 4, 6}, \Rvar_2 \in \set{5, 6})
 && \text{(definitions)} \\
 &= \Pr(\Rvar_1 \in \set{2, 4, 6})\,\Pr(\Rvar_2 \in \set{5, 6})

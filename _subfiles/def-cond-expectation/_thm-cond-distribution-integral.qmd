@@ -25,9 +25,9 @@ by @def-cond-distribution:
 
 $$
 \ba
-\int_{\rangef{Y}} \indicp{y \in A} \, \Pr(Y \in dy \given X = x)
+&\int_{\rangef{Y}} \indicp{y \in A} \, \Pr(Y \in dy \given X = x) \\
 &= \Pr(Y \in A \given X = x)
-&& \text{(integral of an indicator against a measure)} \\
+&& \text{(integral of an indicator)} \\
 &= \int_{\rangef{Y}} \indicp{y \in A} \, \p(Y = y \given X = x) \, d\measureb(y)
 && \text{(conditional distribution)}
 \ea

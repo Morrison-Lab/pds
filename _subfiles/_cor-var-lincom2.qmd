@@ -1,7 +1,7 @@
 :::{#cor-var-lincom2}
 #### Variance of a sum of two random variables
 
-<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome, and a and b are scalars -->
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome, a and b are scalars, and U and V are the two deviations -->
 
 Let $X$ and $Y$ be [random variables](random-variables.qmd#def-random-variable),
 where $X^2$ and $Y^2$ have [expectations](#def-expectation) $\E{X^2}$ and $\E{Y^2}$ that are less than infinity,
@@ -26,21 +26,23 @@ $$
 \ea
 $$
 
-Alternatively, by [linearity of expectation](expectation.qmd#thm-linearity-expectation):
+Alternatively, let $\mean_X = \E{X}$ and $\mean_Y = \E{Y}$,
+and let $U \eqdef \devof{X}{\mean_X}$ and $V \eqdef \devof{Y}{\mean_Y}$ be the two [deviations](#def-deviation).
+By [linearity of expectation](#thm-linearity-expectation):
 
 $$
 \ba
-\Var{aX+bY}
+&\Var{aX+bY} \\
 &\eqdef \E{\devof{aX+bY}{\E{aX+bY}}^2}
 && \text{(definition of variance)} \\
-&= \E{\paren{a\devof{X}{\mean_X} + b\devof{Y}{\mean_Y}}^2}
-&& \text{(linearity of expectation, with population means } \mean_X = \E{X}, \mean_Y = \E{Y} \text{)} \\
-&= \E{a^2\devof{X}{\mean_X}^2 + 2(a \cd b)\devof{X}{\mean_X}\devof{Y}{\mean_Y} + b^2\devof{Y}{\mean_Y}^2}
+&= \E{\paren{aU + bV}^2}
+&& \text{(linearity of expectation)} \\
+&= \E{a^2 U^2 + 2(a \cd b) U V + b^2 V^2}
 && \text{(expand the square)} \\
-&= a^2\E{\devof{X}{\mean_X}^2} + 2(a \cd b)\E{\devof{X}{\mean_X}\devof{Y}{\mean_Y}} + b^2\E{\devof{Y}{\mean_Y}^2}
+&= a^2\E{U^2} + 2(a \cd b)\E{U V} + b^2\E{V^2}
 && \text{(linearity of expectation)} \\
 &= a^2 \Var{X} + 2(a \cd b) \Cov{X,Y} + b^2 \Var{Y}
-&& \text{(definitions of variance and covariance)}
+&& \text{(variance, covariance)}
 \ea
 $$ {#eq-var-lincom2-expectation}
 

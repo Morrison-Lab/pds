@@ -1,17 +1,22 @@
 :::{#cor-joint-density-mass-marginal}
 #### Marginal PMF from a joint density-mass function
+<!-- check-literal-math-letters: ignore-file: X is a discrete and Y a continuous random variable, x and y are their values, and B is a set -->
+<!-- check-corollary-sources: allow: it follows from the definition of a joint density-mass function alone -->
 
 If $X$ and $Y$ have [joint density-mass function](#def-joint-density-mass) $\p(X = x,\, Y = y)$,
-then for every $x$:
+then the [PMF](#def-pmf) of $X$ at each $x$ is the [integral](@mds:def-integral) of the joint density-mass function over $y$:
 
-$$\P(X = x) = \int_{-\infty}^{\infty} \p(X = x,\, Y = y)\,dy$$
+$$
+\P(X = x) = \int_{-\infty}^{\infty} \p(X = x,\, Y = y)\,dy
+$$ {#eq-joint-density-mass-marginal}
 
 :::
 
 ::: proof
 
 Every [outcome](#def-experiment-outcome) has $Y(\outcome) \in \reals$,
-so $\set{Y \in \reals} = \samplespace$, and:
+so the [event](#def-event) $\set{Y \in \reals}$ is $\samplespace$.
+Use the property that defines a [joint density-mass function](#def-joint-density-mass), with $B = \reals$:
 
 $$
 \ba
@@ -21,8 +26,8 @@ $$
 &= \Pr(X = x,\, Y \in \reals)
 && \text{(} \set{Y \in \reals} = \samplespace \text{)} \\
 &= \int_{-\infty}^{\infty} \p(X = x,\, Y = y)\,dy
-&& \text{(definition of a joint density-mass function, with } B = \reals \text{)}
+&& \text{(joint density-mass function)}
 \ea
-$$
+$$ {#eq-joint-density-mass-marginal-proof}
 
 :::

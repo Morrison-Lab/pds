@@ -24,7 +24,7 @@ because $\pdf_X$ is a [density](#def-density-measure):
 
 $$
 \ba
-\int_{\reals} \indicp{x \in A} \, \Pr(X \in dx)
+&\int_{\reals} \indicp{x \in A} \, \Pr(X \in dx) \\
 &= \Pr(X \in A)
 && \text{(indicator)} \\
 &= \int_{\reals} \indicp{x \in A} \, \pdf_X(x) \, d\measure(x)

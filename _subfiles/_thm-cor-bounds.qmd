@@ -12,15 +12,14 @@ $$-1 \le \Cor{X,Y} \le 1$$
 
 ::: proof
 
-Write $\sdpar_X$ and $\sdpar_Y$ for the [standard deviations](#def-sd),
-
-$$\sdpar_X \eqdef \SD{X} > 0, \qquad \sdpar_Y \eqdef \SD{Y} > 0,$$
-
-and take either sign $\pm$ throughout.
+Let $\sdpar_X \eqdef \SD{X}$ and $\sdpar_Y \eqdef \SD{Y}$ be the [standard deviations](#def-sd),
+which are positive.
+Take either sign $\pm$ throughout.
 A [variance](#def-variance) is the [expectation](expectation.qmd#def-expectation) of a squared [deviation](#def-deviation),
 a non-negative [random variable](random-variables.qmd#def-random-variable),
 so it is non-negative.
-Applying @cor-var-lincom2 with $a = 1/\sdpar_X$ and $b = \pm 1/\sdpar_Y$:
+Applying @cor-var-lincom2 with $a = 1/\sdpar_X$ and $b = \pm 1/\sdpar_Y$,
+where $\varpar_X = \Var{X}$ and $\varpar_Y = \Var{Y}$:
 
 $$
 \ba
@@ -28,13 +27,13 @@ $$
 &\le \Var{\frac{X}{\sdpar_X} \pm \frac{Y}{\sdpar_Y}}
 && \text{(a variance is non-negative)} \\
 &= \frac{\Var{X}}{\sdpar_X^2} + \frac{\Var{Y}}{\sdpar_Y^2} \pm \frac{2 \Cov{X,Y}}{\sdpar_X \sdpar_Y}
-&& \text{(variance of a sum of two random variables)} \\
+&& \text{(variance of a sum)} \\
 &= 1 + 1 \pm \frac{2 \Cov{X,Y}}{\sdpar_X \sdpar_Y}
-&& \text{(definition of standard deviation: } \varpar_X = \Var{X} \text{, } \varpar_Y = \Var{Y} \text{)} \\
+&& \text{(standard deviations)} \\
 &= 2 \pm 2 \Cor{X,Y}
 && \text{(definition of correlation)}
 \ea
-$$
+$$ {#eq-cor-bounds-proof}
 
 With the $+$ sign, $0 \le 2 + 2 \Cor{X,Y}$ gives $\Cor{X,Y} \ge -1$.
 With the $-$ sign, $0 \le 2 - 2 \Cor{X,Y}$ gives $\Cor{X,Y} \le 1$.

@@ -1,5 +1,6 @@
 :::{#prp-population-mean-expectation}
 #### The expectation of a randomly chosen unit's value is the average over the population
+<!-- check-literal-math-letters: ignore-file: Y is the value of a unit chosen at random, a holds the values, and n counts the units -->
 
 Let a population of $n$ units have values $\dsn{a}$,
 which need not be distinct.
@@ -18,18 +19,23 @@ $$\E{Y} = \avgin a_i$$
 
 For each possible value $y$ of $Y$,
 let $n_y$ be the number of units whose value is $y$.
+Each unit is chosen with [probability](#def-probability) $1/n$,
+so $n_y / n$ is the probability that $Y = y$.
+The product $y \cd n_y$ is the [sum](@mds:def-summation) of the $n_y$ values equal to $y$.
+Each unit has exactly one value,
+so a sum over each value $y$ and each unit with that value counts every unit once.
 
 $$
 \ba
 \E{Y}
 &= \sum_{y \in \rangef{Y}} y \cd \P(Y = y)
-&& \text{(expectation of a discrete random variable)}
+&& \text{(expectation from a PMF)}
 \\&= \sum_{y \in \rangef{Y}} y \cd \frac{n_y}{n}
-&& \text{(each unit is chosen with probability } 1/n \text{, and } n_y \text{ units have value } y \text{)}
+&& \text{(random choice)}
 \\&= \frac{1}{n} \sum_{y \in \rangef{Y}} \; \sum_{i : a_i = y} a_i
-&& \text{(} y \cd n_y \text{ is the sum of the } n_y \text{ values equal to } y \text{)}
+&& \text{(write } y \cd n_y \text{ as a sum)}
 \\&= \avgin a_i
-&& \text{(each unit has exactly one value, so the double sum counts every unit once)}
+&& \text{(every unit counted once)}
 \ea
 $$ {#eq-population-mean-expectation-proof}
 

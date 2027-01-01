@@ -5,13 +5,15 @@
 
 Let $X$ have the [uniform distribution](random-variables.qmd#def-uniform) on $[\lowend, \highend]$,
 with [density](random-variables.qmd#def-pdf) $\p(X=x) = \frac{1}{\highend - \lowend}$ for $x \in [\lowend, \highend]$ and $0$ elsewhere.
-@cor-expectation-continuous gives the [expectation](#def-expectation):
+@cor-expectation-continuous gives the [expectation](#def-expectation).
+The density is $0$ outside $[\lowend, \highend]$,
+so the [integral](@mds:def-riemann-integral) runs over that [interval](@mcs:def-interval):
 
 $$
 \ba
 \E{X}
 &= \int_{\lowend}^{\highend} x \cd \frac{1}{\highend - \lowend}\,dx
-&& \text{(expectation of a continuous random variable; the density is } 0 \text{ outside } [\lowend, \highend] \text{)} \\
+&& \text{(expectation from a density)} \\
 &= \frac{1}{\highend - \lowend} \cd \frac{\highend^2 - \lowend^2}{2}
 && \text{(antiderivative } x^2/2 \text{)} \\
 &= \frac{1}{\highend - \lowend} \cd \frac{(\highend - \lowend)(\highend + \lowend)}{2}

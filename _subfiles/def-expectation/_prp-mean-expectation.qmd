@@ -1,5 +1,6 @@
 :::{#prp-mean-expectation}
 #### The mean of numbers is the expectation of one chosen at random
+<!-- check-literal-math-letters: ignore-file: Y is a number chosen at random from the numbers a, and n counts them -->
 
 Let $\dsn{a}$ be distinct [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers),
 and let $Y$ be one of them [chosen at random](probability-basics.qmd#def-random-choice).
@@ -12,13 +13,16 @@ $$\E{Y} = \avgin a_i$$
 
 ::: proof
 
+The [range of](#def-range) $Y$ is $\set{\dsn{a}}$,
+and $Y$ is each of these $n$ numbers with [probability](#def-probability) $1/n$.
+
 $$
 \ba
 \E{Y}
 &= \sumin a_i \cd \P(Y = a_i)
-&& \text{(expectation of a discrete random variable; the range of } Y \text{ is } \set{\dsn{a}} \text{)}
+&& \text{(expectation from a PMF)}
 \\&= \sumin a_i \cd \frac{1}{n}
-&& \text{(each of the } n \text{ numbers is chosen with probability } 1/n \text{)}
+&& \text{(random choice)}
 \\&= \avgin a_i
 && \text{(definition of the mean)}
 \ea

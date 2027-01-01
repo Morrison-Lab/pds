@@ -1,5 +1,6 @@
 :::{#thm-indpt-pmf}
 #### Independence of discrete random variables: the joint PMF factors
+<!-- check-literal-math-letters: ignore-file: X is any of the random variables, x is its value, A is a set of values, C is a set of tuples, and n counts the variables -->
 
 [Discrete random variables](#def-discrete-rv) $\Xin$ are [statistically independent](#def-indpt)
 [if and only if](@mcs:def-iff) their [joint PMF](#def-joint-pmf) factors
@@ -23,20 +24,23 @@ Each [range](#def-range) $\rangef{X_i}$ is [countable](@mcs:def-countable-set),
 so $C$ is countable.
 Each $X_i$ takes its values in $\rangef{X_i}$,
 so the [event](#def-event) $\set{X_1 \in A_1, \ldots, X_n \in A_n}$
-is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of the events $\set{\Xxin}$ over $(\dsn{x}) \in C$:
+is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of the events $\set{\Xxin}$ over $(\dsn{x}) \in C$.
+The first and last equalities use [countable additivity](@mds:def-countable-additivity) over disjoint events.
+The third holds
+because a [sum](@mds:def-infinite-sum) of non-negative products over the product set $C$ factors:
 
 $$
 \ba
-\Pr(X_1 \in A_1, \ldots, X_n \in A_n)
+&\Pr(X_1 \in A_1, \ldots, X_n \in A_n) \\
 &= \sum_{(\dsn{x}) \in C} \P(\Xxin)
-&& \text{(countable additivity over the disjoint events } \set{\Xxin} \text{)} \\
+&& \text{(countable additivity)} \\
 &= \sum_{(\dsn{x}) \in C} \prodin{\P(X_i = x_i)}
 && \text{(the joint PMF factors)} \\
 &= \prodin{\sum_{x_i \in A_i \cap \rangef{X_i}} \P(X_i = x_i)}
-&& \text{(a sum over the product set } C \text{ of non-negative products factors)} \\
+&& \text{(factor the sum)} \\
 &= \prodin{\Pr(X_i \in A_i)}
-&& \text{(countable additivity over the disjoint events } \set{X_i = x_i} \text{)}
+&& \text{(countable additivity)}
 \ea
-$$
+$$ {#eq-indpt-pmf-proof}
 
 :::

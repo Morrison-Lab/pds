@@ -26,7 +26,7 @@ $$
 &= \E{\devof{X_i}{\mean_i}\devof{X_j}{\mean_j}}
 && \text{(definition of covariance)} \\
 &= \E{\devof{X_j}{\mean_j}\devof{X_i}{\mean_i}}
-&& \text{(multiplication of numbers is commutative)} \\
+&& \text{(reorder the product)} \\
 &= \Covs{X_j}{X_i}
 && \text{(definition of covariance)}
 \ea

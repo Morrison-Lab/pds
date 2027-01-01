@@ -1,10 +1,12 @@
 :::{#thm-bernoulli-mean}
 #### Expectation of the Bernoulli distribution
+<!-- check-literal-math-letters: ignore-file: X is any Bernoulli random variable, and x is its value -->
 
-If $X \sim \Ber(\prob)$ ([Bernoulli distribution](random-variables.qmd#def-bernoulli)),
-that is, $\P(X = 1) = \prob$ and $\P(X = 0) = 1 - \prob$, then:
+Let $X$ have the [Bernoulli distribution](#def-bernoulli) $\Ber(\prob)$,
+so that $\P(X = 1) = \prob$ and $\P(X = 0) = 1 - \prob$.
+The [expectation of](#def-expectation) $X$ is $\prob$:
 
-$$\E{X} = \prob$$
+$$\E{X} = \prob$$ {#eq-bernoulli-mean}
 :::
 
 {{< slidebreak >}}
@@ -14,10 +16,10 @@ $$\E{X} = \prob$$
 $$
 \ba
 \E{X}
-&= \sum_{x\in \rangef{X}} x \cd \P(X=x) && \text{(expectation of a discrete random variable)}
-\\&= \sum_{x\in \set{0,1}} x \cd \P(X=x) && \text{(range of Bernoulli r.v. is } \{0, 1\} \text{)}
-\\&= \paren{0 \cd \P(X=0)} + \paren{1 \cd \P(X=1)} && \text{(expand sum over } x = 0 \text{ and } x = 1 \text{)}
-\\&= \paren{0 \cd (1-\prob)} + \paren{1 \cd \prob} && \text{(substitute Bernoulli PMF values)}
+&= \sum_{x\in \rangef{X}} x \cd \P(X=x) && \text{(expectation from a PMF)}
+\\&= \sum_{x\in \set{0,1}} x \cd \P(X=x) && \text{(range of } X \text{)}
+\\&= \paren{0 \cd \P(X=0)} + \paren{1 \cd \P(X=1)} && \text{(expand the sum)}
+\\&= \paren{0 \cd (1-\prob)} + \paren{1 \cd \prob} && \text{(Bernoulli PMF)}
 \\&= 0 + \prob && \text{(multiplication by 0 and 1)}
 \\&= \prob && \text{(addition of 0)}
 \ea
