@@ -4,7 +4,7 @@
 In the Auto data of @exm-random-experiment,
 let $A$ be the [event](#def-event) that a car [chosen at random](#def-random-choice) is American,
 which the data code as `origin == 1`.
-Its [probability](#def-probability) is the fraction of American cars,
+Its [probability](#def-probability) is the [fraction](@mds:def-fraction) of American cars,
 as in @exm-random-choice-auto,
 and its [odds](#def-odds) follow from @def-odds:
 

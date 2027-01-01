@@ -177,8 +177,8 @@ format:
 {{< slidebreak >}}
 
 @fig-prob-odds-log-odds shows these conversions together.
-Its lower left arrow is @lem-prob-from-odds,
-and its lower right arrow undoes the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in @def-log-odds.
+Its bottom left arrow is @lem-prob-from-odds,
+and its bottom right arrow undoes the [natural logarithm](@mds:def-natural-log) in @def-log-odds.
 
 {{< include pds/_subfiles/_fig-prob-odds-log-odds.qmd >}}
 
@@ -268,8 +268,8 @@ The login for the video site is posted [on Canvas](https://wwu.instructure.com/c
 
 ::: {.callout-tip title="Another explanation"}
 The University of Washington's [CSE 312](https://courses.cs.washington.edu/courses/cse312/20su/) materials and videos
-by Alex Tsun teach probability and statistics for computing,
-and cover counting, conditional probability and Bayes' rule from a computer science viewpoint.
+by Alex Tsun teach [probability](#def-probability) and statistics for computing,
+and cover counting, [conditional probability](#def-conditional-prob) and Bayes' rule from a [computer science](@mcs:def-computer-science) viewpoint.
 :::
 
 ::: {.videos}
@@ -311,7 +311,7 @@ and [Part B](https://web.stanford.edu/~hammond/Probab20B.pdf).
 ::: {.callout-tip title="Courses at Western Washington University"}
 - [MATH 341, Probability and Statistical Inference](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164353)
   covers [probability](#def-probability) for [discrete](random-variables.qmd#def-discrete-rv) and [continuous](random-variables.qmd#def-continuous-rv) [distributions](random-variables.qmd#def-distribution),
-  then [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and hypothesis testing.
+  then [confidence intervals](@sds:def-confidence-interval) and [hypothesis testing](@sds:sec-hypothesis-tests).
 - [EECE 346, Probability and Statistics for Electrical and Computer Engineering](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=166947)
   covers [probability](#def-probability) models,
   [conditional probability](#def-conditional-prob),

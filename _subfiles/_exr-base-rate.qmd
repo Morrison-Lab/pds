@@ -7,7 +7,7 @@ and negative for $99\%$ of people who do not.
 One person in a thousand has the disease.
 
 A randomly screened person tests positive.
-What is the probability that they have the disease?
+What is the [probability](#def-probability) that they have the disease?
 Guess first, then compute it with @eq-bayes.
 
 :::

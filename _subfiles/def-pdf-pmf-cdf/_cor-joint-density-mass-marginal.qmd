@@ -1,7 +1,7 @@
 :::{#cor-joint-density-mass-marginal}
 #### Marginal PMF from a joint density-mass function
 
-If $X$ and $Y$ have joint density-mass function $\p(X = x,\, Y = y)$,
+If $X$ and $Y$ have [joint density-mass function](#def-joint-density-mass) $\p(X = x,\, Y = y)$,
 then for every $x$:
 
 $$\P(X = x) = \int_{-\infty}^{\infty} \p(X = x,\, Y = y)\,dy$$
@@ -10,7 +10,7 @@ $$\P(X = x) = \int_{-\infty}^{\infty} \p(X = x,\, Y = y)\,dy$$
 
 ::: proof
 
-Every outcome has $Y(\outcome) \in \reals$,
+Every [outcome](#def-experiment-outcome) has $Y(\outcome) \in \reals$,
 so $\set{Y \in \reals} = \samplespace$, and:
 
 $$

@@ -25,6 +25,6 @@ $$
 \ea
 $$
 
-The second step applies @lem-complement-from-odds.
+The second equality applies @lem-complement-from-odds.
 
 :::

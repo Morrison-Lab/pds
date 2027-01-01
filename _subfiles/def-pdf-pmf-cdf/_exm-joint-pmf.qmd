@@ -2,8 +2,8 @@
 #### Joint PMF of the first flip and the total
 
 Continuing @exm-jointly-distributed,
-each outcome of the two flips fixes both $X_1$ and $X$,
-so the joint PMF puts probability $1/4$ on each outcome's pair of values:
+each [outcome](#def-experiment-outcome) of the two flips fixes both $X_1$ and $X$,
+so the [joint PMF](#def-joint-pmf) puts [probability](#def-probability) $1/4$ on each outcome's [pair](@mcs:def-ordered-pair) of values:
 
 | | $X = 0$ | $X = 1$ | $X = 2$ |
 |:---:|:---:|:---:|:---:|

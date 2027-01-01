@@ -8,7 +8,7 @@ is the [distribution](random-variables.qmd#def-distribution) of that variable by
 (its [CDF](cumulative-distributions.qmd#def-cdf), and its [PMF](random-variables.qmd#def-pmf) or [density](random-variables.qmd#def-pdf)), <!-- check-prose-symbols: allow: names the forms a distribution can take, not one function -->
 whatever values the others take
 [@wikipedia_marginal_distribution; @wiktionary_marginal_distribution].
-For $X_i$ and each set $A \subseteq \reals$ for which $\{X_i \in A\}$ is an [event](probability-basics.qmd#def-event):
+For $X_i$ and each [set](@mcs:def-set) $A \subseteq \reals$ for which $\{X_i \in A\}$ is an [event](#def-event):
 
 $$
 \P_{X_i}(A) = \Prf{X_i \in A \text{ and } X_j \in \reals \text{ for every } j \ne i}.

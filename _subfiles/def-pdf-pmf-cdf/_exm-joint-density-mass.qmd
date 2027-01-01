@@ -6,7 +6,7 @@ $\p(X = 1,\, Y = y) = 1/4$ for $y \in [0, 2]$,
 and $0$ otherwise.
 Integrating over $y$ gives $\P(X = 0) = 1/2$ and $\P(X = 1) = 1/2$,
 which add to 1.
-For example, the probability that $X = 1$ and $Y \le 1$ is:
+For example, the [probability](#def-probability) that $X = 1$ and $Y \le 1$ is:
 
 $$
 \begin{aligned}

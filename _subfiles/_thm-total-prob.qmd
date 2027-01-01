@@ -1,19 +1,21 @@
 :::{#thm-total-prob}
 #### Law of total probability
+<!-- check-literal-math-letters: ignore-file: A and the B_i are events -->
 
-If $B_1, B_2, \ldots$ is a [partition](#def-partition) of the sample space,
-then for any event $A$
+If $B_1, B_2, \ldots$ is a [partition](#def-partition) of the [sample space](#def-sample-space),
+then the [probability](#def-probability) $\Pr(A)$ of any [event](#def-event) $A$
+is the [sum](@mds:def-summation) of the probabilities $\Pr(A \cap B_i)$
 [@wikipedia_law_of_total_probability]:
 
-$$\Pr(A) = \sumto{i}{\infty} \Pr(A \cap B_i)$$
+$$\Pr(A) = \sumto{i}{\infty} \Pr(A \cap B_i)$$ {#eq-total-prob}
 
 :::
 
 ::: proof
 
-Since $B_1, B_2, \ldots$ partition the sample space,
-the events $A \cap B_1, A \cap B_2, \ldots$ are mutually exclusive and their
-union is $A$.
+Since $B_1, B_2, \ldots$ [partition](#def-partition) the [sample space](#def-sample-space),
+the [events](#def-event) $A \cap B_1, A \cap B_2, \ldots$ are [mutually exclusive](#def-mutually-exclusive)
+and their [union](@mcs:def-union) is $A$.
 By [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity):
 
 $$

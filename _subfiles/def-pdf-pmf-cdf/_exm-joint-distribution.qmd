@@ -2,8 +2,8 @@
 #### Joint distribution of the first flip and the total
 
 In @exm-jointly-distributed,
-the joint distribution of $X_1$ and $X$ assigns to the set
-$A = \set{(x_1, x) : x_1 = 1,\, x \ge 1}$ the probability
+the [joint distribution](#def-joint-distribution) of $X_1$ and $X$ assigns to the [set](@mcs:def-set)
+$A = \set{(x_1, x) : x_1 = 1,\, x \ge 1}$ the [probability](#def-probability)
 
 $$
 \begin{aligned}
@@ -14,6 +14,6 @@ $$
 $$
 
 since the first flip is heads exactly on $HH$ and $HT$,
-and each of those outcomes has at least one head.
+and each of those [outcomes](#def-experiment-outcome) has at least one head.
 
 :::

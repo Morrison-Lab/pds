@@ -1,6 +1,8 @@
 ::: {.remark .notes}
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, B is a set and y is a value of Y -->
 
-When $X$ is continuous and $Y$ is discrete, the roles swap:
+When $X$ is [continuous](#def-continuous-rv) and $Y$ is [discrete](#def-discrete-rv),
+the roles swap:
 $\Pr(X \in B,\, Y = y) = \int_B \p(X = x,\, Y = y)\,dx$.
 
 :::
