@@ -1,0 +1,12 @@
+::: {#exr-zero-mean}
+#### A raffle with a mean prize of 0 dollars
+
+<!-- check-literal-math-letters: ignore-file: X is any random variable that is never negative -->
+
+Every ticket in a raffle wins a prize of 0 dollars or more.
+Let $X$ be the prize in dollars for a ticket [chosen at random](#def-random-choice),
+and let its [expectation](#def-expectation) be $\E{X} = 0$.
+
+What is the [probability](#def-probability) that the prize is at least 1 cent?
+
+:::

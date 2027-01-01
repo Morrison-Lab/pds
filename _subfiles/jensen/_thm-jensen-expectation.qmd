@@ -24,7 +24,7 @@ Let $c = \E{X}$.
 
 First let $c$ be an [endpoint](@mcs:def-interval) of $J$.
 If $c$ is the right endpoint, then $c - X$ is never negative and has mean $0$.
-Such a variable is $0$ with [probability](#def-probability) $1$ [@billingsley1995probability],
+[Such a variable is $0$](#thm-zero-mean) with [probability](#def-probability) $1$,
 so $X = c$ with probability $1$.
 Then $c$ is in $J$,
 and both sides of the claim are $g(c)$.

@@ -1,0 +1,15 @@
+::: {#exm-variance-zero}
+#### A coin with variance 0 always lands on the same side
+
+<!-- no-figure: the example checks two coins that each have one possible value, so there is nothing to plot -->
+<!-- check-literal-math-letters: ignore-file: X is any random variable -->
+
+Let $X \sim \Ber(\prob)$, as in @exm-variance-bernoulli.
+Its [variance](#def-variance) $\prob (1 - \prob)$ is $0$ only for $\prob = 0$ and $\prob = 1$.
+For $\prob = 1$, the mean is $1$ and the coin always lands heads.
+For $\prob = 0$, the mean is $0$ and the coin always lands tails.
+For any other $\prob$, the coin can land on either side,
+and the variance is positive.
+@thm-variance-zero says that this pattern holds [for every](@mcs:def-universal-quantifier) [random variable](#def-random-variable).
+
+:::

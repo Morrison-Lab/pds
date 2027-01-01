@@ -1,0 +1,12 @@
+::: {#exr-variance-zero}
+#### The top and the bottom of a die
+
+<!-- check-literal-math-letters: ignore-file: X is any random variable -->
+
+Opposite faces of a standard die add to 7 [@wikipedia_dice].
+Roll the die,
+and let $X$ be the number on the top plus the number on the bottom.
+
+What is the [variance](#def-variance) of $X$?
+
+:::

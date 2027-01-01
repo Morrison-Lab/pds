@@ -1,0 +1,20 @@
+::: {#sol-variance-zero}
+
+<!-- check-literal-math-letters: ignore-file: X is any random variable -->
+
+Every roll gives $X = 7$,
+so the mean of $X$ is $7$.
+Its [deviation from the mean](#def-deviation-pop-mean) is always $0$,
+and so is its [square](@mds:def-square):
+
+$$
+\ba
+\Var{X}
+&= \E{0^2}
+&& \text{(definition of variance)} \\
+&= 0
+&& \text{(mean of a constant)}
+\ea
+$$ {#eq-variance-zero-die}
+
+:::

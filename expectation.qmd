@@ -118,6 +118,16 @@ format:
 
 {{< include pds/_subfiles/absolute-expectation/_exm-abs-expectation.qmd >}}
 
+# A mean of zero {#sec-zero-mean}
+
+{{< include pds/_subfiles/zero-mean/_exr-zero-mean.qmd >}}
+
+{{< include pds/_subfiles/zero-mean/_sol-zero-mean.qmd >}}
+
+{{< include pds/_subfiles/zero-mean/_thm-zero-mean.qmd >}}
+
+{{< include pds/_subfiles/zero-mean/_exm-zero-mean.qmd >}}
+
 # Further reading
 
 ::: {.callout-tip title="Another explanation"}

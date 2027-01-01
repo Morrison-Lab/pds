@@ -1,0 +1,73 @@
+::: {#thm-zero-mean}
+#### The mean of a nonnegative random variable is 0 exactly when the variable is 0 with probability 1
+
+<!-- check-literal-math-letters: ignore-file: X is any random variable that is never negative, and A with an index is an event -->
+
+Let $X$ be a [random variable](#def-random-variable) that is never negative and has a defined [expectation](#def-expectation).
+Its expectation is $0$ [exactly when](@mcs:def-biconditional) $X$ is $0$ with [probability](#def-probability) $1$
+[@billingsley1995probability]:
+
+$$
+(\E{X} = 0) \iff (\Pr(X = 0) = 1)
+$$ {#eq-zero-mean}
+
+:::
+
+::: proof
+
+If $X = 0$ with [probability](#def-probability) $1$,
+then its mean is the mean of the constant $0$,
+which is $0$.
+
+For the other direction, suppose that $\E{X} = 0$.
+Sort the positive values of $X$ into these [events](#def-event):
+
+$$
+\ba
+A_1 &= \set{X \ge 1} \\
+A_n &= \set{X \in \left[\tfrac{1}{n}, \tfrac{1}{n - 1}\right)}
+\quad \text{for } n = 2, 3, \ldots
+\ea
+$$ {#eq-zero-mean-events}
+
+If $A_n$ happens, then $X$ is at least $\frac{1}{n}$.
+If it does not happen, then $X$ is at least $0$.
+So $X - \frac{1}{n} \indic{A_n}$ is never negative,
+and neither is its mean:
+
+$$
+\ba
+0
+&\le \E{X - \tfrac{1}{n} \indic{A_n}}
+&& \text{(never negative)} \\
+&= \E{X} - \tfrac{1}{n} \E{\indic{A_n}}
+&& \text{(@thm-linearity-expectation)} \\
+&= - \tfrac{1}{n} \Pr(A_n)
+&& \text{(} \E{X} = 0 \text{, mean of an indicator)}
+\ea
+$$ {#eq-zero-mean-slice}
+
+So $\Pr(A_n)$ is at most $0$.
+A [probability](#def-probability) is never negative,
+so every $A_n$ has probability $0$.
+
+The [intervals](@mcs:def-interval) in @eq-zero-mean-events do not overlap,
+and together they hold every positive number.
+So the events are [mutually exclusive](#def-mutually-exclusive),
+and one of them happens whenever $X$ is positive:
+
+$$
+\ba
+\Pr(X > 0)
+&= \sumto{n}{\infty} \Pr(A_n)
+&& \text{(countable additivity)} \\
+&= 0
+&& \text{(every term is } 0 \text{)}
+\ea
+$$ {#eq-zero-mean-total}
+
+The first line is an [axiom of probability](#thm-kolmogorov-axioms).
+$X$ is never negative,
+so $X = 0$ with probability $1$.
+
+:::

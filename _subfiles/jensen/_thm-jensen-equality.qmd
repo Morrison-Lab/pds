@@ -34,7 +34,7 @@ For the other direction, suppose that $g(c) = \E{g(X)}$.
 First let $c$ be an [endpoint](@mcs:def-interval) of $J$.
 Then one of $X - c$ and $c - X$ is never negative,
 and its mean is $0$.
-Such a variable is $0$ with probability $1$ [@billingsley1995probability],
+[Such a variable is $0$](#thm-zero-mean) with probability $1$,
 so $X = c$ with probability $1$.
 
 Now let $c$ not be an endpoint of $J$.
