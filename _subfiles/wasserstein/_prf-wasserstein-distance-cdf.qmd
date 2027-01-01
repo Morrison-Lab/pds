@@ -20,7 +20,7 @@ and the third uses @thm-abs-expectation:
 
 $$
 \ba
-\E{\abs{X - Y}}
+&\E{\abs{X - Y}} \\
 &= \E{\int_{\reals} \abs{\indicp{X \le t} - \indicp{Y \le t}} \, dt}
 && \text{(@eq-wasserstein-distance-cdf-indicators)} \\
 &= \int_{\reals} \E{\abs{\indicp{X \le t} - \indicp{Y \le t}}} \, dt

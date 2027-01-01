@@ -35,7 +35,7 @@ and @thm-kl-divergence-cross-entropy applies:
 $$
 \ba
 \crossentropyf{p}{q}
-&= \entropyf{X} + \kldivf{p}{q} && \text{(KL divergence is cross-entropy minus entropy)} \\
+&= \entropyf{X} + \kldivf{p}{q} && \text{(entropy plus KL divergence)} \\
 &= \log K + \kldivf{p}{q} && \text{(}\entropyf{X} = \log K\text{)} \\
 &> \log K. && \text{(Gibbs' inequality, with } q \ne p \text{)}
 \ea

@@ -21,17 +21,17 @@ and its [expected](#def-expectation) [distance](@lads:def-euclidean-distance) is
 
 *At least $\abs{c}$.*
 Let $(X', Y')$ have any coupling of the two distributions as its joint distribution.
-Then:
+The first line uses @thm-abs-expectation with $Z = X' - Y'$:
 
 $$
 \ba
 \E{\abs{X' - Y'}}
 &\ge \abs{\E{X' - Y'}}
-&& \text{(@thm-abs-expectation with } Z = X' - Y' \text{)} \\
+&& \text{(absolute value of a mean)} \\
 &= \abs{\E{X'} - \E{Y'}}
 && \text{(@thm-linearity-expectation)} \\
 &= \abs{\E{X} - \E{X + c}}
-&& \text{(} X' \text{ and } Y' \text{ have these two distributions)} \\
+&& \text{(same distributions)} \\
 &= \abs{\E{X} - \paren{\E{X} + c}}
 && \text{(@thm-linearity-expectation)} \\
 &= \abs{c}

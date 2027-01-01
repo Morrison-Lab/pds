@@ -26,7 +26,7 @@ named at its right end:
 
 $$
 \begin{aligned}
-\devof{\truemeanf{\Predvar}}{\predfnf{\Predvar}} + \Noise
+&\devof{\truemeanf{\Predvar}}{\predfnf{\Predvar}} + \Noise \\
 &= \devof{\truemeanf{\Predvar}}{\predfnf{\Predvar}} + \devof{\Outvar}{\truemeanf{\Predvar}} && \text{(definition of the noise)} \\
 &= \truemeanf{\Predvar} - \predfnf{\Predvar} + \Outvar - \truemeanf{\Predvar} && \text{(removing the parentheses)} \\
 &= \Outvar + \truemeanf{\Predvar} - \truemeanf{\Predvar} - \predfnf{\Predvar} && \text{(reordering the terms)} \\

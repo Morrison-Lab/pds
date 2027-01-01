@@ -22,9 +22,9 @@ $$
 \ba
 \int_{\reals} \indicp{x \in A} \, \Pr(X \in dx)
 &= \Pr(X \in A)
-&& \text{(supremum over splits of } \reals \text{, reached by the split into } A \text{ and the rest)} \\
+&& \text{(supremum over splits of } \reals \text{)} \\
 &= \tfrac{3}{4}
-&& \text{(the probability computed in the distribution example)}
+&& \text{(the distribution example)}
 \ea
 $$ {#eq-distribution-integral-heads}
 

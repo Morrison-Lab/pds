@@ -36,7 +36,7 @@ $$
 &= \frac{\pdf(u)}{\surv(u)}
 && \text{(simplify)} \\
 &= \haz(u)
-&& \text{(hazard equals density over survival)}
+&& \text{(density over survival)}
 \ea
 $$ {#eq-prf-surv-int-haz-derivative}
 

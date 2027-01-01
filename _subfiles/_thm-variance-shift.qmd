@@ -21,13 +21,13 @@ $$
 &\eqdef \E{\sqf{\devn(X + c)}}
 && \text{(definition of variance)} \\
 &= \E{\sqf{\devof{X + c}{\E{X + c}}}}
-&& \text{(definition of deviation from the mean)} \\
+&& \text{(deviation from the mean)} \\
 &= \E{\sqf{\devof{X + c}{\paren{\E{X} + c}}}}
 && \text{(linearity of expectation)} \\
 &= \E{\sqf{\devof{X}{\E{X}}}}
 && \text{(cancel } c \text{)} \\
 &= \E{\sqf{\devn(X)}}
-&& \text{(definition of deviation from the mean)} \\
+&& \text{(deviation from the mean)} \\
 &= \Var{X}
 && \text{(definition of variance)}
 \ea

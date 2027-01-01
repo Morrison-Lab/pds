@@ -40,9 +40,9 @@ $$
 \ba
 1 - \cdff{t}
 &= \int_{u=-\infty}^{\infty} \pdf(u)\,du - \int_{u=-\infty}^{t} \pdf(u)\,du
-&& \text{(total integral is 1; } \cdf \text{ is the integral of } \pdf \text{)} \\
+&& \text{(integrals of } \pdf \text{)} \\
 &= \int_{u=t}^{\infty} \pdf(u)\,du
-&& \text{(split the first integral at } t \text{ and cancel)}
+&& \text{(split at } t \text{ and cancel)}
 \ea
 $$ {#eq-prf-survival-density-integral}
 

@@ -55,11 +55,11 @@ lets the sum and the integral over $B$ trade places:
 
 $$
 \ba
-\Pr(\vX \in B)
+&\Pr(\vX \in B) \\
 &= \sum_{\outvar \in \rangef{\Outvar}} \Pr(\vX \in B,\, \Outvar = \outvar)
 && \text{(law of total probability)} \\
 &= \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \Pr(\vX \in B,\, \Outvar = \outvar)
-&& \text{(drop the terms that are } 0 \text{)} \\
+&& \text{(drop the zero terms)} \\
 &= \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \condPr{\vX \in B}{\Outvar = \outvar}\,\P(\Outvar = \outvar)
 && \text{(conditional probability)} \\
 &= \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \paren{\int_B \p(\vX = \vx \given \Outvar = \outvar)\,d\vx}\,\P(\Outvar = \outvar)

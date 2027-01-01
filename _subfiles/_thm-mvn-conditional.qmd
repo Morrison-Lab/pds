@@ -16,7 +16,7 @@ $$
 \matr{\covmat}_{11} & \matr{\covmat}_{12} \\
 \matr{\covmat}_{21} & \matr{\covmat}_{22}
 \end{bmatrix}.
-$$
+$$ {#eq-mvn-conditional-blocks}
 
 Let $\matr{S} = \matr{\covmat}_{22} - \matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}\matr{\covmat}_{12}$.
 Then, given the value of the first [block](@lads:def-block-matrix),
@@ -43,7 +43,7 @@ $$
 \matr{\Omega}_{22} = \inv{\matr{S}},
 \quad
 \matr{\Omega}_{21} = -\inv{\matr{S}}\matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}.
-$$
+$$ {#eq-mvn-conditional-inverse-blocks}
 
 Write $\vecf{d}_1 = \vx_1 - \vecf{\mean}_1$ and $\vecf{d}_2 = \vx_2 - \vecf{\mean}_2$.
 The [conditional density](joint-conditional.qmd#def-cond-pdf) of $\vX_2$ given $\vX_1 = \vx_1$ is the [joint density](joint-conditional.qmd#def-joint-pdf) divided by the [marginal density](joint-conditional.qmd#def-marginal) of $\vx_1$,
@@ -58,24 +58,25 @@ $$
 + 2\tp{\vecf{d}_2}\matr{\Omega}_{21}\vecf{d}_1
 + \tp{\vecf{d}_2}\matr{\Omega}_{22}\vecf{d}_2}.
 \ea
-$$
+$$ {#eq-mvn-conditional-exponent}
 
 The first summand does not involve $\vx_2$,
 so its contribution to the joint density is a factor that does not change with $\vx_2$.
+Let $\vecf{c} = \matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}\vecf{d}_1$.
 Substituting $\matr{\Omega}_{21}$ and $\matr{\Omega}_{22}$ into the other two summands:
 
 $$
 \ba
-2\tp{\vecf{d}_2}\matr{\Omega}_{21}\vecf{d}_1
-+ \tp{\vecf{d}_2}\matr{\Omega}_{22}\vecf{d}_2
-&= \tp{\vecf{d}_2}\inv{\matr{S}}\vecf{d}_2
-- 2\tp{\vecf{d}_2}\inv{\matr{S}}\matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}\vecf{d}_1
+&2\bform{\matr{\Omega}_{21}}{\vecf{d}_2}{\vecf{d}_1}
++ \qform{\matr{\Omega}_{22}}{\vecf{d}_2} \\
+&= \qform{\inv{\matr{S}}}{\vecf{d}_2}
+- 2\bform{\inv{\matr{S}}}{\vecf{d}_2}{\vecf{c}}
 && \text{(substitute)} \\
 &= \tp{\paren{\vecf{d}_2 - \vecf{c}}}\inv{\matr{S}}\paren{\vecf{d}_2 - \vecf{c}}
 - \tp{\vecf{c}}\inv{\matr{S}}\vecf{c}
-&& \text{(complete the square, with } \vecf{c} = \matr{\covmat}_{21}\inv{\matr{\covmat}_{11}}\vecf{d}_1 \text{)}
+&& \text{(complete the square)}
 \ea
-$$
+$$ {#eq-mvn-conditional-square}
 
 The last summand does not involve $\vx_2$ either.
 Since $\vecf{d}_2 - \vecf{c} = \vx_2 - \paren{\vecf{\mean}_2 + \vecf{c}}$,

@@ -74,11 +74,11 @@ $$
 &= \sumover{w \in \rangef{W}} \sumover{\substack{y \in \rangef{Y} \\ h(x, y) = w}} w \cd \condpmf{Y = y}{X = x}
 && \text{(distribute } w \text{)} \\
 &= \sumover{w \in \rangef{W}} \sumover{\substack{y \in \rangef{Y} \\ h(x, y) = w}} h(x, y) \cd \condpmf{Y = y}{X = x}
-&& \text{(} w = h(x, y) \text{ in each term)} \\
+&& \text{(} w = h(x, y) \text{)} \\
 &= \sumover{y \in \rangef{Y}} h(x, y) \cd \condpmf{Y = y}{X = x}
-&& \text{(each term is in one group)} \\
+&& \text{(join the groups)} \\
 &= \condE{h(X, Y)}{X = x}
-&& \text{(sum against counting measure)}
+&& \text{(counting measure)}
 \ea
 $$ {#eq-cond-lotus-proof}
 

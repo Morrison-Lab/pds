@@ -52,7 +52,7 @@ and then @thm-binomial-moments for each count:
 
 $$
 \ba
-\Varf{N_j + N_k}
+&\Varf{N_j + N_k} \\
 &= \Varf{N_j} + \Varf{N_k} + 2 \Covf{N_j, N_k}
 && \text{(variance of a sum)} \\
 &= n \prob_j (1 - \prob_j) + n \prob_k (1 - \prob_k) + 2 \Covf{N_j, N_k}
