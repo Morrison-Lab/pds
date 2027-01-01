@@ -1,0 +1,12 @@
+::: {#exr-jensen-expectation}
+#### The square of a mean and the mean of a square
+
+<!-- check-literal-math-letters: ignore-file: X is the number on a die -->
+
+Roll a fair die,
+and let $X$ be the number that it shows.
+
+Which is larger,
+the [square](@mds:def-square) of the [expectation of](#def-expectation) $X$ or the expectation of its square?
+
+:::

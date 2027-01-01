@@ -1,0 +1,56 @@
+::: {#thm-jensen-expectation}
+#### Jensen's inequality: a convex function of the mean is at most the mean of the function
+
+<!-- check-literal-math-letters: ignore-file: X is any random variable with values in the interval J, and g is any convex function -->
+
+Let $J$ be an [interval](@mcs:def-interval),
+such as the positive numbers or all of $\reals$.
+Let $g: J \to \reals$ be a [function](@mcs:def-function) that is [convex on](@vcods:def-convex-on) $J$,
+as in @eq-convex-on-interval.
+Let $X$ be a [random variable](#def-random-variable) whose values are all in $J$,
+and let $X$ and $g(X)$ have defined [expectations](#def-expectation).
+The value of $g$ at the [expectation of](#def-expectation) $X$ is at most the expectation of $g(X)$
+[@wikipedia_jensens_inequality]:
+
+$$
+g(\E{X}) \le \E{g(X)}
+$$ {#eq-jensen-expectation}
+
+:::
+
+::: proof
+
+Let $c = \E{X}$.
+
+First let $c$ be an [endpoint](@mcs:def-interval) of $J$.
+If $c$ is the right endpoint, then $c - X$ is never negative and has mean $0$.
+Such a variable is $0$ with [probability](#def-probability) $1$ [@billingsley1995probability],
+so $X = c$ with probability $1$.
+Then $c$ is in $J$,
+and both sides of the claim are $g(c)$.
+The left endpoint works the same way, with $X - c$.
+
+Now let $c$ not be an endpoint of $J$.
+No value of $X$ is past an endpoint of $J$,
+so neither is the mean $c$,
+and $c$ is in $J$.
+@lem-line-below-convex gives a [slope](@mds:def-slope) $s$
+with $g(x) - g(c) - s \cd (x - c) \ge 0$ [for every](@mcs:def-universal-quantifier) $x$ in $J$.
+So the [random variable](#def-random-variable) $g(X) - g(c) - s \cd (X - c)$ is never negative,
+and neither is its mean:
+
+$$
+\ba
+0
+&\le \E{g(X) - g(c) - s \cd (X - c)}
+&& \text{(never negative)} \\
+&= \E{g(X)} - g(c) - s \cd (\E{X} - c)
+&& \text{(@thm-linearity-expectation)} \\
+&= \E{g(X)} - g(c)
+&& \text{(} \E{X} = c \text{)}
+\ea
+$$ {#eq-jensen-expectation-proof}
+
+Add $g(c)$ to both sides.
+
+:::

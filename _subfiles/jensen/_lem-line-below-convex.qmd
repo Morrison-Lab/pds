@@ -1,0 +1,76 @@
+::: {#lem-line-below-convex}
+#### Each inner point of a convex function's graph is on a line that is never above the graph
+
+<!-- check-literal-math-letters: ignore-file: g is any convex function, J is an interval, and a, b, c and x are numbers in it -->
+
+Let $J$ be an [interval](@mcs:def-interval),
+and let $c$ be a number in $J$ that is not an [endpoint](@mcs:def-interval) of $J$.
+Let $g: J \to \reals$ be a [function](@mcs:def-function) that is [convex on](@vcods:def-convex-on) $J$:
+
+$$
+g(t x + (1 - t) y) \le t g(x) + (1 - t) g(y)
+\quad \text{for all } x, y \in J \text{ and } t \in \sb{0, 1}
+$$ {#eq-convex-on-interval}
+
+There is a line through the [point](@lads:def-real-coordinate-space) $(c, g(c))$
+that is never above the [graph](@mcs:def-graph) of $g$ on $J$.
+In symbols, there is a [slope](@mds:def-slope) $s$ with:
+
+$$
+g(x) \ge g(c) + s \cd (x - c)
+\quad \text{for every } x \in J
+$$ {#eq-line-below-convex}
+
+:::
+
+::: proof
+
+Since $c$ is not an [endpoint](@mcs:def-interval),
+$J$ has numbers on both sides of $c$.
+Let $a$ and $b$ be any numbers in $J$ with $a < c$ and $c < b$.
+Then $c = t a + (1 - t) b$ for the number $t = \frac{b - c}{b - a}$,
+which is between $0$ and $1$.
+Compare the [average rate of change](@mds:def-difference-quotient) of $g$ from $a$ to $c$
+with its average rate of change from $c$ to $b$:
+
+$$
+\ba
+g(c)
+&\le t g(a) + (1 - t) g(b)
+&& \text{(convexity)} \\
+(b - a) g(c)
+&\le (b - c) g(a) + (c - a) g(b)
+&& \text{(multiply by } b - a \text{)} \\
+(b - c) \sb{g(c) - g(a)}
+&\le (c - a) \sb{g(b) - g(c)}
+&& \text{(} b - a = (b - c) + (c - a) \text{)} \\
+\frac{g(c) - g(a)}{c - a}
+&\le \frac{g(b) - g(c)}{b - c}
+&& \text{(divide by } (b - c)(c - a) \text{)}
+\ea
+$$ {#eq-line-below-convex-slopes}
+
+So every [rate](@mds:def-difference-quotient) on the left of $c$ is at most every rate on the right of $c$.
+Any rate on the right is then an [upper bound](@mds:def-upper-bound) for the rates on the left,
+so their [supremum](@mds:def-supremum) is a [real number](@mcs:def-real-numbers).
+Let $s$ be this supremum.
+No rate on the left is more than $s$,
+and no rate on the right is less than $s$.
+
+The rate from $x$ to $c$ is at most $s$ when $x < c$,
+and the rate from $c$ to $x$ is at least $s$ when $x > c$.
+Multiply each rate by its positive [denominator](@mds:def-denominator):
+
+$$
+\ba
+g(c) - g(x) &\le s \cd (c - x)
+&& \text{(for } x < c \text{)} \\
+g(x) - g(c) &\ge s \cd (x - c)
+&& \text{(for } x > c \text{)}
+\ea
+$$ {#eq-line-below-convex-sides}
+
+Both lines rearrange to the claimed [inequality](@mcs:def-inequality).
+For $x = c$, both sides of the claim are $g(c)$.
+
+:::

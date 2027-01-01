@@ -1,0 +1,98 @@
+::: {#exm-jensen-expectation-auto}
+#### Fuel used by a randomly chosen car
+
+<!-- check-literal-math-letters: ignore-file: X is the fuel economy of a random car, x is a value of it, and g turns it into fuel used -->
+
+```{r}
+#| include: false
+jensen_cars <- readr::read_csv("data/auto.csv", show_col_types = FALSE) |>
+  dplyr::transmute(
+    `fuel economy (miles per gallon)` = mpg,
+    `fuel used (gallons per 100 miles)` = 100 / mpg
+  )
+jensen_mean_mpg <- mean(jensen_cars$`fuel economy (miles per gallon)`)
+jensen_at_mean <- 100 / jensen_mean_mpg
+jensen_mean_gallons <- mean(
+  jensen_cars$`fuel used (gallons per 100 miles)`
+)
+stopifnot(
+  jensen_cars$`fuel economy (miles per gallon)` > 0,
+  jensen_at_mean < jensen_mean_gallons
+)
+```
+
+Choose one of the `{r} nrow(jensen_cars)` cars in the Auto data [at random](#def-random-choice),
+as in @exm-population-mean-auto,
+and let $X$ be its fuel economy in miles per gallon.
+To drive 100 miles, the car uses $g(X)$ gallons of fuel, where
+
+$$
+g(x) = \frac{100}{x}
+$$ {#eq-jensen-auto-gallons}
+
+The [second derivative](@mds:def-second-derivative) of $g$ is $\frac{200}{x^3}$,
+which is positive [for every](@mcs:def-universal-quantifier) $x > 0$,
+so the [second-derivative test](@vcods:thm-convex-hessian) on the positive numbers
+shows that $g$ is [convex on](@vcods:def-convex-on) them.
+
+The mean fuel economy is $\E{X} =$ `{r} sprintf("%.2f", jensen_mean_mpg)` miles per gallon.
+A car with exactly that economy uses
+$g(\E{X}) =$ `{r} sprintf("%.2f", jensen_at_mean)` gallons.
+@thm-jensen-expectation says that the mean fuel used cannot be less,
+and it is in fact larger:
+$\E{g(X)} =$ `{r} sprintf("%.2f", jensen_mean_gallons)` gallons.
+So the mean fuel economy of these cars gives too low a value for their mean fuel use.
+@fig-jensen-expectation-auto shows both numbers.
+
+```{r}
+#| label: fig-jensen-expectation-auto
+#| fig-cap: >-
+#|   Fuel used against fuel economy for the cars in the Auto data.
+#|   The dashed line touches the curve at the mean fuel economy,
+#|   and is never above it.
+#|   At that economy, the mean fuel used is above the curve.
+#| fig-alt: >-
+#|   Grey dots along a falling curve that bends upward,
+#|   from about 11 gallons at 9 miles per gallon
+#|   to about 2 gallons at 47 miles per gallon.
+#|   A dashed line touches the curve at 23 miles per gallon.
+#|   One marker is at the point where they touch,
+#|   and the other is straight above it.
+jensen_slope <- -100 / jensen_mean_mpg^2
+jensen_intercept <- 2 * jensen_at_mean
+jensen_marks <- tibble::tribble(
+  ~economy, ~used, ~quantity,
+  jensen_mean_mpg, jensen_mean_gallons, "mean of the fuel used",
+  jensen_mean_mpg, jensen_at_mean, "fuel used at the mean economy"
+)
+
+jensen_cars |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `fuel economy (miles per gallon)`,
+    y = `fuel used (gallons per 100 miles)`
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(
+    color = "grey50",
+    alpha = 0.4
+  ) +
+  ggplot2::geom_abline(
+    slope = jensen_slope,
+    intercept = jensen_intercept,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(
+    ggplot2::aes(
+      x = economy,
+      y = used,
+      color = quantity,
+      shape = quantity
+    ),
+    data = jensen_marks,
+    size = 3
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

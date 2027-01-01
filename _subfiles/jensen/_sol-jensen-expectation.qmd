@@ -1,0 +1,27 @@
+::: {#sol-jensen-expectation}
+
+<!-- check-literal-math-letters: ignore-file: X is the number on a die, and x is a value of it -->
+
+The [function](@mcs:def-function) $g(x) = x^2$ is [convex on](@vcods:def-convex-on) $\reals$.
+So @thm-jensen-expectation says that the [square](@mds:def-square) of the [expectation](#def-expectation) is at most the [expectation of](#def-expectation) the square.
+
+To see that they differ, compute both.
+@exm-expectation-die shows that the mean of a fair die is $3.5$,
+so $\sqf{\E{X}} = 12.25$.
+The expectation of the square is:
+
+$$
+\ba
+\E{X^2}
+&= \tfrac{1}{6} \cd (1 + 4 + 9 + 16 + 25 + 36)
+&& \text{(@thm-lotus)} \\
+&= \tfrac{91}{6}
+&& \text{(add)} \\
+&\approx 15.17
+&& \text{(divide)}
+\ea
+$$ {#eq-jensen-die-square}
+
+So the expectation of the square is larger.
+
+:::
