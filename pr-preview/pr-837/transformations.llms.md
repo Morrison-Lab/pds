@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 03:40:25 (PST)
+Last modified: 2027-01-01 03:54:46 (PST)
 
 # 1 Increasing and decreasing functions
 
@@ -292,7 +292,7 @@ Last modified: 2027-01-01 03:40:25 (PST)
 > $$\begin{aligned}
 > \mathbb{f}_Y(y)
 > &= 2 \cdot\frac{1}{\sqrt{2\pi}} \text{e}^{-\frac{y}{2}} \cdot\frac{1}{2\sqrt{y}}
-> && \text{(chain rule, with } \Phi' \text{ the density of } Z \text{)} \\
+> && \text{(chain rule, and } \Phi' \text{ is } \mathbb{f}_Z\text{)} \\
 > &= \frac{1}{\sqrt{2\pi y}} \text{e}^{-\frac{y}{2}}
 > && \text{(cancel the 2s)}
 > \end{aligned}

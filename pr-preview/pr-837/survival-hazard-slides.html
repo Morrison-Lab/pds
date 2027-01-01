@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 03:40:25 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 03:54:46 (PST)</p>
 </section><section id="sec-prob-haz" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Survival functions</h2>
 <p><span id="sec-survival-hazard"></span></p>
@@ -940,12 +940,18 @@ Figure&nbsp;4: <a href="#/def-hazard">Hazard function</a> of an <a href="random-
 </section><section id="cumulative-hazard-functions" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Cumulative hazard functions</h2>
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-cuhaz div. --><div id="def-cuhaz" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Cumulative hazard function)</strong></span> The <strong>cumulative hazard function</strong> of a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> <span class="math inline">\(T\)</span>, <!-- check-literal-math-letters: allow: this sentence names the symbols that sources use --> often <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denoted</a> <span class="math inline">\({\mathbb{H}}(t)\)</span> or <span class="math inline">\(\Lambda(t)\)</span>, is the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integral</a> of its <a href="#/def-hazard">hazard function</a> up to <!-- check-literal-math-letters: allow: t is the time at which the function is evaluated --> <span class="math inline">\(t\)</span> <span class="citation" data-cites="wikipedia_failure_rate wiktionary_cumulative"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
-<p><span id="eqn-71e0d616" class="equation-anchor-auto"><span class="math display">\[{\mathbb{H}}(t) \stackrel{\text{def}}{=}\int_{u=-\infty}^{t} {\mathbb{h}}(u)\,du\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 4 (Cumulative hazard function)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: T is a time to an event, t is the time at which the function is evaluated, u is a variable of integration, and Lambda is a symbol that sources use -->
+<p>The <strong>cumulative hazard function</strong> of a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> <span class="math inline">\(T\)</span>, often <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denoted</a> <span class="math inline">\({\mathbb{H}}(t)\)</span> or <span class="math inline">\(\Lambda(t)\)</span>, is the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integral</a> of its <a href="#/def-hazard">hazard function</a> up to <span class="math inline">\(t\)</span> <span class="citation" data-cites="wikipedia_failure_rate wiktionary_cumulative"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
+<p><span id="eq-cuhaz"><span class="math display">\[
+{\mathbb{H}}(t) \stackrel{\text{def}}{=}\int_{u=-\infty}^{t} {\mathbb{h}}(u)\,du
+\tag{23}\]</span></span></p>
 </div>
 <div id="exm-exp-cumhaz" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Cumulative hazard function of an exponential distribution)</strong></span> Continuing <a href="#/exm-exp-haz" class="quarto-xref">Example&nbsp;5</a>, the <a href="#/def-hazard">hazard</a> is <span class="math inline">\({\mathbb{h}}(u) = {\lambda}\)</span> for <span class="math inline">\(u \ge 0\)</span> and <span class="math inline">\(0\)</span> for <span class="math inline">\(u &lt; 0\)</span>, so for <span class="math inline">\(t \ge 0\)</span>:</p>
-<p><span id="eqn-2b4e9dc7" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 6 (Cumulative hazard function of an exponential distribution)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: t is a time, and u is a variable of integration -->
+<p>Continuing <a href="#/exm-exp-haz" class="quarto-xref">Example&nbsp;5</a>, the <a href="#/def-hazard">hazard</a> is <span class="math inline">\({\mathbb{h}}(u) = {\lambda}\)</span> for <span class="math inline">\(u \ge 0\)</span> and <span class="math inline">\(0\)</span> for <span class="math inline">\(u &lt; 0\)</span>. So for <span class="math inline">\(t \ge 0\)</span>:</p>
+<p><span id="eq-exp-cumhaz"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}}(t)
 &amp;= \int_{u=-\infty}^{0} 0\,du + \int_{u=0}^{t} {\lambda}\,du
@@ -955,7 +961,7 @@ Figure&nbsp;4: <a href="#/def-hazard">Hazard function</a> of an <a href="random-
 &amp;= {\lambda}t
 &amp;&amp; \text{(simplify)}
 \end{aligned}
-\]</span></span></p>
+\tag{24}\]</span></span></p>
 <p>and <span class="math inline">\({\mathbb{H}}(t) = 0\)</span> for <span class="math inline">\(t &lt; 0\)</span>. <a href="#/fig-exp-cumhaz" class="quarto-xref">Figure&nbsp;5</a> draws this <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> for <span class="math inline">\({\lambda}= 0.5\)</span>.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>rate <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
 <span id="cb9-2"><a aria-label="2"></a>time <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">6</span>, <span class="at">by =</span> <span class="fl">0.02</span>)</span>
@@ -991,7 +997,7 @@ Figure&nbsp;5: <a href="#/def-cuhaz">Cumulative hazard function</a> of an <a hre
 <p>Let <span class="math inline">\(T\)</span> be a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> that is never negative, such as a waiting time. Then the <a href="#/def-hazard">hazard</a> of <span class="math inline">\(T\)</span> is <span class="math inline">\(0\)</span> at every negative value, and the <a href="#/def-cuhaz">cumulative hazard</a> at every <span class="math inline">\(t \ge 0\)</span> where it is defined needs only the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> from <span class="math inline">\(0\)</span>:</p>
 <p><span id="eq-cuhaz-nonneg"><span class="math display">\[
 {\mathbb{H}}(t) = \int_{u=0}^{t} {\mathbb{h}}(u)\,du
-\tag{23}\]</span></span></p>
+\tag{25}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(u\)</span> be a negative number. <span class="math inline">\(T\)</span> is always greater than <span class="math inline">\(u\)</span>, so the <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{T \ge u\right\}\mathclose{}}\)</span> has <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(1\)</span>, and <span class="math inline">\(T\)</span> has a <a href="#/def-hazard">hazard</a> at <span class="math inline">\(u\)</span>. For every <span class="math inline">\(\Delta\)</span> between <span class="math inline">\(0\)</span> and <span class="math inline">\(-u\)</span>, the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> <span class="math inline">\([u, u + \Delta)\)</span> holds negative numbers only, so <span class="math inline">\(T\)</span> is never in it, and:</p>
@@ -1007,7 +1013,7 @@ Figure&nbsp;5: <a href="#/def-cuhaz">Cumulative hazard function</a> of an <a hre
 \\&amp;= 0
 &amp;&amp; \text{(limit of zeros)}
 \end{aligned}
-\tag{24}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p>Then, for <span class="math inline">\(t \ge 0\)</span> where the <a href="#/def-cuhaz">cumulative hazard</a> is defined:</p>
 <p><span id="eq-cuhaz-nonneg-proof"><span class="math display">\[
 \begin{aligned}
@@ -1017,11 +1023,11 @@ Figure&nbsp;5: <a href="#/def-cuhaz">Cumulative hazard function</a> of an <a hre
 \\&amp;= \int_{u=-\infty}^{0} {\mathbb{h}}(u)\,du + \int_{u=0}^{t} {\mathbb{h}}(u)\,du
 &amp;&amp; \text{(split at } 0 \text{)}
 \\&amp;= \int_{u=-\infty}^{0} 0\,du + \int_{u=0}^{t} {\mathbb{h}}(u)\,du
-&amp;&amp; \text{(}\href{#eq-cuhaz-nonneg-hazard}{\text{Equation~24}}\text{)}
+&amp;&amp; \text{(}\href{#eq-cuhaz-nonneg-hazard}{\text{Equation~26}}\text{)}
 \\&amp;= \int_{u=0}^{t} {\mathbb{h}}(u)\,du
 &amp;&amp; \text{(integral of } 0 \text{)}
 \end{aligned}
-\tag{25}\]</span></span></p>
+\tag{27}\]</span></span></p>
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>The form in <a href="#/cor-cuhaz-nonneg" class="quarto-xref">Corollary&nbsp;2</a>, with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-lower-upper-limits" class="cross-site-xref">lower limit</a> <span class="math inline">\(0\)</span>, is the form most survival-analysis texts use.</p>
 <style type="text/css">
@@ -1038,9 +1044,9 @@ Figure&nbsp;5: <a href="#/def-cuhaz">Cumulative hazard function</a> of an <a hre
 <p><span class="theorem-title"><strong>Corollary 3 (The survival function is the exponential of minus the cumulative hazard)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: T is a time, and t and u are values of it, as in the definition of the survival function -->
 <p>Let <span class="math inline">\(T\)</span> be a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> whose <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> all but <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a> values, and let <span class="math inline">\(t\)</span> be a value at which its <a href="#/def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}\)</span> is positive. The <a href="#/def-cuhaz">cumulative hazard</a> at <span class="math inline">\(t\)</span> is minus the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the survival function:</p>
-<p><span id="eq-cuhaz-log-surv"><span class="math display">\[{\mathbb{H}}(t) = -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}} \tag{26}\]</span></span></p>
+<p><span id="eq-cuhaz-log-surv"><span class="math display">\[{\mathbb{H}}(t) = -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}} \tag{28}\]</span></span></p>
 <p>The survival function at <span class="math inline">\(t\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of minus the cumulative hazard:</p>
-<p><span id="eq-surv-int-haz"><span class="math display">\[\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}} \tag{27}\]</span></span></p>
+<p><span id="eq-surv-int-haz"><span class="math display">\[\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}} \tag{29}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><a href="#/thm-survival-expressions-1" class="quarto-xref">Theorem&nbsp;1</a> gives the <a href="#/def-surv-fn">survival function</a> as <span class="math inline">\(1 - \mathbb{F}\)</span>, where <span class="math inline">\(\mathbb{F}\)</span> is the <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(T\)</span>, and <a href="cumulative-distributions.html#thm-cdf-derivative-is-density">Theorem: The derivative of the CDF is the density where the density is continuous</a> gives <span class="math inline">\(\mathbb{F}\)</span> the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(\mathbb{f}\)</span> wherever <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>. So <span class="math inline">\(\mathbb{S}\)</span> has derivative <span class="math inline">\(-\mathbb{f}\)</span> wherever <span class="math inline">\(\mathbb{f}\)</span> is continuous. At each such <span class="math inline">\(u\)</span> with <span class="math inline">\(\mathbb{S}(u) &gt; 0\)</span>:</p>
@@ -1056,7 +1062,7 @@ Figure&nbsp;5: <a href="#/def-cuhaz">Cumulative hazard function</a> of an <a hre
 &amp;= {\mathbb{h}}(u)
 &amp;&amp; \text{(density over survival)}
 \end{aligned}
-\tag{28}\]</span></span></p>
+\tag{30}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}\)</span> is continuous, because <span class="math inline">\(\mathbb{S}\)</span> is continuous for a continuous <span class="math inline">\(T\)</span>, and it has derivative <span class="math inline">\({\mathbb{h}}(u)\)</span> at all but <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a> points, so it is an <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-antiderivative" class="cross-site-xref">antiderivative</a> of <span class="math inline">\({\mathbb{h}}\)</span> for the fundamental <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem" class="cross-site-xref">theorem</a> of calculus. As <span class="math inline">\(u \to -\infty\)</span>, <span class="math inline">\(\mathbb{S}(u) \to 1\)</span>, so <span class="math inline">\(-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}} \to 0\)</span>. Therefore:</p>
 <p><span id="eq-prf-surv-int-haz-integral"><span class="math display">\[
 \begin{aligned}
@@ -1070,8 +1076,8 @@ Figure&nbsp;5: <a href="#/def-cuhaz">Cumulative hazard function</a> of an <a hre
 &amp;= -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}
 &amp;&amp; \text{(simplify)}
 \end{aligned}
-\tag{29}\]</span></span></p>
-<p>Exponentiating both sides of <span class="math inline">\(-{\mathbb{H}}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}\)</span> gives <a href="#/eq-surv-int-haz" class="quarto-xref">Equation&nbsp;27</a>.</p>
+\tag{31}\]</span></span></p>
+<p>Exponentiating both sides of <span class="math inline">\(-{\mathbb{H}}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}\)</span> gives <a href="#/eq-surv-int-haz" class="quarto-xref">Equation&nbsp;29</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-surv-int-haz" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Recovering the exponential survival function from its cumulative hazard)</strong></span> Continuing <a href="#/exm-exp-cumhaz" class="quarto-xref">Example&nbsp;6</a>, for <span class="math inline">\(t \ge 0\)</span>:</p>
@@ -1101,7 +1107,7 @@ Table&nbsp;1: <a href="random-variables.html#def-distribution">Probability distr
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><a href="./random-variables.html#def-pdf">Probability density function (PDF)</a></td>
+<td style="text-align: left;"><a href="random-variables.html#def-pdf">Probability density function (PDF)</a></td>
 <td><span class="math inline">\(\mathbb{f}(t), \mathbb{p}(t)\)</span></td>
 <td>
 <span class="math inline">\(\mathbb{f}\ge 0\)</span> with <span class="math inline">\(\int_a^b \mathbb{f}(u)\,du = {\Pr\mathopen{}\left(T \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}}\)</span>
@@ -1159,7 +1165,7 @@ Table&nbsp;1: <a href="random-variables.html#def-distribution">Probability distr
 {\mathbb{h}}(t)
 \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{\eta(t)\right\}\mathclose{}}}
 \eta(t)
-\tag{30}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p><span id="eq-survival-conversions-right"><span class="math display">\[
 \mathbb{f}(t)
 \xrightarrow[\int_{u=t}^\infty \mathbb{f}(u)\,du]{\mathbb{f}(t)/{\mathbb{h}}(t)}
@@ -1170,7 +1176,7 @@ Table&nbsp;1: <a href="random-variables.html#def-distribution">Probability distr
 {\mathbb{h}}(t)
 \xrightarrow[{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}}]{}
 \eta(t)
-\tag{31}\]</span></span></p>
+\tag{33}\]</span></span></p>
 </div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">

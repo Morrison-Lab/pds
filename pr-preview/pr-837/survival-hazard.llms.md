@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 03:40:25 (PST)
+Last modified: 2027-01-01 03:54:46 (PST)
 
 # 1 Survival functions
 
@@ -575,13 +575,18 @@ Last modified: 2027-01-01 03:40:25 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Cumulative hazard function)** The **cumulative hazard function** of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $T$, often [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${\mathbb{H}}(t)$ or $\Lambda(t)$, is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of its [hazard function](#def-hazard) up to $t$ [\[3\]](#ref-wikipedia_failure_rate), [\[10\]](#ref-wiktionary_cumulative):
+> **Definition 4 (Cumulative hazard function)**
 >
-> $${\mathbb{H}}(t) \stackrel{\text{def}}{=}\int_{u=-\infty}^{t} {\mathbb{h}}(u)\,du$$
+> The **cumulative hazard function** of a [continuous random variable](random-variables.llms.md#def-continuous-rv) $T$, often [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${\mathbb{H}}(t)$ or $\Lambda(t)$, is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of its [hazard function](#def-hazard) up to $t$ [\[3\]](#ref-wikipedia_failure_rate), [\[10\]](#ref-wiktionary_cumulative):
+>
+> $${\mathbb{H}}(t) \stackrel{\text{def}}{=}\int_{u=-\infty}^{t} {\mathbb{h}}(u)\,du
+> \tag{23}$$
 
 > **NOTE:**
 >
-> **Example 6 (Cumulative hazard function of an exponential distribution)** Continuing [Example 5](#exm-exp-haz), the [hazard](#def-hazard) is ${\mathbb{h}}(u) = {\lambda}$ for $u \ge 0$ and $0$ for $u < 0$, so for $t \ge 0$:
+> **Example 6 (Cumulative hazard function of an exponential distribution)**
+>
+> Continuing [Example 5](#exm-exp-haz), the [hazard](#def-hazard) is ${\mathbb{h}}(u) = {\lambda}$ for $u \ge 0$ and $0$ for $u < 0$. So for $t \ge 0$:
 >
 > $$\begin{aligned}
 > {\mathbb{H}}(t)
@@ -591,7 +596,8 @@ Last modified: 2027-01-01 03:40:25 (PST)
 > && \text{(integrate each piece)} \\
 > &= {\lambda}t
 > && \text{(simplify)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{24}$$
 >
 > and ${\mathbb{H}}(t) = 0$ for $t < 0$. [Figure 5](#fig-exp-cumhaz) draws this [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) for ${\lambda}= 0.5$.
 >
@@ -624,7 +630,7 @@ Last modified: 2027-01-01 03:40:25 (PST)
 > Let $T$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) that is never negative, such as a waiting time. Then the [hazard](#def-hazard) of $T$ is $0$ at every negative value, and the [cumulative hazard](#def-cuhaz) at every $t \ge 0$ where it is defined needs only the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) from $0$:
 >
 > $${\mathbb{H}}(t) = \int_{u=0}^{t} {\mathbb{h}}(u)\,du
-> \tag{23}$$
+> \tag{25}$$
 
 > **NOTE:**
 >
@@ -641,7 +647,7 @@ Last modified: 2027-01-01 03:40:25 (PST)
 > \\&= 0
 > && \text{(limit of zeros)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{26}$$
 >
 > Then, for $t \ge 0$ where the [cumulative hazard](#def-cuhaz) is defined:
 >
@@ -652,11 +658,11 @@ Last modified: 2027-01-01 03:40:25 (PST)
 > \\&= \int_{u=-\infty}^{0} {\mathbb{h}}(u)\,du + \int_{u=0}^{t} {\mathbb{h}}(u)\,du
 > && \text{(split at } 0 \text{)}
 > \\&= \int_{u=-\infty}^{0} 0\,du + \int_{u=0}^{t} {\mathbb{h}}(u)\,du
-> && \text{(}\href{#eq-cuhaz-nonneg-hazard}{\text{Equation~24}}\text{)}
+> && \text{(}\href{#eq-cuhaz-nonneg-hazard}{\text{Equation~26}}\text{)}
 > \\&= \int_{u=0}^{t} {\mathbb{h}}(u)\,du
 > && \text{(integral of } 0 \text{)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{27}$$
 
 > **NOTE:**
 >
@@ -668,11 +674,11 @@ Last modified: 2027-01-01 03:40:25 (PST)
 >
 > Let $T$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) whose [density](random-variables.llms.md#def-pdf) $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) all but [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values, and let $t$ be a value at which its [survival function](#def-surv-fn) $\mathbb{S}$ is positive. The [cumulative hazard](#def-cuhaz) at $t$ is minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the survival function:
 >
-> $${\mathbb{H}}(t) = -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}} \tag{26}$$
+> $${\mathbb{H}}(t) = -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}} \tag{28}$$
 >
 > The survival function at $t$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of minus the cumulative hazard:
 >
-> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}} \tag{27}$$
+> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}} \tag{29}$$
 
 > **NOTE:**
 >
@@ -689,7 +695,7 @@ Last modified: 2027-01-01 03:40:25 (PST)
 > &= {\mathbb{h}}(u)
 > && \text{(density over survival)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{30}$$
 >
 > The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}$ is continuous, because $\mathbb{S}$ is continuous for a continuous $T$, and it has derivative ${\mathbb{h}}(u)$ at all but [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) points, so it is an [antiderivative](https://morrison-lab.github.io/mds/calculus-integration.html#def-antiderivative) of ${\mathbb{h}}$ for the fundamental [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) of calculus. As $u \to -\infty$, $\mathbb{S}(u) \to 1$, so $-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}} \to 0$. Therefore:
 >
@@ -704,9 +710,9 @@ Last modified: 2027-01-01 03:40:25 (PST)
 > &= -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}
 > && \text{(simplify)}
 > \end{aligned}
-> \tag{29}$$
+> \tag{31}$$
 >
-> Exponentiating both sides of $-{\mathbb{H}}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$ gives [Equation 27](#eq-surv-int-haz).
+> Exponentiating both sides of $-{\mathbb{H}}(t) = {\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}$ gives [Equation 29](#eq-surv-int-haz).
 
 > **NOTE:**
 >
@@ -757,7 +763,7 @@ Last modified: 2027-01-01 03:40:25 (PST)
 > {\mathbb{h}}(t)
 > \xleftarrow[]{{\operatorname{exp}\mathopen{}\left\{\eta(t)\right\}\mathclose{}}}
 > \eta(t)
-> \tag{30}$$
+> \tag{32}$$
 >
 > $$\mathbb{f}(t)
 > \xrightarrow[\int_{u=t}^\infty \mathbb{f}(u)\,du]{\mathbb{f}(t)/{\mathbb{h}}(t)}
@@ -768,7 +774,7 @@ Last modified: 2027-01-01 03:40:25 (PST)
 > {\mathbb{h}}(t)
 > \xrightarrow[{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}}]{}
 > \eta(t)
-> \tag{31}$$
+> \tag{33}$$
 
 # Definitions on this page
 

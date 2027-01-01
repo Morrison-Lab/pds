@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 03:40:25 (PST)
+Last modified: 2027-01-01 03:54:46 (PST)
 
 # 1 The beta function
 
@@ -186,7 +186,7 @@ Last modified: 2027-01-01 03:40:25 (PST)
 >
 > Take any $c$ and $d$ in $(0, 1)$ with $c < d$. The derivative is [continuous on](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval) $[c, d]$, so the [fundamental theorem of calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2) gives its [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) there:
 >
-> $$\int_c^d \mathopen{}\left(\alpha\, x^{\alpha- 1} (1 - x)^{\beta} - \beta\, x^{\alpha} (1 - x)^{\beta- 1}\right)\mathclose{} dx
+> $$\int_c^d \mathopen{}\left(\alpha\, x^{\alpha- 1} (1 - x)^{\beta} - \beta\, x^{\alpha} (1 - x)^{\beta- 1}\right)\mathclose{} \, dx
 > = d^{\alpha} (1 - d)^{\beta} - c^{\alpha} (1 - c)^{\beta}
 > \tag{10}$$
 >

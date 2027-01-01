@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 03:40:25 (PST)
+Last modified: 2027-01-01 03:54:46 (PST)
 
 > **NOTE:**
 >
@@ -27,7 +27,7 @@ Last modified: 2027-01-01 03:40:25 (PST)
 > | [Bernoulli](random-variables.llms.md#def-bernoulli) | Binary [outcomes](loss-risk.llms.md#def-outcome) |
 > | [Binomial](#def-binomial) | [Sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of Bernoulli outcomes |
 > | [Poisson](#def-poisson) | Unbounded count outcomes |
-> | [Geometric](geometric-distribution.llms.md#def-geometric-dist) | Counts of non-events before an [event](probability-basics.llms.md#def-event) [occurs](probability-basics.llms.md#def-occurs) |
+> | [Geometric](geometric-distribution.llms.md#def-geometric-dist) | Numbers of trials until an [event](probability-basics.llms.md#def-event) [occurs](probability-basics.llms.md#def-occurs) |
 > | [Negative binomial](mixture-distributions.llms.md) | Count outcomes with a [variance](variance-covariance.llms.md#def-variance) greater than their mean, counts of non-events until a given number of events occurs |
 > | [Normal (Gaussian)](random-variables.llms.md#def-normal) | [Continuous](random-variables.llms.md#def-continuous-rv) outcomes without a more specific distribution |
 > | [Multivariate normal](multivariate-gaussian.llms.md) | Vectors of continuous outcomes |
