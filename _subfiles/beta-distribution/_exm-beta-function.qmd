@@ -8,9 +8,9 @@ Put $\shape = 2$ and $\shapeb = 3$ in @eq-def-beta-function:
 $$
 \ba
 B(2, 3)
-&= \int_0^1 x (1 - x)^2 \, dx
+&= \int_0^1 x (1 - x)^2 \, \diffl x
 && \text{(@eq-def-beta-function)} \\
-&= \int_0^1 \paren{x - 2x^2 + x^3} \, dx
+&= \int_0^1 \paren{x - 2x^2 + x^3} \, \diffl x
 && \text{(multiply out)} \\
 &= \frac{1}{2} - \frac{2}{3} + \frac{1}{4}
 && \text{(integrate each power)} \\

@@ -2,11 +2,15 @@ When a [random variable](#def-random-variable) $X$ takes values in a continuous 
 its behavior is described by a **[probability density function](#def-pdf)** (PDF) $\p(x) : \rangef{X} \to \reals_+$
 satisfying:
 
-$$\int_{\rangef{X}} \p(x)\,\mathrm{d}x = 1$$
+$$
+\int_{\rangef{X}} \p(x)\,\diffl x = 1
+$$ {#eq-density-total}
 
 [Probabilities](#def-probability) are assigned to [subsets](@mcs:def-subset) $A \subseteq \rangef{X}$ by integrating the [density](#def-pdf) over that [set](@mcs:def-set):
 
-$$\Pr(X \in A) = \int_{A} \p(x)\,\mathrm{d}x$$
+$$
+\Pr(X \in A) = \int_{A} \p(x)\,\diffl x
+$$ {#eq-density-set}
 
 {{< slidebreak >}}
 
@@ -30,6 +34,15 @@ Zero.
 A single [real number](@mcs:def-real-numbers) has width zero,
 so the [integral](@mds:def-integral) over a single number is zero.
 
-Non-zero probabilities attach to [intervals](@mcs:def-interval) or regions of non-zero width:
+An [interval](@mcs:def-interval) of non-zero width can have a non-zero probability.
+That of an interval around 6 feet is positive
+if the density is positive near 6:
 
-$$\Pr(6 - \smallconst \le X \le 6 + \smallconst) = \int_{6-\smallconst}^{6+\smallconst} \p(x)\,\mathrm{d}x > 0 \qquad (\text{for } \smallconst > 0)$$
+$$
+\ba
+&\Prf{X \in \sb{6 - \smallconst, 6 + \smallconst}} \\
+&= \int_{6-\smallconst}^{6+\smallconst} \p(x)\,\diffl x
+&& \text{(probability from a density)} \\
+&> 0 && \text{(for } \smallconst > 0 \text{)}
+\ea
+$$ {#eq-density-interval-positive}

@@ -8,7 +8,7 @@ Let $g$ be a non-negative [function](@mcs:def-function)
 that differs from $\pdf$ at only [finitely many](@mcs:def-finite-set) [inputs](@mcs:def-argument).
 Then $g$ is also a density of $X$:
 
-$$\Prf{X \in \sb{a, b}} = \int_a^b g(x)\,dx \quad \forall a \le b$$ {#eq-density-not-unique}
+$$\Prf{X \in \sb{a, b}} = \int_a^b g(x)\,\diffl x \quad \forall a \le b$$ {#eq-density-not-unique}
 
 :::
 
@@ -19,10 +19,10 @@ So for $a \le b$:
 
 $$
 \ba
-&\int_a^b g(x)\,dx \\
-&\quad = \int_a^b \pdf(x)\,dx + \int_a^b \paren{g(x) - \pdf(x)}\,dx
+&\int_a^b g(x)\,\diffl x \\
+&\quad = \int_a^b \pdf(x)\,\diffl x + \int_a^b \paren{g(x) - \pdf(x)}\,\diffl x
 && \text{(linearity of the integral)} \\
-&\quad = \int_a^b \pdf(x)\,dx + 0
+&\quad = \int_a^b \pdf(x)\,\diffl x + 0
 && \text{(} g - \pdf \text{ integrates to 0)} \\
 &\quad = \Prf{X \in \sb{a, b}}
 && \text{(} \pdf \text{ is a density of } X \text{)}

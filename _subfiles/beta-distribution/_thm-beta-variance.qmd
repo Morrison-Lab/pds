@@ -21,9 +21,9 @@ with $\mean = \frac{\shape}{\shape + \shapeb}$ from @thm-beta-mean:
 $$
 \ba
 \E{X^2}
-&= \int_0^1 x^2 \cd \frac{1}{B(\shape, \shapeb)} \, x^{\shape - 1} (1 - x)^{\shapeb - 1} \, dx
+&= \int_0^1 x^2 \cd \frac{1}{B(\shape, \shapeb)} \, x^{\shape - 1} (1 - x)^{\shapeb - 1} \, \diffl x
 && \text{(@thm-lotus)} \\
-&= \frac{1}{B(\shape, \shapeb)} \int_0^1 x^{\shape + 1} (1 - x)^{\shapeb - 1} \, dx
+&= \frac{1}{B(\shape, \shapeb)} \int_0^1 x^{\shape + 1} (1 - x)^{\shapeb - 1} \, \diffl x
 && \text{(constant factor)} \\
 &= \frac{B(\shape + 2, \shapeb)}{B(\shape, \shapeb)}
 && \text{(@eq-def-beta-function)} \\

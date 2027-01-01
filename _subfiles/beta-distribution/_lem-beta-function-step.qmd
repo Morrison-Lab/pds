@@ -22,9 +22,9 @@ First, add $B(\shape + 1, \shapeb)$ and $B(\shape, \shapeb + 1)$:
 $$
 \ba
 &B(\shape + 1, \shapeb) + B(\shape, \shapeb + 1) \\
-&\quad = \int_0^1 x^{\shape} (1 - x)^{\shapeb - 1} \, dx + \int_0^1 x^{\shape - 1} (1 - x)^{\shapeb} \, dx
+&\quad = \int_0^1 x^{\shape} (1 - x)^{\shapeb - 1} \, \diffl x + \int_0^1 x^{\shape - 1} (1 - x)^{\shapeb} \, \diffl x
 && \text{(@eq-def-beta-function)} \\
-&\quad = \int_0^1 x^{\shape - 1} (1 - x)^{\shapeb - 1} \paren{x + (1 - x)} \, dx
+&\quad = \int_0^1 x^{\shape - 1} (1 - x)^{\shapeb - 1} \paren{x + (1 - x)} \, \diffl x
 && \text{(common factor)} \\
 &\quad = B(\shape, \shapeb)
 && \text{(} x + (1 - x) = 1 \text{)}
@@ -43,7 +43,7 @@ The derivative is [continuous on](@mds:def-continuous-on-interval) $[c, d]$,
 so the [fundamental theorem of calculus](@mds:thm-ftc-part2) gives its [integral](@mds:def-integral) there:
 
 $$
-\int_c^d \paren{\shape \, x^{\shape - 1} (1 - x)^{\shapeb} - \shapeb \, x^{\shape} (1 - x)^{\shapeb - 1}} dx
+\int_c^d \paren{\shape \, x^{\shape - 1} (1 - x)^{\shapeb} - \shapeb \, x^{\shape} (1 - x)^{\shapeb - 1}} \, \diffl x
 = d^{\shape} (1 - d)^{\shapeb} - c^{\shape} (1 - c)^{\shapeb}
 $$ {#eq-beta-function-step-inside}
 

@@ -5,7 +5,7 @@
 A [PDF](#def-pdf) plays the role of a [PMF](#def-pmf)
 with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure)
 in place of [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure):
-@def-pdf integrates it with $dx$.
+@def-pdf [integrates](@mds:def-integral) it with $\diffl x$.
 @def-density-measure uses the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral),
 because the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) has no version against counting measure.
 Against counting measure, the Lebesgue integral of a non-negative $\pdf$ over $A$ adds up the values of $\pdf$ on $A$,

@@ -9,7 +9,7 @@ For $t \ge 0$, [the survival function is the integral of the density above $t$](
 $$
 \ba
 \surv(t)
-&= \int_{u=t}^{\infty} \rate \ef{-\rate u}\,du
+&= \int_{u=t}^{\infty} \rate \ef{-\rate u}\,\diffl u
 && \text{(integral form of the survival function)} \\
 &= \sb{-\ef{-\rate u}}_{u=t}^{\infty}
 && \text{(antiderivative of } \rate \ef{-\rate u} \text{)} \\

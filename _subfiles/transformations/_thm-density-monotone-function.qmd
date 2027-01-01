@@ -45,9 +45,9 @@ $$ {#eq-density-monotone-function-chain}
   && \text{(} h \text{ is increasing)} \\
   &= \cdff{h(d)} - \cdff{h(c)}
   && \text{(additivity)} \\
-  &= \int_c^d \pdf(h(y)) \, h'(y) \, dy
+  &= \int_c^d \pdf(h(y)) \, h'(y) \, \diffl y
   && \text{(fundamental theorem)} \\
-  &= \int_c^d \pdf(h(y)) \, \abs{h'(y)} \, dy
+  &= \int_c^d \pdf(h(y)) \, \abs{h'(y)} \, \diffl y
   && \text{(} h'(y) \ge 0 \text{)}
   \ea
   $$ {#eq-density-monotone-function-increasing}
@@ -63,9 +63,9 @@ $$ {#eq-density-monotone-function-chain}
   && \text{(} h \text{ is decreasing)} \\
   &= \cdff{h(c)} - \cdff{h(d)}
   && \text{(additivity)} \\
-  &= -\int_c^d \pdf(h(y)) \, h'(y) \, dy
+  &= -\int_c^d \pdf(h(y)) \, h'(y) \, \diffl y
   && \text{(fundamental theorem)} \\
-  &= \int_c^d \pdf(h(y)) \, \abs{h'(y)} \, dy
+  &= \int_c^d \pdf(h(y)) \, \abs{h'(y)} \, \diffl y
   && \text{(} h'(y) \le 0 \text{)}
   \ea
   $$ {#eq-density-monotone-function-decreasing}
@@ -76,7 +76,7 @@ Whether the ends $c$ and $d$ are included therefore does not matter,
 and in both cases:
 
 $$
-\Prf{Y \in \sb{c, d}} = \int_c^d \pdf_Y(y) \, dy
+\Prf{Y \in \sb{c, d}} = \int_c^d \pdf_Y(y) \, \diffl y
 $$ {#eq-density-monotone-function-interval}
 
 Now let $[a, b]$ be any [interval](@mcs:def-interval) that reaches or passes an end of $J$ and overlaps $J$.
@@ -91,9 +91,9 @@ $$
 \Prf{Y \in \sb{a, b}}
 &= \lim_{n \to \infty} \Prf{Y \in \sb{c_n, d_n}}
 && \text{(continuity of probability)} \\
-&= \lim_{n \to \infty} \int_{c_n}^{d_n} \pdf_Y(y) \, dy
+&= \lim_{n \to \infty} \int_{c_n}^{d_n} \pdf_Y(y) \, \diffl y
 && \text{(the case inside } J \text{)} \\
-&= \int_a^b \pdf_Y(y) \, dy
+&= \int_a^b \pdf_Y(y) \, \diffl y
 && \text{(monotone convergence, since } \pdf_Y \ge 0 \text{)}
 \ea
 $$ {#eq-density-monotone-function-ends}

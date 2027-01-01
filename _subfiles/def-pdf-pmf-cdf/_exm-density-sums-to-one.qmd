@@ -7,7 +7,7 @@ For a [uniform](#def-uniform) [random variable](#def-random-variable) $X \sim \t
 
 $$
 \begin{aligned}
-\int_{-\infty}^{\infty} \pdf(x)\,dx &= \int_0^1 1\,dx \\
+\int_{-\infty}^{\infty} \pdf(x)\,\diffl x &= \int_0^1 1\,\diffl x \\
 &= 1
 \end{aligned}
 $$ {#eq-exm-density-sums-to-one}

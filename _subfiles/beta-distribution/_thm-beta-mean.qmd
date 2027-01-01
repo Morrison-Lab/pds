@@ -21,9 +21,9 @@ It is a [ratio](@mds:def-ratio) of two values of the [beta function](#def-beta-f
 $$
 \ba
 \E{X}
-&= \int_0^1 x \cd \frac{1}{B(\shape, \shapeb)} \, x^{\shape - 1} (1 - x)^{\shapeb - 1} \, dx
+&= \int_0^1 x \cd \frac{1}{B(\shape, \shapeb)} \, x^{\shape - 1} (1 - x)^{\shapeb - 1} \, \diffl x
 && \text{(@cor-expectation-continuous)} \\
-&= \frac{1}{B(\shape, \shapeb)} \int_0^1 x^{\shape} (1 - x)^{\shapeb - 1} \, dx
+&= \frac{1}{B(\shape, \shapeb)} \int_0^1 x^{\shape} (1 - x)^{\shapeb - 1} \, \diffl x
 && \text{(constant factor)} \\
 &= \frac{B(\shape + 1, \shapeb)}{B(\shape, \shapeb)}
 && \text{(@eq-def-beta-function)} \\

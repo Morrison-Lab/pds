@@ -8,7 +8,7 @@ Then the [hazard](#def-hazard) of $T$ is $0$ at every negative value,
 and the [cumulative hazard](#def-cuhaz) at every $t \ge 0$ where it is defined needs only the [integral](@mds:def-integral) from $0$:
 
 $$
-\cuhaz(t) = \int_{u=0}^{t} \haz(u)\,du
+\cuhaz(t) = \int_{u=0}^{t} \haz(u)\,\diffl u
 $$ {#eq-cuhaz-nonneg}
 
 :::
@@ -41,13 +41,13 @@ Then, for $t \ge 0$ where the [cumulative hazard](#def-cuhaz) is defined:
 $$
 \ba
 &\cuhaz(t)
-\\&= \int_{u=-\infty}^{t} \haz(u)\,du
+\\&= \int_{u=-\infty}^{t} \haz(u)\,\diffl u
 && \text{(cumulative hazard)}
-\\&= \int_{u=-\infty}^{0} \haz(u)\,du + \int_{u=0}^{t} \haz(u)\,du
+\\&= \int_{u=-\infty}^{0} \haz(u)\,\diffl u + \int_{u=0}^{t} \haz(u)\,\diffl u
 && \text{(split at } 0 \text{)}
-\\&= \int_{u=-\infty}^{0} 0\,du + \int_{u=0}^{t} \haz(u)\,du
+\\&= \int_{u=-\infty}^{0} 0\,\diffl u + \int_{u=0}^{t} \haz(u)\,\diffl u
 && \text{(@eq-cuhaz-nonneg-hazard)}
-\\&= \int_{u=0}^{t} \haz(u)\,du
+\\&= \int_{u=0}^{t} \haz(u)\,\diffl u
 && \text{(integral of } 0 \text{)}
 \ea
 $$ {#eq-cuhaz-nonneg-proof}

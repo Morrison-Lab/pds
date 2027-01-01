@@ -5,7 +5,7 @@
 If $X$ is a [continuous random variable](#def-continuous-rv) with [density](#def-pdf) $\pdf$ and [CDF](#def-cdf) $\cdf$,
 then [for every](@mcs:def-universal-quantifier) $t$, the value $\cdff{t}$ is the [integral](@mds:def-integral) of $\pdf$ from $-\infty$ to $t$:
 
-$$\cdff{t} = \int_{-\infty}^{t} \pdf(x)\,dx$$ {#eq-density-vs-cdf}
+$$\cdff{t} = \int_{-\infty}^{t} \pdf(x)\,\diffl x$$ {#eq-density-vs-cdf}
 
 :::
 
@@ -24,7 +24,7 @@ $$
 && \text{(additivity; definition of the CDF)} \\
 &= \cdff{a} + \Prf{X \in \sb{a, t}}
 && \text{(} \cdf \text{ is the CDF; } \Pr(X = a) = 0 \text{)} \\
-&= \cdff{a} + \int_a^t \pdf(x)\,dx
+&= \cdff{a} + \int_a^t \pdf(x)\,\diffl x
 && \text{(definition of the density)}
 \ea
 $$ {#eq-prf-density-vs-cdf}

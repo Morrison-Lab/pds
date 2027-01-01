@@ -8,9 +8,9 @@ and any subinterval $\sb{a, b} \subseteq \sb{\lowend, \highend}$ with $a \le b$:
 $$
 \ba
 \Prf{X \in \sb{a, b}}
-&= \int_a^b \pdf(x)\,dx
+&= \int_a^b \pdf(x)\,\diffl x
 && \text{(definition of a density)} \\
-&= \int_a^b \frac{1}{\highend - \lowend}\,dx
+&= \int_a^b \frac{1}{\highend - \lowend}\,\diffl x
 && \text{(} \pdf(x) = \tfrac{1}{\highend - \lowend} \text{ on } \sb{\lowend, \highend} \text{)} \\
 &= \frac{b - a}{\highend - \lowend}
 && \text{(integrate)}

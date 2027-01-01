@@ -16,7 +16,7 @@ At every $t$ where $\pdf$ is [continuous](@mds:def-continuous):
 $$
 \ba
 \deriv{t} \cdff{t}
-&= \deriv{t} \int_{-\infty}^{t} \pdf(x)\,dx
+&= \deriv{t} \int_{-\infty}^{t} \pdf(x)\,\diffl x
 && \text{(the CDF is the integral of } \pdf \text{)} \\
 &= \pdf(t)
 && \text{(fundamental theorem of calculus)}

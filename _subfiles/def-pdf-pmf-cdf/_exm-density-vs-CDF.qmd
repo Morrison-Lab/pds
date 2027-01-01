@@ -8,9 +8,9 @@ and $t \in \sb{0, 1}$:
 $$
 \ba
 \cdff{t}
-&= \int_{-\infty}^{t} \pdf(x)\,dx
+&= \int_{-\infty}^{t} \pdf(x)\,\diffl x
 && \text{(density integrates to the CDF)} \\
-&= \int_{-\infty}^{0} 0\,dx + \int_{0}^{t} 1\,dx
+&= \int_{-\infty}^{0} 0\,\diffl x + \int_{0}^{t} 1\,\diffl x
 && \text{(split at 0, and substitute } \pdf \text{)} \\
 &= t
 && \text{(integrate)}
