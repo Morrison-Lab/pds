@@ -1,10 +1,13 @@
 :::{#thm-entropy-continuous}
 #### Entropy of a continuous random variable
+<!-- check-literal-math-letters: ignore-file: X is any continuous random variable, x is its value, g is a function of x, and p is a positive number -->
 
-Let $X$ be a [continuous random variable](random-variables.qmd#def-continuous-rv) with [probability density function](random-variables.qmd#def-pdf) $\p(X=x)$.
-Then
+Let $X$ be a [continuous random variable](random-variables.qmd#def-continuous-rv) with [probability density function](#def-pdf) $\p(X=x)$.
+Then the [entropy](#def-entropy) of $X$ is minus the [integral](@mds:def-integral) of $\p(X=x)$ multiplied by its [logarithm](@mds:def-logarithm):
 
-$$\entropyf{X} = -\int_{x \in \rangef{X}} \p(X=x) \log \p(X=x) \, dx.$$
+$$
+\entropyf{X} = -\int_{x \in \rangef{X}} \p(X=x) \log \p(X=x) \, \diffl x
+$$ {#eq-entropy-continuous}
 
 The [integrand](@mds:def-integrand) is taken to be $0$
 where $\p(X=x) = 0$,
@@ -22,9 +25,9 @@ $$
 \entropyf{X}
 &= \E{\surprisalf{X}} && \text{(definition of entropy)} \\
 &= \E{g(X)} && \text{(definition of } g \text{)} \\
-&= \int_{x \in \rangef{X}} g(x) \cd \p(X=x) \, dx && \text{(LOTUS)} \\
-&= -\int_{x \in \rangef{X}} \p(X=x) \log \p(X=x) \, dx. && \text{(definition of } g \text{)}
+&= \int_{x \in \rangef{X}} g(x) \cd \p(X=x) \, \diffl x && \text{(LOTUS)} \\
+&= -\int_{x \in \rangef{X}} \p(X=x) \log \p(X=x) \, \diffl x && \text{(definition of } g \text{)}
 \ea
-$$
+$$ {#eq-entropy-continuous-proof}
 
 :::

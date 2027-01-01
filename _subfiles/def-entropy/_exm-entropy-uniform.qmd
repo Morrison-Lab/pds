@@ -1,5 +1,6 @@
 :::{#exm-entropy-uniform}
 #### Entropy of a uniform random variable
+<!-- check-literal-math-letters: ignore-file: X is any uniform random variable, x is its value, and a is the length of its range -->
 
 Let $X$ be [uniformly distributed](#def-uniform) on the [interval](@mcs:def-interval) from $0$ to $a > 0$,
 as in @exm-surprisal-uniform.
@@ -8,10 +9,10 @@ By @thm-entropy-continuous,
 $$
 \ba
 \entropyf{X}
-&= -\int_0^a \tfrac{1}{a} \log \tfrac{1}{a} \, dx \\
-&= \log a.
+&= -\int_0^a \tfrac{1}{a} \log \tfrac{1}{a} \, \diffl x \\
+&= \log a
 \ea
-$$
+$$ {#eq-entropy-uniform}
 
 Every value has the same [surprisal](#def-surprisal-continuous) $\log a$,
 so its [expectation](expectation.qmd#def-expectation) is also $\log a$.

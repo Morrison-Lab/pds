@@ -11,9 +11,9 @@ So:
 $$
 \ba
 \pdf_X(x)
-&= \int_{-\infty}^{\infty} \pdf_{X,Y}(x, y)\,dy
+&= \int_{-\infty}^{\infty} \pdf_{X,Y}(x, y)\,\diffl y
 && \text{(marginal density)} \\
-&= \int_x^1 2\,dy
+&= \int_x^1 2\,\diffl y
 && \text{(density 2 for } y \in \sb{x, 1} \text{, else 0)} \\
 &= 2(1 - x)
 && \text{(integrate)}
@@ -24,7 +24,7 @@ The same calculation with the roles swapped gives, for $y \in \sb{0, 1}$:
 
 $$
 \begin{aligned}
-\pdf_Y(y) &= \int_0^y 2\,dx \\
+\pdf_Y(y) &= \int_0^y 2\,\diffl x \\
 &= 2y
 \end{aligned}
 $$ {#eq-exm-marginal-density-y}

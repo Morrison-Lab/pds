@@ -11,7 +11,7 @@ The [Wasserstein distance](#def-wasserstein-distance) between $p$ and $q$ is the
 [@peyre2019computational, Remark 2.30]:
 
 $$
-\wassdistf{1}{p}{q} = \int_{\reals} \abs{\cdf_p(t) - \cdf_q(t)} \, dt
+\wassdistf{1}{p}{q} = \int_{\reals} \abs{\cdf_p(t) - \cdf_q(t)} \, \diffl t
 $$ {#eq-wasserstein-distance-cdf}
 
 :::

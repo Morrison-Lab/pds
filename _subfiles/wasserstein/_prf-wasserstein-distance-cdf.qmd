@@ -10,7 +10,7 @@ The indicators of $x \le t$ and $y \le t$ differ
 an [interval](@mcs:def-interval) of length $\abs{x - y}$, so:
 
 $$
-\abs{x - y} = \int_{\reals} \abs{\indicp{x \le t} - \indicp{y \le t}} \, dt
+\abs{x - y} = \int_{\reals} \abs{\indicp{x \le t} - \indicp{y \le t}} \, \diffl t
 $$ {#eq-wasserstein-distance-cdf-indicators}
 
 *At least the area.*
@@ -21,15 +21,15 @@ and the third uses @thm-abs-expectation:
 $$
 \ba
 &\E{\abs{X - Y}} \\
-&= \E{\int_{\reals} \abs{\indicp{X \le t} - \indicp{Y \le t}} \, dt}
+&= \E{\int_{\reals} \abs{\indicp{X \le t} - \indicp{Y \le t}} \, \diffl t}
 && \text{(@eq-wasserstein-distance-cdf-indicators)} \\
-&= \int_{\reals} \E{\abs{\indicp{X \le t} - \indicp{Y \le t}}} \, dt
+&= \int_{\reals} \E{\abs{\indicp{X \le t} - \indicp{Y \le t}}} \, \diffl t
 && \text{(Tonelli)} \\
-&\ge \int_{\reals} \abs{\E{\indicp{X \le t} - \indicp{Y \le t}}} \, dt
+&\ge \int_{\reals} \abs{\E{\indicp{X \le t} - \indicp{Y \le t}}} \, \diffl t
 && \text{(inequality)} \\
-&= \int_{\reals} \abs{\P(X \le t) - \P(Y \le t)} \, dt
+&= \int_{\reals} \abs{\P(X \le t) - \P(Y \le t)} \, \diffl t
 && \text{(indicators)} \\
-&= \int_{\reals} \abs{\cdf_p(t) - \cdf_q(t)} \, dt
+&= \int_{\reals} \abs{\cdf_p(t) - \cdf_q(t)} \, \diffl t
 && \text{(CDFs)}
 \ea
 $$ {#eq-wasserstein-distance-cdf-lower}

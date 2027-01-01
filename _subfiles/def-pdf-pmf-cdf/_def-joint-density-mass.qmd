@@ -1,5 +1,6 @@
 :::{#def-joint-density-mass}
 #### Joint density-mass function
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, x and y are their values, and B is a set of values of Y -->
 
 Let $X$ be a [discrete random variable](#def-discrete-rv) and $Y$ a [continuous random variable](#def-continuous-rv),
 [jointly distributed](#def-jointly-distributed).
@@ -9,6 +10,8 @@ is a [function](@mcs:def-function) $\p(X = x,\, Y = y) \ge 0$
 that is a [probability mass](#def-pmf) in $x$ and a [probability density](#def-pdf) in $y$:
 for every $x$ and every [set](@mcs:def-set) $B \subseteq \reals$,
 
-$$\Pr(X = x,\, Y \in B) = \int_{B} \p(X = x,\, Y = y)\,dy$$
+$$
+\Pr(X = x,\, Y \in B) = \int_{B} \p(X = x,\, Y = y)\,\diffl y
+$$ {#eq-joint-density-mass}
 
 :::

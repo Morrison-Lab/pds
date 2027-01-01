@@ -12,11 +12,11 @@ $$
 && \text{(law of total probability)} \\
 &= \sum_{\outvar = 0}^{1} \condPr{\vX \in B}{\Outvar = \outvar}\,\P(\Outvar = \outvar)
 && \text{(conditional probability)} \\
-&= \sum_{\outvar = 0}^{1} \paren{\int_B \p(\vX = \vx \given \Outvar = \outvar)\,d\vx}\,\P(\Outvar = \outvar)
+&= \sum_{\outvar = 0}^{1} \paren{\int_B \p(\vX = \vx \given \Outvar = \outvar)\,\diffl\vx}\,\P(\Outvar = \outvar)
 && \text{(conditional density)} \\
-&= \sum_{\outvar = 0}^{1} \int_B \p(\vX = \vx \given \Outvar = \outvar)\,\P(\Outvar = \outvar)\,d\vx
+&= \sum_{\outvar = 0}^{1} \int_B \p(\vX = \vx \given \Outvar = \outvar)\,\P(\Outvar = \outvar)\,\diffl\vx
 && \text{(constant factor)} \\
-&= \int_B \sum_{\outvar = 0}^{1} \p(\vX = \vx \given \Outvar = \outvar)\,\P(\Outvar = \outvar)\,d\vx
+&= \int_B \sum_{\outvar = 0}^{1} \p(\vX = \vx \given \Outvar = \outvar)\,\P(\Outvar = \outvar)\,\diffl\vx
 && \text{(add the two integrals)}
 \ea
 $$ {#eq-sol-total-prob-density}

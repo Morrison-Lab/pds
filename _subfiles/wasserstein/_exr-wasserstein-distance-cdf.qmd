@@ -7,6 +7,6 @@
 Take the two coins of @exm-coupling-coins,
 and let $\cdf_p$ and $\cdf_q$ be the [CDFs](#def-cdf) of $p$ and $q$.
 
-Calculate the area between them, $\int_{\reals} \abs{\cdf_p(t) - \cdf_q(t)} \, dt$.
+Calculate the area between them, $\int_{\reals} \abs{\cdf_p(t) - \cdf_q(t)} \, \diffl t$.
 
 :::

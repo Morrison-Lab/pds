@@ -10,8 +10,8 @@ So:
 
 $$
 \ba
-\int_{\reals} \abs{\cdf_p(t) - \cdf_q(t)} \, dt
-&= \int_0^1 \abs{\tfrac{1}{2} - \tfrac{1}{10}} \, dt
+\int_{\reals} \abs{\cdf_p(t) - \cdf_q(t)} \, \diffl t
+&= \int_0^1 \abs{\tfrac{1}{2} - \tfrac{1}{10}} \, \diffl t
 && \text{(the CDFs differ only on } [0, 1) \text{)} \\
 &= 0.4
 && \text{(integral of a constant)}

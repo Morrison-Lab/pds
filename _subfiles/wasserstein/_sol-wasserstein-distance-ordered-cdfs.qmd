@@ -10,7 +10,7 @@ and 0 elsewhere.
 In both cases:
 
 $$
-\int_{\reals} \paren{\indicp{x \le t} - \indicp{y \le t}} \, dt = y - x
+\int_{\reals} \paren{\indicp{x \le t} - \indicp{y \le t}} \, \diffl t = y - x
 $$ {#eq-wasserstein-distance-ordered-indicators}
 
 Take any [coupling](#def-coupling) of $p$ and $q$,
@@ -31,13 +31,13 @@ Start from @thm-wasserstein-distance-cdf:
 $$
 \ba
 &\wassdistf{1}{p}{q} \\
-&\;= \int_{\reals} \abs{\cdf_p(t) - \cdf_q(t)} \, dt
+&\;= \int_{\reals} \abs{\cdf_p(t) - \cdf_q(t)} \, \diffl t
 && \text{(area)} \\
-&\;= \int_{\reals} \paren{\cdf_p(t) - \cdf_q(t)} \, dt
+&\;= \int_{\reals} \paren{\cdf_p(t) - \cdf_q(t)} \, \diffl t
 && \text{(} \cdf_p \ge \cdf_q \text{)} \\
-&\;= \int_{\reals} \E{D_t} \, dt
+&\;= \int_{\reals} \E{D_t} \, \diffl t
 && \text{(@eq-wasserstein-distance-ordered-difference)} \\
-&\;= \E{\int_{\reals} D_t \, dt}
+&\;= \E{\int_{\reals} D_t \, \diffl t}
 && \text{(swap)} \\
 &\;= \E{Y - X}
 && \text{(@eq-wasserstein-distance-ordered-indicators)} \\

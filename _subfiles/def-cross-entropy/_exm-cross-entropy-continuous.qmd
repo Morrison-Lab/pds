@@ -1,5 +1,6 @@
 :::{#exm-cross-entropy-continuous}
 #### Cross-entropy of two densities on the unit interval
+<!-- check-literal-math-letters: ignore-file: p and q are the two densities of the example, and x is a value -->
 
 Let $p(x) = 1$ and $q(x) = 2x$ for $x \in (0, 1)$ be [densities](random-variables.qmd#def-pdf).
 By @thm-cross-entropy-continuous, using the [natural logarithm](@mds:def-natural-log),
@@ -7,12 +8,16 @@ By @thm-cross-entropy-continuous, using the [natural logarithm](@mds:def-natural
 $$
 \ba
 \crossentropyf{p}{q}
-&= -\int_0^1 \log (2x) \, dx \\
-&= -\log 2 - \int_0^1 \log x \, dx \\
-&= -\log 2 + 1 \\
-&\approx 0.307 \text{ nats}.
+&= -\int_0^1 \log (2x) \, \diffl x
+&& \text{(cross-entropy of two densities)} \\
+&= -\log 2 - \int_0^1 \log x \, \diffl x
+&& \text{(logarithm of a product)} \\
+&= -\log 2 + 1
+&& \text{(antiderivative } x \log x - x \text{)} \\
+&\approx 0.307 \text{ nats}
+&& \text{(evaluate)}
 \ea
-$$
+$$ {#eq-cross-entropy-continuous-example}
 
 <!-- no-figure: a single closed-form value -->
 

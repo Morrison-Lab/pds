@@ -12,7 +12,7 @@ meaning a nonnegative [measurable function](https://morrison-lab.github.io/mds/m
 that satisfies, for every [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $B \subseteq \reals^{\ncols}$:
 
 $$
-\condPr{\vX \in B}{\Outvar = \outvar} = \int_B \p(\vX = \vx \given \Outvar = \outvar)\,d\vx
+\condPr{\vX \in B}{\Outvar = \outvar} = \int_B \p(\vX = \vx \given \Outvar = \outvar)\,\diffl\vx
 $$ {#eq-total-prob-density-given}
 
 Then $\vX$ has a [marginal density](joint-conditional.qmd#def-marginal) $\p(\vX = \vx)$
@@ -62,11 +62,11 @@ $$
 && \text{(drop the zero terms)} \\
 &= \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \condPr{\vX \in B}{\Outvar = \outvar}\,\P(\Outvar = \outvar)
 && \text{(conditional probability)} \\
-&= \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \paren{\int_B \p(\vX = \vx \given \Outvar = \outvar)\,d\vx}\,\P(\Outvar = \outvar)
+&= \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \paren{\int_B \p(\vX = \vx \given \Outvar = \outvar)\,\diffl\vx}\,\P(\Outvar = \outvar)
 && \text{(conditional density)} \\
-&= \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \int_B \p(\vX = \vx \given \Outvar = \outvar)\,\P(\Outvar = \outvar)\,d\vx
+&= \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \int_B \p(\vX = \vx \given \Outvar = \outvar)\,\P(\Outvar = \outvar)\,\diffl\vx
 && \text{(constant factor)} \\
-&= \int_B \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \p(\vX = \vx \given \Outvar = \outvar)\,\P(\Outvar = \outvar)\,d\vx
+&= \int_B \sum_{\outvar:\, \P(\Outvar = \outvar) > 0} \p(\vX = \vx \given \Outvar = \outvar)\,\P(\Outvar = \outvar)\,\diffl\vx
 && \text{(Tonelli's theorem)}
 \ea
 $$ {#eq-total-prob-density-proof}

@@ -15,7 +15,7 @@ because the [joint density](#def-joint-density-mass) there is $\tfrac{1}{4}$ on 
 $$
 \ba
 \p(X = 1)
-&= \int_{0}^{2} \tfrac{1}{4}\,dv
+&= \int_{0}^{2} \tfrac{1}{4}\,\diffl v
 && \text{(joint density)} \\
 &= \tfrac{1}{4} \cd 2
 && \text{(integral of a constant over an interval)} \\
