@@ -7,7 +7,7 @@ and to exchange the order of [integration](@mds:def-integral)
 [@CaseBerg01; @billingsley1995probability].
 The [continuous](#def-continuous-rv) case extends to $n$ [random variables](#def-random-variable)
 with a [joint density](#def-joint-pdf) of all $n$.
-The [statement](@mcs:def-proposition) says "a joint density" rather than "the joint density"
+@thm-indpt-density says "a joint density" rather than "the joint density"
 because a density is not unique:
 changing it on a set of zero area
 (zero length, in the mixed case)
