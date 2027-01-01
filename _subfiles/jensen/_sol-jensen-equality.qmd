@@ -1,0 +1,25 @@
+::: {#sol-jensen-equality}
+
+<!-- check-literal-math-letters: ignore-file: X is the result of a toss, and p is the probability of heads -->
+
+The value $1$ has [probability](#def-probability) $p$ and the value $0$ adds nothing,
+so the [expectation](#def-expectation) is $\E{X} = p$.
+Since $1^2 = 1$ and $0^2 = 0$, the variable $X^2$ is the same as $X$,
+so $\E{X^2} = p$ too.
+Subtract the smaller side from the larger one:
+
+$$
+\ba
+\E{X^2} - \sqf{\E{X}}
+&= p - p^2
+&& \text{(both expectations are } p \text{)} \\
+&= p (1 - p)
+&& \text{(factor)}
+\ea
+$$ {#eq-jensen-equality-coin}
+
+It is $0$ only for $p = 0$ and $p = 1$.
+Such a coin always lands on the same side,
+so $X$ is constant.
+
+:::

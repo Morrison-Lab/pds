@@ -4,7 +4,8 @@
 <!-- check-literal-math-letters: ignore-file: X is any random variable with values in the interval J, g is a strictly convex function, and c, x, y and z are numbers in J -->
 
 Let $J$ be an [interval](@mcs:def-interval),
-and let $g: J \to \reals$ be a [function](@mcs:def-function) that is [strictly convex](@mds:def-strictly-convex) on $J$:
+and let $g: J \to \reals$ be a [function](@mcs:def-function) that is [strictly convex](@mds:def-strictly-convex) on $J$,
+where the two numbers $x$ and $y$ are both in $J$:
 
 $$
 g(t x + (1 - t) y) < t g(x) + (1 - t) g(y)
@@ -37,6 +38,9 @@ Such a variable is $0$ with probability $1$ [@billingsley1995probability],
 so $X = c$ with probability $1$.
 
 Now let $c$ not be an endpoint of $J$.
+No value of $X$ is past an endpoint of $J$,
+so neither is the mean $c$,
+and $c$ is in $J$.
 Let $s$ be the [slope](@mds:def-slope) that @lem-line-below-convex gives for $c$,
 and let
 
@@ -79,7 +83,8 @@ $$
 \ea
 $$ {#eq-jensen-equality-mean-gap}
 
-So $d(X) = 0$ with probability $1$.
+The gap $d(X)$ is never negative and has mean $0$,
+so it is $0$ with probability $1$, as in the endpoint case.
 The gap is $0$ only at $c$,
 so $X = c$ with probability $1$.
 
