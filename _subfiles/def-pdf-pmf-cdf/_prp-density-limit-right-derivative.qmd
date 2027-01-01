@@ -4,7 +4,9 @@
 #### The density limit is the right derivative of the CDF
 
 If $X$ is a [continuous random variable](#def-continuous-rv) with [CDF](#def-cdf) $\cdf$,
-then at every $x$ where either [limit exists](@mds:def-limit), both exist and are equal:
+then at every $x$
+where either [limit exists](@mds:def-limit),
+both exist and are equal:
 
 $$\lim_{\change \downarrow 0} \frac{\Prf{X \in [x, x + \change)}}{\change}
 = \lim_{\change \downarrow 0} \diffquot{\cdf}{x}{\change}.$$ {#eq-density-limit-right-derivative}
