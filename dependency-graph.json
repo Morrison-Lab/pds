@@ -2480,6 +2480,16 @@
    "position": 2
   },
   {
+   "id": "pds/expectation#cor-jensen-expectation-concave",
+   "site": "pds",
+   "page": "expectation",
+   "div": "cor-jensen-expectation-concave",
+   "kind": "cor",
+   "title": "The mean of a concave function is at most the function of the mean",
+   "external": false,
+   "position": 16
+  },
+  {
    "id": "pds/expectation#cor-linearity-affine",
    "site": "pds",
    "page": "expectation",
@@ -2508,6 +2518,16 @@
    "title": "Expectation of a random matrix",
    "external": false,
    "position": 7
+  },
+  {
+   "id": "pds/expectation#lem-line-below-convex",
+   "site": "pds",
+   "page": "expectation",
+   "div": "lem-line-below-convex",
+   "kind": "lem",
+   "title": "Each inner point of a convex function's graph is on a line that is never above the graph",
+   "external": false,
+   "position": 14
   },
   {
    "id": "pds/expectation#lem-linearity-finite-sum",
@@ -2568,6 +2588,16 @@
    "title": "The expectation is the integral of $x$ times a density",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "pds/expectation#thm-jensen-expectation",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-jensen-expectation",
+   "kind": "thm",
+   "title": "Jensen's inequality: a convex function of the mean is at most the mean of the function",
+   "external": false,
+   "position": 15
   },
   {
    "id": "pds/expectation#thm-linearity-expectation",
@@ -6636,6 +6666,18 @@
    "pds/expectation#thm-expectation-density"
   ],
   [
+   "pds/expectation#cor-jensen-expectation-concave",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/expectation#cor-jensen-expectation-concave",
+   "pds/expectation#thm-jensen-expectation"
+  ],
+  [
+   "pds/expectation#cor-jensen-expectation-concave",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
    "pds/expectation#cor-linearity-affine",
    "pds/expectation#def-expectation"
   ],
@@ -6722,6 +6764,18 @@
   [
    "pds/expectation#thm-expectation-density",
    "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/expectation#thm-jensen-expectation",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/expectation#thm-jensen-expectation",
+   "pds/expectation#lem-line-below-convex"
+  ],
+  [
+   "pds/expectation#thm-jensen-expectation",
+   "pds/expectation#thm-linearity-expectation"
   ],
   [
    "pds/expectation#thm-linearity-expectation",
