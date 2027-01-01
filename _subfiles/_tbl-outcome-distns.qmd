@@ -4,7 +4,7 @@
 [Bernoulli](#def-bernoulli) | Binary [outcomes](#def-outcome)
 [Binomial](#def-binomial) | [Sums](@mds:def-summation) of Bernoulli outcomes
 [Poisson](#def-poisson) | Unbounded count outcomes
-[Geometric](#def-geometric-dist) | Counts of non-events before an [event](#def-event) [occurs](#def-occurs) <!-- check-forward-crossrefs: allow: this table lists distributions that later pages define -->
+[Geometric](#def-geometric-dist) | Numbers of trials until an [event](#def-event) [occurs](#def-occurs) <!-- check-forward-crossrefs: allow: this table lists distributions that later pages define -->
 [Negative binomial](mixture-distributions.qmd) | Count outcomes with a [variance](#def-variance) greater than their mean, counts of non-events until a given number of events occurs
 [Normal (Gaussian)](#def-normal) | [Continuous](#def-continuous-rv) outcomes without a more specific distribution
 [Multivariate normal](multivariate-gaussian.qmd) | Vectors of continuous outcomes
