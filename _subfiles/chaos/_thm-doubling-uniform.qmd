@@ -1,0 +1,41 @@
+::: {#thm-doubling-uniform}
+#### The doubling map keeps a uniform distribution uniform
+<!-- check-literal-math-letters: ignore-file -->
+<!-- D is the doubling map, X is the random variable, and y is the argument of a CDF. -->
+
+If $X$ has a [uniform distribution](#def-uniform) on $[0, 1]$,
+then its image $D(X)$ under the [doubling map](#def-doubling-map) has the same [distribution](#def-distribution)
+[@billingsley1995probability, {Example 24.3}]:
+
+$$
+X \sim \text{Uniform}(0, 1)
+\quad \Longrightarrow \quad
+D(X) \sim \text{Uniform}(0, 1)
+$$ {#eq-doubling-uniform}
+
+:::
+
+::: proof
+
+Take any $y \in [0, 1)$.
+A number $x < \frac{1}{2}$ has $D(x) = 2x \le y$ [exactly when](@mcs:def-iff) $x \le \frac{y}{2}$.
+A number $x \ge \frac{1}{2}$ has $D(x) = 2x - 1 \le y$ exactly when $x \le \frac{1 + y}{2}$:
+
+$$
+\ba
+\Prf{D(X) \le y}
+&= \Prf{X \in \sb{0, \tfrac{y}{2}}} + \Prf{X \in \sb{\tfrac{1}{2}, \tfrac{1 + y}{2}}}
+&& \text{(additivity)} \\
+&= \frac{y}{2} + \frac{y}{2}
+&& \text{(length)} \\
+&= y
+&& \text{(sum)}
+\ea
+$$ {#eq-doubling-uniform-cdf}
+
+The [values](@mcs:def-value) of $D$ are in $[0, 1]$,
+so $\Prf{D(X) \le y}$ is $0$ for $y < 0$ and $1$ for $y \ge 1$.
+This [CDF](#def-cdf) is the CDF of the [uniform distribution](#def-uniform) on $[0, 1]$.
+@thm-cdf-characterizes shows that the two [distributions](#def-distribution) are the same.
+
+:::

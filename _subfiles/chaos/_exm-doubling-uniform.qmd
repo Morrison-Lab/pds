@@ -1,0 +1,24 @@
+::: {#exm-doubling-uniform}
+#### After one application, a uniform start is at most 0.4 with probability 0.4
+<!-- check-literal-math-letters: ignore-file -->
+<!-- D is the doubling map and X is the random start. -->
+<!-- no-figure: the example is one probability -->
+
+Let $X \sim \text{Uniform}(0, 1)$.
+Then $D(X) \le 0.4$ in two cases:
+$X$ is in $[0, 0.2]$, or $X$ is in $[0.5, 0.7]$.
+Each of these two [intervals](@mcs:def-interval) has length $0.2$:
+
+$$
+\ba
+\Prf{D(X) \le 0.4}
+&= 0.2 + 0.2
+&& \text{(additivity)} \\
+&= 0.4
+&& \text{(add)}
+\ea
+$$ {#eq-exm-doubling-uniform}
+
+@thm-doubling-uniform gives the same number without the two cases.
+
+:::

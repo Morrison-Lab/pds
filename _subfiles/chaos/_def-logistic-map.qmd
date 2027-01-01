@@ -1,0 +1,16 @@
+::: {#def-logistic-map}
+#### Logistic map
+<!-- check-literal-math-letters: ignore-file -->
+<!-- L is the map, r is its parameter, and x is its argument. -->
+
+Let $r \in [0, 4]$.
+The **logistic map** with parameter $r$ <!-- check-avoided-words: allow -->
+is the [function](@mcs:def-function) $L : [0, 1] \to [0, 1]$
+that multiplies $r$, its [argument](@mcs:def-argument) $x$, and $1 - x$
+[@may1976simple; @wikipedia_logistic_map]:
+
+$$
+L(x) \eqdef r x (1 - x)
+$$ {#eq-def-logistic-map}
+
+:::

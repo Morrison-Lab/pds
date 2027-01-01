@@ -1,0 +1,12 @@
+::: {#rem-chaotic .notes}
+#### Chaos means more than sensitive dependence
+<!-- one-point-remark-ok: the remark makes one point, what the word chaotic adds -->
+
+Wiktionary explains "chaotic" in mathematics as highly [sensitive to the start](#def-sensitive-dependence)
+[@wiktionary_chaotic].
+Mathematicians do not all use the same [definition](@mcs:def-definition) of chaos.
+A common one, by Devaney, adds two more requirements
+[@wikipedia_chaos_theory].
+This page uses only [sensitive dependence](#def-sensitive-dependence).
+
+:::

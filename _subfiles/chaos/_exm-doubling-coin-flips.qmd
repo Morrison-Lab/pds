@@ -1,0 +1,59 @@
+::: {#exm-doubling-coin-flips}
+#### R's version of the start 0.3 gives only zeros after 54 flips
+<!-- check-literal-math-letters: ignore-file -->
+<!-- B with an index is a flip. -->
+<!-- no-figure: the output is a short list of flips -->
+
+Express a start as an [infinite sum](@mds:def-infinite-sum) of halves, quarters, eighths, and so on,
+each of them taken 0 or 1 times,
+such as $\frac{5}{8} = \frac{1}{2} + \frac{0}{4} + \frac{1}{8}$.
+If a start has two such forms,
+take the one that has only zeros from some term on.
+(For the start $1$, take every term once.)
+The flip $B_i$ of @thm-doubling-coin-flips is the number of times that $\frac{1}{2^i}$ is taken
+[@billingsley1995probability, {Example 24.3}].
+R stores 0.3 as a nearby number whose form has only zeros from some term on.
+@lst-doubling-coin-flips applies the [doubling map](#def-doubling-map)
+until the value is $0$.
+
+```{r}
+#| label: lst-doubling-coin-flips
+#| lst-label: lst-doubling-coin-flips
+#| lst-cap: The flips that R's version of the start 0.3 gives
+#| code-fold: show
+
+value <- 0.3
+flips <- integer(0)
+value_is_positive <- value > 0
+while (value_is_positive) {
+  flip <- as.integer(value >= 1 / 2)
+  flips <- c(flips, flip)
+  value <- 2 * value - flip
+  value_is_positive <- value > 0
+}
+paste(flips, collapse = "")
+```
+
+```{r}
+#| include: false
+n_flips <- length(flips)
+four_flips <- c(1, 0, 0, 1)
+repeated_flips <- rep_len(four_flips, n_flips - 1)
+stopifnot(
+  flips[[1]] == 0,
+  flips[-1] == repeated_flips
+)
+```
+
+The first flip is 0,
+and then the four flips 1, 0, 0, and 1 repeat,
+as the values in @exm-doubling-map do.
+After `{r} n_flips` flips the value is $0$,
+and every later flip is 0.
+The exact number $0.3$ would repeat its four flips forever.
+The start decides all of the flips.
+If the start is [random](#def-random),
+the flips are random for that reason alone,
+and the [doubling map](#def-doubling-map) adds no chance.
+
+:::

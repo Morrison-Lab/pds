@@ -1,0 +1,82 @@
+::: {#thm-doubling-coin-flips}
+#### The doubling map turns a uniform start into independent fair coin flips
+<!-- check-literal-math-letters: ignore-file -->
+<!-- D is the doubling map, X with an index is the value after that many applications of it, B with an index is the flip that it gives, b is a value of a flip, J is an interval, n counts flips, and i indexes them. -->
+
+Let the start $X_0$ have a [uniform distribution](#def-uniform) on $[0, 1]$,
+and let $X_i \eqdef D(X_{i - 1})$ be the value after $i$ applications of the [doubling map](#def-doubling-map) $D$.
+Let the flip $B_i$ be $1$ if $X_{i - 1}$ is in the right half $\left[\frac{1}{2}, 1\right]$,
+and $0$ if it is in the left half.
+Then, for any number $n$ of flips,
+the flips $\dsn{B}$ are [independent and identically distributed](#def-iid),
+each with a [Bernoulli distribution](#def-bernoulli) with parameter $\frac{1}{2}$:
+
+$$
+\dsn{B} \ \iid \ \Ber\paren{\tfrac{1}{2}}
+$$ {#eq-doubling-coin-flips}
+
+:::
+
+::: proof
+
+**Each flip is fair.**
+Applying @thm-doubling-uniform $i - 1$ times shows that $X_{i - 1}$ has a [uniform distribution](#def-uniform) on $[0, 1]$:
+
+$$
+\ba
+\Prf{B_i = 1}
+&= \Prf{X_{i - 1} \in \sb{\tfrac{1}{2}, 1}}
+&& \text{(definition of } B_i \text{)} \\
+&= \frac{1}{2}
+&& \text{(length of the interval)}
+\ea
+$$ {#eq-doubling-coin-flips-fair}
+
+**The starts that give one [sequence](@mcs:def-finite-sequence) of flips form an [interval](@mcs:def-interval).**
+Let $\dsn{b}$ be a sequence of zeros and ones.
+We show by [induction](@mcs:def-proof-by-induction) on $n$
+that the starts $x_0 \in [0, 1]$ that give these flips
+form an [interval](@mcs:def-interval) of length $2^{-n}$.
+
+- **One flip.**
+  The starts are $\left[0, \frac{1}{2}\right)$ if $b_1 = 0$,
+  and $\left[\frac{1}{2}, 1\right]$ if $b_1 = 1$.
+  Each of the two has length $\frac{1}{2}$.
+- **From $n - 1$ flips to $n$ flips.**
+  A start $x_0$ gives the flips $\dsn{b}$ under two [conditions](@mcs:def-predicate):
+  it is in the half that $b_1$ names,
+  and its next value $x_1 = D(x_0)$ gives the flips $b_2, \ldots, b_n$.
+  We assume the claim for $n - 1$ flips:
+  the numbers that give $b_2, \ldots, b_n$ form an interval $J$ of length $2^{-(n - 1)}$.
+  In the half that $b_1$ names, $x_1 = 2 x_0 - b_1$.
+  This equation gives the start:
+
+  $$
+  x_0 = \frac{x_1 + b_1}{2}
+  $$ {#eq-doubling-coin-flips-start}
+
+  So the starts are the interval $J$, moved by $b_1$ and divided by $2$.
+  (If $b_1 = 0$ and $J$ holds $1$, leave out the start $\frac{1}{2}$, which is in the right half.)
+  They form an interval of length $\frac{1}{2} \cd 2^{-(n - 1)} = 2^{-n}$.
+
+**The flips are [independent](#def-indpt).**
+A uniform start falls in an interval inside $[0, 1]$ with [probability](#def-probability) equal to the length of the interval:
+
+$$
+\ba
+\Prf{\dsvn{B}{b}}
+&= 2^{-n}
+&& \text{(length of the interval)} \\
+&= \prodin{\frac{1}{2}}
+&& \text{(} n \text{ equal factors)} \\
+&= \prodin{\Prf{B_i = b_i}}
+&& \text{(each flip is fair)}
+\ea
+$$ {#eq-doubling-coin-flips-product}
+
+If some $b_i$ is neither $0$ nor $1$,
+then both ends of @eq-doubling-coin-flips-product are $0$.
+So the [joint PMF](#def-joint-pmf) factors,
+and @thm-indpt-pmf shows that the flips are [independent](#def-indpt).
+
+:::
