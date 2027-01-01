@@ -1,7 +1,7 @@
 :::{#cor-p-neg0}
 #### Complement rule
 
-For any event $A$:
+For any [event](#def-event) $A$:
 
 $$\Pr(\neg A) = 1 - \Pr(A)$$
 

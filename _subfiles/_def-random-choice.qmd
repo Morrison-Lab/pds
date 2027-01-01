@@ -2,10 +2,10 @@
 :::{#def-random-choice}
 #### Choosing at random
 
-Let $S$ be a set with a
+Let $S$ be a [set](@mcs:def-set) with a
 [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\measure$
 such that $\measure(S) \in (0, \infty)$.
-To **choose an element of $S$ at random** is to run a
+To **choose an [element](@mcs:def-element) of $S$ at random** is to run a
 [random experiment](#def-random-experiment) whose [sample space](#def-sample-space) is $S$
 and whose [probability measure](#def-probability) is the
 [uniform distribution](random-variables.qmd#def-uniform-set) on $S$: <!-- check-forward-crossrefs: allow: the display that follows gives the formula, and the link is for more detail -->

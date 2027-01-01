@@ -6,11 +6,3 @@ that we have not determined in advance
 [@wikipedia_experiment_probability_theory].
 
 :::
-
-::: {.remark .notes}
-
-The possible outcomes are collected in the [sample space](#def-sample-space).
-Physical procedures, such as rolling a die, and sampling procedures,
-such as picking a unit from a data set without looking, are both random experiments.
-
-:::

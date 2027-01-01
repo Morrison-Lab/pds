@@ -1,8 +1,8 @@
 :::{#cor-p-neg}
 #### Complement rule in probability ($\prob$) notation
 
-If the probability of an event $A$ is $\Pr(A)=\prob$,
-then the probability that $A$ does not occur is:
+If the [probability](#def-probability) of an [event](#def-event) $A$ is $\Pr(A)=\prob$,
+then the probability that $A$ does not [occur](#def-occurs) is:
 
 $$\Pr(\neg A)= 1 - \prob$$
 

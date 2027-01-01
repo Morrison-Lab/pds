@@ -1,6 +1,6 @@
 ::: {.remark .notes}
 
-The math notes define the same property for sets in general,
+The math notes define the same property for [sets](@mcs:def-set) in general,
 as [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint).
 
 :::

@@ -1,0 +1,7 @@
+::: {.remark .notes}
+
+The possible [outcomes](#def-experiment-outcome) are collected in the [sample space](#def-sample-space).
+Physical [procedures](#def-procedure), such as rolling a die, and sampling procedures,
+such as picking a unit from a data set without looking, are both [random experiments](#def-random-experiment).
+
+:::

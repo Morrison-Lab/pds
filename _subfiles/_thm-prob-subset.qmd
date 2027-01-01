@@ -1,11 +1,16 @@
 :::{#thm-prob-subset}
 #### Probability of a subset's intersection
+<!-- check-literal-math-letters: ignore-file: A and B are events -->
 
-If $A$ and $B$ are events and $A\subseteq B$, then $\Pr(A \cap B) = \Pr(A)$.
+If $A$ and $B$ are [events](#def-event) and $A\subseteq B$,
+then the [probability](#def-probability) $\Pr(A \cap B)$ of their [intersection](@mcs:def-intersection) is the probability $\Pr(A)$ of $A$:
+
+$$\Pr(A \cap B) = \Pr(A)$$ {#eq-prob-subset}
 
 :::
 
 ::: proof
-Since $A \subseteq B$, every outcome in $A$ is also in $B$, so $A \cap B = A$,
+Since $A \subseteq B$, every [outcome](#def-experiment-outcome) in $A$ is also in $B$,
+so $A \cap B = A$,
 and therefore $\Pr(A \cap B) = \Pr(A)$.
 :::

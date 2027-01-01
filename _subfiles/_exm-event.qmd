@@ -2,6 +2,6 @@
 #### Rolling an even number
 
 In @exm-sample-space,
-the event "the roll is even" is $A = \set{2, 4, 6}$.
+the [event](#def-event) "the roll is even" is $A = \set{2, 4, 6}$.
 
 :::
