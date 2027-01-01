@@ -3,8 +3,11 @@
 <!-- check-literal-math-letters: ignore-file: X and Y are any two independent Poisson random variables, Z is their sum, and k and z are counts -->
 
 If $X$ and $Y$ are [independent](#def-indpt) [Poisson](#def-poisson) [random variables](#def-random-variable) with [means](#def-expectation)
-$\mean_X$ and $\mean_Y$, their [sum](@mds:def-summation), $Z=X+Y$, is also a Poisson random variable, with mean 
-$\mean_Z = \mean_X + \mean_Y$.
+$\mean_X$ and $\mean_Y$,
+then their [sum](@mds:def-summation) $Z = X + Y$ is also a Poisson random variable,
+with mean $\mean_X + \mean_Y$:
+
+$$Z \sim \Pois(\mean_X + \mean_Y)$$ {#eq-sum-pois}
 
 :::
 
