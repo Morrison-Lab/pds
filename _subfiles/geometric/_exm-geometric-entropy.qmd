@@ -1,0 +1,104 @@
+::: {#exm-geometric-entropy}
+#### The wait for the first head has an entropy of two bits
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the number of flips, and B is one flip. -->
+
+Flip a fair coin until the first head,
+as in @exm-geometric-first-success.
+@exm-entropy-coin shows that one flip $B$ has an [entropy](#def-entropy) of $1$ [bit](@itds:def-bit).
+The [expectation of](#def-expectation) the number of flips $X$ is $2$,
+because $\frac{1}{\prob} = 2$.
+@thm-geometric-entropy multiplies the two numbers:
+
+$$
+\ba
+\entropyf{X}
+&= \E{X} \cd \entropyf{B}
+&& \text{(geometric entropy)}
+\\
+&= 2 \cd 1 \text{ bit}
+&& \text{(substitute)}
+\\
+&= 2 \text{ bits}
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-geometric-entropy}
+
+@fig-geometric-entropy shows the [entropy](#def-entropy) for success [probabilities](#def-probability) from $0.02$ up.
+A rare success has a long wait whose length varies a lot,
+so its entropy is large.
+A success that is almost certain has a wait that is almost always one trial,
+so its entropy is close to $0$.
+
+```{r}
+#| label: fig-geometric-entropy
+#| fig-cap: >-
+#|   Entropy of the geometric distribution, in bits,
+#|   against the success probability.
+#|   The dot marks a fair coin
+#| fig-alt: >-
+#|   A curve that falls from about 7 bits at success probability 0.02
+#|   to 0 at success probability 1.
+#|   A dot on the curve marks 2 bits at success probability 0.5.
+#| fig-width: 6
+#| fig-height: 3.5
+#| code-fold: true
+
+success_grid <- seq(0.02, 0.995, by = 0.005)
+
+geometric_entropy <-
+  tibble::tibble(success = success_grid) |>
+  dplyr::mutate(
+    failure = 1 - success,
+    success_bits = -log2(success),
+    failure_bits = -log2(failure),
+    trial_entropy = success * success_bits + failure * failure_bits,
+    wait_entropy = trial_entropy / success
+  )
+fair_coin <- tibble::tibble(
+  success = 0.5,
+  wait_entropy = 2
+)
+success_label <- "Success probability"
+wait_entropy_label <- "Entropy of the wait (bits)"
+
+entropy_plot <-
+  geometric_entropy |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = success,
+    y = wait_entropy
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(
+    data = fair_coin,
+    size = 3
+  ) +
+  ggplot2::labs(
+    x = success_label,
+    y = wait_entropy_label
+  )
+
+print(entropy_plot)
+```
+
+```{r}
+#| include: false
+# The claims that the prose and the alt text make.
+entropy_steps <- diff(geometric_entropy$wait_entropy)
+first_entropy <- geometric_entropy$wait_entropy[[1]]
+last_entropy <- dplyr::last(geometric_entropy$wait_entropy)
+first_entropy_error <- abs(first_entropy - 7)
+half_distance <- abs(geometric_entropy$success - 0.5)
+half_row <- which.min(half_distance)
+half_entropy <- geometric_entropy$wait_entropy[[half_row]]
+half_entropy_error <- abs(half_entropy - 2)
+stopifnot(
+  entropy_steps < 0,
+  first_entropy_error < 0.1,
+  last_entropy < 0.05,
+  half_entropy_error < 1e-6
+)
+```
+
+:::

@@ -28,7 +28,8 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
   - Loss and Risk: `loss-risk.qmd`, `noise-models.qmd`,
     `zero-one-loss.qmd`
   - Distributions: `distributions.qmd`, `categorical-multinomial.qmd`,
-    `beta-distribution.qmd`, `chaos.qmd`, `mixture-distributions.qmd`, `multivariate-gaussian.qmd`,
+    `geometric-distribution.qmd`, `beta-distribution.qmd`, `chaos.qmd`,
+    `mixture-distributions.qmd`, `multivariate-gaussian.qmd`,
     `gaussian-concentration.qmd`, `matrix-gaussian.qmd`, `limit-theorems.qmd`,
     `delta-method.qmd`
 

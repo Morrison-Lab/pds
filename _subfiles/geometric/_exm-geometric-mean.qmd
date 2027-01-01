@@ -1,0 +1,27 @@
+::: {#exm-geometric-mean}
+#### A European car takes almost six choices on average
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the number of choices. -->
+<!-- no-figure: the example substitutes one number into a formula -->
+
+In @exm-geometric-dist, the success [probability](#def-probability) is $\frac{68}{392}$.
+@thm-geometric-mean gives the [expectation of](#def-expectation) the number of choices $X$:
+
+$$
+\ba
+\E{X}
+&= \frac{392}{68}
+&& \text{(one over } \prob \text{)}
+\\
+&\approx 5.76
+&& \text{(evaluate)}
+\ea
+$$ {#eq-exm-geometric-mean}
+
+```{r}
+#| include: false
+mean_error <- abs(392 / 68 - 5.76)
+stopifnot(mean_error < 0.005)
+```
+
+:::

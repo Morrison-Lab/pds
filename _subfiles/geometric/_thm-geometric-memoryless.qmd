@@ -1,0 +1,45 @@
+::: {#thm-geometric-memoryless}
+#### The geometric distribution is memoryless
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the number of trials, and v and w are numbers of trials. -->
+
+Let $X$ have the [geometric distribution](#def-geometric-dist) with success [probability](#def-probability) $\prob$,
+and let $v$ and $w$ be [non-negative integers](@mcs:def-nonnegative-integers).
+Given that the first $v$ trials failed,
+the [conditional probability](#def-conditional-prob) of waiting more than $w$ further trials
+is the probability of waiting more than $w$ trials from the start:
+
+$$
+\condPr{X > v + w}{X > v} = \Prf{X > w}
+$$ {#eq-geometric-memoryless}
+
+:::
+
+::: proof
+
+@thm-geometric-tail gives $\Prf{X > v} = \paren{1 - \prob}^v$,
+which is positive,
+so the [conditional probability](#def-conditional-prob) is defined.
+
+$$
+\ba
+&\condPr{X > v + w}{X > v}
+\\
+&= \frac{\Prf{X > v + w, \ X > v}}{\Prf{X > v}}
+&& \text{(conditional probability)}
+\\
+&= \frac{\Prf{X > v + w}}{\Prf{X > v}}
+&& \text{(} X > v \text{ whenever } X > v + w \text{)}
+\\
+&= \frac{\paren{1 - \prob}^{v + w}}{\paren{1 - \prob}^v}
+&& \text{(wait longer than } v + w \text{ and } v \text{)}
+\\
+&= \paren{1 - \prob}^w
+&& \text{(divide powers)}
+\\
+&= \Prf{X > w}
+&& \text{(wait longer than } w \text{)}
+\ea
+$$ {#eq-prf-geometric-memoryless}
+
+:::

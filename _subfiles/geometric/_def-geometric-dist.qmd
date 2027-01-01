@@ -1,0 +1,18 @@
+::: {#def-geometric-dist}
+#### Geometric distribution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the random variable, and x is a value of it. -->
+
+Let $\prob$ be a number [strictly](@mds:def-strict-inequality) between $0$ and $1$.
+A [discrete random variable](#def-discrete-rv) $X$
+has the **geometric [distribution](#def-distribution)** with success [probability](#def-probability) $\prob$
+[@wikipedia_geometric_distribution; @wiktionary_geometric_distribution]
+if:
+
+$$
+\Prf{X = x} \eqdef \prob \cd \paren{1 - \prob}^{x - 1}, \quad x \in \posints
+$$ {#eq-def-geometric-dist}
+
+See also @CaseBerg01 [sec. 3.2].
+
+:::

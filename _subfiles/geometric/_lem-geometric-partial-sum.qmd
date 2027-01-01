@@ -1,0 +1,57 @@
+::: {#lem-geometric-partial-sum}
+#### The geometric probabilities add up to one
+<!-- check-literal-math-letters: ignore-file -->
+<!-- x is the index of the sum, and w is its last value. -->
+
+Let $\prob$ be a number [strictly](@mds:def-strict-inequality) between $0$ and $1$.
+[For every](@mcs:def-universal-quantifier) [positive integer](@mcs:def-positive-integer) $w$,
+the first $w$ [probabilities](#def-probability) of a [geometric distribution](#def-geometric-dist) add up to $1 - \paren{1 - \prob}^w$:
+
+$$
+\sumto{x}{w} \prob \cd \paren{1 - \prob}^{x - 1} = 1 - \paren{1 - \prob}^w
+$$ {#eq-geometric-partial-sum}
+
+All of them together add up to $1$:
+
+$$
+\sumto{x}{\infty} \prob \cd \paren{1 - \prob}^{x - 1} = 1
+$$ {#eq-geometric-total}
+
+:::
+
+::: proof
+
+Each term is the [difference](@mds:def-signed-difference) of two neighboring [powers](@mds:def-power):
+
+$$
+\ba
+\prob \cd \paren{1 - \prob}^{x - 1}
+&= \paren{1 - \paren{1 - \prob}} \cd \paren{1 - \prob}^{x - 1}
+&& \text{(} \prob = 1 - \paren{1 - \prob} \text{)}
+\\
+&= \paren{1 - \prob}^{x - 1} - \paren{1 - \prob}^x
+&& \text{(distribute)}
+\ea
+$$ {#eq-prf-geometric-term}
+
+In the [sum](@mds:def-summation) of these differences for $x = 1, \dots, w$,
+the power that one term subtracts is the power that the next term adds.
+Only the first power added and the last power subtracted are left:
+
+$$
+\ba
+\sumto{x}{w} \prob \cd \paren{1 - \prob}^{x - 1}
+&= \paren{1 - \prob}^0 - \paren{1 - \prob}^w
+&& \text{(first minus last)}
+\\
+&= 1 - \paren{1 - \prob}^w
+&& \text{(zeroth power)}
+\ea
+$$ {#eq-prf-geometric-partial-sum}
+
+The number $1 - \prob$ is [strictly](@mds:def-strict-inequality) between $0$ and $1$,
+so $\paren{1 - \prob}^w$ [converges](@mds:def-convergent-sequence) to $0$ as $w$ grows.
+The [partial sums](@mds:def-partial-sum) in @eq-geometric-partial-sum therefore [converge to](@mds:def-convergent-sequence) $1$,
+and their [limit](@mds:def-limit) is the [infinite sum](@mds:def-infinite-sum) in @eq-geometric-total.
+
+:::

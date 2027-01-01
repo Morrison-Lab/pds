@@ -1,0 +1,15 @@
+::: {#exm-geometric-partial-sum}
+#### The first three probabilities for a fair coin
+<!-- check-literal-math-letters: ignore-file -->
+<!-- x is the index of the sum. -->
+<!-- no-figure: the example checks one short sum by hand -->
+
+For $\prob = \frac{1}{2}$ and $w = 3$,
+@lem-geometric-partial-sum says that the first three [probabilities](#def-probability) add up to $1 - \paren{\frac{1}{2}}^3 = \frac{7}{8}$.
+Adding them by hand gives the same number:
+
+$$
+\frac{1}{2} + \frac{1}{4} + \frac{1}{8} = \frac{7}{8}
+$$ {#eq-exm-geometric-partial-sum}
+
+:::

@@ -1,0 +1,88 @@
+---
+title: "Geometric distribution"
+resources:
+  - data/auto.csv
+format:
+  html: default
+  revealjs:
+    output-file: geometric-distribution-slides.html
+  pdf:
+    output-file: geometric-distribution-handout.pdf
+  docx:
+    output-file: geometric-distribution.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Counting trials until a success {#sec-geometric-dist}
+
+{{< include pds/_subfiles/geometric/_def-geometric-dist.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/geometric/_exm-geometric-dist.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/geometric/_rem-geometric-starts-at-zero.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/geometric/_lem-geometric-partial-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/geometric/_exm-geometric-partial-sum.qmd >}}
+
+# The first success in independent trials {#sec-geometric-first-success}
+
+{{< include pds/_subfiles/geometric/_thm-geometric-first-success.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/geometric/_exm-geometric-first-success.qmd >}}
+
+# Waiting longer {#sec-geometric-tail}
+
+{{< include pds/_subfiles/geometric/_thm-geometric-tail.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/geometric/_exm-geometric-tail.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/geometric/_thm-geometric-memoryless.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/geometric/_exm-geometric-memoryless.qmd >}}
+
+# Mean and variance {#sec-geometric-moments}
+
+{{< include pds/_subfiles/geometric/_thm-geometric-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/geometric/_exm-geometric-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/geometric/_thm-geometric-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/geometric/_exm-geometric-variance.qmd >}}
+
+# Entropy of the wait {#sec-geometric-entropy}
+
+{{< include pds/_subfiles/geometric/_thm-geometric-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/geometric/_exm-geometric-entropy.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

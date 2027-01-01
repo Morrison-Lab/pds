@@ -1,0 +1,59 @@
+::: {#thm-geometric-entropy}
+#### The entropy of a geometric distribution is its mean times the entropy of one trial
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the number of trials, x is a value of it, and B is one trial. -->
+
+Let $X$ have the [geometric distribution](#def-geometric-dist) with success [probability](#def-probability) $\prob$,
+and let $B$ have the [Bernoulli distribution](#def-bernoulli) $\Ber(\prob)$.
+The [entropy](#def-entropy) of $X$ is the [expectation of](#def-expectation) the number of trials times the entropy of one trial:
+
+$$
+\entropyf{X} = \E{X} \cd \entropyf{B}
+$$ {#eq-geometric-entropy}
+
+:::
+
+::: proof
+
+The [surprisal](#def-surprisal) of a value $x$ is:
+
+$$
+\ba
+\surprisalf{x}
+&= -\log \paren{\prob \cd \paren{1 - \prob}^{x - 1}}
+&& \text{(definition of surprisal)}
+\\
+&= -\log \prob - (x - 1) \log \paren{1 - \prob}
+&& \text{(logarithm of a product)}
+\ea
+$$ {#eq-prf-geometric-surprisal}
+
+[Linearity of expectation](#thm-linearity-expectation) and @thm-geometric-mean then give:
+
+$$
+\ba
+\entropyf{X}
+&= \E{\surprisalf{X}}
+&& \text{(definition of entropy)}
+\\
+&= -\log \prob - \paren{\E{X} - 1} \log \paren{1 - \prob}
+&& \text{(linearity)}
+\\
+&= -\log \prob - \paren{\frac{1}{\prob} - 1} \log \paren{1 - \prob}
+&& \text{(mean } 1 / \prob \text{)}
+\\
+&= \frac{1}{\prob} \cd \paren{-\prob \log \prob - \paren{1 - \prob} \log \paren{1 - \prob}}
+&& \text{(factor)}
+\\
+&= \frac{1}{\prob} \cd \entropyf{B}
+&& \text{(entropy of } B \text{)}
+\\
+&= \E{X} \cd \entropyf{B}
+&& \text{(mean } 1 / \prob \text{)}
+\ea
+$$ {#eq-prf-geometric-entropy}
+
+The fifth line uses @thm-entropy-discrete,
+applied to the two values of $B$.
+
+:::

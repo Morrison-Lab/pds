@@ -1,0 +1,28 @@
+::: {#exm-geometric-tail}
+#### More than ten choices before a European car
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the number of choices. -->
+<!-- no-figure: the example computes one probability -->
+
+In @exm-geometric-dist, $X$ is the number of cars chosen until the first European one.
+@thm-geometric-tail gives the [probability](#def-probability) that ten choices are not enough:
+
+$$
+\ba
+\Prf{X > 10}
+&= \paren{1 - \frac{68}{392}}^{10}
+&& \text{(} w = 10 \text{)}
+\\
+&\approx 0.149
+&& \text{(evaluate)}
+\ea
+$$ {#eq-exm-geometric-tail}
+
+```{r}
+#| include: false
+more_than_ten <- (1 - 68 / 392)^10
+more_than_ten_error <- abs(more_than_ten - 0.149)
+stopifnot(more_than_ten_error < 0.0005)
+```
+
+:::
