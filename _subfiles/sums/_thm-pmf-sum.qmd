@@ -1,0 +1,42 @@
+::: {#thm-pmf-sum}
+#### The PMF of a sum of two independent variables adds up all the ways to reach each total
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are any two discrete random variables, x is a value of X, and s is a value of their sum. -->
+
+Let $X$ and $Y$ be [independent](#def-indpt) [discrete random variables](#def-discrete-rv).
+Then $X + Y$ is a discrete random variable.
+[For every](@mcs:def-universal-quantifier) [real number](@mcs:def-real-numbers) $s$,
+the [PMF](#def-pmf) of $X + Y$ at $s$ is the [sum](@mds:def-infinite-sum),
+over the [range of](#def-range) $X$, [denoted](@mcs:def-denotes) $\rangef{X}$,
+of the PMF of $X$ at $x$ times the PMF of $Y$ at $s - x$:
+
+$$
+\P(X + Y = s) = \sumover{x \in \rangef{X}} \P(X = x)\,\P(Y = s - x)
+$$ {#eq-pmf-sum}
+
+:::
+
+::: proof
+
+Each value of $X + Y$ is $x + y$ for a [pair](@mcs:def-ordered-pair) $(x, y)$,
+where $x \in \rangef{X}$ and $y \in \rangef{Y}$.
+Both [ranges](#def-range) are [countable](@mcs:def-countable-set),
+so the [set](@mcs:def-set) of such pairs is countable,
+and so is the [range of](#def-range) $X + Y$.
+
+The [event](#def-event) $\set{X + Y = s}$ is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of the events $\set{X = x, Y = s - x}$ over $x \in \rangef{X}$:
+
+$$
+\ba
+\P(X + Y = s)
+&= \sumover{x \in \rangef{X}} \P(X = x, Y = s - x)
+&& \text{(countable additivity)} \\
+&= \sumover{x \in \rangef{X}} \P(X = x)\,\P(Y = s - x)
+&& \text{(independence)}
+\ea
+$$ {#eq-prf-pmf-sum}
+
+The first equality is [countable additivity](@mds:def-countable-additivity),
+and the second is @thm-indpt-pmf.
+
+:::

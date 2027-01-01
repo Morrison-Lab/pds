@@ -1,0 +1,72 @@
+---
+title: "Sums of independent random variables"
+format:
+  html: default
+  revealjs:
+    output-file: sums-slides.html
+  pdf:
+    output-file: sums-handout.pdf
+  docx:
+    output-file: sums.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The total of two [independent](#def-indpt) [random variables](#def-random-variable) is a random variable too.
+This page finds its [distribution](#def-distribution) from the distributions of the two parts.
+
+# Discrete variables {#sec-pmf-sum}
+
+{{< include pds/_subfiles/sums/_exr-sum-two-dice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/sums/_sol-sum-two-dice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/sums/_thm-pmf-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/sums/_exm-pmf-sum.qmd >}}
+
+@thm-sum-pois is the case of two [Poisson](#def-poisson) variables.
+
+# Continuous variables {#sec-density-sum}
+
+{{< include pds/_subfiles/sums/_exr-sum-two-waits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/sums/_sol-sum-two-waits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/sums/_def-convolution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/sums/_rem-convolution-signed.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/sums/_exm-convolution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/sums/_thm-density-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/sums/_exm-density-sum.qmd >}}
+
+# Further reading
+
+- Section 20 of @billingsley1995probability defines the [convolution](#def-convolution) of any two [distributions](#def-distribution),
+  with or without [densities](#def-pdf).
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
