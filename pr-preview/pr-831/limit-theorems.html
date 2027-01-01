@@ -226,6 +226,86 @@ cookieconsent.run({
 })();
 </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
 }
@@ -235,6 +315,26 @@ div.callout-exm.callout-style-default .callout-header {
 div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cnj.callout {
   border-left-color: #558B2F;
@@ -259,106 +359,6 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   font-style: normal;
   content: '\f144' !important;
   background-image: none;
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1087,30 +1087,6 @@ window.Quarto = {
         <strong>📋 Other Formats:</strong> <a href="limit-theorems-tracked-changes.docx" download>📝 MS Word (tracked changes)</a> | <a href="limit-theorems-slides.html">🎞️ Slides</a>
     </p>
 </div>
-
-<!-- gha-preview-page-banner:start -->
-<style class="preview-changes-style">
-.preview-page-changes-banner { background: #f8f9fa !important; border-left: 4px solid #0d6efd; padding: 10px 15px; margin: 15px 0; border-radius: 4px; }
-mark[class^="preview-"] { padding: 1px 2px; border-radius: 2px; }
-mark.preview-text-changed { background-color: #fff3cd !important; }
-mark.preview-text-added { background-color: #d1e7dd !important; }
-mark.preview-element-added { background-color: #cff4fc !important; }
-.preview-page-changes-banner, .preview-page-changes-banner p, .preview-page-changes-banner strong,
-mark[class^="preview-"], mark[class^="preview-"] * { color: #212529 !important; }
-mark[class^="preview-"] a, mark[class^="preview-"] a *, a mark[class^="preview-"] { color: #0a4275 !important; }
-mark[class^="preview-"] code { background-color: transparent !important; }
-</style>
-<div class="preview-page-changes-banner">
-    <p style="margin: 0;">
-        <strong>📝 Preview Changes:</strong> This page has been modified in this pull request (~1% of content changed).
-        <br>
-        <strong>🎨 Highlighting Legend:</strong> 
-        <mark class="preview-text-changed">Modified text (yellow)</mark> shows changed words/phrases, 
-        <mark class="preview-text-added">added text (green)</mark> shows new content, and 
-        <mark class="preview-element-added">new sections (blue)</mark> highlight entirely new paragraphs.
-    </p>
-</div>
-<!-- gha-preview-page-banner:end -->
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./distributions.html">Distributions</a></li><li class="breadcrumb-item"><a href="./limit-theorems.html">Limit theorems</a></li></ol></nav><div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Limit theorems</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
@@ -1123,7 +1099,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2027-01-01 01:28:45 (PST)</p>
+      <p class="date">Last modified: 2027-01-01 01:50:38 (PST)</p>
     </div>
   </div>
   
@@ -1533,12 +1509,12 @@ Figure&nbsp;2: CDFs of narrowing uniform distributions centered at 4, with the C
 <p><span class="theorem-title"><strong>Theorem 2 (Mean and variance of a sum of IID random variables)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor, n counts the variables -->
 <p>Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="independence.html#def-iid">IID</a> <a href="random-variables.html#def-random-variable">random variables</a>, each <a href="random-variables.html#def-discrete-rv">discrete</a> or <a href="random-variables.html#def-continuous-rv">continuous</a>, with <a href="expectation.html#def-expectation">population mean</a> <span class="math inline">\(\mu\)</span> and <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\sigma^2&lt; \infty\)</span>, and let <span class="math inline">\(S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i\)</span>. Then the mean of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> <span class="math inline">\(S_n\)</span> is <span class="math inline">\(n\)</span> times <span class="math inline">\(\mu\)</span>, and its variance is <span class="math inline">\(n\)</span> times <span class="math inline">\(\sigma^2\)</span>:</p>
-<p><span id="eq-sum-iid-moments"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-sum-iid-moments"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[S_n\right]\mathclose{}} &amp;= n\mu\\
 {\operatorname{Var}\mathopen{}\left(S_n\right)\mathclose{}} &amp;= n\sigma^2
 \end{aligned}
-\tag{7}\]</mark></span></span></p>
+\tag{7}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1557,7 +1533,7 @@ Figure&nbsp;2: CDFs of narrowing uniform distributions centered at 4, with the C
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For the mean, apply <a href="./expectation.html#lem-linearity-finite-sum">linearity of expectation for finite sums</a> with every <span class="math inline">\(a_i = 1\)</span>:</p>
-<p><span id="eq-sum-iid-moments-mean-proof"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-sum-iid-moments-mean-proof"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[S_n\right]\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[\sum_{i=1}^n1 \cdot X_i\right]\mathclose{}}
@@ -1569,9 +1545,9 @@ Figure&nbsp;2: CDFs of narrowing uniform distributions centered at 4, with the C
 &amp;= n\mu
 &amp;&amp; \text{(each } X_i \text{ has mean } \mu\text{)}
 \end{aligned}
-\tag{8}\]</mark></span></span></p>
+\tag{8}\]</span></span></p>
 <p>For the <a href="variance-covariance.html#def-variance">variance</a>, apply the <a href="covariance-matrix.html#thm-var-lincom">variance of a linear combination</a> with every <span class="math inline">\(a_i = 1\)</span>. For <span class="math inline">\(i \ne j\)</span>, <span class="math inline">\(X_i\)</span> and <span class="math inline">\(X_j\)</span> are <a href="independence.html#def-indpt">independent</a> (take <span class="math inline">\(A_k = \mathbb{R}\)</span> for every other <span class="math inline">\(k\)</span> in the <a href="./independence.html#def-indpt">definition of independence</a>), so <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}} = 0\)</span> for <a href="covariance.html#thm-indpt-uncorrelated">independent summands</a>; and <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X_i, X_i\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}}\)</span> (<a href="covariance.html#lem-cov-xx">covariance of a variable with itself</a>):</p>
-<p><span id="eq-sum-iid-moments-variance-proof"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-sum-iid-moments-variance-proof"><span class="math display">\[
 \begin{aligned}
 &amp;{\operatorname{Var}\mathopen{}\left(S_n\right)\mathclose{}} \\
 &amp;= \sum_{i=1}^n\sum_{j=1}^n {\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}}
@@ -1583,7 +1559,7 @@ Figure&nbsp;2: CDFs of narrowing uniform distributions centered at 4, with the C
 &amp;= n\sigma^2
 &amp;&amp; \text{(each } X_i \text{ has variance } \sigma^2\text{)}
 \end{aligned}
-\tag{9}\]</mark></span></span></p>
+\tag{9}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1930,9 +1906,9 @@ Figure&nbsp;5: Histograms of 10,000 sample means of horsepower, for samples of n
 <!-- check-literal-math-letters: ignore-file -->
 <!-- n and i are positions in the sequence, and z is a number where a CDF is evaluated. -->
 <p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="independence.html#def-iid">IID</a> <a href="random-variables.html#def-random-variable">random variables</a> with <a href="expectation.html#def-expectation">population mean</a> <span class="math inline">\(\mu\)</span> and <a href="variance-covariance.html#def-sd">standard deviation</a> <span class="math inline">\(\sigma\)</span>, where <span class="math inline">\(\sigma\in (0, \infty)\)</span>. Let <span class="math inline">\({{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i\)</span>. Then <span class="math inline">\({{\bar{X}}_{n}}\)</span>, standardized, <a href="#def-convergence-in-distribution">converges in distribution</a> to a random variable with the <a href="random-variables.html#def-std-normal">standard Gaussian distribution</a>:</p>
-<p><span id="eq-clt-in-distribution"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-clt-in-distribution"><span class="math display">\[
 \frac{\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}{\sigma} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}
-\tag{10}\]</mark></span></span></p>
+\tag{10}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1950,7 +1926,7 @@ Figure&nbsp;5: Histograms of 10,000 sample means of horsepower, for samples of n
 <div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><a href="#thm-clt" class="quarto-xref">Theorem&nbsp;1</a> says that the <a href="cumulative-distributions.html#def-cdf">CDF</a> of the left side of <a href="#eq-clt-in-distribution" class="quarto-xref"><mark class="preview-text-changed">Equation&nbsp;10</mark></a> approaches the <a href="random-variables.html#def-std-normal">standard Gaussian</a> CDF <span class="math inline">\(\Phi\)</span> at every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(z\)</span>. In particular, it does so at every <span class="math inline">\(z\)</span> where <span class="math inline">\(\Phi\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>, which is what <a href="#def-convergence-in-distribution" class="quarto-xref">Definition&nbsp;1</a> requires.</p>
+<p><span class="proof-title"><em>Proof</em>. </span><a href="#thm-clt" class="quarto-xref">Theorem&nbsp;1</a> says that the <a href="cumulative-distributions.html#def-cdf">CDF</a> of the left side of <a href="#eq-clt-in-distribution" class="quarto-xref">Equation&nbsp;10</a> approaches the <a href="random-variables.html#def-std-normal">standard Gaussian</a> CDF <span class="math inline">\(\Phi\)</span> at every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(z\)</span>. In particular, it does so at every <span class="math inline">\(z\)</span> where <span class="math inline">\(\Phi\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>, which is what <a href="#def-convergence-in-distribution" class="quarto-xref">Definition&nbsp;1</a> requires.</p>
 </div>
 </div>
 </div>
@@ -1972,15 +1948,15 @@ Figure&nbsp;5: Histograms of 10,000 sample means of horsepower, for samples of n
 <!-- check-literal-math-letters: ignore-file -->
 <!-- n and i count draws, S is a sum, and z is a number where a CDF is evaluated. -->
 <p>Draw cars from the <a href="#exm-clt-auto">Auto data</a> <a href="probability-basics.html#def-random-choice">at random</a>, with replacement. Let <span class="math inline">\(X_i\)</span> be <span class="math inline">\(1\)</span> if the <span class="math inline">\(i\)</span>th car has eight cylinders, and <span class="math inline">\(0\)</span> if not. The draws are <a href="independence.html#def-iid">IID</a> with a <a href="random-variables.html#def-bernoulli">Bernoulli distribution</a> <span class="math inline">\(\operatorname{Ber}(\pi)\)</span>, where <span class="math inline">\(\pi\)</span> is the share of all the cars in the data that have eight cylinders. Their <a href="expectation.html#def-expectation">mean</a> is <span class="math inline">\(\pi\)</span> and their <a href="variance-covariance.html#def-variance">variance</a> is <span class="math inline">\(\pi(1 - \pi)\)</span>. Let <span class="math inline">\(S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i\)</span> be the number of eight-cylinder cars in the first <span class="math inline">\(n\)</span> draws. Since <span class="math inline">\({{\bar{X}}_{n}} = S_n / n\)</span>, standardizing <span class="math inline">\({{\bar{X}}_{n}}\)</span> is the same as standardizing <span class="math inline">\(S_n\)</span>:</p>
-<p><span id="eq-clt-in-distribution-count"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-clt-in-distribution-count"><span class="math display">\[
 \frac{\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \pi\right)\mathclose{}}}{\sqrt{\pi(1 - \pi)}}
 = \frac{S_n - n\pi}{\sqrt{n\pi(1 - \pi)}}
-\tag{11}\]</mark></span></span></p>
+\tag{11}\]</span></span></p>
 <p>As <a href="distributions.html#thm-binomial-sum-bernoulli">Theorem: A sum of IID Bernoulli variables is binomial</a> shows, <span class="math inline">\(S_n \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}\)</span>. So the code can calculate the <a href="cumulative-distributions.html#def-cdf">CDF</a> of the standardized count at any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(z\)</span> directly, without simulation:</p>
-<p><span id="eq-clt-in-distribution-exact"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-clt-in-distribution-exact"><span class="math display">\[
 {\Pr\mathopen{}\left(\frac{S_n - n\pi}{\sqrt{n\pi(1 - \pi)}} \le z\right)\mathclose{}}
 = {\Pr\mathopen{}\left(S_n \le n\pi+ z\sqrt{n\pi(1 - \pi)}\right)\mathclose{}}
-\tag{12}\]</mark></span></span></p>
+\tag{12}\]</span></span></p>
 <p>As <a href="#cor-clt-in-distribution" class="quarto-xref">Corollary&nbsp;3</a> shows, the standardized count <a href="#def-convergence-in-distribution">converges in distribution</a> to a <a href="random-variables.html#def-random-variable">random variable</a> with the <a href="random-variables.html#def-std-normal">standard Gaussian distribution</a>. <a href="#fig-clt-in-distribution" class="quarto-xref">Figure&nbsp;6</a> compares the CDF of the standardized count with <span class="math inline">\(\Phi\)</span> for three values of <span class="math inline">\(n\)</span>.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">auto</span> <span class="op">&lt;-</span> <span class="fu">readr</span><span class="fu">::</span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/auto.csv"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
@@ -2205,7 +2181,7 @@ Figure&nbsp;6: CDFs of the standardized count of eight-cylinder cars in n draws 
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="random-variables.html#def-random-variable">random variable</a> <span class="math inline">\({\mathopen{}\left(X - \mu\right)\mathclose{}}^2\)</span> is nonnegative, and its <a href="expectation.html#def-expectation">expectation</a> is <span class="math inline">\(\sigma^2\)</span>. Because <span class="math inline">\(\mathopen{}\left|X - \mu\right|\mathclose{} \ge k\sigma\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> <span class="math inline">\({\mathopen{}\left(X - \mu\right)\mathclose{}}^2 \ge k^2\sigma^2\)</span>, <a href="#thm-markov" class="quarto-xref">Theorem&nbsp;3</a> gives</p>
-<p><span id="eq-chebyshev-proof"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-chebyshev-proof"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(\mathopen{}\left|X - \mu\right|\mathclose{} \ge k\sigma\right)\mathclose{}}
 &amp;= {\Pr\mathopen{}\left({\mathopen{}\left(X - \mu\right)\mathclose{}}^2 \ge k^2\sigma^2\right)\mathclose{}}
@@ -2215,7 +2191,7 @@ Figure&nbsp;6: CDFs of the standardized count of eight-cylinder cars in n draws 
 &amp;= \frac{1}{k^2}
 &amp;&amp; \text{(divide by } \sigma^2\text{)}
 \end{aligned}
-\tag{13}\]</mark></span></span></p>
+\tag{13}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2567,9 +2543,9 @@ Figure&nbsp;6: CDFs of the standardized count of eight-cylinder cars in n draws 
 <p><span class="theorem-title"><strong>Lemma 1 (Hoeffding’s lemma)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor, s is a real number, e is Euler's number, and L and p are functions of s -->
 <p>Let <span class="math inline">\(X\)</span> be a <a href="./random-variables.html#def-random-variable">random variable</a> with <span class="math inline">\(X \in [0, 1]\)</span> and <a href="./expectation.html#def-expectation">mean</a> <span class="math inline">\(\mu\)</span>. Then, for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(s\)</span>, the <a href="expectation.html#def-expectation">expectation of</a> <span class="math inline">\(e^{s{\mathopen{}\left(X - \mu\right)\mathclose{}}}\)</span> is at most <span class="math inline">\(e^{s^2/8}\)</span>:</p>
-<p><span id="eq-hoeffding-lemma"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-hoeffding-lemma"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[e^{s{\mathopen{}\left(X - \mu\right)\mathclose{}}}\right]\mathclose{}} \le e^{s^2/8}
-\tag{14}\]</mark></span></span></p>
+\tag{14}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2608,7 +2584,7 @@ e^{sX}
 \end{aligned}
 \]</span></span></p>
 <p>The number <span class="math inline">\(1 - \mu+ \mu e^{s}\)</span> is a weighted average of <span class="math inline">\(1\)</span> and <span class="math inline">\(e^{s}\)</span> with weights <span class="math inline">\(1 - \mu\)</span> and <span class="math inline">\(\mu\)</span>, so it is positive. Multiply by the constant <span class="math inline">\(e^{-s\mu}\)</span> and write the right side as a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> of <span class="math inline">\(e\)</span>:</p>
-<p><span id="eq-hoeffding-lemma-exponent"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-hoeffding-lemma-exponent"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[e^{s{\mathopen{}\left(X - \mu\right)\mathclose{}}}\right]\mathclose{}}
 &amp;= e^{-s\mu} {\mathbb{E}\mathopen{}\left[e^{sX}\right]\mathclose{}}
@@ -2618,7 +2594,7 @@ e^{sX}
 &amp;= e^{L(s)}
 &amp;&amp; \text{(define } L(s) \stackrel{\text{def}}{=}-s\mu+ \log\mathopen{}\left(1 - \mu+ \mu e^{s}\right)\mathclose{} \text{)}
 \end{aligned}
-\tag{15}\]</mark></span></span></p>
+\tag{15}\]</span></span></p>
 <p>It remains to show <span class="math inline">\(L(s) \le s^2/8\)</span>. Write</p>
 <p><span id="eqn-49a9d2b3" class="equation-anchor-auto"><span class="math display">\[
 p(s) \stackrel{\text{def}}{=}\frac{\mu e^{s}}{1 - \mu+ \mu e^{s}},
@@ -2668,7 +2644,7 @@ L(s)
 \end{aligned}
 \]</span></span></p>
 <p>Therefore:</p>
-<p><span id="eq-hoeffding-lemma-proof"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-hoeffding-lemma-proof"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[e^{s{\mathopen{}\left(X - \mu\right)\mathclose{}}}\right]\mathclose{}}
 &amp;\le e^{L(s)}
@@ -2676,7 +2652,7 @@ L(s)
 &amp;\le e^{s^2/8}
 &amp;&amp; \text{(} L(s) \le s^2/8 \text{)}
 \end{aligned}
-\tag{16}\]</mark></span></span></p>
+\tag{16}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2717,9 +2693,9 @@ L(s)
 <p><span class="theorem-title"><strong>Theorem 6 (Hoeffding’s inequality)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor, and n counts the variables, i numbers them, s is a positive number, and e is Euler's number -->
 <p>Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="./independence.html#def-iid">IID</a> <a href="./random-variables.html#def-random-variable">random variables</a> with <span class="math inline">\(X_i \in [0, 1]\)</span> and <a href="./expectation.html#def-expectation">population mean</a> <span class="math inline">\(\mu\)</span>, and let <span class="math inline">\({{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i\)</span>. Let <span class="math inline">\(\varepsilon\)</span> be a positive number. Then the <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\({\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}}\)</span> that <span class="math inline">\({{\bar{X}}_{n}}\)</span> is at least <span class="math inline">\(\varepsilon\)</span> above <span class="math inline">\(\mu\)</span> is at most <span class="math inline">\(e^{-2n\varepsilon^2}\)</span> <span class="citation" data-cites="wikipedia_hoeffdings_inequality"><a href="#ref-wikipedia_hoeffdings_inequality" role="doc-biblioref">[11]</a></span>:</p>
-<p><span id="eq-hoeffding-one-sided"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-hoeffding-one-sided"><span class="math display">\[
 {\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}} \le e^{-2n\varepsilon^2}
-\tag{17}\]</mark></span></span></p>
+\tag{17}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2738,11 +2714,11 @@ L(s)
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let the free parameter be <span class="math inline">\(s &gt; 0\)</span>. The number <span class="math inline">\(sn\)</span> is positive, and the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential function</a> is increasing. So these two <a href="probability-basics.html#def-event">events</a> are the same:</p>
-<p><span id="eq-hoeffding-same-event"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-hoeffding-same-event"><span class="math display">\[
 {\mathopen{}\left\{{{\bar{X}}_{n}} - \mu\ge \varepsilon\right\}\mathclose{}} = {\mathopen{}\left\{e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}} \ge e^{sn\varepsilon}\right\}\mathclose{}}
-\tag{18}\]</mark></span></span></p>
+\tag{18}\]</span></span></p>
 <p>The <a href="random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}\)</span> is positive, so <a href="#thm-markov">Markov’s inequality</a> applies:</p>
-<p><span id="eq-hoeffding-markov"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-hoeffding-markov"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}}
 &amp;= {\Pr\mathopen{}\left(e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}} \ge e^{sn\varepsilon}\right)\mathclose{}}
@@ -2750,9 +2726,9 @@ L(s)
 &amp;\le e^{-sn\varepsilon} {\mathbb{E}\mathopen{}\left[e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}\right]\mathclose{}}
 &amp;&amp; \text{(Markov's inequality)}
 \end{aligned}
-\tag{19}\]</mark></span></span></p>
+\tag{19}\]</span></span></p>
 <p>Rewrite the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent" class="cross-site-xref">exponent</a> as a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a>, so that the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> of <span class="math inline">\(e\)</span> becomes a product:</p>
-<p><span id="eq-hoeffding-product"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-hoeffding-product"><span class="math display">\[
 \begin{aligned}
 e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}
 &amp;= e^{s\sum_{i=1}^n{\mathopen{}\left(X_i - \mu\right)\mathclose{}}}
@@ -2760,9 +2736,9 @@ e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}
 &amp;= \prod_{i=1}^{n} e^{s{\mathopen{}\left(X_i - \mu\right)\mathclose{}}}
 &amp;&amp; \text{(} e^{a + b} = e^{a} e^{b} \text{)}
 \end{aligned}
-\tag{20}\]</mark></span></span></p>
+\tag{20}\]</span></span></p>
 <p>Each factor is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> of one of the <a href="independence.html#def-indpt">independent</a> random variables, so <a href="./independence.html#thm-indpt-functions">the factors are independent</a>. The <a href="covariance.html#thm-indpt-uncorrelated">expectation of a product of two independent random variables</a> is the product of their <a href="./expectation.html#def-expectation">expectations</a>. Apply that <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-result" class="cross-site-xref">result</a> one factor at a time: the product of the factors so far and the next factor are <a href="./independence.html#thm-indpt-groups">functions of separate groups of independent random variables</a>, so they are independent. That result covers <a href="./independence.html#rem-indpt-groups">variables that are not discrete</a> too. Then apply <a href="#lem-hoeffding" class="quarto-xref">Lemma&nbsp;1</a> to each factor:</p>
-<p><span id="eq-hoeffding-factors"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-hoeffding-factors"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}\right]\mathclose{}}
 &amp;= \prod_{i=1}^{n} {\mathbb{E}\mathopen{}\left[e^{s{\mathopen{}\left(X_i - \mu\right)\mathclose{}}}\right]\mathclose{}}
@@ -2772,8 +2748,8 @@ e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}
 &amp;= e^{ns^2/8}
 &amp;&amp; \text{(} n \text{ equal factors)}
 \end{aligned}
-\tag{21}\]</mark></span></span></p>
-<p>Combining <a href="#eq-hoeffding-markov" class="quarto-xref"><mark class="preview-text-changed">Equation&nbsp;19</mark></a> and <a href="#eq-hoeffding-factors" class="quarto-xref"><mark class="preview-text-changed">Equation&nbsp;21</mark></a><mark class="preview-text-changed">,</mark> for every <span class="math inline">\(s &gt; 0\)</span>,</p>
+\tag{21}\]</span></span></p>
+<p>Combining <a href="#eq-hoeffding-markov" class="quarto-xref">Equation&nbsp;19</a> and <a href="#eq-hoeffding-factors" class="quarto-xref">Equation&nbsp;21</a>, for every <span class="math inline">\(s &gt; 0\)</span>,</p>
 <p><span id="eqn-59c8d7b1" class="equation-anchor-auto"><span class="math display">\[
 {\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}} \le e^{-sn\varepsilon+ ns^2/8}.
 \]</span></span></p>
@@ -2808,10 +2784,10 @@ e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}
 <p><span class="theorem-title"><strong>Corollary 4 (Hoeffding’s inequality, two-sided)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-result-definition-links: allow: moved unchanged from _thm-hoeffding.qmd; the corollary uses only the theorem's own terms, which that theorem links -->
 <!-- check-literal-math-letters: ignore-file: the X_i are the variables of the theorem, not predictors, and n counts them -->
-<p><mark class="preview-element-added">Under the assumptions of <a href="#thm-hoeffding" class="quarto-xref">Theorem&nbsp;6</a>, <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> positive number <span class="math inline">\(\varepsilon\)</span>, the <a href="probability-basics.html#def-probability">probability</a> that the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">sample mean</a> <span class="math inline">\({{\bar{X}}_{n}}\)</span> is at least <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(\mu\)</span> is at most <span class="math inline">\(2e^{-2n\varepsilon^2}\)</span>:</mark></p>
-<p><span id="eq-hoeffding"><span class="math display"><mark class="preview-text-changed">\[
+<p>Under the assumptions of <a href="#thm-hoeffding" class="quarto-xref">Theorem&nbsp;6</a>, <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> positive number <span class="math inline">\(\varepsilon\)</span>, the <a href="probability-basics.html#def-probability">probability</a> that the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">sample mean</a> <span class="math inline">\({{\bar{X}}_{n}}\)</span> is at least <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(\mu\)</span> is at most <span class="math inline">\(2e^{-2n\varepsilon^2}\)</span>:</p>
+<p><span id="eq-hoeffding"><span class="math display">\[
 {\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right)\mathclose{}} \le 2e^{-2n\varepsilon^2}.
-\tag{22}\]</mark></span></span></p>
+\tag{22}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2830,7 +2806,7 @@ e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The variables <span class="math inline">\(1 - X_1, \ldots, 1 - X_n\)</span> are <a href="independence.html#def-iid">IID</a>, lie in <span class="math inline">\([0, 1]\)</span>, and have mean <span class="math inline">\(1 - \mu\)</span>. Their <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">sample mean</a> is <span class="math inline">\(1 - {{\bar{X}}_{n}}\)</span>, so <a href="#thm-hoeffding" class="quarto-xref">Theorem&nbsp;6</a> applied to them gives</p>
-<p><span id="eq-hoeffding-lower-tail"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-hoeffding-lower-tail"><span class="math display">\[
 \begin{aligned}
 &amp;{\Pr\mathopen{}\left(\mu- {{\bar{X}}_{n}} \ge \varepsilon\right)\mathclose{}} \\
 &amp;= {\Pr\mathopen{}\left((1 - {{\bar{X}}_{n}}) - (1 - \mu) \ge \varepsilon\right)\mathclose{}}
@@ -2838,9 +2814,9 @@ e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}
 &amp;\le e^{-2n\varepsilon^2}
 &amp;&amp; \text{(Hoeffding's inequality for } 1 - X_i \text{)}
 \end{aligned}
-\tag{23}\]</mark></span></span></p>
+\tag{23}\]</span></span></p>
 <p>The <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right\}\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> of <span class="math inline">\({\mathopen{}\left\{{{\bar{X}}_{n}} - \mu\ge \varepsilon\right\}\mathclose{}}\)</span> and <span class="math inline">\({\mathopen{}\left\{\mu- {{\bar{X}}_{n}} \ge \varepsilon\right\}\mathclose{}}\)</span>. The <a href="probability-basics.html#def-probability">probability</a> of a union is at most the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the probabilities, so</p>
-<p><span id="eq-hoeffding-union"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-hoeffding-union"><span class="math display">\[
 \begin{aligned}
 &amp;{\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right)\mathclose{}} \\
 &amp;\le {\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}} + {\Pr\mathopen{}\left(\mu- {{\bar{X}}_{n}} \ge \varepsilon\right)\mathclose{}}
@@ -2850,7 +2826,7 @@ e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}
 &amp;= 2e^{-2n\varepsilon^2}
 &amp;&amp; \text{(combine like terms)}
 \end{aligned}
-\tag{24}\]</mark></span></span></p>
+\tag{24}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2891,7 +2867,7 @@ e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}
 <p><span class="theorem-title"><strong>Example 7 (How loose is Hoeffding’s bound for the share of efficient cars?)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the result is a short table of shares and bounds, which the text compares number by number -->
 <!-- check-literal-math-letters: ignore-file: n is the number of draws, X is the efficiency of a car, and e is Euler's number -->
-<p>Take the 392 cars in the Auto data described in <a href="#exm-clt-auto" class="quarto-xref">Example&nbsp;4</a> as the whole population, and call a car efficient if its fuel economy (<code>mpg</code>) is above <span class="math inline">\(25\)</span>. Let <span class="math inline">\(X_i = 1\)</span> if the <span class="math inline">\(i\)</span>th car drawn <a href="probability-basics.html#def-random-choice">at random</a> is efficient and <span class="math inline">\(X_i = 0\)</span> otherwise, so <span class="math inline">\(\mu\)</span> is the share of efficient cars and <span class="math inline">\({{\bar{X}}_{n}}\)</span> is the share in a sample of <span class="math inline">\(n\)</span> draws. Each <span class="math inline">\(X_i\)</span> lies in <span class="math inline">\([0, 1]\)</span>, and the draws are made with replacement, so the <span class="math inline">\(X_i\)</span> are <a href="independence.html#def-iid">IID</a> and <a href="#cor-hoeffding-two-sided" class="quarto-xref">Corollary&nbsp;4</a> applies. The code below draws <span class="math inline">\(10{,}000\)</span> samples of each size, computes the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportion</a> of samples whose share misses <span class="math inline">\(\mu\)</span> by at least <span class="math inline">\(\varepsilon= 0.1\)</span>. It compares that proportion with the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound" class="cross-site-xref">bound</a> <span class="math inline">\(2e^{-2n\varepsilon^2}\)</span> of <a href="#eq-hoeffding" class="quarto-xref"><mark class="preview-text-changed">Equation&nbsp;22</mark></a> and the bound <span class="math inline">\(\sigma^2/(n\varepsilon^2)\)</span> that Chebyshev’s <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality" class="cross-site-xref">inequality</a> gives (<a href="#thm-chebyshev-sample-mean" class="quarto-xref">Theorem&nbsp;5</a>).</p>
+<p>Take the 392 cars in the Auto data described in <a href="#exm-clt-auto" class="quarto-xref">Example&nbsp;4</a> as the whole population, and call a car efficient if its fuel economy (<code>mpg</code>) is above <span class="math inline">\(25\)</span>. Let <span class="math inline">\(X_i = 1\)</span> if the <span class="math inline">\(i\)</span>th car drawn <a href="probability-basics.html#def-random-choice">at random</a> is efficient and <span class="math inline">\(X_i = 0\)</span> otherwise, so <span class="math inline">\(\mu\)</span> is the share of efficient cars and <span class="math inline">\({{\bar{X}}_{n}}\)</span> is the share in a sample of <span class="math inline">\(n\)</span> draws. Each <span class="math inline">\(X_i\)</span> lies in <span class="math inline">\([0, 1]\)</span>, and the draws are made with replacement, so the <span class="math inline">\(X_i\)</span> are <a href="independence.html#def-iid">IID</a> and <a href="#cor-hoeffding-two-sided" class="quarto-xref">Corollary&nbsp;4</a> applies. The code below draws <span class="math inline">\(10{,}000\)</span> samples of each size, computes the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportion</a> of samples whose share misses <span class="math inline">\(\mu\)</span> by at least <span class="math inline">\(\varepsilon= 0.1\)</span>. It compares that proportion with the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound" class="cross-site-xref">bound</a> <span class="math inline">\(2e^{-2n\varepsilon^2}\)</span> of <a href="#eq-hoeffding" class="quarto-xref">Equation&nbsp;22</a> and the bound <span class="math inline">\(\sigma^2/(n\varepsilon^2)\)</span> that Chebyshev’s <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality" class="cross-site-xref">inequality</a> gives (<a href="#thm-chebyshev-sample-mean" class="quarto-xref">Theorem&nbsp;5</a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mpg</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="st">"data/auto.csv"</span><span class="op">)</span><span class="op">$</span><span class="va">mpg</span></span>
 <span><span class="va">efficient</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">&gt;</span> <span class="fl">25</span><span class="op">)</span></span>
@@ -3155,7 +3131,7 @@ Figure&nbsp;7: Running average of the fuel economy of cars drawn at random, with
 <!-- n is the position in the sequence. -->
 <p>The <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\(0\)</span> below <span class="math inline">\(c\)</span> and <span class="math inline">\(1\)</span> from <span class="math inline">\(c\)</span> on, so <span class="math inline">\(c\)</span> is the only number where that CDF is not <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>. Take any other number <span class="math inline">\(x\)</span>, and let <span class="math inline">\(\varepsilon\stackrel{\text{def}}{=}\mathopen{}\left|x- c\right|\mathclose{}\)</span>, which is positive.</p>
 <p><em>Below the constant.</em> Let <span class="math inline">\(x&lt; c\)</span>, so that <span class="math inline">\(x= c- \varepsilon\)</span>. If <span class="math inline">\(X_n \le x\)</span>, then <span class="math inline">\(X_n\)</span> is at least <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span>. Therefore:</p>
-<p><span id="eq-in-probability-in-distribution-below"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-in-probability-in-distribution-below"><span class="math display">\[
 \begin{aligned}
 0 \le {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}
 &amp;\le {\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
@@ -3163,9 +3139,9 @@ Figure&nbsp;7: Running average of the fuel economy of cars drawn at random, with
 &amp;\to 0
 &amp;&amp; \text{(convergence in probability)}
 \end{aligned}
-\tag{25}\]</mark></span></span></p>
+\tag{25}\]</span></span></p>
 <p><em>Above the constant.</em> Let <span class="math inline">\(x&gt; c\)</span>, so that <span class="math inline">\(x= c+ \varepsilon\)</span>. If <span class="math inline">\(X_n &gt; x\)</span>, then <span class="math inline">\(X_n\)</span> is again at least <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span>. Therefore:</p>
-<p><span id="eq-in-probability-in-distribution-above"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-in-probability-in-distribution-above"><span class="math display">\[
 \begin{aligned}
 1 \ge {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}
 &amp;= 1 - {\Pr\mathopen{}\left(X_n &gt; x\right)\mathclose{}}
@@ -3175,7 +3151,7 @@ Figure&nbsp;7: Running average of the fuel economy of cars drawn at random, with
 &amp;\to 1
 &amp;&amp; \text{(convergence in probability)}
 \end{aligned}
-\tag{26}\]</mark></span></span></p>
+\tag{26}\]</span></span></p>
 <p>Below and above <span class="math inline">\(c\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}\)</span> approaches <span class="math inline">\({\Pr\mathopen{}\left(X\le x\right)\mathclose{}}\)</span>, so <span class="math inline">\(X_n \overset{\scriptstyle d}{\longrightarrow}X\)</span>.</p>
 </div>
 </div>
@@ -3198,10 +3174,10 @@ Figure&nbsp;7: Running average of the fuel economy of cars drawn at random, with
 <!-- check-literal-math-letters: ignore-file -->
 <!-- n is the position in the sequence. -->
 <p>If the <a href="random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(X_1, X_2, \ldots\)</span> <a href="#def-convergence-in-probability">converge in probability</a> to a constant <span class="math inline">\(c\)</span>, then they <a href="#def-convergence-in-distribution">converge in distribution</a> to a random variable <span class="math inline">\(X\)</span> whose <a href="random-variables.html#def-distribution">distribution</a> is the <a href="point-masses.html#def-point-mass">point mass</a> at <span class="math inline">\(c\)</span> <span class="citation" data-cites="billingsley1995probability"><a href="#ref-billingsley1995probability" role="doc-biblioref">[1, Theorem 25.3]</a></span>:</p>
-<p><span id="eq-in-probability-in-distribution"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-in-probability-in-distribution"><span class="math display">\[
 \mathopen{}\left(X_n \overset{\scriptstyle p}{\longrightarrow}c\right)\mathclose{} \implies \mathopen{}\left(X_n \overset{\scriptstyle d}{\longrightarrow}X\right)\mathclose{}
 \quad \text{if } {\Pr\mathopen{}\left(X= c\right)\mathclose{}} = 1
-\tag{27}\]</mark></span></span></p>
+\tag{27}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3220,7 +3196,7 @@ Figure&nbsp;7: Running average of the fuel economy of cars drawn at random, with
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(x\)</span> be any number other than <span class="math inline">\(c\)</span>. Suppose that <span class="math inline">\(\mathopen{}\left|X_n - c\right|\mathclose{} &lt; \mathopen{}\left|x- c\right|\mathclose{}\)</span>. Then <span class="math inline">\(X_n\)</span> and <span class="math inline">\(c\)</span> are on the same side of <span class="math inline">\(x\)</span>, so <span class="math inline">\(X_n \le x\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> <span class="math inline">\(c\le x\)</span>. The <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function" class="cross-site-xref">indicators</a> of these two <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality" class="cross-site-xref">inequalities</a> can therefore differ only when <span class="math inline">\(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \mathopen{}\left|x- c\right|\mathclose{}\)</span>:</p>
-<p><span id="eq-in-probability-in-distribution-gap"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-in-probability-in-distribution-gap"><span class="math display">\[
 \begin{aligned}
 &amp;\mathopen{}\left|{\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} - {\Pr\mathopen{}\left(X\le x\right)\mathclose{}}\right|\mathclose{} \\
 &amp;= \mathopen{}\left|{\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(c\le x\right)\mathclose{}}\right|\mathclose{}
@@ -3230,8 +3206,8 @@ Figure&nbsp;7: Running average of the fuel economy of cars drawn at random, with
 &amp;\to 0
 &amp;&amp; \text{(convergence in probability)}
 \end{aligned}
-\tag{28}\]</mark></span></span></p>
-<p>The <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> every number except <span class="math inline">\(c\)</span>, so <a href="#eq-in-probability-in-distribution-gap" class="quarto-xref"><mark class="preview-text-changed">Equation&nbsp;28</mark></a> is what <a href="#def-convergence-in-distribution" class="quarto-xref">Definition&nbsp;1</a> requires.</p>
+\tag{28}\]</span></span></p>
+<p>The <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> every number except <span class="math inline">\(c\)</span>, so <a href="#eq-in-probability-in-distribution-gap" class="quarto-xref">Equation&nbsp;28</a> is what <a href="#def-convergence-in-distribution" class="quarto-xref">Definition&nbsp;1</a> requires.</p>
 </div>
 </div>
 </div>
@@ -3254,9 +3230,9 @@ Figure&nbsp;7: Running average of the fuel economy of cars drawn at random, with
 <!-- n counts draws, and S is a sum. -->
 <p>Draw cars from the <a href="#exm-clt-auto">Auto data</a> as in <a href="#exm-clt-in-distribution" class="quarto-xref">Example&nbsp;5</a>, and let <span class="math inline">\({{\bar{X}}_{n}} = S_n / n\)</span> be the share of the first <span class="math inline">\(n\)</span> draws that have eight cylinders. <a href="#thm-wlln" class="quarto-xref">Theorem&nbsp;7</a> says that <span class="math inline">\({{\bar{X}}_{n}}\)</span> <a href="#def-convergence-in-probability">converges in probability</a> to the share <span class="math inline">\(\pi\)</span> of all the cars in the data. Then <a href="#thm-in-probability-in-distribution" class="quarto-xref">Theorem&nbsp;8</a> says that <span class="math inline">\({{\bar{X}}_{n}}\)</span> <a href="#def-convergence-in-distribution">converges in distribution</a> to the <a href="point-masses.html#def-point-mass">point mass</a> at <span class="math inline">\(\pi\)</span>.</p>
 <p>Since <span class="math inline">\(S_n \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}\)</span>, the code can calculate each <a href="cumulative-distributions.html#def-cdf">CDF</a> exactly:</p>
-<p><span id="eq-in-probability-in-distribution-share"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-in-probability-in-distribution-share"><span class="math display">\[
 {\Pr\mathopen{}\left({{\bar{X}}_{n}} \le x\right)\mathclose{}} = {\Pr\mathopen{}\left(S_n \le nx\right)\mathclose{}}
-\tag{29}\]</mark></span></span></p>
+\tag{29}\]</span></span></p>
 <div class="cell">
 <details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">auto</span> <span class="op">&lt;-</span> <span class="fu">readr</span><span class="fu">::</span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/auto.csv"</span>, show_col_types <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">eight_share</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">auto</span><span class="op">$</span><span class="va">cylinders</span> <span class="op">==</span> <span class="fl">8</span><span class="op">)</span></span>
@@ -3390,7 +3366,7 @@ Figure&nbsp;8: CDFs of the share of eight-cylinder cars in n draws, with the sha
 <!-- check-literal-math-letters: ignore-file -->
 <!-- n is the position in the sequence. -->
 <p>Let <span class="math inline">\(\varepsilon&gt; 0\)</span>. If <span class="math inline">\(X_n\)</span> is at least <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span>, then <span class="math inline">\(X_n \le c- \varepsilon\)</span> or <span class="math inline">\(X_n &gt; c+ \frac{\varepsilon}{2}\)</span>. Therefore:</p>
-<p><span id="eq-in-distribution-in-probability-split"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-in-distribution-in-probability-split"><span class="math display">\[
 \begin{aligned}
 &amp;{\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}} \\
 &amp;\;\le {\Pr\mathopen{}\left(X_n \le c- \varepsilon\right)\mathclose{}} + {\Pr\mathopen{}\left(X_n &gt; c+ \tfrac{\varepsilon}{2}\right)\mathclose{}}
@@ -3398,9 +3374,9 @@ Figure&nbsp;8: CDFs of the share of eight-cylinder cars in n draws, with the sha
 &amp;\;= {\Pr\mathopen{}\left(X_n \le c- \varepsilon\right)\mathclose{}} + 1 - {\Pr\mathopen{}\left(X_n \le c+ \tfrac{\varepsilon}{2}\right)\mathclose{}}
 &amp;&amp; \text{(complement rule)}
 \end{aligned}
-\tag{30}\]</mark></span></span></p>
+\tag{30}\]</span></span></p>
 <p>The <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\(0\)</span> at <span class="math inline">\(c- \varepsilon\)</span> and <span class="math inline">\(1\)</span> at <span class="math inline">\(c+ \frac{\varepsilon}{2}\)</span>. It is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> both numbers, because its only jump is at <span class="math inline">\(c\)</span>. So <a href="#def-convergence-in-distribution">convergence in distribution</a> gives the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit" class="cross-site-xref">limit</a> of each term:</p>
-<p><span id="eq-in-distribution-in-probability-limit"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-in-distribution-in-probability-limit"><span class="math display">\[
 \begin{aligned}
 &amp;{\Pr\mathopen{}\left(X_n \le c- \varepsilon\right)\mathclose{}} + 1 - {\Pr\mathopen{}\left(X_n \le c+ \tfrac{\varepsilon}{2}\right)\mathclose{}} \\
 &amp;\;\to 0 + 1 - 1
@@ -3408,7 +3384,7 @@ Figure&nbsp;8: CDFs of the share of eight-cylinder cars in n draws, with the sha
 &amp;\;= 0
 &amp;&amp; \text{(subtract)}
 \end{aligned}
-\tag{31}\]</mark></span></span></p>
+\tag{31}\]</span></span></p>
 <p>The <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\({\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}\)</span> is never negative, so it approaches <span class="math inline">\(0\)</span> too. The number <span class="math inline">\(\varepsilon&gt; 0\)</span> was arbitrary, so <span class="math inline">\(X_n \overset{\scriptstyle p}{\longrightarrow}c\)</span>.</p>
 </div>
 </div>
@@ -3431,10 +3407,10 @@ Figure&nbsp;8: CDFs of the share of eight-cylinder cars in n draws, with the sha
 <!-- check-literal-math-letters: ignore-file -->
 <!-- n is the position in the sequence. -->
 <p>If the <a href="random-variables.html#def-random-variable">random variables</a> <span class="math inline">\(X_1, X_2, \ldots\)</span> <a href="#def-convergence-in-distribution">converge in distribution</a> to a random variable <span class="math inline">\(X\)</span> whose <a href="random-variables.html#def-distribution">distribution</a> is the <a href="point-masses.html#def-point-mass">point mass</a> at a constant <span class="math inline">\(c\)</span>, then they <a href="#def-convergence-in-probability">converge in probability</a> to <span class="math inline">\(c\)</span> <span class="citation" data-cites="billingsley1995probability"><a href="#ref-billingsley1995probability" role="doc-biblioref">[1, Theorem 25.3]</a></span>:</p>
-<p><span id="eq-in-distribution-in-probability"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-in-distribution-in-probability"><span class="math display">\[
 \mathopen{}\left(X_n \overset{\scriptstyle d}{\longrightarrow}X\right)\mathclose{} \implies \mathopen{}\left(X_n \overset{\scriptstyle p}{\longrightarrow}c\right)\mathclose{}
 \quad \text{if } {\Pr\mathopen{}\left(X= c\right)\mathclose{}} = 1
-\tag{32}\]</mark></span></span></p>
+\tag{32}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3453,7 +3429,7 @@ Figure&nbsp;8: CDFs of the share of eight-cylinder cars in n draws, with the sha
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\varepsilon&gt; 0\)</span>. The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> <span class="math inline">\((c- \varepsilon, c+ \varepsilon)\)</span> holds the numbers that are less than <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span>. It contains the smaller interval <span class="math inline">\((c- \varepsilon, c+ \frac{\varepsilon}{2}]\)</span>. Therefore:</p>
-<p><span id="eq-in-distribution-in-probability-interval"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-in-distribution-in-probability-interval"><span class="math display">\[
 \begin{aligned}
 1 &amp;\ge {\Pr\mathopen{}\left(X_n \in (c- \varepsilon, c+ \varepsilon)\right)\mathclose{}}
 &amp;&amp; \text{(a probability is at most 1)} \\
@@ -3464,7 +3440,7 @@ Figure&nbsp;8: CDFs of the share of eight-cylinder cars in n draws, with the sha
 &amp;\to 1 - 0
 &amp;&amp; \text{(convergence in distribution)}
 \end{aligned}
-\tag{33}\]</mark></span></span></p>
+\tag{33}\]</span></span></p>
 <p>The <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\(0\)</span> below <span class="math inline">\(c\)</span> and <span class="math inline">\(1\)</span> from <span class="math inline">\(c\)</span> on, so its values at the two ends of the smaller interval are <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>. It is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> both ends, because its only jump is at <span class="math inline">\(c\)</span>. So the <a href="probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X_n\)</span> is less than <span class="math inline">\(\varepsilon\)</span> away from <span class="math inline">\(c\)</span> approaches <span class="math inline">\(1\)</span>. The <a href="probability-basics.html#cor-p-neg0">complement rule</a> then says that <span class="math inline">\({\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}\)</span> approaches <span class="math inline">\(0\)</span>.</p>
 </div>
 </div>
@@ -3487,7 +3463,7 @@ Figure&nbsp;8: CDFs of the share of eight-cylinder cars in n draws, with the sha
 <!-- check-literal-math-letters: ignore-file -->
 <!-- n and i count the uniform random numbers, and U is one of them. -->
 <p>Let <span class="math inline">\(U_1, U_2, \ldots\)</span> be <a href="independence.html#def-iid">IID</a> <a href="random-variables.html#def-random-variable">random variables</a> with the <a href="random-variables.html#def-uniform">uniform distribution</a> <span class="math inline">\(\text{Uniform}(0, 1)\)</span>. Let <span class="math inline">\(X_n\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">smallest</a> of <span class="math inline">\(U_1, \ldots, U_n\)</span>. The smallest is greater than <span class="math inline">\(x\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> all <span class="math inline">\(n\)</span> of them are. So for <span class="math inline">\(x\in \mathopen{}\left[0, 1\right]\mathclose{}\)</span>:</p>
-<p><span id="eq-in-distribution-in-probability-minimum"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-in-distribution-in-probability-minimum"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}
 &amp;= 1 - {\Pr\mathopen{}\left(U_1 &gt; x, \ldots, U_n &gt; x\right)\mathclose{}}
@@ -3497,7 +3473,7 @@ Figure&nbsp;8: CDFs of the share of eight-cylinder cars in n draws, with the sha
 &amp;= 1 - (1 - x)^n
 &amp;&amp; \text{(uniform distribution)}
 \end{aligned}
-\tag{34}\]</mark></span></span></p>
+\tag{34}\]</span></span></p>
 <p>If <span class="math inline">\(x\in (0, 1]\)</span>, then <span class="math inline">\((1 - x)^n\)</span> approaches <span class="math inline">\(0\)</span>, so <span class="math inline">\({\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}}\)</span> approaches <span class="math inline">\(1\)</span>. If <span class="math inline">\(x&gt; 1\)</span>, then <span class="math inline">\({\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} = 1\)</span>, and if <span class="math inline">\(x&lt; 0\)</span>, then <span class="math inline">\({\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} = 0\)</span>. So at every number except <span class="math inline">\(0\)</span>, the <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X_n\)</span> approaches the CDF of the <a href="point-masses.html#def-point-mass">point mass</a> at <span class="math inline">\(0\)</span> (<a href="#fig-in-distribution-in-probability" class="quarto-xref">Figure&nbsp;9</a>). Therefore <span class="math inline">\(X_n\)</span> <a href="#def-convergence-in-distribution">converges in distribution</a> to that point mass, and <a href="#thm-in-distribution-in-probability" class="quarto-xref">Theorem&nbsp;9</a> gives <span class="math inline">\(X_n \overset{\scriptstyle p}{\longrightarrow}0\)</span>.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">sizes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span>, <span class="fl">50</span><span class="op">)</span></span>
@@ -3611,9 +3587,9 @@ Figure&nbsp;9: CDFs of the smallest of n uniform random numbers, with the CDF of
 <!-- no-figure: every coin flip has the same CDF, so a plot would show one unchanging curve -->
 <p><a href="#thm-in-distribution-in-probability" class="quarto-xref">Theorem&nbsp;9</a> applies only when <span class="math inline">\(X\)</span> has a <a href="point-masses.html#def-point-mass">point mass</a> as its <a href="random-variables.html#def-distribution">distribution</a>. Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="independence.html#def-indpt">independent</a> flips of a fair coin, with <span class="math inline">\(1\)</span> for heads and <span class="math inline">\(0\)</span> for tails. This example is adapted from <span class="citation" data-cites="billingsley1995probability">Billingsley <a href="#ref-billingsley1995probability" role="doc-biblioref">[1, p. 331]</a></span>. Every flip has the same <a href="cumulative-distributions.html#def-cdf">CDF</a>, so <span class="math inline">\({\Pr\mathopen{}\left(X_n \le x\right)\mathclose{}} = {\Pr\mathopen{}\left(X_1 \le x\right)\mathclose{}}\)</span> for every <span class="math inline">\(n\)</span> and every <span class="math inline">\(x\)</span>. Therefore <span class="math inline">\(X_n \overset{\scriptstyle d}{\longrightarrow}X_1\)</span>.</p>
 <p>But the flips do not <a href="#def-convergence-in-probability">converge in probability</a> to any constant <span class="math inline">\(c\)</span>. The numbers <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span> differ by <span class="math inline">\(1\)</span>, so at least one of them is at least <span class="math inline">\(\frac{1}{2}\)</span> away from <span class="math inline">\(c\)</span>. Each flip lands on that number with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(\frac{1}{2}\)</span>, so for every <span class="math inline">\(n\)</span>:</p>
-<p><span id="eq-in-distribution-not-in-probability"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-in-distribution-not-in-probability"><span class="math display">\[
 {\Pr\mathopen{}\left(\mathopen{}\left|X_n - c\right|\mathclose{} \ge \tfrac{1}{2}\right)\mathclose{}} \ge \tfrac{1}{2}
-\tag{35}\]</mark></span></span></p>
+\tag{35}\]</span></span></p>
 <p>This probability does not approach <span class="math inline">\(0\)</span>.</p>
 </div>
 </div>
