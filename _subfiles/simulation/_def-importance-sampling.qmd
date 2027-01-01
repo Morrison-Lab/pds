@@ -1,0 +1,16 @@
+::: {#def-importance-sampling}
+#### Importance sampling
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, p and q are two mass functions or two densities, h is a function, and n is a number of draws. -->
+
+Let $p$, $q$, and $h$ be as in @thm-importance-sampling,
+and let $\dsn{X}$ be [IID](#def-iid) draws from $q$.
+**Importance sampling** is the method that estimates the [expectation of](#def-expectation) $h(X)$ under $p$ by an [average](@lads:def-mean) of the values $h(X_i)$,
+each weighted by the [ratio](@mds:def-ratio) of $p$ to $q$
+[@wikipedia_importance_sampling]: <!-- def-lhs-ok: the estimate has no symbol of its own on this site -->
+
+$$
+\avgin h(X_i) \, \frac{p(X_i)}{q(X_i)}
+$$ {#eq-def-importance-sampling}
+
+:::

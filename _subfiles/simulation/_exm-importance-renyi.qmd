@@ -1,0 +1,25 @@
+::: {#exm-importance-renyi}
+#### Draws from a coin that rarely shows tails give uneven weights
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a coin flip, and p and q are two mass functions. -->
+<!-- no-figure: the example compares two numbers -->
+
+Let $p$ be the [mass function](#def-pmf) of a fair coin.
+Draw from a coin $q$ that shows heads with [probability](#def-probability) $0.9$.
+The weight of heads is $\frac{0.5}{0.9}$.
+The weight of tails is $\frac{0.5}{0.1}$:
+
+$$
+\ba
+\Var{\frac{p(X)}{q(X)}}
+&= 0.5 \cd \frac{0.5}{0.9} + 0.5 \cd \frac{0.5}{0.1} - 1 \\
+&\approx 1.78
+\ea
+$$ {#eq-exm-importance-renyi}
+
+With heads at probability $0.6$ instead, the same calculation gives about $0.04$.
+Steady weights do not always give the best estimate of one [expectation](#def-expectation).
+In @exm-importance-variance, the weights vary far more,
+but that $q$ draws often where $h$ is not $0$.
+
+:::

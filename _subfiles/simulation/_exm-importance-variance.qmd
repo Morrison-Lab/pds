@@ -1,0 +1,55 @@
+::: {#exm-importance-variance}
+#### The shifted draws do the work of 7000 times as many direct draws
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a Gaussian variable, x is a value, p and q are two densities, h is an indicator function, and n is a number of draws. -->
+<!-- no-figure: the example computes two variances -->
+
+Compare the two kinds of estimate of @exm-importance-sampling, with $\mean \approx 3.167 \times 10^{-5}$.
+
+**Direct draws.**
+Every weight is $1$.
+The values of $h$ are $0$ and $1$,
+so $h$ is its own [square](@mds:def-square).
+Then @thm-importance-variance with $q = p$ gives a [variance](#def-variance) of $(\mean - \mean^2) / n$,
+which is about $3.17 \times 10^{-5} / n$.
+
+**Draws centered at 4.**
+The weight is $\ef{8 - 4x}$:
+
+$$
+\ba
+\Expfc{X \sim p}{h(X)^2 \, \frac{p(X)}{q(X)}}
+&= \int_4^\infty \frac{\ef{-x^2 / 2}}{\sqrt{2 \pi}} \, \ef{8 - 4x} \, \diffl x
+&& \text{(@eq-exm-importance-weight)} \\
+&= \ef{16} \int_4^\infty \frac{\ef{-(x + 4)^2 / 2}}{\sqrt{2 \pi}} \, \diffl x
+&& \text{(complete the square)} \\
+&= \ef{16} \, \Prf{X > 8}
+&& \text{(shift by 4)} \\
+&\approx 5.53 \times 10^{-9}
+&& \text{(compute)}
+\ea
+$$ {#eq-exm-importance-variance}
+
+Here $X$ is a [standard Gaussian](#def-normal) variable.
+Subtract $\mean^2 \approx 1.00 \times 10^{-9}$:
+the variance is about $4.52 \times 10^{-9} / n$.
+The [ratio](@mds:def-ratio) of the two variances is about $7000$.
+
+```{r}
+#| include: false
+direct_mean <- stats::pnorm(4, lower.tail = FALSE)
+far_tail <- stats::pnorm(8, lower.tail = FALSE)
+second_moment <- exp(16) * far_tail
+shifted_variance <- second_moment - direct_mean^2
+direct_variance <- direct_mean - direct_mean^2
+variance_ratio <- direct_variance / shifted_variance
+stopifnot(
+  round(direct_mean * 1e5, 3) == 3.167,
+  round(second_moment * 1e9, 2) == 5.53,
+  round(shifted_variance * 1e9, 2) == 4.52,
+  round(variance_ratio, -3) == 7000,
+  round((1 - direct_mean)^10000, 2) == 0.73
+)
+```
+
+:::

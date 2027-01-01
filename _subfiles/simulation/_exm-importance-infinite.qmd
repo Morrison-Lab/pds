@@ -1,0 +1,46 @@
+::: {#exm-importance-infinite}
+#### Draws from a narrow bell curve give weights with an infinite second moment
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a Gaussian variable, x is a value, and p and q are two densities. -->
+<!-- no-figure: the integral has no finite value to draw -->
+
+Let $p$ be the [standard Gaussian density](#def-normal),
+and let $q$ be the [Gaussian density](#def-normal) with mean $0$ and [variance](#def-variance) $\frac{1}{4}$.
+The weight grows quickly with $x$:
+
+$$
+\ba
+\frac{p(x)}{q(x)}
+&= \frac{\ef{-x^2 / 2}}{2 \, \ef{-2 x^2}}
+&& \text{(} 2 \text{ is one over the square root of } \tfrac{1}{4} \text{)} \\
+&= \tfrac{1}{2} \, \ef{3 x^2 / 2}
+&& \text{(subtract exponents)}
+\ea
+$$ {#eq-exm-importance-infinite-weight}
+
+The [expectation of](#def-expectation) the weight is $1$ under $q$.
+But the expectation of its [square](@mds:def-square) is infinite:
+
+$$
+\ba
+\Expfc{X \sim q}{\paren{\frac{p(X)}{q(X)}}^2}
+&= \int \frac{p(x)}{q(x)} \, p(x) \, \diffl x
+&& \text{(cancel one } q(x) \text{)} \\
+&= \int \tfrac{1}{2} \, \ef{3 x^2 / 2} \cd \frac{\ef{-x^2 / 2}}{\sqrt{2 \pi}} \, \diffl x
+&& \text{(@eq-exm-importance-infinite-weight)} \\
+&= \int \frac{\ef{x^2}}{2 \sqrt{2 \pi}} \, \diffl x
+&& \text{(add exponents)} \\
+&= \infty
+&& \text{(the integrand grows)}
+\ea
+$$ {#eq-exm-importance-infinite}
+
+So the weight has no variance in the sense of @def-variance,
+and @thm-importance-variance does not apply to an [average](@lads:def-mean) of weights.
+One draw far from $0$ can move such an average noticeably, even after many draws.
+
+If $h(x)$ is not $0$ far from $0$,
+choose a $q$ that falls no faster than $p$ there.
+The weights far from $0$ then stay below a fixed number.
+
+:::

@@ -1,0 +1,45 @@
+::: {#thm-importance-sampling}
+#### An expectation under one distribution is a weighted expectation under another
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, x is a value, p and q are two mass functions or two densities, and h is a function. -->
+
+Let $p$ and $q$ be two [probability mass functions](#def-pmf) on the same values,
+or two [probability density functions](#def-pdf).
+Let $h$ be a [function](@mcs:def-function) whose [expectation](#def-expectation) under $p$ is a [real number](@mcs:def-real-numbers).
+Suppose that $q(x)$ is positive at every $x$
+where $h(x) \, p(x)$ is not $0$.
+Count the [ratio](@mds:def-ratio) $p(x) / q(x)$ as $0$
+where $q(x)$ is $0$.
+The [expectation of](#def-expectation) $h(X)$ under $p$ is the expectation under $q$ of $h(X)$ times the ratio $p(X) / q(X)$
+[@owen2013montecarlo, sec. 9.1]:
+
+$$
+\Expfc{X \sim p}{h(X)} = \Expfc{X \sim q}{h(X) \, \frac{p(X)}{q(X)}}
+$$ {#eq-importance-sampling}
+
+:::
+
+::: proof
+
+Take two [mass functions](#def-pmf) first.
+Under $q$, the variable $X$ takes only values with $q(x) > 0$:
+
+$$
+\ba
+& \Expfc{X \sim q}{h(X) \, \frac{p(X)}{q(X)}} \\
+&= \sum_{x : q(x) > 0} h(x) \, \frac{p(x)}{q(x)} \, q(x)
+&& \text{(expectation of a function of } X \text{)} \\
+&= \sum_{x : q(x) > 0} h(x) \, p(x)
+&& \text{(cancel } q(x) \text{)} \\
+&= \sum_x h(x) \, p(x)
+&& \text{(the other terms are } 0 \text{)} \\
+&= \Expfc{X \sim p}{h(X)}
+&& \text{(expectation of a function of } X \text{)}
+\ea
+$$ {#eq-prf-importance-sampling}
+
+The first and last lines use the [law of the unconscious statistician](#thm-lotus).
+The same lines with $\abs{h}$ in place of $h$ show that the [expectation](#def-expectation) under $q$ is a [real number](@mcs:def-real-numbers) too.
+For two [densities](#def-pdf), the same lines hold with [integrals](@mds:def-integral) in place of the [sums](@mds:def-summation).
+
+:::
