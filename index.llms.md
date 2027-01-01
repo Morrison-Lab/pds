@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 12:54:16 (PST)
+Last modified: 2027-01-01 13:28:25 (PST)
 
 # Welcome
 
@@ -22,7 +22,8 @@ These notes collect the probability that data science courses assume. Some key r
 - [Survival and hazard functions](survival-hazard.llms.md): [survival](survival-hazard.llms.md#def-surv-fn), [hazard](survival-hazard.llms.md#def-hazard), and [cumulative hazard functions](survival-hazard.llms.md#def-cuhaz)
 - [Independence](independence.llms.md): independence, [conditional independence](independence.llms.md#def-cind), and (conditionally) [IID](independence.llms.md#def-iid) random variables
 - [Markov chains](markov-chains.llms.md): the [definition](markov-chains.llms.md#def-markov-chain), the [transition matrix](markov-chains.llms.md#def-transition-matrix), and [stationary distributions](markov-chains.llms.md#def-stationary-distribution)
-- [Expectation](expectation.llms.md): expectation, LOTUS, linearity, and [Jensen’s inequality](expectation.llms.md#thm-jensen-expectation)
+- [Expectation](expectation.llms.md): expectation, LOTUS, and linearity
+- [Jensen’s inequality](jensens-inequality.llms.md): the [inequality](jensens-inequality.llms.md#thm-jensen-expectation) for a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) of a random variable, and [when its two sides are equal](jensens-inequality.llms.md#thm-jensen-equality)
 - [Conditional expectation](conditional-expectation.llms.md): the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) given a value, the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function), and their properties
 - [Fubini–Tonelli for expectations](fubini-tonelli.llms.md): the Fubini–Tonelli theorem, the law of iterated expectations, and expectations of time-to-event variables
 - [Surprisal and entropy](entropy.llms.md): [surprisal](entropy.llms.md#def-surprisal) and [entropy](entropy.llms.md#def-entropy)
