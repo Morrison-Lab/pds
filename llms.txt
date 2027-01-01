@@ -25,6 +25,7 @@
 - [Chaos and probability](https://morrison-lab.github.io/pds/chaos.llms.md)
 - [Beta distribution](https://morrison-lab.github.io/pds/beta-distribution.llms.md)
 - [Absolute continuity](https://morrison-lab.github.io/pds/absolute-continuity.llms.md)
+- [Almost sure convergence](https://morrison-lab.github.io/pds/almost-sure-convergence.llms.md)
 - [Categorical and multinomial distributions](https://morrison-lab.github.io/pds/categorical-multinomial.llms.md)
 - [The Chernoff bound](https://morrison-lab.github.io/pds/chernoff-bound.llms.md)
 - [Covariance matrices](https://morrison-lab.github.io/pds/covariance-matrix.llms.md)

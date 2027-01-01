@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 06:58:01 (PST)
+Last modified: 2027-01-01 07:28:49 (PST)
 
 # 1 Exchanging the order of integration
 
@@ -140,7 +140,7 @@ Last modified: 2027-01-01 06:58:01 (PST)
 >
 > Let $(X, Y)$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed) whose [joint distribution](joint-conditional.llms.md#def-joint-distribution) has a [density](random-variables.llms.md#def-density-measure) $\mathbb{f}_{X,Y}$ with respect to a product of $\sigma$-finite reference [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu_X \otimes \mu_Y$ on $\mathcal{R}(X) \times \mathcal{R}(Y)$, and let $h : \mathcal{R}(X) \times \mathcal{R}(Y) \to \mathbb{R}$ be [measurable](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function). If either
 >
-> 1.  $h(X, Y) \ge 0$ almost surely, or
+> 1.  $h(X, Y) \ge 0$ with [probability](probability-basics.llms.md#def-probability) $1$, or
 >
 > 2.  ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X, Y)\right|\mathclose{}\right]\mathclose{}} < \infty$,
 >

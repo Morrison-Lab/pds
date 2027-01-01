@@ -180,6 +180,10 @@
      "title": "The Chernoff bound"
     },
     {
+     "page": "almost-sure-convergence",
+     "title": "Almost sure convergence"
+    },
+    {
      "page": "delta-method",
      "title": "The delta method"
     }
@@ -1026,6 +1030,76 @@
    "title": "Fundamental theorem of Lebesgue integral calculus: a function is absolutely continuous exactly when it is the integral of its derivative",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "pds/almost-sure-convergence#def-almost-sure-convergence",
+   "site": "pds",
+   "page": "almost-sure-convergence",
+   "div": "def-almost-sure-convergence",
+   "kind": "def",
+   "title": "Almost sure convergence",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/almost-sure-convergence#def-almost-surely",
+   "site": "pds",
+   "page": "almost-sure-convergence",
+   "div": "def-almost-surely",
+   "kind": "def",
+   "title": "Almost surely",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/almost-sure-convergence#def-infinitely-often",
+   "site": "pds",
+   "page": "almost-sure-convergence",
+   "div": "def-infinitely-often",
+   "kind": "def",
+   "title": "Infinitely often",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/almost-sure-convergence#thm-almost-sure-in-probability",
+   "site": "pds",
+   "page": "almost-sure-convergence",
+   "div": "thm-almost-sure-in-probability",
+   "kind": "thm",
+   "title": "Almost sure convergence to a constant implies convergence in probability",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/almost-sure-convergence#thm-almost-sure-summable",
+   "site": "pds",
+   "page": "almost-sure-convergence",
+   "div": "thm-almost-sure-summable",
+   "kind": "thm",
+   "title": "Convergence is almost sure when the probabilities of large errors have a finite sum",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "pds/almost-sure-convergence#thm-borel-cantelli",
+   "site": "pds",
+   "page": "almost-sure-convergence",
+   "div": "thm-borel-cantelli",
+   "kind": "thm",
+   "title": "The first Borel-Cantelli lemma: the probability of infinitely many of the events is zero when their probabilities have a finite sum",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/almost-sure-convergence#thm-countable-union-bound",
+   "site": "pds",
+   "page": "almost-sure-convergence",
+   "div": "thm-countable-union-bound",
+   "kind": "thm",
+   "title": "The union bound: the probability of a union of events is at most the sum of their probabilities",
+   "external": false,
+   "position": 2
   },
   {
    "id": "pds/beta-distribution#def-beta-dist",
@@ -5040,6 +5114,38 @@
   [
    "pds/absolute-continuity#thm-lebesgue-ftc",
    "pds/absolute-continuity#def-absolutely-continuous-function"
+  ],
+  [
+   "pds/almost-sure-convergence#def-almost-sure-convergence",
+   "pds/almost-sure-convergence#def-almost-surely"
+  ],
+  [
+   "pds/almost-sure-convergence#thm-almost-sure-in-probability",
+   "pds/almost-sure-convergence#def-almost-sure-convergence"
+  ],
+  [
+   "pds/almost-sure-convergence#thm-almost-sure-summable",
+   "pds/almost-sure-convergence#def-almost-sure-convergence"
+  ],
+  [
+   "pds/almost-sure-convergence#thm-almost-sure-summable",
+   "pds/almost-sure-convergence#def-infinitely-often"
+  ],
+  [
+   "pds/almost-sure-convergence#thm-almost-sure-summable",
+   "pds/almost-sure-convergence#thm-borel-cantelli"
+  ],
+  [
+   "pds/almost-sure-convergence#thm-almost-sure-summable",
+   "pds/almost-sure-convergence#thm-countable-union-bound"
+  ],
+  [
+   "pds/almost-sure-convergence#thm-borel-cantelli",
+   "pds/almost-sure-convergence#def-infinitely-often"
+  ],
+  [
+   "pds/almost-sure-convergence#thm-borel-cantelli",
+   "pds/almost-sure-convergence#thm-countable-union-bound"
   ],
   [
    "pds/beta-distribution#def-beta-dist",
