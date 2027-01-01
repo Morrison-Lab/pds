@@ -9,8 +9,9 @@ With a fair coin, the [expectation of](#def-expectation) the payout $h(X)$ is $5
 
 Flip a biased coin instead,
 which shows heads with [probability](#def-probability) $0.9$.
-The weight of heads, its probability under the fair coin over that under the biased coin, is $\frac{0.5}{0.9}$.
-Tails pays nothing, whatever its weight is.
+The weight of a flip is its probability under the fair coin divided by its probability under the biased coin.
+So heads has weight $\frac{0.5}{0.9}$,
+and tails has weight $\frac{0.5}{0.1}$.
 The expectation of the weighted payout is again $5$ dollars:
 
 $$

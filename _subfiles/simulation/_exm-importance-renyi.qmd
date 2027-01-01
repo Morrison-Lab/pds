@@ -18,8 +18,9 @@ $$
 $$ {#eq-exm-importance-renyi}
 
 With heads at probability $0.6$ instead, the same calculation gives about $0.04$.
-Steady weights do not always give the best estimate of one [expectation](#def-expectation).
-In @exm-importance-variance, the weights vary far more,
-but that $q$ draws often where $h$ is not $0$.
+Weights with a large [variance](#def-variance) can still give an estimate with a small one.
+The weights in @exm-importance-variance vary far more than the weights here.
+The estimate there still has a variance about $7000$ times smaller than direct draws give,
+because its $q$ draws often where $h$ is not $0$.
 
 :::
