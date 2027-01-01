@@ -1,28 +1,33 @@
 :::{#thm-density-not-unique}
 #### A density is not unique
 
-If $f$ is a [density](#def-pdf) of a [continuous random variable](#def-continuous-rv) $X$,
-and $g \ge 0$ differs from $f$ at only [finitely many](@mcs:def-finite-set) points,
-then $g$ is also a density of $X$.
+<!-- check-literal-math-letters: ignore-file: X is any continuous random variable, g is a second density, x is a value, and a and b are the ends of an interval -->
+
+Let $\pdf$ be a [density](#def-pdf) of a [continuous random variable](#def-continuous-rv) $X$.
+Let $g$ be a non-negative [function](@mcs:def-function)
+that differs from $\pdf$ at only [finitely many](@mcs:def-finite-set) inputs.
+Then $g$ is also a density of $X$:
+
+$$\Prf{X \in \sb{a, b}} = \int_a^b g(x)\,dx \quad \text{for all } a \le b$$ {#eq-density-not-unique}
 
 :::
 
 ::: proof
 
-For $a \le b$,
-the [difference](@mds:def-signed-difference) $g - f$ is $0$ at all but [finitely many](@mcs:def-finite-set) points, so:
+The [difference](@mds:def-signed-difference) $g - \pdf$ is $0$ at all but [finitely many](@mcs:def-finite-set) inputs.
+So for $a \le b$:
 
 $$
 \ba
 \int_a^b g(x)\,dx
-&= \int_a^b f(x)\,dx + \int_a^b \paren{g(x) - f(x)}\,dx
+&= \int_a^b \pdf(x)\,dx + \int_a^b \paren{g(x) - \pdf(x)}\,dx
 && \text{(linearity of the integral)} \\
-&= \int_a^b f(x)\,dx + 0
-&& \text{(a function that is 0 at all but finitely many points integrates to 0)} \\
-&= \Pr(a \le X \le b)
-&& \text{(} f \text{ is a density of } X \text{)}
+&= \int_a^b \pdf(x)\,dx + 0
+&& \text{(a function that is 0 at all but finitely many inputs integrates to 0)} \\
+&= \Prf{X \in \sb{a, b}}
+&& \text{(} \pdf \text{ is a density of } X \text{)}
 \ea
-$$
+$$ {#eq-prf-density-not-unique}
 
 Together with $g \ge 0$, this is @def-pdf for $g$.
 

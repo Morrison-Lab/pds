@@ -1,27 +1,88 @@
 :::{#exm-pdf}
 #### Subinterval probabilities of a uniform random variable
+<!-- check-literal-math-letters: ignore-file: X is a general random variable, x one of its values, and a and b the ends of an interval -->
 
 For $X \sim \text{Uniform}(\lowend, \highend)$ (@def-uniform)
-and any subinterval $[a, b] \subseteq [\lowend, \highend]$ (so $a, b \in [\lowend, \highend]$ and $a \le b$):
+and any subinterval $\sb{a, b} \subseteq \sb{\lowend, \highend}$ with $a \le b$:
 
 $$
 \ba
-\Pr(a \le X \le b)
-&= \int_a^b f(x)\,dx
-&& \text{(definition of a probability density function)} \\
+\Prf{X \in \sb{a, b}}
+&= \int_a^b \pdf(x)\,dx
+&& \text{(definition of a density)} \\
 &= \int_a^b \frac{1}{\highend - \lowend}\,dx
-&& \text{(} f(x) = \tfrac{1}{\highend - \lowend} \text{ on } [\lowend, \highend] \text{)} \\
+&& \text{(} \pdf(x) = \tfrac{1}{\highend - \lowend} \text{ on } [\lowend, \highend] \text{)} \\
 &= \frac{b - a}{\highend - \lowend}
 && \text{(integrate)}
 \ea
-$$
+$$ {#eq-exm-pdf}
 
 In particular, the [probability](#def-probability) that $X$ falls in any subinterval
 is [proportional](@mds:def-proportional) to that subinterval's length.
-For the standard [uniform distribution](#def-uniform) on $[0, 1]$,
-$f(x) = 1$ for $x \in [0, 1]$ and $f(x) = 0$ otherwise,
-giving $\Pr(a \le X \le b) = b - a$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $a, b \in [0, 1]$ with $a \le b$.
-An [interval](@mcs:def-interval) reaching outside $[\lowend, \highend]$ adds nothing to the probability,
-because $f = 0$ there.
+For the standard [uniform distribution](#def-uniform) on $\sb{0, 1}$,
+$\pdf(x) = 1$ for $x \in \sb{0, 1}$ and $\pdf(x) = 0$ otherwise.
+This choice gives $\Prf{X \in \sb{a, b}} = b - a$ [for every](@mcs:def-universal-quantifier) $\sb{a, b} \subseteq \sb{0, 1}$ with $a \le b$.
+The part of an [interval](@mcs:def-interval) outside $\sb{\lowend, \highend}$ adds nothing to the probability,
+because $\pdf = 0$ there.
+
+@fig-exm-pdf shows the [density](#def-pdf) for $\lowend = 0$ and $\highend = 10$.
+The shaded area is the probability that $X$ falls in $\sb{2, 5}$, which is $\frac{5 - 2}{10 - 0} = 0.3$.
+
+```{r}
+#| label: fig-exm-pdf
+#| fig-cap: >-
+#|   The uniform density on the interval from 0 to 10.
+#|   The shaded area is the probability of a value from 2 to 5
+#| fig-alt: >-
+#|   A flat line at height 0.1 from 0 to 10, and lines at height 0 on both
+#|   sides. The rectangle under the flat line from 2 to 5 is shaded.
+#| fig-width: 6
+#| fig-height: 3
+#| code-fold: true
+
+density_pieces <- dplyr::tribble(
+  ~from, ~to, ~height,
+  -3, 0, 0,
+  0, 10, 0.1,
+  10, 13, 0
+)
+shaded_part <- dplyr::tibble(
+  from = 2,
+  to = 5,
+  height = 0.1
+)
+
+x_label <- "Value (x)"
+density_label <- "Density"
+
+uniform_plot <-
+  density_pieces |>
+  ggplot2::ggplot() +
+  ggplot2::geom_rect(
+    data = shaded_part,
+    ggplot2::aes(
+      xmin = from,
+      xmax = to,
+      ymin = 0,
+      ymax = height
+    ),
+    fill = "steelblue",
+    alpha = 0.4
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      x = from,
+      xend = to,
+      y = height,
+      yend = height
+    )
+  ) +
+  ggplot2::labs(
+    x = x_label,
+    y = density_label
+  )
+
+print(uniform_plot)
+```
 
 :::

@@ -5,13 +5,13 @@
 
 If $X$ is a [continuous random variable](#def-continuous-rv),
 a **probability density function** of $X$,
-[denoted](@mcs:def-denotes) $f(x)$, $f_X(x)$, $\p(x)$, $\p_X(x)$, or $\p(X=x)$,
-is a [function](@mcs:def-function) $f$ that satisfies
+[denoted](@mcs:def-denotes) $\pdf(x)$, $\pdf_X(x)$, $\p(x)$, $\p_X(x)$, or $\p(X=x)$,
+is a [function](@mcs:def-function) $\pdf$ that satisfies
 [@wikipedia_probability_density_function]:
 
-- $f(x) \ge 0$ for every $x$.
-- The [integral](@mds:def-integral) of $f$ over any [interval](@mcs:def-interval)
+- $\pdf(x) \ge 0$ [for every](@mcs:def-universal-quantifier) $x$.
+- The [integral](@mds:def-integral) of $\pdf$ over any [interval](@mcs:def-interval)
   is the [probability](probability-basics.qmd#def-probability) that $X$ falls in that interval: <!-- check-prose-symbols: allow: the display below gives the probability its symbol -->
-  $$\Prf{X \in \sb{a, b}} = \int_a^b f(x)\,dx \quad \text{for all } a \le b$$ {#eq-pdf-interval-probability}
+  $$\Prf{X \in \sb{a, b}} = \int_a^b \pdf(x)\,dx \quad \text{for all } a \le b$$ {#eq-pdf-interval-probability}
 
 :::
