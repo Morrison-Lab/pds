@@ -1,0 +1,55 @@
+::: {#thm-almost-sure-in-probability}
+#### Almost sure convergence to a constant implies convergence in probability
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X_n are any random variables, c is a constant, n and k number the variables, and A and B are events. -->
+
+Let the [random variables](#def-random-variable) $X_1, X_2, \ldots$
+[converge almost surely](#def-almost-sure-convergence) to a constant $c$.
+Then they [converge in probability](#def-convergence-in-probability) to $c$
+[@billingsley1995probability, p. 268]:
+
+$$
+X_n \inprob c
+$$ {#eq-almost-sure-in-probability}
+
+:::
+
+::: proof
+
+Let $\tolout$ be a positive number.
+Let $A_n$ be the [event](#def-event) that $\abs{X_k - c} \ge \tolout$ for at least one $k \ge n$.
+These events shrink as $n$ grows:
+$A_1 \supseteq A_2 \supseteq \cdots$.
+
+Let $B$ be the [intersection](@mcs:def-indexed-intersection) of all the $A_n$.
+For an [outcome](#def-experiment-outcome) in $B$,
+infinitely many of the $X_k$ are at least $\tolout$ away from $c$,
+so the $X_k$ do not [converge to](@mds:def-sequence-limit) $c$.
+[Almost sure convergence](#def-almost-sure-convergence) therefore gives:
+
+$$
+\Prf{B} = 0
+$$ {#eq-prf-almost-sure-in-probability-null}
+
+The events $A_n \setminus B$ also shrink as $n$ grows,
+and no outcome is in all of them.
+[Continuity of probability](#thm-continuity-probability) shows
+that the [probability](#def-probability) $\Prf{A_n \setminus B}$ [converges to](@mds:def-sequence-limit) $0$.
+Then:
+
+$$
+\ba
+\Prf{\abs{X_n - c} \ge \tolout}
+&\le \Prf{A_n}
+&& \text{(take } k = n \text{)} \\
+&= \Prf{A_n \setminus B} + \Prf{B}
+&& \text{(} B \subseteq A_n \text{)} \\
+&= \Prf{A_n \setminus B}
+&& \text{(} \Prf{B} = 0 \text{)}
+\ea
+$$ {#eq-prf-almost-sure-in-probability}
+
+So $\Prf{\abs{X_n - c} \ge \tolout}$ converges to $0$,
+[for every](@mcs:def-universal-quantifier) positive $\tolout$.
+
+:::

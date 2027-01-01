@@ -1,0 +1,77 @@
+::: {#exm-almost-sure-in-probability}
+#### Powers of a uniform variable also converge to zero in probability
+<!-- check-literal-math-letters: ignore-file -->
+<!-- U is a uniform variable, n is the exponent, and X with an index is a power of U. -->
+
+In @exm-almost-sure-convergence,
+$X_n = U^n$ [converges almost surely](#def-almost-sure-convergence) to $0$.
+@thm-almost-sure-in-probability then gives [convergence in probability](#def-convergence-in-probability).
+The [probability](#def-probability) that $X_n$ is at least $\tolout$ away from $0$ can also be computed.
+Let $\tolout \in (0, 1)$:
+
+$$
+\ba
+\Prf{\abs{X_n - 0} \ge \tolout}
+&= \Prf{U^n \ge \tolout}
+&& \text{(powers of } U \text{ are not negative)} \\
+&= \Prf{U \ge \tolout^{1/n}}
+&& \text{(take the } n \text{th root)} \\
+&= 1 - \tolout^{1/n}
+&& \text{(uniform distribution)}
+\ea
+$$ {#eq-exm-almost-sure-in-probability}
+
+As $n$ grows, $\tolout^{1/n}$ [converges to](@mds:def-sequence-limit) $1$,
+so the probability converges to $0$.
+@fig-power-tail draws it for three values of $\tolout$.
+
+:::{#fig-power-tail}
+
+```{r}
+#| fig-alt: >-
+#|   Three falling sets of points against the exponent from 1 to 60. At each
+#|   exponent the points for 0.01 are highest and those for 0.5 lowest. All
+#|   three fall toward 0.
+#| fig-width: 6.5
+#| fig-height: 4
+#| code-fold: true
+
+tolerances <- c(0.01, 0.1, 0.5)
+
+power_tails <-
+  tidyr::expand_grid(
+    tolerance = tolerances,
+    exponent = 1:60
+  ) |>
+  dplyr::mutate(
+    probability = 1 - tolerance^(1 / exponent),
+    `Distance` = factor(tolerance)
+  )
+
+exponent_label <- "Exponent (n)"
+tail_label <- "Probability of at least the distance"
+
+tail_plot <-
+  power_tails |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = exponent,
+    y = probability,
+    color = Distance,
+    shape = Distance
+  ) +
+  ggplot2::geom_point() +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::labs(
+    x = exponent_label,
+    y = tail_label
+  )
+
+print(tail_plot)
+```
+
+The [probability](#def-probability) that $U^n$ is at least $0.01$, $0.1$, or $0.5$ away from $0$
+
+:::
+
+:::

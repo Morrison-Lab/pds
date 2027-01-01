@@ -1,0 +1,50 @@
+::: {#thm-almost-sure-summable}
+#### Convergence is almost sure when the probabilities of large errors have a finite sum
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X_n are any random variables, c is a constant, n numbers the variables, k numbers the tolerances, and B is an event. -->
+
+Let $X_1, X_2, \ldots$ be [random variables](#def-random-variable),
+and let $c$ be a constant.
+Suppose that, [for every](@mcs:def-universal-quantifier) positive number $\tolout$,
+the [sum](@mds:def-infinite-sum) over $n$ of the [probabilities](#def-probability) $\Prf{\abs{X_n - c} \ge \tolout}$ is less than $\infty$.
+Then the $X_n$ [converge almost surely](#def-almost-sure-convergence) to $c$:
+
+$$
+\Prf{\lim_{n \to \infty} X_n = c} = 1
+$$ {#eq-almost-sure-summable}
+
+:::
+
+::: proof
+
+For $k = 1, 2, \ldots$,
+let $B_k$ be the [event](#def-event) that $\abs{X_n - c} \ge \frac{1}{k}$ happens [infinitely often](#def-infinitely-often).
+The assumption with $\tolout = \frac{1}{k}$ and @thm-borel-cantelli give:
+
+$$
+\Prf{B_k} = 0
+$$ {#eq-prf-almost-sure-summable-null}
+
+Consider an [outcome](#def-experiment-outcome) in none of the $B_k$.
+Let $\tolout$ be a positive number,
+and choose $k$ with $\frac{1}{k} \le \tolout$.
+Only [finitely many](@mcs:def-finite-set) of the $X_n$ are at least $\frac{1}{k}$ away from $c$.
+So all the $X_n$ from some $n$ on are less than $\tolout$ away from $c$.
+The same is true [for every](@mcs:def-universal-quantifier) positive $\tolout$,
+so the $X_n$ [converge to](@mds:def-sequence-limit) $c$ for this outcome.
+
+The $X_n$ therefore fail to converge to $c$ only for outcomes in at least one $B_k$:
+
+$$
+\ba
+1 - \Prf{\lim_{n \to \infty} X_n = c}
+&\le \Prf{\bigcup_{k = 1}^{\infty} B_k}
+&& \text{(subset)} \\
+&\le \sumto{k}{\infty} \Prf{B_k}
+&& \text{(@thm-countable-union-bound)} \\
+&= 0
+&& \text{(each term is } 0 \text{)}
+\ea
+$$ {#eq-prf-almost-sure-summable}
+
+:::

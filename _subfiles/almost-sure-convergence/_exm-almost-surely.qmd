@@ -1,0 +1,85 @@
+::: {#exm-almost-surely}
+#### A uniform variable almost surely misses one half
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, and x is a value of it. -->
+
+Let $X$ have the [uniform distribution](#def-uniform) on $\sb{0, 1}$.
+So $X$ is a [continuous random variable](#def-continuous-rv),
+and any single value [has probability zero](#thm-zero-point-prob):
+
+$$
+\ba
+\Prf{X \ne \tfrac{1}{2}}
+&= 1 - \Prf{X = \tfrac{1}{2}}
+&& \text{(complement)} \\
+&= 1 - 0
+&& \text{(one value)} \\
+&= 1
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-almost-surely}
+
+So $X \ne \frac{1}{2}$ [almost surely](#def-almost-surely).
+But $\frac{1}{2}$ is in the [interval](@mcs:def-interval),
+so the [event](#def-event) $\set{X \ne \frac{1}{2}}$ is not the whole [sample space](#def-sample-space).
+@fig-almost-surely shows the one value that it leaves out.
+
+:::{#fig-almost-surely}
+
+```{r}
+#| fig-alt: >-
+#|   A horizontal line at density 1 over the values from 0 to 1, with a shaded
+#|   rectangle under it. A dashed vertical line at one half splits the
+#|   rectangle, and an open circle marks one half on its lower edge.
+#| fig-width: 5
+#| fig-height: 3
+#| code-fold: true
+
+left_out <- 0.5
+interval_ends <- c(0, 1)
+
+uniform_density <-
+  tibble::tibble(
+    value = interval_ends,
+    density = 1
+  )
+
+value_label <- "Value (x)"
+density_label <- "Density"
+
+density_plot <-
+  uniform_density |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = value,
+    y = density
+  ) +
+  ggplot2::geom_area(alpha = 0.3) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(
+    xintercept = left_out,
+    linetype = "dashed"
+  ) +
+  ggplot2::annotate(
+    "point",
+    x = left_out,
+    y = 0,
+    shape = 21,
+    size = 3,
+    fill = "white"
+  ) +
+  ggplot2::labs(
+    x = value_label,
+    y = density_label
+  )
+
+print(density_plot)
+```
+
+The [density](#def-pdf) of $X$:
+the dashed line at $\frac{1}{2}$ has no area,
+so leaving out this value does not change the [probability](#def-probability)
+
+:::
+
+:::

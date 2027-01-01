@@ -1,0 +1,21 @@
+::: {#def-almost-sure-convergence}
+#### Almost sure convergence
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X_n and X are any random variables, and n numbers them. -->
+
+Let $X$ and the [sequence](@mcs:def-sequence) $X_1, X_2, \ldots$
+be [random variables](#def-random-variable) on one [sample space](#def-sample-space) $\samplespace$.
+The sequence **converges almost surely** to $X$
+if this [event](#def-event) happens [almost surely](#def-almost-surely):
+the numbers $X_1(\outcome), X_2(\outcome), \ldots$
+[converge to](@mds:def-sequence-limit) the number $X(\outcome)$,
+where $\outcome$ is the [outcome](#def-experiment-outcome)
+[@wikipedia_convergence_of_random_variables]:
+
+$$
+\Prf{\set{\outcome \in \samplespace : \lim_{n \to \infty} X_n(\outcome) = X(\outcome)}} = 1
+$$ {#eq-def-almost-sure-convergence}
+
+The random variable $X$ may be a constant.
+
+:::

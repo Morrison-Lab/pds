@@ -1,0 +1,20 @@
+::: {#def-infinitely-often}
+#### Infinitely often
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A with an index is an event, and m and n number the events. -->
+
+Let $A_1, A_2, \ldots$ be a [sequence](@mcs:def-sequence) of [events](#def-event).
+The event that the $A_n$ happen **infinitely often**
+is the [set](@mcs:def-set) of [outcomes](#def-experiment-outcome) that are in infinitely many of the $A_n$
+[@billingsley1995probability, p. 53].
+An outcome is in infinitely many of them
+[exactly when](@mcs:def-iff),
+[for every](@mcs:def-universal-quantifier) $m$,
+it is in at least one $A_n$ with $n \ge m$.
+So the event is an [intersection](@mcs:def-indexed-intersection) of [unions](@mcs:def-indexed-union):
+
+$$
+\set{A_n \text{ infinitely often}} \eqdef \bigcap_{m = 1}^{\infty} \bigcup_{n = m}^{\infty} A_n
+$$ {#eq-def-infinitely-often}
+
+:::

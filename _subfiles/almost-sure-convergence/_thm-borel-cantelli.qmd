@@ -1,0 +1,40 @@
+::: {#thm-borel-cantelli}
+#### The first Borel-Cantelli lemma: the probability of infinitely many of the events is zero when their probabilities have a finite sum
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A with an index is an event, and m and n number the events. -->
+
+Let $A_1, A_2, \ldots$ be a [sequence](@mcs:def-sequence) of [events](#def-event),
+and suppose that the [sum](@mds:def-infinite-sum) $\sumto{n}{\infty} \Prf{A_n}$ of their [probabilities](#def-probability) is less than $\infty$.
+Then the probability $\Prf{A_n \text{ infinitely often}}$ that the $A_n$ happen [infinitely often](#def-infinitely-often) is $0$
+[@billingsley1995probability, p. 59; @wikipedia_borel_cantelli_lemma]:
+
+$$
+\Prf{A_n \text{ infinitely often}} = 0
+$$ {#eq-borel-cantelli}
+
+:::
+
+::: proof
+
+Let $m$ be a positive whole number.
+An [outcome](#def-experiment-outcome) in infinitely many of the $A_n$ is in some $A_n$ with $n \ge m$:
+
+$$
+\ba
+&\Prf{A_n \text{ infinitely often}} \\
+&\le \Prf{\bigcup_{n = m}^{\infty} A_n}
+&& \text{(subset)} \\
+&\le \sum_{n = m}^{\infty} \Prf{A_n}
+&& \text{(@thm-countable-union-bound)} \\
+&= \sumto{n}{\infty} \Prf{A_n} - \sumto{n}{m - 1} \Prf{A_n}
+&& \text{(the whole sum is less than } \infty \text{)}
+\ea
+$$ {#eq-prf-borel-cantelli}
+
+As $m$ grows,
+the [partial sums](@mds:def-partial-sum) $\sumto{n}{m - 1} \Prf{A_n}$ [converge to](@mds:def-sequence-limit) the whole [sum](@mds:def-infinite-sum),
+so the last line [converges to](@mds:def-sequence-limit) $0$.
+The left side does not depend on $m$,
+so it is $0$.
+
+:::

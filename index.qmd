@@ -116,6 +116,9 @@ Some key results are listed here, organized by topic:
 - [The Chernoff bound](chernoff-bound.qmd): <!-- check-title-references: allow: this list names pages -->
   the [bound for a mean](#thm-chernoff-mean),
   and the [KL divergence as its rate](#thm-chernoff-kl) for a share of successes
+- [Almost sure convergence](almost-sure-convergence.qmd): <!-- check-title-references: allow: this list names pages -->
+  a [stronger kind of convergence](#def-almost-sure-convergence),
+  and the [first Borel-Cantelli lemma](#thm-borel-cantelli)
 - [The delta method](delta-method.qmd): <!-- check-title-references: allow: this list names pages -->
   the [limit in distribution](#def-convergence-in-distribution) of a function of an estimate
 

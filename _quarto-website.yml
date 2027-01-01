@@ -102,6 +102,7 @@ website:
           - matrix-gaussian.qmd
           - limit-theorems.qmd
           - chernoff-bound.qmd
+          - almost-sure-convergence.qmd
           - delta-method.qmd
       - text: "Overview"
         href: dependency-tree.qmd
@@ -174,6 +175,7 @@ website:
           - matrix-gaussian.qmd
           - limit-theorems.qmd
           - chernoff-bound.qmd
+          - almost-sure-convergence.qmd
           - delta-method.qmd
       - text: "Overview"
         href: dependency-tree.qmd

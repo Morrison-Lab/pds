@@ -1,0 +1,41 @@
+::: {#thm-countable-union-bound}
+#### The union bound: the probability of a union of events is at most the sum of their probabilities
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A and B with an index are events, and n and i number them. -->
+
+Let $A_1, A_2, \ldots$ be a [sequence](@mcs:def-sequence) of [events](#def-event).
+The [probability](#def-probability) $\Prf{\bigcup_{n = 1}^{\infty} A_n}$ of their [union](@mcs:def-indexed-union)
+is at most the [sum](@mds:def-infinite-sum) of their probabilities
+[@wikipedia_booles_inequality]:
+
+$$
+\Prf{\bigcup_{n = 1}^{\infty} A_n} \le \sumto{n}{\infty} \Prf{A_n}
+$$ {#eq-countable-union-bound}
+
+:::
+
+::: proof
+
+Let $B_n$ be the [event](#def-event) that $A_n$ happens and none of $A_1, \ldots, A_{n - 1}$ does.
+
+- An [outcome](#def-experiment-outcome) in at least one $A_n$ is in exactly one $B_n$, the one with the smallest such $n$.
+  So the $B_n$ are [pairwise disjoint](@mcs:def-pairwise-disjoint),
+  and they have the same [union](@mcs:def-indexed-union) as the $A_n$.
+- Each $B_n$ is a [subset of](@mcs:def-subset) $A_n$,
+  so its [probability](#def-probability) $\Prf{B_n}$ is at most $\Prf{A_n}$.
+
+These facts and [countable additivity](#thm-kolmogorov-axioms) give:
+
+$$
+\ba
+\Prf{\bigcup_{n = 1}^{\infty} A_n}
+&= \Prf{\bigcup_{n = 1}^{\infty} B_n}
+&& \text{(same union)} \\
+&= \sumto{n}{\infty} \Prf{B_n}
+&& \text{(countable additivity)} \\
+&\le \sumto{n}{\infty} \Prf{A_n}
+&& \text{(each } \Prf{B_n} \le \Prf{A_n} \text{)}
+\ea
+$$ {#eq-prf-countable-union-bound}
+
+:::

@@ -1,0 +1,97 @@
+::: {#exm-almost-sure-summable}
+#### The smallest of many uniform variables converges to zero almost surely
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The U_i are uniform variables, i numbers them, n counts them, and X with an index is the smallest of the first n. -->
+
+Let $U_1, U_2, \ldots$ be [independent](#def-indpt) variables with the [uniform distribution](#def-uniform) on $\sb{0, 1}$,
+and let $X_n$ be the smallest of the first $n$ of them.
+Let $\tolout \in (0, 1)$:
+
+$$
+\ba
+\Prf{\abs{X_n - 0} \ge \tolout}
+&= \Prf{U_i \ge \tolout \text{ for } i = 1, \ldots, n}
+&& \text{(smallest value)} \\
+&= \paren{1 - \tolout}^n
+&& \text{(independent, uniform)}
+\ea
+$$ {#eq-exm-almost-sure-summable}
+
+For $\tolout \ge 1$, this [probability](#def-probability) is $0$.
+The [powers](@mds:def-power) of $1 - \tolout$ add up to a [real number](@mcs:def-real-numbers),
+by [the sum of geometric probabilities](#lem-geometric-partial-sum) with success probability $\tolout$:
+
+$$
+\sumto{n}{\infty} (1 - \tolout)^n = \frac{1 - \tolout}{\tolout}
+$$ {#eq-exm-almost-sure-summable-total}
+
+@thm-almost-sure-summable shows that $X_n$ [converges almost surely](#def-almost-sure-convergence) to $0$.
+@fig-smallest-uniform draws five simulated [sequences](@mcs:def-sequence).
+
+:::{#fig-smallest-uniform}
+
+```{r}
+#| fig-alt: >-
+#|   Five falling step-like paths against the number of variables from 1 to
+#|   1000, both axes on a logarithmic scale. Each path stays level for a while
+#|   and then drops, and all five are below 0.02 at 1000.
+#| fig-width: 6.5
+#| fig-height: 4
+#| code-fold: true
+
+set.seed(841)
+n_paths <- 5
+n_variables <- 1000
+n_values <- n_paths * n_variables
+paths <- seq_len(n_paths)
+counts <- seq_len(n_variables)
+
+smallest_paths <-
+  tidyr::expand_grid(
+    path = paths,
+    count = counts
+  ) |>
+  dplyr::mutate(
+    uniform = stats::runif(n_values),
+    Simulation = factor(path)
+  ) |>
+  dplyr::mutate(
+    smallest = cummin(uniform),
+    .by = "path"
+  )
+
+count_label <- "Number of variables (n)"
+smallest_label <- "Smallest value so far"
+
+smallest_plot <-
+  smallest_paths |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = count,
+    y = smallest,
+    color = Simulation
+  ) +
+  ggplot2::geom_step() +
+  ggplot2::scale_x_log10() +
+  ggplot2::scale_y_log10() +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::labs(
+    x = count_label,
+    y = smallest_label
+  )
+
+print(smallest_plot)
+```
+
+The smallest of the first $n$ [uniform](#def-uniform) variables in five simulations
+
+:::
+
+```{r}
+#| include: false
+# The claim in the alt text.
+last_values <- dplyr::filter(smallest_paths, count == n_variables)
+stopifnot(last_values$smallest < 0.02)
+```
+
+:::

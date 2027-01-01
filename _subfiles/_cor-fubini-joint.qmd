@@ -10,7 +10,7 @@ $\measure_X \otimes \measure_Y$ on $\rangef{X} \times \rangef{Y}$,
 and let $h : \rangef{X} \times \rangef{Y} \to \reals$ be [measurable](@mds:def-measurable-function).
 If either
 
-(a) $h(X, Y) \ge 0$ almost surely, or
+(a) $h(X, Y) \ge 0$ with [probability](#def-probability) $1$, or
 
 (b) $\E{\abs{h(X, Y)}} < \infty$,
 
