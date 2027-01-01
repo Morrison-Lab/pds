@@ -1,0 +1,46 @@
+::: {#thm-jensen-expectation}
+#### Jensen's inequality: a convex function of the mean is at most the mean of the function
+
+<!-- check-literal-math-letters: ignore-file: X is any random variable with values in the interval J, and g is any convex function -->
+
+Let $J$ be an [open interval](@mcs:def-open-interval),
+and let $g$ be a [function](@mcs:def-function) that is [convex on](@vcods:def-convex-on) $J$.
+Let $X$ be a [random variable](#def-random-variable) whose values are all in $J$,
+and let $X$ and $g(X)$ have defined [expectations](#def-expectation).
+The function $g$ of the [expectation of](#def-expectation) $X$ is at most the expectation of $g(X)$
+[@wikipedia_jensens_inequality]:
+
+$$
+g(\E{X}) \le \E{g(X)}
+$$ {#eq-jensen-expectation}
+
+:::
+
+::: proof
+
+Let $c = \E{X}$.
+This number is in $J$:
+if $J$ has a right end $b$, then $b - X$ is always positive,
+so its mean $b - c$ is positive.
+The same holds for $X$ minus a left end.
+
+@lem-line-below-convex gives a [slope](@mds:def-slope) $s$
+with $g(x) - g(c) - s \cd (x - c) \ge 0$ [for every](@mcs:def-universal-quantifier) $x$ in $J$.
+So the [random variable](#def-random-variable) $g(X) - g(c) - s \cd (X - c)$ is never negative,
+and neither is its mean:
+
+$$
+\ba
+0
+&\le \E{g(X) - g(c) - s \cd (X - c)}
+&& \text{(never negative)} \\
+&= \E{g(X)} - g(c) - s \cd (\E{X} - c)
+&& \text{(@thm-linearity-expectation)} \\
+&= \E{g(X)} - g(c)
+&& \text{(} \E{X} = c \text{)}
+\ea
+$$ {#eq-jensen-expectation-proof}
+
+Add $g(c)$ to both sides.
+
+:::

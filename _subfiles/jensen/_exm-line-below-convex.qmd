@@ -1,0 +1,57 @@
+::: {#exm-line-below-convex}
+#### Lines under the absolute value function
+
+<!-- check-literal-math-letters: ignore-file: g is the absolute value function, and x is a number -->
+
+The [absolute value](@mds:def-absolute-value) [function](@mcs:def-function) $g(x) = \abs{x}$ is [convex](@mds:def-convex-function).
+At $c = 0$, its [slope](@mds:def-slope) is $-1$ on the left and $1$ on the right.
+So by @lem-line-below-convex, a line through $(0, 0)$ is never above the [graph](@mcs:def-graph)
+when its slope is $s = -1$.
+Every other slope from $-1$ to $1$ works too.
+@fig-line-below-convex draws three of these lines.
+
+```{r}
+#| label: fig-line-below-convex
+#| fig-cap: >-
+#|   Three lines through the corner of the absolute value function.
+#|   None of them is above the V at any x.
+#| fig-alt: >-
+#|   A black V with its corner at (0, 0), and three dashed lines
+#|   through the corner with slopes -1, 0 and 0.5.
+#|   The line with slope -1 covers the left arm of the V.
+#|   The other two touch the V only at the corner.
+v_graph <- tibble::tribble(
+  ~x, ~`g(x)`,
+  -2, 2,
+  0, 0,
+  2, 2
+)
+v_lines <- tibble::tribble(
+  ~slope, ~intercept,
+  -1, 0,
+  0, 0,
+  0.5, 0
+) |>
+  dplyr::mutate(`slope s` = factor(slope))
+
+v_graph |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = `g(x)`
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_abline(
+    ggplot2::aes(
+      slope = slope,
+      intercept = intercept,
+      color = `slope s`
+    ),
+    data = v_lines,
+    linetype = "dashed",
+    linewidth = 1
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

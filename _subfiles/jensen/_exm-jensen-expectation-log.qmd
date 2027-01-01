@@ -1,0 +1,46 @@
+::: {#exm-jensen-expectation-log}
+#### A bet with a good mean and a bad mean logarithm
+
+<!-- check-literal-math-letters: ignore-file: X is the factor of a bet, not a predictor -->
+
+A fair coin decides a bet on all of your money.
+Heads multiplies the money by $1.5$,
+and tails multiplies it by $0.6$.
+Let $X$ be the factor.
+Its [expectation](#def-expectation) is:
+
+$$
+\ba
+\E{X}
+&= \tfrac{1}{2} \cd 1.5 + \tfrac{1}{2} \cd 0.6
+&& \text{(weight each value by its probability)} \\
+&= 1.05
+&& \text{(add)}
+\ea
+$$ {#eq-jensen-log-mean}
+
+The [natural logarithm](@mds:def-natural-log) has the [second derivative](@mds:def-second-derivative) $-\frac{1}{x^2}$,
+so its negative is [convex on](@vcods:def-convex-on) the positive numbers.
+The [expectation of](#def-expectation) the [logarithm](@mds:def-natural-log) is:
+
+$$
+\ba
+\E{\logf{X}}
+&= \tfrac{1}{2} \logf{1.5} + \tfrac{1}{2} \logf{0.6}
+&& \text{(@thm-lotus)} \\
+&= \tfrac{1}{2} \logf{0.9}
+&& \text{(add the logarithms)} \\
+&\approx -0.053
+&& \text{(compute)}
+\ea
+$$ {#eq-jensen-log-mean-log}
+
+It is less than $\logf{\E{X}} = \logf{1.05} \approx 0.049$,
+as @cor-jensen-expectation-concave says.
+Here the two even have different signs.
+The mean factor is more than $1$,
+but one win and one loss together multiply the money by $1.5 \cd 0.6 = 0.9$.
+
+<!-- no-figure: the example compares two numbers, and the figure for the theorem shows the same gap -->
+
+:::

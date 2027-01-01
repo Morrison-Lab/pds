@@ -1,0 +1,10 @@
+::: {#rem-jensen-expectation}
+#### A weighted average is the case of finitely many values
+
+<!-- check-literal-math-letters: ignore-file: X is any random variable -->
+
+If $X$ has [finitely many](@mcs:def-finite-set) values,
+then $\E{X}$ is their average with their [probabilities](#def-probability) as weights.
+In that case, @thm-jensen-expectation is the [weighted-average version of Jensen's inequality](@mds:thm-jensen).
+
+:::
