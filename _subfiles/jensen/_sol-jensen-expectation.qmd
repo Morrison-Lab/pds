@@ -2,11 +2,11 @@
 
 <!-- check-literal-math-letters: ignore-file: X is the number on a die, and x is a value of it -->
 
-The [function](@mcs:def-function) $g(x) = x^2$ is [convex](@mds:def-convex-function).
+The [function](@mcs:def-function) $g(x) = x^2$ is [convex on](@vcods:def-convex-on) $\reals$.
 So @thm-jensen-expectation says that the [square](@mds:def-square) of the [expectation](#def-expectation) is at most the [expectation of](#def-expectation) the square.
 
 To see that they differ, compute both.
-@exm-expectation-die shows that $\E{X} = 3.5$,
+@exm-expectation-die shows that the mean of a fair die is $3.5$,
 so $\sqf{\E{X}} = 12.25$.
 The expectation of the square is:
 

@@ -3,11 +3,12 @@
 
 <!-- check-literal-math-letters: ignore-file: X is any random variable with values in the interval J, and g is any concave function -->
 
-Let $J$ be an [open interval](@mcs:def-open-interval),
-and let $g$ be a [function](@mcs:def-function) whose negative $-g$ is [convex on](@vcods:def-convex-on) $J$.
+Let $J$ be an [interval](@mcs:def-interval),
+and let $g: J \to \reals$ be a [function](@mcs:def-function) that is [concave](@mds:def-concave) on $J$:
+its negative $-g$ is [convex on](@vcods:def-convex-on) $J$.
 Let $X$ be a [random variable](#def-random-variable) whose values are all in $J$,
 and let $X$ and $g(X)$ have defined [expectations](#def-expectation).
-The [expectation of](#def-expectation) $g(X)$ is at most the function $g$ of the expectation of $X$:
+The [expectation of](#def-expectation) $g(X)$ is at most the value of $g$ at the expectation of $X$:
 
 $$
 \E{g(X)} \le g(\E{X})

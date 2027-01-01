@@ -4,10 +4,11 @@
 <!-- check-literal-math-letters: ignore-file: g is the absolute value function, and x is a number -->
 
 The [absolute value](@mds:def-absolute-value) [function](@mcs:def-function) $g(x) = \abs{x}$ is [convex](@mds:def-convex-function).
-At $c = 0$, its [slope](@mds:def-slope) is $-1$ on the left and $1$ on the right.
-So by @lem-line-below-convex, a line through $(0, 0)$ is never above the [graph](@mcs:def-graph)
-when its slope is $s = -1$.
-Every other slope from $-1$ to $1$ works too.
+@lem-line-below-convex says that some line through $(0, 0)$ is never above the [graph](@mcs:def-graph).
+Its [proof](@mcs:def-proof) gives a line with [slope](@mds:def-slope) $s = -1$,
+which is the slope of the left arm.
+Every slope $s$ from $-1$ to $1$ works,
+because $s x \le \abs{x}$ for such a slope.
 @fig-line-below-convex draws three of these lines.
 
 ```{r}

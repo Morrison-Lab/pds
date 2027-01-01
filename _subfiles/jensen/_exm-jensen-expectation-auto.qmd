@@ -32,13 +32,14 @@ $$ {#eq-jensen-auto-gallons}
 
 The [second derivative](@mds:def-second-derivative) of $g$ is $\frac{200}{x^3}$,
 which is positive [for every](@mcs:def-universal-quantifier) $x > 0$,
-so $g$ is [convex on](@vcods:def-convex-on) the positive numbers.
+so the [second-derivative test](@vcods:thm-convex-hessian) on the positive numbers
+shows that $g$ is [convex on](@vcods:def-convex-on) them.
 
 The mean fuel economy is $\E{X} =$ `{r} sprintf("%.2f", jensen_mean_mpg)` miles per gallon.
 A car with exactly that economy uses
 $g(\E{X}) =$ `{r} sprintf("%.2f", jensen_at_mean)` gallons.
-The mean fuel used is larger,
-as @thm-jensen-expectation says:
+@thm-jensen-expectation says that the mean fuel used cannot be less,
+and it is in fact larger:
 $\E{g(X)} =$ `{r} sprintf("%.2f", jensen_mean_gallons)` gallons.
 So the mean fuel economy of these cars gives too low a value for their mean fuel use.
 @fig-jensen-expectation-auto shows both numbers.

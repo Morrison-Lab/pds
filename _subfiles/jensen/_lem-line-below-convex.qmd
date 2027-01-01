@@ -1,11 +1,17 @@
 ::: {#lem-line-below-convex}
-#### A convex function is never below some line through each point of its graph
+#### Each inner point of a convex function's graph is on a line that is never above the graph
 
 <!-- check-literal-math-letters: ignore-file: g is any convex function, J is an interval, and a, b, c and x are numbers in it -->
 
-Let $J$ be an [open interval](@mcs:def-open-interval),
-let $g$ be a [function](@mcs:def-function) that is [convex on](@vcods:def-convex-on) $J$,
-and let $c$ be a number in $J$.
+Let $J$ be an [interval](@mcs:def-interval),
+and let $c$ be a number in $J$ that is not an [endpoint](@mcs:def-interval) of $J$.
+Let $g: J \to \reals$ be a [function](@mcs:def-function) that is [convex on](@vcods:def-convex-on) $J$:
+
+$$
+g(t x + (1 - t) y) \le t g(x) + (1 - t) g(y)
+\quad \text{for all } x, y \in J \text{ and } t \in \sb{0, 1}
+$$ {#eq-convex-on-interval}
+
 There is a line through the [point](@lads:def-real-coordinate-space) $(c, g(c))$
 that is never above the [graph](@mcs:def-graph) of $g$ on $J$.
 In symbols, there is a [slope](@mds:def-slope) $s$ with:
@@ -19,10 +25,13 @@ $$ {#eq-line-below-convex}
 
 ::: proof
 
-Let $a$ and $b$ be numbers in $J$ with $a < c$ and $c < b$.
+Since $c$ is not an [endpoint](@mcs:def-interval),
+$J$ has numbers on both sides of $c$.
+Let $a$ and $b$ be any numbers in $J$ with $a < c$ and $c < b$.
 Then $c = t a + (1 - t) b$ for the number $t = \frac{b - c}{b - a}$,
 which is between $0$ and $1$.
-Compare the [slope](@mds:def-slope) of $g$ from $a$ to $c$ with its slope from $c$ to $b$:
+Compare the [average rate of change](@mds:def-difference-quotient) of $g$ from $a$ to $c$
+with its average rate of change from $c$ to $b$:
 
 $$
 \ba
@@ -41,14 +50,16 @@ g(c)
 \ea
 $$ {#eq-line-below-convex-slopes}
 
-So every slope on the left of $c$ is at most every slope on the right of $c$.
-Let $s$ be the [supremum](@mds:def-supremum) of the slopes on the left.
-No slope on the left is more than $s$,
-and no slope on the right is less than $s$.
+So every [rate](@mds:def-difference-quotient) on the left of $c$ is at most every rate on the right of $c$.
+Any rate on the right is then an [upper bound](@mds:def-upper-bound) for the rates on the left,
+so their [supremum](@mds:def-supremum) is a [real number](@mcs:def-real-numbers).
+Let $s$ be this supremum.
+No rate on the left is more than $s$,
+and no rate on the right is less than $s$.
 
-The slope from $x$ to $c$ is at most $s$ when $x < c$,
-and the slope from $c$ to $x$ is at least $s$ when $x > c$.
-Multiply each slope by its positive [denominator](@mds:def-denominator):
+The rate from $x$ to $c$ is at most $s$ when $x < c$,
+and the rate from $c$ to $x$ is at least $s$ when $x > c$.
+Multiply each rate by its positive [denominator](@mds:def-denominator):
 
 $$
 \ba
