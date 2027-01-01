@@ -8122,6 +8122,22 @@
    "pds/random-variables#def-range"
   ],
   [
+   "pds/probability-basics#cor-p-neg",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#cor-p-neg",
+   "pds/probability-basics#def-occurs"
+  ],
+  [
+   "pds/probability-basics#cor-p-neg",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/probability-basics#cor-p-neg0",
+   "pds/probability-basics#def-event"
+  ],
+  [
    "pds/probability-basics#cor-p-neg0",
    "pds/probability-basics#thm-total-prob-1"
   ],
@@ -8132,6 +8148,10 @@
   [
    "pds/probability-basics#cor-probability-finitely-additive",
    "mds/measures-measure-spaces#cor-measure-finitely-additive"
+  ],
+  [
+   "pds/probability-basics#cor-probability-finitely-additive",
+   "pds/probability-basics#def-event"
   ],
   [
    "pds/probability-basics#cor-probability-finitely-additive",
@@ -8375,6 +8395,10 @@
   ],
   [
    "pds/probability-basics#prp-complement-partition",
+   "pds/probability-basics#def-mutually-exclusive"
+  ],
+  [
+   "pds/probability-basics#prp-complement-partition",
    "pds/probability-basics#def-partition"
   ],
   [
@@ -8442,6 +8466,18 @@
    "pds/probability-basics#cor-probability-finitely-additive"
   ],
   [
+   "pds/probability-basics#thm-continuity-probability",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#thm-continuity-probability",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "pds/probability-basics#thm-continuity-probability",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "pds/probability-basics#thm-kolmogorov-axioms",
    "mds/measures-additivity#def-countable-additivity"
   ],
@@ -8466,6 +8502,10 @@
    "pds/probability-basics#def-probability"
   ],
   [
+   "pds/probability-basics#thm-kolmogorov-axioms",
+   "pds/probability-basics#def-sample-space"
+  ],
+  [
    "pds/probability-basics#thm-law-conditional-prob",
    "pds/probability-basics#def-conditional-prob"
   ],
@@ -8475,6 +8515,18 @@
   ],
   [
    "pds/probability-basics#thm-law-conditional-prob",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "pds/probability-basics#thm-prob-subset",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "pds/probability-basics#thm-prob-subset",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "pds/probability-basics#thm-prob-subset",
    "pds/probability-basics#def-probability"
   ],
   [

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 16:31:26 (PST)
+Last modified: 2026-12-31 17:16:03 (PST)
 
 # 1 Defining probabilities
 
@@ -36,11 +36,11 @@ Last modified: 2026-12-31 16:31:26 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Steps of a die roll)** Carrying out the [instruction](#def-instruction) “roll a six-sided die once” is one step. Carrying out the instruction “read the number facing up” is another step.
+> **Example 3 (Steps of a die roll)** Carrying out the [instruction](#def-instruction) “roll a six-sided die once” is one [step](#def-step). Carrying out the instruction “read the number facing up” is another step.
 
 > **NOTE:**
 >
-> **Definition 3 (Procedure)** A **procedure** is a list of [instructions](#def-instruction) that can be followed, one [step](#def-step) at a time, until they are finished.
+> **Definition 3 (Procedure)** A **procedure** is a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of [instructions](#def-instruction) that can be followed, one [step](#def-step) at a time, until they are finished.
 
 > **NOTE:**
 >
@@ -54,7 +54,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (Outcomes of a die roll)** The [procedure](#def-procedure) in [Example 4](#exm-procedure) ends with one number facing up. Each of the numbers 1, 2, 3, 4, 5 and 6 is an outcome, and one roll ends in exactly one of them.
+> **Example 5 (Outcomes of a die roll)** The [procedure](#def-procedure) in [Example 4](#exm-procedure) ends with one number facing up. Each of the numbers 1, 2, 3, 4, 5 and 6 is an [outcome](#def-experiment-outcome), and one roll ends in exactly one of them.
 
 > **NOTE:**
 >
@@ -62,17 +62,19 @@ Last modified: 2026-12-31 16:31:26 (PST)
 
 > **NOTE:**
 >
-> *Remark*. The possible outcomes are collected in the [sample space](#def-sample-space). Physical procedures, such as rolling a die, and sampling procedures, such as picking a unit from a data set without looking, are both random experiments.
+> *Remark*. The possible [outcomes](#def-experiment-outcome) are collected in the [sample space](#def-sample-space). Physical [procedures](#def-procedure), such as rolling a die, and sampling procedures, such as picking a unit from a data set without looking, are both [random experiments](#def-random-experiment).
 
 > **NOTE:**
 >
-> **Example 6 (Rolling a die as a random experiment)** The [procedure](#def-procedure) in [Example 4](#exm-procedure) is a random experiment: it ends in exactly one of the [outcomes](#def-experiment-outcome) 1, 2, 3, 4, 5 or 6 ([Example 5](#exm-experiment-outcome)), and we do not determine in advance which outcome the procedure will produce.
+> **Example 6 (Rolling a die as a random experiment)** The [procedure](#def-procedure) in [Example 4](#exm-procedure) is a [random experiment](#def-random-experiment): it ends in exactly one of the [outcomes](#def-experiment-outcome) 1, 2, 3, 4, 5 or 6 ([Example 5](#exm-experiment-outcome)), and we do not determine in advance which outcome the procedure will produce.
 
 > **NOTE:**
 >
-> **Example 7 (Picking a car model from the Auto data)** The Auto data record the number of engine cylinders and the fuel economy (miles per gallon) of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning* and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv).
+> **Example 7 (Picking a car model from the Auto data)**
 >
-> Pick one car model from the data without looking, and record its number of cylinders. Which model comes up is not determined in advance, so this procedure is a random experiment. Its possible outcomes are the cylinder counts that occur in the data:
+> The Auto data record the number of engine cylinders and the fuel economy (miles per gallon) of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning* and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv).
+>
+> Pick one car model from the data without looking, and record its number of cylinders. Which model comes up is not determined in advance, so this [procedure](#def-procedure) is a [random experiment](#def-random-experiment). Its possible [outcomes](#def-experiment-outcome) are the cylinder counts that appear in the data:
 >
 > ``` downlit
 > # read the local copy of the Auto data (one row per car model):
@@ -87,7 +89,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 >
 > **Definition 6 (Sample space)**
 >
-> The **[sample space](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sample-space)** of a [random experiment](#def-random-experiment), denoted $\Omega$, is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of all of its possible [outcomes](#def-experiment-outcome) [\[3\]](#ref-wikipedia_sample_space), [\[4\]](#ref-wiktionary_sample_space):
+> The **[sample space](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sample-space)** of a [random experiment](#def-random-experiment), [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\Omega$, is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of all of its possible [outcomes](#def-experiment-outcome) [\[3\]](#ref-wikipedia_sample_space), [\[4\]](#ref-wiktionary_sample_space):
 >
 > $$\Omega\stackrel{\text{def}}{=}{{\mathopen{}\left\{\omega : \omega\text{ is a possible outcome of the experiment}\right\}\mathclose{}}}.
 > \tag{1}$$
@@ -107,11 +109,11 @@ Last modified: 2026-12-31 16:31:26 (PST)
 
 > **NOTE:**
 >
-> *Remark*. When $\Omega$ is uncountable, such as an interval of real numbers, only the subsets in a designated $\sigma$-algebra $\mathcal{S}$ on $\Omega$ count as events (some sources call a $\sigma$-algebra a **Borel field** [\[7\]](#ref-CaseBerg01), Def. 1.2.1); every set that arises in these notes is in $\mathcal{S}$. When $\Omega$ is [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) or [countably infinite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countably-infinite), every subset of $\Omega$ can be an event, because the collection of all subsets of $\Omega$ is a $\sigma$-algebra ([all subsets form a](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#thm-power-set-sigma-algebra) $\sigma$-algebra), as in $\sigma$-algebras for die rolls.
+> *Remark*. When $\Omega$ is uncountable, such as an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), only the [subsets](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) in a designated $\sigma$-algebra $\mathcal{S}$ on $\Omega$ count as [events](#def-event) (some sources call a $\sigma$-algebra a **Borel field** [\[7\]](#ref-CaseBerg01), Def. 1.2.1); every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) that arises in these notes is in $\mathcal{S}$. When $\Omega$ is [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) or [countably infinite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countably-infinite), every [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $\Omega$ can be an event, because the [collection](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-collection) of all subsets of $\Omega$ is a $\sigma$-algebra ([all subsets form a](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#thm-power-set-sigma-algebra) $\sigma$-algebra), as in $\sigma$-algebras for die rolls.
 
 > **NOTE:**
 >
-> **Example 9 (Rolling an even number)** In [Example 8](#exm-sample-space), the event “the roll is even” is $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$.
+> **Example 9 (Rolling an even number)** In [Example 8](#exm-sample-space), the [event](#def-event) “the roll is even” is $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -119,11 +121,11 @@ Last modified: 2026-12-31 16:31:26 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The sample space is a subset of itself, $\Omega\subseteq \Omega$. When every subset of $\Omega$ can be an event, that is enough. Otherwise the events are the subsets in a $\sigma$-algebra $\mathcal{S}$ on $\Omega$, and by its definition $\mathcal{S}$ contains $\Omega$ itself.
+> *Proof*. The [sample space](#def-sample-space) is a [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) itself, $\Omega\subseteq \Omega$. When every subset of $\Omega$ can be an [event](#def-event), that is enough. Otherwise the events are the [subsets](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) in a $\sigma$-algebra $\mathcal{S}$ on $\Omega$, and by its [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) $\mathcal{S}$ contains $\Omega$ itself.
 
 > **NOTE:**
 >
-> **Example 10 (The die roll’s sample space as an event)** In [Example 8](#exm-sample-space), every subset of $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ can be an event, including $\Omega$ itself: the event “the roll is any of 1 through 6”, which always occurs.
+> **Example 10 (The die roll’s sample space as an event)** In [Example 8](#exm-sample-space), every [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$ can be an [event](#def-event), including $\Omega$ itself: the event “the roll is any of 1 through 6”, which always occurs.
 
 > **NOTE:**
 >
@@ -134,13 +136,13 @@ Last modified: 2026-12-31 16:31:26 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Rolling a 4)** In [Example 9](#exm-event), if the die shows 4, the event “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, occurs, because $4 \in {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and the event “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, does not occur.
+> **Example 11 (Rolling a 4)** In [Example 9](#exm-event), if the die shows 4, the [event](#def-event) “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, [occurs](#def-occurs), because $4 \in {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and the event “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, does not occur.
 
 > **NOTE:**
 >
 > **Definition 9 (Complement of an event)**
 >
-> The **[complement](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-complement)** of an [event](#def-event) $A$, denoted $\neg A$, is the event that $A$ does not [occur](#def-occurs): the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of elements $\omega$ of the [sample space](#def-sample-space) $\Omega$ that are not in $A$:
+> The **[complement](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-complement)** of an [event](#def-event) $A$, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\neg A$, is the event that $A$ does not [occur](#def-occurs): the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) $\omega$ of the [sample space](#def-sample-space) $\Omega$ that are not in $A$:
 >
 > $$\neg A \stackrel{\text{def}}{=}{{\mathopen{}\left\{\omega \in \Omega : \omega \notin A\right\}\mathclose{}}}$$
 
@@ -150,7 +152,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Rolling an odd number)** In [Example 9](#exm-event), the complement of the event “the roll is even”, $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, is the event “the roll is odd”, $\neg A = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$.
+> **Example 12 (Rolling an odd number)** In [Example 9](#exm-event), the [complement](#def-complement) of the [event](#def-event) “the roll is even”, $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, is the event “the roll is [odd](https://morrison-lab.github.io/mcs/chapters/sets.html#def-odd)”, $\neg A = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -176,23 +178,25 @@ Last modified: 2026-12-31 16:31:26 (PST)
 >
 > **Definition 10 (Mutually exclusive events (disjoint, pairwise disjoint, mutually disjoint))**
 >
-> Finitely or countably many sets $A_1, A_2, \ldots$, such as [events](#def-event), are **mutually exclusive** (also called **[disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets)**, **[pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint)**, or **mutually disjoint**) when no two of them share an [element](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) [\[8\]](#ref-wiktionary_pairwise_disjoint):
+> Finitely or [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) [sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A_1, A_2, \ldots$, such as [events](#def-event), are **mutually exclusive** (also called **[disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets)**, **[pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint)**, or **mutually disjoint**) when no two of them share an [element](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) [\[8\]](#ref-wiktionary_pairwise_disjoint):
 >
 > $$A_i \cap A_j = \emptyset \quad \text{for all } i \neq j$$
 
 > **NOTE:**
 >
-> *Remark*. The math notes define the same property for sets in general, as [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint).
+> *Remark*. The math notes define the same property for [sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) in general, as [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint).
 
 > **NOTE:**
 >
-> **Example 14 (Low and high rolls)** In [Example 8](#exm-sample-space), the events “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, and “the roll is at least 5”, ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$, are mutually exclusive: no roll is in both. The events “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, are not mutually exclusive: a roll of 2 is in both.
+> **Example 14 (Low and high rolls)**
+>
+> In [Example 8](#exm-sample-space), the [events](#def-event) “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, and “the roll is at least 5”, ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$, are [mutually exclusive](#def-mutually-exclusive): no roll is in both. The events “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, are not mutually exclusive: a roll of 2 is in both.
 
 > **NOTE:**
 >
 > **Definition 11 (Partition of an event)**
 >
-> A **partition** of an [event](#def-event) $A$ is a finite or countably infinite collection of events $A_1, A_2, \ldots$ that are [mutually exclusive](#def-mutually-exclusive) and whose [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is $A$:
+> A **partition** of an [event](#def-event) $A$ is a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) or [countably infinite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countably-infinite) [collection](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-collection) of events $A_1, A_2, \ldots$ that are [mutually exclusive](#def-mutually-exclusive) and whose [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is $A$:
 >
 > $$A_i \cap A_j = \emptyset \text{ for all } i \ne j,
 > \quad \text{and} \quad
@@ -201,7 +205,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (A partition of the sample space). A partition of the [sample space](#def-sample-space) is the case $A = \Omega$, which is allowed because $\Omega$ is an event ([Lemma 1](#lem-sample-space-event)).
+> *Remark 1* (A partition of the sample space). A [partition of](#def-partition) the [sample space](#def-sample-space) is the case $A = \Omega$, which is allowed because $\Omega$ is an [event](#def-event) ([Lemma 1](#lem-sample-space-event)).
 
 > **NOTE:**
 >
@@ -209,7 +213,9 @@ Last modified: 2026-12-31 16:31:26 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (Partitioning the die roll)** In [Example 8](#exm-sample-space), the events “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and “the roll is odd”, ${\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, are mutually exclusive, and their union is $\Omega$, so they partition the sample space. So do the six single-outcome events ${\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{2\right\}\mathclose{}}, \ldots, {\mathopen{}\left\{6\right\}\mathclose{}}$. The events ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ from [Example 14](#exm-mutually-exclusive) do not partition $\Omega$: their union leaves out 3 and 4.
+> **Example 15 (Partitioning the die roll)**
+>
+> In [Example 8](#exm-sample-space), the [events](#def-event) “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and “the roll is [odd](https://morrison-lab.github.io/mcs/chapters/sets.html#def-odd)”, ${\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, are [mutually exclusive](#def-mutually-exclusive), and their [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is $\Omega$, so they [partition](#def-partition) the [sample space](#def-sample-space). So do the six single-outcome events ${\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{2\right\}\mathclose{}}, \ldots, {\mathopen{}\left\{6\right\}\mathclose{}}$. The events ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ from [Example 14](#exm-mutually-exclusive) do not partition $\Omega$: their union leaves out 3 and 4.
 
 > **NOTE:**
 >
@@ -217,17 +223,17 @@ Last modified: 2026-12-31 16:31:26 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The sample space $\Omega$ is an event ([Lemma 1](#lem-sample-space-event)), so a partition of it is defined. By [Proposition 1](#prp-complement-set-difference), the [complement](#def-complement) $\neg A$ is the [set difference](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-set-difference) ${\Omega \setminus A}$, which is an event because the events are closed under complements in $\Omega$, by the complement requirement of a $\sigma$-algebra. The events $A$ and $\neg A$ are mutually exclusive, because $\neg A$ contains only elements not in $A$. Their union is $\Omega$, because each element of $\Omega$ is either in $A$ or not in $A$.
+> *Proof*. The [sample space](#def-sample-space) $\Omega$ is an [event](#def-event) ([Lemma 1](#lem-sample-space-event)), so a [partition of](#def-partition) it is defined. By [Proposition 1](#prp-complement-set-difference), the [complement](#def-complement) $\neg A$ is the [set difference](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-set-difference) ${\Omega \setminus A}$, which is an event because the events are [closed under](https://morrison-lab.github.io/mcs/chapters/functions.html#def-closed-under) complements in $\Omega$, by the complement requirement of a $\sigma$-algebra. The events $A$ and $\neg A$ are [mutually exclusive](#def-mutually-exclusive), because $\neg A$ contains only [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) not in $A$. Their [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is $\Omega$, because each element of $\Omega$ is either in $A$ or not in $A$.
 
 > **NOTE:**
 >
-> **Example 16 (Even and odd rolls)** In [Example 9](#exm-event) and [Example 12](#exm-complement), the event $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and its complement $\neg A = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ are mutually exclusive, and their union is $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, so they partition $\Omega$.
+> **Example 16 (Even and odd rolls)** In [Example 9](#exm-event) and [Example 12](#exm-complement), the [event](#def-event) $A = {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$ and its [complement](#def-complement) $\neg A = {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$ are [mutually exclusive](#def-mutually-exclusive), and their [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is $\Omega= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}}$, so they [partition](#def-partition) $\Omega$.
 
 > **NOTE:**
 >
 > **Definition 12 (Probability measure (probability function))**
 >
-> A **[probability measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-probability-measure)** (also called a **probability function** [\[7\]](#ref-CaseBerg01), Definition 1.2.4) on a [sample space](#def-sample-space) $\Omega$, often denoted $\Pr()$ or $\mathbb{P}()$, is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [events](#def-event) of $\Omega$ that gives the whole sample space probability 1 [\[9\]](#ref-wikipedia_probability_space):
+> A **[probability measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-probability-measure)** (also called a **probability function** [\[7\]](#ref-CaseBerg01), Definition 1.2.4) on a [sample space](#def-sample-space) $\Omega$, often [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\Pr()$ or $\mathbb{P}()$, is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [events](#def-event) of $\Omega$ that gives the whole sample space probability 1 [\[9\]](#ref-wikipedia_probability_space):
 >
 > $$\Pr(\Omega) = 1$$
 
@@ -237,14 +243,14 @@ Last modified: 2026-12-31 16:31:26 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (Probability measure for a fair die)** For the die roll in [Example 8](#exm-sample-space), define $\Pr(A) \stackrel{\text{def}}{=}\mathopen{}\left|A\right|\mathclose{} / 6$, where $\mathopen{}\left|A\right|\mathclose{}$ is the number of outcomes in $A$. This function is $1/6$ times the counting measure $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ on the die rolls ([counting elements is a measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure)), so it is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the events of $\Omega$, and it gives
+> **Example 17 (Probability measure for a fair die)** For the die roll in [Example 8](#exm-sample-space), define $\Pr(A) \stackrel{\text{def}}{=}\mathopen{}\left|A\right|\mathclose{} / 6$, where $\mathopen{}\left|A\right|\mathclose{}$ is the number of [outcomes](#def-experiment-outcome) in $A$. This [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) is $1/6$ times the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ on the die rolls ([counting elements is a measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure)), so it is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [events](#def-event) of $\Omega$, and it gives
 >
 > $$\begin{aligned}
 > \Pr(\Omega) &= 6/6 \\
 > &= 1.
 > \end{aligned}$$
 >
-> The event “the roll is even” from [Example 9](#exm-event) has probability
+> The event “the roll is even” from [Example 9](#exm-event) has [probability](#def-probability)
 >
 > $$\begin{aligned}
 > \Pr({\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}) &= 3/6 \\
@@ -253,29 +259,31 @@ Last modified: 2026-12-31 16:31:26 (PST)
 
 > **NOTE:**
 >
-> **Corollary 1 (Probability measures are finitely additive)** Every [probability measure](#def-probability) is [finitely additive](https://morrison-lab.github.io/mds/measures-additivity.html#def-finite-additivity): for any [mutually exclusive](#def-mutually-exclusive) events $A_1, \ldots, A_n$,
+> **Corollary 1 (Probability measures are finitely additive)** Every [probability measure](#def-probability) is [finitely additive](https://morrison-lab.github.io/mds/measures-additivity.html#def-finite-additivity): for any [mutually exclusive](#def-mutually-exclusive) [events](#def-event) $A_1, \ldots, A_n$,
 >
 > $$\Pr(A_1 \cup \cdots \cup A_n) = \sum_{i=1}^n\Pr(A_i)$$
 
 > **NOTE:**
 >
-> *Proof*. A probability measure is a measure ([Definition 12](#def-probability)), so [measures are finitely additive](https://morrison-lab.github.io/mds/measures-measure-spaces.html#cor-measure-finitely-additive) applies to it.
+> *Proof*. A [probability measure](#def-probability) is a measure ([Definition 12](#def-probability)), so [measures are finitely additive](https://morrison-lab.github.io/mds/measures-measure-spaces.html#cor-measure-finitely-additive) applies to it.
 
 > **NOTE:**
 >
-> **Theorem 1 (Continuity of probability)** If $A_1 \supseteq A_2 \supseteq \cdots$ are events with $\bigcap_{i=1}^{\infty} A_i = \emptyset$, then:
+> **Theorem 1 (Continuity of probability)**
+>
+> If the [events](#def-event) $A_1 \supseteq A_2 \supseteq \cdots$ have an empty [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection), $\bigcap_{i=1}^{\infty} A_i = \emptyset$, then their [probabilities](#def-probability) [converge to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) zero:
 >
 > $$\lim_{n \to \infty} \Pr(A_n) = 0$$
 
 > **NOTE:**
 >
-> *Proof*. For each $i$, let $B_i \stackrel{\text{def}}{=}A_i \setminus A_{i+1}$, the outcomes in $A_i$ but not in $A_{i+1}$. Each $B_i = A_i \cap (\Omega\setminus A_{i+1})$ is an event, by [closure properties of a](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#thm-sigma-algebra-closure) $\sigma$-algebra.
+> *Proof*. For each $i$, let $B_i \stackrel{\text{def}}{=}A_i \setminus A_{i+1}$, the [outcomes](#def-experiment-outcome) in $A_i$ but not in $A_{i+1}$. Each $B_i = A_i \cap (\Omega\setminus A_{i+1})$ is an [event](#def-event), by [closure properties of a](https://morrison-lab.github.io/mds/measures-sigma-algebras.html#thm-sigma-algebra-closure) $\sigma$-algebra.
 >
-> *The* $B_i$ are pairwise disjoint. For $i < j$, $B_j \subseteq A_j \subseteq A_{i+1}$, while $B_i$ has no outcomes in $A_{i+1}$, so $B_i \cap B_j = \emptyset$.
+> *The* $B_i$ are [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint). For $i < j$, $B_j \subseteq A_j \subseteq A_{i+1}$, while $B_i$ has no outcomes in $A_{i+1}$, so $B_i \cap B_j = \emptyset$.
 >
-> $A_n = \bigcup_{i=n}^{\infty} B_i$ for each $n$. For $i \ge n$, $B_i \subseteq A_i \subseteq A_n$, so the union is contained in $A_n$. Conversely, let $\omega\in A_n$. Since $\bigcap_{i} A_i = \emptyset$, $\omega$ is not in every $A_i$; since the $A_i$ are nested, the indices $i$ with $\omega\in A_i$ are $1, \ldots, m$ for some $m \ge n$. Then $\omega\in A_m$ and $\omega\notin A_{m+1}$, so $\omega\in B_m$.
+> $A_n = \bigcup_{i=n}^{\infty} B_i$ for each $n$. For $i \ge n$, $B_i \subseteq A_i \subseteq A_n$, so the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is contained in $A_n$. Conversely, let $\omega\in A_n$. Since $\bigcap_{i} A_i = \emptyset$, $\omega$ is not in every $A_i$; since the $A_i$ are nested, the [indices](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-index-set) $i$ with $\omega\in A_i$ are $1, \ldots, m$ for some $m \ge n$. Then $\omega\in A_m$ and $\omega\notin A_{m+1}$, so $\omega\in B_m$.
 >
-> $\Pr(A_1)$ is finite. The events $A_1$ and $\Omega\setminus A_1$ are disjoint with union $\Omega$, so [Corollary 1](#cor-probability-finitely-additive) applies to them:
+> $\Pr(A_1)$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). The events $A_1$ and $\Omega\setminus A_1$ are [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) with union $\Omega$, so [Corollary 1](#cor-probability-finitely-additive) applies to them:
 >
 > $$\begin{aligned}
 > \Pr(A_1)
@@ -287,7 +295,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > && \text{(definition of a probability measure)}
 > \end{aligned}$$
 >
-> *The limit.* For each $n$:
+> *The [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit).* For each $n$:
 >
 > $$\begin{aligned}
 > \Pr(A_n)
@@ -297,7 +305,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > && \text{(countable additivity; the } B_i \text{ are pairwise disjoint)}
 > \end{aligned}$$
 >
-> With $n = 1$, this says the series $\sum_{i=1}^{\infty} \Pr(B_i)$ has the finite total $\Pr(A_1)$. So, for $n \ge 2$:
+> With $n = 1$, this says the [series](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) $\sum_{i=1}^{\infty} \Pr(B_i)$ has the finite total $\Pr(A_1)$. So, for $n \ge 2$:
 >
 > $$\begin{aligned}
 > \Pr(A_n)
@@ -307,47 +315,51 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > && \text{(the case } n = 1 \text{)}
 > \end{aligned}$$
 >
-> As $n \to \infty$, the partial sums $\sum_{i=1}^{n-1} \Pr(B_i)$ converge to the total $\Pr(A_1)$, so $\Pr(A_n) \to \Pr(A_1) - \Pr(A_1) = 0$.
+> As $n \to \infty$, the [partial sums](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-partial-sum) $\sum_{i=1}^{n-1} \Pr(B_i)$ [converge](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) to the total $\Pr(A_1)$, so $\Pr(A_n) \to \Pr(A_1) - \Pr(A_1) = 0$.
 
 > **NOTE:**
 >
-> *Remark*. Requiring countable additivity, not just finite additivity, enables results such as [Theorem 1](#thm-continuity-probability), and it is what makes sums over countably infinite [partitions](#def-partition) valid.
+> *Remark*. Requiring [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity), not just [finite additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-finite-additivity), enables [results](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-result) such as [Theorem 1](#thm-continuity-probability), and it is what makes [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over [countably infinite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countably-infinite) [partitions](#def-partition) valid.
 
 > **NOTE:**
 >
-> **Theorem 2 (Kolmogorov axioms)** A function $\Pr$ that assigns a real number $\Pr(A)$ to each [event](#def-event) $A$ of a sample space $\Omega$ is a [probability measure](#def-probability) if and only if it satisfies:
+> **Theorem 2 (Kolmogorov axioms)** A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\Pr$ that assigns a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\Pr(A)$ to each [event](#def-event) $A$ of a [sample space](#def-sample-space) $\Omega$ is a [probability measure](#def-probability) [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) it satisfies:
 >
 > 1.  For any event $A$, $\Pr(A) \ge 0$.
-> 2.  The probability of the whole sample space is 1: $$\Pr(\Omega) = 1$$
+> 2.  The [probability](#def-probability) of the whole sample space is 1: $$\Pr(\Omega) = 1$$
 > 3.  $\Pr$ is [countably additive](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity): for any [mutually exclusive](#def-mutually-exclusive) events $A_1, A_2, \ldots$, $${\Pr\mathopen{}\left(\bigcup_{i=1}^{\infty} A_i\right)\mathclose{}} = \sum_{i=1}^{\infty} \Pr(A_i)$$
 
 > **NOTE:**
 >
-> *Proof*. Suppose $\Pr$ is a probability measure. It is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure), so its values lie in the [extended non-negative reals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-extended-nonneg-reals) $[0, \infty]$, which gives axiom 1, and it is countably additive, which is axiom 3. Axiom 2 is the condition $\Pr(\Omega) = 1$ in [Definition 12](#def-probability).
+> *Proof*. Suppose $\Pr$ is a [probability measure](#def-probability). It is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure), so its values lie in the [extended non-negative reals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-extended-nonneg-reals) $[0, \infty]$, which gives [axiom](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-axiom) 1, and it is [countably additive](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity), which is axiom 3. Axiom 2 is the [condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) $\Pr(\Omega) = 1$ in [Definition 12](#def-probability).
 >
-> Conversely, suppose $\Pr$ satisfies the three axioms. By axiom 1, $\Pr$ takes values in $[0, \infty]$, so axiom 3 says $\Pr$ is countably additive in the sense of the [definition of countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity). Then, by [countable additivity and the empty set](https://morrison-lab.github.io/mds/measures-additivity.html#lem-countable-additivity-empty), $\Pr(\emptyset)$ is 0 or $\infty$; $\Pr(\emptyset)$ is a real number, so $\Pr(\emptyset) = 0$. So $\Pr$ satisfies both conditions of the [definition of a measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) ($\Pr(\emptyset) = 0$ and countable additivity) and is a measure on the events of $\Omega$. With axiom 2, $\Pr$ is a probability measure ([Definition 12](#def-probability)).
+> Conversely, suppose $\Pr$ satisfies the three axioms. By axiom 1, $\Pr$ takes values in $[0, \infty]$, so axiom 3 says $\Pr$ is countably additive in the sense of the [definition of countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity). Then, by [countable additivity and the empty set](https://morrison-lab.github.io/mds/measures-additivity.html#lem-countable-additivity-empty), $\Pr(\emptyset)$ is 0 or $\infty$; $\Pr(\emptyset)$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), so $\Pr(\emptyset) = 0$. So $\Pr$ satisfies both conditions of the [definition of a measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) ($\Pr(\emptyset) = 0$ and countable additivity) and is a measure on the [events](#def-event) of $\Omega$. With axiom 2, $\Pr$ is a probability measure ([Definition 12](#def-probability)).
 
 > **NOTE:**
 >
-> *Remark*. Many sources define a probability measure by these three axioms instead; the theorem shows that the two definitions agree. The axioms are named for Kolmogorov, who introduced them in 1933 [\[10\]](#ref-wikipedia_probability_axioms). The axiom form does not list $\Pr(\emptyset) = 0$; the proof above derives it.
+> *Remark*. Many sources define a probability measure by these three axioms instead; the [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) shows that the two [definitions](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) agree. The axioms are named for Kolmogorov, who introduced them in 1933 [\[10\]](#ref-wikipedia_probability_axioms). The axiom form does not list $\Pr(\emptyset) = 0$; the [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) above derives it.
 
 > **NOTE:**
 >
-> **Theorem 3 (Probability of a subset’s intersection)** If $A$ and $B$ are events and $A\subseteq B$, then $\Pr(A \cap B) = \Pr(A)$.
+> **Theorem 3 (Probability of a subset’s intersection)**
+>
+> If $A$ and $B$ are [events](#def-event) and $A\subseteq B$, then the [probability](#def-probability) $\Pr(A \cap B)$ of their [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection) is the probability $\Pr(A)$ of $A$:
+>
+> $$\Pr(A \cap B) = \Pr(A) \tag{5}$$
 
 > **NOTE:**
 >
-> *Proof*. Since $A \subseteq B$, every outcome in $A$ is also in $B$, so $A \cap B = A$, and therefore $\Pr(A \cap B) = \Pr(A)$.
+> *Proof*. Since $A \subseteq B$, every [outcome](#def-experiment-outcome) in $A$ is also in $B$, so $A \cap B = A$, and therefore $\Pr(A \cap B) = \Pr(A)$.
 
 > **NOTE:**
 >
-> **Theorem 4 (An event and its complement sum to 1)** For any event $A$ and its [complement](#def-complement) $\neg A$:
+> **Theorem 4 (An event and its complement sum to 1)** For any [event](#def-event) $A$ and its [complement](#def-complement) $\neg A$:
 >
 > $$\Pr(A) + \Pr(\neg A) = 1$$
 
 > **NOTE:**
 >
-> *Proof*. By [Proposition 2](#prp-complement-partition), the [events](#def-event) $A$ and $\neg A$ are a [partition](#def-partition) of $\Omega$, so they are disjoint, and their [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is $\Omega$.
+> *Proof*. By [Proposition 2](#prp-complement-partition), the [events](#def-event) $A$ and $\neg A$ are a [partition](#def-partition) of $\Omega$, so they are [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets), and their [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is $\Omega$.
 >
 > $$\begin{aligned}
 > \Pr(A) + \Pr(\neg A)
@@ -361,7 +373,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 
 > **NOTE:**
 >
-> **Corollary 2 (Complement rule)** For any event $A$:
+> **Corollary 2 (Complement rule)** For any [event](#def-event) $A$:
 >
 > $$\Pr(\neg A) = 1 - \Pr(A)$$
 
@@ -371,7 +383,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 
 > **NOTE:**
 >
-> **Corollary 3 (Complement rule in probability (**$\pi$) notation) If the probability of an event $A$ is $\Pr(A)=\pi$, then the probability that $A$ does not occur is:
+> **Corollary 3 (Complement rule in probability (**$\pi$) notation) If the [probability](#def-probability) of an [event](#def-event) $A$ is $\Pr(A)=\pi$, then the probability that $A$ does not [occur](#def-occurs) is:
 >
 > $$\Pr(\neg A)= 1 - \pi$$
 
@@ -386,26 +398,26 @@ Last modified: 2026-12-31 16:31:26 (PST)
 
 > **NOTE:**
 >
-> **Example 18 (Probability of not rolling a six)** For a fair die, the event “the roll is a six” has probability $\pi= 1/6$, so by [Corollary 3](#cor-p-neg) the probability of not rolling a six is $1 - 1/6 = 5/6$.
+> **Example 18 (Probability of not rolling a six)** For a fair die, the [event](#def-event) “the roll is a six” has [probability](#def-probability) $\pi= 1/6$, so by [Corollary 3](#cor-p-neg) the probability of not rolling a six is $1 - 1/6 = 5/6$.
 
 > **NOTE:**
 >
-> **Definition 13 (Choosing at random)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. To **choose an element of** $S$ at random is to run a [random experiment](#def-random-experiment) whose [sample space](#def-sample-space) is $S$ and whose [probability measure](#def-probability) is the [uniform distribution](random-variables.llms.md#def-uniform-set) on $S$:
+> **Definition 13 (Choosing at random)** Let $S$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) with a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. To **choose an [element](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of** $S$ at random is to run a [random experiment](#def-random-experiment) whose [sample space](#def-sample-space) is $S$ and whose [probability measure](#def-probability) is the [uniform distribution](random-variables.llms.md#def-uniform-set) on $S$:
 >
 > $${\Pr\mathopen{}\left(\text{the chosen element is in } A\right)\mathclose{}} = \frac{\mu(A)}{\mu(S)}, \quad A \subseteq S.
-> \tag{5}$$
+> \tag{6}$$
 
 > **NOTE:**
 >
-> **Example 19 (Choosing at random from a finite set and from an interval)** For a finite set $S$, let $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure). Then $\Pr(A) = \mathopen{}\left|A\right|\mathclose{} / \mathopen{}\left|S\right|\mathclose{}$, so every element of $S$ has the same probability $1/\mathopen{}\left|S\right|\mathclose{}$.
+> **Example 19 (Choosing at random from a finite set and from an interval)** For a [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) $S$, let $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure). Then $\Pr(A) = \mathopen{}\left|A\right|\mathclose{} / \mathopen{}\left|S\right|\mathclose{}$, so every [element](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of $S$ has the same [probability](#def-probability) $1/\mathopen{}\left|S\right|\mathclose{}$.
 >
-> For the interval $S = [0, 1]$, let $\mu(A)$ be the length of $A$. Then $\Pr(A)$ is the length of $A$, so the probability that the chosen number lies in $[0.2, 0.5]$ is $0.3$. The chosen number has the $\text{Uniform}(0, 1)$ distribution.
+> For the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $S = [0, 1]$, let $\mu(A)$ be the length of $A$. Then $\Pr(A)$ is the length of $A$, so the probability that the chosen number lies in $[0.2, 0.5]$ is $0.3$. The chosen number has the $\text{Uniform}(0, 1)$ distribution.
 >
-> The integers have infinite counting measure, so they have no choice at random in this sense.
+> The [integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) have infinite counting measure, so they have no choice [at random](#def-random-choice) in this sense.
 
 > **NOTE:**
 >
-> **Example 20 (Choosing a car at random from the Auto data)** The Auto data of [Example 7](#exm-random-experiment) have 392 car models. Let $S$ be the set of car models in the data. Choosing a car at random from $S$ ([Definition 13](#def-random-choice)), with the counting measure, gives each car probability $1/\mathopen{}\left|S\right|\mathclose{}$, so the probability that the car has four cylinders is the fraction of cars with four cylinders:
+> **Example 20 (Choosing a car at random from the Auto data)** The Auto data of [Example 7](#exm-random-experiment) have 392 car models. Let $S$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of car models in the data. Choosing a car [at random](#def-random-choice) from $S$ ([Definition 13](#def-random-choice)), with the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure), gives each car [probability](#def-probability) $1/\mathopen{}\left|S\right|\mathclose{}$, so the probability that the car has four cylinders is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of cars with four cylinders:
 >
 > ``` downlit
 > # read the local copy of the Auto data (one row per car model):
@@ -590,7 +602,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 >
 > Let $A$ and $B$ be [events](#def-event), where $B$ has a positive [probability](#def-probability). The **conditional probability** of $A$ given $B$, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}$, is the probability of the [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection) of $A$ and $B$ divided by the probability of $B$ [\[13\]](#ref-wiktionary_conditional_probability), [\[14\]](#ref-wikipedia_conditional_probability):
 >
-> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \stackrel{\text{def}}{=}\frac{\Pr(A \cap B)}{\Pr(B)} \tag{6}$$
+> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \stackrel{\text{def}}{=}\frac{\Pr(A \cap B)}{\Pr(B)} \tag{7}$$
 
 > **NOTE:**
 >
@@ -611,7 +623,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > &= \frac{1}{3}
 > && \text{(simplify)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{8}$$
 >
 > [Figure 2](#fig-conditional-prob-die) shows the [probability](#def-probability) of each number, for any roll and given an even roll.
 >
@@ -655,7 +667,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 >
 > Let $A$ and $B$ be [events](#def-event), where $B$ has a positive [probability](#def-probability). The probability of their [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection) is the [conditional probability](#def-conditional-prob) of $A$ given $B$, times the probability of $B$:
 >
-> $$\Pr(A \cap B) = {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \cdot\Pr(B) \tag{8}$$
+> $$\Pr(A \cap B) = {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \cdot\Pr(B) \tag{9}$$
 >
 > This law is also called the probability chain rule and the general product rule.
 
@@ -667,7 +679,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} &= \frac{\Pr(A \cap B)}{\Pr(B)} && \text{(definition of conditional probability)}
 > \\ \Pr(A \cap B) &= {{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \cdot\Pr(B) && \text{(multiply both sides by } \Pr(B) \text{)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{10}$$
 
 > **NOTE:**
 >
@@ -675,7 +687,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 >
 > Suppose 30% of adults exercise regularly, and 60% of the adults who exercise regularly have low blood pressure. Choose an adult [at random](#def-random-choice). Let $E$ be the [event](#def-event) that this adult exercises regularly, and let $L$ be the event that this adult has low blood pressure. The two given [probabilities](#def-probability) are:
 >
-> $$\Pr(E) = 0.30, \qquad {{\Pr\mathopen{}\left(L \mid E\right)\mathclose{}}} = 0.60 \tag{10}$$
+> $$\Pr(E) = 0.30, \qquad {{\Pr\mathopen{}\left(L \mid E\right)\mathclose{}}} = 0.60 \tag{11}$$
 >
 > [The probability of an intersection is a conditional probability times a probability](#thm-law-conditional-prob), so the probability that this adult both exercises regularly and has low blood pressure is:
 >
@@ -687,7 +699,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > &= 0.18
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{12}$$
 >
 > [Figure 3](#fig-law-conditional-prob) draws this product as an area.
 >
@@ -740,7 +752,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 >
 > $$\Pr(A_1 \cap \dots \cap A_n)
 > = \Pr(A_1) \prod_{i=2}^{n} {{\Pr\mathopen{}\left(A_i \mid A_1 \cap \dots \cap A_{i-1}\right)\mathclose{}}}
-> \tag{12}$$
+> \tag{13}$$
 
 > **NOTE:**
 >
@@ -753,7 +765,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > \\ &= {{\Pr\mathopen{}\left(A_n \mid B\right)\mathclose{}}} \cdot\Pr(B)
 > && \text{(law of conditional probability)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{14}$$
 >
 > Each [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A_1 \cap \dots \cap A_{i-1}$ with $i \le n - 1$ contains $B$, so its [probability](#def-probability) is at least $\Pr(B) > 0$, and the statement for $n - 1$ events expands $\Pr(B)$.
 
@@ -774,7 +786,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > \\ &\approx 0.0129
 > && \text{(divide)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
@@ -798,7 +810,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 >
 > Let $A$ be an [event](#def-event), and let $B_1, B_2, \ldots$ be a [partition of](#def-partition) the [sample space](#def-sample-space), with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) or infinitely many parts, whose events each have a positive [probability](#def-probability). The probability of $A$ is the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of its [conditional probabilities](#def-conditional-prob) given the parts, each times the probability of its part:
 >
-> $$\Pr(A) = \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) \tag{15}$$
+> $$\Pr(A) = \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) \tag{16}$$
 
 > **NOTE:**
 >
@@ -809,7 +821,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > &= \sum_{i} \Pr(A \cap B_i) && \text{(law of total probability)}
 > \\&= \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) && \text{(law of conditional probability)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -817,7 +829,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 >
 > Let $A$ and $B$ be [events](#def-event) that both have a positive [probability](#def-probability). The [conditional probability](#def-conditional-prob) of $A$ given $B$ is the conditional probability of $B$ given $A$, times the probability of $A$, divided by the probability of $B$ [\[17\]](#ref-wikipedia_bayes_theorem):
 >
-> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{17}$$
+> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{18}$$
 
 > **NOTE:**
 >
@@ -832,7 +844,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > &= \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)}
 > && \text{(law of conditional probability)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{19}$$
 
 > **NOTE:**
 >
@@ -842,7 +854,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 >
 > Choose a person [at random](#def-random-choice). Let $D$ be the [event](#def-event) that the person has the disease, let ${+}$ be the event that the test is positive, and let ${-}= \neg {+}$ be the event that the test is negative. The given [probabilities](#def-probability) are:
 >
-> $${{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({-} \mid\neg D\right)\mathclose{}}} = 0.99, \qquad \Pr(D) = 0.07 \tag{19}$$
+> $${{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({-} \mid\neg D\right)\mathclose{}}} = 0.99, \qquad \Pr(D) = 0.07 \tag{20}$$
 >
 > Every test is either positive or negative, so the [conditional probabilities](#def-conditional-prob) of ${+}$ and ${-}$ given $\neg D$ add to 1. The conditional probability of a positive test given no disease is therefore:
 >
@@ -855,7 +867,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > &= 0.01
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{21}$$
 >
 > [Theorem 8](#thm-total-prob-conditional) gives the probability of a positive test, because $D$ and $\neg D$ are a [partition of](#def-partition) the [sample space](#def-sample-space):
 >
@@ -870,7 +882,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > &= 0.0786
 > && \text{(add)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{22}$$
 >
 > [Theorem 9](#thm-bayes) then gives the conditional probability of the disease given a positive test:
 >
@@ -885,7 +897,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > &\approx 0.88
 > && \text{(divide)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{23}$$
 >
 > The test is right for 99% of the people in each group, but only about 88% of the people who test positive have the disease, because few people have it. [Figure 4](#fig-exm-bayes) shows the same numbers as counts.
 >
@@ -928,7 +940,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 >
 > Let $A$ and $B$ be [events](#def-event), where $B$ is evidence about whether $A$ [occurs](#def-occurs). The **prior probability** of $A$, or **prior**, is the [probability](#def-probability) of $A$ before the evidence is taken into account [\[18\]](#ref-wiktionary_prior_probability), [\[19\]](#ref-wikipedia_prior_probability):
 >
-> $$\text{prior probability of } A \stackrel{\text{def}}{=}\Pr(A) \tag{23}$$
+> $$\text{prior probability of } A \stackrel{\text{def}}{=}\Pr(A) \tag{24}$$
 
 > **NOTE:**
 >
@@ -936,7 +948,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 >
 > Let $A$ and $B$ be [events](#def-event), where $B$ is evidence about whether $A$ [occurs](#def-occurs) and has a positive [probability](#def-probability). The **posterior probability** of $A$, or **posterior**, is the [conditional probability](#def-conditional-prob) of $A$ given the evidence [\[20\]](#ref-wiktionary_posterior_probability), [\[21\]](#ref-wikipedia_posterior_probability):
 >
-> $$\text{posterior probability of } A \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \tag{24}$$
+> $$\text{posterior probability of } A \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \tag{25}$$
 
 > **NOTE:**
 >
@@ -955,7 +967,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > &\approx 0.0008
 > && \text{(divide)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{26}$$
 >
 > A positive test raises the [probability](#def-probability) of the disease from 7% to about 88%, and a negative test reduces it to less than 0.1%. [Figure 5](#fig-prior-posterior) compares the three probabilities.
 >
@@ -1021,11 +1033,11 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > &= {{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)
 > && \text{(definition, times } \Pr(A) \text{)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{27}$$
 >
 > Dividing both sides by $\Pr(B)$ gives [Bayes’ theorem](#thm-bayes):
 >
-> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{27}$$
+> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{28}$$
 >
 > The two [conditional probabilities](#def-conditional-prob) exist because $\Pr(A)$ and $\Pr(B)$ are positive, and the solution uses no other assumption.
 >
@@ -1036,13 +1048,13 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > - $\Pr(A)$ is the [prior probability](#def-prior-probability) of $A$.
 > - $\Pr(B)$ is the [probability](#def-probability) of the evidence.
 >
-> [Equation 27](#eq-bayes) also shows how the [posterior](#def-posterior-probability) changes when one factor changes and the others stay fixed. A larger [prior](#def-prior-probability) or a larger likelihood raises the posterior, and a larger probability of the evidence reduces it.
+> [Equation 28](#eq-bayes) also shows how the [posterior](#def-posterior-probability) changes when one factor changes and the others stay fixed. A larger [prior](#def-prior-probability) or a larger likelihood raises the posterior, and a larger probability of the evidence reduces it.
 
 > **NOTE:**
 >
 > **Exercise 2 (A test that is right 99% of the time)** A screening test for a disease is positive for $99\%$ of people who have it and negative for $99\%$ of people who do not. One person in a thousand has the disease.
 >
-> A randomly screened person tests positive. What is the probability that they have the disease? Guess first, then compute it with [Equation 27](#eq-bayes).
+> A randomly screened person tests positive. What is the probability that they have the disease? Guess first, then compute it with [Equation 28](#eq-bayes).
 
 > **NOTE:**
 >
@@ -1050,9 +1062,9 @@ Last modified: 2026-12-31 16:31:26 (PST)
 >
 > Let $S$ be the [event](#def-event) that the person has the disease, and let ${+}$ be the event that the test is positive. The three given numbers are:
 >
-> $${{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{28}$$
+> $${{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{29}$$
 >
-> [Equation 27](#eq-bayes) needs the [probability](#def-probability) $\Pr({+})$ of a positive test. [Theorem 8](#thm-total-prob-conditional) gives it, with one part for the people who have the disease and one for the people who do not:
+> [Equation 28](#eq-bayes) needs the [probability](#def-probability) $\Pr({+})$ of a positive test. [Theorem 8](#thm-total-prob-conditional) gives it, with one part for the people who have the disease and one for the people who do not:
 >
 > $$\begin{aligned}
 > &\Pr({+})
@@ -1065,7 +1077,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > &= 0.01098
 > && \text{(add)}
 > \end{aligned}
-> \tag{29}$$
+> \tag{30}$$
 >
 > The [conditional probability](#def-conditional-prob) of the disease given a positive test is then:
 >
@@ -1078,7 +1090,7 @@ Last modified: 2026-12-31 16:31:26 (PST)
 > &\approx 0.0902
 > && \text{(divide)}
 > \end{aligned}
-> \tag{30}$$
+> \tag{31}$$
 >
 > About **9%**, not the 99% most people guess.
 >
