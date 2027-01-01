@@ -9,7 +9,7 @@ and $\cdf'$ (given any nonnegative values at the finitely many exceptional point
 is a [density](#def-pdf) of $X$:
 
 $$
-\Prf{X \in \sb{a, b}} = \int_a^b \cdf'(x)\,dx \quad \text{for all } a \le b
+\Prf{X \in \sb{a, b}} = \int_a^b \cdf'(x)\,\diffl x \quad \text{for all } a \le b
 $$ {#eq-cdf-derivative-density}
 
 :::
@@ -45,11 +45,11 @@ $$
 &= \Pr(a < X \le b)
 && \text{(} \Pr(X = a) = 0 \text{)} \\
 &= \cdff{b} - \cdff{a}
-&& \text{(additivity, and the definition of the CDF)} \\
-&= \int_a^b \cdf'(x)\,dx
+&& \text{(additivity, definition of the CDF)} \\
+&= \int_a^b \cdf'(x)\,\diffl x
 && \text{(fundamental theorem of calculus)}
 \ea
-$$
+$$ {#eq-cdf-derivative-density-interval}
 
 The last equality applies the fundamental [theorem](@mcs:def-theorem) of calculus
 on each piece of $[a, b]$ between exceptional points,
@@ -71,9 +71,9 @@ $$
 &\cdff{t_j} - \cdff{t_{j - 1}} \\
 &= \lim_{\change \downarrow 0} \sb{\cdff{t_j - \change} - \cdff{t_{j - 1} + \change}}
 && \text{(continuity of } \cdf \text{)} \\
-&= \lim_{\change \downarrow 0} \int_{t_{j - 1} + \change}^{t_j - \change} \cdf'(x)\,dx
+&= \lim_{\change \downarrow 0} \int_{t_{j - 1} + \change}^{t_j - \change} \cdf'(x)\,\diffl x
 && \text{(fundamental theorem of calculus)} \\
-&= \int_{t_{j - 1}}^{t_j} \cdf'(x)\,dx
+&= \int_{t_{j - 1}}^{t_j} \cdf'(x)\,\diffl x
 && \text{(monotone convergence, since } \cdf' \ge 0 \text{)}
 \ea
 $$ {#eq-cdf-derivative-density-piece}
@@ -88,9 +88,9 @@ $$
 \cdff{b} - \cdff{a}
 &= \sumto{j}{m} \sb{\cdff{t_j} - \cdff{t_{j - 1}}}
 && \text{(the sum telescopes)} \\
-&= \sumto{j}{m} \int_{t_{j - 1}}^{t_j} \cdf'(x)\,dx
+&= \sumto{j}{m} \int_{t_{j - 1}}^{t_j} \cdf'(x)\,\diffl x
 && \text{(the result for each piece)} \\
-&= \int_a^b \cdf'(x)\,dx
+&= \int_a^b \cdf'(x)\,\diffl x
 && \text{(additivity over intervals)}
 \ea
 $$ {#eq-cdf-derivative-density-sum}

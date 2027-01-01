@@ -25,7 +25,7 @@ $$
 \end{cases}
 $$ {#eq-exm-cdf-corner-density}
 
-As a check, $\int_0^1 2t\,dt = 1$.
+As a check, $\int_0^1 2t\,\diffl t = 1$.
 
 @fig-exm-cdf-corner shows both [functions](@mcs:def-function).
 

@@ -11,7 +11,7 @@ $$\surv(t) = 1 - \cdff{t}$$ {#eq-survival-one-minus-cdf}
 If $T$ is a [continuous random variable](#def-continuous-rv) with [density](#def-pdf) $\pdf$,
 then the survival function is also the [integral](@mds:def-integral) of the density above $t$:
 
-$$\surv(t) = \int_{u=t}^{\infty} \pdf(u)\,du$$ {#eq-survival-density-integral}
+$$\surv(t) = \int_{u=t}^{\infty} \pdf(u)\,\diffl u$$ {#eq-survival-density-integral}
 
 :::
 
@@ -39,9 +39,9 @@ so:
 $$
 \ba
 1 - \cdff{t}
-&= \int_{u=-\infty}^{\infty} \pdf(u)\,du - \int_{u=-\infty}^{t} \pdf(u)\,du
+&= \int_{u=-\infty}^{\infty} \pdf(u)\,\diffl u - \int_{u=-\infty}^{t} \pdf(u)\,\diffl u
 && \text{(integrals of } \pdf \text{)} \\
-&= \int_{u=t}^{\infty} \pdf(u)\,du
+&= \int_{u=t}^{\infty} \pdf(u)\,\diffl u
 && \text{(split at } t \text{ and cancel)}
 \ea
 $$ {#eq-prf-survival-density-integral}

@@ -4,7 +4,7 @@
 
 The [density](#def-pdf) $\pdf$ of a [continuous random variable](#def-continuous-rv) $X$ has [integral](@mds:def-integral) 1 from $-\infty$ to $\infty$:
 
-$$\int_{-\infty}^{\infty} \pdf(x)\, dx = 1$$ {#eq-density-sums-to-one}
+$$\int_{-\infty}^{\infty} \pdf(x)\, \diffl x = 1$$ {#eq-density-sums-to-one}
 
 :::
 
@@ -12,8 +12,8 @@ $$\int_{-\infty}^{\infty} \pdf(x)\, dx = 1$$ {#eq-density-sums-to-one}
 
 $$
 \ba
-\int_{-\infty}^{\infty} \pdf(x)\, dx
-&= \lim_{b \to \infty} \int_{-\infty}^{b} \pdf(x)\, dx
+\int_{-\infty}^{\infty} \pdf(x)\, \diffl x
+&= \lim_{b \to \infty} \int_{-\infty}^{b} \pdf(x)\, \diffl x
 && \text{(definition of an improper integral)} \\
 &= \lim_{b \to \infty} \cdff{b}
 && \text{(the CDF is the integral of the density)} \\

@@ -6,7 +6,7 @@ $$
 \surv(t)
 \xleftarrow[]{\expf{-\cuhaz(t)}}
 \cuhaz(t)
-\xleftarrow[]{\int_{u=0}^t \haz(u)\,du}
+\xleftarrow[]{\int_{u=0}^t \haz(u)\,\diffl u}
 \haz(t)
 \xleftarrow[]{\expf{\loghaz(t)}}
 \loghaz(t)
@@ -14,7 +14,7 @@ $$ {#eq-survival-conversions-left}
 
 $$
 \pdf(t)
-\xrightarrow[\int_{u=t}^\infty \pdf(u)\,du]{\pdf(t)/\haz(t)}
+\xrightarrow[\int_{u=t}^\infty \pdf(u)\,\diffl u]{\pdf(t)/\haz(t)}
 \surv(t)
 \xrightarrow[-\logf{\surv(t)}]{}
 \cuhaz(t)

@@ -12,6 +12,6 @@ is a [function](@mcs:def-function) $\pdf$ that satisfies
 - $\pdf(x) \ge 0$ [for every](@mcs:def-universal-quantifier) $x$.
 - The [integral](@mds:def-integral) of $\pdf$ over any [interval](@mcs:def-interval)
   is the [probability](probability-basics.qmd#def-probability) that $X$ falls in that interval: <!-- check-prose-symbols: allow: the display below gives the probability its symbol -->
-  $$\Prf{X \in \sb{a, b}} = \int_a^b \pdf(x)\,dx \quad \text{for all } a \le b$$ {#eq-pdf-interval-probability}
+  $$\Prf{X \in \sb{a, b}} = \int_a^b \pdf(x)\,\diffl x \quad \text{for all } a \le b$$ {#eq-pdf-interval-probability}
 
 :::

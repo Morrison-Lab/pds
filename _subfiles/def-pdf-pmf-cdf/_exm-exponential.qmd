@@ -8,7 +8,7 @@ The [probability](#def-probability) that $T$ falls in $\sb{0, 1}$ is:
 $$
 \ba
 \Prf{T \in \sb{0, 1}}
-&= \int_0^1 \rate \ef{-\rate t}\,dt
+&= \int_0^1 \rate \ef{-\rate t}\,\diffl t
 && \text{(definition of a density)} \\
 &= \sb{-\ef{-\rate t}}_{t=0}^{1}
 && \text{(antiderivative of } \rate \ef{-\rate t} \text{)} \\

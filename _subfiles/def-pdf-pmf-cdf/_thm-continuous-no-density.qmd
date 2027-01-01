@@ -13,7 +13,7 @@ $$
 &\text{for every } x \in \reals:
 && \Prf{X = x} = 0 \\
 &\text{for every } \pdf \ge 0 \text{, there are } a \le b \text{ with:}
-&& \Prf{X \in \sb{a, b}} \ne \int_a^b \pdf(x)\,dx
+&& \Prf{X \in \sb{a, b}} \ne \int_a^b \pdf(x)\,\diffl x
 \ea
 $$ {#eq-continuous-no-density}
 

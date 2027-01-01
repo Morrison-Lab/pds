@@ -14,7 +14,7 @@ $$
 &\Prf{X \in [1, 1 + \change)} \\
 &\quad = \Prf{X \in \sb{1, 1 + \change}}
 && \text{(} \Pr(X = 1 + \change) = 0 \text{)} \\
-&\quad = \int_1^{1 + \change} \pdf(x)\,dx
+&\quad = \int_1^{1 + \change} \pdf(x)\,\diffl x
 && \text{(definition of the density)} \\
 &\quad = 0
 && \text{(} \pdf = 0 \text{ on } (1, 1 + \change] \text{)}

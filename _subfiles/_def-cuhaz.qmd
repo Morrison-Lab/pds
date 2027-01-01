@@ -1,15 +1,16 @@
 :::{#def-cuhaz}
 #### Cumulative hazard function
+<!-- check-literal-math-letters: ignore-file: T is a time to an event, t is the time at which the function is evaluated, u is a variable of integration, and Lambda is a symbol that sources use -->
 
 The **cumulative hazard function** of a [continuous random variable](#def-continuous-rv) $T$,
-<!-- check-literal-math-letters: allow: this sentence names the symbols that sources use -->
 often [denoted](@mcs:def-denotes) $\cuhaz(t)$ or $\Lambda(t)$,
 is the [integral](@mds:def-riemann-integral)
 of its [hazard function](#def-hazard) up to
-<!-- check-literal-math-letters: allow: t is the time at which the function is evaluated -->
 $t$
 [@wikipedia_failure_rate; @wiktionary_cumulative]:
 
-$$\cuhaz(t) \eqdef \int_{u=-\infty}^{t} \haz(u)\,du$$
+$$
+\cuhaz(t) \eqdef \int_{u=-\infty}^{t} \haz(u)\,\diffl u
+$$ {#eq-cuhaz}
 
 :::

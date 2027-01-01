@@ -5,7 +5,7 @@
 If $g$ is a [kernel of a density](#def-kernel) $\pdf$,
 then its [normalizing constant](#def-normalizing-constant) $c$ is the [reciprocal](@mcs:def-reciprocal) of the [integral](@mds:def-integral) of $g$:
 
-$$c = \frac{1}{\int_{-\infty}^{\infty} g(x)\,dx}$$ {#eq-normalizing-constant-formula}
+$$c = \frac{1}{\int_{-\infty}^{\infty} g(x)\,\diffl x}$$ {#eq-normalizing-constant-formula}
 
 :::
 
@@ -19,15 +19,15 @@ So:
 $$
 \ba
 1
-&= \int_{-\infty}^{\infty} \pdf(x)\,dx
+&= \int_{-\infty}^{\infty} \pdf(x)\,\diffl x
 && \text{(a density integrates to 1)} \\
-&= \int_{-\infty}^{\infty} c\, g(x)\,dx
+&= \int_{-\infty}^{\infty} c\, g(x)\,\diffl x
 && \text{(@def-normalizing-constant)} \\
-&= c \int_{-\infty}^{\infty} g(x)\,dx
+&= c \int_{-\infty}^{\infty} g(x)\,\diffl x
 && \text{(constant factor out of the integral)}
 \ea
 $$ {#eq-prf-normalizing-constant-formula}
 
-Dividing by $\int_{-\infty}^{\infty} g(x)\,dx$ gives @eq-normalizing-constant-formula.
+Dividing by $\int_{-\infty}^{\infty} g(x)\,\diffl x$ gives @eq-normalizing-constant-formula.
 
 :::

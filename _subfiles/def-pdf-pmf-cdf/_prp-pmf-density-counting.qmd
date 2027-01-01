@@ -8,7 +8,7 @@ then $\pdf_X$ is a [density with respect to](#def-density-measure) $\measure$
 of the [distribution](#def-distribution) of $X$.
 [For every](@mcs:def-universal-quantifier) [subset](@mcs:def-subset) $A \subseteq \rangef{X}$:
 
-$$\Pr(X \in A) = \int_A \pdf_X(x)\,d\measure(x)$$ {#eq-pmf-density-counting}
+$$\Pr(X \in A) = \int_A \pdf_X(x)\,\diffl\measure(x)$$ {#eq-pmf-density-counting}
 
 :::
 
@@ -30,7 +30,7 @@ $$
 && \text{(countable additivity)} \\
 &= \sum_{x \in A} \pdf_X(x)
 && \text{(definition of the PMF)} \\
-&= \int_A \pdf_X(x)\,d\measure(x)
+&= \int_A \pdf_X(x)\,\diffl\measure(x)
 && \text{(counting measure: a sum)}
 \ea
 $$ {#eq-prf-pmf-density-counting}

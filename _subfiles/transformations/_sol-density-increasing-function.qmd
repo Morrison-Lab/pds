@@ -15,9 +15,9 @@ $$
 && \text{(} h \text{ is increasing)} \\
 &= \cdff{h(d)} - \cdff{h(c)}
 && \text{(additivity)} \\
-&= \int_c^d \deriv{y} \cdff{h(y)} \, dy
+&= \int_c^d \deriv{y} \cdff{h(y)} \, \diffl y
 && \text{(fundamental theorem of calculus)} \\
-&= \int_c^d \pdf(h(y)) \, h'(y) \, dy
+&= \int_c^d \pdf(h(y)) \, h'(y) \, \diffl y
 && \text{(chain rule)}
 \ea
 $$ {#eq-density-increasing-function-steps}

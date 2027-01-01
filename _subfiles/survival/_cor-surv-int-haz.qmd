@@ -51,7 +51,7 @@ Therefore:
 $$
 \ba
 \cuhaz(t)
-&\eqdef \int_{u=-\infty}^{t} \haz(u)\,du
+&\eqdef \int_{u=-\infty}^{t} \haz(u)\,\diffl u
 && \text{(definition of the cumulative hazard)} \\
 &= \sb{-\logf{\surv(u)}}_{u=-\infty}^{t}
 && \text{(} -\log \surv \text{ is an antiderivative of } \haz \text{)} \\

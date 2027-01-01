@@ -22,13 +22,13 @@ Then change its variables one at a time:
 $$
 \ba
 \gammafn(\shape) \, \gammafn(\shapeb)
-&= \int_0^\infty x^{\shape - 1} \ef{-x} \, dx \cd \int_0^\infty y^{\shapeb - 1} \ef{-y} \, dy
+&= \int_0^\infty x^{\shape - 1} \ef{-x} \, \diffl x \cd \int_0^\infty y^{\shapeb - 1} \ef{-y} \, \diffl y
 && \text{(definition of } \gammafn \text{)} \\
-&= \int_0^\infty \int_0^\infty x^{\shape - 1} y^{\shapeb - 1} \ef{-(x + y)} \, dy \, dx
+&= \int_0^\infty \int_0^\infty x^{\shape - 1} y^{\shapeb - 1} \ef{-(x + y)} \, \diffl y \, \diffl x
 && \text{(move one factor inside)} \\
-&= \int_0^\infty \int_x^\infty x^{\shape - 1} (s - x)^{\shapeb - 1} \ef{-s} \, ds \, dx
+&= \int_0^\infty \int_x^\infty x^{\shape - 1} (s - x)^{\shapeb - 1} \ef{-s} \, \diffl s \, \diffl x
 && \text{(} s = x + y \text{, for each } x \text{)} \\
-&= \int_0^\infty \ef{-s} \int_0^s x^{\shape - 1} (s - x)^{\shapeb - 1} \, dx \, ds
+&= \int_0^\infty \ef{-s} \int_0^s x^{\shape - 1} (s - x)^{\shapeb - 1} \, \diffl x \, \diffl s
 && \text{(change the order)}
 \ea
 $$ {#eq-beta-function-gamma-order}
@@ -39,14 +39,14 @@ In both orders, $x$ runs over $(0, s)$ for each positive $s$.
 
 For each $s > 0$,
 put $x = s t$ in the inner [integral](@mds:def-integral).
-Then $dx = s \, dt$:
+Then $\diffl x = s \, \diffl t$:
 
 $$
 \ba
-&\int_0^s x^{\shape - 1} (s - x)^{\shapeb - 1} \, dx \\
-&= \int_0^1 (s t)^{\shape - 1} (s - s t)^{\shapeb - 1} s \, dt
+&\int_0^s x^{\shape - 1} (s - x)^{\shapeb - 1} \, \diffl x \\
+&= \int_0^1 (s t)^{\shape - 1} (s - s t)^{\shapeb - 1} s \, \diffl t
 && \text{(} x = s t \text{)} \\
-&= s^{\shape + \shapeb - 1} \int_0^1 t^{\shape - 1} (1 - t)^{\shapeb - 1} \, dt
+&= s^{\shape + \shapeb - 1} \int_0^1 t^{\shape - 1} (1 - t)^{\shapeb - 1} \, \diffl t
 && \text{(collect the powers of } s \text{)} \\
 &= s^{\shape + \shapeb - 1} \, B(\shape, \shapeb)
 && \text{(@eq-def-beta-function)}
@@ -58,9 +58,9 @@ Put this value back in the last line of @eq-beta-function-gamma-order:
 $$
 \ba
 \gammafn(\shape) \, \gammafn(\shapeb)
-&= \int_0^\infty \ef{-s} s^{\shape + \shapeb - 1} \, B(\shape, \shapeb) \, ds
+&= \int_0^\infty \ef{-s} s^{\shape + \shapeb - 1} \, B(\shape, \shapeb) \, \diffl s
 && \text{(@eq-beta-function-gamma-inner)} \\
-&= B(\shape, \shapeb) \int_0^\infty s^{\shape + \shapeb - 1} \ef{-s} \, ds
+&= B(\shape, \shapeb) \int_0^\infty s^{\shape + \shapeb - 1} \ef{-s} \, \diffl s
 && \text{(constant factor)} \\
 &= B(\shape, \shapeb) \, \gammafn(\shape + \shapeb)
 && \text{(definition of } \gammafn \text{)}

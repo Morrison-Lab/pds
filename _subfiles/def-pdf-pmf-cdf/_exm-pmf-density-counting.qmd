@@ -12,7 +12,7 @@ For $A = \set{1, 2}$:
 $$
 \ba
 \Pr(X \in \set{1, 2})
-&= \int_{\set{1, 2}} \pdf_X(x)\,d\measure(x)
+&= \int_{\set{1, 2}} \pdf_X(x)\,\diffl\measure(x)
 && \text{(the PMF is a density)} \\
 &= \pdf_X(1) + \pdf_X(2)
 && \text{(counting measure: a sum)} \\
