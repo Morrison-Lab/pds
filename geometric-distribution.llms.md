@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 06:06:52 (PST)
+Last modified: 2027-01-01 06:34:53 (PST)
 
 # 1 Counting trials until a success
 
@@ -240,12 +240,104 @@ Last modified: 2027-01-01 06:06:52 (PST)
 
 > **NOTE:**
 >
+> **Definition 2 (Memoryless distribution of a number of trials)**
+>
+> Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) whose values are [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer), such as a number of trials, with ${\Pr\mathopen{}\left(X > v\right)\mathclose{}} > 0$ [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $v \in {\mathbb{Z}_{\geq 0}}$. The [distribution](random-variables.llms.md#def-distribution) of $X$ is **memoryless** if, [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $v, w \in {\mathbb{Z}_{\geq 0}}$, the [conditional probability](probability-basics.llms.md#def-conditional-prob) that $X > v + w$, given that $X > v$, equals the [probability](probability-basics.llms.md#def-probability) ${\Pr\mathopen{}\left(X > w\right)\mathclose{}}$ [\[5\]](#ref-wikipedia_memorylessness), [\[6\]](#ref-wiktionary_memoryless):
+>
+> $${{\Pr\mathopen{}\left(X > v + w \mid X > v\right)\mathclose{}}} = {\Pr\mathopen{}\left(X > w\right)\mathclose{}} \quad \text{for all } v, w \in {\mathbb{Z}_{\geq 0}}
+> \tag{14}$$
+
+> **NOTE:**
+>
+> **Example 5 (Ten rolls without a six do not change the chances for the next rolls)**
+>
+> Roll a fair die again and again, with each roll [independent](independence.llms.md#def-indpt) of the others, and let $X$ be the number of the roll that first shows a six. [Theorem 1](#thm-geometric-first-success) shows that $X$ has the [geometric distribution](#def-geometric-dist) with success [probability](probability-basics.llms.md#def-probability) $\frac{1}{6}$. Suppose that the first ten rolls show no six. The [conditional probability](probability-basics.llms.md#def-conditional-prob) that the next three rolls also show no six is:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(X > 10 + 3 \mid X > 10\right)\mathclose{}}}
+> &= \frac{{\Pr\mathopen{}\left(X > 13, \, X > 10\right)\mathclose{}}}{{\Pr\mathopen{}\left(X > 10\right)\mathclose{}}}
+> && \text{(conditional probability)} \\
+> &= \frac{{\Pr\mathopen{}\left(X > 13\right)\mathclose{}}}{{\Pr\mathopen{}\left(X > 10\right)\mathclose{}}}
+> && \text{(same event)} \\
+> &= \frac{\mathopen{}\left(5/6\right)\mathclose{}^{13}}{\mathopen{}\left(5/6\right)\mathclose{}^{10}}
+> && \text{(}\href{#thm-geometric-tail}{\text{Theorem~2}}\text{)} \\
+> &= \mathopen{}\left(\frac{5}{6}\right)\mathclose{}^3
+> && \text{(cancel)} \\
+> &= {\Pr\mathopen{}\left(X > 3\right)\mathclose{}}
+> && \text{(}\href{#thm-geometric-tail}{\text{Theorem~2}}\text{)}
+> \end{aligned}
+> \tag{15}$$
+>
+> This number is about $0.579$. Before any roll, the [probability](probability-basics.llms.md#def-probability) that the first three rolls show no six is the same, as [Equation 14](#eq-def-memoryless) asks for $v = 10$ and $w = 3$. [Figure 2](#fig-memoryless) makes the same comparison for each $w$ from $0$ to $15$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > failure_probability <- 5 / 6
+> > rolls_so_far <- 10
+> > wait_names <- c("new wait", "after ten rolls")
+> >
+> > waits <-
+> >   tibble::tibble(further_rolls = 0:15) |>
+> >   dplyr::mutate(
+> >     total_rolls = rolls_so_far + further_rolls,
+> >     `new wait` = failure_probability^further_rolls,
+> >     total_wait = failure_probability^total_rolls,
+> >     `after ten rolls` = total_wait / failure_probability^rolls_so_far
+> >   ) |>
+> >   tidyr::pivot_longer(
+> >     cols = dplyr::all_of(wait_names),
+> >     names_to = "Wait",
+> >     values_to = "probability"
+> >   )
+> >
+> > further_label <- "Number of further rolls (w)"
+> > longer_label <- "Probability of a longer wait"
+> > wait_shapes <- c(
+> >   "new wait" = 1,
+> >   "after ten rolls" = 16
+> > )
+> > wait_sizes <- c(
+> >   "new wait" = 4,
+> >   "after ten rolls" = 1.5
+> > )
+> >
+> > waits_plot <-
+> >   waits |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = further_rolls,
+> >     y = probability,
+> >     shape = Wait,
+> >     size = Wait
+> >   ) +
+> >   ggplot2::geom_point() +
+> >   ggplot2::expand_limits(y = 0) +
+> >   ggplot2::scale_shape_manual(values = wait_shapes) +
+> >   ggplot2::scale_size_manual(values = wait_sizes) +
+> >   ggplot2::labs(
+> >     x = further_label,
+> >     y = longer_label
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> >
+> > print(waits_plot)
+> > ```
+> >
+> > [![Sixteen open circles, for a new wait, that fall from 1 at 0 to about 0.06 at 15. Each circle has a small dot, for the wait after ten rolls, at its center.](geometric-distribution_files/figure-html/unnamed-chunk-4-1.png)](geometric-distribution_files/figure-html/unnamed-chunk-4-1.png "Figure 2: The probability that a wait for a six lasts more than w further rolls, for a new wait and after ten rolls without a six")
+> >
+> > Figure 2: The [probability](probability-basics.llms.md#def-probability) that a wait for a six lasts more than $w$ further rolls, for a new wait and after ten rolls without a six
+
+> **NOTE:**
+>
 > **Theorem 3 (The geometric distribution is memoryless)**
 >
-> Let $X$ have the [geometric distribution](#def-geometric-dist) with success [probability](probability-basics.llms.md#def-probability) $\pi$, and let $v$ and $w$ be [non-negative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers). Given that the first $v$ trials failed, the [conditional probability](probability-basics.llms.md#def-conditional-prob) of waiting more than $w$ further trials is the probability of waiting more than $w$ trials from the start:
+> Let $X$ have the [geometric distribution](#def-geometric-dist) with success [probability](probability-basics.llms.md#def-probability) $\pi$. The [distribution](random-variables.llms.md#def-distribution) of $X$ is [memoryless](#def-memoryless). That is, [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [non-negative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers) $v$ and $w$, given that the first $v$ trials failed, the [conditional probability](probability-basics.llms.md#def-conditional-prob) of waiting more than $w$ further trials is the probability of waiting more than $w$ trials from the start:
 >
 > $${{\Pr\mathopen{}\left(X > v + w \mid X > v\right)\mathclose{}}} = {\Pr\mathopen{}\left(X > w\right)\mathclose{}}
-> \tag{14}$$
+> \tag{16}$$
 
 > **NOTE:**
 >
@@ -269,11 +361,11 @@ Last modified: 2027-01-01 06:06:52 (PST)
 > &= {\Pr\mathopen{}\left(X > w\right)\mathclose{}}
 > && \text{(wait longer than } w \text{)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
-> **Example 5 (Nine tails in a row do not make heads more likely)**
+> **Example 6 (Nine tails in a row do not make heads more likely)**
 >
 > Flip a fair coin until the first head, as in [Example 3](#exm-geometric-first-success), and suppose that the first nine flips were all tails. [Theorem 3](#thm-geometric-memoryless) with $v = 9$ and $w = 1$ gives the [probability](probability-basics.llms.md#def-probability) that the tenth flip is a tail too:
 >
@@ -285,7 +377,7 @@ Last modified: 2027-01-01 06:06:52 (PST)
 > &= \frac{1}{2}
 > && \text{(wait longer than } 1 \text{)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{18}$$
 >
 > The nine tails change nothing: the next flip is still as likely to be heads as tails.
 
@@ -298,7 +390,7 @@ Last modified: 2027-01-01 06:06:52 (PST)
 > Let $X$ have the [geometric distribution](#def-geometric-dist) with success [probability](probability-basics.llms.md#def-probability) $\pi$. The [expectation of](expectation.llms.md#def-expectation) $X$ is one divided by the success probability $\pi$:
 >
 > $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \frac{1}{\pi}
-> \tag{17}$$
+> \tag{19}$$
 
 > **NOTE:**
 >
@@ -318,7 +410,7 @@ Last modified: 2027-01-01 06:06:52 (PST)
 > &= \sum_{w = 0}^{\infty} {\Pr\mathopen{}\left(X > w\right)\mathclose{}}
 > && \text{(add the masses)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{20}$$
 >
 > [Theorem 2](#thm-geometric-tail) gives each of these [probabilities](probability-basics.llms.md#def-probability):
 >
@@ -337,13 +429,13 @@ Last modified: 2027-01-01 06:06:52 (PST)
 > &= \frac{1}{\pi}
 > && \text{(the probabilities add up to } 1 \text{)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{21}$$
 >
 > The last line uses [Lemma 1](#lem-geometric-partial-sum).
 
 > **NOTE:**
 >
-> **Example 6 (A European car takes almost six choices on average)**
+> **Example 7 (A European car takes almost six choices on average)**
 >
 > In [Example 1](#exm-geometric-dist), the success [probability](probability-basics.llms.md#def-probability) is $\frac{68}{392}$. [Theorem 4](#thm-geometric-mean) gives the [expectation of](expectation.llms.md#def-expectation) the number of choices $X$:
 >
@@ -355,7 +447,42 @@ Last modified: 2027-01-01 06:06:52 (PST)
 > &\approx 5.76
 > && \text{(evaluate)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{22}$$
+
+> **NOTE:**
+>
+> **Exercise 1 (Finding the expected number of rolls until every face has shown)**
+>
+> Roll a fair die until each of its six faces has shown at least once.
+>
+> What is the [expected](expectation.llms.md#def-expectation) number of rolls?
+
+> **NOTE:**
+>
+> *Solution 1*.
+>
+> No face has shown before roll $1$, so that roll always shows a new face. For $k = 2, \ldots, 6$, let $T_k$ be the number of rolls from just after new face number $k - 1$ up to and including new face number $k$. Then the number of rolls until every face has shown is $1 + \sum_{k = 2}^{6} T_k$.
+>
+> Suppose that new face number $k - 1$ shows on roll $t$, and fix which faces have shown by then. The other $7 - k$ faces are still missing. Each later roll shows a missing face with [probability](probability-basics.llms.md#def-probability) $\frac{7 - k}{6}$. The later rolls are [independent](independence.llms.md#def-indpt) of each other and of the first $t$ rolls. Count roll $t + 1$ as the first trial, and count a missing face as a success. [Theorem 1](#thm-geometric-first-success) then shows that, given the first $t$ rolls, $T_k$ has the [geometric distribution](#def-geometric-dist) with success probability $\frac{7 - k}{6}$. This success probability is the same [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $t$, whatever the first $t$ rolls show, so $T_k$ also has this geometric distribution when nothing is given.
+>
+> The [expected](expectation.llms.md#def-expectation) number of rolls is:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[1 + \sum_{k = 2}^{6} T_k\right]\mathclose{}}
+> &= 1 + \sum_{k = 2}^{6} {\mathbb{E}\mathopen{}\left[T_k\right]\mathclose{}}
+> && \text{(linearity)} \\
+> &= 1 + \sum_{k = 2}^{6} \frac{6}{7 - k}
+> && \text{(}\href{#thm-geometric-mean}{\text{Theorem~4}}\text{)} \\
+> &= 1 + \frac{6}{5} + \frac{6}{4} + 2 + 3 + 6
+> && \text{(write out the terms)} \\
+> &= 14.7
+> && \text{(add)}
+> \end{aligned}
+> \tag{23}$$
+>
+> The first equality uses the [linearity of expectation](expectation.llms.md#thm-linearity-expectation).
+>
+> The last new face alone takes six rolls on average.
 
 > **NOTE:**
 >
@@ -364,7 +491,7 @@ Last modified: 2027-01-01 06:06:52 (PST)
 > Let $X$ have the [geometric distribution](#def-geometric-dist) with success [probability](probability-basics.llms.md#def-probability) $\pi$. The [variance](variance-covariance.llms.md#def-variance) of $X$ is the failure probability $1 - \pi$ divided by the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the success probability $\pi$:
 >
 > $${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \frac{1 - \pi}{\pi^2}
-> \tag{21}$$
+> \tag{24}$$
 
 > **NOTE:**
 >
@@ -384,12 +511,13 @@ Last modified: 2027-01-01 06:06:52 (PST)
 > &= 2 \cdot\sum_{w = 0}^{\infty} w \cdot{\Pr\mathopen{}\left(X > w\right)\mathclose{}}
 > && \text{(add the masses)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{25}$$
 >
 > The term for $w = 0$ is $0$. The other terms are multiples of the terms of ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$:
 >
 > $$\begin{aligned}
-> 2 \cdot\sum_{w=1}^{\infty} w \cdot{\Pr\mathopen{}\left(X > w\right)\mathclose{}}
+> &2 \cdot\sum_{w=1}^{\infty} w \cdot{\Pr\mathopen{}\left(X > w\right)\mathclose{}}
+> \\
 > &= 2 \cdot\sum_{w=1}^{\infty} w \cdot\mathopen{}\left(1 - \pi\right)\mathclose{}^w
 > && \text{(wait longer than } w \text{)}
 > \\
@@ -402,7 +530,7 @@ Last modified: 2027-01-01 06:06:52 (PST)
 > &= \frac{2 \mathopen{}\left(1 - \pi\right)\mathclose{}}{\pi^2}
 > && \text{(mean } 1 / \pi\text{)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{26}$$
 >
 > Since $X^2 = X (X - 1) + X$, [Theorem: Simplified expression for variance](variance-covariance.llms.md#thm-variance) and [linearity of expectation](expectation.llms.md#thm-linearity-expectation) give:
 >
@@ -423,13 +551,13 @@ Last modified: 2027-01-01 06:06:52 (PST)
 > &= \frac{1 - \pi}{\pi^2}
 > && \text{(simplify)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{27}$$
 
 > **NOTE:**
 >
-> **Example 7 (The number of choices varies almost as much as its own mean)**
+> **Example 8 (The number of choices varies almost as much as its own mean)**
 >
-> [Theorem 5](#thm-geometric-variance) gives the [variance](variance-covariance.llms.md#def-variance) of the number of choices $X$ in [Example 6](#exm-geometric-mean):
+> [Theorem 5](#thm-geometric-variance) gives the [variance](variance-covariance.llms.md#def-variance) of the number of choices $X$ in [Example 7](#exm-geometric-mean):
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
@@ -439,7 +567,7 @@ Last modified: 2027-01-01 06:06:52 (PST)
 > &\approx 27.47
 > && \text{(evaluate)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{28}$$
 >
 > The [standard deviation](variance-covariance.llms.md#def-sd) is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the variance, about $5.24$ choices. The standard deviation is close to the mean, $5.76$ choices.
 
@@ -452,7 +580,7 @@ Last modified: 2027-01-01 06:06:52 (PST)
 > Let $X$ have the [geometric distribution](#def-geometric-dist) with success [probability](probability-basics.llms.md#def-probability) $\pi$, and let $B$ have the [Bernoulli distribution](random-variables.llms.md#def-bernoulli) $\operatorname{Ber}(\pi)$. The [entropy](entropy.llms.md#def-entropy) of $X$ is the [expectation of](expectation.llms.md#def-expectation) the number of trials times the entropy of one trial:
 >
 > $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \cdot{\mathbb{H}\mathopen{}\left(B\right)\mathclose{}}
-> \tag{26}$$
+> \tag{29}$$
 
 > **NOTE:**
 >
@@ -466,7 +594,7 @@ Last modified: 2027-01-01 06:06:52 (PST)
 > &= -\log \pi- (x - 1) \log \mathopen{}\left(1 - \pi\right)\mathclose{}
 > && \text{(logarithm of a product)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{30}$$
 >
 > [Linearity of expectation](expectation.llms.md#thm-linearity-expectation) and [Theorem 4](#thm-geometric-mean) then give:
 >
@@ -490,13 +618,13 @@ Last modified: 2027-01-01 06:06:52 (PST)
 > &= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \cdot{\mathbb{H}\mathopen{}\left(B\right)\mathclose{}}
 > && \text{(mean } 1 / \pi\text{)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{31}$$
 >
 > The fifth line uses [Theorem: Entropy of a discrete random variable](entropy.llms.md#thm-entropy-discrete), applied to the two values of $B$.
 
 > **NOTE:**
 >
-> **Example 8 (The wait for the first head has an entropy of two bits)**
+> **Example 9 (The wait for the first head has an entropy of two bits)**
 >
 > Flip a fair coin until the first head, as in [Example 3](#exm-geometric-first-success). [Example: Entropy of a coin flip](entropy.llms.md#exm-entropy-coin) shows that one flip $B$ has an [entropy](entropy.llms.md#def-entropy) of $1$ [bit](https://morrison-lab.github.io/itds/entropy.html#def-bit). The [expectation of](expectation.llms.md#def-expectation) the number of flips $X$ is $2$, because $\frac{1}{\pi} = 2$. [Theorem 6](#thm-geometric-entropy) multiplies the two numbers:
 >
@@ -511,9 +639,9 @@ Last modified: 2027-01-01 06:06:52 (PST)
 > &= 2 \text{ bits}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{29}$$
+> \tag{32}$$
 >
-> [Figure 2](#fig-geometric-entropy) shows the [entropy](entropy.llms.md#def-entropy) for success [probabilities](probability-basics.llms.md#def-probability) from $0.02$ up. A rare success has a long wait whose length varies a lot, so its entropy is large. A success that is almost certain has a wait that is almost always one trial, so its entropy is close to $0$.
+> [Figure 3](#fig-geometric-entropy) shows the [entropy](entropy.llms.md#def-entropy) for success [probabilities](probability-basics.llms.md#def-probability) from $0.02$ up. A rare success has a long wait whose length varies a lot, so its entropy is large. A success that is almost certain has a wait that is almost always one trial, so its entropy is close to $0$.
 >
 > Show code
 >
@@ -558,13 +686,14 @@ Last modified: 2027-01-01 06:06:52 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A curve that falls from about 7 bits at success probability 0.02 to 0 at success probability 1. A dot on the curve marks 2 bits at success probability 0.5.](geometric-distribution_files/figure-html/fig-geometric-entropy-1.png)](geometric-distribution_files/figure-html/fig-geometric-entropy-1.png "Figure 2: Entropy of the geometric distribution, in bits, against the success probability. The dot marks a fair coin")
+> > [![A curve that falls from about 7 bits at success probability 0.02 to 0 at success probability 1. A dot on the curve marks 2 bits at success probability 0.5.](geometric-distribution_files/figure-html/fig-geometric-entropy-1.png)](geometric-distribution_files/figure-html/fig-geometric-entropy-1.png "Figure 3: Entropy of the geometric distribution, in bits, against the success probability. The dot marks a fair coin")
 > >
-> > Figure 2: Entropy of the geometric distribution, in bits, against the success probability. The dot marks a fair coin
+> > Figure 3: Entropy of the geometric distribution, in bits, against the success probability. The dot marks a fair coin
 
 # Definitions on this page
 
 - [Definition 1 (Geometric distribution)](#def-geometric-dist)
+- [Definition 2 (Memoryless distribution of a number of trials)](#def-memoryless)
 
 # References
 
@@ -583,5 +712,13 @@ G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 200
 \[4\]
 
 G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+
+\[5\]
+
+Wikipedia contributors, “Memorylessness — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Memorylessness>
+
+\[6\]
+
+Wiktionary contributors, “Memoryless — Wiktionary, the free dictionary.” 2027. Available: <https://en.wiktionary.org/wiki/memoryless>
 
 Back to top
