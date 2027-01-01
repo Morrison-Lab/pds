@@ -2,8 +2,7 @@
 #### The sample space is an event
 
 The [sample space](#def-sample-space) $\samplespace$ is an [event](#def-event):
-it is a [subset of](@mcs:def-subset) itself.
-
+it is a [subset of](@mcs:def-subset) itself:
 
 $$
 \samplespace \subseteq \samplespace

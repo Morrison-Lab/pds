@@ -8,9 +8,11 @@ Then its entries $X_1, \ldots, X_p$ are [independent](#def-indpt)
 that is, if and only if $\matr{\covmat}$ is [diagonal](@lads:def-diagonal-matrix):
 
 $$
-\paren{X_1, \ldots, X_p \text{ are independent}}
-\iff
-\paren{\Covs{X_i}{X_j} = 0 \text{ for all } i \ne j}
+\ba
+X_1, \ldots, X_p \text{ are independent}
+&\iff \Covs{X_i}{X_j} = 0 \text{ for all } i \ne j \\
+&\iff \matr{\covmat} \text{ is diagonal}
+\ea
 $$ {#eq-mvn-uncorrelated-indpt}
 
 :::

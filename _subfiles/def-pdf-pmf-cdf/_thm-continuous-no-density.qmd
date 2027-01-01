@@ -4,13 +4,16 @@
 
 There is a [continuous random variable](#def-continuous-rv) $X$
 that has no [probability density function](#def-pdf).
-The [probability](#def-probability) $\Prf{X = x}$ of each single value $x$ is zero,
-but no nonnegative [function](@mcs:def-function) $\pdf$ gives the probability of every [interval](@mcs:def-interval) as its [integral](@mds:def-integral):
+The [probability](#def-probability) $\Prf{X = x}$ of each single value $x$ is zero.
+But [for every](@mcs:def-universal-quantifier) nonnegative [function](@mcs:def-function) $\pdf$,
+there is an [interval](@mcs:def-interval) $[a, b]$ whose probability is not the [integral](@mds:def-integral) of $\pdf$ over it:
 
 $$
 \ba
-&\Prf{X = x} = 0 && \text{for every } x \in \reals \\
-&\Prf{X \in \sb{a, b}} \ne \int_a^b \pdf(x)\,dx && \text{for some } a \le b \text{ that depend on } \pdf
+&\text{for every } x \in \reals:
+&& \Prf{X = x} = 0 \\
+&\text{for every } \pdf \ge 0 \text{, there are } a \le b \text{ with:}
+&& \Prf{X \in \sb{a, b}} \ne \int_a^b \pdf(x)\,dx
 \ea
 $$ {#eq-continuous-no-density}
 

@@ -18,6 +18,6 @@ $$ {#eq-second-moment-variance}
 
 Add $\sqf{\E{Z}}$ to both sides of the
 [simplified expression for variance](#thm-variance),
-$\var{Z} = \E{Z^2} - \sqf{\E{Z}}$.
+$\Var{Z} = \E{Z^2} - \sqf{\E{Z}}$.
 
 :::
