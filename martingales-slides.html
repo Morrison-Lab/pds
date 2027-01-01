@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 14:53:34 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 15:26:30 (PST)</p>
 </section><section class="slide level2"><p>In a fair game, your mean winnings after the next round are what you have now, no matter how the earlier rounds went. A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> of <a href="random-variables.html#def-random-variable">random variables</a> with this property is a <a href="#/def-martingale">martingale</a>. Shares, forecasts, and fair bets can all be martingales.</p>
 </section><section id="sec-tower-list" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Conditioning on more and more variables</h2>
@@ -894,8 +894,224 @@ Figure&nbsp;3: Forecasts of the number of heads in three flips of a fair coin, a
 \end{aligned}
 \tag{26}\]</span></span></p>
 </div>
-</section><section id="further-reading" class="slide level2" data-number="5"><h2>
-<span class="header-section-number">5</span> Further reading</h2>
+</section><section id="sec-optional-stopping" class="slide level2" data-number="5"><h2>
+<span class="header-section-number">5</span> Quitting a fair game</h2>
+</section><section class="slide level2"><div id="exr-doubling-stake" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Double the stake after each loss)</strong></span> A player bets on flips of a fair coin and can play at most 4 rounds. The first stake is 1 dollar. After a loss the player doubles the stake, and after the first win the player quits.</p>
+<p>What are the player’s <a href="expectation.html#def-expectation">mean</a> winnings in dollars?</p>
+</div>
+</section><section class="slide level2"><div id="sol-doubling-stake" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>If the first win comes in round <span class="math inline">\(i\)</span>, the earlier stakes <span class="math inline">\(1, 2, 4, \ldots\)</span> are lost. They add up to <span class="math inline">\(1\)</span> dollar less than the stake that wins, so the player ends with <span class="math inline">\(1\)</span> dollar. If all 4 rounds are lost, the player has lost <span class="math inline">\(1 + 2 + 4 + 8 = 15\)</span> dollars. The <a href="probability-basics.html#def-probability">probability</a> of four losses is <span class="math inline">\(\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^4 = \tfrac{1}{16}\)</span>:</p>
+<p><span id="eq-sol-doubling-stake"><span class="math display">\[
+\begin{aligned}
+\tfrac{15}{16} \cdot 1 + \tfrac{1}{16} \cdot(-15)
+&amp;= \tfrac{15}{16} - \tfrac{15}{16}
+&amp;&amp; \text{(multiply)} \\
+&amp;= 0
+&amp;&amp; \text{(subtract)}
+\end{aligned}
+\tag{27}\]</span></span></p>
+<p>The <a href="expectation.html#def-expectation">mean</a> winnings are <span class="math inline">\(0\)</span> dollars, the same as without playing.</p>
+</div>
+</section><section class="slide level2"><div id="def-stopping-time" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Stopping time)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the stopping time. -->
+<p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> of <a href="random-variables.html#def-random-variable">random variables</a>. Let <span class="math inline">\(T\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> on their <a href="probability-basics.html#def-sample-space">sample space</a> whose values are <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">nonnegative integers</a> or <span class="math inline">\(\infty\)</span>. <span class="math inline">\(T\)</span> is a <strong>stopping time</strong> if what has been seen by each time decides whether to stop at that time <span class="citation" data-cites="wikipedia_stopping_time wiktionary_stopping_time"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>: <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <span class="math inline">\(i\ge 0\)</span>, there is a <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function" class="cross-site-xref">measurable function</a> <span class="math inline">\(h_i\)</span> with</p>
+<p><span id="eq-def-stopping-time"><span class="math display">\[
+{\mathbb{1}\mathopen{}\left(T = i\right)\mathclose{}} = h_i(X_1, \ldots, X_i).
+\tag{28}\]</span></span></p>
+<p>For <span class="math inline">\(i= 0\)</span> nothing has been seen, and <span class="math inline">\(h_0\)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-stopping-time" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (The first win is a stopping time, and the last win is not)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the time of the first win, and h_0 is the function in the definition. -->
+<p>Let <span class="math inline">\(X_i\)</span> be <span class="math inline">\(1\)</span> if round <span class="math inline">\(i\)</span> is a win, and <span class="math inline">\(0\)</span> if it is a loss. Let <span class="math inline">\(T\)</span> be the round of the first win, or <span class="math inline">\(\infty\)</span> if no round is a win. <span class="math inline">\(T\)</span> is never <span class="math inline">\(0\)</span>, so <span class="math inline">\(h_0 = 0\)</span>. For <span class="math inline">\(i\ge 1\)</span>, the first <span class="math inline">\(i\)</span> rounds decide whether the first win is in round <span class="math inline">\(i\)</span>:</p>
+<p><span id="eq-exm-stopping-time"><span class="math display">\[
+{\mathbb{1}\mathopen{}\left(T = i\right)\mathclose{}} = (1 - X_1) \cdots (1 - X_{i- 1}) \cdot X_i
+\tag{29}\]</span></span></p>
+<p>So <span class="math inline">\(T\)</span> is a <a href="#/def-stopping-time">stopping time</a>. <a href="#/fig-stopping-time" class="quarto-xref">Figure&nbsp;4</a> marks the first win in four games.</p>
+<p>The round of the last win in a game of 4 rounds is not a stopping time. In games 1 and 2 of <a href="#/fig-stopping-time" class="quarto-xref">Figure&nbsp;4</a> the first two rounds are the same. Round 2 is the last win in game 1, but not in game 2, so the first two rounds do not decide whether round 2 is the last win.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>games <span class="ot">&lt;-</span></span>
+<span id="cb4-2"><a aria-label="2"></a>  tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb4-3"><a aria-label="3"></a>    <span class="sc">~</span>game, <span class="sc">~</span>results,</span>
+<span id="cb4-4"><a aria-label="4"></a>    <span class="dv">1</span>, <span class="st">"LWLL"</span>,</span>
+<span id="cb4-5"><a aria-label="5"></a>    <span class="dv">2</span>, <span class="st">"LWLW"</span>,</span>
+<span id="cb4-6"><a aria-label="6"></a>    <span class="dv">3</span>, <span class="st">"WLWW"</span>,</span>
+<span id="cb4-7"><a aria-label="7"></a>    <span class="dv">4</span>, <span class="st">"LLLW"</span></span>
+<span id="cb4-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-9"><a aria-label="9"></a>  tidyr<span class="sc">::</span><span class="fu">separate_longer_position</span>(</span>
+<span id="cb4-10"><a aria-label="10"></a>    <span class="at">cols =</span> results,</span>
+<span id="cb4-11"><a aria-label="11"></a>    <span class="at">width =</span> <span class="dv">1</span></span>
+<span id="cb4-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb4-14"><a aria-label="14"></a>    <span class="at">round =</span> dplyr<span class="sc">::</span><span class="fu">row_number</span>(),</span>
+<span id="cb4-15"><a aria-label="15"></a>    <span class="at">is_first_win =</span> results <span class="sc">==</span> <span class="st">"W"</span> <span class="sc">&amp;</span> <span class="fu">cumsum</span>(results <span class="sc">==</span> <span class="st">"W"</span>) <span class="sc">==</span> <span class="dv">1</span>,</span>
+<span id="cb4-16"><a aria-label="16"></a>    <span class="at">.by =</span> game</span>
+<span id="cb4-17"><a aria-label="17"></a>  )</span>
+<span id="cb4-18"><a aria-label="18"></a></span>
+<span id="cb4-19"><a aria-label="19"></a>win_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"white"</span>, <span class="st">"#56B4E9"</span>)</span>
+<span id="cb4-20"><a aria-label="20"></a>round_label <span class="ot">&lt;-</span> <span class="st">"Round"</span></span>
+<span id="cb4-21"><a aria-label="21"></a>game_label <span class="ot">&lt;-</span> <span class="st">"Game"</span></span>
+<span id="cb4-22"><a aria-label="22"></a></span>
+<span id="cb4-23"><a aria-label="23"></a>games_plot <span class="ot">&lt;-</span></span>
+<span id="cb4-24"><a aria-label="24"></a>  games <span class="sc">|&gt;</span></span>
+<span id="cb4-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb4-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb4-27"><a aria-label="27"></a>    <span class="at">x =</span> round,</span>
+<span id="cb4-28"><a aria-label="28"></a>    <span class="at">y =</span> game</span>
+<span id="cb4-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_tile</span>(</span>
+<span id="cb4-31"><a aria-label="31"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">fill =</span> is_first_win),</span>
+<span id="cb4-32"><a aria-label="32"></a>    <span class="at">color =</span> <span class="st">"gray50"</span>,</span>
+<span id="cb4-33"><a aria-label="33"></a>    <span class="at">show.legend =</span> <span class="cn">FALSE</span></span>
+<span id="cb4-34"><a aria-label="34"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(<span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> results)) <span class="sc">+</span></span>
+<span id="cb4-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(<span class="at">values =</span> win_colors) <span class="sc">+</span></span>
+<span id="cb4-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_reverse</span>() <span class="sc">+</span></span>
+<span id="cb4-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb4-39"><a aria-label="39"></a>    <span class="at">x =</span> round_label,</span>
+<span id="cb4-40"><a aria-label="40"></a>    <span class="at">y =</span> game_label</span>
+<span id="cb4-41"><a aria-label="41"></a>  )</span>
+<span id="cb4-42"><a aria-label="42"></a></span>
+<span id="cb4-43"><a aria-label="43"></a><span class="fu">print</span>(games_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-stopping-time" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-stopping-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Wins (W) and losses (L) in four games of 4 rounds. The shaded round is the first win, <span class="math inline">\(T\)</span>.
+</figcaption><div aria-describedby="fig-stopping-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="martingales_files/figure-html/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Wins (W) and losses (L) in four games of 4 rounds. The shaded round is the first win, T."><img data-src="martingales_files/figure-html/unnamed-chunk-4-1.png" alt="A grid of four games with four rounds each, with W for a win and L for a loss. Game 1 is L W L L, game 2 is L W L W, game 3 is W L W W, and game 4 is L L L W. The first win of each game is shaded: rounds 2, 2, 1, and 4." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="thm-optional-stopping" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (Optional stopping theorem: a martingale has the same mean at every bounded stopping time)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the stopping time, t is a value of it, n is the largest value that T can take, and h_0 is a number. -->
+<p>Let <span class="math inline">\(M_{0}, M_{1}, \ldots\)</span> be a <a href="#/def-martingale">martingale</a>, where <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <span class="math inline">\(n\)</span> the variables <span class="math inline">\(X_1, \ldots, X_n\)</span> have a <a href="random-variables.html#def-density-measure">density</a> <span class="math inline">\(\mathbb{f}\)</span> as in <a href="#/thm-lie-list" class="quarto-xref">Theorem&nbsp;1</a>. Let <span class="math inline">\(T\)</span> be a <a href="#/def-stopping-time">stopping time</a> for the same variables that is never larger than some <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integer</a> <span class="math inline">\(n\)</span>: <span class="math inline">\(T \le n\)</span>. Let <span class="math inline">\(M_{T}\)</span> be the <a href="random-variables.html#def-random-variable">random variable</a> that equals <span class="math inline">\(M_{i}\)</span> when <span class="math inline">\(T = i\)</span>. Then the <a href="expectation.html#def-expectation">mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[\cdot\right]\mathclose{}}\)</span> of the martingale at the time <span class="math inline">\(T\)</span> is its first term <span class="citation" data-cites="wikipedia_optional_stopping"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>:</p>
+<p><span id="eq-optional-stopping"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[M_{T}\right]\mathclose{}} = M_{0}
+\tag{30}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>When <span class="math inline">\(T = t\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> below keeps the first <span class="math inline">\(t\)</span> changes <span class="math inline">\(M_{i} - M_{i- 1}\)</span>, and they add up to <span class="math inline">\(M_{t} - M_{0}\)</span>:</p>
+<p><span id="eq-optional-stopping-sum"><span class="math display">\[
+M_{T} = M_{0} + \sum_{i= 1}^{n} {\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot\mathopen{}\left(M_{i} - M_{i- 1}\right)\mathclose{}
+\tag{31}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> of term <span class="math inline">\(i\)</span> of the sum is at most <span class="math inline">\(\mathopen{}\left|M_{i}\right|\mathclose{} + \mathopen{}\left|M_{i- 1}\right|\mathclose{}\)</span>, whose mean is less than infinity, so each term has a mean.</p>
+<p><strong>The first term.</strong> <span class="math inline">\({\mathbb{1}\mathopen{}\left(T \ge 1\right)\mathclose{}} = 1 - {\mathbb{1}\mathopen{}\left(T = 0\right)\mathclose{}}\)</span> is the number <span class="math inline">\(1 - h_0\)</span>, and <span class="math inline">\({\mathbb{E}\mathopen{}\left[M_{1}\right]\mathclose{}} = M_{0}\)</span> by <a href="#/eq-def-martingale" class="quarto-xref">Equation&nbsp;11</a>. So the mean of the first term of the sum is <span class="math inline">\(0\)</span>.</p>
+<p><strong>The other terms.</strong> Let <span class="math inline">\(i\ge 2\)</span>. The first <span class="math inline">\(i- 1\)</span> variables decide whether <span class="math inline">\(T \ge i\)</span>:</p>
+<p><span id="eq-optional-stopping-played"><span class="math display">\[
+{\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} = 1 - {\mathbb{1}\mathopen{}\left(T = 0\right)\mathclose{}} - \cdots - {\mathbb{1}\mathopen{}\left(T = i- 1\right)\mathclose{}}
+\tag{32}\]</span></span></p>
+<p>So <span class="math inline">\({\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}}\)</span> factors out of the <a href="conditional-expectation.html#def-cond-expectation-general">conditional expectation</a> given these variables, as in <a href="conditional-expectation.html#thm-cond-pull-out">Theorem: A function of <span class="math inline">\(X\)</span> factors out of a conditional expectation given <span class="math inline">\(X\)</span></a>, and the value of <span class="math inline">\(M_{i- 1}\)</span> is known:</p>
+<p><span id="eq-optional-stopping-round"><span class="math display">\[
+\begin{aligned}
+&amp;{{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot\mathopen{}\left(M_{i} - M_{i- 1}\right)\mathclose{} \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}}
+\\&amp;= {\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot{{\mathbb{E}\mathopen{}\left[M_{i} - M_{i- 1} \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}}
+&amp;&amp; \text{(factor out)}
+\\&amp;= {\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot\mathopen{}\left({{\mathbb{E}\mathopen{}\left[M_{i} \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}} - M_{i- 1}\right)\mathclose{}
+&amp;&amp; \text{(linearity)}
+\\&amp;= {\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot\mathopen{}\left(M_{i- 1} - M_{i- 1}\right)\mathclose{}
+&amp;&amp; \text{(martingale)}
+\\&amp;= 0
+&amp;&amp; \text{(subtract)}
+\end{aligned}
+\tag{33}\]</span></span></p>
+<p>The mean of term <span class="math inline">\(i\)</span> is the mean of this conditional expectation, as <a href="#/thm-lie-list" class="quarto-xref">Theorem&nbsp;1</a> says, so it is also <span class="math inline">\(0\)</span>.</p>
+<p><strong>The mean of the whole.</strong> By <a href="expectation.html#thm-linearity-expectation">linearity of expectation</a>, the mean of <span class="math inline">\(M_{T}\)</span> is <span class="math inline">\(M_{0}\)</span> plus the mean of each term of the sum, and the mean of each term is <span class="math inline">\(0\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-optional-stopping" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (With at most <span class="math inline">\(n\)</span> rounds, doubling the stake leaves the mean winnings at 0)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the time when the player quits, n is the largest number of rounds, and s_i is the stake on flip i. -->
+<p>Flip a fair coin again and again, where the flips are <a href="independence.html#def-indpt">independent</a>. Let <span class="math inline">\(X_i\)</span> be <span class="math inline">\(1\)</span> if flip <span class="math inline">\(i\)</span> is a win, and <span class="math inline">\(0\)</span> otherwise. Think of a player who never quits, doubles the stake after each loss, and goes back to a stake of 1 dollar after each win. Let <span class="math inline">\(s_i\)</span> be the stake on flip <span class="math inline">\(i\)</span>, which the earlier flips decide, and let <span class="math inline">\(M_{i}\)</span> be the winnings after <span class="math inline">\(i\)</span> flips, with <span class="math inline">\(M_{0} = 0\)</span>:</p>
+<p><span id="eq-doubling-winnings"><span class="math display">\[
+M_{i} = M_{i- 1} + s_i\cdot(2 X_i- 1)
+\tag{34}\]</span></span></p>
+<p>Given the earlier flips, the mean of <span class="math inline">\(2 X_i- 1\)</span> is <span class="math inline">\(2 \cdot\tfrac{1}{2} - 1 = 0\)</span>, so the winnings are a <a href="#/def-martingale">martingale</a>.</p>
+<p>The player of <a href="#/exr-doubling-stake" class="quarto-xref">Exercise&nbsp;4</a> makes the same bets, but quits after the first win or after round <span class="math inline">\(n\)</span>, so the time <span class="math inline">\(T\)</span> of quitting is a <a href="#/def-stopping-time">stopping time</a> with <span class="math inline">\(T \le n\)</span>. <a href="#/thm-optional-stopping" class="quarto-xref">Theorem&nbsp;5</a> says that the <a href="expectation.html#def-expectation">mean</a> of this player’s winnings <span class="math inline">\(M_{T}\)</span> is <span class="math inline">\(0\)</span>.</p>
+<p>Check it as in <a href="#/sol-doubling-stake" class="quarto-xref">Solution&nbsp;4</a>. Losing all <span class="math inline">\(n\)</span> rounds has <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(2^{-n}\)</span> and loses <span class="math inline">\(2^n - 1\)</span> dollars:</p>
+<p><span id="eq-exm-optional-stopping"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[M_{T}\right]\mathclose{}}
+&amp;= \mathopen{}\left(1 - 2^{-n}\right)\mathclose{} \cdot 1 - 2^{-n} \cdot\mathopen{}\left(2^n - 1\right)\mathclose{}
+&amp;&amp; \text{(two outcomes)} \\
+&amp;= 1 - 2^{-n} - 1 + 2^{-n}
+&amp;&amp; \text{(multiply)} \\
+&amp;= 0
+&amp;&amp; \text{(subtract)}
+\end{aligned}
+\tag{35}\]</span></span></p>
+<p><a href="#/fig-doubling-loss" class="quarto-xref">Figure&nbsp;5</a> shows the probability and the size of the loss. A longer game makes a loss rarer and larger, and the two effects cancel in the mean.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>loss_by_limit <span class="ot">&lt;-</span></span>
+<span id="cb5-2"><a aria-label="2"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">rounds =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb5-4"><a aria-label="4"></a>    <span class="st">`</span><span class="at">Probability of a loss</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">2</span><span class="sc">^</span>(<span class="sc">-</span>rounds),</span>
+<span id="cb5-5"><a aria-label="5"></a>    <span class="st">`</span><span class="at">Size of the loss (dollars)</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">2</span><span class="sc">^</span>rounds <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb5-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-7"><a aria-label="7"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb5-8"><a aria-label="8"></a>    <span class="at">cols =</span> <span class="sc">-</span>rounds,</span>
+<span id="cb5-9"><a aria-label="9"></a>    <span class="at">names_to =</span> <span class="st">"quantity"</span></span>
+<span id="cb5-10"><a aria-label="10"></a>  )</span>
+<span id="cb5-11"><a aria-label="11"></a></span>
+<span id="cb5-12"><a aria-label="12"></a>rounds_label <span class="ot">&lt;-</span> <span class="st">"Largest number of rounds"</span></span>
+<span id="cb5-13"><a aria-label="13"></a></span>
+<span id="cb5-14"><a aria-label="14"></a>loss_plot <span class="ot">&lt;-</span></span>
+<span id="cb5-15"><a aria-label="15"></a>  loss_by_limit <span class="sc">|&gt;</span></span>
+<span id="cb5-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb5-18"><a aria-label="18"></a>    <span class="at">x =</span> rounds,</span>
+<span id="cb5-19"><a aria-label="19"></a>    <span class="at">y =</span> value</span>
+<span id="cb5-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb5-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(</span>
+<span id="cb5-23"><a aria-label="23"></a>    <span class="at">facets =</span> ggplot2<span class="sc">::</span><span class="fu">vars</span>(quantity),</span>
+<span id="cb5-24"><a aria-label="24"></a>    <span class="at">scales =</span> <span class="st">"free_y"</span></span>
+<span id="cb5-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb5-27"><a aria-label="27"></a>    <span class="at">x =</span> rounds_label,</span>
+<span id="cb5-28"><a aria-label="28"></a>    <span class="at">y =</span> <span class="cn">NULL</span></span>
+<span id="cb5-29"><a aria-label="29"></a>  )</span>
+<span id="cb5-30"><a aria-label="30"></a></span>
+<span id="cb5-31"><a aria-label="31"></a><span class="fu">print</span>(loss_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-doubling-loss" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-doubling-loss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Chance and size of the loss when the player doubles the stake after each loss, against the largest number of rounds.
+</figcaption><div aria-describedby="fig-doubling-loss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="martingales_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Chance and size of the loss when the player doubles the stake after each loss, against the largest number of rounds."><img data-src="martingales_files/figure-html/unnamed-chunk-5-1.png" alt="Two panels against the largest number of rounds, from 1 to 8. The probability of a loss halves each time, from 0.5 to about 0.004. The size of the loss about doubles each time, from 1 to 255 dollars." width="624"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="exm-unbounded-stopping" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (With no largest number of rounds, the mean can change)</strong></span> &nbsp;</p>
+<!-- no-figure: the winnings take one value with probability 1, so there is nothing to plot -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the time of the first win, and n is a number of rounds. -->
+<p>Let <span class="math inline">\(M_{i}\)</span> be the winnings in <a href="#/exm-optional-stopping" class="quarto-xref">Example&nbsp;8</a>. Let the player of <a href="#/exr-doubling-stake" class="quarto-xref">Exercise&nbsp;4</a> play as many rounds as it takes, with as much money as it takes, and quit at the first win, at the time <span class="math inline">\(T\)</span>. The first win is a <a href="#/def-stopping-time">stopping time</a>, and the <a href="probability-basics.html#def-probability">probability</a> that no win ever comes is at most the probability <span class="math inline">\(2^{-n}\)</span> of <span class="math inline">\(n\)</span> losses, <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <span class="math inline">\(n\)</span>, so it is <span class="math inline">\(0\)</span>. With probability <span class="math inline">\(1\)</span> the player therefore quits with <span class="math inline">\(1\)</span> dollar, more than the <span class="math inline">\(M_{0} = 0\)</span> dollars at the start:</p>
+<p><span id="eq-exm-unbounded-stopping"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[M_{T}\right]\mathclose{}} = 1 &gt; M_{0}
+\tag{36}\]</span></span></p>
+<p><a href="#/thm-optional-stopping" class="quarto-xref">Theorem&nbsp;5</a> does not apply, because no number <span class="math inline">\(n\)</span> is at least as large as every value of <span class="math inline">\(T\)</span>. No player has enough money for this strategy: after 20 losses the next stake is <span class="math inline">\(2^{20}\)</span> dollars, more than a million.</p>
+</div>
+</section><section id="further-reading" class="slide level2" data-number="6"><h2>
+<span class="header-section-number">6</span> Further reading</h2>
 </section><section class="slide level2"><ul>
 <li>Section 35 of <span class="citation" data-cites="billingsley1995probability">Billingsley <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> defines <a href="#/def-martingale">martingales</a>, and proves much more about them.</li>
 </ul></section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
@@ -917,6 +1133,21 @@ Figure&nbsp;3: Forecasts of the number of heads in three flips of a fair coin, a
 <div id="ref-wikipedia_doob_martingale" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Doob martingale — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Doob_martingale">https://en.wikipedia.org/wiki/Doob_martingale</a>
+</div>
+</div>
+<div id="ref-wikipedia_stopping_time" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Stopping time — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Stopping_time">https://en.wikipedia.org/wiki/Stopping_time</a>
+</div>
+</div>
+<div id="ref-wiktionary_stopping_time" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Stopping time — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2027. Available: <a href="https://en.wiktionary.org/wiki/stopping_time">https://en.wiktionary.org/wiki/stopping_time</a>
+</div>
+</div>
+<div id="ref-wikipedia_optional_stopping" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Optional stopping theorem — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Optional_stopping_theorem">https://en.wikipedia.org/wiki/Optional_stopping_theorem</a>
 </div>
 </div>
 </div>

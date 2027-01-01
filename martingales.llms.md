@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 14:53:34 (PST)
+Last modified: 2027-01-01 15:26:30 (PST)
 
 In a fair game, your mean winnings after the next round are what you have now, no matter how the earlier rounds went. A [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](random-variables.llms.md#def-random-variable) with this property is a [martingale](#def-martingale). Shares, forecasts, and fair bets can all be martingales.
 
@@ -569,7 +569,233 @@ In a fair game, your mean winnings after the next round are what you have now, n
 > \end{aligned}
 > \tag{26}$$
 
-# 5 Further reading
+# 5 Quitting a fair game
+
+> **NOTE:**
+>
+> **Exercise 4 (Double the stake after each loss)** A player bets on flips of a fair coin and can play at most 4 rounds. The first stake is 1 dollar. After a loss the player doubles the stake, and after the first win the player quits.
+>
+> What are the player’s [mean](expectation.llms.md#def-expectation) winnings in dollars?
+
+> **NOTE:**
+>
+> *Solution 4*. If the first win comes in round $i$, the earlier stakes $1, 2, 4, \ldots$ are lost. They add up to $1$ dollar less than the stake that wins, so the player ends with $1$ dollar. If all 4 rounds are lost, the player has lost $1 + 2 + 4 + 8 = 15$ dollars. The [probability](probability-basics.llms.md#def-probability) of four losses is $\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^4 = \tfrac{1}{16}$:
+>
+> $$\begin{aligned}
+> \tfrac{15}{16} \cdot 1 + \tfrac{1}{16} \cdot(-15)
+> &= \tfrac{15}{16} - \tfrac{15}{16}
+> && \text{(multiply)} \\
+> &= 0
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{27}$$
+>
+> The [mean](expectation.llms.md#def-expectation) winnings are $0$ dollars, the same as without playing.
+
+> **NOTE:**
+>
+> **Definition 3 (Stopping time)**
+>
+> Let $X_1, X_2, \ldots$ be a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](random-variables.llms.md#def-random-variable). Let $T$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) on their [sample space](probability-basics.llms.md#def-sample-space) whose values are [nonnegative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers) or $\infty$. $T$ is a **stopping time** if what has been seen by each time decides whether to stop at that time [\[5\]](#ref-wikipedia_stopping_time), [\[6\]](#ref-wiktionary_stopping_time): [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $i\ge 0$, there is a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $h_i$ with
+>
+> $${\mathbb{1}\mathopen{}\left(T = i\right)\mathclose{}} = h_i(X_1, \ldots, X_i).
+> \tag{28}$$
+>
+> For $i= 0$ nothing has been seen, and $h_0$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
+
+> **NOTE:**
+>
+> **Example 7 (The first win is a stopping time, and the last win is not)**
+>
+> Let $X_i$ be $1$ if round $i$ is a win, and $0$ if it is a loss. Let $T$ be the round of the first win, or $\infty$ if no round is a win. $T$ is never $0$, so $h_0 = 0$. For $i\ge 1$, the first $i$ rounds decide whether the first win is in round $i$:
+>
+> $${\mathbb{1}\mathopen{}\left(T = i\right)\mathclose{}} = (1 - X_1) \cdots (1 - X_{i- 1}) \cdot X_i
+> \tag{29}$$
+>
+> So $T$ is a [stopping time](#def-stopping-time). [Figure 4](#fig-stopping-time) marks the first win in four games.
+>
+> The round of the last win in a game of 4 rounds is not a stopping time. In games 1 and 2 of [Figure 4](#fig-stopping-time) the first two rounds are the same. Round 2 is the last win in game 1, but not in game 2, so the first two rounds do not decide whether round 2 is the last win.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > games <-
+> >   tibble::tribble(
+> >     ~game, ~results,
+> >     1, "LWLL",
+> >     2, "LWLW",
+> >     3, "WLWW",
+> >     4, "LLLW"
+> >   ) |>
+> >   tidyr::separate_longer_position(
+> >     cols = results,
+> >     width = 1
+> >   ) |>
+> >   dplyr::mutate(
+> >     round = dplyr::row_number(),
+> >     is_first_win = results == "W" & cumsum(results == "W") == 1,
+> >     .by = game
+> >   )
+> >
+> > win_colors <- c("white", "#56B4E9")
+> > round_label <- "Round"
+> > game_label <- "Game"
+> >
+> > games_plot <-
+> >   games |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = round,
+> >     y = game
+> >   ) +
+> >   ggplot2::geom_tile(
+> >     mapping = ggplot2::aes(fill = is_first_win),
+> >     color = "gray50",
+> >     show.legend = FALSE
+> >   ) +
+> >   ggplot2::geom_text(mapping = ggplot2::aes(label = results)) +
+> >   ggplot2::scale_fill_manual(values = win_colors) +
+> >   ggplot2::scale_y_reverse() +
+> >   ggplot2::labs(
+> >     x = round_label,
+> >     y = game_label
+> >   )
+> >
+> > print(games_plot)
+> > ```
+> >
+> > [![A grid of four games with four rounds each, with W for a win and L for a loss. Game 1 is L W L L, game 2 is L W L W, game 3 is W L W W, and game 4 is L L L W. The first win of each game is shaded: rounds 2, 2, 1, and 4.](martingales_files/figure-html/unnamed-chunk-4-1.png)](martingales_files/figure-html/unnamed-chunk-4-1.png "Figure 4: Wins (W) and losses (L) in four games of 4 rounds. The shaded round is the first win, T.")
+> >
+> > Figure 4: Wins (W) and losses (L) in four games of 4 rounds. The shaded round is the first win, $T$.
+
+> **NOTE:**
+>
+> **Theorem 5 (Optional stopping theorem: a martingale has the same mean at every bounded stopping time)**
+>
+> Let $M_{0}, M_{1}, \ldots$ be a [martingale](#def-martingale), where [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $n$ the variables $X_1, \ldots, X_n$ have a [density](random-variables.llms.md#def-density-measure) $\mathbb{f}$ as in [Theorem 1](#thm-lie-list). Let $T$ be a [stopping time](#def-stopping-time) for the same variables that is never larger than some [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) $n$: $T \le n$. Let $M_{T}$ be the [random variable](random-variables.llms.md#def-random-variable) that equals $M_{i}$ when $T = i$. Then the [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[\cdot\right]\mathclose{}}$ of the martingale at the time $T$ is its first term [\[7\]](#ref-wikipedia_optional_stopping):
+>
+> $${\mathbb{E}\mathopen{}\left[M_{T}\right]\mathclose{}} = M_{0}
+> \tag{30}$$
+
+> **NOTE:**
+>
+> *Proof*. When $T = t$, the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) below keeps the first $t$ changes $M_{i} - M_{i- 1}$, and they add up to $M_{t} - M_{0}$:
+>
+> $$M_{T} = M_{0} + \sum_{i= 1}^{n} {\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot\mathopen{}\left(M_{i} - M_{i- 1}\right)\mathclose{}
+> \tag{31}$$
+>
+> The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of term $i$ of the sum is at most $\mathopen{}\left|M_{i}\right|\mathclose{} + \mathopen{}\left|M_{i- 1}\right|\mathclose{}$, whose mean is less than infinity, so each term has a mean.
+>
+> **The first term.** ${\mathbb{1}\mathopen{}\left(T \ge 1\right)\mathclose{}} = 1 - {\mathbb{1}\mathopen{}\left(T = 0\right)\mathclose{}}$ is the number $1 - h_0$, and ${\mathbb{E}\mathopen{}\left[M_{1}\right]\mathclose{}} = M_{0}$ by [Equation 11](#eq-def-martingale). So the mean of the first term of the sum is $0$.
+>
+> **The other terms.** Let $i\ge 2$. The first $i- 1$ variables decide whether $T \ge i$:
+>
+> $${\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} = 1 - {\mathbb{1}\mathopen{}\left(T = 0\right)\mathclose{}} - \cdots - {\mathbb{1}\mathopen{}\left(T = i- 1\right)\mathclose{}}
+> \tag{32}$$
+>
+> So ${\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}}$ factors out of the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation-general) given these variables, as in [Theorem: A function of](conditional-expectation.llms.md#thm-cond-pull-out) $X$ factors out of a conditional expectation given $X$, and the value of $M_{i- 1}$ is known:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot\mathopen{}\left(M_{i} - M_{i- 1}\right)\mathclose{} \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}}
+> \\&= {\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot{{\mathbb{E}\mathopen{}\left[M_{i} - M_{i- 1} \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}}
+> && \text{(factor out)}
+> \\&= {\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot\mathopen{}\left({{\mathbb{E}\mathopen{}\left[M_{i} \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}} - M_{i- 1}\right)\mathclose{}
+> && \text{(linearity)}
+> \\&= {\mathbb{1}\mathopen{}\left(T \ge i\right)\mathclose{}} \cdot\mathopen{}\left(M_{i- 1} - M_{i- 1}\right)\mathclose{}
+> && \text{(martingale)}
+> \\&= 0
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{33}$$
+>
+> The mean of term $i$ is the mean of this conditional expectation, as [Theorem 1](#thm-lie-list) says, so it is also $0$.
+>
+> **The mean of the whole.** By [linearity of expectation](expectation.llms.md#thm-linearity-expectation), the mean of $M_{T}$ is $M_{0}$ plus the mean of each term of the sum, and the mean of each term is $0$.
+
+> **NOTE:**
+>
+> **Example 8 (With at most** $n$ rounds, doubling the stake leaves the mean winnings at 0)
+>
+> Flip a fair coin again and again, where the flips are [independent](independence.llms.md#def-indpt). Let $X_i$ be $1$ if flip $i$ is a win, and $0$ otherwise. Think of a player who never quits, doubles the stake after each loss, and goes back to a stake of 1 dollar after each win. Let $s_i$ be the stake on flip $i$, which the earlier flips decide, and let $M_{i}$ be the winnings after $i$ flips, with $M_{0} = 0$:
+>
+> $$M_{i} = M_{i- 1} + s_i\cdot(2 X_i- 1)
+> \tag{34}$$
+>
+> Given the earlier flips, the mean of $2 X_i- 1$ is $2 \cdot\tfrac{1}{2} - 1 = 0$, so the winnings are a [martingale](#def-martingale).
+>
+> The player of [Exercise 4](#exr-doubling-stake) makes the same bets, but quits after the first win or after round $n$, so the time $T$ of quitting is a [stopping time](#def-stopping-time) with $T \le n$. [Theorem 5](#thm-optional-stopping) says that the [mean](expectation.llms.md#def-expectation) of this player’s winnings $M_{T}$ is $0$.
+>
+> Check it as in [Solution 4](#sol-doubling-stake). Losing all $n$ rounds has [probability](probability-basics.llms.md#def-probability) $2^{-n}$ and loses $2^n - 1$ dollars:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[M_{T}\right]\mathclose{}}
+> &= \mathopen{}\left(1 - 2^{-n}\right)\mathclose{} \cdot 1 - 2^{-n} \cdot\mathopen{}\left(2^n - 1\right)\mathclose{}
+> && \text{(two outcomes)} \\
+> &= 1 - 2^{-n} - 1 + 2^{-n}
+> && \text{(multiply)} \\
+> &= 0
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{35}$$
+>
+> [Figure 5](#fig-doubling-loss) shows the probability and the size of the loss. A longer game makes a loss rarer and larger, and the two effects cancel in the mean.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > loss_by_limit <-
+> >   tibble::tibble(rounds = 1:8) |>
+> >   dplyr::mutate(
+> >     `Probability of a loss` = 2^(-rounds),
+> >     `Size of the loss (dollars)` = 2^rounds - 1
+> >   ) |>
+> >   tidyr::pivot_longer(
+> >     cols = -rounds,
+> >     names_to = "quantity"
+> >   )
+> >
+> > rounds_label <- "Largest number of rounds"
+> >
+> > loss_plot <-
+> >   loss_by_limit |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = rounds,
+> >     y = value
+> >   ) +
+> >   ggplot2::geom_point(size = 2) +
+> >   ggplot2::facet_wrap(
+> >     facets = ggplot2::vars(quantity),
+> >     scales = "free_y"
+> >   ) +
+> >   ggplot2::labs(
+> >     x = rounds_label,
+> >     y = NULL
+> >   )
+> >
+> > print(loss_plot)
+> > ```
+> >
+> > [![Two panels against the largest number of rounds, from 1 to 8. The probability of a loss halves each time, from 0.5 to about 0.004. The size of the loss about doubles each time, from 1 to 255 dollars.](martingales_files/figure-html/unnamed-chunk-5-1.png)](martingales_files/figure-html/unnamed-chunk-5-1.png "Figure 5: Chance and size of the loss when the player doubles the stake after each loss, against the largest number of rounds.")
+> >
+> > Figure 5: Chance and size of the loss when the player doubles the stake after each loss, against the largest number of rounds.
+
+> **NOTE:**
+>
+> **Example 9 (With no largest number of rounds, the mean can change)**
+>
+> Let $M_{i}$ be the winnings in [Example 8](#exm-optional-stopping). Let the player of [Exercise 4](#exr-doubling-stake) play as many rounds as it takes, with as much money as it takes, and quit at the first win, at the time $T$. The first win is a [stopping time](#def-stopping-time), and the [probability](probability-basics.llms.md#def-probability) that no win ever comes is at most the probability $2^{-n}$ of $n$ losses, [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $n$, so it is $0$. With probability $1$ the player therefore quits with $1$ dollar, more than the $M_{0} = 0$ dollars at the start:
+>
+> $${\mathbb{E}\mathopen{}\left[M_{T}\right]\mathclose{}} = 1 > M_{0}
+> \tag{36}$$
+>
+> [Theorem 5](#thm-optional-stopping) does not apply, because no number $n$ is at least as large as every value of $T$. No player has enough money for this strategy: after 20 losses the next stake is $2^{20}$ dollars, more than a million.
+
+# 6 Further reading
 
 - Section 35 of Billingsley [\[3\]](#ref-billingsley1995probability) defines [martingales](#def-martingale), and proves much more about them.
 
@@ -577,6 +803,7 @@ In a fair game, your mean winnings after the next round are what you have now, n
 
 - [Definition 1 (Martingale)](#def-martingale)
 - [Definition 2 (Doob martingale)](#def-doob-martingale)
+- [Definition 3 (Stopping time)](#def-stopping-time)
 
 # References
 
@@ -595,5 +822,17 @@ P. Billingsley, *Probability and measure*, 3rd ed. in Wiley series in probabilit
 \[4\]
 
 Wikipedia contributors, “Doob martingale — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Doob_martingale>
+
+\[5\]
+
+Wikipedia contributors, “Stopping time — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Stopping_time>
+
+\[6\]
+
+Wiktionary contributors, “Stopping time — Wiktionary, the free dictionary.” 2027. Available: <https://en.wiktionary.org/wiki/stopping_time>
+
+\[7\]
+
+Wikipedia contributors, “Optional stopping theorem — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Optional_stopping_theorem>
 
 Back to top

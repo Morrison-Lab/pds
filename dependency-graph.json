@@ -3758,6 +3758,16 @@
    "position": 2
   },
   {
+   "id": "pds/martingales#def-stopping-time",
+   "site": "pds",
+   "page": "martingales",
+   "div": "def-stopping-time",
+   "kind": "def",
+   "title": "Stopping time",
+   "external": false,
+   "position": 6
+  },
+  {
    "id": "pds/martingales#thm-doob-martingale",
    "site": "pds",
    "page": "martingales",
@@ -3786,6 +3796,16 @@
    "title": "Every term of a martingale has the same mean",
    "external": false,
    "position": 3
+  },
+  {
+   "id": "pds/martingales#thm-optional-stopping",
+   "site": "pds",
+   "page": "martingales",
+   "div": "thm-optional-stopping",
+   "kind": "thm",
+   "title": "Optional stopping theorem: a martingale has the same mean at every bounded stopping time",
+   "external": false,
+   "position": 7
   },
   {
    "id": "pds/martingales#thm-tower-list",
@@ -7993,6 +8013,18 @@
   ],
   [
    "pds/martingales#thm-martingale-mean",
+   "pds/martingales#thm-lie-list"
+  ],
+  [
+   "pds/martingales#thm-optional-stopping",
+   "pds/martingales#def-martingale"
+  ],
+  [
+   "pds/martingales#thm-optional-stopping",
+   "pds/martingales#def-stopping-time"
+  ],
+  [
+   "pds/martingales#thm-optional-stopping",
    "pds/martingales#thm-lie-list"
   ],
   [
