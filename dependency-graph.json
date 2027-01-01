@@ -616,16 +616,6 @@
    "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded"
   },
   {
-   "id": "mds/algebra-convexity#def-convex-function",
-   "site": "mds",
-   "page": "algebra-convexity",
-   "div": "def-convex-function",
-   "kind": "def",
-   "title": "convex function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function"
-  },
-  {
    "id": "mds/algebra-exponentials#def-exponential-function",
    "site": "mds",
    "page": "algebra-exponentials",
@@ -7015,10 +7005,6 @@
   ],
   [
    "pds/limit-theorems#cor-clt-sum",
-   "pds/independence#def-iid"
-  ],
-  [
-   "pds/limit-theorems#cor-clt-sum",
    "pds/limit-theorems#thm-clt"
   ],
   [
@@ -7050,16 +7036,8 @@
    "pds/random-variables#def-random-variable"
   ],
   [
-   "pds/limit-theorems#cor-mean-iid-moments",
-   "pds/variance-covariance#def-variance"
-  ],
-  [
    "pds/limit-theorems#lem-hoeffding",
    "lads/linear-algebra-vectors#def-weighted-average"
-  ],
-  [
-   "pds/limit-theorems#lem-hoeffding",
-   "mds/algebra-convexity#def-convex-function"
   ],
   [
    "pds/limit-theorems#lem-hoeffding",
@@ -7095,10 +7073,6 @@
   ],
   [
    "pds/limit-theorems#thm-chebyshev-sample-mean",
-   "pds/independence#def-iid"
-  ],
-  [
-   "pds/limit-theorems#thm-chebyshev-sample-mean",
    "pds/limit-theorems#cor-mean-iid-moments"
   ],
   [
@@ -7110,24 +7084,12 @@
    "pds/variance-covariance#def-variance"
   ],
   [
-   "pds/limit-theorems#thm-clt",
-   "pds/independence#def-iid"
-  ],
-  [
-   "pds/limit-theorems#thm-clt",
-   "pds/random-variables#def-std-normal"
-  ],
-  [
    "pds/limit-theorems#thm-hoeffding",
    "pds/expectation#def-expectation"
   ],
   [
    "pds/limit-theorems#thm-hoeffding",
    "pds/independence#def-iid"
-  ],
-  [
-   "pds/limit-theorems#thm-hoeffding",
-   "pds/independence#def-indpt"
   ],
   [
    "pds/limit-theorems#thm-hoeffding",
@@ -7187,15 +7149,7 @@
   ],
   [
    "pds/limit-theorems#thm-sum-iid-moments",
-   "pds/independence#def-iid"
-  ],
-  [
-   "pds/limit-theorems#thm-sum-iid-moments",
    "pds/independence#def-indpt"
-  ],
-  [
-   "pds/limit-theorems#thm-wlln",
-   "pds/independence#def-iid"
   ],
   [
    "pds/limit-theorems#thm-wlln",

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 20:29:33 (PST)
+Last modified: 2026-12-31 21:04:31 (PST)
 
 > **NOTE:**
 >
@@ -311,7 +311,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1** What is the [range of](random-variables.llms.md#def-range) possible values for a [Poisson distribution](#def-poisson)?
+> **Exercise 1** What is the [range](random-variables.llms.md#def-range) of possible values for a [Poisson distribution](#def-poisson)?
 
 > **NOTE:**
 >
@@ -645,7 +645,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> *Remark*. The [event rate](#def-event-rate) is a [transformation](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the mean: it removes the [exposure magnitude](#def-exposure) from the mean, so counts observed over different exposures can be compared on one scale. Regression models for counts use the same decomposition, with the [rate](#def-event-rate) depending on [covariates](loss-risk.llms.md#def-input) and the exposure magnitude known (see [rme’s count-regression chapter](https://morrison-lab.github.io/rme/chapters/count-regression.html)).
+> *Remark*. The [event rate](#def-event-rate) is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the mean: it removes the [exposure magnitude](#def-exposure) from the mean, so counts observed over different exposures can be compared on one scale. Regression models for counts use the same decomposition, with the [rate](#def-event-rate) depending on [covariates](loss-risk.llms.md#def-input) and the exposure magnitude known (see [rme’s count-regression chapter](https://morrison-lab.github.io/rme/chapters/count-regression.html)).
 
 > **NOTE:**
 >

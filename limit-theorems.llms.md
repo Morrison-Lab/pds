@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 20:29:33 (PST)
+Last modified: 2026-12-31 21:04:31 (PST)
 
 # 1 Convergence in distribution
 
@@ -217,28 +217,28 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> *Remark*. The sample mean of many independent random variables, none of which dominates the others, has a distribution that is approximately bell-shaped, whatever the distributions of the individual variables. [Theorem 1](#thm-clt) makes this precise.
+> *Remark*. The [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of many [independent](independence.llms.md#def-indpt) [random variables](random-variables.llms.md#def-random-variable), none of which contributes a large share of the [variance](variance-covariance.llms.md#def-variance) of their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), has a [distribution](random-variables.llms.md#def-distribution) that is approximately bell-shaped, whatever the distributions of the individual variables. [Theorem 1](#thm-clt) makes this precise.
 
 > **NOTE:**
 >
 > **Theorem 1 (Central Limit Theorem)**
 >
-> Let $X_1, X_2, \ldots$ be [IID](independence.llms.md#def-iid) random variables with population mean $\mu$ and finite variance $\sigma^2> 0$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. Then for every real number $z$ [\[2\]](#ref-wikipedia_central_limit_theorem):
+> Let $X_1, X_2, \ldots$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable) with [population mean](expectation.llms.md#def-expectation) $\mu$ and [variance](variance-covariance.llms.md#def-variance) $\sigma^2\in (0, \infty)$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. Then for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $z$ [\[2\]](#ref-wikipedia_central_limit_theorem):
 >
 > $$\lim_{n \to \infty} {\Pr\mathopen{}\left(\frac{\sqrt{n}\,{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}{\sigma} \le z\right)\mathclose{}} = \Phi(z)
 > \tag{4}$$
 >
-> where $\Phi(z) \stackrel{\text{def}}{=}\int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}} \text{e}^{-u^2/2}\,du$ is the CDF of the [standard normal distribution](random-variables.llms.md#def-std-normal) ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$.
+> where $\Phi(z) \stackrel{\text{def}}{=}\int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}} \text{e}^{-u^2/2}\,du$ is the [CDF](cumulative-distributions.llms.md#def-cdf) of the [standard Gaussian distribution](random-variables.llms.md#def-std-normal) ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> *Remark*. This version is the Lindeberg–Lévy CLT; its proof is beyond these notes’ scope [\[1\]](#ref-billingsley1995probability), Theorem 27.1. Other versions relax the IID assumption, which is why the informal statement asks only that no summand dominate.
+> *Remark*. The version in [Theorem 1](#thm-clt) is the Lindeberg–Lévy CLT. Its [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) is beyond these notes’ scope [\[1\]](#ref-billingsley1995probability), Theorem 27.1. Other versions relax the [IID](independence.llms.md#def-iid) assumption, which is why the informal version asks only that no summand contribute a large share of the [variance](variance-covariance.llms.md#def-variance) of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation).
 
 > **NOTE:**
 >
 > **Corollary 1 (Central Limit Theorem for a sum)**
 >
-> Let $X_1, X_2, \ldots$ be [IID](independence.llms.md#def-iid) random variables with population mean $\mu$ and finite variance $\sigma^2> 0$, and let $S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i$. Then the [CDF](cumulative-distributions.llms.md#def-cdf) of the standardized [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) approaches the [standard Gaussian](random-variables.llms.md#def-std-normal) CDF $\Phi$ as $n$ grows, at every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $z$:
+> Let $X_1, X_2, \ldots$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable) with [population mean](expectation.llms.md#def-expectation) $\mu$ and [variance](variance-covariance.llms.md#def-variance) $\sigma^2\in (0, \infty)$, and let $S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i$. Then the [CDF](cumulative-distributions.llms.md#def-cdf) of the standardized [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) approaches the [standard Gaussian](random-variables.llms.md#def-std-normal) CDF $\Phi$ as $n$ grows, at every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $z$:
 >
 > $$\lim_{n \to \infty} {\Pr\mathopen{}\left(\frac{S_n - n\mu}{\sigma\sqrt{n}} \le z\right)\mathclose{}} = \Phi(z)
 > \tag{5}$$
@@ -260,7 +260,9 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Mean and variance of a sum of IID random variables)** Let $X_1, \ldots, X_n$ be [IID](independence.llms.md#def-iid) random variables, each discrete or continuous, with population mean $\mu$ and finite variance $\sigma^2$, and let $S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i$. Then, by [linearity of expectation for finite sums](expectation.llms.md#lem-linearity-finite-sum) and the [variance of a linear combination](covariance-matrix.llms.md#thm-var-lincom):
+> **Theorem 2 (Mean and variance of a sum of IID random variables)**
+>
+> Let $X_1, \ldots, X_n$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable), each [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv), with [population mean](expectation.llms.md#def-expectation) $\mu$ and [variance](variance-covariance.llms.md#def-variance) $\sigma^2< \infty$, and let $S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i$. Then the mean of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $S_n$ is $n$ times $\mu$, and its variance is $n$ times $\sigma^2$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[S_n\right]\mathclose{}} &= n\mu\\
@@ -283,7 +285,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > && \text{(each } X_i \text{ has mean } \mu\text{)}
 > \end{aligned}$$
 >
-> For the variance, apply the [variance of a linear combination](covariance-matrix.llms.md#thm-var-lincom) with every $a_i = 1$. For $i \ne j$, $X_i$ and $X_j$ are independent (take $A_k = \mathbb{R}$ for every other $k$ in the [definition of independence](independence.llms.md#def-indpt)), so ${\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}} = 0$ for [independent summands](covariance.llms.md#thm-indpt-uncorrelated); and ${\operatorname{Cov}\mathopen{}\left(X_i, X_i\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}}$ ([covariance of a variable with itself](covariance.llms.md#lem-cov-xx)):
+> For the [variance](variance-covariance.llms.md#def-variance), apply the [variance of a linear combination](covariance-matrix.llms.md#thm-var-lincom) with every $a_i = 1$. For $i \ne j$, $X_i$ and $X_j$ are [independent](independence.llms.md#def-indpt) (take $A_k = \mathbb{R}$ for every other $k$ in the [definition of independence](independence.llms.md#def-indpt)), so ${\operatorname{Cov}\mathopen{}\left(X_i, X_j\right)\mathclose{}} = 0$ for [independent summands](covariance.llms.md#thm-indpt-uncorrelated); and ${\operatorname{Cov}\mathopen{}\left(X_i, X_i\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}}$ ([covariance of a variable with itself](covariance.llms.md#lem-cov-xx)):
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(S_n\right)\mathclose{}}
@@ -299,7 +301,9 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> **Corollary 2 (Mean and variance of a sample mean of IID random variables)** Let $X_1, \ldots, X_n$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable), each [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv), with [population mean](expectation.llms.md#def-expectation) $\mu$ and finite [variance](variance-covariance.llms.md#def-variance) $\sigma^2$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. Then:
+> **Corollary 2 (Mean and variance of a sample mean of IID random variables)**
+>
+> Let $X_1, \ldots, X_n$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable), each [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv), with [population mean](expectation.llms.md#def-expectation) $\mu$ and [variance](variance-covariance.llms.md#def-variance) $\sigma^2< \infty$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. Then the mean of the [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) ${{\bar{X}}_{n}}$ is $\mu$, and its variance is $\sigma^2$ divided by $n$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{{\bar{X}}_{n}}\right]\mathclose{}} &= \mu\\
@@ -333,11 +337,11 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> *Remark*. In practice, [Theorem 1](#thm-clt) justifies approximating ${{\bar{X}}_{n}}$ by a [normal distribution](random-variables.llms.md#def-normal) with [mean](expectation.llms.md#def-expectation) $\mu$ and [variance](variance-covariance.llms.md#def-variance) $\sigma^2/n$, and [Corollary 1](#cor-clt-sum) justifies approximating $S_n$ by a normal distribution with mean $n\mu$ and variance $n\sigma^2$. By [Theorem 2](#thm-sum-iid-moments), these are exactly the means and [variances](variance-covariance.llms.md#def-variance) of ${{\bar{X}}_{n}} = S_n/n$ and $S_n$.
+> *Remark*. In practice, [Theorem 1](#thm-clt) justifies approximating ${{\bar{X}}_{n}}$ by a [normal distribution](random-variables.llms.md#def-normal) with [mean](expectation.llms.md#def-expectation) $\mu$ and [variance](variance-covariance.llms.md#def-variance) $\sigma^2/n$, and [Corollary 1](#cor-clt-sum) justifies approximating $S_n$ by a normal distribution with mean $n\mu$ and variance $n\sigma^2$. By [Theorem 2](#thm-sum-iid-moments), these are exactly the [means](expectation.llms.md#def-expectation) and [variances](variance-covariance.llms.md#def-variance) of ${{\bar{X}}_{n}} = S_n/n$ and $S_n$.
 
 > **NOTE:**
 >
-> **Example 3 (The sum of five dice)** A single fair die roll has the discrete uniform distribution on ${\mathopen{}\left\{1, \ldots, 6\right\}\mathclose{}}$, which is flat, not bell-shaped ([Figure 3](#fig-clt-1d6)). Its mean is $\mu= 3.5$, and its variance is
+> **Example 3 (The sum of five dice)** A single fair die roll has the [discrete](random-variables.llms.md#def-discrete-rv) [uniform distribution](random-variables.llms.md#def-uniform) on ${\mathopen{}\left\{1, \ldots, 6\right\}\mathclose{}}$, which is flat, not bell-shaped ([Figure 3](#fig-clt-1d6)). Its mean is $\mu= 3.5$, and its [variance](variance-covariance.llms.md#def-variance) is
 >
 > $$\begin{aligned}
 > \sigma^2&= \sum_{x=1}^{6} (x - 3.5)^2 / 6 \\
@@ -367,7 +371,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > >
 > > Figure 3: Distribution of the outcome of one die
 >
-> The sum of five independent rolls, $S_5$, is already close to bell-shaped ([Figure 4](#fig-clt-5d6)).
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of five [independent](independence.llms.md#def-indpt) rolls, $S_5$, is already close to bell-shaped ([Figure 4](#fig-clt-5d6)).
 >
 > Show code
 >
@@ -398,13 +402,15 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > >
 > > Figure 4: Distribution of the sum of five dice
 >
-> For example, the exact probability that five dice total at most 15 is $\Pr(S_5 \le 15) = 0.3052$. The normal approximation that [Corollary 1](#cor-clt-sum) suggests, with mean $5 \cdot 3.5 = 17.5$ and variance $5 \cdot 35/12 \approx 14.58$, evaluated at $15.5$ to account for $S_5$ taking only integer values, gives $\Phi\mathopen{}\left((15.5 - 17.5)/\sqrt{14.58}\right)\mathclose{} \approx 0.3002$.
+> For example, the exact [probability](probability-basics.llms.md#def-probability) that five dice total at most 15 is $\Pr(S_5 \le 15) = 0.3052$. The [Gaussian](random-variables.llms.md#def-normal) approximation that [Corollary 1](#cor-clt-sum) suggests, with mean $5 \cdot 3.5 = 17.5$ and variance $5 \cdot 35/12 \approx 14.58$, evaluated at $15.5$ to account for $S_5$ taking only [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) values, gives $\Phi\mathopen{}\left((15.5 - 17.5)/\sqrt{14.58}\right)\mathclose{} \approx 0.3002$.
 
 > **NOTE:**
 >
-> **Example 4 (Sample means of car horsepower)** The Auto data record the horsepower and fuel economy of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning*, in the Python package [`ISLP`](https://islp.readthedocs.io/) (`ISLP.load_data("Auto")`) and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv), and both code tabs below read that file.
+> **Example 4 (Sample means of car horsepower)**
 >
-> Horsepower is not bell-shaped: a few powerful cars give it a long right tail. To apply [Theorem 1](#thm-clt), treat each draw of one car at random as one IID observation $X_i$, so that $\mu$ and $\sigma^2$ are the population mean and variance of the 392 horsepower values. The sample mean ${{\bar{X}}_{n}} = S_n/n$, where $S_n = \sum_{i=1}^nX_i$, has mean $\mu$ and standard deviation $\sigma/\sqrt{n}$, because $S_n$ has mean $n\mu$ and variance $n\sigma^2$ by [Theorem 2](#thm-sum-iid-moments). The code below draws 10,000 random samples of each size $n \in {\mathopen{}\left\{1, 5, 30\right\}\mathclose{}}$, with replacement, and computes each sample’s sample mean.
+> The Auto data record the horsepower and fuel economy of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning*, in the Python package [`ISLP`](https://islp.readthedocs.io/) (`ISLP.load_data("Auto")`) and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv), and both code tabs below read that file.
+>
+> Horsepower is not bell-shaped: a few powerful cars give it a long right tail. To apply [Theorem 1](#thm-clt), treat each draw of one car [at random](probability-basics.llms.md#def-random-choice) as one [IID](independence.llms.md#def-iid) observation $X_i$, so that $\mu$ and $\sigma^2$ are the [population mean](expectation.llms.md#def-expectation) and [variance](variance-covariance.llms.md#def-variance) of the 392 horsepower values. The [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) ${{\bar{X}}_{n}} = S_n/n$, where $S_n = \sum_{i=1}^nX_i$, has mean $\mu$ and [standard deviation](variance-covariance.llms.md#def-sd) $\sigma/\sqrt{n}$, because $S_n$ has mean $n\mu$ and variance $n\sigma^2$ by [Theorem 2](#thm-sum-iid-moments). The code below draws 10,000 [random](notation.llms.md#def-random) samples of each size $n \in {\mathopen{}\left\{1, 5, 30\right\}\mathclose{}}$, with replacement, and computes each sample’s sample mean.
 >
 > ## Python
 >
@@ -457,7 +463,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > )
 > ```
 >
-> [Figure 5](#fig-clt-auto) shows a histogram of the 10,000 sample means for each $n$, with the normal density ${\operatorname{N}\mathopen{}\left(\mu, \sigma^2/n\right)\mathclose{}}$ from [Theorem 1](#thm-clt) drawn over it.
+> [Figure 5](#fig-clt-auto) shows a histogram of the 10,000 sample means for each $n$, with the [Gaussian density](random-variables.llms.md#def-normal) ${\operatorname{N}\mathopen{}\left(\mu, \sigma^2/n\right)\mathclose{}}$ from [Theorem 1](#thm-clt) drawn over it.
 >
 > Show code
 >
@@ -505,7 +511,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > >
 > > Figure 5: Histograms of 10,000 sample means of horsepower, for samples of n = 1, 5 and 30 cars drawn with replacement from the Auto data. The curve is the normal density with mean mu and standard deviation sigma over the square root of n.
 >
-> The sample means for $n = 1$ are just single cars, so they are skewed. By $n = 30$ the histogram is close to the normal curve. The standard deviation of the sample means is within 1.2% of $\sigma/\sqrt{n}$ at every $n$, as [Theorem 2](#thm-sum-iid-moments) predicts. The skewness of the sample means, which is zero for a normal distribution, falls from 1.07 at $n = 1$ to 0.48 at $n = 5$ and 0.2 at $n = 30$.
+> The sample means for $n = 1$ are just single cars, so they are skewed. By $n = 30$ the histogram is close to the [Gaussian curve](random-variables.llms.md#def-normal). The standard deviation of the sample means is within 1.2% of $\sigma/\sqrt{n}$ at every $n$, as [Theorem 2](#thm-sum-iid-moments) says. The skewness of the sample means, which is zero for a [Gaussian distribution](random-variables.llms.md#def-normal), falls from 1.07 at $n = 1$ to 0.48 at $n = 5$ and 0.2 at $n = 30$.
 
 > **NOTE:**
 >
@@ -634,13 +640,15 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (Markov’s inequality: a nonnegative random variable is at least a threshold with probability at most its expectation over the threshold)** Let $X$ be a nonnegative [random variable](random-variables.llms.md#def-random-variable) ($X \ge 0$) with a finite [expectation](expectation.llms.md#def-expectation) (${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} < \infty$), and let $a$ be a positive number ($a > 0$). Then the [probability](probability-basics.llms.md#def-probability) that $X$ is at least $a$ is at most ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ divided by $a$ [\[4\]](#ref-wikipedia_markovs_inequality):
+> **Theorem 3 (Markov’s inequality: a nonnegative random variable is at least a threshold with probability at most its expectation over the threshold)**
+>
+> Let $X$ be a nonnegative [random variable](random-variables.llms.md#def-random-variable) ($X \ge 0$) with a finite [expectation](expectation.llms.md#def-expectation) (${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} < \infty$), and let $a$ be a positive number ($a > 0$). Then the [probability](probability-basics.llms.md#def-probability) that $X$ is at least $a$ is at most ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ divided by $a$ [\[4\]](#ref-wikipedia_markovs_inequality):
 >
 > $${\Pr\mathopen{}\left(X \ge a\right)\mathclose{}} \le \frac{{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{a}$$
 
 > **NOTE:**
 >
-> *Proof*. Because $X \ge 0$, every outcome satisfies $X \ge a \cdot \mathbb{1}_{{\mathopen{}\left\{X \ge a\right\}\mathclose{}}}$: when $X \ge a$ the right side is $a \le X$, and otherwise it is $0 \le X$. The expectation of a nonnegative random variable is nonnegative, so by [linearity of expectation](expectation.llms.md#thm-linearity-expectation), and because the expectation of an indicator is the probability of its event,
+> *Proof*. Because $X \ge 0$, every [outcome](probability-basics.llms.md#def-experiment-outcome) satisfies $X \ge a \cdot \mathbb{1}_{{\mathopen{}\left\{X \ge a\right\}\mathclose{}}}$: when $X \ge a$ the right side is $a \le X$, and otherwise it is $0 \le X$. The [expectation of](expectation.llms.md#def-expectation) a nonnegative [random variable](random-variables.llms.md#def-random-variable) is nonnegative, so by [linearity of expectation](expectation.llms.md#thm-linearity-expectation), and because the expectation of an [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) is the [probability](probability-basics.llms.md#def-probability) of its [event](probability-basics.llms.md#def-event),
 >
 > $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} - a \cdot {\Pr\mathopen{}\left(X \ge a\right)\mathclose{}}
 > = {\mathbb{E}\mathopen{}\left[X - a \cdot \mathbb{1}_{{\mathopen{}\left\{X \ge a\right\}\mathclose{}}}\right]\mathclose{}}
@@ -650,7 +658,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> *Remark*. The inequality carries Markov’s name by convention. Chebyshev’s inequality, which follows from it, is older [\[5\]](#ref-bienayme1853), [\[6\]](#ref-tchebichef1867); see [\[7\]](#ref-seneta2013) for the history of the attribution. A modern treatment is in [\[8\]](#ref-blitzstein2019introduction).
+> *Remark*. The [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) carries Markov’s name by convention. Chebyshev’s inequality, which follows from it, is older [\[5\]](#ref-bienayme1853), [\[6\]](#ref-tchebichef1867); see [\[7\]](#ref-seneta2013) for the history of the attribution. A modern treatment is in [\[8\]](#ref-blitzstein2019introduction).
 
 > **NOTE:**
 >
@@ -662,7 +670,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The [random variable](random-variables.llms.md#def-random-variable) ${\mathopen{}\left(X - \mu\right)\mathclose{}}^2$ is nonnegative, and its expectation is $\sigma^2$. Because $\mathopen{}\left|X - \mu\right|\mathclose{} \ge k\sigma$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) ${\mathopen{}\left(X - \mu\right)\mathclose{}}^2 \ge k^2\sigma^2$, [Theorem 3](#thm-markov) gives
+> *Proof*. The [random variable](random-variables.llms.md#def-random-variable) ${\mathopen{}\left(X - \mu\right)\mathclose{}}^2$ is nonnegative, and its [expectation](expectation.llms.md#def-expectation) is $\sigma^2$. Because $\mathopen{}\left|X - \mu\right|\mathclose{} \ge k\sigma$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) ${\mathopen{}\left(X - \mu\right)\mathclose{}}^2 \ge k^2\sigma^2$, [Theorem 3](#thm-markov) gives
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(\mathopen{}\left|X - \mu\right|\mathclose{} \ge k\sigma\right)\mathclose{}}
@@ -677,15 +685,19 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> *Remark*. [Theorem 4](#thm-chebyshev) needs only a mean and a variance, not a distribution, so it holds for every distribution that has them. That generality makes it loose: for a normal distribution, the chance of landing more than two standard deviations from the mean is about 5%, but the bound at $k = 2$ is 25%.
+> *Remark*.
+>
+> [Theorem 4](#thm-chebyshev) needs only a mean and a [variance](variance-covariance.llms.md#def-variance), not a [distribution](random-variables.llms.md#def-distribution), so it holds for every distribution that has them. That generality makes it loose: for a [Gaussian distribution](random-variables.llms.md#def-normal), the chance of landing more than two [standard deviations](variance-covariance.llms.md#def-sd) from the mean is about 5%, but the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) at $k = 2$ is 25%.
 
 > **NOTE:**
 >
-> *Remark*. Bienaymé derived this bound in 1853 [\[5\]](#ref-bienayme1853), and Chebyshev proved a more general form in 1867 [\[6\]](#ref-tchebichef1867). A modern treatment is in [\[8\]](#ref-blitzstein2019introduction).
+> *Remark*. Bienaymé derived this [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in 1853 [\[5\]](#ref-bienayme1853), and Chebyshev proved a more general form in 1867 [\[6\]](#ref-tchebichef1867). A modern treatment is in [\[8\]](#ref-blitzstein2019introduction).
 
 > **NOTE:**
 >
-> **Example 6 (How loose is Chebyshev’s bound for car horsepower?)** Take the 392 horsepower values in the Auto data described in [Example 4](#exm-clt-auto) as the whole population, and draw one car at random. For each $k$, the code below counts the share of cars whose horsepower is at least $k$ standard deviations from the mean, and sets it beside the bound $1/k^2$ from [Theorem 4](#thm-chebyshev).
+> **Example 6 (How loose is Chebyshev’s bound for car horsepower?)**
+>
+> Take the 392 horsepower values in the Auto data described in [Example 4](#exm-clt-auto) as the whole population, and draw one car [at random](probability-basics.llms.md#def-random-choice). For each $k$, the code below counts the share of cars whose horsepower is at least $k$ [standard deviations](variance-covariance.llms.md#def-sd) from the mean, and compares it with the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) $1/k^2$ from [Theorem 4](#thm-chebyshev).
 >
 > ``` downlit
 > hp <- read.csv("data/auto.csv")$horsepower
@@ -697,11 +709,11 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > data.frame(k = k, share_of_cars = share_beyond, chebyshev_bound = 1 / k^2)
 > ```
 >
-> The bound holds at every $k$, as [Theorem 4](#thm-chebyshev) guarantees. At $k = 2$ the share of cars is 4.3%, against a bound of 25%, and at $k = 3$ it is 1.3% against 11.1%. The bound is loose because it must hold for every distribution with this mean and variance.
+> The bound holds at every $k$, as [Theorem 4](#thm-chebyshev) guarantees. At $k = 2$ the share of cars is 4.3%, against a bound of 25%, and at $k = 3$ it is 1.3% against 11.1%. The bound is loose because it must hold for every [distribution](random-variables.llms.md#def-distribution) with the same mean and [variance](variance-covariance.llms.md#def-variance).
 
 > **NOTE:**
 >
-> **Exercise 1 (Chebyshev’s bound for the mean fuel economy)** Let $X_1, \ldots, X_n$ be [IID](independence.llms.md#def-iid) draws of the fuel economy (`mpg`) of a car chosen at random from the Auto data, with population mean $\mu$ and variance $\sigma^2$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$.
+> **Exercise 1 (Chebyshev’s bound for the mean fuel economy)** Let $X_1, \ldots, X_n$ be [IID](independence.llms.md#def-iid) draws of the fuel economy (`mpg`) of a car [chosen at random](probability-basics.llms.md#def-random-choice) from the Auto data, with [population mean](expectation.llms.md#def-expectation) $\mu$ and [variance](variance-covariance.llms.md#def-variance) $\sigma^2$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$.
 >
 > Use [Theorem 2](#thm-sum-iid-moments) and [Theorem 4](#thm-chebyshev) to show that for every $\epsilon > 0$,
 >
@@ -709,7 +721,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> *Solution 1*. By [Theorem 2](#thm-sum-iid-moments), ${\operatorname{Var}\mathopen{}\left(S_n\right)\mathclose{}} = n\sigma^2$ for $S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i$, so ${{\bar{X}}_{n}} = S_n/n$ has mean $\mu$ and variance $\sigma^2/n$ (a constant factor $c$ scales a variance by $c^2$). Apply [Theorem 4](#thm-chebyshev) to ${{\bar{X}}_{n}}$ with $k\sigma/\sqrt{n} = \epsilon$, that is, $k = \epsilon\sqrt{n}/\sigma$, so $1/k^2 = \sigma^2/(n\epsilon^2)$.
+> *Solution 1*. By [Theorem 2](#thm-sum-iid-moments), ${\operatorname{Var}\mathopen{}\left(S_n\right)\mathclose{}} = n\sigma^2$ for $S_n \stackrel{\text{def}}{=}\sum_{i=1}^nX_i$, so ${{\bar{X}}_{n}} = S_n/n$ has mean $\mu$ and [variance](variance-covariance.llms.md#def-variance) $\sigma^2/n$ (a constant factor $c$ scales a variance by $c^2$). Apply [Theorem 4](#thm-chebyshev) to ${{\bar{X}}_{n}}$ with $k\sigma/\sqrt{n} = \epsilon$, that is, $k = \epsilon\sqrt{n}/\sigma$, so $1/k^2 = \sigma^2/(n\epsilon^2)$.
 
 > **NOTE:**
 >
@@ -731,7 +743,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> **Exercise 3 (Smallest sample size from Chebyshev’s bound)** With $\sigma^2$ from [Exercise 2](#exr-chebyshev-variance), find the smallest $n$ for which the bound in [Exercise 1](#exr-chebyshev-sample-size) guarantees ${\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge 1\right)\mathclose{}} \le 0.05$.
+> **Exercise 3 (Smallest sample size from Chebyshev’s bound)** With $\sigma^2$ from [Exercise 2](#exr-chebyshev-variance), find the smallest $n$ for which the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Exercise 1](#exr-chebyshev-sample-size) guarantees ${\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge 1\right)\mathclose{}} \le 0.05$.
 
 > **NOTE:**
 >
@@ -763,11 +775,11 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > #> [1] 0
 > ```
 >
-> Out of 10,000 samples of that size, 0 sample means missed $\mu$ by 1 or more, against the 5% (500 samples) the bound allows.
+> Out of 10,000 samples of that size, 0 [sample means](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) missed $\mu$ by 1 or more, against the 5% (500 samples) the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) allows.
 
 > **NOTE:**
 >
-> **Exercise 5 (Why Chebyshev’s bound is loose here)** Explain why the count in [Exercise 4](#exr-chebyshev-simulation) is far below the 5% the bound allows.
+> **Exercise 5 (Why Chebyshev’s bound is loose here)** Explain why the count in [Exercise 4](#exr-chebyshev-simulation) is far below the 5% the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) allows.
 
 > **NOTE:**
 >
@@ -779,11 +791,13 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > #> [1] 7.694705e-06
 > ```
 >
-> In [Solution 4](#sol-chebyshev-simulation), the count is far below the 5% (500 samples) the bound allows. The bound is loose because the sample [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of this many cars is nearly [normal](random-variables.llms.md#def-normal) ([Theorem 1](#thm-clt)), and the normal approximation puts the chance of a miss at about 7.7^{-6}. Chebyshev’s inequality must hold for every distribution, as in [Example 6](#exm-chebyshev-auto).
+> In [Solution 4](#sol-chebyshev-simulation), the count is far below the 5% (500 samples) the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) allows. The bound is loose because the sample [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of this many cars is nearly [normal](random-variables.llms.md#def-normal) ([Theorem 1](#thm-clt)), and the normal approximation puts the chance of a miss at about 7.7^{-6}. Chebyshev’s [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) must hold for every [distribution](random-variables.llms.md#def-distribution), as in [Example 6](#exm-chebyshev-auto).
 
 > **NOTE:**
 >
-> **Theorem 5 (Chebyshev’s inequality for a sample mean)** Let $X_1, \ldots, X_n$ be [IID](independence.llms.md#def-iid) random variables with population mean $\mu$ and finite variance $\sigma^2> 0$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. Then for every $\epsilon > 0$:
+> **Theorem 5 (Chebyshev’s inequality for a sample mean)**
+>
+> Let $X_1, \ldots, X_n$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable) with [population mean](expectation.llms.md#def-expectation) $\mu$ and [variance](variance-covariance.llms.md#def-variance) $\sigma^2\in (0, \infty)$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$. Then, for every positive number $\epsilon$, the [probability](probability-basics.llms.md#def-probability) that the [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) ${{\bar{X}}_{n}}$ lies at least $\epsilon$ away from $\mu$ is at most $\sigma^2$ divided by $n\epsilon^2$:
 >
 > $${\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \epsilon\right)\mathclose{}} \le \frac{\sigma^2}{n\epsilon^2}$$
 
@@ -802,7 +816,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> *Proof*. First bound $e^{sX}$ by a line. The function $x \mapsto e^{x}$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function), and for $X \in [0, 1]$ the number $sX$ is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) $(1 - X) \cdot 0 + X \cdot s$, so
+> *Proof*. First [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) $e^{sX}$ by a line. The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $x \mapsto e^{x}$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function), and for $X \in [0, 1]$ the number $sX$ is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) $(1 - X) \cdot 0 + X \cdot s$, so
 >
 > $$\begin{aligned}
 > e^{sX}
@@ -812,7 +826,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > && \text{(} e^{0} = 1 \text{)}
 > \end{aligned}$$
 >
-> Take the expectation of both sides, which preserves the inequality:
+> Take the [expectation of](expectation.llms.md#def-expectation) both sides, which preserves the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[e^{sX}\right]\mathclose{}}
@@ -822,7 +836,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > && \text{(definition of } \mu\text{)}
 > \end{aligned}$$
 >
-> The number $1 - \mu+ \mu e^{s}$ is a weighted average of $1$ and $e^{s}$ with weights $1 - \mu$ and $\mu$, so it is positive. Multiply by the constant $e^{-s\mu}$ and write the result as an exponential:
+> The number $1 - \mu+ \mu e^{s}$ is a weighted average of $1$ and $e^{s}$ with weights $1 - \mu$ and $\mu$, so it is positive. Multiply by the constant $e^{-s\mu}$ and write the right side as a [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of $e$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[e^{s{\mathopen{}\left(X - \mu\right)\mathclose{}}}\right]\mathclose{}}
@@ -839,7 +853,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 >
 > $$p(s) \stackrel{\text{def}}{=}\frac{\mu e^{s}}{1 - \mu+ \mu e^{s}},$$
 >
-> which lies in $[0, 1]$. The first derivative of $L$ is
+> which lies in $[0, 1]$. The first [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $L$ is
 >
 > $$\begin{aligned}
 > L'(s)
@@ -861,7 +875,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > && \text{(} 1 - p(s) = \tfrac{1 - \mu}{1 - \mu+ \mu e^{s}} \text{)}
 > \end{aligned}$$
 >
-> so $L''(s) = p'(s) = p(s)\mathopen{}\left(1 - p(s)\right)\mathclose{}$. Completing the square gives
+> so $L''(s) = p'(s) = p(s)\mathopen{}\left(1 - p(s)\right)\mathclose{}$. [Completing the square](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-completing-the-square) gives
 >
 > $$\begin{aligned}
 > p(s)\mathopen{}\left(1 - p(s)\right)\mathclose{}
@@ -871,7 +885,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > && \text{(a square is not negative)}
 > \end{aligned}$$
 >
-> At $s = 0$, $L(0) = 0 + \log 1 = 0$ and $L'(0) = -\mu+ \mu= 0$. By Taylor’s theorem with the Lagrange remainder, there is a number $\xi$ between $0$ and $s$ with
+> At $s = 0$, $L(0) = 0 + \log 1 = 0$ and $L'(0) = -\mu+ \mu= 0$. By Taylor’s [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) in Lagrange’s form, there is a number $\xi$ between $0$ and $s$ with
 >
 > $$\begin{aligned}
 > L(s)
@@ -898,7 +912,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 >
 > *Remark*.
 >
-> Hoeffding [\[10\]](#ref-hoeffding1963) controls the [moment generating function](moments.llms.md#def-mgf) ${\mathbb{E}\mathopen{}\left[e^{s{\mathopen{}\left(X - \mu\right)\mathclose{}}}\right]\mathclose{}}$ in a step that the literature calls Hoeffding’s [lemma](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma).
+> Hoeffding [\[10\]](#ref-hoeffding1963) controls the [moment generating function](moments.llms.md#def-mgf) ${\mathbb{E}\mathopen{}\left[e^{s{\mathopen{}\left(X - \mu\right)\mathclose{}}}\right]\mathclose{}}$ in a [lemma](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma) that the literature calls Hoeffding’s lemma.
 
 > **NOTE:**
 >
@@ -927,7 +941,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > \end{aligned}
 > \tag{16}$$
 >
-> Rewrite the exponent as a sum, so that the exponential becomes a product:
+> Rewrite the [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) as a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), so that the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of $e$ becomes a product:
 >
 > $$\begin{aligned}
 > e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}
@@ -938,7 +952,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > \end{aligned}
 > \tag{17}$$
 >
-> Each factor is a function of one of the [independent](independence.llms.md#def-indpt) random variables, so [the factors are independent](independence.llms.md#thm-indpt-functions). The [expectation of a product of two independent random variables](covariance.llms.md#thm-indpt-uncorrelated) is the product of their [expectations](expectation.llms.md#def-expectation). Apply that result one factor at a time: the product of the factors so far and the next factor are [functions of separate groups of independent random variables](independence.llms.md#thm-indpt-groups), so they are independent. That result covers [variables that are not discrete](independence.llms.md#rem-indpt-groups) too. Then apply [Lemma 1](#lem-hoeffding) to each factor:
+> Each factor is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of one of the [independent](independence.llms.md#def-indpt) random variables, so [the factors are independent](independence.llms.md#thm-indpt-functions). The [expectation of a product of two independent random variables](covariance.llms.md#thm-indpt-uncorrelated) is the product of their [expectations](expectation.llms.md#def-expectation). Apply that [result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-result) one factor at a time: the product of the factors so far and the next factor are [functions of separate groups of independent random variables](independence.llms.md#thm-indpt-groups), so they are independent. That result covers [variables that are not discrete](independence.llms.md#rem-indpt-groups) too. Then apply [Lemma 1](#lem-hoeffding) to each factor:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[e^{sn{\mathopen{}\left({{\bar{X}}_{n}} - \mu\right)\mathclose{}}}\right]\mathclose{}}
@@ -955,7 +969,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 >
 > $${\Pr\mathopen{}\left({{\bar{X}}_{n}} - \mu\ge \varepsilon\right)\mathclose{}} \le e^{-sn\varepsilon+ ns^2/8}.$$
 >
-> The right side is smallest where the exponent $-sn\varepsilon+ ns^2/8$ is smallest. The exponent is a quadratic in $s$ with a positive leading coefficient, so it has one minimum, where its derivative is zero. Its derivative in $s$ is $-n\varepsilon+ ns/4$, which is zero at $s = 4\varepsilon$, and $4\varepsilon> 0$ is allowed. There the exponent is
+> The right side is smallest where the exponent $-sn\varepsilon+ ns^2/8$ is smallest. The exponent is a quadratic in $s$ with a positive [leading coefficient](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-leading-coefficient), so it has one [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum), where its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is zero. Its derivative in $s$ is $-n\varepsilon+ ns/4$, which is zero at $s = 4\varepsilon$, and $4\varepsilon> 0$ is allowed. There the exponent is
 >
 > $$\begin{aligned}
 > -4\varepsilon\cdot n\varepsilon+ \frac{n(4\varepsilon)^2}{8}
@@ -978,7 +992,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The variables $1 - X_1, \ldots, 1 - X_n$ are IID, lie in $[0, 1]$, and have mean $1 - \mu$. Their sample mean is $1 - {{\bar{X}}_{n}}$, so [Theorem 6](#thm-hoeffding) applied to them gives
+> *Proof*. The variables $1 - X_1, \ldots, 1 - X_n$ are [IID](independence.llms.md#def-iid), lie in $[0, 1]$, and have mean $1 - \mu$. Their [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) is $1 - {{\bar{X}}_{n}}$, so [Theorem 6](#thm-hoeffding) applied to them gives
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(\mu- {{\bar{X}}_{n}} \ge \varepsilon\right)\mathclose{}}
@@ -988,7 +1002,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > && \text{(Hoeffding's inequality for } 1 - X_i \text{)}
 > \end{aligned}$$
 >
-> The event ${\mathopen{}\left\{\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right\}\mathclose{}}$ is the union of ${\mathopen{}\left\{{{\bar{X}}_{n}} - \mu\ge \varepsilon\right\}\mathclose{}}$ and ${\mathopen{}\left\{\mu- {{\bar{X}}_{n}} \ge \varepsilon\right\}\mathclose{}}$. The probability of a union is at most the sum of the probabilities, so
+> The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right\}\mathclose{}}$ is the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of ${\mathopen{}\left\{{{\bar{X}}_{n}} - \mu\ge \varepsilon\right\}\mathclose{}}$ and ${\mathopen{}\left\{\mu- {{\bar{X}}_{n}} \ge \varepsilon\right\}\mathclose{}}$. The [probability](probability-basics.llms.md#def-probability) of a union is at most the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the probabilities, so
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
@@ -1002,11 +1016,15 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> *Remark*. Hoeffding stated the inequality for sums of independent bounded random variables, with different bounds for each term [\[10\]](#ref-hoeffding1963). This page states the case of the sample mean of IID variables in $[0, 1]$, which is the case that bounds the gap between a sample proportion and the probability it estimates. For an indicator variable, $\mu$ is the probability of the event and ${{\bar{X}}_{n}}$ is the share of the $n$ draws in which it occurs.
+> *Remark*.
+>
+> Hoeffding stated the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) for [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [independent](independence.llms.md#def-indpt) [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [random variables](random-variables.llms.md#def-random-variable), with different [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) for each term [\[10\]](#ref-hoeffding1963). This page states the case of the [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of [IID](independence.llms.md#def-iid) variables in $[0, 1]$, which is the case that bounds the gap between a sample [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) and the [probability](probability-basics.llms.md#def-probability) it estimates. For an [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) variable, $\mu$ is the probability of the [event](probability-basics.llms.md#def-event) and ${{\bar{X}}_{n}}$ is the share of the $n$ draws in which it [occurs](probability-basics.llms.md#def-occurs).
 
 > **NOTE:**
 >
-> **Example 7 (How loose is Hoeffding’s bound for the share of efficient cars?)** Take the 392 cars in the Auto data described in [Example 4](#exm-clt-auto) as the whole population, and call a car efficient if its fuel economy (`mpg`) is above $25$. Let $X_i = 1$ if the $i$th car drawn at random is efficient and $X_i = 0$ otherwise, so $\mu$ is the share of efficient cars and ${{\bar{X}}_{n}}$ is the share in a sample of $n$ draws. Each $X_i$ lies in $[0, 1]$, and the draws are made with replacement, so the $X_i$ are IID and [Corollary 4](#cor-hoeffding-two-sided) applies. The code below draws $10{,}000$ samples of each size, computes the proportion of samples whose share misses $\mu$ by at least $\varepsilon= 0.1$, and sets that proportion beside the bound $2e^{-2n\varepsilon^2}$ of [Equation 19](#eq-hoeffding) and the bound $\sigma^2/(n\varepsilon^2)$ that Chebyshev’s inequality gives ([Theorem 5](#thm-chebyshev-sample-mean)).
+> **Example 7 (How loose is Hoeffding’s bound for the share of efficient cars?)**
+>
+> Take the 392 cars in the Auto data described in [Example 4](#exm-clt-auto) as the whole population, and call a car efficient if its fuel economy (`mpg`) is above $25$. Let $X_i = 1$ if the $i$th car drawn [at random](probability-basics.llms.md#def-random-choice) is efficient and $X_i = 0$ otherwise, so $\mu$ is the share of efficient cars and ${{\bar{X}}_{n}}$ is the share in a sample of $n$ draws. Each $X_i$ lies in $[0, 1]$, and the draws are made with replacement, so the $X_i$ are [IID](independence.llms.md#def-iid) and [Corollary 4](#cor-hoeffding-two-sided) applies. The code below draws $10{,}000$ samples of each size, computes the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of samples whose share misses $\mu$ by at least $\varepsilon= 0.1$. It compares that proportion with the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) $2e^{-2n\varepsilon^2}$ of [Equation 19](#eq-hoeffding) and the bound $\sigma^2/(n\varepsilon^2)$ that Chebyshev’s [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) gives ([Theorem 5](#thm-chebyshev-sample-mean)).
 >
 > ``` downlit
 > mpg <- read.csv("data/auto.csv")$mpg
@@ -1031,13 +1049,13 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > )
 > ```
 >
-> The simulated proportions lie below both bounds at every sample size, as they should: the bounds apply to the true probabilities these proportions estimate. The share of efficient cars is 0.398. For $n = 50$ and $n = 100$ Chebyshev’s bound is the smaller of the two, but the Hoeffding bound falls exponentially in $n$ while the Chebyshev bound falls only like $1/n$, so at $n = 200$ and $n = 400$ Hoeffding’s is the smaller. At $n = 400$ the Hoeffding bound is 0.00067, against 0.06 for Chebyshev, and 0 of the 10,000 samples missed. Both bounds are loose because they must hold for every distribution of this kind, not only for this one.
+> The simulated proportions lie below both bounds at every sample size, as they should: the bounds apply to the true [probabilities](probability-basics.llms.md#def-probability) these proportions estimate. The share of efficient cars is 0.398. For $n = 50$ and $n = 100$ Chebyshev’s bound is the smaller of the two, but the Hoeffding bound falls exponentially in $n$ while the Chebyshev bound falls only like $1/n$, so at $n = 200$ and $n = 400$ Hoeffding’s is the smaller. At $n = 400$ the Hoeffding bound is 0.00067, against 0.06 for Chebyshev, and 0 of the 10,000 samples missed. Both bounds are loose because they must hold for every [distribution](random-variables.llms.md#def-distribution) of this kind, not only for this one.
 
 # 4 The law of large numbers
 
 > **NOTE:**
 >
-> **Definition 2 (Convergence in probability)** A sequence of random variables $Y_1, Y_2, \ldots$ **converges in probability** to a constant $c$ [\[12\]](#ref-wikipedia_convergence_of_random_variables) if, for every distance $\varepsilon > 0$, the probability that $Y_n$ lies at least $\varepsilon$ away from $c$ goes to zero as $n$ grows:
+> **Definition 2 (Convergence in probability)** A [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](random-variables.llms.md#def-random-variable) $Y_1, Y_2, \ldots$ **converges in probability** to a constant $c$ [\[12\]](#ref-wikipedia_convergence_of_random_variables) if, for every distance $\varepsilon > 0$, the [probability](probability-basics.llms.md#def-probability) that $Y_n$ lies at least $\varepsilon$ away from $c$ goes to zero as $n$ grows:
 >
 > $$\lim_{n \to \infty} {\Pr\mathopen{}\left(\mathopen{}\left|Y_n - c\right|\mathclose{} \ge \varepsilon\right)\mathclose{}} = 0$$
 >
@@ -1049,7 +1067,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> **Theorem 7 (Weak law of large numbers)** Let $X_1, X_2, \ldots$ be [IID](independence.llms.md#def-iid) random variables with population mean $\mu$ and finite variance $\sigma^2> 0$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$ be the sample mean. Then the sample mean [converges in probability](#def-convergence-in-probability) to $\mu$ [\[14\]](#ref-wikipedia_law_of_large_numbers):
+> **Theorem 7 (Weak law of large numbers)** Let $X_1, X_2, \ldots$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable) with [population mean](expectation.llms.md#def-expectation) $\mu$ and [variance](variance-covariance.llms.md#def-variance) $\sigma^2\in (0, \infty)$, and let ${{\bar{X}}_{n}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nX_i$ be the [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean). Then the sample mean [converges in probability](#def-convergence-in-probability) to $\mu$ [\[14\]](#ref-wikipedia_law_of_large_numbers):
 >
 > $${{\bar{X}}_{n}} \overset{\scriptstyle p}{\longrightarrow}\mu$$
 >
@@ -1061,7 +1079,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 >
 > *Proof*. By [Corollary 2](#cor-mean-iid-moments), ${\mathbb{E}\mathopen{}\left[{{\bar{X}}_{n}}\right]\mathclose{}} = \mu$ and ${\operatorname{Var}\mathopen{}\left({{\bar{X}}_{n}}\right)\mathclose{}} = \sigma^2/n$.
 >
-> Let the tolerance be $\varepsilon > 0$ and let the multiplier be $k \stackrel{\text{def}}{=}\varepsilon \sqrt{n} / \sigma$, so that $k \sigma/ \sqrt{n} = \varepsilon$. [Chebyshev’s inequality](#thm-chebyshev) for ${{\bar{X}}_{n}}$, whose standard deviation is $\sigma/ \sqrt{n}$, gives
+> Let the tolerance be $\varepsilon > 0$ and let the multiplier be $k \stackrel{\text{def}}{=}\varepsilon \sqrt{n} / \sigma$, so that $k \sigma/ \sqrt{n} = \varepsilon$. [Chebyshev’s inequality](#thm-chebyshev) for ${{\bar{X}}_{n}}$, whose [standard deviation](variance-covariance.llms.md#def-sd) is $\sigma/ \sqrt{n}$, gives
 >
 > $$\begin{aligned}
 > 0 \le {\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
@@ -1073,7 +1091,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 > && \text{(substitute $k$)}
 > \end{aligned}$$
 >
-> The bound goes to zero as $n \to \infty$, so the probability, squeezed between zero and the bound, goes to zero. This holds for every $\varepsilon > 0$.
+> The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) goes to zero as $n \to \infty$, so the [probability](probability-basics.llms.md#def-probability), squeezed between zero and the bound, goes to zero. This holds for every $\varepsilon > 0$.
 
 > **NOTE:**
 >
@@ -1111,7 +1129,7 @@ Last modified: 2026-12-31 20:29:33 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (The expectation is the long-run average of repeated draws). The [weak law of large numbers](#thm-wlln) gives the [expectation](expectation.llms.md#def-expectation) a second reading. Draw $X_1, X_2, \ldots$ independently from the [distribution](random-variables.llms.md#def-distribution) of $X$, so that they are [IID](independence.llms.md#def-iid) with [population mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. The [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first $n$ draws then [converges in probability](#def-convergence-in-probability) to ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$: for a large $n$, the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the draws is very probably close to ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. So the expectation is the value that the average of many repeated draws settles near.
+> *Remark 2* (The expectation is the long-run average of repeated draws). The [weak law of large numbers](#thm-wlln) gives the [expectation](expectation.llms.md#def-expectation) a second reading. Draw $X_1, X_2, \ldots$ [independently](independence.llms.md#def-indpt) from the [distribution](random-variables.llms.md#def-distribution) of $X$, so that they are [IID](independence.llms.md#def-iid) with [population mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. The [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first $n$ draws then [converges in probability](#def-convergence-in-probability) to ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$: for a large $n$, the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the draws is very probably close to ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. So the expectation is the value that the average of many repeated draws settles near.
 >
 > For a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) population, the two readings agree. [The population-mean proposition](expectation.llms.md#prp-population-mean-expectation) shows that ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is the average over the whole population when $X$ is the value of one unit [chosen at random](probability-basics.llms.md#def-random-choice). Units drawn [at random](probability-basics.llms.md#def-random-choice) with replacement are IID, so the average over many draws settles near that population average.
 
