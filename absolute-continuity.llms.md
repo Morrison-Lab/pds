@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 18:50:46 (PST)
+Last modified: 2026-12-31 20:06:04 (PST)
 
 # 1 Absolutely continuous functions
 
@@ -28,7 +28,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Squaring is absolutely continuous on the unit interval, and a step is not)**
+> **Example 1 (Squaring is absolutely continuous on the unit interval, and a function that jumps is not)**
 >
 > *Squaring.* Let $G(t) = t^2$ on $\mathopen{}\left[0, 1\right]\mathclose{}$. Given $\varepsilon> 0$, choose $\delta = \varepsilon/ 2$. For [pairwise disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint) [open intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) $(s_k, t_k)$ in $\mathopen{}\left[0, 1\right]\mathclose{}$ with $\sum_{k=1}^{n} {\mathopen{}\left(t_k - s_k\right)\mathclose{}} < \delta$, both factors in each product are non-negative:
 >
@@ -51,7 +51,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 >
 > So $G$ is [absolutely continuous](#def-absolutely-continuous-function) on $\mathopen{}\left[0, 1\right]\mathclose{}$.
 >
-> *A step.* Let $H$ be the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) on $\mathopen{}\left[0, 1\right]\mathclose{}$ that jumps from 0 to 1 at $\tfrac{1}{2}$:
+> *A jump.* Let $H$ be the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) on $\mathopen{}\left[0, 1\right]\mathclose{}$ that jumps from 0 to 1 at $\tfrac{1}{2}$:
 >
 > $$H(t) = \begin{cases}
 > 0, & t < \tfrac{1}{2} \\
@@ -70,7 +70,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > \end{aligned}
 > \tag{4}$$
 >
-> No $\delta$ works for this $\varepsilon$, so the step is not absolutely continuous.
+> No $\delta$ works for this $\varepsilon$, so $H$ is not absolutely continuous.
 
 # 2 The fundamental theorem of Lebesgue integral calculus
 
@@ -78,7 +78,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 >
 > **Theorem 1 (Fundamental theorem of Lebesgue integral calculus: a function is absolutely continuous exactly when it is the integral of its derivative)**
 >
-> A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $G : \mathopen{}\left[a, b\right]\mathclose{} \to \mathbb{R}$ on a [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval) $\mathopen{}\left[a, b\right]\mathclose{}$ is [absolutely continuous](#def-absolutely-continuous-function) on $\mathopen{}\left[a, b\right]\mathclose{}$ [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) all three of these conditions hold [\[2\]](#ref-wikipedia_absolute_continuity), [\[3, p. 129\]](#ref-athreya2006measure):
+> A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $G : \mathopen{}\left[a, b\right]\mathclose{} \to \mathbb{R}$ on a [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval) $\mathopen{}\left[a, b\right]\mathclose{}$ is [absolutely continuous](#def-absolutely-continuous-function) on $\mathopen{}\left[a, b\right]\mathclose{}$ [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) all three of these [conditions](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) hold [\[2\]](#ref-wikipedia_absolute_continuity), [\[3, p. 129\]](#ref-athreya2006measure):
 >
 > - $G$ has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $G'$ [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) on $\mathopen{}\left[a, b\right]\mathclose{}$, with respect to [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure).
 > - $G'$ is [integrable](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) on $\mathopen{}\left[a, b\right]\mathclose{}$ with respect to Lebesgue measure.
@@ -90,9 +90,9 @@ Last modified: 2026-12-31 18:50:46 (PST)
 >
 > *Remark 1* (This theorem extends the Fundamental Theorem of Calculus).
 >
-> The proof of [Theorem 1](#thm-lebesgue-ftc) needs [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) theory beyond these notes [\[1, pp. 413–416\]](#ref-billingsley1995probability).
+> The [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) of [Theorem 1](#thm-lebesgue-ftc) needs [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) theory beyond these notes [\[1, pp. 413–416\]](#ref-billingsley1995probability).
 >
-> The [Fundamental Theorem of Calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2) integrates a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) that is defined and [continuous on](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval) the whole [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval). [Theorem 1](#thm-lebesgue-ftc) also covers a derivative that is undefined or discontinuous in places, and it names the condition on $G$ that makes [Equation 5](#eq-lebesgue-ftc) hold.
+> The [Fundamental Theorem of Calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2) integrates a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) that is defined and [continuous on](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval) the whole [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval). [Theorem 1](#thm-lebesgue-ftc) also covers a derivative that is undefined or discontinuous in places, and it names the [condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) on $G$ that makes [Equation 5](#eq-lebesgue-ftc) hold.
 
 > **NOTE:**
 >
@@ -139,7 +139,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > \end{aligned}
 > \tag{8}$$
 >
-> All three conditions of [Theorem 1](#thm-lebesgue-ftc) hold, so $G$ is [absolutely continuous](#def-absolutely-continuous-function) on $\mathopen{}\left[-1, 1\right]\mathclose{}$.
+> All three [conditions](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) of [Theorem 1](#thm-lebesgue-ftc) hold, so $G$ is [absolutely continuous](#def-absolutely-continuous-function) on $\mathopen{}\left[-1, 1\right]\mathclose{}$.
 
 > **NOTE:**
 >
@@ -169,7 +169,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > >
 > > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
 > > ax.plot(t_cf, height_cf, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f6a288a02d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fc68dd482d0>]
 > > ax.set_xlabel("input, t")
 > > #> Text(0.5, 0, 'input, t')
 > > ax.set_ylabel("Cantor function, C(t)")
@@ -198,13 +198,13 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > >
 > > ## Python
 > >
-> > [![Graph of the Cantor function on the interval from 0 to 1. It climbs from 0 to 1 like an uneven staircase with no jumps. Its longest flat piece is at height one half, over the middle third of the interval. Shorter flat pieces are at heights one quarter and three quarters, and still shorter ones lie between those.](absolute-continuity_files/figure-html/cantor-function-py-1.png)](absolute-continuity_files/figure-html/cantor-function-py-1.png "Figure 1: The Cantor function, drawn from the eighth step of its construction. Its graph is level almost everywhere, and it still climbs from 0 to 1 without a jump.")
+> > [![Graph of the Cantor function on the interval from 0 to 1. It climbs from 0 to 1 like an uneven staircase with no jumps. Its longest flat piece is at height one half, over the middle third of the interval. Shorter flat pieces are at heights one quarter and three quarters, and still shorter ones lie between those.](absolute-continuity_files/figure-html/cantor-function-py-1.png)](absolute-continuity_files/figure-html/cantor-function-py-1.png "Figure 1: The Cantor function, drawn from the eighth stage of its construction. Its graph is level almost everywhere, and it still climbs from 0 to 1 without a jump.")
 > >
 > > ## R
 > >
-> > [![Graph of the Cantor function on the interval from 0 to 1. It climbs from 0 to 1 like an uneven staircase with no jumps. Its longest flat piece is at height one half, over the middle third of the interval. Shorter flat pieces are at heights one quarter and three quarters, and still shorter ones lie between those.](absolute-continuity_files/figure-html/cantor-function-r-3.png)](absolute-continuity_files/figure-html/cantor-function-r-3.png "Figure 1: The Cantor function, drawn from the eighth step of its construction. Its graph is level almost everywhere, and it still climbs from 0 to 1 without a jump.")
+> > [![Graph of the Cantor function on the interval from 0 to 1. It climbs from 0 to 1 like an uneven staircase with no jumps. Its longest flat piece is at height one half, over the middle third of the interval. Shorter flat pieces are at heights one quarter and three quarters, and still shorter ones lie between those.](absolute-continuity_files/figure-html/cantor-function-r-3.png)](absolute-continuity_files/figure-html/cantor-function-r-3.png "Figure 1: The Cantor function, drawn from the eighth stage of its construction. Its graph is level almost everywhere, and it still climbs from 0 to 1 without a jump.")
 > >
-> > Figure 1: The Cantor [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), drawn from the eighth step of its construction. Its [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) is level [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere), and it still climbs from 0 to 1 without a jump.
+> > Figure 1: The Cantor [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), drawn from the eighth stage of its construction. Its [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) is level [almost everywhere](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere), and it still climbs from 0 to 1 without a jump.
 >
 > Integrating the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) does not give $C$ back:
 >
@@ -275,7 +275,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > \end{aligned}
 > \tag{14}$$
 >
-> So $\mathbb{f}$ meets both conditions for a density.
+> So $\mathbb{f}$ meets both [conditions](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) for a density.
 
 > **NOTE:**
 >
@@ -341,7 +341,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > \end{cases}
 > \tag{19}$$
 >
-> The [exponential distribution](random-variables.llms.md#def-exponential) with [rate](distributions.llms.md#def-event-rate) ${\lambda}$ is defined by a density that differs from this one only at $t = 0$, where it is ${\lambda}$ instead of 0. [Changing a density at one number gives another density of the same random variable](random-variables.llms.md#thm-density-not-unique), so $T$ has that exponential distribution.
+> The [exponential distribution](random-variables.llms.md#def-exponential) with [rate](distributions.llms.md#def-event-rate) ${\lambda}$ is defined by a density that differs from this one only at $t = 0$, where it is ${\lambda}$ instead of 0. [Changing a density at one number gives another density of the same random variable](random-variables.llms.md#thm-density-not-unique), so $T$ has that [exponential distribution](random-variables.llms.md#def-exponential).
 >
 > > **NOTE:**
 > >
@@ -358,17 +358,17 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > > fig, (top, bottom) = plt.subplots(2, 1, figsize=(5, 4.5), sharex=True,
 > >                                   layout="constrained")
 > > top.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f6a289f3750>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fc68dd9f750>]
 > > top.plot(after_ac, 1 - slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f6a289f3890>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fc68dd9f890>]
 > > top.set_ylabel("CDF, F(t)")
 > > #> Text(0, 0.5, 'CDF, F(t)')
 > > bottom.plot(before_ac, [0, 0], color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f6a289f39d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fc68dd9f9d0>]
 > > bottom.plot(after_ac, slope_ac, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f6a289f3b10>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fc68dd9fb10>]
 > > bottom.plot([0, 0], [0, 1], "o", color="#0072B2", markerfacecolor="white")
-> > #> [<matplotlib.lines.Line2D object at 0x7f6a289f3c50>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fc68dd9fc50>]
 > > bottom.set_ylabel("derivative, F'(t)")
 > > #> Text(0, 0.5, "derivative, F'(t)")
 > > bottom.set_xlabel("time, t")
@@ -474,7 +474,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > #>  [1] 0.000 0.010 0.046 0.181 0.459 0.750 0.906 0.972 0.990 1.000
 > ```
 >
-> Join these shares by [line segments](https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment), with 0 before the first edge and 1 after the last. The result is the [CDF](cumulative-distributions.llms.md#def-cdf) $\mathbb{F}$ of a [random variable](random-variables.llms.md#def-random-variable) $T$.
+> Join these shares by [line segments](https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment), with 0 before the first edge and 1 after the last. The [result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-result) is the [CDF](cumulative-distributions.llms.md#def-cdf) $\mathbb{F}$ of a [random variable](random-variables.llms.md#def-random-variable) $T$.
 >
 > *The CDF is [absolutely continuous](#def-absolutely-continuous-function).* Its steepest segment covers the bin with the most models, 114 of the 392. The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of that segment is the share of these models divided by the width of the bin:
 >
@@ -504,7 +504,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 >
 > In the data, the share of models at or below 14 seconds is 0.30. The two numbers differ because the segments spread the models of a bin evenly over it.
 >
-> *The data themselves.* Pick one of the models [at random](probability-basics.llms.md#def-random-choice). The CDF of its acceleration time jumps at each time in the data, like the [step](probability-basics.llms.md#def-step) in [Example 1](#exm-absolutely-continuous-function). So that CDF is not absolutely continuous.
+> *The data themselves.* Pick one of the models [at random](probability-basics.llms.md#def-random-choice). The CDF of its acceleration time jumps at each time in the data, like the jump in [Example 1](#exm-absolutely-continuous-function). So that CDF is not absolutely continuous.
 >
 > > **NOTE:**
 > >

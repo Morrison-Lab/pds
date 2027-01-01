@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 18:50:46 (PST)
+Last modified: 2026-12-31 20:06:04 (PST)
 
 # 1 Random variables and their realizations
 
@@ -400,7 +400,7 @@ $$\Pr(X \in A) = \int_{A} \mathbb{p}(x)\,\mathrm{d}x$$
 >
 > $$\Pr(X = a) = 0$$
 
-Why? As Brian Hutchinson notes [\[15\]](#ref-hutchinson2024data471), what is the probability that someone’s height is *exactly* $6.0000000000\dots$ feet? Zero. A single [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) has width zero, so the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over a single point is zero.
+Why? As Brian Hutchinson notes [\[15\]](#ref-hutchinson2024data471), what is the probability that someone’s height is *exactly* $6.0000000000\dots$ feet? Zero. A single [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) has width zero, so the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over a single number is zero.
 
 Non-zero probabilities attach to [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) or regions of non-zero width:
 
@@ -476,7 +476,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> *Remark 3* (PMFs and PDFs differ in the reference measure). A [PDF](#def-pdf) plays the role of a [PMF](#def-pmf) with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) in place of [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure): [Definition 11](#def-pdf) integrates it with $dx$. [Definition 14](#def-density-measure) uses the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral), because the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative $f$ over $A$ adds up the values of $f$ on $A$, which is how a PMF gives $\Pr(X \in A)$. Against Lebesgue measure, the Lebesgue integral of a non-negative $f$ over $[a, b]$ agrees with its Riemann integral whenever $f$ has one ([mds](https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums)), so [Definition 11](#def-pdf) gives the same values with either one. If the [CDF](cumulative-distributions.llms.md#def-cdf) $\mathbb{F}$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity), then $\mathbb{F}'$ is a [Radon–Nikodym derivative](#def-density-measure) of its [distribution](#def-distribution) against Lebesgue measure [\[16, p. 423\]](#ref-billingsley1995probability). So a PMF and a PDF are both [densities with respect to a measure](#def-density-measure), for different reference measures. Because the two share that role, these notes let $f_X$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) either one, and the [joint-distribution form of Fubini–Tonelli](fubini-tonelli.llms.md#cor-fubini-joint) covers PMFs, PDFs, and density-mass [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in one [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition).
+> *Remark 3* (PMFs and PDFs differ in the reference measure). A [PDF](#def-pdf) plays the role of a [PMF](#def-pmf) with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) in place of [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure): [Definition 11](#def-pdf) integrates it with $dx$. [Definition 14](#def-density-measure) uses the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral), because the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative $f$ over $A$ adds up the values of $f$ on $A$, which is how a PMF gives $\Pr(X \in A)$. Against Lebesgue measure, the Lebesgue integral of a non-negative $f$ over $[a, b]$ agrees with its Riemann integral whenever $f$ has one ([mds](https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums)), so [Definition 11](#def-pdf) gives the same values with either one. If the [CDF](cumulative-distributions.llms.md#def-cdf) $\mathbb{F}$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity), then $\mathbb{F}'$ is a [Radon–Nikodym derivative](#def-density-measure) of its [distribution](#def-distribution) against Lebesgue measure [\[16, p. 423\]](#ref-billingsley1995probability). So a PMF and a PDF are both [densities with respect to a measure](#def-density-measure), for different reference measures. Because the two share that role, these notes let $f_X$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) either one, and the [joint-distribution form of Fubini–Tonelli](fubini-tonelli.llms.md#cor-fubini-joint) holds for a PMF, a PDF, and a density-mass [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) alike.
 
 > **NOTE:**
 >
@@ -663,7 +663,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Example 18 (Probability of an event within one time unit)** Let $T$ be [exponential](#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$. The [probability](probability-basics.llms.md#def-probability) that $T$ falls in $[0, 1]$ is:
+> **Example 18 (Probability of an event within one time unit)** Let $T$ be [exponential with rate](#def-exponential) ${\lambda}$. The [probability](probability-basics.llms.md#def-probability) that $T$ falls in $[0, 1]$ is:
 >
 > $$\begin{aligned}
 > \Pr(0 \le T \le 1)
@@ -792,7 +792,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Example 20 (The kernel, normalizing constant, and mode of an exponential density)** The [exponential density](#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$ is $f(t) = {\lambda}\text{e}^{-{\lambda}t}$ for $t \ge 0$, and $f(t) = 0$ for $t < 0$. Its [kernel](#def-kernel) is $g(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, and $g(t) = 0$ for $t < 0$, and the [normalizing constant](#def-normalizing-constant) is
+> **Example 20 (The kernel, normalizing constant, and mode of an exponential density)** The [exponential density with rate](#def-exponential) ${\lambda}$ is $f(t) = {\lambda}\text{e}^{-{\lambda}t}$ for $t \ge 0$, and $f(t) = 0$ for $t < 0$. Its [kernel](#def-kernel) is $g(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, and $g(t) = 0$ for $t < 0$, and the [normalizing constant](#def-normalizing-constant) is
 >
 > $$\begin{aligned}
 > c

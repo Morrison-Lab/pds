@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 18:50:46 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 20:06:04 (PST)</p>
 </section><section id="sec-absolutely-continuous-functions" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Absolutely continuous functions</h2>
 
@@ -372,8 +372,8 @@
 <p><span id="eq-absolutely-continuous-function"><span class="math display">\[\mathopen{}\left(\sum_{k=1}^{n} {\mathopen{}\left(t_k - s_k\right)\mathclose{}} &lt; \delta\right)\mathclose{} \implies \mathopen{}\left(\sum_{k=1}^{n} \mathopen{}\left|G(t_k) - G(s_k)\right|\mathclose{} &lt; \varepsilon\right)\mathclose{} \tag{1}\]</span></span> <!-- check-ball-neighborhoods: allow: a sum of changes over many intervals, not a neighborhood of a point --></p>
 </div>
 </section><section class="slide level2"><div id="exm-absolutely-continuous-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Squaring is absolutely continuous on the unit interval, and a step is not)</strong></span> &nbsp;</p>
-<!-- no-figure: the example is the algebra of one inequality, and a graph of a parabola or a step does not show the choice of delta -->
+<p><span class="theorem-title"><strong>Example 1 (Squaring is absolutely continuous on the unit interval, and a function that jumps is not)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is the algebra of one inequality, and a graph of a parabola or a jump does not show the choice of delta -->
 <!-- check-literal-math-letters: ignore-file -->
 <!-- G and H are functions with no other role, s, s_k and t_k are endpoints of intervals, and delta is the usual bound on their lengths. -->
 <p><em>Squaring.</em> Let <span class="math inline">\(G(t) = t^2\)</span> on <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>. Given <span class="math inline">\(\varepsilon&gt; 0\)</span>, choose <span class="math inline">\(\delta = \varepsilon/ 2\)</span>. For <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint">pairwise disjoint</a> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval">open intervals</a> <span class="math inline">\((s_k, t_k)\)</span> in <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span> with <span class="math inline">\(\sum_{k=1}^{n} {\mathopen{}\left(t_k - s_k\right)\mathclose{}} &lt; \delta\)</span>, both factors in each product are non-negative: <!-- check-term-links: allow: a product of two numbers, not a product measure or a Cartesian product --></p>
@@ -395,7 +395,7 @@
 \end{aligned}
 \tag{2}\]</span></span></p>
 <p>So <span class="math inline">\(G\)</span> is <a href="#/def-absolutely-continuous-function">absolutely continuous</a> on <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>.</p>
-<p><em>A step.</em> Let <span class="math inline">\(H\)</span> be the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> on <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span> that jumps from 0 to 1 at <span class="math inline">\(\tfrac{1}{2}\)</span>:</p>
+<p><em>A jump.</em> Let <span class="math inline">\(H\)</span> be the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> on <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span> that jumps from 0 to 1 at <span class="math inline">\(\tfrac{1}{2}\)</span>:</p>
 <p><span id="eq-exm-absolutely-continuous-step"><span class="math display">\[
 H(t) = \begin{cases}
 0, &amp; t &lt; \tfrac{1}{2} \\
@@ -412,7 +412,7 @@ H(t) = \begin{cases}
 &amp;&amp; \text{(} \varepsilon= 1 \text{)}
 \end{aligned}
 \tag{4}\]</span></span></p>
-<p>No <span class="math inline">\(\delta\)</span> works for this <span class="math inline">\(\varepsilon\)</span>, so the step is not absolutely continuous.</p>
+<p>No <span class="math inline">\(\delta\)</span> works for this <span class="math inline">\(\varepsilon\)</span>, so <span class="math inline">\(H\)</span> is not absolutely continuous.</p>
 </div>
 </section><section id="sec-lebesgue-ftc" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> The fundamental theorem of Lebesgue integral calculus</h2>
@@ -420,7 +420,7 @@ H(t) = \begin{cases}
 <p><span class="theorem-title"><strong>Theorem 1 (Fundamental theorem of Lebesgue integral calculus: a function is absolutely continuous exactly when it is the integral of its derivative)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- G is a function with no other role, and t and x are numbers in its domain. -->
-<p>A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(G : \mathopen{}\left[a, b\right]\mathclose{} \to \mathbb{R}\)</span> on a <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval">closed interval</a> <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span> is <a href="#/def-absolutely-continuous-function">absolutely continuous</a> on <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff">if and only if</a> all three of these conditions hold <span class="citation" data-cites="athreya2006measure wikipedia_absolute_continuity"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, <a href="#/references" role="doc-biblioref" onclick="">[3, p. 129]</a></span>:</p>
+<p>A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(G : \mathopen{}\left[a, b\right]\mathclose{} \to \mathbb{R}\)</span> on a <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval">closed interval</a> <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span> is <a href="#/def-absolutely-continuous-function">absolutely continuous</a> on <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">if and only if</a> all three of these <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate" class="cross-site-xref">conditions</a> hold <span class="citation" data-cites="athreya2006measure wikipedia_absolute_continuity"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, <a href="#/references" role="doc-biblioref" onclick="">[3, p. 129]</a></span>:</p>
 <ul>
 <li>
 <span class="math inline">\(G\)</span> has a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> <span class="math inline">\(G'\)</span> <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere">almost everywhere</a> on <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span>, with respect to <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a>.</li>
@@ -434,8 +434,8 @@ H(t) = \begin{cases}
 <p><span class="proof-title"><em>Remark 1</em> (This theorem extends the Fundamental Theorem of Calculus). </span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- G is the function of the theorem that this remark is about. -->
-<p>The proof of <a href="#/thm-lebesgue-ftc" class="quarto-xref">Theorem&nbsp;1</a> needs <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measure</a> theory beyond these notes <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[1, pp. 413–416]</a></span>.</p>
-<p>The <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2">Fundamental Theorem of Calculus</a> integrates a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> that is defined and <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval">continuous on</a> the whole <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">interval</a>. <a href="#/thm-lebesgue-ftc" class="quarto-xref">Theorem&nbsp;1</a> also covers a derivative that is undefined or discontinuous in places, and it names the condition on <span class="math inline">\(G\)</span> that makes <a href="#/eq-lebesgue-ftc" class="quarto-xref">Equation&nbsp;5</a> hold.</p>
+<p>The <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof" class="cross-site-xref">proof</a> of <a href="#/thm-lebesgue-ftc" class="quarto-xref">Theorem&nbsp;1</a> needs <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure" class="cross-site-xref">measure</a> theory beyond these notes <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[1, pp. 413–416]</a></span>.</p>
+<p>The <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2">Fundamental Theorem of Calculus</a> integrates a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> that is defined and <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval">continuous on</a> the whole <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">interval</a>. <a href="#/thm-lebesgue-ftc" class="quarto-xref">Theorem&nbsp;1</a> also covers a derivative that is undefined or discontinuous in places, and it names the <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate" class="cross-site-xref">condition</a> on <span class="math inline">\(G\)</span> that makes <a href="#/eq-lebesgue-ftc" class="quarto-xref">Equation&nbsp;5</a> hold.</p>
 </div>
 </section><section class="slide level2"><div id="exm-lebesgue-ftc-absolute-value" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (The absolute value is the integral of its derivative)</strong></span> &nbsp;</p>
@@ -480,7 +480,7 @@ G(-1) + \int_{-1}^{x} G'(t)\,dt
 &amp;&amp; \text{(} x &gt; 0 \text{)}
 \end{aligned}
 \tag{8}\]</span></span></p>
-<p>All three conditions of <a href="#/thm-lebesgue-ftc" class="quarto-xref">Theorem&nbsp;1</a> hold, so <span class="math inline">\(G\)</span> is <a href="#/def-absolutely-continuous-function">absolutely continuous</a> on <span class="math inline">\(\mathopen{}\left[-1, 1\right]\mathclose{}\)</span>.</p>
+<p>All three <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate" class="cross-site-xref">conditions</a> of <a href="#/thm-lebesgue-ftc" class="quarto-xref">Theorem&nbsp;1</a> hold, so <span class="math inline">\(G\)</span> is <a href="#/def-absolutely-continuous-function">absolutely continuous</a> on <span class="math inline">\(\mathopen{}\left[-1, 1\right]\mathclose{}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-lebesgue-ftc-cantor" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (The Cantor function is not the integral of its derivative)</strong></span> &nbsp;</p>
@@ -505,7 +505,7 @@ G(-1) + \int_{-1}^{x} G'(t)\,dt
 <span id="cb1-11"><a aria-label="11"></a></span>
 <span id="cb1-12"><a aria-label="12"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
 <span id="cb1-13"><a aria-label="13"></a>ax.plot(t_cf, height_cf, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb1-14"><a aria-label="14"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f6a288a02d0&gt;]</span></span>
+<span id="cb1-14"><a aria-label="14"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc68dd482d0&gt;]</span></span>
 <span id="cb1-15"><a aria-label="15"></a>ax.set_xlabel(<span class="st">"input, t"</span>)</span>
 <span id="cb1-16"><a aria-label="16"></a><span class="co">#&gt; Text(0.5, 0, 'input, t')</span></span>
 <span id="cb1-17"><a aria-label="17"></a>ax.set_ylabel(<span class="st">"Cantor function, C(t)"</span>)</span>
@@ -527,7 +527,7 @@ G(-1) + \int_{-1}^{x} G'(t)\,dt
 <span id="cb2-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-cantor-function" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cantor-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The Cantor <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a>, drawn from the eighth step of its construction. Its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph">graph</a> is level <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere">almost everywhere</a>, and it still climbs from 0 to 1 without a jump.
+Figure&nbsp;1: The Cantor <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a>, drawn from the eighth stage of its construction. Its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph">graph</a> is level <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere">almost everywhere</a>, and it still climbs from 0 to 1 without a jump.
 </figcaption><div aria-describedby="fig-cantor-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
@@ -539,7 +539,7 @@ Figure&nbsp;1: The Cantor <a href="https://morrison-lab.github.io/mcs/chapters/f
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="absolute-continuity_files/figure-html/cantor-function-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The Cantor function, drawn from the eighth step of its construction. Its graph is level almost everywhere, and it still climbs from 0 to 1 without a jump."><img data-src="absolute-continuity_files/figure-html/cantor-function-py-1.png" alt="Graph of the Cantor function on the interval from 0 to 1. It climbs from 0 to 1 like an uneven staircase with no jumps. Its longest flat piece is at height one half, over the middle third of the interval. Shorter flat pieces are at heights one quarter and three quarters, and still shorter ones lie between those." width="480"></a></p>
+<figure><p><a href="absolute-continuity_files/figure-html/cantor-function-py-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The Cantor function, drawn from the eighth stage of its construction. Its graph is level almost everywhere, and it still climbs from 0 to 1 without a jump."><img data-src="absolute-continuity_files/figure-html/cantor-function-py-1.png" alt="Graph of the Cantor function on the interval from 0 to 1. It climbs from 0 to 1 like an uneven staircase with no jumps. Its longest flat piece is at height one half, over the middle third of the interval. Shorter flat pieces are at heights one quarter and three quarters, and still shorter ones lie between those." width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -549,7 +549,7 @@ Figure&nbsp;1: The Cantor <a href="https://morrison-lab.github.io/mcs/chapters/f
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="absolute-continuity_files/figure-html/cantor-function-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: The Cantor function, drawn from the eighth step of its construction. Its graph is level almost everywhere, and it still climbs from 0 to 1 without a jump."><img data-src="absolute-continuity_files/figure-html/cantor-function-r-3.png" alt="Graph of the Cantor function on the interval from 0 to 1. It climbs from 0 to 1 like an uneven staircase with no jumps. Its longest flat piece is at height one half, over the middle third of the interval. Shorter flat pieces are at heights one quarter and three quarters, and still shorter ones lie between those." width="480"></a></p>
+<figure><p><a href="absolute-continuity_files/figure-html/cantor-function-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: The Cantor function, drawn from the eighth stage of its construction. Its graph is level almost everywhere, and it still climbs from 0 to 1 without a jump."><img data-src="absolute-continuity_files/figure-html/cantor-function-r-3.png" alt="Graph of the Cantor function on the interval from 0 to 1. It climbs from 0 to 1 like an uneven staircase with no jumps. Its longest flat piece is at height one half, over the middle third of the interval. Shorter flat pieces are at heights one quarter and three quarters, and still shorter ones lie between those." width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -619,7 +619,7 @@ C(0) + \int_0^1 C'(t)\,dt
 &amp;&amp; \text{(} \mathbb{f}= \mathbb{F}' \text{ almost everywhere)}
 \end{aligned}
 \tag{14}\]</span></span></p>
-<p>So <span class="math inline">\(\mathbb{f}\)</span> meets both conditions for a density.</p>
+<p>So <span class="math inline">\(\mathbb{f}\)</span> meets both <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate" class="cross-site-xref">conditions</a> for a density.</p>
 </div>
 </section><section class="slide level2"><div id="rem-cdf-absolutely-continuous" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Piecewise-smooth CDFs do not need the Lebesgue integral). </span>An <a href="./cumulative-distributions.html#thm-cdf-derivative-density">earlier theorem</a> gets a <a href="./random-variables.html#def-pdf">density</a> from the ordinary <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2">Fundamental Theorem of Calculus</a>, for a <a href="./cumulative-distributions.html#def-cdf">CDF</a> that is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a> everywhere and has a continuous <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> at all but <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set">finitely many</a> numbers. <a href="#/cor-cdf-absolutely-continuous" class="quarto-xref">Corollary&nbsp;1</a> needs only <a href="#/def-absolutely-continuous-function">absolute continuity</a> on every <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval">closed interval</a>.</p>
@@ -678,7 +678,7 @@ C(0) + \int_0^1 C'(t)\,dt
 0, &amp; t \le 0
 \end{cases}
 \tag{19}\]</span></span></p>
-<p>The <a href="./random-variables.html#def-exponential">exponential distribution</a> with <a href="./distributions.html#def-event-rate">rate</a> <span class="math inline">\({\lambda}\)</span> is defined by a density <!-- check-forward-crossrefs: allow: the definition of the exponential distribution links its rate the same way --> that differs from this one only at <span class="math inline">\(t = 0\)</span>, where it is <span class="math inline">\({\lambda}\)</span> instead of 0. <a href="./random-variables.html#thm-density-not-unique">Changing a density at one number gives another density of the same random variable</a>, so <span class="math inline">\(T\)</span> has that exponential distribution.</p>
+<p>The <a href="./random-variables.html#def-exponential">exponential distribution</a> with <a href="./distributions.html#def-event-rate">rate</a> <span class="math inline">\({\lambda}\)</span> is defined by a density <!-- check-forward-crossrefs: allow: the definition of the exponential distribution links its rate the same way --> that differs from this one only at <span class="math inline">\(t = 0\)</span>, where it is <span class="math inline">\({\lambda}\)</span> instead of 0. <a href="./random-variables.html#thm-density-not-unique">Changing a density at one number gives another density of the same random variable</a>, so <span class="math inline">\(T\)</span> has that <a href="random-variables.html#def-exponential">exponential distribution</a>.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb3-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb3-3"><a aria-label="3"></a></span>
@@ -689,17 +689,17 @@ C(0) + \int_0^1 C'(t)\,dt
 <span id="cb3-8"><a aria-label="8"></a>fig, (top, bottom) <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">4.5</span>), sharex<span class="op">=</span><span class="va">True</span>,</span>
 <span id="cb3-9"><a aria-label="9"></a>                                  layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
 <span id="cb3-10"><a aria-label="10"></a>top.plot(before_ac, [<span class="dv">0</span>, <span class="dv">0</span>], color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-11"><a aria-label="11"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f6a289f3750&gt;]</span></span>
+<span id="cb3-11"><a aria-label="11"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc68dd9f750&gt;]</span></span>
 <span id="cb3-12"><a aria-label="12"></a>top.plot(after_ac, <span class="dv">1</span> <span class="op">-</span> slope_ac, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-13"><a aria-label="13"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f6a289f3890&gt;]</span></span>
+<span id="cb3-13"><a aria-label="13"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc68dd9f890&gt;]</span></span>
 <span id="cb3-14"><a aria-label="14"></a>top.set_ylabel(<span class="st">"CDF, F(t)"</span>)</span>
 <span id="cb3-15"><a aria-label="15"></a><span class="co">#&gt; Text(0, 0.5, 'CDF, F(t)')</span></span>
 <span id="cb3-16"><a aria-label="16"></a>bottom.plot(before_ac, [<span class="dv">0</span>, <span class="dv">0</span>], color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-17"><a aria-label="17"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f6a289f39d0&gt;]</span></span>
+<span id="cb3-17"><a aria-label="17"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc68dd9f9d0&gt;]</span></span>
 <span id="cb3-18"><a aria-label="18"></a>bottom.plot(after_ac, slope_ac, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb3-19"><a aria-label="19"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f6a289f3b10&gt;]</span></span>
+<span id="cb3-19"><a aria-label="19"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc68dd9fb10&gt;]</span></span>
 <span id="cb3-20"><a aria-label="20"></a>bottom.plot([<span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">1</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, markerfacecolor<span class="op">=</span><span class="st">"white"</span>)</span>
-<span id="cb3-21"><a aria-label="21"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f6a289f3c50&gt;]</span></span>
+<span id="cb3-21"><a aria-label="21"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fc68dd9fc50&gt;]</span></span>
 <span id="cb3-22"><a aria-label="22"></a>bottom.set_ylabel(<span class="st">"derivative, F'(t)"</span>)</span>
 <span id="cb3-23"><a aria-label="23"></a><span class="co">#&gt; Text(0, 0.5, "derivative, F'(t)")</span></span>
 <span id="cb3-24"><a aria-label="24"></a>bottom.set_xlabel(<span class="st">"time, t"</span>)</span>
@@ -827,7 +827,7 @@ Figure&nbsp;2: The <a href="./cumulative-distributions.html#def-cdf">CDF</a> of 
 </div>
 </div>
 </div>
-<p>Join these shares by <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment" class="cross-site-xref">line segments</a>, with 0 before the first edge and 1 after the last. The result is the <a href="cumulative-distributions.html#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}\)</span> of a <a href="random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span>.</p>
+<p>Join these shares by <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment" class="cross-site-xref">line segments</a>, with 0 before the first edge and 1 after the last. The <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-result" class="cross-site-xref">result</a> is the <a href="cumulative-distributions.html#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}\)</span> of a <a href="random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span>.</p>
 <p><em>The CDF is <a href="#/def-absolutely-continuous-function">absolutely continuous</a>.</em> Its steepest segment covers the bin with the most models, 114 of the 392. The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> of that segment is the share of these models divided by the width of the bin:</p>
 <p><span id="eq-exm-histogram-absolutely-continuous-rate"><span class="math display">\[{\lambda}= \frac{114}{2 \cdot 392} \tag{20}\]</span></span></p>
 <p>This slope is about 0.145. Over the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> from <span class="math inline">\(s\)</span> to a later time <span class="math inline">\(t\)</span>, the change is at most <span class="math inline">\({\lambda}(t - s)\)</span>:</p>
@@ -848,7 +848,7 @@ Figure&nbsp;2: The <a href="./cumulative-distributions.html#def-cdf">CDF</a> of 
 \end{aligned}
 \tag{22}\]</span></span></p>
 <p>In the data, the share of models at or below 14 seconds is 0.30. The two numbers differ because the segments spread the models of a bin evenly over it.</p>
-<p><em>The data themselves.</em> Pick one of the models <a href="probability-basics.html#def-random-choice">at random</a>. The CDF of its acceleration time jumps at each time in the data, like the <a href="probability-basics.html#def-step">step</a> in <a href="#/exm-absolutely-continuous-function" class="quarto-xref">Example&nbsp;1</a>. So that CDF is not absolutely continuous.</p>
+<p><em>The data themselves.</em> Pick one of the models <a href="probability-basics.html#def-random-choice">at random</a>. The CDF of its acceleration time jumps at each time in the data, like the jump in <a href="#/exm-absolutely-continuous-function" class="quarto-xref">Example&nbsp;1</a>. So that CDF is not absolutely continuous.</p>
 <details class="code-fold"><summary>Code: plot the CDF and its derivative</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb7-2"><a aria-label="2"></a></span>
 <span id="cb7-3"><a aria-label="3"></a>bin_heights <span class="op">=</span> np.diff(edge_shares) <span class="op">/</span> <span class="dv">2</span></span>

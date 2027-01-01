@@ -14,22 +14,22 @@ Code
 
 Published
 
-Last modified: 2026-12-31 18:50:46 (PST)
+Last modified: 2026-12-31 20:06:04 (PST)
 
 > **NOTE:**
 >
-> *Remark*. Some distributions are typically used for outcome models ([Table 1](#tbl-outcome-distns)); other distributions are typically used for test statistics ([Table 2](#tbl-test-stat-distns)).
+> *Remark*. Some [distributions](random-variables.llms.md#def-distribution) are typically used for [outcome](loss-risk.llms.md#def-outcome) models ([Table 1](#tbl-outcome-distns)); other distributions are typically used for test statistics ([Table 2](#tbl-test-stat-distns)).
 
 > **NOTE:**
 >
-> | Distribution | Uses |
+> | [Distribution](random-variables.llms.md#def-distribution) | Uses |
 > |----|----|
-> | [Bernoulli](random-variables.llms.md#def-bernoulli) | Binary outcomes |
-> | [Binomial](#def-binomial) | Sums of Bernoulli outcomes |
-> | Poisson | Unbounded count outcomes |
-> | Geometric | Counts of non-events before an event occurs |
+> | [Bernoulli](random-variables.llms.md#def-bernoulli) | Binary [outcomes](loss-risk.llms.md#def-outcome) |
+> | [Binomial](#def-binomial) | [Sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of Bernoulli outcomes |
+> | [Poisson](#def-poisson) | Unbounded count outcomes |
+> | Geometric | Counts of non-events before an [event](probability-basics.llms.md#def-event) [occurs](probability-basics.llms.md#def-occurs) |
 > | [Negative binomial](mixture-distributions.llms.md) | Count outcomes with a [variance](variance-covariance.llms.md#def-variance) greater than their mean, counts of non-events until a given number of events occurs |
-> | [Normal (Gaussian)](random-variables.llms.md#def-normal) | Continuous outcomes without a more specific distribution |
+> | [Normal (Gaussian)](random-variables.llms.md#def-normal) | [Continuous](random-variables.llms.md#def-continuous-rv) outcomes without a more specific distribution |
 > | [Multivariate normal](multivariate-gaussian.llms.md) | Vectors of continuous outcomes |
 > | [Mixtures](mixture-distributions.llms.md) | Outcomes from several groups, when the group of each outcome is not observed |
 > | [Exponential](random-variables.llms.md#def-exponential) | Time to event outcomes |
@@ -41,12 +41,12 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> | Distribution | Uses |
+> | [Distribution](random-variables.llms.md#def-distribution) | Uses |
 > |----|----|
-> | $\chi^2$ | Regression comparisons (asymptotic), contingency table independence tests, goodness-of-fit tests |
-> | $F$ | Gaussian model comparisons (exact) |
-> | $Z$ (standard normal) | Proportions, means, regression coefficients (asymptotic) |
-> | $t$ (Student’s) | Means, regression coefficients in Gaussian outcome models (exact) |
+> | $\chi^2$ | Regression comparisons (asymptotic), contingency table [independence](independence.llms.md#def-indpt) tests, goodness-of-fit tests |
+> | $F$ | [Gaussian](random-variables.llms.md#def-normal) model comparisons (exact) |
+> | $Z$ (standard [normal](random-variables.llms.md#def-normal)) | [Proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion), [means](expectation.llms.md#def-expectation), regression [coefficients](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-coefficient) (asymptotic) |
+> | $t$ (Student’s) | Means, regression coefficients in Gaussian [outcome](loss-risk.llms.md#def-outcome) models (exact) |
 >
 > Table 2: Distributions typically used for test statistics
 
@@ -54,13 +54,13 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (A coin flip)** The [Bernoulli distribution](random-variables.llms.md#def-bernoulli) describes a binary outcome. The indicator of heads on one flip of a fair coin is $\operatorname{Ber}(1/2)$. By the [expectation of the Bernoulli distribution](expectation.llms.md#thm-bernoulli-mean), $X \sim \operatorname{Ber}(\pi)$ has mean $\pi$, and by the [variance of a Bernoulli random variable](variance-covariance.llms.md#exm-variance-bernoulli), it has variance $\pi(1 - \pi)$.
+> **Example 1 (A coin flip)** The [Bernoulli distribution](random-variables.llms.md#def-bernoulli) describes a binary [outcome](loss-risk.llms.md#def-outcome). The [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of heads on one flip of a fair coin is $\operatorname{Ber}(1/2)$. By the [expectation of the Bernoulli distribution](expectation.llms.md#thm-bernoulli-mean), $X \sim \operatorname{Ber}(\pi)$ has mean $\pi$, and by the [variance of a Bernoulli random variable](variance-covariance.llms.md#exm-variance-bernoulli), it has variance $\pi(1 - \pi)$.
 
 # 2 The binomial distribution
 
 > **NOTE:**
 >
-> **Definition 1 (Binomial distribution)** A [discrete](random-variables.llms.md#def-discrete-rv) random variable $X$ has the **binomial [distribution](random-variables.llms.md#def-distribution)** with number of trials $n \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}$ and event probability $\pi\in [0, 1]$, written $X \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$ [\[1\]](#ref-wikipedia_binomial_distribution), if:
+> **Definition 1 (Binomial distribution)** A [discrete](random-variables.llms.md#def-discrete-rv) random variable $X$ has the **binomial [distribution](random-variables.llms.md#def-distribution)** with number of trials $n \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}$ and [event](probability-basics.llms.md#def-event) [probability](probability-basics.llms.md#def-probability) $\pi\in [0, 1]$, written $X \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$ [\[1\]](#ref-wikipedia_binomial_distribution), if:
 >
 > $$\mathbb{P}(X = x) \stackrel{\text{def}}{=}\binom{n}{x} \pi^x (1 - \pi)^{n - x},
 > \quad x \in {\mathopen{}\left\{0, 1, \dots, n\right\}\mathclose{}}
@@ -70,7 +70,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> *Remark*. Casella and Berger [\[2, Sec. 3.2\]](#ref-CaseBerg01) defines the binomial distribution the same way. With $n = 1$, [Equation 1](#eq-binom-pmf) is the [Bernoulli PMF](random-variables.llms.md#def-bernoulli): ${\operatorname{Bin}\mathopen{}\left(1, \pi\right)\mathclose{}}$ and $\operatorname{Ber}(\pi)$ are the same distribution.
+> *Remark*. Casella and Berger [\[2, Sec. 3.2\]](#ref-CaseBerg01) defines the [binomial distribution](#def-binomial) the same way. With $n = 1$, [Equation 1](#eq-binom-pmf) is the [Bernoulli PMF](random-variables.llms.md#def-bernoulli): ${\operatorname{Bin}\mathopen{}\left(1, \pi\right)\mathclose{}}$ and $\operatorname{Ber}(\pi)$ are the same [distribution](random-variables.llms.md#def-distribution).
 
 > **NOTE:**
 >
@@ -88,7 +88,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > && \text{(multiply)}
 > \end{aligned}$$
 >
-> The three outcomes with two heads are $HHT$, $HTH$, and $THH$, each with probability $1/8$.
+> The three [outcomes](probability-basics.llms.md#def-experiment-outcome) with two heads are $HHT$, $HTH$, and $THH$, each with [probability](probability-basics.llms.md#def-probability) $1/8$.
 
 > **NOTE:**
 >
@@ -122,11 +122,11 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (A sum of IID Bernoulli variables is binomial)** If $X_1, \ldots, X_n$ are [IID](independence.llms.md#def-iid) $\operatorname{Ber}(\pi)$ random variables, then their sum $S = \sum_{i=1}^nX_i$ has the ${\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$ distribution.
+> **Theorem 1 (A sum of IID Bernoulli variables is binomial)** If $X_1, \ldots, X_n$ are [IID](independence.llms.md#def-iid) $\operatorname{Ber}(\pi)$ [random variables](random-variables.llms.md#def-random-variable), then their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $S = \sum_{i=1}^nX_i$ has the ${\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$ [distribution](random-variables.llms.md#def-distribution).
 
 > **NOTE:**
 >
-> *Proof*. Each $X_i$ is $0$ or $1$, so $S$ takes values in ${\mathopen{}\left\{0, 1, \dots, n\right\}\mathclose{}}$. Let $x \in {\mathopen{}\left\{0, 1, \dots, n\right\}\mathclose{}}$ be a value of $S$, and let $A_x$ be the set of sequences $(s_1, \ldots, s_n) \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ with exactly $x$ ones. The event ${\mathopen{}\left\{S = x\right\}\mathclose{}}$ is the disjoint union of the events ${\mathopen{}\left\{X_1 = s_1, \ldots, X_n = s_n\right\}\mathclose{}}$ over $(s_1, \ldots, s_n) \in A_x$. For one such sequence:
+> *Proof*. Each $X_i$ is $0$ or $1$, so $S$ takes values in ${\mathopen{}\left\{0, 1, \dots, n\right\}\mathclose{}}$. Let $x \in {\mathopen{}\left\{0, 1, \dots, n\right\}\mathclose{}}$ be a value of $S$, and let $A_x$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $(s_1, \ldots, s_n) \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ with exactly $x$ ones. The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{S = x\right\}\mathclose{}}$ is the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the events ${\mathopen{}\left\{X_1 = s_1, \ldots, X_n = s_n\right\}\mathclose{}}$ over $(s_1, \ldots, s_n) \in A_x$. For one such sequence:
 >
 > $$\begin{aligned}
 > \mathbb{P}(X_1 = s_1, \ldots, X_n = s_n)
@@ -140,7 +140,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > && \text{(} \textstyle\sum_{i=1}^ns_i = x \text{ for a sequence in } A_x \text{)}
 > \end{aligned}$$
 >
-> Choosing which $x$ of the $n$ positions hold the ones determines the sequence, so $A_x$ has $\binom{n}{x}$ elements. Therefore:
+> Choosing which $x$ of the $n$ positions hold the ones determines the sequence, so $A_x$ has $\binom{n}{x}$ [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element). Therefore:
 >
 > $$\begin{aligned}
 > \mathbb{P}(S = x)
@@ -156,7 +156,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Counting treatment responders)** Suppose five patients each respond to a treatment with probability $0.2$, independently of one another, and let $X_i = 1$ if patient $i$ responds and $X_i = 0$ otherwise. By [Theorem 1](#thm-binomial-sum-bernoulli), the number of responders $S = \sum_{i=1}^5 X_i$ is ${\operatorname{Bin}\mathopen{}\left(5, 0.2\right)\mathclose{}}$, so the probability that nobody responds is:
+> **Example 4 (Counting treatment responders)** Suppose five patients each respond to a treatment with [probability](probability-basics.llms.md#def-probability) $0.2$, [independently](independence.llms.md#def-indpt) of one another, and let $X_i = 1$ if patient $i$ responds and $X_i = 0$ otherwise. By [Theorem 1](#thm-binomial-sum-bernoulli), the number of responders $S = \sum_{i=1}^5 X_i$ is ${\operatorname{Bin}\mathopen{}\left(5, 0.2\right)\mathclose{}}$, so the probability that nobody responds is:
 >
 > $$\begin{aligned}
 > \mathbb{P}(S = 0)
@@ -177,7 +177,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The mean and variance of $X$ depend only on its distribution, so by [Theorem 1](#thm-binomial-sum-bernoulli) we can compute them for $S = \sum_{i=1}^nX_i$, where $X_1, \ldots, X_n$ are IID $\operatorname{Ber}(\pi)$. For the mean, apply [linearity of expectation](expectation.llms.md#thm-linearity-expectation) $n - 1$ times, then the [Bernoulli mean](expectation.llms.md#thm-bernoulli-mean):
+> *Proof*. The mean and [variance](variance-covariance.llms.md#def-variance) of $X$ depend only on its [distribution](random-variables.llms.md#def-distribution), so by [Theorem 1](#thm-binomial-sum-bernoulli) we can compute them for $S = \sum_{i=1}^nX_i$, where $X_1, \ldots, X_n$ are [IID](independence.llms.md#def-iid) $\operatorname{Ber}(\pi)$. For the mean, apply [linearity of expectation](expectation.llms.md#thm-linearity-expectation) $n - 1$ times, then the [Bernoulli mean](expectation.llms.md#thm-bernoulli-mean):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[S\right]\mathclose{}}
@@ -228,7 +228,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 >
 > $$\mathbb{P}(Y = y) \stackrel{\text{def}}{=}\frac{\mu^{y} \text{e}^{-\mu}}{y!} \, \text{1}_{y \in {\mathbb{Z}_{\geq 0}}}, \quad y \in \mathbb{R} \tag{4}$$
 >
-> where ${\mathbb{Z}_{\geq 0}}= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}$ is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [non-negative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers). The [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) makes the mass $0$ outside ${\mathbb{Z}_{\geq 0}}$, where $y!$ is undefined.
+> where ${\mathbb{Z}_{\geq 0}}= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}$ is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [non-negative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers). The [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) makes the [mass](random-variables.llms.md#def-pmf) $0$ outside ${\mathbb{Z}_{\geq 0}}$, where $y!$ is undefined.
 
 > **NOTE:**
 >
@@ -311,7 +311,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1** What is the range of possible values for a Poisson distribution?
+> **Exercise 1** What is the [range of](random-variables.llms.md#def-range) possible values for a [Poisson distribution](#def-poisson)?
 
 > **NOTE:**
 >
@@ -324,13 +324,13 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (CDF of Poisson distribution)** If $Y \sim \operatorname{Pois}(\mu)$, then for every real number $y$:
+> **Theorem 3 (CDF of Poisson distribution)** If $Y \sim \operatorname{Pois}(\mu)$, then for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $y$:
 >
 > $$\mathbb{P}(Y \le y) = e^{-\mu} \sum_{j=0}^{\mathopen{}\left\lfloor y\right\rfloor\mathclose{}}\frac{\mu^j}{j!} \tag{6}$$
 
 > **NOTE:**
 >
-> *Proof*. For $y < 0$, both sides are $0$ (the sum is empty). For any $y \ge 0$, the event $\{Y \le y\}$ is the disjoint union of events $\{Y = j\}$ for all non-negative integers $j \le \mathopen{}\left\lfloor y\right\rfloor\mathclose{}$. Applying the Poisson PMF ([Equation 4](#eq-pois-pmf)) and factoring out the common term $e^{-\mu}$:
+> *Proof*. For $y < 0$, both sides are $0$ (the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is empty). For any $y \ge 0$, the [event](probability-basics.llms.md#def-event) $\{Y \le y\}$ is the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of events $\{Y = j\}$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [non-negative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers) $j \le \mathopen{}\left\lfloor y\right\rfloor\mathclose{}$. Applying the [Poisson](#def-poisson) [PMF](random-variables.llms.md#def-pmf) ([Equation 4](#eq-pois-pmf)) and factoring out the common term $e^{-\mu}$:
 >
 > $$\begin{aligned}
 > \mathbb{P}(Y \le y)
@@ -341,7 +341,9 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Computing Poisson cumulative probabilities)** For a Poisson random variable $X \sim \operatorname{Pois}(\mu= 2)$, the probability of observing at most 2 events is computed as:
+> **Example 7 (Computing Poisson cumulative probabilities)**
+>
+> For a [Poisson](#def-poisson) [random variable](random-variables.llms.md#def-random-variable) $X \sim \operatorname{Pois}(\mu= 2)$, the [probability](probability-basics.llms.md#def-probability) of observing at most 2 events is computed as:
 >
 > $$\begin{aligned}
 > \mathbb{P}(X \le 2)
@@ -530,10 +532,11 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Mean and variance of the Poisson distribution)** If $X \sim \operatorname{Pois}(\mu)$, then:
+> **Theorem 4 (Mean and variance of the Poisson distribution)**
 >
-> - $\mathbb{E}[X] = \mu$
-> - $\operatorname{Var}(X) = \mu$
+> If $X$ has the [Poisson distribution](#def-poisson) with mean parameter $\mu$, then its [expectation](expectation.llms.md#def-expectation) $\mathbb{E}[X]$ and its [variance](variance-covariance.llms.md#def-variance) $\operatorname{Var}(X)$ are both equal to $\mu$:
+>
+> $$\mathbb{E}[X] = \mu\qquad \text{and} \qquad \operatorname{Var}(X) = \mu \tag{10}$$
 
 > **NOTE:**
 >
@@ -552,7 +555,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > &= \mu&& (\text{simplify})
 > \end{aligned}$$
 >
-> **Variance.** The same steps, canceling two factors instead of one, give ${\mathbb{E}\mathopen{}\left[X(X-1)\right]\mathclose{}}$:
+> **[Variance](variance-covariance.llms.md#def-variance).** The same calculation, canceling two factors instead of one, gives ${\mathbb{E}\mathopen{}\left[X(X-1)\right]\mathclose{}}$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X(X-1)\right]\mathclose{}}
@@ -580,13 +583,13 @@ Last modified: 2026-12-31 18:50:46 (PST)
 >
 > - $\mathbb{P}(X=x) = \frac{\mu}{x} \mathbb{P}(X = x-1)$ for $x \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}$
 > - For $x \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}$ with $x < \mu$, $\mathbb{P}(X=x) > \mathbb{P}(X = x-1)$
-> - For $x = \mu$ (possible only when $\mu$ is an integer), $\mathbb{P}(X=x) = \mathbb{P}(X = x-1)$
+> - For $x = \mu$ (possible only when $\mu$ is an [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers)), $\mathbb{P}(X=x) = \mathbb{P}(X = x-1)$
 > - For $x \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}$ with $x > \mu$, $\mathbb{P}(X=x) < \mathbb{P}(X = x-1)$
-> - If $\mu$ is not an integer, $\arg \max_{x} \mathbb{P}(X=x) = \mathopen{}\left\lfloor\mu\right\rfloor\mathclose{}$; if $\mu$ is an integer, the maximum is attained at both $x = \mu- 1$ and $x = \mu$
+> - If $\mu$ is not an integer, $\arg \max_{x} \mathbb{P}(X=x) = \mathopen{}\left\lfloor\mu\right\rfloor\mathclose{}$; if $\mu$ is an integer, the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) is attained at both $x = \mu- 1$ and $x = \mu$
 
 > **NOTE:**
 >
-> *Proof*. **Ratio of consecutive probabilities.** For $x \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}$:
+> *Proof*. **[Ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of consecutive [probabilities](probability-basics.llms.md#def-probability).** For $x \in {\mathopen{}\left\{1, 2, \dots\right\}\mathclose{}}$:
 >
 > $$\begin{aligned}
 > \frac{\mathbb{P}(X = x)}{\mathbb{P}(X = x - 1)}
@@ -594,24 +597,24 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > &= \frac{\mu}{x} && (\text{cancel } \mu^{x-1} e^{-\mu} \text{ and } (x-1)!)
 > \end{aligned}$$
 >
-> This ratio is greater than, equal to, or less than 1 as $x$ is less than, equal to, or greater than $\mu$, which gives the three comparisons. So $\mathbb{P}(X = x)$ increases while $x < \mu$ and decreases once $x > \mu$. If $\mu$ is not an integer, the last increase is at $x = \mathopen{}\left\lfloor\mu\right\rfloor\mathclose{}$, which is therefore the unique mode. If $\mu$ is an integer, $\mathbb{P}(X = \mu) = \mathbb{P}(X = \mu- 1)$, and both are modes.
+> This ratio is greater than, equal to, or less than 1 as $x$ is less than, equal to, or greater than $\mu$, which gives the three comparisons. So $\mathbb{P}(X = x)$ increases while $x < \mu$ and decreases once $x > \mu$. If $\mu$ is not an [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers), the last increase is at $x = \mathopen{}\left\lfloor\mu\right\rfloor\mathclose{}$, which is therefore the unique [mode](random-variables.llms.md#def-mode). If $\mu$ is an integer, $\mathbb{P}(X = \mu) = \mathbb{P}(X = \mu- 1)$, and both are modes.
 
 > **NOTE:**
 >
-> **Example 9 (Mode of a Poisson distribution)** For $X \sim \operatorname{Pois}(2.5)$, $\mathbb{P}(X = 2) = \frac{2.5}{2}\mathbb{P}(X = 1) > \mathbb{P}(X = 1)$ and $\mathbb{P}(X = 3) = \frac{2.5}{3}\mathbb{P}(X = 2) < \mathbb{P}(X = 2)$, so the mode is $\mathopen{}\left\lfloor 2.5\right\rfloor\mathclose{} = 2$. For $X \sim \operatorname{Pois}(2)$, $\mathbb{P}(X = 2) = \frac{2}{2}\mathbb{P}(X = 1)$, so $1$ and $2$ are both modes, each with probability $2 e^{-2} \approx 0.271$.
+> **Example 9 (Mode of a Poisson distribution)** For $X \sim \operatorname{Pois}(2.5)$, $\mathbb{P}(X = 2) = \frac{2.5}{2}\mathbb{P}(X = 1) > \mathbb{P}(X = 1)$ and $\mathbb{P}(X = 3) = \frac{2.5}{3}\mathbb{P}(X = 2) < \mathbb{P}(X = 2)$, so the [mode](random-variables.llms.md#def-mode) is $\mathopen{}\left\lfloor 2.5\right\rfloor\mathclose{} = 2$. For $X \sim \operatorname{Pois}(2)$, $\mathbb{P}(X = 2) = \frac{2}{2}\mathbb{P}(X = 1)$, so $1$ and $2$ are both modes, each with [probability](probability-basics.llms.md#def-probability) $2 e^{-2} \approx 0.271$.
 
 > **NOTE:**
 >
 > **Definition 3 (Exposure magnitude)**
 >
-> For many count outcomes, there is some sense of an **exposure magnitude**, such as population size or duration of observation, which multiplicatively rescales the [expected](expectation.llms.md#def-expectation) (mean) count. For a count $Y$ with exposure magnitude $t$, the expected count is $t$ times a factor ${\lambda}$ that does not depend on $t$:
+> For many count [outcomes](loss-risk.llms.md#def-outcome), there is some sense of an **exposure magnitude**, such as population size or duration of observation, which multiplicatively rescales the [expected](expectation.llms.md#def-expectation) (mean) count. For a count $Y$ with exposure magnitude $t$, the expected count is $t$ times a factor ${\lambda}$ that does not depend on $t$:
 >
 > $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\lambda}\, t.
-> \tag{10}$$
+> \tag{11}$$
 
 > **NOTE:**
 >
-> **Exercise 5** What are some examples of exposure magnitudes?
+> **Exercise 5** What are some examples of [exposure magnitudes](#def-exposure)?
 
 > **NOTE:**
 >
@@ -619,36 +622,36 @@ Last modified: 2026-12-31 18:50:46 (PST)
 >
 > > **NOTE:**
 > >
-> > | outcome            | exposure units                              |
-> > |--------------------|---------------------------------------------|
-> > | disease incidence  | number of individuals exposed; time at risk |
-> > | car accidents      | miles driven                                |
-> > | worksite accidents | person-hours worked                         |
-> > | population size    | size of habitat                             |
+> > | [outcome](loss-risk.llms.md#def-outcome) | exposure units |
+> > |----|----|
+> > | disease incidence | number of individuals exposed; time at risk |
+> > | car accidents | miles driven |
+> > | worksite accidents | person-hours worked |
+> > | population size | size of habitat |
 > >
 > > Table 3: Examples of exposure units
 
 > **NOTE:**
 >
-> *Remark*. Exposure units are similar to the number of trials in a binomial distribution, but **in non-binomial count outcomes, there can be more than one event per unit of exposure**.
+> *Remark*. Exposure units are similar to the number of trials in a [binomial distribution](#def-binomial), but **in non-binomial count [outcomes](loss-risk.llms.md#def-outcome), there can be more than one event per unit of exposure**.
 >
 > We can use $t$ to represent continuous-valued exposures/observation durations, and $n$ to represent discrete-valued exposures.
 
 > **NOTE:**
 >
-> **Definition 4 (Event rate)** For a count $Y$ observed over a fixed, known [exposure magnitude](#def-exposure) $t > 0$, the **event rate**, denoted ${\lambda}$, is the mean of $Y$ divided by the exposure magnitude:
+> **Definition 4 (Event rate)** For a count $Y$ observed over a fixed, known [exposure magnitude](#def-exposure) $t > 0$, the **event rate**, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${\lambda}$, is the mean of $Y$ divided by the exposure magnitude:
 >
-> $${\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{11}$$
+> $${\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{12}$$
 
 > **NOTE:**
 >
-> *Remark*. The event rate is a transformation of the mean: it removes the exposure magnitude from the mean, so counts observed over different exposures can be compared on one scale. Regression models for counts use the same decomposition, with the rate depending on covariates and the exposure magnitude known (see [rme’s count-regression chapter](https://morrison-lab.github.io/rme/chapters/count-regression.html)).
+> *Remark*. The [event rate](#def-event-rate) is a [transformation](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the mean: it removes the [exposure magnitude](#def-exposure) from the mean, so counts observed over different exposures can be compared on one scale. Regression models for counts use the same decomposition, with the [rate](#def-event-rate) depending on [covariates](loss-risk.llms.md#def-input) and the exposure magnitude known (see [rme’s count-regression chapter](https://morrison-lab.github.io/rme/chapters/count-regression.html)).
 
 > **NOTE:**
 >
-> **Theorem 6 (Transformation function from event rate to mean)** If a count $Y$ is observed over exposure magnitude $t > 0$ with event rate ${\lambda}$, then its mean $\mu\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is:
+> **Theorem 6 (Transformation function from event rate to mean)** If a count $Y$ is observed over [exposure magnitude](#def-exposure) $t > 0$ with [event rate](#def-event-rate) ${\lambda}$, then its mean $\mu\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is:
 >
-> $$\mu= {\lambda}\cdot t \tag{12}$$
+> $$\mu= {\lambda}\cdot t \tag{13}$$
 
 > **NOTE:**
 >
@@ -662,7 +665,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Calculating expected counts from event rates)** Suppose a city records a disease event rate of ${\lambda}= 0.05$ cases per person-year. For a [subpopulation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation) with an [exposure magnitude](#def-exposure) of $t = 100$ [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), the expected count of cases is, by [Theorem 6](#thm-mean-vs-event-rate):
+> **Example 10 (Calculating expected counts from event rates)** Suppose a city records a disease [event rate](#def-event-rate) of ${\lambda}= 0.05$ cases per person-year. For a [subpopulation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-subpopulation) with an [exposure magnitude](#def-exposure) of $t = 100$ [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), the [expected](expectation.llms.md#def-expectation) count of cases is, by [Theorem 6](#thm-mean-vs-event-rate):
 >
 > $$\begin{aligned}
 > \mu&= {\lambda}\cdot t && (\text{transformation from event rate to mean}) \\
@@ -672,7 +675,9 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Theorem 7 (No exposure means no expected events)** For each exposure magnitude $t \ge 0$, let $Y_t$ be the count observed over exposure $t$. If the mean count is proportional to the exposure magnitude, ${\mathbb{E}\mathopen{}\left[Y_t\right]\mathclose{}} = {\lambda}\cdot t$ for all $t \ge 0$ with one finite rate ${\lambda}$, then there are no expected events without exposure:
+> **Theorem 7 (No exposure means no expected events)**
+>
+> For each [exposure magnitude](#def-exposure) $t \ge 0$, let $Y_t$ be the count observed over exposure $t$. If the mean count is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the exposure magnitude, ${\mathbb{E}\mathopen{}\left[Y_t\right]\mathclose{}} = {\lambda}\cdot t$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $t \ge 0$ with one [rate](#def-event-rate) ${\lambda}$ that is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), then there are no [expected](expectation.llms.md#def-expectation) events without exposure:
 >
 > $${\mathbb{E}\mathopen{}\left[Y_0\right]\mathclose{}} = 0$$
 
@@ -686,15 +691,17 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> *Remark*. The hypothesis carries the content here. [Definition 4](#def-event-rate) alone cannot give ${\mathbb{E}\mathopen{}\left[Y_0\right]\mathclose{}} = 0$, since ${\lambda}= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}/t$ is undefined at $t = 0$; the result holds for a model that assumes one rate ${\lambda}$ shared across exposure magnitudes, including $t = 0$.
+> *Remark*. The [hypothesis](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-implication-premise) carries the content here. [Definition 4](#def-event-rate) alone cannot give ${\mathbb{E}\mathopen{}\left[Y_0\right]\mathclose{}} = 0$, since ${\lambda}= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}/t$ is undefined at $t = 0$; the [result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-result) holds for a model that assumes one [rate](#def-event-rate) ${\lambda}$ shared across [exposure magnitudes](#def-exposure), including $t = 0$.
 
 > **NOTE:**
 >
-> **Example 11 (Zero exposure time)** If a subject is observed for $t = 0$ person-years, no follow-up time has elapsed, so under a constant-rate model the expected number of incident events is ${\mathbb{E}\mathopen{}\left[Y_0\right]\mathclose{}} = 0$.
+> **Example 11 (Zero exposure time)**
+>
+> If a subject is observed for $t = 0$ [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), no [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time has elapsed, so under a constant-rate model the [expected](expectation.llms.md#def-expectation) number of incident events is ${\mathbb{E}\mathopen{}\left[Y_0\right]\mathclose{}} = 0$.
 
 > **IMPORTANT:**
 >
-> A mean proportional to exposure, ${\mathbb{E}\mathopen{}\left[Y_t\right]\mathclose{}} = {\lambda}t$, has no term that stays nonzero at $t = 0$: a model of this form says that with no exposure, no events are expected. A mean with an added constant, such as ${\mathbb{E}\mathopen{}\left[Y_t\right]\mathclose{}} = c + {\lambda}t$ with $c > 0$, would expect $c$ events even with no exposure. Regression models for counts keep the proportional form when they add covariates (see [rme’s count-regression chapter](https://morrison-lab.github.io/rme/chapters/count-regression.html)).
+> A mean [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to exposure, ${\mathbb{E}\mathopen{}\left[Y_t\right]\mathclose{}} = {\lambda}t$, has no term that stays nonzero at $t = 0$: a model of this form says that with no exposure, no events are [expected](expectation.llms.md#def-expectation). A mean with an added constant, such as ${\mathbb{E}\mathopen{}\left[Y_t\right]\mathclose{}} = c + {\lambda}t$ with $c > 0$, would expect $c$ events even with no exposure. Regression models for counts keep the proportional form when they add [covariates](loss-risk.llms.md#def-input) (see [rme’s count-regression chapter](https://morrison-lab.github.io/rme/chapters/count-regression.html)).
 
 > **NOTE:**
 >
@@ -712,7 +719,9 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Log-linear representation of expected counts)** If a clinic sees an event rate of ${\lambda}= 0.02$ events/day and $t = 30$ days of observation:
+> **Example 12 (Log-linear representation of expected counts)**
+>
+> If a clinic sees an [event rate](#def-event-rate) of ${\lambda}= 0.02$ events/day and $t = 30$ days of observation:
 >
 > $$\begin{aligned}
 > \log{\mu}
@@ -721,29 +730,35 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > &= -0.511 && (\text{sum terms})
 > \end{aligned}$$
 >
-> Exponentiating yields $\mu= {\operatorname{exp}\mathopen{}\left\{-0.511\right\}\mathclose{}} \approx 0.60$ expected events.
+> Exponentiating yields $\mu= {\operatorname{exp}\mathopen{}\left\{-0.511\right\}\mathclose{}} \approx 0.60$ [expected](expectation.llms.md#def-expectation) events.
 
 > **NOTE:**
 >
-> **Definition 5 (Offset)** In a model whose linear component contains a term with no unknown coefficient, that term is called an **offset**: it shifts the linear component by a known amount. In a count model with exposure magnitude $t$, the offset is the known term $\log{t}$ in the log-scale decomposition of the [mean](expectation.llms.md#def-expectation) ([8](#thm-exposure-log-scale)),
+> **Definition 5 (Offset)**
+>
+> In a model whose linear part contains a term with no unknown [coefficient](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-coefficient), that term is called an **offset**: it shifts the linear part by a known amount. In a count model with [exposure magnitude](#def-exposure) $t$, the offset is the known term $\log{t}$ in the log-scale decomposition of the [mean](expectation.llms.md#def-expectation) ([8](#thm-exposure-log-scale)),
 >
 > $$\log{\mu} = \log{{\lambda}} + \log{t}.$$
 
 > **NOTE:**
 >
-> *Remark*. The offset needs no covariates: with a single exposure $t$ and an unknown rate ${\lambda}$, $\log{t}$ is already an offset. Regression models for counts keep the same term and add covariate terms beside it (see [rme’s count-regression chapter](https://morrison-lab.github.io/rme/chapters/count-regression.html)).
+> *Remark*. The [offset](#def-offset) needs no [covariates](loss-risk.llms.md#def-input): with a single exposure $t$ and an unknown [rate](#def-event-rate) ${\lambda}$, $\log{t}$ is already an offset. Regression models for counts keep the same term and add covariate terms beside it (see [rme’s count-regression chapter](https://morrison-lab.github.io/rme/chapters/count-regression.html)).
 
 > **NOTE:**
 >
-> **Example 13 (The offset for a clinic’s event count)** In [Example 12](#exm-exposure-log-scale), the clinic was observed for $t = 30$ days, so the offset is $\log{30} \approx 3.401$. Only $\log{{\lambda}}$ is unknown before the data are seen; the offset is fixed by the length of observation. A clinic observed for $t = 60$ days has offset $\log{60} \approx 4.094$, which raises $\log{\mu}$ by $\log{2} \approx 0.693$ at the same event rate.
+> **Example 13 (The offset for a clinic’s event count)** In [Example 12](#exm-exposure-log-scale), the clinic was observed for $t = 30$ days, so the [offset](#def-offset) is $\log{30} \approx 3.401$. Only $\log{{\lambda}}$ is unknown before the data are seen; the offset is fixed by the length of observation. A clinic observed for $t = 60$ days has offset $\log{60} \approx 4.094$, which raises $\log{\mu}$ by $\log{2} \approx 0.693$ at the same [event rate](#def-event-rate).
 
 > **NOTE:**
 >
-> **Theorem 9 (Sum of independent Poisson random variables)** If $X$ and $Y$ are [independent](independence.llms.md#def-indpt) Poisson random variables with means $\mu_X$ and $\mu_Y$, their sum, $Z=X+Y$, is also a Poisson random variable, with mean $\mu_Z = \mu_X + \mu_Y$.
+> **Theorem 9 (Sum of independent Poisson random variables)**
+>
+> If $X$ and $Y$ are [independent](independence.llms.md#def-indpt) [Poisson](#def-poisson) [random variables](random-variables.llms.md#def-random-variable) with [means](expectation.llms.md#def-expectation) $\mu_X$ and $\mu_Y$, then their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $Z = X + Y$ is also a Poisson random variable, with mean $\mu_X + \mu_Y$:
+>
+> $$Z \sim \operatorname{Pois}(\mu_X + \mu_Y) \tag{14}$$
 
 > **NOTE:**
 >
-> *Proof*. The event $\{Z = z\}$ is the disjoint union of the events $\{X = k, Y = z - k\}$ for $k = 0, 1, \ldots, z$ (since $X$ and $Y$ are non-negative integers), so:
+> *Proof*. The [event](probability-basics.llms.md#def-event) $\{Z = z\}$ is the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the events $\{X = k, Y = z - k\}$ for $k = 0, 1, \ldots, z$ (since $X$ and $Y$ are [non-negative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers)), so:
 >
 > $$\begin{aligned}
 > \mathbb{P}(Z = z)
@@ -755,11 +770,11 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > &= \frac{e^{-(\mu_X + \mu_Y)}}{z!} (\mu_X + \mu_Y)^z && (\text{binomial theorem})
 > \end{aligned}$$
 >
-> This probability expression matches the PMF of a $\operatorname{Pois}(\mu_X + \mu_Y)$ random variable (see also <https://web.stanford.edu/class/archive/cs/cs109/cs109.1206/lectureNotes/LN12_independent_rvs.pdf>, Example 3).
+> This [probability](probability-basics.llms.md#def-probability) [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) matches the [PMF](random-variables.llms.md#def-pmf) of a $\operatorname{Pois}(\mu_X + \mu_Y)$ [random variable](random-variables.llms.md#def-random-variable) (see also <https://web.stanford.edu/class/archive/cs/cs109/cs109.1206/lectureNotes/LN12_independent_rvs.pdf>, Example 3).
 
 > **NOTE:**
 >
-> **Example 14 (Aggregating independent region counts)** Suppose Region A records $X \sim \operatorname{Pois}(\mu_X = 12)$ cases and Region B records $Y \sim \operatorname{Pois}(\mu_Y = 18)$ cases independently. By [Theorem 9](#thm-sum-pois), the combined total count $Z = X + Y$ follows a Poisson distribution:
+> **Example 14 (Aggregating independent region counts)** Suppose Region A records $X \sim \operatorname{Pois}(\mu_X = 12)$ cases and Region B records $Y \sim \operatorname{Pois}(\mu_Y = 18)$ cases [independently](independence.llms.md#def-indpt). By [Theorem 9](#thm-sum-pois), the combined total count $Z = X + Y$ follows a [Poisson distribution](#def-poisson):
 >
 > $$\begin{aligned}
 > Z &\sim \operatorname{Pois}(\mu_X + \mu_Y) && (\text{sum of independent Poissons}) \\
@@ -771,19 +786,21 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Laplace distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **Laplace [distribution](random-variables.llms.md#def-distribution)** with location parameter $\mu\in \mathbb{R}$ and scale parameter $b > 0$, written $Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$ [\[5\]](#ref-wikipedia_laplace_distribution), if $Y$ is continuous with [density](random-variables.llms.md#def-pdf):
+> **Definition 6 (Laplace distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **Laplace [distribution](random-variables.llms.md#def-distribution)** with location parameter $\mu\in \mathbb{R}$ and scale parameter $b > 0$, written $Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$ [\[5\]](#ref-wikipedia_laplace_distribution), if $Y$ is [continuous](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf):
 >
-> $$\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{13}$$
+> $$\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{15}$$
 
 > **NOTE:**
 >
 > *Remark*.
 >
-> The [Gaussian density](random-variables.llms.md#def-normal) has the squared [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) ${\mathopen{}\left(y - \mu\right)\mathclose{}}^2$ in its [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent). The [Laplace density](#def-laplace) has the absolute distance $\mathopen{}\left|y - \mu\right|\mathclose{}$ instead. Both densities are symmetric about $\mu$, but the Laplace density has a sharp peak at $\mu$ and decays more slowly in the tails.
+> The [Gaussian density](random-variables.llms.md#def-normal) has the squared [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) ${\mathopen{}\left(y - \mu\right)\mathclose{}}^2$ in its [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent). The [Laplace density](#def-laplace) has the [absolute](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) distance $\mathopen{}\left|y - \mu\right|\mathclose{}$ instead. Both [densities](random-variables.llms.md#def-pdf) are symmetric about $\mu$, but the Laplace density has a sharp peak at $\mu$ and decays more slowly in the tails.
 
 > **NOTE:**
 >
-> **Example 15 (Laplace density values)** Let $Y \sim {\operatorname{Laplace}\mathopen{}\left(3, 2\right)\mathclose{}}$, so $\mu= 3$ and $b = 2$ ([Definition 6](#def-laplace)). At the location, $\mathopen{}\left|y - \mu\right|\mathclose{} = 0$, so the density is $\frac{1}{2b}$. At a point $y = 5$, the distance is
+> **Example 15 (Laplace density values)**
+>
+> Let $Y$ have the [Laplace distribution](#def-laplace) ${\operatorname{Laplace}\mathopen{}\left(3, 2\right)\mathclose{}}$, so $\mu= 3$ and $b = 2$. At the location, $\mathopen{}\left|y - \mu\right|\mathclose{} = 0$, so the [density](random-variables.llms.md#def-pdf) is $\frac{1}{2b}$. At a point $y = 5$, the distance is
 >
 > $$\begin{aligned}
 > \mathopen{}\left|5 - 3\right|\mathclose{} &= 2 \\
@@ -809,11 +826,11 @@ Last modified: 2026-12-31 18:50:46 (PST)
 >
 > **Theorem 10 (Mean and variance of the Laplace distribution)** If $Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$ ([Definition 6](#def-laplace)), then
 >
-> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{14}$$
+> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{16}$$
 
 > **NOTE:**
 >
-> *Proof*. Write $U = Y - \mu$. By [Equation 13](#eq-laplace-pdf), $U$ has density $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
+> *Proof*. Write $U = Y - \mu$. By [Equation 15](#eq-laplace-pdf), $U$ has [density](random-variables.llms.md#def-pdf) $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
 >
 > For the [mean](expectation.llms.md#def-expectation), the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [odd function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function), so its [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over $\mathbb{R}$ is $0$, by the improper-integral form of [the theorem on integrals of odd functions over symmetric intervals](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-odd-function). The improper-integral form applies because the integrand decays exponentially. Therefore ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$, and
 >
@@ -822,7 +839,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > &= \mu.
 > \end{aligned}$$
 >
-> For the variance,
+> For the [variance](variance-covariance.llms.md#def-variance),
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} &= {\operatorname{Var}\mathopen{}\left(U\right)\mathclose{}} \\
@@ -847,7 +864,9 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (Laplace and normal tails with the same mean and variance)** A Laplace variable $Y \sim {\operatorname{Laplace}\mathopen{}\left(0, b\right)\mathclose{}}$ has variance $2b^2$ ([Theorem 10](#thm-laplace-moments)). Choosing $b = 1/\sqrt{2}$ gives variance $1$, the same mean and variance as a standard normal. [Figure 3](#fig-laplace-vs-normal) compares the two densities. The Laplace density is higher at the center and in the far tails, and lower in between.
+> **Example 16 (Laplace and normal tails with the same mean and variance)**
+>
+> A Laplace variable $Y \sim {\operatorname{Laplace}\mathopen{}\left(0, b\right)\mathclose{}}$ has [variance](variance-covariance.llms.md#def-variance) $2b^2$ ([Theorem 10](#thm-laplace-moments)). Choosing $b = 1/\sqrt{2}$ gives mean $0$ and variance $1$. The [standard Gaussian distribution](random-variables.llms.md#def-std-normal) has the same two values. [Figure 3](#fig-laplace-vs-normal) compares the two [densities](random-variables.llms.md#def-pdf). The [Laplace density](#def-laplace) is larger at the center and in the far tails, and smaller in between.
 >
 > Show code
 >
@@ -872,7 +891,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > >
 > > Figure 3: Laplace and standard normal densities with the same mean (0) and variance (1)
 >
-> The probability of landing more than $3$ standard deviations from the mean shows the difference in the tails. For the Laplace distribution, $\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} > t) = \text{e}^{-t/b}$, because each tail has probability $\frac{1}{2}\text{e}^{-t/b}$ by integrating [Equation 13](#eq-laplace-pdf).
+> The [probability](probability-basics.llms.md#def-probability) of landing more than $3$ [standard deviations](variance-covariance.llms.md#def-sd) from the mean shows how the tails differ. For the [Laplace distribution](#def-laplace), $\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} > t) = \text{e}^{-t/b}$, because each tail has probability $\frac{1}{2}\text{e}^{-t/b}$ by integrating [Equation 15](#eq-laplace-pdf).
 >
 > ``` downlit
 > t <- 3
@@ -884,7 +903,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > #> 0.014369596 0.002699796
 > ```
 >
-> The Laplace distribution puts about 5.3 times as much probability beyond $3$ standard deviations as the normal distribution does.
+> The Laplace distribution puts about 5.3 times as much probability beyond $3$ standard deviations as the [normal distribution](random-variables.llms.md#def-normal) does.
 
 # 5 The gamma distribution
 
@@ -963,7 +982,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > &= \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}
 > && ({\lambda}^{\alpha} / {\lambda}^{\alpha+ k} = {\lambda}^{-k})
 > \end{aligned}
-> \tag{15}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -1055,17 +1074,17 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > \mathbb{f}(t) &= \alpha{\lambda}t^{\alpha-1}\text{e}^{-{\lambda}t^\alpha} \\
 > {\mathbb{h}}(t) &= \alpha{\lambda}t^{\alpha-1}
 > \end{aligned}
-> \tag{16}$$
+> \tag{18}$$
 
 > **NOTE:**
 >
-> *Proof*. [Theorem: The survival function is one minus the CDF](survival-hazard.llms.md#thm-survival-expressions-1) gives the [CDF](cumulative-distributions.llms.md#def-cdf) of $T$ as ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 1 - \mathbb{S}(t)$, which is $0$ for $t < 0$ and $1 - \text{e}^{-{\lambda}t^\alpha}$ for $t \ge 0$. This $\mathbb{F}$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) everywhere, with a continuous derivative everywhere except possibly $t = 0$, so [its derivative is a density](cumulative-distributions.llms.md#thm-cdf-derivative-density) of $T$:
+> *Proof*. [Theorem: The survival function is one minus the CDF](survival-hazard.llms.md#thm-survival-expressions-1) gives the [CDF](cumulative-distributions.llms.md#def-cdf) of $T$ as ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 1 - \mathbb{S}(t)$, which is $0$ for $t < 0$ and $1 - \text{e}^{-{\lambda}t^\alpha}$ for $t \ge 0$. This $\mathbb{F}$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) everywhere, with a continuous [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) everywhere except possibly $t = 0$, so [its derivative is a density](cumulative-distributions.llms.md#thm-cdf-derivative-density) of $T$:
 >
 > $$\begin{aligned}
 > \mathbb{f}&= \mathbb{F}' \\
 > &= -\mathbb{S}'
 > \end{aligned}
-> \tag{17}$$
+> \tag{19}$$
 >
 > The [density function](random-variables.llms.md#def-pdf) $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) every $t > 0$, so [Theorem: The hazard equals the density over the survival function](survival-hazard.llms.md#thm-hazard-dens-surv) gives the [hazard](survival-hazard.llms.md#def-hazard) there:
 >
@@ -1081,7 +1100,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > &= \alpha{\lambda}t^{\alpha-1}
 > && \text{(cancel)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
@@ -1109,9 +1128,9 @@ Last modified: 2026-12-31 18:50:46 (PST)
 >
 > **Corollary 4 (The Weibull with shape 1 is the exponential)**
 >
-> If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha= 1$ and rate ${\lambda}$, then $T$ has the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}$, whose [density](random-variables.llms.md#def-pdf) at $t \ge 0$ is:
+> If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha= 1$ and [rate](#def-event-rate) ${\lambda}$, then $T$ has the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}$, whose [density](random-variables.llms.md#def-pdf) at $t \ge 0$ is:
 >
-> $$\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{19}$$
+> $$\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{21}$$
 
 > **NOTE:**
 >
@@ -1126,15 +1145,15 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > &= {\lambda}\text{e}^{-{\lambda}t}
 > && (t^0 = 1 \text{ and } t^1 = t)
 > \end{aligned}
-> \tag{20}$$
+> \tag{22}$$
 >
-> For $t < 0$, the density is $\mathbb{f}(t) = 0$, because $T$ is non-negative. This density matches the exponential density at every $t \ne 0$. Changing a density at the single point $t = 0$ does not change its integral over any set, so $T$ has the exponential distribution with rate ${\lambda}$.
+> For $t < 0$, the density is $\mathbb{f}(t) = 0$, because $T$ is non-negative. This density matches the [exponential density](random-variables.llms.md#def-exponential) at every $t \ne 0$. Changing a density at the single point $t = 0$ does not change its [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over any [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set), so $T$ has the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}$.
 
 > **NOTE:**
 >
-> **Corollary 5 (The Weibull shape sets the direction of the hazard)** If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha$ and rate ${\lambda}$, then on $t > 0$ its hazard $\mathbb{h}(t)$ is:
+> **Corollary 5 (The Weibull shape sets the direction of the hazard)** If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha$ and rate ${\lambda}$, then on $t > 0$ its [hazard](survival-hazard.llms.md#def-hazard) $\mathbb{h}(t)$ is:
 >
-> - strictly increasing if $\alpha> 1$
+> - [strictly](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) increasing if $\alpha> 1$
 > - constant if $\alpha= 1$
 > - strictly decreasing if $\alpha< 1$
 
@@ -1150,11 +1169,11 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > && (\text{power rule})
 > \end{aligned}$$
 >
-> For $t > 0$, the factors $\alpha$, ${\lambda}$, and $t^{\alpha-2}$ are all positive, so $\frac{d}{dt}\mathbb{h}(t)$ has the sign of $\alpha- 1$: positive for $\alpha> 1$, zero for $\alpha= 1$, and negative for $\alpha< 1$. A function with a positive (negative) derivative on an interval is strictly increasing (decreasing) there, and one with a zero derivative is constant.
+> For $t > 0$, the factors $\alpha$, ${\lambda}$, and $t^{\alpha-2}$ are all positive, so $\frac{d}{dt}\mathbb{h}(t)$ has the sign of $\alpha- 1$: positive for $\alpha> 1$, zero for $\alpha= 1$, and negative for $\alpha< 1$. A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with a positive (negative) [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is [strictly](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) increasing (decreasing) there, and one with a zero derivative is constant.
 
 > **NOTE:**
 >
-> *Remark*. The exponential distribution’s hazard is constant, so the Weibull’s choice of an increasing, constant, or decreasing hazard ([Corollary 5](#cor-weibull-hazard-monotone)) provides more flexibility than the exponential.
+> *Remark*. The [exponential distribution](random-variables.llms.md#def-exponential)’s [hazard](survival-hazard.llms.md#def-hazard) is constant, so the Weibull’s choice of an increasing, constant, or decreasing hazard ([Corollary 5](#cor-weibull-hazard-monotone)) provides more flexibility than the [exponential](random-variables.llms.md#def-exponential).
 
 > **NOTE:**
 >
@@ -1165,7 +1184,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > &= 1/{\lambda},
 > \end{aligned}$$
 >
-> matching the exponential distribution’s constant hazard and mean. With $\alpha= 2$ and ${\lambda}= 1$, $\mathbb{h}(t) = 2t$ increases with $t$, and
+> matching the [exponential distribution](random-variables.llms.md#def-exponential)’s constant [hazard](survival-hazard.llms.md#def-hazard) and mean. With $\alpha= 2$ and ${\lambda}= 1$, $\mathbb{h}(t) = 2t$ increases with $t$, and
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} &= \Gamma(3/2) \\
@@ -1175,7 +1194,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 # 7 Distribution functions in R
 
-R names its [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)s by a prefix that says what the function computes, followed by a short name for the family ([Table 4](#tbl-r-prefixes) and [Table 5](#tbl-r-families)).
+R names its [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)s by a prefix that says what the function computes, followed by a short name for the [family](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-indexed-family) ([Table 4](#tbl-r-prefixes) and [Table 5](#tbl-r-families)).
 
 > **NOTE:**
 >

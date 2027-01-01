@@ -5737,6 +5737,10 @@
   ],
   [
    "pds/distributions#cor-weibull-exponential",
+   "pds/distributions#def-event-rate"
+  ],
+  [
+   "pds/distributions#cor-weibull-exponential",
    "pds/distributions#def-weibull"
   ],
   [
@@ -5797,11 +5801,11 @@
   ],
   [
    "pds/distributions#def-laplace",
-   "pds/random-variables#def-pdf"
+   "pds/random-variables#def-random-variable"
   ],
   [
-   "pds/distributions#def-laplace",
-   "pds/random-variables#def-random-variable"
+   "pds/distributions#def-offset",
+   "pds/distributions#def-exposure"
   ],
   [
    "pds/distributions#def-offset",
@@ -5848,8 +5852,8 @@
    "pds/expectation#thm-linearity-expectation"
   ],
   [
-   "pds/distributions#thm-binomial-sum-bernoulli",
-   "pds/independence#def-iid"
+   "pds/distributions#thm-cdf-pois",
+   "pds/distributions#def-poisson"
   ],
   [
    "pds/distributions#thm-gamma-moments",
@@ -5892,6 +5896,22 @@
    "pds/distributions#def-event-rate"
   ],
   [
+   "pds/distributions#thm-mean-vs-event-rate",
+   "pds/distributions#def-exposure"
+  ],
+  [
+   "pds/distributions#thm-non-exposed",
+   "pds/distributions#def-event-rate"
+  ],
+  [
+   "pds/distributions#thm-non-exposed",
+   "pds/distributions#def-exposure"
+  ],
+  [
+   "pds/distributions#thm-poisson-properties",
+   "pds/distributions#def-poisson"
+  ],
+  [
    "pds/distributions#thm-poisson-properties",
    "pds/expectation#thm-linearity-expectation"
   ],
@@ -5901,7 +5921,7 @@
   ],
   [
    "pds/distributions#thm-sum-pois",
-   "pds/independence#def-indpt"
+   "pds/distributions#def-poisson"
   ],
   [
    "pds/distributions#thm-weibull",
@@ -6724,10 +6744,6 @@
    "pds/independence#def-ident"
   ],
   [
-   "pds/independence#thm-ident-pmf",
-   "pds/random-variables#def-pmf"
-  ],
-  [
    "pds/independence#thm-indpt-density",
    "pds/independence#def-indpt"
   ],
@@ -6790,14 +6806,6 @@
   [
    "pds/independence#thm-indpt-pmf",
    "pds/independence#def-indpt"
-  ],
-  [
-   "pds/independence#thm-indpt-pmf",
-   "pds/joint-conditional#def-joint-pmf"
-  ],
-  [
-   "pds/independence#thm-indpt-pmf",
-   "pds/random-variables#def-range"
   ],
   [
    "pds/joint-conditional#cor-joint-density-mass-marginal",
@@ -8082,10 +8090,6 @@
   [
    "pds/point-masses#thm-discrete-point-masses",
    "mds/indicator-functions#def-indicator-function"
-  ],
-  [
-   "pds/point-masses#thm-discrete-point-masses",
-   "mds/measures-additivity#def-countable-additivity"
   ],
   [
    "pds/point-masses#thm-discrete-point-masses",

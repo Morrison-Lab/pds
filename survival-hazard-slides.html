@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 18:50:46 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 20:06:04 (PST)</p>
 </section><section id="sec-prob-haz" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Survival functions</h2>
 <p><span id="sec-survival-hazard"></span></p>
@@ -653,7 +653,7 @@ Figure&nbsp;2: <a href="#/def-surv-fn">Survival function</a> of the age at death
       }</style></aside></section><section class="slide level2"><div id="exm-hazard-exceeds-one" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (A hazard greater than 1)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the hazard -->
-<p>A <a href="#/def-hazard">hazard</a> can exceed <span class="math inline">\(1\)</span>, just as a <a href="random-variables.html#def-pdf">density</a> can (<a href="random-variables.html#exm-normal">Example: Normal densities at their centers</a>). Let <span class="math inline">\(T\)</span> be <a href="random-variables.html#def-exponential">exponential</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> <span class="math inline">\({\lambda}= 2\)</span>, so <span class="math inline">\(\mathbb{S}(t) = \text{e}^{-2t}\)</span> for <span class="math inline">\(t \ge 0\)</span> (<a href="#/exm-exp-survfn" class="quarto-xref">Example&nbsp;1</a>). <span class="math inline">\(T\)</span> is <a href="random-variables.html#def-continuous-rv">continuous</a>, so <span class="math inline">\(\Pr(T \ge t) = \Pr(T &gt; t) = \mathbb{S}(t)\)</span>. <!-- check-equation-runs: allow: one short chain of equal probabilities --></p>
+<p>A <a href="#/def-hazard">hazard</a> can exceed <span class="math inline">\(1\)</span>, just as a <a href="random-variables.html#def-pdf">density</a> can (<a href="random-variables.html#exm-normal">Example: Normal densities at their centers</a>). Let <span class="math inline">\(T\)</span> be <a href="random-variables.html#def-exponential">exponential with rate</a> <span class="math inline">\({\lambda}= 2\)</span>, so <span class="math inline">\(\mathbb{S}(t) = \text{e}^{-2t}\)</span> for <span class="math inline">\(t \ge 0\)</span> (<a href="#/exm-exp-survfn" class="quarto-xref">Example&nbsp;1</a>). <span class="math inline">\(T\)</span> is <a href="random-variables.html#def-continuous-rv">continuous</a>, so <span class="math inline">\(\Pr(T \ge t) = \Pr(T &gt; t) = \mathbb{S}(t)\)</span>. <!-- check-equation-runs: allow: one short chain of equal probabilities --></p>
 <p>For <span class="math inline">\(t \ge 0\)</span> and <span class="math inline">\(\Delta&gt; 0\)</span>, <span class="math inline">\(T\)</span> is in <span class="math inline">\([t, t + \Delta)\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> <span class="math inline">\(T \ge t\)</span> but not <span class="math inline">\(T \ge t + \Delta\)</span>. So the <a href="probability-basics.html#def-conditional-prob">conditional probability</a> in the hazard is:</p>
 <p><span id="eq-hazard-exceeds-one-conditional"><span class="math display">\[
 \begin{aligned}

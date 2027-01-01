@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 18:50:46 (PST)
+Last modified: 2026-12-31 20:06:04 (PST)
 
 # 1 One value with certainty
 
@@ -35,7 +35,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > \end{aligned}
 > \tag{2}$$
 >
-> Its [cumulative distribution function](cumulative-distributions.llms.md#def-cdf) at $x$ is the [probability](probability-basics.llms.md#def-probability) of the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of numbers up to $x$, which contains $4$ exactly when $x\ge 4$. So the whole probability of $1$ arrives in one jump at $4$ ([Figure 1](#fig-point-mass-cdf)).
+> Its [cumulative distribution function](cumulative-distributions.llms.md#def-cdf) at $x$ is the [probability](probability-basics.llms.md#def-probability) of the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of numbers up to $x$, which contains $4$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $x\ge 4$. So the whole probability of $1$ arrives in one jump at $4$ ([Figure 1](#fig-point-mass-cdf)).
 >
 > Show code
 >
@@ -80,7 +80,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Uniform densities that narrow toward a point mass)** Let $c$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), let $\varepsilon> 0$, and let $X\sim \text{Uniform}(c- \varepsilon, c+ \varepsilon)$. By the definition of the [uniform distribution](random-variables.llms.md#def-uniform), the [density](random-variables.llms.md#def-pdf) of $X$ on that [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is:
+> **Example 2 (Uniform densities that narrow toward a point mass)** Let $c$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), let $\varepsilon> 0$, and let $X\sim \text{Uniform}(c- \varepsilon, c+ \varepsilon)$. By the [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) of the [uniform distribution](random-variables.llms.md#def-uniform), the [density](random-variables.llms.md#def-pdf) of $X$ on that [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is:
 >
 > $$\begin{aligned}
 > \mathbb{f}_{X}(x)
@@ -165,7 +165,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > \end{aligned}
 > \tag{5}$$
 >
-> The fourth step is the [measure of a single point](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure-zero). The result contradicts $\Pr(X= c) > 0$, so there is no such $\mathbb{f}$: every candidate already fails at $A= {\mathopen{}\left\{c\right\}\mathclose{}}$.
+> The fourth equality is the [measure of a single point](https://morrison-lab.github.io/mds/measures-measure-spaces.html#exm-measure-zero). The [result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-result) contradicts $\Pr(X= c) > 0$, so there is no such $\mathbb{f}$: every candidate already fails at $A= {\mathopen{}\left\{c\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -199,7 +199,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > \end{aligned}
 > \tag{7}$$
 >
-> The first step is [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity). The last step adds the terms with $x\notin A$, where ${\mathbb{1}\mathopen{}\left(x\in A\right)\mathclose{}} = 0$.
+> The first equality is [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity). The last step adds the terms with $x\notin A$, where ${\mathbb{1}\mathopen{}\left(x\in A\right)\mathclose{}} = 0$.
 
 > **NOTE:**
 >
@@ -246,7 +246,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > \end{aligned}
 > \tag{8}$$
 >
-> The first step is [Theorem 2](#thm-discrete-point-masses), and the second uses $0 \notin A$, $1 \in A$, and $2 \in A$. The total agrees with [counting the outcomes with at least one head](random-variables.llms.md#exm-distribution).
+> The first equality is [Theorem 2](#thm-discrete-point-masses), and the second uses $0 \notin A$, $1 \in A$, and $2 \in A$. The total agrees with [counting the outcomes with at least one head](random-variables.llms.md#exm-distribution).
 
 > **NOTE:**
 >
@@ -376,7 +376,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 >
 > A [point mass](#def-point-mass) does the same with [probability](probability-basics.llms.md#def-probability). It puts a probability of $1$ on a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of length $0$. The narrowing [densities](random-variables.llms.md#def-pdf) in [Example 2](#exm-narrowing-uniform) show the density growing past every limit as their probability closes in on one value. By [Theorem 2](#thm-discrete-point-masses), a [discrete distribution](random-variables.llms.md#def-discrete-rv) has one such singularity at each value of positive probability.
 >
-> Infinite density describes the comparison with length, [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure). [Counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) gives a set with one element the value $1$ rather than $0$, so a discrete distribution does have a [density with respect to](random-variables.llms.md#def-density-measure) counting measure: [its PMF](random-variables.llms.md#prp-pmf-density-counting).
+> Infinite density describes the comparison with length, [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure). [Counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) gives a set with one [element](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) the value $1$ rather than $0$, so a discrete distribution does have a [density with respect to](random-variables.llms.md#def-density-measure) counting measure: [its PMF](random-variables.llms.md#prp-pmf-density-counting).
 
 > **NOTE:**
 >

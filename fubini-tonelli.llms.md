@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 18:50:46 (PST)
+Last modified: 2026-12-31 20:06:04 (PST)
 
 # 1 Exchanging the order of integration
 
@@ -33,7 +33,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> *Solution*. Treating $(X, Y)$ as a single discrete random object taking one of the four values $(0,0)$, $(0,1)$, $(1,0)$, $(1,1)$, [LOTUS](expectation.llms.md#thm-lotus) applied to $g(x, y) = x + y$ gives directly:
+> *Solution*. Treating $(X, Y)$ as a single [discrete](random-variables.llms.md#def-discrete-rv) [random](notation.llms.md#def-random) object taking one of the four values $(0,0)$, $(0,1)$, $(1,0)$, $(1,1)$, [LOTUS](expectation.llms.md#thm-lotus) applied to $g(x, y) = x + y$ gives directly:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
@@ -91,11 +91,11 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > >   )
 > > ```
 > >
-> > Figure 1: Joint probability mass function $\mathbb{P}(X = x, Y = y)$. Marginal totals: $\mathbb{P}(X = 0) = 0.5$, $\mathbb{P}(X = 1) = 0.5$, $\mathbb{P}(Y = 0) = 0.3$, $\mathbb{P}(Y = 1) = 0.7$.
+> > Figure 1: [Joint probability mass function](joint-conditional.llms.md#def-joint-pmf) $\mathbb{P}(X = x, Y = y)$. [Marginal](joint-conditional.llms.md#def-marginal) totals: $\mathbb{P}(X = 0) = 0.5$, $\mathbb{P}(X = 1) = 0.5$, $\mathbb{P}(Y = 0) = 0.3$, $\mathbb{P}(Y = 1) = 0.7$.
 
 > **NOTE:**
 >
-> *Remark*. Note that $X$ and $Y$ are **not** independent here:
+> *Remark*. Note that $X$ and $Y$ are **not** [independent](independence.llms.md#def-indpt) here:
 >
 > $$\begin{aligned}
 > \mathbb{P}(X = 0, Y = 0) &= 0.2 \\
@@ -104,9 +104,9 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > \end{aligned}
 > \tag{1}$$
 >
-> LOTUS applies regardless, since it requires only the *actual* joint mass function, not independence.
+> LOTUS applies regardless, since it requires only the *actual* [joint mass function](joint-conditional.llms.md#def-joint-pmf), not [independence](independence.llms.md#def-indpt).
 >
-> There are only four $(x,y)$ pairs here, so summing them in any order — row by row, column by column, or any other listing — gives the same total by ordinary commutativity and associativity of addition; no result about interchanging summation order is needed. Once the support is countably infinite, exchanging the order of summation needs a justification, which the Fubini–Tonelli theorem provides.
+> There are only four $(x,y)$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) here, so summing them in any order — row by row, column by column, or any other listing — gives the same total by ordinary commutativity and associativity of addition. No further [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) about interchanging summation order is needed. Once the support is [countably infinite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countably-infinite), exchanging the order of summation needs a justification, which the Fubini–Tonelli theorem provides.
 
 > **NOTE:**
 >
@@ -126,23 +126,23 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > \\&= \int_{S_2}\mathopen{}\left(\int_{S_1} f(s_1, s_2)\,d\mu_1(s_1)\right)\mathclose{}\,d\mu_2(s_2).
 > \end{aligned}$$
 >
-> In case (b), each inner integral is finite except on a [set of measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero) $0$, which does not affect the outer integral.
+> In case (b), each inner integral is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) except on a [set of measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero) $0$, which does not affect the outer integral.
 
 > **NOTE:**
 >
-> *Remark*. For expectations, we use this measure-theoretic form of the [Fubini–Tonelli theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli), which lets us exchange the order of integration (or summation) over a [product](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-cartesian-product) of $\sigma$-finite [measure spaces](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-space), provided the integrand is non-negative (Tonelli) or absolutely integrable (Fubini). Its proof is beyond these notes’ scope [\[1\]](#ref-billingsley1995probability), Theorem 18.3. Lebesgue measure on the real line and [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on a countable set are both $\sigma$-finite, which gives the theorem a form stated in terms of a joint distribution.
+> *Remark*. For [expectations](expectation.llms.md#def-expectation), we use this measure-theoretic form of the [Fubini–Tonelli theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli), which lets us exchange the order of [integration](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) (or summation) over a [product](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-cartesian-product) of $\sigma$-finite [measure spaces](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-space), provided the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is non-negative (Tonelli) or [absolutely integrable](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) (Fubini). Its [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) is beyond these notes’ scope [\[1\]](#ref-billingsley1995probability), Theorem 18.3. [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) on the [real line](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) and [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on a [countable set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) are both $\sigma$-finite, which gives the theorem a form stated in terms of a [joint distribution](joint-conditional.llms.md#def-joint-distribution).
 
 > **NOTE:**
 >
 > **Corollary 1 (Joint-distribution form (without independence; corollary of Fubini–Tonelli))**
 >
-> Let $(X, Y)$ be jointly distributed random variables whose joint distribution has a density $f_{X,Y}$ with respect to a product of $\sigma$-finite reference measures $\mu_X \otimes \mu_Y$ on $\mathcal{R}(X) \times \mathcal{R}(Y)$, and let $h : \mathcal{R}(X) \times \mathcal{R}(Y) \to \mathbb{R}$ be measurable. If either
+> Let $(X, Y)$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed) whose [joint distribution](joint-conditional.llms.md#def-joint-distribution) has a density $f_{X,Y}$ with respect to a product of $\sigma$-finite reference [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu_X \otimes \mu_Y$ on $\mathcal{R}(X) \times \mathcal{R}(Y)$, and let $h : \mathcal{R}(X) \times \mathcal{R}(Y) \to \mathbb{R}$ be [measurable](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function). If either
 >
 > 1.  $h(X, Y) \ge 0$ almost surely, or
 >
 > 2.  ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X, Y)\right|\mathclose{}\right]\mathclose{}} < \infty$,
 >
-> then the expectation of $h(X, Y)$ can be written as an iterated integral against $f_{X,Y}$, with the order of integration exchangeable:
+> then the [expectation of](expectation.llms.md#def-expectation) $h(X, Y)$ can be written as an [iterated integral](https://morrison-lab.github.io/mds/calculus-double-integrals.html#def-iterated-integral) against $f_{X,Y}$, with the order of [integration](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) exchangeable:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[h(X, Y)\right]\mathclose{}}
@@ -152,35 +152,35 @@ Last modified: 2026-12-31 18:50:46 (PST)
 >
 > The choice of reference measures covers three cases:
 >
-> - **Both continuous:**
+> - **Both [continuous](random-variables.llms.md#def-continuous-rv):**
 >
 >   $$\begin{aligned}
 >   \mu_X &= \mu_Y \\
 >   &= \text{Lebesgue measure};
 >   \end{aligned}$$
 >
->   $f_{X,Y}$ is the joint probability density function (PDF), and $\int_{\mathcal{R}(X)} g(x)\,d\mu_X(x) = \int_{\mathcal{R}(X)} g(x)\,dx$.
+>   $f_{X,Y}$ is the [joint probability density function](joint-conditional.llms.md#def-joint-pdf) ([PDF](random-variables.llms.md#def-pdf)), and $\int_{\mathcal{R}(X)} g(x)\,d\mu_X(x) = \int_{\mathcal{R}(X)} g(x)\,dx$.
 >
-> - **Both discrete:**
+> - **Both [discrete](random-variables.llms.md#def-discrete-rv):**
 >
 >   $$\begin{aligned}
 >   \mu_X &= \mu_Y \\
 >   &= \text{counting measure};
 >   \end{aligned}$$
 >
->   $f_{X,Y}(x,y) = \mathbb{P}(X = x,\, Y = y)$ is the joint probability mass function (PMF), and $\int_{\mathcal{R}(X)} g(x)\,d\mu_X(x) = \sum_{x \in \mathcal{R}(X)} g(x)$.
+>   $f_{X,Y}(x,y) = \mathbb{P}(X = x,\, Y = y)$ is the [joint probability mass function](joint-conditional.llms.md#def-joint-pmf) ([PMF](random-variables.llms.md#def-pmf)), and $\int_{\mathcal{R}(X)} g(x)\,d\mu_X(x) = \sum_{x \in \mathcal{R}(X)} g(x)$.
 >
-> - **Mixed** (one continuous, one discrete): one reference measure is Lebesgue and the other is counting; $f_{X,Y}$ is the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass), $f_{X,Y}(x,y) = {{\mathbb{p}\mathopen{}\left(X = x \mid Y = y\right)\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}}$ (or ${{\mathbb{P}\mathopen{}\left(X = x \mid Y = y\right)\mathclose{}}} \cdot{\mathbb{p}\mathopen{}\left(Y = y\right)\mathclose{}}$ if $X$ is discrete and $Y$ continuous), and the iterated integrals combine an ordinary integral with a sum. The [conditional density](conditional-expectation.llms.md#def-cond-mixed) and the [conditional mass function](conditional-expectation.llms.md#def-cond-mixed-pmf) here are the mixed cases, with the roles of $X$ and $Y$ exchanged.
+> - **Mixed** (one continuous, one discrete): one reference measure is Lebesgue and the other is counting; $f_{X,Y}$ is the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass), $f_{X,Y}(x,y) = {{\mathbb{p}\mathopen{}\left(X = x \mid Y = y\right)\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}}$ (or ${{\mathbb{P}\mathopen{}\left(X = x \mid Y = y\right)\mathclose{}}} \cdot{\mathbb{p}\mathopen{}\left(Y = y\right)\mathclose{}}$ if $X$ is discrete and $Y$ continuous), and the iterated integrals combine an ordinary [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) with a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation). The [conditional density](conditional-expectation.llms.md#def-cond-mixed) and the [conditional mass function](conditional-expectation.llms.md#def-cond-mixed-pmf) here are the mixed cases, with the roles of $X$ and $Y$ exchanged.
 
 > **NOTE:**
 >
-> *Proof*. Apply [Theorem 1](#thm-fubini-tonelli-measure) with $\mu_1 = \mu_X$ and $\mu_2 = \mu_Y$ to the integrand $h(x,y)\,f_{X,Y}(x,y)$ on $\mathcal{R}(X) \times \mathcal{R}(Y)$. Lebesgue measure and counting measure on a countable set are each $\sigma$-finite, so $\mu_X \otimes \mu_Y$ is $\sigma$-finite in all three cases. The relevant condition is (a) when $h \ge 0$ and (b) when ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X, Y)\right|\mathclose{}\right]\mathclose{}} < \infty$. Independence is not required. When $X$ and $Y$ are independent, $f_{X,Y}(x,y) = f_X(x)\,f_Y(y)$ (or $\mathbb{P}(X=x,Y=y) = \mathbb{P}(X=x)\,\mathbb{P}(Y=y)$ in the discrete case), and the iterated integrals factor into separate integrals over the marginals.
+> *Proof*. Apply [Theorem 1](#thm-fubini-tonelli-measure) with $\mu_1 = \mu_X$ and $\mu_2 = \mu_Y$ to the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $h(x,y)\,f_{X,Y}(x,y)$ on $\mathcal{R}(X) \times \mathcal{R}(Y)$. [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) and [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on a [countable set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) are each $\sigma$-finite, so $\mu_X \otimes \mu_Y$ is $\sigma$-finite in all three cases. The relevant [condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) is (a) when $h \ge 0$ and (b) when ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X, Y)\right|\mathclose{}\right]\mathclose{}} < \infty$. [Independence](independence.llms.md#def-indpt) is not required. When $X$ and $Y$ are [independent](independence.llms.md#def-indpt), $f_{X,Y}(x,y) = f_X(x)\,f_Y(y)$ (or $\mathbb{P}(X=x,Y=y) = \mathbb{P}(X=x)\,\mathbb{P}(Y=y)$ in the [discrete](random-variables.llms.md#def-discrete-rv) case), and the [iterated integrals](https://morrison-lab.github.io/mds/calculus-double-integrals.html#def-iterated-integral) factor into separate [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over the [marginals](joint-conditional.llms.md#def-marginal).
 
 > **NOTE:**
 >
-> **Example 1 (Expectation of a product of independent variables)** Let $X \sim \mathrm{Uniform}(0, 1)$ and $Y \sim \mathrm{Uniform}(0, 2)$, independently distributed. Compute ${\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}$.
+> **Example 1 (Expectation of a product of independent variables)** Let $X \sim \mathrm{Uniform}(0, 1)$ and $Y \sim \mathrm{Uniform}(0, 2)$, [independently](independence.llms.md#def-indpt) distributed. Compute ${\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}$.
 >
-> We apply [Corollary 1](#cor-fubini-joint) (both-continuous case) with $h(x, y) = xy$. Since $X$ and $Y$ are independent with densities $f_X(x) = 1$ on $[0,1]$ and $f_Y(y) = \tfrac{1}{2}$ on $[0,2]$, the joint density factors as
+> We apply [Corollary 1](#cor-fubini-joint) (both-continuous case) with $h(x, y) = xy$. Since $X$ and $Y$ are [independent](independence.llms.md#def-indpt) with [densities](random-variables.llms.md#def-pdf) $f_X(x) = 1$ on $[0,1]$ and $f_Y(y) = \tfrac{1}{2}$ on $[0,2]$, the [joint density](joint-conditional.llms.md#def-joint-pdf) factors as
 >
 > $$\begin{aligned}
 > f_{X,Y}(x,y) &= f_X(x)\,f_Y(y) \\
@@ -214,11 +214,13 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (When independence fails: a counterexample)** Correctly applying [Corollary 1](#cor-fubini-joint) requires the *actual* joint density $f_{X,Y}$ — not the product of marginals $f_X(x)\,f_Y(y)$, which is valid only when $X$ and $Y$ are independent. Using the wrong joint density gives the wrong answer.
+> **Example 2 (When independence fails: a counterexample)**
 >
-> Let $X \sim \mathrm{Uniform}(0, 1)$ and set $Y = X$ (so $X$ and $Y$ are perfectly correlated and **not** independent).
+> Correctly applying [Corollary 1](#cor-fubini-joint) requires the *actual* [joint density](joint-conditional.llms.md#def-joint-pdf) $f_{X,Y}$ — not the product of [marginals](joint-conditional.llms.md#def-marginal) $f_X(x)\,f_Y(y)$, which is valid only when $X$ and $Y$ are [independent](independence.llms.md#def-indpt). Using the wrong joint density gives the wrong answer.
 >
-> **True expectation:**
+> Let $X \sim \mathrm{Uniform}(0, 1)$ and let $Y = X$ (so $X$ and $Y$ are perfectly correlated and **not** independent).
+>
+> **True [expectation](expectation.llms.md#def-expectation):**
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}
@@ -232,18 +234,18 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > && \text{(integrate)}
 > \end{aligned}$$
 >
-> **Erroneously applying the product-measure formula:**
+> **Erroneously applying the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure):**
 >
-> Note that Fubini–Tonelli’s own conditions still hold here ($h(x,y) = xy$ is nonnegative and integrable), so the error is not a failure of [Fubini–Tonelli](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) itself. Rather, the error is using the *wrong measure*: the joint distribution of $(X, X)$ is concentrated on the diagonal $\{(x, x) : x \in [0, 1]\} \subset [0, 1]^2$, which has Lebesgue measure zero in $\mathbb{R}^2$. The joint distribution is therefore **not** absolutely continuous with respect to two-dimensional Lebesgue measure, so **no joint density** $f_{X,Y}$ on $[0, 1]^2$ exists, which is the reference density [Corollary 1](#cor-fubini-joint) requires.
+> Note that Fubini–Tonelli’s own [conditions](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) still hold here ($h(x,y) = xy$ is nonnegative and [integrable](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable)), so the error is not a failure of [Fubini–Tonelli](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) itself. Rather, the error is using the *wrong [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure)*: the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $(X, X)$ is concentrated on the diagonal $\{(x, x) : x \in [0, 1]\} \subset [0, 1]^2$, which has [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) zero in $\mathbb{R}^2$. A joint density would give the diagonal a [probability](probability-basics.llms.md#def-probability) of $0$, but the diagonal has probability $1$ here. The [random vector](random-vectors.llms.md#def-random-vector) $(X, X)$ therefore has **no joint density** $f_{X,Y}$ on $[0, 1]^2$, although [Corollary 1](#cor-fubini-joint) requires one.
 >
-> The following calculation is what someone would *erroneously* write if they assumed independence and used $f_X(x)\,f_Y(y)$ as a “joint density” — a function that does not in fact correspond to the joint distribution of $(X, X)$. The marginals $X \sim \mathrm{Uniform}(0,1)$ and $Y \sim \mathrm{Uniform}(0,1)$ do have densities
+> The following calculation is what someone would *erroneously* write if they assumed [independence](independence.llms.md#def-indpt) and used $f_X(x)\,f_Y(y)$ as a “joint density” — a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that does not in fact correspond to the joint distribution of $(X, X)$. The marginals $X \sim \mathrm{Uniform}(0,1)$ and $Y \sim \mathrm{Uniform}(0,1)$ do have densities
 >
 > $$\begin{aligned}
 > f_X &= f_Y \\
 > &= 1,
 > \end{aligned}$$
 >
-> but the *product* $f_X(x)\,f_Y(y) = 1$ on $[0, 1]^2$ is the density of an *independent* pair, not of $(X, X)$:
+> but the *product* $f_X(x)\,f_Y(y) = 1$ on $[0, 1]^2$ is the density of an *independent* [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair), not of $(X, X)$, as [Figure 2](#fig-fubini-prob-fail) shows. Integrating $xy$ against that product gives:
 >
 > $$\begin{aligned}
 > \int_0^1\!\int_0^1 xy \cdot f_X(x) \cdot f_Y(y)\,dy\,dx
@@ -294,11 +296,11 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > >   plotly::layout(xaxis = x_axis, yaxis = y_axis, legend = legend_below)
 > > ```
 > >
-> > Figure 2: Samples from the joint distribution of $(X, X)$ (red, on the diagonal) versus an independent pair $(X_1, X_2)$ with the same marginals (gray, scattered over $[0, 1]^2$). The actual joint mass for $(X, X)$ is concentrated on a 1-dimensional diagonal — a set of Lebesgue measure zero in $\mathbb{R}^2$ — so no joint density on $[0, 1]^2$ exists, and the “$f_X(x)\,f_Y(y) = 1$” calculation integrates against the wrong measure (the gray distribution).
+> > Figure 2: Samples from the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $(X, X)$ (red, on the diagonal) versus an [independent](independence.llms.md#def-indpt) [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(X_1, X_2)$ with the same [marginals](joint-conditional.llms.md#def-marginal) (gray, scattered over $[0, 1]^2$). The actual joint distribution of $(X, X)$ is concentrated on a 1-dimensional diagonal — a [set of Lebesgue measure zero](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero) in $\mathbb{R}^2$ — so $(X, X)$ has no [joint density](joint-conditional.llms.md#def-joint-pdf) on $[0, 1]^2$, and the “$f_X(x)\,f_Y(y) = 1$” calculation integrates against the wrong [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) (the one that the gray dots show).
 
 > **NOTE:**
 >
-> **Example 3 (Both-continuous case: joint PDF on a non-rectangular support)** Let $(X, Y)$ have joint density $f_{X,Y}(x, y) = 2$ for $0 \le x \le y \le 1$ (and $0$ otherwise). Compute ${\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}$.
+> **Example 3 (Both-continuous case: joint PDF on a non-rectangular support)** Let $(X, Y)$ have [joint density](joint-conditional.llms.md#def-joint-pdf) $f_{X,Y}(x, y) = 2$ for $0 \le x \le y \le 1$ (and $0$ otherwise). Compute ${\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}$.
 >
 > By [Corollary 1](#cor-fubini-joint):
 >
@@ -346,7 +348,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > >   plotly::layout(scene = scene)
 > > ```
 > >
-> > Figure 3: Joint density $f_{X,Y}(x, y) = 2$ on the triangular support $\{(x, y) : 0 \le x \le y \le 1\}$, and zero elsewhere. The total “volume” under the density is $2 \cdot \tfrac{1}{2} = 1$, as required.
+> > Figure 3: [Joint density](joint-conditional.llms.md#def-joint-pdf) $f_{X,Y}(x, y) = 2$ on the triangular support $\{(x, y) : 0 \le x \le y \le 1\}$, and zero elsewhere. The total “volume” under the density is $2 \cdot \tfrac{1}{2} = 1$, as required.
 
 > **NOTE:**
 >
@@ -385,7 +387,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> *Remark*. Alternate names for this identity include: the **tower rule**, the **tower property**, the **law of total expectation**, and the **smoothing theorem**.
+> *Remark*. Alternate names for this [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity) include: the **tower rule**, the **tower property**, the **law of total [expectation](expectation.llms.md#def-expectation)**, and the **smoothing [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem)**.
 
 > **NOTE:**
 >
@@ -393,7 +395,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 >
 > The Auto data record the number of engine cylinders and the fuel economy (miles per gallon) of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book *An Introduction to Statistical Learning*, in the Python package [`ISLP`](https://islp.readthedocs.io/) (`ISLP.load_data("Auto")`) and the R package [`ISLR2`](https://cran.r-project.org/package=ISLR2) (`ISLR2::Auto`). This site has a copy at [`data/auto.csv`](data/auto.csv), and both code tabs below read that file.
 >
-> Choose one car at random, each with the same probability, and let $X$ be its number of cylinders and $Y$ its miles per gallon. Then $\mathbb{P}(X = x)$ is the fraction of cars with $x$ cylinders, and ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$ from [the definition of conditional expectation](conditional-expectation.llms.md#def-cond-expectation) is the average miles per gallon among those cars. The code below computes both for every $x$, then checks [Theorem 2](#thm-lie) by averaging the conditional means with weights $\mathbb{P}(X = x)$.
+> Choose one car [at random](probability-basics.llms.md#def-random-choice), each with the same [probability](probability-basics.llms.md#def-probability), and let $X$ be its number of cylinders and $Y$ its miles per gallon. Then $\mathbb{P}(X = x)$ is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of cars with $x$ cylinders, and ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$ from [the definition of conditional expectation](conditional-expectation.llms.md#def-cond-expectation) is the average miles per gallon among those cars. The code below computes both for every $x$, then checks [Theorem 2](#thm-lie) by averaging the [conditional means](conditional-expectation.llms.md#def-cond-expectation) with weights $\mathbb{P}(X = x)$.
 >
 > ## Python
 >
@@ -476,7 +478,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> *Remark*. This identity is the tower rule applied conditionally on $Z$.
+> *Remark*. This [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity) is the tower rule applied conditionally on $Z$.
 
 > **NOTE:**
 >
@@ -561,14 +563,14 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (Both-discrete case, infinite support: joint PMF)** Let $X$ and $Y$ be independent, each Geometric on
+> **Exercise 2 (Both-discrete case, infinite support: joint PMF)** Let $X$ and $Y$ be [independent](independence.llms.md#def-indpt), each Geometric on
 >
 > $$\begin{aligned}
 > \mathcal{R}(X) &= \mathcal{R}(Y) \\
 > &= \{0, 1, 2, \dots\}
 > \end{aligned}$$
 >
-> with $\mathbb{P}(X = x) = (1-p)\,p^x$ for a fixed $p \in (0, 1)$ ($X$ counts the number of failures before the first success in a sequence of independent trials with success probability $1-p$; likewise for $Y$). Unlike [Exercise 1](#exr-fubini-joint-disc), the support here is countably infinite. The joint PMF is $\mathbb{P}(X = x,\, Y = y) = (1-p)^2\,p^{x+y}$.
+> with $\mathbb{P}(X = x) = (1-p)\,p^x$ for a fixed $p \in (0, 1)$ ($X$ counts the number of failures before the first success in a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of independent trials with success [probability](probability-basics.llms.md#def-probability) $1-p$; likewise for $Y$). Unlike [Exercise 1](#exr-fubini-joint-disc), the support here is [countably infinite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countably-infinite). The [joint PMF](joint-conditional.llms.md#def-joint-pmf) is $\mathbb{P}(X = x,\, Y = y) = (1-p)^2\,p^{x+y}$.
 >
 > Compute ${\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}$.
 
@@ -581,9 +583,9 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > &= \text{counting measure}
 > \end{aligned}$$
 >
-> and $h(x, y) = x + y$. Since $h(x,y) = x + y \ge 0$ for every $(x,y)$ in this support, condition (a) holds, so [Corollary 1](#cor-fubini-joint) (via Tonelli’s theorem) guarantees the order of this now-infinite double sum is exchangeable — unlike the finite case, elementary algebra alone could not establish this.
+> and $h(x, y) = x + y$. Since $h(x,y) = x + y \ge 0$ for every $(x,y)$ in this support, [condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) (a) holds, so [Corollary 1](#cor-fubini-joint) (via Tonelli’s [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem)) guarantees the order of this now-infinite double [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is exchangeable — unlike for a sum of [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) terms, elementary algebra alone could not establish this.
 >
-> The derivation uses the standard geometric-series facts $\sum_{y=0}^{\infty} p^y = \frac{1}{1-p}$ and $\sum_{y=0}^{\infty} y\,p^y = \frac{p}{(1-p)^2}$ (e.g. Casella and Berger [\[2\]](#ref-CaseBerg01)). By [Corollary 1](#cor-fubini-joint) (both-discrete case), summing over $y$ first for each fixed $x$:
+> The [derivation](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-derivation) uses the standard geometric-series facts $\sum_{y=0}^{\infty} p^y = \frac{1}{1-p}$ and $\sum_{y=0}^{\infty} y\,p^y = \frac{p}{(1-p)^2}$ (e.g. Casella and Berger [\[2\]](#ref-CaseBerg01)). By [Corollary 1](#cor-fubini-joint) (both-discrete case), summing over $y$ first for each fixed $x$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
@@ -618,7 +620,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > &= \frac{p}{1-p}
 > \end{aligned}$$
 >
-> (the mean of this Geometric distribution; Casella and Berger [\[2\]](#ref-CaseBerg01)), so
+> (the mean of this Geometric [distribution](random-variables.llms.md#def-distribution); Casella and Berger [\[2\]](#ref-CaseBerg01)), so
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \\
@@ -656,11 +658,11 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > | sum over y first, then x | 1.333 |
 > | sum over x first, then y | 1.333 |
 >
-> With $p = 0.4$, the truncated sums agree with the closed form $\frac{2p}{1-p} = 1.3333$ up to truncation error, which confirms the closed form. They cannot illustrate Tonelli’s guarantee, though: each truncation is a finite sum, and a finite sum gives the same total in either order, whether or not the infinite sums would agree. That the infinite sums agree is what Tonelli’s theorem supplies.
+> With $p = 0.4$, the truncated sums agree with the [closed form](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form) $\frac{2p}{1-p} = 1.3333$ up to truncation error, which confirms the closed form. They cannot illustrate Tonelli’s guarantee, though: each truncation is a finite sum, and a finite sum gives the same total in either order, whether or not the [infinite sums](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) would agree. That the infinite sums agree is what Tonelli’s theorem supplies.
 
 > **NOTE:**
 >
-> The calculation in [Exercise 2](#exr-fubini-joint-disc-infinite) only needed condition (a), $h(X,Y) \ge 0$, because $h(x,y) = x+y$ is nonnegative on this support. For a **signed** $h$, interchanging an infinite double sum is not automatically valid — [Corollary 1](#cor-fubini-joint)’s condition (b), ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X,Y)\right|\mathclose{}\right]\mathclose{}} < \infty$, is what licenses it in that case. Without either condition, the two orders can genuinely disagree. A standard example (a signed array, not a probability distribution; see e.g. [\[3\]](#ref-rudin1976principles), Theorem 3.54, p. 76 for the general theory of rearranging series): let $a_{m,n} = 1$ if $m = n$, $a_{m,n} = -1$ if $m = n+1$, and $a_{m,n} = 0$ otherwise, for $m, n = 0, 1, 2, \dots$. Summing each row $m$ first: row $0$ has only the term $a_{0,0}=1$ (there is no valid $n = -1$), so its row sum is $1$; every row $m \ge 1$ has $a_{m,m} = 1$ and $a_{m,m-1} = -1$, so its row sum is $0$. Summing the rows then gives $1 + 0 + 0 + \cdots = 1$. Summing each column $n$ first: every column $n \ge 0$ has $a_{n,n} = 1$ and $a_{n+1,n} = -1$, so its column sum is always $0$, and summing the columns then gives $0 + 0 + \cdots = 0$. The two orders give $1$ and $0$: genuinely different answers, confirming that a condition like (a) or (b) really is needed once the terms are no longer all nonnegative.
+> The calculation in [Exercise 2](#exr-fubini-joint-disc-infinite) only needed [condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) (a), $h(X,Y) \ge 0$, because $h(x,y) = x+y$ is nonnegative on this support. For a **signed** $h$, interchanging an infinite double [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is not automatically valid — [Corollary 1](#cor-fubini-joint)’s condition (b), ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X,Y)\right|\mathclose{}\right]\mathclose{}} < \infty$, is what licenses it in that case. Without either condition, the two orders can genuinely disagree. A standard example (a signed array, not a [probability distribution](random-variables.llms.md#def-distribution); see e.g. [\[3\]](#ref-rudin1976principles), Theorem 3.54, p. 76 for the general theory of rearranging [series](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum)): let $a_{m,n} = 1$ if $m = n$, $a_{m,n} = -1$ if $m = n+1$, and $a_{m,n} = 0$ otherwise, for $m, n = 0, 1, 2, \dots$. Summing each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $m$ first: row $0$ has only the term $a_{0,0}=1$ (there is no valid $n = -1$), so its row sum is $1$. Every row $m \ge 1$ has $a_{m,m} = 1$ and $a_{m,m-1} = -1$, so its row sum is $0$. Summing the rows then gives $1 + 0 + 0 + \cdots = 1$. Summing each [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $n$ first: every column $n \ge 0$ has $a_{n,n} = 1$ and $a_{n+1,n} = -1$, so its column sum is always $0$, and summing the columns then gives $0 + 0 + \cdots = 0$. The two orders give different answers, confirming that a condition like (a) or (b) really is needed once the terms are no longer all nonnegative.
 
 > **NOTE:**
 >
@@ -905,13 +907,15 @@ Last modified: 2026-12-31 18:50:46 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Expectation of time-to-event variables)** If $T$ is a non-negative random variable with [survival function](survival-hazard.llms.md#def-surv-fn) $\mathbb{S}(t)$ and a defined expectation, then:
+> **Theorem 4 (Expectation of time-to-event variables)**
+>
+> If $T$ is a non-negative [random variable](random-variables.llms.md#def-random-variable) with [survival function](survival-hazard.llms.md#def-surv-fn) $\mathbb{S}(t)$ and a defined [expectation](expectation.llms.md#def-expectation), then the [expectation of](expectation.llms.md#def-expectation) $T$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its survival function over the positive times:
 >
 > $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \int_{t=0}^{\infty} \mathbb{S}(t)\,dt$$
 
 > **NOTE:**
 >
-> *Proof*. We prove the continuous case, in which $T$ has a density $\mathbb{f}$. The integrand $\mathbb{f}(u) \cdot{\mathbb{1}\mathopen{}\left(0 \le t \le u\right)\mathclose{}}$ is non-negative on $[0, \infty) \times [0, \infty)$, so Tonelli’s theorem (the non-negative case of the [Fubini–Tonelli theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli); Billingsley [\[1\]](#ref-billingsley1995probability), Theorem 18.3) lets us exchange the order of integration:
+> *Proof*. We prove the [continuous](random-variables.llms.md#def-continuous-rv) case, in which $T$ has a [density](random-variables.llms.md#def-pdf) $\mathbb{f}$. The [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $\mathbb{f}(u) \cdot{\mathbb{1}\mathopen{}\left(0 \le t \le u\right)\mathclose{}}$ is non-negative on $[0, \infty) \times [0, \infty)$, so Tonelli’s [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) (the non-negative case of the [Fubini–Tonelli theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli); Billingsley [\[1\]](#ref-billingsley1995probability), Theorem 18.3) lets us exchange the order of [integration](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
@@ -930,13 +934,15 @@ Last modified: 2026-12-31 18:50:46 (PST)
 > \end{aligned}
 > \tag{24}$$
 >
-> Every step also holds when $\int_{u=0}^{\infty} u\,\mathbb{f}(u)\,du$ is infinite, because Tonelli’s theorem needs only a non-negative integrand; so $\int_{t=0}^{\infty} \mathbb{S}(t)\,dt$ is finite exactly when ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ is defined.
+> Every equality also holds when $\int_{u=0}^{\infty} u\,\mathbb{f}(u)\,du$ is infinite, because Tonelli’s theorem needs only a non-negative integrand. Therefore $\int_{t=0}^{\infty} \mathbb{S}(t)\,dt$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ is defined.
 >
-> See [\[4\]](#ref-statproofbook:mean-nnrvar) for an alternative presentation of this proof.
+> See [\[4\]](#ref-statproofbook:mean-nnrvar) for an alternative presentation of this [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof).
 
 > **NOTE:**
 >
-> **Example 7 (Mean of an exponential random variable via survival function)** Let $T$ be [exponential](random-variables.llms.md#def-exponential) with rate ${\lambda}> 0$, so $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, as computed on the [random variables page](survival-hazard.llms.md#exm-exp-survfn). By [Theorem 4](#thm-surv-mean):
+> **Example 7 (Mean of an exponential random variable via survival function)**
+>
+> Let $T$ be [exponential with rate](random-variables.llms.md#def-exponential) ${\lambda}> 0$, so $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, as computed on the [random variables page](survival-hazard.llms.md#exm-exp-survfn). By [Theorem 4](#thm-surv-mean):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 18:50:46 (PST)
+Last modified: 2026-12-31 20:06:04 (PST)
 
 # 1 Survival functions
 
@@ -283,7 +283,7 @@ Last modified: 2026-12-31 18:50:46 (PST)
 >
 > **Example 3 (A hazard greater than 1)**
 >
-> A [hazard](#def-hazard) can exceed $1$, just as a [density](random-variables.llms.md#def-pdf) can ([Example: Normal densities at their centers](random-variables.llms.md#exm-normal)). Let $T$ be [exponential](random-variables.llms.md#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}= 2$, so $\mathbb{S}(t) = \text{e}^{-2t}$ for $t \ge 0$ ([Example 1](#exm-exp-survfn)). $T$ is [continuous](random-variables.llms.md#def-continuous-rv), so $\Pr(T \ge t) = \Pr(T > t) = \mathbb{S}(t)$.
+> A [hazard](#def-hazard) can exceed $1$, just as a [density](random-variables.llms.md#def-pdf) can ([Example: Normal densities at their centers](random-variables.llms.md#exm-normal)). Let $T$ be [exponential with rate](random-variables.llms.md#def-exponential) ${\lambda}= 2$, so $\mathbb{S}(t) = \text{e}^{-2t}$ for $t \ge 0$ ([Example 1](#exm-exp-survfn)). $T$ is [continuous](random-variables.llms.md#def-continuous-rv), so $\Pr(T \ge t) = \Pr(T > t) = \mathbb{S}(t)$.
 >
 > For $t \ge 0$ and $\Delta> 0$, $T$ is in $[t, t + \Delta)$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $T \ge t$ but not $T \ge t + \Delta$. So the [conditional probability](probability-basics.llms.md#def-conditional-prob) in the hazard is:
 >
