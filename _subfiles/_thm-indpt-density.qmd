@@ -1,15 +1,15 @@
 :::{#thm-indpt-density}
 #### Independence with densities: the joint density factors
 
-**Continuous case.**
-Continuous random variables $X$ and $Y$
+**[Continuous](#def-continuous-rv) case.**
+[Continuous random variables](#def-continuous-rv) $X$ and $Y$
 with [densities](random-variables.qmd#def-pdf) $\p(X = x)$ and $\p(Y = y)$
 are [statistically independent](#def-indpt)
-if and only if the product $\p(X = x)\,\p(Y = y)$
+[if and only if](@mcs:def-iff) the product $\p(X = x)\,\p(Y = y)$
 is a [joint density](joint-conditional.qmd#def-joint-pdf) of $X$ and $Y$.
 
 **Mixed case.**
-A discrete random variable $X$
+A [discrete random variable](#def-discrete-rv) $X$
 and a continuous random variable $Y$ with density $\p(Y = y)$
 are statistically independent
 if and only if the product $\P(X = x)\,\p(Y = y)$

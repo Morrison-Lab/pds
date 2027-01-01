@@ -2,7 +2,7 @@
 #### The Weibull with shape 1 is the exponential
 <!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the Weibull distribution -->
 
-If $T$ has the [Weibull distribution](#def-weibull) with shape $\shape = 1$ and rate $\rate$,
+If $T$ has the [Weibull distribution](#def-weibull) with shape $\shape = 1$ and [rate](#def-event-rate) $\rate$,
 then $T$ has the [exponential distribution with rate](#def-exponential) $\rate$,
 whose [density](#def-pdf) at $t \ge 0$ is:
 
@@ -28,9 +28,9 @@ $$ {#eq-prf-weibull-exponential}
 
 For $t < 0$, the density is $\pdf(t) = 0$,
 because $T$ is non-negative.
-This density matches the exponential density at every $t \ne 0$.
+This density matches the [exponential density](#def-exponential) at every $t \ne 0$.
 Changing a density at the single point $t = 0$
-does not change its integral over any set,
-so $T$ has the exponential distribution with rate $\rate$.
+does not change its [integral](@mds:def-integral) over any [set](@mcs:def-set),
+so $T$ has the [exponential distribution with rate](#def-exponential) $\rate$.
 
 :::

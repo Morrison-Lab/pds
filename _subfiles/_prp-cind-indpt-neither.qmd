@@ -1,7 +1,7 @@
 :::{#prp-cind-indpt-neither}
 #### Neither independence nor conditional independence implies the other
 
-There are random variables $Y_1$, $Y_2$, and $X$
+There are [random variables](#def-random-variable) $Y_1$, $Y_2$, and $X$
 such that $Y_1$ and $Y_2$ are [conditionally independent](#def-cind) given $X$
 but not [independent](#def-indpt),
 and there are random variables $Y_1$, $Y_2$, and $X$

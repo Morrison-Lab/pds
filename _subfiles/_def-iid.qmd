@@ -1,7 +1,7 @@
 :::{#def-iid}
 #### Independent and identically distributed
 
-Random variables $\dsn{X}$ are **independent and identically
+[Random variables](#def-random-variable) $\dsn{X}$ are **independent and identically
 distributed** (shorthand: "$X_i\ \iid$")
 [@wikipedia_iid]
 if they are:
@@ -9,8 +9,8 @@ if they are:
 - [statistically independent](#def-indpt), and
 - [identically distributed](#def-ident).
 
-Together, the two conditions say that,
-[for all](@mcs:def-universal-quantifier) sets of [real numbers](@mcs:def-real-numbers) $\dsn{\rvset}$:
+Together, the two [conditions](@mcs:def-predicate) say that,
+[for all](@mcs:def-universal-quantifier) [sets](@mcs:def-set) of [real numbers](@mcs:def-real-numbers) $\dsn{\rvset}$:
 
 $$
 \Prf{X_1 \in \rvset_1, \ldots, X_n \in \rvset_n} = \prodin{\Prf{X_1 \in \rvset_i}}.

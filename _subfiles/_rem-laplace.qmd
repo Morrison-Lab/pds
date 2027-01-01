@@ -2,7 +2,7 @@
 <!-- check-literal-math-letters: ignore-file: y is a value of any random variable here, not an outcome -->
 
 The [Gaussian density](#def-normal) has the squared [distance](@lads:def-euclidean-distance) $\devof{y}{\mean}^2$ in its [exponent](@mds:def-power-exponent).
-The [Laplace density](#def-laplace) has the absolute distance $\abs{y - \mean}$ instead.
-Both densities are symmetric about $\mean$,
+The [Laplace density](#def-laplace) has the [absolute](@mds:def-absolute-value) distance $\abs{y - \mean}$ instead.
+Both [densities](#def-pdf) are symmetric about $\mean$,
 but the Laplace density has a sharp peak at $\mean$ and decays more slowly in the tails.
 :::

@@ -1,9 +1,10 @@
 ::: {.remark .notes}
+<!-- check-literal-math-letters: ignore-file: X is a random vector, the Y_i are random variables and i is their index -->
 
-For continuous $\vX$,
-each ratio in the density form is the density of the $Y$'s
-under their conditional distribution given $\vX = \vx$,
+For [continuous](#def-continuous-rv) $\vX$,
+each [quotient](@mds:def-quotient) in the [density](#def-pdf) form is the density of the $Y$'s
+under their [conditional distribution](#def-cond-distribution) given $\vX = \vx$,
 so both forms say the same thing:
-given $\vX = \vx$, the $Y_i$'s joint distribution factors.
+given $\vX = \vx$, the $Y_i$'s [joint distribution](#def-joint-distribution) factors.
 
 :::

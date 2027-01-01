@@ -9,7 +9,7 @@ $$\E{Y} = \mean \quad \text{and} \quad \Var{Y} = 2b^2.$$ {#eq-laplace-moments}
 
 ::: proof
 Write $U = Y - \mean$.
-By @eq-laplace-pdf, $U$ has density $\frac{1}{2b}\ef{-\abs{u}/b}$,
+By @eq-laplace-pdf, $U$ has [density](#def-pdf) $\frac{1}{2b}\ef{-\abs{u}/b}$,
 which is symmetric about $0$.
 
 For the [mean](expectation.qmd#def-expectation),
@@ -27,7 +27,7 @@ $$
 \end{aligned}
 $$
 
-For the variance,
+For the [variance](#def-variance),
 
 $$
 \begin{aligned}

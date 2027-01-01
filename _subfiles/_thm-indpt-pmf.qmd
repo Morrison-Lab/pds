@@ -1,10 +1,10 @@
 :::{#thm-indpt-pmf}
 #### Independence of discrete random variables: the joint PMF factors
 
-Discrete random variables $\Xin$ are [statistically independent](#def-indpt)
-if and only if their [joint PMF](joint-conditional.qmd#def-joint-pmf) factors
-into the product of their PMFs:
-for all real numbers $\dsn{x}$,
+[Discrete random variables](#def-discrete-rv) $\Xin$ are [statistically independent](#def-indpt)
+[if and only if](@mcs:def-iff) their [joint PMF](#def-joint-pmf) factors
+into the product of their [PMFs](#def-pmf):
+[for all](@mcs:def-universal-quantifier) [real numbers](@mcs:def-real-numbers) $\dsn{x}$,
 
 $$\P(\Xxin) = \prodin{\P(X_i=x_i)}$$
 
@@ -16,14 +16,14 @@ $$\P(\Xxin) = \prodin{\P(X_i=x_i)}$$
 Take $A_i = \set{x_i}$ for each $i$ in @def-indpt.
 
 **If.**
-Let $\dsn{A}$ be sets of real numbers,
-and let $C$ be the set of tuples $(\dsn{x})$
+Let $\dsn{A}$ be [sets](@mcs:def-set) of [real numbers](@mcs:def-real-numbers),
+and let $C$ be the set of [tuples](@mcs:def-tuple) $(\dsn{x})$
 with each $x_i \in A_i \cap \rangef{X_i}$.
-Each [range](random-variables.qmd#def-range) $\rangef{X_i}$ is countable,
+Each [range](#def-range) $\rangef{X_i}$ is [countable](@mcs:def-countable-set),
 so $C$ is countable.
 Each $X_i$ takes its values in $\rangef{X_i}$,
-so the event $\set{X_1 \in A_1, \ldots, X_n \in A_n}$
-is the disjoint union of the events $\set{\Xxin}$ over $(\dsn{x}) \in C$:
+so the [event](#def-event) $\set{X_1 \in A_1, \ldots, X_n \in A_n}$
+is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of the events $\set{\Xxin}$ over $(\dsn{x}) \in C$:
 
 $$
 \ba

@@ -1,9 +1,9 @@
 :::{#def-indpt}
 #### Statistical independence
 
-Random variables $\Xin$ are **statistically independent**
+[Random variables](#def-random-variable) $\Xin$ are **statistically independent**
 [@wikipedia_independence_probability_theory]
-if, for all sets of real numbers $\dsn{A}$,
+if, [for all](@mcs:def-universal-quantifier) [sets](@mcs:def-set) of [real numbers](@mcs:def-real-numbers) $\dsn{A}$,
 the [probability](probability-basics.qmd#def-probability)
 that every $X_i$ falls in its set
 is the product of the individual probabilities:

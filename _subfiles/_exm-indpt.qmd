@@ -1,8 +1,10 @@
 :::{#exm-indpt}
 #### Two fair coin flips
+<!-- no-figure: four equal probabilities are multiplied by hand; there is no data to plot -->
 
 Flip two fair coins, and let $X_1$ and $X_2$ indicate heads on the first and second flip.
-Each of the four outcomes has probability $1/4$, so for example:
+Each of the four [outcomes](#def-experiment-outcome) has [probability](#def-probability) $1/4$,
+so for example:
 
 $$
 \begin{aligned}
@@ -13,9 +15,9 @@ $$
 \end{aligned}
 $$
 
-and the same factorization holds for the other three pairs of values,
+and the same factorization holds for the other three [pairs](@mcs:def-ordered-pair) of values,
 so $X_1 \ind X_2$ by @thm-indpt-pmf.
-In contrast, $X_1$ and the total number of heads, $X_1 + X_2$, are not independent:
+In contrast, $X_1$ and the total number of heads, $X_1 + X_2$, are not [independent](#def-indpt):
 $\P(X_1 = 0, X_1 + X_2 = 2) = 0$,
 but
 

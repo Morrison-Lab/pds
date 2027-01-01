@@ -1,8 +1,10 @@
 :::{#exm-iid}
 #### Repeated die rolls
+<!-- check-literal-math-letters: ignore-file: n is a number of die rolls -->
+<!-- no-figure: the example only names an IID sequence; it computes nothing -->
 
-The results of $n$ rolls of the same fair die are IID:
-the rolls are independent,
+The numbers that $n$ rolls of the same fair die show are [IID](#def-iid):
+the rolls are [independent](#def-indpt),
 and each is uniform on $\set{1, \ldots, 6}$.
 
 :::

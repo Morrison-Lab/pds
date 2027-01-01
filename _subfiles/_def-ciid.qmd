@@ -1,7 +1,7 @@
 :::{#def-ciid}
 #### Conditionally independent and identically distributed
 
-Random variables $\dsn{Y}$ are **conditionally independent and identically distributed**
+[Random variables](#def-random-variable) $\dsn{Y}$ are **conditionally independent and identically distributed**
 given $\dsn{X}$
 (shorthand: "$Y_i \given X_i\ \ciid$" or "$Y_i \given X_i\ \iid$")
 if:
@@ -11,7 +11,7 @@ if:
 - $\dsn{Y}$ are [conditionally identically distributed](#def-cident) given $\Xin$.
 
 Let $G$ be the shared [function](@mcs:def-function) in @def-cident.
-Together, the three conditions say that,
+Together, the three [conditions](@mcs:def-predicate) say that,
 [for all](@mcs:def-universal-quantifier) [real numbers](@mcs:def-real-numbers) $\dsn{y}$
 and all values $\dsn{x}$ with $\Prf{\Xxin} > 0$:
 

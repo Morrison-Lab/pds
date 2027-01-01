@@ -2,9 +2,9 @@
 #### Identically distributed discrete random variables have the same PMF
 <!-- check-literal-math-letters: ignore-file: X_i are generic random variables, x, t and u are values, i, k and K are indices, and B_k and S are sets that the proof names -->
 
-Discrete random variables $\Xin$ are [identically distributed](#def-ident)
-if and only if they all have the same [PMF](random-variables.qmd#def-pmf):
-for every $i \in \set{1, \ldots, n}$ and every real number $x$,
+[Discrete random variables](#def-discrete-rv) $\Xin$ are [identically distributed](#def-ident)
+[if and only if](@mcs:def-iff) they all have the same [PMF](#def-pmf):
+for every $i \in \set{1, \ldots, n}$ and every [real number](@mcs:def-real-numbers) $x$,
 
 $$\P(X_i = x) = \P(X_1 = x)$$
 
@@ -15,11 +15,11 @@ $$\P(X_i = x) = \P(X_1 = x)$$
 Let $\cdf_i$ [denote](@mcs:def-denotes) the [CDF](#def-cdf) of $X_i$,
 so $\cdf_i\paren{t} = \Pr(X_i \le t)$ for every [real number](@mcs:def-real-numbers) $t$.
 
-**Only if: the CDF determines the PMF through its jumps.**
-Choose an index $i$ and a value $x$ of $X_i$.
-Every number below $x$ lies in exactly one of the intervals
+**Only if: the CDF determines the [PMF](#def-pmf) through its jumps.**
+Choose an [index](@mcs:def-index-set) $i$ and a value $x$ of $X_i$.
+Every number below $x$ lies in exactly one of the [intervals](@mcs:def-interval)
 $(-\infty, x - 1]$, $(x - 1, x - \tfrac{1}{2}]$, $(x - \tfrac{1}{2}, x - \tfrac{1}{3}]$, $\ldots$,
-so the event $\set{X_i < x}$ is the disjoint union of the events
+so the [event](#def-event) $\set{X_i < x}$ is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of the events
 $B_1 \eqdef \set{X_i \le x - 1}$ and
 $B_k \eqdef \set{x - \tfrac{1}{k - 1} < X_i \le x - \tfrac{1}{k}}$ for $k \ge 2$,
 and for each $K$, the events $B_1, \ldots, B_K$ have union $\set{X_i \le x - \tfrac{1}{K}}$:
@@ -56,13 +56,14 @@ $$
 \ea
 $$ {#eq-prf-ident-pmf-pmf}
 
-**If: the PMF determines the CDF through sums.**
-Let $S$ be the set of values $u$ with $\P(X_1 = u) > 0$.
+**If: the PMF determines the CDF through [sums](@mds:def-summation).**
+Let $S$ be the [set](@mcs:def-set) of values $u$ with $\P(X_1 = u) > 0$.
 Since the PMFs are equal, $S$ is also the set of $u$ with $\P(X_i = u) > 0$,
 so $S \subseteq \rangef{X_i}$ and $S \subseteq \rangef{X_1}$.
-For every real $t$,
+For every [real](@mcs:def-real-numbers) $t$,
 the event $\set{X_i \le t}$ is the disjoint union of the events $\set{X_i = u}$
-over the countably many $u \in \rangef{X_i}$ with $u \le t$, so:
+over the [countably many](@mcs:def-countable-set) $u \in \rangef{X_i}$ with $u \le t$,
+so:
 
 $$
 \ba
