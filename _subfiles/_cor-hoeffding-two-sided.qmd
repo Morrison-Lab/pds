@@ -15,7 +15,7 @@ $$ {#eq-hoeffding}
 ::: proof
 
 The variables $1 - X_1, \ldots, 1 - X_n$ are [IID](#def-iid), lie in $[0, 1]$, and have mean $1 - \mean$.
-Their sample mean is $1 - \samplemean{X}{n}$,
+Their [sample mean](@lads:def-mean) is $1 - \samplemean{X}{n}$,
 so @thm-hoeffding applied to them gives
 
 $$

@@ -1,6 +1,6 @@
 ::: remark
 
-The sample mean of many [independent](#def-indpt) [random variables](#def-random-variable),
+The [sample mean](@lads:def-mean) of many [independent](#def-indpt) [random variables](#def-random-variable),
 none of which contributes a large share of the [variance](#def-variance) of their [sum](@mds:def-summation),
 has a [distribution](#def-distribution) that is approximately bell-shaped,
 whatever the distributions of the individual variables.

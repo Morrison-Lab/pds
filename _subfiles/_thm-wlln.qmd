@@ -3,7 +3,7 @@
 
 Let $X_1, X_2, \ldots$ be [IID](#def-iid) [random variables](#def-random-variable)
 with [population mean](#def-expectation) $\mean$ and [variance](#def-variance) $\ss \in (0, \infty)$,
-and let $\samplemean{X}{n} \eqdef \avgin X_i$ be the sample mean.
+and let $\samplemean{X}{n} \eqdef \avgin X_i$ be the [sample mean](@lads:def-mean).
 Then the sample mean [converges in probability](#def-convergence-in-probability) to $\mean$
 [@wikipedia_law_of_large_numbers]:
 
