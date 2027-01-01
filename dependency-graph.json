@@ -6955,10 +6955,6 @@
   ],
   [
    "pds/joint-conditional#thm-marginal-density",
-   "mds/calculus-double-integrals#thm-fubini-tonelli"
-  ],
-  [
-   "pds/joint-conditional#thm-marginal-density",
    "pds/joint-conditional#def-joint-pdf"
   ],
   [
@@ -6972,10 +6968,6 @@
   [
    "pds/joint-conditional#thm-marginal-pmf",
    "pds/joint-conditional#def-marginal"
-  ],
-  [
-   "pds/joint-conditional#thm-no-joint-density-diagonal",
-   "mds/calculus-double-integrals#thm-fubini-tonelli"
   ],
   [
    "pds/joint-conditional#thm-no-joint-density-diagonal",

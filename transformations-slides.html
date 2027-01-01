@@ -360,22 +360,22 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 22:11:47 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 22:51:39 (PST)</p>
 </section><section id="sec-density-monotone-function" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Increasing and decreasing functions</h2>
 
 </section><section class="slide level2"><div id="exr-density-increasing-function" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Finding the density of an increasing function of a random variable)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X and Y are the two random variables, I and J the intervals they fall in, f a density, g a function, h its inverse, x and y their arguments, and c and d the ends of an interval. -->
+<!-- X and Y are the two random variables, I and J the intervals they fall in, g a function, h its inverse, x and y their arguments, and c and d the ends of an interval. -->
 <!-- no-figure: the example after the theorem draws the densities -->
-<p>Let <span class="math inline">\(X\)</span> be a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> whose values fall in an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a> <span class="math inline">\(I\)</span>, which may be <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-unbounded-interval" class="cross-site-xref">unbounded</a>. Let its <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(f\)</span> be <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval" class="cross-site-xref">continuous on</a> <span class="math inline">\(I\)</span>. Let <span class="math inline">\(g\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">map</a> <span class="math inline">\(I\)</span> onto another <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a> <span class="math inline">\(J\)</span> and be increasing: if <span class="math inline">\(x_1 &lt; x_2\)</span>, then <span class="math inline">\(g(x_1) &lt; g(x_2)\)</span>. Let the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a> <span class="math inline">\(h : J \to I\)</span> of <span class="math inline">\(g\)</span> have a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(h'\)</span> that is continuous on <span class="math inline">\(J\)</span>.</p>
+<p>Let <span class="math inline">\(X\)</span> be a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> whose values fall in an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a> <span class="math inline">\(I\)</span>, which may be <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-unbounded-interval" class="cross-site-xref">unbounded</a>. Let its <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> be <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval" class="cross-site-xref">continuous on</a> <span class="math inline">\(I\)</span>. Let <span class="math inline">\(g\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">map</a> <span class="math inline">\(I\)</span> onto another <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a> <span class="math inline">\(J\)</span> and be increasing: if <span class="math inline">\(x_1 &lt; x_2\)</span>, then <span class="math inline">\(g(x_1) &lt; g(x_2)\)</span>. Let the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a> <span class="math inline">\(h : J \to I\)</span> of <span class="math inline">\(g\)</span> have a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(h'\)</span> that is continuous on <span class="math inline">\(J\)</span>.</p>
 <p>Find a density of <span class="math inline">\(Y \stackrel{\text{def}}{=}g(X)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-density-increasing-function" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file -->
-<!-- The letters are those of the exercise, and F is the CDF of X. -->
+<!-- The letters are those of the exercise. -->
 <p>Let <span class="math inline">\(\mathbb{F}\)</span> be the <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X\)</span>. Take any two numbers <span class="math inline">\(c &lt; d\)</span> in <span class="math inline">\(J\)</span>. Since <span class="math inline">\(g\)</span> is increasing, so is <span class="math inline">\(h\)</span>. Therefore <span class="math inline">\(Y \in (c, d]\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> <span class="math inline">\(X \in (h(c), h(d)]\)</span>:</p>
 <p><span id="eq-density-increasing-function-steps"><span class="math display">\[
 \begin{aligned}
@@ -386,15 +386,15 @@
 &amp;&amp; \text{(additivity)} \\
 &amp;= \int_c^d \frac{\partial}{\partial y} {\mathbb{F}\mathopen{}\left(h(y)\right)\mathclose{}} \, dy
 &amp;&amp; \text{(fundamental theorem of calculus)} \\
-&amp;= \int_c^d f(h(y)) \, h'(y) \, dy
+&amp;= \int_c^d \mathbb{f}(h(y)) \, h'(y) \, dy
 &amp;&amp; \text{(chain rule)}
 \end{aligned}
 \tag{1}\]</span></span></p>
-<p>The last line uses <span class="math inline">\(\mathbb{F}' = f\)</span> on <span class="math inline">\(I\)</span>, which <a href="cumulative-distributions.html#thm-cdf-derivative-is-density">Theorem: The derivative of the CDF is the density where the density is continuous</a> gives because <span class="math inline">\(f\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval" class="cross-site-xref">continuous on</a> <span class="math inline">\(I\)</span>.</p>
+<p>The last line uses <span class="math inline">\(\mathbb{F}' = \mathbb{f}\)</span> on <span class="math inline">\(I\)</span>, which <a href="cumulative-distributions.html#thm-cdf-derivative-is-density">Theorem: The derivative of the CDF is the density where the density is continuous</a> gives because <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval" class="cross-site-xref">continuous on</a> <span class="math inline">\(I\)</span>.</p>
 <p>The <a href="random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> never falls outside <span class="math inline">\(J\)</span>, so its <a href="random-variables.html#def-pdf">density</a> can be <span class="math inline">\(0\)</span> there. An <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> that reaches an end of <span class="math inline">\(J\)</span> is a limiting case of <a href="#/eq-density-increasing-function-steps" class="quarto-xref">Equation&nbsp;1</a>, with <span class="math inline">\(c\)</span> or <span class="math inline">\(d\)</span> moving toward that end. A density of <span class="math inline">\(Y\)</span> is therefore:</p>
 <p><span id="eq-density-increasing-function"><span class="math display">\[
-f_Y(y) = \begin{cases}
-f(h(y)) \, h'(y), &amp; y \in J \\
+\mathbb{f}_Y(y) = \begin{cases}
+\mathbb{f}(h(y)) \, h'(y), &amp; y \in J \\
 0, &amp; \text{otherwise}
 \end{cases}
 \tag{2}\]</span></span></p>
@@ -402,19 +402,19 @@ f(h(y)) \, h'(y), &amp; y \in J \\
 </section><section class="slide level2"><div id="thm-density-monotone-function" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (The density of an increasing or decreasing function of a random variable includes the derivative of the inverse function)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X and Y are the two random variables, I and J the intervals they fall in, f a density, g a function, h its inverse, x and y their arguments, and c and d the ends of an interval. -->
-<p>Let <span class="math inline">\(X\)</span> be a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> whose values fall in an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a> <span class="math inline">\(I\)</span>, which may be <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-unbounded-interval" class="cross-site-xref">unbounded</a>. Let <span class="math inline">\(X\)</span> have a <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(f\)</span> that is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval" class="cross-site-xref">continuous on</a> <span class="math inline">\(I\)</span>. Let <span class="math inline">\(g\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">map</a> <span class="math inline">\(I\)</span> onto another <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a> <span class="math inline">\(J\)</span>. Let <span class="math inline">\(g\)</span> be either increasing (a larger number <span class="math inline">\(x_2 &gt; x_1\)</span> gives a larger value <span class="math inline">\(g(x_2) &gt; g(x_1)\)</span>) or decreasing (a larger number <span class="math inline">\(x_2 &gt; x_1\)</span> gives a smaller value <span class="math inline">\(g(x_2) &lt; g(x_1)\)</span>). If the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a> <span class="math inline">\(h : J \to I\)</span> of <span class="math inline">\(g\)</span> has a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(h'\)</span> that is continuous on <span class="math inline">\(J\)</span>, then <span class="math inline">\(Y \stackrel{\text{def}}{=}g(X)\)</span> has the density <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[1, Equation 20.16]</a></span>:</p>
+<!-- X and Y are the two random variables, I and J the intervals they fall in, g a function, h its inverse, x and y their arguments, and c and d the ends of an interval. -->
+<p>Let <span class="math inline">\(X\)</span> be a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> whose values fall in an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a> <span class="math inline">\(I\)</span>, which may be <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-unbounded-interval" class="cross-site-xref">unbounded</a>. Let <span class="math inline">\(X\)</span> have a <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> that is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval" class="cross-site-xref">continuous on</a> <span class="math inline">\(I\)</span>. Let <span class="math inline">\(g\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">map</a> <span class="math inline">\(I\)</span> onto another <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a> <span class="math inline">\(J\)</span>. Let <span class="math inline">\(g\)</span> be either increasing (a larger number <span class="math inline">\(x_2 &gt; x_1\)</span> gives a larger value <span class="math inline">\(g(x_2) &gt; g(x_1)\)</span>) or decreasing (a larger number <span class="math inline">\(x_2 &gt; x_1\)</span> gives a smaller value <span class="math inline">\(g(x_2) &lt; g(x_1)\)</span>). If the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a> <span class="math inline">\(h : J \to I\)</span> of <span class="math inline">\(g\)</span> has a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(h'\)</span> that is continuous on <span class="math inline">\(J\)</span>, then <span class="math inline">\(Y \stackrel{\text{def}}{=}g(X)\)</span> has the density <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[1, Equation 20.16]</a></span>:</p>
 <p><span id="eq-density-monotone-function"><span class="math display">\[
-f_Y(y) = \begin{cases}
-f(h(y)) \, \mathopen{}\left|h'(y)\right|\mathclose{}, &amp; y \in J \\
+\mathbb{f}_Y(y) = \begin{cases}
+\mathbb{f}(h(y)) \, \mathopen{}\left|h'(y)\right|\mathclose{}, &amp; y \in J \\
 0, &amp; \text{otherwise}
 \end{cases}
 \tag{3}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathbb{F}\)</span> be the <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X\)</span>, and take any two numbers <span class="math inline">\(c &lt; d\)</span> in <span class="math inline">\(J\)</span>. Since <span class="math inline">\(f\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval" class="cross-site-xref">continuous on</a> <span class="math inline">\(I\)</span>, <a href="cumulative-distributions.html#thm-cdf-derivative-is-density">Theorem: The derivative of the CDF is the density where the density is continuous</a> gives <span class="math inline">\(\mathbb{F}' = f\)</span> there. So by the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule" class="cross-site-xref">chain rule</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathbb{F}\)</span> be the <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(X\)</span>, and take any two numbers <span class="math inline">\(c &lt; d\)</span> in <span class="math inline">\(J\)</span>. Since <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval" class="cross-site-xref">continuous on</a> <span class="math inline">\(I\)</span>, <a href="cumulative-distributions.html#thm-cdf-derivative-is-density">Theorem: The derivative of the CDF is the density where the density is continuous</a> gives <span class="math inline">\(\mathbb{F}' = \mathbb{f}\)</span> there. So by the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule" class="cross-site-xref">chain rule</a>:</p>
 <p><span id="eq-density-monotone-function-chain"><span class="math display">\[
-\frac{\partial}{\partial y} {\mathbb{F}\mathopen{}\left(h(y)\right)\mathclose{}} = f(h(y)) \, h'(y)
+\frac{\partial}{\partial y} {\mathbb{F}\mathopen{}\left(h(y)\right)\mathclose{}} = \mathbb{f}(h(y)) \, h'(y)
 \tag{4}\]</span></span></p>
 <ul>
 <li>
@@ -426,9 +426,9 @@ f(h(y)) \, \mathopen{}\left|h'(y)\right|\mathclose{}, &amp; y \in J \\
 &amp;&amp; \text{(} h \text{ is increasing)} \\
 &amp;= {\mathbb{F}\mathopen{}\left(h(d)\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(h(c)\right)\mathclose{}}
 &amp;&amp; \text{(additivity)} \\
-&amp;= \int_c^d f(h(y)) \, h'(y) \, dy
-&amp;&amp; \text{(fundamental theorem of calculus)} \\
-&amp;= \int_c^d f(h(y)) \, \mathopen{}\left|h'(y)\right|\mathclose{} \, dy
+&amp;= \int_c^d \mathbb{f}(h(y)) \, h'(y) \, dy
+&amp;&amp; \text{(fundamental theorem)} \\
+&amp;= \int_c^d \mathbb{f}(h(y)) \, \mathopen{}\left|h'(y)\right|\mathclose{} \, dy
 &amp;&amp; \text{(} h'(y) \ge 0 \text{)}
 \end{aligned}
 \tag{5}\]</span></span></p>
@@ -442,9 +442,9 @@ f(h(y)) \, \mathopen{}\left|h'(y)\right|\mathclose{}, &amp; y \in J \\
 &amp;&amp; \text{(} h \text{ is decreasing)} \\
 &amp;= {\mathbb{F}\mathopen{}\left(h(c)\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(h(d)\right)\mathclose{}}
 &amp;&amp; \text{(additivity)} \\
-&amp;= -\int_c^d f(h(y)) \, h'(y) \, dy
-&amp;&amp; \text{(fundamental theorem of calculus)} \\
-&amp;= \int_c^d f(h(y)) \, \mathopen{}\left|h'(y)\right|\mathclose{} \, dy
+&amp;= -\int_c^d \mathbb{f}(h(y)) \, h'(y) \, dy
+&amp;&amp; \text{(fundamental theorem)} \\
+&amp;= \int_c^d \mathbb{f}(h(y)) \, \mathopen{}\left|h'(y)\right|\mathclose{} \, dy
 &amp;&amp; \text{(} h'(y) \le 0 \text{)}
 \end{aligned}
 \tag{6}\]</span></span></p>
@@ -452,31 +452,31 @@ f(h(y)) \, \mathopen{}\left|h'(y)\right|\mathclose{}, &amp; y \in J \\
 </ul>
 <p>A single number has <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0\)</span> under <span class="math inline">\(X\)</span>, by <a href="random-variables.html#thm-zero-point-prob">Theorem: Points have zero probability in continuous distributions</a>, so it has probability <span class="math inline">\(0\)</span> under <span class="math inline">\(Y\)</span> too. Whether the ends <span class="math inline">\(c\)</span> and <span class="math inline">\(d\)</span> are included therefore does not matter, and in both cases:</p>
 <p><span id="eq-density-monotone-function-interval"><span class="math display">\[
-{\Pr\mathopen{}\left(Y \in \mathopen{}\left[c, d\right]\mathclose{}\right)\mathclose{}} = \int_c^d f_Y(y) \, dy
+{\Pr\mathopen{}\left(Y \in \mathopen{}\left[c, d\right]\mathclose{}\right)\mathclose{}} = \int_c^d \mathbb{f}_Y(y) \, dy
 \tag{7}\]</span></span></p>
-<p>Now let <span class="math inline">\([a, b]\)</span> be any <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> that reaches or passes an end of <span class="math inline">\(J\)</span> and overlaps <span class="math inline">\(J\)</span>. The part of <span class="math inline">\([a, b]\)</span> inside <span class="math inline">\(J\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> of growing intervals <span class="math inline">\(\mathopen{}\left[c_n, d_n\right]\mathclose{}\)</span> inside <span class="math inline">\(J\)</span>. As <span class="math inline">\(n\)</span> grows, the part of <span class="math inline">\(J \cap [a, b]\)</span> that <span class="math inline">\(\mathopen{}\left[c_n, d_n\right]\mathclose{}\)</span> leaves out shrinks to nothing, so <a href="probability-basics.html#thm-continuity-probability">Theorem: Continuity of probability</a> gives the first line, and <span class="math inline">\(f_Y\)</span> is <span class="math inline">\(0\)</span> outside <span class="math inline">\(J\)</span>:</p>
+<p>Now let <span class="math inline">\([a, b]\)</span> be any <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> that reaches or passes an end of <span class="math inline">\(J\)</span> and overlaps <span class="math inline">\(J\)</span>. The part of <span class="math inline">\([a, b]\)</span> inside <span class="math inline">\(J\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> of growing intervals <span class="math inline">\(\mathopen{}\left[c_n, d_n\right]\mathclose{}\)</span> inside <span class="math inline">\(J\)</span>. As <span class="math inline">\(n\)</span> grows, the part of <span class="math inline">\(J \cap [a, b]\)</span> that <span class="math inline">\(\mathopen{}\left[c_n, d_n\right]\mathclose{}\)</span> leaves out shrinks to nothing, so <a href="probability-basics.html#thm-continuity-probability">Theorem: Continuity of probability</a> gives the first line, and <span class="math inline">\(\mathbb{f}_Y\)</span> is <span class="math inline">\(0\)</span> outside <span class="math inline">\(J\)</span>:</p>
 <p><span id="eq-density-monotone-function-ends"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(Y \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}}
 &amp;= \lim_{n \to \infty} {\Pr\mathopen{}\left(Y \in \mathopen{}\left[c_n, d_n\right]\mathclose{}\right)\mathclose{}}
 &amp;&amp; \text{(continuity of probability)} \\
-&amp;= \lim_{n \to \infty} \int_{c_n}^{d_n} f_Y(y) \, dy
+&amp;= \lim_{n \to \infty} \int_{c_n}^{d_n} \mathbb{f}_Y(y) \, dy
 &amp;&amp; \text{(the case inside } J \text{)} \\
-&amp;= \int_a^b f_Y(y) \, dy
-&amp;&amp; \text{(monotone convergence, since } f_Y \ge 0 \text{)}
+&amp;= \int_a^b \mathbb{f}_Y(y) \, dy
+&amp;&amp; \text{(monotone convergence, since } \mathbb{f}_Y \ge 0 \text{)}
 \end{aligned}
 \tag{8}\]</span></span></p>
-<p>If <span class="math inline">\([a, b]\)</span> does not overlap <span class="math inline">\(J\)</span>, both sides are <span class="math inline">\(0\)</span>. So <span class="math inline">\(f_Y\)</span> gives the probability of every interval, as <a href="random-variables.html#def-pdf">Definition: Probability density function (PDF)</a> requires.</p>
+<p>If <span class="math inline">\([a, b]\)</span> does not overlap <span class="math inline">\(J\)</span>, both sides are <span class="math inline">\(0\)</span>. So <span class="math inline">\(\mathbb{f}_Y\)</span> gives the probability of every interval, as <a href="random-variables.html#def-pdf">Definition: Probability density function (PDF)</a> requires.</p>
 </div>
 </section><section class="slide level2"><div id="exm-density-monotone-function-exp" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (If the log of a car’s fuel economy is Gaussian, then the fuel economy has a skewed density)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X and Y are the two random variables, f a density, g a function, h its inverse, and x and y their arguments. -->
-<p>Model the natural log <span class="math inline">\(X\)</span> of a car’s fuel economy in the Auto data with a <a href="random-variables.html#def-normal">Gaussian distribution</a> <span class="math inline">\({\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>, and let <span class="math inline">\(f\)</span> be its <a href="random-variables.html#def-pdf">density</a>. The fuel economy itself is <span class="math inline">\(Y = \text{e}^{X}\)</span>, in miles per gallon. Here <span class="math inline">\(g(x) = \text{e}^{x}\)</span> is increasing and <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">maps</a> all the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a> onto <span class="math inline">\((0, \infty)\)</span>. Its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a> is <span class="math inline">\(h(y) = {\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}}\)</span>, with <span class="math inline">\(h'(y) = \frac{1}{y}\)</span>. Then <a href="#/thm-density-monotone-function" class="quarto-xref">Theorem&nbsp;1</a> gives the density of <span class="math inline">\(Y\)</span> for <span class="math inline">\(y &gt; 0\)</span>:</p>
+<!-- X and Y are the two random variables, g a function, h its inverse, and x and y their arguments. -->
+<p>Model the natural log <span class="math inline">\(X\)</span> of a car’s fuel economy in the Auto data with a <a href="random-variables.html#def-normal">Gaussian distribution</a> <span class="math inline">\({\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>, and let <span class="math inline">\(\mathbb{f}\)</span> be its <a href="random-variables.html#def-pdf">density</a>. The fuel economy itself is <span class="math inline">\(Y = \text{e}^{X}\)</span>, in miles per gallon. Here <span class="math inline">\(g(x) = \text{e}^{x}\)</span> is increasing and <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">maps</a> all the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a> onto <span class="math inline">\((0, \infty)\)</span>. Its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a> is <span class="math inline">\(h(y) = {\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}}\)</span>, with <span class="math inline">\(h'(y) = \frac{1}{y}\)</span>. Then <a href="#/thm-density-monotone-function" class="quarto-xref">Theorem&nbsp;1</a> gives the density of <span class="math inline">\(Y\)</span> for <span class="math inline">\(y &gt; 0\)</span>:</p>
 <p><span id="eq-density-monotone-function-exp"><span class="math display">\[
 \begin{aligned}
-f_Y(y)
-&amp;= f({\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}}) \, \mathopen{}\left|\frac{1}{y}\right|\mathclose{}
+\mathbb{f}_Y(y)
+&amp;= \mathbb{f}({\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}}) \, \mathopen{}\left|\frac{1}{y}\right|\mathclose{}
 &amp;&amp; \text{(substitute } h \text{ and } h' \text{)} \\
 &amp;= \frac{1}{y} \cdot\frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{{\mathopen{}\left({\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}} - \mu\right)\mathclose{}}^2}{2\sigma^2}}
 &amp;&amp; \text{(Gaussian density, } y &gt; 0 \text{)}
@@ -548,24 +548,24 @@ Figure&nbsp;1: Histogram of fuel economy in the Auto data, with the density from
 </section><section class="slide level2"><div id="cor-density-linear-function" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Multiplying a random variable by a constant divides its density by the size of the constant)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X is a random variable, f a density, a and b constants, and y an argument. -->
-<p>Let <span class="math inline">\(X\)</span> be a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> whose values fall in an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>, with a <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(f\)</span> that is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval" class="cross-site-xref">continuous</a> there and <span class="math inline">\(0\)</span> elsewhere. Then for any <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant" class="cross-site-xref">constants</a> <span class="math inline">\(a \ne 0\)</span> and <span class="math inline">\(b\)</span>, a density of <span class="math inline">\(Y \stackrel{\text{def}}{=}aX + b\)</span> is:</p>
+<!-- X is a random variable, a and b constants, and y an argument. -->
+<p>Let <span class="math inline">\(X\)</span> be a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> whose values fall in an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>, with a <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> that is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval" class="cross-site-xref">continuous</a> there and <span class="math inline">\(0\)</span> elsewhere. Then for any <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant" class="cross-site-xref">constants</a> <span class="math inline">\(a \ne 0\)</span> and <span class="math inline">\(b\)</span>, a density of <span class="math inline">\(Y \stackrel{\text{def}}{=}aX + b\)</span> is:</p>
 <p><span id="eq-density-linear-function"><span class="math display">\[
-f_Y(y) = \frac{1}{\mathopen{}\left|a\right|\mathclose{}} f\mathopen{}\left(\frac{y - b}{a}\right)\mathclose{}
+\mathbb{f}_Y(y) = \frac{1}{\mathopen{}\left|a\right|\mathclose{}} \mathbb{f}\mathopen{}\left(\frac{y - b}{a}\right)\mathclose{}
 \tag{10}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(g(x) = ax + b\)</span> is increasing if <span class="math inline">\(a &gt; 0\)</span> and decreasing if <span class="math inline">\(a &lt; 0\)</span>. Its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a> is <span class="math inline">\(h(y) = \frac{y - b}{a}\)</span>, with <span class="math inline">\(h'(y) = \frac{1}{a}\)</span>. It <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">maps</a> the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a> onto another one. Since the <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(f\)</span> is <span class="math inline">\(0\)</span> outside the first, <a href="#/eq-density-linear-function" class="quarto-xref">Equation&nbsp;10</a> gives <span class="math inline">\(0\)</span> outside the second. Substitute both into <a href="#/thm-density-monotone-function" class="quarto-xref">Theorem&nbsp;1</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(g(x) = ax + b\)</span> is increasing if <span class="math inline">\(a &gt; 0\)</span> and decreasing if <span class="math inline">\(a &lt; 0\)</span>. Its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a> is <span class="math inline">\(h(y) = \frac{y - b}{a}\)</span>, with <span class="math inline">\(h'(y) = \frac{1}{a}\)</span>. It <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">maps</a> the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a> onto another one. Since the <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> is <span class="math inline">\(0\)</span> outside the first, <a href="#/eq-density-linear-function" class="quarto-xref">Equation&nbsp;10</a> gives <span class="math inline">\(0\)</span> outside the second. Substitute both into <a href="#/thm-density-monotone-function" class="quarto-xref">Theorem&nbsp;1</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-density-linear-function" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Doubling a uniform random number halves its density)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X is a random variable, f a density, and y an argument. -->
-<p>Let <span class="math inline">\(X \sim \text{Uniform}(0, 1)\)</span>, so that <span class="math inline">\(f(x) = 1\)</span> for <span class="math inline">\(x \in (0, 1)\)</span>. Take <span class="math inline">\(a = 2\)</span> and <span class="math inline">\(b = 0\)</span> in <a href="#/cor-density-linear-function" class="quarto-xref">Corollary&nbsp;1</a>:</p>
+<!-- X is a random variable, Y is its double, and y an argument. -->
+<p>Let <span class="math inline">\(X \sim \text{Uniform}(0, 1)\)</span>, so that <span class="math inline">\(\mathbb{f}(x) = 1\)</span> for <span class="math inline">\(x \in (0, 1)\)</span>. Let <span class="math inline">\(Y \stackrel{\text{def}}{=}2X\)</span>. Take <span class="math inline">\(a = 2\)</span> and <span class="math inline">\(b = 0\)</span> in <a href="#/cor-density-linear-function" class="quarto-xref">Corollary&nbsp;1</a>:</p>
 <p><span id="eq-density-linear-function-double"><span class="math display">\[
-f_{2X}(y) = \frac{1}{2} f\mathopen{}\left(\frac{y}{2}\right)\mathclose{}
+\mathbb{f}_{Y}(y) = \frac{1}{2} \mathbb{f}\mathopen{}\left(\frac{y}{2}\right)\mathclose{}
 \tag{11}\]</span></span></p>
-<p>The values of <span class="math inline">\(2X\)</span> cover an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> that is twice as long, so the <a href="random-variables.html#def-pdf">density</a> has to be half as high for its <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> to stay <span class="math inline">\(1\)</span> (<a href="#/fig-density-linear-function" class="quarto-xref">Figure&nbsp;2</a>).</p>
+<p>The values of <span class="math inline">\(Y\)</span> cover an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> that is twice as long, so the <a href="random-variables.html#def-pdf">density</a> has to be half as high for its <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> to stay <span class="math inline">\(1\)</span> (<a href="#/fig-density-linear-function" class="quarto-xref">Figure&nbsp;2</a>).</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>variable_order <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"X"</span>, <span class="st">"2X"</span>)</span>
 <span id="cb2-2"><a aria-label="2"></a>uniform_boxes <span class="ot">&lt;-</span></span>
@@ -632,7 +632,7 @@ Figure&nbsp;2: Densities of a uniform random number between 0 and 1 and of its d
 <p>The last line approaches <span class="math inline">\(2 \cdot\frac{1}{2} - 1 = 0\)</span> as <span class="math inline">\(y\)</span> falls to <span class="math inline">\(0\)</span>, so the CDF is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a> everywhere. Its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> is continuous everywhere except at <span class="math inline">\(0\)</span>, so <a href="cumulative-distributions.html#thm-cdf-derivative-density">Theorem: A piecewise-smooth CDF has its derivative as a density</a> shows that the derivative is a <a href="random-variables.html#def-pdf">density</a> of <span class="math inline">\(Y\)</span>. The derivative is <span class="math inline">\(0\)</span> for <span class="math inline">\(y &lt; 0\)</span>, and for <span class="math inline">\(y &gt; 0\)</span> it is:</p>
 <p><span id="eq-density-square"><span class="math display">\[
 \begin{aligned}
-f_Y(y)
+\mathbb{f}_Y(y)
 &amp;= 2 \cdot\frac{1}{\sqrt{2\pi}} \text{e}^{-\frac{y}{2}} \cdot\frac{1}{2\sqrt{y}}
 &amp;&amp; \text{(chain rule, with } \Phi' \text{ the density of } Z \text{)} \\
 &amp;= \frac{1}{\sqrt{2\pi y}} \text{e}^{-\frac{y}{2}}

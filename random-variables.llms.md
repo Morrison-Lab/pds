@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 22:11:47 (PST)
+Last modified: 2026-12-31 22:51:39 (PST)
 
 # 1 Random variables and their realizations
 
@@ -386,7 +386,7 @@ Last modified: 2026-12-31 22:11:47 (PST)
 > &= \int_a^b \mathbb{f}(x)\,dx
 > && \text{(definition of a density)} \\
 > &= \int_a^b \frac{1}{\beta- \alpha}\,dx
-> && \text{(} \mathbb{f}(x) = \tfrac{1}{\beta- \alpha} \text{ on } [\alpha, \beta] \text{)} \\
+> && \text{(} \mathbb{f}(x) = \tfrac{1}{\beta- \alpha} \text{ on } \mathopen{}\left[\alpha, \beta\right]\mathclose{} \text{)} \\
 > &= \frac{b - a}{\beta- \alpha}
 > && \text{(integrate)}
 > \end{aligned}
@@ -903,7 +903,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > **Definition 20 (Mode of a density or mass function)**
 >
-> Let $X$ be a [random variable](#def-random-variable) with [density](#def-pdf) or [mass function](#def-pmf) $\mathbb{f}$. The **modes** of $\mathbb{f}$ are the [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $\mathbb{f}$ over the [range of](#def-range) $X$:
+> Let $X$ be a [random variable](#def-random-variable) with [density](#def-pdf) or [mass function](#def-pmf) $\mathbb{f}$. The **modes** of $\mathbb{f}$ are the [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $\mathbb{f}$ over the [range](#def-range) of $X$:
 >
 > $${\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} \mathbb{f}(x) \tag{29}$$
 >
@@ -923,7 +923,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > **Theorem 8 (A density and its kernel have the same modes)**
 >
-> If $g$ is a [kernel](#def-kernel) of the [density function](#def-pdf) $\mathbb{f}$ of a [random variable](#def-random-variable) $X$, then the [modes](#def-mode) of $\mathbb{f}$ are the [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $g$ over the [range of](#def-range) $X$:
+> If $g$ is a [kernel](#def-kernel) of the [density function](#def-pdf) $\mathbb{f}$ of a [random variable](#def-random-variable) $X$, then the [modes](#def-mode) of $\mathbb{f}$ are the [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $g$ over the [range](#def-range) of $X$:
 >
 > $${\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} g(x) \tag{30}$$
 
