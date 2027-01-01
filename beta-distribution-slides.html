@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 22:51:39 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 23:49:49 (PST)</p>
 </section><section id="sec-beta-function" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The beta function</h2>
 
@@ -570,12 +570,12 @@ B(3, 3)
 <!-- X is the random variable, x is its argument, and B is the beta function. -->
 <p>Let <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span> be positive numbers. A <a href="random-variables.html#def-continuous-rv">continuous random variable</a> <span class="math inline">\(X\)</span> has the <strong>beta <a href="random-variables.html#def-distribution">distribution</a></strong> with shapes <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span>, <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denoted</a> <span class="math inline">\(X \sim {\operatorname{Beta}\mathopen{}\left(\alpha, \beta\right)\mathclose{}}\)</span>, if <span class="math inline">\(X\)</span> has this <a href="random-variables.html#def-pdf">density</a> <span class="citation" data-cites="wikipedia_beta_distribution wiktionary_beta_distribution"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, where <span class="math inline">\(B\)</span> is the <a href="#/def-beta-function">beta function</a>:</p>
 <p><span id="eq-def-beta-dist"><span class="math display">\[
-f(x) \stackrel{\text{def}}{=}\begin{cases}
+\mathbb{f}(x) \stackrel{\text{def}}{=}\begin{cases}
 \frac{1}{B(\alpha, \beta)} \, x^{\alpha- 1} (1 - x)^{\beta- 1}, &amp; x \in (0, 1) \\
 0, &amp; \text{otherwise}
 \end{cases}
 \tag{13}\]</span></span></p>
-<p>The <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> of <span class="math inline">\(f\)</span> is <span class="math inline">\(1\)</span>, because <span class="math inline">\(B(\alpha, \beta)\)</span> is the integral of <span class="math inline">\(x^{\alpha- 1} (1 - x)^{\beta- 1}\)</span> from <span class="math inline">\(0\)</span> to <span class="math inline">\(1\)</span>. That number is positive, and <a href="#/thm-beta-function-gamma" class="quarto-xref">Theorem&nbsp;1</a> shows that it is a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>. See also <span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 3.3]</a></span>.</p>
+<p>The <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> of <span class="math inline">\(\mathbb{f}\)</span> is <span class="math inline">\(1\)</span>, because <span class="math inline">\(B(\alpha, \beta)\)</span> is the integral of <span class="math inline">\(x^{\alpha- 1} (1 - x)^{\beta- 1}\)</span> from <span class="math inline">\(0\)</span> to <span class="math inline">\(1\)</span>. That number is positive, and <a href="#/thm-beta-function-gamma" class="quarto-xref">Theorem&nbsp;1</a> shows that it is a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>. See also <span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 3.3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-beta-dist" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (The two shapes decide where a beta density is high)</strong></span> &nbsp;</p>
@@ -583,12 +583,12 @@ f(x) \stackrel{\text{def}}{=}\begin{cases}
 <!-- B is the beta function, and x is the argument of the density. -->
 <p><a href="#/exm-beta-function" class="quarto-xref">Example&nbsp;1</a> shows that <span class="math inline">\(B(2, 3) = \frac{1}{12}\)</span>, so the <a href="random-variables.html#def-pdf">density</a> of the <a href="#/def-beta-dist">beta distribution</a> <span class="math inline">\({\operatorname{Beta}\mathopen{}\left(2, 3\right)\mathclose{}}\)</span> is:</p>
 <p><span id="eq-beta-dist-two-three"><span class="math display">\[
-f(x) = 12 x (1 - x)^2, \quad x \in (0, 1)
+\mathbb{f}(x) = 12 x (1 - x)^2, \quad x \in (0, 1)
 \tag{14}\]</span></span></p>
 <p><a href="#/fig-beta-dist" class="quarto-xref">Figure&nbsp;2</a> shows this density and three others. When both shapes are <span class="math inline">\(1\)</span>, both <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent" class="cross-site-xref">exponents</a> in <a href="#/eq-def-beta-dist" class="quarto-xref">Equation&nbsp;13</a> are <span class="math inline">\(0\)</span>. A <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-integer" class="cross-site-xref">power with exponent <span class="math inline">\(0\)</span></a> is <span class="math inline">\(1\)</span>:</p>
 <p><span id="eq-beta-dist-one-one"><span class="math display">\[
 \begin{aligned}
-f(x)
+\mathbb{f}(x)
 &amp;= \frac{1}{B(1, 1)} \, x^0 (1 - x)^0
 &amp;&amp; \text{(}\href{#eq-def-beta-dist}{\text{Equation~13}}\text{)} \\
 &amp;= \frac{1}{B(1, 1)}
@@ -598,7 +598,7 @@ f(x)
 \end{aligned}
 \tag{15}\]</span></span></p>
 <p>The <a href="random-variables.html#def-uniform">uniform distribution</a> on <span class="math inline">\([0, 1]\)</span> has the same density inside <span class="math inline">\((0, 1)\)</span>. The two densities differ only at the ends <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>. Values at the two ends do not change any <a href="probability-basics.html#def-probability">probability</a>, so <span class="math inline">\({\operatorname{Beta}\mathopen{}\left(1, 1\right)\mathclose{}}\)</span> is that uniform distribution.</p>
-<p>With both shapes equal to <span class="math inline">\(0.5\)</span>, <span class="math inline">\(f(x)\)</span> goes to <span class="math inline">\(\infty\)</span> as <span class="math inline">\(x\)</span> goes to <span class="math inline">\(0\)</span> and as <span class="math inline">\(x\)</span> goes to <span class="math inline">\(1\)</span>.</p>
+<p>With both shapes equal to <span class="math inline">\(0.5\)</span>, <span class="math inline">\(\mathbb{f}(x)\)</span> goes to <span class="math inline">\(\infty\)</span> as <span class="math inline">\(x\)</span> goes to <span class="math inline">\(0\)</span> and as <span class="math inline">\(x\)</span> goes to <span class="math inline">\(1\)</span>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>beta_shapes <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">tribble</span>(</span>
 <span id="cb3-2"><a aria-label="2"></a>  <span class="sc">~</span>shape_1, <span class="sc">~</span>shape_2,</span>

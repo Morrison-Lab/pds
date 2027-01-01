@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 22:51:39 (PST)
+Last modified: 2026-12-31 23:49:49 (PST)
 
 # 1 The beta function
 
@@ -230,13 +230,13 @@ Last modified: 2026-12-31 22:51:39 (PST)
 >
 > Let $\alpha$ and $\beta$ be positive numbers. A [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$ has the **beta [distribution](random-variables.llms.md#def-distribution)** with shapes $\alpha$ and $\beta$, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $X \sim {\operatorname{Beta}\mathopen{}\left(\alpha, \beta\right)\mathclose{}}$, if $X$ has this [density](random-variables.llms.md#def-pdf) [\[3\]](#ref-wikipedia_beta_distribution), [\[4\]](#ref-wiktionary_beta_distribution), where $B$ is the [beta function](#def-beta-function):
 >
-> $$f(x) \stackrel{\text{def}}{=}\begin{cases}
+> $$\mathbb{f}(x) \stackrel{\text{def}}{=}\begin{cases}
 > \frac{1}{B(\alpha, \beta)} \, x^{\alpha- 1} (1 - x)^{\beta- 1}, & x \in (0, 1) \\
 > 0, & \text{otherwise}
 > \end{cases}
 > \tag{13}$$
 >
-> The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $f$ is $1$, because $B(\alpha, \beta)$ is the integral of $x^{\alpha- 1} (1 - x)^{\beta- 1}$ from $0$ to $1$. That number is positive, and [Theorem 1](#thm-beta-function-gamma) shows that it is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). See also Casella and Berger [\[5, Sec. 3.3\]](#ref-CaseBerg01).
+> The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $\mathbb{f}$ is $1$, because $B(\alpha, \beta)$ is the integral of $x^{\alpha- 1} (1 - x)^{\beta- 1}$ from $0$ to $1$. That number is positive, and [Theorem 1](#thm-beta-function-gamma) shows that it is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). See also Casella and Berger [\[5, Sec. 3.3\]](#ref-CaseBerg01).
 
 > **NOTE:**
 >
@@ -244,13 +244,13 @@ Last modified: 2026-12-31 22:51:39 (PST)
 >
 > [Example 1](#exm-beta-function) shows that $B(2, 3) = \frac{1}{12}$, so the [density](random-variables.llms.md#def-pdf) of the [beta distribution](#def-beta-dist) ${\operatorname{Beta}\mathopen{}\left(2, 3\right)\mathclose{}}$ is:
 >
-> $$f(x) = 12 x (1 - x)^2, \quad x \in (0, 1)
+> $$\mathbb{f}(x) = 12 x (1 - x)^2, \quad x \in (0, 1)
 > \tag{14}$$
 >
 > [Figure 2](#fig-beta-dist) shows this density and three others. When both shapes are $1$, both [exponents](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) in [Equation 13](#eq-def-beta-dist) are $0$. A [power with exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-integer) $0$ is $1$:
 >
 > $$\begin{aligned}
-> f(x)
+> \mathbb{f}(x)
 > &= \frac{1}{B(1, 1)} \, x^0 (1 - x)^0
 > && \text{(}\href{#eq-def-beta-dist}{\text{Equation~13}}\text{)} \\
 > &= \frac{1}{B(1, 1)}
@@ -262,7 +262,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 >
 > The [uniform distribution](random-variables.llms.md#def-uniform) on $[0, 1]$ has the same density inside $(0, 1)$. The two densities differ only at the ends $0$ and $1$. Values at the two ends do not change any [probability](probability-basics.llms.md#def-probability), so ${\operatorname{Beta}\mathopen{}\left(1, 1\right)\mathclose{}}$ is that uniform distribution.
 >
-> With both shapes equal to $0.5$, $f(x)$ goes to $\infty$ as $x$ goes to $0$ and as $x$ goes to $1$.
+> With both shapes equal to $0.5$, $\mathbb{f}(x)$ goes to $\infty$ as $x$ goes to $0$ and as $x$ goes to $1$.
 >
 > Show code
 >

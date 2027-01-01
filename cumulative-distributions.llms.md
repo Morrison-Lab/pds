@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 22:51:39 (PST)
+Last modified: 2026-12-31 23:49:49 (PST)
 
 # 1 Cumulative distribution functions
 
@@ -821,46 +821,61 @@ Last modified: 2026-12-31 22:51:39 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Let $Y = aX + b$. Let $f$ be the [density](random-variables.llms.md#def-pdf) of $X$. The [CDF](cumulative-distributions.llms.md#def-cdf) of $Y$ is $\mathbb{F}_Y\mathopen{}\left(y\right)\mathclose{} = \Pr(aX + b \le y)$. The density $f$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) everywhere. So at every $y$, the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\mathbb{F}_Y\mathopen{}\left(y\right)\mathclose{}$ is the density of $Y$, by [the derivative of the CDF is the density](cumulative-distributions.llms.md#thm-cdf-derivative-is-density). To differentiate $\mathbb{F}_Y\mathopen{}\left(y\right)\mathclose{}$, write it through the CDF $\mathbb{F}_X$ of $X$. There are two cases, by the sign of $a$.
+> *Proof*. Let $Y = aX + b$. Let $\mathbb{f}$ be the [density](random-variables.llms.md#def-pdf) of $X$. The [CDF](#def-cdf) of $Y$ is $\mathbb{F}_Y\mathopen{}\left(y\right)\mathclose{} = \Pr(aX + b \le y)$. The density $\mathbb{f}$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) everywhere. So [Theorem 4](#thm-cdf-derivative-is-density) gives the CDF $\mathbb{F}_X$ of $X$ the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\mathbb{f}$ at every $x$. The two cases below express $\mathbb{F}_Y$ in terms of $\mathbb{F}_X$ and differentiate it. The case depends on the sign of $a$.
 >
 > - **Case** $a > 0$. Dividing by $a > 0$ leaves $\le$ as $\le$, so:
 >
 >   $$\begin{aligned}
 >   \mathbb{F}_Y\mathopen{}\left(y\right)\mathclose{}
 >   &= {\Pr\mathopen{}\left(X \le \frac{y-b}{a}\right)\mathclose{}}
->   && \text{(} aX + b \le y \iff X \le (y-b)/a \text{)} \\
+>   && \text{(subtract } b \text{, divide by } a \text{)} \\
 >   &= \mathbb{F}_X\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
 >   && \text{(definition of the CDF)}
->   \end{aligned}$$
+>   \end{aligned}
+>   \tag{21}$$
 >
 >   The [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) gives the derivative:
 >
->   $$\frac{\partial}{\partial y} \mathbb{F}_Y\mathopen{}\left(y\right)\mathclose{}
->   = \frac{1}{a} f\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
->   = \frac{1}{\mathopen{}\left|a\right|\mathclose{}} f\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
->   \quad \text{(} \mathopen{}\left|a\right|\mathclose{} = a \text{)}$$
+>   $$\begin{aligned}
+>   \frac{\partial}{\partial y} \mathbb{F}_Y\mathopen{}\left(y\right)\mathclose{}
+>   &= \frac{1}{a} \mathbb{f}\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
+>   && \text{(chain rule)} \\
+>   &= \frac{1}{\mathopen{}\left|a\right|\mathclose{}} \mathbb{f}\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
+>   && \text{(} \mathopen{}\left|a\right|\mathclose{} = a \text{)}
+>   \end{aligned}
+>   \tag{22}$$
 >
-> - **Case** $a < 0$. Dividing by $a < 0$ turns $\le$ into $\ge$, and $\Pr(X = x) = 0$ for a [continuous random variable](random-variables.llms.md#def-continuous-rv) $X$, so:
+> - **Case** $a < 0$. Dividing by $a < 0$ turns $\le$ into $\ge$, and $\Pr(X = x) = 0$ [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $x$ because $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv), so:
 >
 >   $$\begin{aligned}
 >   \mathbb{F}_Y\mathopen{}\left(y\right)\mathclose{}
 >   &= {\Pr\mathopen{}\left(X \ge \frac{y-b}{a}\right)\mathclose{}}
->   && \text{(} aX + b \le y \iff X \ge (y-b)/a \text{)} \\
+>   && \text{(subtract } b \text{, divide by } a \text{)} \\
 >   &= 1 - \mathbb{F}_X\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
->   && \text{(complement, and } \Pr(X = (y-b)/a) = 0 \text{)}
->   \end{aligned}$$
+>   && \text{(} \Pr(X = x) = 0 \text{)}
+>   \end{aligned}
+>   \tag{23}$$
 >
 >   The chain rule gives the derivative:
 >
->   $$\frac{\partial}{\partial y} \mathbb{F}_Y\mathopen{}\left(y\right)\mathclose{}
->   = -\frac{1}{a} f\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
->   = \frac{1}{\mathopen{}\left|a\right|\mathclose{}} f\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
->   \quad \text{(} \mathopen{}\left|a\right|\mathclose{} = -a \text{)}$$
+>   $$\begin{aligned}
+>   \frac{\partial}{\partial y} \mathbb{F}_Y\mathopen{}\left(y\right)\mathclose{}
+>   &= -\frac{1}{a} \mathbb{f}\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
+>   && \text{(chain rule)} \\
+>   &= \frac{1}{\mathopen{}\left|a\right|\mathclose{}} \mathbb{f}\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
+>   && \text{(} \mathopen{}\left|a\right|\mathclose{} = -a \text{)}
+>   \end{aligned}
+>   \tag{24}$$
 >
-> In both cases, $Y$ has density $\mathbb{p}(Y=y) = f\mathopen{}\left((y-b)/a\right)\mathclose{} / \mathopen{}\left|a\right|\mathclose{}$. Substitute the [Gaussian](random-variables.llms.md#def-normal) density of $X$:
+> In both cases, $\mathbb{F}_Y$ has a derivative at every $y$, so $\mathbb{F}_Y$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). The derivative is continuous too, so [Theorem 5](#thm-cdf-derivative-density) shows that the derivative is a density of $Y$:
+>
+> $$\mathbb{f}_Y\mathopen{}\left(y\right)\mathclose{} = \frac{1}{\mathopen{}\left|a\right|\mathclose{}} \mathbb{f}\mathopen{}\left(\frac{y-b}{a}\right)\mathclose{}
+> \tag{25}$$
+>
+> Substitute the [Gaussian](random-variables.llms.md#def-normal) density of $X$:
 >
 > $$\begin{aligned}
-> \mathbb{p}(Y=y)
+> \mathbb{f}_Y\mathopen{}\left(y\right)\mathclose{}
 > &= \frac{1}{\mathopen{}\left|a\right|\mathclose{}} \cdot\frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{{\mathopen{}\left((y-b)/a - \mu\right)\mathclose{}}^2}{2\sigma^2}}
 > && \text{(Gaussian density of } X \text{)} \\
 > &= \frac{1}{\mathopen{}\left|a\right|\mathclose{}\sigma\sqrt{2\pi}} \text{e}^{-\frac{\mathopen{}\left((y-b-a\mu)/a\right)\mathclose{}^2}{2\sigma^2}}
@@ -870,7 +885,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > &= \frac{1}{\sqrt{a^2\sigma^2}\sqrt{2\pi}} \text{e}^{-\frac{{\mathopen{}\left(y - \mathopen{}\left(a\mu+b\right)\mathclose{}\right)\mathclose{}}^2}{2a^2\sigma^2}}
 > && \text{(} \mathopen{}\left|a\right|\mathclose{}\sigma= \sqrt{a^2\sigma^2} \text{)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{26}$$
 >
 > The last line is the density of ${\operatorname{N}\mathopen{}\left(a\mu+ b, a^2\sigma^2\right)\mathclose{}}$ because $a^2\sigma^2> 0$.
 

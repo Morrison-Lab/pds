@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 22:51:39 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 23:49:49 (PST)</p>
 </section><section id="covariance" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Covariance</h2>
 
@@ -534,52 +534,53 @@ Figure&nbsp;1: The three equally likely points <span class="math inline">\((X, Y
 </div>
 </section><section class="slide level2"><div id="thm-indpt-uncorrelated" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Independent random variables have zero covariance)</strong></span> &nbsp;</p>
-<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, f_X and f_Y are their mass functions or densities, and h is the function in the Fubini corollary -->
-<p>If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="./independence.html#def-indpt">independent</a>, each <a href="./random-variables.html#def-discrete-rv">discrete</a> or <a href="./random-variables.html#def-continuous-rv">continuous</a>, with defined <a href="./expectation.html#def-expectation">expectations</a>, then the <a href="expectation.html#def-expectation">mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}\)</span> of their product is <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> times <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span>:</p>
-<p><span id="eqn-0b0fa515" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\]</span></span></p>
-<p>If also <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} &lt; \infty\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} &lt; \infty\)</span>, then their <a href="#/def-cov">covariance</a> <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}\)</span> is zero.</p>
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, x and y are their values, and h is the function in the Fubini corollary -->
+<p>If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="independence.html#def-indpt">independent</a>, each <a href="random-variables.html#def-discrete-rv">discrete</a> or <a href="random-variables.html#def-continuous-rv">continuous</a>, with defined <a href="expectation.html#def-expectation">expectations</a>, then the <a href="expectation.html#def-expectation">mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}\)</span> of their product is <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> times <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span>:</p>
+<p><span id="eq-indpt-product-mean"><span class="math display">\[{\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \tag{2}\]</span></span></p>
+<p>If also <span class="math inline">\({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} &lt; \infty\)</span> and <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} &lt; \infty\)</span>, then their <a href="#/def-cov">covariance</a> <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}\)</span> is zero:</p>
+<p><span id="eq-indpt-uncorrelated"><span class="math display">\[{\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0 \tag{3}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(f_X\)</span> and <span class="math inline">\(f_Y\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="random-variables.html#def-pmf">PMFs</a> or <a href="random-variables.html#def-pdf">densities</a> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, with reference measures <span class="math inline">\(\mu_X\)</span> and <span class="math inline">\(\mu_Y\)</span> as in the <a href="./fubini-tonelli.html#cor-fubini-joint">joint-distribution form of Fubini–Tonelli</a> (<a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a> for a <a href="./random-variables.html#def-discrete-rv">discrete variable</a>, <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a> for a <a href="./random-variables.html#def-continuous-rv">continuous</a> one). Because <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="./independence.html#def-indpt">independent</a>, <span class="math inline">\(f_{X,Y}(x, y) = f_X(x)\,f_Y(y)\)</span> is their <a href="./joint-conditional.html#def-joint-pmf">joint PMF</a>, <a href="./random-variables.html#def-pdf">density</a>, or density-mass <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> (the factorization in the notes to the <a href="./independence.html#def-indpt">definition of independence</a>). First, with <span class="math inline">\(h(x, y) = \mathopen{}\left|x\right|\mathclose{}\mathopen{}\left|y\right|\mathclose{} \ge 0\)</span> (<a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate" class="cross-site-xref">condition</a> (a)):</p>
-<p><span id="eqn-a53317ca" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathbb{f}_X\)</span> and <span class="math inline">\(\mathbb{f}_Y\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="random-variables.html#def-pmf">PMFs</a> or <a href="random-variables.html#def-pdf">densities</a> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, with reference measures <span class="math inline">\(\mu_X\)</span> and <span class="math inline">\(\mu_Y\)</span> as in the <a href="fubini-tonelli.html#cor-fubini-joint">joint-distribution form of Fubini–Tonelli</a> (<a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure" class="cross-site-xref">counting measure</a> for a <a href="random-variables.html#def-discrete-rv">discrete variable</a>, <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure" class="cross-site-xref">Lebesgue measure</a> for a <a href="random-variables.html#def-continuous-rv">continuous</a> one). Because <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="independence.html#def-indpt">independent</a>, <span class="math inline">\(\mathbb{f}_{X,Y}(x, y) = \mathbb{f}_X(x)\,\mathbb{f}_Y(y)\)</span> is their <a href="joint-conditional.html#def-joint-pmf">joint PMF</a>, <a href="random-variables.html#def-pdf">density</a>, or density-mass <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> (the factorization in the notes to the <a href="independence.html#def-indpt">definition of independence</a>). First, take <span class="math inline">\(h(x, y) = \mathopen{}\left|x\right|\mathclose{}\mathopen{}\left|y\right|\mathclose{}\)</span>, which is never negative. So <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate" class="cross-site-xref">condition</a> (a) of <a href="fubini-tonelli.html#cor-fubini-joint">Corollary: Joint-distribution form (without independence; corollary of Fubini–Tonelli)</a> holds:</p>
+<p><span id="eq-indpt-uncorrelated-absolute"><span class="math display">\[
 \begin{aligned}
-{\mathbb{E}\mathopen{}\left[\mathopen{}\left|XY\right|\mathclose{}\right]\mathclose{}}
-&amp;= \int_{\mathcal{R}(X)}\mathopen{}\left(\int_{\mathcal{R}(Y)} \mathopen{}\left|x\right|\mathclose{}\mathopen{}\left|y\right|\mathclose{}\,f_X(x)\,f_Y(y)\,d\mu_Y(y)\right)\mathclose{}\,d\mu_X(x)
-&amp;&amp; \text{(joint-distribution form of Fubini--Tonelli, condition (a))} \\
-&amp;= \int_{\mathcal{R}(X)} \mathopen{}\left|x\right|\mathclose{}\,f_X(x)\mathopen{}\left(\int_{\mathcal{R}(Y)} \mathopen{}\left|y\right|\mathclose{}\,f_Y(y)\,d\mu_Y(y)\right)\mathclose{}\,d\mu_X(x)
-&amp;&amp; \text{(} \mathopen{}\left|x\right|\mathclose{}\,f_X(x) \text{ does not depend on } y \text{)} \\
-&amp;= \int_{\mathcal{R}(X)} \mathopen{}\left|x\right|\mathclose{}\,f_X(x) \cdot{\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}}\,d\mu_X(x)
-&amp;&amp; \text{(LOTUS for } \mathopen{}\left|Y\right|\mathclose{} \text{)} \\
+&amp;{\mathbb{E}\mathopen{}\left[\mathopen{}\left|XY\right|\mathclose{}\right]\mathclose{}} \\
+&amp;= \int_{\mathcal{R}(X)}\mathopen{}\left(\int_{\mathcal{R}(Y)} \mathopen{}\left|x\right|\mathclose{}\mathopen{}\left|y\right|\mathclose{}\,\mathbb{f}_X(x)\,\mathbb{f}_Y(y)\,d\mu_Y(y)\right)\mathclose{}\,d\mu_X(x)
+&amp;&amp; \text{(Tonelli)} \\
+&amp;= \int_{\mathcal{R}(X)} \mathopen{}\left|x\right|\mathclose{}\,\mathbb{f}_X(x)\mathopen{}\left(\int_{\mathcal{R}(Y)} \mathopen{}\left|y\right|\mathclose{}\,\mathbb{f}_Y(y)\,d\mu_Y(y)\right)\mathclose{}\,d\mu_X(x)
+&amp;&amp; \text{(factor out)} \\
+&amp;= \int_{\mathcal{R}(X)} \mathopen{}\left|x\right|\mathclose{}\,\mathbb{f}_X(x) \cdot{\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}}\,d\mu_X(x)
+&amp;&amp; \text{(LOTUS)} \\
 &amp;= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}}
-&amp;&amp; \text{(LOTUS for } \mathopen{}\left|X\right|\mathclose{} \text{)}
+&amp;&amp; \text{(LOTUS)}
 \end{aligned}
-\]</span></span></p>
-<p>which is finite, because <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have defined <a href="./expectation.html#def-expectation">expectations</a>. <!-- check-term-links: allow --> So condition (b) holds for <span class="math inline">\(h(x, y) = xy\)</span>, and the same steps without the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute values</a> give: <!-- check-term-links: allow --></p>
+\tag{4}\]</span></span></p>
+<p>This product is less than <span class="math inline">\(\infty\)</span>, because <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have defined <a href="expectation.html#def-expectation">expectations</a>. So condition (b) holds when <span class="math inline">\(h\)</span> is the product of its two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">inputs</a>. Repeat the calculation without the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute values</a>. <a href="expectation.html#thm-expectation-density">Theorem: The expectation is the integral of <span class="math inline">\(x\)</span> times a density</a> gives the two expectations:</p>
 <p><span id="eq-indpt-uncorrelated-proof"><span class="math display">\[
 \begin{aligned}
-{\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}
-&amp;= \int_{\mathcal{R}(X)}\mathopen{}\left(\int_{\mathcal{R}(Y)} xy\,f_X(x)\,f_Y(y)\,d\mu_Y(y)\right)\mathclose{}\,d\mu_X(x)
-&amp;&amp; \text{(joint-distribution form of Fubini--Tonelli, condition (b))} \\
-&amp;= \int_{\mathcal{R}(X)} x\,f_X(x)\mathopen{}\left(\int_{\mathcal{R}(Y)} y\,f_Y(y)\,d\mu_Y(y)\right)\mathclose{}\,d\mu_X(x)
-&amp;&amp; \text{(} x\,f_X(x) \text{ does not depend on } y \text{)} \\
-&amp;= \int_{\mathcal{R}(X)} x\,f_X(x) \cdot{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\,d\mu_X(x)
-&amp;&amp; \text{(expectation as the integral of } x \text{ times a density)} \\
+&amp;{\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} \\
+&amp;= \int_{\mathcal{R}(X)}\mathopen{}\left(\int_{\mathcal{R}(Y)} xy\,\mathbb{f}_X(x)\,\mathbb{f}_Y(y)\,d\mu_Y(y)\right)\mathclose{}\,d\mu_X(x)
+&amp;&amp; \text{(Fubini)} \\
+&amp;= \int_{\mathcal{R}(X)} x\,\mathbb{f}_X(x)\mathopen{}\left(\int_{\mathcal{R}(Y)} y\,\mathbb{f}_Y(y)\,d\mu_Y(y)\right)\mathclose{}\,d\mu_X(x)
+&amp;&amp; \text{(factor out)} \\
+&amp;= \int_{\mathcal{R}(X)} x\,\mathbb{f}_X(x) \cdot{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\,d\mu_X(x)
+&amp;&amp; \text{(mean of } Y \text{)} \\
 &amp;= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
-&amp;&amp; \text{(expectation as the integral of } x \text{ times a density)}
+&amp;&amp; \text{(mean of } X \text{)}
 \end{aligned}
-\tag{2}\]</span></span></p>
+\tag{5}\]</span></span></p>
 <p>Finally, by the <a href="#/thm-alt-cov">alternative formula for covariance</a>:</p>
-<p><span id="eqn-70a361d5" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-indpt-uncorrelated-covariance"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
-&amp;&amp; \text{(alternative formula for covariance)} \\
+&amp;&amp; \text{(alternative formula)} \\
 &amp;= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 &amp;&amp; \text{(} {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \text{)} \\
 &amp;= 0
 &amp;&amp; \text{(subtract)}
 \end{aligned}
-\]</span></span></p>
+\tag{6}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-indpt-uncorrelated" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Two independent coin flips)</strong></span> For the <a href="./independence.html#def-indpt">independent</a> coin flips <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> of <a href="./independence.html#exm-indpt">the independence page’s example</a>, <span class="math inline">\(X_1 X_2 = 1\)</span> only when both flips are heads, so:</p>
@@ -700,7 +701,7 @@ XY &amp;= X^3 \\
 <p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be two <a href="random-variables.html#def-random-variable">random variables</a> whose <a href="variance-covariance.html#def-variance">variances</a> are positive <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a>. Then <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="#/def-uncorrelated">uncorrelated</a> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">if and only if</a> their <a href="#/def-correlation">correlation</a> <span class="math inline">\({\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}}\)</span> is zero:</p>
 <p><span id="eq-uncorrelated-cor-zero"><span class="math display">\[
 ({\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0) \iff ({\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} = 0)
-\tag{3}\]</span></span></p>
+\tag{7}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/def-correlation" class="quarto-xref">Definition&nbsp;2</a>, <span class="math inline">\({\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} = {\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} / \mathopen{}\left({\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}}\,{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}\right)\mathclose{}\)</span>, and <span class="math inline">\({\operatorname{SD}\mathopen{}\left(X\right)\mathclose{}}\,{\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}} &gt; 0\)</span> because both <a href="variance-covariance.html#def-variance">variances</a> are positive, <!-- check-term-links: allow --> so <span class="math inline">\({\operatorname{Cor}\mathopen{}\left(X,Y\right)\mathclose{}} = 0\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">if and only if</a> <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X,Y\right)\mathclose{}} = 0\)</span>, which is <a href="#/def-uncorrelated" class="quarto-xref">Definition&nbsp;3</a>.</p>
@@ -714,7 +715,7 @@ XY &amp;= X^3 \\
 <p><span id="eq-cond-covariance"><span class="math display">\[
 {{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X = x\right)\mathclose{}}}
 \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - {{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}\right)\mathclose{}}{\mathopen{}\left(Z - {{\mathbb{E}\mathopen{}\left[Z \mid X = x\right]\mathclose{}}}\right)\mathclose{}} \mid X = x\right]\mathclose{}}}
-\tag{4}\]</span></span></p>
+\tag{8}\]</span></span></p>
 <p>Evaluating this <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> of <span class="math inline">\(x\)</span> at <span class="math inline">\(X\)</span> gives the <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\({{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-cond-cov" class="theorem example">
@@ -724,7 +725,7 @@ XY &amp;= X^3 \\
 <p>With <span class="math inline">\(Z = Y\)</span>, the <a href="#/def-cond-cov">conditional covariance</a> of <span class="math inline">\(Y\)</span> and <span class="math inline">\(Z\)</span> is the <a href="variance-covariance.html#def-cond-variance">conditional variance</a> of <span class="math inline">\(Y\)</span>:</p>
 <p><span id="eq-exm-cond-cov"><span class="math display">\[
 {{\operatorname{Cov}\mathopen{}\left(Y, Y \mid X=x\right)\mathclose{}}} = {{\operatorname{Var}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}}
-\tag{5}\]</span></span></p>
+\tag{9}\]</span></span></p>
 <p>In <a href="variance-covariance.html#exm-cond-variance">Example: Conditional variance of a binary outcome</a>, for example, <span class="math inline">\({{\operatorname{Cov}\mathopen{}\left(Y, Y \mid X=0\right)\mathclose{}}} = 0.24\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-total-cov" class="theorem">
@@ -733,28 +734,28 @@ XY &amp;= X^3 \\
 <p>Let <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, and <span class="math inline">\(Z\)</span> be <a href="joint-conditional.html#def-jointly-distributed">jointly distributed random variables</a>. Each is <a href="random-variables.html#def-discrete-rv">discrete</a> or <a href="random-variables.html#def-continuous-rv">continuous</a>. Let <span class="math inline">\({\mathbb{p}\mathopen{}\left(X=x,\, Y=y,\, Z=z\right)\mathclose{}}\)</span> be a <a href="random-variables.html#def-density-measure">density</a> of their <a href="joint-conditional.html#def-joint-distribution">joint distribution</a> with respect to a <a href="https://morrison-lab.github.io/mds/measures-product.html#def-product-measure" class="cross-site-xref">product measure</a>, with one factor for each variable: <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure" class="cross-site-xref">counting measure</a> if the variable is discrete, and <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure" class="cross-site-xref">Lebesgue measure</a> if it is continuous. Let the <a href="expectation.html#def-expectation">means</a> of <span class="math inline">\(Y^2\)</span> and <span class="math inline">\(Z^2\)</span> be less than infinity. Then the <a href="#/def-cov">covariance</a> of <span class="math inline">\(Y\)</span> and <span class="math inline">\(Z\)</span> is the mean of their <a href="#/def-cond-cov">conditional covariance</a> given <span class="math inline">\(X\)</span>, plus the covariance of their <a href="conditional-expectation.html#def-cond-expectation-rv">conditional expectations</a> given <span class="math inline">\(X\)</span>:</p>
 <p><span id="eq-total-cov"><span class="math display">\[
 {\operatorname{Cov}\mathopen{}\left(Y,Z\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
-\tag{6}\]</span></span></p>
+\tag{10}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof" class="cross-site-xref">proof</a> repeats that of the <a href="variance-covariance.html#thm-total-variance">law of total variance</a>, with <span class="math inline">\(Y \cdot Z\)</span> in place of <span class="math inline">\(Y^2\)</span>. Since <span class="math inline">\(\mathopen{}\left|Y \cdot Z\right|\mathclose{} \le Y^2 + Z^2\)</span>, the <a href="expectation.html#def-expectation">mean</a> of <span class="math inline">\(\mathopen{}\left|Y \cdot Z\right|\mathclose{}\)</span> is less than infinity. <a href="fubini-tonelli.html#cor-lie-function">Corollary: The law of iterated expectations holds for a function of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span></a> for <span class="math inline">\(X\)</span> and the <a href="random-vectors.html#def-random-vector">random vector</a> <span class="math inline">\((Y, Z)\)</span>, with the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(h(x, (y, z)) = y \cdot z\)</span>, gives:</p>
 <p><span id="eq-total-cov-product"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \cdot Z \mid X\right]\mathclose{}}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y \cdot Z\right]\mathclose{}}
-\tag{7}\]</span></span></p>
+\tag{11}\]</span></span></p>
 <p><strong>The <a href="#/def-cond-cov">conditional covariance</a>.</strong> The <a href="joint-conditional.html#def-cond-distribution">conditional distribution</a> of <span class="math inline">\((Y, Z)\)</span> given <span class="math inline">\(X=x\)</span> is the <a href="joint-conditional.html#def-joint-distribution">joint distribution</a> of some two variables, and the <a href="#/def-cond-cov">conditional covariance</a> of <span class="math inline">\(Y\)</span> and <span class="math inline">\(Z\)</span> given <span class="math inline">\(X=x\)</span> is the <a href="#/def-cov">covariance</a> of those two. So <a href="#/thm-alt-cov" class="quarto-xref">Theorem&nbsp;1</a> holds for the conditional covariance too:</p>
 <p><span id="eq-cond-cov-simplified"><span class="math display">\[
 {{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y \cdot Z \mid X\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}
-\tag{8}\]</span></span></p>
+\tag{12}\]</span></span></p>
 <p>The <a href="expectation.html#def-expectation">means</a> of <span class="math inline">\({\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\)</span> and <span class="math inline">\({\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\)</span> are less than infinity, as in the proof of <a href="variance-covariance.html#thm-total-variance">Theorem: Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula)</a>, so the mean of <span class="math inline">\(\mathopen{}\left|{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right|\mathclose{}\)</span> is less than infinity too.</p>
 <p><strong>The first <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-term" class="cross-site-xref">term</a> of the law:</strong></p>
 <p><span id="eq-total-cov-within"><span class="math display">\[
 \begin{aligned}
 &amp;{\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\right]\mathclose{}}
 \\&amp;= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \cdot Z \mid X\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}}
-&amp;&amp; \text{(}\href{#eq-cond-cov-simplified}{\text{Equation~8}}\text{, linearity)}
+&amp;&amp; \text{(}\href{#eq-cond-cov-simplified}{\text{Equation~12}}\text{, linearity)}
 \\&amp;= {\mathbb{E}\mathopen{}\left[Y \cdot Z\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}}
-&amp;&amp; \text{(}\href{#eq-total-cov-product}{\text{Equation~7}}\text{)}
+&amp;&amp; \text{(}\href{#eq-total-cov-product}{\text{Equation~11}}\text{)}
 \end{aligned}
-\tag{9}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p><strong>The second term of the law:</strong></p>
 <p><span id="eq-total-cov-between"><span class="math display">\[
 \begin{aligned}
@@ -764,18 +765,18 @@ XY &amp;= X^3 \\
 \\&amp;= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \cdot{{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
 &amp;&amp; \text{(iterated expectations)}
 \end{aligned}
-\tag{10}\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p><strong>Both terms together:</strong></p>
 <p><span id="eq-total-cov-sum"><span class="math display">\[
 \begin{aligned}
 &amp;{\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\right]\mathclose{}}
 \\&amp;\quad + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
 \\&amp;= {\mathbb{E}\mathopen{}\left[Y \cdot Z\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} \cdot{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
-&amp;&amp; \text{(add }\href{#eq-total-cov-within}{\text{Equation~9}}\text{, }\href{#eq-total-cov-between}{\text{Equation~10}}\text{)}
+&amp;&amp; \text{(add }\href{#eq-total-cov-within}{\text{Equation~13}}\text{, }\href{#eq-total-cov-between}{\text{Equation~14}}\text{)}
 \\&amp;= {\operatorname{Cov}\mathopen{}\left(Y, Z\right)\mathclose{}}
 &amp;&amp; \text{(}\href{#thm-alt-cov}{\text{Theorem~1}}\text{)}
 \end{aligned}
-\tag{11}\]</span></span></p>
+\tag{15}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X, Y and Z are the letters of the law of total covariance --><div id="exm-total-cov-auto" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Heavier cars are faster overall and slower at a given cylinder count)</strong></span> Pick one of the models of the Auto data from the <a href="probability-basics.html#exm-random-experiment">car model</a> example <a href="probability-basics.html#def-random-choice">at random</a>. Let <span class="math inline">\(X\)</span> be its number of cylinders, let <span class="math inline">\(Y\)</span> be its weight in pounds, and let <span class="math inline">\(Z\)</span> be the time in seconds that it needs to go from 0 to 60 miles per hour. Each model has the same <a href="probability-basics.html#def-probability">probability</a>, so each <a href="#/def-cond-cov">conditional covariance</a> of <span class="math inline">\(Y\)</span> and <span class="math inline">\(Z\)</span> given <span class="math inline">\(X = x\)</span> is the <a href="#/def-cov">covariance</a> among the models with <span class="math inline">\(x\)</span> cylinders. The code computes these covariances and the <a href="conditional-expectation.html#def-cond-expectation">conditional means</a>, and then the two terms of <a href="#/thm-total-cov" class="quarto-xref">Theorem&nbsp;3</a>:</p>
@@ -877,7 +878,7 @@ XY &amp;= X^3 \\
 \\ &amp;\qquad + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
 \\ &amp;\quad\approx 103 - 1{,}077.
 \end{aligned}
-\tag{12}\]</span></span></p>
+\tag{16}\]</span></span></p>
 <p>The two terms add to <span class="math inline">\(-974\)</span>, the covariance that the code computes from all the models at once. They have opposite signs, and <a href="#/fig-total-cov-auto" class="quarto-xref">Figure&nbsp;2</a> shows why. Averaged over the cylinder counts, the heavier models need more time than the lighter ones with the same number of cylinders. But the models with 8 cylinders are the heaviest and need the least time on average, and those with 4 cylinders are the lightest and need more.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb5-2"><a aria-label="2"></a></span>

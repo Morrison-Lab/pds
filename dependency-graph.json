@@ -746,16 +746,6 @@
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable"
   },
   {
-   "id": "mds/calculus-derivatives#thm-chain-rule",
-   "site": "mds",
-   "page": "calculus-derivatives",
-   "div": "thm-chain-rule",
-   "kind": "thm",
-   "title": "chain rule",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule"
-  },
-  {
    "id": "mds/calculus-double-integrals#thm-fubini-tonelli",
    "site": "mds",
    "page": "calculus-double-integrals",
@@ -5051,51 +5041,11 @@
   ],
   [
    "pds/covariance#thm-indpt-uncorrelated",
-   "mds/algebra-basics#def-absolute-value"
-  ],
-  [
-   "pds/covariance#thm-indpt-uncorrelated",
-   "mds/measures-measure-spaces#def-counting-measure"
-  ],
-  [
-   "pds/covariance#thm-indpt-uncorrelated",
-   "mds/measures-measure-spaces#def-lebesgue-measure"
-  ],
-  [
-   "pds/covariance#thm-indpt-uncorrelated",
    "pds/covariance#def-cov"
   ],
   [
    "pds/covariance#thm-indpt-uncorrelated",
    "pds/covariance#thm-alt-cov"
-  ],
-  [
-   "pds/covariance#thm-indpt-uncorrelated",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/covariance#thm-indpt-uncorrelated",
-   "pds/fubini-tonelli#cor-fubini-joint"
-  ],
-  [
-   "pds/covariance#thm-indpt-uncorrelated",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "pds/covariance#thm-indpt-uncorrelated",
-   "pds/joint-conditional#def-joint-pmf"
-  ],
-  [
-   "pds/covariance#thm-indpt-uncorrelated",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/covariance#thm-indpt-uncorrelated",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "pds/covariance#thm-indpt-uncorrelated",
-   "pds/random-variables#def-pdf"
   ],
   [
    "pds/covariance#thm-total-cov",
@@ -5627,35 +5577,15 @@
   ],
   [
    "pds/cumulative-distributions#thm-normal-affine",
-   "mds/calculus-derivatives#def-derivative"
-  ],
-  [
-   "pds/cumulative-distributions#thm-normal-affine",
-   "mds/calculus-derivatives#thm-chain-rule"
-  ],
-  [
-   "pds/cumulative-distributions#thm-normal-affine",
-   "mds/calculus-integration#def-continuous"
-  ],
-  [
-   "pds/cumulative-distributions#thm-normal-affine",
    "pds/cumulative-distributions#def-cdf"
   ],
   [
    "pds/cumulative-distributions#thm-normal-affine",
+   "pds/cumulative-distributions#thm-cdf-derivative-density"
+  ],
+  [
+   "pds/cumulative-distributions#thm-normal-affine",
    "pds/cumulative-distributions#thm-cdf-derivative-is-density"
-  ],
-  [
-   "pds/cumulative-distributions#thm-normal-affine",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/cumulative-distributions#thm-normal-affine",
-   "pds/random-variables#def-normal"
-  ],
-  [
-   "pds/cumulative-distributions#thm-normal-affine",
-   "pds/random-variables#def-pdf"
   ],
   [
    "pds/delta-method#cor-estimated-entropy-limit",
@@ -5676,18 +5606,6 @@
   [
    "pds/delta-method#thm-delta-method",
    "pds/delta-method#lem-indist-scale"
-  ],
-  [
-   "pds/distributions#cor-gamma-exponential",
-   "pds/distributions#def-event-rate"
-  ],
-  [
-   "pds/distributions#cor-gamma-exponential",
-   "pds/random-variables#def-exponential"
-  ],
-  [
-   "pds/distributions#cor-gamma-exponential",
-   "pds/random-variables#def-pdf"
   ],
   [
    "pds/distributions#cor-gamma-mean",
@@ -5743,27 +5661,7 @@
   ],
   [
    "pds/distributions#def-gamma",
-   "mds/calculus-ftc#def-gamma-function"
-  ],
-  [
-   "pds/distributions#def-gamma",
    "pds/distributions#def-event-rate"
-  ],
-  [
-   "pds/distributions#def-gamma",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/distributions#def-gamma",
-   "pds/random-variables#def-distribution"
-  ],
-  [
-   "pds/distributions#def-gamma",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "pds/distributions#def-gamma",
-   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/distributions#def-laplace",
@@ -6363,47 +6261,7 @@
   ],
   [
    "pds/expectation#thm-expectation-density",
-   "mds/algebra-basics#def-negative-part"
-  ],
-  [
-   "pds/expectation#thm-expectation-density",
-   "mds/algebra-basics#def-positive-negative-parts"
-  ],
-  [
-   "pds/expectation#thm-expectation-density",
-   "mds/algebra-polynomials#def-sequence-limit"
-  ],
-  [
-   "pds/expectation#thm-expectation-density",
-   "mds/indicator-functions#def-indicator-function"
-  ],
-  [
-   "pds/expectation#thm-expectation-density",
-   "mds/measures-integrals#def-integral"
-  ],
-  [
-   "pds/expectation#thm-expectation-density",
-   "mds/measures-measure-spaces#def-measure"
-  ],
-  [
-   "pds/expectation#thm-expectation-density",
    "pds/expectation#def-expectation"
-  ],
-  [
-   "pds/expectation#thm-expectation-density",
-   "pds/probability-basics#def-event"
-  ],
-  [
-   "pds/expectation#thm-expectation-density",
-   "pds/random-variables#def-density-measure"
-  ],
-  [
-   "pds/expectation#thm-expectation-density",
-   "pds/random-variables#def-distribution"
-  ],
-  [
-   "pds/expectation#thm-expectation-density",
-   "pds/random-variables#def-random-variable"
   ],
   [
    "pds/expectation#thm-linearity-expectation",
@@ -6456,10 +6314,6 @@
   [
    "pds/fubini-tonelli#cor-fubini-joint",
    "pds/fubini-tonelli#thm-fubini-tonelli-measure"
-  ],
-  [
-   "pds/fubini-tonelli#cor-fubini-joint",
-   "pds/joint-conditional#def-joint-density-mass"
   ],
   [
    "pds/fubini-tonelli#cor-lie-function",

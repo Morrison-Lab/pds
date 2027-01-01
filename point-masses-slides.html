@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 22:51:39 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 23:49:49 (PST)</p>
 </section><section id="sec-point-mass-definition" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> One value with certainty</h2>
 <p><span id="sec-point-masses"></span></p>
@@ -438,7 +438,7 @@ Figure&nbsp;1: The CDF of the point mass at 4
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>center <span class="ot">&lt;-</span> <span class="dv">4</span></span>
 <span id="cb2-2"><a aria-label="2"></a>half_widths <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">8</span>)</span>
 <span id="cb2-3"><a aria-label="3"></a>x_label <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(<span class="st">"$x$"</span>)</span>
-<span id="cb2-4"><a aria-label="4"></a>density_label <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(<span class="st">"$f_X(x)$"</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a>density_label <span class="ot">&lt;-</span> <span class="st">"Density"</span></span>
 <span id="cb2-5"><a aria-label="5"></a><span class="co"># In R figures, \epsilon prints the same letter as \varepsilon in the caption;</span></span>
 <span id="cb2-6"><a aria-label="6"></a><span class="co"># R has no \varepsilon.</span></span>
 <span id="cb2-7"><a aria-label="7"></a>half_width_label <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(<span class="st">"$</span><span class="sc">\\</span><span class="st">epsilon$"</span>)</span>
@@ -546,7 +546,7 @@ Figure&nbsp;2: Uniform densities centered at 4, by half-width <span class="math 
 <span id="cb3-5"><a aria-label="5"></a>  <span class="st">"2"</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span></span>
 <span id="cb3-6"><a aria-label="6"></a>)</span>
 <span id="cb3-7"><a aria-label="7"></a>heads_label <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(<span class="st">"Number of heads, $x$"</span>)</span>
-<span id="cb3-8"><a aria-label="8"></a>weight_label <span class="ot">&lt;-</span> latex2exp<span class="sc">::</span><span class="fu">TeX</span>(<span class="st">"Weight, $f_X(x)$"</span>)</span>
+<span id="cb3-8"><a aria-label="8"></a>weight_label <span class="ot">&lt;-</span> <span class="st">"Weight"</span></span>
 <span id="cb3-9"><a aria-label="9"></a></span>
 <span id="cb3-10"><a aria-label="10"></a>masses_plot <span class="ot">&lt;-</span></span>
 <span id="cb3-11"><a aria-label="11"></a>  heads_masses <span class="sc">|&gt;</span></span>

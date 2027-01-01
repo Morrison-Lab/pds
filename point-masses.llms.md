@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 22:51:39 (PST)
+Last modified: 2026-12-31 23:49:49 (PST)
 
 # 1 One value with certainty
 
@@ -99,7 +99,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > center <- 4
 > half_widths <- c(1, 1 / 2, 1 / 4, 1 / 8)
 > x_label <- latex2exp::TeX("$x$")
-> density_label <- latex2exp::TeX("$f_X(x)$")
+> density_label <- "Density"
 > # In R figures, \epsilon prints the same letter as \varepsilon in the caption;
 > # R has no \varepsilon.
 > half_width_label <- latex2exp::TeX("$\\epsilon$")
@@ -215,7 +215,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 >   "2", 1 / 4
 > )
 > heads_label <- latex2exp::TeX("Number of heads, $x$")
-> weight_label <- latex2exp::TeX("Weight, $f_X(x)$")
+> weight_label <- "Weight"
 >
 > masses_plot <-
 >   heads_masses |>

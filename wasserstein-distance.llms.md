@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 22:51:39 (PST)
+Last modified: 2026-12-31 23:49:49 (PST)
 
 # 1 Couplings
 
@@ -239,18 +239,18 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 >
 > **Exercise 2 (Area between the CDFs of two coins)**
 >
-> Take the two coins of [Example 1](#exm-coupling-coins), and let $F$ and $G$ be the [CDFs](cumulative-distributions.llms.md#def-cdf) of $p$ and $q$.
+> Take the two coins of [Example 1](#exm-coupling-coins), and let $\mathbb{F}_p$ and $\mathbb{F}_q$ be the [CDFs](cumulative-distributions.llms.md#def-cdf) of $p$ and $q$.
 >
-> Calculate the area between them, $\int_{\mathbb{R}} \mathopen{}\left|F(t) - G(t)\right|\mathclose{} \, dt$.
+> Calculate the area between them, $\int_{\mathbb{R}} \mathopen{}\left|\mathbb{F}_p(t) - \mathbb{F}_q(t)\right|\mathclose{} \, dt$.
 
 > **NOTE:**
 >
 > *Solution 2*.
 >
-> For $t < 0$, both [CDFs](cumulative-distributions.llms.md#def-cdf) are 0, and for $t \ge 1$, both are 1. In between, each CDF is the [probability](probability-basics.llms.md#def-probability) of tails: $F(t) = \tfrac{1}{2}$ and $G(t) = \tfrac{1}{10}$. So:
+> For $t < 0$, both [CDFs](cumulative-distributions.llms.md#def-cdf) are 0, and for $t \ge 1$, both are 1. In between, each CDF is the [probability](probability-basics.llms.md#def-probability) of tails: $\mathbb{F}_p(t) = \tfrac{1}{2}$ and $\mathbb{F}_q(t) = \tfrac{1}{10}$. So:
 >
 > $$\begin{aligned}
-> \int_{\mathbb{R}} \mathopen{}\left|F(t) - G(t)\right|\mathclose{} \, dt
+> \int_{\mathbb{R}} \mathopen{}\left|\mathbb{F}_p(t) - \mathbb{F}_q(t)\right|\mathclose{} \, dt
 > &= \int_0^1 \mathopen{}\left|\tfrac{1}{2} - \tfrac{1}{10}\right|\mathclose{} \, dt
 > && \text{(the CDFs differ only on } [0, 1) \text{)} \\
 > &= 0.4
@@ -264,9 +264,9 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 >
 > **Theorem 2 (The Wasserstein distance is the area between the two CDFs)**
 >
-> Let $X$ and $Y$ be two [random variables](random-variables.llms.md#def-random-variable) whose [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) have finite means (${\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} < \infty$ and ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$). Let $p$ and $q$ be their [distributions](random-variables.llms.md#def-distribution), and let $F$ and $G$ be their [CDFs](cumulative-distributions.llms.md#def-cdf). The [Wasserstein distance](#def-wasserstein-distance) between $p$ and $q$ is the area between $F$ and $G$ [\[5\]](#ref-peyre2019computational), Remark 2.30:
+> Let $X$ and $Y$ be two [random variables](random-variables.llms.md#def-random-variable) whose [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) have finite means (${\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} < \infty$ and ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$). Let $p$ and $q$ be their [distributions](random-variables.llms.md#def-distribution), and let $\mathbb{F}_p$ and $\mathbb{F}_q$ be their [CDFs](cumulative-distributions.llms.md#def-cdf). The [Wasserstein distance](#def-wasserstein-distance) between $p$ and $q$ is the area between $\mathbb{F}_p$ and $\mathbb{F}_q$ [\[5\]](#ref-peyre2019computational), Remark 2.30:
 >
-> $${W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = \int_{\mathbb{R}} \mathopen{}\left|F(t) - G(t)\right|\mathclose{} \, dt
+> $${W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = \int_{\mathbb{R}} \mathopen{}\left|\mathbb{F}_p(t) - \mathbb{F}_q(t)\right|\mathclose{} \, dt
 > \tag{8}$$
 
 > **NOTE:**
@@ -280,30 +280,41 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 > $$\mathopen{}\left|x - y\right|\mathclose{} = \int_{\mathbb{R}} \mathopen{}\left|{\mathbb{1}\mathopen{}\left(x \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(y \le t\right)\mathclose{}}\right|\mathclose{} \, dt
 > \tag{9}$$
 >
-> *At least the area.* For every [coupling](#def-coupling) of $p$ and $q$:
+> *At least the area.* Take any [coupling](#def-coupling) of $p$ and $q$. The second line uses [Theorem: Fubini–Tonelli theorem, measure-theoretic form](fubini-tonelli.llms.md#thm-fubini-tonelli-measure), and the third uses [Theorem: The absolute value of an expectation is at most the expectation of the absolute value](expectation.llms.md#thm-abs-expectation):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}}
 > &= {\mathbb{E}\mathopen{}\left[\int_{\mathbb{R}} \mathopen{}\left|{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right|\mathclose{} \, dt\right]\mathclose{}}
 > && \text{(}\href{#eq-wasserstein-distance-cdf-indicators}{\text{Equation~9}}\text{)} \\
 > &= \int_{\mathbb{R}} {\mathbb{E}\mathopen{}\left[\mathopen{}\left|{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right|\mathclose{}\right]\mathclose{}} \, dt
-> && \text{(}\href{fubini-tonelli.html#thm-fubini-tonelli-measure}{\text{Theorem on another page}}\text{)} \\
+> && \text{(Tonelli)} \\
 > &\ge \int_{\mathbb{R}} \mathopen{}\left|{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right]\mathclose{}}\right|\mathclose{} \, dt
-> && \text{(}\href{expectation.html#thm-abs-expectation}{\text{Theorem on another page}}\text{)} \\
+> && \text{(inequality)} \\
 > &= \int_{\mathbb{R}} \mathopen{}\left|\mathbb{P}(X \le t) - \mathbb{P}(Y \le t)\right|\mathclose{} \, dt
-> && \text{(an indicator's mean is a probability)} \\
-> &= \int_{\mathbb{R}} \mathopen{}\left|F(t) - G(t)\right|\mathclose{} \, dt
-> && \text{(}\href{cumulative-distributions.html#def-cdf}{\text{Definition on another page}}\text{)}
+> && \text{(indicators)} \\
+> &= \int_{\mathbb{R}} \mathopen{}\left|\mathbb{F}_p(t) - \mathbb{F}_q(t)\right|\mathclose{} \, dt
+> && \text{(CDFs)}
 > \end{aligned}
 > \tag{10}$$
 >
-> *A coupling that attains the area.* Let $U$ be [uniform](random-variables.llms.md#def-uniform) on $(0, 1)$, and let $X = \inf {{\mathopen{}\left\{s : F(s) \ge U\right\}\mathclose{}}}$ and $Y = \inf {{\mathopen{}\left\{s : G(s) \ge U\right\}\mathclose{}}}$, the [quantile functions](cumulative-distributions.llms.md#def-quantile-function) of $p$ and $q$ at the same $U$.
+> *A coupling that attains the area.* Let $U$ be [uniform](random-variables.llms.md#def-uniform) on $(0, 1)$, and let $X = \inf {{\mathopen{}\left\{s : \mathbb{F}_p(s) \ge U\right\}\mathclose{}}}$ and $Y = \inf {{\mathopen{}\left\{s : \mathbb{F}_q(s) \ge U\right\}\mathclose{}}}$, the [quantile functions](cumulative-distributions.llms.md#def-quantile-function) of $p$ and $q$ at the same $U$.
 >
-> First, the [event](probability-basics.llms.md#def-event) $X \le t$ is the event $U \le F(t)$. The [CDF](cumulative-distributions.llms.md#def-cdf) $F$ is [non-decreasing](cumulative-distributions.llms.md#thm-cdf-properties), so ${{\mathopen{}\left\{s : F(s) \ge U\right\}\mathclose{}}}$ is an interval that extends to $\infty$. It contains its left end $X$, because at every $s$, $F(s + 1/n)$ decreases to $F(s)$ as $n$ grows: their [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) is the [probability](probability-basics.llms.md#def-probability) of $(s, s + 1/n]$, and these intervals decrease to the [empty set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-empty-set), so [Theorem: Continuity of probability](probability-basics.llms.md#thm-continuity-probability) applies. Hence $t$ is in the interval exactly when $X \le t$.
+> First, the [event](probability-basics.llms.md#def-event) $X \le t$ is the event $U \le \mathbb{F}_p(t)$. The [CDF](cumulative-distributions.llms.md#def-cdf) $\mathbb{F}_p$ is [non-decreasing](cumulative-distributions.llms.md#thm-cdf-properties), so ${{\mathopen{}\left\{s : \mathbb{F}_p(s) \ge U\right\}\mathclose{}}}$ is an interval that extends to $\infty$. It contains its left end $X$, because $\mathbb{F}_p(s + 1/n)$ decreases to $\mathbb{F}_p(s)$ at every $s$ as $n$ grows: their [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) is the [probability](probability-basics.llms.md#def-probability) of $(s, s + 1/n]$, and these intervals decrease to the [empty set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-empty-set), so [Theorem: Continuity of probability](probability-basics.llms.md#thm-continuity-probability) applies. Hence $t$ is in the interval exactly when $X \le t$.
 >
-> It follows that $\mathbb{P}(X \le t) = \mathbb{P}(U \le F(t)) = F(t)$, so $X$ has the [distribution](random-variables.llms.md#def-distribution) $p$ by [Theorem: The CDF determines the distribution](cumulative-distributions.llms.md#thm-cdf-characterizes). The same reasoning with $G$ in place of $F$ shows that $Y$ has the distribution $q$. The [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) is therefore a [coupling](#def-coupling).
+> It follows that:
 >
-> For a fixed $t$, suppose $F(t) \ge G(t)$. Then $U \le G(t)$ [implies](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-implies) $U \le F(t)$, so ${\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}} \ge 0$ for every value of $U$. If $F(t) < G(t)$, the difference is $\le 0$ for every value of $U$. Either way the difference never changes sign, so its mean [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) equals the absolute value of its mean, and the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) in [Equation 10](#eq-wasserstein-distance-cdf-lower) is an equality.
+> $$\begin{aligned}
+> \mathbb{P}(X \le t)
+> &= \mathbb{P}(U \le \mathbb{F}_p(t))
+> && \text{(same event)} \\
+> &= \mathbb{F}_p(t)
+> && \text{(} U \text{ is uniform)}
+> \end{aligned}
+> \tag{11}$$
+>
+> So $X$ has the [distribution](random-variables.llms.md#def-distribution) $p$ by [Theorem: The CDF determines the distribution](cumulative-distributions.llms.md#thm-cdf-characterizes). The same reasoning with $\mathbb{F}_q$ in place of $\mathbb{F}_p$ shows that $Y$ has the distribution $q$. The [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) is therefore a [coupling](#def-coupling).
+>
+> For a fixed $t$, suppose $\mathbb{F}_p(t) \ge \mathbb{F}_q(t)$. Then $U \le \mathbb{F}_q(t)$ [implies](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-implies) $U \le \mathbb{F}_p(t)$, so ${\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}} \ge 0$ for every value of $U$. If $\mathbb{F}_p(t) < \mathbb{F}_q(t)$, the difference is $\le 0$ for every value of $U$. Either way the difference never changes sign, so its mean [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) equals the absolute value of its mean, and the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) in [Equation 10](#eq-wasserstein-distance-cdf-lower) is an equality.
 
 > **NOTE:**
 >
@@ -318,7 +329,7 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 > &= \tfrac{1}{2}
 > && \text{(add)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{12}$$
 >
 > Moving probability $\tfrac{1}{4}$ from 0 to 2, a [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) of 2, turns $p$ into $q$, and $\tfrac{1}{4} \times 2 = \tfrac{1}{2}$ too.
 >
@@ -380,7 +391,7 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 >
 > **Exercise 3 (Wasserstein distance when one CDF is never below the other)**
 >
-> Let $X$, $Y$, $p$, $q$, $F$, and $G$ be as in [Theorem 2](#thm-wasserstein-distance-cdf). Let $F(t) \ge G(t)$ for every $t$.
+> Let $X$, $Y$, $p$, $q$, $\mathbb{F}_p$, and $\mathbb{F}_q$ be as in [Theorem 2](#thm-wasserstein-distance-cdf). Let $\mathbb{F}_p(t) \ge \mathbb{F}_q(t)$ [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $t$.
 >
 > Show that the [Wasserstein distance](#def-wasserstein-distance) is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) of the [expectations](expectation.llms.md#def-expectation), ${W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$.
 
@@ -391,44 +402,44 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 > Let ${\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) that $X \le t$. For two numbers $x \le y$, the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) ${\mathbb{1}\mathopen{}\left(x \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(y \le t\right)\mathclose{}}$ is 1 for $t$ in $[x, y)$ and 0 elsewhere. For $y < x$, it is $-1$ for $t$ in $[y, x)$ and 0 elsewhere. In both cases:
 >
 > $$\int_{\mathbb{R}} \mathopen{}\left({\mathbb{1}\mathopen{}\left(x \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(y \le t\right)\mathclose{}}\right)\mathclose{} \, dt = y - x
-> \tag{12}$$
+> \tag{13}$$
 >
 > Take any [coupling](#def-coupling) of $p$ and $q$, and let $D_t = {\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}$. An indicator’s [expectation](expectation.llms.md#def-expectation) is a [probability](probability-basics.llms.md#def-probability), so the [CDFs](cumulative-distributions.llms.md#def-cdf) satisfy:
 >
-> $$F(t) - G(t) = {\mathbb{E}\mathopen{}\left[D_t\right]\mathclose{}}
-> \tag{13}$$
+> $$\mathbb{F}_p(t) - \mathbb{F}_q(t) = {\mathbb{E}\mathopen{}\left[D_t\right]\mathclose{}}
+> \tag{14}$$
 >
 > Since $\mathopen{}\left|X - Y\right|\mathclose{} \le \mathopen{}\left|X\right|\mathclose{} + \mathopen{}\left|Y\right|\mathclose{}$, and $\mathopen{}\left|X\right|\mathclose{}$ and $\mathopen{}\left|Y\right|\mathclose{}$ have finite means, ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}} < \infty$. So [Theorem: Fubini–Tonelli theorem, measure-theoretic form](fubini-tonelli.llms.md#thm-fubini-tonelli-measure) lets the expectation and the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) trade places. Start from [Theorem 2](#thm-wasserstein-distance-cdf):
 >
 > $$\begin{aligned}
 > &{W_{1}\mathopen{}\left(p, q\right)\mathclose{}} \\
-> &\;= \int_{\mathbb{R}} \mathopen{}\left|F(t) - G(t)\right|\mathclose{} \, dt
+> &\;= \int_{\mathbb{R}} \mathopen{}\left|\mathbb{F}_p(t) - \mathbb{F}_q(t)\right|\mathclose{} \, dt
 > && \text{(area)} \\
-> &\;= \int_{\mathbb{R}} \mathopen{}\left(F(t) - G(t)\right)\mathclose{} \, dt
-> && \text{(} F \ge G \text{)} \\
+> &\;= \int_{\mathbb{R}} \mathopen{}\left(\mathbb{F}_p(t) - \mathbb{F}_q(t)\right)\mathclose{} \, dt
+> && \text{(} \mathbb{F}_p \ge \mathbb{F}_q \text{)} \\
 > &\;= \int_{\mathbb{R}} {\mathbb{E}\mathopen{}\left[D_t\right]\mathclose{}} \, dt
-> && \text{(}\href{#eq-wasserstein-distance-ordered-difference}{\text{Equation~13}}\text{)} \\
+> && \text{(}\href{#eq-wasserstein-distance-ordered-difference}{\text{Equation~14}}\text{)} \\
 > &\;= {\mathbb{E}\mathopen{}\left[\int_{\mathbb{R}} D_t \, dt\right]\mathclose{}}
 > && \text{(swap)} \\
 > &\;= {\mathbb{E}\mathopen{}\left[Y - X\right]\mathclose{}}
-> && \text{(}\href{#eq-wasserstein-distance-ordered-indicators}{\text{Equation~12}}\text{)} \\
+> && \text{(}\href{#eq-wasserstein-distance-ordered-indicators}{\text{Equation~13}}\text{)} \\
 > &\;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 > && \text{(linearity)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
 > **Corollary 1 (The Wasserstein distance is the difference of the means if one CDF is never below the other)**
 >
-> Let $X$ and $Y$ be two [random variables](random-variables.llms.md#def-random-variable) whose [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) have finite means (${\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} < \infty$ and ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$). Let $p$ and $q$ be their [distributions](random-variables.llms.md#def-distribution), and let $F$ and $G$ be their [CDFs](cumulative-distributions.llms.md#def-cdf). Suppose the CDF $F$ is never below the CDF $G$, so that $F(t) \ge G(t)$ for every $t$. Then [Theorem 2](#thm-wasserstein-distance-cdf) gives:
+> Let $X$ and $Y$ be two [random variables](random-variables.llms.md#def-random-variable) whose [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) have finite means (${\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}\right]\mathclose{}} < \infty$ and ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}} < \infty$). Let $p$ and $q$ be their [distributions](random-variables.llms.md#def-distribution), and let $\mathbb{F}_p$ and $\mathbb{F}_q$ be their [CDFs](cumulative-distributions.llms.md#def-cdf). Suppose the CDF $\mathbb{F}_p$ is never below the CDF $\mathbb{F}_q$, so that $\mathbb{F}_p(t) \ge \mathbb{F}_q(t)$ [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $t$. Then [Theorem 2](#thm-wasserstein-distance-cdf) gives:
 >
 > $${W_{1}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
-> \tag{15}$$
+> \tag{16}$$
 
 > **NOTE:**
 >
-> *Proof*. The solution to [Exercise 3](#exr-wasserstein-distance-ordered-cdfs) calculates the area. A second way uses the [coupling](#def-coupling) in the [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) of [Theorem 2](#thm-wasserstein-distance-cdf). There, $X = \inf {{\mathopen{}\left\{s : F(s) \ge U\right\}\mathclose{}}}$ and $Y = \inf {{\mathopen{}\left\{s : G(s) \ge U\right\}\mathclose{}}}$ for the same $U$. Since $F(s) \ge G(s)$, every $s$ with $G(s) \ge U$ also has $F(s) \ge U$. The [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) for $X$ therefore contains the set for $Y$, so its [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) is no larger: $X \le Y$. This coupling attains the [Wasserstein distance](#def-wasserstein-distance):
+> *Proof*. The solution to [Exercise 3](#exr-wasserstein-distance-ordered-cdfs) calculates the area. A second way uses the [coupling](#def-coupling) in the [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) of [Theorem 2](#thm-wasserstein-distance-cdf). There, $X = \inf {{\mathopen{}\left\{s : \mathbb{F}_p(s) \ge U\right\}\mathclose{}}}$ and $Y = \inf {{\mathopen{}\left\{s : \mathbb{F}_q(s) \ge U\right\}\mathclose{}}}$ for the same $U$. Since $\mathbb{F}_p(s) \ge \mathbb{F}_q(s)$, every $s$ with $\mathbb{F}_q(s) \ge U$ also has $\mathbb{F}_p(s) \ge U$. The [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) for $X$ therefore contains the set for $Y$, so its [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) is no larger: $X \le Y$. This coupling attains the [Wasserstein distance](#def-wasserstein-distance):
 >
 > $$\begin{aligned}
 > {W_{1}\mathopen{}\left(p, q\right)\mathclose{}}
@@ -439,7 +450,7 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 > &= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 > && \text{(linearity)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{17}$$
 
 > **NOTE:**
 >

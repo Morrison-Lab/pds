@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 22:51:39 (PST)
+Last modified: 2026-12-31 23:49:49 (PST)
 
 # 1 Defining expectation
 
@@ -61,21 +61,21 @@ Last modified: 2026-12-31 22:51:39 (PST)
 >
 > **Theorem 1 (The expectation is the integral of** $x$ times a density)
 >
-> Let $X$ be a [random variable](random-variables.llms.md#def-random-variable), and let $f_X$ be a [density](random-variables.llms.md#def-density-measure) of the [distribution](random-variables.llms.md#def-distribution) of $X$ with respect to a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ on $\mathbb{R}$. Then the [expectation of](#def-expectation) $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $x$ times the density, against $\mu$, and one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the other does:
+> Let $X$ be a [random variable](random-variables.llms.md#def-random-variable), and let $\mathbb{f}_X$ be a [density](random-variables.llms.md#def-density-measure) of the [distribution](random-variables.llms.md#def-distribution) of $X$ with respect to a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ on $\mathbb{R}$. Then the [expectation of](#def-expectation) $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $x$ times the density, against $\mu$, and one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the other does:
 >
-> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \int_{\mathbb{R}} x \, f_X(x) \, d\mu(x)
+> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \int_{\mathbb{R}} x \, \mathbb{f}_X(x) \, d\mu(x)
 > \tag{4}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $A$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) for which ${\mathopen{}\left\{X \in A\right\}\mathclose{}}$ is an [event](probability-basics.llms.md#def-event). The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the [distribution](random-variables.llms.md#def-distribution) is $\Pr(X \in A)$, and so is its integral against $f_X \, d\mu$, because $f_X$ is a [density](random-variables.llms.md#def-density-measure):
+> *Proof*. Let $A$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) for which ${\mathopen{}\left\{X \in A\right\}\mathclose{}}$ is an [event](probability-basics.llms.md#def-event). The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the [distribution](random-variables.llms.md#def-distribution) is $\Pr(X \in A)$, and so is its integral against $\mathbb{f}_X \, d\mu$, because $\mathbb{f}_X$ is a [density](random-variables.llms.md#def-density-measure):
 >
 > $$\begin{aligned}
 > \int_{\mathbb{R}} {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}} \, \Pr(X \in dx)
 > &= \Pr(X \in A)
-> && \text{(integral of an indicator against the distribution)} \\
-> &= \int_{\mathbb{R}} {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}} \, f_X(x) \, d\mu(x)
-> && \text{(} f_X \text{ is a density of the distribution of } X \text{)}
+> && \text{(indicator)} \\
+> &= \int_{\mathbb{R}} {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}} \, \mathbb{f}_X(x) \, d\mu(x)
+> && \text{(density)}
 > \end{aligned}
 > \tag{5}$$
 >
@@ -85,18 +85,27 @@ Last modified: 2026-12-31 22:51:39 (PST)
 >
 > **Example 2 (Expected number of heads in two fair coin flips)**
 >
-> Let $X$ be the number of heads in two fair coin flips, so $\mathcal{R}(X) = {\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}$, with $\mathbb{P}(X = 0) = \tfrac{1}{4}$, $\mathbb{P}(X = 1) = \tfrac{1}{2}$ and $\mathbb{P}(X = 2) = \tfrac{1}{4}$. Let $\mu$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on ${\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}$. The [PMF](random-variables.llms.md#def-pmf) $f_X(x) = \mathbb{P}(X = x)$ is a [density with respect to counting measure](random-variables.llms.md#prp-pmf-density-counting) of the [distribution](random-variables.llms.md#def-distribution) of $X$, so [Theorem 1](#thm-expectation-density) applies:
+> Let $X$ be the number of heads in two fair coin flips. Its [PMF](random-variables.llms.md#def-pmf) is:
+>
+> $$\mathbb{f}_X(x) = \begin{cases}
+> \tfrac{1}{4}, & x = 0 \\
+> \tfrac{1}{2}, & x = 1 \\
+> \tfrac{1}{4}, & x = 2
+> \end{cases}
+> \tag{6}$$
+>
+> Let $\mu$ be the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on ${\mathopen{}\left\{0, 1, 2\right\}\mathclose{}}$. The PMF $\mathbb{f}_X$ is a [density with respect to counting measure](random-variables.llms.md#prp-pmf-density-counting) of the [distribution](random-variables.llms.md#def-distribution) of $X$, so [Theorem 1](#thm-expectation-density) applies:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
-> &= \int x \, f_X(x) \, d\mu(x)
-> && \text{(the expectation is the integral of } x \text{ times a density)} \\
+> &= \int x \, \mathbb{f}_X(x) \, d\mu(x)
+> && \text{(mean from a density)} \\
 > &= 0 \cdot\tfrac{1}{4} + 1 \cdot\tfrac{1}{2} + 2 \cdot\tfrac{1}{4}
-> && \text{(an integral with respect to counting measure is a sum)} \\
+> && \text{(integral as a sum)} \\
 > &= 1
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{7}$$
 >
 > The second equality is the [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg).
 
@@ -121,19 +130,19 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > &= 1
 > && \text{(add)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{8}$$
 
 > **NOTE:**
 >
 > **Corollary 1 (The expectation of a discrete random variable is a sum)** If $X$ is a [discrete random variable](random-variables.llms.md#def-discrete-rv), then its [expectation](#def-expectation) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of its values, each weighted by its [PMF](random-variables.llms.md#def-pmf):
 >
-> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \sum_{x\in \mathcal{R}(X)} x\cdot\mathbb{P}(X=x) \tag{8}$$
+> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \sum_{x\in \mathcal{R}(X)} x\cdot\mathbb{P}(X=x) \tag{9}$$
 >
 > The expectation is defined [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the sum [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
 
 > **NOTE:**
 >
-> *Proof*. The [PMF](random-variables.llms.md#def-pmf) is a [density with respect to counting measure](random-variables.llms.md#prp-pmf-density-counting) on $\mathcal{R}(X)$, and an [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation). So [Theorem 1](#thm-expectation-density) gives [Equation 8](#eq-expectation-discrete), which is defined [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the sum [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
+> *Proof*. The [PMF](random-variables.llms.md#def-pmf) is a [density with respect to counting measure](random-variables.llms.md#prp-pmf-density-counting) on $\mathcal{R}(X)$, and an [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation). So [Theorem 1](#thm-expectation-density) gives [Equation 9](#eq-expectation-discrete), which is defined [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the sum [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
 
 > **NOTE:**
 >
@@ -152,7 +161,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > &= 3.5
 > && \text{(divide)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{10}$$
 >
 > Now load the die so that the result $6$ has [probability](probability-basics.llms.md#def-probability) $1/2$, and each of $1, \ldots, 5$ has probability $1/10$. The weights still add to $1$, and the expectation moves toward $6$:
 >
@@ -187,7 +196,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > &= \frac{2}{3}
 > && \text{(antiderivative } 2x^3/3 \text{)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{11}$$
 >
 > The expectation is above the midpoint $\frac{1}{2}$, because larger values have a larger [density](random-variables.llms.md#def-pdf).
 
@@ -195,13 +204,13 @@ Last modified: 2026-12-31 22:51:39 (PST)
 >
 > **Corollary 2 (The expectation of a continuous random variable is an integral)** If $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [PDF](random-variables.llms.md#def-pdf) $\mathbb{p}(X=x)$, then its [expectation](#def-expectation) is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its values, each weighted by its [density](random-variables.llms.md#def-pdf):
 >
-> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \int_{x\in \mathcal{R}(X)} x\cdot\mathbb{p}(X=x)\, dx \tag{11}$$
+> $${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \int_{x\in \mathcal{R}(X)} x\cdot\mathbb{p}(X=x)\, dx \tag{12}$$
 >
 > The expectation is defined [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable). The [discrete](random-variables.llms.md#def-discrete-rv) case is compared with this one in [Remark: One integral covers both discrete and continuous distributions](point-masses.llms.md#rem-distribution-integral-both-cases).
 
 > **NOTE:**
 >
-> *Proof*. The [PDF](random-variables.llms.md#def-pdf) is a [density with respect to](random-variables.llms.md#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), and the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) agrees with the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) whenever the latter is defined. So [Theorem 1](#thm-expectation-density) gives [Equation 11](#eq-expectation-continuous), which is defined [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable). [Remark: PMFs and PDFs differ in the reference measure](random-variables.llms.md#rem-pmf-pdf-reference-measures) compares the two reference [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure).
+> *Proof*. The [PDF](random-variables.llms.md#def-pdf) is a [density with respect to](random-variables.llms.md#def-density-measure) [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), and the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) agrees with the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) whenever the latter is defined. So [Theorem 1](#thm-expectation-density) gives [Equation 12](#eq-expectation-continuous), which is defined [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable). [Remark: PMFs and PDFs differ in the reference measure](random-variables.llms.md#rem-pmf-pdf-reference-measures) compares the two reference [measures](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure).
 
 > **NOTE:**
 >
@@ -224,7 +233,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > &= \frac{\beta+ \alpha}{2}
 > && \text{(multiply by } 1 \text{)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{13}$$
 >
 > The [expectation](#def-expectation) is the midpoint of the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval). The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), because $\mathopen{}\left|x\right|\mathclose{} \le \max(\mathopen{}\left|\alpha\right|\mathclose{}, \mathopen{}\left|\beta\right|\mathclose{})$ on the interval.
 
@@ -245,7 +254,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > \\&= \frac{1}{n}\sum_{i=1}^na_i
 > && \text{(definition of the mean)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{14}$$
 
 > **NOTE:**
 >
@@ -282,7 +291,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > \\&= \frac{1}{n}\sum_{i=1}^na_i
 > && \text{(each unit has exactly one value, so the double sum counts every unit once)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{15}$$
 >
 > When the values are distinct, every $n_y$ is $1$, and [Proposition 2](#prp-population-mean-expectation) reduces to [Proposition 1](#prp-mean-expectation).
 
@@ -373,7 +382,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > \\&= \frac{1}{2}
 > && \text{(integrate)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{16}$$
 >
 > That value is the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of the finite population means.
 
@@ -433,7 +442,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > \\&= 0 + \pi&& \text{(multiplication by 0 and 1)}
 > \\&= \pi&& \text{(addition of 0)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -474,11 +483,11 @@ Last modified: 2026-12-31 22:51:39 (PST)
 >
 > **[Discrete](random-variables.llms.md#def-discrete-rv) case.** For any function $g$ of a *discrete* random variable $X$ [\[6\]](#ref-wikipedia_law_of_the_unconscious_statistician):
 >
-> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x) \tag{17}$$
+> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x) \tag{18}$$
 >
 > **[Continuous](random-variables.llms.md#def-continuous-rv) case.** For any function $g$ of a *continuous* random variable $X$:
 >
-> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \int_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{p}(X=x)\, dx \tag{18}$$
+> $${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} = \int_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{p}(X=x)\, dx \tag{19}$$
 
 > **NOTE:**
 >
@@ -493,7 +502,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > \\&= \sum_{y \in \mathcal{R}(Y)} \sum_{\substack{x \in \mathcal{R}(X) \\ g(x) = y}} g(x) \cdot\mathbb{P}(X=x) && \text{(} y = g(x) \text{ for every term of the inner sum)}
 > \\&= \sum_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{P}(X=x) && \text{(the groups partition } \mathcal{R}(X) \text{)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{20}$$
 >
 > The last equality regroups a possibly [infinite sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum), which is valid because ${\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}}$ is defined only when the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
 >
@@ -506,7 +515,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > \\&= \int y \cdot\mathbb{p}(X=h(y)) \cdot h'(y)\,dy && \text{(density of } Y \text{)}
 > \\&= \int g(x) \cdot\mathbb{p}(X=x)\,dx && \text{(substitute } y = g(x) \text{, so } h(y) = x \text{ and } h'(y)\,dy = dx \text{)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{21}$$
 >
 > Each [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) runs over the [range of](random-variables.llms.md#def-range) its variable, and $g$ carries $\mathcal{R}(X)$ onto $\mathcal{R}(Y)$. For a strictly decreasing $g$, the same calculation holds with $\Pr(Y \le y) = \Pr(X \ge h(y))$ and $\mathopen{}\left|h'(y)\right|\mathclose{}$ in place of $h'(y)$.
 
@@ -649,7 +658,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + b{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + c
 > && \text{(expectation of a discrete random variable)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{22}$$
 >
 > Splitting and exchanging the [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is valid because the sums [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable), since $\mathopen{}\left|ax + by + c\right|\mathclose{} \le \mathopen{}\left|a\right|\mathclose{}\mathopen{}\left|x\right|\mathclose{} + \mathopen{}\left|b\right|\mathclose{}\mathopen{}\left|y\right|\mathclose{} + \mathopen{}\left|c\right|\mathclose{}$ and ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ and ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ are defined.
 >
@@ -704,7 +713,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > &= a{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c
 > && \text{(simplify)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{23}$$
 >
 > Splitting the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) is valid because both pieces [converge absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable): the first because ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ is defined, and the second because its [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is a non-negative density.
 
@@ -852,7 +861,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > &= 1
 > && \text{(1 is positive)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{24}$$
 >
 > The [expectation of](#def-expectation) the absolute value is:
 >
@@ -865,7 +874,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > &= 2
 > && \text{(add)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{25}$$
 >
 > The second is larger, because the loss is subtracted from the win in ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ and added to it in ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$.
 
@@ -876,7 +885,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > Let $Z$ be a [random variable](random-variables.llms.md#def-random-variable) whose [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) has a mean ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$ that is less than $\infty$. The absolute value of the [expectation of](#def-expectation) $Z$ is at most the expectation of its absolute value:
 >
 > $$\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{} \le {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}
-> \tag{25}$$
+> \tag{26}$$
 
 > **NOTE:**
 >
@@ -886,7 +895,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{} - Z\right]\mathclose{}} \ge 0 \\
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{} + Z\right]\mathclose{}} \ge 0
 > \end{aligned}
-> \tag{26}$$
+> \tag{27}$$
 >
 > The first says that ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$. The second says that $-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$. One of ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ and $-{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$ is $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}$, so $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{}$ is at most ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}}$ too.
 
@@ -903,7 +912,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > &= -\tfrac{1}{19}
 > && \text{(add)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{28}$$
 >
 > The bet loses about 5 cents on average, so $\mathopen{}\left|{\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right|\mathclose{} = \frac{1}{19}$. But every spin moves exactly 1 dollar, so ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} = 1$. The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the mean is the smaller of the two, as [Theorem 6](#thm-abs-expectation) says. [Figure 1](#fig-abs-expectation) draws both.
 >

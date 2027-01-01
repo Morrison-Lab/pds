@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 22:51:39 (PST)
+Last modified: 2026-12-31 23:49:49 (PST)
 
 > **NOTE:**
 >
@@ -909,22 +909,28 @@ Last modified: 2026-12-31 22:51:39 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Gamma distribution)** A non-negative [random variable](random-variables.llms.md#def-random-variable) $T$ has the **gamma [distribution](random-variables.llms.md#def-distribution)** with shape $\alpha> 0$ and [rate](#def-event-rate) ${\lambda}> 0$, written $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, if $T$ is [continuous](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf):
+> **Definition 7 (Gamma distribution)**
 >
-> $$f(t) \stackrel{\text{def}}{=}\begin{cases}
+> A non-negative [random variable](random-variables.llms.md#def-random-variable) $T$ has the **gamma [distribution](random-variables.llms.md#def-distribution)** with shape $\alpha> 0$ and [rate](#def-event-rate) ${\lambda}> 0$, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, if $T$ is [continuous](random-variables.llms.md#def-continuous-rv) with this [density](random-variables.llms.md#def-pdf) [\[6\]](#ref-wikipedia_gamma_distribution), [\[7\]](#ref-wiktionary_gamma_distribution):
+>
+> $$\mathbb{f}(t) \stackrel{\text{def}}{=}\begin{cases}
 > \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \, t^{\alpha- 1} \text{e}^{-{\lambda}t}, & t > 0 \\
 > 0, & t \le 0
-> \end{cases}$$
+> \end{cases}
+> \tag{17}$$
 >
 > where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
 
 > **NOTE:**
 >
-> **Example 17 (Gamma density with shape 2)** If $T \sim {\operatorname{Gam}\mathopen{}\left(2, {\lambda}\right)\mathclose{}}$, then $\Gamma(2) = 1$, so the [density](#def-gamma) is:
+> **Example 17 (Gamma density with shape 2)**
 >
-> $$f(t) = {\lambda}^2 \, t \, \text{e}^{-{\lambda}t}, \quad t > 0$$
+> If $T \sim {\operatorname{Gam}\mathopen{}\left(2, {\lambda}\right)\mathclose{}}$, then $\Gamma(2) = 1$, so the [density](#def-gamma) is:
 >
-> The density is $0$ at $t = 0$, rises to a peak at $t = 1/{\lambda}$, and then decays ([Figure 4](#fig-gamma-density)).
+> $$\mathbb{f}(t) = {\lambda}^2 \, t \, \text{e}^{-{\lambda}t}, \quad t > 0
+> \tag{18}$$
+>
+> The density is $0$ at $t = 0$, rises to a peak at $t = 1/{\lambda}$, and then decays. [Figure 4](#fig-gamma-density) shows it for three values of ${\lambda}$.
 >
 > Show code
 >
@@ -932,22 +938,38 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > rates <- c(0.5, 1, 2)
 > t_grid <- seq(0, 8, length.out = 400)
 > rate_label <- latex2exp::TeX("$\\lambda$")
-> density_label <- latex2exp::TeX("$f(t)$")
+> value_label <- "Value (t)"
+> density_label <- "Density"
 >
 > gamma_densities <-
 >   dplyr::tibble(rate = rates) |>
->   dplyr::reframe(.by = rate, t = t_grid) |>
+>   dplyr::reframe(
+>     .by = rate,
+>     t = t_grid
+>   ) |>
 >   dplyr::mutate(
->     density = dgamma(t, shape = 2, rate = rate),
+>     density = dgamma(
+>       t,
+>       shape = 2,
+>       rate = rate
+>     ),
 >     rate = factor(rate)
 >   )
 >
 > gamma_plot <-
 >   gamma_densities |>
 >   ggplot2::ggplot() +
->   ggplot2::aes(x = t, y = density, col = rate) +
+>   ggplot2::aes(
+>     x = t,
+>     y = density,
+>     col = rate
+>   ) +
 >   ggplot2::geom_line() +
->   ggplot2::labs(col = rate_label, y = density_label) +
+>   ggplot2::labs(
+>     x = value_label,
+>     y = density_label,
+>     col = rate_label
+>   ) +
 >   ggplot2::theme(legend.position = "bottom")
 >
 > print(gamma_plot)
@@ -982,7 +1004,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > &= \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}
 > && ({\lambda}^{\alpha} / {\lambda}^{\alpha+ k} = {\lambda}^{-k})
 > \end{aligned}
-> \tag{17}$$
+> \tag{19}$$
 
 > **NOTE:**
 >
@@ -1038,29 +1060,38 @@ Last modified: 2026-12-31 22:51:39 (PST)
 
 > **NOTE:**
 >
-> **Corollary 3 (The gamma distribution with shape 1 is the exponential)** If $T \sim {\operatorname{Gam}\mathopen{}\left(1, {\lambda}\right)\mathclose{}}$, then $T$ has the [exponential distribution](random-variables.llms.md#def-exponential) with [rate](#def-event-rate) ${\lambda}$.
+> **Corollary 3 (The gamma distribution with shape 1 is the exponential)**
+>
+> If $T \sim {\operatorname{Gam}\mathopen{}\left(1, {\lambda}\right)\mathclose{}}$, then $T$ has the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}$, which has this [density](random-variables.llms.md#def-pdf):
+>
+> $$\mathbb{f}(t) = \begin{cases}
+> {\lambda}\text{e}^{-{\lambda}t}, & t > 0 \\
+> 0, & t \le 0
+> \end{cases}
+> \tag{20}$$
 
 > **NOTE:**
 >
 > *Proof*. For $t > 0$:
 >
 > $$\begin{aligned}
-> f(t)
+> \mathbb{f}(t)
 > &= \frac{{\lambda}^{1}}{\Gamma(1)} \, t^{1 - 1} \text{e}^{-{\lambda}t}
 > && (\text{gamma density with } \alpha= 1) \\
 > &= {\lambda}\, t^{0} \text{e}^{-{\lambda}t}
 > && (\Gamma(1) = 1 \text{ and } 1 - 1 = 0) \\
 > &= {\lambda}\text{e}^{-{\lambda}t}
 > && (t^0 = 1)
-> \end{aligned}$$
+> \end{aligned}
+> \tag{21}$$
 >
-> and $f(t) = 0$ for $t \le 0$. This [density](random-variables.llms.md#def-pdf) is the [exponential density](random-variables.llms.md#def-exponential) with [rate](#def-event-rate) ${\lambda}$.
+> and $\mathbb{f}(t) = 0$ for $t \le 0$. This [density](random-variables.llms.md#def-pdf) differs from the [exponential density with rate](random-variables.llms.md#def-exponential) ${\lambda}$ only at $t = 0$. There it is $0$ instead of ${\lambda}$. [Theorem: A density is not unique](random-variables.llms.md#thm-density-not-unique) shows that two densities that differ at one number belong to the same [distribution](random-variables.llms.md#def-distribution).
 
 # 6 Weibull distribution
 
 > **NOTE:**
 >
-> **Definition 8 (Weibull distribution)** A non-negative [random variable](random-variables.llms.md#def-random-variable) $T$ has the **Weibull [distribution](random-variables.llms.md#def-distribution)** with shape $\alpha> 0$ and rate ${\lambda}> 0$ [\[6\]](#ref-wikipedia_weibull_distribution) if its [survival function](survival-hazard.llms.md#def-surv-fn) is:
+> **Definition 8 (Weibull distribution)** A non-negative [random variable](random-variables.llms.md#def-random-variable) $T$ has the **Weibull [distribution](random-variables.llms.md#def-distribution)** with shape $\alpha> 0$ and rate ${\lambda}> 0$ [\[8\]](#ref-wikipedia_weibull_distribution) if its [survival function](survival-hazard.llms.md#def-surv-fn) is:
 >
 > $$\mathbb{S}(t) \stackrel{\text{def}}{=}\text{e}^{-{\lambda}t^\alpha}, \quad t \ge 0$$
 
@@ -1074,7 +1105,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > \mathbb{f}(t) &= \alpha{\lambda}t^{\alpha-1}\text{e}^{-{\lambda}t^\alpha} \\
 > {\mathbb{h}}(t) &= \alpha{\lambda}t^{\alpha-1}
 > \end{aligned}
-> \tag{18}$$
+> \tag{22}$$
 
 > **NOTE:**
 >
@@ -1084,7 +1115,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > \mathbb{f}&= \mathbb{F}' \\
 > &= -\mathbb{S}'
 > \end{aligned}
-> \tag{19}$$
+> \tag{23}$$
 >
 > The [density function](random-variables.llms.md#def-pdf) $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) every $t > 0$, so [Theorem: The hazard equals the density over the survival function](survival-hazard.llms.md#thm-hazard-dens-surv) gives the [hazard](survival-hazard.llms.md#def-hazard) there:
 >
@@ -1100,7 +1131,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > &= \alpha{\lambda}t^{\alpha-1}
 > && \text{(cancel)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{24}$$
 
 > **NOTE:**
 >
@@ -1130,7 +1161,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 >
 > If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha= 1$ and [rate](#def-event-rate) ${\lambda}$, then $T$ has the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}$, whose [density](random-variables.llms.md#def-pdf) at $t \ge 0$ is:
 >
-> $$\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{21}$$
+> $$\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{25}$$
 
 > **NOTE:**
 >
@@ -1145,7 +1176,7 @@ Last modified: 2026-12-31 22:51:39 (PST)
 > &= {\lambda}\text{e}^{-{\lambda}t}
 > && (t^0 = 1 \text{ and } t^1 = t)
 > \end{aligned}
-> \tag{22}$$
+> \tag{26}$$
 >
 > For $t < 0$, the density is $\mathbb{f}(t) = 0$, because $T$ is non-negative. This density matches the [exponential density](random-variables.llms.md#def-exponential) at every $t \ne 0$. Changing a density at the single point $t = 0$ does not change its [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over any [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set), so $T$ has the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}$.
 
@@ -1311,6 +1342,14 @@ Wiktionary contributors, “Poisson distribution — Wiktionary, the free dictio
 Wikipedia contributors, “Laplace distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Laplace_distribution>
 
 \[6\]
+
+Wikipedia contributors, “Gamma distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Gamma_distribution>
+
+\[7\]
+
+Wiktionary contributors, “Gamma distribution — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/gamma_distribution>
+
+\[8\]
 
 Wikipedia contributors, “Weibull distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Weibull_distribution>
 
