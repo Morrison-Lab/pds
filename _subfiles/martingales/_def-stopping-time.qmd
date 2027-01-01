@@ -1,0 +1,21 @@
+::: {#def-stopping-time}
+#### Stopping time
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the stopping time. -->
+
+Let $\Rvar_1, \Rvar_2, \ldots$ be a [sequence](@mcs:def-sequence) of [random variables](#def-random-variable).
+Let $T$ be a random variable whose values are [nonnegative integers](@mcs:def-nonnegative-integers) or $\infty$.
+$T$ is a **stopping time**
+if what has been seen by each time decides whether to stop at that time
+[@wikipedia_stopping_time]:
+[for every](@mcs:def-universal-quantifier) $\iobs \ge 0$,
+there is a [function](@mcs:def-function) $h_\iobs$ with
+
+$$
+\indicp{T = \iobs} = h_\iobs(\Rvar_1, \ldots, \Rvar_\iobs).
+$$ {#eq-def-stopping-time}
+
+For $\iobs = 0$ nothing has been seen,
+and $h_0$ is a [constant](@mcs:def-constant).
+
+:::

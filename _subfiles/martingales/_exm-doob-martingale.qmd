@@ -48,10 +48,16 @@ forecast_points <-
   dplyr::filter(heads <= flips) |>
   dplyr::mutate(forecast = heads + (3 - flips) / 2)
 
+flips_label <- "Number of flips seen"
+forecast_label <- "Forecast of the number of heads"
+
 forecast_plot <-
   forecast_points |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = flips, y = forecast) +
+  ggplot2::aes(
+    x = flips,
+    y = forecast
+  ) +
   ggplot2::geom_segment(
     data = branches,
     mapping = ggplot2::aes(
@@ -66,8 +72,8 @@ forecast_plot <-
     nudge_y = 0.22
   ) +
   ggplot2::labs(
-    x = "Number of flips seen",
-    y = "Forecast of the number of heads"
+    x = flips_label,
+    y = forecast_label
   )
 
 print(forecast_plot)

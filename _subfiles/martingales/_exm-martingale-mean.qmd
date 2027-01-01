@@ -57,21 +57,32 @@ three_draws <- tibble::tibble(
 
 mean_share <- with(three_draws, sum(share * probability))
 
+share_limits <- c(0, 1)
+probability_limits <- c(0, 0.3)
+share_label <- "Share of red balls after three draws"
+probability_label <- "Probability"
+
 three_draws_plot <-
   three_draws |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = share, y = probability) +
-  ggplot2::geom_vline(xintercept = mean_share, linetype = "dashed") +
+  ggplot2::aes(
+    x = share,
+    y = probability
+  ) +
+  ggplot2::geom_vline(
+    xintercept = mean_share,
+    linetype = "dashed"
+  ) +
   ggplot2::geom_segment(
     mapping = ggplot2::aes(xend = share),
     yend = 0
   ) +
   ggplot2::geom_point(size = 3) +
-  ggplot2::scale_x_continuous(limits = c(0, 1)) +
-  ggplot2::scale_y_continuous(limits = c(0, 0.3)) +
+  ggplot2::scale_x_continuous(limits = share_limits) +
+  ggplot2::scale_y_continuous(limits = probability_limits) +
   ggplot2::labs(
-    x = "Share of red balls after three draws",
-    y = "Probability"
+    x = share_label,
+    y = probability_label
   )
 
 print(three_draws_plot)
