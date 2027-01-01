@@ -1,8 +1,10 @@
 :::{#exm-indpt}
 #### Two fair coin flips
+<!-- no-figure: four equal probabilities are multiplied by hand; there is no data to plot -->
 
 Flip two fair coins, and let $X_1$ and $X_2$ indicate heads on the first and second flip.
-Each of the four [outcomes](#def-experiment-outcome) has [probability](#def-probability) $1/4$, so for example:
+Each of the four [outcomes](#def-experiment-outcome) has [probability](#def-probability) $1/4$,
+so for example:
 
 $$
 \begin{aligned}

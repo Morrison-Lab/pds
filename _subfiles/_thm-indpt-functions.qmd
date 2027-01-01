@@ -15,7 +15,9 @@ $$ {#eq-indpt-functions}
 
 ::: proof
 
-The number $\genfn_{\rvidx}(\Rvar_{\rvidx})$ is in $\rvset_{\rvidx}$ [exactly when](@mcs:def-iff) $\Rvar_{\rvidx}$ is in the [preimage](@mcs:def-preimage) $\preimage{\genfn_{\rvidx}}{\rvset_{\rvidx}}$,
+For each $\rvidx$,
+$\genfn_{\rvidx}(\Rvar_{\rvidx})$ is in $\rvset_{\rvidx}$
+[exactly when](@mcs:def-iff) $\Rvar_{\rvidx}$ is in the [preimage](@mcs:def-preimage) $\preimage{\genfn_{\rvidx}}{\rvset_{\rvidx}}$,
 the [set](@mcs:def-set) of numbers that $\genfn_{\rvidx}$ sends into $\rvset_{\rvidx}$.
 Apply @def-indpt to the sets $\preimage{\genfn_1}{\rvset_1}, \ldots, \preimage{\genfn_{\nrvars}}{\rvset_{\nrvars}}$:
 
