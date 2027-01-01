@@ -1,9 +1,13 @@
 :::{#thm-cdf-pois}
 #### CDF of Poisson distribution
+<!-- check-literal-math-letters: ignore-file: Y is any Poisson random variable, y is a number, and j is a count -->
 
-If $Y \sim \Pois(\mean)$, then for every [real number](@mcs:def-real-numbers) $y$:
+Let $Y \sim \Pois(\mean)$.
+The [CDF](#def-cdf) of $Y$ at a [real number](@mcs:def-real-numbers) $y$ adds the [Poisson](#def-poisson) [probabilities](#def-probability) of the whole numbers from $0$ up to $y$:
 
-$$\P(Y \le y) = e^{-\mean} \sum_{j=0}^{\floor{y}}\frac{\mean^j}{j!}$$ {#eq-pois-cdf}
+$$
+\P(Y \le y) = e^{-\mean} \sum_{j=0}^{\floor{y}}\frac{\mean^j}{j!}
+$$ {#eq-pois-cdf}
 
 :::
 

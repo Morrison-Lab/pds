@@ -1,9 +1,13 @@
 :::{#lem-cov-xx}
 #### The covariance of a variable with itself is its variance
+<!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor -->
 
-For any [random variable](random-variables.qmd#def-random-variable) $X$ with $\E{X^2} < \infty$:
+For any [random variable](#def-random-variable) $X$ whose [square](@mds:def-square) has an [expectation](#def-expectation) $\E{X^2}$ less than $\infty$,
+the [covariance](#def-cov) of $X$ with itself is the [variance](#def-variance) of $X$:
 
-$$\Cov{X,X} = \Var{X}$$
+$$
+\Cov{X, X} = \Var{X}
+$$ {#eq-cov-xx}
 
 :::
 

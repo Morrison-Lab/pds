@@ -1,10 +1,14 @@
 :::{#thm-mgf-sum}
 #### Moment generating function of a sum of independent random variables
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, M is a moment generating function, and t is its input -->
 
-If $X$ and $Y$ are [independent](independence.qmd#def-indpt),
-and $M_X(t)$ and $M_Y(t)$ are defined at a number $t$, then:
+Let $X$ and $Y$ be [independent](#def-indpt) [random variables](#def-random-variable),
+and let $t$ be a number where their [moment generating functions](#def-mgf) $M_X$ and $M_Y$ are both defined.
+Then the moment generating function of the [sum](@mds:def-summation) $X + Y$ at $t$ is $M_X(t)$ times $M_Y(t)$:
 
-$$M_{X+Y}(t) = M_X(t)\,M_Y(t)$$
+$$
+M_{X+Y}(t) = M_X(t) \, M_Y(t)
+$$ {#eq-mgf-sum}
 
 :::
 

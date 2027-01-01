@@ -1,9 +1,18 @@
 :::{#prp-complement-partition}
 #### An event and its complement partition the sample space
+<!-- check-literal-math-letters: ignore-file: A is an event -->
 
 For any [event](#def-event) $A$,
-the events $A$ and its [complement](#def-complement) $\neg A$
-are a [partition](#def-partition) of the [sample space](#def-sample-space) $\samplespace$.
+the event $A$ and its [complement](#def-complement) $\neg A$ are a [partition of](#def-partition) the [sample space](#def-sample-space) $\samplespace$:
+they share no [outcome](#def-experiment-outcome),
+and together they hold every outcome.
+
+$$
+\ba
+A \cap \neg A &= \emptyset \\
+A \cup \neg A &= \samplespace
+\ea
+$$ {#eq-complement-partition}
 
 :::
 

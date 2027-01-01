@@ -1,13 +1,16 @@
 :::{#thm-kl-divergence-discrete}
 #### KL divergence of two mass functions
+<!-- check-literal-math-letters: ignore-file: p and q are any two mass functions, k is an outcome, and K counts the outcomes -->
 
 Let $p$ and $q$ be [probability mass functions](random-variables.qmd#def-pmf) on $\set{1, \ldots, K}$,
 with $p_k$ and $q_k$ the [probabilities](probability-basics.qmd#def-probability) of [outcome](probability-basics.qmd#def-experiment-outcome) $k$,
-and suppose $q_k > 0$
-whenever $p_k > 0$.
+and suppose that $q_k$ is positive
+whenever $p_k$ is positive.
 Then the [KL divergence](#def-kl-divergence) is
 
-$$\kldivf{p}{q} = \sumto{k}{K} p_k \log \frac{p_k}{q_k}.$$
+$$
+\kldivf{p}{q} = \sumto{k}{K} p_k \log \frac{p_k}{q_k}
+$$ {#eq-kl-divergence-discrete}
 
 A term with $p_k = 0$ is taken to be $0$.
 

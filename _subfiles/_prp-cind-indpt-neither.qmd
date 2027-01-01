@@ -1,12 +1,22 @@
 :::{#prp-cind-indpt-neither}
 #### Neither independence nor conditional independence implies the other
+<!-- check-literal-math-letters: ignore-file: Y_1, Y_2, and X are the random variables of each counterexample -->
 
-There are [random variables](#def-random-variable) $Y_1$, $Y_2$, and $X$
-such that $Y_1$ and $Y_2$ are [conditionally independent](#def-cind) given $X$
-but not [independent](#def-indpt),
-and there are random variables $Y_1$, $Y_2$, and $X$
-such that $Y_1$ and $Y_2$ are independent
-but not conditionally independent given $X$.
+Two [random variables](#def-random-variable) can be [conditionally independent given](#def-cind) a third one
+without being [independent](#def-indpt),
+and they can be independent
+without being conditionally independent given the third one.
+There are $Y_1$, $Y_2$, and $X$ such that:
+
+$$
+Y_1 \ind Y_2 \given X \text{ holds, and } Y_1 \ind Y_2 \text{ does not}
+$$ {#eq-cind-not-indpt}
+
+There are other $Y_1$, $Y_2$, and $X$ such that:
+
+$$
+Y_1 \ind Y_2 \text{ holds, and } Y_1 \ind Y_2 \given X \text{ does not}
+$$ {#eq-indpt-not-cind}
 
 :::
 

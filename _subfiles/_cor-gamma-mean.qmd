@@ -1,8 +1,13 @@
 :::{#cor-gamma-mean}
 #### Mean of the gamma distribution
+<!-- check-literal-math-letters: ignore-file: T is any gamma random variable -->
 
 If $T \sim \dGamf{\shape, \rate}$,
-then $\E{T} = \shape / \rate$.
+then the [expectation of](#def-expectation) $T$ is $\shape$ divided by $\rate$:
+
+$$
+\E{T} = \frac{\shape}{\rate}
+$$ {#eq-gamma-mean}
 
 :::
 

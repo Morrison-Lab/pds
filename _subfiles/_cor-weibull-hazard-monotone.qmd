@@ -1,12 +1,24 @@
 :::{#cor-weibull-hazard-monotone}
 #### The Weibull shape sets the direction of the hazard
+<!-- check-literal-math-letters: ignore-file: T is a time to an event, and s and t are two times -->
 
-If $T$ has the [Weibull distribution](#def-weibull) with shape $\shape$ and rate $\rate$,
-then on $t > 0$ its [hazard](#def-hazard) $\h(t)$ is:
+Let $T$ have the [Weibull distribution](#def-weibull) with shape $\shape$ and rate $\rate$. <!-- check-term-links: allow: rate is the name of a parameter here, not a rate of events -->
+Then on the positive times,
+its [hazard](#def-hazard) $\h(t)$ [strictly](@mds:def-strict-inequality) increases
+if $\shape$ is more than one,
+stays constant
+if $\shape$ is one,
+and strictly decreases
+if $\shape$ is less than one.
+[For every](@mcs:def-universal-quantifier) positive time $s$ and every later time $t$:
 
-- [strictly](@mds:def-strict-inequality) increasing if $\shape > 1$
-- constant if $\shape = 1$
-- strictly decreasing if $\shape < 1$
+$$
+\ba
+\h(s) &< \h(t) && \text{if } \shape > 1 \\
+\h(s) &= \h(t) && \text{if } \shape = 1 \\
+\h(s) &> \h(t) && \text{if } \shape < 1
+\ea
+$$ {#eq-weibull-hazard-monotone}
 
 :::
 

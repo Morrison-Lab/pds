@@ -1,15 +1,16 @@
 :::{#thm-vcov-vec}
 
 #### The variance matrix of a random vector is its expected self outer product minus the self outer product of its mean
+<!-- check-literal-math-letters: ignore-file: the X_i are the entries of a random vector, i numbers them, and p counts them -->
 
 For a $p \times 1$ [random vector](random-variables.qmd#def-random-variable) $\vX$
-with $\E{X_i^2} < \infty$ for every $i$,
+whose entries $X_i$ each have a [square](@mds:def-square) with an [expectation](#def-expectation) $\E{X_i^2}$ less than $\infty$,
 the [variance matrix](#def-cov-vec-x) of $\vX$ is the [expectation of](expectation.qmd#def-expectation-matrix) the [outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) of $\vX$ with itself,
 minus the outer product of its [mean](expectation.qmd#def-expectation-matrix) $\Expp\vX$ with itself:
 
 $$
 \Varf{\vX} = \Expf{\soprod{\vX}} - \soprod{\paren{\Expp\vX}}
-$$
+$$ {#eq-vcov-vec}
 
 :::
 

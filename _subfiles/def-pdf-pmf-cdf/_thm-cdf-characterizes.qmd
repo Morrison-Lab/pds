@@ -1,10 +1,16 @@
 :::{#thm-cdf-characterizes}
 #### The CDF determines the distribution
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, and B is a set of numbers -->
 
 If [random variables](#def-random-variable) $X$ and $Y$ have the same [CDF](#def-cdf),
-then $\Pr(X \in B) = \Pr(Y \in B)$
-for every [Borel set](https://en.wikipedia.org/wiki/Borel_set) $B \subseteq \reals$,
-which includes every [interval](@mcs:def-interval),
+then they have the same [distribution](#def-distribution):
+[for every](@mcs:def-universal-quantifier) [Borel set](@mds:def-borel-set) $B \subseteq \reals$,
+
+$$
+\Pr(X \in B) = \Pr(Y \in B)
+$$ {#eq-cdf-characterizes}
+
+The Borel sets include every [interval](@mcs:def-interval),
 and every [set](@mcs:def-set) built from intervals by [countably many](@mcs:def-countable-set) [unions](@mcs:def-union), [intersections](@mcs:def-intersection), and [complements](@mcs:def-complement).
 
 :::

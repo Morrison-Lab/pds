@@ -1,9 +1,13 @@
 :::{#thm-exposure-log-scale}
 #### Exposure is additive on the log scale
+<!-- check-literal-math-letters: ignore-file: t is the exposure -->
 
-If $\mean = \rate\cdot t$ with $\rate > 0$ and $t > 0$, then:
+Let the [mean](#def-expectation) $\mean = \rate \cd t$ be a positive [rate](#def-event-rate) $\rate$ times a positive [exposure](#def-exposure) $t$.
+Then the [logarithm](@mds:def-logarithm) of the mean is the logarithm of the rate plus the logarithm of the exposure:
 
-$$\log{\mean} = \log{\rate} + \log{t}$$
+$$
+\log{\mean} = \log{\rate} + \log{t}
+$$ {#eq-exposure-log-scale}
 
 :::
 

@@ -2,11 +2,14 @@
 
 #### The second moment of independent noise plus a random variable
 
-Let $\noise$ be a [random variable](random-variables.qmd#def-random-variable) with $\E{\noise} = 0$ and $\Var{\noise} = \varpar$.
-Let $\Rvar$ be a random variable with $\E{\Rvar^2} < \infty$ that is [independent](independence.qmd#def-indpt) of $\noise$.
-Then
+Let $\noise$ be a [random variable](#def-random-variable) with [mean](#def-expectation) $\E{\noise} = 0$ and [variance](#def-variance) $\Var{\noise} = \varpar$.
+Let $\Rvar$ be a random variable that is [independent](#def-indpt) of $\noise$,
+with a [second moment](#def-moment) $\E{\Rvar^2}$ less than $\infty$.
+Then the second moment of their [sum](@mds:def-summation) is the variance of $\noise$, plus the variance of $\Rvar$, plus the [square](@mds:def-square) of the mean of $\Rvar$:
 
-$$\E{\paren{\noise + \Rvar}^2} = \varpar + \Var{\Rvar} + \sqf{\E{\Rvar}}$$
+$$
+\E{\paren{\noise + \Rvar}^2} = \varpar + \Var{\Rvar} + \sqf{\E{\Rvar}}
+$$ {#eq-second-moment-noise-sum}
 
 :::
 

@@ -1,14 +1,41 @@
 :::{#thm-poisson-mode}
 #### Ratio of consecutive Poisson probabilities, and the mode
+<!-- check-literal-math-letters: ignore-file: X is any Poisson random variable, and x is a value of it -->
 
-If $X \sim \Pois(\mean)$, then:
+Let $X \sim \Pois(\mean)$.
+[For every](@mcs:def-universal-quantifier) [positive integer](@mcs:def-positive-integer) $x$,
+the [probability](#def-probability) that $X = x$ is $\mean / x$ times the probability that $X = x - 1$:
 
-* $\P(X=x) = \frac{\mean}{x} \P(X = x-1)$ for $x \in \set{1, 2, \dots}$
-* For $x \in \set{1, 2, \dots}$ with $x < \mean$, $\P(X=x) > \P(X = x-1)$
-* For $x = \mean$ (possible only when $\mean$ is an [integer](@mcs:def-integers)), $\P(X=x) = \P(X = x-1)$
-* For $x \in \set{1, 2, \dots}$ with $x > \mean$, $\P(X=x) < \P(X = x-1)$
-* If $\mean$ is not an integer, $\argmax_{x} \P(X=x) = \floor{\mean}$;
-  if $\mean$ is an integer, the [maximum](@mds:def-maximum) is attained at both $x = \mean - 1$ and $x = \mean$
+$$
+\P(X = x) = \frac{\mean}{x} \P(X = x - 1)
+$$ {#eq-poisson-ratio}
+
+As $x$ runs through the positive integers,
+the probabilities [strictly](@mds:def-strict-inequality) increase
+while $x$ is less than $\mean$,
+and strictly decrease
+once $x$ is more than $\mean$:
+
+$$
+\ba
+\P(X = x) &> \P(X = x - 1) && \text{if } x < \mean \\
+\P(X = x) &= \P(X = x - 1) && \text{if } x = \mean \\
+\P(X = x) &< \P(X = x - 1) && \text{if } x > \mean
+\ea
+$$ {#eq-poisson-steps}
+
+If $\mean$ is not an [integer](@mcs:def-integers),
+the [largest](@mds:def-maximum) probability is at $\floor{\mean}$ alone.
+If $\mean$ is an integer,
+it is at both $\mean - 1$ and $\mean$:
+
+$$
+\argmax_{x} \P(X = x) =
+\begin{cases}
+\set{\floor{\mean}} & \text{if } \mean \text{ is not an integer} \\
+\set{\mean - 1, \mean} & \text{if } \mean \text{ is an integer}
+\end{cases}
+$$ {#eq-poisson-mode}
 
 :::
 
