@@ -1,12 +1,11 @@
 ---
 title: "Dependency Tree"
+# publish.yml renders the site once for each format; build this page in html only.
+# gha reads this key, not Quarto: its quarto-publish and preview scripts (render-site.sh)
+# leave a page marked html-only out of every other format's render.
+html-only: true
 format:
   html: default
-  # publish.yml renders the whole site once per format (`formats: 'html revealjs docx'`),
-  # so this page gets a deck even though it lists only html (pds#668).
-  # Name the deck for the page, as the other pages do.
-  revealjs:
-    output-file: dependency-tree-slides.html
 ---
 
 # How to read the tree {.unnumbered}
