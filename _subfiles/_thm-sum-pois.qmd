@@ -1,5 +1,6 @@
 :::{#thm-sum-pois}
 #### Sum of independent Poisson random variables
+<!-- check-literal-math-letters: ignore-file: X and Y are any two independent Poisson random variables, Z is their sum, and k and z are counts -->
 
 If $X$ and $Y$ are [independent](#def-indpt) [Poisson](#def-poisson) [random variables](#def-random-variable) with [means](#def-expectation)
 $\mean_X$ and $\mean_Y$, their [sum](@mds:def-summation), $Z=X+Y$, is also a Poisson random variable, with mean 
@@ -10,7 +11,8 @@ $\mean_Z = \mean_X + \mean_Y$.
 ::: proof
 The [event](#def-event) $\{Z = z\}$ is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of the events $\{X = k, Y = z - k\}$
 for $k = 0, 1, \ldots, z$
-(since $X$ and $Y$ are [non-negative integers](@mcs:def-nonnegative-integers)), so:
+(since $X$ and $Y$ are [non-negative integers](@mcs:def-nonnegative-integers)),
+so:
 
 $$
 \ba
