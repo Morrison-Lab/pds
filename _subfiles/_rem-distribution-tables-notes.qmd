@@ -1,6 +1,6 @@
 ::: {.remark .notes}
 
-Some distributions are typically used for outcome models (@tbl-outcome-distns);
+Some [distributions](#def-distribution) are typically used for [outcome](#def-outcome) models (@tbl-outcome-distns);
 other distributions are typically used for test statistics (@tbl-test-stat-distns).
 
 :::

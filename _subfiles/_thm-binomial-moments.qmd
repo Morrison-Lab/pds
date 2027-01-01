@@ -10,10 +10,10 @@ If $X \sim \dBinf{n, \prob}$, then:
 
 ::: proof
 
-The mean and variance of $X$ depend only on its distribution,
+The mean and [variance](#def-variance) of $X$ depend only on its [distribution](#def-distribution),
 so by @thm-binomial-sum-bernoulli
 we can compute them for $S = \sumin X_i$,
-where $\dsn{X}$ are IID $\Ber(\prob)$.
+where $\dsn{X}$ are [IID](#def-iid) $\Ber(\prob)$.
 For the mean,
 apply [linearity of expectation](expectation.qmd#thm-linearity-expectation)
 $n - 1$ times,

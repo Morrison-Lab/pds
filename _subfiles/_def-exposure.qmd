@@ -3,7 +3,7 @@
 #### Exposure magnitude
 
 <!-- wiktionary-link: allow: the phrase has no entry, and the entries for its two words do not cover this use -->
-For many count outcomes,
+For many count [outcomes](#def-outcome),
 there is some sense of
 an **exposure magnitude**,
 such as

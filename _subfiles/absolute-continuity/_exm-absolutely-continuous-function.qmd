@@ -1,7 +1,7 @@
 :::{#exm-absolutely-continuous-function}
-#### Squaring is absolutely continuous on the unit interval, and a step is not
+#### Squaring is absolutely continuous on the unit interval, and a function that jumps is not
 
-<!-- no-figure: the example is the algebra of one inequality, and a graph of a parabola or a step does not show the choice of delta -->
+<!-- no-figure: the example is the algebra of one inequality, and a graph of a parabola or a jump does not show the choice of delta -->
 <!-- check-literal-math-letters: ignore-file -->
 <!-- G and H are functions with no other role, s, s_k and t_k are endpoints of intervals, and delta is the usual bound on their lengths. -->
 
@@ -57,6 +57,6 @@ $$
 $$ {#eq-exm-absolutely-continuous-step-change}
 
 No $\delta$ works for this $\smallconst$,
-so the step is not absolutely continuous.
+so $H$ is not absolutely continuous.
 
 :::

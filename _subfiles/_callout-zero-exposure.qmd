@@ -1,11 +1,12 @@
 :::{.callout-important}
 
-A mean proportional to exposure, $\E{Y_t} = \rate t$,
+A mean [proportional](@mds:def-proportional) to exposure, $\E{Y_t} = \rate t$,
 has no term that stays nonzero at $t = 0$:
-a model of this form says that with no exposure, no events are expected.
+a model of this form says that with no exposure, no events are [expected](#def-expectation). <!-- check-term-links: allow: an event that happens during follow-up, not a set of outcomes -->
 A mean with an added constant, such as $\E{Y_t} = c + \rate t$ with $c > 0$,
 would expect $c$ events even with no exposure.
-Regression models for counts keep the proportional form when they add covariates
+Regression models for counts keep the proportional form
+when they add [covariates](#def-input)
 (see [rme's count-regression chapter](https://morrison-lab.github.io/rme/chapters/count-regression.html)).
 
 :::

@@ -1,10 +1,11 @@
 :::{#thm-poisson-properties}
 #### Mean and variance of the Poisson distribution
+<!-- check-literal-math-letters: ignore-file: X is a general Poisson random variable, not a predictor -->
 
-If $X \sim \Pois(\mean)$, then:
+If $X$ has the [Poisson distribution](#def-poisson) with mean parameter $\mean$,
+then its [expectation](#def-expectation) $\Expp[X]$ and its [variance](#def-variance) $\Varr(X)$ are both equal to $\mean$:
 
-* $\Expp[X] = \mean$
-* $\Varr(X) = \mean$
+$$\Expp[X] = \mean \qquad \text{and} \qquad \Varr(X) = \mean$$ {#eq-poisson-moments}
 
 :::
 
@@ -27,8 +28,8 @@ $$
 \ea
 $$
 
-**Variance.**
-The same steps, canceling two factors instead of one, give $\E{X(X-1)}$:
+**[Variance](#def-variance).**
+The same calculation, canceling two factors instead of one, gives $\E{X(X-1)}$:
 
 $$
 \ba

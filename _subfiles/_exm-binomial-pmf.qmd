@@ -18,7 +18,7 @@ $$
 \ea
 $$
 
-The three outcomes with two heads are $HHT$, $HTH$, and $THH$,
-each with probability $1/8$.
+The three [outcomes](#def-experiment-outcome) with two heads are $HHT$, $HTH$, and $THH$,
+each with [probability](#def-probability) $1/8$.
 
 :::

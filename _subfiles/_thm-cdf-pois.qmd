@@ -1,18 +1,18 @@
 :::{#thm-cdf-pois}
 #### CDF of Poisson distribution
 
-If $Y \sim \Pois(\mean)$, then for every real number $y$:
+If $Y \sim \Pois(\mean)$, then for every [real number](@mcs:def-real-numbers) $y$:
 
 $$\P(Y \le y) = e^{-\mean} \sum_{j=0}^{\floor{y}}\frac{\mean^j}{j!}$$ {#eq-pois-cdf}
 
 :::
 
 ::: proof
-For $y < 0$, both sides are $0$ (the sum is empty).
+For $y < 0$, both sides are $0$ (the [sum](@mds:def-summation) is empty).
 For any $y \ge 0$,
-the event $\{Y \le y\}$ is the disjoint union of events $\{Y = j\}$
-for all non-negative integers $j \le \floor{y}$.
-Applying the Poisson PMF (@eq-pois-pmf) and factoring out the common term $e^{-\mean}$:
+the [event](#def-event) $\{Y \le y\}$ is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of events $\{Y = j\}$
+[for all](@mcs:def-universal-quantifier) [non-negative integers](@mcs:def-nonnegative-integers) $j \le \floor{y}$.
+Applying the [Poisson](#def-poisson) [PMF](#def-pmf) (@eq-pois-pmf) and factoring out the common term $e^{-\mean}$:
 
 $$
 \ba

@@ -1,5 +1,5 @@
 R names its [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)s by a prefix that says what the function computes,
-followed by a short name for the family (@tbl-r-prefixes and @tbl-r-families).
+followed by a short name for the [family](@mcs:def-indexed-family) (@tbl-r-prefixes and @tbl-r-families).
 
 | Prefix | Computes | Example |
 |:--|:--|:--|

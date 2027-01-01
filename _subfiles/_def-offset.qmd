@@ -1,10 +1,11 @@
 :::{#def-offset}
 #### Offset
+<!-- wiktionary-link: wrong-sense: offset -->
 
-In a model whose linear component contains a term with no unknown coefficient,
+In a model whose linear part contains a term with no unknown [coefficient](@mds:def-polynomial-coefficient),
 that term is called an **offset**:
-it shifts the linear component by a known amount.
-In a count model with exposure magnitude $t$,
+it shifts the linear part by a known amount.
+In a count model with [exposure magnitude](#def-exposure) $t$,
 the offset is the known term $\log{t}$ in the log-scale decomposition of the [mean](expectation.qmd#def-expectation)
 ([@thm-exposure-log-scale]),
 
