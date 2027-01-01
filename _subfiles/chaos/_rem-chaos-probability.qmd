@@ -1,0 +1,19 @@
+::: {#rem-chaos-probability .notes}
+#### A probability can describe what we do not know about a start
+<!-- check-literal-math-letters: ignore-file -->
+<!-- m is a number of flips. -->
+
+- The [doubling map](#def-doubling-map) has no chance in it.
+  Someone who knows the start exactly can work out every flip in @thm-doubling-coin-flips.
+- Someone who knows only an [interval](@mcs:def-interval) of length $2^{-m}$ that holds the start
+  can work out at most the first $m$ flips.
+  Each further flip needs an interval half as long.
+- So even without chance in the rule,
+  a person who knows the start only within an interval
+  cannot work out the values far ahead.
+  A [probability](#def-probability) then describes what we do not know about the start.
+- A [random experiment](#def-random-experiment) has an [outcome](#def-experiment-outcome)
+  that we have not determined in advance.
+  The outcome may still have a cause.
+
+:::

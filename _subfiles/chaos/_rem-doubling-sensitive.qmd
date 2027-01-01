@@ -1,0 +1,14 @@
+::: {#rem-doubling-sensitive .notes}
+#### The doubling map has sensitive dependence on the start
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The letters are those of the definition. -->
+<!-- one-point-remark-ok: the remark makes one point, that the theorem gives the property in the definition -->
+
+@thm-doubling-sensitive shows that the [doubling map](#def-doubling-map) has [sensitive dependence on the start](#def-sensitive-dependence),
+with the gap $\delta = \frac{1}{4}$.
+For a start $x_0$ and any $\varepsilon > 0$,
+take any other start $y_0$ within $\varepsilon$ of $x_0$.
+The two starts are different,
+so @thm-doubling-sensitive applies to them.
+
+:::

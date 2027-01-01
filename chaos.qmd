@@ -1,0 +1,92 @@
+---
+title: "Chaos and probability"
+format:
+  html: default
+  revealjs:
+    output-file: chaos-slides.html
+  pdf:
+    output-file: chaos-handout.pdf
+  docx:
+    output-file: chaos.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# A rule without chance {#sec-chaos-doubling}
+
+{{< include pds/_subfiles/chaos/_def-doubling-map.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chaos/_exm-doubling-map.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chaos/_def-sensitive-dependence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chaos/_exm-doubling-sensitive.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chaos/_rem-chaotic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chaos/_thm-doubling-sensitive.qmd >}}
+
+{{< include pds/_subfiles/chaos/_rem-doubling-sensitive.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chaos/_exm-doubling-six-digits.qmd >}}
+
+# A random start {#sec-chaos-random-start}
+
+{{< include pds/_subfiles/chaos/_thm-doubling-uniform.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chaos/_exm-doubling-uniform.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chaos/_exr-doubling-halves.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chaos/_sol-doubling-halves.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chaos/_thm-doubling-coin-flips.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chaos/_exm-doubling-coin-flips.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chaos/_rem-chaos-probability.qmd >}}
+
+# A map that keeps a beta distribution {#sec-chaos-logistic}
+
+{{< include pds/_subfiles/chaos/_def-logistic-map.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chaos/_exm-logistic-map.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chaos/_thm-logistic-beta.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/chaos/_exm-logistic-beta.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,87 @@
+::: {#exm-doubling-sensitive}
+#### Starts of 0.3 and 0.301 separate after eight applications of the doubling map
+<!-- check-literal-math-letters: ignore-file -->
+<!-- x and y with an index are the values after that many applications of the map to two starts. -->
+
+@fig-doubling-sensitive applies the [doubling map](#def-doubling-map) to the start $x_0 = 0.3$,
+and to the start $y_0 = 0.301$.
+The gap between them is $0.001$.
+Each of the first seven applications doubles the gap,
+up to $0.128$.
+The two values are then $0.4$ and $0.528$,
+which are in different halves of $[0, 1]$.
+So the eighth application moves them far apart,
+to $0.8$ and $0.056$.
+The horizontal axis has a mark at each number of applications,
+because fewer marks would leave out the eighth.
+
+:::{#fig-doubling-sensitive}
+
+```{r}
+#| fig-alt: >-
+#|   Two lines over 0 to 12 applications. They lie on top of each other up to
+#|   4, then drift apart a little, and from 8 on they move separately.
+#| fig-width: 6
+#| fig-height: 3.5
+#| code-fold: true
+
+steps <- 0:12
+two_starts <- c("0.3", "0.301")
+
+doubling_values <-
+  tidyr::expand_grid(
+    start = two_starts,
+    step = steps
+  ) |>
+  dplyr::mutate(
+    .by = start,
+    value = purrr::accumulate(
+      step[-1],
+      \(x, step) (2 * x) %% 1,
+      .init = as.numeric(start[1])
+    )
+  )
+
+gaps <-
+  doubling_values |>
+  dplyr::summarise(
+    .by = step,
+    gap = abs(diff(value))
+  )
+doubled_gaps <- 0.001 * 2^(0:7)
+far_gap <- 0.8 - 0.056
+expected_gaps <- c(doubled_gaps, far_gap)
+gap_errors <- abs(gaps$gap[1:9] - expected_gaps)
+stopifnot(gap_errors < 1e-9)
+
+step_label <- "Number of applications"
+value_label <- "Value"
+start_label <- "Start"
+
+doubling_plot <-
+  doubling_values |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = step,
+    y = value,
+    colour = start,
+    linetype = start
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point() +
+  ggplot2::scale_x_continuous(breaks = steps) +
+  ggplot2::labs(
+    x = step_label,
+    y = value_label,
+    colour = start_label,
+    linetype = start_label
+  )
+
+print(doubling_plot)
+```
+
+The values of the [doubling map](#def-doubling-map) from two starts that are 0.001 apart
+
+:::
+
+:::

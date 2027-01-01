@@ -1,0 +1,20 @@
+::: {#exr-doubling-halves}
+#### Finding the starts that visit the right, left, and right half in turn
+<!-- check-literal-math-letters: ignore-file -->
+<!-- D is the doubling map, and x with an index is the value after that many applications of it. -->
+<!-- no-figure: the answer is one interval -->
+
+Let $x_1 = D(x_0)$ and $x_2 = D(x_1)$ be the first two values
+that the [doubling map](#def-doubling-map) $D$ gives from a start $x_0 \in [0, 1]$.
+
+Find the starts $x_0$ with:
+
+$$
+x_0 \ge \frac{1}{2},
+\quad
+x_1 < \frac{1}{2},
+\quad
+x_2 \ge \frac{1}{2}
+$$ {#eq-exr-doubling-halves}
+
+:::

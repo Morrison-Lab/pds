@@ -1,0 +1,33 @@
+::: {#exm-doubling-six-digits}
+#### An error of one millionth in the start grows to at least 1/4 within 18 applications
+<!-- check-literal-math-letters: ignore-file -->
+<!-- x and y with an index are the values after that many applications of the map to two starts. -->
+<!-- no-figure: the example computes one number, and there are no data or models in it to draw -->
+
+Suppose that we know a start only up to an error of $10^{-6}$:
+the true start is $x_0$,
+and ours is $y_0 = x_0 + 10^{-6}$.
+As long as the two values stay in the same half,
+each application of the [doubling map](#def-doubling-map) doubles the gap.
+After 18 applications,
+the gap would be:
+
+$$
+\ba
+2^{18} \cd 10^{-6}
+&= 262144 \cd 10^{-6}
+&& \text{(power of 2)} \\
+&\approx 0.262
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-doubling-six-digits}
+
+This gap is more than $\frac{1}{4}$.
+If the values are in different halves at an earlier time,
+then the [proof](@mcs:def-proof) of @thm-doubling-sensitive gives a gap of at least $\frac{1}{4}$
+at that time or right after it.
+So the values that we work out are wrong by at least $\frac{1}{4}$ at least once in the first 18 applications.
+An error of $10^{-12}$ in place of $10^{-6}$ only about doubles this number of applications:
+$2^{38} \cd 10^{-12} \approx 0.275$.
+
+:::

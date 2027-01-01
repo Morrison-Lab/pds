@@ -1,0 +1,92 @@
+::: {#exm-logistic-beta}
+#### The values from the start 0.2 of the logistic map spread out like a beta distribution <!-- check-avoided-words: allow -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- r is the parameter of the map. -->
+
+@fig-logistic-beta shows 10,000 values of the [logistic map](#def-logistic-map) with parameter $r = 4$,
+all from the single start 0.2 of @exm-logistic-map.
+The curve is the [density](#def-pdf) of the [beta distribution](#def-beta-dist) with shapes $\frac{1}{2}$ and $\frac{1}{2}$.
+The bars follow the curve:
+many values are near $0$ or $1$,
+and few are near $\frac{1}{2}$.
+The bins are 0.05 wide,
+because wider bins hide how steep the curve is near $0$ and $1$.
+@thm-logistic-beta is about a start that has this [distribution](#def-distribution).
+It does not prove that the values from one fixed start spread out the same way,
+and some starts are different:
+the start $\frac{3}{4}$ gives $\frac{3}{4}$ every time.
+The figure suggests that the values from 0.2 do spread out this way.
+R rounds each value,
+so the figure shows a rounded version of the exact [sequence](@mcs:def-finite-sequence).
+
+:::{#fig-logistic-beta}
+
+```{r}
+#| fig-alt: >-
+#|   A histogram with 20 bars that is shaped like a letter U. The first and
+#|   last bars are about 2.9 high and the middle bars about 0.6. A smooth curve
+#|   follows the tops of the bars.
+#| fig-width: 6
+#| fig-height: 3.5
+#| code-fold: true
+
+n_values <- 10000
+logistic_values <- numeric(n_values)
+value <- 0.2
+for (step in seq_len(n_values)) {
+  value <- 4 * value * (1 - value)
+  logistic_values[[step]] <- value
+}
+logistic_data <- tibble::tibble(value = logistic_values)
+
+beta_density <-
+  tibble::tibble(value = 1:199 / 200) |>
+  dplyr::mutate(
+    density = dbeta(
+      value,
+      shape1 = 1 / 2,
+      shape2 = 1 / 2
+    )
+  )
+
+value_label <- "Value"
+density_label <- "Density"
+density_limits <- c(0, 4)
+
+logistic_plot <-
+  logistic_data |>
+  ggplot2::ggplot() +
+  ggplot2::geom_histogram(
+    ggplot2::aes(
+      x = value,
+      y = ggplot2::after_stat(density)
+    ),
+    binwidth = 0.05,
+    boundary = 0,
+    fill = "grey75",
+    colour = "white"
+  ) +
+  ggplot2::geom_line(
+    data = beta_density,
+    ggplot2::aes(
+      x = value,
+      y = density
+    )
+  ) +
+  ggplot2::coord_cartesian(ylim = density_limits) +
+  ggplot2::labs(
+    x = value_label,
+    y = density_label
+  )
+
+print(logistic_plot)
+```
+
+Histogram of 10,000 values of the [logistic map](#def-logistic-map) from the start 0.2,
+with the [density](#def-pdf) of a [beta distribution](#def-beta-dist).
+The vertical axis stops at 4,
+and the density has no [upper bound](@mds:def-upper-bound) near 0 and 1
+
+:::
+
+:::

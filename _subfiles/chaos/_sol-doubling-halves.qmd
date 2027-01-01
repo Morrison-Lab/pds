@@ -1,0 +1,28 @@
+::: {#sol-doubling-halves}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The letters are those of the exercise. -->
+
+Work backward from the last [condition](@mcs:def-predicate).
+
+- **Last condition.**
+  Since $x_1 < \frac{1}{2}$,
+  the next value is $x_2 = 2 x_1$.
+  So $x_2 \ge \frac{1}{2}$
+  [exactly when](@mcs:def-iff) $x_1 \ge \frac{1}{4}$.
+- **First two conditions.**
+  Since $x_0 \ge \frac{1}{2}$,
+  the next value is $x_1 = 2 x_0 - 1$,
+  that is, $x_0 = \frac{1 + x_1}{2}$.
+
+For a start in the right half,
+$x_1$ is in $\left[\frac{1}{4}, \frac{1}{2}\right)$ exactly when:
+
+$$
+x_0 \in \left[\frac{1 + 1/4}{2}, \frac{1 + 1/2}{2}\right)
+= \left[\frac{5}{8}, \frac{6}{8}\right)
+$$ {#eq-sol-doubling-halves}
+
+These starts are an [interval](@mcs:def-interval) of length $\frac{1}{8} = 2^{-3}$,
+one factor of $\frac{1}{2}$ for each of the three conditions.
+
+:::

@@ -1,0 +1,60 @@
+::: {#thm-doubling-sensitive}
+#### Any two different starts of the doubling map are at some time at least 1/4 apart
+<!-- check-literal-math-letters: ignore-file -->
+<!-- D is the doubling map, x and y with an index are the values after that many applications of it to two starts, n counts applications, and m is one value of n. -->
+
+Let $x_0$ and $y_0$ be two different starts in $[0, 1]$,
+and apply the [doubling map](#def-doubling-map) $D$ to each of them again and again:
+$x_n \eqdef D(x_{n - 1})$ and $y_n \eqdef D(y_{n - 1})$.
+Then the two values are at least $\frac{1}{4}$ apart after some number $n \ge 0$ of applications:
+
+$$
+\abs{y_n - x_n} \ge \frac{1}{4} \quad \text{for some } n \ge 0
+$$ {#eq-doubling-sensitive}
+
+:::
+
+::: proof
+
+Call $\left[0, \frac{1}{2}\right)$ the left half and $\left[\frac{1}{2}, 1\right]$ the right half.
+
+**At some time the two values are in different halves.**
+While $x_n$ and $y_n$ are in the same half,
+@eq-def-doubling-map subtracts the same number from $2 x_n$ and $2 y_n$.
+So one more application doubles the gap between them:
+
+$$
+\abs{y_{n + 1} - x_{n + 1}} = 2 \abs{y_n - x_n}
+$$ {#eq-doubling-sensitive-gap}
+
+Two numbers in the same half are at most $\frac{1}{2}$ apart.
+A positive gap cannot double forever and stay at or below $\frac{1}{2}$.
+So there is a first number $m$ of applications
+after which the two values are in different halves.
+
+**The gap is then at least 1/4, at once or after one more application.**
+Let $x_m$ be the value in the left half.
+If it is $y_m$ instead,
+exchange the two names.
+If $y_m - x_m \ge \frac{1}{4}$,
+then $n = m$ proves the [theorem](@mcs:def-theorem).
+If $y_m - x_m < \frac{1}{4}$,
+apply $D$ once more:
+
+$$
+\ba
+x_{m + 1} - y_{m + 1}
+&= 2 x_m - (2 y_m - 1)
+&& \text{(@eq-def-doubling-map)} \\
+&= 1 - 2 (y_m - x_m)
+&& \text{(collect terms)} \\
+&> 1 - 2 \cd \frac{1}{4}
+&& \text{(} y_m - x_m < \tfrac{1}{4} \text{)} \\
+&= \frac{1}{2}
+&& \text{(subtract)}
+\ea
+$$ {#eq-doubling-sensitive-step}
+
+So $n = m + 1$ proves the theorem.
+
+:::

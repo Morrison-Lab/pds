@@ -1,0 +1,24 @@
+::: {#def-sensitive-dependence}
+#### Sensitive dependence on the start, sensitivity to initial conditions
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is any map of the interval to itself, x and y with an index are the values after that many applications of it to two starts, delta and varepsilon are sizes of gaps, and n counts applications. -->
+
+Let $T : [0, 1] \to [0, 1]$ be a [function](@mcs:def-function).
+From a start $x_0 \in [0, 1]$,
+let $x_n \eqdef T(x_{n - 1})$ be the value after $n$ applications of $T$,
+and let $y_n$ be the same for a start $y_0$.
+The function $T$ has **sensitive dependence on the start**,
+also called **sensitivity to initial conditions**
+[@wikipedia_chaos_theory],
+if one gap $\delta > 0$ works [for every](@mcs:def-universal-quantifier) start $x_0$:
+as close to $x_0$ as we like, within any $\varepsilon > 0$,
+there is another start $y_0$
+whose values are at some time at least $\delta$ away from those of $x_0$:
+
+$$
+y_0 \in [0, 1] \cap (x_0 - \varepsilon, x_0 + \varepsilon)
+\quad \text{and} \quad
+\abs{y_n - x_n} \ge \delta \text{ for some } n \ge 0
+$$ {#eq-def-sensitive-dependence}
+
+:::

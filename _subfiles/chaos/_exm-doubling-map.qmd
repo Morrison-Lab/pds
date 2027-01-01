@@ -1,0 +1,101 @@
+::: {#exm-doubling-map}
+#### The doubling map turns a start of 0.3 into a sequence that repeats
+<!-- check-literal-math-letters: ignore-file -->
+<!-- D is the doubling map, and x with an index is the value after that many applications of it. -->
+
+@fig-doubling-map draws the [doubling map](#def-doubling-map) $D$.
+Its [graph](@mcs:def-graph) is two parallel [line segments](@mds:def-line-segment),
+one over each half of $[0, 1]$.
+
+Start from $x_0 = 0.3$,
+and apply $D$ again and again:
+
+$$
+\ba
+x_1 &= 0.6
+&& \text{(} 2 \cd 0.3 \text{)} \\
+x_2 &= 0.2
+&& \text{(} 2 \cd 0.6 - 1 \text{)} \\
+x_3 &= 0.4
+&& \text{(} 2 \cd 0.2 \text{)} \\
+x_4 &= 0.8
+&& \text{(} 2 \cd 0.4 \text{)} \\
+x_5 &= 0.6
+&& \text{(} 2 \cd 0.8 - 1 \text{)}
+\ea
+$$ {#eq-exm-doubling-map}
+
+The value $x_5$ equals $x_1$.
+So the four values 0.6, 0.2, 0.4, and 0.8 repeat forever.
+No chance is involved:
+the start decides every later value.
+
+:::{#fig-doubling-map}
+
+```{r}
+#| fig-alt: >-
+#|   Two parallel rising line segments. The first goes from 0 at 0 up to 1 at
+#|   one half, where an open dot marks that the end is left out. The second
+#|   goes from a closed dot at one half, height 0, up to 1 at 1.
+#| fig-width: 4
+#| fig-height: 3.5
+#| code-fold: true
+
+doubling_segments <-
+  dplyr::tribble(
+    ~x_from, ~y_from, ~x_to, ~y_to,
+    0,       0,       0.5,   1,
+    0.5,     0,       1,     1
+  )
+doubling_ends <-
+  dplyr::tribble(
+    ~x,  ~y, ~end,
+    0.5, 1,  "left out",
+    0.5, 0,  "included"
+  )
+end_fills <- c(
+  "left out" = "white",
+  "included" = "black"
+)
+
+argument_label <- "Argument (x)"
+image_label <- "Value of the doubling map"
+
+doubling_graph <-
+  doubling_segments |>
+  ggplot2::ggplot() +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      x = x_from,
+      y = y_from,
+      xend = x_to,
+      yend = y_to
+    )
+  ) +
+  ggplot2::geom_point(
+    data = doubling_ends,
+    ggplot2::aes(
+      x = x,
+      y = y,
+      fill = end
+    ),
+    shape = 21,
+    size = 2.5,
+    show.legend = FALSE
+  ) +
+  ggplot2::scale_fill_manual(values = end_fills) +
+  ggplot2::labs(
+    x = argument_label,
+    y = image_label
+  )
+
+print(doubling_graph)
+```
+
+The [doubling map](#def-doubling-map).
+At one half,
+its value is 0 (closed dot) and not 1 (open dot)
+
+:::
+
+:::

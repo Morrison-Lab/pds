@@ -1,0 +1,64 @@
+::: {#exm-logistic-map}
+#### The logistic map can describe the size of a population <!-- check-avoided-words: allow -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- r is the parameter of the map, and x with an index is the value after that many applications of it. -->
+
+In one use of the [logistic map](#def-logistic-map),
+$x$ is the size of a population,
+as a share of the largest possible size
+[@wikipedia_logistic_map].
+@fig-logistic-map draws the [map](@mcs:def-function) with $r = 4$.
+When $x$ is small,
+the next size is about $r$ times as large.
+When $x$ is near $1$,
+the factor $1 - x$ makes the next size small.
+From a start of $x_0 = 0.2$:
+
+$$
+\ba
+x_1 &= 0.64
+&& \text{(} 4 \cd 0.2 \cd 0.8 \text{)} \\
+x_2 &= 0.9216
+&& \text{(} 4 \cd 0.64 \cd 0.36 \text{)} \\
+x_3 &\approx 0.289
+&& \text{(} 4 \cd 0.9216 \cd 0.0784 \text{)}
+\ea
+$$ {#eq-exm-logistic-map}
+
+:::{#fig-logistic-map}
+
+```{r}
+#| fig-alt: >-
+#|   An arch that starts at 0, rises to 1 at one half, and falls back to 0 at 1.
+#| fig-width: 4
+#| fig-height: 3.5
+#| code-fold: true
+
+logistic_curve <-
+  tibble::tibble(x = 0:200 / 200) |>
+  dplyr::mutate(y = 4 * x * (1 - x))
+
+argument_label <- "Argument (x)"
+image_label <- "Value of the logistic map"
+
+logistic_graph <-
+  logistic_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = y
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = argument_label,
+    y = image_label
+  )
+
+print(logistic_graph)
+```
+
+The [logistic map](#def-logistic-map) with parameter 4
+
+:::
+
+:::

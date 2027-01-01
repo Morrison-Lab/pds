@@ -1,0 +1,23 @@
+::: {#def-doubling-map}
+#### Doubling map, dyadic transformation
+<!-- check-literal-math-letters: ignore-file -->
+<!-- D is the doubling map and x is its argument. -->
+
+The **doubling map**,
+also called the **dyadic transformation**,
+is the [function](@mcs:def-function) $D : [0, 1] \to [0, 1]$
+that doubles its [argument](@mcs:def-argument) $x$,
+and then subtracts $1$ if $x$ is at least $\frac{1}{2}$
+[@wikipedia_dyadic_transformation]:
+
+$$
+D(x) \eqdef \begin{cases}
+2x, & x < \frac{1}{2} \\
+2x - 1, & x \ge \frac{1}{2}
+\end{cases}
+$$ {#eq-def-doubling-map}
+
+@billingsley1995probability [{Example 24.3}] uses the second name,
+and defines $D\paren{\frac{1}{2}} = 1$ instead of $0$.
+
+:::
