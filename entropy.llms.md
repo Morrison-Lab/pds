@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 04:30:12 (PST)
+Last modified: 2027-01-01 05:13:23 (PST)
 
 # 1 Surprisal
 
@@ -128,9 +128,12 @@ Last modified: 2027-01-01 04:30:12 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Entropy of a continuous random variable)** Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [probability density function](random-variables.llms.md#def-pdf) $\mathbb{p}(X=x)$. Then
+> **Theorem 2 (Entropy of a continuous random variable)**
 >
-> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = -\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x) \log \mathbb{p}(X=x) \, dx.$$
+> Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [probability density function](random-variables.llms.md#def-pdf) $\mathbb{p}(X=x)$. Then the [entropy](#def-entropy) of $X$ is minus the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $\mathbb{p}(X=x)$ multiplied by its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm):
+>
+> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = -\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x) \log \mathbb{p}(X=x) \, dx
+> \tag{6}$$
 >
 > The [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is taken to be $0$ where $\mathbb{p}(X=x) = 0$, because $p \log p \to 0$ as $p \to 0$.
 
@@ -143,18 +146,22 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > &= {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} && \text{(definition of entropy)} \\
 > &= {\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} && \text{(definition of } g \text{)} \\
 > &= \int_{x \in \mathcal{R}(X)} g(x) \cdot\mathbb{p}(X=x) \, dx && \text{(LOTUS)} \\
-> &= -\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x) \log \mathbb{p}(X=x) \, dx. && \text{(definition of } g \text{)}
-> \end{aligned}$$
+> &= -\int_{x \in \mathcal{R}(X)} \mathbb{p}(X=x) \log \mathbb{p}(X=x) \, dx && \text{(definition of } g \text{)}
+> \end{aligned}
+> \tag{7}$$
 
 > **NOTE:**
 >
-> **Example 4 (Entropy of a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) on the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) from $0$ to $a > 0$, as in [Example 3](#exm-surprisal-uniform). By [Theorem 2](#thm-entropy-continuous),
+> **Example 4 (Entropy of a uniform random variable)**
+>
+> Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) on the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) from $0$ to $a > 0$, as in [Example 3](#exm-surprisal-uniform). By [Theorem 2](#thm-entropy-continuous),
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}
 > &= -\int_0^a \tfrac{1}{a} \log \tfrac{1}{a} \, dx \\
-> &= \log a.
-> \end{aligned}$$
+> &= \log a
+> \end{aligned}
+> \tag{8}$$
 >
 > Every value has the same [surprisal](#def-surprisal-continuous) $\log a$, so its [expectation](expectation.llms.md#def-expectation) is also $\log a$. With $a = \tfrac{1}{2}$ and [logarithms to base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2, the [entropy](#def-entropy) is $-1$ [bit](https://morrison-lab.github.io/itds/entropy.html#def-bit). The entropy of a [continuous random variable](random-variables.llms.md#def-continuous-rv) can be negative [\[5\]](#ref-cover2006elements), Example 8.1.1.
 
@@ -166,9 +173,9 @@ Last modified: 2027-01-01 04:30:12 (PST)
 >
 > **Example 5 (Entropy of a coin flip)** Flip a coin once, and let $X$ be $1$ if it lands heads and $0$ if it lands tails, with $\mathbb{P}(X=1) = \pi$ and $\mathbb{P}(X=0) = 1 - \pi$ ([Bernoulli distribution](random-variables.llms.md#def-bernoulli)). By [Theorem 1](#thm-entropy-discrete), using [logarithms to base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2,
 >
-> $$H(X) = -\pi\log_2 \pi- (1 - \pi) \log_2 (1 - \pi). \tag{6}$$
+> $$H(X) = -\pi\log_2 \pi- (1 - \pi) \log_2 (1 - \pi). \tag{9}$$
 >
-> [Figure 1](#fig-entropy-coin) plots [Equation 6](#eq-entropy-coin) against $\pi$.
+> [Figure 1](#fig-entropy-coin) plots [Equation 9](#eq-entropy-coin) against $\pi$.
 >
 > Show code
 >
@@ -328,7 +335,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > **Theorem 3 (Entropy of a discrete random variable is nonnegative)** Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv). Then the [entropy](#def-entropy) of $X$ is zero or more:
 >
 > $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \ge 0
-> \tag{7}$$
+> \tag{10}$$
 
 > **NOTE:**
 >
@@ -403,11 +410,26 @@ Last modified: 2027-01-01 04:30:12 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Rescaling and shifting a uniform random variable)** Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) between $0$ and $1$. By [Example 4](#exm-entropy-uniform) with $a = 1$, the [entropy](#def-entropy) of $X$ is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log 1 = 0$.
+> **Example 8 (Rescaling and shifting a uniform random variable)**
+>
+> Let $X$ be [uniformly distributed](random-variables.llms.md#def-uniform) between $0$ and $1$. By [Example 4](#exm-entropy-uniform) with $a = 1$, the [entropy](#def-entropy) of $X$ is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log 1 = 0$.
 >
 > For a number $a > 0$, the [random variable](random-variables.llms.md#def-random-variable) $aX$ is uniformly distributed between $0$ and $a$, so [Example 4](#exm-entropy-uniform) gives ${\mathbb{H}\mathopen{}\left(aX\right)\mathclose{}} = \log a$. That value matches [Theorem 4](#thm-entropy-scaling), which gives ${\mathbb{H}\mathopen{}\left(aX\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + \log a = 0 + \log a$.
 >
-> For a number $c$, the random variable $X + c$ is uniformly distributed between $c$ and $c + 1$. Its [density](random-variables.llms.md#def-pdf) is $1$ between $c$ and $c + 1$, so by [Theorem 2](#thm-entropy-continuous), its entropy is $-\int_c^{c+1} 1 \cdot \log 1 \, dx = 0 = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, as [Theorem 5](#thm-entropy-shift) states.
+> For a number $c$, the random variable $X + c$ is uniformly distributed between $c$ and $c + 1$. Its [density](random-variables.llms.md#def-pdf) is $1$ between $c$ and $c + 1$, so by [Theorem 2](#thm-entropy-continuous):
+>
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(X + c\right)\mathclose{}}
+> &= -\int_c^{c+1} 1 \cdot\log 1 \, dx
+> && \text{(entropy from a density)} \\
+> &= 0
+> && \text{(} \log 1 = 0 \text{)} \\
+> &= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}
+> && \text{(entropy of } X \text{)}
+> \end{aligned}
+> \tag{11}$$
+>
+> The two entropies are equal, as [Theorem 5](#thm-entropy-shift) states.
 
 > **NOTE:**
 >
@@ -415,13 +437,13 @@ Last modified: 2027-01-01 04:30:12 (PST)
 >
 > Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) whose [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and is $0$ outside a [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval). For a bin width $\Delta > 0$, let $X^\Delta$ be the [discrete random variable](random-variables.llms.md#def-discrete-rv) that equals $i$ when $i\Delta \le X < (i+1)\Delta$. Then
 >
-> $${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta \to {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \quad \text{as } \Delta \to 0. \tag{8}$$
+> $${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta \to {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \quad \text{as } \Delta \to 0. \tag{12}$$
 >
 > [\[5\]](#ref-cover2006elements), Theorem 8.3.1
 
 > **NOTE:**
 >
-> *Proof*. Only [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) bins meet the [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), so ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}}$ is a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over those bins. Because the [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), in every bin it takes the value $\mathbb{P}(i\Delta \le X < (i+1)\Delta)/\Delta$ at some point $x_i$ of that bin. If the density is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) on the bin, any point of the bin takes that value. Otherwise $\mathbb{P}(i\Delta \le X < (i+1)\Delta)/\Delta$ equals $\frac{1}{\Delta}\int_{i\Delta}^{(i+1)\Delta} \mathbb{p}(X=x)\,dx$, the density’s [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over the bin divided by the bin’s width, so the value lies [strictly](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) between the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) and the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the density on the closed bin, so by [continuity](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) the density takes it at a point strictly between the two, which is inside the bin. By the choice of $x_i$, the [probability mass](random-variables.llms.md#def-pmf) of $X^\Delta$ at $i$ is $\mathbb{P}(X^\Delta = i) = \mathbb{p}(X=x_i)\,\Delta$. By [Theorem 1](#thm-entropy-discrete), with each sum over the bins of positive [probability](probability-basics.llms.md#def-probability) (a bin of probability $0$ adds nothing to the [entropy](#def-entropy)),
+> *Proof*. Only [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) bins meet the [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), so ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}}$ is a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over those bins. Because the [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), in every bin it takes the value ${\Pr\mathopen{}\left(X \in [i\Delta, (i+1)\Delta)\right)\mathclose{}}/\Delta$ at some number $x_i$ in that bin. If the density is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) on the bin, any point of the bin takes that value. Otherwise ${\Pr\mathopen{}\left(X \in [i\Delta, (i+1)\Delta)\right)\mathclose{}}/\Delta$ equals $\frac{1}{\Delta}\int_{i\Delta}^{(i+1)\Delta} \mathbb{p}(X=x)\,dx$, the density’s [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over the bin divided by the bin’s width, so the value lies [strictly](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) between the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) and the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the density on the closed bin, so by [continuity](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) the density takes it at a point strictly between the two, which is inside the bin. By the choice of $x_i$, the [probability mass](random-variables.llms.md#def-pmf) of $X^\Delta$ at $i$ is $\mathbb{P}(X^\Delta = i) = \mathbb{p}(X=x_i)\,\Delta$. By [Theorem 1](#thm-entropy-discrete), with each sum over the bins of positive [probability](probability-basics.llms.md#def-probability) (a bin of probability $0$ adds nothing to the [entropy](#def-entropy)),
 >
 > $$\begin{aligned}
 > &{\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} \\
@@ -430,7 +452,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > &\quad - \sum_i \mathbb{p}(X=x_i)\,\Delta \log \Delta \\
 > &= -\sum_i \Delta\, \mathbb{p}(X=x_i) \log \mathbb{p}(X=x_i) - \log \Delta && \text{(PMF sums to } 1 \text{)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{13}$$
 >
 > Adding $\log \Delta$ to both sides leaves the first sum. A bin of probability $0$ has density $0$ throughout, because a continuous density is never negative, so that bin adds $0$ to this sum too, by the convention $0 \log 0 = 0$ of [Theorem 2](#thm-entropy-continuous). The sum is therefore a [Riemann sum](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-sum) for $-\int \mathbb{p}(X=x) \log \mathbb{p}(X=x)\, dx$ over the bounded interval, with mesh $\Delta$ (the bin grid need not line up with where the interval starts and ends, because the density is $0$ outside it), whose [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). By [Theorem 2](#thm-entropy-continuous), the value of that integral is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, and a Riemann sum [converges](https://morrison-lab.github.io/mds/calculus-integration.html#thm-riemann-general) to its [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) as $\Delta \to 0$.
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 04:30:12 (PST)
+Last modified: 2027-01-01 05:13:23 (PST)
 
 # 1 Surprisal under another distribution
 
@@ -184,28 +184,36 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
 > &= {\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}} && \text{(definition)} \\
 > &= \int_{x \in \mathcal{R}(X)} g(x) \cdot p(x) \, dx && \text{(LOTUS)} \\
-> &= -\int_{x \in \mathcal{R}(X)} p(x) \log q(x) \, dx. && \text{(definition of } g \text{)}
-> \end{aligned}$$
+> &= -\int_{x \in \mathcal{R}(X)} p(x) \log q(x) \, dx && \text{(definition of } g \text{)}
+> \end{aligned}
+> \tag{3}$$
 >
 > Now suppose $\mathbb{P}(q(X) = 0) > 0$. Then $-\log q(X) \ge 0$, and $-\log q(X) = \infty$ with positive [probability](probability-basics.llms.md#def-probability), so ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = \infty$. The [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $-p(x) \log q(x)$ is $\infty$ wherever $q(x) = 0$ and $p(x) > 0$, which is a region of positive probability under $p$, and it is never $-\infty$, so the right side is also $\infty$.
 
 > **NOTE:**
 >
-> **Example 2 (Cross-entropy of two densities on the unit interval)** Let $p(x) = 1$ and $q(x) = 2x$ for $x \in (0, 1)$ be [densities](random-variables.llms.md#def-pdf). By [Theorem 2](#thm-cross-entropy-continuous), using the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
+> **Example 2 (Cross-entropy of two densities on the unit interval)**
+>
+> Let $p(x) = 1$ and $q(x) = 2x$ for $x \in (0, 1)$ be [densities](random-variables.llms.md#def-pdf). By [Theorem 2](#thm-cross-entropy-continuous), using the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
-> &= -\int_0^1 \log (2x) \, dx \\
-> &= -\log 2 - \int_0^1 \log x \, dx \\
-> &= -\log 2 + 1 \\
-> &\approx 0.307 \text{ nats}.
-> \end{aligned}$$
+> &= -\int_0^1 \log (2x) \, dx
+> && \text{(cross-entropy of two densities)} \\
+> &= -\log 2 - \int_0^1 \log x \, dx
+> && \text{(logarithm of a product)} \\
+> &= -\log 2 + 1
+> && \text{(antiderivative } x \log x - x \text{)} \\
+> &\approx 0.307 \text{ nats}
+> && \text{(evaluate)}
+> \end{aligned}
+> \tag{4}$$
 
 > **NOTE:**
 >
 > **Theorem 3 (Cross-entropy of two mass functions is nonnegative)** Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv) with [probability mass function](random-variables.llms.md#def-pmf) $p$, and let $q$ be a [mass function](random-variables.llms.md#def-pmf) on the same values. Then the [cross-entropy](#def-cross-entropy) of $q$ relative to $p$ is nonnegative:
 >
-> $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} \ge 0. \tag{3}$$
+> $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} \ge 0. \tag{5}$$
 
 > **NOTE:**
 >
@@ -215,17 +223,47 @@ Last modified: 2027-01-01 04:30:12 (PST)
 >
 > **Example 3 (Cross-entropy of two densities can be negative)**
 >
-> The [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) of [Theorem 3](#thm-cross-entropy-discrete-nonnegative) uses $q(x) \le 1$, which holds for a [mass function](random-variables.llms.md#def-pmf) but not for a [density](random-variables.llms.md#def-pdf). For a [counterexample](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-counterexample), halve the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) in [Example 2](#exm-cross-entropy-continuous): let $p(x) = 2$ and $q(x) = 8x$ for $x \in (0, \tfrac{1}{2})$. Both $p$ and $q$ are densities, since $\int_0^{1/2} 2 \, dx = 1$ and $\int_0^{1/2} 8x \, dx = 4 \cdot\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^2 = 1$. An [antiderivative](https://morrison-lab.github.io/mds/calculus-integration.html#def-antiderivative) of $\log x$ is $x \log x - x$, so $\int_0^{1/2} \log x \, dx = \tfrac{1}{2} \log \tfrac{1}{2} - \tfrac{1}{2} = -\tfrac{1}{2} \log 2 - \tfrac{1}{2}$. By [Theorem 2](#thm-cross-entropy-continuous), using the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
+> The [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) of [Theorem 3](#thm-cross-entropy-discrete-nonnegative) uses $q(x) \le 1$, which holds for a [mass function](random-variables.llms.md#def-pmf) but not for a [density](random-variables.llms.md#def-pdf). For a [counterexample](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-counterexample), halve the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) in [Example 2](#exm-cross-entropy-continuous): let $p(x) = 2$ and $q(x) = 8x$ for $x \in (0, \tfrac{1}{2})$. Both $p$ and $q$ are densities, because neither is ever negative, and the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of each one is $1$:
+>
+> $$\begin{aligned}
+> \int_0^{1/2} 2 \, dx
+> &= 1
+> && \text{(integral of a constant)} \\
+> \int_0^{1/2} 8x \, dx
+> &= 4 \cdot\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}^2
+> && \text{(antiderivative } 4x^2 \text{)} \\
+> &= 1
+> && \text{(evaluate)}
+> \end{aligned}
+> \tag{6}$$
+>
+> An [antiderivative](https://morrison-lab.github.io/mds/calculus-integration.html#def-antiderivative) of $\log x$ is $x \log x - x$, which [tends to](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) $0$ as $x$ decreases to $0$. So:
+>
+> $$\begin{aligned}
+> \int_0^{1/2} \log x \, dx
+> &= \tfrac{1}{2} \log \tfrac{1}{2} - \tfrac{1}{2}
+> && \text{(antiderivative)} \\
+> &= -\tfrac{1}{2} \log 2 - \tfrac{1}{2}
+> && \text{(} \log \tfrac{1}{2} = -\log 2 \text{)}
+> \end{aligned}
+> \tag{7}$$
+>
+> By [Theorem 2](#thm-cross-entropy-continuous), using the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
-> &= -\int_0^{1/2} 2 \log (8x) \, dx \\
-> &= -\log 8 - 2 \int_0^{1/2} \log x \, dx \\
-> &= -3 \log 2 + \mathopen{}\left(\log 2 + 1\right)\mathclose{} \\
-> &= 1 - 2 \log 2 \\
-> &\approx -0.386 \text{ nats}.
+> &= -\int_0^{1/2} 2 \log (8x) \, dx
+> && \text{(cross-entropy of two densities)} \\
+> &= -\log 8 - 2 \int_0^{1/2} \log x \, dx
+> && \text{(logarithm of a product)} \\
+> &= -3 \log 2 + \mathopen{}\left(\log 2 + 1\right)\mathclose{}
+> && \text{(integral of } \log x \text{)} \\
+> &= 1 - 2 \log 2
+> && \text{(add)} \\
+> &\approx -0.386 \text{ nats}
+> && \text{(evaluate)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{8}$$
 >
 > This [cross-entropy](#def-cross-entropy) is negative because $q(x) > 1$ for $x > \tfrac{1}{8}$, where the [surprisal under](#def-surprisal-under) $q$ of $x$ is negative. The value $1 - 2 \log 2$ is $\log 2$ less than the value $1 - \log 2$ in [Example 2](#exm-cross-entropy-continuous). Halving the interval reduces the [entropy](entropy.llms.md#def-entropy) of $p$ by the same amount $\log 2$, as [Example: Rescaling and shifting a uniform random variable](entropy.llms.md#exm-entropy-rescaled-uniform) shows for a rescaled uniform [random variable](random-variables.llms.md#def-random-variable).
 
@@ -243,7 +281,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > &= \tfrac{1}{2} \cdot 1 + \tfrac{1}{4} \cdot 2 + \tfrac{1}{4} \cdot 2 \\
 > &= \tfrac{3}{2} \text{ bits}.
 > \end{aligned}
-> \tag{5}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
@@ -285,7 +323,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) with [probability mass function](random-variables.llms.md#def-pmf) or [density](random-variables.llms.md#def-pdf) $p$. Then the [cross-entropy](#def-cross-entropy) of $p$ with itself is the [entropy](entropy.llms.md#def-entropy) of $X$:
 >
 > $${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}
-> \tag{6}$$
+> \tag{10}$$
 
 > **NOTE:**
 >
@@ -302,7 +340,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > Let $X$, $p$, and $q$ be as in [Definition 2](#def-cross-entropy), and let $x$ be a possible value of $X$ with $p(x) > 0$. The **log-likelihood ratio** of $p$ to $q$ at $x$ is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p(x) / q(x)$ [\[2\]](#ref-wikipedia_likelihood_ratio_test):
 >
 > $$\log \frac{p(x)}{q(x)},
-> \tag{7}$$
+> \tag{11}$$
 >
 > with $\log \frac{p(x)}{0} \stackrel{\text{def}}{=}\infty$. The sign of the log-likelihood ratio compares how probable $x$ is under the two [distributions](random-variables.llms.md#def-distribution):
 >
@@ -323,7 +361,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > q(1) &= \tfrac{1}{4}, \\
 > q(0) &= \tfrac{3}{4}.
 > \end{aligned}
-> \tag{8}$$
+> \tag{12}$$
 >
 > Using [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2, the [log-likelihood ratios](#def-log-likelihood-ratio) of $p$ to $q$ at the two values are
 >
@@ -331,7 +369,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > \log_2 \frac{p(1)}{q(1)} &= \log_2 \frac{1/2}{1/4} = \log_2 2 = 1 \text{ bit}, \\
 > \log_2 \frac{p(0)}{q(0)} &= \log_2 \frac{1/2}{3/4} = \log_2 \tfrac{2}{3} \approx -0.585 \text{ bits}.
 > \end{aligned}
-> \tag{9}$$
+> \tag{13}$$
 >
 > Heads is twice as probable under the fair coin as under the biased coin, so its log-likelihood ratio is positive. Tails is less probable under the fair coin, so its log-likelihood ratio is negative.
 
@@ -341,7 +379,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 >
 > Let $X$, $p$, and $q$ be as in [Definition 2](#def-cross-entropy), and let $x$ be a possible value of $X$ that has positive [probability](probability-basics.llms.md#def-probability) or [density](random-variables.llms.md#def-pdf) under $p$: $p(x) > 0$. Then the [log-likelihood ratio](#def-log-likelihood-ratio) of $p$ to $q$ at $x$ is the amount by which the [surprisal under](#def-surprisal-under) $q$ of $x$ exceeds its surprisal under $p$:
 >
-> $$\log \frac{p(x)}{q(x)} = {\mathbb{s}_{q}\mathopen{}\left(x\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(x\right)\mathclose{}}. \tag{10}$$
+> $$\log \frac{p(x)}{q(x)} = {\mathbb{s}_{q}\mathopen{}\left(x\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(x\right)\mathclose{}}. \tag{14}$$
 
 > **NOTE:**
 >
@@ -352,7 +390,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > &= -\log q(x) + \log p(x) && \text{(surprisal under } q \text{ and under } p \text{)} \\
 > &= \log \frac{p(x)}{q(x)}. && \text{(difference of logarithms)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
@@ -364,7 +402,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > {\mathbb{s}_{q}\mathopen{}\left(1\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(1\right)\mathclose{}} &= 2 - 1 = 1 \text{ bit}, \\
 > {\mathbb{s}_{q}\mathopen{}\left(0\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(0\right)\mathclose{}} &\approx 0.415 - 1 = -0.585 \text{ bits},
 > \end{aligned}
-> \tag{12}$$
+> \tag{16}$$
 >
 > the same values that [Example 4](#exm-log-likelihood-ratio-coins) finds from the [mass functions](random-variables.llms.md#def-pmf).
 
@@ -376,7 +414,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{X \sim p}\mathopen{}\left[{\mathbb{s}_{q}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{s}_{p}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}.$$
 >
-> By [Equation 10](#eq-log-likelihood-ratio), the same expectation is ${\mathbb{E}_{X \sim p}\mathopen{}\left[\log \frac{p(X)}{q(X)}\right]\mathclose{}}$, the [expected](expectation.llms.md#def-expectation) log-likelihood ratio [\[3\]](#ref-wikipedia_kl_divergence).
+> By [Equation 14](#eq-log-likelihood-ratio), the same expectation is ${\mathbb{E}_{X \sim p}\mathopen{}\left[\log \frac{p(X)}{q(X)}\right]\mathclose{}}$, the [expected](expectation.llms.md#def-expectation) log-likelihood ratio [\[3\]](#ref-wikipedia_kl_divergence).
 >
 > As for [cross-entropy](#def-cross-entropy), the divergence is infinite when $\mathbb{P}(q(X) = 0) > 0$, because ${\mathbb{s}_{q}\mathopen{}\left(x\right)\mathclose{}} = \infty$ when $q(x) = 0$.
 
@@ -406,7 +444,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > Let $p$ and $q$ be [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, with $p_k$ and $q_k$ the [probabilities](probability-basics.llms.md#def-probability) of [outcome](probability-basics.llms.md#def-experiment-outcome) $k$, and suppose that $q_k$ is positive whenever $p_k$ is positive. Then the [KL divergence](#def-kl-divergence) is
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = \sum_{k=1}^{K} p_k \log \frac{p_k}{q_k}
-> \tag{13}$$
+> \tag{17}$$
 >
 > A term with $p_k = 0$ is taken to be $0$.
 
@@ -655,7 +693,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 >
 > Let $p$ be the [mass function](random-variables.llms.md#def-pmf) with $p_k = \tfrac{1}{K}$ for every $k \in {\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, and let $q$ be a mass function on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$ that differs from $p$ ($q \ne p$). Then the [cross-entropy](#def-cross-entropy) of $q$ relative to $p$ is larger than the cross-entropy of $p$ relative to $q$:
 >
-> $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} > {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}. \tag{14}$$
+> $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} > {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}. \tag{18}$$
 
 > **NOTE:**
 >
@@ -667,7 +705,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > &= \log K \cdot\sum_{k=1}^{K} q_k && \text{(} -\log \tfrac{1}{K} = \log K \text{)} \\
 > &= \log K. && \text{(} q \text{ sums to one)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{19}$$
 >
 > The same calculation with $q = p$ gives ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = \log K$, so the [entropy](entropy.llms.md#def-entropy) of $X$ is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log K$ by [Corollary 1](#cor-cross-entropy-entropy).
 >
@@ -679,7 +717,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > &= \log K + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} && \text{(}{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log K\text{)} \\
 > &> \log K. && \text{(Gibbs' inequality, with } q \ne p \text{)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{20}$$
 >
 > The last step uses [Theorem 6](#thm-kl-divergence-nonnegative), which gives ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} > 0$ because $q \ne p$.
 >
@@ -698,7 +736,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > &= \tfrac{1}{4} + \tfrac{3}{4} \\
 > &= 1 \text{ bit}.
 > \end{aligned}
-> \tag{17}$$
+> \tag{21}$$
 >
 > So ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} > {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}$, as [Theorem 7](#thm-cross-entropy-asymmetric) requires with $K = 2$.
 >
@@ -708,7 +746,7 @@ Last modified: 2027-01-01 04:30:12 (PST)
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} &= -1 \cdot\log_2 \tfrac{1}{2} - 0 \cdot\log_2 \tfrac{1}{2} = 1 \text{ bit}, \\
 > {\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}} &= -\tfrac{1}{2} \log_2 1 - \tfrac{1}{2} \log_2 0 = \infty.
 > \end{aligned}
-> \tag{18}$$
+> \tag{22}$$
 >
 > The value ${\mathbb{H}\mathopen{}\left(q, p\right)\mathclose{}}$ is $\infty$ because $q$ gives the second side [probability](probability-basics.llms.md#def-probability) $\tfrac{1}{2}$, while $p$ gives that side probability $0$.
 

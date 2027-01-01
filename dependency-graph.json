@@ -794,16 +794,6 @@
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral"
   },
   {
-   "id": "mds/calculus-integration#def-riemann-sum",
-   "site": "mds",
-   "page": "calculus-integration",
-   "div": "def-riemann-sum",
-   "kind": "def",
-   "title": "riemann sum",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-sum"
-  },
-  {
    "id": "mds/calculus-integration#thm-riemann-general",
    "site": "mds",
    "page": "calculus-integration",
@@ -6141,15 +6131,15 @@
   ],
   [
    "pds/entropy#thm-entropy-continuous",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "pds/entropy#thm-entropy-continuous",
    "pds/expectation#thm-lotus"
   ],
   [
    "pds/entropy#thm-entropy-continuous",
    "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "pds/entropy#thm-entropy-continuous",
-   "pds/random-variables#def-pdf"
   ],
   [
    "pds/entropy#thm-entropy-discrete",
@@ -6206,10 +6196,6 @@
   [
    "pds/entropy#thm-entropy-quantization",
    "mds/calculus-integration#def-riemann-integral"
-  ],
-  [
-   "pds/entropy#thm-entropy-quantization",
-   "mds/calculus-integration#def-riemann-sum"
   ],
   [
    "pds/entropy#thm-entropy-quantization",
@@ -6830,10 +6816,6 @@
   [
    "pds/joint-conditional#def-cond-density",
    "pds/random-variables#def-range"
-  ],
-  [
-   "pds/joint-conditional#def-cond-distribution",
-   "mds/measures-integrals#def-integral"
   ],
   [
    "pds/joint-conditional#def-cond-distribution",
