@@ -2,11 +2,10 @@
 
 #### Joint-distribution form (without independence; corollary of Fubini--Tonelli)
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X and Y are any two random variables, x and y are their values, and g and h are any two functions. -->
+<!-- X and Y are any two random variables, x and y are their values, and g, g_1, g_2, and h are any functions. -->
 
 Let $(X, Y)$ be [jointly distributed random variables](#def-jointly-distributed)
-whose [joint distribution](#def-joint-distribution) has a density $\pdf_{X,Y}$
-with respect to a product of $\sigma$-finite reference [measures](@mds:def-measure)
+whose [joint distribution](#def-joint-distribution) has a [density $\pdf_{X,Y}$ with respect to](#def-density-measure) a product of $\sigma$-finite reference [measures](@mds:def-measure)
 $\measure_X \otimes \measure_Y$ on $\rangef{X} \times \rangef{Y}$,
 and let $h : \rangef{X} \times \rangef{Y} \to \reals$ be [measurable](@mds:def-measurable-function).
 If either
@@ -47,7 +46,8 @@ The choice of reference measures covers three cases:
   $$ {#eq-fubini-joint-discrete}
 
 - **Mixed** (one continuous, one discrete):
-  one measure is Lebesgue measure and the other is counting measure.
+  one measure is Lebesgue measure,
+  and the other is counting measure.
   Then $\pdf_{X,Y}$ is the [joint density-mass function](#def-joint-density-mass).
   If $X$ is continuous and $Y$ is discrete:
 
@@ -61,7 +61,7 @@ The choice of reference measures covers three cases:
   \pdf_{X,Y}(x,y) = \condpmf{X = x}{Y = y} \cd \pf{Y = y}
   $$ {#eq-fubini-joint-mixed-swapped}
 
-  The iterated integrals combine an ordinary integral with a [sum](@mds:def-summation).
+  The iterated integrals combine an ordinary [integral](@mds:def-integral) with a [sum](@mds:def-summation).
   The [conditional density](#def-cond-mixed) and the [conditional mass function](#def-cond-mixed-pmf) here are the mixed cases,
   with the roles of $X$ and $Y$ exchanged.
 
@@ -78,11 +78,12 @@ The relevant [condition](@mcs:def-predicate) is (a) when $h \ge 0$ and
 (b) when $\E{\abs{h(X, Y)}} < \infty$.
 [Independence](#def-indpt) is not required.
 When $X$ and $Y$ are [independent](#def-indpt),
-the density is the product of the [marginals](#def-marginal):
+$\pdf_{X,Y}$ is the product of the [densities](#def-density-measure) of the two [marginals](#def-marginal):
 
 $$
 \pdf_{X,Y}(x,y) = \pdf_X(x)\,\pdf_Y(y)
 $$ {#eq-fubini-joint-independent}
 
-The [iterated integrals](@mds:def-iterated-integral) then factor into separate [integrals](@mds:def-integral) over the marginals.
+If also $h(x, y) = g_1(x)\,g_2(y)$,
+then the [iterated integrals](@mds:def-iterated-integral) factor into separate [integrals](@mds:def-integral) over the marginals.
 :::

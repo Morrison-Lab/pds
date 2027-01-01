@@ -1,6 +1,7 @@
 :::{#exm-fubini-prob}
 
 #### Expectation of a product of independent variables
+<!-- no-figure: a short calculation with two constant densities; there is no data or curve to draw -->
 <!-- check-literal-math-letters: ignore-file: X and Y are two random variables, x and y are their values, and h is the function of @cor-fubini-joint -->
 
 Let $X \sim \mathrm{Uniform}(0, 1)$ and $Y \sim \mathrm{Uniform}(0, 2)$,
@@ -11,7 +12,7 @@ Apply the both-continuous case of @cor-fubini-joint with $h(x, y) = xy$.
 The [density](#def-pdf) $\pdf_X$ is $1$ on $\sb{0, 1}$,
 and $\pdf_Y$ is $\tfrac{1}{2}$ on $\sb{0, 2}$.
 Since $X$ and $Y$ are [independent](#def-indpt),
-the [joint density](#def-joint-pdf) is the product:
+the [joint density](#def-joint-pdf) for $x \in \sb{0, 1}$ and $y \in \sb{0, 2}$ is the product:
 
 $$
 \ba
@@ -23,7 +24,7 @@ $$
 \ea
 $$ {#eq-exm-fubini-prob-density}
 
-So the expectation is an [iterated integral](@mds:def-iterated-integral):
+So the [expectation](#def-expectation) is an [iterated integral](@mds:def-iterated-integral):
 
 $$
 \ba

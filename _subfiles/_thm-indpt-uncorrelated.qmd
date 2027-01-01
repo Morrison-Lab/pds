@@ -48,7 +48,7 @@ This product is less than $\infty$,
 because $X$ and $Y$ have defined [expectations](#def-expectation).
 So condition (b) holds when $h$ is the product of its two [inputs](@mcs:def-argument).
 Repeat the calculation without the [absolute values](@mds:def-absolute-value).
-@thm-expectation-density gives the two means:
+@thm-expectation-density gives the two expectations:
 
 $$
 \ba

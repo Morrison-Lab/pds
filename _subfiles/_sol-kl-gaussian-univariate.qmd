@@ -9,7 +9,7 @@ $$
 \ba
 \log \frac{\pdf_1(x)}{\pdf_2(x)}
 &= \log \frac{\ef{-\frac{\devof{x}{\mean_1}^2}{2\ss}}}{\ef{-\frac{\devof{x}{\mean_2}^2}{2\ss}}}
-&& \text{(divide out the normalizing factor)} \\
+&& \text{(divide out the factor)} \\
 &= \log \ef{-\frac{\devof{x}{\mean_1}^2}{2\ss}} - \log \ef{-\frac{\devof{x}{\mean_2}^2}{2\ss}}
 && \text{(log of a quotient)} \\
 &= -\frac{\devof{x}{\mean_1}^2}{2\ss} + \frac{\devof{x}{\mean_2}^2}{2\ss}

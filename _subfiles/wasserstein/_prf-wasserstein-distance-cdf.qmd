@@ -14,7 +14,9 @@ $$
 $$ {#eq-wasserstein-distance-cdf-indicators}
 
 *At least the area.*
-For every [coupling](#def-coupling) of $p$ and $q$:
+Take any [coupling](#def-coupling) of $p$ and $q$.
+The second line uses @thm-fubini-tonelli-measure,
+and the third uses @thm-abs-expectation:
 
 $$
 \ba
@@ -22,13 +24,13 @@ $$
 &= \E{\int_{\reals} \abs{\indicp{X \le t} - \indicp{Y \le t}} \, dt}
 && \text{(@eq-wasserstein-distance-cdf-indicators)} \\
 &= \int_{\reals} \E{\abs{\indicp{X \le t} - \indicp{Y \le t}}} \, dt
-&& \text{(@thm-fubini-tonelli-measure)} \\
+&& \text{(Tonelli)} \\
 &\ge \int_{\reals} \abs{\E{\indicp{X \le t} - \indicp{Y \le t}}} \, dt
-&& \text{(@thm-abs-expectation)} \\
+&& \text{(inequality)} \\
 &= \int_{\reals} \abs{\P(X \le t) - \P(Y \le t)} \, dt
-&& \text{(an indicator's mean is a probability)} \\
+&& \text{(indicators)} \\
 &= \int_{\reals} \abs{\cdf_p(t) - \cdf_q(t)} \, dt
-&& \text{(@def-cdf)}
+&& \text{(CDFs)}
 \ea
 $$ {#eq-wasserstein-distance-cdf-lower}
 
@@ -41,7 +43,7 @@ First, the [event](#def-event) $X \le t$ is the event $U \le \cdf_p(t)$.
 The [CDF](#def-cdf) $\cdf_p$ is [non-decreasing](#thm-cdf-properties),
 so $\setbuild{s}{\cdf_p(s) \ge U}$ is an interval that extends to $\infty$.
 It contains its left end $X$,
-because at every $s$, $\cdf_p(s + 1/n)$ decreases to $\cdf_p(s)$
+because $\cdf_p(s + 1/n)$ decreases to $\cdf_p(s)$ at every $s$
 as $n$ grows:
 their [difference](@mds:def-signed-difference) is the [probability](#def-probability) of $(s, s + 1/n]$,
 and these intervals decrease to the [empty set](@mcs:def-empty-set),
@@ -49,8 +51,19 @@ so @thm-continuity-probability applies.
 Hence $t$ is in the interval
 exactly when $X \le t$.
 
-It follows that $\P(X \le t) = \P(U \le \cdf_p(t)) = \cdf_p(t)$,
-so $X$ has the [distribution](#def-distribution) $p$ by @thm-cdf-characterizes.
+It follows that:
+
+$$
+\ba
+\P(X \le t)
+&= \P(U \le \cdf_p(t))
+&& \text{(same event)} \\
+&= \cdf_p(t)
+&& \text{(} U \text{ is uniform)}
+\ea
+$$ {#eq-wasserstein-distance-cdf-quantile}
+
+So $X$ has the [distribution](#def-distribution) $p$ by @thm-cdf-characterizes.
 The same reasoning with $\cdf_q$ in place of $\cdf_p$ shows that $Y$ has the distribution $q$.
 The [pair](@mcs:def-ordered-pair) is therefore a [coupling](#def-coupling).
 
