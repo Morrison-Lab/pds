@@ -1,0 +1,32 @@
+::: {#cor-importance-renyi}
+#### The variance of the weight is an exponential of the Rényi divergence of order 2, minus 1
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, p and q are two mass functions, and K is the number of values. -->
+
+Let $p$ and $q$ be [probability mass functions](#def-pmf) on $\set{1, \ldots, K}$,
+all of whose values are positive.
+For $X$ drawn from $q$, the [variance](#def-variance) of the weight $p(X) / q(X)$ is the [exponential](@mds:def-exponential-function) of the [Rényi divergence](#def-renyi-divergence) of order $2$ of $q$ from $p$, minus $1$:
+
+$$
+\Var{\frac{p(X)}{q(X)}} = \expf{\renyidivf{2}{p}{q}} - 1
+$$ {#eq-importance-renyi}
+
+:::
+
+::: proof
+
+Use @thm-importance-variance with $n = 1$ and $h(x) = 1$,
+so that $\mean = 1$.
+The last line uses @def-renyi-divergence with $\alpha = 2$:
+
+$$
+\ba
+\Var{\frac{p(X)}{q(X)}}
+&= \Expfc{X \sim p}{\frac{p(X)}{q(X)}} - 1
+&& \text{(@eq-importance-variance)} \\
+&= \expf{\renyidivf{2}{p}{q}} - 1
+&& \text{(definition of } \renyidivf{2}{p}{q} \text{)}
+\ea
+$$ {#eq-prf-importance-renyi}
+
+:::

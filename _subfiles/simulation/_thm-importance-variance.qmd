@@ -1,0 +1,81 @@
+::: {#thm-importance-variance}
+#### The variance of an importance sampling average depends on the weights where the function is not zero
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, Y is a weighted value, x and y are values, A is an average, p and q are two mass functions or two densities, h is a function, and n is a number of draws. -->
+
+Let $p$, $q$, and $h$ be as in @thm-importance-sampling,
+and let $\mean$ be the [expectation of](#def-expectation) $h(X)$ under $p$.
+Suppose that $\Expfc{X \sim p}{h(X)^2 \, p(X) / q(X)}$ is less than $\infty$.
+Let $A_n$ be the average in @def-importance-sampling.
+Its [expectation](#def-expectation) $\E{A_n}$ is $\mean$,
+and its [variance](#def-variance) $\Var{A_n}$ is this multiple of $\frac{1}{n}$
+[@owen2013montecarlo, sec. 9.1]:
+
+$$
+\Var{A_n}
+= \frac{1}{n} \paren{\Expfc{X \sim p}{h(X)^2 \, \frac{p(X)}{q(X)}} - \mean^2}
+$$ {#eq-importance-variance}
+
+:::
+
+::: proof
+
+Each term $Y_i \eqdef h(X_i) \, p(X_i) / q(X_i)$ has the [expectation](#def-expectation) $\mean$,
+as @thm-importance-sampling shows.
+Apply @thm-importance-sampling again, to the [function](@mcs:def-function) $h(x)^2 \, p(x) / q(x)$ in place of $h$:
+
+$$
+\ba
+\E{Y_i^2}
+&= \Expfc{X \sim q}{h(X)^2 \, \frac{p(X)}{q(X)} \cd \frac{p(X)}{q(X)}}
+&& \text{(square)} \\
+&= \Expfc{X \sim p}{h(X)^2 \, \frac{p(X)}{q(X)}}
+&& \text{(@thm-importance-sampling)}
+\ea
+$$ {#eq-prf-importance-variance}
+
+The [variance](#def-variance) of $Y_i$ is $\E{Y_i^2} - \mean^2$, by @thm-variance.
+The average $A_n$ is the [sum](@mds:def-summation) of the terms $\frac{1}{n} Y_i$,
+so $\E{A_n} = \mean$ by @lem-linearity-finite-sum.
+
+For two different draws $X_i$ and $X_j$,
+the [independence](#def-indpt) makes $q(x) \, q(y)$ their [joint density](#def-joint-pdf) or [joint mass function](#def-joint-pmf).
+Take [densities](#def-pdf):
+
+$$
+\ba
+& \E{Y_i Y_j} \\
+&= \int \paren{\int h(x) \, \frac{p(x)}{q(x)} \cd h(y) \, \frac{p(y)}{q(y)} \, q(x) \, q(y) \, \diffl y} \diffl x
+&& \text{(Fubini)} \\
+&= \paren{\int h(x) \, \frac{p(x)}{q(x)} \, q(x) \, \diffl x}
+\paren{\int h(y) \, \frac{p(y)}{q(y)} \, q(y) \, \diffl y}
+&& \text{(factor out)} \\
+&= \E{Y_i} \, \E{Y_j}
+&& \text{(LOTUS)} \\
+&= \mean^2
+&& \text{(each is } \mean \text{)}
+\ea
+$$ {#eq-prf-importance-product}
+
+The first line is @cor-fubini-joint.
+Its [condition](@mcs:def-predicate) (b) holds,
+because the same lines with [absolute values](@mds:def-absolute-value) give a product of two [real numbers](@mcs:def-real-numbers).
+For [mass functions](#def-pmf), sums replace the [integrals](@mds:def-integral).
+
+So the [covariance](#def-cov) of $Y_i$ and $Y_j$ is $\mean^2 - \mean \cd \mean = 0$, by @thm-alt-cov.
+Use @thm-var-lincom with every $a_i = \frac{1}{n}$.
+Only the $n$ variances are left:
+
+$$
+\ba
+\Var{A_n}
+&= \sumin \frac{1}{n^2} \, \Var{Y_i}
+&& \text{(the covariances are } 0 \text{)} \\
+&= \frac{1}{n} \, \Var{Y_1}
+&& \text{(} n \text{ equal terms)} \\
+&= \frac{1}{n} \paren{\E{Y_1^2} - \mean^2}
+&& \text{(variance of } Y_1 \text{)}
+\ea
+$$ {#eq-prf-importance-average}
+
+:::

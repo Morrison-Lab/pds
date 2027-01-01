@@ -1,0 +1,18 @@
+::: {#sol-importance-weight-mean}
+#### Averaging the weights
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, p and q are two mass functions or two densities, and h is a function. -->
+
+Take the [constant function](@mds:def-constant-function) $h(x) = 1$ in @thm-importance-sampling:
+
+$$
+\ba
+\Expfc{X \sim q}{\frac{p(X)}{q(X)}}
+&= \Expfc{X \sim p}{1}
+&& \text{(@eq-importance-sampling)} \\
+&= 1
+&& \text{(expectation of a constant)}
+\ea
+$$ {#eq-sol-importance-weight-mean}
+
+:::

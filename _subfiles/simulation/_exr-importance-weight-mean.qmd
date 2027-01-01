@@ -1,0 +1,14 @@
+::: {#exr-importance-weight-mean}
+#### Averaging the weights
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any random variable, and p and q are two mass functions or two densities. -->
+
+Let $p$ and $q$ be two [probability mass functions](#def-pmf) on the same values,
+or two [probability density functions](#def-pdf).
+Suppose that $q(x)$ is positive at every $x$
+where $p(x)$ is positive.
+
+Find the [expectation of](#def-expectation) the weight $p(X) / q(X)$
+when $X$ is drawn from $q$.
+
+:::

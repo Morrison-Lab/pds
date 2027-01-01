@@ -14,6 +14,7 @@ format:
 
 A computer draws numbers that behave like [uniform](#def-uniform) numbers between 0 and 1.
 This page turns such numbers into draws from any other [distribution](#def-distribution).
+It also shows how draws from one distribution can estimate an [expectation](#def-expectation) under another.
 
 # Turning a uniform number into any distribution {#sec-simulate-quantile}
 
@@ -50,6 +51,50 @@ This page turns such numbers into draws from any other [distribution](#def-distr
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/simulation/_exm-cdf-uniform.qmd >}}
+
+# Borrowing draws from another distribution {#sec-importance-sampling}
+
+{{< include pds/_subfiles/simulation/_thm-importance-sampling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_exm-importance-coin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_def-importance-sampling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_exm-importance-sampling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_exr-importance-weight-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_sol-importance-weight-mean.qmd >}}
+
+# Choosing the distribution to draw from {#sec-importance-variance}
+
+{{< include pds/_subfiles/simulation/_thm-importance-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_exm-importance-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_cor-importance-renyi.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_exm-importance-renyi.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/simulation/_exm-importance-infinite.qmd >}}
 
 # References {.unnumbered}
 
