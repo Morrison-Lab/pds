@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 21:04:31 (PST)
+Last modified: 2026-12-31 21:37:54 (PST)
 
 # 1 Defining expectation
 
@@ -443,7 +443,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 >
 > **Definition 2 (Expectation of a random matrix)**
 >
-> For a [random matrix](random-vectors.llms.md#def-random-matrix) $\mathbf{A}$ of size $m \times n$ with $(i,j)$-th entry $A_{ij}$, the **[expectation](#def-expectation)** $\mathbb{E}\mathbf{A}$ is the $m \times n$ matrix whose $(i,j)$-th entry is ${\mathbb{E}\mathopen{}\left[A_{ij}\right]\mathclose{}}$:
+> For a [random matrix](random-vectors.llms.md#def-random-matrix) $\mathbf{A}$ of size $m \times n$ with $(i,j)$-th entry $A_{ij}$, the **[expectation](#def-expectation)** $\mathbb{E}\mathbf{A}$ is the $m \times n$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) whose $(i,j)$-th entry is ${\mathbb{E}\mathopen{}\left[A_{ij}\right]\mathclose{}}$:
 >
 > $$\mathbb{E}\mathbf{A} \stackrel{\text{def}}{=}\begin{pmatrix}
 >   {\mathbb{E}\mathopen{}\left[A_{11}\right]\mathclose{}} & {\mathbb{E}\mathopen{}\left[A_{12}\right]\mathclose{}} & \cdots & {\mathbb{E}\mathopen{}\left[A_{1n}\right]\mathclose{}} \\
@@ -795,7 +795,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 
 > **NOTE:**
 >
-> **Exercise 6 (Why the sample mean is a random variable)** Let $X_1, \ldots, X_n$ be [independent](independence.llms.md#def-indpt) draws from the same [distribution](random-variables.llms.md#def-distribution), each with [population mean](#def-expectation) $\mu$ and variance $\sigma^2$, and let $\bar X = \frac{1}{n}\sum_{i=1}^nX_i$ be their sample mean.
+> **Exercise 6 (Why the sample mean is a random variable)** Let $X_1, \ldots, X_n$ be [independent](independence.llms.md#def-indpt) draws from the same [distribution](random-variables.llms.md#def-distribution), each with [population mean](#def-expectation) $\mu$ and variance $\sigma^2$, and let $\bar X = \frac{1}{n}\sum_{i=1}^nX_i$ be their [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean).
 >
 > Use [Theorem 4](#thm-linearity-expectation) to show that $\mathbb{E}[\bar X] = \mu$, and say in one sentence what that does *not* tell us.
 
@@ -811,9 +811,9 @@ Last modified: 2026-12-31 21:04:31 (PST)
 > &= \mu
 > \end{aligned}$$
 >
-> So the sample mean is right *on average*. [Independence](independence.llms.md#def-indpt) was never used: [Theorem 4](#thm-linearity-expectation) holds regardless, so this much would be true even for draws that influence one another.
+> So the [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) is right *on average*. [Independence](independence.llms.md#def-indpt) was never used: [Theorem 4](#thm-linearity-expectation) holds regardless, so this much would be true even for draws that influence one another.
 >
-> What it does not tell us is how far any *particular* sample mean falls from $\mu$ — that is a statement about variance, not expectation, and it is where independence does the work. The distinction matters because an estimator or fitted model is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of one particular sample. Knowing that the [procedure](probability-basics.llms.md#def-procedure) is right on average says nothing about the estimate actually in front of you, and separating those two statements is foundational to understanding bias and variance.
+> What it does not tell us is how far any *particular* sample mean falls from $\mu$ — that is a statement about variance, not [expectation](#def-expectation), and it is where independence does the work. The distinction matters because an estimator or fitted model is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of one particular sample. Knowing that the [procedure](probability-basics.llms.md#def-procedure) is right on average says nothing about the estimate actually in front of you, and separating those two statements is foundational to understanding bias and variance.
 
 > **NOTE:**
 >

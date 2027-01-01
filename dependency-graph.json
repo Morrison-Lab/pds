@@ -556,16 +556,6 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-power"
   },
   {
-   "id": "mds/algebra-basics#def-power-base",
-   "site": "mds",
-   "page": "algebra-basics",
-   "div": "def-power-base",
-   "kind": "def",
-   "title": "power base",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base"
-  },
-  {
    "id": "mds/algebra-basics#def-power-exponent",
    "site": "mds",
    "page": "algebra-basics",
@@ -5909,6 +5899,10 @@
   ],
   [
    "pds/distributions#thm-weibull-mean",
+   "pds/distributions#def-weibull"
+  ],
+  [
+   "pds/distributions#thm-weibull-mean",
    "pds/fubini-tonelli#thm-surv-mean"
   ],
   [
@@ -5938,14 +5932,6 @@
   [
    "pds/divergences#thm-js-divergence-bound",
    "lads/linear-algebra-vectors#def-mean"
-  ],
-  [
-   "pds/divergences#thm-js-divergence-bound",
-   "mds/algebra-basics#def-power-base"
-  ],
-  [
-   "pds/divergences#thm-js-divergence-bound",
-   "mds/algebra-exponentials#def-logarithm"
   ],
   [
    "pds/divergences#thm-js-divergence-bound",

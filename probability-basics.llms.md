@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 21:04:31 (PST)
+Last modified: 2026-12-31 21:37:54 (PST)
 
 # 1 Defining probabilities
 
@@ -209,7 +209,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 
 > **NOTE:**
 >
-> *Remark*. Some sources also require each piece $A_i$ to contain at least one outcome.
+> *Remark*. Some sources also require each piece $A_i$ to contain at least one [outcome](#def-experiment-outcome).
 
 > **NOTE:**
 >
@@ -337,7 +337,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 
 > **NOTE:**
 >
-> *Remark*. Many sources define a probability measure by these three axioms instead; the [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) shows that the two [definitions](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) agree. The axioms are named for Kolmogorov, who introduced them in 1933 [\[10\]](#ref-wikipedia_probability_axioms). The axiom form does not list $\Pr(\emptyset) = 0$; the [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) above derives it.
+> *Remark*. Many sources define a [probability measure](#def-probability) by these three [axioms](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-axiom) instead; the [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) shows that the two [definitions](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) agree. The axioms are named for Kolmogorov, who introduced them in 1933 [\[10\]](#ref-wikipedia_probability_axioms). The axiom form does not list $\Pr(\emptyset) = 0$; the [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) above derives it.
 
 > **NOTE:**
 >

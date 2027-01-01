@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 21:04:31 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 21:37:54 (PST)</p>
 </section><section id="sec-joint-marginal" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Joint distributions and marginalization</h2>
 <p><span id="sec-joint-conditional"></span></p>
@@ -801,7 +801,7 @@ f_Y(y) &amp;= \int_0^y 2\,dx \\
 <p>The <strong><a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-support" class="cross-site-xref">support</a></strong> of the <a href="random-variables.html#def-distribution">distribution</a> is the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset" class="cross-site-xref">subset of</a> values where the probability is <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality" class="cross-site-xref">strictly</a> positive: <span class="math inline">\(\{x \in \mathbb{X} : \mathbb{P}(x) &gt; 0\}\)</span>. When <span class="math inline">\(\mathbb{X}\)</span> is <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finite</a>, <span class="math inline">\(\mathbb{P}(x)\)</span> can be written as a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">vector</a> of probabilities.</p>
 </section><section class="slide level2"><p>For two <a href="random-variables.html#def-discrete-rv">discrete variables</a> <span class="math inline">\(X \in \mathbb{X}\)</span> and <span class="math inline">\(Y \in \mathbb{Y}\)</span>, their <strong><a href="#/def-joint-distribution">joint probability distribution</a></strong> <span class="math inline">\(\mathbb{P}(x, y) : \mathbb{X} \times \mathbb{Y} \to [0, 1]\)</span> satisfies:</p>
 <p><span id="eqn-26adee13" class="equation-anchor-auto"><span class="math display">\[\sum_{x \in \mathbb{X}} \sum_{y \in \mathbb{Y}} \mathbb{P}(x, y) = 1\]</span></span></p>
-<p>For two variables, the joint probabilities can be laid out in a matrix or table. Summing across a row or column collapses that variable away, a process called <strong>marginalization</strong>:</p>
+<p>For two variables, the <a href="#/def-joint-pmf">joint probabilities</a> can be laid out in a <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> or table. Summing across a <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> or <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column</a> collapses that variable away, a process called <strong>marginalization</strong>:</p>
 <p><span id="eqn-540aa3f4" class="equation-anchor-auto"><span class="math display">\[\mathbb{P}(x) = \sum_{y \in \mathbb{Y}} \mathbb{P}(x, y), \qquad \mathbb{P}(y) = \sum_{x \in \mathbb{X}} \mathbb{P}(x, y)\]</span></span></p>
 <p>The resulting distributions <span class="math inline">\(\mathbb{P}(x)\)</span> and <span class="math inline">\(\mathbb{P}(y)\)</span> are the <strong><a href="#/def-marginal">marginal distributions</a></strong> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>.</p>
 </section><section class="slide level2"><div id="exm-meteorite" class="theorem example">

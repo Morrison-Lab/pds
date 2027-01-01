@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 21:04:31 (PST)
+Last modified: 2026-12-31 21:37:54 (PST)
 
 This page follows the notation used throughout the [Morrison Lab’s course materials](https://morrison-lab.github.io/rme/), summarized here.
 
@@ -42,7 +42,7 @@ This page follows the notation used throughout the [Morrison Lab’s course mate
 
 > **NOTE:**
 >
-> **Example 1 (A random variable)** The result of a single die roll is random: it cannot be predicted with certainty, only described by the probability $1/6$ for each face. We speak of a “random variable” and a “random event” for exactly this kind of single outcome.
+> **Example 1 (A random variable)** The result of a single die roll is [random](#def-random): it cannot be predicted with certainty, only described by the probability $1/6$ for each face. We speak of a “random variable” and a “random event” for exactly this kind of single outcome.
 
 > **NOTE:**
 >

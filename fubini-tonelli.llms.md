@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 21:04:31 (PST)
+Last modified: 2026-12-31 21:37:54 (PST)
 
 # 1 Exchanging the order of integration
 
@@ -106,7 +106,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 >
 > LOTUS applies regardless, since it requires only the *actual* [joint mass function](joint-conditional.llms.md#def-joint-pmf), not [independence](independence.llms.md#def-indpt).
 >
-> There are only four $(x,y)$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) here, so summing them in any order — row by row, column by column, or any other listing — gives the same total by ordinary commutativity and associativity of addition. No further [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) about interchanging summation order is needed. Once the support is [countably infinite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countably-infinite), exchanging the order of summation needs a justification, which the Fubini–Tonelli theorem provides.
+> There are only four $(x,y)$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) here, so summing them in any order — row by row, column by column, or any other listing — gives the same total by ordinary commutativity and associativity of addition. No further [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) about interchanging summation order is needed. Once the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) is [countably infinite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countably-infinite), exchanging the order of summation needs a justification, which the Fubini–Tonelli theorem provides.
 
 > **NOTE:**
 >
@@ -238,7 +238,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 >
 > Note that Fubini–Tonelli’s own [conditions](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) still hold here ($h(x,y) = xy$ is nonnegative and [integrable](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable)), so the error is not a failure of [Fubini–Tonelli](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) itself. Rather, the error is using the *wrong [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure)*: the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $(X, X)$ is concentrated on the diagonal $\{(x, x) : x \in [0, 1]\} \subset [0, 1]^2$, which has [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) zero in $\mathbb{R}^2$. A joint density would give the diagonal a [probability](probability-basics.llms.md#def-probability) of $0$, but the diagonal has probability $1$ here. The [random vector](random-vectors.llms.md#def-random-vector) $(X, X)$ therefore has **no joint density** $f_{X,Y}$ on $[0, 1]^2$, although [Corollary 1](#cor-fubini-joint) requires one.
 >
-> The following calculation is what someone would *erroneously* write if they assumed [independence](independence.llms.md#def-indpt) and used $f_X(x)\,f_Y(y)$ as a “joint density” — a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that does not in fact correspond to the joint distribution of $(X, X)$. The marginals $X \sim \mathrm{Uniform}(0,1)$ and $Y \sim \mathrm{Uniform}(0,1)$ do have densities
+> The following calculation is what someone would *erroneously* write if they assumed [independence](independence.llms.md#def-indpt) and used $f_X(x)\,f_Y(y)$ as a “joint density” — a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that does not in fact correspond to the joint distribution of $(X, X)$. The marginals $X \sim \mathrm{Uniform}(0,1)$ and $Y \sim \mathrm{Uniform}(0,1)$ do have [densities](random-variables.llms.md#def-pdf)
 >
 > $$\begin{aligned}
 > f_X &= f_Y \\
@@ -348,7 +348,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 > >   plotly::layout(scene = scene)
 > > ```
 > >
-> > Figure 3: [Joint density](joint-conditional.llms.md#def-joint-pdf) $f_{X,Y}(x, y) = 2$ on the triangular support $\{(x, y) : 0 \le x \le y \le 1\}$, and zero elsewhere. The total “volume” under the density is $2 \cdot \tfrac{1}{2} = 1$, as required.
+> > Figure 3: [Joint density](joint-conditional.llms.md#def-joint-pdf) $f_{X,Y}(x, y) = 2$ on the triangular [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) $\{(x, y) : 0 \le x \le y \le 1\}$, and zero elsewhere. The total “volume” under the density is $2 \cdot \tfrac{1}{2} = 1$, as required.
 
 > **NOTE:**
 >
@@ -570,7 +570,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 > &= \{0, 1, 2, \dots\}
 > \end{aligned}$$
 >
-> with $\mathbb{P}(X = x) = (1-p)\,p^x$ for a fixed $p \in (0, 1)$ ($X$ counts the number of failures before the first success in a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of independent trials with success [probability](probability-basics.llms.md#def-probability) $1-p$; likewise for $Y$). Unlike [Exercise 1](#exr-fubini-joint-disc), the support here is [countably infinite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countably-infinite). The [joint PMF](joint-conditional.llms.md#def-joint-pmf) is $\mathbb{P}(X = x,\, Y = y) = (1-p)^2\,p^{x+y}$.
+> with $\mathbb{P}(X = x) = (1-p)\,p^x$ for a fixed $p \in (0, 1)$ ($X$ counts the number of failures before the first success in a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of independent trials with success [probability](probability-basics.llms.md#def-probability) $1-p$; likewise for $Y$). Unlike [Exercise 1](#exr-fubini-joint-disc), the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) here is [countably infinite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countably-infinite). The [joint PMF](joint-conditional.llms.md#def-joint-pmf) is $\mathbb{P}(X = x,\, Y = y) = (1-p)^2\,p^{x+y}$.
 >
 > Compute ${\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}$.
 
@@ -583,7 +583,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 > &= \text{counting measure}
 > \end{aligned}$$
 >
-> and $h(x, y) = x + y$. Since $h(x,y) = x + y \ge 0$ for every $(x,y)$ in this support, [condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) (a) holds, so [Corollary 1](#cor-fubini-joint) (via Tonelli’s [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem)) guarantees the order of this now-infinite double [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is exchangeable — unlike for a sum of [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) terms, elementary algebra alone could not establish this.
+> and $h(x, y) = x + y$. Since $h(x,y) = x + y \ge 0$ for every $(x,y)$ in this [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support), [condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) (a) holds, so [Corollary 1](#cor-fubini-joint) (via Tonelli’s [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem)) guarantees the order of this now-infinite double [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is exchangeable — unlike for a sum of [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) terms, elementary algebra alone could not establish this.
 >
 > The [derivation](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-derivation) uses the standard geometric-series facts $\sum_{y=0}^{\infty} p^y = \frac{1}{1-p}$ and $\sum_{y=0}^{\infty} y\,p^y = \frac{p}{(1-p)^2}$ (e.g. Casella and Berger [\[2\]](#ref-CaseBerg01)). By [Corollary 1](#cor-fubini-joint) (both-discrete case), summing over $y$ first for each fixed $x$:
 >
@@ -662,7 +662,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 
 > **NOTE:**
 >
-> The calculation in [Exercise 2](#exr-fubini-joint-disc-infinite) only needed [condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) (a), $h(X,Y) \ge 0$, because $h(x,y) = x+y$ is nonnegative on this support. For a **signed** $h$, interchanging an infinite double [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is not automatically valid — [Corollary 1](#cor-fubini-joint)’s condition (b), ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X,Y)\right|\mathclose{}\right]\mathclose{}} < \infty$, is what licenses it in that case. Without either condition, the two orders can genuinely disagree. A standard example (a signed array, not a [probability distribution](random-variables.llms.md#def-distribution); see e.g. [\[3\]](#ref-rudin1976principles), Theorem 3.54, p. 76 for the general theory of rearranging [series](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum)): let $a_{m,n} = 1$ if $m = n$, $a_{m,n} = -1$ if $m = n+1$, and $a_{m,n} = 0$ otherwise, for $m, n = 0, 1, 2, \dots$. Summing each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $m$ first: row $0$ has only the term $a_{0,0}=1$ (there is no valid $n = -1$), so its row sum is $1$. Every row $m \ge 1$ has $a_{m,m} = 1$ and $a_{m,m-1} = -1$, so its row sum is $0$. Summing the rows then gives $1 + 0 + 0 + \cdots = 1$. Summing each [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $n$ first: every column $n \ge 0$ has $a_{n,n} = 1$ and $a_{n+1,n} = -1$, so its column sum is always $0$, and summing the columns then gives $0 + 0 + \cdots = 0$. The two orders give different answers, confirming that a condition like (a) or (b) really is needed once the terms are no longer all nonnegative.
+> The calculation in [Exercise 2](#exr-fubini-joint-disc-infinite) only needed [condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) (a), $h(X,Y) \ge 0$, because $h(x,y) = x+y$ is nonnegative on this [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support). For a **signed** $h$, interchanging an infinite double [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is not automatically valid — [Corollary 1](#cor-fubini-joint)’s condition (b), ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X,Y)\right|\mathclose{}\right]\mathclose{}} < \infty$, is what licenses it in that case. Without either condition, the two orders can genuinely disagree. A standard example (a signed array, not a [probability distribution](random-variables.llms.md#def-distribution); see e.g. [\[3\]](#ref-rudin1976principles), Theorem 3.54, p. 76 for the general theory of rearranging [series](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum)): let $a_{m,n} = 1$ if $m = n$, $a_{m,n} = -1$ if $m = n+1$, and $a_{m,n} = 0$ otherwise, for $m, n = 0, 1, 2, \dots$. Summing each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $m$ first: row $0$ has only the term $a_{0,0}=1$ (there is no valid $n = -1$), so its row sum is $1$. Every row $m \ge 1$ has $a_{m,m} = 1$ and $a_{m,m-1} = -1$, so its row sum is $0$. Summing the rows then gives $1 + 0 + 0 + \cdots = 1$. Summing each [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $n$ first: every column $n \ge 0$ has $a_{n,n} = 1$ and $a_{n+1,n} = -1$, so its column sum is always $0$, and summing the columns then gives $0 + 0 + \cdots = 0$. The two orders give different answers, confirming that a condition like (a) or (b) really is needed once the terms are no longer all nonnegative.
 
 > **NOTE:**
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 21:04:31 (PST)
+Last modified: 2026-12-31 21:37:54 (PST)
 
 # 1 Conditioning on a value
 
@@ -312,7 +312,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 > |  H-O  | 11  | 3.945 | 0.7776 |
 > |   C   | 12  | 2.783 | 0.4086 |
 >
-> Modeling phosphate as approximately [normal](random-variables.llms.md#def-normal) within each group, with parameters set equal to each group’s sample mean and SD, and ${\mathbb{P}\mathopen{}\left(X = \text{H-O}\right)\mathclose{}} = 11/23$:
+> Modeling phosphate as approximately [normal](random-variables.llms.md#def-normal) within each group, with parameters set equal to each group’s [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) and SD, and ${\mathbb{P}\mathopen{}\left(X = \text{H-O}\right)\mathclose{}} = 11/23$:
 >
 > $$\begin{aligned}
 > Y \mid X = \text{H-O} &\sim {\operatorname{N}\mathopen{}\left(3.95,\, 0.78^2\right)\mathclose{}}

@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 21:04:31 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 21:37:54 (PST)</p>
 </section><section id="sec-surprisal" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Surprisal</h2>
 
@@ -416,7 +416,7 @@
 </section><section class="slide level2"><div id="exm-surprisal-uniform" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Surprisal of a value of a uniform random variable)</strong></span> Let <span class="math inline">\(X\)</span> be <a href="random-variables.html#def-uniform">uniformly distributed</a> on the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> from <span class="math inline">\(0\)</span> to <span class="math inline">\(a &gt; 0\)</span>, so that its <a href="./random-variables.html#def-pdf">density</a> is <span class="math inline">\(\mathbb{p}(X=x) = 1/a\)</span> for <span class="math inline">\(x \in (0, a)\)</span>. Every value in the interval has <a href="#/def-surprisal-continuous">surprisal</a></p>
 <p><span id="eqn-298dac27" class="equation-anchor-auto"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log \tfrac{1}{a} = \log a.\]</span></span></p>
-<p>With <span class="math inline">\(a = \tfrac{1}{2}\)</span> and <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithms to base</a> 2, the surprisal of every value is <span class="math inline">\(\log_2 \tfrac{1}{2} = -1\)</span> bit. A density value can exceed <span class="math inline">\(1\)</span>, so unlike the surprisal of a <a href="./random-variables.html#def-discrete-rv">discrete</a> value, it can be negative.</p>
+<p>With <span class="math inline">\(a = \tfrac{1}{2}\)</span> and <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithms to base</a> 2, the surprisal of every value is <span class="math inline">\(\log_2 \tfrac{1}{2} = -1\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bit</a>. A density value can exceed <span class="math inline">\(1\)</span>, so unlike the surprisal of a <a href="./random-variables.html#def-discrete-rv">discrete</a> value, it can be negative.</p>
 <!-- no-figure: a single closed-form value -->
 </div>
 </section><section id="sec-entropy" class="slide level2" data-number="2"><h2>
@@ -471,7 +471,7 @@
 &amp;= \log a.
 \end{aligned}
 \]</span></span></p>
-<p>Every value has the same <a href="#/def-surprisal-continuous">surprisal</a> <span class="math inline">\(\log a\)</span>, so its <a href="./expectation.html#def-expectation">expectation</a> is also <span class="math inline">\(\log a\)</span>. With <span class="math inline">\(a = \tfrac{1}{2}\)</span> and <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithms to base</a> 2, the <a href="#/def-entropy">entropy</a> is <span class="math inline">\(-1\)</span> bit. The entropy of a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a> can be negative <span class="citation" data-cites="cover2006elements"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, Example 8.1.1</span>.</p>
+<p>Every value has the same <a href="#/def-surprisal-continuous">surprisal</a> <span class="math inline">\(\log a\)</span>, so its <a href="./expectation.html#def-expectation">expectation</a> is also <span class="math inline">\(\log a\)</span>. With <span class="math inline">\(a = \tfrac{1}{2}\)</span> and <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithms to base</a> 2, the <a href="#/def-entropy">entropy</a> is <span class="math inline">\(-1\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bit</a>. The entropy of a <a href="./random-variables.html#def-continuous-rv">continuous random variable</a> can be negative <span class="citation" data-cites="cover2006elements"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, Example 8.1.1</span>.</p>
 <!-- no-figure: a single closed-form value -->
 </div>
 </section><section class="slide level2"><div id="rem-entropy-units" class="proof remark">

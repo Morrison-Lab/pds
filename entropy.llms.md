@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 21:04:31 (PST)
+Last modified: 2026-12-31 21:37:54 (PST)
 
 # 1 Surprisal
 
@@ -87,7 +87,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 >
 > $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log \tfrac{1}{a} = \log a.$$
 >
-> With $a = \tfrac{1}{2}$ and [logarithms to base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2, the surprisal of every value is $\log_2 \tfrac{1}{2} = -1$ bit. A density value can exceed $1$, so unlike the surprisal of a [discrete](random-variables.llms.md#def-discrete-rv) value, it can be negative.
+> With $a = \tfrac{1}{2}$ and [logarithms to base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2, the surprisal of every value is $\log_2 \tfrac{1}{2} = -1$ [bit](https://morrison-lab.github.io/itds/entropy.html#def-bit). A density value can exceed $1$, so unlike the surprisal of a [discrete](random-variables.llms.md#def-discrete-rv) value, it can be negative.
 
 # 2 Entropy
 
@@ -152,7 +152,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 > &= \log a.
 > \end{aligned}$$
 >
-> Every value has the same [surprisal](#def-surprisal-continuous) $\log a$, so its [expectation](expectation.llms.md#def-expectation) is also $\log a$. With $a = \tfrac{1}{2}$ and [logarithms to base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2, the [entropy](#def-entropy) is $-1$ bit. The entropy of a [continuous random variable](random-variables.llms.md#def-continuous-rv) can be negative [\[5\]](#ref-cover2006elements), Example 8.1.1.
+> Every value has the same [surprisal](#def-surprisal-continuous) $\log a$, so its [expectation](expectation.llms.md#def-expectation) is also $\log a$. With $a = \tfrac{1}{2}$ and [logarithms to base](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) 2, the [entropy](#def-entropy) is $-1$ [bit](https://morrison-lab.github.io/itds/entropy.html#def-bit). The entropy of a [continuous random variable](random-variables.llms.md#def-continuous-rv) can be negative [\[5\]](#ref-cover2006elements), Example 8.1.1.
 
 > **NOTE:**
 >

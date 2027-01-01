@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 21:04:31 (PST)
+Last modified: 2026-12-31 21:37:54 (PST)
 
 # 1 Divergences in general
 
@@ -183,7 +183,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 > $${{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \le \log 2,
 > \tag{9}$$
 >
-> which is $1$ bit with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2. Equality holds [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) no $k$ has both $p_k > 0$ and $q_k > 0$.
+> which is $1$ [bit](https://morrison-lab.github.io/itds/entropy.html#def-bit) with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2. Equality holds [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) no $k$ has both $p_k > 0$ and $q_k > 0$.
 
 > **NOTE:**
 >
@@ -232,7 +232,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 > - **Tails,** $A = {\mathopen{}\left\{2\right\}\mathclose{}}$: $\mathopen{}\left|\tfrac{1}{2} - \tfrac{1}{10}\right|\mathclose{} = \tfrac{2}{5}$.
 > - **Either outcome,** $A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}$: $\mathopen{}\left|1 - 1\right|\mathclose{} = 0$.
 >
-> The largest difference is $\tfrac{2}{5}$, so the [total variation distance](#def-tv-distance) is ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{2}{5}$. [Figure 1](#fig-tv-distance-coins) shows the two [mass functions](random-variables.llms.md#def-pmf): $q$ moves $\tfrac{2}{5}$ of the probability of tails onto heads, and that shifted amount is the distance.
+> The largest difference is $\tfrac{2}{5}$, so the [total variation distance](#def-tv-distance) is ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{2}{5}$. [Figure 1](#fig-tv-distance-coins) shows the two [mass functions](random-variables.llms.md#def-pmf): $q$ moves $\tfrac{2}{5}$ of the probability of tails onto heads, and that shifted amount is the [distance](#def-tv-distance).
 >
 > Show code
 >
@@ -265,7 +265,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 
 > **NOTE:**
 >
-> **Exercise 4 (Total variation distance from the outcome probabilities)** The [total variation distance](#def-tv-distance) is a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) over all $2^K$ [events](probability-basics.llms.md#def-event), so computing it from its [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) requires checking every event, as [Example 6](#exm-tv-distance-coins) does for $K = 2$. Writing the distance in terms of the [outcome](probability-basics.llms.md#def-experiment-outcome) [probabilities](probability-basics.llms.md#def-probability) alone avoids that search.
+> **Exercise 4 (Total variation distance from the outcome probabilities)** The [total variation distance](#def-tv-distance) is a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) over all $2^K$ [events](probability-basics.llms.md#def-event), so computing it from its [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) requires checking every event, as [Example 6](#exm-tv-distance-coins) does for $K = 2$. Writing the [distance](#def-tv-distance) in terms of the [outcome](probability-basics.llms.md#def-experiment-outcome) [probabilities](probability-basics.llms.md#def-probability) alone avoids that search.
 >
 > > **TIP:**
 > >

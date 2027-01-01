@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 21:04:31 (PST)
+Last modified: 2026-12-31 21:37:54 (PST)
 
 # 1 Surprisal under another distribution
 
@@ -77,7 +77,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 >
 > **Exercise 3 (Cross-entropy of two mass functions from the definition)** Let $p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})$ and $q = (\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{1}{4})$ be [probability mass functions](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$.
 >
-> Compute the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ in bits from its [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition).
+> Compute the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) from its [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition).
 
 > **NOTE:**
 >
@@ -228,7 +228,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 
 > **NOTE:**
 >
-> **Exercise 8 (Cross-entropy of a mass function with itself)** Let $p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})$ be a [probability mass function](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$. Compute the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}}$ in bits.
+> **Exercise 8 (Cross-entropy of a mass function with itself)** Let $p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})$ be a [probability mass function](random-variables.llms.md#def-pmf) on ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$. Compute the [cross-entropy](#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}}$ in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit).
 
 > **NOTE:**
 >
@@ -246,7 +246,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 >
 > **Exercise 9 (Entropy of a random variable with a given mass function)** Let $X$ be a [discrete random variable](random-variables.llms.md#def-discrete-rv) with [probability mass function](random-variables.llms.md#def-pmf) $p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})$ on ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$.
 >
-> Compute the [entropy](entropy.llms.md#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ in bits from its [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition).
+> Compute the [entropy](entropy.llms.md#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) from its [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition).
 
 > **NOTE:**
 >
@@ -593,7 +593,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 >
 > Here the [cross-entropy](#def-cross-entropy) is larger than the [entropy](entropy.llms.md#def-entropy) of $p$, and by [Theorem 4](#thm-kl-divergence-cross-entropy) the [KL divergence](#def-kl-divergence) is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference). It is positive, as [Theorem 6](#thm-kl-divergence-nonnegative) requires for $p \ne q$.
 >
-> [Figure 2](#fig-cross-entropy-coins) lets the second coin vary: it plots ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ against the [probability](probability-basics.llms.md#def-probability) $q_1$ that $q$ puts on the first outcome. The curve reaches its lowest value, ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = 1$ bit, at $q_1 = \tfrac{1}{2}$. At each $q_1$, the curve’s height above that value is ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$.
+> [Figure 2](#fig-cross-entropy-coins) lets the second coin vary: it plots ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ against the [probability](probability-basics.llms.md#def-probability) $q_1$ that $q$ puts on the first outcome. The curve reaches its lowest value, ${\mathbb{H}\mathopen{}\left(p, p\right)\mathclose{}} = 1$ [bit](https://morrison-lab.github.io/itds/entropy.html#def-bit), at $q_1 = \tfrac{1}{2}$. At each $q_1$, the curve’s height above that value is ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$.
 >
 > Show code
 >
@@ -707,7 +707,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 >
 > *Remark 3* (Where the definitions come from).
 >
-> Murphy [\[4, Sec. 2.8.2\]](#ref-murphy2012mlpp), pp. 57–58 defines the [KL divergence](#def-kl-divergence) and the [cross-entropy](#def-cross-entropy) as above, and gives the coding interpretation: the cross-entropy is the average number of bits needed to encode data with [distribution](random-variables.llms.md#def-distribution) $p$ using a code designed for $q$.
+> Murphy [\[4, Sec. 2.8.2\]](#ref-murphy2012mlpp), pp. 57–58 defines the [KL divergence](#def-kl-divergence) and the [cross-entropy](#def-cross-entropy) as above, and gives the coding interpretation: the cross-entropy is the average number of [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) needed to encode data with [distribution](random-variables.llms.md#def-distribution) $p$ using a code designed for $q$.
 
 # Definitions on this page
 

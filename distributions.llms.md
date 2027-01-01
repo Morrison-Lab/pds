@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 21:04:31 (PST)
+Last modified: 2026-12-31 21:37:54 (PST)
 
 > **NOTE:**
 >
@@ -1104,7 +1104,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 
 > **NOTE:**
 >
-> **Theorem 13 (Weibull mean)** If $T$ has the Weibull distribution with shape $\alpha$ and rate ${\lambda}$, then:
+> **Theorem 13 (Weibull mean)** If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha$ and rate ${\lambda}$, then:
 >
 > $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \Gamma(1+1/\alpha)\cdot {\lambda}^{-1/\alpha}$$
 

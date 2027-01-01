@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 21:04:31 (PST)
+Last modified: 2026-12-31 21:37:54 (PST)
 
 # 1 Definition and density
 
@@ -159,7 +159,7 @@ Last modified: 2026-12-31 21:04:31 (PST)
 
 > **NOTE:**
 >
-> *Remark*. The [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) changes variables in a $p$-dimensional [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral), which these notes do not develop; see [\[1\]](#ref-wikipedia_multivariate_normal_distribution). As with the univariate [normal distribution](random-variables.llms.md#thm-normal-moments), these facts are where the parameters’ names come from. They also show why $\mathbf{\Sigma}$ must at least be [positive semidefinite](covariance-matrix.llms.md#thm-vcov-psd); requiring it to be positive definite rules out cases like [a variance matrix that is not positive definite](covariance-matrix.llms.md#exm-vcov-singular), which has no [joint density](joint-conditional.llms.md#def-joint-pdf).
+> *Remark*. The [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) changes variables in a $p$-dimensional [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral), which these notes do not develop; see [\[1\]](#ref-wikipedia_multivariate_normal_distribution). As with the univariate [normal distribution](random-variables.llms.md#thm-normal-moments), these facts are where the parameters’ names come from. They also show why $\mathbf{\Sigma}$ must at least be [positive semidefinite](covariance-matrix.llms.md#thm-vcov-psd); requiring it to be [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) rules out cases like [a variance matrix that is not positive definite](covariance-matrix.llms.md#exm-vcov-singular), which has no [joint density](joint-conditional.llms.md#def-joint-pdf).
 
 > **NOTE:**
 >

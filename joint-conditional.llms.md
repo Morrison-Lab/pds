@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 21:04:31 (PST)
+Last modified: 2026-12-31 21:37:54 (PST)
 
 # 1 Joint distributions and marginalization
 
@@ -413,7 +413,7 @@ For two [discrete variables](random-variables.llms.md#def-discrete-rv) $X \in \m
 
 $$\sum_{x \in \mathbb{X}} \sum_{y \in \mathbb{Y}} \mathbb{P}(x, y) = 1$$
 
-For two variables, the joint probabilities can be laid out in a matrix or table. Summing across a row or column collapses that variable away, a process called **marginalization**:
+For two variables, the [joint probabilities](#def-joint-pmf) can be laid out in a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) or table. Summing across a [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) or [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) collapses that variable away, a process called **marginalization**:
 
 $$\mathbb{P}(x) = \sum_{y \in \mathbb{Y}} \mathbb{P}(x, y), \qquad \mathbb{P}(y) = \sum_{x \in \mathbb{X}} \mathbb{P}(x, y)$$
 

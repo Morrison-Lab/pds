@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 21:04:31 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 21:37:54 (PST)</p>
 </section><section id="sec-divergences" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Divergences in general</h2>
 
@@ -529,7 +529,7 @@
 <p><span id="eq-js-divergence-bound"><span class="math display">\[
 {{D_{\mathrm{JS}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \le \log 2,
 \tag{9}\]</span></span></p>
-<p>which is <span class="math inline">\(1\)</span> bit with <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> to <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base">base</a> 2. Equality holds <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> no <span class="math inline">\(k\)</span> has both <span class="math inline">\(p_k &gt; 0\)</span> and <span class="math inline">\(q_k &gt; 0\)</span>.</p>
+<p>which is <span class="math inline">\(1\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bit</a> with <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithms</a> to <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base" class="cross-site-xref">base</a> 2. Equality holds <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> no <span class="math inline">\(k\)</span> has both <span class="math inline">\(p_k &gt; 0\)</span> and <span class="math inline">\(q_k &gt; 0\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(m\)</span> be the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>. Every <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> below runs over the <span class="math inline">\(k\)</span> with <span class="math inline">\(p_k &gt; 0\)</span>. For each such <span class="math inline">\(k\)</span>, <span class="math inline">\(m_k \ge \tfrac{1}{2} p_k\)</span>, so <span class="math inline">\(\log \mathopen{}\left(p_k / m_k\right)\mathclose{} \le \log 2\)</span>, with equality <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> <span class="math inline">\(q_k = 0\)</span>. By <a href="cross-entropy.html#thm-kl-divergence-discrete">Theorem: KL divergence of two mass functions</a>,</p>
@@ -576,7 +576,7 @@
 <li>
 <strong>Either outcome, <span class="math inline">\(A = {\mathopen{}\left\{1, 2\right\}\mathclose{}}\)</span>:</strong> <span class="math inline">\(\mathopen{}\left|1 - 1\right|\mathclose{} = 0\)</span>.</li>
 </ul>
-<p>The largest difference is <span class="math inline">\(\tfrac{2}{5}\)</span>, so the <a href="#/def-tv-distance">total variation distance</a> is <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{2}{5}\)</span>. <a href="#/fig-tv-distance-coins" class="quarto-xref">Figure&nbsp;1</a> shows the two <a href="./random-variables.html#def-pmf">mass functions</a>: <span class="math inline">\(q\)</span> moves <span class="math inline">\(\tfrac{2}{5}\)</span> of the probability of tails onto heads, and that shifted amount is the distance.</p>
+<p>The largest difference is <span class="math inline">\(\tfrac{2}{5}\)</span>, so the <a href="#/def-tv-distance">total variation distance</a> is <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} = \tfrac{2}{5}\)</span>. <a href="#/fig-tv-distance-coins" class="quarto-xref">Figure&nbsp;1</a> shows the two <a href="./random-variables.html#def-pmf">mass functions</a>: <span class="math inline">\(q\)</span> moves <span class="math inline">\(\tfrac{2}{5}\)</span> of the probability of tails onto heads, and that shifted amount is the <a href="#/def-tv-distance">distance</a>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># the two coins' mass functions, in one long table for side-by-side bars</span></span>
 <span id="cb1-2"><a aria-label="2"></a>coins <span class="ot">&lt;-</span></span>
@@ -609,7 +609,7 @@ Figure&nbsp;1: Mass functions of a fair coin and a coin biased toward heads
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-tv-distance-half-sum" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Total variation distance from the outcome probabilities)</strong></span> The <a href="#/def-tv-distance">total variation distance</a> is a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum">maximum</a> over all <span class="math inline">\(2^K\)</span> <a href="./probability-basics.html#def-event">events</a>, so computing it from its <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition" class="cross-site-xref">definition</a> requires checking every event, as <a href="#/exm-tv-distance-coins" class="quarto-xref">Example&nbsp;6</a> does for <span class="math inline">\(K = 2\)</span>. Writing the distance in terms of the <a href="./probability-basics.html#def-experiment-outcome">outcome</a> <a href="./probability-basics.html#def-probability">probabilities</a> alone avoids that search.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Total variation distance from the outcome probabilities)</strong></span> The <a href="#/def-tv-distance">total variation distance</a> is a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum">maximum</a> over all <span class="math inline">\(2^K\)</span> <a href="./probability-basics.html#def-event">events</a>, so computing it from its <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition" class="cross-site-xref">definition</a> requires checking every event, as <a href="#/exm-tv-distance-coins" class="quarto-xref">Example&nbsp;6</a> does for <span class="math inline">\(K = 2\)</span>. Writing the <a href="#/def-tv-distance">distance</a> in terms of the <a href="./probability-basics.html#def-experiment-outcome">outcome</a> <a href="./probability-basics.html#def-probability">probabilities</a> alone avoids that search.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
