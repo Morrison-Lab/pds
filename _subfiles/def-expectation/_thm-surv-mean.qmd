@@ -7,7 +7,9 @@ with [survival function](survival-hazard.qmd#def-surv-fn) $\surv(t)$
 and a defined [expectation](#def-expectation),
 then the [expectation of](#def-expectation) $T$ is the [integral](@mds:def-integral) of its survival function over the positive times:
 
-$$\E{T} = \int_{t=0}^{\infty} \surv(t)\,dt$$
+$$
+\E{T} = \int_{t=0}^{\infty} \surv(t)\,\diffl t
+$$ {#eq-surv-mean}
 
 :::
 
@@ -28,25 +30,25 @@ lets us exchange the order of [integration](@mds:def-integral):
 $$
 \ba
 \E{T}
-&= \int_{u=0}^{\infty} u\,\pdf(u)\,du
+&= \int_{u=0}^{\infty} u\,\pdf(u)\,\diffl u
 && \text{(expectation, with } T \ge 0 \text{)}\\
-&= \int_{u=0}^{\infty}\paren{\int_{t=0}^{u} 1\,dt}\pdf(u)\,du
-&& \text{(} u = \textstyle\int_0^u 1\,dt \text{)}\\
-&= \int_{u=0}^{\infty}\int_{t=0}^{u} \pdf(u)\,dt\,du
+&= \int_{u=0}^{\infty}\paren{\int_{t=0}^{u} 1\,\diffl t}\pdf(u)\,\diffl u
+&& \text{(} u = \textstyle\int_0^u 1\,\diffl t \text{)}\\
+&= \int_{u=0}^{\infty}\int_{t=0}^{u} \pdf(u)\,\diffl t\,\diffl u
 && \text{(move } \pdf(u) \text{ inside)}\\
-&= \int_{t=0}^{\infty}\int_{u=t}^{\infty} \pdf(u)\,du\,dt
+&= \int_{t=0}^{\infty}\int_{u=t}^{\infty} \pdf(u)\,\diffl u\,\diffl t
 && \text{(exchange the order)}\\
-&= \int_{t=0}^{\infty}\Pr(T>t)\,dt
+&= \int_{t=0}^{\infty}\Pr(T>t)\,\diffl t
 && \text{(integral over } (t, \infty) \text{)}\\
-&= \int_{t=0}^{\infty}\surv(t)\,dt
+&= \int_{t=0}^{\infty}\surv(t)\,\diffl t
 && \text{(survival function)}
 \ea
 $$ {#eq-surv-mean-proof}
 
 Every equality also holds
-when $\int_{u=0}^{\infty} u\,\pdf(u)\,du$ is infinite,
+when $\int_{u=0}^{\infty} u\,\pdf(u)\,\diffl u$ is infinite,
 because Tonelli's theorem needs only a non-negative integrand.
-Therefore $\int_{t=0}^{\infty} \surv(t)\,dt$ is a [real number](@mcs:def-real-numbers)
+Therefore $\int_{t=0}^{\infty} \surv(t)\,\diffl t$ is a [real number](@mcs:def-real-numbers)
 [exactly when](@mcs:def-iff) $\E{T}$ is defined.
 
 See [@statproofbook:mean-nnrvar] for an alternative presentation of this [proof](@mcs:def-proof).

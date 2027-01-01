@@ -9,7 +9,7 @@ so the integral is the integrand times the length $b-a$:
 $$
 \ba
 \E{\p(X=X)}
-&= \int_a^b \paren{\frac{1}{b-a}}^2\,dx
+&= \int_a^b \paren{\frac{1}{b-a}}^2\,\diffl x
 && \text{(integral of the squared density)}
 \\&= \frac{1}{(b-a)^2} \cd (b-a)
 && \text{(constant integrand)}

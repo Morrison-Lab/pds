@@ -21,7 +21,7 @@ $$
 && \text{(} Y = X \text{)}
 \\&= \E{X^2}
 && \text{(} X \cd X = X^2 \text{)}
-\\&= \int_0^1 x^2\,dx
+\\&= \int_0^1 x^2\,\diffl x
 && \text{(LOTUS)}
 \\&= \frac{1}{3}
 && \text{(integrate)}
@@ -65,13 +65,13 @@ Integrating $xy$ against that product gives:
 
 $$
 \ba
-&\int_0^1\!\int_0^1 xy \cd \pdf_X(x) \cd \pdf_Y(y)\,dy\,dx \\
-&= \int_0^1\!\int_0^1 xy\,dy\,dx
+&\int_0^1\!\int_0^1 xy \cd \pdf_X(x) \cd \pdf_Y(y)\,\diffl y\,\diffl x \\
+&= \int_0^1\!\int_0^1 xy\,\diffl y\,\diffl x
 && \text{(} \pdf_X(x)\,\pdf_Y(y) = 1 \text{ on } [0, 1]^2 \text{)}
-\\&= \int_0^1 x\paren{\int_0^1 y\,dy}\,dx
+\\&= \int_0^1 x\paren{\int_0^1 y\,\diffl y}\,\diffl x
 && \text{(factor out)}
-\\&= \int_0^1 x \cd \frac{1}{2}\,dx
-&& \text{(} \textstyle\int_0^1 y\,dy = \tfrac{1}{2} \text{)}
+\\&= \int_0^1 x \cd \frac{1}{2}\,\diffl x
+&& \text{(} \textstyle\int_0^1 y\,\diffl y = \tfrac{1}{2} \text{)}
 \\&= \frac{1}{4}
 && \text{(integrate)}
 \ea

@@ -35,9 +35,9 @@ $$ {#eq-fubini-joint-mixed-one}
 $$
 \ba
 \E{X}
-&= \sum_{y = 0}^{1} \int_0^{y + 1} x \cd \pf{X = x,\, Y = y}\,dx
+&= \sum_{y = 0}^{1} \int_0^{y + 1} x \cd \pf{X = x,\, Y = y}\,\diffl x
 && \text{(iterated integral)}
-\\&= \int_0^1 x \cd 0.4\,dx + \int_0^2 x \cd 0.3\,dx
+\\&= \int_0^1 x \cd 0.4\,\diffl x + \int_0^2 x \cd 0.3\,\diffl x
 && \text{(@eq-fubini-joint-mixed-zero, @eq-fubini-joint-mixed-one)}
 \\&= 0.4 \cd \frac{1}{2} + 0.3 \cd 2
 && \text{(integrate } x \text{)}

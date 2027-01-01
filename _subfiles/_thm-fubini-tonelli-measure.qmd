@@ -18,7 +18,7 @@ If either
 
 (a) $f \ge 0$ (Tonelli), or
 
-(b) $\int_{S_1 \times S_2} \abs{f}\,d(\measure_1 \otimes \measure_2) < \infty$ (Fubini),
+(b) $\int_{S_1 \times S_2} \abs{f}\,\diffl(\measure_1 \otimes \measure_2) < \infty$ (Fubini),
 
 then the [integral](@mds:def-integral) of $f$
 against the [product measure](@mds:def-product-measure)
@@ -27,11 +27,11 @@ equals both [iterated integrals](@mds:def-iterated-integral):
 
 $$
 \ba
-\int_{S_1 \times S_2} f\,d(\measure_1 \otimes \measure_2)
-&= \int_{S_1}\paren{\int_{S_2} f(s_1, s_2)\,d\measure_2(s_2)}\,d\measure_1(s_1)
-\\&= \int_{S_2}\paren{\int_{S_1} f(s_1, s_2)\,d\measure_1(s_1)}\,d\measure_2(s_2).
+\int_{S_1 \times S_2} f\,\diffl(\measure_1 \otimes \measure_2)
+&= \int_{S_1}\paren{\int_{S_2} f(s_1, s_2)\,\diffl\measure_2(s_2)}\,\diffl\measure_1(s_1)
+\\&= \int_{S_2}\paren{\int_{S_1} f(s_1, s_2)\,\diffl\measure_1(s_1)}\,\diffl\measure_2(s_2)
 \ea
-$$
+$$ {#eq-fubini-tonelli-measure}
 
 In case (b), each inner integral is a [real number](@mcs:def-real-numbers)
 except on a [set of measure $0$](@mds:def-measure-zero),

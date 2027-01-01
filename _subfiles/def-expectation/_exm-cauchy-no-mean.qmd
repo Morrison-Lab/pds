@@ -1,5 +1,6 @@
 :::{#exm-cauchy-no-mean}
 #### The standard Cauchy distribution has no expectation
+<!-- check-literal-math-letters: ignore-file: X is a standard Cauchy random variable, x is its value, a and b are bounds of an integral, and pi is the circle constant -->
 
 <!-- no-figure: the example is two divergent integrals; the Cauchy density itself is not the point -->
 
@@ -13,7 +14,7 @@ So, integrating over each half-line:
 
 $$
 \ba
-\int_{0}^{\infty} \abs{x} \cd \frac{1}{\pi(1 + x^2)}\,dx
+&\int_{0}^{\infty} \abs{x} \cd \frac{1}{\pi(1 + x^2)}\,\diffl x \\
 &= \lim_{b \to \infty} \sb{\frac{1}{2\pi}\log(1 + x^2)}_{0}^{b}
 && \text{(antiderivative on } [0, \infty) \text{)} \\
 &= \lim_{b \to \infty} \frac{1}{2\pi}\log(1 + b^2)
@@ -21,11 +22,11 @@ $$
 &= \infty
 && \text{(} \log(1 + b^2) \to \infty \text{ as } b \to \infty \text{)}
 \ea
-$$
+$$ {#eq-cauchy-no-mean-right}
 
 $$
 \ba
-\int_{-\infty}^{0} \abs{x} \cd \frac{1}{\pi(1 + x^2)}\,dx
+&\int_{-\infty}^{0} \abs{x} \cd \frac{1}{\pi(1 + x^2)}\,\diffl x \\
 &= \lim_{a \to -\infty} \sb{-\frac{1}{2\pi}\log(1 + x^2)}_{a}^{0}
 && \text{(antiderivative on } (-\infty, 0] \text{)} \\
 &= \lim_{a \to -\infty} \frac{1}{2\pi}\log(1 + a^2)
@@ -33,10 +34,10 @@ $$
 &= \infty
 && \text{(} \log(1 + a^2) \to \infty \text{ as } a \to -\infty \text{)}
 \ea
-$$
+$$ {#eq-cauchy-no-mean-left}
 
-Both halves diverge,
-so $\int_{-\infty}^{\infty} \abs{x} \cd \frac{1}{\pi(1 + x^2)}\,dx$ diverges,
+Both halves are infinite,
+so $\int_{-\infty}^{\infty} \abs{x} \cd \frac{1}{\pi(1 + x^2)}\,\diffl x$ is infinite,
 and by @thm-expectation-density, $X$ has no [expectation](#def-expectation).
 
 :::

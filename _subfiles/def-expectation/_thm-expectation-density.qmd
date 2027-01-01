@@ -10,7 +10,7 @@ and one integral [converges absolutely](@mds:def-absolutely-integrable)
 [exactly when](@mcs:def-iff) the other does:
 
 $$
-\E{X} = \int_{\reals} x \, \pdf_X(x) \, d\measure(x)
+\E{X} = \int_{\reals} x \, \pdf_X(x) \, \diffl\measure(x)
 $$ {#eq-expectation-density}
 
 :::
@@ -19,7 +19,7 @@ $$ {#eq-expectation-density}
 
 Let $A$ be a [set](@mcs:def-set) for which $\set{X \in A}$ is an [event](#def-event).
 The [integral](@mds:def-integral) of its [indicator function](@mds:def-indicator-function) against the [distribution](#def-distribution) is $\Pr(X \in A)$,
-and so is its integral against $\pdf_X \, d\measure$,
+and so is its integral against $\pdf_X \, \diffl\measure$,
 because $\pdf_X$ is a [density](#def-density-measure):
 
 $$
@@ -27,7 +27,7 @@ $$
 &\int_{\reals} \indicp{x \in A} \, \Pr(X \in dx) \\
 &= \Pr(X \in A)
 && \text{(indicator)} \\
-&= \int_{\reals} \indicp{x \in A} \, \pdf_X(x) \, d\measure(x)
+&= \int_{\reals} \indicp{x \in A} \, \pdf_X(x) \, \diffl\measure(x)
 && \text{(density)}
 \ea
 $$ {#eq-expectation-density-indicator}

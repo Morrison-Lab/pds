@@ -22,7 +22,7 @@ so @thm-expectation-density applies:
 $$
 \ba
 \E{X}
-&= \int x \, \pdf_X(x) \, d\measure(x)
+&= \int x \, \pdf_X(x) \, \diffl\measure(x)
 && \text{(expectation from a density)} \\
 &= 0 \cd \tfrac{1}{4} + 1 \cd \tfrac{1}{2} + 2 \cd \tfrac{1}{4}
 && \text{(integral as a sum)} \\

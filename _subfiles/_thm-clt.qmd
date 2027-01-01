@@ -13,7 +13,7 @@ $$
 \lim_{n \to \infty} \Prf{\frac{\sqrt{n}\,\devof{\samplemean{X}{n}}{\mean}}{\sdpar} \le z} = \normcdf(z)
 $$ {#eq-clt}
 
-where $\normcdf(z) \eqdef \int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}} \text{e}^{-u^2/2}\,du$
+where $\normcdf(z) \eqdef \int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}} \text{e}^{-u^2/2}\,\diffl u$
 is the [CDF](#def-cdf) of the [standard Gaussian distribution](#def-std-normal) $\ndist{0, 1}$.
 
 :::

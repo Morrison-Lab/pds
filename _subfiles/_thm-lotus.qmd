@@ -15,7 +15,7 @@ $$\E{g(X)} = \sum_{x \in \rangef{X}} g(x) \cd \P(X=x)$$ {#eq-lotus-discrete}
 **[Continuous](#def-continuous-rv) case.**
 For any function $g$ of a *continuous* random variable $X$:
 
-$$\E{g(X)} = \int_{x \in \rangef{X}} g(x) \cd \p(X=x)\, dx$$ {#eq-lotus-continuous}
+$$\E{g(X)} = \int_{x \in \rangef{X}} g(x) \cd \p(X=x)\, \diffl x$$ {#eq-lotus-continuous}
 
 :::
 
@@ -57,15 +57,15 @@ so the [CDF](cumulative-distributions.qmd#def-cdf) of $Y$ is $\Pr(Y \le y) = \Pr
 Differentiating with the chain rule gives the [density](random-variables.qmd#def-pdf) of $Y$:
 $\p(Y=y) = \p(X=h(y)) \cd h'(y)$.
 The calculation substitutes $y = g(x)$,
-so that $h(y) = x$ and $h'(y)\,dy = dx$.
+so that $h(y) = x$ and $h'(y)\,\diffl y = \diffl x$.
 
 $$
 \ba
 \E{g(X)}
 &= \E{Y} && \text{(substitution } Y = g(X) \text{)}
-\\&= \int y \cd \p(Y=y)\,dy && \text{(expectation from a density)}
-\\&= \int y \cd \p(X=h(y)) \cd h'(y)\,dy && \text{(density of } Y \text{)}
-\\&= \int g(x) \cd \p(X=x)\,dx && \text{(substitute } y = g(x) \text{)}
+\\&= \int y \cd \p(Y=y)\,\diffl y && \text{(expectation from a density)}
+\\&= \int y \cd \p(X=h(y)) \cd h'(y)\,\diffl y && \text{(density of } Y \text{)}
+\\&= \int g(x) \cd \p(X=x)\,\diffl x && \text{(substitute } y = g(x) \text{)}
 \ea
 $$ {#eq-lotus-continuous-proof}
 

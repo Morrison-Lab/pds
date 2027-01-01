@@ -13,9 +13,9 @@ By @thm-surv-mean:
 $$
 \ba
 \E{T}
-&= \int_0^\infty \surv(t)\,dt
+&= \int_0^\infty \surv(t)\,\diffl t
 && \text{(expectation via the survival function)}\\
-&= \int_0^\infty \ef{-\rate t}\,dt
+&= \int_0^\infty \ef{-\rate t}\,\diffl t
 && \text{(substitute the survival function)}\\
 &= \sb{-\frac{1}{\rate}\ef{-\rate t}}_0^\infty
 && \text{(antiderivative)}\\
@@ -24,6 +24,6 @@ $$
 &= \frac{1}{\rate}
 && \text{(simplify)}
 \ea
-$$
+$$ {#eq-fubini-survfn}
 
 :::

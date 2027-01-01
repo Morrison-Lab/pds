@@ -22,9 +22,9 @@ because $X$ is never negative:
 $$
 \ba
 \E{X}
-&= \sum_{y = 0}^{\infty} \int_0^{y + 1} x \cd \pf{X = x,\, Y = y}\,dx
+&= \sum_{y = 0}^{\infty} \int_0^{y + 1} x \cd \pf{X = x,\, Y = y}\,\diffl x
 && \text{(iterated integral)}
-\\&= \sum_{y = 0}^{\infty} \frac{(1 - q) \cd q^y}{y + 1} \int_0^{y + 1} x\,dx
+\\&= \sum_{y = 0}^{\infty} \frac{(1 - q) \cd q^y}{y + 1} \int_0^{y + 1} x\,\diffl x
 && \text{(@eq-fubini-joint-mixed-infinite-joint)}
 \\&= \sum_{y = 0}^{\infty} \frac{(1 - q) \cd q^y}{y + 1} \cd \frac{(y + 1)^2}{2}
 && \text{(integrate } x \text{)}

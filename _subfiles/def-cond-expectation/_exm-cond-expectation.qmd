@@ -80,7 +80,7 @@ as [the integral against the conditional density](#thm-cond-distribution-integra
 $$
 \ba
 &\condE{Y}{X = `r x0`}
-\\&= \int_{-\infty}^{\infty} y \cd \condp{Y=y}{X=`r x0`}\,dy
+\\&= \int_{-\infty}^{\infty} y \cd \condp{Y=y}{X=`r x0`}\,\diffl y
 && \text{(integral against the conditional PDF)}
 \\&= `r round(cond_mean, 2)` \text{ g}
 && \text{(location parameter)}

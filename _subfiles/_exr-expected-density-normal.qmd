@@ -1,11 +1,12 @@
 :::{#exr-expected-density-normal}
 
 #### Expected value of a normal density
+<!-- check-literal-math-letters: ignore-file: X is any Gaussian random variable, x is its value, u is a variable of integration, and pi is the circle constant -->
 
 By @sol-expected-density,
-the [expectation](#def-expectation) of the [density](random-variables.qmd#def-pdf) of a [continuous random variable](random-variables.qmd#def-continuous-rv) $X$ is $\int_{x \in \rangef{X}} \sb{\p(X=x)}^2\,dx$.
+the [expectation of](#def-expectation) the [density](#def-pdf) of a [continuous random variable](#def-continuous-rv) $X$ is $\int_{x \in \rangef{X}} \sb{\p(X=x)}^2\,\diffl x$.
 
 Evaluate $\E{\p(X=X)}$ when $X \sim \ndist{\mean, \ss}$ ([normal distribution](random-variables.qmd#def-normal)),
-using the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) $\int_{-\infty}^{\infty} \expf{-u^2}\,du = \sqrt{\pi}$.
+using the [integral](@mds:def-riemann-integral) $\int_{-\infty}^{\infty} \expf{-u^2}\,\diffl u = \sqrt{\pi}$.
 
 :::

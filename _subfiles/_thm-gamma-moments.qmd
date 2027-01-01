@@ -20,11 +20,11 @@ The substitution $u = \rate t$ reduces the [expectation](expectation.qmd#def-exp
 $$
 \ba
 \E{T^k}
-&= \int_0^\infty t^k \, \frac{\rate^{\shape}}{\gammafn(\shape)} \, t^{\shape - 1} \ef{-\rate t} \, dt
+&= \int_0^\infty t^k \, \frac{\rate^{\shape}}{\gammafn(\shape)} \, t^{\shape - 1} \ef{-\rate t} \, \diffl t
 && \text{(expectation of a function)} \\
-&= \frac{\rate^{\shape}}{\gammafn(\shape)} \int_0^\infty t^{\shape + k - 1} \ef{-\rate t} \, dt
+&= \frac{\rate^{\shape}}{\gammafn(\shape)} \int_0^\infty t^{\shape + k - 1} \ef{-\rate t} \, \diffl t
 && \text{(add the exponents of } t \text{)} \\
-&= \frac{\rate^{\shape}}{\gammafn(\shape) \, \rate^{\shape + k}} \int_0^\infty u^{\shape + k - 1} \ef{-u} \, du
+&= \frac{\rate^{\shape}}{\gammafn(\shape) \, \rate^{\shape + k}} \int_0^\infty u^{\shape + k - 1} \ef{-u} \, \diffl u
 && (\text{substitute } u = \rate t) \\
 &= \frac{\rate^{\shape}}{\gammafn(\shape)} \cdot \frac{\gammafn(\shape + k)}{\rate^{\shape + k}}
 && (\text{definition of } \gammafn) \\

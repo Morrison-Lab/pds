@@ -32,9 +32,9 @@ Integrate the [joint density-mass function](#def-joint-density-mass) over $x$:
 $$
 \ba
 \pmf{C = c}
-&= \int_{-\infty}^{\infty} w_c \, {\p_c}(x)\,dx
+&= \int_{-\infty}^{\infty} w_c \, {\p_c}(x)\,\diffl x
 && \text{(marginal PMF, @eq-mixture-two-stage)}
-\\&= w_c \cd \int_{-\infty}^{\infty} {\p_c}(x)\,dx
+\\&= w_c \cd \int_{-\infty}^{\infty} {\p_c}(x)\,\diffl x
 && \text{(constant factor)}
 \\&= w_c
 && \text{(} {\p_c} \text{ is a density)}
@@ -69,11 +69,11 @@ $$
 &\Pr(X \in B)
 \\&= \sumto{c}{K} \Pr(C = c,\, X \in B)
 && \text{(additivity)}
-\\&= \sumto{c}{K} \int_B w_c \, {\p_c}(x)\,dx
+\\&= \sumto{c}{K} \int_B w_c \, {\p_c}(x)\,\diffl x
 && \text{(joint density-mass function)}
-\\&= \int_B \sumto{c}{K} w_c \, {\p_c}(x)\,dx
+\\&= \int_B \sumto{c}{K} w_c \, {\p_c}(x)\,\diffl x
 && \text{(linearity of the integral)}
-\\&= \int_B {\p_{\text{mix}}}(x)\,dx
+\\&= \int_B {\p_{\text{mix}}}(x)\,\diffl x
 && \text{(mixture)}
 \ea
 $$ {#eq-mixture-density}

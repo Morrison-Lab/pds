@@ -1,5 +1,8 @@
 ::: {#rem-expectation-generalizes-population-mean}
 #### The expectation extends the population mean to populations without a finite size
+<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, x and y are their values, n is the population size, and a_i is the value of unit i -->
+
+<!-- one-point-remark-ok: every paragraph explains how one formula extends from a finite population to any distribution -->
 
 Group the units of a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) population by their values,
 as in the [proof](@mcs:def-proof) of @prp-population-mean-expectation,
@@ -31,7 +34,7 @@ that no finite population produces:
   where every single value has probability $0$.
   There the [density](random-variables.qmd#def-pdf) takes the place of the relative frequencies.
   An [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) takes the place of the sum:
-  $\E{X} = \int x \cd \p(X = x)\,dx$.
+  $\E{X} = \int x \cd \p(X = x)\,\diffl x$.
 
 So the [expectation](#def-expectation) is the population mean
 of a population that may be infinite,

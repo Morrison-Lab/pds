@@ -9,7 +9,7 @@ Its [mass function](#def-pmf) has the form of a [mixture](#def-mixture),
 but it combines one [Poisson](#def-poisson) mass function for each positive number $\rate$:
 
 $$
-\pmf{Y = y} = \int_0^\infty \pf{\rvrate = \rate} \cd \condpmf{Y = y}{\rvrate = \rate}\,d\rate
+\pmf{Y = y} = \int_0^\infty \pf{\rvrate = \rate} \cd \condpmf{Y = y}{\rvrate = \rate}\,\diffl\rate
 $$ {#eq-nb-mixture}
 
 The [gamma](#def-gamma) [density](#def-pdf) $\pf{\rvrate = \rate}$ plays the role of the [mixing weights](#def-mixing-weights),
