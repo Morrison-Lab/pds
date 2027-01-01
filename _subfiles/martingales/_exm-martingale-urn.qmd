@@ -1,0 +1,111 @@
+::: {#exm-martingale-urn}
+#### The share of red balls in an urn is a martingale
+
+An urn starts with one red ball and one blue ball.
+At each draw,
+[choose one ball at random](#def-random-choice),
+and put it back together with one new ball of the same color.
+This experiment is called Pólya's urn [@wikipedia_martingale].
+
+Let $\Rvar_\iobs$ be $1$ if the ball at draw $\iobs$ is red, and $0$ otherwise.
+Let $\martingale{\iobs}$ be the share of red balls after draw $\iobs$,
+with $\martingale{0} = \tfrac{1}{2}$.
+Before draw $\iobs$ the urn holds $\iobs + 1$ balls,
+and $(\iobs + 1) \cd \martingale{\iobs - 1}$ of them are red.
+After draw $\iobs$ the urn holds $\iobs + 2$ balls:
+
+$$
+\martingale{\iobs} = \frac{(\iobs + 1) \cd \martingale{\iobs - 1} + \Rvar_\iobs}{\iobs + 2}
+$$ {#eq-urn-step}
+
+Each share is between $0$ and $1$,
+and the first $\iobs$ colors decide $\martingale{\iobs}$.
+Given the colors before draw $\iobs$,
+the value of $\martingale{\iobs - 1}$ is known,
+and the next ball is red with [probability](#def-probability) $\martingale{\iobs - 1}$:
+
+$$
+\ba
+&\condE{\martingale{\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}}
+\\&= \frac{(\iobs + 1) \cd \martingale{\iobs - 1} + \condE{\Rvar_\iobs}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}}}{\iobs + 2}
+&& \text{(linearity)}
+\\&= \frac{(\iobs + 1) \cd \martingale{\iobs - 1} + \martingale{\iobs - 1}}{\iobs + 2}
+&& \text{(probability of red)}
+\\&= \martingale{\iobs - 1}
+&& \text{(cancel } \iobs + 2 \text{)}
+\ea
+$$ {#eq-exm-martingale-urn}
+
+So the shares are a [martingale](#def-martingale).
+@fig-urn-paths shows the shares in five simulated urns.
+
+:::{#fig-urn-paths}
+
+```{r}
+#| fig-alt: >-
+#|   Five jagged lines of the share of red balls against the number of draws,
+#|   from 0 to 200. All start at one half. The lines jump a lot in the first
+#|   draws, then flatten: two near 0.1 or lower, one near 0.4, two near 0.9.
+#| fig-width: 6.5
+#| fig-height: 4
+
+set.seed(20270101)
+n_urns <- 5
+n_draws <- 200
+
+urn_paths <-
+  tidyr::expand_grid(
+    urn = 1:n_urns,
+    draw = 0:n_draws
+  ) |>
+  dplyr::mutate(
+    Urn = factor(urn),
+    uniform = stats::runif(n_urns * (n_draws + 1))
+  ) |>
+  # The ball is red when the uniform number is below the share of red balls.
+  dplyr::mutate(
+    red = purrr::accumulate2(
+      .x = uniform[-1],
+      .y = draw[-1],
+      .f = \(red, uniform, draw) red + (uniform < red / (draw + 1)),
+      .init = 1
+    ),
+    share = red / (draw + 2),
+    .by = urn
+  )
+
+share_limits <- c(0, 1)
+draws_label <- "Number of draws"
+share_label <- "Share of red balls"
+
+urn_plot <-
+  urn_paths |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = draw,
+    y = share,
+    color = Urn,
+    linetype = Urn
+  ) +
+  ggplot2::geom_hline(
+    yintercept = 0.5,
+    color = "gray70"
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::scale_y_continuous(limits = share_limits) +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::labs(
+    x = draws_label,
+    y = share_label
+  )
+
+print(urn_plot)
+```
+
+Share of red balls in five simulated urns.
+Each urn starts with one red ball and one blue ball.
+The gray line is at $\tfrac{1}{2}$.
+
+:::
+
+:::

@@ -1,0 +1,96 @@
+::: {#exm-martingale-mean}
+#### The share of red balls after three draws
+
+In @exm-martingale-urn,
+@thm-martingale-mean says that the [mean](#def-expectation) share of red balls is $\tfrac{1}{2}$ after any number of draws.
+Check it for three draws,
+when the urn holds 5 balls.
+
+The [probability](#def-probability) that all three draws are red is a product:
+
+$$
+\tfrac{1}{2} \cd \tfrac{2}{3} \cd \tfrac{3}{4} = \tfrac{1}{4}
+$$ {#eq-urn-three-red}
+
+Two red draws and one blue draw can come in three orders.
+Each order multiplies the same numbers of matching balls, 1, 2, and 1, in some order:
+
+$$
+3 \cd \frac{1 \cd 2 \cd 1}{2 \cd 3 \cd 4} = \tfrac{1}{4}
+$$ {#eq-urn-two-red}
+
+The urn starts with one ball of each color,
+so three blue draws are as probable as three red ones,
+and one red draw is as probable as two.
+The urn therefore ends with 1, 2, 3, or 4 red balls,
+each with probability $\tfrac{1}{4}$:
+
+$$
+\ba
+\E{\martingale{3}}
+&= \tfrac{1}{4} \cd \paren{\tfrac{1}{5} + \tfrac{2}{5} + \tfrac{3}{5} + \tfrac{4}{5}}
+&& \text{(mean of four values)} \\
+&= \tfrac{1}{4} \cd 2
+&& \text{(add)} \\
+&= \tfrac{1}{2}
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-martingale-mean}
+
+@fig-urn-three-draws shows that the share itself is never $\tfrac{1}{2}$ after three draws.
+Only its mean is.
+
+:::{#fig-urn-three-draws}
+
+```{r}
+#| fig-alt: >-
+#|   Four points of equal height, one quarter, at shares of 0.2, 0.4, 0.6, and
+#|   0.8. A dashed vertical line marks the mean share, 0.5, between the two
+#|   middle points.
+#| fig-width: 6
+#| fig-height: 3.2
+
+three_draws <- tibble::tibble(
+  share = (1:4) / 5,
+  probability = 1 / 4
+)
+
+mean_share <- with(three_draws, sum(share * probability))
+
+share_limits <- c(0, 1)
+probability_limits <- c(0, 0.3)
+share_label <- "Share of red balls after three draws"
+probability_label <- "Probability"
+
+three_draws_plot <-
+  three_draws |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = share,
+    y = probability
+  ) +
+  ggplot2::geom_vline(
+    xintercept = mean_share,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_segment(
+    mapping = ggplot2::aes(xend = share),
+    yend = 0
+  ) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::scale_x_continuous(limits = share_limits) +
+  ggplot2::scale_y_continuous(limits = probability_limits) +
+  ggplot2::labs(
+    x = share_label,
+    y = probability_label
+  )
+
+print(three_draws_plot)
+```
+
+[Probability mass function](#def-pmf) of the share of red balls after three draws.
+The dashed line marks the mean share.
+
+:::
+
+:::

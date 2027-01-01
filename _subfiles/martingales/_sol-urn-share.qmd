@@ -1,0 +1,24 @@
+::: {#sol-urn-share}
+
+The [urn with one more ball](#exr-urn-share) holds 6 balls.
+With [probability](#def-probability) $\tfrac{3}{5}$ the chosen ball is red,
+and then 4 of the 6 are red.
+With probability $\tfrac{2}{5}$ it is blue,
+and then 3 of the 6 are red:
+
+$$
+\ba
+\tfrac{3}{5} \cd \tfrac{4}{6} + \tfrac{2}{5} \cd \tfrac{3}{6}
+&= \tfrac{12}{30} + \tfrac{6}{30}
+&& \text{(multiply)} \\
+&= \tfrac{18}{30}
+&& \text{(add)} \\
+&= \tfrac{3}{5}
+&& \text{(reduce)}
+\ea
+$$ {#eq-sol-urn-share}
+
+The mean share is $\tfrac{3}{5}$,
+the same as the share before the draw.
+
+:::

@@ -1,0 +1,8 @@
+::: {#exr-martingale-mean}
+#### The mean share after two draws
+
+Start the urn of @exm-martingale-urn with one red ball and one blue ball.
+
+What is the [mean](#def-expectation) of the share of red balls after two draws?
+
+:::

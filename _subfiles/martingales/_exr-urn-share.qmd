@@ -1,0 +1,10 @@
+::: {#exr-urn-share}
+#### One more ball in an urn
+
+An urn holds 3 red balls and 2 blue balls.
+A ball is [chosen at random](#def-random-choice).
+It goes back into the urn together with one new ball of the same color.
+
+What is the [mean](#def-expectation) of the share of red balls in the urn now?
+
+:::

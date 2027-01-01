@@ -1,0 +1,22 @@
+::: {#def-doob-martingale}
+#### Doob martingale
+<!-- check-literal-math-letters: ignore-file -->
+<!-- h is any function of the variables, Y is its value, and n is the number of variables. -->
+
+Let $\dsn{\Rvar}$ be [jointly distributed random variables](#def-jointly-distributed),
+and let $Y \eqdef h(\dsn{\Rvar})$ be a [measurable function](@mds:def-measurable-function) of them,
+where the [mean](#def-expectation) of $\abs{Y}$ is less than infinity.
+The **Doob martingale** of $Y$ is the [finite sequence](@mcs:def-finite-sequence) of its [conditional expectations](#def-cond-expectation-general)
+given more and more of the variables
+[@wikipedia_doob_martingale; @wikipedia_martingale]:
+
+$$
+\ba
+\martingale{0} &\eqdef \E{Y}
+\\
+\martingale{\iobs} &\eqdef \condE{Y}{\Rvar_1, \ldots, \Rvar_\iobs},
+\qquad \iobs \in \set{1, \ldots, n}
+\ea
+$$ {#eq-doob-terms}
+
+:::

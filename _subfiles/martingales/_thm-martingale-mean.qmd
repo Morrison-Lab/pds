@@ -1,0 +1,38 @@
+::: {#thm-martingale-mean}
+#### Every term of a martingale has the same mean
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is any number of variables. -->
+
+Let $\martingale{0}, \martingale{1}, \ldots$ be a [martingale](#def-martingale),
+where [for every](@mcs:def-universal-quantifier) $n$
+the variables $\dsn{\Rvar}$ have a [density](#def-density-measure) $\pdf$ as in @thm-lie-list.
+Then the [mean](#def-expectation) of every term $\martingale{\iobs}$ is the first term, $\martingale{0}$:
+
+$$
+\E{\martingale{\iobs}} = \martingale{0}
+$$ {#eq-martingale-mean}
+
+:::
+
+::: proof
+
+For $\iobs = 1$,
+@eq-def-martingale says that $\E{\martingale{1}} = \martingale{0}$.
+For $\iobs \ge 2$,
+each term has the same [mean](#def-expectation) as the one before it:
+
+$$
+\ba
+\E{\martingale{\iobs}}
+&= \E{\condE{\martingale{\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}}}
+&& \text{(@thm-lie-list)} \\
+&= \E{\martingale{\iobs - 1}}
+&& \text{(@eq-def-martingale)}
+\ea
+$$ {#eq-martingale-mean-proof}
+
+Use @eq-martingale-mean-proof again for the term before,
+and so on down to $\martingale{1}$,
+whose mean is $\martingale{0}$.
+
+:::

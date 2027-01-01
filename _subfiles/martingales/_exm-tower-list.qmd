@@ -1,0 +1,40 @@
+::: {#exm-tower-list}
+#### The expected number of heads after one flip
+<!-- check-literal-math-letters: ignore-file -->
+<!-- Y is the number of heads. -->
+<!-- no-figure: one short calculation checks the two sides of an equation -->
+
+Flip a fair coin three times,
+where the flips are [independent](#def-indpt).
+Let $\Rvar_\iobs$ be $1$ if flip $\iobs$ shows heads, and $0$ otherwise.
+Let $Y \eqdef \Rvar_1 + \Rvar_2 + \Rvar_3$ be the number of heads.
+
+After two flips,
+the third one adds $\tfrac{1}{2}$ head on average:
+
+$$
+\condE{Y}{\Rvar_1, \Rvar_2} = \Rvar_1 + \Rvar_2 + \tfrac{1}{2}
+$$ {#eq-exm-tower-list-two}
+
+Now take the [conditional expectation](#def-cond-expectation-general) of this [random variable](#def-random-variable) given the first flip alone:
+
+$$
+\ba
+&\condE{\condE{Y}{\Rvar_1, \Rvar_2}}{\Rvar_1}
+\\&= \condE{\Rvar_1 + \Rvar_2 + \tfrac{1}{2}}{\Rvar_1}
+&& \text{(@eq-exm-tower-list-two)}
+\\&= \Rvar_1 + \condE{\Rvar_2}{\Rvar_1} + \tfrac{1}{2}
+&& \text{(linearity, } \Rvar_1 \text{ is known)}
+\\&= \Rvar_1 + \tfrac{1}{2} + \tfrac{1}{2}
+&& \text{(independent flips)}
+\\&= \Rvar_1 + 1
+&& \text{(add)}
+\ea
+$$ {#eq-exm-tower-list}
+
+After one flip,
+the other two add $1$ head on average.
+So $\condE{Y}{\Rvar_1}$ is also $\Rvar_1 + 1$,
+as @thm-tower-list says.
+
+:::

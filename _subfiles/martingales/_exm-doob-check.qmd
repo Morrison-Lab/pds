@@ -1,0 +1,26 @@
+::: {#exm-doob-check}
+#### The forecasts of the number of heads are a martingale
+<!-- no-figure: one short calculation checks the two sides of an equation -->
+
+@thm-doob-martingale says that the forecasts in @exm-doob-martingale are a [martingale](#def-martingale).
+Check it for the last flip.
+After three flips the forecast $\martingale{3}$ is the number of heads.
+After two flips the forecast $\martingale{2}$ adds $\tfrac{1}{2}$ for the flip to come:
+
+$$
+\ba
+&\condE{\martingale{3}}{\Rvar_1, \Rvar_2}
+\\&= \condE{\Rvar_1 + \Rvar_2 + \Rvar_3}{\Rvar_1, \Rvar_2}
+&& \text{(number of heads)}
+\\&= \Rvar_1 + \Rvar_2 + \condE{\Rvar_3}{\Rvar_1, \Rvar_2}
+&& \text{(linearity, known values)}
+\\&= \Rvar_1 + \Rvar_2 + \E{\Rvar_3}
+&& \text{(independent flips)}
+\\&= \Rvar_1 + \Rvar_2 + \tfrac{1}{2}
+&& \text{(fair coin)}
+\\&= \martingale{2}
+&& \text{(forecast after two flips)}
+\ea
+$$ {#eq-exm-doob-check}
+
+:::

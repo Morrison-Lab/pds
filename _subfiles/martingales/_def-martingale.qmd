@@ -1,0 +1,27 @@
+::: {#def-martingale}
+#### Martingale
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n is the number of terms after the first. -->
+
+Let $\Rvar_1, \Rvar_2, \ldots$ be a [sequence](@mcs:def-sequence) of [random variables](#def-random-variable).
+Let $\martingale{0}$ be a [real number](@mcs:def-real-numbers).
+For each $\iobs \ge 1$,
+let $\martingale{\iobs}$ be a [measurable function](@mds:def-measurable-function) of $\Rvar_1, \ldots, \Rvar_\iobs$,
+where the [mean](#def-expectation) of $\abs{\martingale{\iobs}}$ is less than infinity.
+The sequence $\martingale{0}, \martingale{1}, \ldots$ is a **martingale**
+if, given what has been seen,
+the mean of each next term is the current term,
+with [probability](#def-probability) 1
+[@wikipedia_martingale; @wiktionary_martingale]:
+
+$$
+\condE{\martingale{\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}} = \martingale{\iobs - 1}
+$$ {#eq-def-martingale}
+
+The equation must hold [for every](@mcs:def-universal-quantifier) $\iobs \ge 1$.
+For $\iobs = 1$ nothing has been seen,
+and the left side is the mean of $\martingale{1}$.
+
+The same words define a martingale with [finitely many](@mcs:def-finite-set) terms, $\martingale{0}, \ldots, \martingale{n}$.
+
+:::
