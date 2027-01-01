@@ -52,6 +52,14 @@ format:
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/geometric/_def-memoryless.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/geometric/_exm-memoryless.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/geometric/_thm-geometric-memoryless.qmd >}}
 
 {{< slidebreak >}}
@@ -65,6 +73,14 @@ format:
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/geometric/_exm-geometric-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/geometric/_exr-all-faces.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/geometric/_sol-all-faces.qmd >}}
 
 {{< slidebreak >}}
 

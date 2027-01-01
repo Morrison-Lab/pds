@@ -1,0 +1,103 @@
+::: {#exm-memoryless}
+#### Ten rolls without a six do not change the chances for the next rolls
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the number of the roll, and v and w are the numbers in the definition. -->
+
+Roll a fair die again and again,
+with each roll [independent](#def-indpt) of the others,
+and let $X$ be the number of the roll that first shows a six.
+@thm-geometric-first-success shows that $X$ has the [geometric distribution](#def-geometric-dist)
+with success [probability](#def-probability) $\frac{1}{6}$.
+Suppose that the first ten rolls show no six.
+The [conditional probability](#def-conditional-prob) that the next three rolls also show no six is:
+
+$$
+\ba
+\condPr{X > 10 + 3}{X > 10}
+&= \frac{\Prf{X > 13, \, X > 10}}{\Prf{X > 10}}
+&& \text{(conditional probability)} \\
+&= \frac{\Prf{X > 13}}{\Prf{X > 10}}
+&& \text{(same event)} \\
+&= \frac{\paren{5/6}^{13}}{\paren{5/6}^{10}}
+&& \text{(@thm-geometric-tail)} \\
+&= \paren{\frac{5}{6}}^3
+&& \text{(cancel)} \\
+&= \Prf{X > 3}
+&& \text{(@thm-geometric-tail)}
+\ea
+$$ {#eq-exm-memoryless}
+
+This number is about $0.579$.
+Before any roll,
+the [probability](#def-probability) that the first three rolls show no six is the same,
+as @eq-def-memoryless asks for $v = 10$ and $w = 3$.
+@fig-memoryless makes the same comparison for each $w$ from $0$ to $15$.
+
+:::{#fig-memoryless}
+
+```{r}
+#| fig-alt: >-
+#|   Sixteen open circles, for a new wait, that fall from 1 at 0 to about 0.06
+#|   at 15. Each circle has a small dot, for the wait after ten rolls, at its
+#|   center.
+#| fig-width: 6
+#| fig-height: 4
+#| code-fold: true
+
+failure_probability <- 5 / 6
+rolls_so_far <- 10
+wait_names <- c("new wait", "after ten rolls")
+
+waits <-
+  tibble::tibble(further_rolls = 0:15) |>
+  dplyr::mutate(
+    total_rolls = rolls_so_far + further_rolls,
+    `new wait` = failure_probability^further_rolls,
+    total_wait = failure_probability^total_rolls,
+    `after ten rolls` = total_wait / failure_probability^rolls_so_far
+  ) |>
+  tidyr::pivot_longer(
+    cols = dplyr::all_of(wait_names),
+    names_to = "Wait",
+    values_to = "probability"
+  )
+
+further_label <- "Number of further rolls (w)"
+longer_label <- "Probability of a longer wait"
+wait_shapes <- c(
+  "new wait" = 1,
+  "after ten rolls" = 16
+)
+wait_sizes <- c(
+  "new wait" = 4,
+  "after ten rolls" = 1.5
+)
+
+waits_plot <-
+  waits |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = further_rolls,
+    y = probability,
+    shape = Wait,
+    size = Wait
+  ) +
+  ggplot2::geom_point() +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::scale_shape_manual(values = wait_shapes) +
+  ggplot2::scale_size_manual(values = wait_sizes) +
+  ggplot2::labs(
+    x = further_label,
+    y = longer_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+
+print(waits_plot)
+```
+
+The [probability](#def-probability) that a wait for a six lasts more than $w$ further rolls,
+for a new wait and after ten rolls without a six
+
+:::
+
+:::

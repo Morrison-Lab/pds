@@ -1,0 +1,9 @@
+::: {#exr-all-faces}
+#### Finding the expected number of rolls until every face has shown
+<!-- no-figure: the answer is one number -->
+
+Roll a fair die until each of its six faces has shown at least once.
+
+What is the [expected](#def-expectation) number of rolls?
+
+:::
