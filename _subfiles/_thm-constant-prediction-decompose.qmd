@@ -17,21 +17,22 @@ $$ {#eq-constant-prediction-decompose}
 
 Add and subtract $\mean$ inside the [square](@mds:def-square),
 [expand](@mds:def-expand-product) it,
-and take the [expectation](expectation.qmd#def-expectation) [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) by term:
+and take the [expectation](expectation.qmd#def-expectation) [term](@mds:def-term) by term,
+with $\mean$ and $c$ as [constants](@mcs:def-constant):
 
 $$
 \ba
-\E{\sqf{Y - c}}
+&\E{\sqf{Y - c}} \\
 &= \E{\sqf{\devof{Y}{\mean} + \devof{\mean}{c}}}
 && \text{(add and subtract } \mean \text{)} \\
 &= \E{\sqf{Y - \mean} + 2\devof{\mean}{c}\devof{Y}{\mean} + \sqf{\mean - c}}
-&& \text{(expand the square of a sum)} \\
+&& \text{(expand)} \\
 &= \E{\sqf{Y - \mean}} + 2\devof{\mean}{c}\E{Y - \mean} + \sqf{\mean - c}
-&& \text{(linearity of expectation; } \mean \text{ and } c \text{ are constants)} \\
+&& \text{(linearity)} \\
 &= \Var{Y} + 2\devof{\mean}{c}\E{Y - \mean} + \sqf{\mean - c}
-&& \text{(variance as expected squared deviation)} \\
+&& \text{(variance)} \\
 &= \Var{Y} + 2\devof{\mean}{c} \cd 0 + \sqf{\mean - c}
-&& \text{(} \E{Y - \mean} = \E{Y} - \mean = 0 \text{)} \\
+&& \text{(} \E{Y} = \mean \text{)} \\
 &= \Var{Y} + \sqf{\mean - c}
 && \text{(zero times a number)}
 \ea

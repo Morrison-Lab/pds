@@ -24,13 +24,13 @@ with the [Mahalanobis distance](@lads:def-mahalanobis) written out:
 
 $$
 \ba
-\p(\vX = \vx)
+&\p(\vX = \vx) \\
 &= \frac{1}{(2\pi)^{p/2} \detf{\matr{\covmat}}^{1/2}}
 \ef{-\frac{1}{2} \qform{\inv{\matr{\covmat}}}{\devof{\vx}{\vecf{\mean}}}}
-&& \text{(the multivariate Gaussian density)} \\
+&& \text{(multivariate Gaussian density)} \\
 &= \frac{\detf{\concmat}^{1/2}}{(2\pi)^{p/2}}
 \ef{-\frac{1}{2} \qform{\concmat}{\devof{\vx}{\vecf{\mean}}}}
-&& \text{(substitute } \inv{\matr{\covmat}} = \concmat \text{ and } 1 / \detf{\matr{\covmat}} = \detf{\concmat} \text{)}
+&& \text{(substitute } \concmat \text{)}
 \ea
 $$ {#eq-mvn-density-precision-proof}
 

@@ -35,7 +35,7 @@ $$
 }{
 \powf{2 \circconst}{\nrows / 2} \cd 1^{\nrows / 2} \detf{\rowcov}^{1 / 2}
 }
-&& \text{(trace of a } 1 \times 1 \text{ matrix)} \\
+&& \text{(trace of one entry)} \\
 &= \frac{
 \ef{-\frac{1}{2} \qform{\invn{\rowcov}}{\devof{\rmat}{\meanmat}}}
 }{
@@ -44,7 +44,7 @@ $$
 && \text{(} 1^{\nrows / 2} = 1 \text{)} \\
 &= \frac{1}{\powf{2 \circconst}{\nrows / 2} \detf{\rowcov}^{1 / 2}}
 \ef{-\frac{\mahal(\rmat)^2}{2}}
-&& \text{(squared Mahalanobis distance)}
+&& \text{(squared distance)}
 \ea
 $$ {#eq-matrix-gaussian-one-column}
 

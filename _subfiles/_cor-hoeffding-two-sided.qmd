@@ -3,8 +3,12 @@
 :::{#cor-hoeffding-two-sided}
 #### Hoeffding's inequality, two-sided
 <!-- check-result-definition-links: allow: moved unchanged from _thm-hoeffding.qmd; the corollary uses only the theorem's own terms, which that theorem links -->
+<!-- check-literal-math-letters: ignore-file: the X_i are the variables of the theorem, not predictors, and n counts them -->
 
-Under the assumptions of @thm-hoeffding, for every $\tolout > 0$,
+Under the assumptions of @thm-hoeffding,
+[for every](@mcs:def-universal-quantifier) positive number $\tolout$,
+the [probability](#def-probability) that the [sample mean](@lads:def-mean) $\samplemean{X}{n}$ is at least $\tolout$ away from $\mean$
+is at most $2e^{-2n\tolout^2}$:
 
 $$
 \Prf{\abs{\samplemean{X}{n} - \mean} \ge \tolout} \le 2e^{-2n\tolout^2}.
@@ -20,13 +24,13 @@ so @thm-hoeffding applied to them gives
 
 $$
 \ba
-\Prf{\mean - \samplemean{X}{n} \ge \tolout}
+&\Prf{\mean - \samplemean{X}{n} \ge \tolout} \\
 &= \Prf{(1 - \samplemean{X}{n}) - (1 - \mean) \ge \tolout}
 && \text{(rearrange the event)} \\
 &\le e^{-2n\tolout^2}
 && \text{(Hoeffding's inequality for } 1 - X_i \text{)}
 \ea
-$$
+$$ {#eq-hoeffding-lower-tail}
 
 The [event](#def-event) $\set{\abs{\samplemean{X}{n} - \mean} \ge \tolout}$ is the [union](@mcs:def-union) of $\set{\samplemean{X}{n} - \mean \ge \tolout}$ and $\set{\mean - \samplemean{X}{n} \ge \tolout}$.
 The [probability](#def-probability) of a union is at most the [sum](@mds:def-summation) of the probabilities,
@@ -34,7 +38,7 @@ so
 
 $$
 \ba
-\Prf{\abs{\samplemean{X}{n} - \mean} \ge \tolout}
+&\Prf{\abs{\samplemean{X}{n} - \mean} \ge \tolout} \\
 &\le \Prf{\samplemean{X}{n} - \mean \ge \tolout} + \Prf{\mean - \samplemean{X}{n} \ge \tolout}
 && \text{(union bound)} \\
 &\le e^{-2n\tolout^2} + e^{-2n\tolout^2}
@@ -42,7 +46,7 @@ $$
 &= 2e^{-2n\tolout^2}
 && \text{(combine like terms)}
 \ea
-$$
+$$ {#eq-hoeffding-union}
 
 :::
 

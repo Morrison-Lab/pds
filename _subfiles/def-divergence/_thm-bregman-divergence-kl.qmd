@@ -29,9 +29,10 @@ So:
 
 $$
 \ba
-\bregdivf{\genfn}{p}{q}
-&= \sumto{k}{K} p_k \log p_k - \sumto{k}{K} q_k \log q_k - \sumto{k}{K} (p_k - q_k) (\log q_k + 1)
+&\bregdivf{\genfn}{p}{q} \\
+&= \sumto{k}{K} p_k \log p_k - \sumto{k}{K} q_k \log q_k
 && \text{(@def-bregman-divergence)} \\
+&\quad - \sumto{k}{K} (p_k - q_k) (\log q_k + 1) \\
 &= \sumtof{k}{K}{p_k \log p_k - q_k \log q_k - (p_k - q_k) (\log q_k + 1)}
 && \text{(sum of sums)} \\
 &= \sumtof{k}{K}{p_k \log p_k - p_k \log q_k - p_k + q_k}

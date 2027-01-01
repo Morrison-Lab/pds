@@ -1,5 +1,6 @@
 :::{#exm-mgf-bernoulli}
 #### Moment generating function of a Bernoulli random variable
+<!-- check-literal-math-letters: ignore-file: X is any Bernoulli variable, x its value, M its moment generating function, and t the input of M -->
 
 Let $X \sim \Ber(\prob)$,
 so $\P(X = 1) = \prob$ and $\P(X = 0) = 1 - \prob$.
@@ -9,15 +10,15 @@ $$
 \ba
 M_X(t)
 &= \E{\ef{tX}}
-&& \text{(definition of the moment generating function)} \\
+&& \text{(moment generating function)} \\
 &= \sum_{x \in \set{0,1}} \ef{tx} \cd \P(X = x)
-&& \text{(expectation of a function of a discrete random variable)} \\
+&& \text{(expectation of a function)} \\
 &= \ef{0} \cd (1 - \prob) + \ef{t} \cd \prob
 && \text{(substitute the Bernoulli probabilities)} \\
 &= 1 - \prob + \prob\,\ef{t}
 && \text{(} \ef{0} = 1 \text{)}
 \ea
-$$
+$$ {#eq-mgf-bernoulli}
 
 <!-- no-figure: the example computes a formula, not data -->
 

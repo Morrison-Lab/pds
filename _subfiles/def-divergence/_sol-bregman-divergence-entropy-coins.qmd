@@ -21,7 +21,7 @@ The term with the gradient is:
 
 $$
 \ba
-\tp{(p - q)} \gradf{\genfn}\paren{q}
+&\tp{(p - q)} \gradf{\genfn}\paren{q} \\
 &= -\tfrac{4}{10} \paren{\log \tfrac{9}{10} + 1} + \tfrac{4}{10} \paren{\log \tfrac{1}{10} + 1}
 && \text{(substitute)} \\
 &= -\tfrac{4}{10} \log 9

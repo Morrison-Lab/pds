@@ -12,7 +12,7 @@ Substituting @eq-matrix-gaussian-cross-product-rows in the first equality:
 
 $$
 \ba
-\trf{\invn{\colcov} \stprod{\devof{\rmat}{\meanmat}}}
+&\trf{\invn{\colcov} \stprod{\devof{\rmat}{\meanmat}}} \\
 &= \trf{\invn{\colcov} \paren{\soprod{\vd_1} + \cdots + \soprod{\vd_{\nrows}}}}
 && \text{(substitute)} \\
 &= \trf{\invn{\colcov} \soprod{\vd_1} + \cdots + \invn{\colcov} \soprod{\vd_{\nrows}}}

@@ -1,5 +1,6 @@
 :::{#exm-mgf-binomial}
 #### Moment generating function of a binomial random variable
+<!-- check-literal-math-letters: ignore-file: S is any binomial variable, the X_i are Bernoulli variables, i counts them, and M is a moment generating function with input t -->
 
 By the [sum of Bernoulli variables](distributions.qmd#thm-binomial-sum-bernoulli),
 a [binomial](distributions.qmd#def-binomial)
@@ -13,11 +14,11 @@ $$
 \ba
 M_S(t)
 &= \prod_{i=1}^{n} M_{X_i}(t)
-&& \text{(moment generating function of a sum of independent random variables)} \\
+&& \text{(@thm-mgf-sum)} \\
 &= \paren{1 - \prob + \prob\,\ef{t}}^n
-&& \text{(each factor is the Bernoulli moment generating function)}
+&& \text{(@exm-mgf-bernoulli)}
 \ea
-$$
+$$ {#eq-mgf-binomial}
 
 <!-- no-figure: the example computes a formula, not data -->
 

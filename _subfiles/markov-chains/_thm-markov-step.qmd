@@ -22,7 +22,7 @@ The [law of conditional probability](#thm-law-conditional-prob) gives:
 
 $$
 \ba
-\Prf{X_{\tidx + 1} = j, X_\tidx = i}
+&\Prf{X_{\tidx + 1} = j, X_\tidx = i} \\
 &= \Prf{X_\tidx = i} \, \condPr{X_{\tidx + 1} = j}{X_\tidx = i}
 && \text{(law of conditional probability)} \\
 &= \Prf{X_\tidx = i} \, p_{ij}

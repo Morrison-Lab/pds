@@ -24,13 +24,13 @@ taking one of the four values $(0,0)$, $(0,1)$, $(1,0)$, $(1,1)$,
 
 $$
 \ba
-\E{X + Y}
+&\E{X + Y} \\
 &= \sum_{x \in \{0,1\}} \sum_{y \in \{0,1\}} (x + y)\,\P(X = x,\, Y = y) && \text{(LOTUS)} \\
-&= (0{+}0)(0.2) + (0{+}1)(0.3) + (1{+}0)(0.1) + (1{+}1)(0.4) && \text{(expand the four terms)} \\
+&= (0{+}0)(0.2) + (0{+}1)(0.3) + (1{+}0)(0.1) + (1{+}1)(0.4) && \text{(expand)} \\
 &= 0 + 0.3 + 0.1 + 0.8 && \text{(multiply)} \\
 &= 1.2 && \text{(add)}
 \ea
-$$
+$$ {#eq-fubini-joint-disc-sum}
 
 As a check:
 

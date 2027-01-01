@@ -11,13 +11,13 @@ $$
 \ba
 \E{[\devn(X)]^3}
 &= \sum_{x \in \set{0,1}} \devof{x}{\prob}^3 \cd \P(X = x)
-&& \text{(expectation of a function of a discrete random variable)} \\
+&& \text{(expectation of a function)} \\
 &= (0 - \prob)^3 (1 - \prob) + (1 - \prob)^3 \prob
-&& \text{(substitute the Bernoulli probabilities)} \\
+&& \text{(Bernoulli probabilities)} \\
 &= \prob(1 - \prob)\paren{(1 - \prob)^2 - \prob^2}
 && \text{(factor out } \prob(1 - \prob) \text{)} \\
 &= \prob(1 - \prob)(1 - 2\prob)
-&& \text{(difference of squares: } (1-\prob)^2 - \prob^2 = 1 - 2\prob \text{)}
+&& \text{(difference of squares)}
 \ea
 $$ {#eq-central-moment-bernoulli}
 

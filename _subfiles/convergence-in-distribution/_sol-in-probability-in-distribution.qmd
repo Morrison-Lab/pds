@@ -18,7 +18,7 @@ $$
 \ba
 0 \le \Prf{\Rvar_n \le \rvar}
 &\le \Prf{\abs{\Rvar_n - \masspt} \ge \smallconst}
-&& \text{(the first event is part of the second)} \\
+&& \text{(one event implies the other)} \\
 &\to 0
 && \text{(convergence in probability)}
 \ea
@@ -36,7 +36,7 @@ $$
 &= 1 - \Prf{\Rvar_n > \rvar}
 && \text{(complement rule)} \\
 &\ge 1 - \Prf{\abs{\Rvar_n - \masspt} \ge \smallconst}
-&& \text{(the first event is part of the second)} \\
+&& \text{(one event implies the other)} \\
 &\to 1
 && \text{(convergence in probability)}
 \ea

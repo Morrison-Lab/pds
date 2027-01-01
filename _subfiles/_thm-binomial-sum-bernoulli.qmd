@@ -1,8 +1,13 @@
 :::{#thm-binomial-sum-bernoulli}
 #### A sum of IID Bernoulli variables is binomial
+<!-- check-literal-math-letters: ignore-file: the X_i are any Bernoulli variables, i counts them, the s_i are their values, and x is a value of the sum S -->
 
 If $\dsn{X}$ are [IID](#def-iid) $\Ber(\prob)$ [random variables](#def-random-variable),
-then their [sum](@mds:def-summation) $S = \sumin X_i$ has the $\dBinf{n, \prob}$ [distribution](#def-distribution).
+then their [sum](@mds:def-summation) $S = \sumin X_i$ has the $\dBinf{n, \prob}$ [distribution](#def-distribution):
+
+$$
+S \sim \dBinf{n, \prob}
+$$ {#eq-binomial-sum-bernoulli}
 
 :::
 
@@ -14,7 +19,8 @@ and let $A_x$ be the [set](@mcs:def-set) of [sequences](@mcs:def-finite-sequence
 with exactly $x$ ones.
 The [event](#def-event) $\set{S = x}$ is the [disjoint](@mcs:def-disjoint-sets) [union](@mcs:def-union) of the events
 $\set{X_1 = s_1, \ldots, X_n = s_n}$ over $(\dsn{s}) \in A_x$.
-For one such sequence:
+For one such sequence,
+whose [sum](@mds:def-summation) is $x$:
 
 $$
 \ba
@@ -26,9 +32,9 @@ $$
 &= \prob^{\sumin s_i} (1 - \prob)^{\sumin (1 - s_i)}
 && \text{(collect exponents)} \\
 &= \prob^x (1 - \prob)^{n - x}
-&& \text{(} \textstyle\sumin s_i = x \text{ for a sequence in } A_x \text{)}
+&& \text{(} \textstyle\sumin s_i = x \text{)}
 \ea
-$$
+$$ {#eq-binomial-sum-bernoulli-sequence}
 
 Choosing which $x$ of the $n$ positions hold the ones
 determines the sequence,
