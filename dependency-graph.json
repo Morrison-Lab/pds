@@ -188,6 +188,10 @@
      "title": "Markov chains in the long run"
     },
     {
+     "page": "simulation",
+     "title": "Simulating random variables"
+    },
+    {
      "page": "delta-method",
      "title": "The delta method"
     }
@@ -4756,6 +4760,36 @@
    "position": 0
   },
   {
+   "id": "pds/simulation#lem-quantile-cdf",
+   "site": "pds",
+   "page": "simulation",
+   "div": "lem-quantile-cdf",
+   "kind": "lem",
+   "title": "A quantile is at most a number exactly when its level is at most the CDF there",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/simulation#thm-cdf-uniform",
+   "site": "pds",
+   "page": "simulation",
+   "div": "thm-cdf-uniform",
+   "kind": "thm",
+   "title": "The CDF of a variable, at the variable itself, is uniform if the CDF is continuous",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/simulation#thm-quantile-transform",
+   "site": "pds",
+   "page": "simulation",
+   "div": "thm-quantile-transform",
+   "kind": "thm",
+   "title": "The quantile function of a distribution, at a uniform number, has that distribution",
+   "external": false,
+   "position": 1
+  },
+  {
    "id": "pds/survival-hazard#cor-cuhaz-nonneg",
    "site": "pds",
    "page": "survival-hazard",
@@ -9282,6 +9316,14 @@
   [
    "pds/random-vectors#def-random-vector",
    "pds/random-variables#def-random-variable"
+  ],
+  [
+   "pds/simulation#thm-cdf-uniform",
+   "pds/simulation#lem-quantile-cdf"
+  ],
+  [
+   "pds/simulation#thm-quantile-transform",
+   "pds/simulation#lem-quantile-cdf"
   ],
   [
    "pds/survival-hazard#cor-cuhaz-nonneg",
