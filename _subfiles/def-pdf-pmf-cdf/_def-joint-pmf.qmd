@@ -1,10 +1,18 @@
 :::{#def-joint-pmf}
 #### Joint probability mass function (joint PMF)
+<!-- check-literal-math-letters: ignore-file: the X_i, X, and Y are any discrete random variables, x_i, x, and y are their values, and n counts the variables -->
 
-For [jointly distributed](#def-jointly-distributed) [discrete random variables](#def-discrete-rv) $X$ and $Y$,
-the **joint probability mass function** (**joint PMF**) of $X$ and $Y$
-is the [probability](#def-probability) that $X$ takes the value $x$ and $Y$ takes the value $y$:
+The **joint probability mass function** (**joint PMF**) of
+[jointly distributed](#def-jointly-distributed) [discrete random variables](#def-discrete-rv) $\Xin$
+is the [function](@mcs:def-function) that gives, at each [tuple](@mcs:def-tuple) $(\dsn{x})$ of [real numbers](@mcs:def-real-numbers),
+the [probability](#def-probability) that every $X_i$ takes the value $x_i$
+[@wikipedia_joint_probability_distribution]:
 
-$$\P(X = x,\, Y = y) \eqdef \Pr(\{X = x\} \cap \{Y = y\})$$
+$$
+\P(\Xxin) \eqdef \Pr(\set{X_1 = x_1} \cap \cdots \cap \set{X_n = x_n})
+$$ {#eq-def-joint-pmf}
+
+For two variables $X$ and $Y$,
+the joint PMF $\P(X = x,\, Y = y)$ is the probability that $X$ takes the value $x$ and $Y$ takes the value $y$.
 
 :::

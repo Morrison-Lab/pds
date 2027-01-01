@@ -1,17 +1,24 @@
 :::{#def-joint-pdf}
 #### Joint probability density function (joint density)
-<!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, x and y are their values, and A is a region -->
+<!-- check-literal-math-letters: ignore-file: the X_i, X, and Y are any random variables, x_i, x, and y are their values, A is a region, and n counts the variables -->
 
-Let $X$ and $Y$ be [jointly distributed](#def-jointly-distributed) [continuous random variables](#def-continuous-rv).
-A **joint probability density function** (**joint density**) of $X$ and $Y$
-is a [function](@mcs:def-function) $\pdf_{X,Y}$ on $\reals^2$ that satisfies:
+Let $\Xin$ be [jointly distributed](#def-jointly-distributed) [continuous random variables](#def-continuous-rv).
+A **joint probability density function** (**joint density**) of $\Xin$
+is a [function](@mcs:def-function) $\pdf_{\Xin}$ on $\reals^n$ that satisfies
+[@wikipedia_joint_probability_distribution]:
 
-- $\pdf_{X,Y}(x, y) \ge 0$ [for every](@mcs:def-universal-quantifier) $(x, y)$.
-- The [integral](@mds:def-integral) of $\pdf_{X,Y}$ over any region $A \subseteq \reals^2$
-  is the [probability](#def-probability) that the [pair](@mcs:def-ordered-pair) $(X, Y)$ falls in $A$:
+- $\pdf_{\Xin}(\dsn{x}) \ge 0$ [for every](@mcs:def-universal-quantifier) $(\dsn{x})$.
+- The [integral](@mds:def-integral) of $\pdf_{\Xin}$ over any region $A \subseteq \reals^n$
+  is the [probability](#def-probability) that the [tuple](@mcs:def-tuple) $(\Xin)$ falls in $A$:
 
-  $$\Prf{(X, Y) \in A} = \iint_A \pdf_{X,Y}(x, y)\,\diffl x\,\diffl y$$ {#eq-def-joint-pdf}
+  $$\Prf{(\Xin) \in A} = \int_A \pdf_{\Xin}(\dsn{x})\,\diffl x_1 \cdots \diffl x_n$$ {#eq-def-joint-pdf}
 
-The value $\pdf_{X,Y}(x, y)$ is also [denoted](@mcs:def-denotes) $\p(X = x,\, Y = y)$.
+The value $\pdf_{\Xin}(\dsn{x})$ is also [denoted](@mcs:def-denotes) $\p(\Xxin)$.
+
+For two variables $X$ and $Y$,
+the tuple is the [pair](@mcs:def-ordered-pair) $(X, Y)$,
+$A$ is a region of the plane $\reals^2$,
+and the integral is $\iint_A \pdf_{X,Y}(x, y)\,\diffl x\,\diffl y$.
+Their joint density $\pdf_{X,Y}(x, y)$ is also denoted $\p(X = x,\, Y = y)$.
 
 :::

@@ -1,0 +1,89 @@
+:::{#exm-joint-pdf-three}
+#### A joint density of three numbers from smallest to largest
+<!-- check-literal-math-letters: ignore-file: the X_i are three random numbers, the x_i are their values, and b is a bound -->
+
+Let $X_1$, $X_2$, and $X_3$ be [random](#def-random) numbers between 0 and 1,
+where $X_1$ is never larger than $X_2$, and $X_2$ is never larger than $X_3$.
+Let their [joint density](#def-joint-pdf) be:
+
+$$
+\pdf_{X_1,X_2,X_3}(x_1, x_2, x_3) = \begin{cases}
+6, & 0 \le x_1 \le x_2 \le x_3 \le 1 \\
+0, & \text{otherwise}
+\end{cases}
+$$ {#eq-exm-joint-pdf-three}
+
+For a number $b \in \sb{0, 1}$,
+all three numbers are at most $b$
+[exactly when](@mcs:def-iff) the largest one, $X_3$, is at most $b$.
+The joint density is $6$ where the three values are in order, and $0$ elsewhere.
+So $x_1$ runs from $0$ to $x_2$,
+$x_2$ runs from $0$ to $x_3$,
+and $x_3$ runs from $0$ to $b$.
+The [probability](#def-probability) is then an [iterated integral](@mds:def-iterated-integral):
+
+$$
+\ba
+\Prf{X_3 \le b}
+&= \int_0^b \int_0^{x_3} \int_0^{x_2} 6\,\diffl x_1\,\diffl x_2\,\diffl x_3
+&& \text{(definition of a joint density)} \\
+&= \int_0^b \int_0^{x_3} 6 x_2\,\diffl x_2\,\diffl x_3
+&& \text{(integral over } x_1 \text{)} \\
+&= \int_0^b 3 x_3^2\,\diffl x_3
+&& \text{(integral over } x_2 \text{)} \\
+&= b^3
+&& \text{(integral over } x_3 \text{)}
+\ea
+$$ {#eq-exm-joint-pdf-three-cube}
+
+At $b = 1$ the probability is $1$,
+as the total probability must be.
+At $b = \frac{1}{2}$ the probability is $\frac{1}{8}$.
+
+@fig-exm-joint-pdf-three shows the probability at every $b$.
+
+```{r}
+#| label: fig-exm-joint-pdf-three
+#| fig-cap: >-
+#|   The probability that all three numbers are at most a bound.
+#|   The dot marks the bound one half
+#| fig-alt: >-
+#|   A curve that starts at 0, stays close to 0 at first,
+#|   and then rises ever faster to 1 at the bound 1.
+#|   A dot on the curve marks the bound 0.5, at height 0.125.
+#| fig-width: 5
+#| fig-height: 3
+#| code-fold: true
+
+bound <- seq(0, 1, by = 0.01)
+bound_probs <-
+  tibble::tibble(bound) |>
+  dplyr::mutate(prob = bound^3)
+half_prob <-
+  bound_probs |>
+  dplyr::filter(dplyr::near(bound, 0.5))
+
+bound_label <- "Bound (b)"
+prob_label <- "Probability"
+
+bound_plot <-
+  bound_probs |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = bound,
+    y = prob
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(
+    data = half_prob,
+    size = 3
+  ) +
+  ggplot2::labs(
+    x = bound_label,
+    y = prob_label
+  )
+
+print(bound_plot)
+```
+
+:::
