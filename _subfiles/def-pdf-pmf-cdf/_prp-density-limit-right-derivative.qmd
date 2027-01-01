@@ -4,11 +4,12 @@
 If $X$ is a [continuous random variable](#def-continuous-rv) with [CDF](#def-cdf) $\cdf$,
 then for every $x$:
 
-$$\lim_{\change \downarrow 0} \frac{\Pr(x \le X < x + \change)}{\change}
-= \lim_{\change \downarrow 0} \frac{\cdff{x + \change} - \cdff{x}}{\change}$$
+$$\lim_{\change \downarrow 0} \frac{\Prf{x \le X < x + \change}}{\change}
+= \lim_{\change \downarrow 0} \diffquot{\cdf}{x}{\change}$$ {#eq-density-limit-right-derivative}
 
 whenever either [limit exists](@mds:def-limit);
-the right-hand side is the right [derivative](@mds:def-derivative) of $\cdf$ at $x$.
+the right-hand side is the limit, from the right, of the [difference quotient](@mds:def-difference-quotient) of $\cdf$ at $x$,
+which is the [right-hand derivative](@mds:def-right-hand-derivative) of $\cdf$ at $x$.
 
 :::
 
