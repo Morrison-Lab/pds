@@ -1,0 +1,76 @@
+::: {#thm-chernoff-kl-lower}
+#### The probability of a large share of successes is at least the Chernoff bound over n + 1
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X with an index are Bernoulli variables, n counts them, a is a share, k and j are numbers of successes, S and T are sums, and p and q are two mass functions. -->
+
+Let $\dsn{X}$, $\prob$, $a$, $p$, and $q$ be as in @thm-chernoff-kl,
+and let $na$ be a whole number.
+Then the [probability](#def-probability) $\Prf{\samplemean{X}{n} \ge a}$ that this share is at least $a$
+is at least $\ef{-n \kldivf{p}{q}}$ over $n + 1$:
+
+$$
+\Prf{\samplemean{X}{n} \ge a} \ge \frac{1}{n + 1} \, \ef{-n \kldivf{p}{q}}
+$$ {#eq-chernoff-kl-lower}
+
+:::
+
+::: proof
+
+Let $k \eqdef na$,
+and let $S \eqdef \sumin X_i$,
+which has a [binomial distribution](#thm-binomial-sum-bernoulli).
+Let $T \sim \dBinf{n, a}$.
+
+First compare the [probabilities](#def-probability) that $S$ and $T$ give to $k$:
+
+$$
+\ba
+\frac{\P(S = k)}{\P(T = k)}
+&= \frac{\prob^k (1 - \prob)^{n - k}}{a^k (1 - a)^{n - k}}
+&& \text{(binomial PMFs)} \\
+&= \paren{\frac{\prob}{a}}^{na} \paren{\frac{1 - \prob}{1 - a}}^{n(1 - a)}
+&& \text{(} k = na \text{)} \\
+&= \ef{-n \kldivf{p}{q}}
+&& \text{(@eq-chernoff-kl-divergence)}
+\ea
+$$ {#eq-chernoff-kl-lower-ratio}
+
+Next, no value of $T$ is more likely than $k$.
+For $j \in \set{0, \ldots, n - 1}$:
+
+$$
+\frac{\P(T = j + 1)}{\P(T = j)} = \frac{(n - j) a}{(j + 1)(1 - a)}
+$$ {#eq-chernoff-kl-lower-mode}
+
+This [ratio](@mds:def-ratio) is at least $1$
+[exactly when](@mcs:def-iff) $j + 1 \le na + a$.
+If $j < k$,
+then $j + 1 \le na$,
+so the probabilities do not fall before $k$.
+If $j \ge k$,
+then $j + 1 \ge na + 1$,
+which is more than $na + a$,
+so the probabilities fall after $k$.
+
+The $n + 1$ probabilities of the values of $T$ add to $1$,
+and the largest is $\P(T = k)$:
+
+$$
+\P(T = k) \ge \frac{1}{n + 1}
+$$ {#eq-chernoff-kl-lower-largest}
+
+Then:
+
+$$
+\ba
+\Prf{\samplemean{X}{n} \ge a}
+&\ge \P(S = k)
+&& \text{(} S = k \text{ gives the share } a \text{)} \\
+&= \P(T = k) \, \ef{-n \kldivf{p}{q}}
+&& \text{(@eq-chernoff-kl-lower-ratio)} \\
+&\ge \frac{1}{n + 1} \, \ef{-n \kldivf{p}{q}}
+&& \text{(@eq-chernoff-kl-lower-largest)}
+\ea
+$$ {#eq-chernoff-kl-lower-proof}
+
+:::

@@ -1,0 +1,123 @@
+::: {#exm-chernoff-kl}
+#### A channel flips at least a fifth of the bits
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X with an index say which bits are flipped, n counts the bits, a is a share, and p and q are two mass functions. -->
+
+A channel sends $n$ [bits](@mcs:def-binary-digit)
+and flips each one [independently](#def-indpt) with [probability](#def-probability) $0.1$.
+Let $X_i$ be $1$ if bit $i$ is flipped
+and $0$ if it is not.
+How likely is it that at least a fifth of the bits are flipped?
+Here $\prob = 0.1$ and $a = 0.2$:
+
+$$
+\ba
+\kldivf{p}{q}
+&= 0.2 \log \frac{0.2}{0.1} + 0.8 \log \frac{0.8}{0.9}
+&& \text{(@eq-chernoff-kl-divergence)} \\
+&\approx 0.0444
+&& \text{(compute)}
+\ea
+$$ {#eq-exm-chernoff-kl}
+
+For $n = 100$,
+@thm-chernoff-kl gives the [bound](@mcs:def-bound) $\ef{-4.44} \approx 0.012$.
+[Hoeffding's inequality](#thm-hoeffding) gives $\ef{-2 \cd 100 \cd 0.1^2} \approx 0.135$.
+The exact probability is about $0.002$.
+@fig-chernoff-kl draws the three numbers for other values of $n$.
+The exact probability comes from the [binomial distribution](#def-binomial).
+
+:::{#fig-chernoff-kl}
+
+```{r}
+#| fig-alt: >-
+#|   Three falling sets of points against the number of bits from 10 to 300, on
+#|   a logarithmic scale. Hoeffding's bound is highest and falls slowest, to
+#|   about 0.002. The bound with the KL divergence and the exact probability
+#|   fall faster and nearly in parallel, the exact probability lower.
+#| fig-width: 6.5
+#| fig-height: 4
+#| code-fold: true
+
+flip_probability <- 0.1
+flipped_share <- 0.2
+still_share <- 1 - flipped_share
+still_probability <- 1 - flip_probability
+
+flipped_part <- flipped_share * log(flipped_share / flip_probability)
+still_part <- still_share * log(still_share / still_probability)
+divergence <- flipped_part + still_part
+
+curve_names <- c("Hoeffding", "KL divergence", "exact")
+
+flip_bounds <-
+  tibble::tibble(tens = 1:30) |>
+  dplyr::mutate(
+    bits = 10 * tens,
+    most_below = bits / 5 - 1,
+    Hoeffding = exp(-2 * bits * (flipped_share - flip_probability)^2),
+    `KL divergence` = exp(-bits * divergence),
+    exact = stats::pbinom(
+      most_below,
+      size = bits,
+      prob = flip_probability,
+      lower.tail = FALSE
+    )
+  ) |>
+  tidyr::pivot_longer(
+    cols = dplyr::all_of(curve_names),
+    names_to = "Probability",
+    values_to = "value"
+  )
+
+bits_label <- "Number of bits (n)"
+value_label <- "Probability or bound (log scale)"
+
+flip_plot <-
+  flip_bounds |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = bits,
+    y = value,
+    color = Probability,
+    shape = Probability
+  ) +
+  ggplot2::geom_point() +
+  ggplot2::scale_y_log10() +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::labs(
+    x = bits_label,
+    y = value_label
+  )
+
+print(flip_plot)
+```
+
+The [probability](#def-probability) that a channel flips at least a fifth of the [bits](@mcs:def-binary-digit),
+with two [bounds](@mcs:def-bound) for it
+
+:::
+
+```{r}
+#| include: false
+# The numbers in the text, and the order of the three curves.
+wide_bounds <- tidyr::pivot_wider(
+  flip_bounds,
+  id_cols = "bits",
+  names_from = "Probability",
+  values_from = "value"
+)
+at_100 <- dplyr::filter(wide_bounds, bits == 100)
+at_300 <- dplyr::filter(wide_bounds, bits == 300)
+stopifnot(
+  round(divergence, 4) == 0.0444,
+  round(at_100[["KL divergence"]], 3) == 0.012,
+  round(at_100[["Hoeffding"]], 3) == 0.135,
+  round(at_100[["exact"]], 3) == 0.002,
+  round(at_300[["Hoeffding"]], 3) == 0.002,
+  wide_bounds[["exact"]] < wide_bounds[["KL divergence"]],
+  wide_bounds[["KL divergence"]] < wide_bounds[["Hoeffding"]]
+)
+```
+
+:::

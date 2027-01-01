@@ -101,6 +101,7 @@ website:
           - gaussian-concentration.qmd
           - matrix-gaussian.qmd
           - limit-theorems.qmd
+          - chernoff-bound.qmd
           - delta-method.qmd
       - text: "Overview"
         href: dependency-tree.qmd
@@ -172,6 +173,7 @@ website:
           - gaussian-concentration.qmd
           - matrix-gaussian.qmd
           - limit-theorems.qmd
+          - chernoff-bound.qmd
           - delta-method.qmd
       - text: "Overview"
         href: dependency-tree.qmd

@@ -1,0 +1,11 @@
+::: {#exr-chernoff-bits}
+#### Finding how many bits make a 5% share of flips improbable
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n counts the bits. -->
+
+A channel flips each [bit](@mcs:def-binary-digit) [independently](#def-indpt) with [probability](#def-probability) $0.01$.
+
+For which numbers of bits $n$ does @thm-chernoff-kl show
+that at least $5\%$ of the bits are flipped with probability at most $0.01$?
+
+:::

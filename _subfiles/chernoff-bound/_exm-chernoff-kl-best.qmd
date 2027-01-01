@@ -1,0 +1,87 @@
+::: {#exm-chernoff-kl-best}
+#### The choice of t for a share of heads of at least 80%
+<!-- check-literal-math-letters: ignore-file -->
+<!-- a is a share, and t is the input of the moment generating function M. -->
+
+In @exm-chernoff-mean, $\prob = 0.5$ and $a = 0.8$.
+@eq-chernoff-kl-choice gives the best $t$:
+
+$$
+\ba
+\ef{t}
+&= \frac{0.8 \cd 0.5}{0.5 \cd 0.2}
+&& \text{(substitute)} \\
+&= 4
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-chernoff-kl-best}
+
+This number is the reason for the choice $t = \log 4$ there.
+@fig-chernoff-kl-best draws the factor for other values of $t$.
+
+:::{#fig-chernoff-kl-best}
+
+```{r}
+#| fig-alt: >-
+#|   A curve that starts at 1 when t is 0, falls to a lowest point of about
+#|   0.82 near t = 1.39, where there is a dot, and rises again to about 0.96
+#|   at t = 3.
+#| fig-width: 6
+#| fig-height: 3.5
+#| code-fold: true
+
+heads_share <- 0.8
+best_input <- log(4)
+
+factor_curve <-
+  tibble::tibble(step = 0:300) |>
+  dplyr::mutate(
+    input = step / 100,
+    factor_value = exp(-input * heads_share) * (1 + exp(input)) / 2
+  )
+
+best_point <-
+  tibble::tibble(input = best_input) |>
+  dplyr::mutate(
+    factor_value = exp(-input * heads_share) * (1 + exp(input)) / 2
+  )
+
+input_label <- "Input of the moment generating function (t)"
+factor_label <- "Factor for each flip"
+
+factor_plot <-
+  factor_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = input,
+    y = factor_value
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(
+    data = best_point,
+    size = 2.5
+  ) +
+  ggplot2::labs(
+    x = input_label,
+    y = factor_label
+  )
+
+print(factor_plot)
+```
+
+The factor by which the [bound](@mcs:def-bound) for a share of heads of at least 80% falls at each flip,
+with a dot at the best t
+
+:::
+
+```{r}
+#| include: false
+last_factor <- dplyr::last(factor_curve[["factor_value"]])
+stopifnot(
+  round(best_point[["factor_value"]], 2) == 0.82,
+  round(last_factor, 2) == 0.96,
+  factor_curve[["factor_value"]] >= best_point[["factor_value"]]
+)
+```
+
+:::

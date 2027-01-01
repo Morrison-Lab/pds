@@ -1,0 +1,34 @@
+::: {#sol-chernoff-bits}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n counts the bits, and p and q are two mass functions. -->
+
+Here $\prob = 0.01$ and $a = 0.05$:
+
+$$
+\ba
+\kldivf{p}{q}
+&= 0.05 \log \frac{0.05}{0.01} + 0.95 \log \frac{0.95}{0.99}
+&& \text{(@eq-chernoff-kl-divergence)} \\
+&\approx 0.0413
+&& \text{(compute)}
+\ea
+$$ {#eq-sol-chernoff-bits-divergence}
+
+The [bound](@mcs:def-bound) is at most $0.01$
+when $n$ is large enough:
+
+$$
+\ba
+\ef{-n \kldivf{p}{q}} \le 0.01
+&\iff n \ge \frac{\log 100}{\kldivf{p}{q}}
+&& \text{(take logarithms)} \\
+&\iff n \ge 112
+&& \text{(} 4.605 / 0.0413 \approx 111.5 \text{)}
+\ea
+$$ {#eq-sol-chernoff-bits}
+
+So @thm-chernoff-kl shows it for $n \ge 112$.
+[Hoeffding's inequality](#thm-hoeffding) needs $\ef{-2n \cd 0.04^2} \le 0.01$,
+which holds only from $n = 1440$ on.
+
+:::
