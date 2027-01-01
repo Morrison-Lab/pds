@@ -1,40 +1,40 @@
 :::{#thm-expectation-density}
 #### The expectation is the integral of $x$ times a density
-<!-- check-literal-math-letters: ignore-file: X is any random variable, x is a value of it, f_X is its density, and A is a set -->
+<!-- check-literal-math-letters: ignore-file: X is any random variable, x is a value of it, and A is a set -->
 
-Let $X$ be a [random variable](random-variables.qmd#def-random-variable),
-and let $f_X$ be a [density](random-variables.qmd#def-density-measure) of the [distribution](random-variables.qmd#def-distribution) of $X$
-with respect to a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\measure$ on $\reals$.
-Then the [expectation of](#def-expectation) $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $x$ times the density, against $\measure$,
+Let $X$ be a [random variable](#def-random-variable),
+and let $\pdf_X$ be a [density](#def-density-measure) of the [distribution](#def-distribution) of $X$
+with respect to a [measure](@mds:def-measure) $\measure$ on $\reals$.
+Then the [expectation of](#def-expectation) $X$ is the [integral](@mds:def-integral) of $x$ times the density, against $\measure$,
 and one integral [converges absolutely](@mds:def-absolutely-integrable)
 [exactly when](@mcs:def-iff) the other does:
 
 $$
-\E{X} = \int_{\reals} x \, f_X(x) \, d\measure(x)
+\E{X} = \int_{\reals} x \, \pdf_X(x) \, d\measure(x)
 $$ {#eq-expectation-density}
 
 :::
 
 ::: proof
 
-Let $A$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) for which $\set{X \in A}$ is an [event](probability-basics.qmd#def-event).
-The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of its [indicator function](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) against the [distribution](random-variables.qmd#def-distribution) is $\Pr(X \in A)$,
-and so is its integral against $f_X \, d\measure$,
-because $f_X$ is a [density](random-variables.qmd#def-density-measure):
+Let $A$ be a [set](@mcs:def-set) for which $\set{X \in A}$ is an [event](#def-event).
+The [integral](@mds:def-integral) of its [indicator function](@mds:def-indicator-function) against the [distribution](#def-distribution) is $\Pr(X \in A)$,
+and so is its integral against $\pdf_X \, d\measure$,
+because $\pdf_X$ is a [density](#def-density-measure):
 
 $$
 \ba
 \int_{\reals} \indicp{x \in A} \, \Pr(X \in dx)
 &= \Pr(X \in A)
-&& \text{(integral of an indicator against the distribution)} \\
-&= \int_{\reals} \indicp{x \in A} \, f_X(x) \, d\measure(x)
-&& \text{(} f_X \text{ is a density of the distribution of } X \text{)}
+&& \text{(indicator)} \\
+&= \int_{\reals} \indicp{x \in A} \, \pdf_X(x) \, d\measure(x)
+&& \text{(density)}
 \ea
 $$ {#eq-expectation-density-indicator}
 
-Integrals are linear and pass to increasing [limits](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit),
-so they agree for every non-negative [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function),
-and in particular for $x^{+}$ and $x^{-}$, the [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) and [negative part](https://morrison-lab.github.io/mds/algebra-basics.html#def-negative-part) of $x$.
+Integrals are linear and pass to increasing [limits](@mds:def-sequence-limit),
+so they agree for every non-negative [function](@mcs:def-function),
+and in particular for $x^{+}$ and $x^{-}$, the [positive part](@mds:def-positive-negative-parts) and [negative part](@mds:def-negative-part) of $x$.
 Taking $\abs{x} = x^{+} + x^{-}$ shows that one integral [converges absolutely](@mds:def-absolutely-integrable)
 [exactly when](@mcs:def-iff) the other does,
 and taking $x = x^{+} - x^{-}$ gives @eq-expectation-density.

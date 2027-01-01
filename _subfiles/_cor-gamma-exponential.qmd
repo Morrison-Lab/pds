@@ -1,8 +1,18 @@
 :::{#cor-gamma-exponential}
 #### The gamma distribution with shape 1 is the exponential
+<!-- check-corollary-sources: allow: it follows from the definition of the gamma distribution, and the id stays because links use it -->
+<!-- check-literal-math-letters: ignore-file: T is a random variable, and t is its value -->
 
 If $T \sim \dGamf{1, \rate}$,
-then $T$ has the [exponential distribution](random-variables.qmd#def-exponential) with [rate](#def-event-rate) $\rate$.
+then $T$ has the [exponential distribution with rate](#def-exponential) $\rate$,
+which has this [density](#def-pdf):
+
+$$
+\pdf(t) = \begin{cases}
+\rate \ef{-\rate t}, & t > 0 \\
+0, & t \le 0
+\end{cases}
+$$ {#eq-gamma-exponential}
 
 :::
 
@@ -12,7 +22,7 @@ For $t > 0$:
 
 $$
 \ba
-f(t)
+\pdf(t)
 &= \frac{\rate^{1}}{\gammafn(1)} \, t^{1 - 1} \ef{-\rate t}
 && (\text{gamma density with } \shape = 1) \\
 &= \rate \, t^{0} \ef{-\rate t}
@@ -20,9 +30,11 @@ f(t)
 &= \rate \ef{-\rate t}
 && (t^0 = 1)
 \ea
-$$
+$$ {#eq-prf-gamma-exponential}
 
-and $f(t) = 0$ for $t \le 0$.
-This [density](random-variables.qmd#def-pdf) is the [exponential density](random-variables.qmd#def-exponential) with [rate](#def-event-rate) $\rate$.
+and $\pdf(t) = 0$ for $t \le 0$.
+This [density](#def-pdf) differs from the [exponential density with rate](#def-exponential) $\rate$ only at $t = 0$.
+There it is $0$ instead of $\rate$.
+@thm-density-not-unique shows that two densities that differ at one number belong to the same [distribution](#def-distribution).
 
 :::

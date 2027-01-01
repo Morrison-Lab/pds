@@ -1,19 +1,23 @@
 ::::{#exm-fubini-joint}
 
 #### Both-continuous case: joint PDF on a non-rectangular support
+<!-- check-literal-math-letters: ignore-file: X and Y are two random variables, and x and y are their values -->
 
-Let $(X, Y)$ have [joint density](#def-joint-pdf)
-$f_{X,Y}(x, y) = 2$ for $0 \le x \le y \le 1$
-(and $0$ otherwise).
+Let $(X, Y)$ have the [joint density](#def-joint-pdf) of @exm-joint-pdf.
+It is $2$ on the triangle
+where $0 \le x \le y \le 1$,
+and $0$ elsewhere,
+so @fig-fubini-joint draws it as a flat roof over that triangle.
 Compute $\E{X + Y}$.
 
-By @cor-fubini-joint:
+Use @cor-fubini-joint,
+with $x$ from $0$ to $y$ in the inner [integral](@mds:def-integral):
 
 $$
 \ba
 \E{X + Y}
 &= \int_0^1\!\int_0^y (x + y) \cd 2\,dx\,dy
-&& \text{(joint-distribution form of Fubini--Tonelli, over the support } 0 \le x \le y \le 1 \text{)}
+&& \text{(iterated integral)}
 \\&= 2\int_0^1 \sb{\frac{x^2}{2} + xy}_{x=0}^{x=y}\,dy
 && \text{(antiderivative in } x \text{)}
 \\&= 2\int_0^1 \paren{\frac{y^2}{2} + y^2}\,dy
@@ -27,7 +31,9 @@ $$
 \\&= 1
 && \text{(multiply)}
 \ea
-$$
+$$ {#eq-exm-fubini-joint}
+
+<!-- static-version: the figure of the joint density example draws the same triangle -->
 
 :::{#fig-fubini-joint}
 
@@ -45,12 +51,28 @@ z_mat <- matrix(2, nrow = n_grid, ncol = n_grid)
 z_mat[above_diagonal] <- NA
 z_plot <- t(z_mat)
 z_range <- c(0, 2.5)
-x_axis <- list(title = "Value of X")
-y_axis <- list(title = "Value of Y")
-z_axis <- list(title = "Joint density, f(x, y)", range = z_range)
-camera_eye <- list(x = 1.6, y = -1.6, z = 0.8)
+x_title <- list(text = "Value of X")
+y_title <- list(text = "Value of Y")
+z_title <- list(text = "Joint density")
+x_axis <- list(title = x_title)
+y_axis <- list(title = y_title)
+z_axis <- list(
+  title = z_title,
+  range = z_range
+)
+camera_eye <- list(
+  x = 1.6,
+  y = -1.6,
+  z = 0.8
+)
 camera <- list(eye = camera_eye)
-scene <- list(xaxis = x_axis, yaxis = y_axis, zaxis = z_axis, camera = camera)
+scene <- list(
+  xaxis = x_axis,
+  yaxis = y_axis,
+  zaxis = z_axis,
+  camera = camera,
+  aspectmode = "cube"
+)
 
 plotly::plot_ly(x = ~x_seq, y = ~y_seq, z = ~z_plot) |>
   plotly::add_surface(showscale = FALSE) |>
@@ -68,8 +90,8 @@ cat(
 )
 ```
 
-[Joint density](#def-joint-pdf) $f_{X,Y}(x, y) = 2$ on the triangular [support](@mds:def-support)
-$\{(x, y) : 0 \le x \le y \le 1\}$, and zero elsewhere.
+[Joint density](#def-joint-pdf) $\pdf_{X,Y}(x, y) = 2$ on its triangular [support](@mds:def-support),
+and zero elsewhere.
 The total "volume" under the density is $2 \cdot \tfrac{1}{2} = 1$, as required.
 
 :::

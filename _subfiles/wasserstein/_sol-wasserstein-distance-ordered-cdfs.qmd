@@ -19,7 +19,7 @@ An indicator's [expectation](#def-expectation) is a [probability](#def-probabili
 so the [CDFs](#def-cdf) satisfy:
 
 $$
-F(t) - G(t) = \E{D_t}
+\cdf_p(t) - \cdf_q(t) = \E{D_t}
 $$ {#eq-wasserstein-distance-ordered-difference}
 
 Since $\abs{X - Y} \le \abs{X} + \abs{Y}$,
@@ -31,10 +31,10 @@ Start from @thm-wasserstein-distance-cdf:
 $$
 \ba
 &\wassdistf{1}{p}{q} \\
-&\;= \int_{\reals} \abs{F(t) - G(t)} \, dt
+&\;= \int_{\reals} \abs{\cdf_p(t) - \cdf_q(t)} \, dt
 && \text{(area)} \\
-&\;= \int_{\reals} \paren{F(t) - G(t)} \, dt
-&& \text{(} F \ge G \text{)} \\
+&\;= \int_{\reals} \paren{\cdf_p(t) - \cdf_q(t)} \, dt
+&& \text{(} \cdf_p \ge \cdf_q \text{)} \\
 &\;= \int_{\reals} \E{D_t} \, dt
 && \text{(@eq-wasserstein-distance-ordered-difference)} \\
 &\;= \E{\int_{\reals} D_t \, dt}
