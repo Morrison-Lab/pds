@@ -1,0 +1,10 @@
+::: {#exr-sum-two-waits}
+#### Two short waits
+
+A trip needs two buses.
+The wait for each bus is [uniform](#def-uniform) between $0$ and $1$ hour,
+and the two waits are [independent](#def-indpt).
+
+What is the [probability](#def-probability) that the two waits add up to at most half an hour?
+
+:::

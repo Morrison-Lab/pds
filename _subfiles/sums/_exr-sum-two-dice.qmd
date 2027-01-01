@@ -1,0 +1,9 @@
+::: {#exr-sum-two-dice}
+#### Two dice that add up to 4
+
+Roll two fair six-sided dice,
+where the rolls are [independent](#def-indpt).
+
+What is the [probability](#def-probability) that the two numbers add up to $4$?
+
+:::

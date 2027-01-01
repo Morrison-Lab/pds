@@ -97,6 +97,7 @@ website:
           - categorical-multinomial.qmd
           - geometric-distribution.qmd
           - beta-distribution.qmd
+          - sums.qmd
           - chaos.qmd
           - mixture-distributions.qmd
           - multivariate-gaussian.qmd
@@ -174,6 +175,7 @@ website:
           - categorical-multinomial.qmd
           - geometric-distribution.qmd
           - beta-distribution.qmd
+          - sums.qmd
           - chaos.qmd
           - mixture-distributions.qmd
           - multivariate-gaussian.qmd

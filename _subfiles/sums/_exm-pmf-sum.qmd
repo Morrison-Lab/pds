@@ -1,0 +1,76 @@
+::: {#exm-pmf-sum}
+#### The total of two dice is most often 7
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are the two rolls, x is a value of X, and s is a total. -->
+
+Let $X$ and $Y$ be the two rolls of @exr-sum-two-dice.
+For a total $s$ from $2$ to $12$,
+the term for $x$ in @eq-pmf-sum is $\tfrac{1}{6} \cd \tfrac{1}{6}$
+if both $x$ and $s - x$ are between $1$ and $6$,
+and $0$ otherwise.
+For $s \le 7$ the values of $x$ that count are $1$ to $s - 1$.
+For $s > 7$ they are $s - 6$ to $6$.
+In both cases the number of them is $6 - \abs{s - 7}$:
+
+$$
+\P(X + Y = s) = \frac{6 - \abs{s - 7}}{36},
+\qquad s \in \set{2, 3, \ldots, 12}
+$$ {#eq-exm-pmf-sum}
+
+For $s = 4$ the value is $\tfrac{3}{36} = \tfrac{1}{12}$, as in @sol-sum-two-dice.
+The largest value is $\tfrac{6}{36}$, at $s = 7$.
+@fig-pmf-sum computes each term of @eq-pmf-sum and stacks the terms for each total.
+The axis breaks are the 11 totals from $2$ to $12$,
+because no other total can happen.
+
+:::{#fig-pmf-sum}
+
+```{r}
+#| fig-alt: >-
+#|   Stacked bars for the totals 2 to 12. The bars rise by one block at a time
+#|   from one block at 2 to six blocks at 7, then fall by one block at a time
+#|   to one block at 12. Each block has height 1/36, about 0.028.
+#| fig-width: 6.5
+#| fig-height: 3.8
+
+dice_terms <-
+  tidyr::expand_grid(
+    first = 1:6,
+    second = 1:6
+  ) |>
+  dplyr::mutate(
+    total = first + second,
+    `First roll` = factor(first),
+    term = (1 / 6) * (1 / 6)
+  )
+
+totals <- 2:12
+total_label <- "Total of the two rolls"
+probability_label <- "Probability"
+
+dice_plot <-
+  dice_terms |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = total,
+    y = term,
+    fill = `First roll`
+  ) +
+  ggplot2::geom_col(color = "white") +
+  ggplot2::scale_x_continuous(breaks = totals) +
+  ggplot2::scale_fill_viridis_d() +
+  ggplot2::labs(
+    x = total_label,
+    y = probability_label
+  )
+
+print(dice_plot)
+```
+
+[PMF](#def-pmf) of the total of two fair dice.
+Each colored piece of a bar is one term of @eq-pmf-sum,
+and its color shows the first roll.
+
+:::
+
+:::

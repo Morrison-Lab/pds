@@ -1,0 +1,12 @@
+::: {#rem-convolution-signed}
+#### Convolution of functions with negative values
+<!-- check-literal-math-letters: ignore-file -->
+<!-- f and g are any two functions. -->
+
+[Convolution](#def-convolution) also makes sense when $f$ and $g$ have negative values,
+as long as the [integral](@mds:def-integral) in @eq-def-convolution has a value [@wikipedia_convolution].
+This page needs only [densities](#def-pdf),
+which are never negative,
+and for them the integral always has a value.
+
+:::

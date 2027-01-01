@@ -1,0 +1,52 @@
+::: {#thm-density-sum}
+#### The density of a sum of two independent variables is the convolution of their densities
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are any two continuous random variables, x and y are their values, s is a value of their sum, and a and b are the ends of an interval. -->
+
+Let $X$ and $Y$ be [independent](#def-indpt) [continuous random variables](#def-continuous-rv)
+with [densities](#def-pdf) $\pdf_X$ and $\pdf_Y$.
+Then $X + Y$ is a continuous random variable,
+and the [convolution](#def-convolution) of $\pdf_X$ and $\pdf_Y$ is a [density of](#def-pdf) $X + Y$:
+
+$$
+\pdf_{X + Y}(s) = \int_{-\infty}^{\infty} \pdf_X(x)\,\pdf_Y(s - x)\,\diffl x
+$$ {#eq-density-sum}
+
+At any $s$ where the [integral](@mds:def-integral) is $\infty$,
+take the value $0$ instead.
+
+:::
+
+::: proof
+
+@thm-indpt-density shows that the product $\pdf_X(x)\,\pdf_Y(y)$ is a [joint density](#def-joint-pdf) of $X$ and $Y$.
+Let $a \le b$.
+The total $x + y$ is in $\sb{a, b}$ [exactly when](@mcs:def-iff) $y$ is between $a - x$ and $b - x$:
+
+$$
+\ba
+&\Prf{X + Y \in \sb{a, b}} \\
+&= \int_{-\infty}^{\infty} \int_{a - x}^{b - x} \pdf_X(x)\,\pdf_Y(y)\,\diffl y\,\diffl x
+&& \text{(joint density)} \\
+&= \int_{-\infty}^{\infty} \int_{a}^{b} \pdf_X(x)\,\pdf_Y(s - x)\,\diffl s\,\diffl x
+&& \text{(} s = x + y \text{, for each } x \text{)} \\
+&= \int_{a}^{b} \int_{-\infty}^{\infty} \pdf_X(x)\,\pdf_Y(s - x)\,\diffl x\,\diffl s
+&& \text{(change the order)} \\
+&= \int_{a}^{b} (\pdf_X * \pdf_Y)(s)\,\diffl s
+&& \text{(@eq-def-convolution)}
+\ea
+$$ {#eq-prf-density-sum}
+
+[Tonelli's theorem](@mds:thm-tonelli-measure) allows the change of order
+because the [integrand](@mds:def-integrand) is never negative.
+
+The same reasoning with $-\infty$ and $\infty$ in place of $a$ and $b$ shows that
+the [convolution](#def-convolution) has [integral](@mds:def-integral) $1$ over all of $\reals$.
+So it is $\infty$ only on a [set of measure $0$](@mds:def-measure-zero),
+and replacing it by $0$ there changes no integral.
+When $a = b$, the last integral in @eq-prf-density-sum is $0$,
+so $\Prf{X + Y = a} = 0$,
+and $X + Y$ is [continuous](#def-continuous-rv).
+The last line of @eq-prf-density-sum then says that the changed convolution is a [density of](#def-pdf) $X + Y$.
+
+:::

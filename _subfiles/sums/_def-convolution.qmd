@@ -1,0 +1,19 @@
+::: {#def-convolution}
+#### Convolution
+<!-- check-literal-math-letters: ignore-file -->
+<!-- f and g are any two functions, x is the variable of integration, and s is the argument. -->
+<!-- check-definition-expectation: allow: f and g are any two functions, and need not be densities -->
+
+Let $f$ and $g$ be two [measurable functions](@mds:def-measurable-function) on the [real numbers](@mcs:def-real-numbers),
+neither of them ever negative.
+The **convolution** of $f$ and $g$ is the [function](@mcs:def-function) $f * g$
+whose value at $s$ is the [integral](@mds:def-integral) over $x$ of $f$ at $x$ times $g$ at $s - x$
+[@wikipedia_convolution; @wiktionary_convolution]:
+
+$$
+(f * g)(s) \eqdef \int_{-\infty}^{\infty} f(x)\,g(s - x)\,\diffl x
+$$ {#eq-def-convolution}
+
+The value can be $\infty$.
+
+:::

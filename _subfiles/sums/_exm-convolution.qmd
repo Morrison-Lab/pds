@@ -1,0 +1,117 @@
+::: {#exm-convolution}
+#### The convolution of two flat densities is a triangle
+<!-- check-literal-math-letters: ignore-file -->
+<!-- f is the uniform density, x is the variable of integration, and s is the argument. -->
+
+Let $f$ be the [density of](#def-pdf) the [uniform distribution](#def-uniform) on $\sb{0, 1}$.
+Then $f(x)\,f(s - x)$ is $1$ if both $x$ and $s - x$ are between $0$ and $1$,
+and $0$ otherwise.
+Both hold when $x$ is between $s - 1$ and $s$, and also between $0$ and $1$.
+For $s \in \sb{0, 1}$ these $x$ run from $0$ to $s$.
+For $s \in (1, 2]$ they run from $s - 1$ to $1$.
+For any other $s$ there are none.
+The [convolution](#def-convolution) $(f * f)(s)$ is the length of the [interval](@mcs:def-interval) of such $x$:
+
+$$
+(f * f)(s) =
+\begin{cases}
+s, & s \in \sb{0, 1} \\
+2 - s, & s \in (1, 2] \\
+0, & \text{otherwise}
+\end{cases}
+$$ {#eq-exm-convolution}
+
+For $s = 0.6$ the interval is $\sb{0, 0.6}$, with length $0.6$.
+For $s = 1.5$ it is $\sb{0.5, 1}$, with length $0.5$.
+@fig-convolution shows both.
+
+:::{#fig-convolution}
+
+```{r}
+#| fig-alt: >-
+#|   Two panels, for s equal to 0.6 and 1.5. Each has a box of height 1 from 0
+#|   to 1 for the first function, and a dashed box of height 1 from s minus 1
+#|   to s for the second. The shaded overlap runs from 0 to 0.6 in the first
+#|   panel and from 0.5 to 1 in the second.
+#| fig-width: 6.5
+#| fig-height: 3
+
+totals <- c(0.6, 1.5)
+functions <- c("f(x)", "f(s - x)")
+
+boxes <-
+  tidyr::expand_grid(
+    s = totals,
+    Function = functions
+  ) |>
+  dplyr::mutate(
+    left = dplyr::if_else(
+      condition = Function == "f(x)",
+      true = 0,
+      false = s - 1
+    ),
+    right = left + 1,
+    Function = factor(
+      Function,
+      levels = functions
+    ),
+    panel = paste("s =", s)
+  )
+
+overlaps <-
+  boxes |>
+  dplyr::summarize(
+    left = max(left),
+    right = min(right),
+    .by = panel
+  )
+
+box_lines <- c(
+  "f(x)" = "solid",
+  "f(s - x)" = "dashed"
+)
+box_x_label <- "x"
+box_y_label <- "Value of the function"
+
+box_plot <-
+  ggplot2::ggplot() +
+  ggplot2::geom_rect(
+    data = overlaps,
+    mapping = ggplot2::aes(
+      xmin = left,
+      xmax = right,
+      ymin = 0,
+      ymax = 1
+    ),
+    fill = "#56B4E9",
+    alpha = 0.5
+  ) +
+  ggplot2::geom_rect(
+    data = boxes,
+    mapping = ggplot2::aes(
+      xmin = left,
+      xmax = right,
+      ymin = 0,
+      ymax = 1,
+      linetype = Function
+    ),
+    fill = NA,
+    color = "gray20"
+  ) +
+  ggplot2::scale_linetype_manual(values = box_lines) +
+  ggplot2::facet_wrap(facets = ggplot2::vars(panel)) +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::labs(
+    x = box_x_label,
+    y = box_y_label
+  )
+
+print(box_plot)
+```
+
+The product $f(x)\,f(s - x)$ is $1$ where the two boxes overlap (shaded).
+The length of the overlap is the value of $f * f$ at $s$.
+
+:::
+
+:::

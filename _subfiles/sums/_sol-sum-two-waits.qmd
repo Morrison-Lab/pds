@@ -1,0 +1,91 @@
+::: {#sol-sum-two-waits}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X and Y are the two waits, and x and y are their values. -->
+
+Let $X$ and $Y$ be the waits in hours.
+Each [density](#def-pdf) is $1$ between $0$ and $1$,
+so @thm-indpt-density gives the waits the [joint density](#def-joint-pdf) $1$ where both $x$ and $y$ are between $0$ and $1$,
+and $0$ elsewhere.
+The [probability](#def-probability) is therefore the area of the part where $x + y \le \tfrac{1}{2}$ too.
+@fig-sum-two-waits shows that this part is half of a small box with sides of length $\tfrac{1}{2}$:
+
+$$
+\ba
+\Prf{X + Y \le \tfrac{1}{2}}
+&= \tfrac{1}{2} \cd \tfrac{1}{2} \cd \tfrac{1}{2}
+&& \text{(half of the small box)} \\
+&= \tfrac{1}{8}
+&& \text{(multiply)}
+\ea
+$$ {#eq-sol-sum-two-waits}
+
+The probability is $\tfrac{1}{8}$.
+
+:::{#fig-sum-two-waits}
+
+```{r}
+#| fig-alt: >-
+#|   A box from 0 to 1 on both axes, with the first wait across and the second
+#|   wait up. A dashed box with sides of length one half sits in its lower left
+#|   corner. Its lower left half, below the line from (0, 0.5) to (0.5, 0), is
+#|   shaded.
+#| fig-width: 3.6
+#| fig-height: 3.6
+
+short_trips <-
+  tibble::tribble(
+    ~first_wait, ~second_wait,
+    0, 0,
+    0.5, 0,
+    0, 0.5
+  )
+
+boxes <-
+  tibble::tribble(
+    ~side, ~border,
+    1, "solid",
+    0.5, "dashed"
+  )
+
+first_label <- "First wait (hours)"
+second_label <- "Second wait (hours)"
+
+waits_plot <-
+  ggplot2::ggplot() +
+  ggplot2::geom_rect(
+    data = boxes,
+    mapping = ggplot2::aes(
+      xmin = 0,
+      xmax = side,
+      ymin = 0,
+      ymax = side,
+      linetype = border
+    ),
+    fill = NA,
+    color = "gray20"
+  ) +
+  ggplot2::geom_polygon(
+    data = short_trips,
+    mapping = ggplot2::aes(
+      x = first_wait,
+      y = second_wait
+    ),
+    fill = "#56B4E9",
+    alpha = 0.5
+  ) +
+  ggplot2::scale_linetype_identity() +
+  ggplot2::coord_equal() +
+  ggplot2::labs(
+    x = first_label,
+    y = second_label
+  )
+
+print(waits_plot)
+```
+
+Every trip falls in the large box.
+The shaded part holds the trips with a total wait of at most half an hour.
+
+:::
+
+:::
