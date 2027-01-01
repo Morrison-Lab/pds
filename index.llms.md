@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 05:13:23 (PST)
+Last modified: 2027-01-01 06:06:52 (PST)
 
 # Welcome
 
@@ -46,6 +46,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Concentration matrices of Gaussian vectors](gaussian-concentration.llms.md): the [concentration matrix](covariance-matrix.llms.md#def-precision-matrix) and [partial correlation](gaussian-concentration.llms.md#def-partial-correlation)
 - [Matrix Gaussian distribution](matrix-gaussian.llms.md): the [definition](matrix-gaussian.llms.md#def-matrix-gaussian) and [when its rows are independent](matrix-gaussian.llms.md#thm-matrix-gaussian-indpt-rows)
 - [Limit theorems](limit-theorems.llms.md): the Central Limit Theorem
+- [The Chernoff bound](chernoff-bound.llms.md): the [bound for a mean](chernoff-bound.llms.md#thm-chernoff-mean), and the [KL divergence as its rate](chernoff-bound.llms.md#thm-chernoff-kl) for a share of successes
 - [The delta method](delta-method.llms.md): the [limit in distribution](limit-theorems.llms.md#def-convergence-in-distribution) of a function of an estimate
 
 Most of this material should be review from an introductory probability or mathematical statistics course (e.g., UC Davis’s Epi 202). These notes began as the probability chapter of the Morrison Lab’s [*Regression Models for Epidemiology*](https://morrison-lab.github.io/rme/), which applies them to regression and survival models (see [Additional resources](#sec-additional-resources)).

@@ -176,6 +176,10 @@
      "title": "Limit theorems"
     },
     {
+     "page": "chernoff-bound",
+     "title": "The Chernoff bound"
+    },
+    {
      "page": "delta-method",
      "title": "The delta method"
     }
@@ -1202,6 +1206,56 @@
    "title": "The logistic map with parameter 4 keeps a beta distribution with shapes 1/2 and 1/2 <!-- check-avoided-words: allow -->",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "pds/chernoff-bound#thm-chernoff-bound",
+   "site": "pds",
+   "page": "chernoff-bound",
+   "div": "thm-chernoff-bound",
+   "kind": "thm",
+   "title": "The Chernoff bound: the probability of a large value is at most a multiple of the moment generating function",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/chernoff-bound#thm-chernoff-kl",
+   "site": "pds",
+   "page": "chernoff-bound",
+   "div": "thm-chernoff-kl",
+   "kind": "thm",
+   "title": "The Chernoff bound for a share of successes is an exponential of minus n times the KL divergence",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/chernoff-bound#thm-chernoff-kl-best",
+   "site": "pds",
+   "page": "chernoff-bound",
+   "div": "thm-chernoff-kl-best",
+   "kind": "thm",
+   "title": "No choice of t gives a Chernoff bound smaller than the bound with the KL divergence",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/chernoff-bound#thm-chernoff-kl-lower",
+   "site": "pds",
+   "page": "chernoff-bound",
+   "div": "thm-chernoff-kl-lower",
+   "kind": "thm",
+   "title": "The probability of a large share of successes is at least the Chernoff bound over n + 1",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/chernoff-bound#thm-chernoff-mean",
+   "site": "pds",
+   "page": "chernoff-bound",
+   "div": "thm-chernoff-mean",
+   "kind": "thm",
+   "title": "The Chernoff bound for a mean is a power whose exponent is the number of variables",
+   "external": false,
+   "position": 1
   },
   {
    "id": "pds/conditional-expectation#cor-cond-expectation-general-y",
@@ -5072,6 +5126,26 @@
   [
    "pds/chaos#thm-logistic-beta",
    "pds/chaos#def-logistic-map"
+  ],
+  [
+   "pds/chernoff-bound#thm-chernoff-kl",
+   "pds/chernoff-bound#thm-chernoff-mean"
+  ],
+  [
+   "pds/chernoff-bound#thm-chernoff-kl-best",
+   "pds/chernoff-bound#thm-chernoff-kl"
+  ],
+  [
+   "pds/chernoff-bound#thm-chernoff-kl-best",
+   "pds/chernoff-bound#thm-chernoff-mean"
+  ],
+  [
+   "pds/chernoff-bound#thm-chernoff-kl-lower",
+   "pds/chernoff-bound#thm-chernoff-kl"
+  ],
+  [
+   "pds/chernoff-bound#thm-chernoff-mean",
+   "pds/chernoff-bound#thm-chernoff-bound"
   ],
   [
    "pds/conditional-expectation#cor-cond-expectation-general-y",
