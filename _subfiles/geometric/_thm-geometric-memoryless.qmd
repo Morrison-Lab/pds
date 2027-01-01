@@ -3,9 +3,11 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X is the number of trials, and v and w are numbers of trials. -->
 
-Let $X$ have the [geometric distribution](#def-geometric-dist) with success [probability](#def-probability) $\prob$,
-and let $v$ and $w$ be [non-negative integers](@mcs:def-nonnegative-integers).
-Given that the first $v$ trials failed,
+Let $X$ have the [geometric distribution](#def-geometric-dist) with success [probability](#def-probability) $\prob$.
+The [distribution](#def-distribution) of $X$ is [memoryless](#def-memoryless).
+That is,
+[for all](@mcs:def-universal-quantifier) [non-negative integers](@mcs:def-nonnegative-integers) $v$ and $w$,
+given that the first $v$ trials failed,
 the [conditional probability](#def-conditional-prob) of waiting more than $w$ further trials
 is the probability of waiting more than $w$ trials from the start:
 

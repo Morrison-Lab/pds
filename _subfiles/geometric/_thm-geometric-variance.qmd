@@ -40,7 +40,8 @@ The other terms are multiples of the terms of $\E{X}$:
 
 $$
 \ba
-2 \cd \sumto{w}{\infty} w \cd \Prf{X > w}
+&2 \cd \sumto{w}{\infty} w \cd \Prf{X > w}
+\\
 &= 2 \cd \sumto{w}{\infty} w \cd \paren{1 - \prob}^w
 && \text{(wait longer than } w \text{)}
 \\

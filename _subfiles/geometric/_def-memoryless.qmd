@@ -1,0 +1,22 @@
+::: {#def-memoryless}
+#### Memoryless distribution of a number of trials
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is a number of trials, and v and w are numbers of trials. -->
+
+Let $X$ be a [random variable](#def-random-variable)
+whose values are [positive integers](@mcs:def-positive-integer),
+such as a number of trials,
+with $\Prf{X > v} > 0$ [for every](@mcs:def-universal-quantifier) $v \in \nonnegints$.
+The [distribution](#def-distribution) of $X$ is **memoryless**
+if,
+[for all](@mcs:def-universal-quantifier) $v, w \in \nonnegints$,
+the [conditional probability](#def-conditional-prob) that $X > v + w$,
+given that $X > v$,
+equals the [probability](#def-probability) $\Prf{X > w}$
+[@wikipedia_memorylessness; @wiktionary_memoryless]:
+
+$$
+\condPr{X > v + w}{X > v} = \Prf{X > w} \quad \text{for all } v, w \in \nonnegints
+$$ {#eq-def-memoryless}
+
+:::

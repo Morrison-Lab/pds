@@ -1,0 +1,46 @@
+::: {#sol-all-faces}
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T with an index is a number of rolls, k counts the new faces, and t is the number of a roll. -->
+
+No face has shown before roll $1$,
+so that roll always shows a new face.
+For $k = 2, \ldots, 6$,
+let $T_k$ be the number of rolls from just after new face number $k - 1$
+up to and including new face number $k$.
+Then the number of rolls until every face has shown is $1 + \sum_{k = 2}^{6} T_k$.
+
+Suppose that new face number $k - 1$ shows on roll $t$,
+and fix which faces have shown by then.
+The other $7 - k$ faces are still missing.
+Each later roll shows a missing face with [probability](#def-probability) $\frac{7 - k}{6}$.
+The later rolls are [independent](#def-indpt) of each other and of the first $t$ rolls.
+Count roll $t + 1$ as the first trial,
+and count a missing face as a success.
+@thm-geometric-first-success then shows that,
+given the first $t$ rolls,
+$T_k$ has the [geometric distribution](#def-geometric-dist) with success probability $\frac{7 - k}{6}$.
+This success probability is the same [for all](@mcs:def-universal-quantifier) $t$,
+whatever the first $t$ rolls show,
+so $T_k$ also has this geometric distribution when nothing is given.
+
+The [expected](#def-expectation) number of rolls is:
+
+$$
+\ba
+\E{1 + \sum_{k = 2}^{6} T_k}
+&= 1 + \sum_{k = 2}^{6} \E{T_k}
+&& \text{(linearity)} \\
+&= 1 + \sum_{k = 2}^{6} \frac{6}{7 - k}
+&& \text{(@thm-geometric-mean)} \\
+&= 1 + \frac{6}{5} + \frac{6}{4} + 2 + 3 + 6
+&& \text{(write out the terms)} \\
+&= 14.7
+&& \text{(add)}
+\ea
+$$ {#eq-sol-all-faces}
+
+The first equality uses the [linearity of expectation](#thm-linearity-expectation).
+
+The last new face alone takes six rolls on average.
+
+:::
