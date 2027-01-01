@@ -229,35 +229,15 @@ cookieconsent.run({
 <script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
 <script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-cor.callout {
-  border-left-color: #00838F;
+div.callout-solution.callout {
+  border-left-color: #4E342E;
 }
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
 }
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-lem.callout {
   border-left-color: #1565C0;
@@ -269,16 +249,6 @@ div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-fig.callout {
   border-left-color: #757575;
 }
@@ -289,15 +259,15 @@ div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
 }
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
 }
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-def.callout {
   border-left-color: #1B5E20;
@@ -309,15 +279,15 @@ div.callout-def .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-remark.callout {
-  border-left-color: #AD1457;
+div.callout-prp.callout {
+  border-left-color: #827717;
 }
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
 }
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
@@ -328,6 +298,26 @@ div.callout-exm.callout-style-default .callout-header {
 div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-videos.callout {
   border-left-color: #283593;
@@ -343,16 +333,6 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   content: '\f144' !important;
   background-image: none;
 }
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-tbl.callout {
   border-left-color: #757575;
 }
@@ -362,6 +342,26 @@ div.callout-tbl.callout-style-default .callout-header {
 div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1088,30 +1088,6 @@ window.Quarto = {
         <strong>📋 Other Formats:</strong> <a href="cumulative-distributions-tracked-changes.docx" download>📝 MS Word (tracked changes)</a> | <a href="cumulative-distributions-slides.html">🎞️ Slides</a>
     </p>
 </div>
-
-<!-- gha-preview-page-banner:start -->
-<style class="preview-changes-style">
-.preview-page-changes-banner { background: #f8f9fa !important; border-left: 4px solid #0d6efd; padding: 10px 15px; margin: 15px 0; border-radius: 4px; }
-mark[class^="preview-"] { padding: 1px 2px; border-radius: 2px; }
-mark.preview-text-changed { background-color: #fff3cd !important; }
-mark.preview-text-added { background-color: #d1e7dd !important; }
-mark.preview-element-added { background-color: #cff4fc !important; }
-.preview-page-changes-banner, .preview-page-changes-banner p, .preview-page-changes-banner strong,
-mark[class^="preview-"], mark[class^="preview-"] * { color: #212529 !important; }
-mark[class^="preview-"] a, mark[class^="preview-"] a *, a mark[class^="preview-"] { color: #0a4275 !important; }
-mark[class^="preview-"] code { background-color: transparent !important; }
-</style>
-<div class="preview-page-changes-banner">
-    <p style="margin: 0;">
-        <strong>📝 Preview Changes:</strong> This page has been modified in this pull request (~10% of content changed).
-        <br>
-        <strong>🎨 Highlighting Legend:</strong> 
-        <mark class="preview-text-changed">Modified text (yellow)</mark> shows changed words/phrases, 
-        <mark class="preview-text-added">added text (green)</mark> shows new content, and 
-        <mark class="preview-element-added">new sections (blue)</mark> highlight entirely new paragraphs.
-    </p>
-</div>
-<!-- gha-preview-page-banner:end -->
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./notation.html">Foundations</a></li><li class="breadcrumb-item"><a href="./cumulative-distributions.html">Cumulative distributions and quantiles</a></li></ol></nav><div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Cumulative distributions and quantiles</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
@@ -1124,7 +1100,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-31 22:05:02 (PST)</p>
+      <p class="date">Last modified: 2026-12-31 22:30:03 (PST)</p>
     </div>
   </div>
   
@@ -1765,8 +1741,8 @@ Figure&nbsp;2: A <a href="random-variables.html#def-pmf">probability mass functi
 <div id="thm-density-vs-CDF" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (A density integrates to the CDF)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X is any continuous random variable, and a, t and x are real numbers -->
-<p>If <span class="math inline">\(X\)</span> is a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="random-variables.html#def-pdf">density</a> <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}\)</mark></span> and <a href="#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}\)</span>, then <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <span class="math inline">\(t\)</span>, the value <span class="math inline">\({\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> of <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}\)</mark></span> from <span class="math inline">\(-\infty\)</span> to <span class="math inline">\(t\)</span>:</p>
-<p><span id="eq-density-vs-cdf"><span class="math display"><mark class="preview-text-changed">\[{\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \int_{-\infty}^{t} \mathbb{f}(x)\,dx \tag{2}\]</mark></span></span></p>
+<p>If <span class="math inline">\(X\)</span> is a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> and <a href="#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}\)</span>, then <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <span class="math inline">\(t\)</span>, the value <span class="math inline">\({\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> of <span class="math inline">\(\mathbb{f}\)</span> from <span class="math inline">\(-\infty\)</span> to <span class="math inline">\(t\)</span>:</p>
+<p><span id="eq-density-vs-cdf"><span class="math display">\[{\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \int_{-\infty}^{t} \mathbb{f}(x)\,dx \tag{2}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1784,8 +1760,8 @@ Figure&nbsp;2: A <a href="random-variables.html#def-pmf">probability mass functi
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><mark class="preview-element-added"><span class="proof-title"><em>Proof</em>. </span>For any <span class="math inline">\(a &lt; t\)</span>, <span class="math inline">\({\mathopen{}\left\{X \le t\right\}\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets" class="cross-site-xref">disjoint</a> <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> of <span class="math inline">\({\mathopen{}\left\{X \le a\right\}\mathclose{}}\)</span> and <span class="math inline">\({\mathopen{}\left\{X \in (a, t]\right\}\mathclose{}}\)</span>. Also, <span class="math inline">\(\Pr(X = a) = 0\)</span> because <span class="math inline">\(X\)</span> is <a href="random-variables.html#def-continuous-rv">continuous</a>. Adding the <a href="probability-basics.html#def-probability">probabilities</a> of the two <a href="probability-basics.html#def-event">events</a> gives:</mark></p>
-<p><span id="eq-prf-density-vs-cdf"><span class="math display"><mark class="preview-text-changed">\[
+<p><span class="proof-title"><em>Proof</em>. </span>For any <span class="math inline">\(a &lt; t\)</span>, <span class="math inline">\({\mathopen{}\left\{X \le t\right\}\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets" class="cross-site-xref">disjoint</a> <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> of <span class="math inline">\({\mathopen{}\left\{X \le a\right\}\mathclose{}}\)</span> and <span class="math inline">\({\mathopen{}\left\{X \in (a, t]\right\}\mathclose{}}\)</span>. Also, <span class="math inline">\(\Pr(X = a) = 0\)</span> because <span class="math inline">\(X\)</span> is <a href="random-variables.html#def-continuous-rv">continuous</a>. Adding the <a href="probability-basics.html#def-probability">probabilities</a> of the two <a href="probability-basics.html#def-event">events</a> gives:</p>
+<p><span id="eq-prf-density-vs-cdf"><span class="math display">\[
 \begin{aligned}
 {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}
 &amp;= \Pr(X \le a) + {\Pr\mathopen{}\left(X \in (a, t]\right)\mathclose{}}
@@ -1795,8 +1771,8 @@ Figure&nbsp;2: A <a href="random-variables.html#def-pmf">probability mass functi
 &amp;= {\mathbb{F}\mathopen{}\left(a\right)\mathclose{}} + \int_a^t \mathbb{f}(x)\,dx
 &amp;&amp; \text{(definition of the density)}
 \end{aligned}
-\tag{3}\]</mark></span></span></p>
-<p><mark class="preview-element-added"><a href="#thm-cdf-properties">The limit of a CDF at <span class="math inline">\(-\infty\)</span> is 0</a>, so <span class="math inline">\({\mathbb{F}\mathopen{}\left(a\right)\mathclose{}} \to 0\)</span> as <span class="math inline">\(a \to -\infty\)</span>. The value <span class="math inline">\({\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}\)</span> does not depend on <span class="math inline">\(a\)</span>, so this <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> gives <a href="#eq-density-vs-cdf" class="quarto-xref">Equation&nbsp;2</a>.</mark></p>
+\tag{3}\]</span></span></p>
+<p><a href="#thm-cdf-properties">The limit of a CDF at <span class="math inline">\(-\infty\)</span> is 0</a>, so <span class="math inline">\({\mathbb{F}\mathopen{}\left(a\right)\mathclose{}} \to 0\)</span> as <span class="math inline">\(a \to -\infty\)</span>. The value <span class="math inline">\({\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}\)</span> does not depend on <span class="math inline">\(a\)</span>, so this <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> gives <a href="#eq-density-vs-cdf" class="quarto-xref">Equation&nbsp;2</a>.</p>
 </div>
 </div>
 </div>
@@ -1816,8 +1792,8 @@ Figure&nbsp;2: A <a href="random-variables.html#def-pmf">probability mass functi
 <div id="thm-cdf-derivative-is-density" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (The derivative of the CDF is the density where the density is continuous)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X is any continuous random variable, and t and x are real numbers -->
-<p><mark class="preview-element-added">If <span class="math inline">\(X\)</span> is a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> and <a href="#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}\)</span>, then the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of <span class="math inline">\(\mathbb{F}\)</span> equals <span class="math inline">\(\mathbb{f}\)</span> at every <span class="math inline">\(t\)</span> where <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>:</mark></p>
-<p><span id="eq-cdf-derivative-is-density"><span class="math display"><mark class="preview-text-changed">\[\frac{\partial}{\partial t} {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \mathbb{f}(t) \tag{4}\]</mark></span></span></p>
+<p>If <span class="math inline">\(X\)</span> is a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> and <a href="#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}\)</span>, then the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of <span class="math inline">\(\mathbb{F}\)</span> equals <span class="math inline">\(\mathbb{f}\)</span> at every <span class="math inline">\(t\)</span> where <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>:</p>
+<p><span id="eq-cdf-derivative-is-density"><span class="math display">\[\frac{\partial}{\partial t} {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \mathbb{f}(t) \tag{4}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1835,8 +1811,8 @@ Figure&nbsp;2: A <a href="random-variables.html#def-pmf">probability mass functi
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em><mark class="preview-text-changed">Proof</mark></em><mark class="preview-text-changed">.</mark> </span><mark class="preview-text-changed">At</mark> <mark class="preview-text-changed">every</mark> <span class="math inline"><mark class="preview-text-changed">\(t\)</mark></span> where <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}\)</mark></span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref"><mark class="preview-text-changed">continuous</mark></a><mark class="preview-text-changed">:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-prf-cdf-derivative-is-density"><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>At every <span class="math inline">\(t\)</span> where <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>:</p>
+<p><span id="eq-prf-cdf-derivative-is-density"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial t} {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}
 &amp;= \frac{\partial}{\partial t} \int_{-\infty}^{t} \mathbb{f}(x)\,dx
@@ -1844,8 +1820,8 @@ Figure&nbsp;2: A <a href="random-variables.html#def-pmf">probability mass functi
 &amp;= \mathbb{f}(t)
 &amp;&amp; \text{(fundamental theorem of calculus)}
 \end{aligned}
-\tag{5}\]</span></span></mark></p>
-<p>The <mark class="preview-text-changed">first</mark> equality is <a href="#thm-density-vs-CDF" class="quarto-xref"><mark class="preview-text-changed">Theorem&nbsp;3</mark></a><mark class="preview-text-changed">.</mark></p>
+\tag{5}\]</span></span></p>
+<p>The first equality is <a href="#thm-density-vs-CDF" class="quarto-xref">Theorem&nbsp;3</a>.</p>
 </div>
 </div>
 </div>
@@ -1863,10 +1839,10 @@ Figure&nbsp;2: A <a href="random-variables.html#def-pmf">probability mass functi
 <div id="callout-17" class="callout-17-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="cor-cdf-derivative-density-ae" class="theorem corollary">
-<p><mark class="preview-element-added"><span class="theorem-title"><strong>Corollary 1 (A CDF has its density as derivative at all but finitely many points)</strong></span> <span class="callouty-title-only"></span></mark></p>
+<p><span class="theorem-title"><strong>Corollary 1 (A CDF has its density as derivative at all but finitely many points)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X is any continuous random variable, and t is a real number -->
-<p><mark class="preview-element-added">If <span class="math inline">\(X\)</span> is a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}\)</span> and a <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> that is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> all but <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">inputs</a>, then <span class="math inline">\(\mathbb{F}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable" class="cross-site-xref">differentiable at</a> all but finitely many inputs, and its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> there is <span class="math inline">\(\mathbb{f}\)</span>:</mark></p>
-<p><span id="eq-cdf-derivative-density-ae"><span class="math display"><mark class="preview-text-changed">\[\frac{\partial}{\partial t} {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \mathbb{f}(t) \tag{6}\]</mark></span></span></p>
+<p>If <span class="math inline">\(X\)</span> is a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}\)</span> and a <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> that is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> all but <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">inputs</a>, then <span class="math inline">\(\mathbb{F}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable" class="cross-site-xref">differentiable at</a> all but finitely many inputs, and its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> there is <span class="math inline">\(\mathbb{f}\)</span>:</p>
+<p><span id="eq-cdf-derivative-density-ae"><span class="math display">\[\frac{\partial}{\partial t} {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \mathbb{f}(t) \tag{6}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1884,7 +1860,7 @@ Figure&nbsp;2: A <a href="random-variables.html#def-pmf">probability mass functi
 <div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>At every <span class="math inline">\(t\)</span> where <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}\)</mark></span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>, <a href="#thm-cdf-derivative-is-density"><mark class="preview-text-changed">the</mark> <mark class="preview-text-changed">derivative</mark> <mark class="preview-text-changed">of</mark> <mark class="preview-text-changed">the</mark> <mark class="preview-text-changed">CDF</mark> <mark class="preview-text-changed">is</mark> <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}(t)\)</mark></span></a><mark class="preview-text-changed">.</mark> <mark class="preview-text-changed">By</mark> <mark class="preview-text-changed">assumption, these </mark><span class="math inline"><mark class="preview-text-changed">\(t\)</mark></span> are all but <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref"><mark class="preview-text-changed">inputs</mark></a><mark class="preview-text-changed">.</mark></p>
+<p><span class="proof-title"><em>Proof</em>. </span>At every <span class="math inline">\(t\)</span> where <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>, <a href="#thm-cdf-derivative-is-density">the derivative of the CDF is <span class="math inline">\(\mathbb{f}(t)\)</span></a>. By assumption, these <span class="math inline">\(t\)</span> are all but <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">inputs</a>.</p>
 </div>
 </div>
 </div>
@@ -1922,8 +1898,8 @@ Figure&nbsp;2: A <a href="random-variables.html#def-pmf">probability mass functi
 <div id="exm-density-vs-CDF" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (CDF and density of a uniform random variable)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X is a uniform random variable, and t and x are real numbers -->
-<p>For <span class="math inline">\(X \sim \text{Uniform}(0, 1)\)</span> with the <a href="random-variables.html#def-pdf">density</a> <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}\)</mark></span> of <a href="random-variables.html#def-uniform">Definition: Uniform distribution on an interval</a>, and <span class="math inline"><mark class="preview-text-changed">\(t \in \mathopen{}\left[0, 1\right]\mathclose{}\)</mark></span><mark class="preview-text-changed">:</mark></p>
-<p><span id="eq-exm-density-vs-cdf"><span class="math display"><mark class="preview-text-changed">\[
+<p>For <span class="math inline">\(X \sim \text{Uniform}(0, 1)\)</span> with the <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> of <a href="random-variables.html#def-uniform">Definition: Uniform distribution on an interval</a>, and <span class="math inline">\(t \in \mathopen{}\left[0, 1\right]\mathclose{}\)</span>:</p>
+<p><span id="eq-exm-density-vs-cdf"><span class="math display">\[
 \begin{aligned}
 {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}
 &amp;= \int_{-\infty}^{t} \mathbb{f}(x)\,dx
@@ -1933,16 +1909,16 @@ Figure&nbsp;2: A <a href="random-variables.html#def-pmf">probability mass functi
 &amp;= t
 &amp;&amp; \text{(integrate)}
 \end{aligned}
-\tag{7}\]</mark></span></span></p>
-<p><mark class="preview-element-added">For <span class="math inline">\(t \in (0, 1)\)</span>, where <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>:</mark></p>
-<p><span id="eq-exm-density-vs-cdf-derivative"><span class="math display"><mark class="preview-text-changed">\[
+\tag{7}\]</span></span></p>
+<p>For <span class="math inline">\(t \in (0, 1)\)</span>, where <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>:</p>
+<p><span id="eq-exm-density-vs-cdf-derivative"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial t} {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} &amp;= 1 \\
 &amp;= \mathbb{f}(t)
 \end{aligned}
-\tag{8}\]</mark></span></span></p>
-<p>At <span class="math inline">\(t = 1\)</span>, <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}\)</mark></span> jumps from 1 to <mark class="preview-text-changed">0.</mark> <mark class="preview-text-changed">There</mark> <span class="math inline">\(\mathbb{F}\)</span> has no <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a>: its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> is 1 on the left and 0 on the right.</p>
-<p><mark class="preview-element-added"><a href="#fig-exm-density-vs-cdf" class="quarto-xref">Figure&nbsp;3</a> shows both <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a>.</mark></p>
+\tag{8}\]</span></span></p>
+<p>At <span class="math inline">\(t = 1\)</span>, <span class="math inline">\(\mathbb{f}\)</span> jumps from 1 to 0. There <span class="math inline">\(\mathbb{F}\)</span> has no <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a>: its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> is 1 on the left and 0 on the right.</p>
+<p><a href="#fig-exm-density-vs-cdf" class="quarto-xref">Figure&nbsp;3</a> shows both <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a>.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">uniform_pieces</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
 <span>  <span class="op">~</span><span class="va">curve</span>, <span class="op">~</span><span class="va">from</span>, <span class="op">~</span><span class="va">to</span>, <span class="op">~</span><span class="va">start</span>, <span class="op">~</span><span class="va">end</span>,</span>
@@ -2059,7 +2035,7 @@ Figure&nbsp;3: The density (left) and the CDF (right) of a Uniform(0, 1) random 
 \]</span></span></p>
 <p>The last equality applies the fundamental <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem" class="cross-site-xref">theorem</a> of calculus on each piece of <span class="math inline">\([a, b]\)</span> between exceptional points, where <span class="math inline">\(\mathbb{F}'\)</span> is continuous, and joins the pieces using the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuity</a> of <span class="math inline">\(\mathbb{F}\)</span> at the exceptional points. Finally, <span class="math inline">\(\mathbb{F}' \ge 0\)</span> wherever it is defined, because <a href="#thm-cdf-properties">every CDF is non-decreasing</a>.</p>
 <p>In detail, let <span class="math inline">\(a = t_0 &lt; t_1 &lt; \cdots &lt; t_m = b\)</span> be <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and the exceptional points between them. The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(\mathbb{F}'\)</span> can have no <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound" class="cross-site-xref">upper bound</a> next to an exceptional point, as for <span class="math inline">\({\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \sqrt{t}\)</span> on <span class="math inline">\([0, 1]\)</span>, whose derivative <span class="math inline">\(1 / (2 \sqrt{t})\)</span> has no upper bound near <span class="math inline">\(0\)</span>. So the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2" class="cross-site-xref">fundamental theorem of calculus</a> is applied on a slightly smaller piece <span class="math inline">\([t_{j - 1} + \Delta, t_j - \Delta]\)</span>, where <span class="math inline">\(\mathbb{F}'\)</span> is continuous, for <span class="math inline">\(\Delta\in (0, (t_j - t_{j - 1}) / 2)\)</span>:</p>
-<p><span id="eq-cdf-derivative-density-piece"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-cdf-derivative-density-piece"><span class="math display">\[
 \begin{aligned}
 {\mathbb{F}\mathopen{}\left(t_j\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(t_{j - 1}\right)\mathclose{}}
 &amp;= \lim_{\Delta\downarrow 0} \mathopen{}\left[{\mathbb{F}\mathopen{}\left(t_j - \Delta\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(t_{j - 1} + \Delta\right)\mathclose{}}\right]\mathclose{}
@@ -2069,10 +2045,10 @@ Figure&nbsp;3: The density (left) and the CDF (right) of a Uniform(0, 1) random 
 &amp;= \int_{t_{j - 1}}^{t_j} \mathbb{F}'(x)\,dx
 &amp;&amp; \text{(monotone convergence, since } \mathbb{F}' \ge 0 \text{)}
 \end{aligned}
-\tag{9}\]</mark></span></span></p>
+\tag{9}\]</span></span></p>
 <p>The integral on a piece is finite, <!-- check-term-links: allow: finite here describes a number, not a set, and pds defines no finite number --> because it equals <span class="math inline">\({\mathbb{F}\mathopen{}\left(t_j\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(t_{j - 1}\right)\mathclose{}}\)</span>.</p>
 <p>Summing over the pieces gives the last step:</p>
-<p><span id="eq-cdf-derivative-density-sum"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-cdf-derivative-density-sum"><span class="math display">\[
 \begin{aligned}
 {\mathbb{F}\mathopen{}\left(b\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(a\right)\mathclose{}}
 &amp;= \sum_{j=1}^{m} \mathopen{}\left[{\mathbb{F}\mathopen{}\left(t_j\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(t_{j - 1}\right)\mathclose{}}\right]\mathclose{}
@@ -2082,7 +2058,7 @@ Figure&nbsp;3: The density (left) and the CDF (right) of a Uniform(0, 1) random 
 &amp;= \int_a^b \mathbb{F}'(x)\,dx
 &amp;&amp; \text{(additivity of the integral over adjacent intervals)}
 \end{aligned}
-\tag{10}\]</mark></span></span></p>
+\tag{10}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2100,25 +2076,25 @@ Figure&nbsp;3: The density (left) and the CDF (right) of a Uniform(0, 1) random 
 <div id="callout-23" class="callout-23-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-cdf-derivative-density" class="theorem example">
-<p><span class="theorem-title"><strong>Example <mark class="preview-text-changed">5</mark> <mark class="preview-text-changed">(A</mark> density <mark class="preview-text-changed">from</mark> a <mark class="preview-text-changed">CDF</mark> <mark class="preview-text-added">with a corner)</mark></strong></span><mark class="preview-text-added"> </mark><span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 5 (A density from a CDF with a corner)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X is a general random variable, and t is a real number -->
-<p><mark class="preview-element-added">Let <span class="math inline">\(X\)</span> have this <a href="#def-cdf">CDF</a>:</mark></p>
-<p><span id="eq-exm-cdf-corner"><span class="math display"><mark class="preview-text-changed">\[
+<p>Let <span class="math inline">\(X\)</span> have this <a href="#def-cdf">CDF</a>:</p>
+<p><span id="eq-exm-cdf-corner"><span class="math display">\[
 {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \begin{cases}
 0, &amp; t &lt; 0 \\
 t^2, &amp; t \in \mathopen{}\left[0, 1\right]\mathclose{} \\
 1, &amp; t &gt; 1
 \end{cases}
-\tag{11}\]</mark></span></span></p>
-<p><mark class="preview-element-added">The CDF <span class="math inline">\(\mathbb{F}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a> everywhere, and has a continuous <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> everywhere except at <span class="math inline">\(t = 1\)</span>. There its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> drops from 2 to 0. So <span class="math inline">\(X\)</span> is continuous, and <a href="#thm-cdf-derivative-density">the derivative of <span class="math inline">\(\mathbb{F}\)</span> is a density</a> of <span class="math inline">\(X\)</span>:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-exm-cdf-corner-density"><span class="math display">\[
+\tag{11}\]</span></span></p>
+<p>The CDF <span class="math inline">\(\mathbb{F}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a> everywhere, and has a continuous <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> everywhere except at <span class="math inline">\(t = 1\)</span>. There its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> drops from 2 to 0. So <span class="math inline">\(X\)</span> is continuous, and <a href="#thm-cdf-derivative-density">the derivative of <span class="math inline">\(\mathbb{F}\)</span> is a density</a> of <span class="math inline">\(X\)</span>:</p>
+<p><span id="eq-exm-cdf-corner-density"><span class="math display">\[
 \mathbb{f}(t) = \begin{cases}
 2t, &amp; t \in [0, 1) \\
 0, &amp; \text{otherwise}
 \end{cases}
-\tag{12}\]</span></span></mark></p>
-<p><mark class="preview-element-added">As a check, <span class="math inline">\(\int_0^1 2t\,dt = 1\)</span>.</mark></p>
-<p><mark class="preview-element-added"><a href="#fig-exm-cdf-corner" class="quarto-xref">Figure&nbsp;4</a> shows both <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a>.</mark></p>
+\tag{12}\]</span></span></p>
+<p>As a check, <span class="math inline">\(\int_0^1 2t\,dt = 1\)</span>.</p>
+<p><a href="#fig-exm-cdf-corner" class="quarto-xref">Figure&nbsp;4</a> shows both <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a>.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">curve_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"CDF"</span>, <span class="st">"Density"</span><span class="op">)</span></span>
 <span></span>
@@ -2203,8 +2179,8 @@ Figure&nbsp;4: The CDF with a corner at 1 (left) and its derivative, a density (
 <div id="thm-density-limit" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (A density as a limit of interval probabilities)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X is a general random variable and x one of its values -->
-<p>If <span class="math inline">\(X\)</span> is a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="random-variables.html#def-pdf">density</a> <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}\)</mark></span><mark class="preview-text-changed">,</mark> and <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}\)</mark></span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> <span class="math inline">\(x\)</span>, then <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}(x)\)</mark></span> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> of the <a href="probability-basics.html#def-probability">probability</a><mark class="preview-text-added"> </mark><span class="math inline"><mark class="preview-text-added">\({\Pr\mathopen{}\left(X \in [x, x + \Delta)\right)\mathclose{}}\)</mark></span> that <span class="math inline">\(X\)</span> falls in an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> starting at <span class="math inline">\(x\)</span>, divided by the width of that interval, as that width shrinks to 0:</p>
-<p><span id="eq-density-limit"><span class="math display"><mark class="preview-text-changed">\[\mathbb{f}(x) = \lim_{\Delta\downarrow 0} \frac{{\Pr\mathopen{}\left(X \in [x, x + \Delta)\right)\mathclose{}}}{\Delta} \tag{13}\]</mark></span></span></p>
+<p>If <span class="math inline">\(X\)</span> is a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span>, and <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> <span class="math inline">\(x\)</span>, then <span class="math inline">\(\mathbb{f}(x)\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> of the <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\({\Pr\mathopen{}\left(X \in [x, x + \Delta)\right)\mathclose{}}\)</span> that <span class="math inline">\(X\)</span> falls in an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> starting at <span class="math inline">\(x\)</span>, divided by the width of that interval, as that width shrinks to 0:</p>
+<p><span id="eq-density-limit"><span class="math display">\[\mathbb{f}(x) = \lim_{\Delta\downarrow 0} \frac{{\Pr\mathopen{}\left(X \in [x, x + \Delta)\right)\mathclose{}}}{\Delta} \tag{13}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2223,7 +2199,7 @@ Figure&nbsp;4: The CDF with a corner at 1 (left) and its derivative, a density (
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\(\Delta&gt; 0\)</span>:</p>
-<p><span id="eq-prf-density-limit"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-prf-density-limit"><span class="math display">\[
 \begin{aligned}
 \frac{{\Pr\mathopen{}\left(X \in [x, x + \Delta)\right)\mathclose{}}}{\Delta}
 &amp;= \frac{{\Pr\mathopen{}\left(X \in (x, x + \Delta]\right)\mathclose{}}}{\Delta}
@@ -2231,8 +2207,8 @@ Figure&nbsp;4: The CDF with a corner at 1 (left) and its derivative, a density (
 &amp;= \frac{{\mathbb{F}\mathopen{}\left(x + \Delta\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(x\right)\mathclose{}}}{\Delta}
 &amp;&amp; \text{(additivity; } \mathbb{F}\text{ is the CDF)}
 \end{aligned}
-\tag{14}\]</mark></span></span></p>
-<p><mark class="preview-text-changed">Because</mark> <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}\)</mark></span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref"><mark class="preview-text-changed">continuous at</mark></a><mark class="preview-text-changed"> </mark><span class="math inline"><mark class="preview-text-changed">\(x\)</mark></span><mark class="preview-text-changed">, </mark><a href="#thm-cdf-derivative-is-density"><mark class="preview-text-changed">the derivative of </mark><span class="math inline"><mark class="preview-text-changed">\(\mathbb{F}\)</mark></span> at <span class="math inline">\(x\)</span> <mark class="preview-text-changed">is</mark> <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}(x)\)</mark></span></a><mark class="preview-text-changed">.</mark> <mark class="preview-text-changed">So</mark> this <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient" class="cross-site-xref">difference quotient</a> <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">tends to</a> <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}(x)\)</mark></span> as <span class="math inline">\(\Delta\downarrow 0\)</span>.</p>
+\tag{14}\]</span></span></p>
+<p>Because <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> <span class="math inline">\(x\)</span>, <a href="#thm-cdf-derivative-is-density">the derivative of <span class="math inline">\(\mathbb{F}\)</span> at <span class="math inline">\(x\)</span> is <span class="math inline">\(\mathbb{f}(x)\)</span></a>. So this <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient" class="cross-site-xref">difference quotient</a> <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">tends to</a> <span class="math inline">\(\mathbb{f}(x)\)</span> as <span class="math inline">\(\Delta\downarrow 0\)</span>.</p>
 </div>
 </div>
 </div>
@@ -2250,9 +2226,9 @@ Figure&nbsp;4: The CDF with a corner at 1 (left) and its derivative, a density (
 <div id="callout-26" class="callout-26-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="proof remark">
-<p><mark class="preview-element-added"><span class="proof-title"><em>Remark</em>. </span><span class="callouty-title-only"></span></mark></p>
+<p><span class="proof-title"><em>Remark</em>. </span><span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X is a general random variable and x one of its values -->
-<p><mark class="preview-element-added">For small <span class="math inline">\(\Delta&gt; 0\)</span>, <span class="math inline">\(\mathbb{f}(x) \cdot\Delta\approx {\Pr\mathopen{}\left(X \in [x, x + \Delta)\right)\mathclose{}}\)</span>. The <a href="random-variables.html#def-pdf">density</a> of <span class="math inline">\(X\)</span> <a href="random-variables.html#thm-density-not-unique">is not unique</a>. However, this <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> pins down the value of a density at every <span class="math inline">\(x\)</span> where that density is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>.</mark></p>
+<p>For small <span class="math inline">\(\Delta&gt; 0\)</span>, <span class="math inline">\(\mathbb{f}(x) \cdot\Delta\approx {\Pr\mathopen{}\left(X \in [x, x + \Delta)\right)\mathclose{}}\)</span>. The <a href="random-variables.html#def-pdf">density</a> of <span class="math inline">\(X\)</span> <a href="random-variables.html#thm-density-not-unique">is not unique</a>. However, this <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> pins down the value of a density at every <span class="math inline">\(x\)</span> where that density is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>.</p>
 <p>See also <span class="citation" data-cites="me4">Rothman et al. <a href="#ref-me4" role="doc-biblioref">[4]</a></span> (Chapter 22, p.&nbsp;535).</p>
 </div>
 </div>
@@ -2271,18 +2247,18 @@ Figure&nbsp;4: The CDF with a corner at 1 (left) and its derivative, a density (
 <div id="callout-27" class="callout-27-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-density-limit" class="theorem example">
-<p><span class="theorem-title"><strong>Example <mark class="preview-text-changed">6</mark> (The <mark class="preview-text-added">uniform </mark>density <mark class="preview-text-changed">as</mark> a <mark class="preview-text-changed">limit)</mark></strong></span> <span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 6 (The uniform density as a limit)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X is any uniform random variable, and x is a point where its density is computed -->
 <!-- no-figure: one limit is computed by hand; there is no data or curve to plot -->
-<p>For <span class="math inline">\(X \sim \text{Uniform}(0, 1)\)</span> and <span class="math inline">\(x \in [0, 1)\)</span>, <span class="math inline"><mark class="preview-text-changed">\({\Pr\mathopen{}\left(X \in [x, x + \Delta)\right)\mathclose{}} = \Delta\)</mark></span> once <span class="math inline"><mark class="preview-text-changed">\(\Delta\le 1 - x\)</mark></span><mark class="preview-text-changed">.</mark> <mark class="preview-text-changed">So:</mark></p>
-<p><span id="eq-exm-density-limit"><span class="math display"><mark class="preview-text-changed">\[
+<p>For <span class="math inline">\(X \sim \text{Uniform}(0, 1)\)</span> and <span class="math inline">\(x \in [0, 1)\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(X \in [x, x + \Delta)\right)\mathclose{}} = \Delta\)</span> once <span class="math inline">\(\Delta\le 1 - x\)</span>. So:</p>
+<p><span id="eq-exm-density-limit"><span class="math display">\[
 \begin{aligned}
 \mathbb{f}(x)
 &amp;= \lim_{\Delta\downarrow 0} \frac{\Delta}{\Delta} \\
 &amp;= 1
 \end{aligned}
-\tag{15}\]</mark></span></span></p>
-<p>For <span class="math inline">\(x &lt; 0\)</span> or <span class="math inline">\(x &gt; 1\)</span>, the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> eventually misses <span class="math inline"><mark class="preview-text-changed">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</mark></span><mark class="preview-text-changed">,</mark> so the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> is <span class="math inline">\(0\)</span>. Both agree with the <a href="random-variables.html#def-pdf">density</a> of <a href="random-variables.html#def-uniform">Definition: Uniform distribution on an interval</a>.</p>
+\tag{15}\]</span></span></p>
+<p>For <span class="math inline">\(x &lt; 0\)</span> or <span class="math inline">\(x &gt; 1\)</span>, the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> eventually misses <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>, so the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> is <span class="math inline">\(0\)</span>. Both agree with the <a href="random-variables.html#def-pdf">density</a> of <a href="random-variables.html#def-uniform">Definition: Uniform distribution on an interval</a>.</p>
 </div>
 </div>
 </div>
@@ -2339,11 +2315,11 @@ Figure&nbsp;4: The CDF with a corner at 1 (left) and its derivative, a density (
 <div id="callout-30" class="callout-30-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-density-limit-jump" class="theorem example">
-<p><mark class="preview-element-added"><span class="theorem-title"><strong>Example 7 (The density limit at a jump)</strong></span> <span class="callouty-title-only"></span></mark></p>
+<p><span class="theorem-title"><strong>Example 7 (The density limit at a jump)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X is a uniform random variable and x one of its values -->
 <!-- no-figure: the example computes one limit, which is a single number -->
-<p>At <mark class="preview-text-changed">an</mark> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref"><mark class="preview-text-changed">input</mark></a><mark class="preview-text-changed"> </mark><span class="math inline"><mark class="preview-text-changed">\(x\)</mark></span> where <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}\)</mark></span> is not <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> can differ from the chosen value <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}(x)\)</mark></span><mark class="preview-text-changed">.</mark> For <span class="math inline">\(X \sim \text{Uniform}(0, 1)\)</span> with the <a href="random-variables.html#def-pdf">density</a> <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}\)</mark></span> of <a href="random-variables.html#def-uniform">Definition: Uniform distribution on an interval</a>, which has <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}(1) = 1\)</mark></span> and <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}(x) = 0\)</mark></span> for <span class="math inline">\(x &gt; 1\)</span>, and for <span class="math inline">\(\Delta&gt; 0\)</span>:</p>
-<p><span id="eq-exm-density-limit-jump"><span class="math display"><mark class="preview-text-changed">\[
+<p>At an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">input</a> <span class="math inline">\(x\)</span> where <span class="math inline">\(\mathbb{f}\)</span> is not <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> can differ from the chosen value <span class="math inline">\(\mathbb{f}(x)\)</span>. For <span class="math inline">\(X \sim \text{Uniform}(0, 1)\)</span> with the <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> of <a href="random-variables.html#def-uniform">Definition: Uniform distribution on an interval</a>, which has <span class="math inline">\(\mathbb{f}(1) = 1\)</span> and <span class="math inline">\(\mathbb{f}(x) = 0\)</span> for <span class="math inline">\(x &gt; 1\)</span>, and for <span class="math inline">\(\Delta&gt; 0\)</span>:</p>
+<p><span id="eq-exm-density-limit-jump"><span class="math display">\[
 \begin{aligned}
 &amp;{\Pr\mathopen{}\left(X \in [1, 1 + \Delta)\right)\mathclose{}} \\
 &amp;\quad = {\Pr\mathopen{}\left(X \in \mathopen{}\left[1, 1 + \Delta\right]\mathclose{}\right)\mathclose{}}
@@ -2353,8 +2329,8 @@ Figure&nbsp;4: The CDF with a corner at 1 (left) and its derivative, a density (
 &amp;\quad = 0
 &amp;&amp; \text{(} \mathbb{f}= 0 \text{ on } (1, 1 + \Delta] \text{)}
 \end{aligned}
-\tag{16}\]</mark></span></span></p>
-<p><mark class="preview-text-added">The value at the single input 1 does not change the </mark><a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref"><mark class="preview-text-added">integral</mark></a><mark class="preview-text-added">. </mark>So the limit of <span class="math inline"><mark class="preview-text-changed">\({\Pr\mathopen{}\left(X \in [1, 1 + \Delta)\right)\mathclose{}} / \Delta\)</mark></span> at <span class="math inline">\(x = 1\)</span> is 0, although <span class="math inline"><mark class="preview-text-changed">\(\mathbb{f}(1) = 1\)</mark></span>. <a href="#prp-density-limit-right-derivative"><mark class="preview-text-changed">This</mark> <mark class="preview-text-changed">limit</mark> is also the right derivative</a> of <span class="math inline">\(\mathbb{F}\)</span> at 1, matching the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> of 0 on the right in <a href="#exm-density-vs-CDF" class="quarto-xref">Example&nbsp;4</a>.</p>
+\tag{16}\]</span></span></p>
+<p>The value at the single input 1 does not change the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a>. So the limit of <span class="math inline">\({\Pr\mathopen{}\left(X \in [1, 1 + \Delta)\right)\mathclose{}} / \Delta\)</span> at <span class="math inline">\(x = 1\)</span> is 0, although <span class="math inline">\(\mathbb{f}(1) = 1\)</span>. <a href="#prp-density-limit-right-derivative">This limit is also the right derivative</a> of <span class="math inline">\(\mathbb{F}\)</span> at 1, matching the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> of 0 on the right in <a href="#exm-density-vs-CDF" class="quarto-xref">Example&nbsp;4</a>.</p>
 </div>
 </div>
 </div>
@@ -2374,8 +2350,8 @@ Figure&nbsp;4: The CDF with a corner at 1 (left) and its derivative, a density (
 <div id="thm-density-sums-to-one" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Density functions integrate to 1)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X is any continuous random variable, x is one of its values, and b is the upper end of an interval -->
-<p><mark class="preview-element-added">The <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> of a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> <span class="math inline">\(X\)</span> has <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> 1 from <span class="math inline">\(-\infty\)</span> to <span class="math inline">\(\infty\)</span>:</mark></p>
-<p><span id="eq-density-sums-to-one"><span class="math display"><mark class="preview-text-changed">\[\int_{-\infty}^{\infty} \mathbb{f}(x)\, dx = 1 \tag{17}\]</mark></span></span></p>
+<p>The <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> of a <a href="random-variables.html#def-continuous-rv">continuous random variable</a> <span class="math inline">\(X\)</span> has <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> 1 from <span class="math inline">\(-\infty\)</span> to <span class="math inline">\(\infty\)</span>:</p>
+<p><span id="eq-density-sums-to-one"><span class="math display">\[\int_{-\infty}^{\infty} \mathbb{f}(x)\, dx = 1 \tag{17}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2393,7 +2369,7 @@ Figure&nbsp;4: The CDF with a corner at 1 (left) and its derivative, a density (
 <div id="callout-32" class="callout-32-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-density-sums-to-one"><span class="math display"><mark class="preview-text-changed">\[
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-density-sums-to-one"><span class="math display">\[
 \begin{aligned}
 \int_{-\infty}^{\infty} \mathbb{f}(x)\, dx
 &amp;= \lim_{b \to \infty} \int_{-\infty}^{b} \mathbb{f}(x)\, dx
@@ -2403,8 +2379,8 @@ Figure&nbsp;4: The CDF with a corner at 1 (left) and its derivative, a density (
 &amp;= 1
 &amp;&amp; \text{(limit of a CDF)}
 \end{aligned}
-\tag{18}\]</mark></span></span></p>
-<p><mark class="preview-element-added">The last equality is <a href="#thm-cdf-properties" class="quarto-xref">Theorem&nbsp;1</a>.</mark></p>
+\tag{18}\]</span></span></p>
+<p>The last equality is <a href="#thm-cdf-properties" class="quarto-xref">Theorem&nbsp;1</a>.</p>
 </div>
 </div>
 </div>
@@ -2425,13 +2401,13 @@ Figure&nbsp;4: The CDF with a corner at 1 (left) and its derivative, a density (
 <p><span class="theorem-title"><strong>Example 8 (The uniform density integrates to 1)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X is a uniform random variable and x one of its values -->
 <!-- no-figure: one integral of a constant is computed by hand; there is no data or curve to plot -->
-<p><mark class="preview-element-added">For a <a href="random-variables.html#def-uniform">uniform</a> <a href="random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X \sim \text{Uniform}(0, 1)\)</span>:</mark></p>
-<p><mark class="preview-element-added"><span id="eq-exm-density-sums-to-one"><span class="math display">\[
+<p>For a <a href="random-variables.html#def-uniform">uniform</a> <a href="random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X \sim \text{Uniform}(0, 1)\)</span>:</p>
+<p><span id="eq-exm-density-sums-to-one"><span class="math display">\[
 \begin{aligned}
 \int_{-\infty}^{\infty} \mathbb{f}(x)\,dx &amp;= \int_0^1 1\,dx \\
 &amp;= 1
 \end{aligned}
-\tag{19}\]</span></span></mark></p>
+\tag{19}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2455,9 +2431,9 @@ Figure&nbsp;4: The CDF with a corner at 1 (left) and its derivative, a density (
 <p><span class="theorem-title"><strong>Theorem 8 (Gaussian distributions are closed under affine transformations)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-literal-math-letters: ignore-file: X and Y are any two random variables here, not a predictor and an outcome, a and b are numbers, f is a density, x and y are values of X and Y, and u is any number -->
 <p>Let <span class="math inline">\(X\)</span> have a <a href="random-variables.html#def-normal">Gaussian distribution</a> with parameters <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2\)</span>, <span class="math inline">\(X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>. Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be numbers, where <span class="math inline">\(a\)</span> is not zero. Then <span class="math inline">\(aX + b\)</span> has a Gaussian distribution with parameters <span class="math inline">\(a\mu+ b\)</span> and <span class="math inline">\(a^2\sigma^2\)</span>:</p>
-<p><span id="eq-normal-affine"><span class="math display"><mark class="preview-text-changed">\[
+<p><span id="eq-normal-affine"><span class="math display">\[
 aX + b \sim {\operatorname{N}\mathopen{}\left(a\mu+ b, a^2\sigma^2\right)\mathclose{}}
-\tag{20}\]</mark></span></span></p>
+\tag{20}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2516,8 +2492,8 @@ aX + b \sim {\operatorname{N}\mathopen{}\left(a\mu+ b, a^2\sigma^2\right)\mathcl
 \]</span></span></p>
 </li>
 </ul>
-<p><mark class="preview-element-added">In both cases, <span class="math inline">\(Y\)</span> has density <span class="math inline">\(\mathbb{p}(Y=y) = f\mathopen{}\left((y-b)/a\right)\mathclose{} / \mathopen{}\left|a\right|\mathclose{}\)</span>. Substitute the <a href="./random-variables.html#def-normal">Gaussian</a> density of <span class="math inline">\(X\)</span>:</mark></p>
-<p><span id="eq-normal-affine-density"><span class="math display"><mark class="preview-text-changed">\[
+<p>In both cases, <span class="math inline">\(Y\)</span> has density <span class="math inline">\(\mathbb{p}(Y=y) = f\mathopen{}\left((y-b)/a\right)\mathclose{} / \mathopen{}\left|a\right|\mathclose{}\)</span>. Substitute the <a href="./random-variables.html#def-normal">Gaussian</a> density of <span class="math inline">\(X\)</span>:</p>
+<p><span id="eq-normal-affine-density"><span class="math display">\[
 \begin{aligned}
 \mathbb{p}(Y=y)
 &amp;= \frac{1}{\mathopen{}\left|a\right|\mathclose{}} \cdot\frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{{\mathopen{}\left((y-b)/a - \mu\right)\mathclose{}}^2}{2\sigma^2}}
@@ -2529,7 +2505,7 @@ aX + b \sim {\operatorname{N}\mathopen{}\left(a\mu+ b, a^2\sigma^2\right)\mathcl
 &amp;= \frac{1}{\sqrt{a^2\sigma^2}\sqrt{2\pi}} \text{e}^{-\frac{{\mathopen{}\left(y - \mathopen{}\left(a\mu+b\right)\mathclose{}\right)\mathclose{}}^2}{2a^2\sigma^2}}
 &amp;&amp; \text{(} \mathopen{}\left|a\right|\mathclose{}\sigma= \sqrt{a^2\sigma^2} \text{)}
 \end{aligned}
-\tag{21}\]</mark></span></span></p>
+\tag{21}\]</span></span></p>
 <p>The last line is the density of <span class="math inline">\({\operatorname{N}\mathopen{}\left(a\mu+ b, a^2\sigma^2\right)\mathclose{}}\)</span> because <span class="math inline">\(a^2\sigma^2&gt; 0\)</span>.</p>
 </div>
 </div>
