@@ -7211,6 +7211,10 @@
   ],
   [
    "pds/loss-risk#cor-best-constant",
+   "pds/loss-risk#def-squared-error-risk"
+  ],
+  [
+   "pds/loss-risk#cor-best-constant",
    "pds/loss-risk#thm-constant-prediction-decompose"
   ],
   [
@@ -7287,15 +7291,15 @@
   ],
   [
    "pds/loss-risk#def-new-observation",
-   "pds/joint-conditional#def-joint-distribution"
-  ],
-  [
-   "pds/loss-risk#def-new-observation",
    "pds/loss-risk#def-input"
   ],
   [
    "pds/loss-risk#def-new-observation",
    "pds/loss-risk#def-outcome"
+  ],
+  [
+   "pds/loss-risk#def-new-observation",
+   "pds/loss-risk#def-prediction"
   ],
   [
    "pds/loss-risk#def-outcome",
@@ -7320,10 +7324,6 @@
   [
    "pds/loss-risk#def-prediction-function",
    "pds/loss-risk#def-prediction"
-  ],
-  [
-   "pds/loss-risk#def-reducible-risk",
-   "pds/expectation#def-expectation"
   ],
   [
    "pds/loss-risk#def-reducible-risk",

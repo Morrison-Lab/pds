@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 15:58:21 (PST)
+Last modified: 2026-12-31 16:31:26 (PST)
 
 # 1 Conditioning on a value
 
@@ -30,7 +30,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Conditional expectation from real trial and birthweight data)** **Discrete case.** Continuing the [vaccine trial example](joint-conditional.llms.md#exm-cond-pmf), score the vaccine trial’s response levels $\text{small} = 1$, $\text{moderate} = 2$, $\text{large} = 3$. The [conditional PMF](joint-conditional.llms.md#def-cond-pmf) of $Y$ given $X = \text{placebo}$ is:
+> **Example 1 (Conditional expectation from real trial and birthweight data)** **[Discrete](random-variables.llms.md#def-discrete-rv) case.** Continuing the [vaccine trial example](joint-conditional.llms.md#exm-cond-pmf), score the vaccine trial’s response levels $\text{small} = 1$, $\text{moderate} = 2$, $\text{large} = 3$. The [conditional PMF](joint-conditional.llms.md#def-cond-pmf) of $Y$ given $X = \text{placebo}$ is:
 >
 > $$\begin{aligned}
 > {{\mathbb{P}\mathopen{}\left(Y = \text{small} \mid X = \text{placebo}\right)\mathclose{}}} &= \tfrac{25}{38}
@@ -86,7 +86,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 > >
 > > Figure 1: [Conditional mean](#def-cond-expectation) response score in the placebo group (dashed line)
 >
-> **Continuous case.** Continuing the [birthweight example](joint-conditional.llms.md#exm-cond-pdf), $Y \mid X = 40 \sim {\operatorname{N}\mathopen{}\left(3136.15,\, 188.37^2\right)\mathclose{}}$. The mean of a normal distribution is its location parameter (Casella and Berger [\[2\]](#ref-CaseBerg01)), so integrating $y$ against this conditional density, as [the integral against the conditional density](joint-conditional.llms.md#thm-cond-distribution-integral) allows with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), gives:
+> **[Continuous](random-variables.llms.md#def-continuous-rv) case.** Continuing the [birthweight example](joint-conditional.llms.md#exm-cond-pdf), $Y \mid X = 40 \sim {\operatorname{N}\mathopen{}\left(3136.15,\, 188.37^2\right)\mathclose{}}$. The mean of a [normal distribution](random-variables.llms.md#def-normal) is its location parameter (Casella and Berger [\[2\]](#ref-CaseBerg01)), so integrating $y$ against this conditional density, as [the integral against the conditional density](joint-conditional.llms.md#thm-cond-distribution-integral) allows with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure), gives:
 >
 > $$\begin{aligned}
 > &{{\mathbb{E}\mathopen{}\left[Y \mid X = 40\right]\mathclose{}}}
@@ -97,7 +97,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 > \end{aligned}
 > \tag{4}$$
 >
-> matching the fitted regression line’s prediction at $x=40$ weeks exactly, as expected since the conditional mean of a bivariate normal *is* the linear regression of $Y$ on $X$.
+> matching the fitted regression line’s prediction at $x=40$ weeks exactly, because the [conditional mean](#def-cond-expectation) in this bivariate Gaussian model *is* the linear regression of $Y$ on $X$.
 >
 > [Figure 2](#fig-cond-expectation-birthweight) marks the [conditional expectation](#def-cond-expectation) on the conditional density.
 >
@@ -273,11 +273,11 @@ Last modified: 2026-12-31 15:58:21 (PST)
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}} = \int_{\mathcal{R}(Y)} y \cdot{{\mathbb{p}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}\,dy \tag{11}$$
 >
-> In each case, the conditional expectation is defined exactly when the sum or integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
+> In each case, the [conditional expectation](#def-cond-expectation) is defined [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the sum or integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable).
 
 > **NOTE:**
 >
-> *Proof*. Take [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) for $X$ or $Y$ when it is [discrete](random-variables.llms.md#def-discrete-rv), and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) when it is [continuous](random-variables.llms.md#def-continuous-rv). The [joint PMF](joint-conditional.llms.md#def-joint-pmf), [joint PDF](joint-conditional.llms.md#def-joint-pdf) or [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) of $X$ and $Y$ is then a [density](random-variables.llms.md#def-density-measure) of their [joint distribution](joint-conditional.llms.md#def-joint-distribution) with respect to the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure), and its [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $y$ is ${\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}}$ or ${\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}$. So the [conditional PMF](joint-conditional.llms.md#def-cond-pmf) or [PDF](joint-conditional.llms.md#def-cond-pdf) of $Y$ given $X = x$ is its [conditional density](joint-conditional.llms.md#def-cond-density). With $g(y) = y$, [the integral against the conditional density](joint-conditional.llms.md#thm-cond-distribution-integral) turns [Equation 1](#eq-cond-expectation) into an integral of $y$ times that conditional density, and one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the other does. That integral is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) against counting measure, which gives [Equation 10](#eq-cond-expectation-discrete), and an ordinary integral against Lebesgue measure, which gives [Equation 11](#eq-cond-expectation-continuous).
+> *Proof*. Take [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) for $X$ or $Y$ when it is [discrete](random-variables.llms.md#def-discrete-rv), and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) when it is [continuous](random-variables.llms.md#def-continuous-rv). The [joint PMF](joint-conditional.llms.md#def-joint-pmf), [joint PDF](joint-conditional.llms.md#def-joint-pdf) or [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass) of $X$ and $Y$ is then a [density](random-variables.llms.md#def-density-measure) of their [joint distribution](joint-conditional.llms.md#def-joint-distribution) with respect to the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure), and its [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $y$ is ${\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}}$ or ${\mathbb{p}\mathopen{}\left(X = x\right)\mathclose{}}$. So the [conditional PMF](joint-conditional.llms.md#def-cond-pmf) or [PDF](joint-conditional.llms.md#def-cond-pdf) of $Y$ given $X = x$ is its [conditional density](joint-conditional.llms.md#def-cond-density). With $g(y) = y$, [the integral against the conditional density](joint-conditional.llms.md#thm-cond-distribution-integral) turns [Equation 1](#eq-cond-expectation) into an integral of $y$ times that conditional density, and one integral [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the other does. That integral is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) against counting measure, which gives [Equation 10](#eq-cond-expectation-discrete), and an ordinary integral against Lebesgue measure, which gives [Equation 11](#eq-cond-expectation-continuous).
 
 > **NOTE:**
 >
@@ -312,7 +312,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 > |  H-O  | 11  | 3.945 | 0.7776 |
 > |   C   | 12  | 2.783 | 0.4086 |
 >
-> Modeling phosphate as approximately normal within each group, with parameters set equal to each group’s sample mean and SD, and ${\mathbb{P}\mathopen{}\left(X = \text{H-O}\right)\mathclose{}} = 11/23$:
+> Modeling phosphate as approximately [normal](random-variables.llms.md#def-normal) within each group, with parameters set equal to each group’s sample mean and SD, and ${\mathbb{P}\mathopen{}\left(X = \text{H-O}\right)\mathclose{}} = 11/23$:
 >
 > $$\begin{aligned}
 > Y \mid X = \text{H-O} &\sim {\operatorname{N}\mathopen{}\left(3.95,\, 0.78^2\right)\mathclose{}}
@@ -429,9 +429,9 @@ Last modified: 2026-12-31 15:58:21 (PST)
 > senility_p15 <- marked_probs[[2]]
 > ```
 >
-> At $x= 10$: ${{\mathbb{E}\mathopen{}\left[Y \mid X= 10\right]\mathclose{}}} = 0.3$. At $x= 15$: ${{\mathbb{E}\mathopen{}\left[Y \mid X= 15\right]\mathclose{}}} = 0.08$ — a lower WAIS score is associated with higher predicted probability of senility symptoms.
+> At $x= 10$: ${{\mathbb{E}\mathopen{}\left[Y \mid X= 10\right]\mathclose{}}} = 0.3$. At $x= 15$: ${{\mathbb{E}\mathopen{}\left[Y \mid X= 15\right]\mathclose{}}} = 0.08$ — a smaller WAIS score is associated with higher predicted [probability](probability-basics.llms.md#def-probability) of senility symptoms.
 >
-> [Figure 6](#fig-cond-mixed-senility) plots this [conditional expectation](#def-cond-expectation) as a function of the WAIS score.
+> [Figure 6](#fig-cond-mixed-senility) plots this [conditional expectation](#def-cond-expectation) as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the WAIS score.
 >
 > > **NOTE:**
 > >
@@ -486,7 +486,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (The conditional expectation function of the birthweight model)** Continuing the [birthweight example](joint-conditional.llms.md#exm-cond-pdf) and [Example 1](#exm-cond-expectation), $(X, Y)$ (gestational age, birthweight) is modeled as bivariate normal. The general form of the [conditional mean](#def-cond-expectation-function) derived in the [birthweight example](joint-conditional.llms.md#exm-cond-pdf), evaluated at an arbitrary $x$ instead of just $x=40$, gives the conditional expectation function directly:
+> **Example 6 (The conditional expectation function of the birthweight model)** Continuing the [birthweight example](joint-conditional.llms.md#exm-cond-pdf) and [Example 1](#exm-cond-expectation), $(X, Y)$ (gestational age, birthweight) is modeled as bivariate normal. The general form of the [conditional mean](#def-cond-expectation-function) derived in the [birthweight example](joint-conditional.llms.md#exm-cond-pdf), evaluated at an arbitrary $x$ instead of just $x=40$, gives the [conditional expectation function](#def-cond-expectation-function) directly:
 >
 > $$\begin{aligned}
 > {\mu_{Y \mid X}\mathopen{}\left(x\right)\mathclose{}} &= \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)
@@ -494,7 +494,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 > \end{aligned}
 > \tag{17}$$
 >
-> which is exactly the fitted regression line (the general algebraic identity $\mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X) = \mathopen{}\left(\mu_Y - \rho\frac{\sigma_Y}{\sigma_X}\mu_X\right)\mathclose{} + \rho\frac{\sigma_Y}{\sigma_X}x$ is what makes the bivariate-normal conditional mean linear in $x$). As a check, evaluating at $x = 40$ recovers [Example 1](#exm-cond-expectation)’s result:
+> which is exactly the fitted regression line (the general algebraic [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity) $\mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X) = \mathopen{}\left(\mu_Y - \rho\frac{\sigma_Y}{\sigma_X}\mu_X\right)\mathclose{} + \rho\frac{\sigma_Y}{\sigma_X}x$ is what makes the bivariate-normal conditional mean linear in $x$). As a check, evaluating at $x = 40$ recovers the value in [Example 1](#exm-cond-expectation):
 >
 > $${\mu_{Y \mid X}\mathopen{}\left(40\right)\mathclose{}} = -1484.9846 + 115.5283 \times 40 = 3136.15 \text{ g}
 > \tag{18}$$
@@ -581,7 +581,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 > by_year
 > ```
 >
-> The [conditional expectation function](#def-cond-expectation-function) is lowest in 1973, with 17.1 miles per gallon, and highest in 1980, with 33.8. The straight line of [Example 6](#exm-cond-expectation-function) came from a model of the birthweights. Here the data alone give the values, and the function in [Figure 8](#fig-cond-expectation-function-auto) is not a line: it falls from one year to the next 4 times. It has a value only at the 13 years in the data.
+> The [conditional expectation function](#def-cond-expectation-function) is lowest in 1973, with 17.1 miles per gallon, and highest in 1980, with 33.8. The straight line of [Example 6](#exm-cond-expectation-function) came from a model of the birthweights. Here the data alone give the values, and the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in [Figure 8](#fig-cond-expectation-function-auto) is not a line: it falls from one year to the next 4 times. It has a value only at the 13 years in the data.
 >
 > > **NOTE:**
 > >
@@ -769,12 +769,12 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Conditional LOTUS, discrete case)** Let $X$ and $Y$ be jointly distributed discrete random variables, $h$ a function of two arguments, $W \stackrel{\text{def}}{=}h(X, Y)$, and $x$ a value that $X$ takes with positive [probability](probability-basics.llms.md#def-probability), that is, ${\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}} > 0$. Then $W$ is [discrete](random-variables.llms.md#def-discrete-rv), that is, the [range of](random-variables.llms.md#def-range) $W$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set):
+> **Theorem 1 (Conditional LOTUS, discrete case)** Let $X$ and $Y$ be [jointly distributed](joint-conditional.llms.md#def-jointly-distributed) [discrete random variables](random-variables.llms.md#def-discrete-rv), $h$ a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), $W \stackrel{\text{def}}{=}h(X, Y)$, and $x$ a value that $X$ takes with positive [probability](probability-basics.llms.md#def-probability), that is, ${\mathbb{P}\mathopen{}\left(X = x\right)\mathclose{}} > 0$. Then $W$ is [discrete](random-variables.llms.md#def-discrete-rv), that is, the [range of](random-variables.llms.md#def-range) $W$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set):
 >
 > $${\mathopen{}\left|\mathcal{R}(W)\right|\mathclose{}} \le {\mathopen{}\left|{\mathbb{Z}_{> 0}}\right|\mathclose{}}
 > \tag{26}$$
 >
-> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) for ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ in the discrete case of [Corollary 1](#cor-cond-expectation-pmf-pdf) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) exactly when the sum for ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ that [Definition 6](#def-cond-expectation-general) gives, with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) for $Y$, converges absolutely:
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) for ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$ in the discrete case of [Corollary 1](#cor-cond-expectation-pmf-pdf) [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the sum for ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ that [Definition 6](#def-cond-expectation-general) gives, with [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) as the reference [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) for $Y$, converges absolutely:
 >
 > $$\sum_{w \in \mathcal{R}(W)} \mathopen{}\left|w\right|\mathclose{} \cdot{{\mathbb{P}\mathopen{}\left(W = w \mid X = x\right)\mathclose{}}} < \infty
 > \iff
@@ -789,7 +789,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> *Proof*. $W$ is discrete because its range is contained in ${\mathopen{}\left\{h(u, y) : u \in \mathcal{R}(X),\, y \in \mathcal{R}(Y)\right\}\mathclose{}}$, which is countable. For each $w \in \mathcal{R}(W)$, the event ${\mathopen{}\left\{X = x,\, W = w\right\}\mathclose{}}$ is the disjoint union of the events ${\mathopen{}\left\{X = x,\, Y = y\right\}\mathclose{}}$ over the values $y \in \mathcal{R}(Y)$ with $h(x, y) = w$, so:
+> *Proof*. $W$ is [discrete](random-variables.llms.md#def-discrete-rv) because its [range](random-variables.llms.md#def-range) is contained in ${\mathopen{}\left\{h(u, y) : u \in \mathcal{R}(X),\, y \in \mathcal{R}(Y)\right\}\mathclose{}}$, which is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set). For each $w \in \mathcal{R}(W)$, the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X = x,\, W = w\right\}\mathclose{}}$ is the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the events ${\mathopen{}\left\{X = x,\, Y = y\right\}\mathclose{}}$ over the values $y \in \mathcal{R}(Y)$ with $h(x, y) = w$, so:
 >
 > $$\begin{aligned}
 > &{{\mathbb{P}\mathopen{}\left(W = w \mid X = x\right)\mathclose{}}}
@@ -821,11 +821,11 @@ Last modified: 2026-12-31 15:58:21 (PST)
 > \end{aligned}
 > \tag{30}$$
 >
-> The same steps with $\mathopen{}\left|w\right|\mathclose{}$ and $\mathopen{}\left|h(x, y)\right|\mathclose{}$ in place of $w$ and $h(x, y)$ regroup a sum of non-negative terms, which is valid whether or not it converges, so one sum converges absolutely exactly when the other does, and then the regrouping above is valid too.
+> The same calculation with $\mathopen{}\left|w\right|\mathclose{}$ and $\mathopen{}\left|h(x, y)\right|\mathclose{}$ in place of $w$ and $h(x, y)$ regroups a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of non-negative terms, which is valid even when the total is infinite, so one sum [converges absolutely](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the other does, and then the regrouping above is valid too.
 
 > **NOTE:**
 >
-> *Remark*. [Definition 6](#def-cond-expectation-general) extends [LOTUS](expectation.llms.md#thm-lotus) to [conditional probabilities](probability-basics.llms.md#def-conditional-prob) given $X = x$. For [discrete](random-variables.llms.md#def-discrete-rv) $X$, it is LOTUS applied under the [probability measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-probability-measure) ${{\Pr\mathopen{}\left(\cdot \mid X = x\right)\mathclose{}}}$. When $X$ and $Y$ are both discrete, let $W = h(X, Y)$. As [Theorem 1](#thm-cond-lotus) shows, ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ then equals ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$, so each [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) about ${{\mathbb{E}\mathopen{}\left[W \mid X\right]\mathclose{}}}$ applies to ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}}$. $Y$ can also be a pair $(Y, Z)$, with the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) or [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) taken over both.
+> *Remark*. [Definition 6](#def-cond-expectation-general) extends [LOTUS](expectation.llms.md#thm-lotus) to [conditional probabilities](probability-basics.llms.md#def-conditional-prob) given $X = x$. For [discrete](random-variables.llms.md#def-discrete-rv) $X$, it is LOTUS applied under the [probability measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-probability-measure) ${{\Pr\mathopen{}\left(\cdot \mid X = x\right)\mathclose{}}}$. When $X$ and $Y$ are both discrete, let $W = h(X, Y)$. As [Theorem 1](#thm-cond-lotus) shows, ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}$ then equals ${{\mathbb{E}\mathopen{}\left[W \mid X = x\right]\mathclose{}}}$, so each [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) about ${{\mathbb{E}\mathopen{}\left[W \mid X\right]\mathclose{}}}$ applies to ${{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}}$. $Y$ can also be a [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(Y, Z)$, with the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) or [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) taken over both.
 
 > **NOTE:**
 >
@@ -971,7 +971,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> *Remark*. This result is often summarized as “taking out what is known” (e.g., Ross [\[4\]](#ref-ross-probsim), Section 5.6.4): given $X = x$, any function of $X$ is the known constant $g(x)$.
+> *Remark*. This [result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-result) is often summarized as “taking out what is known” (e.g., Ross [\[4\]](#ref-ross-probsim), Section 5.6.4): given $X = x$, any [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $X$ is the known constant $g(x)$.
 
 > **NOTE:**
 >

@@ -14,13 +14,13 @@ Code
 
 Published
 
-Last modified: 2026-12-31 15:58:21 (PST)
+Last modified: 2026-12-31 16:31:26 (PST)
 
 # 1 Loss, risk, and the best predictor
 
 > **NOTE:**
 >
-> **Definition 1 (Prediction)** A **prediction** of a random variable $Y$ is a constant $\hat y$, or a function $\hat{Y} \stackrel{\text{def}}{=}g(X)$ of another observable random variable $X$, used as a guess for the value $Y$ takes:
+> **Definition 1 (Prediction)** A **prediction** of a [random variable](random-variables.llms.md#def-random-variable) $Y$ is a constant $\hat y$, or a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\hat{Y} \stackrel{\text{def}}{=}g(X)$ of another observable random variable $X$, used as a guess for the value $Y$ takes:
 >
 > $$\hat y\quad \text{or} \quad \hat{Y} \stackrel{\text{def}}{=}g(X)$$
 
@@ -28,15 +28,15 @@ Last modified: 2026-12-31 15:58:21 (PST)
 >
 > **Example 1 (Predictions of a die roll)** Let $Y$ be the number shown by a fair six-sided die. The constant $\hat y= 3$ is a [prediction](#def-prediction) of $Y$.
 >
-> Let $X$ be the indicator that $Y$ is even. The function $g(X) = 2 + 2X$ is also a prediction of $Y$: it guesses $2$ when $Y$ is odd and $4$ when $Y$ is even.
+> Let $X$ be the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) that $Y$ is even. The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g(X) = 2 + 2X$ is also a prediction of $Y$: it guesses $2$ when $Y$ is [odd](https://morrison-lab.github.io/mcs/chapters/sets.html#def-odd) and $4$ when $Y$ is even.
 
 > **NOTE:**
 >
-> *Remark 1* (A prediction from a random input is random). When no covariate or feature is available, a prediction is a single number $\hat y$ (such as a constant $c$). When an informative random variable $X$ is observed, a prediction is a function $g(X)$, which is itself a random variable because $X$ is random.
+> *Remark 1* (A prediction from a random input is random). When no [covariate](#def-input) or feature is available, a [prediction](#def-prediction) is a single number $\hat y$ (such as a constant $c$). When an informative [random variable](random-variables.llms.md#def-random-variable) $X$ is observed, a prediction is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g(X)$, which is itself a random variable because $X$ is [random](notation.llms.md#def-random).
 
 > **NOTE:**
 >
-> **Definition 2 (Loss function)** A **loss function** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $L$ from [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(y, \hat{y})$ of an [observed value](random-variables.llms.md#def-realization) $y\in \mathfrak{Y}$ of the [random variable](random-variables.llms.md#def-random-variable) being predicted and a [prediction](#def-prediction) $\hat{y}\in \hat{\mathfrak{Y}}$ of it, to $[0, \infty)$, where $\mathfrak{Y}$ is the set of possible values of the random variable and $\hat{\mathfrak{Y}}$ is the set of possible predictions, whose [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) ${L\mathopen{}\left(y, \hat{y}\right)\mathclose{}}$ is the cost of [predicting](#def-prediction) $\hat{y}$ when the observed value is $y$ [\[1\]](#ref-wikipedia_loss_function), [\[2\]](#ref-wiktionary_loss_function):
+> **Definition 2 (Loss function)** A **loss function** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $L$ from [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(y, \hat{y})$ of an [observed value](random-variables.llms.md#def-realization) $y\in \mathfrak{Y}$ of the [random variable](random-variables.llms.md#def-random-variable) being predicted and a [prediction](#def-prediction) $\hat{y}\in \hat{\mathfrak{Y}}$ of it, to $[0, \infty)$, where $\mathfrak{Y}$ is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of possible values of the random variable and $\hat{\mathfrak{Y}}$ is the set of possible predictions, whose [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) ${L\mathopen{}\left(y, \hat{y}\right)\mathclose{}}$ is the cost of [predicting](#def-prediction) $\hat{y}$ when the observed value is $y$ [\[1\]](#ref-wikipedia_loss_function), [\[2\]](#ref-wiktionary_loss_function):
 >
 > $$L: \mathfrak{Y}\times \hat{\mathfrak{Y}}\to [0, \infty)
 > \tag{1}$$
@@ -51,45 +51,45 @@ Last modified: 2026-12-31 15:58:21 (PST)
 > y - \hat y& \text{if } \hat y\le y.
 > \end{cases}$$
 >
-> This is a [loss function](#def-loss-function) because it is never negative. For the true value $y = 2$ and the prediction $\hat y= 7$, the loss is $L(2, 7) = 2 \cdot 5 = 10$. For $y = 7$ and $\hat y= 2$, the loss is $L(7, 2) = 5$.
+> This is a [loss function](#def-loss-function) because it is never negative. For the true value $y = 2$ and the [prediction](#def-prediction) $\hat y= 7$, the loss is $L(2, 7) = 2 \cdot 5 = 10$. For $y = 7$ and $\hat y= 2$, the loss is $L(7, 2) = 5$.
 
 > **NOTE:**
 >
-> **Definition 3 (Squared error loss)** The **squared error loss** is the [loss function](#def-loss-function) that charges the square of the difference between the true value $y$ and the [prediction](#def-prediction) $\hat y$:
+> **Definition 3 (Squared error loss)** The **squared error loss** is the [loss function](#def-loss-function) that charges the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the true value $y$ and the [prediction](#def-prediction) $\hat y$:
 >
 > $$L(y, \hat y) \stackrel{\text{def}}{=}{\mathopen{}\left(y - \hat y\right)\mathclose{}}^{2}$$
 
 > **NOTE:**
 >
-> **Example 3 (Squared error loss for one prediction)** For the true value $y = 2$ and the prediction $\hat y= 7$, the [squared error loss](#def-squared-error-loss) is
+> **Example 3 (Squared error loss for one prediction)** For the true value $y = 2$ and the [prediction](#def-prediction) $\hat y= 7$, the [squared error loss](#def-squared-error-loss) is
 >
 > $${\mathopen{}\left(2 - 7\right)\mathclose{}}^{2} = 25.$$
 
 > **NOTE:**
 >
-> **Definition 4 (Absolute error loss)** The **absolute error loss** is the [loss function](#def-loss-function) that charges the absolute value of the difference between the true value $y$ and the [prediction](#def-prediction) $\hat y$:
+> **Definition 4 (Absolute error loss)** The **absolute error loss** is the [loss function](#def-loss-function) that charges the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the true value $y$ and the [prediction](#def-prediction) $\hat y$:
 >
 > $$L(y, \hat y) \stackrel{\text{def}}{=}\mathopen{}\left|y - \hat y\right|\mathclose{}$$
 
 > **NOTE:**
 >
-> **Example 4 (Absolute error loss for one prediction)** For the true value $y = 2$ and the prediction $\hat y= 7$, the [absolute error loss](#def-absolute-error-loss) is
+> **Example 4 (Absolute error loss for one prediction)** For the true value $y = 2$ and the [prediction](#def-prediction) $\hat y= 7$, the [absolute error loss](#def-absolute-error-loss) is
 >
 > $$\mathopen{}\left|2 - 7\right|\mathclose{} = 5.$$
 
 > **NOTE:**
 >
-> *Remark 2* (Squared error loss is the most common choice). Hastie et al. [\[3, p. 18\]](#ref-hastie2009elements) call squared error loss “by far the most common and convenient” choice.
+> *Remark 2* (Squared error loss is the most common choice). Hastie et al. [\[3, p. 18\]](#ref-hastie2009elements) call [squared error loss](#def-squared-error-loss) “by far the most common and convenient” choice.
 
 > **NOTE:**
 >
-> **Definition 5 (Risk (expected loss))** For a random variable $Y$ and a [prediction](#def-prediction) $\hat y$ (a constant, or a function $g(X)$ of a random input $X$), the **risk** is the [expectation](expectation.llms.md#def-expectation) of the [loss](#def-loss-function) [\[4\]](#ref-wikipedia_risk_function):
+> **Definition 5 (Risk (expected loss))** For a [random variable](random-variables.llms.md#def-random-variable) $Y$ and a [prediction](#def-prediction) $\hat y$ (a constant, or a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g(X)$ of a [random](notation.llms.md#def-random) input $X$), the **risk** is the [expectation](expectation.llms.md#def-expectation) of the [loss](#def-loss-function) [\[4\]](#ref-wikipedia_risk_function):
 >
 > $$R \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[L(Y, \hat y)\right]\mathclose{}}$$
 
 > **NOTE:**
 >
-> **Example 5 (Risk of a constant prediction)** Let $Y$ be a random variable with $\mathbb{P}(Y = 0) = 0.5$ and $\mathbb{P}(Y = 2) = 0.5$, and use the constant [prediction](#def-prediction) $\hat y= 0$. The [risk](#def-risk) under [squared error loss](#def-squared-error-loss) is
+> **Example 5 (Risk of a constant prediction)** Let $Y$ be a [random variable](random-variables.llms.md#def-random-variable) with $\mathbb{P}(Y = 0) = 0.5$ and $\mathbb{P}(Y = 2) = 0.5$, and use the constant [prediction](#def-prediction) $\hat y= 0$. The [risk](#def-risk) under [squared error loss](#def-squared-error-loss) is
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - 0\right)\mathclose{}}^{2}\right]\mathclose{}}
@@ -107,7 +107,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Risk measures the quality of a prediction). The quality of a prediction is evaluated using a [loss function](#def-loss-function) and its expected value, the [risk](#def-risk).
+> *Remark 3* (Risk measures the quality of a prediction). The quality of a [prediction](#def-prediction) is evaluated using a [loss function](#def-loss-function) and its [expected value](expectation.llms.md#def-expectation), the [risk](#def-risk).
 
 > **NOTE:**
 >
@@ -499,19 +499,19 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Outcome)** The **outcome** $Y$ of a data point is the random variable whose value a [prediction](#def-prediction) tries to guess.
+> **Definition 6 (Outcome)** The **outcome** $Y$ of a data point is the [random variable](random-variables.llms.md#def-random-variable) whose value a [prediction](#def-prediction) tries to guess.
 
 > **NOTE:**
 >
-> **Example 6 (The outcome in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), the outcome $Y$ takes the values $0$ and $2$ when the input is $0$, and the values $4$ and $6$ when the input is $1$.
+> **Example 6 (The outcome in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), the [outcome](#def-outcome) $Y$ takes the values $0$ and $2$ when the input is $0$, and the values $4$ and $6$ when the input is $1$.
 
 > **NOTE:**
 >
-> **Definition 7 (Input)** The **input** $X$ of a data point (also called its **predictor** or **covariate**) is the observed random variable from which a [prediction](#def-prediction) of its [outcome](#def-outcome) is computed.
+> **Definition 7 (Input)** The **input** $X$ of a data point (also called its **predictor** or **covariate**) is the observed [random variable](random-variables.llms.md#def-random-variable) from which a [prediction](#def-prediction) of its [outcome](#def-outcome) is computed.
 
 > **NOTE:**
 >
-> **Example 7 (The input in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), the input $X$ takes the values $0$ and $1$, each with probability $0.5$.
+> **Example 7 (The input in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), the [input](#def-input) $X$ takes the values $0$ and $1$, each with [probability](probability-basics.llms.md#def-probability) $0.5$.
 
 > **NOTE:**
 >
@@ -526,14 +526,14 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> **Definition 9 (New observation)** A **new observation** is an [input](#def-input) and [outcome](#def-outcome) pair $(X, Y)$ with the same [joint distribution](joint-conditional.llms.md#def-joint-distribution) as the observations used to choose the prediction, [statistically independent](independence.llms.md#def-indpt) of them, whose input is observed and whose outcome is not yet observed. When the observations used to choose the prediction are $(X_1, Y_1), \ldots, (X_{n}, Y_{n})$, having the same joint distribution is the condition that, for every observation $i\in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$ and every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ of [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of values:
+> **Definition 9 (New observation)** A **new observation** is an [input](#def-input) and [outcome](#def-outcome) [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(X, Y)$ with the same [joint distribution](joint-conditional.llms.md#def-joint-distribution) as the observations used to choose the [prediction](#def-prediction), [statistically independent](independence.llms.md#def-indpt) of them, whose input is observed and whose outcome is not yet observed. When the observations used to choose the prediction are $(X_1, Y_1), \ldots, (X_{n}, Y_{n})$, having the same joint distribution is the [condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) that, for every observation $i\in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}$ and every [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ of [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of values:
 >
 > $${\Pr\mathopen{}\left((X, Y) \in A\right)\mathclose{}} = {\Pr\mathopen{}\left((X_{i}, Y_{i}) \in A\right)\mathclose{}}
 > \tag{24}$$
 
 > **NOTE:**
 >
-> **Example 9 (A new observation in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), suppose the new observation $(X, Y)$ satisfies the suppositions of its [definition](#def-new-observation), with the joint distribution given in the exercise as the population it is drawn from. Suppose also that its input is observed to be $X= 1$. Then its unobserved outcome is $4$ or $6$ with equal probability, and a [prediction](#def-prediction) of $5$ is a guess for that outcome.
+> **Example 9 (A new observation in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), suppose the [new observation](#def-new-observation) $(X, Y)$ satisfies the suppositions of its [definition](#def-new-observation), with the [joint distribution](joint-conditional.llms.md#def-joint-distribution) given in the exercise as the population it is drawn from. Suppose also that its [input](#def-input) is observed to be $X= 1$. Then its unobserved [outcome](#def-outcome) is $4$ or $6$ with equal [probability](probability-basics.llms.md#def-probability), and a [prediction](#def-prediction) of $5$ is a guess for that outcome.
 
 > **NOTE:**
 >
@@ -555,7 +555,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> **Definition 11 (Squared-error risk (expected prediction error))** The **squared-error risk** of a [prediction function](#def-prediction-function) $m$, also called its **expected prediction error** [\[3, p. 18\]](#ref-hastie2009elements), is the expected square of its [prediction error](#def-prediction-error):
+> **Definition 11 (Squared-error risk (expected prediction error))** The **squared-error risk** of a [prediction function](#def-prediction-function) $m$, also called its **expected prediction error** [\[3, p. 18\]](#ref-hastie2009elements), is the [expected](expectation.llms.md#def-expectation) [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of its [prediction error](#def-prediction-error):
 >
 > $${R\mathopen{}\left(m\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(m\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
 
@@ -569,7 +569,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> **Lemma 1 (Prediction error splits at the conditional mean)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. For any [prediction function](#def-prediction-function) $m$, the [prediction error](#def-prediction-error) of $m$ is the prediction error of $\mu$ plus the difference ${\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ between the [prediction](#def-prediction) ${m\mathopen{}\left(X\right)\mathclose{}}$ and ${\mu\mathopen{}\left(X\right)\mathclose{}}$:
+> **Lemma 1 (Prediction error splits at the conditional mean)** Let ${\mu\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ be the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) of $Y$ given $X$. For any [prediction function](#def-prediction-function) $m$, the [prediction error](#def-prediction-error) of $m$ is the prediction error of $\mu$ plus the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) ${\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ between the [prediction](#def-prediction) ${m\mathopen{}\left(X\right)\mathclose{}}$ and ${\mu\mathopen{}\left(X\right)\mathclose{}}$:
 >
 > $${\mathbb{e}\mathopen{}\left(m\right)\mathclose{}} = {\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} + {\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
 > \tag{25}$$
@@ -591,7 +591,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (The split in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), when $X= 0$ and $Y= 0$, the constant [prediction function](#def-prediction-function) $m_1$, with $m_1\mathopen{}\left(X\right)\mathclose{} = 3$, has [prediction error](#def-prediction-error) ${\mathbb{e}\mathopen{}\left(m_1\right)\mathclose{}} = 3$. The conditional mean is ${\mu\mathopen{}\left(0\right)\mathclose{}} = 1$, so ${\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} = 1$ and ${\mathopen{}\left(m_1\mathopen{}\left(0\right)\mathclose{} - {\mu\mathopen{}\left(0\right)\mathclose{}}\right)\mathclose{}} = 2$, and $3 = 1 + 2$.
+> **Example 12 (The split in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), when $X= 0$ and $Y= 0$, the constant [prediction function](#def-prediction-function) $m_1$, with $m_1\mathopen{}\left(X\right)\mathclose{} = 3$, has [prediction error](#def-prediction-error) ${\mathbb{e}\mathopen{}\left(m_1\right)\mathclose{}} = 3$. The [conditional mean](conditional-expectation.llms.md#def-cond-expectation) is ${\mu\mathopen{}\left(0\right)\mathclose{}} = 1$, so ${\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} = 1$ and ${\mathopen{}\left(m_1\mathopen{}\left(0\right)\mathclose{} - {\mu\mathopen{}\left(0\right)\mathclose{}}\right)\mathclose{}} = 2$, and $3 = 1 + 2$.
 
 > **NOTE:**
 >
@@ -604,7 +604,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 >
 > *Proof*. The product has an [expectation](expectation.llms.md#def-expectation), for the following reason. The [law of total variance](variance-covariance.llms.md#thm-total-variance) gives ${\operatorname{Var}\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} \le {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, so ${\mathbb{E}\mathopen{}\left[{\mu\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}}$ is less than infinity, as ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ and ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}}$ are. Each factor is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) of two of these variables, so the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of each factor has an expectation less than infinity. The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of a product is at most half the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the two squares, so it has an expectation less than infinity too.
 >
-> Because ${m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}$ is a function of $X$, by [the pull-out property](conditional-expectation.llms.md#thm-cond-pull-out) it factors out of the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation):
+> Because ${m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}$ is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $X$, by [the pull-out property](conditional-expectation.llms.md#thm-cond-pull-out) it factors out of the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation):
 >
 > $$\begin{aligned}
 > &{{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}}{\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} \mid X\right]\mathclose{}}} \\
@@ -640,7 +640,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 >
 > **Example 13 (The vanishing cross term in the best-predictor exercise)**
 >
-> In [Exercise 9](#exr-best-predictor), take the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$. When $X= 0$, ${\mu\mathopen{}\left(0\right)\mathclose{}} = 1$, so $m_1\mathopen{}\left(0\right)\mathclose{} - {\mu\mathopen{}\left(0\right)\mathclose{}} = 2$, and ${\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} = 1 - Y$ is $1$ or $-1$ with equal [probability](probability-basics.llms.md#def-probability), so the product has conditional mean $0$. The same cancellation happens when $X= 1$, so the expectation of the product is $0$.
+> In [Exercise 9](#exr-best-predictor), take the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$. When $X= 0$, ${\mu\mathopen{}\left(0\right)\mathclose{}} = 1$, so $m_1\mathopen{}\left(0\right)\mathclose{} - {\mu\mathopen{}\left(0\right)\mathclose{}} = 2$, and ${\mathbb{e}\mathopen{}\left(\mu\right)\mathclose{}} = 1 - Y$ is $1$ or $-1$ with equal [probability](probability-basics.llms.md#def-probability), so the product has [conditional mean](conditional-expectation.llms.md#def-cond-expectation) $0$. The same cancellation happens when $X= 1$, so the [expectation of](expectation.llms.md#def-expectation) the product is $0$.
 
 > **NOTE:**
 >
@@ -707,11 +707,13 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (The best predictor in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), consider the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$. Its [squared-error risk](#def-squared-error-risk) is ${R\mathopen{}\left(m_1\right)\mathclose{}} = 5$. The risk of the conditional mean is ${R\mathopen{}\left(m^*\right)\mathclose{}} = 1$. So $m_1$ has the larger risk. The inequality is strict because $m_1\mathopen{}\left(X\right)\mathclose{} \ne {m^*\mathopen{}\left(X\right)\mathclose{}}$.
+> **Example 15 (The best predictor in the best-predictor exercise)**
+>
+> In [Exercise 9](#exr-best-predictor), consider the constant [prediction](#def-prediction) $m_1\mathopen{}\left(X\right)\mathclose{} = 3$. Its [squared-error risk](#def-squared-error-risk) is ${R\mathopen{}\left(m_1\right)\mathclose{}} = 5$. The [risk](#def-risk) of the [conditional mean](conditional-expectation.llms.md#def-cond-expectation) is ${R\mathopen{}\left(m^*\right)\mathclose{}} = 1$. So $m_1$ has the larger risk. The [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) is [strict](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) because $m_1\mathopen{}\left(X\right)\mathclose{} \ne {m^*\mathopen{}\left(X\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> *Remark 7* (The best prediction function under absolute error loss is a median). [Theorem 2](#thm-best-predictor) is about [squared error loss](#def-squared-error-loss). For [absolute error loss](#def-absolute-error-loss), Hastie et al. [\[3, p. 20\]](#ref-hastie2009elements) state that the best [prediction function](#def-prediction-function) is a median of the [conditional distribution](joint-conditional.llms.md#def-cond-distribution), instead of its [mean](conditional-expectation.llms.md#def-cond-expectation). This statement is given here without proof.
+> *Remark 7* (The best prediction function under absolute error loss is a median). [Theorem 2](#thm-best-predictor) is about [squared error loss](#def-squared-error-loss). For [absolute error loss](#def-absolute-error-loss), Hastie et al. [\[3, p. 20\]](#ref-hastie2009elements) state that the best [prediction function](#def-prediction-function) is a median of the [conditional distribution](joint-conditional.llms.md#def-cond-distribution), instead of its [mean](conditional-expectation.llms.md#def-cond-expectation). This [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) is given here without [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof).
 
 > **NOTE:**
 >
@@ -747,7 +749,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> *Remark 8* (The residual risk does not depend on the prediction function). The [residual risk](#def-irreducible-risk) depends only on the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $(X, Y)$ and not on the prediction function $m$, so no choice of $m$ can achieve a smaller risk. It is the minimum only among [prediction functions](#def-prediction-function) of the given $X$: the [outcome](#def-outcome) may also depend on variables that $X$ leaves out, and those variables are part of the unexplained variation $Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$. Measuring one of them and adding it to the variables in $X$ can lower the residual risk, as in [Example 17](#exm-irreducible-risk-added-predictor). [\[5, Sec. 2.1.1\]](#ref-james2021islr2e), p. 18 makes the same point: the error term “may contain unmeasured variables that are useful in predicting \[$Y$\]”.
+> *Remark 8* (The residual risk does not depend on the prediction function). The [residual risk](#def-irreducible-risk) depends only on the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $(X, Y)$ and not on the [prediction function](#def-prediction-function) $m$, so no choice of $m$ can achieve a smaller [risk](#def-risk). It is the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) only among [prediction functions](#def-prediction-function) of the given $X$: the [outcome](#def-outcome) may also depend on variables that $X$ leaves out, and those variables are part of the unexplained variation $Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$. Measuring one of them and adding it to the variables in $X$ can reduce the residual risk, as in [Example 17](#exm-irreducible-risk-added-predictor). [\[5, Sec. 2.1.1\]](#ref-james2021islr2e), p. 18 makes the same point: the error term “may contain unmeasured variables that are useful in predicting \[$Y$\]”.
 
 > **NOTE:**
 >
@@ -806,7 +808,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Reducible risk)** The **reducible risk** of a [prediction function](#def-prediction-function) $m$ is the [expectation of](expectation.llms.md#def-expectation) the squared difference between ${m\mathopen{}\left(X\right)\mathclose{}}$ and the [conditional mean](conditional-expectation.llms.md#def-cond-expectation-function) ${\mu\mathopen{}\left(X\right)\mathclose{}}$ of the [outcome](#def-outcome):
+> **Definition 13 (Reducible risk)** The **reducible risk** of a [prediction function](#def-prediction-function) $m$ is the [expectation of](expectation.llms.md#def-expectation) the squared [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between ${m\mathopen{}\left(X\right)\mathclose{}}$ and the [conditional mean](conditional-expectation.llms.md#def-cond-expectation-function) ${\mu\mathopen{}\left(X\right)\mathclose{}}$ of the [outcome](#def-outcome):
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
 
@@ -874,12 +876,12 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> *Remark*. This characterization of the best predictor under squared error loss follows Hastie et al. [\[3, Sec. 2.4\]](#ref-hastie2009elements), eq. 2.11. The risk identity in [Theorem 1](#thm-risk-decomposition)
+> *Remark*. This characterization of the best [prediction function](#def-prediction-function) under [squared error loss](#def-squared-error-loss) follows Hastie et al. [\[3, Sec. 2.4\]](#ref-hastie2009elements), eq. 2.11. The [risk](#def-risk) [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity) in [Theorem 1](#thm-risk-decomposition)
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > \tag{44}$$
 >
-> shows that the total squared-error risk is the sum of the residual risk ([Definition 12](#def-irreducible-risk)) and the reducible risk ([Definition 13](#def-reducible-risk)). James et al. [\[5, Sec. 2.1.1\]](#ref-james2021islr2e), pp. 18–19 calls the squared difference between a [prediction function](#def-prediction-function) and the [conditional mean](conditional-expectation.llms.md#def-cond-expectation-function) the “reducible error”.
+> shows that the total [squared-error risk](#def-squared-error-risk) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the residual risk ([Definition 12](#def-irreducible-risk)) and the reducible risk ([Definition 13](#def-reducible-risk)). James et al. [\[5, Sec. 2.1.1\]](#ref-james2021islr2e), pp. 18–19 calls the squared difference between a [prediction function](#def-prediction-function) and the [conditional mean](conditional-expectation.llms.md#def-cond-expectation-function) the “reducible error”.
 
 > **NOTE:**
 >
@@ -911,15 +913,17 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> **Example 20 (Uniqueness in the best-predictor exercise)** In [Exercise 9](#exr-best-predictor), $m_2\mathopen{}\left(X\right)\mathclose{} = 4X$ differs from ${m^*\mathopen{}\left(X\right)\mathclose{}}$ when $X= 0$, which has probability $0.5$. So $m_2$ is not a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer), which matches its [risk](#def-risk) $2$ being larger than $1$.
+> **Example 20 (Uniqueness in the best-predictor exercise)**
+>
+> In [Exercise 9](#exr-best-predictor), $m_2\mathopen{}\left(X\right)\mathclose{} = 4X$ differs from ${m^*\mathopen{}\left(X\right)\mathclose{}}$ when $X= 0$, which has [probability](probability-basics.llms.md#def-probability) $0.5$. So $m_2$ is not a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer), which matches its [risk](#def-risk) $2$ being larger than $1$.
 
 # 2 The best constant prediction
 
 > **NOTE:**
 >
-> **Exercise 15 (Predicting with one number)** A city must predict how many burglaries $Y$ a randomly chosen neighborhood will have next year, using no [input](#def-input) at all: it predicts the same number $c$ for every neighborhood. Let $\mu$ be the [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ of $Y$. The [expected squared error](#def-squared-error-risk) of $c$ says how far that one number misses on [average](expectation.llms.md#def-expectation), so it is the quantity the city wants to make small.
+> **Exercise 15 (Predicting with one number)** A city must [predict](#def-prediction) how many burglaries $Y$ a randomly chosen neighborhood will have next year, using no [input](#def-input) at all: it predicts the same number $c$ for every neighborhood. Let $\mu$ be the [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ of $Y$. The [expected squared error](#def-squared-error-risk) of $c$ says how far that one number misses on [average](expectation.llms.md#def-expectation), so it is the quantity the city wants to make small.
 >
-> Express the expected squared error of the [prediction](#def-prediction) $c$ as a function of $c$.
+> Express the expected squared error of the [prediction](#def-prediction) $c$ as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $c$.
 >
 > > **TIP:**
 > >
@@ -949,7 +953,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 > = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left(Y - \mu\right)\mathclose{}} + {\mathopen{}\left(\mu - c\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} .
 > \tag{47}$$
 >
-> Expand the square, using the [square of a sum](https://morrison-lab.github.io/mds/algebra-sums.html#thm-square-of-a-sum):
+> [Expand](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-expand-product) the square, using the [square of a sum](https://morrison-lab.github.io/mds/algebra-sums.html#thm-square-of-a-sum):
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
 > = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2} + 2 {\mathopen{}\left(Y - \mu\right)\mathclose{}}{\mathopen{}\left(\mu - c\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\right]\mathclose{}} .
@@ -992,7 +996,7 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Add and subtract $\mu$ inside the square, expand it, and take the [expectation](expectation.llms.md#def-expectation) [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) by term:
+> *Proof*. Add and subtract $\mu$ inside the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), [expand](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-expand-product) it, and take the [expectation](expectation.llms.md#def-expectation) [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) by term:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
@@ -1023,14 +1027,14 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> *Solution 17*. In [Equation 52](#eq-constant-prediction-decompose), the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), so it is never negative, and it is zero exactly when $c = \mu$. So
+> *Solution 17*. In [Equation 52](#eq-constant-prediction-decompose), the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), so it is never negative, and it is zero [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $c = \mu$. So
 >
 > $$\begin{aligned}
 > c &= \mu\\
 > &= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > \end{aligned}$$
 >
-> minimizes the [expected squared error](#def-squared-error-risk), and no other number does. The [set of minimizers](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin) has the single element $\mu$.
+> minimizes the [expected squared error](#def-squared-error-risk), and no other number does. The [set of minimizers](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin) has the single [element](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) $\mu$.
 
 > **NOTE:**
 >
@@ -1050,7 +1054,9 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> **Corollary 3 (The mean is the best constant prediction under squared error)** Under the assumptions of [Theorem 4](#thm-constant-prediction-decompose),
+> **Corollary 3 (The mean is the best constant prediction under squared error)**
+>
+> Under the assumptions of [Theorem 4](#thm-constant-prediction-decompose),
 >
 > $$\arg \min_{c \in \mathbb{R}} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}} = {\mathopen{}\left\{\mu\right\}\mathclose{}}
 > \quad \text{and} \quad
@@ -1060,11 +1066,11 @@ Last modified: 2026-12-31 15:58:21 (PST)
 
 > **NOTE:**
 >
-> *Proof*. In [Equation 52](#eq-constant-prediction-decompose) the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a square, so it is never negative, and it is zero exactly when $c = \mu$. So $c = \mu$ minimizes the expected squared error and no other number does, and at $c = \mu$ the expected squared error is ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$.
+> *Proof*. In [Equation 52](#eq-constant-prediction-decompose) the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), so it is never negative, and it is zero [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $c = \mu$. So $c = \mu$ minimizes the [expected squared error](#def-squared-error-risk) and no other number does, and at $c = \mu$ the expected squared error is ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 21 (The best constant prediction of fuel economy)** Take the 392 cars in the Auto data [described on the limit theorems page](limit-theorems.llms.md#exm-clt-auto) as the whole population, and predict the fuel economy (`mpg`) of a car drawn at random with one number $c$. The code below computes the expected squared error of three constants, and sets each beside the right side of [Equation 52](#eq-constant-prediction-decompose).
+> **Example 21 (The best constant prediction of fuel economy)** Take the 392 cars in the Auto data [described on the limit theorems page](limit-theorems.llms.md#exm-clt-auto) as the whole population, and [predict](#def-prediction) the fuel economy (`mpg`) of a car drawn [at random](probability-basics.llms.md#def-random-choice) with one number $c$. This code computes the [expected squared error](#def-squared-error-risk) of three constant [predictions](#def-prediction), and puts each beside the right side of [Equation 52](#eq-constant-prediction-decompose).
 >
 > ``` downlit
 > auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
