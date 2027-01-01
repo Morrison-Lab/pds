@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 01:14:20 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 01:49:55 (PST)</p>
 </section><section id="sec-prob-haz" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Survival functions</h2>
 <p><span id="sec-survival-hazard"></span></p>
@@ -406,9 +406,9 @@
 \begin{aligned}
 1 - {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}
 &amp;= \int_{u=-\infty}^{\infty} \mathbb{f}(u)\,du - \int_{u=-\infty}^{t} \mathbb{f}(u)\,du
-&amp;&amp; \text{(total integral is 1; } \mathbb{F}\text{ is the integral of } \mathbb{f}\text{)} \\
+&amp;&amp; \text{(integrals of } \mathbb{f}\text{)} \\
 &amp;= \int_{u=t}^{\infty} \mathbb{f}(u)\,du
-&amp;&amp; \text{(split the first integral at } t \text{ and cancel)}
+&amp;&amp; \text{(split at } t \text{ and cancel)}
 \end{aligned}
 \tag{4}\]</span></span></p>
 </div>
@@ -1054,7 +1054,7 @@ Figure&nbsp;5: <a href="#/def-cuhaz">Cumulative hazard function</a> of an <a hre
 &amp;= \frac{\mathbb{f}(u)}{\mathbb{S}(u)}
 &amp;&amp; \text{(simplify)} \\
 &amp;= {\mathbb{h}}(u)
-&amp;&amp; \text{(hazard equals density over survival)}
+&amp;&amp; \text{(density over survival)}
 \end{aligned}
 \tag{28}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}}\)</span> is continuous, because <span class="math inline">\(\mathbb{S}\)</span> is continuous for a continuous <span class="math inline">\(T\)</span>, and it has derivative <span class="math inline">\({\mathbb{h}}(u)\)</span> at all but <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a> points, so it is an <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-antiderivative" class="cross-site-xref">antiderivative</a> of <span class="math inline">\({\mathbb{h}}\)</span> for the fundamental <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem" class="cross-site-xref">theorem</a> of calculus. As <span class="math inline">\(u \to -\infty\)</span>, <span class="math inline">\(\mathbb{S}(u) \to 1\)</span>, so <span class="math inline">\(-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(u)\right\}\mathclose{}} \to 0\)</span>. Therefore:</p>

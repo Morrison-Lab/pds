@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:14:20 (PST)
+Last modified: 2027-01-01 01:49:55 (PST)
 
 # 1 Vectors of random variables
 
@@ -179,7 +179,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > Split the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B\right\}\mathclose{}}$ by the value of $Y$, and then write each [conditional probability](probability-basics.llms.md#def-conditional-prob) as an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral):
 >
 > $$\begin{aligned}
-> \Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B)
+> &\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B) \\
 > &= \sum_{y= 0}^{1} \Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B,\, Y= y)
 > && \text{(law of total probability)} \\
 > &= \sum_{y= 0}^{1} {{\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B \mid Y= y\right)\mathclose{}}}\,\mathbb{P}(Y= y)
@@ -216,11 +216,11 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > *Proof*. Let $B \subseteq \mathbb{R}^{p}$ be a [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set). The [events](probability-basics.llms.md#def-event) ${\mathopen{}\left\{Y= y\right\}\mathclose{}}$, for $y\in \mathcal{R}(Y)$, are a [partition of](probability-basics.llms.md#def-partition) the [sample space](probability-basics.llms.md#def-sample-space): $Y$ takes exactly one value for each [outcome](probability-basics.llms.md#def-experiment-outcome), and it has [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) values because it is [discrete](random-variables.llms.md#def-discrete-rv). So the [law of total probability](probability-basics.llms.md#thm-total-prob) applies to the event ${\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B\right\}\mathclose{}}$. In the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) that it gives, a term with $\mathbb{P}(Y= y) = 0$ is $0$, because $\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B,\, Y= y) \le \mathbb{P}(Y= y)$. The [law of conditional probability](probability-basics.llms.md#thm-law-conditional-prob) applies to each remaining term. The sum is an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) with respect to [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on the values of $Y$. Counting measure is $\sigma$-finite here, because there are countably many values, and every term is nonnegative, so [Tonelli’s theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure) lets the sum and the integral over $B$ trade places:
 >
 > $$\begin{aligned}
-> \Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B)
+> &\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B) \\
 > &= \sum_{y\in \mathcal{R}(Y)} \Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B,\, Y= y)
 > && \text{(law of total probability)} \\
 > &= \sum_{y:\, \mathbb{P}(Y= y) > 0} \Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B,\, Y= y)
-> && \text{(drop the terms that are } 0 \text{)} \\
+> && \text{(drop the zero terms)} \\
 > &= \sum_{y:\, \mathbb{P}(Y= y) > 0} {{\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B \mid Y= y\right)\mathclose{}}}\,\mathbb{P}(Y= y)
 > && \text{(conditional probability)} \\
 > &= \sum_{y:\, \mathbb{P}(Y= y) > 0} \mathopen{}\left(\int_B \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= y)\,d\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\,\mathbb{P}(Y= y)

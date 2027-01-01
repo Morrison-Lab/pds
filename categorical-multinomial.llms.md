@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:14:20 (PST)
+Last modified: 2027-01-01 01:49:55 (PST)
 
 # 1 The categorical distribution
 
@@ -281,7 +281,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > The second uses [Corollary: Variance of a sum of two random variables](covariance-matrix.llms.md#cor-var-lincom2), and then [Theorem: Mean and variance of the binomial distribution](distributions.llms.md#thm-binomial-moments) for each count:
 >
 > $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(N_j + N_k\right)\mathclose{}}
+> &{\operatorname{Var}\mathopen{}\left(N_j + N_k\right)\mathclose{}} \\
 > &= {\operatorname{Var}\mathopen{}\left(N_j\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(N_k\right)\mathclose{}} + 2 {\operatorname{Cov}\mathopen{}\left(N_j, N_k\right)\mathclose{}}
 > && \text{(variance of a sum)} \\
 > &= n \pi_j (1 - \pi_j) + n \pi_k (1 - \pi_k) + 2 {\operatorname{Cov}\mathopen{}\left(N_j, N_k\right)\mathclose{}}

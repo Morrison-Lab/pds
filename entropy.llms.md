@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:14:20 (PST)
+Last modified: 2027-01-01 01:49:55 (PST)
 
 # 1 Surprisal
 
@@ -410,9 +410,11 @@ Last modified: 2027-01-01 01:14:20 (PST)
 
 > **NOTE:**
 >
-> **Theorem 6 (Entropy of a quantized random variable)** Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) whose [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and is $0$ outside a [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval). For a bin width $\Delta > 0$, let $X^\Delta$ be the [discrete random variable](random-variables.llms.md#def-discrete-rv) that equals $i$ when $i\Delta \le X < (i+1)\Delta$. Then
+> **Theorem 6 (Entropy of a quantized random variable)**
 >
-> $${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta \to {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \quad \text{as } \Delta \to 0.$$
+> Let $X$ be a [continuous random variable](random-variables.llms.md#def-continuous-rv) whose [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and is $0$ outside a [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval). For a bin width $\Delta > 0$, let $X^\Delta$ be the [discrete random variable](random-variables.llms.md#def-discrete-rv) that equals $i$ when $i\Delta \le X < (i+1)\Delta$. Then
+>
+> $${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} + \log \Delta \to {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \quad \text{as } \Delta \to 0. \tag{7}$$
 >
 > [\[5\]](#ref-cover2006elements), Theorem 8.3.1
 
@@ -421,11 +423,13 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > *Proof*. Only [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) bins meet the [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), so ${\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}}$ is a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over those bins. Because the [density](random-variables.llms.md#def-pdf) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), in every bin it takes the value $\mathbb{P}(i\Delta \le X < (i+1)\Delta)/\Delta$ at some point $x_i$ of that bin. If the density is [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) on the bin, any point of the bin takes that value. Otherwise $\mathbb{P}(i\Delta \le X < (i+1)\Delta)/\Delta$ equals $\frac{1}{\Delta}\int_{i\Delta}^{(i+1)\Delta} \mathbb{p}(X=x)\,dx$, the density’s [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over the bin divided by the bin’s width, so the value lies [strictly](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) between the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) and the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the density on the closed bin, so by [continuity](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) the density takes it at a point strictly between the two, which is inside the bin. By the choice of $x_i$, the [probability mass](random-variables.llms.md#def-pmf) of $X^\Delta$ at $i$ is $\mathbb{P}(X^\Delta = i) = \mathbb{p}(X=x_i)\,\Delta$. By [Theorem 1](#thm-entropy-discrete), with each sum over the bins of positive [probability](probability-basics.llms.md#def-probability) (a bin of probability $0$ adds nothing to the [entropy](#def-entropy)),
 >
 > $$\begin{aligned}
-> {\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}}
+> &{\mathbb{H}\mathopen{}\left(X^\Delta\right)\mathclose{}} \\
 > &= -\sum_i \mathbb{p}(X=x_i)\,\Delta \log \mathopen{}\left(\mathbb{p}(X=x_i)\,\Delta\right)\mathclose{} \\
-> &= -\sum_i \Delta\, \mathbb{p}(X=x_i) \log \mathbb{p}(X=x_i) - \sum_i \mathbb{p}(X=x_i)\,\Delta \log \Delta && \text{(log of a product)} \\
-> &= -\sum_i \Delta\, \mathbb{p}(X=x_i) \log \mathbb{p}(X=x_i) - \log \Delta. && \text{(the masses sum to } 1 \text{)}
-> \end{aligned}$$
+> &= -\sum_i \Delta\, \mathbb{p}(X=x_i) \log \mathbb{p}(X=x_i) && \text{(log of a product)} \\
+> &\quad - \sum_i \mathbb{p}(X=x_i)\,\Delta \log \Delta \\
+> &= -\sum_i \Delta\, \mathbb{p}(X=x_i) \log \mathbb{p}(X=x_i) - \log \Delta && \text{(PMF sums to } 1 \text{)}
+> \end{aligned}
+> \tag{8}$$
 >
 > Adding $\log \Delta$ to both sides leaves the first sum. A bin of probability $0$ has density $0$ throughout, because a continuous density is never negative, so that bin adds $0$ to this sum too, by the convention $0 \log 0 = 0$ of [Theorem 2](#thm-entropy-continuous). The sum is therefore a [Riemann sum](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-sum) for $-\int \mathbb{p}(X=x) \log \mathbb{p}(X=x)\, dx$ over the bounded interval, with mesh $\Delta$ (the bin grid need not line up with where the interval starts and ends, because the density is $0$ outside it), whose [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). By [Theorem 2](#thm-entropy-continuous), the value of that integral is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$, and a Riemann sum [converges](https://morrison-lab.github.io/mds/calculus-integration.html#thm-riemann-general) to its [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) as $\Delta \to 0$.
 

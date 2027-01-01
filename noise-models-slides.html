@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 01:14:20 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 01:49:55 (PST)</p>
 </section><section class="slide level2"><p>An <a href="loss-risk.html#def-outcome">outcome</a> differs from its <a href="conditional-expectation.html#def-cond-expectation">conditional mean</a> by its <a href="variance-covariance.html#rem-conditional-marginal-noise">noise</a>.</p>
 <ul>
 <li>The first section splits the outcome into these two parts.</li>
@@ -391,7 +391,7 @@ Y- {m\mathopen{}\left(X\right)\mathclose{}} = {\mathopen{}\left({\mu\mathopen{}\
 <p><span class="proof-title"><em>Proof</em>. </span>Start from the right side of <a href="#/eq-prediction-error-gap" class="quarto-xref">Equation&nbsp;2</a>. Its <a href="variance-covariance.html#rem-conditional-marginal-noise">noise</a> is <span class="math inline">\(\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}\)</span> by <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition" class="cross-site-xref">definition</a>, and each later row <!-- check-term-links: allow: "row" here means a line of an aligned display, not a matrix row --> applies one operation, named at its right end:</p>
 <p><span id="eq-prediction-error-gap-proof"><span class="math display">\[
 \begin{aligned}
-{\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + \varepsilon
+&amp;{\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + \varepsilon\\
 &amp;= {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + {\mathopen{}\left(Y - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} &amp;&amp; \text{(definition of the noise)} \\
 &amp;= {\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}} + Y- {\mu\mathopen{}\left(X\right)\mathclose{}} &amp;&amp; \text{(removing the parentheses)} \\
 &amp;= Y+ {\mu\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}} &amp;&amp; \text{(reordering the terms)} \\
@@ -423,13 +423,13 @@ Y- {m\mathopen{}\left(X\right)\mathclose{}} = {\mathopen{}\left({\mu\mathopen{}\
 <p><span class="proof-title"><em>Solution 1</em>. </span>Given <span class="math inline">\(X= x\)</span>, the value <span class="math inline">\({\mu\mathopen{}\left(X\right)\mathclose{}}\)</span> is the constant <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span>. Moving that constant across the inequality turns a statement about the <a href="./variance-covariance.html#rem-conditional-marginal-noise">noise</a> into one about the <a href="loss-risk.html#def-outcome">outcome</a>. <!-- check-term-links: allow: "inequality" is the ordinary word for the comparison inside the event --></p>
 <p><span id="eq-noise-distribution-shift"><span class="math display">\[
 \begin{aligned}
-{{\Pr\mathopen{}\left(\varepsilon\le t \mid X= x\right)\mathclose{}}}
+&amp;{{\Pr\mathopen{}\left(\varepsilon\le t \mid X= x\right)\mathclose{}}} \\
 &amp;= {{\Pr\mathopen{}\left(Y- {\mu\mathopen{}\left(X\right)\mathclose{}} \le t \mid X= x\right)\mathclose{}}}
 &amp;&amp; \text{(definition of the noise)} \\
 &amp;= {{\Pr\mathopen{}\left(Y- {\mu\mathopen{}\left(x\right)\mathclose{}} \le t \mid X= x\right)\mathclose{}}}
-&amp;&amp; \text{(given } X= x\text{, } {\mu\mathopen{}\left(X\right)\mathclose{}} = {\mu\mathopen{}\left(x\right)\mathclose{}} \text{)} \\
+&amp;&amp; \text{(substitute } X= x\text{)} \\
 &amp;= {{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + t \mid X= x\right)\mathclose{}}}
-&amp;&amp; \text{(add } {\mu\mathopen{}\left(x\right)\mathclose{}} \text{ to both sides of the inequality)}
+&amp;&amp; \text{(add } {\mu\mathopen{}\left(x\right)\mathclose{}} \text{ to both sides)}
 \end{aligned}
 \tag{4}\]</span></span></p>
 <p>So the noise at <span class="math inline">\(t\)</span> has the <a href="./probability-basics.html#def-probability">probability</a> that the <a href="loss-risk.html#def-outcome">outcome</a> has at <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}} + t\)</span>: the noise’s <a href="./joint-conditional.html#def-cond-distribution">conditional distribution</a> is the outcome’s, moved left by <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span>.</p>

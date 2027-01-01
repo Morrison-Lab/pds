@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:14:20 (PST)
+Last modified: 2027-01-01 01:49:55 (PST)
 
 # 1 Defining probabilities
 
@@ -804,9 +804,10 @@ Last modified: 2027-01-01 01:14:20 (PST)
 >
 > $$\begin{aligned}
 > \Pr(A)
-> &= {\Pr\mathopen{}\left(\bigcup_{i=1}^{\infty} (A \cap B_i)\right)\mathclose{}} && \text{(the union of the events } A \cap B_i \text{ is } A \text{)}
-> \\&= \sum_{i=1}^{\infty} \Pr(A \cap B_i) && \text{(countable additivity for the mutually exclusive events } A \cap B_i \text{)}
-> \end{aligned}$$
+> &= {\Pr\mathopen{}\left(\bigcup_{i=1}^{\infty} (A \cap B_i)\right)\mathclose{}} && \text{(the union is } A \text{)}
+> \\&= \sum_{i=1}^{\infty} \Pr(A \cap B_i) && \text{(countable additivity)}
+> \end{aligned}
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -814,7 +815,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 >
 > Let $A$ be an [event](#def-event), and let $B_1, B_2, \ldots$ be a [partition of](#def-partition) the [sample space](#def-sample-space), with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) or infinitely many parts, whose events each have a positive [probability](#def-probability). The probability of $A$ is the [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of its [conditional probabilities](#def-conditional-prob) given the parts, each times the probability of its part:
 >
-> $$\Pr(A) = \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) \tag{17}$$
+> $$\Pr(A) = \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) \tag{18}$$
 
 > **NOTE:**
 >
@@ -825,7 +826,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > &= \sum_{i} \Pr(A \cap B_i) && \text{(law of total probability)}
 > \\&= \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) && \text{(law of conditional probability)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{19}$$
 
 > **NOTE:**
 >
@@ -833,7 +834,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 >
 > Let $A$ and $B$ be [events](#def-event) that both have a positive [probability](#def-probability). The [conditional probability](#def-conditional-prob) of $A$ given $B$ is the conditional probability of $B$ given $A$, times the probability of $A$, divided by the probability of $B$ [\[17\]](#ref-wikipedia_bayes_theorem):
 >
-> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{19}$$
+> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{20}$$
 
 > **NOTE:**
 >
@@ -848,7 +849,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > &= \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)}
 > && \text{(law of conditional probability)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{21}$$
 
 > **NOTE:**
 >
@@ -858,7 +859,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 >
 > Choose a person [at random](#def-random-choice). Let $D$ be the [event](#def-event) that the person has the disease, let ${+}$ be the event that the test is positive, and let ${-}= \neg {+}$ be the event that the test is negative. The given [probabilities](#def-probability) are:
 >
-> $${{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({-} \mid\neg D\right)\mathclose{}}} = 0.99, \qquad \Pr(D) = 0.07 \tag{21}$$
+> $${{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({-} \mid\neg D\right)\mathclose{}}} = 0.99, \qquad \Pr(D) = 0.07 \tag{22}$$
 >
 > Every test is either positive or negative, so the [conditional probabilities](#def-conditional-prob) of ${+}$ and ${-}$ given $\neg D$ add to 1. The conditional probability of a positive test given no disease is therefore:
 >
@@ -871,7 +872,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > &= 0.01
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{23}$$
 >
 > [Theorem 8](#thm-total-prob-conditional) gives the probability of a positive test, because $D$ and $\neg D$ are a [partition of](#def-partition) the [sample space](#def-sample-space):
 >
@@ -886,7 +887,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > &= 0.0786
 > && \text{(add)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{24}$$
 >
 > [Theorem 9](#thm-bayes) then gives the conditional probability of the disease given a positive test:
 >
@@ -901,7 +902,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > &\approx 0.88
 > && \text{(divide)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{25}$$
 >
 > The test is right for 99% of the people in each group, but only about 88% of the people who test positive have the disease, because few people have it. [Figure 4](#fig-exm-bayes) shows the same numbers as counts.
 >
@@ -944,7 +945,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 >
 > Let $A$ and $B$ be [events](#def-event), where $B$ is evidence about whether $A$ [occurs](#def-occurs). The **prior probability** of $A$, or **prior**, is the [probability](#def-probability) of $A$ before the evidence is taken into account [\[18\]](#ref-wiktionary_prior_probability), [\[19\]](#ref-wikipedia_prior_probability):
 >
-> $$\text{prior probability of } A \stackrel{\text{def}}{=}\Pr(A) \tag{25}$$
+> $$\text{prior probability of } A \stackrel{\text{def}}{=}\Pr(A) \tag{26}$$
 
 > **NOTE:**
 >
@@ -952,7 +953,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 >
 > Let $A$ and $B$ be [events](#def-event), where $B$ is evidence about whether $A$ [occurs](#def-occurs) and has a positive [probability](#def-probability). The **posterior probability** of $A$, or **posterior**, is the [conditional probability](#def-conditional-prob) of $A$ given the evidence [\[20\]](#ref-wiktionary_posterior_probability), [\[21\]](#ref-wikipedia_posterior_probability):
 >
-> $$\text{posterior probability of } A \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \tag{26}$$
+> $$\text{posterior probability of } A \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \tag{27}$$
 
 > **NOTE:**
 >
@@ -971,7 +972,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > &\approx 0.0008
 > && \text{(divide)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{28}$$
 >
 > A positive test raises the [probability](#def-probability) of the disease from 7% to about 88%, and a negative test reduces it to less than 0.1%. [Figure 5](#fig-prior-posterior) compares the three probabilities.
 >
@@ -1037,11 +1038,11 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > &= {{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)
 > && \text{(definition, times } \Pr(A) \text{)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{29}$$
 >
 > Dividing both sides by $\Pr(B)$ gives [Bayes’ theorem](#thm-bayes):
 >
-> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{29}$$
+> $${{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{30}$$
 >
 > The two [conditional probabilities](#def-conditional-prob) exist because $\Pr(A)$ and $\Pr(B)$ are positive, and the solution uses no other assumption.
 >
@@ -1052,13 +1053,13 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > - $\Pr(A)$ is the [prior probability](#def-prior-probability) of $A$.
 > - $\Pr(B)$ is the [probability](#def-probability) of the evidence.
 >
-> [Equation 29](#eq-bayes) also shows how the [posterior](#def-posterior-probability) changes when one factor changes and the others stay fixed. A larger [prior](#def-prior-probability) or a larger likelihood raises the posterior, and a larger probability of the evidence reduces it.
+> [Equation 30](#eq-bayes) also shows how the [posterior](#def-posterior-probability) changes when one factor changes and the others stay fixed. A larger [prior](#def-prior-probability) or a larger likelihood raises the posterior, and a larger probability of the evidence reduces it.
 
 > **NOTE:**
 >
 > **Exercise 2 (A test that is right 99% of the time)** A screening test for a disease is positive for $99\%$ of people who have it and negative for $99\%$ of people who do not. One person in a thousand has the disease.
 >
-> A randomly screened person tests positive. What is the [probability](#def-probability) that they have the disease? Guess first, then compute it with [Equation 29](#eq-bayes).
+> A randomly screened person tests positive. What is the [probability](#def-probability) that they have the disease? Guess first, then compute it with [Equation 30](#eq-bayes).
 
 > **NOTE:**
 >
@@ -1066,14 +1067,15 @@ Last modified: 2027-01-01 01:14:20 (PST)
 >
 > Let $S$ be the [event](#def-event) that the person has the disease, and let ${+}$ be the event that the test is positive. The three given numbers are:
 >
-> $${{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{30}$$
+> $${{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{31}$$
 >
-> [Equation 29](#eq-bayes) needs the [probability](#def-probability) $\Pr({+})$ of a positive test. [Theorem 8](#thm-total-prob-conditional) gives it, with one part for the people who have the disease and one for the people who do not:
+> [Equation 30](#eq-bayes) needs the [probability](#def-probability) $\Pr({+})$ of a positive test. [Theorem 8](#thm-total-prob-conditional) gives it, with one part for the people who have the disease and one for the people who do not:
 >
 > $$\begin{aligned}
 > &\Pr({+})
-> \\&= {{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} \cdot\Pr(S) + {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} \cdot\Pr(\neg S)
+> \\&= {{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} \cdot\Pr(S)
 > && \text{(law of total probability)} \\
+> &\quad + {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} \cdot\Pr(\neg S) \\
 > &= 0.99 \cdot 0.001 + 0.01 \cdot 0.999
 > && \text{(substitute the given numbers)} \\
 > &= 0.00099 + 0.00999
@@ -1081,7 +1083,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > &= 0.01098
 > && \text{(add)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{32}$$
 >
 > The [conditional probability](#def-conditional-prob) of the disease given a positive test is then:
 >
@@ -1094,7 +1096,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > &\approx 0.0902
 > && \text{(divide)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{33}$$
 >
 > About **9%**, not the 99% most people guess.
 >

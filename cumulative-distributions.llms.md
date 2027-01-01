@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:14:20 (PST)
+Last modified: 2027-01-01 01:49:55 (PST)
 
 # 1 Cumulative distribution functions
 
@@ -590,9 +590,9 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > In detail, let $a = t_0 < t_1 < \cdots < t_m = b$ be $a$, $b$, and the exceptional points between them. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\mathbb{F}'$ can have no [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) next to an exceptional point, as for ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \sqrt{t}$ on $[0, 1]$, whose derivative $1 / (2 \sqrt{t})$ has no upper bound near $0$. So the [fundamental theorem of calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2) is applied on a slightly smaller piece $[t_{j - 1} + \Delta, t_j - \Delta]$, where $\mathbb{F}'$ is continuous, for $\Delta\in (0, (t_j - t_{j - 1}) / 2)$:
 >
 > $$\begin{aligned}
-> {\mathbb{F}\mathopen{}\left(t_j\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(t_{j - 1}\right)\mathclose{}}
+> &{\mathbb{F}\mathopen{}\left(t_j\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(t_{j - 1}\right)\mathclose{}} \\
 > &= \lim_{\Delta\downarrow 0} \mathopen{}\left[{\mathbb{F}\mathopen{}\left(t_j - \Delta\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(t_{j - 1} + \Delta\right)\mathclose{}}\right]\mathclose{}
-> && \text{(} \mathbb{F}\text{ is continuous at } t_{j - 1} \text{ and } t_j \text{)} \\
+> && \text{(continuity of } \mathbb{F}\text{)} \\
 > &= \lim_{\Delta\downarrow 0} \int_{t_{j - 1} + \Delta}^{t_j - \Delta} \mathbb{F}'(x)\,dx
 > && \text{(fundamental theorem of calculus)} \\
 > &= \int_{t_{j - 1}}^{t_j} \mathbb{F}'(x)\,dx
@@ -611,7 +611,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > &= \sum_{j=1}^{m} \int_{t_{j - 1}}^{t_j} \mathbb{F}'(x)\,dx
 > && \text{(the result for each piece)} \\
 > &= \int_a^b \mathbb{F}'(x)\,dx
-> && \text{(additivity of the integral over adjacent intervals)}
+> && \text{(additivity over intervals)}
 > \end{aligned}
 > \tag{10}$$
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:14:20 (PST)
+Last modified: 2027-01-01 01:49:55 (PST)
 
 # 1 Surprisal under another distribution
 
@@ -666,7 +666,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
-> &= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} && \text{(KL divergence is cross-entropy minus entropy)} \\
+> &= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} && \text{(entropy plus KL divergence)} \\
 > &= \log K + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} && \text{(}{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = \log K\text{)} \\
 > &> \log K. && \text{(Gibbs' inequality, with } q \ne p \text{)}
 > \end{aligned}

@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 01:14:20 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 01:49:55 (PST)</p>
 </section><section id="sec-couplings" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Couplings</h2>
 
@@ -517,16 +517,16 @@ Figure&nbsp;1: Two couplings of the fair coin and the biased coin. Each cell sho
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><em>At most <span class="math inline">\(\mathopen{}\left|c\right|\mathclose{}\)</span>.</em> The <a href="joint-conditional.html#def-joint-distribution">joint distribution</a> of <span class="math inline">\(X\)</span> and <span class="math inline">\(X + c\)</span> is a <a href="#/def-coupling">coupling</a> of the two <a href="random-variables.html#def-distribution">distributions</a>, and its <a href="expectation.html#def-expectation">expected</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - (X + c)\right|\mathclose{}\right]\mathclose{}} = \mathopen{}\left|c\right|\mathclose{}\)</span>.</p>
-<p><em>At least <span class="math inline">\(\mathopen{}\left|c\right|\mathclose{}\)</span>.</em> Let <span class="math inline">\((X', Y')\)</span> have any coupling of the two distributions as its joint distribution. Then:</p>
+<p><em>At least <span class="math inline">\(\mathopen{}\left|c\right|\mathclose{}\)</span>.</em> Let <span class="math inline">\((X', Y')\)</span> have any coupling of the two distributions as its joint distribution. The first line uses <a href="expectation.html#thm-abs-expectation">Theorem: The absolute value of an expectation is at most the expectation of the absolute value</a> with <span class="math inline">\(Z = X' - Y'\)</span>:</p>
 <p><span id="eq-wasserstein-distance-shift-proof"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X' - Y'\right|\mathclose{}\right]\mathclose{}}
 &amp;\ge \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X' - Y'\right]\mathclose{}}\right|\mathclose{}
-&amp;&amp; \text{(}\href{expectation.html#thm-abs-expectation}{\text{Theorem on another page}}\text{ with } Z = X' - Y' \text{)} \\
+&amp;&amp; \text{(absolute value of a mean)} \\
 &amp;= \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X'\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y'\right]\mathclose{}}\right|\mathclose{}
 &amp;&amp; \text{(}\href{expectation.html#thm-linearity-expectation}{\text{Theorem: Linearity of expectation}}\text{)} \\
 &amp;= \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X + c\right]\mathclose{}}\right|\mathclose{}
-&amp;&amp; \text{(} X' \text{ and } Y' \text{ have these two distributions)} \\
+&amp;&amp; \text{(same distributions)} \\
 &amp;= \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} - \mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c\right)\mathclose{}\right|\mathclose{}
 &amp;&amp; \text{(}\href{expectation.html#thm-linearity-expectation}{\text{Theorem: Linearity of expectation}}\text{)} \\
 &amp;= \mathopen{}\left|c\right|\mathclose{}
@@ -625,7 +625,7 @@ Figure&nbsp;2: Two distances between a point mass at 1 and a point mass at k. Th
 <p><em>At least the area.</em> Take any <a href="#/def-coupling">coupling</a> of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>. The second line uses <a href="fubini-tonelli.html#thm-fubini-tonelli-measure">Theorem: Fubini–Tonelli theorem, measure-theoretic form</a>, and the third uses <a href="expectation.html#thm-abs-expectation">Theorem: The absolute value of an expectation is at most the expectation of the absolute value</a>:</p>
 <p><span id="eq-wasserstein-distance-cdf-lower"><span class="math display">\[
 \begin{aligned}
-{\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}}
+&amp;{\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}} \\
 &amp;= {\mathbb{E}\mathopen{}\left[\int_{\mathbb{R}} \mathopen{}\left|{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right|\mathclose{} \, dt\right]\mathclose{}}
 &amp;&amp; \text{(}\href{#eq-wasserstein-distance-cdf-indicators}{\text{Equation~9}}\text{)} \\
 &amp;= \int_{\mathbb{R}} {\mathbb{E}\mathopen{}\left[\mathopen{}\left|{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right|\mathclose{}\right]\mathclose{}} \, dt

@@ -361,7 +361,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 01:14:20 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 01:49:55 (PST)</p>
 </section><section id="defining-probabilities" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Defining probabilities</h2>
 </section><section class="slide level2"><p><span id="sec-prob-axioms"></span></p>
@@ -1115,19 +1115,19 @@ Figure&nbsp;3: All adults together have area 1. The medium and dark parts togeth
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Since <span class="math inline">\(B_1, B_2, \ldots\)</span> <a href="#/def-partition">partition</a> the <a href="#/def-sample-space">sample space</a>, the <a href="#/def-event">events</a> <span class="math inline">\(A \cap B_1, A \cap B_2, \ldots\)</span> are <a href="#/def-mutually-exclusive">mutually exclusive</a> and their <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> is <span class="math inline">\(A\)</span>. By <a href="https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity">countable additivity</a>:</p>
-<p><span id="eqn-0a98e725" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-total-prob-proof"><span class="math display">\[
 \begin{aligned}
 \Pr(A)
-&amp;= {\Pr\mathopen{}\left(\bigcup_{i=1}^{\infty} (A \cap B_i)\right)\mathclose{}} &amp;&amp; \text{(the union of the events } A \cap B_i \text{ is } A \text{)}
-\\&amp;= \sum_{i=1}^{\infty} \Pr(A \cap B_i) &amp;&amp; \text{(countable additivity for the mutually exclusive events } A \cap B_i \text{)}
+&amp;= {\Pr\mathopen{}\left(\bigcup_{i=1}^{\infty} (A \cap B_i)\right)\mathclose{}} &amp;&amp; \text{(the union is } A \text{)}
+\\&amp;= \sum_{i=1}^{\infty} \Pr(A \cap B_i) &amp;&amp; \text{(countable additivity)}
 \end{aligned}
-\]</span></span></p>
+\tag{17}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-total-prob-conditional" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (Law of total probability: the probability of an event is a weighted sum of conditional probabilities)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: A and the B_i are events and i is an index, as in the law of total probability -->
 <p>Let <span class="math inline">\(A\)</span> be an <a href="#/def-event">event</a>, and let <span class="math inline">\(B_1, B_2, \ldots\)</span> be a <a href="#/def-partition">partition of</a> the <a href="#/def-sample-space">sample space</a>, with <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a> or infinitely many parts, whose events each have a positive <a href="#/def-probability">probability</a>. The probability of <span class="math inline">\(A\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum" class="cross-site-xref">sum</a> of its <a href="#/def-conditional-prob">conditional probabilities</a> given the parts, each times the probability of its part:</p>
-<p><span id="eq-total-prob-conditional"><span class="math display">\[\Pr(A) = \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) \tag{17}\]</span></span></p>
+<p><span id="eq-total-prob-conditional"><span class="math display">\[\Pr(A) = \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) \tag{18}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><a href="#/thm-total-prob" class="quarto-xref">Theorem&nbsp;7</a> needs infinitely many parts. If there are only <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a>, follow them with empty <a href="#/def-event">events</a>. Each empty event adds <span class="math inline">\(\Pr(A \cap \emptyset) = 0\)</span>, so the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum" class="cross-site-xref">sum</a> below runs over the given parts only. Every given part <span class="math inline">\(B_i\)</span> has a positive <a href="#/def-probability">probability</a>, so <a href="#/thm-law-conditional-prob" class="quarto-xref">Theorem&nbsp;5</a> applies to its summand:</p>
@@ -1137,13 +1137,13 @@ Figure&nbsp;3: All adults together have area 1. The medium and dark parts togeth
 &amp;= \sum_{i} \Pr(A \cap B_i) &amp;&amp; \text{(law of total probability)}
 \\&amp;= \sum_{i} {{\Pr\mathopen{}\left(A \mid B_i\right)\mathclose{}}} \cdot\Pr(B_i) &amp;&amp; \text{(law of conditional probability)}
 \end{aligned}
-\tag{18}\]</span></span></p>
+\tag{19}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-bayes" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 9 (Bayes’ theorem: reversing a conditional probability multiplies it by a ratio of probabilities)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of an event -->
 <p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be <a href="#/def-event">events</a> that both have a positive <a href="#/def-probability">probability</a>. The <a href="#/def-conditional-prob">conditional probability</a> of <span class="math inline">\(A\)</span> given <span class="math inline">\(B\)</span> is the conditional probability of <span class="math inline">\(B\)</span> given <span class="math inline">\(A\)</span>, times the probability of <span class="math inline">\(A\)</span>, divided by the probability of <span class="math inline">\(B\)</span> <span class="citation" data-cites="wikipedia_bayes_theorem"><a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>:</p>
-<p><span id="eq-thm-bayes"><span class="math display">\[{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{19}\]</span></span></p>
+<p><span id="eq-thm-bayes"><span class="math display">\[{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{20}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Start from <a href="#/def-conditional-prob" class="quarto-xref">Definition&nbsp;16</a>, and apply <a href="#/thm-law-conditional-prob" class="quarto-xref">Theorem&nbsp;5</a> to the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator" class="cross-site-xref">numerator</a>:</p>
@@ -1157,14 +1157,14 @@ Figure&nbsp;3: All adults together have area 1. The medium and dark parts togeth
 &amp;= \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)}
 &amp;&amp; \text{(law of conditional probability)}
 \end{aligned}
-\tag{20}\]</span></span></p>
+\tag{21}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-bayes" class="theorem example">
 <p><span class="theorem-title"><strong>Example 29 (Positive predictive value of a medical test)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: D is the event that a person has the disease -->
 <p>A test for a disease is positive for 99% of the people who have the disease (its sensitivity), and negative for 99% of the people who do not (its specificity). Of all people, 7% have the disease (its prevalence).</p>
 <p>Choose a person <a href="#/def-random-choice">at random</a>. Let <span class="math inline">\(D\)</span> be the <a href="#/def-event">event</a> that the person has the disease, let <span class="math inline">\({+}\)</span> be the event that the test is positive, and let <span class="math inline">\({-}= \neg {+}\)</span> be the event that the test is negative. The given <a href="#/def-probability">probabilities</a> are:</p>
-<p><span id="eq-exm-bayes-given"><span class="math display">\[{{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({-} \mid\neg D\right)\mathclose{}}} = 0.99, \qquad \Pr(D) = 0.07 \tag{21}\]</span></span></p>
+<p><span id="eq-exm-bayes-given"><span class="math display">\[{{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({-} \mid\neg D\right)\mathclose{}}} = 0.99, \qquad \Pr(D) = 0.07 \tag{22}\]</span></span></p>
 <p>Every test is either positive or negative, so the <a href="#/def-conditional-prob">conditional probabilities</a> of <span class="math inline">\({+}\)</span> and <span class="math inline">\({-}\)</span> given <span class="math inline">\(\neg D\)</span> add to 1. The conditional probability of a positive test given no disease is therefore:</p>
 <p><span id="eq-exm-bayes-false-positive"><span class="math display">\[
 \begin{aligned}
@@ -1176,7 +1176,7 @@ Figure&nbsp;3: All adults together have area 1. The medium and dark parts togeth
 &amp;= 0.01
 &amp;&amp; \text{(subtract)}
 \end{aligned}
-\tag{22}\]</span></span></p>
+\tag{23}\]</span></span></p>
 <p><a href="#/thm-total-prob-conditional" class="quarto-xref">Theorem&nbsp;8</a> gives the probability of a positive test, because <span class="math inline">\(D\)</span> and <span class="math inline">\(\neg D\)</span> are a <a href="#/def-partition">partition of</a> the <a href="#/def-sample-space">sample space</a>:</p>
 <p><span id="eq-exm-bayes-positive"><span class="math display">\[
 \begin{aligned}
@@ -1190,7 +1190,7 @@ Figure&nbsp;3: All adults together have area 1. The medium and dark parts togeth
 &amp;= 0.0786
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{23}\]</span></span></p>
+\tag{24}\]</span></span></p>
 <p><a href="#/thm-bayes" class="quarto-xref">Theorem&nbsp;9</a> then gives the conditional probability of the disease given a positive test:</p>
 <p><span id="eq-exm-bayes"><span class="math display">\[
 \begin{aligned}
@@ -1204,7 +1204,7 @@ Figure&nbsp;3: All adults together have area 1. The medium and dark parts togeth
 &amp;\approx 0.88
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{24}\]</span></span></p>
+\tag{25}\]</span></span></p>
 <p>The test is right for 99% of the people in each group, but only about 88% of the people who test positive have the disease, because few people have it. <a href="#/fig-exm-bayes" class="quarto-xref">Figure&nbsp;4</a> shows the same numbers as counts.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>people <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
 <span id="cb10-2"><a aria-label="2"></a>percent_sick <span class="ot">&lt;-</span> <span class="dv">7</span></span>
@@ -1248,13 +1248,13 @@ Figure&nbsp;4: Positive tests among 10,000 people, when every percentage of the 
 <p><span class="theorem-title"><strong>Definition 17 (Prior probability)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of conditional probability -->
 <p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be <a href="#/def-event">events</a>, where <span class="math inline">\(B\)</span> is evidence about whether <span class="math inline">\(A\)</span> <a href="#/def-occurs">occurs</a>. The <strong>prior probability</strong> of <span class="math inline">\(A\)</span>, or <strong>prior</strong>, is the <a href="#/def-probability">probability</a> of <span class="math inline">\(A\)</span> before the evidence is taken into account <span class="citation" data-cites="wiktionary_prior_probability wikipedia_prior_probability"><a href="#/references" role="doc-biblioref" onclick="">[18]</a>, <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>:</p>
-<p><span id="eq-def-prior-probability"><span class="math display">\[\text{prior probability of } A \stackrel{\text{def}}{=}\Pr(A) \tag{25}\]</span></span></p>
+<p><span id="eq-def-prior-probability"><span class="math display">\[\text{prior probability of } A \stackrel{\text{def}}{=}\Pr(A) \tag{26}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-posterior-probability" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 18 (Posterior probability)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: A and B are generic events, as in the definition of conditional probability -->
 <p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be <a href="#/def-event">events</a>, where <span class="math inline">\(B\)</span> is evidence about whether <span class="math inline">\(A\)</span> <a href="#/def-occurs">occurs</a> and has a positive <a href="#/def-probability">probability</a>. The <strong>posterior probability</strong> of <span class="math inline">\(A\)</span>, or <strong>posterior</strong>, is the <a href="#/def-conditional-prob">conditional probability</a> of <span class="math inline">\(A\)</span> given the evidence <span class="citation" data-cites="wiktionary_posterior_probability wikipedia_posterior_probability"><a href="#/references" role="doc-biblioref" onclick="">[20]</a>, <a href="#/references" role="doc-biblioref" onclick="">[21]</a></span>:</p>
-<p><span id="eq-def-posterior-probability"><span class="math display">\[\text{posterior probability of } A \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \tag{26}\]</span></span></p>
+<p><span id="eq-def-posterior-probability"><span class="math display">\[\text{posterior probability of } A \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} \tag{27}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-prior-posterior" class="theorem example">
 <p><span class="theorem-title"><strong>Example 30 (The probability of disease before and after a test)</strong></span> &nbsp;</p>
@@ -1272,7 +1272,7 @@ Figure&nbsp;4: Positive tests among 10,000 people, when every percentage of the 
 &amp;\approx 0.0008
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{27}\]</span></span></p>
+\tag{28}\]</span></span></p>
 <p>A positive test raises the <a href="#/def-probability">probability</a> of the disease from 7% to about 88%, and a negative test reduces it to less than 0.1%. <a href="#/fig-prior-posterior" class="quarto-xref">Figure&nbsp;5</a> compares the three probabilities.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>sick_positive <span class="ot">&lt;-</span> <span class="fl">0.99</span> <span class="sc">*</span> <span class="fl">0.07</span></span>
 <span id="cb11-2"><a aria-label="2"></a>sick_negative <span class="ot">&lt;-</span> <span class="fl">0.01</span> <span class="sc">*</span> <span class="fl">0.07</span></span>
@@ -1339,9 +1339,9 @@ Figure&nbsp;5: <a href="#/def-prior-probability">Prior probability</a> and <a hr
 &amp;= {{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)
 &amp;&amp; \text{(definition, times } \Pr(A) \text{)}
 \end{aligned}
-\tag{28}\]</span></span></p>
+\tag{29}\]</span></span></p>
 <p>Dividing both sides by <span class="math inline">\(\Pr(B)\)</span> gives <a href="#/thm-bayes">Bayes’ theorem</a>:</p>
-<p><span id="eq-bayes"><span class="math display">\[{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{29}\]</span></span></p>
+<p><span id="eq-bayes"><span class="math display">\[{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}} = \frac{{{\Pr\mathopen{}\left(B \mid A\right)\mathclose{}}} \cdot\Pr(A)}{\Pr(B)} \tag{30}\]</span></span></p>
 <p>The two <a href="#/def-conditional-prob">conditional probabilities</a> exist because <span class="math inline">\(\Pr(A)\)</span> and <span class="math inline">\(\Pr(B)\)</span> are positive, and the solution uses no other assumption.</p>
 <p>When <span class="math inline">\(B\)</span> is evidence about <span class="math inline">\(A\)</span>, each factor has a name <span class="citation" data-cites="hutchinson2024data471"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>:</p>
 <ul>
@@ -1354,23 +1354,24 @@ Figure&nbsp;5: <a href="#/def-prior-probability">Prior probability</a> and <a hr
 <li>
 <span class="math inline">\(\Pr(B)\)</span> is the <a href="#/def-probability">probability</a> of the evidence.</li>
 </ul>
-<p><a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;29</a> also shows how the <a href="#/def-posterior-probability">posterior</a> changes when one factor changes and the others stay fixed. A larger <a href="#/def-prior-probability">prior</a> or a larger likelihood raises the posterior, and a larger probability of the evidence reduces it.</p>
+<p><a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;30</a> also shows how the <a href="#/def-posterior-probability">posterior</a> changes when one factor changes and the others stay fixed. A larger <a href="#/def-prior-probability">prior</a> or a larger likelihood raises the posterior, and a larger probability of the evidence reduces it.</p>
 </div>
 </section><section class="slide level2"><div id="exr-base-rate" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (A test that is right 99% of the time)</strong></span> A screening test for a disease is positive for <span class="math inline">\(99\%\)</span> of people who have it and negative for <span class="math inline">\(99\%\)</span> of people who do not. One person in a thousand has the disease.</p>
-<p>A randomly screened person tests positive. What is the <a href="#/def-probability">probability</a> that they have the disease? Guess first, then compute it with <a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;29</a>.</p>
+<p>A randomly screened person tests positive. What is the <a href="#/def-probability">probability</a> that they have the disease? Guess first, then compute it with <a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;30</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-base-rate" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file: S is the event that a person has the disease -->
 <p>Let <span class="math inline">\(S\)</span> be the <a href="#/def-event">event</a> that the person has the disease, and let <span class="math inline">\({+}\)</span> be the event that the test is positive. The three given numbers are:</p>
-<p><span id="eq-base-rate-given"><span class="math display">\[{{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{30}\]</span></span></p>
-<p><a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;29</a> needs the <a href="#/def-probability">probability</a> <span class="math inline">\(\Pr({+})\)</span> of a positive test. <a href="#/thm-total-prob-conditional" class="quarto-xref">Theorem&nbsp;8</a> gives it, with one part for the people who have the disease and one for the people who do not:</p>
+<p><span id="eq-base-rate-given"><span class="math display">\[{{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} = 0.99, \qquad {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} = 0.01, \qquad \Pr(S) = 0.001 \tag{31}\]</span></span></p>
+<p><a href="#/eq-bayes" class="quarto-xref">Equation&nbsp;30</a> needs the <a href="#/def-probability">probability</a> <span class="math inline">\(\Pr({+})\)</span> of a positive test. <a href="#/thm-total-prob-conditional" class="quarto-xref">Theorem&nbsp;8</a> gives it, with one part for the people who have the disease and one for the people who do not:</p>
 <p><span id="eq-base-rate-positive"><span class="math display">\[
 \begin{aligned}
 &amp;\Pr({+})
-\\&amp;= {{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} \cdot\Pr(S) + {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} \cdot\Pr(\neg S)
+\\&amp;= {{\Pr\mathopen{}\left({+} \mid S\right)\mathclose{}}} \cdot\Pr(S)
 &amp;&amp; \text{(law of total probability)} \\
+&amp;\quad + {{\Pr\mathopen{}\left({+} \mid\neg S\right)\mathclose{}}} \cdot\Pr(\neg S) \\
 &amp;= 0.99 \cdot 0.001 + 0.01 \cdot 0.999
 &amp;&amp; \text{(substitute the given numbers)} \\
 &amp;= 0.00099 + 0.00999
@@ -1378,7 +1379,7 @@ Figure&nbsp;5: <a href="#/def-prior-probability">Prior probability</a> and <a hr
 &amp;= 0.01098
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{31}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p>The <a href="#/def-conditional-prob">conditional probability</a> of the disease given a positive test is then:</p>
 <p><span id="eq-base-rate-posterior"><span class="math display">\[
 \begin{aligned}
@@ -1390,7 +1391,7 @@ Figure&nbsp;5: <a href="#/def-prior-probability">Prior probability</a> and <a hr
 &amp;\approx 0.0902
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{32}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <p>About <strong>9%</strong>, not the 99% most people guess.</p>
 <p>The reason is the <strong>base rate</strong> <span class="citation" data-cites="wikipedia_base_rate_fallacy"><a href="#/references" role="doc-biblioref" onclick="">[23]</a></span>. Out of <span class="math inline">\(100{,}000\)</span> people screened, about <span class="math inline">\(100\)</span> have the disease and <span class="math inline">\(99\)</span> of them test positive, while <span class="math inline">\(99{,}900\)</span> do not have it and about <span class="math inline">\(999\)</span> of them test positive anyway. The false positives outnumber the true positives ten to one, because there are a thousand times more people available to produce them.</p>
 <p>The base rate is fundamental to evaluating screening tests and binary classifiers, and it illustrates why raw accuracy can be misleading on rare events.</p>

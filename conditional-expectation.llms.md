@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:14:20 (PST)
+Last modified: 2027-01-01 01:49:55 (PST)
 
 # 1 Conditioning on a value
 
@@ -757,7 +757,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > *Proof*. $$\begin{aligned}
 > &{{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}
 > \\&= \int_{\mathcal{R}(Y)} h(x, y) \, {{\Pr\mathopen{}\left(Y \in dy \mid X = x\right)\mathclose{}}}
-> && \text{(conditional expectation of a function)} \\
+> && \text{(}\href{#def-cond-expectation-general}{\text{Definition~6}}\text{)} \\
 > &= \int_{\mathcal{R}(Y)} y \, {{\Pr\mathopen{}\left(Y \in dy \mid X = x\right)\mathclose{}}}
 > && \text{(} h(x, y) = y \text{)} \\
 > &= {{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}
@@ -813,11 +813,11 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > &= \sum_{w \in \mathcal{R}(W)} \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} w \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
 > && \text{(distribute } w \text{)} \\
 > &= \sum_{w \in \mathcal{R}(W)} \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} h(x, y) \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
-> && \text{(} w = h(x, y) \text{ in each term)} \\
+> && \text{(} w = h(x, y) \text{)} \\
 > &= \sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
-> && \text{(each term is in one group)} \\
+> && \text{(join the groups)} \\
 > &= {{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}
-> && \text{(sum against counting measure)}
+> && \text{(counting measure)}
 > \end{aligned}
 > \tag{30}$$
 >

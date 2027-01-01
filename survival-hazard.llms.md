@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:14:20 (PST)
+Last modified: 2027-01-01 01:49:55 (PST)
 
 # 1 Survival functions
 
@@ -60,9 +60,9 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > $$\begin{aligned}
 > 1 - {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}
 > &= \int_{u=-\infty}^{\infty} \mathbb{f}(u)\,du - \int_{u=-\infty}^{t} \mathbb{f}(u)\,du
-> && \text{(total integral is 1; } \mathbb{F}\text{ is the integral of } \mathbb{f}\text{)} \\
+> && \text{(integrals of } \mathbb{f}\text{)} \\
 > &= \int_{u=t}^{\infty} \mathbb{f}(u)\,du
-> && \text{(split the first integral at } t \text{ and cancel)}
+> && \text{(split at } t \text{ and cancel)}
 > \end{aligned}
 > \tag{4}$$
 
@@ -687,7 +687,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > &= \frac{\mathbb{f}(u)}{\mathbb{S}(u)}
 > && \text{(simplify)} \\
 > &= {\mathbb{h}}(u)
-> && \text{(hazard equals density over survival)}
+> && \text{(density over survival)}
 > \end{aligned}
 > \tag{28}$$
 >

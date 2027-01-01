@@ -8914,6 +8914,10 @@
    "pds/expectation#def-expectation"
   ],
   [
+   "pds/variance-covariance#thm-variance",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
    "pds/variance-covariance#thm-variance-expanded",
    "pds/variance-covariance#def-deviation-pop-mean"
   ],

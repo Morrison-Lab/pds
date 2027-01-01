@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 01:14:20 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 01:49:55 (PST)</p>
 </section><section id="sec-random-vectors" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Vectors of random variables</h2>
 
@@ -542,7 +542,7 @@ Figure&nbsp;2: The value of the <a href="#/def-random-vector">random vector</a> 
 <p>Split the <a href="./probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B\right\}\mathclose{}}\)</span> by the value of <span class="math inline">\(Y\)</span>, and then write each <a href="./probability-basics.html#def-conditional-prob">conditional probability</a> as an <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integral</a>:</p>
 <p><span id="eq-sol-total-prob-density"><span class="math display">\[
 \begin{aligned}
-\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B)
+&amp;\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B) \\
 &amp;= \sum_{y= 0}^{1} \Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B,\, Y= y)
 &amp;&amp; \text{(law of total probability)} \\
 &amp;= \sum_{y= 0}^{1} {{\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B \mid Y= y\right)\mathclose{}}}\,\mathbb{P}(Y= y)
@@ -575,11 +575,11 @@ Figure&nbsp;2: The value of the <a href="#/def-random-vector">random vector</a> 
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(B \subseteq \mathbb{R}^{p}\)</span> be a <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set">measurable set</a>. The <a href="./probability-basics.html#def-event">events</a> <span class="math inline">\({\mathopen{}\left\{Y= y\right\}\mathclose{}}\)</span>, for <span class="math inline">\(y\in \mathcal{R}(Y)\)</span>, are a <a href="./probability-basics.html#def-partition">partition of</a> the <a href="./probability-basics.html#def-sample-space">sample space</a>: <span class="math inline">\(Y\)</span> takes exactly one value for each <a href="./probability-basics.html#def-experiment-outcome">outcome</a>, and it has <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set">countably many</a> values because it is <a href="./random-variables.html#def-discrete-rv">discrete</a>. So the <a href="./probability-basics.html#thm-total-prob">law of total probability</a> applies to the event <span class="math inline">\({\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B\right\}\mathclose{}}\)</span>. In the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum">sum</a> that it gives, a term with <span class="math inline">\(\mathbb{P}(Y= y) = 0\)</span> is <span class="math inline">\(0\)</span>, because <span class="math inline">\(\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B,\, Y= y) \le \mathbb{P}(Y= y)\)</span>. The <a href="./probability-basics.html#thm-law-conditional-prob">law of conditional probability</a> applies to each remaining term. The sum is an <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integral</a> with respect to <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a> on the values of <span class="math inline">\(Y\)</span>. Counting measure is <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-sigma-finite"><span class="math inline">\(\sigma\)</span>-finite</a> here, because there are countably many values, and every term is nonnegative, so <a href="https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure">Tonelli’s theorem</a> lets the sum and the integral over <span class="math inline">\(B\)</span> trade places:</p>
 <p><span id="eq-total-prob-density-proof"><span class="math display">\[
 \begin{aligned}
-\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B)
+&amp;\Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B) \\
 &amp;= \sum_{y\in \mathcal{R}(Y)} \Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B,\, Y= y)
 &amp;&amp; \text{(law of total probability)} \\
 &amp;= \sum_{y:\, \mathbb{P}(Y= y) &gt; 0} \Pr(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B,\, Y= y)
-&amp;&amp; \text{(drop the terms that are } 0 \text{)} \\
+&amp;&amp; \text{(drop the zero terms)} \\
 &amp;= \sum_{y:\, \mathbb{P}(Y= y) &gt; 0} {{\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\in B \mid Y= y\right)\mathclose{}}}\,\mathbb{P}(Y= y)
 &amp;&amp; \text{(conditional probability)} \\
 &amp;= \sum_{y:\, \mathbb{P}(Y= y) &gt; 0} \mathopen{}\left(\int_B \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid Y= y)\,d\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\,\mathbb{P}(Y= y)

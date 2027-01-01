@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:14:20 (PST)
+Last modified: 2027-01-01 01:49:55 (PST)
 
 # 1 The beta function
 
@@ -110,7 +110,7 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > For each $s > 0$, put $x = s t$ in the inner [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral). Then $dx = s \, dt$:
 >
 > $$\begin{aligned}
-> \int_0^s x^{\alpha- 1} (s - x)^{\beta- 1} \, dx
+> &\int_0^s x^{\alpha- 1} (s - x)^{\beta- 1} \, dx \\
 > &= \int_0^1 (s t)^{\alpha- 1} (s - s t)^{\beta- 1} s \, dt
 > && \text{(} x = s t \text{)} \\
 > &= s^{\alpha+ \beta- 1} \int_0^1 t^{\alpha- 1} (1 - t)^{\beta- 1} \, dt

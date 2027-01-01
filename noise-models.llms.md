@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:14:20 (PST)
+Last modified: 2027-01-01 01:49:55 (PST)
 
 An [outcome](loss-risk.llms.md#def-outcome) differs from its [conditional mean](conditional-expectation.llms.md#def-cond-expectation) by its [noise](variance-covariance.llms.md#rem-conditional-marginal-noise).
 
@@ -53,7 +53,7 @@ Because the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) 
 > *Proof*. Start from the right side of [Equation 2](#eq-prediction-error-gap). Its [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) is $\varepsilon= Y- {\mu\mathopen{}\left(X\right)\mathclose{}}$ by [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition), and each later row applies one operation, named at its right end:
 >
 > $$\begin{aligned}
-> {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + \varepsilon
+> &{\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + \varepsilon\\
 > &= {\mathopen{}\left({\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} + {\mathopen{}\left(Y - {\mu\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}} && \text{(definition of the noise)} \\
 > &= {\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}} + Y- {\mu\mathopen{}\left(X\right)\mathclose{}} && \text{(removing the parentheses)} \\
 > &= Y+ {\mu\mathopen{}\left(X\right)\mathclose{}} - {\mu\mathopen{}\left(X\right)\mathclose{}} - {m\mathopen{}\left(X\right)\mathclose{}} && \text{(reordering the terms)} \\
@@ -92,13 +92,13 @@ That the noise has mean zero gives one [identity](https://morrison-lab.github.io
 > *Solution 1*. Given $X= x$, the value ${\mu\mathopen{}\left(X\right)\mathclose{}}$ is the constant ${\mu\mathopen{}\left(x\right)\mathclose{}}$. Moving that constant across the inequality turns a statement about the [noise](variance-covariance.llms.md#rem-conditional-marginal-noise) into one about the [outcome](loss-risk.llms.md#def-outcome).
 >
 > $$\begin{aligned}
-> {{\Pr\mathopen{}\left(\varepsilon\le t \mid X= x\right)\mathclose{}}}
+> &{{\Pr\mathopen{}\left(\varepsilon\le t \mid X= x\right)\mathclose{}}} \\
 > &= {{\Pr\mathopen{}\left(Y- {\mu\mathopen{}\left(X\right)\mathclose{}} \le t \mid X= x\right)\mathclose{}}}
 > && \text{(definition of the noise)} \\
 > &= {{\Pr\mathopen{}\left(Y- {\mu\mathopen{}\left(x\right)\mathclose{}} \le t \mid X= x\right)\mathclose{}}}
-> && \text{(given } X= x\text{, } {\mu\mathopen{}\left(X\right)\mathclose{}} = {\mu\mathopen{}\left(x\right)\mathclose{}} \text{)} \\
+> && \text{(substitute } X= x\text{)} \\
 > &= {{\Pr\mathopen{}\left(Y\le {\mu\mathopen{}\left(x\right)\mathclose{}} + t \mid X= x\right)\mathclose{}}}
-> && \text{(add } {\mu\mathopen{}\left(x\right)\mathclose{}} \text{ to both sides of the inequality)}
+> && \text{(add } {\mu\mathopen{}\left(x\right)\mathclose{}} \text{ to both sides)}
 > \end{aligned}
 > \tag{4}$$
 >

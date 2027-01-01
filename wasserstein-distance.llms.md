@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:14:20 (PST)
+Last modified: 2027-01-01 01:49:55 (PST)
 
 # 1 Couplings
 
@@ -166,16 +166,16 @@ The [total variation distance](divergences.llms.md#def-tv-distance) and the [KL 
 >
 > *Proof*. *At most* $\mathopen{}\left|c\right|\mathclose{}$. The [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $X$ and $X + c$ is a [coupling](#def-coupling) of the two [distributions](random-variables.llms.md#def-distribution), and its [expected](expectation.llms.md#def-expectation) [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) is ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - (X + c)\right|\mathclose{}\right]\mathclose{}} = \mathopen{}\left|c\right|\mathclose{}$.
 >
-> *At least* $\mathopen{}\left|c\right|\mathclose{}$. Let $(X', Y')$ have any coupling of the two distributions as its joint distribution. Then:
+> *At least* $\mathopen{}\left|c\right|\mathclose{}$. Let $(X', Y')$ have any coupling of the two distributions as its joint distribution. The first line uses [Theorem: The absolute value of an expectation is at most the expectation of the absolute value](expectation.llms.md#thm-abs-expectation) with $Z = X' - Y'$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X' - Y'\right|\mathclose{}\right]\mathclose{}}
 > &\ge \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X' - Y'\right]\mathclose{}}\right|\mathclose{}
-> && \text{(}\href{expectation.html#thm-abs-expectation}{\text{Theorem on another page}}\text{ with } Z = X' - Y' \text{)} \\
+> && \text{(absolute value of a mean)} \\
 > &= \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X'\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y'\right]\mathclose{}}\right|\mathclose{}
 > && \text{(}\href{expectation.html#thm-linearity-expectation}{\text{Theorem: Linearity of expectation}}\text{)} \\
 > &= \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X + c\right]\mathclose{}}\right|\mathclose{}
-> && \text{(} X' \text{ and } Y' \text{ have these two distributions)} \\
+> && \text{(same distributions)} \\
 > &= \mathopen{}\left|{\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} - \mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + c\right)\mathclose{}\right|\mathclose{}
 > && \text{(}\href{expectation.html#thm-linearity-expectation}{\text{Theorem: Linearity of expectation}}\text{)} \\
 > &= \mathopen{}\left|c\right|\mathclose{}
@@ -283,7 +283,7 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 > *At least the area.* Take any [coupling](#def-coupling) of $p$ and $q$. The second line uses [Theorem: Fubini–Tonelli theorem, measure-theoretic form](fubini-tonelli.llms.md#thm-fubini-tonelli-measure), and the third uses [Theorem: The absolute value of an expectation is at most the expectation of the absolute value](expectation.llms.md#thm-abs-expectation):
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}}
+> &{\mathbb{E}\mathopen{}\left[\mathopen{}\left|X - Y\right|\mathclose{}\right]\mathclose{}} \\
 > &= {\mathbb{E}\mathopen{}\left[\int_{\mathbb{R}} \mathopen{}\left|{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right|\mathclose{} \, dt\right]\mathclose{}}
 > && \text{(}\href{#eq-wasserstein-distance-cdf-indicators}{\text{Equation~9}}\text{)} \\
 > &= \int_{\mathbb{R}} {\mathbb{E}\mathopen{}\left[\mathopen{}\left|{\mathbb{1}\mathopen{}\left(X \le t\right)\mathclose{}} - {\mathbb{1}\mathopen{}\left(Y \le t\right)\mathclose{}}\right|\mathclose{}\right]\mathclose{}} \, dt

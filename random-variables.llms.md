@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:14:20 (PST)
+Last modified: 2027-01-01 01:49:55 (PST)
 
 # 1 Random variables and their realizations
 
@@ -278,9 +278,9 @@ Last modified: 2027-01-01 01:14:20 (PST)
 > $$\begin{aligned}
 > \int_{\mathbb{R}} {\mathbb{1}\mathopen{}\left(x \in A\right)\mathclose{}} \, \Pr(X \in dx)
 > &= \Pr(X \in A)
-> && \text{(supremum over splits of } \mathbb{R}\text{, reached by the split into } A \text{ and the rest)} \\
+> && \text{(supremum over splits of } \mathbb{R}\text{)} \\
 > &= \tfrac{3}{4}
-> && \text{(the probability computed in the distribution example)}
+> && \text{(the distribution example)}
 > \end{aligned}
 > \tag{10}$$
 

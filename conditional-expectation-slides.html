@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 01:14:20 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 01:49:55 (PST)</p>
 </section><section id="conditional-expectations" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Conditioning on a value</h2>
 
@@ -1144,7 +1144,7 @@ Figure&nbsp;9: <a href="./random-variables.html#def-realization">Realizations</a
 \begin{aligned}
 &amp;{{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}
 \\&amp;= \int_{\mathcal{R}(Y)} h(x, y) \, {{\Pr\mathopen{}\left(Y \in dy \mid X = x\right)\mathclose{}}}
-&amp;&amp; \text{(conditional expectation of a function)} \\
+&amp;&amp; \text{(}\href{#def-cond-expectation-general}{\text{Definition~6}}\text{)} \\
 &amp;= \int_{\mathcal{R}(Y)} y \, {{\Pr\mathopen{}\left(Y \in dy \mid X = x\right)\mathclose{}}}
 &amp;&amp; \text{(} h(x, y) = y \text{)} \\
 &amp;= {{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}
@@ -1195,11 +1195,11 @@ Figure&nbsp;9: <a href="./random-variables.html#def-realization">Realizations</a
 &amp;= \sum_{w \in \mathcal{R}(W)} \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} w \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
 &amp;&amp; \text{(distribute } w \text{)} \\
 &amp;= \sum_{w \in \mathcal{R}(W)} \sum_{\substack{y \in \mathcal{R}(Y) \\ h(x, y) = w}} h(x, y) \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
-&amp;&amp; \text{(} w = h(x, y) \text{ in each term)} \\
+&amp;&amp; \text{(} w = h(x, y) \text{)} \\
 &amp;= \sum_{y \in \mathcal{R}(Y)} h(x, y) \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid X = x\right)\mathclose{}}}
-&amp;&amp; \text{(each term is in one group)} \\
+&amp;&amp; \text{(join the groups)} \\
 &amp;= {{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X = x\right]\mathclose{}}}
-&amp;&amp; \text{(sum against counting measure)}
+&amp;&amp; \text{(counting measure)}
 \end{aligned}
 \tag{30}\]</span></span></p>
 <p>The same calculation with <span class="math inline">\(\mathopen{}\left|w\right|\mathclose{}\)</span> and <span class="math inline">\(\mathopen{}\left|h(x, y)\right|\mathclose{}\)</span> in place of <span class="math inline">\(w\)</span> and <span class="math inline">\(h(x, y)\)</span> regroups a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of non-negative terms, which is valid even when the total is infinite, so one sum <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable" class="cross-site-xref">converges absolutely</a> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">exactly when</a> the other does, and then the regrouping above is valid too.</p>
