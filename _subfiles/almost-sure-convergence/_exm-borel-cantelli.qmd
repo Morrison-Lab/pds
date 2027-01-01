@@ -1,0 +1,80 @@
+::: {#exm-borel-cantelli}
+#### Only finitely many days of only heads
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A with an index is an event, n is the number of the day, and k is a number of days. -->
+
+In @exm-countable-union-bound,
+the [probabilities](#def-probability) of the days of only heads add up to $\frac{1}{16}$.
+@thm-borel-cantelli shows
+that such days do not come [infinitely often](#def-infinitely-often),
+[almost surely](#def-almost-surely):
+
+$$
+\Prf{A_n \text{ infinitely often}} = 0
+$$ {#eq-exm-borel-cantelli}
+
+If the coin is flipped $5$ times on every day instead,
+each day has the same probability $2^{-5}$ of only heads.
+The [sum](@mds:def-infinite-sum) of those probabilities is $\infty$,
+so @thm-borel-cantelli says nothing.
+The [probability](#def-probability) that none of the first $k$ days is a day of only heads is then $(1 - 2^{-5})^k$,
+which [converges to](@mds:def-sequence-limit) $0$ as $k$ grows.
+The same reasoning as in @exm-infinitely-often shows that such days come infinitely often, almost surely.
+@fig-heads-days compares the two [sums](@mds:def-summation).
+
+:::{#fig-heads-days}
+
+```{r}
+#| fig-alt: >-
+#|   Two sets of points against the number of days from 1 to 60. The points
+#|   for 5 flips every day rise along a straight line to about 1.9. The points
+#|   for one more flip each day rise to 0.0625 within a few days and stay
+#|   there.
+#| fig-width: 6.5
+#| fig-height: 4
+#| code-fold: true
+
+schedule_names <- c("5 flips every day", "one more flip each day")
+
+heads_days <-
+  tibble::tibble(day = 1:60) |>
+  dplyr::mutate(
+    fixed_probability = 2^-5,
+    growing_probability = 2^-(day + 4),
+    `5 flips every day` = cumsum(fixed_probability),
+    `one more flip each day` = cumsum(growing_probability)
+  ) |>
+  tidyr::pivot_longer(
+    cols = dplyr::all_of(schedule_names),
+    names_to = "Schedule",
+    values_to = "total"
+  )
+
+day_label <- "Number of days"
+total_label <- "Sum of the probabilities so far"
+
+heads_plot <-
+  heads_days |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = day,
+    y = total,
+    color = Schedule,
+    shape = Schedule
+  ) +
+  ggplot2::geom_point() +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::labs(
+    x = day_label,
+    y = total_label
+  )
+
+print(heads_plot)
+```
+
+The [sum](@mds:def-summation) of the [probabilities](#def-probability) of a day of only heads, up to each day,
+for two schedules of flips
+
+:::
+
+:::

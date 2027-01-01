@@ -1,0 +1,106 @@
+::: {#exm-infinitely-often}
+#### A fair coin lands heads infinitely often, almost surely
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A with an index is an event, n is the number of the flip, m is a starting point, and k is a number of flips. -->
+
+Flip a fair coin again and again,
+with each flip [independent](#def-indpt) of the others.
+Let $A_n$ be the [event](#def-event) that flip $n$ lands heads.
+
+Let $m$ be a positive whole number.
+If no flip from flip $m$ on lands heads,
+then the $k$ flips from flip $m$ on are all tails,
+[for every](@mcs:def-universal-quantifier) $k$:
+
+$$
+\Prf{\text{no heads from flip } m \text{ on}} \le 2^{-k}
+$$ {#eq-exm-infinitely-often-tail}
+
+The right side [converges to](@mds:def-sequence-limit) $0$ as $k$ grows,
+so the [probability](#def-probability) on the left is $0$.
+The $A_n$ fail to happen [infinitely often](#def-infinitely-often)
+only if, for some $m$, no flip from flip $m$ on lands heads.
+@thm-countable-union-bound adds up these probabilities over $m$:
+
+$$
+\ba
+&1 - \Prf{A_n \text{ infinitely often}} \\
+&\le \sumto{m}{\infty} \Prf{\text{no heads from flip } m \text{ on}}
+&& \text{(union bound)} \\
+&= 0
+&& \text{(each term is } 0 \text{)}
+\ea
+$$ {#eq-exm-infinitely-often}
+
+So the coin lands heads infinitely often, [almost surely](#def-almost-surely).
+@fig-infinitely-often counts the heads in five simulations.
+
+:::{#fig-infinitely-often}
+
+```{r}
+#| fig-alt: >-
+#|   Five rising step-like paths of the number of heads against the number of
+#|   flips from 1 to 200. Every path rises throughout, with short level
+#|   stretches, and all end between 80 and 120 heads.
+#| fig-width: 6.5
+#| fig-height: 4
+#| code-fold: true
+
+set.seed(842)
+n_coins <- 5
+n_flips <- 200
+n_outcomes <- n_coins * n_flips
+coins <- seq_len(n_coins)
+flips <- seq_len(n_flips)
+
+heads_counts <-
+  tidyr::expand_grid(
+    coin = coins,
+    flip = flips
+  ) |>
+  dplyr::mutate(
+    is_heads = stats::runif(n_outcomes) < 0.5,
+    Simulation = factor(coin)
+  ) |>
+  dplyr::mutate(
+    heads = cumsum(is_heads),
+    .by = "coin"
+  )
+
+flip_label <- "Number of flips"
+heads_label <- "Number of heads so far"
+
+heads_count_plot <-
+  heads_counts |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = flip,
+    y = heads,
+    color = Simulation
+  ) +
+  ggplot2::geom_step() +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::labs(
+    x = flip_label,
+    y = heads_label
+  )
+
+print(heads_count_plot)
+```
+
+The number of heads in five simulated [sequences](@mcs:def-sequence) of flips:
+in an infinite sequence, the count [almost surely](#def-almost-surely) never stops rising
+
+:::
+
+```{r}
+#| include: false
+# The claim in the alt text.
+final_counts <- dplyr::filter(heads_counts, flip == n_flips)
+stopifnot(
+  final_counts$heads >= 80,
+  final_counts$heads <= 120
+)
+```
+
+:::

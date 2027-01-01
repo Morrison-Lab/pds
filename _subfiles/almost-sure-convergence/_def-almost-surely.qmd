@@ -1,0 +1,15 @@
+::: {#def-almost-surely}
+#### Almost surely
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A is an event. -->
+
+An [event](#def-event) $A$ happens **almost surely**
+(also called **with probability one** or **almost certainly**)
+if its [probability](#def-probability) is $1$
+[@wikipedia_almost_surely; @wiktionary_almost_surely]:
+
+$$
+\Prf{A} = 1
+$$ {#eq-def-almost-surely}
+
+:::

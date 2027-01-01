@@ -1,0 +1,78 @@
+::: {#exm-almost-sure-convergence}
+#### Powers of a uniform variable converge to zero almost surely
+<!-- check-literal-math-letters: ignore-file -->
+<!-- U is a uniform variable, u is a value of it, n is the exponent, and X with an index is a power of U. -->
+
+Let $U$ have the [uniform distribution](#def-uniform) on $\sb{0, 1}$,
+and let $X_n \eqdef U^n$.
+One value $u$ of $U$ fixes the whole [sequence](@mcs:def-sequence) $u, u^2, u^3, \ldots$:
+
+- If $u < 1$, the sequence [converges to](@mds:def-sequence-limit) $0$.
+- If $u = 1$, every term is $1$, and the sequence stays at $1$.
+
+The one exception [has probability zero](#thm-zero-point-prob):
+
+$$
+\ba
+\Prf{\lim_{n \to \infty} X_n = 0}
+&= \Prf{U < 1}
+&& \text{(the two cases)} \\
+&= 1
+&& \text{(one point has probability } 0 \text{)}
+\ea
+$$ {#eq-exm-almost-sure-convergence}
+
+So $X_n$ [converges almost surely](#def-almost-sure-convergence) to $0$.
+@fig-power-paths draws the sequence for five values of $U$.
+
+:::{#fig-power-paths}
+
+```{r}
+#| fig-alt: >-
+#|   Five sets of points against the exponent from 1 to 60. The points for 0.5,
+#|   0.8, 0.9, and 0.97 fall toward 0, the larger values more slowly. The
+#|   points for 1 stay at 1.
+#| fig-width: 6.5
+#| fig-height: 4
+#| code-fold: true
+
+uniform_values <- c(0.5, 0.8, 0.9, 0.97, 1)
+
+power_paths <-
+  tidyr::expand_grid(
+    uniform = uniform_values,
+    exponent = 1:60
+  ) |>
+  dplyr::mutate(
+    power = uniform^exponent,
+    `Value of U` = factor(uniform)
+  )
+
+exponent_label <- "Exponent (n)"
+power_label <- "Power of the value of U"
+
+power_plot <-
+  power_paths |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = exponent,
+    y = power,
+    color = `Value of U`,
+    shape = `Value of U`
+  ) +
+  ggplot2::geom_point() +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::labs(
+    x = exponent_label,
+    y = power_label
+  )
+
+print(power_plot)
+```
+
+The [powers](@mds:def-power) $U^n$ for five values of $U$:
+only the value $1$ gives a [sequence](@mcs:def-sequence) that does not [converge to](@mds:def-sequence-limit) $0$
+
+:::
+
+:::

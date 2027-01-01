@@ -1,0 +1,120 @@
+::: {#exm-in-probability-not-almost-surely}
+#### Shrinking intervals that keep sweeping across the unit interval
+<!-- check-literal-math-letters: ignore-file -->
+<!-- U is a uniform variable, u is a value of it, X with an index is an indicator, n numbers the intervals, and k numbers the rounds. -->
+
+The [converse](@mcs:def-converse) of @thm-almost-sure-in-probability is false.
+This example is a standard one
+[@billingsley1995probability, p. 71].
+
+Let $U$ have the [uniform distribution](#def-uniform) on $[0, 1)$.
+Cut $[0, 1)$ into [intervals](@mcs:def-interval) in rounds.
+Round $k$, for $k = 0, 1, 2, \ldots$, has $2^k$ intervals of length $2^{-k}$, from left to right.
+Number all the intervals in order: $1, 2, 3$, and so on.
+Let $X_n$ be the [indicator](@mds:def-indicator-function) of the [event](#def-event) that $U$ is in interval $n$.
+
+Interval $n$ is in some round $k$.
+Rounds $0$ to $k$ have fewer than $2^{k + 1}$ intervals in all,
+so $n < 2^{k + 1}$.
+Let $\tolout$ be in $(0, 1]$:
+
+$$
+\ba
+\Prf{\abs{X_n - 0} \ge \tolout}
+&= \Prf{X_n = 1}
+&& \text{(the values are } 0 \text{ and } 1 \text{)} \\
+&= 2^{-k}
+&& \text{(length of interval } n \text{)} \\
+&< \frac{2}{n}
+&& \text{(} n < 2^{k + 1} \text{)}
+\ea
+$$ {#eq-exm-in-probability-not-almost-surely}
+
+For $\tolout > 1$, the [probability](#def-probability) is $0$,
+because $X_n$ is never more than $1$.
+So [for every](@mcs:def-universal-quantifier) positive $\tolout$ the probability [converges to](@mds:def-sequence-limit) $0$,
+and $X_n$ [converges in probability](#def-convergence-in-probability) to $0$.
+
+Each round covers $[0, 1)$ once.
+So whatever value $u$ the variable $U$ takes,
+exactly one interval of each round holds $u$.
+The [sequence](@mcs:def-sequence) $X_1, X_2, \ldots$ therefore takes the value $1$ once in every round.
+Every round after round $0$ also has an interval without $u$,
+so the sequence takes the value $0$ in each of those rounds.
+Both values come [infinitely often](#def-infinitely-often).
+Such a sequence has no [limit](@mds:def-sequence-limit), whatever $u$ is,
+so the $X_n$ do not [converge almost surely](#def-almost-sure-convergence).
+@fig-sweeping-intervals draws the first five rounds.
+
+:::{#fig-sweeping-intervals}
+
+```{r}
+#| fig-alt: >-
+#|   Horizontal segments for intervals 1 to 31, one above the other. In each of
+#|   five rounds the segments move from 0 to 1, and they are half as long as in
+#|   the round before. A dashed vertical line at 0.3 meets one segment of each
+#|   round, and those five segments are marked.
+#| fig-width: 6.5
+#| fig-height: 4.5
+#| code-fold: true
+
+uniform_value <- 0.3
+
+sweep <-
+  tibble::tibble(interval = 1:31) |>
+  dplyr::mutate(
+    round = floor(log2(interval)),
+    length = 2^-round,
+    left = (interval - 2^round) * length,
+    right = left + length,
+    is_hit = left <= uniform_value & uniform_value < right,
+    `Indicator` = dplyr::if_else(is_hit, "1", "0")
+  )
+
+position_label <- "Value of U"
+interval_label <- "Number of the interval (n)"
+hit_widths <- c(
+  "0" = 0.6,
+  "1" = 1.8
+)
+
+sweep_plot <-
+  sweep |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = left,
+    xend = right,
+    y = interval,
+    yend = interval,
+    color = Indicator,
+    linewidth = Indicator
+  ) +
+  ggplot2::geom_segment() +
+  ggplot2::geom_vline(
+    xintercept = uniform_value,
+    linetype = "dashed"
+  ) +
+  ggplot2::scale_linewidth_manual(values = hit_widths) +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::labs(
+    x = position_label,
+    y = interval_label
+  )
+
+print(sweep_plot)
+```
+
+The first $31$ [intervals](@mcs:def-interval), with the value $U = 0.3$ as a dashed line:
+the [indicator](@mds:def-indicator-function) $X_n$ is $1$ for the thick segments,
+one in each round
+
+:::
+
+```{r}
+#| include: false
+# One interval of each round holds the value.
+hits <- dplyr::filter(sweep, is_hit)
+stopifnot(nrow(hits) == 5, hits$round == 0:4)
+```
+
+:::

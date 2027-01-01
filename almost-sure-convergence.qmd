@@ -1,0 +1,78 @@
+---
+title: "Almost sure convergence"
+format:
+  html: default
+  revealjs:
+    output-file: almost-sure-convergence-slides.html
+  pdf:
+    output-file: almost-sure-convergence-handout.pdf
+  docx:
+    output-file: almost-sure-convergence.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Converging with probability one {#sec-almost-sure-convergence}
+
+{{< include pds/_subfiles/almost-sure-convergence/_def-almost-surely.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_exm-almost-surely.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_def-almost-sure-convergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_exm-almost-sure-convergence.qmd >}}
+
+# Events that happen infinitely often {#sec-infinitely-often}
+
+{{< include pds/_subfiles/almost-sure-convergence/_thm-countable-union-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_exm-countable-union-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_def-infinitely-often.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_exm-infinitely-often.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_thm-borel-cantelli.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_exm-borel-cantelli.qmd >}}
+
+# Almost surely and in probability {#sec-almost-sure-in-probability}
+
+{{< include pds/_subfiles/almost-sure-convergence/_thm-almost-sure-in-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_exm-almost-sure-in-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_exm-in-probability-not-almost-surely.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_thm-almost-sure-summable.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/almost-sure-convergence/_exm-almost-sure-summable.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

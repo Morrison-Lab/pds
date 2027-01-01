@@ -1,0 +1,28 @@
+::: {#exm-countable-union-bound}
+#### A day of only heads, when the number of flips grows by one each day
+<!-- check-literal-math-letters: ignore-file -->
+<!-- A with an index is an event, and n is the number of the day. -->
+<!-- no-figure: the bound is one number -->
+
+On day $n$, for $n = 1, 2, \ldots$,
+flip a fair coin $n + 4$ times,
+with every flip [independent](#def-indpt) of all the others.
+Let $A_n$ be the [event](#def-event) that all the flips of day $n$ are heads.
+Its [probability](#def-probability) is $2^{-(n + 4)}$.
+@thm-countable-union-bound gives a [bound](@mcs:def-bound) on the probability that such a day ever comes:
+
+$$
+\ba
+\Prf{\bigcup_{n = 1}^{\infty} A_n}
+&\le \sumto{n}{\infty} 2^{-(n + 4)}
+&& \text{(@eq-countable-union-bound)} \\
+&= \frac{1}{16} \sumto{n}{\infty} 2^{-n}
+&& \text{(factor)} \\
+&= \frac{1}{16}
+&& \text{(the powers add up to } 1 \text{)}
+\ea
+$$ {#eq-exm-countable-union-bound}
+
+The last equality is [the sum of geometric probabilities](#lem-geometric-partial-sum) with success probability $\frac{1}{2}$.
+
+:::

@@ -31,7 +31,8 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
     `geometric-distribution.qmd`, `beta-distribution.qmd`, `chaos.qmd`,
     `mixture-distributions.qmd`, `multivariate-gaussian.qmd`,
     `gaussian-concentration.qmd`, `matrix-gaussian.qmd`, `limit-theorems.qmd`,
-    `chernoff-bound.qmd`, `delta-method.qmd`
+    `chernoff-bound.qmd`, `almost-sure-convergence.qmd`,
+    `delta-method.qmd`
 
   The navbar's `left` menus mirror the sidebar's `contents` one-for-one, so
   a page added, renamed, or moved must be edited in both.
