@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 18:16:06 (PST)
+Last modified: 2026-12-31 18:50:46 (PST)
 
 # 1 Vectors of random variables
 
@@ -106,7 +106,7 @@ Last modified: 2026-12-31 18:16:06 (PST)
 > picked
 > ```
 >
-> If the pick is the VW pickup, the value of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is the [column vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) with entries 2130 and 44. [Figure 2](#fig-random-vector-auto) plots the value of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ for each of the 392 models. The picked model sets both entries at once. The values fall along a band that curves downward: heavier models tend to go fewer miles on a gallon.
+> If the pick is the VW pickup, the value of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ is the [column vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) with entries 2130 and 44. [Figure 2](#fig-random-vector-auto) plots the value of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ for each of the 392 models. The picked model sets both entries at once. The values fall along a band that curves downward: heavier models usually go fewer miles on a gallon.
 >
 > > **NOTE:**
 > >

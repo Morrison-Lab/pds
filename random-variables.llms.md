@@ -14,20 +14,20 @@ Code
 
 Published
 
-Last modified: 2026-12-31 18:16:06 (PST)
+Last modified: 2026-12-31 18:50:46 (PST)
 
 # 1 Random variables and their realizations
 
 > **NOTE:**
 >
-> **Definition 1 (Random variable)** A **random variable** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from a [sample space](probability-basics.llms.md#def-sample-space) $\Omega$ to the real numbers $\mathbb{R}$ [\[1\]](#ref-wikipedia_random_variable), [\[2\]](#ref-wiktionary_random_variable): it assigns a number to each possible [outcome](probability-basics.llms.md#def-experiment-outcome) of a [random experiment](probability-basics.llms.md#def-random-experiment), or in symbols:
+> **Definition 1 (Random variable)** A **random variable** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from a [sample space](probability-basics.llms.md#def-sample-space) $\Omega$ to the [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\mathbb{R}$ [\[1\]](#ref-wikipedia_random_variable), [\[2\]](#ref-wiktionary_random_variable): it assigns a number to each possible [outcome](probability-basics.llms.md#def-experiment-outcome) of a [random experiment](probability-basics.llms.md#def-random-experiment), or in symbols:
 >
 > $$X : \Omega\to \mathbb{R}.
 > \tag{1}$$
 
 > **NOTE:**
 >
-> *Remark*. We use uppercase letters ($X$, $Y$, $Z$, …) for random variables, and lowercase letters ($x$, $y$, $z$, …) for their realized (observed) values. We write $\{X = x\}$ for the event $\{\omega\in \Omega: X(\omega) = x\}$, and similarly for $\{X \le x\}$ and other conditions on $X$. A fully rigorous definition also requires the function to be *measurable*, so that every such set is an event with a probability; that requirement never binds in these notes.
+> *Remark*. We use uppercase letters ($X$, $Y$, $Z$, …) for [random variables](#def-random-variable), and lowercase letters ($x$, $y$, $z$, …) for their realized (observed) values. We write $\{X = x\}$ for the [event](probability-basics.llms.md#def-event) $\{\omega\in \Omega: X(\omega) = x\}$, and similarly for $\{X \le x\}$ and other [conditions](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) on $X$. A fully rigorous [definition](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) also requires the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) to be *[measurable](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function)*, so that every such [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) is an event with a [probability](probability-basics.llms.md#def-probability); that requirement never binds in these notes.
 
 > **NOTE:**
 >
@@ -37,7 +37,7 @@ Last modified: 2026-12-31 18:16:06 (PST)
 >
 > **Example 1 (Number of heads in two coin flips)**
 >
-> Flip a fair coin twice. The sample space is $\Omega= {\mathopen{}\left\{HH, HT, TH, TT\right\}\mathclose{}}$, each outcome with probability $1/4$. Let $X_1$ equal $1$ if the first flip lands heads and $0$ otherwise, and let $X_2$ be the same for the second flip. Let $S= X_1 + X_2$ be the number of heads:
+> Flip a fair coin twice. The [sample space](probability-basics.llms.md#def-sample-space) is $\Omega= {\mathopen{}\left\{HH, HT, TH, TT\right\}\mathclose{}}$, each [outcome](probability-basics.llms.md#def-experiment-outcome) with [probability](probability-basics.llms.md#def-probability) $1/4$. Let $X_1$ equal $1$ if the first flip lands heads and $0$ otherwise, and let $X_2$ be the same for the second flip. Let $S= X_1 + X_2$ be the number of heads:
 >
 > $$\begin{aligned}
 > S(HH) &= 2, \\
@@ -61,13 +61,13 @@ Last modified: 2026-12-31 18:16:06 (PST)
 >
 > **Definition 2 (Range of a random variable)**
 >
-> The **[range](https://morrison-lab.github.io/mcs/chapters/functions.html#def-range)** of a [random variable](#def-random-variable) $X$, denoted $\mathcal{R}(X)$, is the set of values $X$ can take:
+> The **[range](https://morrison-lab.github.io/mcs/chapters/functions.html#def-range)** of a [random variable](#def-random-variable) $X$, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\mathcal{R}(X)$, is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of values $X$ can take:
 >
 > $$\mathcal{R}(X) \stackrel{\text{def}}{=}{\mathopen{}\left\{X(\omega) : \omega\in \Omega\right\}\mathclose{}}$$
 
 > **NOTE:**
 >
-> *Remark*. The [range](#def-range) of $X$ is the [image](https://morrison-lab.github.io/mcs/chapters/functions.html#def-image) of $X$ as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) on $\Omega$. For a general function, these notes say “image”, because some sources use “range” for the codomain instead; for a random variable, “range” is the standard term.
+> *Remark*. The [range](#def-range) of $X$ is the [image](https://morrison-lab.github.io/mcs/chapters/functions.html#def-image) of $X$ as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) on $\Omega$. For a general function, these notes say “image”, because some sources use “range” for the codomain instead; for a [random variable](#def-random-variable), “range” is the standard term.
 
 > **NOTE:**
 >
@@ -82,7 +82,7 @@ Last modified: 2026-12-31 18:16:06 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Discrete random variables)** The number of heads in [Example 1](#exm-random-variable) is discrete, with a finite range. A count with no upper bound, such as the number of emergency-department visits in a day, is discrete with a countably infinite range, ${\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}$.
+> **Example 3 (Discrete random variables)** The number of heads in [Example 1](#exm-random-variable) is [discrete](#def-discrete-rv), with a [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [range](#def-range). A count with no [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound), such as the number of emergency-department visits in a day, is discrete with a [countably infinite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countably-infinite) range, ${\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -93,11 +93,11 @@ Last modified: 2026-12-31 18:16:06 (PST)
 
 > **NOTE:**
 >
-> *Remark*. Every continuous random variable in these notes also has a [probability density function](#def-pdf). Continuous random variables without a density exist, but they do not arise in applications.
+> *Remark*. Every [continuous random variable](#def-continuous-rv) in these notes also has a [probability density function](#def-pdf). Continuous random variables without a [density](#def-pdf) exist, but they do not arise in applications.
 
 > **NOTE:**
 >
-> **Example 4 (A continuous random variable)** Let $X$ satisfy $\Pr(a \le X \le b) = b - a$ for all $0 \le a \le b \le 1$. Taking
+> **Example 4 (A continuous random variable)** Let $X$ satisfy $\Pr(a \le X \le b) = b - a$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $0 \le a \le b \le 1$. Taking
 >
 > $$\begin{aligned}
 > a &= b \\
@@ -111,11 +111,11 @@ Last modified: 2026-12-31 18:16:06 (PST)
 > &= 0
 > \end{aligned}$$
 >
-> for every $x \in [0,1]$. Taking $a = 0$ and $b = 1$ gives $\Pr(0 \le X \le 1) = 1$, so by the [complement rule](probability-basics.llms.md#cor-p-neg0) $X$ falls outside $[0, 1]$ with probability 0, and $\Pr(X = x) = 0$ for every $x$ outside $[0, 1]$ as well. So $X$ is continuous. Its range, $[0, 1]$, is uncountable.
+> for every $x \in [0,1]$. Taking $a = 0$ and $b = 1$ gives $\Pr(0 \le X \le 1) = 1$, so by the [complement rule](probability-basics.llms.md#cor-p-neg0) $X$ falls outside $[0, 1]$ with [probability](probability-basics.llms.md#def-probability) 0, and $\Pr(X = x) = 0$ for every $x$ outside $[0, 1]$ as well. So $X$ is [continuous](#def-continuous-rv). Its [range](#def-range), $[0, 1]$, is uncountable.
 
 > **NOTE:**
 >
-> **Example 5 (A random variable that is neither discrete nor continuous)** Some random variables are neither discrete nor continuous: a time to event that equals exactly $0$ with positive probability, and otherwise spreads over $(0, \infty)$, is one. For instance, let $U$ be the continuous random variable of [Example 4](#exm-continuous-rv), and let $T = 1/(1 - U) - 2$ when $U \in (1/2, 1)$, and $T = 0$ otherwise. On ${\mathopen{}\left\{U \in (1/2, 1)\right\}\mathclose{}}$, $T$ is increasing in $U$ and takes values in $(0, \infty)$, and solving $t = 1/(1 - u) - 2$ for $u$ gives $u = 1 - 1/(t + 2)$. So ${\mathopen{}\left\{T > 0\right\}\mathclose{}} = {\mathopen{}\left\{U \in (1/2, 1)\right\}\mathclose{}}$, and ${\mathopen{}\left\{T = t\right\}\mathclose{}} = {\mathopen{}\left\{U = 1 - 1/(t + 2)\right\}\mathclose{}}$ for each $t > 0$. Since $U$ is continuous ([Example 4](#exm-continuous-rv)), single points have probability zero:
+> **Example 5 (A random variable that is neither discrete nor continuous)** Some [random variables](#def-random-variable) are neither [discrete](#def-discrete-rv) nor [continuous](#def-continuous-rv): a time to event that equals exactly $0$ with positive probability, and otherwise spreads over $(0, \infty)$, is one. For instance, let $U$ be the [continuous random variable](#def-continuous-rv) of [Example 4](#exm-continuous-rv), and let $T = 1/(1 - U) - 2$ when $U \in (1/2, 1)$, and $T = 0$ otherwise. On ${\mathopen{}\left\{U \in (1/2, 1)\right\}\mathclose{}}$, $T$ is increasing in $U$ and takes values in $(0, \infty)$, and solving $t = 1/(1 - u) - 2$ for $u$ gives $u = 1 - 1/(t + 2)$. So ${\mathopen{}\left\{T > 0\right\}\mathclose{}} = {\mathopen{}\left\{U \in (1/2, 1)\right\}\mathclose{}}$, and ${\mathopen{}\left\{T = t\right\}\mathclose{}} = {\mathopen{}\left\{U = 1 - 1/(t + 2)\right\}\mathclose{}}$ for each $t > 0$. Since $U$ is continuous ([Example 4](#exm-continuous-rv)), single points have probability zero:
 >
 > $$\begin{aligned}
 > \Pr(U = 1/2) &= \Pr(U = 1) \\
@@ -145,7 +145,7 @@ Last modified: 2026-12-31 18:16:06 (PST)
 >
 > by the [complement rule](probability-basics.llms.md#cor-p-neg0).
 >
-> $T$ is not discrete either. If it were, its range would be countable, so ${\mathopen{}\left\{T > 0\right\}\mathclose{}}$ would be the disjoint union of the countably many events ${\mathopen{}\left\{T = t\right\}\mathclose{}}$ with $t \in \mathcal{R}(T)$ and $t > 0$, and:
+> $T$ is not discrete either. If it were, its [range](#def-range) would be [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set), so ${\mathopen{}\left\{T > 0\right\}\mathclose{}}$ would be the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the [countably many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set) events ${\mathopen{}\left\{T = t\right\}\mathclose{}}$ with $t \in \mathcal{R}(T)$ and $t > 0$, and:
 >
 > $$\begin{aligned}
 > \Pr(T > 0)
@@ -168,7 +168,7 @@ Last modified: 2026-12-31 18:16:06 (PST)
 
 > **NOTE:**
 >
-> *Remark*. The [random variable](#def-random-variable) $X$ is the rule, before the experiment is run; the realization $x$ is one number, after it is run. Probabilities such as $\Pr(X = x)$ describe the rule, and a realization is a fixed number.
+> *Remark*. The [random variable](#def-random-variable) $X$ is the rule, before the experiment is run; the [realization](#def-realization) $x$ is one number, after it is run. [Probabilities](probability-basics.llms.md#def-probability) such as $\Pr(X = x)$ describe the rule, and a realization is a fixed number.
 
 > **NOTE:**
 >
@@ -185,7 +185,7 @@ Last modified: 2026-12-31 18:16:06 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Daily closing values of a stock index)** The DAX is an index of German stock prices. R’s [`EuStockMarkets`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/EuStockMarkets.html) data give its closing value on 1860 consecutive trading days between 1991 and 1998. This site has a copy of those values at [`data/dax.csv`](data/dax.csv).
+> **Example 7 (Daily closing values of a stock index)** The DAX summarizes the prices of German stocks. R’s [`EuStockMarkets`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/EuStockMarkets.html) data give its closing value on 1860 consecutive trading days between 1991 and 1998. This site has a copy of those values at [`data/dax.csv`](data/dax.csv).
 >
 > Number the trading days, and let $X_k$ be the closing value on day $k$. Before the day ends, its closing value is not known, and we model it as a [random variable](#def-random-variable). Together, these random variables are a [stochastic process](#def-stochastic-process):
 >
@@ -261,7 +261,7 @@ Last modified: 2026-12-31 18:16:06 (PST)
 >
 > **Definition 8 (Integral against a distribution)**
 >
-> Let $X$ be a [random variable](#def-random-variable), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathbb{R}$. The [distribution](#def-distribution) of $X$ is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on $\mathbb{R}$. The **integral of** $g$ against the distribution of $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to that measure, and is denoted by:
+> Let $X$ be a [random variable](#def-random-variable), and let $g$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) on $\mathbb{R}$. The [distribution](#def-distribution) of $X$ is a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on $\mathbb{R}$. The **integral of** $g$ against the distribution of $X$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$ with respect to that measure, and is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) by:
 >
 > $$\int_{\mathbb{R}} g(x) \, \Pr(X \in dx) \tag{9}$$
 >
@@ -288,7 +288,7 @@ Last modified: 2026-12-31 18:16:06 (PST)
 
 > **NOTE:**
 >
-> **Definition 9 (Probability mass function (PMF))** If $X$ is a [discrete random variable](#def-discrete-rv), the **probability mass function** of $X$ at value $x$, denoted $f(x)$, $f_X(x)$, $\mathbb{P}(x)$, $\mathbb{P}_X(x)$, or $\mathbb{P}(X=x)$, is the probability that $X$ takes exactly the value $x$ [\[11\]](#ref-wikipedia_probability_mass_function):
+> **Definition 9 (Probability mass function (PMF))** If $X$ is a [discrete random variable](#def-discrete-rv), the **probability mass function** of $X$ at value $x$, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $f(x)$, $f_X(x)$, $\mathbb{P}(x)$, $\mathbb{P}_X(x)$, or $\mathbb{P}(X=x)$, is the [probability](probability-basics.llms.md#def-probability) that $X$ takes exactly the value $x$ [\[11\]](#ref-wikipedia_probability_mass_function):
 >
 > $$\mathbb{P}(X=x) \stackrel{\text{def}}{=}\Pr(\{X=x\})$$
 
@@ -350,20 +350,20 @@ Last modified: 2026-12-31 18:16:06 (PST)
 >
 > **Definition 11 (Probability density function (PDF))**
 >
-> If $X$ is a [continuous random variable](#def-continuous-rv), a **probability density function** of $X$, denoted $f(x)$, $f_X(x)$, $\mathbb{p}(x)$, $\mathbb{p}_X(x)$, or $\mathbb{p}(X=x)$, is a function $f$ that satisfies [\[13\]](#ref-wikipedia_probability_density_function):
+> If $X$ is a [continuous random variable](#def-continuous-rv), a **probability density function** of $X$, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $f(x)$, $f_X(x)$, $\mathbb{p}(x)$, $\mathbb{p}_X(x)$, or $\mathbb{p}(X=x)$, is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $f$ that satisfies [\[13\]](#ref-wikipedia_probability_density_function):
 >
 > - $f(x) \ge 0$ for every $x$.
-> - The integral of $f$ over any interval is the [probability](probability-basics.llms.md#def-probability) that $X$ falls in that interval: $${\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} = \int_a^b f(x)\,dx \quad \text{for all } a \le b \tag{11}$$
+> - The [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $f$ over any [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is the [probability](probability-basics.llms.md#def-probability) that $X$ falls in that interval: $${\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} = \int_a^b f(x)\,dx \quad \text{for all } a \le b \tag{11}$$
 
 > **NOTE:**
 >
-> **Definition 12 (Uniform distribution on a set)** Let $S$ be a set with a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. The **uniform [distribution](#def-distribution)** on $S$ is the [probability measure](probability-basics.llms.md#def-probability)
+> **Definition 12 (Uniform distribution on a set)** Let $S$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) with a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) $\mu$ such that $\mu(S) \in (0, \infty)$. The **uniform [distribution](#def-distribution)** on $S$ is the [probability measure](probability-basics.llms.md#def-probability)
 >
 > $$\Pr(A) \stackrel{\text{def}}{=}\frac{\mu(A)}{\mu(S)}, \quad A \subseteq S.$$
 
 > **NOTE:**
 >
-> **Definition 13 (Uniform distribution on an interval)** The **uniform [distribution](#def-distribution)** on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[\alpha, \beta]$ ([Definition 12](#def-uniform-set) with $\mu$ the length), with $\alpha< \beta$, is the distribution of a [random variable](#def-random-variable) $X$, written $X \sim \text{Uniform}(\alpha, \beta)$, that is continuous with [density](#def-pdf) [\[14\]](#ref-wikipedia_continuous_uniform_distribution):
+> **Definition 13 (Uniform distribution on an interval)** The **uniform [distribution](#def-distribution)** on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[\alpha, \beta]$ ([Definition 12](#def-uniform-set) with $\mu$ the length), with $\alpha< \beta$, is the [distribution](#def-distribution) of a [random variable](#def-random-variable) $X$, written $X \sim \text{Uniform}(\alpha, \beta)$, that is [continuous](#def-continuous-rv) with [density](#def-pdf) [\[14\]](#ref-wikipedia_continuous_uniform_distribution):
 >
 > $$f(x) \stackrel{\text{def}}{=}\begin{cases}
 > \frac{1}{\beta- \alpha}, & \alpha\le x \le \beta\\
@@ -384,25 +384,25 @@ Last modified: 2026-12-31 18:16:06 (PST)
 > && \text{(integrate)}
 > \end{aligned}$$
 >
-> In particular, the probability that $X$ falls in any subinterval is proportional to that subinterval’s length. For the standard uniform distribution on $[0, 1]$, $f(x) = 1$ for $x \in [0, 1]$ and $f(x) = 0$ otherwise, giving $\Pr(a \le X \le b) = b - a$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $a, b \in [0, 1]$ with $a \le b$. An interval reaching outside $[\alpha, \beta]$ adds nothing to the probability, because $f = 0$ there.
+> In particular, the [probability](probability-basics.llms.md#def-probability) that $X$ falls in any subinterval is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to that subinterval’s length. For the standard [uniform distribution](#def-uniform) on $[0, 1]$, $f(x) = 1$ for $x \in [0, 1]$ and $f(x) = 0$ otherwise, giving $\Pr(a \le X \le b) = b - a$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $a, b \in [0, 1]$ with $a \le b$. An [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) reaching outside $[\alpha, \beta]$ adds nothing to the probability, because $f = 0$ there.
 
-When a random variable $X$ takes values in a continuous space $\mathcal{R}(X) \subseteq \mathbb{R}$, its behavior is described by a **probability density function** (PDF) $\mathbb{p}(x) : \mathcal{R}(X) \to \mathbb{R}_+$ satisfying:
+When a [random variable](#def-random-variable) $X$ takes values in a continuous space $\mathcal{R}(X) \subseteq \mathbb{R}$, its behavior is described by a **[probability density function](#def-pdf)** (PDF) $\mathbb{p}(x) : \mathcal{R}(X) \to \mathbb{R}_+$ satisfying:
 
 $$\int_{\mathcal{R}(X)} \mathbb{p}(x)\,\mathrm{d}x = 1$$
 
-Probabilities are assigned to subsets $A \subseteq \mathcal{R}(X)$ by integrating the density over that set:
+[Probabilities](probability-basics.llms.md#def-probability) are assigned to [subsets](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $A \subseteq \mathcal{R}(X)$ by integrating the [density](#def-pdf) over that [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set):
 
 $$\Pr(X \in A) = \int_{A} \mathbb{p}(x)\,\mathrm{d}x$$
 
 > **NOTE:**
 >
-> **Theorem 1 (Points have zero probability in continuous distributions)** For any continuous random variable and any specific value $a \in \mathbb{R}$:
+> **Theorem 1 (Points have zero probability in continuous distributions)** For any [continuous random variable](#def-continuous-rv) and any specific value $a \in \mathbb{R}$:
 >
 > $$\Pr(X = a) = 0$$
 
-Why? As Brian Hutchinson notes [\[15\]](#ref-hutchinson2024data471), what is the probability that someone’s height is *exactly* $6.0000000000\dots$ feet? Zero. A single real point has width zero, so the integral over a single point is zero.
+Why? As Brian Hutchinson notes [\[15\]](#ref-hutchinson2024data471), what is the probability that someone’s height is *exactly* $6.0000000000\dots$ feet? Zero. A single [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) has width zero, so the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over a single point is zero.
 
-Non-zero probabilities attach to intervals or regions of non-zero width:
+Non-zero probabilities attach to [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) or regions of non-zero width:
 
 $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varepsilon} \mathbb{p}(x)\,\mathrm{d}x > 0 \qquad (\text{for } \varepsilon> 0)$$
 
@@ -430,7 +430,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > && \text{(the six faces are equally likely)}
 > \end{aligned}$$
 >
-> The first step is the [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg). For example, $A = {\mathopen{}\left\{5, 6\right\}\mathclose{}}$ gives $\Pr(X \in A) = \tfrac{2}{6} = \tfrac{1}{3}$.
+> The first equality is the [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg). For example, $A = {\mathopen{}\left\{5, 6\right\}\mathclose{}}$ gives $\Pr(X \in A) = \tfrac{2}{6} = \tfrac{1}{3}$.
 
 > **NOTE:**
 >
@@ -440,7 +440,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> *Proof*. The [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) is defined on every [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of $\mathcal{R}(X)$, so every function on $\mathcal{R}(X)$ is [measurable](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function), and $f_X \ge 0$, because each of its values is a [probability](probability-basics.llms.md#def-probability). The [range](#def-range) $\mathcal{R}(X)$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set), because $X$ is [discrete](#def-discrete-rv), so each $A \subseteq \mathcal{R}(X)$ is countable too, and the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X \in A\right\}\mathclose{}}$ is the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the disjoint events ${\mathopen{}\left\{X = x\right\}\mathclose{}}$ for $x \in A$:
+> *Proof*. The [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) is defined on every [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of $\mathcal{R}(X)$, so every [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) on $\mathcal{R}(X)$ is [measurable](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function), and $f_X \ge 0$, because each of its values is a [probability](probability-basics.llms.md#def-probability). The [range](#def-range) $\mathcal{R}(X)$ is [countable](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set), because $X$ is [discrete](#def-discrete-rv), so each $A \subseteq \mathcal{R}(X)$ is countable too, and the [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{X \in A\right\}\mathclose{}}$ is the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) events ${\mathopen{}\left\{X = x\right\}\mathclose{}}$ for $x \in A$:
 >
 > $$\begin{aligned}
 > \Pr(X \in A)
@@ -452,7 +452,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > && \text{(an integral with respect to counting measure is a sum)}
 > \end{aligned}$$
 >
-> The first step is [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity), and the last is the [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg).
+> The first equality is [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity), and the last is the [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg).
 
 > **NOTE:**
 >
@@ -472,19 +472,19 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > && \text{(add)}
 > \end{aligned}$$
 >
-> The first step is [Proposition 1](#prp-pmf-density-counting), and the third uses the PMF values in [Example 10](#exm-pmf).
+> The first equality is [Proposition 1](#prp-pmf-density-counting), and the third uses the PMF values in [Example 10](#exm-pmf).
 
 > **NOTE:**
 >
-> *Remark 3* (PMFs and PDFs differ in the reference measure). A [PDF](#def-pdf) plays the role of a [PMF](#def-pmf) with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) in place of [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure): [Definition 11](#def-pdf) integrates it with $dx$. [Definition 14](#def-density-measure) uses the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral), because the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative $f$ over $A$ adds up the values of $f$ on $A$, which is how a PMF gives $\Pr(X \in A)$. Against Lebesgue measure, the Lebesgue integral of a non-negative $f$ over $[a, b]$ agrees with its Riemann integral whenever $f$ has one ([mds](https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums)), so [Definition 11](#def-pdf) gives the same values with either one. If the [CDF](cumulative-distributions.llms.md#def-cdf) $\mathbb{F}$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity), then $\mathbb{F}'$ is a [Radon–Nikodym derivative](#def-density-measure) of its [distribution](#def-distribution) against Lebesgue measure [\[16, p. 423\]](#ref-billingsley1995probability). So a PMF and a PDF are both [densities with respect to a measure](#def-density-measure), for different reference measures. Because the two share that role, these notes let $f_X$ denote either one, and the [joint-distribution form of Fubini–Tonelli](fubini-tonelli.llms.md#cor-fubini-joint) covers PMFs, PDFs, and density-mass [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in one statement.
+> *Remark 3* (PMFs and PDFs differ in the reference measure). A [PDF](#def-pdf) plays the role of a [PMF](#def-pmf) with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) in place of [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure): [Definition 11](#def-pdf) integrates it with $dx$. [Definition 14](#def-density-measure) uses the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral), because the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative $f$ over $A$ adds up the values of $f$ on $A$, which is how a PMF gives $\Pr(X \in A)$. Against Lebesgue measure, the Lebesgue integral of a non-negative $f$ over $[a, b]$ agrees with its Riemann integral whenever $f$ has one ([mds](https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums)), so [Definition 11](#def-pdf) gives the same values with either one. If the [CDF](cumulative-distributions.llms.md#def-cdf) $\mathbb{F}$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity), then $\mathbb{F}'$ is a [Radon–Nikodym derivative](#def-density-measure) of its [distribution](#def-distribution) against Lebesgue measure [\[16, p. 423\]](#ref-billingsley1995probability). So a PMF and a PDF are both [densities with respect to a measure](#def-density-measure), for different reference measures. Because the two share that role, these notes let $f_X$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) either one, and the [joint-distribution form of Fubini–Tonelli](fubini-tonelli.llms.md#cor-fubini-joint) covers PMFs, PDFs, and density-mass [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in one [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition).
 
 > **NOTE:**
 >
-> **Theorem 2 (A density is not unique)** If $f$ is a [density](#def-pdf) of a continuous random variable $X$, and $g \ge 0$ differs from $f$ at only finitely many points, then $g$ is also a density of $X$.
+> **Theorem 2 (A density is not unique)** If $f$ is a [density](#def-pdf) of a [continuous random variable](#def-continuous-rv) $X$, and $g \ge 0$ differs from $f$ at only [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) points, then $g$ is also a density of $X$.
 
 > **NOTE:**
 >
-> *Proof*. For $a \le b$, the difference $g - f$ is $0$ at all but finitely many points, so:
+> *Proof*. For $a \le b$, the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) $g - f$ is $0$ at all but [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) points, so:
 >
 > $$\begin{aligned}
 > \int_a^b g(x)\,dx
@@ -500,29 +500,31 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> *Remark*. So the value of a density at a single point carries no probability by itself. These notes use the version that is continuous wherever possible.
+> *Remark*. So the value of a [density](#def-pdf) at a single point carries no [probability](probability-basics.llms.md#def-probability) by itself. These notes use the version that is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) wherever possible.
 
 > **NOTE:**
 >
-> **Theorem 3 (Some continuous random variables have no density)** There exist continuous random variables that have no [probability density function](#def-pdf).
+> **Theorem 3 (Some continuous random variables have no density)** There exist [continuous random variables](#def-continuous-rv) that have no [probability density function](#def-pdf).
 
 > **NOTE:**
 >
-> *Remark*. The proof needs measure theory beyond these notes. The standard example is the [Cantor distribution](https://en.wikipedia.org/wiki/Cantor_distribution), which puts no probability on any single point, but puts all of its probability on a set of total length 0, so any candidate density would integrate to 0 over a set of probability 1.
+> *Remark*. The [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) needs [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) theory beyond these notes. The standard example is the [Cantor distribution](https://en.wikipedia.org/wiki/Cantor_distribution), which puts no [probability](probability-basics.llms.md#def-probability) on any single point, but puts all of its probability on a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of total length 0, so any candidate [density](#def-pdf) would integrate to 0 over a set of probability 1.
 >
-> Every continuous random variable in these notes also has a [probability density function](#def-pdf). Continuous random variables without a density do not arise in applications.
+> Every [continuous random variable](#def-continuous-rv) in these notes also has a [probability density function](#def-pdf). Continuous random variables without a density do not arise in applications.
 
 # 5 Gaussian and exponential distributions
 
 > **NOTE:**
 >
-> **Definition 15 (Normal distribution (Gaussian distribution))** A [random variable](#def-random-variable) $X$ has the **normal [distribution](#def-distribution)** (or **Gaussian distribution**) with mean parameter $\mu\in \mathbb{R}$ and variance parameter $\sigma^2> 0$, written $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ [\[17\]](#ref-wikipedia_normal_distribution), if $X$ is continuous with [density](#def-pdf):
+> **Definition 15 (Normal distribution (Gaussian distribution))** A [random variable](#def-random-variable) $X$ has the **normal [distribution](#def-distribution)** (or **Gaussian distribution**) with mean parameter $\mu\in \mathbb{R}$ and variance parameter $\sigma^2> 0$, written $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ [\[17\]](#ref-wikipedia_normal_distribution), if $X$ is [continuous](#def-continuous-rv) with [density](#def-pdf):
 >
 > $$\mathbb{p}(X=x) \stackrel{\text{def}}{=}\frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{(x-\mu)^2}{2\sigma^2}}, \quad x \in \mathbb{R}$$
 
 > **NOTE:**
 >
-> **Example 15 (Normal densities at their centers)** For $X \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$, the density at $x = 0$ is:
+> **Example 15 (Normal densities at their centers)**
+>
+> For $X \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$, the [density](#def-pdf) at $x = 0$ is:
 >
 > $$\begin{aligned}
 > \mathbb{p}(X=0)
@@ -534,11 +536,11 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > && \text{(evaluate)}
 > \end{aligned}$$
 >
-> For $X \sim {\operatorname{N}\mathopen{}\left(0, 0.1^2\right)\mathclose{}}$, the same steps give $\mathbb{p}(X=0) = 1 / (0.1\sqrt{2\pi}) \approx 3.99$, a density greater than 1.
+> For $X \sim {\operatorname{N}\mathopen{}\left(0, 0.1^2\right)\mathclose{}}$, the same calculation gives $\mathbb{p}(X=0) = 1 / (0.1\sqrt{2\pi}) \approx 3.99$, a density greater than 1.
 
 > **NOTE:**
 >
-> *Remark*. A density is not a probability: it can exceed 1, as the second density in [Example 15](#exm-normal) does.
+> *Remark*. A [density](#def-pdf) is not a [probability](probability-basics.llms.md#def-probability): it can exceed 1, as the second density in [Example 15](#exm-normal) does.
 
 > **NOTE:**
 >
@@ -552,7 +554,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> *Remark*. The proofs of these two theorems evaluate three integrals by calculus: the total of the density, the mean integral and the variance integral. The total is the Gaussian integral. This page omits the proofs [\[18\]](#ref-CaseBerg01). These facts are where the parameters’ names come from.
+> *Remark*. The [proofs](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) of these two [theorems](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) evaluate three [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) by calculus: the total of the [density](#def-pdf), the mean integral and the variance integral. The total is the Gaussian integral. This page omits the proofs [\[18\]](#ref-CaseBerg01). These facts are where the parameters’ names come from.
 
 > **NOTE:**
 >
@@ -646,11 +648,13 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Example 17 (Half of a standard normal lies below 0)** If $Z$ has the standard normal distribution, its density $\mathbb{p}(Z=z) = \frac{1}{\sqrt{2\pi}} \text{e}^{-z^2/2}$ takes the same value at $z$ and $-z$, so $\Pr(Z \le 0) = \Pr(Z \ge 0)$. Those two probabilities sum to 1, because $\Pr(Z = 0) = 0$ for a continuous $Z$, so each is $\tfrac{1}{2}$.
+> **Example 17 (Half of a standard normal lies below 0)**
+>
+> If $Z$ has the [standard normal distribution](#def-std-normal), its [density](#def-pdf) $\mathbb{p}(Z=z) = \frac{1}{\sqrt{2\pi}} \text{e}^{-z^2/2}$ takes the same value at $z$ and $-z$, so $\Pr(Z \le 0) = \Pr(Z \ge 0)$. Those two [probabilities](probability-basics.llms.md#def-probability) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to 1, because $\Pr(Z = 0) = 0$ for a [continuous](#def-continuous-rv) $Z$, so each is $\tfrac{1}{2}$.
 
 > **NOTE:**
 >
-> **Definition 17 (Exponential distribution)** A [random variable](#def-random-variable) $T$ has the **exponential [distribution](#def-distribution)** with [rate](distributions.llms.md#def-event-rate) ${\lambda}> 0$ [\[20\]](#ref-wikipedia_exponential_distribution) if $T$ is continuous with [density](#def-pdf):
+> **Definition 17 (Exponential distribution)** A [random variable](#def-random-variable) $T$ has the **exponential [distribution](#def-distribution)** with [rate](distributions.llms.md#def-event-rate) ${\lambda}> 0$ [\[20\]](#ref-wikipedia_exponential_distribution) if $T$ is [continuous](#def-continuous-rv) with [density](#def-pdf):
 >
 > $$f(t) \stackrel{\text{def}}{=}\begin{cases}
 > {\lambda}\text{e}^{-{\lambda}t}, & t \ge 0 \\
@@ -659,7 +663,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Example 18 (Probability of an event within one time unit)** Let $T$ be exponential with rate ${\lambda}$. The probability that $T$ falls in $[0, 1]$ is:
+> **Example 18 (Probability of an event within one time unit)** Let $T$ be [exponential](#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$. The [probability](probability-basics.llms.md#def-probability) that $T$ falls in $[0, 1]$ is:
 >
 > $$\begin{aligned}
 > \Pr(0 \le T \le 1)
@@ -684,7 +688,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Example 19 (A kernel of a density that rises in a straight line)** Let $f(x) = 2x$ for $x \in [0, 1]$, and $f(x) = 0$ otherwise. The function $f$ is a [density](#def-pdf), because the triangle under it has area $\frac{1}{2} \cdot 1 \cdot 2 = 1$. Let $g(x) = x$ for $x \in [0, 1]$, and $g(x) = 0$ otherwise. Then $g$ is a [kernel](#def-kernel) of $f$, with $c = 2$:
+> **Example 19 (A kernel of a density that rises in a straight line)** Let $f(x) = 2x$ for $x \in [0, 1]$, and $f(x) = 0$ otherwise. The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $f$ is a [density](#def-pdf), because the triangle under it has area $\frac{1}{2} \cdot 1 \cdot 2 = 1$. Let $g(x) = x$ for $x \in [0, 1]$, and $g(x) = 0$ otherwise. Then $g$ is a [kernel](#def-kernel) of $f$, with $c = 2$:
 >
 > $$f(x) = 2 \, g(x) \quad \text{for every } x.
 > \tag{14}$$
@@ -760,7 +764,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Definition 20 (Mode of a density or mass function)** Let $X$ be a [random variable](#def-random-variable) with [density](#def-pdf) or [mass function](#def-pmf) $f$. The **modes** of $f$ are the elements of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $f$ over the [range](#def-range) of $X$:
+> **Definition 20 (Mode of a density or mass function)** Let $X$ be a [random variable](#def-random-variable) with [density](#def-pdf) or [mass function](#def-pmf) $f$. The **modes** of $f$ are the [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $f$ over the [range](#def-range) of $X$:
 >
 > $${\operatorname{mode}\mathopen{}\left(f\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} f(x).$$
 >
@@ -778,7 +782,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Theorem 8 (A density and its kernel have the same modes)** If $g$ is a [kernel of the density](#def-kernel) $f$ of a [random variable](#def-random-variable) $X$, then the [modes](#def-mode) of $f$ are the elements of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $g$ over the [range](#def-range) of $X$:
+> **Theorem 8 (A density and its kernel have the same modes)** If $g$ is a [kernel of the density](#def-kernel) $f$ of a [random variable](#def-random-variable) $X$, then the [modes](#def-mode) of $f$ are the [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $g$ over the [range](#def-range) of $X$:
 >
 > $${\operatorname{mode}\mathopen{}\left(f\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} g(x).$$
 
@@ -788,7 +792,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **NOTE:**
 >
-> **Example 20 (The kernel, normalizing constant, and mode of an exponential density)** The [exponential density](#def-exponential) with rate ${\lambda}$ is $f(t) = {\lambda}\text{e}^{-{\lambda}t}$ for $t \ge 0$, and $f(t) = 0$ for $t < 0$. Its [kernel](#def-kernel) is $g(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, and $g(t) = 0$ for $t < 0$, and the [normalizing constant](#def-normalizing-constant) is
+> **Example 20 (The kernel, normalizing constant, and mode of an exponential density)** The [exponential density](#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$ is $f(t) = {\lambda}\text{e}^{-{\lambda}t}$ for $t \ge 0$, and $f(t) = 0$ for $t < 0$. Its [kernel](#def-kernel) is $g(t) = \text{e}^{-{\lambda}t}$ for $t \ge 0$, and $g(t) = 0$ for $t < 0$, and the [normalizing constant](#def-normalizing-constant) is
 >
 > $$\begin{aligned}
 > c
@@ -806,7 +810,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 
 > **TIP:**
 >
-> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers probability mass functions and probability density functions [\[21\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
+> Hutchinson’s [Probability Refresher](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#probability_refresher) (27 min) covers [probability mass functions](#def-pmf) and [probability density functions](#def-pdf) [\[21\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
 
 > **NOTE:**
 >

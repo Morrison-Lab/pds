@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 18:16:06 (PST)
+Last modified: 2026-12-31 18:50:46 (PST)
 
 # 1 Cumulative distribution functions
 
@@ -41,9 +41,16 @@ Last modified: 2026-12-31 18:16:06 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Properties of a CDF)** The [CDF](#def-cdf) $\mathbb{F}$ of any random variable $X$ is non-decreasing, and:
+> **Theorem 1 (Properties of a CDF)**
 >
-> $$\lim_{t \to -\infty} {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 0, \qquad \lim_{t \to \infty} {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 1$$
+> Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) with [CDF](#def-cdf) $\mathbb{F}$. Then $\mathbb{F}$ is non-decreasing, ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}$ approaches 0 as $t$ goes to $-\infty$, and ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}$ approaches 1 as $t$ goes to $\infty$:
+>
+> $$\begin{aligned}
+> s < t &\implies {\mathbb{F}\mathopen{}\left(s\right)\mathclose{}} \le {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} \\
+> \lim_{t \to -\infty} {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} &= 0 \\
+> \lim_{t \to \infty} {\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} &= 1
+> \end{aligned}
+> \tag{1}$$
 
 > **NOTE:**
 >
@@ -417,7 +424,7 @@ Last modified: 2026-12-31 18:16:06 (PST)
 >
 > If $X$ is a [continuous random variable](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf) $f$ and [CDF](#def-cdf) $\mathbb{F}$, then for every $t$, the value ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}}$ is the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $f$ from $-\infty$ to $t$:
 >
-> $${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \int_{-\infty}^{t} f(x)\,dx \tag{1}$$
+> $${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = \int_{-\infty}^{t} f(x)\,dx \tag{2}$$
 
 > **NOTE:**
 >
@@ -525,7 +532,7 @@ Last modified: 2026-12-31 18:16:06 (PST)
 > &= \int_{t_{j - 1}}^{t_j} \mathbb{F}'(x)\,dx
 > && \text{(monotone convergence, since } \mathbb{F}' \ge 0 \text{)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{3}$$
 >
 > The integral on a piece is finite, because it equals ${\mathbb{F}\mathopen{}\left(t_j\right)\mathclose{}} - {\mathbb{F}\mathopen{}\left(t_{j - 1}\right)\mathclose{}}$.
 >
@@ -540,7 +547,7 @@ Last modified: 2026-12-31 18:16:06 (PST)
 > &= \int_a^b \mathbb{F}'(x)\,dx
 > && \text{(additivity of the integral over adjacent intervals)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 
 > **NOTE:**
 >
@@ -657,7 +664,7 @@ Last modified: 2026-12-31 18:16:06 (PST)
 > Let $X$ have a [Gaussian distribution](random-variables.llms.md#def-normal) with parameters $\mu$ and $\sigma^2$, $X \sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$. Let $a$ and $b$ be numbers, where $a$ is not zero. Then $aX + b$ has a Gaussian distribution with parameters $a\mu+ b$ and $a^2\sigma^2$:
 >
 > $$aX + b \sim {\operatorname{N}\mathopen{}\left(a\mu+ b, a^2\sigma^2\right)\mathclose{}}
-> \tag{4}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
@@ -710,7 +717,7 @@ Last modified: 2026-12-31 18:16:06 (PST)
 > &= \frac{1}{\sqrt{a^2\sigma^2}\sqrt{2\pi}} \text{e}^{-\frac{{\mathopen{}\left(y - \mathopen{}\left(a\mu+b\right)\mathclose{}\right)\mathclose{}}^2}{2a^2\sigma^2}}
 > && \text{(} \mathopen{}\left|a\right|\mathclose{}\sigma= \sqrt{a^2\sigma^2} \text{)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{6}$$
 >
 > The last line is the density of ${\operatorname{N}\mathopen{}\left(a\mu+ b, a^2\sigma^2\right)\mathclose{}}$ because $a^2\sigma^2> 0$.
 

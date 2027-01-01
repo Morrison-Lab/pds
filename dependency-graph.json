@@ -516,16 +516,6 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value"
   },
   {
-   "id": "mds/algebra-basics#def-argmax",
-   "site": "mds",
-   "page": "algebra-basics",
-   "div": "def-argmax",
-   "kind": "def",
-   "title": "argmax",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax"
-  },
-  {
    "id": "mds/algebra-basics#def-argmin",
    "site": "mds",
    "page": "algebra-basics",
@@ -8727,6 +8717,10 @@
   ],
   [
    "pds/random-variables#def-exponential",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/random-variables#def-exponential",
    "pds/random-variables#def-distribution"
   ],
   [
@@ -8743,10 +8737,6 @@
   ],
   [
    "pds/random-variables#def-mode",
-   "mds/algebra-basics#def-argmax"
-  ],
-  [
-   "pds/random-variables#def-mode",
    "pds/random-variables#def-pdf"
   ],
   [
@@ -8760,6 +8750,10 @@
   [
    "pds/random-variables#def-mode",
    "pds/random-variables#def-range"
+  ],
+  [
+   "pds/random-variables#def-normal",
+   "pds/random-variables#def-continuous-rv"
   ],
   [
    "pds/random-variables#def-normal",
@@ -8835,6 +8829,10 @@
   ],
   [
    "pds/random-variables#def-uniform",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/random-variables#def-uniform",
    "pds/random-variables#def-distribution"
   ],
   [
@@ -8863,19 +8861,7 @@
   ],
   [
    "pds/random-variables#prp-pmf-density-counting",
-   "mds/measures-additivity#def-countable-additivity"
-  ],
-  [
-   "pds/random-variables#prp-pmf-density-counting",
-   "mds/measures-integrals#def-measurable-function"
-  ],
-  [
-   "pds/random-variables#prp-pmf-density-counting",
    "mds/measures-measure-spaces#def-counting-measure"
-  ],
-  [
-   "pds/random-variables#prp-pmf-density-counting",
-   "pds/probability-basics#def-event"
   ],
   [
    "pds/random-variables#prp-pmf-density-counting",
@@ -8903,15 +8889,19 @@
   ],
   [
    "pds/random-variables#thm-continuous-no-density",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "pds/random-variables#thm-continuous-no-density",
    "pds/random-variables#def-pdf"
   ],
   [
    "pds/random-variables#thm-density-not-unique",
-   "pds/random-variables#def-pdf"
+   "pds/random-variables#def-continuous-rv"
   ],
   [
-   "pds/random-variables#thm-kernel-same-mode",
-   "mds/algebra-basics#def-argmax"
+   "pds/random-variables#thm-density-not-unique",
+   "pds/random-variables#def-pdf"
   ],
   [
    "pds/random-variables#thm-kernel-same-mode",
@@ -8960,6 +8950,10 @@
   [
    "pds/random-variables#thm-normalizing-constant-formula",
    "pds/random-variables#def-normalizing-constant"
+  ],
+  [
+   "pds/random-variables#thm-zero-point-prob",
+   "pds/random-variables#def-continuous-rv"
   ],
   [
    "pds/random-vectors#cor-total-prob-density",
