@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex">
+<script src="site_libs/cookie-consent/cookie-consent.js"></script>
+<link href="site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/tabby.min.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.js"></script>
+<link href="site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/qwx-slide-room-0.19.2/slide-room.js"></script>
+<link href="site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Probability for Data Science – Markov chains</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+<style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+<link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-4bf8a308accc88e12e28ce02b711fb9d.css">
+<script type="text/plain" cookie-consent="tracking">
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VLDZY2T3JF', { 'anonymize_ip': true});
+  </script><script type="text/javascript" charset="UTF-8">
+  document.addEventListener('DOMContentLoaded', function () {
+  cookieconsent.run({
+    "notice_banner_type":"simple",
+    "consent_type":"implied",
+    "palette":"light",
+    "language":"en",
+    "page_load_consent_levels":["strictly-necessary","functionality","tracking","targeting"],
+    "notice_banner_reject_button_hide":false,
+    "preferences_center_close_button_hide":false,
+    "website_name":""
+    ,
+  "language":"en"
+    });
+  });
+  </script><link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+<!--
+    Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
+    Parchment, Dark. Pulled into every slide deck via the `include-in-header`
+    entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
+    `styles-reveal.scss`, which defines the palette CSS variables; the select
+    reads those vars so it stays legible in every palette. Light is the
+    default variable set, Off-white and Parchment are a data-palette attribute
+    on <html>, and Dark is the body.qwt-dark class. The choice is saved under
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
+  --><style>
+    #qwt-theme-select {
+      position: fixed;
+      bottom: 8px;
+      left: 8px;
+      /* Matches reveal.js's `.slide-number` and the `#revealjs-html-link` chip
+         from `revealjs-html-links.lua`; the three elements occupy different
+         corners so they don't overlap. Keep them aligned if you bump this. */
+      z-index: 31;
+      padding: 2px 4px;
+      border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));
+      border-radius: 4px;
+      background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));
+      color: var(--qwt-fg, #000);
+      cursor: pointer;
+      font: 12px sans-serif;
+      opacity: 0.7;
+    }
+    #qwt-theme-select:hover,
+    #qwt-theme-select:focus-visible {
+      opacity: 1;
+      border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));
+    }
+    #qwt-theme-select:focus-visible {
+      outline: 2px solid var(--qwt-link, #2a76dd);
+      outline-offset: 2px;
+    }
+    @media print { #qwt-theme-select { display: none; } }
+  </style>
+<script>
+  (function () {
+    "use strict";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
+    var DARK_CLASS = "qwt-dark";
+    var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
+    var root = document.documentElement;
+
+    function valid(choice) {
+      return OPTIONS.some(function (o) { return o[0] === choice; });
+    }
+
+    function stored() {
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
+    }
+
+    function initialTheme() {
+      var saved = stored();
+      if (valid(saved)) return saved;
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        return "dark";
+      }
+      return "offwhite";
+    }
+
+    function applyTheme(choice) {
+      if (choice === "offwhite" || choice === "parchment") {
+        root.setAttribute("data-palette", choice);
+      } else {
+        root.removeAttribute("data-palette");
+      }
+      // The body can be missing when this runs from <head>; init() re-applies it.
+      if (document.body) document.body.classList.toggle(DARK_CLASS, choice === "dark");
+    }
+
+    var start = initialTheme();
+    applyTheme(start); // set the palette before first paint
+
+    function init() {
+      if (document.getElementById("qwt-theme-select")) return;
+      applyTheme(start);
+      var sel = document.createElement("select");
+      sel.id = "qwt-theme-select";
+      sel.setAttribute("aria-label", "Colour theme");
+      OPTIONS.forEach(function (o) {
+        var opt = document.createElement("option");
+        opt.value = o[0];
+        opt.textContent = o[1];
+        sel.appendChild(opt);
+      });
+      sel.value = start;
+      sel.addEventListener("change", function () {
+        applyTheme(sel.value);
+        try { localStorage.setItem(KEY, sel.value); } catch (e) { /* private mode */ }
+      });
+      document.body.appendChild(sel);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  })();
+  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Markov chains</h1>
+
+<div class="quarto-title-authors">
+</div>
+
+  <p class="date">Last modified: 2027-01-01 09:23:47 (PST)</p>
+</section><section id="sec-markov-dependence" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Dependence on the latest value</h2>
+
+</section><section class="slide level2"><div id="def-markov-chain" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Markov chain)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, m is the number of values, and i and j are values. -->
+<p>Let <span class="math inline">\(m\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integer</a>. Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be a <a href="random-variables.html#def-stochastic-process">stochastic process</a> whose <a href="random-variables.html#def-random-variable">random variables</a> all take values in <span class="math inline">\({\mathopen{}\left\{1, \ldots, m\right\}\mathclose{}}\)</span>. The process is a <strong>Markov chain</strong> if giving the whole history, and not only the latest value, leaves the <a href="probability-basics.html#def-conditional-prob">conditional probability</a> <span class="math inline">\({{\Pr\mathopen{}\left(X_{k+ 1} = j \mid X_k= i\right)\mathclose{}}}\)</span> of each next value <span class="math inline">\(j\)</span> the same <span class="citation" data-cites="wikipedia_markov_chain wiktionary_markov_chain"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>:</p>
+<p><span id="eq-def-markov-chain"><span class="math display">\[
+\begin{aligned}
+&amp; {{\Pr\mathopen{}\left(X_{k+ 1} = j \mid X_k= i, X_{k- 1} = i_{k- 1}, \ldots, X_1 = i_1\right)\mathclose{}}} \\
+&amp; \quad = {{\Pr\mathopen{}\left(X_{k+ 1} = j \mid X_k= i\right)\mathclose{}}}
+\end{aligned}
+\tag{1}\]</span></span></p>
+<p>The equation must hold for every time <span class="math inline">\(k\ge 2\)</span>, every value <span class="math inline">\(j\)</span>, and every history <span class="math inline">\(i_1, \ldots, i_{k- 1}, i\)</span> whose <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{X_k= i, \ldots, X_1 = i_1\right\}\mathclose{}}\)</span> has positive <a href="probability-basics.html#def-probability">probability</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-markov-chain" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (A Markov chain model for the strength of a storm)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain. -->
+<p>Hurricane forecasters keep a database that gives the status of each Atlantic storm every six hours <span class="citation" data-cites="landsea2013atlantic"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. The <code>storms</code> data in the <code>dplyr</code> package are a part of this Atlantic database. <a href="#/fig-markov-chain" class="quarto-xref">Figure&nbsp;1</a> shows one storm.</p>
+<p>Let <span class="math inline">\(X_k\)</span> be <span class="math inline">\(1\)</span> if the storm is a tropical depression or a tropical storm at its <span class="math inline">\(k\)</span>th record, which we call “weaker”, and let <span class="math inline">\(X_k\)</span> be <span class="math inline">\(2\)</span> if it is a hurricane. Consider this model:</p>
+<ul>
+<li>A weaker storm is a hurricane six hours later with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.04\)</span>.</li>
+<li>A hurricane is weaker six hours later with probability <span class="math inline">\(0.07\)</span>.</li>
+<li>Both probabilities stay the same whatever the earlier records were.</li>
+</ul>
+<p>In this model, both sides of <a href="#/eq-def-markov-chain" class="quarto-xref">Equation&nbsp;1</a> are the same number, so <span class="math inline">\(X_1, X_2, \ldots\)</span> is a <a href="#/def-markov-chain">Markov chain</a>. <a href="#/exm-transition-matrix" class="quarto-xref">Example&nbsp;4</a> finds the two numbers from the data. <!-- check-forward-crossrefs: allow: the source of two numbers, which this example does not need --></p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>katrina <span class="ot">&lt;-</span></span>
+<span id="cb1-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span>storms <span class="sc">|&gt;</span></span>
+<span id="cb1-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(</span>
+<span id="cb1-4"><a aria-label="4"></a>    name <span class="sc">==</span> <span class="st">"Katrina"</span>,</span>
+<span id="cb1-5"><a aria-label="5"></a>    year <span class="sc">==</span> <span class="dv">2005</span>,</span>
+<span id="cb1-6"><a aria-label="6"></a>    hour <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">12</span>, <span class="dv">18</span>),</span>
+<span id="cb1-7"><a aria-label="7"></a>    status <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"tropical depression"</span>, <span class="st">"tropical storm"</span>, <span class="st">"hurricane"</span>)</span>
+<span id="cb1-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb1-10"><a aria-label="10"></a>    <span class="at">observed_at =</span> <span class="fu">ISOdatetime</span>(year, month, day, hour, <span class="dv">0</span>, <span class="dv">0</span>, <span class="at">tz =</span> <span class="st">"UTC"</span>),</span>
+<span id="cb1-11"><a aria-label="11"></a>    <span class="at">strength =</span> <span class="fu">ifelse</span>(status <span class="sc">==</span> <span class="st">"hurricane"</span>, <span class="st">"2 (hurricane)"</span>, <span class="st">"1 (weaker)"</span>)</span>
+<span id="cb1-12"><a aria-label="12"></a>  )</span>
+<span id="cb1-13"><a aria-label="13"></a></span>
+<span id="cb1-14"><a aria-label="14"></a>date_label <span class="ot">&lt;-</span> <span class="st">"Day of August 2005 (UTC)"</span></span>
+<span id="cb1-15"><a aria-label="15"></a>strength_label <span class="ot">&lt;-</span> <span class="st">"Value"</span></span>
+<span id="cb1-16"><a aria-label="16"></a></span>
+<span id="cb1-17"><a aria-label="17"></a>katrina_plot <span class="ot">&lt;-</span></span>
+<span id="cb1-18"><a aria-label="18"></a>  katrina <span class="sc">|&gt;</span></span>
+<span id="cb1-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb1-21"><a aria-label="21"></a>    <span class="at">x =</span> observed_at,</span>
+<span id="cb1-22"><a aria-label="22"></a>    <span class="at">y =</span> strength</span>
+<span id="cb1-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb1-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_datetime</span>(</span>
+<span id="cb1-26"><a aria-label="26"></a>    <span class="at">date_breaks =</span> <span class="st">"1 day"</span>,</span>
+<span id="cb1-27"><a aria-label="27"></a>    <span class="at">date_labels =</span> <span class="st">"%d"</span></span>
+<span id="cb1-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb1-30"><a aria-label="30"></a>    <span class="at">x =</span> date_label,</span>
+<span id="cb1-31"><a aria-label="31"></a>    <span class="at">y =</span> strength_label</span>
+<span id="cb1-32"><a aria-label="32"></a>  )</span>
+<span id="cb1-33"><a aria-label="33"></a></span>
+<span id="cb1-34"><a aria-label="34"></a><span class="fu">print</span>(katrina_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-markov-chain" class="quarto-float quarto-figure quarto-figure-center" alt="Dots at two heights against the date. The first 9 records are weaker, the next 16 are a hurricane, and the last 4 are weaker again. The hurricane records start on August 26 and end on August 29.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-markov-chain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The strength of Hurricane Katrina at each six-hourly record from August 23 to August 30, 2005, before it changed to another type of storm
+</figcaption><div aria-describedby="fig-markov-chain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="markov-chains_files/figure-html/fig-markov-chain-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The strength of Hurricane Katrina at each six-hourly record from August 23 to August 30, 2005, before it changed to another type of storm"><img data-src="markov-chains_files/figure-html/fig-markov-chain-1.png" alt="Dots at two heights against the date. The first 9 records are weaker, the next 16 are a hurricane, and the last 4 are weaker again. The hurricane records start on August 26 and end on August 29." width="576"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>Katrina weakened while it crossed Florida early on August 26. Its lowest wind speed there in these data is 65 knots, which still counts as a hurricane.</p>
+</div>
+</section><section class="slide level2"><div id="exm-markov-check" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Recorded storms are not quite a Markov chain)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain. -->
+<p>In a <a href="#/def-markov-chain">Markov chain</a>, the record before the latest one would not matter. <a href="#/fig-markov-check" class="quarto-xref">Figure&nbsp;2</a> compares records with the same present strength and different strengths six hours earlier.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>storm_records <span class="ot">&lt;-</span></span>
+<span id="cb2-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span>storms <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(</span>
+<span id="cb2-4"><a aria-label="4"></a>    hour <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">12</span>, <span class="dv">18</span>),</span>
+<span id="cb2-5"><a aria-label="5"></a>    status <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"tropical depression"</span>, <span class="st">"tropical storm"</span>, <span class="st">"hurricane"</span>)</span>
+<span id="cb2-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb2-8"><a aria-label="8"></a>    <span class="at">observed_at =</span> <span class="fu">ISOdatetime</span>(year, month, day, hour, <span class="dv">0</span>, <span class="dv">0</span>, <span class="at">tz =</span> <span class="st">"UTC"</span>),</span>
+<span id="cb2-9"><a aria-label="9"></a>    <span class="at">present =</span> <span class="fu">ifelse</span>(status <span class="sc">==</span> <span class="st">"hurricane"</span>, <span class="st">"Hurricane"</span>, <span class="st">"Weaker"</span>)</span>
+<span id="cb2-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(name, observed_at) <span class="sc">|&gt;</span></span>
+<span id="cb2-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb2-13"><a aria-label="13"></a>    <span class="at">.by =</span> <span class="fu">c</span>(name, year),</span>
+<span id="cb2-14"><a aria-label="14"></a>    <span class="at">earlier =</span> dplyr<span class="sc">::</span><span class="fu">lag</span>(present),</span>
+<span id="cb2-15"><a aria-label="15"></a>    <span class="at">later =</span> dplyr<span class="sc">::</span><span class="fu">lead</span>(present),</span>
+<span id="cb2-16"><a aria-label="16"></a>    <span class="at">hours_since =</span> <span class="fu">as.numeric</span>(</span>
+<span id="cb2-17"><a aria-label="17"></a>      observed_at <span class="sc">-</span> dplyr<span class="sc">::</span><span class="fu">lag</span>(observed_at),</span>
+<span id="cb2-18"><a aria-label="18"></a>      <span class="at">units =</span> <span class="st">"hours"</span></span>
+<span id="cb2-19"><a aria-label="19"></a>    ),</span>
+<span id="cb2-20"><a aria-label="20"></a>    <span class="at">hours_until =</span> <span class="fu">as.numeric</span>(</span>
+<span id="cb2-21"><a aria-label="21"></a>      dplyr<span class="sc">::</span><span class="fu">lead</span>(observed_at) <span class="sc">-</span> observed_at,</span>
+<span id="cb2-22"><a aria-label="22"></a>      <span class="at">units =</span> <span class="st">"hours"</span></span>
+<span id="cb2-23"><a aria-label="23"></a>    )</span>
+<span id="cb2-24"><a aria-label="24"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>next_shares <span class="ot">&lt;-</span></span>
+<span id="cb3-2"><a aria-label="2"></a>  storm_records <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(</span>
+<span id="cb3-4"><a aria-label="4"></a>    hours_since <span class="sc">==</span> <span class="dv">6</span>,</span>
+<span id="cb3-5"><a aria-label="5"></a>    hours_until <span class="sc">==</span> <span class="dv">6</span></span>
+<span id="cb3-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(</span>
+<span id="cb3-8"><a aria-label="8"></a>    <span class="at">.by =</span> <span class="fu">c</span>(earlier, present),</span>
+<span id="cb3-9"><a aria-label="9"></a>    <span class="at">share =</span> <span class="fu">mean</span>(later <span class="sc">==</span> <span class="st">"Hurricane"</span>)</span>
+<span id="cb3-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-12"><a aria-label="12"></a>    <span class="at">share_text =</span> <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, share),</span>
+<span id="cb3-13"><a aria-label="13"></a>    <span class="at">panel =</span> <span class="fu">paste</span>(<span class="st">"Now:"</span>, <span class="fu">tolower</span>(present))</span>
+<span id="cb3-14"><a aria-label="14"></a>  )</span>
+<span id="cb3-15"><a aria-label="15"></a></span>
+<span id="cb3-16"><a aria-label="16"></a>earlier_label <span class="ot">&lt;-</span> <span class="st">"Strength six hours earlier"</span></span>
+<span id="cb3-17"><a aria-label="17"></a>share_label <span class="ot">&lt;-</span> <span class="st">"Share with a hurricane next"</span></span>
+<span id="cb3-18"><a aria-label="18"></a></span>
+<span id="cb3-19"><a aria-label="19"></a>next_plot <span class="ot">&lt;-</span></span>
+<span id="cb3-20"><a aria-label="20"></a>  next_shares <span class="sc">|&gt;</span></span>
+<span id="cb3-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb3-23"><a aria-label="23"></a>    <span class="at">x =</span> earlier,</span>
+<span id="cb3-24"><a aria-label="24"></a>    <span class="at">y =</span> share</span>
+<span id="cb3-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>(</span>
+<span id="cb3-27"><a aria-label="27"></a>    <span class="at">fill =</span> <span class="st">"grey75"</span>,</span>
+<span id="cb3-28"><a aria-label="28"></a>    <span class="at">colour =</span> <span class="st">"black"</span></span>
+<span id="cb3-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
+<span id="cb3-31"><a aria-label="31"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> share_text),</span>
+<span id="cb3-32"><a aria-label="32"></a>    <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span></span>
+<span id="cb3-33"><a aria-label="33"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(panel)) <span class="sc">+</span></span>
+<span id="cb3-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb3-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb3-37"><a aria-label="37"></a>    <span class="at">x =</span> earlier_label,</span>
+<span id="cb3-38"><a aria-label="38"></a>    <span class="at">y =</span> share_label</span>
+<span id="cb3-39"><a aria-label="39"></a>  )</span>
+<span id="cb3-40"><a aria-label="40"></a></span>
+<span id="cb3-41"><a aria-label="41"></a><span class="fu">print</span>(next_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-markov-check" class="quarto-float quarto-figure quarto-figure-center" alt="Two panels with two bars each. For records of a hurricane, the bars are 0.932 if it was a hurricane earlier and 0.955 if it was weaker. For records of a weaker storm, the bars are 0.014 and 0.041.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-markov-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The share of storm records whose next record is of a hurricane, by the present strength (panels) and the strength six hours earlier. The number above each bar is the share, to three decimals
+</figcaption><div aria-describedby="fig-markov-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="markov-chains_files/figure-html/fig-markov-check-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The share of storm records whose next record is of a hurricane, by the present strength (panels) and the strength six hours earlier. The number above each bar is the share, to three decimals"><img data-src="markov-chains_files/figure-html/fig-markov-check-1.png" alt="Two panels with two bars each. For records of a hurricane, the bars are 0.932 if it was a hurricane earlier and 0.955 if it was weaker. For records of a weaker storm, the bars are 0.014 and 0.041." width="576"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>A weaker storm that was a hurricane six hours earlier seldom becomes one again at the next record. Other weaker storms do so about three times as often. So the model of <a href="#/exm-markov-chain" class="quarto-xref">Example&nbsp;1</a> is a simplification of the recorded storms.</p>
+</div>
+</section><section id="sec-transition-matrices" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Transition matrices</h2>
+</section><section class="slide level2"><div id="def-time-homogeneous" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Time-homogeneous Markov chain)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, i and j are values, and ell is a second time. -->
+<!-- no-figure: the definition compares numbers at two times, and the figure of the transition matrix draws them -->
+<p>A <a href="#/def-markov-chain">Markov chain</a> <span class="math inline">\(X_1, X_2, \ldots\)</span> is <strong>time-homogeneous</strong> if the <a href="probability-basics.html#def-conditional-prob">conditional probability</a> <span class="math inline">\({{\Pr\mathopen{}\left(X_{k+ 1} = j \mid X_k= i\right)\mathclose{}}}\)</span> of moving from a value <span class="math inline">\(i\)</span> to a value <span class="math inline">\(j\)</span> is the same at every time <span class="math inline">\(k\)</span> <span class="citation" data-cites="wikipedia_markov_chain"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>:</p>
+<p><span id="eq-def-time-homogeneous"><span class="math display">\[
+{{\Pr\mathopen{}\left(X_{k+ 1} = j \mid X_k= i\right)\mathclose{}}} = {{\Pr\mathopen{}\left(X_{\ell + 1} = j \mid X_\ell = i\right)\mathclose{}}}
+\tag{2}\]</span></span></p>
+<p>The equation must hold for every two values <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, and for every two times <span class="math inline">\(k\)</span> and <span class="math inline">\(\ell\)</span> at which the value <span class="math inline">\(i\)</span> has positive <a href="probability-basics.html#def-probability">probability</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-time-homogeneous" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (The storm model is time-homogeneous)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example only compares the model's fixed numbers across times -->
+<p>In the storm model of <a href="#/exm-markov-chain" class="quarto-xref">Example&nbsp;1</a>, a weaker storm is a hurricane six hours later with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.04\)</span>, whether the present record is its first or its fiftieth. The probability <span class="math inline">\(0.07\)</span> is also the same at every record. So the model is a <a href="#/def-time-homogeneous">time-homogeneous Markov chain</a>.</p>
+<p>A model that made storms weaken more often after their first week would not have this property.</p>
+</div>
+</section><section class="slide level2"><div id="def-transition-matrix" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Transition matrix)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, P its transition matrix with entries p, m the number of values, and i and j are values. -->
+<p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be a <a href="#/def-time-homogeneous">time-homogeneous Markov chain</a> with values in <span class="math inline">\({\mathopen{}\left\{1, \ldots, m\right\}\mathclose{}}\)</span>. A <strong>transition matrix</strong> of the chain is an <span class="math inline">\(m \times m\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> <span class="math inline">\(\mathbf{P}\)</span> whose entries <span class="math inline">\(p_{ij}\)</span> are in <span class="math inline">\([0, 1]\)</span>, whose <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">rows</a> each have <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> <span class="math inline">\(1\)</span>, and which holds the <a href="probability-basics.html#def-conditional-prob">conditional probabilities</a> of the next value <span class="citation" data-cites="wikipedia_stochastic_matrix wiktionary_transition_matrix"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>:</p>
+<p><span id="eq-def-transition-matrix"><span class="math display">\[
+{{\Pr\mathopen{}\left(X_{k+ 1} = j \mid X_k= i\right)\mathclose{}}} = p_{ij}
+\tag{3}\]</span></span></p>
+<p>The equation must hold for every two values <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, and for every time <span class="math inline">\(k\)</span> at which the value <span class="math inline">\(i\)</span> has positive <a href="probability-basics.html#def-probability">probability</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-transition-matrix" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Shares of storm records suggest a transition matrix)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- P is the matrix, and p is one of its entries. -->
+<p><a href="#/lst-storm-steps" class="quarto-xref">Listing&nbsp;1</a> uses the storm records of <a href="#/exm-markov-check" class="quarto-xref">Example&nbsp;2</a>. For each present strength, it finds the share of records with each strength six hours later.</p>
+<div class="cell">
+<div id="lst-storm-steps" class="r cell-code listing quarto-float quarto-figure quarto-figure-left" data-code-fold="show">
+<figure class="quarto-float quarto-float-lst"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-storm-steps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;1: Shares of the next strength, for each present strength
+</figcaption><div aria-describedby="lst-storm-steps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>step_shares <span class="ot">&lt;-</span></span>
+<span id="cb4-2"><a aria-label="2"></a>  storm_records <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(hours_until <span class="sc">==</span> <span class="dv">6</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">count</span>(present, later) <span class="sc">|&gt;</span></span>
+<span id="cb4-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb4-6"><a aria-label="6"></a>    <span class="at">.by =</span> present,</span>
+<span id="cb4-7"><a aria-label="7"></a>    <span class="at">share =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)</span>
+<span id="cb4-8"><a aria-label="8"></a>  )</span>
+<span id="cb4-9"><a aria-label="9"></a></span>
+<span id="cb4-10"><a aria-label="10"></a><span class="fu">print</span>(step_shares)</span>
+<span id="cb4-11"><a aria-label="11"></a><span class="co">#&gt; # A tibble: 4 × 4</span></span>
+<span id="cb4-12"><a aria-label="12"></a><span class="co">#&gt;   present   later         n  share</span></span>
+<span id="cb4-13"><a aria-label="13"></a><span class="co">#&gt;   &lt;chr&gt;     &lt;chr&gt;     &lt;int&gt;  &lt;dbl&gt;</span></span>
+<span id="cb4-14"><a aria-label="14"></a><span class="co">#&gt; 1 Hurricane Hurricane  4432 0.933 </span></span>
+<span id="cb4-15"><a aria-label="15"></a><span class="co">#&gt; 2 Hurricane Weaker      316 0.0666</span></span>
+<span id="cb4-16"><a aria-label="16"></a><span class="co">#&gt; 3 Weaker    Hurricane   381 0.0381</span></span>
+<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt; 4 Weaker    Weaker     9609 0.962</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</figure>
+</div>
+</div>
+<p>Rounded to two decimals, these shares are the entries of the <a href="#/def-transition-matrix">transition matrix</a> of the storm model:</p>
+<p><span id="eq-storm-transition-matrix"><span class="math display">\[
+\mathbf{P} = \begin{bmatrix}
+0.96 &amp; 0.04 \\
+0.07 &amp; 0.93
+\end{bmatrix}
+\tag{4}\]</span></span></p>
+<p>For example, <span class="math inline">\(p_{12} = 0.04\)</span> is for a weaker storm that becomes a hurricane. <a href="#/fig-transition-matrix" class="quarto-xref">Figure&nbsp;3</a> draws the same four numbers as arrows.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>circle_angles <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi, <span class="at">length.out =</span> <span class="dv">100</span>)</span>
+<span id="cb5-2"><a aria-label="2"></a>loop_angles <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.23</span> <span class="sc">*</span> pi, <span class="fl">1.77</span> <span class="sc">*</span> pi, <span class="at">length.out =</span> <span class="dv">100</span>)</span>
+<span id="cb5-3"><a aria-label="3"></a></span>
+<span id="cb5-4"><a aria-label="4"></a>nodes <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb5-5"><a aria-label="5"></a>  <span class="sc">~</span>node_x, <span class="sc">~</span>node_name,</span>
+<span id="cb5-6"><a aria-label="6"></a>  <span class="dv">0</span>, <span class="st">"1 (weaker)"</span>,</span>
+<span id="cb5-7"><a aria-label="7"></a>  <span class="dv">4</span>, <span class="st">"2 (hurricane)"</span></span>
+<span id="cb5-8"><a aria-label="8"></a>)</span>
+<span id="cb5-9"><a aria-label="9"></a></span>
+<span id="cb5-10"><a aria-label="10"></a>node_outlines <span class="ot">&lt;-</span></span>
+<span id="cb5-11"><a aria-label="11"></a>  nodes <span class="sc">|&gt;</span></span>
+<span id="cb5-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">reframe</span>(</span>
+<span id="cb5-13"><a aria-label="13"></a>    <span class="at">.by =</span> node_name,</span>
+<span id="cb5-14"><a aria-label="14"></a>    <span class="at">x =</span> node_x <span class="sc">+</span> <span class="fl">0.75</span> <span class="sc">*</span> <span class="fu">cos</span>(circle_angles),</span>
+<span id="cb5-15"><a aria-label="15"></a>    <span class="at">y =</span> <span class="fl">0.75</span> <span class="sc">*</span> <span class="fu">sin</span>(circle_angles)</span>
+<span id="cb5-16"><a aria-label="16"></a>  )</span>
+<span id="cb5-17"><a aria-label="17"></a></span>
+<span id="cb5-18"><a aria-label="18"></a>loops <span class="ot">&lt;-</span></span>
+<span id="cb5-19"><a aria-label="19"></a>  dplyr<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb5-20"><a aria-label="20"></a>    <span class="sc">~</span>loop_x, <span class="sc">~</span>direction,</span>
+<span id="cb5-21"><a aria-label="21"></a>    <span class="sc">-</span><span class="fl">1.05</span>, <span class="dv">1</span>,</span>
+<span id="cb5-22"><a aria-label="22"></a>    <span class="fl">5.05</span>, <span class="sc">-</span><span class="dv">1</span></span>
+<span id="cb5-23"><a aria-label="23"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-24"><a aria-label="24"></a>  dplyr<span class="sc">::</span><span class="fu">reframe</span>(</span>
+<span id="cb5-25"><a aria-label="25"></a>    <span class="at">.by =</span> loop_x,</span>
+<span id="cb5-26"><a aria-label="26"></a>    <span class="at">x =</span> loop_x <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> direction <span class="sc">*</span> <span class="fu">cos</span>(loop_angles),</span>
+<span id="cb5-27"><a aria-label="27"></a>    <span class="at">y =</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">sin</span>(loop_angles)</span>
+<span id="cb5-28"><a aria-label="28"></a>  )</span>
+<span id="cb5-29"><a aria-label="29"></a></span>
+<span id="cb5-30"><a aria-label="30"></a>arrows <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb5-31"><a aria-label="31"></a>  <span class="sc">~</span>x, <span class="sc">~</span>y, <span class="sc">~</span>xend, <span class="sc">~</span>yend,</span>
+<span id="cb5-32"><a aria-label="32"></a>  <span class="fl">0.6</span>, <span class="fl">0.55</span>, <span class="fl">3.4</span>, <span class="fl">0.55</span>,</span>
+<span id="cb5-33"><a aria-label="33"></a>  <span class="fl">3.4</span>, <span class="sc">-</span><span class="fl">0.55</span>, <span class="fl">0.6</span>, <span class="sc">-</span><span class="fl">0.55</span></span>
+<span id="cb5-34"><a aria-label="34"></a>)</span>
+<span id="cb5-35"><a aria-label="35"></a></span>
+<span id="cb5-36"><a aria-label="36"></a>arrow_labels <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb5-37"><a aria-label="37"></a>  <span class="sc">~</span>x, <span class="sc">~</span>y, <span class="sc">~</span>probability,</span>
+<span id="cb5-38"><a aria-label="38"></a>  <span class="dv">2</span>, <span class="fl">1.2</span>, <span class="st">"0.04"</span>,</span>
+<span id="cb5-39"><a aria-label="39"></a>  <span class="dv">2</span>, <span class="sc">-</span><span class="fl">1.2</span>, <span class="st">"0.07"</span>,</span>
+<span id="cb5-40"><a aria-label="40"></a>  <span class="sc">-</span><span class="fl">1.95</span>, <span class="dv">0</span>, <span class="st">"0.96"</span>,</span>
+<span id="cb5-41"><a aria-label="41"></a>  <span class="fl">5.95</span>, <span class="dv">0</span>, <span class="st">"0.93"</span></span>
+<span id="cb5-42"><a aria-label="42"></a>)</span>
+<span id="cb5-43"><a aria-label="43"></a></span>
+<span id="cb5-44"><a aria-label="44"></a>head_length <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.1</span>, <span class="st">"inches"</span>)</span>
+<span id="cb5-45"><a aria-label="45"></a>arrow_head <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> head_length)</span>
+<span id="cb5-46"><a aria-label="46"></a></span>
+<span id="cb5-47"><a aria-label="47"></a>transition_diagram <span class="ot">&lt;-</span></span>
+<span id="cb5-48"><a aria-label="48"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-49"><a aria-label="49"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(</span>
+<span id="cb5-50"><a aria-label="50"></a>    <span class="at">data =</span> node_outlines,</span>
+<span id="cb5-51"><a aria-label="51"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb5-52"><a aria-label="52"></a>      <span class="at">x =</span> x,</span>
+<span id="cb5-53"><a aria-label="53"></a>      <span class="at">y =</span> y,</span>
+<span id="cb5-54"><a aria-label="54"></a>      <span class="at">group =</span> node_name</span>
+<span id="cb5-55"><a aria-label="55"></a>    )</span>
+<span id="cb5-56"><a aria-label="56"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-57"><a aria-label="57"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
+<span id="cb5-58"><a aria-label="58"></a>    <span class="at">data =</span> nodes,</span>
+<span id="cb5-59"><a aria-label="59"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb5-60"><a aria-label="60"></a>      <span class="at">x =</span> node_x,</span>
+<span id="cb5-61"><a aria-label="61"></a>      <span class="at">y =</span> <span class="dv">0</span>,</span>
+<span id="cb5-62"><a aria-label="62"></a>      <span class="at">label =</span> node_name</span>
+<span id="cb5-63"><a aria-label="63"></a>    ),</span>
+<span id="cb5-64"><a aria-label="64"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb5-65"><a aria-label="65"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-66"><a aria-label="66"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(</span>
+<span id="cb5-67"><a aria-label="67"></a>    <span class="at">data =</span> loops,</span>
+<span id="cb5-68"><a aria-label="68"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb5-69"><a aria-label="69"></a>      <span class="at">x =</span> x,</span>
+<span id="cb5-70"><a aria-label="70"></a>      <span class="at">y =</span> y,</span>
+<span id="cb5-71"><a aria-label="71"></a>      <span class="at">group =</span> loop_x</span>
+<span id="cb5-72"><a aria-label="72"></a>    ),</span>
+<span id="cb5-73"><a aria-label="73"></a>    <span class="at">arrow =</span> arrow_head</span>
+<span id="cb5-74"><a aria-label="74"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-75"><a aria-label="75"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_curve</span>(</span>
+<span id="cb5-76"><a aria-label="76"></a>    <span class="at">data =</span> arrows,</span>
+<span id="cb5-77"><a aria-label="77"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb5-78"><a aria-label="78"></a>      <span class="at">x =</span> x,</span>
+<span id="cb5-79"><a aria-label="79"></a>      <span class="at">y =</span> y,</span>
+<span id="cb5-80"><a aria-label="80"></a>      <span class="at">xend =</span> xend,</span>
+<span id="cb5-81"><a aria-label="81"></a>      <span class="at">yend =</span> yend</span>
+<span id="cb5-82"><a aria-label="82"></a>    ),</span>
+<span id="cb5-83"><a aria-label="83"></a>    <span class="at">curvature =</span> <span class="sc">-</span><span class="fl">0.2</span>,</span>
+<span id="cb5-84"><a aria-label="84"></a>    <span class="at">arrow =</span> arrow_head</span>
+<span id="cb5-85"><a aria-label="85"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-86"><a aria-label="86"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
+<span id="cb5-87"><a aria-label="87"></a>    <span class="at">data =</span> arrow_labels,</span>
+<span id="cb5-88"><a aria-label="88"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb5-89"><a aria-label="89"></a>      <span class="at">x =</span> x,</span>
+<span id="cb5-90"><a aria-label="90"></a>      <span class="at">y =</span> y,</span>
+<span id="cb5-91"><a aria-label="91"></a>      <span class="at">label =</span> probability</span>
+<span id="cb5-92"><a aria-label="92"></a>    )</span>
+<span id="cb5-93"><a aria-label="93"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-94"><a aria-label="94"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>(<span class="at">clip =</span> <span class="st">"off"</span>) <span class="sc">+</span></span>
+<span id="cb5-95"><a aria-label="95"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_void</span>()</span>
+<span id="cb5-96"><a aria-label="96"></a></span>
+<span id="cb5-97"><a aria-label="97"></a><span class="fu">print</span>(transition_diagram)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-transition-matrix" class="quarto-float quarto-figure quarto-figure-center" alt="Two circles, 1 (weaker) and 2 (hurricane). An arrow from 1 to 2 is labeled 0.04, an arrow from 2 to 1 is labeled 0.07, a loop at 1 is labeled 0.96, and a loop at 2 is labeled 0.93.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-transition-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The transition matrix of the storm model. Each arrow goes from the present value to the next value, and its label is the probability
+</figcaption><div aria-describedby="fig-transition-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="markov-chains_files/figure-html/fig-transition-matrix-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The transition matrix of the storm model. Each arrow goes from the present value to the next value, and its label is the probability"><img data-src="markov-chains_files/figure-html/fig-transition-matrix-1.png" alt="Two circles, 1 (weaker) and 2 (hurricane). An arrow from 1 to 2 is labeled 0.04, an arrow from 2 to 1 is labeled 0.07, a loop at 1 is labeled 0.96, and a loop at 2 is labeled 0.93." width="576"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>The shares use only records in which the storm is a depression, a tropical storm, or a hurricane, both now and six hours later. So the model has no value for a storm that has ended.</p>
+</div>
+</section><section class="slide level2"><div id="rem-transition-matrix" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Rows and columns of a transition matrix). </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, P its transition matrix with entries p, m the number of values, and i and j are values. -->
+<p>In a <a href="#/def-transition-matrix">transition matrix</a> <span class="math inline">\(\mathbf{P}\)</span> with values <span class="math inline">\(1, \ldots, m\)</span>, <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> <span class="math inline">\(i\)</span> is for the present value <span class="math inline">\(i\)</span>, and <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column</a> <span class="math inline">\(j\)</span> is for the next value <span class="math inline">\(j\)</span>. If the chain never takes the value <span class="math inline">\(i\)</span>, then <a href="#/eq-def-transition-matrix" class="quarto-xref">Equation&nbsp;3</a> says nothing about row <span class="math inline">\(i\)</span>. Such a row may hold any numbers in <span class="math inline">\([0, 1]\)</span> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> <span class="math inline">\(1\)</span>.</p>
+</div>
+</section><section id="sec-markov-step" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> One step ahead</h2>
+</section><section class="slide level2"><div id="exr-markov-step" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Probability of a value after one more step)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, P its transition matrix with entries p, m the number of values, and i and j are values. -->
+<!-- no-figure: the answer is a formula -->
+<p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be a <a href="#/def-time-homogeneous">time-homogeneous Markov chain</a> with values in <span class="math inline">\({\mathopen{}\left\{1, \ldots, m\right\}\mathclose{}}\)</span> and <a href="#/def-transition-matrix">transition matrix</a> <span class="math inline">\(\mathbf{P}\)</span>.</p>
+<p>Express <span class="math inline">\({\Pr\mathopen{}\left(X_{k+ 1} = j\right)\mathclose{}}\)</span> in terms of the <a href="probability-basics.html#def-probability">probabilities</a> <span class="math inline">\({\Pr\mathopen{}\left(X_k= i\right)\mathclose{}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-markov-step" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em> (The present value splits the next probability into parts). </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, P its transition matrix with entries p, m the number of values, and i and j are values. -->
+<p>Take a value <span class="math inline">\(i\)</span> with <span class="math inline">\({\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} &gt; 0\)</span>. The <a href="probability-basics.html#thm-law-conditional-prob">law of conditional probability</a> gives:</p>
+<p><span id="eq-sol-markov-step-joint"><span class="math display">\[
+\begin{aligned}
+&amp;{\Pr\mathopen{}\left(X_{k+ 1} = j, X_k= i\right)\mathclose{}} \\
+&amp;= {\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} \, {{\Pr\mathopen{}\left(X_{k+ 1} = j \mid X_k= i\right)\mathclose{}}}
+&amp;&amp; \text{(law of conditional probability)} \\
+&amp;= {\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} \, p_{ij}
+&amp;&amp; \text{(}\href{#eq-def-transition-matrix}{\text{Equation~3}}\text{)}
+\end{aligned}
+\tag{5}\]</span></span></p>
+<p>Now take a value <span class="math inline">\(i\)</span> with <span class="math inline">\({\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} = 0\)</span>. The <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{X_{k+ 1} = j, X_k= i\right\}\mathclose{}}\)</span> is part of <span class="math inline">\({\mathopen{}\left\{X_k= i\right\}\mathclose{}}\)</span>, so its <a href="probability-basics.html#def-probability">probability</a> is <span class="math inline">\(0\)</span> too. Then the left side and the last line of <a href="#/eq-sol-markov-step-joint" class="quarto-xref">Equation&nbsp;5</a> are both <span class="math inline">\(0\)</span>, so they are equal for every value <span class="math inline">\(i\)</span>.</p>
+<p>The variable <span class="math inline">\(X_k\)</span> takes exactly one of the values <span class="math inline">\(1, \ldots, m\)</span>, so the events <span class="math inline">\({\mathopen{}\left\{X_k= 1\right\}\mathclose{}}, \ldots, {\mathopen{}\left\{X_k= m\right\}\mathclose{}}\)</span> form a <a href="probability-basics.html#def-partition">partition</a>. The <a href="probability-basics.html#thm-total-prob">law of total probability</a> gives:</p>
+<p><span id="eq-sol-markov-step-sum"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(X_{k+ 1} = j\right)\mathclose{}}
+&amp;= \sum_{i=1}^{m} {\Pr\mathopen{}\left(X_{k+ 1} = j, X_k= i\right)\mathclose{}}
+&amp;&amp; \text{(law of total probability)} \\
+&amp;= \sum_{i=1}^{m} {\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} \, p_{ij}
+&amp;&amp; \text{(}\href{#eq-sol-markov-step-joint}{\text{Equation~5}}\text{)}
+\end{aligned}
+\tag{6}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="thm-markov-step" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (The next probability of a value is a weighted sum of the present probabilities)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, P its transition matrix with entries p, m the number of values, and i and j are values. -->
+<p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be a <a href="#/def-time-homogeneous">time-homogeneous Markov chain</a> with values in <span class="math inline">\({\mathopen{}\left\{1, \ldots, m\right\}\mathclose{}}\)</span> and <a href="#/def-transition-matrix">transition matrix</a> <span class="math inline">\(\mathbf{P}\)</span>. For every time <span class="math inline">\(k\in {\mathbb{Z}_{&gt; 0}}\)</span>, the next <a href="probability-basics.html#def-probability">probability</a> of a value <span class="math inline">\(j\)</span> is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum" class="cross-site-xref">weighted sum</a> of the present probabilities, and the weights are the entries <span class="math inline">\(p_{ij}\)</span> in <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column</a> <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{P}\)</span>:</p>
+<p><span id="eq-markov-step"><span class="math display">\[
+{\Pr\mathopen{}\left(X_{k+ 1} = j\right)\mathclose{}} = \sum_{i=1}^{m} {\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} \, p_{ij}
+\tag{7}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Take a value <span class="math inline">\(i\)</span> with <span class="math inline">\({\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} &gt; 0\)</span>. The <a href="probability-basics.html#thm-law-conditional-prob">law of conditional probability</a> gives:</p>
+<p><span id="eq-proof-markov-step-joint"><span class="math display">\[
+\begin{aligned}
+&amp;{\Pr\mathopen{}\left(X_{k+ 1} = j, X_k= i\right)\mathclose{}} \\
+&amp;= {\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} \, {{\Pr\mathopen{}\left(X_{k+ 1} = j \mid X_k= i\right)\mathclose{}}}
+&amp;&amp; \text{(law of conditional probability)} \\
+&amp;= {\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} \, p_{ij}
+&amp;&amp; \text{(}\href{#eq-def-transition-matrix}{\text{Equation~3}}\text{)}
+\end{aligned}
+\tag{8}\]</span></span></p>
+<p>Now take a value <span class="math inline">\(i\)</span> with <span class="math inline">\({\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} = 0\)</span>. The <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{X_{k+ 1} = j, X_k= i\right\}\mathclose{}}\)</span> is part of <span class="math inline">\({\mathopen{}\left\{X_k= i\right\}\mathclose{}}\)</span>, so its <a href="probability-basics.html#def-probability">probability</a> is <span class="math inline">\(0\)</span> too. Then the left side and the last line of <a href="#/eq-proof-markov-step-joint" class="quarto-xref">Equation&nbsp;8</a> are both <span class="math inline">\(0\)</span>, so they are equal for every value <span class="math inline">\(i\)</span>.</p>
+<p>The variable <span class="math inline">\(X_k\)</span> takes exactly one of the values <span class="math inline">\(1, \ldots, m\)</span>, so the events <span class="math inline">\({\mathopen{}\left\{X_k= 1\right\}\mathclose{}}, \ldots, {\mathopen{}\left\{X_k= m\right\}\mathclose{}}\)</span> form a <a href="probability-basics.html#def-partition">partition</a>. The <a href="probability-basics.html#thm-total-prob">law of total probability</a> gives:</p>
+<p><span id="eq-proof-markov-step-sum"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(X_{k+ 1} = j\right)\mathclose{}}
+&amp;= \sum_{i=1}^{m} {\Pr\mathopen{}\left(X_{k+ 1} = j, X_k= i\right)\mathclose{}}
+&amp;&amp; \text{(law of total probability)} \\
+&amp;= \sum_{i=1}^{m} {\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} \, p_{ij}
+&amp;&amp; \text{(}\href{#eq-proof-markov-step-joint}{\text{Equation~8}}\text{)}
+\end{aligned}
+\tag{9}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-markov-step" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (In the storm model, a weaker storm is a hurricane 12 hours later with probability 0.0756)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, and p is an entry of its transition matrix. -->
+<!-- no-figure: the example is a calculation of one number by hand -->
+<p>Suppose the storm in the model of <a href="#/exm-transition-matrix" class="quarto-xref">Example&nbsp;4</a> is weaker at its first record, so <span class="math inline">\({\Pr\mathopen{}\left(X_1 = 1\right)\mathclose{}} = 1\)</span> and <span class="math inline">\({\Pr\mathopen{}\left(X_1 = 2\right)\mathclose{}} = 0\)</span>. Six hours later:</p>
+<p><span id="eq-storm-step-one"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(X_2 = 2\right)\mathclose{}}
+&amp;= {\Pr\mathopen{}\left(X_1 = 1\right)\mathclose{}} \, p_{12} + {\Pr\mathopen{}\left(X_1 = 2\right)\mathclose{}} \, p_{22}
+&amp;&amp; \text{(}\href{#thm-markov-step}{\text{Theorem~1}}\text{)} \\
+&amp;= 1 \cdot 0.04 + 0 \cdot 0.93
+&amp;&amp; \text{(substitute the values)} \\
+&amp;= 0.04
+&amp;&amp; \text{(multiply and add)}
+\end{aligned}
+\tag{10}\]</span></span></p>
+<p>The <a href="probability-basics.html#cor-p-neg0">complement rule</a> gives <span class="math inline">\({\Pr\mathopen{}\left(X_2 = 1\right)\mathclose{}} = 0.96\)</span>. Twelve hours after the first record:</p>
+<p><span id="eq-storm-step-two"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(X_3 = 2\right)\mathclose{}}
+&amp;= {\Pr\mathopen{}\left(X_2 = 1\right)\mathclose{}} \, p_{12} + {\Pr\mathopen{}\left(X_2 = 2\right)\mathclose{}} \, p_{22}
+&amp;&amp; \text{(}\href{#thm-markov-step}{\text{Theorem~1}}\text{)} \\
+&amp;= 0.96 \cdot 0.04 + 0.04 \cdot 0.93
+&amp;&amp; \text{(substitute the values)} \\
+&amp;= 0.0384 + 0.0372
+&amp;&amp; \text{(multiply)} \\
+&amp;= 0.0756
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{11}\]</span></span></p>
+<p>The model gives this <a href="probability-basics.html#def-probability">probability</a> to every weaker storm, whether it is a weak depression or a strong tropical storm.</p>
+</div>
+</section><section id="sec-stationary-distributions" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Stationary distributions</h2>
+</section><section class="slide level2"><div id="def-stationary-distribution" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Stationary distribution)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- P is the transition matrix with entries p, m is the number of values, and i and j are values. -->
+<p>Let <span class="math inline">\(\mathbf{P}\)</span> be an <span class="math inline">\(m \times m\)</span> <a href="#/def-transition-matrix">transition matrix</a> with entries <span class="math inline">\(p_{ij}\)</span>. Let <span class="math inline">\(\pi_1, \ldots, \pi_m\)</span> be numbers in <span class="math inline">\([0, 1]\)</span> whose <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is <span class="math inline">\(1\)</span>, so that they are the <a href="probability-basics.html#def-probability">probabilities</a> of the values <span class="math inline">\(1, \ldots, m\)</span> under some <a href="random-variables.html#def-distribution">distribution</a>. That distribution is a <strong>stationary distribution</strong> of <span class="math inline">\(\mathbf{P}\)</span> if every probability is the same at the next time <span class="citation" data-cites="wikipedia_markov_chain wiktionary_stationary_distribution"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
+<p><span id="eq-def-stationary-distribution"><span class="math display">\[
+\pi_j = \sum_{i=1}^{m} \pi_i \, p_{ij}, \quad j \in {\mathopen{}\left\{1, \ldots, m\right\}\mathclose{}}
+\tag{12}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-stationary-distribution" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (The storm model settles at a hurricane probability of 4/11)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, p is an entry of its transition matrix, and q is the probability of a hurricane. -->
+<p>Suppose the storm model of <a href="#/exm-transition-matrix" class="quarto-xref">Example&nbsp;4</a> has a <a href="#/def-stationary-distribution">stationary distribution</a>, with <a href="probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(\pi_1\)</span> and <span class="math inline">\(\pi_2\)</span>. Then:</p>
+<p><span id="eq-storm-stationary"><span class="math display">\[
+\begin{aligned}
+\pi_2
+&amp;= \pi_1 \, p_{12} + \pi_2 \, p_{22}
+&amp;&amp; \text{(}\href{#eq-def-stationary-distribution}{\text{Equation~12}}\text{)} \\
+&amp;= (1 - \pi_2) \, p_{12} + \pi_2 \, p_{22}
+&amp;&amp; \text{(the two numbers have sum 1)} \\
+&amp;= (1 - \pi_2) \cdot 0.04 + \pi_2 \cdot 0.93
+&amp;&amp; \text{(substitute the values)} \\
+&amp;= 0.04 + 0.89 \, \pi_2
+&amp;&amp; \text{(collect terms)}
+\end{aligned}
+\tag{13}\]</span></span></p>
+<p>So <span class="math inline">\(0.11 \, \pi_2 = 0.04\)</span>. The only candidate is therefore <span class="math inline">\(\pi_2 = \frac{4}{11}\)</span> with <span class="math inline">\(\pi_1 = \frac{7}{11}\)</span>. To three decimals, <span class="math inline">\(\frac{4}{11}\)</span> is <span class="math inline">\(0.364\)</span>.</p>
+<p>The candidate satisfies <a href="#/eq-def-stationary-distribution" class="quarto-xref">Equation&nbsp;12</a> for both values:</p>
+<p><span id="eq-storm-check-one"><span class="math display">\[
+\begin{aligned}
+\pi_1 \, p_{11} + \pi_2 \, p_{21}
+&amp;= \tfrac{7}{11} \cdot 0.96 + \tfrac{4}{11} \cdot 0.07
+&amp;&amp; \text{(substitute the values)} \\
+&amp;= \tfrac{6.72 + 0.28}{11}
+&amp;&amp; \text{(multiply)} \\
+&amp;= \tfrac{7}{11}
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{14}\]</span></span></p>
+<p><span id="eq-storm-check-two"><span class="math display">\[
+\begin{aligned}
+\pi_1 \, p_{12} + \pi_2 \, p_{22}
+&amp;= \tfrac{7}{11} \cdot 0.04 + \tfrac{4}{11} \cdot 0.93
+&amp;&amp; \text{(substitute the values)} \\
+&amp;= \tfrac{0.28 + 3.72}{11}
+&amp;&amp; \text{(multiply)} \\
+&amp;= \tfrac{4}{11}
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{15}\]</span></span></p>
+<p>So the model has exactly one stationary distribution.</p>
+<p>Now let <span class="math inline">\(q_k= {\Pr\mathopen{}\left(X_k= 2\right)\mathclose{}}\)</span> be the probability of a hurricane at record <span class="math inline">\(k\)</span>. The calculation in <a href="#/eq-storm-stationary" class="quarto-xref">Equation&nbsp;13</a>, with <a href="#/thm-markov-step" class="quarto-xref">Theorem&nbsp;1</a> as its first reason, gives:</p>
+<p><span id="eq-storm-hurricane-step"><span class="math display">\[
+q_{k+ 1} = 0.04 + 0.89 \, q_k
+\tag{16}\]</span></span></p>
+<p>Subtract <span class="math inline">\(\pi_2\)</span> from both sides:</p>
+<p><span id="eq-storm-gap"><span class="math display">\[
+\begin{aligned}
+q_{k+ 1} - \pi_2
+&amp;= (0.04 + 0.89 \, q_k) - \pi_2
+&amp;&amp; \text{(}\href{#eq-storm-hurricane-step}{\text{Equation~16}}\text{)} \\
+&amp;= (0.04 + 0.89 \, q_k) - (0.04 + 0.89 \, \pi_2)
+&amp;&amp; \text{(}\href{#eq-storm-stationary}{\text{Equation~13}}\text{)} \\
+&amp;= 0.89 \, (q_k- \pi_2)
+&amp;&amp; \text{(collect terms)}
+\end{aligned}
+\tag{17}\]</span></span></p>
+<p>Each record multiplies the gap between <span class="math inline">\(q_k\)</span> and <span class="math inline">\(\pi_2\)</span> by <span class="math inline">\(0.89\)</span>, so the gap goes to <span class="math inline">\(0\)</span> as <span class="math inline">\(k\)</span> grows. <a href="#/fig-stationary-distribution" class="quarto-xref">Figure&nbsp;4</a> shows the gap closing for both first values.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>stationary_probability <span class="ot">&lt;-</span> <span class="dv">4</span> <span class="sc">/</span> <span class="dv">11</span></span>
+<span id="cb6-2"><a aria-label="2"></a>records <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">40</span></span>
+<span id="cb6-3"><a aria-label="3"></a></span>
+<span id="cb6-4"><a aria-label="4"></a>storm_paths <span class="ot">&lt;-</span></span>
+<span id="cb6-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb6-6"><a aria-label="6"></a>    <span class="sc">~</span>first_strength, <span class="sc">~</span>first_probability,</span>
+<span id="cb6-7"><a aria-label="7"></a>    <span class="st">"Hurricane"</span>, <span class="dv">1</span>,</span>
+<span id="cb6-8"><a aria-label="8"></a>    <span class="st">"Weaker"</span>, <span class="dv">0</span></span>
+<span id="cb6-9"><a aria-label="9"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">reframe</span>(</span>
+<span id="cb6-11"><a aria-label="11"></a>    <span class="at">.by =</span> <span class="fu">c</span>(first_strength, first_probability),</span>
+<span id="cb6-12"><a aria-label="12"></a>    <span class="at">record =</span> records</span>
+<span id="cb6-13"><a aria-label="13"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb6-15"><a aria-label="15"></a>    <span class="at">first_gap =</span> first_probability <span class="sc">-</span> stationary_probability,</span>
+<span id="cb6-16"><a aria-label="16"></a>    <span class="at">probability =</span> stationary_probability <span class="sc">+</span> first_gap <span class="sc">*</span> <span class="fl">0.89</span><span class="sc">^</span>(record <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb6-17"><a aria-label="17"></a>  )</span>
+<span id="cb6-18"><a aria-label="18"></a></span>
+<span id="cb6-19"><a aria-label="19"></a>record_label <span class="ot">&lt;-</span> <span class="st">"Record number (k)"</span></span>
+<span id="cb6-20"><a aria-label="20"></a>probability_label <span class="ot">&lt;-</span> <span class="st">"Probability of a hurricane"</span></span>
+<span id="cb6-21"><a aria-label="21"></a>first_strength_label <span class="ot">&lt;-</span> <span class="st">"First record"</span></span>
+<span id="cb6-22"><a aria-label="22"></a></span>
+<span id="cb6-23"><a aria-label="23"></a>storm_path_plot <span class="ot">&lt;-</span></span>
+<span id="cb6-24"><a aria-label="24"></a>  storm_paths <span class="sc">|&gt;</span></span>
+<span id="cb6-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb6-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb6-27"><a aria-label="27"></a>    <span class="at">x =</span> record,</span>
+<span id="cb6-28"><a aria-label="28"></a>    <span class="at">y =</span> probability,</span>
+<span id="cb6-29"><a aria-label="29"></a>    <span class="at">shape =</span> first_strength</span>
+<span id="cb6-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb6-32"><a aria-label="32"></a>    <span class="at">yintercept =</span> stationary_probability,</span>
+<span id="cb6-33"><a aria-label="33"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb6-34"><a aria-label="34"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb6-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb6-37"><a aria-label="37"></a>    <span class="at">x =</span> record_label,</span>
+<span id="cb6-38"><a aria-label="38"></a>    <span class="at">y =</span> probability_label,</span>
+<span id="cb6-39"><a aria-label="39"></a>    <span class="at">shape =</span> first_strength_label</span>
+<span id="cb6-40"><a aria-label="40"></a>  )</span>
+<span id="cb6-41"><a aria-label="41"></a></span>
+<span id="cb6-42"><a aria-label="42"></a><span class="fu">print</span>(storm_path_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-stationary-distribution" class="quarto-float quarto-figure quarto-figure-center" alt="Two sets of dots against the record number. One falls from 1 and the other rises from 0. Both flatten out at a dashed line at height 0.36, and are close to it by record 40.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-stationary-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: In the storm model, the probability of a hurricane at each record, for a storm that starts as a hurricane and for one that starts weaker. The dashed line is the stationary probability, 4/11
+</figcaption><div aria-describedby="fig-stationary-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="markov-chains_files/figure-html/fig-stationary-distribution-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: In the storm model, the probability of a hurricane at each record, for a storm that starts as a hurricane and for one that starts weaker. The dashed line is the stationary probability, 4/11"><img data-src="markov-chains_files/figure-html/fig-stationary-distribution-1.png" alt="Two sets of dots against the record number. One falls from 1 and the other rises from 0. Both flatten out at a dashed line at height 0.36, and are close to it by record 40." width="576"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="cor-stationary-stays" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (A Markov chain keeps a stationary distribution that it starts in)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain, P its transition matrix with entries p, m the number of values, and i and j are values. -->
+<p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be a <a href="#/def-time-homogeneous">time-homogeneous Markov chain</a> with values in <span class="math inline">\({\mathopen{}\left\{1, \ldots, m\right\}\mathclose{}}\)</span> and <a href="#/def-transition-matrix">transition matrix</a> <span class="math inline">\(\mathbf{P}\)</span>. Let <span class="math inline">\(\pi_1, \ldots, \pi_m\)</span> be the <a href="probability-basics.html#def-probability">probabilities</a> of a <a href="#/def-stationary-distribution">stationary distribution</a> of <span class="math inline">\(\mathbf{P}\)</span>. If the chain starts in this <a href="random-variables.html#def-distribution">distribution</a>, so that <span class="math inline">\({\Pr\mathopen{}\left(X_1 = j\right)\mathclose{}} = \pi_j\)</span> for every value <span class="math inline">\(j\)</span>, then the chain has this distribution at every time <span class="math inline">\(k\in {\mathbb{Z}_{&gt; 0}}\)</span>:</p>
+<p><span id="eq-stationary-stays"><span class="math display">\[
+{\Pr\mathopen{}\left(X_k= j\right)\mathclose{}} = \pi_j, \quad j \in {\mathopen{}\left\{1, \ldots, m\right\}\mathclose{}}
+\tag{18}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Use <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-proof-by-induction" class="cross-site-xref">induction</a> on <span class="math inline">\(k\)</span>. For <span class="math inline">\(k= 1\)</span>, <a href="#/eq-stationary-stays" class="quarto-xref">Equation&nbsp;18</a> is what we assumed about <span class="math inline">\(X_1\)</span>. Suppose that <a href="#/eq-stationary-stays" class="quarto-xref">Equation&nbsp;18</a> holds at time <span class="math inline">\(k\)</span>. Then:</p>
+<p><span id="eq-stationary-stays-step"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(X_{k+ 1} = j\right)\mathclose{}}
+&amp;= \sum_{i=1}^{m} {\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} \, p_{ij}
+&amp;&amp; \text{(}\href{#thm-markov-step}{\text{Theorem~1}}\text{)} \\
+&amp;= \sum_{i=1}^{m} \pi_i \, p_{ij}
+&amp;&amp; \text{(}\href{#eq-stationary-stays}{\text{Equation~18}}\text{ at time } k\text{)} \\
+&amp;= \pi_j
+&amp;&amp; \text{(}\href{#eq-def-stationary-distribution}{\text{Equation~12}}\text{)}
+\end{aligned}
+\tag{19}\]</span></span></p>
+<p>So <a href="#/eq-stationary-stays" class="quarto-xref">Equation&nbsp;18</a> holds at time <span class="math inline">\(k+ 1\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-stationary-stays" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (A storm model that starts at 4/11 stays at 4/11)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is the chain. -->
+<!-- no-figure: the probability is the same at every record, so a plot would be a flat line -->
+<p>Suppose the first record in the storm model of <a href="#/exm-transition-matrix" class="quarto-xref">Example&nbsp;4</a> is a hurricane with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(\frac{4}{11}\)</span>. The <a href="#/def-stationary-distribution">stationary distribution</a> in <a href="#/exm-stationary-distribution" class="quarto-xref">Example&nbsp;6</a> has the probabilities <span class="math inline">\(\frac{7}{11}\)</span> and <span class="math inline">\(\frac{4}{11}\)</span>. <a href="#/cor-stationary-stays" class="quarto-xref">Corollary&nbsp;1</a> shows that <span class="math inline">\({\Pr\mathopen{}\left(X_k= 2\right)\mathclose{}} = \frac{4}{11}\)</span> at every record <span class="math inline">\(k\)</span>.</p>
+<p>The strength of a storm still changes from record to record. Only the probability of each strength stays the same.</p>
+</div>
+</section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
+</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-wikipedia_markov_chain" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“<span>Markov</span> chain — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Markov_chain">https://en.wikipedia.org/wiki/Markov_chain</a>
+</div>
+</div>
+<div id="ref-wiktionary_markov_chain" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“<span>Markov</span> chain — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/Markov_chain">https://en.wiktionary.org/wiki/Markov_chain</a>
+</div>
+</div>
+<div id="ref-landsea2013atlantic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">C. W. Landsea and J. L. Franklin, <span>“<span>Atlantic</span> hurricane database uncertainty and presentation of a new database format,”</span> <em>Monthly Weather Review</em>, vol. 141, no. 10, pp. 3576–3592, 2013, doi: <a href="https://doi.org/10.1175/MWR-D-12-00254.1">10.1175/MWR-D-12-00254.1</a>.</div>
+</div>
+<div id="ref-wikipedia_stochastic_matrix" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Stochastic matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Stochastic_matrix">https://en.wikipedia.org/wiki/Stochastic_matrix</a>
+</div>
+</div>
+<div id="ref-wiktionary_transition_matrix" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Transition matrix — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/transition_matrix">https://en.wiktionary.org/wiki/transition_matrix</a>
+</div>
+</div>
+<div id="ref-wiktionary_stationary_distribution" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Stationary distribution — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/stationary_distribution">https://en.wiktionary.org/wiki/stationary_distribution</a>
+</div>
+</div>
+</div>
+
+
+<script>
+(function () {
+  var css = [
+    "#revealjs-html-link {",
+    "  position: fixed;",
+    "  top: 8px;",
+    "  right: 8px;",
+    "  z-index: 31;",
+    "  font-size: 0.55em;",
+    "  line-height: 1;",
+    "}",
+    "#revealjs-html-link a {",
+    "  color: var(--qwt-muted, rgba(0, 0, 0, 0.5));",
+    "  text-decoration: none;",
+    "  border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));",
+    "  padding: 4px 8px;",
+    "  border-radius: 4px;",
+    "  background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));",
+    "  transition: color 0.15s, background 0.15s, border-color 0.15s;",
+    "}",
+    "#revealjs-html-link a:hover {",
+    "  color: var(--qwt-fg, rgba(0, 0, 0, 0.9));",
+    "  background: var(--qwt-chip-bg-hover, rgba(255, 255, 255, 0.98));",
+    "  border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));",
+    "}"
+  ].join("\n");
+
+  function getHtmlBase() {
+    var url = window.location.href.split("#")[0];
+    return url.replace(/-slides\.html$/, ".html");
+  }
+
+  function getCurrentSectionId() {
+    if (typeof Reveal === "undefined" || !Reveal.getCurrentSlide) {
+      return null;
+    }
+    var slide = Reveal.getCurrentSlide();
+    if (!slide) {
+      return null;
+    }
+    // If the current slide itself has an id, use it
+    if (slide.id) {
+      return slide.id;
+    }
+    // Walk backwards through sibling sections to find the nearest one with an id
+    var sibling = slide.previousElementSibling;
+    while (sibling) {
+      if (sibling.tagName === "SECTION" && sibling.id) {
+        return sibling.id;
+      }
+      sibling = sibling.previousElementSibling;
+    }
+    // Fall back to the first section[id] inside the parent container
+    var parent = slide.parentElement;
+    if (parent && parent.tagName === "SECTION") {
+      var firstNamed = parent.querySelector("section[id]");
+      if (firstNamed) {
+        return firstNamed.id;
+      }
+    }
+    return null;
+  }
+
+  function updateHtmlLink() {
+    var anchor = document.getElementById("revealjs-html-anchor");
+    if (!anchor) {
+      return;
+    }
+    var sectionId = getCurrentSectionId();
+    anchor.href = getHtmlBase() + (sectionId ? "#" + sectionId : "");
+  }
+
+  function initRevealJsHtmlLink() {
+    var htmlBase = getHtmlBase();
+
+    // Don't add the link if the URL doesn't follow the -slides.html convention
+    if (htmlBase === window.location.href.split("#")[0]) {
+      return;
+    }
+
+    // Inject styles
+    var styleElement = document.createElement("style");
+    styleElement.textContent = css;
+    document.head.appendChild(styleElement);
+
+    // Create the link element and append it directly to body so it stays
+    // visible across all slides regardless of Reveal.js section visibility
+    var div = document.createElement("div");
+    div.id = "revealjs-html-link";
+    var anchor = document.createElement("a");
+    anchor.id = "revealjs-html-anchor";
+    anchor.href = htmlBase;
+    anchor.target = "_blank";
+    anchor.title = "View this section in the HTML notes";
+    anchor.setAttribute("aria-label", "View this section in the HTML notes");
+    anchor.innerHTML = "&#128196;&nbsp;Webpage version";
+    div.appendChild(anchor);
+    document.body.appendChild(div);
+
+    // Register Reveal.js slide-change listener to keep the link updated
+    if (typeof Reveal !== "undefined") {
+      Reveal.on("ready", updateHtmlLink);
+      Reveal.on("slidechanged", updateHtmlLink);
+    }
+
+    updateHtmlLink();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initRevealJsHtmlLink);
+  } else {
+    initRevealJsHtmlLink();
+  }
+})();
+</script></section>
+</div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="site_libs/revealjs/plugin/notes/notes.js"></script><script src="site_libs/revealjs/plugin/search/search.js"></script><script src="site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script><script>
+    // Put each folded code cell inside the tab it belongs to.
+    // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
+    // so an R and a Python tab end up with their folds stacked above the whole figure.
+    // For every language tabset, take the run of folds immediately before it (or before the figure
+    // that holds it), match each fold to a tab by language, and move it to the top of that tab.
+    // When the folds outnumber the tabs (a data div's preview has two chunks per tab, and a chunk
+    // with several outputs has one fold per output), give each chunk's folds back to its output instead.
+    // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
+    document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
+      var anchor = tabset.closest("div.quarto-float") || tabset;
+      var panes = Array.prototype.slice.call(tabset.querySelectorAll(":scope > .tab-content > div"));
+      var tabs = Array.prototype.slice.call(tabset.querySelectorAll(":scope > ul > li > a"));
+      var folds = [];
+      var node = anchor.previousElementSibling;
+      while (node && node.matches("details.code-fold")) {
+        folds.unshift(node);
+        node = node.previousElementSibling;
+      }
+      if (folds.length === 0 || tabs.length !== panes.length) {
+        return;
+      }
+      var language = function (fold) {
+        var code = fold.querySelector("pre.sourceCode");
+        var found = code && Array.prototype.find.call(code.classList, function (name) {
+          return name !== "sourceCode" && name !== "downlit" && name !== "code-with-copy";
+        });
+        return found ? found.toLowerCase() : "";
+      };
+      if (folds.length !== panes.length) {
+        // Quarto hoists the folds in document order and leaves each chunk's output behind in a
+        // code-less `div.cell`. A chunk with several outputs gives several folds with one summary,
+        // so group consecutive folds by language and summary: the i-th group is the i-th chunk.
+        var summary = function (fold) {
+          var s = fold.querySelector("summary");
+          return s ? s.textContent.trim() : "";
+        };
+        var groups = [];
+        folds.forEach(function (fold) {
+          var last = groups[groups.length - 1];
+          var key = language(fold) + "\n" + summary(fold);
+          if (last && last.key === key) {
+            last.folds.push(fold);
+          } else {
+            groups.push({ key: key, folds: [fold] });
+          }
+        });
+        var cells = [];
+        panes.forEach(function (pane) {
+          pane.querySelectorAll("div.cell").forEach(function (cell) {
+            if (!cell.querySelector("details.code-fold, .cell-code")) {
+              cells.push(cell);
+            }
+          });
+        });
+        if (cells.length !== groups.length) {
+          return;
+        }
+        groups.forEach(function (group, i) {
+          var cell = cells[i];
+          var outputs = Array.prototype.slice.call(cell.children);
+          if (outputs.length === group.folds.length) {
+            // One fold per output: put each fold back just above the output it made.
+            group.folds.forEach(function (fold, j) {
+              cell.insertBefore(fold, outputs[j]);
+            });
+          } else {
+            // Otherwise stack the chunk's folds, in order, above all of its output.
+            group.folds.slice().reverse().forEach(function (fold) {
+              cell.insertBefore(fold, cell.firstChild);
+            });
+          }
+        });
+        return;
+      }
+      var used = {};
+      var unused = function () {
+        return tabs.findIndex(function (tab, j) {
+          return !used[j];
+        });
+      };
+      folds.forEach(function (fold) {
+        var index = tabs.findIndex(function (tab, j) {
+          return !used[j] && tab.textContent.trim().toLowerCase() === language(fold);
+        });
+        if (index < 0) {
+          index = unused();
+        }
+        used[index] = true;
+        panes[index].insertBefore(fold, panes[index].firstChild);
+      });
+    });
+
+    // Fit each plotly figure made in Python to its tab or slide when that opens.
+    // Plotly draws a figure in a hidden tab at 700 pixels, its default width,
+    // and redraws it only on a window resize, so this sends one when the hidden part appears.
+    // The event reaches each figure's own copy of plotly.js,
+    // which `Plotly.Plots.resize()` would not on a page that loads two versions (one from R, one from Python).
+    // R's figures need nothing here: htmlwidgets resizes them already.
+    (function () {
+      var refit = function () {
+        var shown = Array.prototype.some.call(
+          document.querySelectorAll(".plotly-graph-div"),
+          function (figure) {
+            return figure.offsetWidth > 0;
+          }
+        );
+        if (shown) {
+          window.dispatchEvent(new Event("resize"));
+        }
+      };
+      // Bootstrap sends "shown.bs.tab" on the website; Quarto sends "slideenter" for a slide or a slide's tab.
+      document.addEventListener("shown.bs.tab", refit);
+      document.addEventListener("slideenter", refit);
+    })();
+    </script><script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/morrison-lab\.github\.io\/pds\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
+
+</body></html>
