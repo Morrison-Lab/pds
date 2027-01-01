@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 13:53:34 (PST)
+Last modified: 2027-01-01 14:53:34 (PST)
 
 The [weak law](limit-theorems.llms.md#thm-wlln) is about one large number of draws at a time: the [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) is close to the [population mean](expectation.llms.md#def-expectation) with high [probability](probability-basics.llms.md#def-probability). This page asks about one whole [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of draws: does the sample mean settle at the population mean and stay there?
 

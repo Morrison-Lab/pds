@@ -1,0 +1,599 @@
+# Martingales
+
+Code
+
+Published
+
+Last modified: 2027-01-01 14:53:34 (PST)
+
+In a fair game, your mean winnings after the next round are what you have now, no matter how the earlier rounds went. A [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](random-variables.llms.md#def-random-variable) with this property is a [martingale](#def-martingale). Shares, forecasts, and fair bets can all be martingales.
+
+# 1 Conditioning on more and more variables
+
+[Theorem: Law of iterated expectations: the mean of a conditional expectation is the mean](fubini-tonelli.llms.md#thm-lie) and [Theorem: Conditional law of iterated expectations: conditioning on more variables first changes nothing](fubini-tonelli.llms.md#thm-conditional-lie) are for one or two given variables. This section extends them to any number of given variables.
+
+> **NOTE:**
+>
+> **Theorem 1 (Law of iterated expectations for a list of variables: the mean of a conditional expectation is the mean)**
+>
+> Let $X_1, \ldots, X_n$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Each is [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv). Let $\mathbb{f}$ be a [density of](random-variables.llms.md#def-density-measure) their [joint distribution](joint-conditional.llms.md#def-joint-distribution) with respect to a [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure), with one factor for each variable: [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) if the variable is discrete, and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) if it is continuous. Let $h$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) of the $n$ variables, and let $Y \stackrel{\text{def}}{=}h(X_1, \ldots, X_n)$, where the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|Y\right|\mathclose{}$ is less than infinity. Let $m$ be a [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) that is at most $n$: $m \le n$. Then the mean of the [conditional expectation of](conditional-expectation.llms.md#def-cond-expectation-general) $Y$ given the first $m$ variables is the mean of $Y$:
+>
+> $${\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X_1, \ldots, X_m\right]\mathclose{}}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> \tag{1}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $U \stackrel{\text{def}}{=}(X_1, \ldots, X_m)$ be the first $m$ variables, and let $W \stackrel{\text{def}}{=}(X_{m + 1}, \ldots, X_n)$ be the others. The [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure) splits in the same way, into $\mu_U \otimes \mu_W$. If $m = n$, leave out $W$ and the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over its values.
+>
+> Let $S$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of values $u$ where ${\mathbb{p}\mathopen{}\left(U = u\right)\mathclose{}}$ is positive and less than infinity and ${{\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{} \mid U = u\right]\mathclose{}}}$ is less than infinity. The values outside $S$ add nothing to the integrals over $u$:
+>
+> - Where ${\mathbb{p}\mathopen{}\left(U = u\right)\mathclose{}} = 0$, the integral of ${\mathbb{p}\mathopen{}\left(U = u,\, W = w\right)\mathclose{}}$ over $w$ is $0$, so ${\mathbb{p}\mathopen{}\left(U = u,\, W = w\right)\mathclose{}} = 0$ for [almost every](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) $w$.
+> - The values with ${\mathbb{p}\mathopen{}\left(U = u\right)\mathclose{}} = \infty$ have [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure-zero) $0$, because the integral of ${\mathbb{p}\mathopen{}\left(U = u\right)\mathclose{}}$ is $1$.
+> - The integral of $\mathopen{}\left|h(u, w)\right|\mathclose{} \cdot{\mathbb{p}\mathopen{}\left(U = u,\, W = w\right)\mathclose{}}$ over $u$ and $w$ is ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}}$, which is less than infinity. [Theorem: Fubini–Tonelli theorem, measure-theoretic form](fubini-tonelli.llms.md#thm-fubini-tonelli-measure) says that its integral over $w$ is then less than infinity for almost every $u$. So the other values $u$ where ${{\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{} \mid U = u\right]\mathclose{}}} = \infty$ also have measure $0$.
+>
+> [Theorem: Fubini–Tonelli theorem, measure-theoretic form](fubini-tonelli.llms.md#thm-fubini-tonelli-measure) also gives the last line:
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid U\right]\mathclose{}}}\right]\mathclose{}}
+> \\&= \int_{S} {{\mathbb{E}\mathopen{}\left[Y \mid U = u\right]\mathclose{}}} \cdot{\mathbb{p}\mathopen{}\left(U = u\right)\mathclose{}}\, d\mu_U(u)
+> && \text{(LOTUS)}
+> \\&= \int_{S} \mathopen{}\left(\int h(u, w) \cdot\frac{{\mathbb{p}\mathopen{}\left(U = u,\, W = w\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(U = u\right)\mathclose{}}}\, d\mu_W(w)\right)\mathclose{}
+> \\&\qquad \cdot{\mathbb{p}\mathopen{}\left(U = u\right)\mathclose{}}\, d\mu_U(u)
+> && \text{(definition)}
+> \\&= \int_{S} \int h(u, w) \cdot{\mathbb{p}\mathopen{}\left(U = u,\, W = w\right)\mathclose{}}\, d\mu_W(w)\, d\mu_U(u)
+> && \text{(cancel)}
+> \\&= \int \int h(u, w) \cdot{\mathbb{p}\mathopen{}\left(U = u,\, W = w\right)\mathclose{}}\, d\mu_W(w)\, d\mu_U(u)
+> && \text{(0 outside } S \text{)}
+> \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> && \text{(Fubini)}
+> \end{aligned}
+> \tag{2}$$
+
+> **NOTE:**
+>
+> **Example 1 (The mean number of heads in three flips, after two flips)**
+>
+> Flip a fair coin three times, where the flips are [independent](independence.llms.md#def-indpt). Let $X_i$ be $1$ if flip $i$ shows heads, and $0$ otherwise. Let $Y \stackrel{\text{def}}{=}X_1 + X_2 + X_3$ be the number of heads. Its [mean](expectation.llms.md#def-expectation) is $\tfrac{3}{2}$.
+>
+> After two flips, the third one adds $\tfrac{1}{2}$ head on average:
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X_1, X_2\right]\mathclose{}}} = X_1 + X_2 + \tfrac{1}{2}
+> \tag{3}$$
+>
+> The mean of this [random variable](random-variables.llms.md#def-random-variable) is also $\tfrac{3}{2}$, as [Theorem 1](#thm-lie-list) says:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[X_1 + X_2 + \tfrac{1}{2}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[X_1\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[X_2\right]\mathclose{}} + \tfrac{1}{2}
+> && \text{(linearity)} \\
+> &= \tfrac{1}{2} + \tfrac{1}{2} + \tfrac{1}{2}
+> && \text{(fair coin)} \\
+> &= \tfrac{3}{2}
+> && \text{(add)}
+> \end{aligned}
+> \tag{4}$$
+
+> **NOTE:**
+>
+> **Theorem 2 (Conditioning on more of the variables first changes nothing)**
+>
+> Let $X_1, \ldots, X_n$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Each is [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv). Let $\mathbb{f}$ be a [density of](random-variables.llms.md#def-density-measure) their [joint distribution](joint-conditional.llms.md#def-joint-distribution) with respect to a [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure), with one factor for each variable: [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) if the variable is discrete, and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) if it is continuous. Let $h$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) of the $n$ variables, and let $Y \stackrel{\text{def}}{=}h(X_1, \ldots, X_n)$, where the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|Y\right|\mathclose{}$ is less than infinity. Let $k$ and $m$ be [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer), where $k$ is at most $m$ and $m$ is at most $n$: $k \le m$ and $m \le n$.
+>
+> The [conditional expectation of](conditional-expectation.llms.md#def-cond-expectation-general) $Y$ given the first $m$ variables is itself a [random variable](random-variables.llms.md#def-random-variable). Its conditional expectation given the first $k$ variables is that of $Y$ given those $k$ variables, with [probability](probability-basics.llms.md#def-probability) 1:
+>
+> $${{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X_1, \ldots, X_m\right]\mathclose{}}} \mid X_1, \ldots, X_k\right]\mathclose{}}}
+> = {{\mathbb{E}\mathopen{}\left[Y \mid X_1, \ldots, X_k\right]\mathclose{}}}
+> \tag{5}$$
+
+> **NOTE:**
+>
+> *Proof*. Split the variables into three groups:
+>
+> - $U \stackrel{\text{def}}{=}(X_1, \ldots, X_k)$
+> - $V \stackrel{\text{def}}{=}(X_{k + 1}, \ldots, X_m)$
+> - $W \stackrel{\text{def}}{=}(X_{m + 1}, \ldots, X_n)$
+>
+> The [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure) splits in the same way, into $\mu_U \otimes \mu_V \otimes \mu_W$. If $k = m$, leave out $V$ and the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over its values. If $m = n$, do the same for $W$.
+>
+> Choose a value $u$ of $U$ where ${\mathbb{p}\mathopen{}\left(U = u\right)\mathclose{}}$ is positive and less than infinity and ${{\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{} \mid U = u\right]\mathclose{}}}$ is less than infinity. The [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) of [Theorem 1](#thm-lie-list) shows that $U$ takes such a value with [probability](probability-basics.llms.md#def-probability) 1. With $u$ fixed, let $g$ be this [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $v$ and $w$:
+>
+> $$g(v, w) \stackrel{\text{def}}{=}h(u, v, w) \cdot\frac{{\mathbb{p}\mathopen{}\left(U = u,\, V = v,\, W = w\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(U = u\right)\mathclose{}}}
+> \tag{6}$$
+>
+> The integral of $\mathopen{}\left|g\right|\mathclose{}$ is ${{\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{} \mid U = u\right]\mathclose{}}}$, which is less than infinity. So [Theorem: Fubini–Tonelli theorem, measure-theoretic form](fubini-tonelli.llms.md#thm-fubini-tonelli-measure) applies to $g$, and the integral of $\mathopen{}\left|g(v, w)\right|\mathclose{}$ over $w$ is less than infinity for [almost every](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) $v$. For almost every $v$ where ${\mathbb{p}\mathopen{}\left(U = u,\, V = v\right)\mathclose{}}$ is positive, ${{\mathbb{E}\mathopen{}\left[Y \mid U = u,\, V = v\right]\mathclose{}}}$ is therefore defined. Where ${\mathbb{p}\mathopen{}\left(U = u,\, V = v\right)\mathclose{}}$ is $0$, $g(v, w)$ is $0$ for almost every $w$, so these values add nothing:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid U, V\right]\mathclose{}}} \mid U = u\right]\mathclose{}}}
+> \\&= \int {{\mathbb{E}\mathopen{}\left[Y \mid U = u,\, V = v\right]\mathclose{}}} \cdot\frac{{\mathbb{p}\mathopen{}\left(U = u,\, V = v\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(U = u\right)\mathclose{}}}\, d\mu_V(v)
+> && \text{(definition)}
+> \\&= \int \mathopen{}\left(\int h(u, v, w) \cdot\frac{{\mathbb{p}\mathopen{}\left(U = u,\, V = v,\, W = w\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(U = u,\, V = v\right)\mathclose{}}}\, d\mu_W(w)\right)\mathclose{}
+> \\&\qquad \cdot\frac{{\mathbb{p}\mathopen{}\left(U = u,\, V = v\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(U = u\right)\mathclose{}}}\, d\mu_V(v)
+> && \text{(definition)}
+> \\&= \int \int g(v, w)\, d\mu_W(w)\, d\mu_V(v)
+> && \text{(cancel)}
+> \\&= {{\mathbb{E}\mathopen{}\left[Y \mid U = u\right]\mathclose{}}}
+> && \text{(Fubini)}
+> \end{aligned}
+> \tag{7}$$
+>
+> The two sides are equal at every such $u$, so they are equal as [random variables](random-variables.llms.md#def-random-variable) with probability 1.
+
+> **NOTE:**
+>
+> **Example 2 (The expected number of heads after one flip)**
+>
+> Flip a fair coin three times, where the flips are [independent](independence.llms.md#def-indpt). Let $X_i$ be $1$ if flip $i$ shows heads, and $0$ otherwise. Let $Y \stackrel{\text{def}}{=}X_1 + X_2 + X_3$ be the number of heads.
+>
+> After two flips, the third one adds $\tfrac{1}{2}$ head on average:
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X_1, X_2\right]\mathclose{}}} = X_1 + X_2 + \tfrac{1}{2}
+> \tag{8}$$
+>
+> Now take the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation-general) of this [random variable](random-variables.llms.md#def-random-variable) given the first flip alone:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X_1, X_2\right]\mathclose{}}} \mid X_1\right]\mathclose{}}}
+> \\&= {{\mathbb{E}\mathopen{}\left[X_1 + X_2 + \tfrac{1}{2} \mid X_1\right]\mathclose{}}}
+> && \text{(}\href{#eq-exm-tower-list-two}{\text{Equation~8}}\text{)}
+> \\&= X_1 + {{\mathbb{E}\mathopen{}\left[X_2 \mid X_1\right]\mathclose{}}} + \tfrac{1}{2}
+> && \text{(linearity, } X_1 \text{ is known)}
+> \\&= X_1 + \tfrac{1}{2} + \tfrac{1}{2}
+> && \text{(independent flips)}
+> \\&= X_1 + 1
+> && \text{(add)}
+> \end{aligned}
+> \tag{9}$$
+>
+> After one flip, the other two add $1$ head on average. So ${{\mathbb{E}\mathopen{}\left[Y \mid X_1\right]\mathclose{}}}$ is also $X_1 + 1$, as [Theorem 2](#thm-tower-list) says.
+
+# 2 Martingales
+
+> **NOTE:**
+>
+> **Exercise 1 (One more ball in an urn)** An urn holds 3 red balls and 2 blue balls. A ball is [chosen at random](probability-basics.llms.md#def-random-choice). It goes back into the urn together with one new ball of the same color.
+>
+> What is the [mean](expectation.llms.md#def-expectation) of the share of red balls in the urn now?
+
+> **NOTE:**
+>
+> *Solution 1*. The [urn with one more ball](#exr-urn-share) holds 6 balls. With [probability](probability-basics.llms.md#def-probability) $\tfrac{3}{5}$ the chosen ball is red, and then 4 of the 6 are red. With probability $\tfrac{2}{5}$ it is blue, and then 3 of the 6 are red:
+>
+> $$\begin{aligned}
+> \tfrac{3}{5} \cdot\tfrac{4}{6} + \tfrac{2}{5} \cdot\tfrac{3}{6}
+> &= \tfrac{12}{30} + \tfrac{6}{30}
+> && \text{(multiply)} \\
+> &= \tfrac{18}{30}
+> && \text{(add)} \\
+> &= \tfrac{3}{5}
+> && \text{(reduce)}
+> \end{aligned}
+> \tag{10}$$
+>
+> The mean share is $\tfrac{3}{5}$, the same as the share before the draw.
+
+> **NOTE:**
+>
+> **Definition 1 (Martingale)**
+>
+> Let $X_1, X_2, \ldots$ be a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](random-variables.llms.md#def-random-variable). Let $M_{0}$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). For each $i\ge 1$, let $M_{i}$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) of $X_1, \ldots, X_i$, where the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|M_{i}\right|\mathclose{}$ is less than infinity. The sequence $M_{0}, M_{1}, \ldots$ is a **martingale** if, given what has been seen, the mean of each next term is the current term, with [probability](probability-basics.llms.md#def-probability) 1 [\[1\]](#ref-wikipedia_martingale), [\[2\]](#ref-wiktionary_martingale):
+>
+> $${{\mathbb{E}\mathopen{}\left[M_{i} \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}} = M_{i- 1}
+> \tag{11}$$
+>
+> The equation must hold [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $i\ge 1$. For $i= 1$ nothing has been seen, and the left side is the mean of $M_{1}$.
+>
+> The same words define a martingale with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) terms, $M_{0}, \ldots, M_{n}$.
+
+> **NOTE:**
+>
+> *Remark 1* (The first term can also be random). Section 35 of Billingsley [\[3\]](#ref-billingsley1995probability) lets the first term be any [random variable](random-variables.llms.md#def-random-variable). Here it is a number, such as the money that a player starts with.
+
+> **NOTE:**
+>
+> **Example 3 (The share of red balls in an urn is a martingale)** An urn starts with one red ball and one blue ball. At each draw, [choose one ball at random](probability-basics.llms.md#def-random-choice), and put it back together with one new ball of the same color. This experiment is called Pólya’s urn [\[1\]](#ref-wikipedia_martingale).
+>
+> Let $X_i$ be $1$ if the ball at draw $i$ is red, and $0$ otherwise. Let $M_{i}$ be the share of red balls after draw $i$, with $M_{0} = \tfrac{1}{2}$. Before draw $i$ the urn holds $i+ 1$ balls, and $(i+ 1) \cdot M_{i- 1}$ of them are red. After draw $i$ the urn holds $i+ 2$ balls:
+>
+> $$M_{i} = \frac{(i+ 1) \cdot M_{i- 1} + X_i}{i+ 2}
+> \tag{12}$$
+>
+> Each share is between $0$ and $1$, and the first $i$ colors decide $M_{i}$. Given the colors before draw $i$, the value of $M_{i- 1}$ is known, and the next ball is red with [probability](probability-basics.llms.md#def-probability) $M_{i- 1}$:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[M_{i} \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}}
+> \\&= \frac{(i+ 1) \cdot M_{i- 1} + {{\mathbb{E}\mathopen{}\left[X_i \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}}}{i+ 2}
+> && \text{(linearity)}
+> \\&= \frac{(i+ 1) \cdot M_{i- 1} + M_{i- 1}}{i+ 2}
+> && \text{(probability of red)}
+> \\&= M_{i- 1}
+> && \text{(cancel } i+ 2 \text{)}
+> \end{aligned}
+> \tag{13}$$
+>
+> So the shares are a [martingale](#def-martingale). [Figure 1](#fig-urn-paths) shows the shares in five simulated urns.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > set.seed(20270101)
+> > n_urns <- 5
+> > n_draws <- 200
+> >
+> > urn_paths <-
+> >   tidyr::expand_grid(
+> >     urn = 1:n_urns,
+> >     draw = 0:n_draws
+> >   ) |>
+> >   dplyr::mutate(
+> >     Urn = factor(urn),
+> >     uniform = stats::runif(n_urns * (n_draws + 1))
+> >   ) |>
+> >   # The ball is red when the uniform number is below the share of red balls.
+> >   dplyr::mutate(
+> >     red = purrr::accumulate2(
+> >       .x = uniform[-1],
+> >       .y = draw[-1],
+> >       .f = \(red, uniform, draw) red + (uniform < red / (draw + 1)),
+> >       .init = 1
+> >     ),
+> >     share = red / (draw + 2),
+> >     .by = urn
+> >   )
+> >
+> > share_limits <- c(0, 1)
+> > draws_label <- "Number of draws"
+> > share_label <- "Share of red balls"
+> >
+> > urn_plot <-
+> >   urn_paths |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = draw,
+> >     y = share,
+> >     color = Urn,
+> >     linetype = Urn
+> >   ) +
+> >   ggplot2::geom_hline(
+> >     yintercept = 0.5,
+> >     color = "gray70"
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::scale_y_continuous(limits = share_limits) +
+> >   ggplot2::theme(legend.position = "bottom") +
+> >   ggplot2::labs(
+> >     x = draws_label,
+> >     y = share_label
+> >   )
+> >
+> > print(urn_plot)
+> > ```
+> >
+> > [![Five jagged lines of the share of red balls against the number of draws, from 0 to 200. All start at one half. The lines jump a lot in the first draws, then flatten: two near 0.1 or lower, one near 0.4, two near 0.9.](martingales_files/figure-html/unnamed-chunk-1-1.png)](martingales_files/figure-html/unnamed-chunk-1-1.png "Figure 1: Share of red balls in five simulated urns. Each urn starts with one red ball and one blue ball. The gray line is at \tfrac{1}{2}.")
+> >
+> > Figure 1: Share of red balls in five simulated urns. Each urn starts with one red ball and one blue ball. The gray line is at $\tfrac{1}{2}$.
+
+# 3 The mean of a martingale
+
+> **NOTE:**
+>
+> **Exercise 2 (The mean share after two draws)** Start the urn of [Example 3](#exm-martingale-urn) with one red ball and one blue ball.
+>
+> What is the [mean](expectation.llms.md#def-expectation) of the share of red balls after two draws?
+
+> **NOTE:**
+>
+> *Solution 2*. Use the [martingale](#def-martingale) equation once for each draw:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[M_{2}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[M_{2} \mid X_1\right]\mathclose{}}}\right]\mathclose{}}
+> && \text{(iterated expectations)} \\
+> &= {\mathbb{E}\mathopen{}\left[M_{1}\right]\mathclose{}}
+> && \text{(martingale)} \\
+> &= M_{0}
+> && \text{(martingale)} \\
+> &= \tfrac{1}{2}
+> && \text{(one ball of each color)}
+> \end{aligned}
+> \tag{14}$$
+>
+> The [mean](expectation.llms.md#def-expectation) share is still $\tfrac{1}{2}$.
+
+> **NOTE:**
+>
+> **Theorem 3 (Every term of a martingale has the same mean)**
+>
+> Let $M_{0}, M_{1}, \ldots$ be a [martingale](#def-martingale), where [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $n$ the variables $X_1, \ldots, X_n$ have a [density](random-variables.llms.md#def-density-measure) $\mathbb{f}$ as in [Theorem 1](#thm-lie-list). Then the [mean](expectation.llms.md#def-expectation) of every term $M_{i}$ is the first term, $M_{0}$:
+>
+> $${\mathbb{E}\mathopen{}\left[M_{i}\right]\mathclose{}} = M_{0}
+> \tag{15}$$
+
+> **NOTE:**
+>
+> *Proof*. For $i= 1$, [Equation 11](#eq-def-martingale) says that ${\mathbb{E}\mathopen{}\left[M_{1}\right]\mathclose{}} = M_{0}$. For $i\ge 2$, each term has the same [mean](expectation.llms.md#def-expectation) as the one before it:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[M_{i}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[M_{i} \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}}\right]\mathclose{}}
+> && \text{(}\href{#thm-lie-list}{\text{Theorem~1}}\text{)} \\
+> &= {\mathbb{E}\mathopen{}\left[M_{i- 1}\right]\mathclose{}}
+> && \text{(}\href{#eq-def-martingale}{\text{Equation~11}}\text{)}
+> \end{aligned}
+> \tag{16}$$
+>
+> Use [Equation 16](#eq-martingale-mean-proof) again for the term before, and so on down to $M_{1}$, whose mean is $M_{0}$.
+
+> **NOTE:**
+>
+> **Example 4 (The share of red balls after three draws)** In [Example 3](#exm-martingale-urn), [Theorem 3](#thm-martingale-mean) says that the [mean](expectation.llms.md#def-expectation) share of red balls is $\tfrac{1}{2}$ after any number of draws. Check it for three draws, when the urn holds 5 balls.
+>
+> The [probability](probability-basics.llms.md#def-probability) that all three draws are red is a product:
+>
+> $$\tfrac{1}{2} \cdot\tfrac{2}{3} \cdot\tfrac{3}{4} = \tfrac{1}{4}
+> \tag{17}$$
+>
+> Two red draws and one blue draw can come in three orders. Each order multiplies the same numbers of matching balls, 1, 2, and 1, in some order:
+>
+> $$3 \cdot\frac{1 \cdot 2 \cdot 1}{2 \cdot 3 \cdot 4} = \tfrac{1}{4}
+> \tag{18}$$
+>
+> The urn starts with one ball of each color, so three blue draws are as probable as three red ones, and one red draw is as probable as two. The urn therefore ends with 1, 2, 3, or 4 red balls, each with probability $\tfrac{1}{4}$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[M_{3}\right]\mathclose{}}
+> &= \tfrac{1}{4} \cdot\mathopen{}\left(\tfrac{1}{5} + \tfrac{2}{5} + \tfrac{3}{5} + \tfrac{4}{5}\right)\mathclose{}
+> && \text{(mean of four values)} \\
+> &= \tfrac{1}{4} \cdot 2
+> && \text{(add)} \\
+> &= \tfrac{1}{2}
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{19}$$
+>
+> [Figure 2](#fig-urn-three-draws) shows that the share itself is never $\tfrac{1}{2}$ after three draws. Only its mean is.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > three_draws <- tibble::tibble(
+> >   share = (1:4) / 5,
+> >   probability = 1 / 4
+> > )
+> >
+> > mean_share <- with(three_draws, sum(share * probability))
+> >
+> > share_limits <- c(0, 1)
+> > probability_limits <- c(0, 0.3)
+> > share_label <- "Share of red balls after three draws"
+> > probability_label <- "Probability"
+> >
+> > three_draws_plot <-
+> >   three_draws |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = share,
+> >     y = probability
+> >   ) +
+> >   ggplot2::geom_vline(
+> >     xintercept = mean_share,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_segment(
+> >     mapping = ggplot2::aes(xend = share),
+> >     yend = 0
+> >   ) +
+> >   ggplot2::geom_point(size = 3) +
+> >   ggplot2::scale_x_continuous(limits = share_limits) +
+> >   ggplot2::scale_y_continuous(limits = probability_limits) +
+> >   ggplot2::labs(
+> >     x = share_label,
+> >     y = probability_label
+> >   )
+> >
+> > print(three_draws_plot)
+> > ```
+> >
+> > [![Four points of equal height, one quarter, at shares of 0.2, 0.4, 0.6, and 0.8. A dashed vertical line marks the mean share, 0.5, between the two middle points.](martingales_files/figure-html/unnamed-chunk-2-1.png)](martingales_files/figure-html/unnamed-chunk-2-1.png "Figure 2: Probability mass function of the share of red balls after three draws. The dashed line marks the mean share.")
+> >
+> > Figure 2: [Probability mass function](random-variables.llms.md#def-pmf) of the share of red balls after three draws. The dashed line marks the mean share.
+
+# 4 Forecasts from growing data
+
+> **NOTE:**
+>
+> **Exercise 3 (The next forecast of the number of heads)** Flip a fair coin three times. After each flip, forecast the number of heads in all three flips by its [conditional expectation](conditional-expectation.llms.md#def-cond-expectation-rv) given the flips so far. The first flip shows heads.
+>
+> Before the second flip, what is the [mean](expectation.llms.md#def-expectation) of the forecast that you will make after it?
+
+> **NOTE:**
+>
+> *Solution 3*. After two flips, the third one adds $\tfrac{1}{2}$ head on average. If the second flip shows heads, the forecast will be $2 + \tfrac{1}{2}$. If it shows tails, the forecast will be $1 + \tfrac{1}{2}$. Each has [probability](probability-basics.llms.md#def-probability) $\tfrac{1}{2}$:
+>
+> $$\begin{aligned}
+> \tfrac{1}{2} \cdot\tfrac{5}{2} + \tfrac{1}{2} \cdot\tfrac{3}{2}
+> &= \tfrac{5}{4} + \tfrac{3}{4}
+> && \text{(multiply)} \\
+> &= 2
+> && \text{(add)}
+> \end{aligned}
+> \tag{20}$$
+>
+> The [mean](expectation.llms.md#def-expectation) of the next forecast is $2$. The forecast now is also $2$: one head so far, and $1$ more on average from the two flips to come.
+
+> **NOTE:**
+>
+> **Definition 2 (Doob martingale)**
+>
+> Let $X_1, \ldots, X_n$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed), and let $Y \stackrel{\text{def}}{=}h(X_1, \ldots, X_n)$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) of them, where the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|Y\right|\mathclose{}$ is less than infinity. The **Doob martingale** of $Y$ is the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of its [conditional expectations](conditional-expectation.llms.md#def-cond-expectation-general) given more and more of the variables [\[1\]](#ref-wikipedia_martingale), [\[4\]](#ref-wikipedia_doob_martingale):
+>
+> $$\begin{aligned}
+> M_{0} &\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> \\
+> M_{i} &\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X_1, \ldots, X_i\right]\mathclose{}}},
+> \qquad i\in {\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}}
+> \end{aligned}
+> \tag{21}$$
+
+> **NOTE:**
+>
+> **Example 5 (Forecasts of the number of heads in three flips)**
+>
+> Flip a fair coin three times, where the flips are [independent](independence.llms.md#def-indpt). Let $X_i$ be $1$ if flip $i$ shows heads, and $0$ otherwise, and let $Y \stackrel{\text{def}}{=}X_1 + X_2 + X_3$. After $i$ flips, each of the $3 - i$ flips to come adds $\tfrac{1}{2}$ head on average, so the [Doob martingale](#def-doob-martingale) of $Y$ is the forecast:
+>
+> $$M_{i} = X_1 + \cdots + X_i+ \frac{3 - i}{2}
+> \tag{22}$$
+>
+> [Figure 3](#fig-forecast-tree) shows every possible forecast. The next flip moves the forecast up or down by $\tfrac{1}{2}$ with equal [probability](probability-basics.llms.md#def-probability).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > branches <-
+> >   tidyr::expand_grid(
+> >     flips = 0:2,
+> >     heads = 0:2,
+> >     next_flip = 0:1
+> >   ) |>
+> >   dplyr::filter(heads <= flips) |>
+> >   dplyr::mutate(
+> >     forecast = heads + (3 - flips) / 2,
+> >     next_forecast = heads + next_flip + (2 - flips) / 2
+> >   )
+> >
+> > forecast_points <-
+> >   tidyr::expand_grid(
+> >     flips = 0:3,
+> >     heads = 0:3
+> >   ) |>
+> >   dplyr::filter(heads <= flips) |>
+> >   dplyr::mutate(forecast = heads + (3 - flips) / 2)
+> >
+> > flips_label <- "Number of flips seen"
+> > forecast_label <- "Forecast of the number of heads"
+> >
+> > forecast_plot <-
+> >   forecast_points |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = flips,
+> >     y = forecast
+> >   ) +
+> >   ggplot2::geom_segment(
+> >     data = branches,
+> >     mapping = ggplot2::aes(
+> >       xend = flips + 1,
+> >       yend = next_forecast
+> >     ),
+> >     color = "gray50"
+> >   ) +
+> >   ggplot2::geom_point(size = 3) +
+> >   ggplot2::geom_text(
+> >     mapping = ggplot2::aes(label = forecast),
+> >     nudge_y = 0.22
+> >   ) +
+> >   ggplot2::labs(
+> >     x = flips_label,
+> >     y = forecast_label
+> >   )
+> >
+> > print(forecast_plot)
+> > ```
+> >
+> > [![A tree that grows from left to right. The forecast is 1.5 before any flip, 1 or 2 after one flip, 0.5, 1.5 or 2.5 after two flips, and 0, 1, 2 or 3 after three flips. Each point leads to one point half a unit above it and one half a unit below it.](martingales_files/figure-html/unnamed-chunk-3-1.png)](martingales_files/figure-html/unnamed-chunk-3-1.png "Figure 3: Forecasts of the number of heads in three flips of a fair coin, after 0, 1, 2, and 3 flips.")
+> >
+> > Figure 3: Forecasts of the number of heads in three flips of a fair coin, after 0, 1, 2, and 3 flips.
+
+> **NOTE:**
+>
+> **Theorem 4 (The Doob martingale is a martingale)**
+>
+> Let $X_1, \ldots, X_n$ and $Y = h(X_1, \ldots, X_n)$ be as in [Theorem 1](#thm-lie-list). Then the [Doob martingale](#def-doob-martingale) $M_{0}, \ldots, M_{n}$ of $Y$ is a [martingale](#def-martingale): given the variables seen so far, the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation-general) ${{\mathbb{E}\mathopen{}\left[\cdot \mid\cdot\right]\mathclose{}}}$ of each next term is the current term, with [probability](probability-basics.llms.md#def-probability) 1 and for each $i$ from $1$ to $n$:
+>
+> $${{\mathbb{E}\mathopen{}\left[M_{i} \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}} = M_{i- 1}
+> \tag{23}$$
+
+> **NOTE:**
+>
+> *Proof*. Each $M_{i}$ with $i\ge 1$ is a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) of $X_1, \ldots, X_i$. The [mean](expectation.llms.md#def-expectation) of its [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is less than infinity:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\mathopen{}\left|M_{i}\right|\mathclose{}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|{{\mathbb{E}\mathopen{}\left[Y \mid X_1, \ldots, X_i\right]\mathclose{}}}\right|\mathclose{}\right]\mathclose{}}
+> && \text{(}\href{#eq-doob-terms}{\text{Equation~21}}\text{)} \\
+> &\le {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{} \mid X_1, \ldots, X_i\right]\mathclose{}}}\right]\mathclose{}}
+> && \text{(} \mathopen{}\left|\cdot\right|\mathclose{} \text{ of an integral)} \\
+> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}}
+> && \text{(}\href{#thm-lie-list}{\text{Theorem~1}}\text{)} \\
+> &< \infty
+> && \text{(given)}
+> \end{aligned}
+> \tag{24}$$
+>
+> For $i= 1$, the [martingale](#def-martingale) equation is ${\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X_1\right]\mathclose{}}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, which is [Equation 1](#eq-lie-list) with $m = 1$. For $i\ge 2$:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[M_{i} \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}}
+> \\&= {{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X_1, \ldots, X_i\right]\mathclose{}}} \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}}
+> && \text{(}\href{#eq-doob-terms}{\text{Equation~21}}\text{)}
+> \\&= {{\mathbb{E}\mathopen{}\left[Y \mid X_1, \ldots, X_{i- 1}\right]\mathclose{}}}
+> && \text{(}\href{#thm-tower-list}{\text{Theorem~2}}\text{)}
+> \\&= M_{i- 1}
+> && \text{(}\href{#eq-doob-terms}{\text{Equation~21}}\text{)}
+> \end{aligned}
+> \tag{25}$$
+
+> **NOTE:**
+>
+> **Example 6 (The forecasts of the number of heads are a martingale)**
+>
+> [Theorem 4](#thm-doob-martingale) says that the forecasts in [Example 5](#exm-doob-martingale) are a [martingale](#def-martingale). Check it for the last flip. After three flips the forecast $M_{3}$ is the number of heads. After two flips the forecast $M_{2}$ adds $\tfrac{1}{2}$ for the flip to come:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[M_{3} \mid X_1, X_2\right]\mathclose{}}}
+> \\&= {{\mathbb{E}\mathopen{}\left[X_1 + X_2 + X_3 \mid X_1, X_2\right]\mathclose{}}}
+> && \text{(number of heads)}
+> \\&= X_1 + X_2 + {{\mathbb{E}\mathopen{}\left[X_3 \mid X_1, X_2\right]\mathclose{}}}
+> && \text{(linearity, known values)}
+> \\&= X_1 + X_2 + {\mathbb{E}\mathopen{}\left[X_3\right]\mathclose{}}
+> && \text{(independent flips)}
+> \\&= X_1 + X_2 + \tfrac{1}{2}
+> && \text{(fair coin)}
+> \\&= M_{2}
+> && \text{(forecast after two flips)}
+> \end{aligned}
+> \tag{26}$$
+
+# 5 Further reading
+
+- Section 35 of Billingsley [\[3\]](#ref-billingsley1995probability) defines [martingales](#def-martingale), and proves much more about them.
+
+# Definitions on this page
+
+- [Definition 1 (Martingale)](#def-martingale)
+- [Definition 2 (Doob martingale)](#def-doob-martingale)
+
+# References
+
+\[1\]
+
+Wikipedia contributors, “Martingale (probability theory) — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Martingale_(probability_theory)>
+
+\[2\]
+
+Wiktionary contributors, “Martingale — Wiktionary, the free dictionary.” 2027. Available: <https://en.wiktionary.org/wiki/martingale>
+
+\[3\]
+
+P. Billingsley, *Probability and measure*, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.
+
+\[4\]
+
+Wikipedia contributors, “Doob martingale — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Doob_martingale>
+
+Back to top

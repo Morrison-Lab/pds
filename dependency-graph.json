@@ -74,6 +74,10 @@
     {
      "page": "fubini-tonelli",
      "title": "Fubini--Tonelli for expectations"
+    },
+    {
+     "page": "martingales",
+     "title": "Martingales"
     }
    ]
   },
@@ -3732,6 +3736,66 @@
    "title": "After a transition, the distance between two distributions is at most a fixed share of what it was",
    "external": false,
    "position": 0
+  },
+  {
+   "id": "pds/martingales#def-doob-martingale",
+   "site": "pds",
+   "page": "martingales",
+   "div": "def-doob-martingale",
+   "kind": "def",
+   "title": "Doob martingale",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/martingales#def-martingale",
+   "site": "pds",
+   "page": "martingales",
+   "div": "def-martingale",
+   "kind": "def",
+   "title": "Martingale",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/martingales#thm-doob-martingale",
+   "site": "pds",
+   "page": "martingales",
+   "div": "thm-doob-martingale",
+   "kind": "thm",
+   "title": "The Doob martingale is a martingale",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/martingales#thm-lie-list",
+   "site": "pds",
+   "page": "martingales",
+   "div": "thm-lie-list",
+   "kind": "thm",
+   "title": "Law of iterated expectations for a list of variables: the mean of a conditional expectation is the mean",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/martingales#thm-martingale-mean",
+   "site": "pds",
+   "page": "martingales",
+   "div": "thm-martingale-mean",
+   "kind": "thm",
+   "title": "Every term of a martingale has the same mean",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/martingales#thm-tower-list",
+   "site": "pds",
+   "page": "martingales",
+   "div": "thm-tower-list",
+   "kind": "thm",
+   "title": "Conditioning on more of the variables first changes nothing",
+   "external": false,
+   "position": 1
   },
   {
    "id": "pds/matrix-gaussian#def-matrix-gaussian",
@@ -7906,6 +7970,30 @@
   [
    "pds/markov-long-run#thm-markov-share",
    "pds/markov-long-run#thm-markov-converges"
+  ],
+  [
+   "pds/martingales#thm-doob-martingale",
+   "pds/martingales#def-doob-martingale"
+  ],
+  [
+   "pds/martingales#thm-doob-martingale",
+   "pds/martingales#def-martingale"
+  ],
+  [
+   "pds/martingales#thm-doob-martingale",
+   "pds/martingales#thm-lie-list"
+  ],
+  [
+   "pds/martingales#thm-doob-martingale",
+   "pds/martingales#thm-tower-list"
+  ],
+  [
+   "pds/martingales#thm-martingale-mean",
+   "pds/martingales#def-martingale"
+  ],
+  [
+   "pds/martingales#thm-martingale-mean",
+   "pds/martingales#thm-lie-list"
   ],
   [
    "pds/matrix-gaussian#def-matrix-gaussian",

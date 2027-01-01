@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 13:53:34 (PST)
+Last modified: 2027-01-01 14:53:34 (PST)
 
 # Welcome
 
@@ -26,6 +26,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Jensen’s inequality](jensens-inequality.llms.md): the [inequality](jensens-inequality.llms.md#thm-jensen-expectation) for a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) of a random variable, and [when its two sides are equal](jensens-inequality.llms.md#thm-jensen-equality)
 - [Conditional expectation](conditional-expectation.llms.md): the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) given a value, the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function), and their properties
 - [Fubini–Tonelli for expectations](fubini-tonelli.llms.md): the Fubini–Tonelli theorem, the law of iterated expectations, and expectations of time-to-event variables
+- [Martingales](martingales.llms.md): the [definition](martingales.llms.md#def-martingale), its [constant mean](martingales.llms.md#thm-martingale-mean), and the [Doob martingale](martingales.llms.md#def-doob-martingale) of a variable
 - [Surprisal and entropy](entropy.llms.md): [surprisal](entropy.llms.md#def-surprisal) and [entropy](entropy.llms.md#def-entropy)
 - [Cross-entropy and Kullback-Leibler divergence](cross-entropy.llms.md): [cross-entropy](cross-entropy.llms.md#def-cross-entropy) and [KL divergence](cross-entropy.llms.md#def-kl-divergence)
 - [Divergences](divergences.llms.md): [Jensen-Shannon divergence](divergences.llms.md#def-js-divergence) and [total variation distance](divergences.llms.md#def-tv-distance)
