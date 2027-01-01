@@ -1,8 +1,8 @@
 :::{#exm-exponential}
 #### Probability of an event within one time unit
 
-Let $T$ be exponential with rate $\rate$.
-The probability that $T$ falls in $[0, 1]$ is:
+Let $T$ be [exponential](#def-exponential) with [rate](@mds:def-rate) $\rate$.
+The [probability](#def-probability) that $T$ falls in $[0, 1]$ is:
 
 $$
 \ba

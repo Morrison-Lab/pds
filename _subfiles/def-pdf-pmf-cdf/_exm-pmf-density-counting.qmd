@@ -22,7 +22,7 @@ $$
 \ea
 $$
 
-The first step is @prp-pmf-density-counting,
+The first equality is @prp-pmf-density-counting,
 and the third uses the PMF values in @exm-pmf.
 
 :::

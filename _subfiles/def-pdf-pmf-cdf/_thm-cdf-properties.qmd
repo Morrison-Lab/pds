@@ -1,10 +1,20 @@
 :::{#thm-cdf-properties}
 #### Properties of a CDF
 
-The [CDF](#def-cdf) $\cdf$ of any random variable $X$ is non-decreasing,
-and:
+<!-- check-literal-math-letters: ignore-file: X is a generic random variable, s and t are function arguments, and n indexes a sequence of events -->
 
-$$\lim_{t \to -\infty} \cdff{t} = 0, \qquad \lim_{t \to \infty} \cdff{t} = 1$$
+Let $X$ be a [random variable](#def-random-variable) with [CDF](#def-cdf) $\cdf$.
+Then $\cdf$ is non-decreasing, <!-- check-term-links: allow: mds defines the term for a sequence, not for a function -->
+$\cdff{t}$ approaches 0 as $t$ goes to $-\infty$,
+and $\cdff{t}$ approaches 1 as $t$ goes to $\infty$:
+
+$$
+\ba
+s < t &\implies \cdff{s} \le \cdff{t} \\
+\lim_{t \to -\infty} \cdff{t} &= 0 \\
+\lim_{t \to \infty} \cdff{t} &= 1
+\ea
+$$ {#eq-cdf-properties}
 
 :::
 

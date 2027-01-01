@@ -1,6 +1,6 @@
 ::: {.remark .notes}
 
-So the value of a density at a single point carries no probability by itself.
-These notes use the version that is continuous wherever possible.
+So the value of a [density](#def-pdf) at a single point carries no [probability](#def-probability) by itself.
+These notes use the version that is [continuous](@mds:def-continuous) wherever possible.
 
 :::

@@ -63,7 +63,7 @@ the value of $\vX$ is the [column vector](@lads:def-column-vector) with entries 
 @fig-random-vector-auto plots the value of $\vX$ for each of the `{r} model_count` models.
 The picked model sets both entries at once.
 The values fall along a band that curves downward:
-heavier models tend to go fewer miles on a gallon.
+heavier models usually go fewer miles on a gallon.
 
 ::: {#fig-random-vector-auto}
 

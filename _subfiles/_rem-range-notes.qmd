@@ -3,6 +3,6 @@
 The [range](#def-range) of $X$ is the [image](https://morrison-lab.github.io/mcs/chapters/functions.html#def-image) of $X$ as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) on $\samplespace$.
 For a general function, these notes say "image",
 because some sources use "range" for the codomain instead;
-for a random variable, "range" is the standard term.
+for a [random variable](#def-random-variable), "range" is the standard term.
 
 :::

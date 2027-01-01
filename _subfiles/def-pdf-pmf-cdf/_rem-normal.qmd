@@ -1,6 +1,7 @@
 ::: {.remark .notes}
 
-A density is not a probability: it can exceed 1,
+A [density](#def-pdf) is not a [probability](#def-probability):
+it can exceed 1,
 as the second density in @exm-normal does.
 
 :::

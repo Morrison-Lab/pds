@@ -1,7 +1,7 @@
 :::{#thm-continuous-no-density}
 #### Some continuous random variables have no density
 
-There exist continuous random variables
+There exist [continuous random variables](#def-continuous-rv)
 that have no [probability density function](#def-pdf).
 
 :::
