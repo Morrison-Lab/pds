@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 03:26:42 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 03:55:48 (PST)</p>
 </section><section id="sec-beta-function" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The beta function</h2>
 
@@ -527,7 +527,7 @@ B(\alpha+ 1, \beta) = \frac{\alpha}{\alpha+ \beta} \, B(\alpha, \beta)
 \tag{9}\]</span></span></p>
 <p>Take any <span class="math inline">\(c\)</span> and <span class="math inline">\(d\)</span> in <span class="math inline">\((0, 1)\)</span> with <span class="math inline">\(c &lt; d\)</span>. The derivative is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval" class="cross-site-xref">continuous on</a> <span class="math inline">\([c, d]\)</span>, so the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2" class="cross-site-xref">fundamental theorem of calculus</a> gives its <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> there:</p>
 <p><span id="eq-beta-function-step-inside"><span class="math display">\[
-\int_c^d \mathopen{}\left(\alpha\, x^{\alpha- 1} (1 - x)^{\beta} - \beta\, x^{\alpha} (1 - x)^{\beta- 1}\right)\mathclose{} dx
+\int_c^d \mathopen{}\left(\alpha\, x^{\alpha- 1} (1 - x)^{\beta} - \beta\, x^{\alpha} (1 - x)^{\beta- 1}\right)\mathclose{} \, dx
 = d^{\alpha} (1 - d)^{\beta} - c^{\alpha} (1 - c)^{\beta}
 \tag{10}\]</span></span></p>
 <p>Let <span class="math inline">\(c\)</span> fall to <span class="math inline">\(0\)</span>. Let <span class="math inline">\(d\)</span> rise to <span class="math inline">\(1\)</span>. Both products on the right side go to <span class="math inline">\(0\)</span>. On the left side, split the integral into its two parts. Neither <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand" class="cross-site-xref">integrand</a> is ever negative, so each part rises to its value over all of <span class="math inline">\((0, 1)\)</span>. These values are <span class="math inline">\(\alpha\, B(\alpha, \beta+ 1)\)</span> and <span class="math inline">\(\beta\, B(\alpha+ 1, \beta)\)</span>:</p>

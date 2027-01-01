@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 03:26:42 (PST)
+Last modified: 2027-01-01 03:55:48 (PST)
 
 # 1 Random variables and their realizations
 
@@ -452,11 +452,13 @@ Last modified: 2027-01-01 03:26:42 (PST)
 
 When a [random variable](#def-random-variable) $X$ takes values in a continuous space $\mathcal{R}(X) \subseteq \mathbb{R}$, its behavior is described by a **[probability density function](#def-pdf)** (PDF) $\mathbb{p}(x) : \mathcal{R}(X) \to \mathbb{R}_+$ satisfying:
 
-$$\int_{\mathcal{R}(X)} \mathbb{p}(x)\,\mathrm{d}x = 1$$
+$$\int_{\mathcal{R}(X)} \mathbb{p}(x)\,dx = 1
+\tag{14}$$
 
 [Probabilities](probability-basics.llms.md#def-probability) are assigned to [subsets](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $A \subseteq \mathcal{R}(X)$ by integrating the [density](#def-pdf) over that [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set):
 
-$$\Pr(X \in A) = \int_{A} \mathbb{p}(x)\,\mathrm{d}x$$
+$$\Pr(X \in A) = \int_{A} \mathbb{p}(x)\,dx
+\tag{15}$$
 
 > **NOTE:**
 >
@@ -465,13 +467,19 @@ $$\Pr(X \in A) = \int_{A} \mathbb{p}(x)\,\mathrm{d}x$$
 > For any [continuous random variable](#def-continuous-rv) $X$ and any one [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $a$, the [probability](probability-basics.llms.md#def-probability) that $X$ equals $a$ is zero:
 >
 > $$\Pr(X = a) = 0
-> \tag{14}$$
+> \tag{16}$$
 
 Why? As Brian Hutchinson notes [\[15\]](#ref-hutchinson2024data471), what is the probability that someone’s height is *exactly* $6.0000000000\dots$ feet? Zero. A single [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) has width zero, so the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over a single number is zero.
 
-Non-zero probabilities attach to [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) or regions of non-zero width:
+An [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of non-zero width can have a non-zero probability. That of an interval around 6 feet is positive if the density is positive near 6:
 
-$$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varepsilon} \mathbb{p}(x)\,\mathrm{d}x > 0 \qquad (\text{for } \varepsilon> 0)$$
+$$\begin{aligned}
+&{\Pr\mathopen{}\left(X \in \mathopen{}\left[6 - \varepsilon, 6 + \varepsilon\right]\mathclose{}\right)\mathclose{}} \\
+&= \int_{6-\varepsilon}^{6+\varepsilon} \mathbb{p}(x)\,dx
+&& \text{(probability from a density)} \\
+&> 0 && \text{(for } \varepsilon> 0 \text{)}
+\end{aligned}
+\tag{17}$$
 
 > **NOTE:**
 >
@@ -479,7 +487,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > Let $\mu$ be a [measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure) on the [range of a random variable](#def-range) $X$, written $\mathcal{R}(X)$. A **density with respect to a measure** $\mu$, or **Radon–Nikodym derivative**, of the [distribution](#def-distribution) of $X$ is a non-negative [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) $\mathbb{f}$ on $\mathcal{R}(X)$ whose [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) against $\mu$, not its [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral), over each [measurable set](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set) $A \subseteq \mathcal{R}(X)$ is the [probability](probability-basics.llms.md#def-probability) that $X$ falls in $A$ [\[16, pp. 213, 423\]](#ref-billingsley1995probability), [\[17\]](#ref-wikipedia_radon_nikodym_theorem):
 >
-> $$\Pr(X \in A) = \int_A \mathbb{f}(x)\,d\mu(x) \tag{15}$$
+> $$\Pr(X \in A) = \int_A \mathbb{f}(x)\,d\mu(x) \tag{18}$$
 
 > **NOTE:**
 >
@@ -496,7 +504,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= \Pr(X \in A)
 > && \text{(the six faces are equally likely)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{19}$$
 >
 > The first equality is the [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg). For example, $A = {\mathopen{}\left\{5, 6\right\}\mathclose{}}$ gives $\Pr(X \in A) = \tfrac{2}{6} = \tfrac{1}{3}$.
 
@@ -506,7 +514,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > If $X$ is a [discrete random variable](#def-discrete-rv) with [PMF](#def-pmf) $\mathbb{f}_X$, and $\mu$ is the [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on $\mathcal{R}(X)$, then $\mathbb{f}_X$ is a [density with respect to](#def-density-measure) $\mu$ of the [distribution](#def-distribution) of $X$. [For every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $A \subseteq \mathcal{R}(X)$:
 >
-> $$\Pr(X \in A) = \int_A \mathbb{f}_X(x)\,d\mu(x) \tag{17}$$
+> $$\Pr(X \in A) = \int_A \mathbb{f}_X(x)\,d\mu(x) \tag{20}$$
 
 > **NOTE:**
 >
@@ -521,7 +529,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= \int_A \mathbb{f}_X(x)\,d\mu(x)
 > && \text{(counting measure: a sum)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{21}$$
 >
 > The first equality is [countable additivity](https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity), and the last is the [integral with respect to counting measure](https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg).
 
@@ -542,7 +550,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= \tfrac{3}{4}
 > && \text{(add)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{22}$$
 >
 > The first equality is [Proposition 1](#prp-pmf-density-counting), and the third uses the PMF values in [Example 10](#exm-pmf).
 
@@ -550,7 +558,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > *Remark 3* (PMFs and PDFs differ in the reference measure).
 >
-> A [PDF](#def-pdf) plays the role of a [PMF](#def-pmf) with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) in place of [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure): [Definition 11](#def-pdf) integrates it with $dx$. [Definition 14](#def-density-measure) uses the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral), because the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative $\mathbb{f}$ over $A$ adds up the values of $\mathbb{f}$ on $A$, which is how a PMF gives $\Pr(X \in A)$. Against Lebesgue measure, the Lebesgue integral of a non-negative $\mathbb{f}$ over $[a, b]$ agrees with its Riemann integral whenever $\mathbb{f}$ has one ([mds](https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums)), so [Definition 11](#def-pdf) gives the same values with either one. If the [CDF](cumulative-distributions.llms.md#def-cdf) $\mathbb{F}$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity), then $\mathbb{F}'$ is a [Radon–Nikodym derivative](#def-density-measure) of its [distribution](#def-distribution) against Lebesgue measure [\[16, p. 423\]](#ref-billingsley1995probability). So a PMF and a PDF are both [densities with respect to a measure](#def-density-measure), for different reference measures. Because the two share that role, these notes let $\mathbb{f}_X$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) either one, and the [joint-distribution form of Fubini–Tonelli](fubini-tonelli.llms.md#cor-fubini-joint) holds for a PMF, a PDF, and a density-mass [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) alike.
+> A [PDF](#def-pdf) plays the role of a [PMF](#def-pmf) with [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) in place of [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure): [Definition 11](#def-pdf) [integrates](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) it with $dx$. [Definition 14](#def-density-measure) uses the [Lebesgue integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral), because the [Riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative $\mathbb{f}$ over $A$ adds up the values of $\mathbb{f}$ on $A$, which is how a PMF gives $\Pr(X \in A)$. Against Lebesgue measure, the Lebesgue integral of a non-negative $\mathbb{f}$ over $[a, b]$ agrees with its Riemann integral whenever $\mathbb{f}$ has one ([mds](https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums)), so [Definition 11](#def-pdf) gives the same values with either one. If the [CDF](cumulative-distributions.llms.md#def-cdf) $\mathbb{F}$ of a [random variable](#def-random-variable) is [absolutely continuous](https://en.wikipedia.org/wiki/Absolute_continuity), then $\mathbb{F}'$ is a [Radon–Nikodym derivative](#def-density-measure) of its [distribution](#def-distribution) against Lebesgue measure [\[16, p. 423\]](#ref-billingsley1995probability). So a PMF and a PDF are both [densities with respect to a measure](#def-density-measure), for different reference measures. Because the two share that role, these notes let $\mathbb{f}_X$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) either one, and the [joint-distribution form of Fubini–Tonelli](fubini-tonelli.llms.md#cor-fubini-joint) holds for a PMF, a PDF, and a density-mass [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) alike.
 
 > **NOTE:**
 >
@@ -558,7 +566,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > Let $\mathbb{f}$ be a [density](#def-pdf) of a [continuous random variable](#def-continuous-rv) $X$. Let $g$ be a non-negative [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that differs from $\mathbb{f}$ at only [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [inputs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument). Then $g$ is also a density of $X$:
 >
-> $${\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} = \int_a^b g(x)\,dx \quad \forall a \le b \tag{20}$$
+> $${\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} = \int_a^b g(x)\,dx \quad \forall a \le b \tag{23}$$
 
 > **NOTE:**
 >
@@ -573,7 +581,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &\quad = {\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}}
 > && \text{(} \mathbb{f}\text{ is a density of } X \text{)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{24}$$
 >
 > The second equality holds because a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that is 0 at all but finitely many inputs has [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) 0.
 >
@@ -595,7 +603,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &\text{for every } \mathbb{f}\ge 0 \text{, there are } a \le b \text{ with:}
 > && {\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} \ne \int_a^b \mathbb{f}(x)\,dx
 > \end{aligned}
-> \tag{22}$$
+> \tag{25}$$
 
 > **NOTE:**
 >
@@ -640,7 +648,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > If $X$ has the [Gaussian distribution](#def-normal) ${\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$, then the [density](#def-pdf) of $X$ [integrates](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) to $1$ over $\mathbb{R}$:
 >
 > $$\int_{-\infty}^{\infty} \frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{(x-\mu)^2}{2\sigma^2}}\,dx = 1
-> \tag{23}$$
+> \tag{26}$$
 
 > **NOTE:**
 >
@@ -652,7 +660,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &= \mu\\
 > {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} &= \sigma^2
 > \end{aligned}
-> \tag{24}$$
+> \tag{27}$$
 
 > **NOTE:**
 >
@@ -746,7 +754,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > **Definition 16 (Standard normal distribution)** The **standard normal distribution** is the [normal distribution](#def-normal) with mean parameter 0 and [variance](variance-covariance.llms.md#def-variance) parameter 1 [\[20\]](#ref-wiktionary_standard_normal_distribution). We [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) that a [random variable](#def-random-variable) $Z$ follows it by:
 >
 > $$Z \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}.
-> \tag{25}$$
+> \tag{28}$$
 
 > **NOTE:**
 >
@@ -764,7 +772,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > {\lambda}\text{e}^{-{\lambda}t}, & t \ge 0 \\
 > 0, & t < 0
 > \end{cases}
-> \tag{26}$$
+> \tag{29}$$
 
 > **NOTE:**
 >
@@ -781,7 +789,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= 1 - \text{e}^{-{\lambda}}
 > && \text{(evaluate at the bounds)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{30}$$
 >
 > With ${\lambda}= 0.5$, for example, ${\Pr\mathopen{}\left(T \in \mathopen{}\left[0, 1\right]\mathclose{}\right)\mathclose{}} = 1 - \text{e}^{-0.5} \approx 0.393$. [Figure 4](#fig-exm-exponential) shows that [density](#def-pdf), and the shaded area is this probability.
 >
@@ -833,14 +841,14 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > **Definition 18 (Kernel of a density)** A **kernel** of a [density](#def-pdf) $\mathbb{f}$ is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g \ge 0$ that equals the density up to a constant factor $c > 0$ that does not depend on $x$:
 >
 > $$\mathbb{f}(x) = c \, g(x) \quad \forall x
-> \tag{28}$$
+> \tag{31}$$
 
 > **NOTE:**
 >
 > **Example 19 (A kernel of a density that rises in a straight line)** Let $\mathbb{f}(x) = 2x$ for $x \in \mathopen{}\left[0, 1\right]\mathclose{}$, and $\mathbb{f}(x) = 0$ otherwise. The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\mathbb{f}$ is a [density](#def-pdf), because the triangle under it has area $\frac{1}{2} \cdot 1 \cdot 2 = 1$. Let $g(x) = x$ for $x \in \mathopen{}\left[0, 1\right]\mathclose{}$, and $g(x) = 0$ otherwise. Then $g$ is a [kernel](#def-kernel) of $\mathbb{f}$, with $c = 2$:
 >
 > $$\mathbb{f}(x) = 2 \, g(x) \quad \forall x
-> \tag{29}$$
+> \tag{32}$$
 >
 > [Figure 5](#fig-kernel-linear) shows both. The kernel has the shape of the density, but the area under it is $\frac{1}{2}$, not $1$.
 >
@@ -896,7 +904,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > Let $g$ be a [kernel of a density](#def-kernel) $\mathbb{f}$. The **normalizing constant** of $g$ is the constant $c > 0$ with:
 >
 > $$\mathbb{f}(x) = c \, g(x) \quad \forall x
-> \tag{30}$$
+> \tag{33}$$
 
 > **NOTE:**
 >
@@ -904,7 +912,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > If $g$ is a [kernel of a density](#def-kernel) $\mathbb{f}$, then its [normalizing constant](#def-normalizing-constant) $c$ is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $g$:
 >
-> $$c = \frac{1}{\int_{-\infty}^{\infty} g(x)\,dx} \tag{31}$$
+> $$c = \frac{1}{\int_{-\infty}^{\infty} g(x)\,dx} \tag{34}$$
 
 > **NOTE:**
 >
@@ -919,9 +927,9 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= c \int_{-\infty}^{\infty} g(x)\,dx
 > && \text{(constant factor out of the integral)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{35}$$
 >
-> Dividing by $\int_{-\infty}^{\infty} g(x)\,dx$ gives [Equation 31](#eq-normalizing-constant-formula).
+> Dividing by $\int_{-\infty}^{\infty} g(x)\,dx$ gives [Equation 34](#eq-normalizing-constant-formula).
 
 > **NOTE:**
 >
@@ -929,7 +937,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > Let $X$ be a [random variable](#def-random-variable) with [density](#def-pdf) or [mass function](#def-pmf) $\mathbb{f}$. The **modes** of $\mathbb{f}$ are the [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $\mathbb{f}$ over the [range](#def-range) of $X$:
 >
-> $${\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} \mathbb{f}(x) \tag{33}$$
+> $${\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} \mathbb{f}(x) \tag{36}$$
 >
 > A **mode** of $\mathbb{f}$ is an element of ${\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}}$.
 
@@ -949,7 +957,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 >
 > If $g$ is a [kernel](#def-kernel) of the [density function](#def-pdf) $\mathbb{f}$ of a [random variable](#def-random-variable) $X$, then the [modes](#def-mode) of $\mathbb{f}$ are the [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of the [argmax](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax) of $g$ over the [range](#def-range) of $X$:
 >
-> $${\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} g(x) \tag{34}$$
+> $${\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} g(x) \tag{37}$$
 
 > **NOTE:**
 >
@@ -964,7 +972,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= \arg \max_{x \in \mathcal{R}(X)} g(x)
 > && \text{(positive multiple)}
 > \end{aligned}
-> \tag{35}$$
+> \tag{38}$$
 >
 > The last equality is [the theorem that a positive multiple has the same argmax](https://morrison-lab.github.io/mds/algebra-basics.html#thm-argmax-positive-multiple).
 
@@ -985,7 +993,7 @@ $$\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varep
 > &= {\lambda}
 > && \text{(simplify)}
 > \end{aligned}
-> \tag{36}$$
+> \tag{39}$$
 >
 > The kernel is largest at time 0. The [density](#def-pdf) is a positive multiple of the kernel, so [the two share their modes](#thm-kernel-same-mode). The [mode](#def-mode) of $\mathbb{f}$ is therefore 0.
 >

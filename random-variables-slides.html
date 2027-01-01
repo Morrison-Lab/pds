@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 03:26:42 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 03:55:48 (PST)</p>
 </section><section id="defining-random-variables" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Random variables and their realizations</h2>
 <p><span id="sec-random-variables"></span></p>
@@ -806,27 +806,38 @@ Figure&nbsp;2: The uniform density on the interval from 0 to 10. The shaded area
 </div>
 </div>
 </section><section class="slide level2"><p>When a <a href="#/def-random-variable">random variable</a> <span class="math inline">\(X\)</span> takes values in a continuous space <span class="math inline">\(\mathcal{R}(X) \subseteq \mathbb{R}\)</span>, its behavior is described by a <strong><a href="#/def-pdf">probability density function</a></strong> (PDF) <span class="math inline">\(\mathbb{p}(x) : \mathcal{R}(X) \to \mathbb{R}_+\)</span> satisfying:</p>
-<p><span id="eqn-d34ddc01" class="equation-anchor-auto"><span class="math display">\[\int_{\mathcal{R}(X)} \mathbb{p}(x)\,\mathrm{d}x = 1\]</span></span></p>
+<p><span id="eq-density-total"><span class="math display">\[
+\int_{\mathcal{R}(X)} \mathbb{p}(x)\,dx = 1
+\tag{14}\]</span></span></p>
 <p><a href="probability-basics.html#def-probability">Probabilities</a> are assigned to <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset" class="cross-site-xref">subsets</a> <span class="math inline">\(A \subseteq \mathcal{R}(X)\)</span> by integrating the <a href="#/def-pdf">density</a> over that <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a>:</p>
-<p><span id="eqn-e981bb6a" class="equation-anchor-auto"><span class="math display">\[\Pr(X \in A) = \int_{A} \mathbb{p}(x)\,\mathrm{d}x\]</span></span></p>
+<p><span id="eq-density-set"><span class="math display">\[
+\Pr(X \in A) = \int_{A} \mathbb{p}(x)\,dx
+\tag{15}\]</span></span></p>
 </section><section class="slide level2"><div id="thm-zero-point-prob" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Points have zero probability in continuous distributions)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X is any continuous random variable, x is its value, A is a set of values, and a is a number -->
 <p>For any <a href="#/def-continuous-rv">continuous random variable</a> <span class="math inline">\(X\)</span> and any one <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(a\)</span>, the <a href="probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X\)</span> equals <span class="math inline">\(a\)</span> is zero:</p>
 <p><span id="eq-zero-point-prob"><span class="math display">\[
 \Pr(X = a) = 0
-\tag{14}\]</span></span></p>
+\tag{16}\]</span></span></p>
 </div>
 <p>Why? As Brian Hutchinson notes <span class="citation" data-cites="hutchinson2024data471"><a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>, what is the probability that someone’s height is <em>exactly</em> <span class="math inline">\(6.0000000000\dots\)</span> feet? Zero. A single <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> has width zero, so the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> over a single number is zero.</p>
-<p>Non-zero probabilities attach to <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">intervals</a> or regions of non-zero width:</p>
-<p><span id="eqn-329e4ca5" class="equation-anchor-auto"><span class="math display">\[\Pr(6 - \varepsilon\le X \le 6 + \varepsilon) = \int_{6-\varepsilon}^{6+\varepsilon} \mathbb{p}(x)\,\mathrm{d}x &gt; 0 \qquad (\text{for } \varepsilon&gt; 0)\]</span></span></p>
+<p>An <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> of non-zero width can have a non-zero probability. That of an interval around 6 feet is positive if the density is positive near 6:</p>
+<p><span id="eq-density-interval-positive"><span class="math display">\[
+\begin{aligned}
+&amp;{\Pr\mathopen{}\left(X \in \mathopen{}\left[6 - \varepsilon, 6 + \varepsilon\right]\mathclose{}\right)\mathclose{}} \\
+&amp;= \int_{6-\varepsilon}^{6+\varepsilon} \mathbb{p}(x)\,dx
+&amp;&amp; \text{(probability from a density)} \\
+&amp;&gt; 0 &amp;&amp; \text{(for } \varepsilon&gt; 0 \text{)}
+\end{aligned}
+\tag{17}\]</span></span></p>
 </section><section class="slide level2"><div id="def-density-measure" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 14 (Density with respect to a measure, Radon–Nikodym derivative)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X is a general random variable, x one of its values and A a set of values -->
 <!-- check-definition-expectation: allow -->
 <!-- The integral is the density's own defining property, Pr(X in A), not a probability-weighted average of another function, so no expectation fits. -->
 <p>Let <span class="math inline">\(\mu\)</span> be a <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure">measure</a> on the <a href="#/def-range">range of a random variable</a> <span class="math inline">\(X\)</span>, written <span class="math inline">\(\mathcal{R}(X)\)</span>. A <strong>density with respect to a measure</strong> <span class="math inline">\(\mu\)</span>, or <strong>Radon–Nikodym derivative</strong>, of the <a href="#/def-distribution">distribution</a> of <span class="math inline">\(X\)</span> is a non-negative <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function" class="cross-site-xref">measurable function</a> <span class="math inline">\(\mathbb{f}\)</span> on <span class="math inline">\(\mathcal{R}(X)\)</span> whose <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">Lebesgue integral</a> against <span class="math inline">\(\mu\)</span>, not its <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">Riemann integral</a>, over each <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measurable-set">measurable set</a> <span class="math inline">\(A \subseteq \mathcal{R}(X)\)</span> is the <a href="./probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X\)</span> falls in <span class="math inline">\(A\)</span> <span class="citation" data-cites="billingsley1995probability wikipedia_radon_nikodym_theorem"><a href="#/references" role="doc-biblioref" onclick="">[16, pp. 213, 423]</a>, <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>:</p>
-<p><span id="eq-def-density-measure"><span class="math display">\[\Pr(X \in A) = \int_A \mathbb{f}(x)\,d\mu(x) \tag{15}\]</span></span></p>
+<p><span id="eq-def-density-measure"><span class="math display">\[\Pr(X \in A) = \int_A \mathbb{f}(x)\,d\mu(x) \tag{18}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-density-measure" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (A fair die roll and counting measure)</strong></span> &nbsp;</p>
@@ -843,14 +854,14 @@ Figure&nbsp;2: The uniform density on the interval from 0 to 10. The shaded area
 &amp;= \Pr(X \in A)
 &amp;&amp; \text{(the six faces are equally likely)}
 \end{aligned}
-\tag{16}\]</span></span></p>
+\tag{19}\]</span></span></p>
 <p>The first equality is the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg" class="cross-site-xref">integral with respect to counting measure</a>. For example, <span class="math inline">\(A = {\mathopen{}\left\{5, 6\right\}\mathclose{}}\)</span> gives <span class="math inline">\(\Pr(X \in A) = \tfrac{2}{6} = \tfrac{1}{3}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="prp-pmf-density-counting" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 1 (A PMF is a density with respect to counting measure)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X is a general random variable, x one of its values and A a set of values -->
 <p>If <span class="math inline">\(X\)</span> is a <a href="#/def-discrete-rv">discrete random variable</a> with <a href="#/def-pmf">PMF</a> <span class="math inline">\(\mathbb{f}_X\)</span>, and <span class="math inline">\(\mu\)</span> is the <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure" class="cross-site-xref">counting measure</a> on <span class="math inline">\(\mathcal{R}(X)\)</span>, then <span class="math inline">\(\mathbb{f}_X\)</span> is a <a href="#/def-density-measure">density with respect to</a> <span class="math inline">\(\mu\)</span> of the <a href="#/def-distribution">distribution</a> of <span class="math inline">\(X\)</span>. <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">For every</a> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset" class="cross-site-xref">subset</a> <span class="math inline">\(A \subseteq \mathcal{R}(X)\)</span>:</p>
-<p><span id="eq-pmf-density-counting"><span class="math display">\[\Pr(X \in A) = \int_A \mathbb{f}_X(x)\,d\mu(x) \tag{17}\]</span></span></p>
+<p><span id="eq-pmf-density-counting"><span class="math display">\[\Pr(X \in A) = \int_A \mathbb{f}_X(x)\,d\mu(x) \tag{20}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure" class="cross-site-xref">counting measure</a> is defined on every <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset" class="cross-site-xref">subset</a> of <span class="math inline">\(\mathcal{R}(X)\)</span>, so every <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> on <span class="math inline">\(\mathcal{R}(X)\)</span> is <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function" class="cross-site-xref">measurable</a>. Each value of <span class="math inline">\(\mathbb{f}_X\)</span> is a <a href="probability-basics.html#def-probability">probability</a>, so <span class="math inline">\(\mathbb{f}_X\)</span> is non-negative. The <a href="#/def-range">range</a> <span class="math inline">\(\mathcal{R}(X)\)</span> is <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set">countable</a>, because <span class="math inline">\(X\)</span> is <a href="#/def-discrete-rv">discrete</a>, so each <span class="math inline">\(A \subseteq \mathcal{R}(X)\)</span> is countable too, and the <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{X \in A\right\}\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> of the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets" class="cross-site-xref">disjoint</a> events <span class="math inline">\({\mathopen{}\left\{X = x\right\}\mathclose{}}\)</span> for <span class="math inline">\(x \in A\)</span>:</p>
@@ -864,7 +875,7 @@ Figure&nbsp;2: The uniform density on the interval from 0 to 10. The shaded area
 &amp;= \int_A \mathbb{f}_X(x)\,d\mu(x)
 &amp;&amp; \text{(counting measure: a sum)}
 \end{aligned}
-\tag{18}\]</span></span></p>
+\tag{21}\]</span></span></p>
 <p>The first equality is <a href="https://morrison-lab.github.io/mds/measures-additivity.html#def-countable-additivity" class="cross-site-xref">countable additivity</a>, and the last is the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#exm-integral-nonneg">integral with respect to counting measure</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-pmf-density-counting" class="theorem example">
@@ -884,19 +895,19 @@ Figure&nbsp;2: The uniform density on the interval from 0 to 10. The shaded area
 &amp;= \tfrac{3}{4}
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{19}\]</span></span></p>
+\tag{22}\]</span></span></p>
 <p>The first equality is <a href="#/prp-pmf-density-counting" class="quarto-xref">Proposition&nbsp;1</a>, and the third uses the PMF values in <a href="#/exm-pmf" class="quarto-xref">Example&nbsp;10</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-pmf-pdf-reference-measures" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (PMFs and PDFs differ in the reference measure). </span></p>
 <!-- check-literal-math-letters: ignore-file: X is a general random variable, A a set of values, and a and b the ends of an interval -->
-<p>A <a href="#/def-pdf">PDF</a> plays the role of a <a href="#/def-pmf">PMF</a> with <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a> in place of <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a>: <a href="#/def-pdf" class="quarto-xref">Definition&nbsp;11</a> integrates it with <span class="math inline">\(dx\)</span>. <a href="#/def-density-measure" class="quarto-xref">Definition&nbsp;14</a> uses the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">Lebesgue integral</a>, because the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">Riemann integral</a> has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative <span class="math inline">\(\mathbb{f}\)</span> over <span class="math inline">\(A\)</span> adds up the values of <span class="math inline">\(\mathbb{f}\)</span> on <span class="math inline">\(A\)</span>, which is how a PMF gives <span class="math inline">\(\Pr(X \in A)\)</span>. Against Lebesgue measure, the Lebesgue integral of a non-negative <span class="math inline">\(\mathbb{f}\)</span> over <span class="math inline">\([a, b]\)</span> agrees with its Riemann integral whenever <span class="math inline">\(\mathbb{f}\)</span> has one (<a href="https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums">mds</a>), so <a href="#/def-pdf" class="quarto-xref">Definition&nbsp;11</a> gives the same values with either one. If the <a href="./cumulative-distributions.html#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}\)</span> of a <a href="#/def-random-variable">random variable</a> is <a href="https://en.wikipedia.org/wiki/Absolute_continuity">absolutely continuous</a>, <!-- check-forward-crossrefs: allow: a side remark that points to the next page --> then <span class="math inline">\(\mathbb{F}'\)</span> is a <a href="#/def-density-measure">Radon–Nikodym derivative</a> of its <a href="#/def-distribution">distribution</a> against Lebesgue measure <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[16, p. 423]</a></span>. So a PMF and a PDF are both <a href="#/def-density-measure">densities with respect to a measure</a>, for different reference measures. Because the two share that role, these notes let <span class="math inline">\(\mathbb{f}_X\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> either one, and the <a href="./fubini-tonelli.html#cor-fubini-joint">joint-distribution form of Fubini–Tonelli</a> <!-- check-forward-crossrefs: allow: a further-reading pointer to a later page --> holds for a PMF, a PDF, and a density-mass <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> alike.</p>
+<p>A <a href="#/def-pdf">PDF</a> plays the role of a <a href="#/def-pmf">PMF</a> with <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a> in place of <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure">counting measure</a>: <a href="#/def-pdf" class="quarto-xref">Definition&nbsp;11</a> <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integrates</a> it with <span class="math inline">\(dx\)</span>. <a href="#/def-density-measure" class="quarto-xref">Definition&nbsp;14</a> uses the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">Lebesgue integral</a>, because the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">Riemann integral</a> has no version against counting measure. Against counting measure, the Lebesgue integral of a non-negative <span class="math inline">\(\mathbb{f}\)</span> over <span class="math inline">\(A\)</span> adds up the values of <span class="math inline">\(\mathbb{f}\)</span> on <span class="math inline">\(A\)</span>, which is how a PMF gives <span class="math inline">\(\Pr(X \in A)\)</span>. Against Lebesgue measure, the Lebesgue integral of a non-negative <span class="math inline">\(\mathbb{f}\)</span> over <span class="math inline">\([a, b]\)</span> agrees with its Riemann integral whenever <span class="math inline">\(\mathbb{f}\)</span> has one (<a href="https://morrison-lab.github.io/mds/measures-integrals.html#rem-integral-nonneg-lower-sums">mds</a>), so <a href="#/def-pdf" class="quarto-xref">Definition&nbsp;11</a> gives the same values with either one. If the <a href="./cumulative-distributions.html#def-cdf">CDF</a> <span class="math inline">\(\mathbb{F}\)</span> of a <a href="#/def-random-variable">random variable</a> is <a href="https://en.wikipedia.org/wiki/Absolute_continuity">absolutely continuous</a>, <!-- check-forward-crossrefs: allow: a side remark that points to the next page --> then <span class="math inline">\(\mathbb{F}'\)</span> is a <a href="#/def-density-measure">Radon–Nikodym derivative</a> of its <a href="#/def-distribution">distribution</a> against Lebesgue measure <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[16, p. 423]</a></span>. So a PMF and a PDF are both <a href="#/def-density-measure">densities with respect to a measure</a>, for different reference measures. Because the two share that role, these notes let <span class="math inline">\(\mathbb{f}_X\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> either one, and the <a href="./fubini-tonelli.html#cor-fubini-joint">joint-distribution form of Fubini–Tonelli</a> <!-- check-forward-crossrefs: allow: a further-reading pointer to a later page --> holds for a PMF, a PDF, and a density-mass <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> alike.</p>
 </div>
 </section><section class="slide level2"><div id="thm-density-not-unique" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (A density is not unique)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X is any continuous random variable, g is a second density, x is a value, and a and b are the ends of an interval -->
 <p>Let <span class="math inline">\(\mathbb{f}\)</span> be a <a href="#/def-pdf">density</a> of a <a href="#/def-continuous-rv">continuous random variable</a> <span class="math inline">\(X\)</span>. Let <span class="math inline">\(g\)</span> be a non-negative <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> that differs from <span class="math inline">\(\mathbb{f}\)</span> at only <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">inputs</a>. Then <span class="math inline">\(g\)</span> is also a density of <span class="math inline">\(X\)</span>:</p>
-<p><span id="eq-density-not-unique"><span class="math display">\[{\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} = \int_a^b g(x)\,dx \quad \forall a \le b \tag{20}\]</span></span></p>
+<p><span id="eq-density-not-unique"><span class="math display">\[{\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} = \int_a^b g(x)\,dx \quad \forall a \le b \tag{23}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> <span class="math inline">\(g - \mathbb{f}\)</span> is <span class="math inline">\(0\)</span> at all but <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">finitely many</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">inputs</a>. So for <span class="math inline">\(a \le b\)</span>:</p>
@@ -910,7 +921,7 @@ Figure&nbsp;2: The uniform density on the interval from 0 to 10. The shaded area
 &amp;\quad = {\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}}
 &amp;&amp; \text{(} \mathbb{f}\text{ is a density of } X \text{)}
 \end{aligned}
-\tag{21}\]</span></span></p>
+\tag{24}\]</span></span></p>
 <p>The second equality holds because a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> that is 0 at all but finitely many inputs has <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> 0.</p>
 <p>Together with <span class="math inline">\(g \ge 0\)</span>, this is <a href="#/def-pdf" class="quarto-xref">Definition&nbsp;11</a> for <span class="math inline">\(g\)</span>.</p>
 </div>
@@ -936,7 +947,7 @@ Figure&nbsp;2: The uniform density on the interval from 0 to 10. The shaded area
 &amp;\text{for every } \mathbb{f}\ge 0 \text{, there are } a \le b \text{ with:}
 &amp;&amp; {\Pr\mathopen{}\left(X \in \mathopen{}\left[a, b\right]\mathclose{}\right)\mathclose{}} \ne \int_a^b \mathbb{f}(x)\,dx
 \end{aligned}
-\tag{22}\]</span></span></p>
+\tag{25}\]</span></span></p>
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>The <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof" class="cross-site-xref">proof</a> needs <a href="https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-measure" class="cross-site-xref">measure</a> theory beyond these notes. The standard example is the <a href="https://en.wikipedia.org/wiki/Cantor_distribution">Cantor distribution</a>, which puts no <a href="probability-basics.html#def-probability">probability</a> on any single point, but puts all of its probability on a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> of total length 0, so any candidate <a href="#/def-pdf">density</a> would integrate to 0 over a set of probability 1.</p>
 <p>Every <a href="#/def-continuous-rv">continuous random variable</a> in these notes also has a <a href="#/def-pdf">probability density function</a>. Continuous random variables without a density do not arise in applications.</p>
@@ -991,7 +1002,7 @@ Figure&nbsp;2: The uniform density on the interval from 0 to 10. The shaded area
 <p>If <span class="math inline">\(X\)</span> has the <a href="#/def-normal">Gaussian distribution</a> <span class="math inline">\({\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>, then the <a href="#/def-pdf">density</a> of <span class="math inline">\(X\)</span> <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integrates</a> to <span class="math inline">\(1\)</span> over <span class="math inline">\(\mathbb{R}\)</span>:</p>
 <p><span id="eq-normal-density-integral"><span class="math display">\[
 \int_{-\infty}^{\infty} \frac{1}{\sigma\sqrt{2\pi}} \text{e}^{-\frac{(x-\mu)^2}{2\sigma^2}}\,dx = 1
-\tag{23}\]</span></span></p>
+\tag{26}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-normal-moments" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (The mean and variance of the normal distribution)</strong></span> &nbsp;</p>
@@ -1002,7 +1013,7 @@ Figure&nbsp;2: The uniform density on the interval from 0 to 10. The shaded area
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} &amp;= \mu\\
 {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} &amp;= \sigma^2
 \end{aligned}
-\tag{24}\]</span></span></p>
+\tag{27}\]</span></span></p>
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>The <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof" class="cross-site-xref">proofs</a> of these two <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem" class="cross-site-xref">theorems</a> evaluate three <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integrals</a> by calculus: the total of the <a href="#/def-pdf">density</a>, the mean integral and the variance integral. The total is the Gaussian integral. This page omits the proofs <span class="citation" data-cites="CaseBerg01"><a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>. These facts are where the parameters’ names come from.</p>
 <style type="text/css">
@@ -1098,7 +1109,7 @@ Figure&nbsp;3: Gaussian densities, with each peak marked
 <p><span class="theorem-title"><strong>Definition 16 (Standard normal distribution)</strong></span> The <strong>standard normal distribution</strong> is the <a href="#/def-normal">normal distribution</a> with mean parameter 0 and <a href="./variance-covariance.html#def-variance">variance</a> parameter 1 <!-- check-forward-crossrefs: allow: names the second parameter of the normal density, already defined on this page --> <span class="citation" data-cites="wiktionary_standard_normal_distribution"><a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>. We <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> that a <a href="#/def-random-variable">random variable</a> <span class="math inline">\(Z\)</span> follows it by:</p>
 <p><span id="eq-def-std-normal"><span class="math display">\[
 Z \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}.
-\tag{25}\]</span></span></p>
+\tag{28}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-std-normal" class="theorem example">
 <p><span class="theorem-title"><strong>Example 17 (Half of a standard normal lies below 0)</strong></span> &nbsp;</p>
@@ -1115,7 +1126,7 @@ Z \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}.
 {\lambda}\text{e}^{-{\lambda}t}, &amp; t \ge 0 \\
 0, &amp; t &lt; 0
 \end{cases}
-\tag{26}\]</span></span></p>
+\tag{29}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-exponential" class="theorem example">
 <p><span class="theorem-title"><strong>Example 18 (Probability of an event within one time unit)</strong></span> &nbsp;</p>
@@ -1131,7 +1142,7 @@ Z \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}.
 &amp;= 1 - \text{e}^{-{\lambda}}
 &amp;&amp; \text{(evaluate at the bounds)}
 \end{aligned}
-\tag{27}\]</span></span></p>
+\tag{30}\]</span></span></p>
 <p>With <span class="math inline">\({\lambda}= 0.5\)</span>, for example, <span class="math inline">\({\Pr\mathopen{}\left(T \in \mathopen{}\left[0, 1\right]\mathclose{}\right)\mathclose{}} = 1 - \text{e}^{-0.5} \approx 0.393\)</span>. <a href="#/fig-exm-exponential" class="quarto-xref">Figure&nbsp;4</a> shows that <a href="#/def-pdf">density</a>, and the shaded area is this probability.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>exponential_density <span class="ot">&lt;-</span></span>
@@ -1182,13 +1193,13 @@ Figure&nbsp;4: The exponential density with rate 0.5. The shaded area is the pro
 <p><span class="theorem-title"><strong>Definition 18 (Kernel of a density)</strong></span> A <strong>kernel</strong> of a <a href="#/def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(g \ge 0\)</span> that equals the density up to a constant factor <span class="math inline">\(c &gt; 0\)</span> that does not depend on <span class="math inline">\(x\)</span>:</p>
 <p><span id="eq-def-kernel"><span class="math display">\[
 \mathbb{f}(x) = c \, g(x) \quad \forall x
-\tag{28}\]</span></span></p>
+\tag{31}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: g is the kernel of a density, c a constant and x a real number --><div id="exm-kernel-linear" class="theorem example">
 <p><span class="theorem-title"><strong>Example 19 (A kernel of a density that rises in a straight line)</strong></span> Let <span class="math inline">\(\mathbb{f}(x) = 2x\)</span> for <span class="math inline">\(x \in \mathopen{}\left[0, 1\right]\mathclose{}\)</span>, and <span class="math inline">\(\mathbb{f}(x) = 0\)</span> otherwise. The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(\mathbb{f}\)</span> is a <a href="#/def-pdf">density</a>, because the triangle under it has area <span class="math inline">\(\frac{1}{2} \cdot 1 \cdot 2 = 1\)</span>. Let <span class="math inline">\(g(x) = x\)</span> for <span class="math inline">\(x \in \mathopen{}\left[0, 1\right]\mathclose{}\)</span>, and <span class="math inline">\(g(x) = 0\)</span> otherwise. Then <span class="math inline">\(g\)</span> is a <a href="#/def-kernel">kernel</a> of <span class="math inline">\(\mathbb{f}\)</span>, with <span class="math inline">\(c = 2\)</span>:</p>
 <p><span id="eq-exm-kernel-linear"><span class="math display">\[
 \mathbb{f}(x) = 2 \, g(x) \quad \forall x
-\tag{29}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p><a href="#/fig-kernel-linear" class="quarto-xref">Figure&nbsp;5</a> shows both. The kernel has the shape of the density, but the area under it is <span class="math inline">\(\frac{1}{2}\)</span>, not <span class="math inline">\(1\)</span>.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>curves <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
 <span id="cb6-2"><a aria-label="2"></a>  <span class="sc">~</span><span class="st">`</span><span class="at">Function</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Value of x</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Height of the function</span><span class="st">`</span>,</span>
@@ -1247,13 +1258,13 @@ Figure&nbsp;5: The <a href="#/def-pdf">density</a> <span class="math inline">\(\
 <p>Let <span class="math inline">\(g\)</span> be a <a href="#/def-kernel">kernel of a density</a> <span class="math inline">\(\mathbb{f}\)</span>. The <strong>normalizing constant</strong> of <span class="math inline">\(g\)</span> is the constant <span class="math inline">\(c &gt; 0\)</span> with:</p>
 <p><span id="eq-def-normalizing-constant"><span class="math display">\[
 \mathbb{f}(x) = c \, g(x) \quad \forall x
-\tag{30}\]</span></span></p>
+\tag{33}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-normalizing-constant-formula" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (The normalizing constant makes the density integrate to 1)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: g is the kernel of a density, c its normalizing constant and x a real number -->
 <p>If <span class="math inline">\(g\)</span> is a <a href="#/def-kernel">kernel of a density</a> <span class="math inline">\(\mathbb{f}\)</span>, then its <a href="#/def-normalizing-constant">normalizing constant</a> <span class="math inline">\(c\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal" class="cross-site-xref">reciprocal</a> of the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> of <span class="math inline">\(g\)</span>:</p>
-<p><span id="eq-normalizing-constant-formula"><span class="math display">\[c = \frac{1}{\int_{-\infty}^{\infty} g(x)\,dx} \tag{31}\]</span></span></p>
+<p><span id="eq-normalizing-constant-formula"><span class="math display">\[c = \frac{1}{\int_{-\infty}^{\infty} g(x)\,dx} \tag{34}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>A <a href="#/def-pdf">density</a> integrates to 1 over the whole line. So:</p>
@@ -1267,14 +1278,14 @@ Figure&nbsp;5: The <a href="#/def-pdf">density</a> <span class="math inline">\(\
 &amp;= c \int_{-\infty}^{\infty} g(x)\,dx
 &amp;&amp; \text{(constant factor out of the integral)}
 \end{aligned}
-\tag{32}\]</span></span></p>
-<p>Dividing by <span class="math inline">\(\int_{-\infty}^{\infty} g(x)\,dx\)</span> gives <a href="#/eq-normalizing-constant-formula" class="quarto-xref">Equation&nbsp;31</a>.</p>
+\tag{35}\]</span></span></p>
+<p>Dividing by <span class="math inline">\(\int_{-\infty}^{\infty} g(x)\,dx\)</span> gives <a href="#/eq-normalizing-constant-formula" class="quarto-xref">Equation&nbsp;34</a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-mode" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 20 (Mode of a density or mass function)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X is a general random variable and x one of its values -->
 <p>Let <span class="math inline">\(X\)</span> be a <a href="#/def-random-variable">random variable</a> with <a href="#/def-pdf">density</a> or <a href="#/def-pmf">mass function</a> <span class="math inline">\(\mathbb{f}\)</span>. The <strong>modes</strong> of <span class="math inline">\(\mathbb{f}\)</span> are the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-element" class="cross-site-xref">elements</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax" class="cross-site-xref">argmax</a> of <span class="math inline">\(\mathbb{f}\)</span> over the <a href="#/def-range">range</a> of <span class="math inline">\(X\)</span>:</p>
-<p><span id="eq-def-mode"><span class="math display">\[{\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} \mathbb{f}(x) \tag{33}\]</span></span></p>
+<p><span id="eq-def-mode"><span class="math display">\[{\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} \mathbb{f}(x) \tag{36}\]</span></span></p>
 <p>A <strong>mode</strong> of <span class="math inline">\(\mathbb{f}\)</span> is an element of <span class="math inline">\({\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-mode-density" class="proof remark">
@@ -1288,7 +1299,7 @@ Figure&nbsp;5: The <a href="#/def-pdf">density</a> <span class="math inline">\(\
 <p><span class="theorem-title"><strong>Theorem 8 (A density and its kernel have the same modes)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X is a general random variable, x one of its values, g the kernel of its density and c a constant -->
 <p>If <span class="math inline">\(g\)</span> is a <a href="#/def-kernel">kernel</a> of the <a href="#/def-pdf">density function</a> <span class="math inline">\(\mathbb{f}\)</span> of a <a href="#/def-random-variable">random variable</a> <span class="math inline">\(X\)</span>, then the <a href="#/def-mode">modes</a> of <span class="math inline">\(\mathbb{f}\)</span> are the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-element" class="cross-site-xref">elements</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-argmax" class="cross-site-xref">argmax</a> of <span class="math inline">\(g\)</span> over the <a href="#/def-range">range</a> of <span class="math inline">\(X\)</span>:</p>
-<p><span id="eq-kernel-same-mode"><span class="math display">\[{\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} g(x) \tag{34}\]</span></span></p>
+<p><span id="eq-kernel-same-mode"><span class="math display">\[{\operatorname{mode}\mathopen{}\left(\mathbb{f}\right)\mathclose{}} = \arg \max_{x \in \mathcal{R}(X)} g(x) \tag{37}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Because <span class="math inline">\(g\)</span> is a <a href="#/def-kernel">kernel</a> of <span class="math inline">\(\mathbb{f}\)</span>, <span class="math inline">\(\mathbb{f}\)</span> is a positive multiple <span class="math inline">\(c\, g\)</span> of <span class="math inline">\(g\)</span>. So:</p>
@@ -1302,7 +1313,7 @@ Figure&nbsp;5: The <a href="#/def-pdf">density</a> <span class="math inline">\(\
 &amp;= \arg \max_{x \in \mathcal{R}(X)} g(x)
 &amp;&amp; \text{(positive multiple)}
 \end{aligned}
-\tag{35}\]</span></span></p>
+\tag{38}\]</span></span></p>
 <p>The last equality is <a href="https://morrison-lab.github.io/mds/algebra-basics.html#thm-argmax-positive-multiple" class="cross-site-xref">the theorem that a positive multiple has the same argmax</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-kernel-exponential" class="theorem example">
@@ -1321,7 +1332,7 @@ c
 &amp;= {\lambda}
 &amp;&amp; \text{(simplify)}
 \end{aligned}
-\tag{36}\]</span></span></p>
+\tag{39}\]</span></span></p>
 <p>The kernel is largest at time 0. The <a href="#/def-pdf">density</a> is a positive multiple of the kernel, so <a href="#/thm-kernel-same-mode">the two share their modes</a>. The <a href="#/def-mode">mode</a> of <span class="math inline">\(\mathbb{f}\)</span> is therefore 0.</p>
 <p><a href="#/fig-kernel-exponential" class="quarto-xref">Figure&nbsp;6</a> shows both for <span class="math inline">\({\lambda}= 2\)</span>.</p>
 <div class="cell">
