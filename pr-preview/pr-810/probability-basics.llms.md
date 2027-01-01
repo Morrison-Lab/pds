@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 16:31:33 (PST)
+Last modified: 2026-12-31 16:53:24 (PST)
 
 # 1 Defining probabilities
 
@@ -62,7 +62,7 @@ Last modified: 2026-12-31 16:31:33 (PST)
 
 > **NOTE:**
 >
-> *Remark*. The possible [outcomes](#def-experiment-outcome) are collected in the [sample space](#def-sample-space). Physical [procedures](#def-procedure), such as rolling a die, and sampling procedures, such as picking a unit from a population without looking, are both [random experiments](#def-random-experiment).
+> *Remark*. The possible [outcomes](#def-experiment-outcome) are collected in the [sample space](#def-sample-space). Physical [procedures](#def-procedure), such as rolling a die, and sampling procedures, such as picking a unit from a data set without looking, are both [random experiments](#def-random-experiment).
 
 > **NOTE:**
 >
@@ -188,7 +188,9 @@ Last modified: 2026-12-31 16:31:33 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (Low and high rolls)** In [Example 8](#exm-sample-space), the [events](#def-event) “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, and “the roll is at least 5”, ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$, are [mutually exclusive](#def-mutually-exclusive): no roll is in both. The events “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, are not mutually exclusive: a roll of 2 is in both.
+> **Example 14 (Low and high rolls)**
+>
+> In [Example 8](#exm-sample-space), the [events](#def-event) “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, and “the roll is at least 5”, ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$, are [mutually exclusive](#def-mutually-exclusive): no roll is in both. The events “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and “the roll is at most 2”, ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$, are not mutually exclusive: a roll of 2 is in both.
 
 > **NOTE:**
 >
@@ -211,7 +213,9 @@ Last modified: 2026-12-31 16:31:33 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (Partitioning the die roll)** In [Example 8](#exm-sample-space), the [events](#def-event) “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and “the roll is [odd](https://morrison-lab.github.io/mcs/chapters/sets.html#def-odd)”, ${\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, are [mutually exclusive](#def-mutually-exclusive), and their [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is $\Omega$, so they [partition](#def-partition) the [sample space](#def-sample-space). So do the six single-outcome events ${\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{2\right\}\mathclose{}}, \ldots, {\mathopen{}\left\{6\right\}\mathclose{}}$. The events ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ from [Example 14](#exm-mutually-exclusive) do not partition $\Omega$: their union leaves out 3 and 4.
+> **Example 15 (Partitioning the die roll)**
+>
+> In [Example 8](#exm-sample-space), the [events](#def-event) “the roll is even”, ${\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}$, and “the roll is [odd](https://morrison-lab.github.io/mcs/chapters/sets.html#def-odd)”, ${\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}$, are [mutually exclusive](#def-mutually-exclusive), and their [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is $\Omega$, so they [partition](#def-partition) the [sample space](#def-sample-space). So do the six single-outcome events ${\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{2\right\}\mathclose{}}, \ldots, {\mathopen{}\left\{6\right\}\mathclose{}}$. The events ${\mathopen{}\left\{1, 2\right\}\mathclose{}}$ and ${\mathopen{}\left\{5, 6\right\}\mathclose{}}$ from [Example 14](#exm-mutually-exclusive) do not partition $\Omega$: their union leaves out 3 and 4.
 
 > **NOTE:**
 >
