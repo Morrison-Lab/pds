@@ -3,7 +3,7 @@
 <!-- check-literal-math-letters: ignore-file: X is any random variable with a mixture density, x is its value, w_c are the weights, c numbers the components, and K counts them -->
 
 Let $X$ have the [mixture density](#def-mixture) ${\p_{\text{mix}}}$,
-and let each [component](#def-mixture-component) ${\p_c}$ have a defined mean $\mean_c = \int_{-\infty}^{\infty} x \, {\p_c}(x)\,dx$.
+and let each [component](#def-mixture-component) ${\p_c}$ have a defined mean $\mean_c = \int_{-\infty}^{\infty} x \, {\p_c}(x)\,\diffl x$.
 Then the [mean](#def-expectation) of $X$ is the [weighted sum](@lads:def-weighted-sum) of the [means](#def-expectation) $\mean_c$ of the components,
 where $w_c$ is the weight of component $c$ in the mixture density:
 
@@ -16,18 +16,18 @@ $$ {#eq-mixture-mean}
 ::: proof
 
 The [integral](@mds:def-integral) defining $\E{X}$ [converges absolutely](@mds:def-absolutely-integrable),
-because $\int_{-\infty}^\infty \abs{x} \, {\p_{\text{mix}}}(x)\,dx = \sumto{c}{K} w_c \int_{-\infty}^\infty \abs{x} \, {\p_c}(x)\,dx$,
+because $\int_{-\infty}^\infty \abs{x} \, {\p_{\text{mix}}}(x)\,\diffl x = \sumto{c}{K} w_c \int_{-\infty}^\infty \abs{x} \, {\p_c}(x)\,\diffl x$,
 a [sum](@mds:def-summation) of [finitely many](@mcs:def-finite-set) [real numbers](@mcs:def-real-numbers).
 Then:
 
 $$
 \ba
 \E{X}
-&= \int_{-\infty}^{\infty} x \, {\p_{\text{mix}}}(x)\,dx
+&= \int_{-\infty}^{\infty} x \, {\p_{\text{mix}}}(x)\,\diffl x
 && \text{(expectation from a density)} \\
-&= \int_{-\infty}^{\infty} x \sumto{c}{K} w_c \, {\p_c}(x)\,dx
+&= \int_{-\infty}^{\infty} x \sumto{c}{K} w_c \, {\p_c}(x)\,\diffl x
 && \text{(definition of a mixture)} \\
-&= \sumto{c}{K} w_c \int_{-\infty}^{\infty} x \, {\p_c}(x)\,dx
+&= \sumto{c}{K} w_c \int_{-\infty}^{\infty} x \, {\p_c}(x)\,\diffl x
 && \text{(integral of a finite sum)} \\
 &= \sumto{c}{K} w_c \, \mean_c
 && \text{(definition of } \mean_c \text{)}

@@ -48,11 +48,11 @@ with boundary terms equal to $0$:
 $$
 \ba
 \E{U^2}
-&= 2 \int_0^\infty u^2 \frac{1}{2b} \ef{-u/b} \, du
+&= 2 \int_0^\infty u^2 \frac{1}{2b} \ef{-u/b} \, \diffl u
 && \text{(even integrand)} \\
-&= \frac{1}{b} \int_0^\infty u^2 \ef{-u/b} \, du
+&= \frac{1}{b} \int_0^\infty u^2 \ef{-u/b} \, \diffl u
 && \text{(multiplying the constants)} \\
-&= \frac{1}{b} \paren{2b \int_0^\infty u \ef{-u/b} \, du}
+&= \frac{1}{b} \paren{2b \int_0^\infty u \ef{-u/b} \, \diffl u}
 && \text{(integrate by parts)} \\
 &= \frac{1}{b} \paren{2b \cdot b^2}
 && \text{(integrate by parts)} \\

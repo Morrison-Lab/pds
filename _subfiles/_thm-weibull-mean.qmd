@@ -1,6 +1,6 @@
 :::{#thm-weibull-mean}
 #### Weibull mean
-<!-- check-literal-math-letters: ignore-file: T is a time to an event, and t is a time -->
+<!-- check-literal-math-letters: ignore-file: T is a time to an event, t is a time, u is a variable of integration, and a is any positive number -->
 
 If $T$ has the [Weibull distribution](#def-weibull) with shape $\shape$ and rate $\rate$, <!-- check-term-links: allow: rate is the name of a parameter here, not a rate of events -->
 then the [mean](#def-expectation) of $T$ is the [gamma function](@mds:def-gamma-function) at $1 + 1/\shape$, times $\rate$ to the [power](@mds:def-power-exponent) $-1/\shape$:
@@ -15,20 +15,20 @@ $$ {#eq-weibull-mean}
 
 For the mean, use the [survival-function formula for the mean](fubini-tonelli.qmd#thm-surv-mean)
 and substitute $u = \rate t^\shape$,
-so that $t = (u/\rate)^{1/\shape}$ and $dt = \frac{1}{\shape}\rate^{-1/\shape} u^{1/\shape - 1}\,du$:
+so that $t = (u/\rate)^{1/\shape}$ and $\diffl t = \frac{1}{\shape}\rate^{-1/\shape} u^{1/\shape - 1}\,\diffl u$:
 
 $$
 \ba
 \E{T}
-&= \int_0^\infty \text{e}^{-\rate t^\shape}\,dt
+&= \int_0^\infty \text{e}^{-\rate t^\shape}\,\diffl t
 && (\text{expectation via the survival function}) \\
-&= \frac{1}{\shape}\rate^{-1/\shape} \int_0^\infty u^{1/\shape - 1} \text{e}^{-u}\,du
+&= \frac{1}{\shape}\rate^{-1/\shape} \int_0^\infty u^{1/\shape - 1} \text{e}^{-u}\,\diffl u
 && (\text{substitute } u = \rate t^\shape) \\
 &= \frac{1}{\shape}\rate^{-1/\shape}\,\gammafn(1/\shape)
 && (\text{definition of the gamma function}) \\
 &= \gammafn(1 + 1/\shape)\,\rate^{-1/\shape}
 && (\gammafn(1 + a) = a\,\gammafn(a))
 \ea
-$$
+$$ {#eq-weibull-mean-proof}
 
 :::

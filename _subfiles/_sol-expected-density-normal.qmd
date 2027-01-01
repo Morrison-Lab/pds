@@ -3,14 +3,14 @@
 
 The [density](random-variables.qmd#def-pdf) is $\p(X=x) = \frac{1}{\sqrt{2\pi\ss}}\expf{-\frac{(x-\mean)^2}{2\ss}}$.
 The calculation substitutes $u = (x-\mean)/\sigma$,
-so that $dx = \sigma\,du$:
+so that $\diffl x = \sigma\,\diffl u$:
 
 $$
 \ba
 &\E{\p(X=X)} \\
-&= \int_{-\infty}^{\infty} \frac{1}{2\pi\ss}\expf{-\frac{(x-\mean)^2}{\ss}}\,dx
+&= \int_{-\infty}^{\infty} \frac{1}{2\pi\ss}\expf{-\frac{(x-\mean)^2}{\ss}}\,\diffl x
 && \text{(integral of the squared density)}
-\\&= \frac{1}{2\pi\ss} \int_{-\infty}^{\infty} \expf{-u^2}\,\sigma\,du
+\\&= \frac{1}{2\pi\ss} \int_{-\infty}^{\infty} \expf{-u^2}\,\sigma\,\diffl u
 && \text{(substitute } u \text{)}
 \\&= \frac{\sigma\sqrt{\pi}}{2\pi\ss}
 && \text{(the given integral)}

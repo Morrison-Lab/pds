@@ -29,15 +29,15 @@ So the [expectation](#def-expectation) is an [iterated integral](@mds:def-iterat
 $$
 \ba
 \E{XY}
-&= \int_0^1 \paren{\int_0^2 xy \cd \tfrac{1}{2}\,dy}\,dx
+&= \int_0^1 \paren{\int_0^2 xy \cd \tfrac{1}{2}\,\diffl y}\,\diffl x
 && \text{(iterated integral)}
-\\&= \int_0^1 x\paren{\frac{1}{2}\int_0^2 y\,dy}\,dx
+\\&= \int_0^1 x\paren{\frac{1}{2}\int_0^2 y\,\diffl y}\,\diffl x
 && \text{(factor out)}
-\\&= \int_0^1 x \cd \frac{1}{2} \cd \sb{\frac{y^2}{2}}_0^2\,dx
+\\&= \int_0^1 x \cd \frac{1}{2} \cd \sb{\frac{y^2}{2}}_0^2\,\diffl x
 && \text{(antiderivative of } y \text{)}
-\\&= \int_0^1 x \cd \frac{1}{2} \cd 2\,dx
+\\&= \int_0^1 x \cd \frac{1}{2} \cd 2\,\diffl x
 && \text{(evaluate at the bounds)}
-\\&= \int_0^1 x\,dx
+\\&= \int_0^1 x\,\diffl x
 && \text{(simplify)}
 \\&= \frac{1}{2}
 && \text{(integrate)}

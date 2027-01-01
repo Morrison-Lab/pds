@@ -6,9 +6,9 @@ Apply @thm-lotus to a [continuous random variable](random-variables.qmd#def-cont
 $$
 \ba
 &\E{\p(X=X)} \\
-&= \int_{x \in \rangef{X}} \p(X=x) \cd \p(X=x)\,dx
+&= \int_{x \in \rangef{X}} \p(X=x) \cd \p(X=x)\,\diffl x
 && \text{(LOTUS)}
-\\&= \int_{x \in \rangef{X}} \sb{\p(X=x)}^2\,dx.
+\\&= \int_{x \in \rangef{X}} \sb{\p(X=x)}^2\,\diffl x.
 && \text{(combine the two factors)}
 \ea
 $$ {#eq-sol-expected-density}

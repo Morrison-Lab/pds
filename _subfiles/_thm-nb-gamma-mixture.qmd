@@ -42,11 +42,11 @@ Integrate over $\rate$ with the substitution $u = b\rate$:
 $$
 \ba
 &\pmf{Y = y}
-\\&= \int_0^\infty a \cd \rate^{y + \overdisp - 1} \ef{-b\rate}\,d\rate
+\\&= \int_0^\infty a \cd \rate^{y + \overdisp - 1} \ef{-b\rate}\,\diffl\rate
 && \text{(marginal PMF, @eq-nb-joint)}
-\\&= a \cd \int_0^\infty \paren{\frac{u}{b}}^{y + \overdisp - 1} \ef{-u} \cd \frac{1}{b}\,du
+\\&= a \cd \int_0^\infty \paren{\frac{u}{b}}^{y + \overdisp - 1} \ef{-u} \cd \frac{1}{b}\,\diffl u
 && \text{(} \rate = u/b \text{)}
-\\&= \frac{a}{b^{y + \overdisp}} \cd \int_0^\infty u^{y + \overdisp - 1} \ef{-u}\,du
+\\&= \frac{a}{b^{y + \overdisp}} \cd \int_0^\infty u^{y + \overdisp - 1} \ef{-u}\,\diffl u
 && \text{(collect powers of } b \text{)}
 \\&= \frac{a \cd \gammafn(y + \overdisp)}{b^{y + \overdisp}}
 && \text{(gamma function)}

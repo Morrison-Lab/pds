@@ -1,5 +1,6 @@
 :::{#exm-expectation-uniform}
 #### Expectation of a uniform random variable
+<!-- check-literal-math-letters: ignore-file: X is any uniform random variable, and x is its value -->
 
 <!-- no-figure: a single integral of a constant density; there is no data, curve or model to plot -->
 
@@ -12,7 +13,7 @@ so the [integral](@mds:def-riemann-integral) runs over that [interval](@mcs:def-
 $$
 \ba
 \E{X}
-&= \int_{\lowend}^{\highend} x \cd \frac{1}{\highend - \lowend}\,dx
+&= \int_{\lowend}^{\highend} x \cd \frac{1}{\highend - \lowend}\,\diffl x
 && \text{(expectation from a density)} \\
 &= \frac{1}{\highend - \lowend} \cd \frac{\highend^2 - \lowend^2}{2}
 && \text{(antiderivative } x^2/2 \text{)} \\

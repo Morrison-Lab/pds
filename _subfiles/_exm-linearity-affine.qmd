@@ -1,14 +1,17 @@
 :::{#exm-linearity-affine}
 #### Expectation of a rescaled uniform variable
+<!-- check-literal-math-letters: ignore-file: X is uniform on the interval from 0 to 1, x is its value, and a and c are numbers -->
+<!-- no-figure: the example computes two expectations -->
 
-Let $X \sim \text{Uniform}(0,1)$, so
+Let $X \sim \text{Uniform}(0,1)$.
+Then:
 
 $$
 \begin{aligned}
-\E{X} &= \int_0^1 x\,dx \\
-&= \tfrac{1}{2}.
+\E{X} &= \int_0^1 x\,\diffl x \\
+&= \tfrac{1}{2}
 \end{aligned}
-$$
+$$ {#eq-linearity-affine-uniform}
 
 By @cor-linearity-affine with $a = 2$ and $c = 1$:
 
@@ -22,6 +25,6 @@ $$
 &= 2
 && \text{(evaluate)}
 \ea
-$$
+$$ {#eq-linearity-affine-rescaled}
 
 :::

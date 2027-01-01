@@ -20,8 +20,8 @@ against $\pdf_{X,Y}$, in either order of [integration](@mds:def-integral):
 $$
 \ba
 \E{h(X, Y)}
-&= \int_{\rangef{X}}\paren{\int_{\rangef{Y}} h(x, y)\,\pdf_{X,Y}(x, y)\,d\measure_Y(y)}\,d\measure_X(x) \\
-&= \int_{\rangef{Y}}\paren{\int_{\rangef{X}} h(x, y)\,\pdf_{X,Y}(x, y)\,d\measure_X(x)}\,d\measure_Y(y)
+&= \int_{\rangef{X}}\paren{\int_{\rangef{Y}} h(x, y)\,\pdf_{X,Y}(x, y)\,\diffl\measure_Y(y)}\,\diffl\measure_X(x) \\
+&= \int_{\rangef{Y}}\paren{\int_{\rangef{X}} h(x, y)\,\pdf_{X,Y}(x, y)\,\diffl\measure_X(x)}\,\diffl\measure_Y(y)
 \ea
 $$ {#eq-fubini-joint}
 
@@ -33,7 +33,7 @@ The choice of reference measures covers three cases:
   and:
 
   $$
-  \int_{\rangef{X}} g(x)\,d\measure_X(x) = \int_{\rangef{X}} g(x)\,dx
+  \int_{\rangef{X}} g(x)\,\diffl\measure_X(x) = \int_{\rangef{X}} g(x)\,\diffl x
   $$ {#eq-fubini-joint-continuous}
 
 - **Both [discrete](#def-discrete-rv):**
@@ -42,7 +42,7 @@ The choice of reference measures covers three cases:
   and:
 
   $$
-  \int_{\rangef{X}} g(x)\,d\measure_X(x) = \sum_{x \in \rangef{X}} g(x)
+  \int_{\rangef{X}} g(x)\,\diffl\measure_X(x) = \sum_{x \in \rangef{X}} g(x)
   $$ {#eq-fubini-joint-discrete}
 
 - **Mixed** (one continuous, one discrete):

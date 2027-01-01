@@ -33,11 +33,11 @@ So [condition](@mcs:def-predicate) (a) of @cor-fubini-joint holds:
 $$
 \ba
 &\E{\abs{XY}} \\
-&= \int_{\rangef{X}}\paren{\int_{\rangef{Y}} \abs{x}\abs{y}\,\pdf_X(x)\,\pdf_Y(y)\,d\measure_Y(y)}\,d\measure_X(x)
+&= \int_{\rangef{X}}\paren{\int_{\rangef{Y}} \abs{x}\abs{y}\,\pdf_X(x)\,\pdf_Y(y)\,\diffl\measure_Y(y)}\,\diffl\measure_X(x)
 && \text{(Tonelli)} \\
-&= \int_{\rangef{X}} \abs{x}\,\pdf_X(x)\paren{\int_{\rangef{Y}} \abs{y}\,\pdf_Y(y)\,d\measure_Y(y)}\,d\measure_X(x)
+&= \int_{\rangef{X}} \abs{x}\,\pdf_X(x)\paren{\int_{\rangef{Y}} \abs{y}\,\pdf_Y(y)\,\diffl\measure_Y(y)}\,\diffl\measure_X(x)
 && \text{(factor out)} \\
-&= \int_{\rangef{X}} \abs{x}\,\pdf_X(x) \cd \E{\abs{Y}}\,d\measure_X(x)
+&= \int_{\rangef{X}} \abs{x}\,\pdf_X(x) \cd \E{\abs{Y}}\,\diffl\measure_X(x)
 && \text{(LOTUS)} \\
 &= \E{\abs{X}} \cd \E{\abs{Y}}
 && \text{(LOTUS)}
@@ -53,11 +53,11 @@ Repeat the calculation without the [absolute values](@mds:def-absolute-value).
 $$
 \ba
 &\E{XY} \\
-&= \int_{\rangef{X}}\paren{\int_{\rangef{Y}} xy\,\pdf_X(x)\,\pdf_Y(y)\,d\measure_Y(y)}\,d\measure_X(x)
+&= \int_{\rangef{X}}\paren{\int_{\rangef{Y}} xy\,\pdf_X(x)\,\pdf_Y(y)\,\diffl\measure_Y(y)}\,\diffl\measure_X(x)
 && \text{(Fubini)} \\
-&= \int_{\rangef{X}} x\,\pdf_X(x)\paren{\int_{\rangef{Y}} y\,\pdf_Y(y)\,d\measure_Y(y)}\,d\measure_X(x)
+&= \int_{\rangef{X}} x\,\pdf_X(x)\paren{\int_{\rangef{Y}} y\,\pdf_Y(y)\,\diffl\measure_Y(y)}\,\diffl\measure_X(x)
 && \text{(factor out)} \\
-&= \int_{\rangef{X}} x\,\pdf_X(x) \cd \E{Y}\,d\measure_X(x)
+&= \int_{\rangef{X}} x\,\pdf_X(x) \cd \E{Y}\,\diffl\measure_X(x)
 && \text{(mean of } Y \text{)} \\
 &= \E{X} \cd \E{Y}
 && \text{(mean of } X \text{)}

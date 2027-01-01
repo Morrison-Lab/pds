@@ -1,5 +1,6 @@
 ::: {#exm-population-mean-uniform-limit}
 #### Population means of finer and finer grids approach the expectation of a uniform variable
+<!-- check-literal-math-letters: ignore-file: X is uniform on the interval from 0 to 1, x is its value, n is the population size, and i counts its units -->
 
 For a whole number $n \ge 1$,
 take the [finite](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) population of $n$ evenly spaced values
@@ -37,7 +38,7 @@ and @cor-expectation-continuous gives
 $$
 \ba
 \E{X}
-&= \int_0^1 x \cd 1 \,dx
+&= \int_0^1 x \cd 1 \,\diffl x
 && \text{(expectation from a density)}
 \\&= \frac{1}{2}
 && \text{(integrate)}

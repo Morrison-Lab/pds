@@ -48,13 +48,13 @@ and @cor-fubini-joint with $h(x, y) = y$ gives the last line:
 $$
 \ba
 &\E{\condE{Y}{X}}
-\\&= \int_{S} \condE{Y}{X=x} \cd \pf{X=x}\, d\measure(x)
+\\&= \int_{S} \condE{Y}{X=x} \cd \pf{X=x}\, \diffl\measure(x)
 && \text{(LOTUS)}
-\\&= \int_{S} \paren{\int_{\rangef{Y}} y \cd \condp{Y=y}{X=x}\, d\measureb(y)} \cd \pf{X=x}\, d\measure(x)
+\\&= \int_{S} \paren{\int_{\rangef{Y}} y \cd \condp{Y=y}{X=x}\, \diffl\measureb(y)} \cd \pf{X=x}\, \diffl\measure(x)
 && \text{(definition)}
-\\&= \int_{S} \int_{\rangef{Y}} y \cd \pf{X=x,\, Y=y}\, d\measureb(y)\, d\measure(x)
+\\&= \int_{S} \int_{\rangef{Y}} y \cd \pf{X=x,\, Y=y}\, \diffl\measureb(y)\, \diffl\measure(x)
 && \text{(multiply)}
-\\&= \int_{\rangef{X}} \int_{\rangef{Y}} y \cd \pf{X=x,\, Y=y}\, d\measureb(y)\, d\measure(x)
+\\&= \int_{\rangef{X}} \int_{\rangef{Y}} y \cd \pf{X=x,\, Y=y}\, \diffl\measureb(y)\, \diffl\measure(x)
 && \text{(0 outside } S \text{)}
 \\&= \E{Y}
 && \text{(Fubini)}

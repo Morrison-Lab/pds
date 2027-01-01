@@ -39,11 +39,11 @@ and @cor-fubini-joint gives the last line:
 $$
 \ba
 &\E{\condE{h(X, Y)}{X}}
-\\&= \int_{S} \condE{h(X, Y)}{X=x} \cd \pf{X=x}\, d\measure(x)
+\\&= \int_{S} \condE{h(X, Y)}{X=x} \cd \pf{X=x}\, \diffl\measure(x)
 && \text{(LOTUS)}
-\\&= \int_{S} \int_{\rangef{Y}} h(x, y) \cd \condp{Y=y}{X=x} \cd \pf{X=x}\, d\measureb(y)\, d\measure(x)
+\\&= \int_{S} \int_{\rangef{Y}} h(x, y) \cd \condp{Y=y}{X=x} \cd \pf{X=x}\, \diffl\measureb(y)\, \diffl\measure(x)
 && \text{(expand)}
-\\&= \int_{S} \int_{\rangef{Y}} h(x, y) \cd \pf{X=x,\, Y=y}\, d\measureb(y)\, d\measure(x)
+\\&= \int_{S} \int_{\rangef{Y}} h(x, y) \cd \pf{X=x,\, Y=y}\, \diffl\measureb(y)\, \diffl\measure(x)
 && \text{(multiply)}
 \\&= \E{h(X, Y)}
 && \text{(Fubini)}
