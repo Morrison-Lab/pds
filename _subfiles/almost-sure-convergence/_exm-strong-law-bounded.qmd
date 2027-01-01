@@ -1,0 +1,98 @@
+::: {#exm-strong-law-bounded}
+#### The share of European cars settles in every simulated sequence
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X_i are indicators, i numbers them, and n counts them. -->
+
+In @exm-geometric-dist,
+$68$ of the $392$ cars are European.
+Choose cars [at random](#def-random-choice) with replacement, again and again.
+Let $X_i$ be $1$ if car $i$ is European
+and $0$ if it is not.
+The $X_i$ are [IID](#def-iid) with values in $\sb{0, 1}$,
+so @thm-strong-law-bounded applies to the share $\samplemean{X}{n}$ of European cars among the first $n$:
+
+$$
+\Prf{\lim_{n \to \infty} \samplemean{X}{n} = \frac{68}{392}} = 1
+$$ {#eq-exm-strong-law-bounded}
+
+The [weak law](#thm-wlln) is about one $n$ at a time:
+for a large $n$, the share is close to $\frac{68}{392} \approx 0.173$ with high [probability](#def-probability).
+The strong law is about one whole [sequence](@mcs:def-sequence) of cars:
+[almost surely](#def-almost-surely), its share gets close to $0.173$ and stays close.
+@fig-strong-law-bounded draws five simulated sequences.
+
+:::{#fig-strong-law-bounded}
+
+```{r}
+#| fig-alt: >-
+#|   Five paths of the share of European cars against the number of cars from
+#|   10 to 10,000, on a logarithmic axis. The paths are spread out at 10 cars.
+#|   They come together along a dashed line at 0.173, and all are within 0.02
+#|   of it from 3000 cars on.
+#| fig-width: 6.5
+#| fig-height: 4
+#| code-fold: true
+
+set.seed(836)
+european_share <- 68 / 392
+n_sequences <- 5
+n_cars <- 10000
+n_choices <- n_sequences * n_cars
+sequences <- seq_len(n_sequences)
+car_numbers <- seq_len(n_cars)
+
+share_paths <-
+  tidyr::expand_grid(
+    sequence = sequences,
+    cars = car_numbers
+  ) |>
+  dplyr::mutate(
+    is_european = stats::runif(n_choices) < european_share,
+    Simulation = factor(sequence)
+  ) |>
+  dplyr::mutate(
+    share = cumsum(is_european) / cars,
+    .by = "sequence"
+  ) |>
+  dplyr::filter(cars >= 10)
+
+cars_label <- "Number of cars (n)"
+share_label <- "Share of European cars so far"
+
+share_plot <-
+  share_paths |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = cars,
+    y = share,
+    color = Simulation
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_hline(
+    yintercept = european_share,
+    linetype = "dashed"
+  ) +
+  ggplot2::scale_x_log10() +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::labs(
+    x = cars_label,
+    y = share_label
+  )
+
+print(share_plot)
+```
+
+The share of European cars among the first $n$ cars in five simulations,
+with the share $\frac{68}{392}$ in the data as a dashed line
+
+:::
+
+```{r}
+#| include: false
+# The claim in the alt text.
+late_shares <- dplyr::filter(share_paths, cars >= 3000)
+late_errors <- abs(late_shares$share - european_share)
+stopifnot(late_errors < 0.02)
+```
+
+:::

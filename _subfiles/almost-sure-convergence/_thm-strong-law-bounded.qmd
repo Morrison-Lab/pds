@@ -1,0 +1,57 @@
+::: {#thm-strong-law-bounded}
+#### The strong law of large numbers: sample means of bounded variables converge almost surely to the population mean
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X_i are any bounded random variables, i numbers them, n counts them, a and b are the ends of an interval, Z is a rescaled variable, and r is a ratio. -->
+
+Let $X_1, X_2, \ldots$ be [IID](#def-iid) [random variables](#def-random-variable) with values in an [interval](@mcs:def-interval) $\sb{a, b}$ of positive length.
+Let $\mean$ be their [population mean](#def-expectation),
+and let $\samplemean{X}{n}$ be the [mean](@lads:def-mean) of the first $n$ of them.
+Then $\samplemean{X}{n}$ [converges almost surely](#def-almost-sure-convergence) to $\mean$
+[@wikipedia_law_of_large_numbers]:
+
+$$
+\Prf{\lim_{n \to \infty} \samplemean{X}{n} = \mean} = 1
+$$ {#eq-strong-law-bounded}
+
+:::
+
+::: proof
+
+The variables $Z_i \eqdef \frac{X_i - a}{b - a}$ are [IID](#def-iid) with values in $\sb{0, 1}$.
+Their [population mean](#def-expectation) is $\frac{\mean - a}{b - a}$,
+and the [mean](@lads:def-mean) of the first $n$ of them is $\frac{\samplemean{X}{n} - a}{b - a}$.
+The two differ by $\frac{\samplemean{X}{n} - \mean}{b - a}$.
+
+Let $\tolout$ be a positive number,
+and let $r \eqdef \ef{-2 \tolout^2 / (b - a)^2}$.
+The [exponent](@mds:def-power-exponent) is negative, so $r \in (0, 1)$.
+[Hoeffding's inequality](#cor-hoeffding-two-sided) for the $Z_i$ gives:
+
+$$
+\ba
+\Prf{\abs{\samplemean{X}{n} - \mean} \ge \tolout}
+&= \Prf{\abs{\frac{\samplemean{X}{n} - \mean}{b - a}} \ge \frac{\tolout}{b - a}}
+&& \text{(divide by } b - a \text{)} \\
+&\le 2 \ef{-2 n \tolout^2 / (b - a)^2}
+&& \text{(Hoeffding)} \\
+&= 2 r^n
+&& \text{(definition of } r \text{)}
+\ea
+$$ {#eq-prf-strong-law-tail}
+
+The [sum](@mds:def-infinite-sum) of these [bounds](@mcs:def-bound) over $n$ is less than $\infty$,
+by [the sum of geometric probabilities](#lem-geometric-partial-sum) with success [probability](#def-probability) $1 - r$:
+
+$$
+\ba
+\sumto{n}{\infty} \Prf{\abs{\samplemean{X}{n} - \mean} \ge \tolout}
+&\le \sumto{n}{\infty} 2 r^n
+&& \text{(@eq-prf-strong-law-tail)} \\
+&= \frac{2 r}{1 - r}
+&& \text{(sum of powers of } r \text{)}
+\ea
+$$ {#eq-prf-strong-law-sum}
+
+@thm-almost-sure-summable then shows that $\samplemean{X}{n}$ [converges almost surely](#def-almost-sure-convergence) to $\mean$.
+
+:::
