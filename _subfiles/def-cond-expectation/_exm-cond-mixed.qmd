@@ -34,7 +34,7 @@ pander::pander(plasma_summary)
 ```
 
 Modeling phosphate as approximately [normal](#def-normal) within each group,
-with parameters set equal to each group's sample mean and SD,
+with parameters set equal to each group's [sample mean](@lads:def-mean) and SD,
 and $\pmf{X = \text{H-O}} = `r n_ho`/`r n_ho + n_c`$:
 
 $$

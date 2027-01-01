@@ -18,7 +18,7 @@ so summing them in any order --- row by row, column by column,
 or any other listing --- gives the same total
 by ordinary commutativity and associativity of addition.
 No further [theorem](@mcs:def-theorem) about interchanging summation order is needed.
-Once the support is [countably infinite](@mcs:def-countably-infinite),
+Once the [support](@mds:def-support) is [countably infinite](@mcs:def-countably-infinite),
 exchanging the order of summation needs a justification,
 which the Fubini--Tonelli theorem provides.
 

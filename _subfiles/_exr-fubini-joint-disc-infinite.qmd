@@ -16,7 +16,7 @@ with $\P(X = x) = (1-p)\,p^x$ for a fixed $p \in (0, 1)$
 ($X$ counts the number of failures before the first success
 in a [sequence](@mcs:def-sequence) of independent trials with success [probability](#def-probability) $1-p$;
 likewise for $Y$).
-Unlike @exr-fubini-joint-disc, the support here is [countably infinite](@mcs:def-countably-infinite).
+Unlike @exr-fubini-joint-disc, the [support](@mds:def-support) here is [countably infinite](@mcs:def-countably-infinite).
 The [joint PMF](#def-joint-pmf) is
 $\P(X = x,\, Y = y) = (1-p)^2\,p^{x+y}$.
 
@@ -36,7 +36,7 @@ $$
 $$
 
 and $h(x, y) = x + y$.
-Since $h(x,y) = x + y \ge 0$ for every $(x,y)$ in this support,
+Since $h(x,y) = x + y \ge 0$ for every $(x,y)$ in this [support](@mds:def-support),
 [condition](@mcs:def-predicate) (a) holds,
 so @cor-fubini-joint (via Tonelli's [theorem](@mcs:def-theorem))
 guarantees the order of this now-infinite double [sum](@mds:def-summation) is exchangeable

@@ -16,8 +16,8 @@ their **[joint probability distribution](#def-joint-distribution)** $\P(x, y) : 
 
 $$\sum_{x \in \mathbb{X}} \sum_{y \in \mathbb{Y}} \P(x, y) = 1$$
 
-For two variables, the joint probabilities can be laid out in a matrix or table.
-Summing across a row or column collapses that variable away,
+For two variables, the [joint probabilities](#def-joint-pmf) can be laid out in a [matrix](@lads:def-matrix) or table.
+Summing across a [row](@lads:def-matrix-row) or [column](@lads:def-matrix-column) collapses that variable away,
 a process called **marginalization**:
 
 $$\P(x) = \sum_{y \in \mathbb{Y}} \P(x, y), \qquad \P(y) = \sum_{x \in \mathbb{X}} \P(x, y)$$

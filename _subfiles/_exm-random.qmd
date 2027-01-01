@@ -1,7 +1,7 @@
 :::{#exm-random}
 #### A random variable
 
-The result of a single die roll is random:
+The result of a single die roll is [random](#def-random):
 it cannot be predicted with certainty,
 only described by the probability $1/6$ for each face.
 We speak of a "random variable" and a "random event" for exactly this kind of single outcome.

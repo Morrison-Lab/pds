@@ -7,7 +7,7 @@ As with the univariate [normal distribution](random-variables.qmd#thm-normal-mom
 these facts are where the parameters' names come from.
 They also show why $\matr{\covmat}$ must at least be
 [positive semidefinite](variance-covariance.qmd#thm-vcov-psd);
-requiring it to be positive definite rules out cases like
+requiring it to be [positive definite](@lads:def-positive-definite) rules out cases like
 [a variance matrix that is not positive definite](variance-covariance.qmd#exm-vcov-singular),
 which has no [joint density](#def-joint-pdf).
 

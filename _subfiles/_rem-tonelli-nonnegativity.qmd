@@ -3,7 +3,7 @@
 <!-- check-literal-math-letters: ignore-file: X and Y are any two random variables, h is a function of them, and a is an array with indices m and n -->
 
 The calculation in @exr-fubini-joint-disc-infinite only needed [condition](@mcs:def-predicate) (a), $h(X,Y) \ge 0$,
-because $h(x,y) = x+y$ is nonnegative on this support.
+because $h(x,y) = x+y$ is nonnegative on this [support](@mds:def-support).
 For a **signed** $h$, interchanging an infinite double [sum](@mds:def-summation)
 is not automatically valid --- @cor-fubini-joint's condition (b),
 $\E{\abs{h(X,Y)}} < \infty$, is what licenses it in that case.
