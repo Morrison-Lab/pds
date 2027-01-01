@@ -1,12 +1,13 @@
 :::{#thm-sum-iid-moments}
 #### Mean and variance of a sum of IID random variables
+<!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor, n counts the variables -->
 
-Let $\dsn{X}$ be [IID](independence.qmd#def-iid) random variables,
-each discrete or continuous,
-with population mean $\mean$ and finite variance $\ss$,
+Let $\dsn{X}$ be [IID](#def-iid) [random variables](#def-random-variable),
+each [discrete](#def-discrete-rv) or [continuous](#def-continuous-rv),
+with [population mean](#def-expectation) $\mean$ and [variance](#def-variance) $\ss < \infty$,
 and let $S_n \eqdef \sumin X_i$.
-Then, by [linearity of expectation for finite sums](expectation.qmd#lem-linearity-finite-sum)
-and the [variance of a linear combination](variance-covariance.qmd#thm-var-lincom):
+Then the mean of the [sum](@mds:def-summation) $S_n$ is $n$ times $\mean$,
+and its variance is $n$ times $\ss$:
 
 $$
 \ba
@@ -37,10 +38,10 @@ $$
 \ea
 $$
 
-For the variance, apply the
+For the [variance](#def-variance), apply the
 [variance of a linear combination](variance-covariance.qmd#thm-var-lincom)
 with every $a_i = 1$.
-For $i \ne j$, $X_i$ and $X_j$ are independent
+For $i \ne j$, $X_i$ and $X_j$ are [independent](#def-indpt)
 (take $A_k = \reals$ for every other $k$ in the
 [definition of independence](independence.qmd#def-indpt)),
 so $\Cov{X_i, X_j} = 0$ for

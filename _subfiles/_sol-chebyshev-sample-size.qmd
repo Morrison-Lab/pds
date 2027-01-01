@@ -1,7 +1,7 @@
 ::: {#sol-chebyshev-sample-size}
 
 By @thm-sum-iid-moments, $\Var{S_n} = n\varpar$ for $S_n \eqdef \sumin X_i$,
-so $\samplemean{X}{n} = S_n/n$ has mean $\mean$ and variance $\varpar/n$
+so $\samplemean{X}{n} = S_n/n$ has mean $\mean$ and [variance](#def-variance) $\varpar/n$
 (a constant factor $c$ scales a variance by $c^2$).
 Apply @thm-chebyshev to $\samplemean{X}{n}$ with $k\sdpar/\sqrt{n} = \epsilon$,
 that is, $k = \epsilon\sqrt{n}/\sdpar$, so $1/k^2 = \varpar/(n\epsilon^2)$.

@@ -2,18 +2,22 @@
 
 :::{#exm-hoeffding-auto}
 #### How loose is Hoeffding's bound for the share of efficient cars?
+<!-- no-figure: the result is a short table of shares and bounds, which the text compares number by number -->
+<!-- check-literal-math-letters: ignore-file: n is the number of draws, X is the efficiency of a car, and e is Euler's number -->
 
 Take the 392 cars in the Auto data described in @exm-clt-auto as the whole population,
 and call a car efficient if its fuel economy (`mpg`) is above $25$.
-Let $X_i = 1$ if the $i$th car drawn at random is efficient and $X_i = 0$ otherwise,
+Let $X_i = 1$ if the $i$th car drawn [at random](#def-random-choice) is efficient
+and $X_i = 0$ otherwise,
 so $\mean$ is the share of efficient cars and $\samplemean{X}{n}$ is the share in a sample of $n$ draws.
 Each $X_i$ lies in $[0, 1]$,
-and the draws are made with replacement, so the $X_i$ are IID
+and the draws are made with replacement,
+so the $X_i$ are [IID](#def-iid)
 and @cor-hoeffding-two-sided applies.
 The code below draws $10{,}000$ samples of each size,
-computes the proportion of samples whose share misses $\mean$ by at least $\tolout = 0.1$,
-and sets that proportion beside the bound $2e^{-2n\tolout^2}$ of @eq-hoeffding
-and the bound $\varpar/(n\tolout^2)$ that Chebyshev's inequality gives
+computes the [proportion](@mds:def-proportion) of samples whose share misses $\mean$ by at least $\tolout = 0.1$.
+It compares that proportion with the [bound](@mcs:def-bound) $2e^{-2n\tolout^2}$ of @eq-hoeffding
+and the bound $\varpar/(n\tolout^2)$ that Chebyshev's [inequality](@mcs:def-inequality) gives
 (@thm-chebyshev-sample-mean).
 
 ```{r}
@@ -53,7 +57,9 @@ stopifnot(
 )
 ```
 
-The simulated proportions lie below both bounds at every sample size, as they should: the bounds apply to the true probabilities these proportions estimate.
+The simulated proportions lie below both bounds at every sample size,
+as they should:
+the bounds apply to the true [probabilities](#def-probability) these proportions estimate.
 The share of efficient cars is `{r} round(mu, 3)`.
 For $n = 50$ and $n = 100$ Chebyshev's bound is the smaller of the two,
 but the Hoeffding bound falls exponentially in $n$ while the Chebyshev bound falls only like $1/n$,
@@ -61,6 +67,7 @@ so at $n = 200$ and $n = 400$ Hoeffding's is the smaller.
 At $n = 400$ the Hoeffding bound is `{r} format(signif(hoeffding_bound[4], 2), scientific = FALSE)`,
 against `{r} signif(chebyshev_bound[4], 2)` for Chebyshev,
 and `{r} round(share_missed[4] * 10000)` of the 10,000 samples missed.
-Both bounds are loose because they must hold for every distribution of this kind, not only for this one.
+Both bounds are loose
+because they must hold for every [distribution](#def-distribution) of this kind, not only for this one.
 
 :::

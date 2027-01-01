@@ -16,8 +16,8 @@ $$ {#eq-hoeffding-lemma}
 
 ::: proof
 
-First bound $e^{sX}$ by a line.
-The function $x \mapsto e^{x}$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function),
+First [bound](@mcs:def-bound) $e^{sX}$ by a line.
+The [function](@mcs:def-function) $x \mapsto e^{x}$ is [convex](@mds:def-convex-function),
 and for $X \in [0, 1]$ the number $sX$ is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) $(1 - X) \cdot 0 + X \cdot s$,
 so
 
@@ -31,8 +31,8 @@ e^{sX}
 \ea
 $$
 
-Take the expectation of both sides,
-which preserves the inequality:
+Take the [expectation of](#def-expectation) both sides,
+which preserves the [inequality](@mcs:def-inequality):
 
 $$
 \ba
@@ -46,7 +46,7 @@ $$
 
 The number $1 - \mean + \mean e^{s}$ is a weighted average of $1$ and $e^{s}$ with weights $1 - \mean$ and $\mean$,
 so it is positive.
-Multiply by the constant $e^{-s\mean}$ and write the result as an exponential:
+Multiply by the constant $e^{-s\mean}$ and write the right side as a [power](@mds:def-power) of $e$:
 
 $$
 \ba
@@ -68,7 +68,7 @@ p(s) \eqdef \frac{\mean e^{s}}{1 - \mean + \mean e^{s}},
 $$
 
 which lies in $[0, 1]$.
-The first derivative of $L$ is
+The first [derivative](@mds:def-derivative) of $L$ is
 
 $$
 \ba
@@ -95,7 +95,7 @@ p'(s)
 $$
 
 so $L''(s) = p'(s) = p(s)\paren{1 - p(s)}$.
-Completing the square gives
+[Completing the square](@mds:def-completing-the-square) gives
 
 $$
 \ba
@@ -108,7 +108,7 @@ p(s)\paren{1 - p(s)}
 $$
 
 At $s = 0$, $L(0) = 0 + \log 1 = 0$ and $L'(0) = -\mean + \mean = 0$.
-By Taylor's theorem with the Lagrange remainder,
+By Taylor's [theorem](@mcs:def-theorem) in Lagrange's form,
 there is a number $\xi$ between $0$ and $s$ with
 
 $$

@@ -14,8 +14,8 @@ $$ {#eq-hoeffding}
 
 ::: proof
 
-The variables $1 - X_1, \ldots, 1 - X_n$ are IID, lie in $[0, 1]$, and have mean $1 - \mean$.
-Their sample mean is $1 - \samplemean{X}{n}$,
+The variables $1 - X_1, \ldots, 1 - X_n$ are [IID](#def-iid), lie in $[0, 1]$, and have mean $1 - \mean$.
+Their [sample mean](@lads:def-mean) is $1 - \samplemean{X}{n}$,
 so @thm-hoeffding applied to them gives
 
 $$
@@ -28,8 +28,8 @@ $$
 \ea
 $$
 
-The event $\set{\abs{\samplemean{X}{n} - \mean} \ge \tolout}$ is the union of $\set{\samplemean{X}{n} - \mean \ge \tolout}$ and $\set{\mean - \samplemean{X}{n} \ge \tolout}$.
-The probability of a union is at most the sum of the probabilities,
+The [event](#def-event) $\set{\abs{\samplemean{X}{n} - \mean} \ge \tolout}$ is the [union](@mcs:def-union) of $\set{\samplemean{X}{n} - \mean \ge \tolout}$ and $\set{\mean - \samplemean{X}{n} \ge \tolout}$.
+The [probability](#def-probability) of a union is at most the [sum](@mds:def-summation) of the probabilities,
 so
 
 $$

@@ -1,11 +1,11 @@
 :::{#def-convergence-in-probability}
 #### Convergence in probability
 
-A sequence of random variables $Y_1, Y_2, \ldots$
+A [sequence](@mcs:def-sequence) of [random variables](#def-random-variable) $Y_1, Y_2, \ldots$
 **converges in probability** to a constant $c$
 [@wikipedia_convergence_of_random_variables]
 if, for every distance $\varepsilon > 0$,
-the probability that $Y_n$ lies at least $\varepsilon$ away from $c$
+the [probability](#def-probability) that $Y_n$ lies at least $\varepsilon$ away from $c$
 goes to zero as $n$ grows:
 
 $$

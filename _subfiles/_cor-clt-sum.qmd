@@ -3,8 +3,8 @@
 
 <!-- check-literal-math-letters: ignore-file: X is any random variable, not a predictor, and n counts the variables -->
 
-Let $X_1, X_2, \ldots$ be [IID](independence.qmd#def-iid) random variables
-with population mean $\mean$ and finite variance $\ss > 0$,
+Let $X_1, X_2, \ldots$ be [IID](#def-iid) [random variables](#def-random-variable)
+with [population mean](#def-expectation) $\mean$ and [variance](#def-variance) $\ss \in (0, \infty)$,
 and let $S_n \eqdef \sumin X_i$.
 Then the [CDF](#def-cdf) of the standardized [sum](@mds:def-summation) approaches the [standard Gaussian](#def-std-normal) CDF $\normcdf$
 as $n$ grows,

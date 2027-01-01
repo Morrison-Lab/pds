@@ -23,7 +23,7 @@ $$
 ::: proof
 
 The [random variable](#def-random-variable) $\devof{X}{\mean}^2$ is nonnegative,
-and its expectation is $\varpar$.
+and its [expectation](#def-expectation) is $\varpar$.
 Because $\abs{X - \mean} \ge k\sdpar$ [exactly when](@mcs:def-iff) $\devof{X}{\mean}^2 \ge k^2\varpar$,
 @thm-markov gives
 
