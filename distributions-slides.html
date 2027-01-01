@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 00:52:06 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 01:14:20 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-distributions"></span></p>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>Some <a href="random-variables.html#def-distribution">distributions</a> are typically used for <a href="loss-risk.html#def-outcome">outcome</a> models (<a href="#/tbl-outcome-distns" class="quarto-xref">Table&nbsp;1</a>); other distributions are typically used for test statistics (<a href="#/tbl-test-stat-distns" class="quarto-xref">Table&nbsp;2</a>).</p>
 <style type="text/css">
@@ -502,12 +502,14 @@ Table&nbsp;2: Distributions typically used for test statistics
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-binomial-pmf" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Two heads in three flips)</strong></span> Let <span class="math inline">\(X \sim {\operatorname{Bin}\mathopen{}\left(3, 1/2\right)\mathclose{}}\)</span> be the number of heads in three flips of a fair coin. By <a href="#/eq-binom-pmf" class="quarto-xref">Equation&nbsp;1</a>:</p>
-<p><span id="eqn-90530c8f" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 2 (Two heads in three flips)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: X is any binomial variable, x its value, n the number of flips, and H and T are heads and tails -->
+<p>Let <span class="math inline">\(X \sim {\operatorname{Bin}\mathopen{}\left(3, 1/2\right)\mathclose{}}\)</span> be the number of heads in three flips of a fair coin. The value <span class="math inline">\(x = 2\)</span> in <a href="#/eq-binom-pmf" class="quarto-xref">Equation&nbsp;1</a> gives:</p>
+<p><span id="eq-exm-binomial-pmf"><span class="math display">\[
 \begin{aligned}
 \mathbb{P}(X = 2)
 &amp;= \binom{3}{2} \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^2 \mathopen{}\left(1 - \frac{1}{2}\right)\mathclose{}^{3 - 2}
-&amp;&amp; \text{(binomial PMF with } n = 3,\ \pi= 1/2,\ x = 2 \text{)} \\
+&amp;&amp; \text{(binomial PMF)} \\
 &amp;= \frac{3!}{2!\,1!} \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^2 \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^1
 &amp;&amp; \text{(definition of } \tbinom{3}{2} \text{; } 1 - 1/2 = 1/2 \text{)} \\
 &amp;= 3 \cdot\frac{1}{4} \cdot\frac{1}{2}
@@ -515,8 +517,9 @@ Table&nbsp;2: Distributions typically used for test statistics
 &amp;= \frac{3}{8}
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\]</span></span></p>
+\tag{2}\]</span></span></p>
 <p>The three <a href="probability-basics.html#def-experiment-outcome">outcomes</a> with two heads are <span class="math inline">\(HHT\)</span>, <span class="math inline">\(HTH\)</span>, and <span class="math inline">\(THH\)</span>, each with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(1/8\)</span>.</p>
+<!-- no-figure: the example computes one probability -->
 </div>
 </section><section class="slide level2"><div id="exm-binomial-not" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Draws without replacement are not binomial)</strong></span> &nbsp;</p>
@@ -535,7 +538,7 @@ Table&nbsp;2: Distributions typically used for test statistics
 \\&amp;= \frac{1}{6}
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{2}\]</span></span></p>
+\tag{3}\]</span></span></p>
 <p>If <span class="math inline">\(X\)</span> were <span class="math inline">\({\operatorname{Bin}\mathopen{}\left(2, 1/2\right)\mathclose{}}\)</span>, <a href="#/eq-binom-pmf" class="quarto-xref">Equation&nbsp;1</a> would give a different probability:</p>
 <p><span id="eq-exm-binomial-not-binomial"><span class="math display">\[
 \begin{aligned}
@@ -545,14 +548,19 @@ Table&nbsp;2: Distributions typically used for test statistics
 \\&amp;= \frac{1}{4}
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{3}\]</span></span></p>
+\tag{4}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-binomial-sum-bernoulli" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (A sum of IID Bernoulli variables is binomial)</strong></span> If <span class="math inline">\(X_1, \ldots, X_n\)</span> are <a href="independence.html#def-iid">IID</a> <span class="math inline">\(\operatorname{Ber}(\pi)\)</span> <a href="random-variables.html#def-random-variable">random variables</a>, then their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> <span class="math inline">\(S = \sum_{i=1}^nX_i\)</span> has the <span class="math inline">\({\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}\)</span> <a href="random-variables.html#def-distribution">distribution</a>.</p>
+<p><span class="theorem-title"><strong>Theorem 1 (A sum of IID Bernoulli variables is binomial)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: the X_i are any Bernoulli variables, i counts them, the s_i are their values, and x is a value of the sum S -->
+<p>If <span class="math inline">\(X_1, \ldots, X_n\)</span> are <a href="independence.html#def-iid">IID</a> <span class="math inline">\(\operatorname{Ber}(\pi)\)</span> <a href="random-variables.html#def-random-variable">random variables</a>, then their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> <span class="math inline">\(S = \sum_{i=1}^nX_i\)</span> has the <span class="math inline">\({\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}\)</span> <a href="random-variables.html#def-distribution">distribution</a>:</p>
+<p><span id="eq-binomial-sum-bernoulli"><span class="math display">\[
+S \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}
+\tag{5}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Each <span class="math inline">\(X_i\)</span> is <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>, so <span class="math inline">\(S\)</span> takes values in <span class="math inline">\({\mathopen{}\left\{0, 1, \dots, n\right\}\mathclose{}}\)</span>. Let <span class="math inline">\(x \in {\mathopen{}\left\{0, 1, \dots, n\right\}\mathclose{}}\)</span> be a value of <span class="math inline">\(S\)</span>, and let <span class="math inline">\(A_x\)</span> be the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> of <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence" class="cross-site-xref">sequences</a> <span class="math inline">\((s_1, \ldots, s_n) \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n\)</span> with exactly <span class="math inline">\(x\)</span> ones. The <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{S = x\right\}\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets" class="cross-site-xref">disjoint</a> <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> of the events <span class="math inline">\({\mathopen{}\left\{X_1 = s_1, \ldots, X_n = s_n\right\}\mathclose{}}\)</span> over <span class="math inline">\((s_1, \ldots, s_n) \in A_x\)</span>. For one such sequence:</p>
-<p><span id="eqn-b97c0eb8" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>Each <span class="math inline">\(X_i\)</span> is <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>, so <span class="math inline">\(S\)</span> takes values in <span class="math inline">\({\mathopen{}\left\{0, 1, \dots, n\right\}\mathclose{}}\)</span>. Let <span class="math inline">\(x \in {\mathopen{}\left\{0, 1, \dots, n\right\}\mathclose{}}\)</span> be a value of <span class="math inline">\(S\)</span>, and let <span class="math inline">\(A_x\)</span> be the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> of <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence" class="cross-site-xref">sequences</a> <span class="math inline">\((s_1, \ldots, s_n) \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n\)</span> with exactly <span class="math inline">\(x\)</span> ones. The <a href="probability-basics.html#def-event">event</a> <span class="math inline">\({\mathopen{}\left\{S = x\right\}\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets" class="cross-site-xref">disjoint</a> <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> of the events <span class="math inline">\({\mathopen{}\left\{X_1 = s_1, \ldots, X_n = s_n\right\}\mathclose{}}\)</span> over <span class="math inline">\((s_1, \ldots, s_n) \in A_x\)</span>. For one such sequence, whose <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is <span class="math inline">\(x\)</span>:</p>
+<p><span id="eq-binomial-sum-bernoulli-sequence"><span class="math display">\[
 \begin{aligned}
 \mathbb{P}(X_1 = s_1, \ldots, X_n = s_n)
 &amp;= \prod_{i=1}^n \mathbb{P}(X_i = s_i)
@@ -562,9 +570,9 @@ Table&nbsp;2: Distributions typically used for test statistics
 &amp;= \pi^{\sum_{i=1}^ns_i} (1 - \pi)^{\sum_{i=1}^n(1 - s_i)}
 &amp;&amp; \text{(collect exponents)} \\
 &amp;= \pi^x (1 - \pi)^{n - x}
-&amp;&amp; \text{(} \textstyle\sum_{i=1}^ns_i = x \text{ for a sequence in } A_x \text{)}
+&amp;&amp; \text{(} \textstyle\sum_{i=1}^ns_i = x \text{)}
 \end{aligned}
-\]</span></span></p>
+\tag{6}\]</span></span></p>
 <p>Choosing which <span class="math inline">\(x\)</span> of the <span class="math inline">\(n\)</span> positions hold the ones determines the sequence, so <span class="math inline">\(A_x\)</span> has <span class="math inline">\(\binom{n}{x}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-element" class="cross-site-xref">elements</a>. Therefore:</p>
 <p><span id="eqn-d970f36c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -580,18 +588,21 @@ Table&nbsp;2: Distributions typically used for test statistics
 <p>which is <a href="#/eq-binom-pmf" class="quarto-xref">Equation&nbsp;1</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-binomial-sum-bernoulli" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Counting treatment responders)</strong></span> Suppose five patients each respond to a treatment with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.2\)</span>, <a href="independence.html#def-indpt">independently</a> of one another, and let <span class="math inline">\(X_i = 1\)</span> if patient <span class="math inline">\(i\)</span> responds and <span class="math inline">\(X_i = 0\)</span> otherwise. By <a href="#/thm-binomial-sum-bernoulli" class="quarto-xref">Theorem&nbsp;1</a>, the number of responders <span class="math inline">\(S = \sum_{i=1}^5 X_i\)</span> is <span class="math inline">\({\operatorname{Bin}\mathopen{}\left(5, 0.2\right)\mathclose{}}\)</span>, so the probability that nobody responds is:</p>
-<p><span id="eqn-2c645638" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 4 (Counting treatment responders)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: the X_i say which patients respond, i counts them, and S is the number who respond -->
+<p>Suppose five patients each respond to a treatment with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.2\)</span>, <a href="independence.html#def-indpt">independently</a> of one another, and let <span class="math inline">\(X_i = 1\)</span> if patient <span class="math inline">\(i\)</span> responds and <span class="math inline">\(X_i = 0\)</span> otherwise. By <a href="#/thm-binomial-sum-bernoulli" class="quarto-xref">Theorem&nbsp;1</a>, the number of responders <span class="math inline">\(S = \sum_{i=1}^5 X_i\)</span> is <span class="math inline">\({\operatorname{Bin}\mathopen{}\left(5, 0.2\right)\mathclose{}}\)</span>, so the value <span class="math inline">\(x = 0\)</span> in <a href="#/eq-binom-pmf" class="quarto-xref">Equation&nbsp;1</a> gives the probability that nobody responds:</p>
+<p><span id="eq-exm-binomial-sum-bernoulli"><span class="math display">\[
 \begin{aligned}
 \mathbb{P}(S = 0)
 &amp;= \binom{5}{0} (0.2)^0 (1 - 0.2)^{5 - 0}
-&amp;&amp; \text{(binomial PMF with } n = 5,\ \pi= 0.2,\ x = 0 \text{)} \\
+&amp;&amp; \text{(binomial PMF)} \\
 &amp;= 1 \cdot 1 \cdot(0.8)^5
 &amp;&amp; \text{(} \tbinom{5}{0} = 1 \text{ and } (0.2)^0 = 1 \text{)} \\
 &amp;= 0.32768
 &amp;&amp; \text{(evaluate the power)}
 \end{aligned}
-\]</span></span></p>
+\tag{7}\]</span></span></p>
+<!-- no-figure: the example computes one probability -->
 </div>
 </section><section class="slide level2"><div id="thm-binomial-moments" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Mean and variance of the binomial distribution)</strong></span> If <span class="math inline">\(X \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}\)</span>, then:</p>
@@ -649,7 +660,7 @@ Table&nbsp;2: Distributions typically used for test statistics
 </section><section class="slide level2"><div id="def-poisson" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Poisson distribution)</strong></span> A <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> has the <strong>Poisson <a href="./random-variables.html#def-distribution">distribution</a></strong> with <a href="./expectation.html#def-expectation">mean</a> parameter <span class="math inline">\(\mu&gt; 0\)</span>, written <span class="math inline">\(Y \sim \operatorname{Pois}(\mu)\)</span> <span class="citation" data-cites="wikipedia_poisson_distribution wiktionary_poisson_distribution"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, if:</p>
 <!-- check-literal-math-letters: allow: Y is the random variable this definition names, and y a value it takes -->
-<p><span id="eq-pois-pmf"><span class="math display">\[\mathbb{P}(Y = y) \stackrel{\text{def}}{=}\frac{\mu^{y} \text{e}^{-\mu}}{y!} \, \text{1}_{y \in {\mathbb{Z}_{\geq 0}}}, \quad y \in \mathbb{R} \tag{4}\]</span></span></p>
+<p><span id="eq-pois-pmf"><span class="math display">\[\mathbb{P}(Y = y) \stackrel{\text{def}}{=}\frac{\mu^{y} \text{e}^{-\mu}}{y!} \, \text{1}_{y \in {\mathbb{Z}_{\geq 0}}}, \quad y \in \mathbb{R} \tag{8}\]</span></span></p>
 <p>where <span class="math inline">\({\mathbb{Z}_{\geq 0}}= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> of <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integers</a>. The <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function" class="cross-site-xref">indicator</a> makes the <a href="random-variables.html#def-pmf">mass</a> <span class="math inline">\(0\)</span> outside <span class="math inline">\({\mathbb{Z}_{\geq 0}}\)</span>, where <span class="math inline">\(y!\)</span> is undefined.</p>
 </div>
 </section><section class="slide level2"><div id="exm-poisson-shapes" class="theorem example">
@@ -756,14 +767,14 @@ Figure&nbsp;1: The <a href="random-variables.html#def-pmf">mass functions</a> of
 &amp;= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}} \\
 &amp;= {\mathbb{Z}_{\geq 0}}
 \end{aligned}
-\tag{5}\]</span></span></p>
+\tag{9}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-cdf-pois" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (CDF of Poisson distribution)</strong></span> If <span class="math inline">\(Y \sim \operatorname{Pois}(\mu)\)</span>, then for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(y\)</span>:</p>
-<p><span id="eq-pois-cdf"><span class="math display">\[\mathbb{P}(Y \le y) = e^{-\mu} \sum_{j=0}^{\mathopen{}\left\lfloor y\right\rfloor\mathclose{}}\frac{\mu^j}{j!} \tag{6}\]</span></span></p>
+<p><span id="eq-pois-cdf"><span class="math display">\[\mathbb{P}(Y \le y) = e^{-\mu} \sum_{j=0}^{\mathopen{}\left\lfloor y\right\rfloor\mathclose{}}\frac{\mu^j}{j!} \tag{10}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\(y &lt; 0\)</span>, both sides are <span class="math inline">\(0\)</span> (the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is empty). For any <span class="math inline">\(y \ge 0\)</span>, the <a href="probability-basics.html#def-event">event</a> <span class="math inline">\(\{Y \le y\}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets" class="cross-site-xref">disjoint</a> <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> of events <span class="math inline">\(\{Y = j\}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for all</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integers</a> <span class="math inline">\(j \le \mathopen{}\left\lfloor y\right\rfloor\mathclose{}\)</span>. Applying the <a href="#/def-poisson">Poisson</a> <a href="random-variables.html#def-pmf">PMF</a> (<a href="#/eq-pois-pmf" class="quarto-xref">Equation&nbsp;4</a>) and factoring out the common term <span class="math inline">\(e^{-\mu}\)</span>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\(y &lt; 0\)</span>, both sides are <span class="math inline">\(0\)</span> (the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is empty). For any <span class="math inline">\(y \ge 0\)</span>, the <a href="probability-basics.html#def-event">event</a> <span class="math inline">\(\{Y \le y\}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets" class="cross-site-xref">disjoint</a> <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> of events <span class="math inline">\(\{Y = j\}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for all</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integers</a> <span class="math inline">\(j \le \mathopen{}\left\lfloor y\right\rfloor\mathclose{}\)</span>. Applying the <a href="#/def-poisson">Poisson</a> <a href="random-variables.html#def-pmf">PMF</a> (<a href="#/eq-pois-pmf" class="quarto-xref">Equation&nbsp;8</a>) and factoring out the common term <span class="math inline">\(e^{-\mu}\)</span>:</p>
 <p><span id="eqn-a9daf9ac" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{P}(Y \le y)
@@ -906,7 +917,7 @@ Figure&nbsp;2: The <a href="cumulative-distributions.html#def-cdf">CDFs</a> of s
 <p><span class="proof-title"><em>Solution 2</em>. </span>The <a href="probability-basics.html#def-probability">probability</a> is a value of the <a href="#/def-poisson">Poisson</a> <a href="random-variables.html#def-pmf">mass function</a>:</p>
 <p><span id="eq-sol-pois-dist-funs"><span class="math display">\[
 {\Pr\mathopen{}\left(X= 4\right)\mathclose{}} = \frac{\mu^4 \, {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}}{4!}
-\tag{7}\]</span></span></p>
+\tag{11}\]</span></span></p>
 <p>The R <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <code><a href="https://rdrr.io/r/stats/Poisson.html">dpois()</a></code> calculates it:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">dpois</span>(</span>
@@ -928,7 +939,7 @@ Figure&nbsp;2: The <a href="cumulative-distributions.html#def-cdf">CDFs</a> of s
 <p>The <a href="probability-basics.html#def-probability">probability</a> is a value of the <a href="cumulative-distributions.html#def-cdf">CDF</a>, which adds the probabilities of the values up to <span class="math inline">\(7\)</span>:</p>
 <p><span id="eq-sol-pois-cdf"><span class="math display">\[
 {\Pr\mathopen{}\left(X\le 7\right)\mathclose{}} = \sum_{k = 0}^{7} \frac{\mu^k \, {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}}{k!}
-\tag{8}\]</span></span></p>
+\tag{12}\]</span></span></p>
 <p>The R <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <code><a href="https://rdrr.io/r/stats/Poisson.html">ppois()</a></code> calculates it:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">ppois</span>(</span>
@@ -947,7 +958,7 @@ Figure&nbsp;2: The <a href="cumulative-distributions.html#def-cdf">CDFs</a> of s
 <p><span class="proof-title"><em>Solution 4</em>. </span>A <a href="#/def-poisson">Poisson</a> count is either at most <span class="math inline">\(5\)</span> or more than <span class="math inline">\(5\)</span>, so the two <a href="probability-basics.html#def-probability">probabilities</a> add up to <span class="math inline">\(1\)</span>:</p>
 <p><span id="eq-sol-pois-upper-tail"><span class="math display">\[
 {\Pr\mathopen{}\left(X&gt; 5\right)\mathclose{}} = 1 - {\Pr\mathopen{}\left(X\le 5\right)\mathclose{}}
-\tag{9}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p>The R <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <code><a href="https://rdrr.io/r/stats/Poisson.html">ppois()</a></code> calculates the left side when <code>lower.tail = FALSE</code>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">ppois</span>(</span>
@@ -963,7 +974,7 @@ Figure&nbsp;2: The <a href="cumulative-distributions.html#def-cdf">CDFs</a> of s
 <p><span class="theorem-title"><strong>Theorem 4 (Mean and variance of the Poisson distribution)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X is a general Poisson random variable, not a predictor -->
 <p>If <span class="math inline">\(X\)</span> has the <a href="#/def-poisson">Poisson distribution</a> with mean parameter <span class="math inline">\(\mu\)</span>, then its <a href="expectation.html#def-expectation">expectation</a> <span class="math inline">\(\mathbb{E}[X]\)</span> and its <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\operatorname{Var}(X)\)</span> are both equal to <span class="math inline">\(\mu\)</span>:</p>
-<p><span id="eq-poisson-moments"><span class="math display">\[\mathbb{E}[X] = \mu\qquad \text{and} \qquad \operatorname{Var}(X) = \mu \tag{10}\]</span></span></p>
+<p><span id="eq-poisson-moments"><span class="math display">\[\mathbb{E}[X] = \mu\qquad \text{and} \qquad \operatorname{Var}(X) = \mu \tag{14}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong>Mean.</strong></p>
@@ -1039,7 +1050,7 @@ Figure&nbsp;2: The <a href="cumulative-distributions.html#def-cdf">CDFs</a> of s
 <p>For many count <a href="loss-risk.html#def-outcome">outcomes</a>, there is some sense of an <strong>exposure magnitude</strong>, such as population size or duration of observation, which multiplicatively rescales the <a href="./expectation.html#def-expectation">expected</a> (mean) count. For a count <span class="math inline">\(Y\)</span> with exposure magnitude <span class="math inline">\(t\)</span>, the expected count is <span class="math inline">\(t\)</span> times a factor <span class="math inline">\({\lambda}\)</span> that does not depend on <span class="math inline">\(t\)</span>:</p>
 <p><span id="eq-def-exposure"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\lambda}\, t.
-\tag{11}\]</span></span></p>
+\tag{15}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-exposure-magnitude" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5</strong></span> What are some examples of <a href="#/def-exposure">exposure magnitudes</a>?</p>
@@ -1092,7 +1103,7 @@ Table&nbsp;3: Examples of exposure units
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="def-event-rate" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Event rate)</strong></span> For a count <span class="math inline">\(Y\)</span> observed over a fixed, known <a href="#/def-exposure">exposure magnitude</a> <span class="math inline">\(t &gt; 0\)</span>, the <strong>event rate</strong>, <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denoted</a> <span class="math inline">\({\lambda}\)</span>, is the mean of <span class="math inline">\(Y\)</span> divided by the exposure magnitude:</p>
-<p><span id="eq-def-event-rate"><span class="math display">\[{\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{12}\]</span></span></p>
+<p><span id="eq-def-event-rate"><span class="math display">\[{\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{16}\]</span></span></p>
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>The <a href="#/def-event-rate">event rate</a> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> of the mean: it removes the <a href="#/def-exposure">exposure magnitude</a> from the mean, so counts observed over different exposures can be compared on one scale. Regression models for counts use the same decomposition, with the <a href="#/def-event-rate">rate</a> depending on <a href="loss-risk.html#def-input">covariates</a> and the exposure magnitude known (see <a href="https://morrison-lab.github.io/rme/chapters/count-regression.html">rme’s count-regression chapter</a>).</p>
 <style type="text/css">
@@ -1107,7 +1118,7 @@ Table&nbsp;3: Examples of exposure units
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="thm-mean-vs-event-rate" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Transformation function from event rate to mean)</strong></span> If a count <span class="math inline">\(Y\)</span> is observed over <a href="#/def-exposure">exposure magnitude</a> <span class="math inline">\(t &gt; 0\)</span> with <a href="#/def-event-rate">event rate</a> <span class="math inline">\({\lambda}\)</span>, then its mean <span class="math inline">\(\mu\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\)</span> is:</p>
-<p><span id="eq-lambda-to-mu"><span class="math display">\[\mu= {\lambda}\cdot t \tag{13}\]</span></span></p>
+<p><span id="eq-lambda-to-mu"><span class="math display">\[\mu= {\lambda}\cdot t \tag{17}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/def-event-rate" class="quarto-xref">Definition&nbsp;4</a>:</p>
@@ -1226,7 +1237,7 @@ Table&nbsp;3: Examples of exposure units
 <p><span class="theorem-title"><strong>Theorem 9 (Sum of independent Poisson random variables)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X and Y are any two independent Poisson random variables, Z is their sum, and k and z are counts -->
 <p>If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="independence.html#def-indpt">independent</a> <a href="#/def-poisson">Poisson</a> <a href="random-variables.html#def-random-variable">random variables</a> with <a href="expectation.html#def-expectation">means</a> <span class="math inline">\(\mu_X\)</span> and <span class="math inline">\(\mu_Y\)</span>, then their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> <span class="math inline">\(Z = X + Y\)</span> is also a Poisson random variable, with mean <span class="math inline">\(\mu_X + \mu_Y\)</span>:</p>
-<p><span id="eq-sum-pois"><span class="math display">\[Z \sim \operatorname{Pois}(\mu_X + \mu_Y) \tag{14}\]</span></span></p>
+<p><span id="eq-sum-pois"><span class="math display">\[Z \sim \operatorname{Pois}(\mu_X + \mu_Y) \tag{18}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="probability-basics.html#def-event">event</a> <span class="math inline">\(\{Z = z\}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets" class="cross-site-xref">disjoint</a> <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union" class="cross-site-xref">union</a> of the events <span class="math inline">\(\{X = k, Y = z - k\}\)</span> for <span class="math inline">\(k = 0, 1, \ldots, z\)</span> (since <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integers</a>), so:</p>
@@ -1257,7 +1268,7 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 <span class="header-section-number">4</span> The Laplace distribution</h2>
 </section><section class="slide level2"><div id="def-laplace" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Laplace distribution)</strong></span> A <a href="./random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(Y\)</span> has the <strong>Laplace <a href="./random-variables.html#def-distribution">distribution</a></strong> with location parameter <span class="math inline">\(\mu\in \mathbb{R}\)</span> and scale parameter <span class="math inline">\(b &gt; 0\)</span>, written <span class="math inline">\(Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}\)</span> <span class="citation" data-cites="wikipedia_laplace_distribution"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>, if <span class="math inline">\(Y\)</span> is <a href="random-variables.html#def-continuous-rv">continuous</a> with <a href="random-variables.html#def-pdf">density</a>:</p>
-<p><span id="eq-laplace-pdf"><span class="math display">\[\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{15}\]</span></span></p>
+<p><span id="eq-laplace-pdf"><span class="math display">\[\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{19}\]</span></span></p>
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file: y is a value of any random variable here, not an outcome -->
@@ -1298,10 +1309,10 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 </div>
 </section><section class="slide level2"><div id="thm-laplace-moments" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 10 (Mean and variance of the Laplace distribution)</strong></span> If <span class="math inline">\(Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}\)</span> (<a href="#/def-laplace" class="quarto-xref">Definition&nbsp;6</a>), then</p>
-<p><span id="eq-laplace-moments"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{16}\]</span></span></p>
+<p><span id="eq-laplace-moments"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{20}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(U = Y - \mu\)</span>. By <a href="#/eq-laplace-pdf" class="quarto-xref">Equation&nbsp;15</a>, <span class="math inline">\(U\)</span> has <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span>, which is symmetric about <span class="math inline">\(0\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(U = Y - \mu\)</span>. By <a href="#/eq-laplace-pdf" class="quarto-xref">Equation&nbsp;19</a>, <span class="math inline">\(U\)</span> has <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span>, which is symmetric about <span class="math inline">\(0\)</span>.</p>
 <p>For the <a href="./expectation.html#def-expectation">mean</a>, the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand">integrand</a> <span class="math inline">\(u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span> is an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function">odd function</a>, so its <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> over <span class="math inline">\(\mathbb{R}\)</span> is <span class="math inline">\(0\)</span>, by the improper-integral form of <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-odd-function">the theorem on integrals of odd functions over symmetric intervals</a>. The improper-integral form applies because the integrand decays exponentially. Therefore <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>, and</p>
 <p><span id="eqn-22685b4b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1316,8 +1327,8 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 &amp;= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
 \end{aligned}
 \]</span></span></p>
-<p>because <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>. The integrand <span class="math inline">\(u^2 \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span> is an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-even-function">even function</a>, so</p>
-<p><span id="eqn-c341f615" class="equation-anchor-auto"><span class="math display">\[
+<p>because <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>. The integrand <span class="math inline">\(u^2 \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}\)</span> is an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-even-function">even function</a>, so its integral over <span class="math inline">\(\mathbb{R}\)</span> is twice its integral over the positive numbers. Integrate by parts twice, with boundary terms equal to <span class="math inline">\(0\)</span>:</p>
+<p><span id="eq-laplace-variance-proof"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
 &amp;= 2 \int_0^\infty u^2 \frac{1}{2b} \text{e}^{-u/b} \, du
@@ -1325,13 +1336,13 @@ Z &amp;\sim \operatorname{Pois}(\mu_X + \mu_Y) &amp;&amp; (\text{sum of independ
 &amp;= \frac{1}{b} \int_0^\infty u^2 \text{e}^{-u/b} \, du
 &amp;&amp; \text{(multiplying the constants)} \\
 &amp;= \frac{1}{b} \mathopen{}\left(2b \int_0^\infty u \text{e}^{-u/b} \, du\right)\mathclose{}
-&amp;&amp; \text{(integration by parts; the boundary terms are $0$)} \\
+&amp;&amp; \text{(integrate by parts)} \\
 &amp;= \frac{1}{b} \mathopen{}\left(2b \cdot b^2\right)\mathclose{}
-&amp;&amp; \text{(integration by parts again; the boundary terms are $0$)} \\
+&amp;&amp; \text{(integrate by parts)} \\
 &amp;= 2b^2.
 &amp;&amp; \text{(multiplying the constants)}
 \end{aligned}
-\]</span></span></p>
+\tag{21}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-laplace-vs-normal" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (Laplace and normal tails with the same mean and variance)</strong></span> &nbsp;</p>
@@ -1361,7 +1372,7 @@ Figure&nbsp;3: Laplace and standard normal densities with the same mean (0) and 
 </div>
 </div>
 </div>
-<p>The <a href="probability-basics.html#def-probability">probability</a> of landing more than <span class="math inline">\(3\)</span> <a href="variance-covariance.html#def-sd">standard deviations</a> from the mean shows how the tails differ. For the <a href="#/def-laplace">Laplace distribution</a>, <span class="math inline">\(\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} &gt; t) = \text{e}^{-t/b}\)</span>, because each tail has probability <span class="math inline">\(\frac{1}{2}\text{e}^{-t/b}\)</span> by integrating <a href="#/eq-laplace-pdf" class="quarto-xref">Equation&nbsp;15</a>.</p>
+<p>The <a href="probability-basics.html#def-probability">probability</a> of landing more than <span class="math inline">\(3\)</span> <a href="variance-covariance.html#def-sd">standard deviations</a> from the mean shows how the tails differ. For the <a href="#/def-laplace">Laplace distribution</a>, <span class="math inline">\(\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} &gt; t) = \text{e}^{-t/b}\)</span>, because each tail has probability <span class="math inline">\(\frac{1}{2}\text{e}^{-t/b}\)</span> by integrating <a href="#/eq-laplace-pdf" class="quarto-xref">Equation&nbsp;19</a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>t <span class="ot">&lt;-</span> <span class="dv">3</span></span>
 <span id="cb10-2"><a aria-label="2"></a><span class="fu">c</span>(</span>
@@ -1384,7 +1395,7 @@ Figure&nbsp;3: Laplace and standard normal densities with the same mean (0) and 
 \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \, t^{\alpha- 1} \text{e}^{-{\lambda}t}, &amp; t &gt; 0 \\
 0, &amp; t \le 0
 \end{cases}
-\tag{17}\]</span></span></p>
+\tag{22}\]</span></span></p>
 <p>where <span class="math inline">\(\Gamma\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">gamma function</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-gamma" class="theorem example">
@@ -1393,7 +1404,7 @@ Figure&nbsp;3: Laplace and standard normal densities with the same mean (0) and 
 <p>If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(2, {\lambda}\right)\mathclose{}}\)</span>, then <span class="math inline">\(\Gamma(2) = 1\)</span>, so the <a href="#/def-gamma">density</a> is:</p>
 <p><span id="eq-gamma-shape-two"><span class="math display">\[
 \mathbb{f}(t) = {\lambda}^2 \, t \, \text{e}^{-{\lambda}t}, \quad t &gt; 0
-\tag{18}\]</span></span></p>
+\tag{23}\]</span></span></p>
 <p>The density is <span class="math inline">\(0\)</span> at <span class="math inline">\(t = 0\)</span>, rises to a peak at <span class="math inline">\(t = 1/{\lambda}\)</span>, and then decays. <a href="#/fig-gamma-density" class="quarto-xref">Figure&nbsp;4</a> shows it for three values of <span class="math inline">\({\lambda}\)</span>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>rates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>)</span>
@@ -1447,26 +1458,28 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 </div>
 </div>
 </section><section class="slide level2"><div id="thm-gamma-moments" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 11 (Moments of the gamma distribution)</strong></span> If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}\)</span>, then for every <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(k \ge 0\)</span>:</p>
-<p><span id="eqn-8938344e" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}} = \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 11 (Moments of the gamma distribution)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: T is any gamma random variable, t its value, u a variable of integration, and k a whole number -->
+<p>If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}\)</span>, then <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for every</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a> <span class="math inline">\(k \ge 0\)</span>, the <a href="expectation.html#def-expectation">expectation of</a> <span class="math inline">\(T^k\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of two values of the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">gamma function</a>, divided by <span class="math inline">\({\lambda}^k\)</span>:</p>
+<p><span id="eq-gamma-moments"><span class="math display">\[{\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}} = \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k} \tag{24}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The substitution below reduces the <a href="./expectation.html#def-expectation">expectation</a> to the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function">gamma function</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(T\)</span> have the <a href="random-variables.html#def-pdf">density</a> of <a href="#/def-gamma" class="quarto-xref">Definition&nbsp;7</a>. The substitution <span class="math inline">\(u = {\lambda}t\)</span> reduces the <a href="./expectation.html#def-expectation">expectation</a> to the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">gamma function</a>:</p>
 <p><span id="eq-gamma-moments-proof"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}}
 &amp;= \int_0^\infty t^k \, \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \, t^{\alpha- 1} \text{e}^{-{\lambda}t} \, dt
-&amp;&amp; (\text{expectation of a continuous random variable, with the gamma density}) \\
+&amp;&amp; \text{(expectation of a function)} \\
 &amp;= \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \int_0^\infty t^{\alpha+ k - 1} \text{e}^{-{\lambda}t} \, dt
-&amp;&amp; (t^k \cdot t^{\alpha- 1} = t^{\alpha+ k - 1}) \\
-&amp;= \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \cdot \frac{1}{{\lambda}^{\alpha+ k}} \int_0^\infty u^{\alpha+ k - 1} \text{e}^{-u} \, du
+&amp;&amp; \text{(add the exponents of } t \text{)} \\
+&amp;= \frac{{\lambda}^{\alpha}}{\Gamma(\alpha) \, {\lambda}^{\alpha+ k}} \int_0^\infty u^{\alpha+ k - 1} \text{e}^{-u} \, du
 &amp;&amp; (\text{substitute } u = {\lambda}t) \\
 &amp;= \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \cdot \frac{\Gamma(\alpha+ k)}{{\lambda}^{\alpha+ k}}
 &amp;&amp; (\text{definition of } \Gamma) \\
 &amp;= \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}
-&amp;&amp; ({\lambda}^{\alpha} / {\lambda}^{\alpha+ k} = {\lambda}^{-k})
+&amp;&amp; \text{(cancel } {\lambda}^{\alpha} \text{)}
 \end{aligned}
-\tag{19}\]</span></span></p>
+\tag{25}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-gamma-mean" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Mean of the gamma distribution)</strong></span> If <span class="math inline">\(T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}\)</span>, then <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = \alpha/ {\lambda}\)</span>.</p>
@@ -1528,7 +1541,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 {\lambda}\text{e}^{-{\lambda}t}, &amp; t &gt; 0 \\
 0, &amp; t \le 0
 \end{cases}
-\tag{20}\]</span></span></p>
+\tag{26}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\(t &gt; 0\)</span>:</p>
@@ -1542,7 +1555,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 &amp;= {\lambda}\text{e}^{-{\lambda}t}
 &amp;&amp; (t^0 = 1)
 \end{aligned}
-\tag{21}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p>and <span class="math inline">\(\mathbb{f}(t) = 0\)</span> for <span class="math inline">\(t \le 0\)</span>. This <a href="random-variables.html#def-pdf">density</a> differs from the <a href="random-variables.html#def-exponential">exponential density with rate</a> <span class="math inline">\({\lambda}\)</span> only at <span class="math inline">\(t = 0\)</span>. There it is <span class="math inline">\(0\)</span> instead of <span class="math inline">\({\lambda}\)</span>. <a href="random-variables.html#thm-density-not-unique">Theorem: A density is not unique</a> shows that two densities that differ at one number belong to the same <a href="random-variables.html#def-distribution">distribution</a>.</p>
 </div>
 </section><section id="sec-weibull" class="slide level2" data-number="6"><h2>
@@ -1560,7 +1573,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 \mathbb{f}(t) &amp;= \alpha{\lambda}t^{\alpha-1}\text{e}^{-{\lambda}t^\alpha} \\
 {\mathbb{h}}(t) &amp;= \alpha{\lambda}t^{\alpha-1}
 \end{aligned}
-\tag{22}\]</span></span></p>
+\tag{28}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><a href="survival-hazard.html#thm-survival-expressions-1">Theorem: The survival function is one minus the CDF</a> gives the <a href="cumulative-distributions.html#def-cdf">CDF</a> of <span class="math inline">\(T\)</span> as <span class="math inline">\({\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 1 - \mathbb{S}(t)\)</span>, which is <span class="math inline">\(0\)</span> for <span class="math inline">\(t &lt; 0\)</span> and <span class="math inline">\(1 - \text{e}^{-{\lambda}t^\alpha}\)</span> for <span class="math inline">\(t \ge 0\)</span>. This <span class="math inline">\(\mathbb{F}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a> everywhere, with a continuous <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> everywhere except possibly <span class="math inline">\(t = 0\)</span>, so <a href="cumulative-distributions.html#thm-cdf-derivative-density">its derivative is a density</a> of <span class="math inline">\(T\)</span>:</p>
@@ -1569,7 +1582,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 \mathbb{f}&amp;= \mathbb{F}' \\
 &amp;= -\mathbb{S}'
 \end{aligned}
-\tag{23}\]</span></span></p>
+\tag{29}\]</span></span></p>
 <p>The <a href="random-variables.html#def-pdf">density function</a> <span class="math inline">\(\mathbb{f}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> every <span class="math inline">\(t &gt; 0\)</span>, so <a href="survival-hazard.html#thm-hazard-dens-surv">Theorem: The hazard equals the density over the survival function</a> gives the <a href="survival-hazard.html#def-hazard">hazard</a> there:</p>
 <p><span id="eq-prf-weibull-density-hazard"><span class="math display">\[
 \begin{aligned}
@@ -1584,7 +1597,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 &amp;= \alpha{\lambda}t^{\alpha-1}
 &amp;&amp; \text{(cancel)}
 \end{aligned}
-\tag{24}\]</span></span></p>
+\tag{30}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-weibull-mean" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 13 (Weibull mean)</strong></span> If <span class="math inline">\(T\)</span> has the <a href="#/def-weibull">Weibull distribution</a> with shape <span class="math inline">\(\alpha\)</span> and rate <span class="math inline">\({\lambda}\)</span>, then:</p>
@@ -1610,7 +1623,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 <p><span class="theorem-title"><strong>Corollary 4 (The Weibull with shape 1 is the exponential)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: T is a time, and t is a value of it, as in the definition of the Weibull distribution -->
 <p>If <span class="math inline">\(T\)</span> has the <a href="#/def-weibull">Weibull distribution</a> with shape <span class="math inline">\(\alpha= 1\)</span> and <a href="#/def-event-rate">rate</a> <span class="math inline">\({\lambda}\)</span>, then <span class="math inline">\(T\)</span> has the <a href="random-variables.html#def-exponential">exponential distribution with rate</a> <span class="math inline">\({\lambda}\)</span>, whose <a href="random-variables.html#def-pdf">density</a> at <span class="math inline">\(t \ge 0\)</span> is:</p>
-<p><span id="eq-weibull-exponential"><span class="math display">\[\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{25}\]</span></span></p>
+<p><span id="eq-weibull-exponential"><span class="math display">\[\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{31}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><a href="#/thm-weibull" class="quarto-xref">Theorem&nbsp;12</a> with <span class="math inline">\(\alpha= 1\)</span> gives the <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{f}\)</span> of <span class="math inline">\(T\)</span> at every <span class="math inline">\(t &gt; 0\)</span>:</p>
@@ -1624,7 +1637,7 @@ Figure&nbsp;4: Gamma densities with shape 2, by rate <span class="math inline">\
 &amp;= {\lambda}\text{e}^{-{\lambda}t}
 &amp;&amp; (t^0 = 1 \text{ and } t^1 = t)
 \end{aligned}
-\tag{26}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p>For <span class="math inline">\(t &lt; 0\)</span>, the density is <span class="math inline">\(\mathbb{f}(t) = 0\)</span>, because <span class="math inline">\(T\)</span> is non-negative. This density matches the <a href="random-variables.html#def-exponential">exponential density</a> at every <span class="math inline">\(t \ne 0\)</span>. Changing a density at the single point <span class="math inline">\(t = 0\)</span> does not change its <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> over any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a>, so <span class="math inline">\(T\)</span> has the <a href="random-variables.html#def-exponential">exponential distribution with rate</a> <span class="math inline">\({\lambda}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="cor-weibull-hazard-monotone" class="theorem corollary">

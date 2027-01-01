@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 00:52:06 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 01:14:20 (PST)</p>
 </section><section id="sec-loss-risk" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Loss, risk, and the best predictor</h2>
 
@@ -1232,20 +1232,20 @@ y - \hat y&amp; \text{if } \hat y\le y.
 \tag{52}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Add and subtract <span class="math inline">\(\mu\)</span> inside the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a>, <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-expand-product" class="cross-site-xref">expand</a> it, and take the <a href="./expectation.html#def-expectation">expectation</a> <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-term">term</a> by term:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Add and subtract <span class="math inline">\(\mu\)</span> inside the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a>, <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-expand-product" class="cross-site-xref">expand</a> it, and take the <a href="./expectation.html#def-expectation">expectation</a> <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-term" class="cross-site-xref">term</a> by term, with <span class="math inline">\(\mu\)</span> and <span class="math inline">\(c\)</span> as <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant" class="cross-site-xref">constants</a>:</p>
 <p><span id="eq-constant-prediction-decompose-steps"><span class="math display">\[
 \begin{aligned}
-{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
+&amp;{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}} \\
 &amp;= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left(Y - \mu\right)\mathclose{}} + {\mathopen{}\left(\mu - c\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 &amp;&amp; \text{(add and subtract } \mu\text{)} \\
 &amp;= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2} + 2{\mathopen{}\left(\mu - c\right)\mathclose{}}{\mathopen{}\left(Y - \mu\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\right]\mathclose{}}
-&amp;&amp; \text{(expand the square of a sum)} \\
+&amp;&amp; \text{(expand)} \\
 &amp;= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + 2{\mathopen{}\left(\mu - c\right)\mathclose{}}{\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
-&amp;&amp; \text{(linearity of expectation; } \mu\text{ and } c \text{ are constants)} \\
+&amp;&amp; \text{(linearity)} \\
 &amp;= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + 2{\mathopen{}\left(\mu - c\right)\mathclose{}}{\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
-&amp;&amp; \text{(variance as expected squared deviation)} \\
+&amp;&amp; \text{(variance)} \\
 &amp;= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + 2{\mathopen{}\left(\mu - c\right)\mathclose{}} \cdot 0 + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
-&amp;&amp; \text{(} {\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - \mu= 0 \text{)} \\
+&amp;&amp; \text{(} {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\text{)} \\
 &amp;= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
 &amp;&amp; \text{(zero times a number)}
 \end{aligned}

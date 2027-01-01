@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:52:06 (PST)
+Last modified: 2027-01-01 01:14:20 (PST)
 
 # 1 Exchanging the order of integration
 
@@ -36,12 +36,13 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > *Solution*. Treating $(X, Y)$ as a single [discrete](random-variables.llms.md#def-discrete-rv) [random](notation.llms.md#def-random) object taking one of the four values $(0,0)$, $(0,1)$, $(1,0)$, $(1,1)$, [LOTUS](expectation.llms.md#thm-lotus) applied to $g(x, y) = x + y$ gives directly:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
+> &{\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}} \\
 > &= \sum_{x \in \{0,1\}} \sum_{y \in \{0,1\}} (x + y)\,\mathbb{P}(X = x,\, Y = y) && \text{(LOTUS)} \\
-> &= (0{+}0)(0.2) + (0{+}1)(0.3) + (1{+}0)(0.1) + (1{+}1)(0.4) && \text{(expand the four terms)} \\
+> &= (0{+}0)(0.2) + (0{+}1)(0.3) + (1{+}0)(0.1) + (1{+}1)(0.4) && \text{(expand)} \\
 > &= 0 + 0.3 + 0.1 + 0.8 && \text{(multiply)} \\
 > &= 1.2 && \text{(add)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1}$$
 >
 > As a check:
 >
@@ -102,7 +103,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &\neq 0.15 \\
 > &= \mathbb{P}(X = 0)\,\mathbb{P}(Y = 0).
 > \end{aligned}
-> \tag{1}$$
+> \tag{2}$$
 >
 > LOTUS applies regardless, since it requires only the *actual* [joint mass function](joint-conditional.llms.md#def-joint-pmf), not [independence](independence.llms.md#def-indpt).
 >
@@ -149,29 +150,29 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &= \int_{\mathcal{R}(X)}\mathopen{}\left(\int_{\mathcal{R}(Y)} h(x, y)\,\mathbb{f}_{X,Y}(x, y)\,d\mu_Y(y)\right)\mathclose{}\,d\mu_X(x) \\
 > &= \int_{\mathcal{R}(Y)}\mathopen{}\left(\int_{\mathcal{R}(X)} h(x, y)\,\mathbb{f}_{X,Y}(x, y)\,d\mu_X(x)\right)\mathclose{}\,d\mu_Y(y)
 > \end{aligned}
-> \tag{2}$$
+> \tag{3}$$
 >
 > The choice of reference measures covers three cases:
 >
 > - **Both [continuous](random-variables.llms.md#def-continuous-rv):** both measures are [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure). Then $\mathbb{f}_{X,Y}$ is the [joint density](joint-conditional.llms.md#def-joint-pdf), and:
 >
 >   $$\int_{\mathcal{R}(X)} g(x)\,d\mu_X(x) = \int_{\mathcal{R}(X)} g(x)\,dx
->   \tag{3}$$
+>   \tag{4}$$
 >
 > - **Both [discrete](random-variables.llms.md#def-discrete-rv):** both measures are [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure). Then $\mathbb{f}_{X,Y}$ is the [joint probability mass function](joint-conditional.llms.md#def-joint-pmf), and:
 >
 >   $$\int_{\mathcal{R}(X)} g(x)\,d\mu_X(x) = \sum_{x \in \mathcal{R}(X)} g(x)
->   \tag{4}$$
+>   \tag{5}$$
 >
 > - **Mixed** (one continuous, one discrete): one measure is Lebesgue measure, and the other is counting measure. Then $\mathbb{f}_{X,Y}$ is the [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass). If $X$ is continuous and $Y$ is discrete:
 >
 >   $$\mathbb{f}_{X,Y}(x,y) = {{\mathbb{p}\mathopen{}\left(X = x \mid Y = y\right)\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}}
->   \tag{5}$$
+>   \tag{6}$$
 >
 >   If $X$ is discrete and $Y$ is continuous:
 >
 >   $$\mathbb{f}_{X,Y}(x,y) = {{\mathbb{P}\mathopen{}\left(X = x \mid Y = y\right)\mathclose{}}} \cdot{\mathbb{p}\mathopen{}\left(Y = y\right)\mathclose{}}
->   \tag{6}$$
+>   \tag{7}$$
 >
 >   The iterated integrals combine an ordinary [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) with a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation). The [conditional density](conditional-expectation.llms.md#def-cond-mixed) and the [conditional mass function](conditional-expectation.llms.md#def-cond-mixed-pmf) here are the mixed cases, with the roles of $X$ and $Y$ exchanged.
 
@@ -180,7 +181,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > *Proof*. Apply [Theorem 1](#thm-fubini-tonelli-measure) with $\mu_1 = \mu_X$ and $\mu_2 = \mu_Y$ to the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $h(x,y)\,\mathbb{f}_{X,Y}(x,y)$ on $\mathcal{R}(X) \times \mathcal{R}(Y)$. [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) is $\sigma$-finite, and so is [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) on a [countable set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-countable-set). So $\mu_X \otimes \mu_Y$ is $\sigma$-finite in all three cases. The relevant [condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) is (a) when $h \ge 0$ and (b) when ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|h(X, Y)\right|\mathclose{}\right]\mathclose{}} < \infty$. [Independence](independence.llms.md#def-indpt) is not required. When $X$ and $Y$ are [independent](independence.llms.md#def-indpt), $\mathbb{f}_{X,Y}$ is the product of the [densities](random-variables.llms.md#def-density-measure) of the two [marginals](joint-conditional.llms.md#def-marginal):
 >
 > $$\mathbb{f}_{X,Y}(x,y) = \mathbb{f}_X(x)\,\mathbb{f}_Y(y)
-> \tag{7}$$
+> \tag{8}$$
 >
 > If also $h(x, y) = g_1(x)\,g_2(y)$, then the [iterated integrals](https://morrison-lab.github.io/mds/calculus-double-integrals.html#def-iterated-integral) factor into separate [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over the marginals.
 
@@ -199,7 +200,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &= \tfrac{1}{2}
 > && \text{(substitute)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{9}$$
 >
 > So the [expectation](expectation.llms.md#def-expectation) is an [iterated integral](https://morrison-lab.github.io/mds/calculus-double-integrals.html#def-iterated-integral):
 >
@@ -218,7 +219,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= \frac{1}{2}
 > && \text{(integrate)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{10}$$
 >
 > As a check: ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \tfrac{1}{2}$, ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 1$, and ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \tfrac{1}{2}$.
 
@@ -243,7 +244,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= \frac{1}{3}
 > && \text{(integrate)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{11}$$
 >
 > **Erroneously applying the [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure):**
 >
@@ -255,7 +256,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \mathbb{f}_X(x) &= 1 \quad \forall x \in \mathopen{}\left[0, 1\right]\mathclose{} \\
 > \mathbb{f}_Y(y) &= 1 \quad \forall y \in \mathopen{}\left[0, 1\right]\mathclose{}
 > \end{aligned}
-> \tag{11}$$
+> \tag{12}$$
 >
 > But the *product* $\mathbb{f}_X(x)\,\mathbb{f}_Y(y) = 1$ on $[0, 1]^2$ is the density of an *independent* [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair), not of $(X, X)$, as [Figure 2](#fig-fubini-prob-fail) shows. Integrating $xy$ against that product gives:
 >
@@ -270,7 +271,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= \frac{1}{4}
 > && \text{(integrate)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{13}$$
 >
 > This calculation recovers ${\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}$ for *independent* uniforms ($\tfrac{1}{4}$), not ${\mathbb{E}\mathopen{}\left[XX\right]\mathclose{}}$ for the perfectly correlated pair ($\tfrac{1}{3}$). The lesson is that [Corollary 1](#cor-fubini-joint) requires the *actual* joint density $\mathbb{f}_{X,Y}$. For independent $(X, Y)$, this density factors as $\mathbb{f}_X(x)\,\mathbb{f}_Y(y)$. For dependent $(X, Y)$, $\mathbb{f}_{X,Y}$ need not factor. For $(X, X)$, there is no joint density on $\mathbb{R}^2$ at all, so [Corollary 1](#cor-fubini-joint) does not apply.
 >
@@ -336,7 +337,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= 1
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{14}$$
 >
 > > **NOTE:**
 > >
@@ -387,7 +388,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > **Theorem 2 (Law of iterated expectations: the mean of a conditional expectation is the mean)** Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Each is [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv). Let ${\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}$ be their [joint PMF](joint-conditional.llms.md#def-joint-pmf), [joint density](joint-conditional.llms.md#def-joint-pdf), or [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass). Let the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|Y\right|\mathclose{}$ be less than infinity. Then the mean of the [conditional expectation of](conditional-expectation.llms.md#def-cond-expectation-rv) $Y$ given $X$ is the mean of $Y$:
 >
 > $${\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
-> \tag{14}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
@@ -415,7 +416,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > && \text{(Fubini)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{16}$$
 
 > **NOTE:**
 >
@@ -475,14 +476,14 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > by_cyl
 > ```
 >
-> The [conditional mean](conditional-expectation.llms.md#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$ at each $x$ is a value of [the conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function). Four-cylinder cars average 29.3 miles per gallon, and eight-cylinder cars average 15.0. Weighting the 5 conditional means by $\mathbb{P}(X = x)$ gives 23.446, which equals the overall average miles per gallon, 23.446, as [Equation 14](#eq-lie) states.
+> The [conditional mean](conditional-expectation.llms.md#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}$ at each $x$ is a value of [the conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function). Four-cylinder cars average 29.3 miles per gallon, and eight-cylinder cars average 15.0. Weighting the 5 conditional means by $\mathbb{P}(X = x)$ gives 23.446, which equals the overall average miles per gallon, 23.446, as [Equation 15](#eq-lie) states.
 
 > **NOTE:**
 >
 > **Theorem 3 (Conditional law of iterated expectations: conditioning on more variables first changes nothing)** Let $X$, $Y$, and $Z$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Each is [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv). Let ${\mathbb{p}\mathopen{}\left(X=x,\, Y=y,\, Z=z\right)\mathclose{}}$ be a [density](random-variables.llms.md#def-density-measure) of their [joint distribution](joint-conditional.llms.md#def-joint-distribution) with respect to a [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure), with one factor for each variable: [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) if the variable is discrete, and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) if it is continuous. Let the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|Y\right|\mathclose{}$ be less than infinity. Then the [conditional expectation of](conditional-expectation.llms.md#def-cond-expectation-general) ${{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}}$ given $Z$ is the conditional expectation of $Y$ given $Z$, with [probability](probability-basics.llms.md#def-probability) 1:
 >
 > $${{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}} \mid Z\right]\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}}}
-> \tag{16}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -499,12 +500,12 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= {{\mathbb{p}\mathopen{}\left(Y=y \mid X=x,\, Z=z\right)\mathclose{}}}
 > && \text{(conditional density)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{18}$$
 >
 > So for these two variables, the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y_z \mid X_z = x\right]\mathclose{}}}$ is ${{\mathbb{E}\mathopen{}\left[Y \mid X=x,\, Z=z\right]\mathclose{}}}$, and the [mean](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y_z\right]\mathclose{}}$ is ${{\mathbb{E}\mathopen{}\left[Y \mid Z=z\right]\mathclose{}}}$. ${{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}}$ is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $X$ and $Z$, so [Definition: Conditional expectation of a function of](conditional-expectation.llms.md#def-cond-expectation-general) $X$ and $Y$ makes ${{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}} \mid Z=z\right]\mathclose{}}}$ the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of ${{\mathbb{E}\mathopen{}\left[Y \mid X=x,\, Z=z\right]\mathclose{}}}$ against the density ${{\mathbb{p}\mathopen{}\left(X=x \mid Z=z\right)\mathclose{}}}$ of $X_z$. This integral is ${\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y_z \mid X_z\right]\mathclose{}}}\right]\mathclose{}}$, and [Theorem 2](#thm-lie) says that it equals ${\mathbb{E}\mathopen{}\left[Y_z\right]\mathclose{}}$:
 >
 > $${{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}} \mid Z=z\right]\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y \mid Z=z\right]\mathclose{}}}
-> \tag{18}$$
+> \tag{19}$$
 >
 > The two sides are equal at every such $z$, so they are equal as random variables with probability 1.
 
@@ -522,14 +523,14 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > {{\mathbb{E}\mathopen{}\left[Y \mid X=1\right]\mathclose{}}} &= 10 \\
 > {{\mathbb{E}\mathopen{}\left[Y \mid X=0\right]\mathclose{}}} &= 6
 > \end{aligned}
-> \tag{19}$$
+> \tag{20}$$
 >
 > The [law of iterated expectations](#thm-lie) gives the [mean](expectation.llms.md#def-expectation) of $Y$:
 >
 > $$\begin{aligned}
 > &{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}
-> && \text{(}\href{#eq-lie}{\text{Equation~14}}\text{)}
+> && \text{(}\href{#eq-lie}{\text{Equation~15}}\text{)}
 > \\&= {{\mathbb{E}\mathopen{}\left[Y \mid X=1\right]\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(X=1\right)\mathclose{}} + {{\mathbb{E}\mathopen{}\left[Y \mid X=0\right]\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(X=0\right)\mathclose{}}
 > && \text{(LOTUS)}
 > \\&= 10 \cdot 0.5 + 6 \cdot 0.5
@@ -539,14 +540,14 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= 8
 > && \text{(add)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{21}$$
 
 > **NOTE:**
 >
 > **Corollary 2 (The law of iterated expectations holds for a function of** $X$ and $Y$) Let $X$ be a [random variable](random-variables.llms.md#def-random-variable), and let $Y$ be a random variable or a [random vector](random-vectors.llms.md#def-random-vector). Let $X$ and every coordinate of $Y$ be [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv). Let ${\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}$ be a [density](random-variables.llms.md#def-density-measure) of the [joint distribution](joint-conditional.llms.md#def-joint-distribution) of $X$ and $Y$ with respect to a [product measure](https://morrison-lab.github.io/mds/measures-product.html#def-product-measure), with one factor for $X$ and one for each coordinate of $Y$: [counting measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-counting-measure) for a discrete one, and [Lebesgue measure](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-lebesgue-measure) for a continuous one. If $Y$ is a random variable, this density is the [joint PMF](joint-conditional.llms.md#def-joint-pmf), [joint density](joint-conditional.llms.md#def-joint-pdf), or [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass). Let $h$ be a [measurable function](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) of $X$ and $Y$, where the [mean](expectation.llms.md#def-expectation) of $\mathopen{}\left|h(X, Y)\right|\mathclose{}$ is less than infinity. Then the mean of the [conditional expectation of](conditional-expectation.llms.md#def-cond-expectation-general) $h(X, Y)$ given $X$ is the mean of $h(X, Y)$:
 >
 > $${\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[h(X, Y)\right]\mathclose{}}
-> \tag{21}$$
+> \tag{22}$$
 
 > **NOTE:**
 >
@@ -556,14 +557,14 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X\right]\mathclose{}}}\right]\mathclose{}}
 > \\&= \int_{S} {{\mathbb{E}\mathopen{}\left[h(X, Y) \mid X=x\right]\mathclose{}}} \cdot{\mathbb{p}\mathopen{}\left(X=x\right)\mathclose{}}\, d\mu(x)
 > && \text{(LOTUS)}
-> \\&= \int_{S} \mathopen{}\left(\int_{\mathcal{R}(Y)} h(x, y) \cdot{{\mathbb{p}\mathopen{}\left(Y=y \mid X=x\right)\mathclose{}}}\, d\nu(y)\right)\mathclose{} \cdot{\mathbb{p}\mathopen{}\left(X=x\right)\mathclose{}}\, d\mu(x)
+> \\&= \int_{S} \int_{\mathcal{R}(Y)} h(x, y) \cdot{{\mathbb{p}\mathopen{}\left(Y=y \mid X=x\right)\mathclose{}}} \cdot{\mathbb{p}\mathopen{}\left(X=x\right)\mathclose{}}\, d\nu(y)\, d\mu(x)
 > && \text{(expand)}
 > \\&= \int_{S} \int_{\mathcal{R}(Y)} h(x, y) \cdot{\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}\, d\nu(y)\, d\mu(x)
 > && \text{(multiply)}
 > \\&= {\mathbb{E}\mathopen{}\left[h(X, Y)\right]\mathclose{}}
 > && \text{(Fubini)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{23}$$
 
 > **NOTE:**
 >
@@ -575,14 +576,14 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > {{\mathbb{E}\mathopen{}\left[X \cdot Y \mid X=1\right]\mathclose{}}} &= 10 \\
 > {{\mathbb{E}\mathopen{}\left[X \cdot Y \mid X=0\right]\mathclose{}}} &= 0
 > \end{aligned}
-> \tag{23}$$
+> \tag{24}$$
 >
 > [Corollary 2](#cor-lie-function) gives the [mean](expectation.llms.md#def-expectation) of the product:
 >
 > $$\begin{aligned}
 > &{\mathbb{E}\mathopen{}\left[X \cdot Y\right]\mathclose{}}
 > \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[X \cdot Y \mid X\right]\mathclose{}}}\right]\mathclose{}}
-> && \text{(}\href{#eq-lie-function}{\text{Equation~21}}\text{)}
+> && \text{(}\href{#eq-lie-function}{\text{Equation~22}}\text{)}
 > \\&= {{\mathbb{E}\mathopen{}\left[X \cdot Y \mid X=1\right]\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(X=1\right)\mathclose{}}
 > \\&\quad + {{\mathbb{E}\mathopen{}\left[X \cdot Y \mid X=0\right]\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(X=0\right)\mathclose{}}
 > && \text{(LOTUS)}
@@ -591,11 +592,13 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= 5
 > && \text{(multiply and add)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{25}$$
 
 > **NOTE:**
 >
-> **Exercise 2 (Both-discrete case, infinite support: joint PMF)** Let $X$ and $Y$ be [independent](independence.llms.md#def-indpt), each Geometric on
+> **Exercise 2 (Both-discrete case, infinite support: joint PMF)**
+>
+> Let $X$ and $Y$ be [independent](independence.llms.md#def-indpt), each Geometric on
 >
 > $$\begin{aligned}
 > \mathcal{R}(X) &= \mathcal{R}(Y) \\
@@ -620,30 +623,31 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > The [derivation](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-derivation) uses the standard geometric-series facts $\sum_{y=0}^{\infty} p^y = \frac{1}{1-p}$ and $\sum_{y=0}^{\infty} y\,p^y = \frac{p}{(1-p)^2}$ (e.g. Casella and Berger [\[2\]](#ref-CaseBerg01)). By [Corollary 1](#cor-fubini-joint) (both-discrete case), summing over $y$ first for each fixed $x$:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
-> &= \sum_{x=0}^{\infty} \sum_{y=0}^{\infty} (x + y)\,\mathbb{P}(X = x,\, Y = y)
-> && \text{(joint-distribution form of Fubini--Tonelli)}
+> &{\mathbb{E}\mathopen{}\left[X + Y\right]\mathclose{}}
+> \\&= \sum_{x=0}^{\infty} \sum_{y=0}^{\infty} (x + y)\,\mathbb{P}(X = x,\, Y = y)
+> && \text{(}\href{#cor-fubini-joint}{\text{Corollary~1}}\text{)}
 > \\&= \sum_{x=0}^{\infty} \sum_{y=0}^{\infty} (x + y)(1-p)^2 p^{x+y}
 > && \text{(substitute the joint PMF)}
 > \\&= \sum_{x=0}^{\infty} (1-p)^2 p^x \sum_{y=0}^{\infty} (x + y)\,p^y
-> && \text{(factor } (1-p)^2 p^x \text{ out of the inner sum)}
+> && \text{(factor out } (1-p)^2 p^x \text{)}
 > \\&= \sum_{x=0}^{\infty} (1-p)^2 p^x
 >   \mathopen{}\left(x \sum_{y=0}^{\infty} p^y + \sum_{y=0}^{\infty} y\,p^y\right)\mathclose{}
-> && \text{(split the inner sum; factor out } x \text{)}
+> && \text{(split the inner sum)}
 > \\&= \sum_{x=0}^{\infty} (1-p)^2 p^x
 >   \mathopen{}\left(\frac{x}{1-p} + \frac{p}{(1-p)^2}\right)\mathclose{}
 > && \text{(geometric-series facts)}
 > \\&= \sum_{x=0}^{\infty} p^x \mathopen{}\left[x(1-p) + p\right]\mathclose{}
-> && \text{(multiply } (1-p)^2 \text{ into the parentheses)}
+> && \text{(multiply by } (1-p)^2 \text{)}
 > \\&= (1-p) \sum_{x=0}^{\infty} x\,p^x + p \sum_{x=0}^{\infty} p^x
-> && \text{(distribute the sum over the terms; factor out the constants)}
+> && \text{(split the sum)}
 > \\&= (1-p) \cdot\frac{p}{(1-p)^2} + p \cdot\frac{1}{1-p}
 > && \text{(geometric-series facts)}
 > \\&= \frac{p}{1-p} + \frac{p}{1-p}
 > && \text{(cancel } 1 - p \text{)}
 > \\&= \frac{2p}{1-p}
 > && \text{(add)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{26}$$
 >
 > As a check,
 >
@@ -719,7 +723,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= 0.4
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{27}$$
 >
 > For $y = 1$ and $x \in \mathopen{}\left[0, 2\right]\mathclose{}$:
 >
@@ -732,7 +736,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= 0.3
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{28}$$
 >
 > [Corollary 1](#cor-fubini-joint), in its mixed case with $h(x, y) = x$, gives the [mean](expectation.llms.md#def-expectation):
 >
@@ -741,13 +745,13 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &= \sum_{y = 0}^{1} \int_0^{y + 1} x \cdot{\mathbb{p}\mathopen{}\left(X = x,\, Y = y\right)\mathclose{}}\,dx
 > && \text{(iterated integral)}
 > \\&= \int_0^1 x \cdot 0.4\,dx + \int_0^2 x \cdot 0.3\,dx
-> && \text{(}\href{#eq-fubini-joint-mixed-zero}{\text{Equation~25}}\text{, }\href{#eq-fubini-joint-mixed-one}{\text{Equation~26}}\text{)}
+> && \text{(}\href{#eq-fubini-joint-mixed-zero}{\text{Equation~27}}\text{, }\href{#eq-fubini-joint-mixed-one}{\text{Equation~28}}\text{)}
 > \\&= 0.4 \cdot\frac{1}{2} + 0.3 \cdot 2
 > && \text{(integrate } x \text{)}
 > \\&= 0.8
 > && \text{(add)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{29}$$
 >
 > [The law of iterated expectations](#thm-lie) gives the same number. It applies, because $X$ is never negative and is at most $2$. Given $Y = y$, the mean of $X$ is the midpoint of its [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), as [Example: Expectation of a uniform random variable](expectation.llms.md#exm-expectation-uniform) shows:
 >
@@ -760,7 +764,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= 0.8
 > && \text{(add)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{30}$$
 >
 > In [Figure 4](#fig-fubini-joint-mixed), the area under each line is a [probability](probability-basics.llms.md#def-probability) of $Y$:
 >
@@ -768,7 +772,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > 0.4 \cdot 1 &= {\mathbb{P}\mathopen{}\left(Y = 0\right)\mathclose{}}
 > \\ 0.3 \cdot 2 &= {\mathbb{P}\mathopen{}\left(Y = 1\right)\mathclose{}}
 > \end{aligned}
-> \tag{29}$$
+> \tag{31}$$
 >
 > > **NOTE:**
 > >
@@ -812,9 +816,9 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > Let $q$ be a number in the [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) $(0, 1)$. Let $Y$ be a [random variable](random-variables.llms.md#def-random-variable) with the [mass function](random-variables.llms.md#def-pmf):
 >
 > $${\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}} = (1 - q) \cdot q^y, \quad y \in {\mathbb{Z}_{\geq 0}}
-> \tag{30}$$
+> \tag{32}$$
 >
-> [Equation 30](#eq-fubini-joint-mixed-infinite-mass) is the mass function of a geometric variable that starts at $0$.
+> [Equation 32](#eq-fubini-joint-mixed-infinite-mass) is the mass function of a geometric variable that starts at $0$.
 >
 > Given $Y = y$, let $X$ be [uniform](random-variables.llms.md#def-uniform) on the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $\mathopen{}\left[0, y + 1\right]\mathclose{}$.
 >
@@ -831,9 +835,9 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &= {{\mathbb{p}\mathopen{}\left(X = x \mid Y = y\right)\mathclose{}}} \cdot{\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}}
 > && \text{(conditional density)}
 > \\&= \frac{1}{y + 1} \cdot(1 - q) \cdot q^y
-> && \text{(uniform, }\href{#eq-fubini-joint-mixed-infinite-mass}{\text{Equation~30}}\text{)}
+> && \text{(uniform, }\href{#eq-fubini-joint-mixed-infinite-mass}{\text{Equation~32}}\text{)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{33}$$
 >
 > $Y$ has infinitely many values, so the [mean](expectation.llms.md#def-expectation) of $X$ is an [infinite sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral). [Corollary 1](#cor-fubini-joint) with $h(x, y) = x$ allows this form, because $X$ is never negative:
 >
@@ -842,17 +846,17 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &= \sum_{y = 0}^{\infty} \int_0^{y + 1} x \cdot{\mathbb{p}\mathopen{}\left(X = x,\, Y = y\right)\mathclose{}}\,dx
 > && \text{(iterated integral)}
 > \\&= \sum_{y = 0}^{\infty} \frac{(1 - q) \cdot q^y}{y + 1} \int_0^{y + 1} x\,dx
-> && \text{(}\href{#eq-fubini-joint-mixed-infinite-joint}{\text{Equation~31}}\text{)}
+> && \text{(}\href{#eq-fubini-joint-mixed-infinite-joint}{\text{Equation~33}}\text{)}
 > \\&= \sum_{y = 0}^{\infty} \frac{(1 - q) \cdot q^y}{y + 1} \cdot\frac{(y + 1)^2}{2}
 > && \text{(integrate } x \text{)}
 > \\&= \frac{1 - q}{2} \sum_{y = 0}^{\infty} (y + 1) \cdot q^y
 > && \text{(cancel } y + 1 \text{)}
 > \\&= \frac{1 - q}{2} \cdot\frac{1}{(1 - q)^2}
-> && \text{(}\href{#eq-fubini-joint-mixed-infinite-series}{\text{Equation~33}}\text{)}
+> && \text{(}\href{#eq-fubini-joint-mixed-infinite-series}{\text{Equation~35}}\text{)}
 > \\&= \frac{1}{2(1 - q)}
 > && \text{(cancel } 1 - q \text{)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{34}$$
 >
 > The infinite sum in the fourth line follows from a change of order. All its terms are positive, so [Theorem 1](#thm-fubini-tonelli-measure) allows the change. Then two geometric [series](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) give the value [\[2\]](#ref-CaseBerg01):
 >
@@ -867,7 +871,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= \frac{1}{(1 - q)^2}
 > && \text{(geometric series)}
 > \end{aligned}
-> \tag{33}$$
+> \tag{35}$$
 >
 > [The law of iterated expectations](#thm-lie) gives the same mean. It applies, because $X$ is never negative and its mean is less than infinity. The calculation uses the mean of $Y$:
 >
@@ -882,11 +886,11 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= (1 - q) \cdot q \sum_{y = 0}^{\infty} (y + 1) \cdot q^y
 > && \text{(constant factor)}
 > \\&= (1 - q) \cdot q \cdot\frac{1}{(1 - q)^2}
-> && \text{(}\href{#eq-fubini-joint-mixed-infinite-series}{\text{Equation~33}}\text{)}
+> && \text{(}\href{#eq-fubini-joint-mixed-infinite-series}{\text{Equation~35}}\text{)}
 > \\&= \frac{q}{1 - q}
 > && \text{(cancel } 1 - q \text{)}
 > \end{aligned}
-> \tag{34}$$
+> \tag{36}$$
 >
 > Given $Y = y$, the mean of $X$ is the midpoint of its [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), as [Example: Expectation of a uniform random variable](expectation.llms.md#exm-expectation-uniform) shows. Then [linearity of expectation](expectation.llms.md#cor-linearity-affine) gives:
 >
@@ -899,13 +903,13 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= \frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} + 1}{2}
 > && \text{(linearity)}
 > \\&= \frac{1}{2} \cdot\mathopen{}\left(\frac{q}{1 - q} + 1\right)\mathclose{}
-> && \text{(}\href{#eq-fubini-joint-mixed-infinite-count}{\text{Equation~34}}\text{)}
+> && \text{(}\href{#eq-fubini-joint-mixed-infinite-count}{\text{Equation~36}}\text{)}
 > \\&= \frac{1}{2(1 - q)}
 > && \text{(common denominator)}
 > \end{aligned}
-> \tag{35}$$
+> \tag{37}$$
 >
-> [Table 1](#tbl-fubini-joint-mixed-infinite) compares [Equation 32](#eq-fubini-joint-mixed-infinite-mean) for $q = 1/2$ with the first 2001 terms of the infinite sum in its third line:
+> [Table 1](#tbl-fubini-joint-mixed-infinite) compares [Equation 34](#eq-fubini-joint-mixed-infinite-mean) for $q = 1/2$ with the first 2001 terms of the infinite sum in its third line:
 >
 > Show code
 >
@@ -952,19 +956,19 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
 > &= \int_{u=0}^{\infty} u\,\mathbb{f}(u)\,du
-> && \text{(expectation of a continuous random variable; } T \ge 0 \text{)}\\
+> && \text{(expectation, with } T \ge 0 \text{)}\\
 > &= \int_{u=0}^{\infty}\mathopen{}\left(\int_{t=0}^{u} 1\,dt\right)\mathclose{}\mathbb{f}(u)\,du
 > && \text{(} u = \textstyle\int_0^u 1\,dt \text{)}\\
 > &= \int_{u=0}^{\infty}\int_{t=0}^{u} \mathbb{f}(u)\,dt\,du
-> && \text{(move } \mathbb{f}(u) \text{ inside the inner integral)}\\
+> && \text{(move } \mathbb{f}(u) \text{ inside)}\\
 > &= \int_{t=0}^{\infty}\int_{u=t}^{\infty} \mathbb{f}(u)\,du\,dt
-> && \text{(Tonelli: exchange the order over } 0 \le t \le u \text{)}\\
+> && \text{(exchange the order)}\\
 > &= \int_{t=0}^{\infty}\Pr(T>t)\,dt
-> && \text{(integrate the density over } (t, \infty) \text{)}\\
+> && \text{(integral over } (t, \infty) \text{)}\\
 > &= \int_{t=0}^{\infty}\mathbb{S}(t)\,dt
-> && \text{(definition of the survival function)}
+> && \text{(survival function)}
 > \end{aligned}
-> \tag{36}$$
+> \tag{38}$$
 >
 > Every equality also holds when $\int_{u=0}^{\infty} u\,\mathbb{f}(u)\,du$ is infinite, because Tonelli’s theorem needs only a non-negative integrand. Therefore $\int_{t=0}^{\infty} \mathbb{S}(t)\,dt$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ is defined.
 >

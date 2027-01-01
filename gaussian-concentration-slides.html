@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 00:52:06 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 01:14:20 (PST)</p>
 </section><section id="sec-conditional-precision" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Conditional precision and coprecision</h2>
 
@@ -485,13 +485,13 @@ v_i &amp;\stackrel{\text{def}}{=}{{\operatorname{Var}\mathopen{}\left(X_i \mid\m
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-precision-matrix-inverse" class="quarto-xref">Theorem&nbsp;1</a>, <span class="math inline">\(\mathbf{K}= {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}\)</span>, so <span class="math inline">\({\det\mathopen{}\left(\mathbf{K}\right)\mathclose{}} = 1 / {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}\)</span> (the <a href="https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant">determinant</a> of an <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse">inverse</a> is the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal">reciprocal</a> of the determinant). Substituting both into the <a href="./joint-conditional.html#def-joint-pdf">joint density</a> of <a href="multivariate-gaussian.html#cor-mvn-mahalanobis">Corollary: The multivariate normal density decreases with Mahalanobis distance</a>, with the <a href="https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis" class="cross-site-xref">Mahalanobis distance</a> written out:</p>
 <p><span id="eq-mvn-density-precision-proof"><span class="math display">\[
 \begin{aligned}
-\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+&amp;\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \\
 &amp;= \frac{1}{(2\pi)^{p/2} {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{1/2}}
 \text{e}^{-\frac{1}{2} {{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}}^{\top} {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}}
-&amp;&amp; \text{(the multivariate Gaussian density)} \\
+&amp;&amp; \text{(multivariate Gaussian density)} \\
 &amp;= \frac{{\det\mathopen{}\left(\mathbf{K}\right)\mathclose{}}^{1/2}}{(2\pi)^{p/2}}
 \text{e}^{-\frac{1}{2} {{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}}^{\top} \mathbf{K} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}}
-&amp;&amp; \text{(substitute } {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} = \mathbf{K}\text{ and } 1 / {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}} = {\det\mathopen{}\left(\mathbf{K}\right)\mathclose{}} \text{)}
+&amp;&amp; \text{(substitute } \mathbf{K}\text{)}
 \end{aligned}
 \tag{11}\]</span></span></p>
 </div>
@@ -654,9 +654,9 @@ Figure&nbsp;1: Contours and surface of the <a href="./random-variables.html#def-
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="multivariate-gaussian.html#exm-mvn-univariate">Example: The univariate normal is the case <span class="math inline">\(p = 1\)</span></a>, <span class="math inline">\(X\)</span> is the case <span class="math inline">\(p = 1\)</span> of the <a href="./multivariate-gaussian.html#def-mvn">multivariate Gaussian distribution</a>, with <span class="math inline">\(\mathbf{\Sigma} = (\sigma^2)\)</span>. By <a href="./random-variables.html#thm-normal-moments">the mean and variance of the Gaussian distribution</a>, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \sigma^2\)</span>, so the <a href="./variance-covariance.html#def-precision">precision</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\(1 / \sigma^2= \kappa\)</span>. By <a href="#/thm-precision-matrix-inverse" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="covariance-matrix.html#def-precision-matrix">concentration matrix</a> of <span class="math inline">\(X\)</span> is the <span class="math inline">\(1 \times 1\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse">inverse</a> of <span class="math inline">\((\sigma^2)\)</span>, which is <span class="math inline">\(\mathbf{K}= (\kappa)\)</span>, so by <a href="#/thm-mvn-density-precision" class="quarto-xref">Theorem&nbsp;3</a> with <span class="math inline">\(p = 1\)</span>:</p>
 <p><span id="eq-normal-density-precision-derivation"><span class="math display">\[
 \begin{aligned}
-\mathbb{p}(X = x)
+&amp;\mathbb{p}(X = x) \\
 &amp;= \frac{\kappa^{1/2}}{(2\pi)^{1/2}} \text{e}^{-\frac{1}{2} {\mathopen{}\left(x - \mu\right)\mathclose{}} \kappa{\mathopen{}\left(x - \mu\right)\mathclose{}}}
-&amp;&amp; \text{(substitute into the concentration-matrix form)} \\
+&amp;&amp; \text{(}\href{#thm-mvn-density-precision}{\text{Theorem~3}}\text{)} \\
 &amp;= \sqrt{\frac{\kappa}{2\pi}} \text{e}^{-\frac{\kappa}{2} {\mathopen{}\left(x - \mu\right)\mathclose{}}^2}
 &amp;&amp; \text{(simplify)}
 \end{aligned}

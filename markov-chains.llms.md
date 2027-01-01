@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:52:06 (PST)
+Last modified: 2027-01-01 01:14:20 (PST)
 
 # 1 Dependence on the latest value
 
@@ -387,7 +387,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > Take a value $i$ with ${\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} > 0$. The [law of conditional probability](probability-basics.llms.md#thm-law-conditional-prob) gives:
 >
 > $$\begin{aligned}
-> {\Pr\mathopen{}\left(X_{k+ 1} = j, X_k= i\right)\mathclose{}}
+> &{\Pr\mathopen{}\left(X_{k+ 1} = j, X_k= i\right)\mathclose{}} \\
 > &= {\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} \, {{\Pr\mathopen{}\left(X_{k+ 1} = j \mid X_k= i\right)\mathclose{}}}
 > && \text{(law of conditional probability)} \\
 > &= {\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} \, p_{ij}
@@ -422,7 +422,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > *Proof*. Take a value $i$ with ${\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} > 0$. The [law of conditional probability](probability-basics.llms.md#thm-law-conditional-prob) gives:
 >
 > $$\begin{aligned}
-> {\Pr\mathopen{}\left(X_{k+ 1} = j, X_k= i\right)\mathclose{}}
+> &{\Pr\mathopen{}\left(X_{k+ 1} = j, X_k= i\right)\mathclose{}} \\
 > &= {\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} \, {{\Pr\mathopen{}\left(X_{k+ 1} = j \mid X_k= i\right)\mathclose{}}}
 > && \text{(law of conditional probability)} \\
 > &= {\Pr\mathopen{}\left(X_k= i\right)\mathclose{}} \, p_{ij}

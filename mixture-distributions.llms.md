@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:52:06 (PST)
+Last modified: 2027-01-01 01:14:20 (PST)
 
 # 1 Mixtures of densities
 
@@ -173,11 +173,11 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 > &= \int_{-\infty}^{\infty} x \, {\mathbb{p}_{\text{mix}}}(x)\,dx
-> && \text{(expectation of a continuous random variable)} \\
+> && \text{(expectation from a density)} \\
 > &= \int_{-\infty}^{\infty} x \sum_{c=1}^{K} w_c \, {\mathbb{p}_c}(x)\,dx
 > && \text{(definition of a mixture)} \\
 > &= \sum_{c=1}^{K} w_c \int_{-\infty}^{\infty} x \, {\mathbb{p}_c}(x)\,dx
-> && \text{(a finite sum of integrals is the integral of the sum)} \\
+> && \text{(integral of a finite sum)} \\
 > &= \sum_{c=1}^{K} w_c \, \mu_c
 > && \text{(definition of } \mu_c \text{)}
 > \end{aligned}
@@ -475,9 +475,11 @@ Last modified: 2027-01-01 00:52:06 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (The negative binomial converges to the Poisson)** Let the population [mean](expectation.llms.md#def-expectation) be $\mu> 0$, and let $Y_\rho\sim \operatorname{NegBin}(\mu, \rho)$. Then for each $y \in {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}$, as $\rho\rightarrow \infty$, the [negative binomial](#def-nb) [PMF](random-variables.llms.md#def-pmf) [converges](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) to the [Poisson](distributions.llms.md#def-poisson) [PMF](distributions.llms.md#eq-pois-pmf):
+> **Theorem 4 (The negative binomial converges to the Poisson)**
 >
-> $$\lim_{\rho\rightarrow \infty} \mathbb{P}(Y_\rho= y) = \frac{\mu^{y} e^{-\mu}}{y!}$$
+> Let the population [mean](expectation.llms.md#def-expectation) be $\mu> 0$, and let $Y_\rho\sim \operatorname{NegBin}(\mu, \rho)$. Then for each $y \in {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}$, as $\rho\rightarrow \infty$, the [negative binomial](#def-nb) [PMF](random-variables.llms.md#def-pmf) [converges](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) to the [Poisson](distributions.llms.md#def-poisson) [PMF](distributions.llms.md#eq-pois-pmf):
+>
+> $$\lim_{\rho\rightarrow \infty} \mathbb{P}(Y_\rho= y) = \frac{\mu^{y} e^{-\mu}}{y!} \tag{15}$$
 
 > **NOTE:**
 >
@@ -486,18 +488,21 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > $$\begin{aligned}
 > \frac{\Gamma(\rho+ y)}{\Gamma(\rho) \cdot (\rho+ \mu)^y}
 > &= \frac{\Gamma(\rho) \prod_{k=0}^{y-1} (\rho+ k)}{\Gamma(\rho) \cdot (\rho+ \mu)^y}
-> && (\Gamma(x + 1) = x\,\Gamma(x) \text{, applied } y \text{ times}) \\
+> && \text{(product for } \Gamma(\rho+ y) \text{)} \\
 > &= \prod_{k=0}^{y-1} \frac{\rho+ k}{\rho+ \mu}
-> && (\text{cancel } \Gamma(\rho) \text{; one factor of } \rho+ \mu\text{ per } k) \\
+> && \text{(cancel } \Gamma(\rho) \text{)} \\
 > &= \prod_{k=0}^{y-1} \frac{1 + k/\rho}{1 + \mu/\rho}
-> && (\text{divide each numerator and denominator by } \rho) \\
+> && \text{(divide by } \rho\text{)} \\
 > &\rightarrow \prod_{k=0}^{y-1} \frac{1 + 0}{1 + 0}
-> && (k/\rho\rightarrow 0 \text{ and } \mu/\rho\rightarrow 0 \text{; finitely many factors}) \\
+> && \text{(limit of each factor)} \\
 > &= 1
-> && (\text{simplify})
-> \end{aligned}$$
+> && \text{(simplify)}
+> \end{aligned}
+> \tag{16}$$
 >
-> For the third factor, write $x \stackrel{\text{def}}{=}\mu/\rho$, so $x \rightarrow 0$ as $\rho\rightarrow \infty$, and $\rho= \mu/x$:
+> The fourth line uses that there are only $y$ factors, and that both $k/\rho$ and $\mu/\rho$ tend to $0$.
+>
+> For the third factor, let $x \stackrel{\text{def}}{=}\mu/\rho$. Then $\rho= \mu/x$, and $x \rightarrow 0$ as $\rho\rightarrow \infty$. The [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of $\log(1 + x)/x$ as $x \rightarrow 0$ is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\log(1 + x)$ at $x = 0$, which is $1$:
 >
 > $$\begin{aligned}
 > \log\mathopen{}\left(\mathopen{}\left(1 + \frac{\mu}{\rho}\right)\mathclose{}^{-\rho}\right)\mathclose{}
@@ -506,20 +511,22 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &= -\mu\cdot \frac{\log(1 + x)}{x}
 > && (\text{substitute } \rho= \mu/x) \\
 > &\rightarrow -\mu\cdot 1
-> && (\textstyle\lim_{x \rightarrow 0} \log(1 + x)/x = 1 \text{, the derivative of } \log(1 + x) \text{ at } x = 0) \\
+> && \text{(limit of } \log(1 + x)/x \text{)} \\
 > &= -\mu
 > && (\text{simplify})
-> \end{aligned}$$
+> \end{aligned}
+> \tag{17}$$
 >
 > so, since the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), $\mathopen{}\left(1 + \mu/\rho\right)\mathclose{}^{-\rho} \rightarrow {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}$. Each of the three factors has a [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit), so their product does too:
 >
 > $$\begin{aligned}
 > \lim_{\rho\rightarrow \infty} \mathbb{P}(Y_\rho= y)
 > &= \frac{\mu^y}{y!} \cdot 1 \cdot {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}
-> && (\text{limit of a product of convergent factors}) \\
+> && \text{(limit of a product)} \\
 > &= \frac{\mu^{y} e^{-\mu}}{y!}
 > && (\text{rearrange})
-> \end{aligned}$$
+> \end{aligned}
+> \tag{18}$$
 >
 > which is the $\operatorname{Pois}(\mu)$ [PMF](random-variables.llms.md#def-pmf).
 
@@ -530,7 +537,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > Let the mean $\mu$ and the overdispersion parameter $\rho$ be positive numbers. Let the [random variable](random-variables.llms.md#def-random-variable) $\Lambda$ have the [gamma distribution](distributions.llms.md#def-gamma) with shape $\rho$ and [rate](distributions.llms.md#def-event-rate) $\rho/ \mu$. Let $Y$ be a random variable whose [conditional distribution](joint-conditional.llms.md#def-cond-distribution) given $\Lambda= {\lambda}$ is the [Poisson distribution](distributions.llms.md#def-poisson) with mean ${\lambda}$, for every positive number ${\lambda}$. Then $Y$ has the [negative binomial distribution](#def-nb) with mean $\mu$ and overdispersion parameter $\rho$:
 >
 > $$Y \sim \operatorname{NegBin}(\mu, \rho)
-> \tag{15}$$
+> \tag{19}$$
 
 > **NOTE:**
 >
@@ -545,14 +552,14 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= \frac{(\rho/\mu)^\rho}{y!\,\Gamma(\rho)} \cdot{\lambda}^{y + \rho- 1} \text{e}^{-(1 + \rho/\mu){\lambda}}
 > && \text{(collect powers)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{20}$$
 >
 > Let $a = (\rho/\mu)^\rho/ \mathopen{}\left(y!\,\Gamma(\rho)\right)\mathclose{}$ be the first factor, and let $b = 1 + \rho/\mu$. Integrate over ${\lambda}$ with the substitution $u = b{\lambda}$:
 >
 > $$\begin{aligned}
 > &{\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}}
 > \\&= \int_0^\infty a \cdot{\lambda}^{y + \rho- 1} \text{e}^{-b{\lambda}}\,d{\lambda}
-> && \text{(marginal PMF, }\href{#eq-nb-joint}{\text{Equation~16}}\text{)}
+> && \text{(marginal PMF, }\href{#eq-nb-joint}{\text{Equation~20}}\text{)}
 > \\&= a \cdot\int_0^\infty \mathopen{}\left(\frac{u}{b}\right)\mathclose{}^{y + \rho- 1} \text{e}^{-u} \cdot\frac{1}{b}\,du
 > && \text{(} {\lambda}= u/b \text{)}
 > \\&= \frac{a}{b^{y + \rho}} \cdot\int_0^\infty u^{y + \rho- 1} \text{e}^{-u}\,du
@@ -560,7 +567,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= \frac{a \cdot\Gamma(y + \rho)}{b^{y + \rho}}
 > && \text{(gamma function)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{21}$$
 >
 > Since $b = (\mu+ \rho)/\mu$, the factors that hold $\mu$ and $\rho$ combine:
 >
@@ -573,12 +580,12 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= \mathopen{}\left(1 + \frac{\mu}{\rho}\right)\mathclose{}^{-\rho} \cdot\frac{\mu^y}{(\rho+ \mu)^y}
 > && \text{(divide by } \rho\text{)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{22}$$
 >
-> Put this product into [Equation 17](#eq-nb-marginal):
+> Put this product into [Equation 21](#eq-nb-marginal):
 >
 > $${\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}} = \frac{\mu^y}{y!} \cdot\frac{\Gamma(\rho+ y)}{\Gamma(\rho) \cdot(\rho+ \mu)^y} \cdot\mathopen{}\left(1 + \frac{\mu}{\rho}\right)\mathclose{}^{-\rho}
-> \tag{19}$$
+> \tag{23}$$
 >
 > This [mass function](random-variables.llms.md#def-pmf) is the one in [Definition 5](#def-nb).
 
@@ -652,12 +659,12 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > Let $Y$ have the [negative binomial distribution](#def-nb) $\operatorname{NegBin}(\mu, \rho)$. Then its [mean](expectation.llms.md#def-expectation) is $\mu$:
 >
 > $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu
-> \tag{20}$$
+> \tag{24}$$
 >
 > Its [variance](variance-covariance.llms.md#def-variance) ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$ is greater than its mean:
 >
 > $${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \mu+ \frac{\mu^2}{\rho} > \mu
-> \tag{21}$$
+> \tag{25}$$
 
 > **NOTE:**
 >
@@ -677,7 +684,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= \frac{\mu^2}{\rho}
 > && \text{(cancel } \rho\text{)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{26}$$
 >
 > **The count given its mean.** As [Theorem: Mean and variance of the Poisson distribution](distributions.llms.md#thm-poisson-properties) shows, the mean and the variance of a Poisson count are equal, so ${{\mathbb{E}\mathopen{}\left[Y \mid\Lambda\right]\mathclose{}}} = \Lambda$ and ${{\operatorname{Var}\mathopen{}\left(Y \mid\Lambda\right)\mathclose{}}} = \Lambda$. The mean of $Y^2$ given $\Lambda$ is therefore $\Lambda+ \Lambda^2$. The mean of $\Lambda+ \Lambda^2$ is less than infinity, because the mean and the variance of $\Lambda$ are. Since $Y^2 \ge 0$, [Corollary: Joint-distribution form (without independence; corollary of Fubini–Tonelli)](fubini-tonelli.llms.md#cor-fubini-joint) shows that ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ equals the mean of $\Lambda+ \Lambda^2$. So ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ is less than infinity, as [Theorem: Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula)](variance-covariance.llms.md#thm-total-variance) needs. Since $\mathopen{}\left|Y\right|\mathclose{} \le 1 + Y^2$, ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}}$ is also less than infinity, as [Theorem: Law of iterated expectations: the mean of a conditional expectation is the mean](fubini-tonelli.llms.md#thm-lie) needs.
 >
@@ -690,9 +697,9 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= {\mathbb{E}\mathopen{}\left[\Lambda\right]\mathclose{}}
 > && \text{(Poisson mean)}
 > \\&= \mu
-> && \text{(}\href{#eq-nb-gamma-moments}{\text{Equation~22}}\text{)}
+> && \text{(}\href{#eq-nb-gamma-moments}{\text{Equation~26}}\text{)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{27}$$
 >
 > **The variance.** [Theorem: Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula)](variance-covariance.llms.md#thm-total-variance) gives the first equality:
 >
@@ -703,9 +710,9 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= {\mathbb{E}\mathopen{}\left[\Lambda\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\Lambda\right)\mathclose{}}
 > && \text{(Poisson variance and mean)}
 > \\&= \mu+ \frac{\mu^2}{\rho}
-> && \text{(}\href{#eq-nb-gamma-moments}{\text{Equation~22}}\text{)}
+> && \text{(}\href{#eq-nb-gamma-moments}{\text{Equation~26}}\text{)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{28}$$
 >
 > The second term is positive, so the variance is greater than the mean.
 
@@ -727,7 +734,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > Let $Y$ and $\Lambda$ be the variables of [Theorem 5](#thm-nb-gamma-mixture), so that $Y$ has a [negative binomial distribution](#def-nb). Its [mass function](random-variables.llms.md#def-pmf) has the form of a [mixture](#def-mixture), but it combines one [Poisson](distributions.llms.md#def-poisson) mass function for each positive number ${\lambda}$:
 >
 > $${\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}} = \int_0^\infty {\mathbb{p}\mathopen{}\left(\Lambda= {\lambda}\right)\mathclose{}} \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid\Lambda= {\lambda}\right)\mathclose{}}}\,d{\lambda}
-> \tag{25}$$
+> \tag{29}$$
 >
 > The [gamma](distributions.llms.md#def-gamma) [density](random-variables.llms.md#def-pdf) ${\mathbb{p}\mathopen{}\left(\Lambda= {\lambda}\right)\mathclose{}}$ plays the role of the [mixing weights](#def-mixing-weights), and the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) replaces the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Definition 1](#def-mixture).
 

@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 00:52:06 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 01:14:20 (PST)</p>
 </section><section id="sec-divergences" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Divergences in general</h2>
 
@@ -960,7 +960,7 @@ Figure&nbsp;3: The Rényi divergence of a coin that lands heads with probability
 <p>Let <span class="math inline">\(p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})\)</span> and <span class="math inline">\(q = (\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{1}{4})\)</span>, the <a href="random-variables.html#def-pmf">mass functions</a> of <a href="cross-entropy.html#exr-cross-entropy-numeric-definition">Exercise: Cross-entropy of two mass functions from the definition</a>. With <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithms</a> to <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base" class="cross-site-xref">base</a> 2, the <a href="#/def-renyi-divergence">Rényi divergence</a> of order <span class="math inline">\(2\)</span> is:</p>
 <p><span id="eq-renyi-divergence-three-outcomes"><span class="math display">\[
 \begin{aligned}
-{D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+&amp;{D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \\
 &amp;= \frac{1}{2 - 1} \log_2 \mathopen{}\left(\frac{(1/2)^2}{1/4} + \frac{(1/4)^2}{1/2} + \frac{(1/4)^2}{1/4}\right)\mathclose{}
 &amp;&amp; \text{(}\href{#thm-renyi-divergence-discrete}{\text{Theorem~5}}\text{)} \\
 &amp;= \log_2 \mathopen{}\left(1 + \frac{1}{8} + \frac{1}{4}\right)\mathclose{}
@@ -1211,8 +1211,9 @@ Figure&nbsp;4: The square function and its tangent line at 1. The dashed segment
 &amp;&amp; \\
 &amp;= t \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + (1 - t) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
 &amp;&amp; \text{(definition of } g\text{)} \\
-&amp;= (t - t^2) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - 2t(1 - t) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + (1 - t - (1 - t)^2) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+&amp;= (t - t^2) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - 2t(1 - t) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
 &amp;&amp; \text{(multiply out } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \text{)} \\
+&amp;\quad + (1 - t - (1 - t)^2) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \\
 &amp;= t(1 - t) \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}
 &amp;&amp; \text{(factor out } t(1 - t) \text{)} \\
 &amp;= t(1 - t) \, {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
@@ -1314,7 +1315,7 @@ Figure&nbsp;5: Two coins as points, with each coin’s two probabilities as coor
 <p>The term with the gradient is:</p>
 <p><span id="eq-bregman-divergence-entropy-coins-slope"><span class="math display">\[
 \begin{aligned}
-{(p - q)}^{\top} \nabla g\mathopen{}\left(q\right)\mathclose{}
+&amp;{(p - q)}^{\top} \nabla g\mathopen{}\left(q\right)\mathclose{} \\
 &amp;= -\tfrac{4}{10} \mathopen{}\left(\log \tfrac{9}{10} + 1\right)\mathclose{} + \tfrac{4}{10} \mathopen{}\left(\log \tfrac{1}{10} + 1\right)\mathclose{}
 &amp;&amp; \text{(substitute)} \\
 &amp;= -\tfrac{4}{10} \log 9
@@ -1348,9 +1349,10 @@ Figure&nbsp;5: Two coins as points, with each coin’s two probabilities as coor
 <p>Second, by the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-product-rule" class="cross-site-xref">product rule</a>, the <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative" class="cross-site-xref">partial derivative</a> of <span class="math inline">\(g\)</span> at <span class="math inline">\(q\)</span> with respect to entry <span class="math inline">\(k\)</span> is <span class="math inline">\(\log q_k + 1\)</span>. So:</p>
 <p><span id="eq-bregman-divergence-kl-proof"><span class="math display">\[
 \begin{aligned}
-{D_{g}\mathopen{}\left(p, q\right)\mathclose{}}
-&amp;= \sum_{k=1}^{K} p_k \log p_k - \sum_{k=1}^{K} q_k \log q_k - \sum_{k=1}^{K} (p_k - q_k) (\log q_k + 1)
+&amp;{D_{g}\mathopen{}\left(p, q\right)\mathclose{}} \\
+&amp;= \sum_{k=1}^{K} p_k \log p_k - \sum_{k=1}^{K} q_k \log q_k
 &amp;&amp; \text{(}\href{#def-bregman-divergence}{\text{Definition~5}}\text{)} \\
+&amp;\quad - \sum_{k=1}^{K} (p_k - q_k) (\log q_k + 1) \\
 &amp;= {\sum_{k=1}^{K} \mathopen{}\left(p_k \log p_k - q_k \log q_k - (p_k - q_k) (\log q_k + 1)\right)\mathclose{}}
 &amp;&amp; \text{(sum of sums)} \\
 &amp;= {\sum_{k=1}^{K} \mathopen{}\left(p_k \log p_k - p_k \log q_k - p_k + q_k\right)\mathclose{}}

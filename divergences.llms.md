@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:52:06 (PST)
+Last modified: 2027-01-01 01:14:20 (PST)
 
 # 1 Divergences in general
 
@@ -604,7 +604,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > Let $p = (\tfrac{1}{2}, \tfrac{1}{4}, \tfrac{1}{4})$ and $q = (\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{1}{4})$, the [mass functions](random-variables.llms.md#def-pmf) of [Exercise: Cross-entropy of two mass functions from the definition](cross-entropy.llms.md#exr-cross-entropy-numeric-definition). With [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2, the [Rényi divergence](#def-renyi-divergence) of order $2$ is:
 >
 > $$\begin{aligned}
-> {D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+> &{D_{2}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \\
 > &= \frac{1}{2 - 1} \log_2 \mathopen{}\left(\frac{(1/2)^2}{1/4} + \frac{(1/4)^2}{1/2} + \frac{(1/4)^2}{1/4}\right)\mathclose{}
 > && \text{(}\href{#thm-renyi-divergence-discrete}{\text{Theorem~5}}\text{)} \\
 > &= \log_2 \mathopen{}\left(1 + \frac{1}{8} + \frac{1}{4}\right)\mathclose{}
@@ -869,8 +869,9 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > && \\
 > &= t \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + (1 - t) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
 > && \text{(definition of } g\text{)} \\
-> &= (t - t^2) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - 2t(1 - t) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + (1 - t - (1 - t)^2) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> &= (t - t^2) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - 2t(1 - t) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
 > && \text{(multiply out } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \text{)} \\
+> &\quad + (1 - t - (1 - t)^2) \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \\
 > &= t(1 - t) \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - 2 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}
 > && \text{(factor out } t(1 - t) \text{)} \\
 > &= t(1 - t) \, {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
@@ -978,7 +979,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > The term with the gradient is:
 >
 > $$\begin{aligned}
-> {(p - q)}^{\top} \nabla g\mathopen{}\left(q\right)\mathclose{}
+> &{(p - q)}^{\top} \nabla g\mathopen{}\left(q\right)\mathclose{} \\
 > &= -\tfrac{4}{10} \mathopen{}\left(\log \tfrac{9}{10} + 1\right)\mathclose{} + \tfrac{4}{10} \mathopen{}\left(\log \tfrac{1}{10} + 1\right)\mathclose{}
 > && \text{(substitute)} \\
 > &= -\tfrac{4}{10} \log 9
@@ -1017,9 +1018,10 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > Second, by the [product rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-product-rule), the [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) of $g$ at $q$ with respect to entry $k$ is $\log q_k + 1$. So:
 >
 > $$\begin{aligned}
-> {D_{g}\mathopen{}\left(p, q\right)\mathclose{}}
-> &= \sum_{k=1}^{K} p_k \log p_k - \sum_{k=1}^{K} q_k \log q_k - \sum_{k=1}^{K} (p_k - q_k) (\log q_k + 1)
+> &{D_{g}\mathopen{}\left(p, q\right)\mathclose{}} \\
+> &= \sum_{k=1}^{K} p_k \log p_k - \sum_{k=1}^{K} q_k \log q_k
 > && \text{(}\href{#def-bregman-divergence}{\text{Definition~5}}\text{)} \\
+> &\quad - \sum_{k=1}^{K} (p_k - q_k) (\log q_k + 1) \\
 > &= {\sum_{k=1}^{K} \mathopen{}\left(p_k \log p_k - q_k \log q_k - (p_k - q_k) (\log q_k + 1)\right)\mathclose{}}
 > && \text{(sum of sums)} \\
 > &= {\sum_{k=1}^{K} \mathopen{}\left(p_k \log p_k - p_k \log q_k - p_k + q_k\right)\mathclose{}}

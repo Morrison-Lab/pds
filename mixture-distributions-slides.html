@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 00:52:06 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 01:14:20 (PST)</p>
 </section><section id="sec-mixture" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Mixtures of densities</h2>
 
@@ -517,11 +517,11 @@ Figure&nbsp;1: The <a href="#/def-mixture">mixture density</a> is the top edge o
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
 &amp;= \int_{-\infty}^{\infty} x \, {\mathbb{p}_{\text{mix}}}(x)\,dx
-&amp;&amp; \text{(expectation of a continuous random variable)} \\
+&amp;&amp; \text{(expectation from a density)} \\
 &amp;= \int_{-\infty}^{\infty} x \sum_{c=1}^{K} w_c \, {\mathbb{p}_c}(x)\,dx
 &amp;&amp; \text{(definition of a mixture)} \\
 &amp;= \sum_{c=1}^{K} w_c \int_{-\infty}^{\infty} x \, {\mathbb{p}_c}(x)\,dx
-&amp;&amp; \text{(a finite sum of integrals is the integral of the sum)} \\
+&amp;&amp; \text{(integral of a finite sum)} \\
 &amp;= \sum_{c=1}^{K} w_c \, \mu_c
 &amp;&amp; \text{(definition of } \mu_c \text{)}
 \end{aligned}
@@ -858,28 +858,31 @@ Figure&nbsp;3: The fuel economy of the models with 4, 6, or 8 cylinders, with th
 <p>where <span class="math inline">\(\Gamma\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function">gamma function</a>, which satisfies <span class="math inline">\(\Gamma(x) = (x-1)!\)</span> for <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integers</a> <span class="math inline">\(x\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-nb-poisson-limit" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (The negative binomial converges to the Poisson)</strong></span> Let the population <a href="./expectation.html#def-expectation">mean</a> be <span class="math inline">\(\mu&gt; 0\)</span>, and let <span class="math inline">\(Y_\rho\sim \operatorname{NegBin}(\mu, \rho)\)</span>. Then for each <span class="math inline">\(y \in {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}\)</span>, as <span class="math inline">\(\rho\rightarrow \infty\)</span>, the <a href="#/def-nb">negative binomial</a> <a href="random-variables.html#def-pmf">PMF</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence" class="cross-site-xref">converges</a> to the <a href="distributions.html#def-poisson">Poisson</a> <a href="./distributions.html#eq-pois-pmf">PMF</a>:</p>
-<p><span id="eqn-6ead6fa7" class="equation-anchor-auto"><span class="math display">\[\lim_{\rho\rightarrow \infty} \mathbb{P}(Y_\rho= y) = \frac{\mu^{y} e^{-\mu}}{y!}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 4 (The negative binomial converges to the Poisson)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: Y is any negative binomial variable, y its value, k counts the factors, and x is a small positive number -->
+<p>Let the population <a href="./expectation.html#def-expectation">mean</a> be <span class="math inline">\(\mu&gt; 0\)</span>, and let <span class="math inline">\(Y_\rho\sim \operatorname{NegBin}(\mu, \rho)\)</span>. Then for each <span class="math inline">\(y \in {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}\)</span>, as <span class="math inline">\(\rho\rightarrow \infty\)</span>, the <a href="#/def-nb">negative binomial</a> <a href="random-variables.html#def-pmf">PMF</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence" class="cross-site-xref">converges</a> to the <a href="distributions.html#def-poisson">Poisson</a> <a href="./distributions.html#eq-pois-pmf">PMF</a>:</p>
+<p><span id="eq-nb-poisson-limit"><span class="math display">\[\lim_{\rho\rightarrow \infty} \mathbb{P}(Y_\rho= y) = \frac{\mu^{y} e^{-\mu}}{y!} \tag{15}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Choose a value <span class="math inline">\(y\)</span> of <span class="math inline">\(Y_\rho\)</span>. In <a href="#/def-nb" class="quarto-xref">Definition&nbsp;5</a>, the first factor <span class="math inline">\(\mu^y / y!\)</span> does not depend on <span class="math inline">\(\rho\)</span>. For the second factor, <span class="math inline">\(\Gamma(\rho+ y) = \Gamma(\rho) \prod_{k=0}^{y-1} (\rho+ k)\)</span>, by applying <span class="math inline">\(\Gamma(x + 1) = x\,\Gamma(x)\)</span> <span class="math inline">\(y\)</span> times (for <span class="math inline">\(y = 0\)</span>, the product is empty and equals 1), so:</p>
-<p><span id="eqn-0d064a38" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-nb-poisson-limit-gamma-factor"><span class="math display">\[
 \begin{aligned}
 \frac{\Gamma(\rho+ y)}{\Gamma(\rho) \cdot (\rho+ \mu)^y}
 &amp;= \frac{\Gamma(\rho) \prod_{k=0}^{y-1} (\rho+ k)}{\Gamma(\rho) \cdot (\rho+ \mu)^y}
-&amp;&amp; (\Gamma(x + 1) = x\,\Gamma(x) \text{, applied } y \text{ times}) \\
+&amp;&amp; \text{(product for } \Gamma(\rho+ y) \text{)} \\
 &amp;= \prod_{k=0}^{y-1} \frac{\rho+ k}{\rho+ \mu}
-&amp;&amp; (\text{cancel } \Gamma(\rho) \text{; one factor of } \rho+ \mu\text{ per } k) \\
+&amp;&amp; \text{(cancel } \Gamma(\rho) \text{)} \\
 &amp;= \prod_{k=0}^{y-1} \frac{1 + k/\rho}{1 + \mu/\rho}
-&amp;&amp; (\text{divide each numerator and denominator by } \rho) \\
+&amp;&amp; \text{(divide by } \rho\text{)} \\
 &amp;\rightarrow \prod_{k=0}^{y-1} \frac{1 + 0}{1 + 0}
-&amp;&amp; (k/\rho\rightarrow 0 \text{ and } \mu/\rho\rightarrow 0 \text{; finitely many factors}) \\
+&amp;&amp; \text{(limit of each factor)} \\
 &amp;= 1
-&amp;&amp; (\text{simplify})
+&amp;&amp; \text{(simplify)}
 \end{aligned}
-\]</span></span></p>
-<p>For the third factor, write <span class="math inline">\(x \stackrel{\text{def}}{=}\mu/\rho\)</span>, so <span class="math inline">\(x \rightarrow 0\)</span> as <span class="math inline">\(\rho\rightarrow \infty\)</span>, and <span class="math inline">\(\rho= \mu/x\)</span>:</p>
-<p><span id="eqn-91888e30" class="equation-anchor-auto"><span class="math display">\[
+\tag{16}\]</span></span></p>
+<p>The fourth line uses that there are only <span class="math inline">\(y\)</span> factors, and that both <span class="math inline">\(k/\rho\)</span> and <span class="math inline">\(\mu/\rho\)</span> tend to <span class="math inline">\(0\)</span>.</p>
+<p>For the third factor, let <span class="math inline">\(x \stackrel{\text{def}}{=}\mu/\rho\)</span>. Then <span class="math inline">\(\rho= \mu/x\)</span>, and <span class="math inline">\(x \rightarrow 0\)</span> as <span class="math inline">\(\rho\rightarrow \infty\)</span>. The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> of <span class="math inline">\(\log(1 + x)/x\)</span> as <span class="math inline">\(x \rightarrow 0\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of <span class="math inline">\(\log(1 + x)\)</span> at <span class="math inline">\(x = 0\)</span>, which is <span class="math inline">\(1\)</span>:</p>
+<p><span id="eq-nb-poisson-limit-log-factor"><span class="math display">\[
 \begin{aligned}
 \log\mathopen{}\left(\mathopen{}\left(1 + \frac{\mu}{\rho}\right)\mathclose{}^{-\rho}\right)\mathclose{}
 &amp;= -\rho\log\mathopen{}\left(1 + \frac{\mu}{\rho}\right)\mathclose{}
@@ -887,21 +890,21 @@ Figure&nbsp;3: The fuel economy of the models with 4, 6, or 8 cylinders, with th
 &amp;= -\mu\cdot \frac{\log(1 + x)}{x}
 &amp;&amp; (\text{substitute } \rho= \mu/x) \\
 &amp;\rightarrow -\mu\cdot 1
-&amp;&amp; (\textstyle\lim_{x \rightarrow 0} \log(1 + x)/x = 1 \text{, the derivative of } \log(1 + x) \text{ at } x = 0) \\
+&amp;&amp; \text{(limit of } \log(1 + x)/x \text{)} \\
 &amp;= -\mu
 &amp;&amp; (\text{simplify})
 \end{aligned}
-\]</span></span></p>
+\tag{17}\]</span></span></p>
 <p>so, since the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential function</a> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>, <span class="math inline">\(\mathopen{}\left(1 + \mu/\rho\right)\mathclose{}^{-\rho} \rightarrow {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}\)</span>. Each of the three factors has a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a>, so their product does too:</p>
-<p><span id="eqn-44f75a3d" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-nb-poisson-limit-product"><span class="math display">\[
 \begin{aligned}
 \lim_{\rho\rightarrow \infty} \mathbb{P}(Y_\rho= y)
 &amp;= \frac{\mu^y}{y!} \cdot 1 \cdot {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}
-&amp;&amp; (\text{limit of a product of convergent factors}) \\
+&amp;&amp; \text{(limit of a product)} \\
 &amp;= \frac{\mu^{y} e^{-\mu}}{y!}
 &amp;&amp; (\text{rearrange})
 \end{aligned}
-\]</span></span></p>
+\tag{18}\]</span></span></p>
 <p>which is the <span class="math inline">\(\operatorname{Pois}(\mu)\)</span> <a href="random-variables.html#def-pmf">PMF</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-nb-gamma-mixture" class="theorem">
@@ -910,7 +913,7 @@ Figure&nbsp;3: The fuel economy of the models with 4, 6, or 8 cylinders, with th
 <p>Let the mean <span class="math inline">\(\mu\)</span> and the overdispersion parameter <span class="math inline">\(\rho\)</span> be positive numbers. Let the <a href="random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(\Lambda\)</span> have the <a href="distributions.html#def-gamma">gamma distribution</a> with shape <span class="math inline">\(\rho\)</span> and <a href="distributions.html#def-event-rate">rate</a> <span class="math inline">\(\rho/ \mu\)</span>. Let <span class="math inline">\(Y\)</span> be a random variable whose <a href="joint-conditional.html#def-cond-distribution">conditional distribution</a> given <span class="math inline">\(\Lambda= {\lambda}\)</span> is the <a href="distributions.html#def-poisson">Poisson distribution</a> with mean <span class="math inline">\({\lambda}\)</span>, for every positive number <span class="math inline">\({\lambda}\)</span>. Then <span class="math inline">\(Y\)</span> has the <a href="#/def-nb">negative binomial distribution</a> with mean <span class="math inline">\(\mu\)</span> and overdispersion parameter <span class="math inline">\(\rho\)</span>:</p>
 <p><span id="eq-nb-gamma-mixture"><span class="math display">\[
 Y \sim \operatorname{NegBin}(\mu, \rho)
-\tag{15}\]</span></span></p>
+\tag{19}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(y\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integer</a>. The <a href="joint-conditional.html#def-joint-density-mass">joint density-mass function</a> of <span class="math inline">\(Y\)</span> and <span class="math inline">\(\Lambda\)</span> is the <a href="distributions.html#def-poisson">Poisson</a> <a href="random-variables.html#def-pmf">mass</a> at <span class="math inline">\(y\)</span> times the <a href="distributions.html#def-gamma">gamma</a> <a href="random-variables.html#def-pdf">density</a> at <span class="math inline">\({\lambda}\)</span>:</p>
@@ -924,13 +927,13 @@ Y \sim \operatorname{NegBin}(\mu, \rho)
 \\&amp;= \frac{(\rho/\mu)^\rho}{y!\,\Gamma(\rho)} \cdot{\lambda}^{y + \rho- 1} \text{e}^{-(1 + \rho/\mu){\lambda}}
 &amp;&amp; \text{(collect powers)}
 \end{aligned}
-\tag{16}\]</span></span></p>
+\tag{20}\]</span></span></p>
 <p>Let <span class="math inline">\(a = (\rho/\mu)^\rho/ \mathopen{}\left(y!\,\Gamma(\rho)\right)\mathclose{}\)</span> be the first factor, and let <span class="math inline">\(b = 1 + \rho/\mu\)</span>. Integrate over <span class="math inline">\({\lambda}\)</span> with the substitution <span class="math inline">\(u = b{\lambda}\)</span>:</p>
 <p><span id="eq-nb-marginal"><span class="math display">\[
 \begin{aligned}
 &amp;{\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}}
 \\&amp;= \int_0^\infty a \cdot{\lambda}^{y + \rho- 1} \text{e}^{-b{\lambda}}\,d{\lambda}
-&amp;&amp; \text{(marginal PMF, }\href{#eq-nb-joint}{\text{Equation~16}}\text{)}
+&amp;&amp; \text{(marginal PMF, }\href{#eq-nb-joint}{\text{Equation~20}}\text{)}
 \\&amp;= a \cdot\int_0^\infty \mathopen{}\left(\frac{u}{b}\right)\mathclose{}^{y + \rho- 1} \text{e}^{-u} \cdot\frac{1}{b}\,du
 &amp;&amp; \text{(} {\lambda}= u/b \text{)}
 \\&amp;= \frac{a}{b^{y + \rho}} \cdot\int_0^\infty u^{y + \rho- 1} \text{e}^{-u}\,du
@@ -938,7 +941,7 @@ Y \sim \operatorname{NegBin}(\mu, \rho)
 \\&amp;= \frac{a \cdot\Gamma(y + \rho)}{b^{y + \rho}}
 &amp;&amp; \text{(gamma function)}
 \end{aligned}
-\tag{17}\]</span></span></p>
+\tag{21}\]</span></span></p>
 <p>Since <span class="math inline">\(b = (\mu+ \rho)/\mu\)</span>, the factors that hold <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\rho\)</span> combine:</p>
 <p><span id="eq-nb-powers"><span class="math display">\[
 \begin{aligned}
@@ -950,11 +953,11 @@ Y \sim \operatorname{NegBin}(\mu, \rho)
 \\&amp;= \mathopen{}\left(1 + \frac{\mu}{\rho}\right)\mathclose{}^{-\rho} \cdot\frac{\mu^y}{(\rho+ \mu)^y}
 &amp;&amp; \text{(divide by } \rho\text{)}
 \end{aligned}
-\tag{18}\]</span></span></p>
-<p>Put this product into <a href="#/eq-nb-marginal" class="quarto-xref">Equation&nbsp;17</a>:</p>
+\tag{22}\]</span></span></p>
+<p>Put this product into <a href="#/eq-nb-marginal" class="quarto-xref">Equation&nbsp;21</a>:</p>
 <p><span id="eq-nb-mass"><span class="math display">\[
 {\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}} = \frac{\mu^y}{y!} \cdot\frac{\Gamma(\rho+ y)}{\Gamma(\rho) \cdot(\rho+ \mu)^y} \cdot\mathopen{}\left(1 + \frac{\mu}{\rho}\right)\mathclose{}^{-\rho}
-\tag{19}\]</span></span></p>
+\tag{23}\]</span></span></p>
 <p>This <a href="random-variables.html#def-pmf">mass function</a> is the one in <a href="#/def-nb" class="quarto-xref">Definition&nbsp;5</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-nb-gamma-mixture" class="theorem example">
@@ -1028,11 +1031,11 @@ Figure&nbsp;4: The gray bars show the <a href="https://morrison-lab.github.io/md
 <p>Let <span class="math inline">\(Y\)</span> have the <a href="#/def-nb">negative binomial distribution</a> <span class="math inline">\(\operatorname{NegBin}(\mu, \rho)\)</span>. Then its <a href="expectation.html#def-expectation">mean</a> is <span class="math inline">\(\mu\)</span>:</p>
 <p><span id="eq-nb-mean"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu
-\tag{20}\]</span></span></p>
+\tag{24}\]</span></span></p>
 <p>Its <a href="variance-covariance.html#def-variance">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span> is greater than its mean:</p>
 <p><span id="eq-nb-variance"><span class="math display">\[
 {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \mu+ \frac{\mu^2}{\rho} &gt; \mu
-\tag{21}\]</span></span></p>
+\tag{25}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="expectation.html#def-expectation">mean</a> and the <a href="variance-covariance.html#def-variance">variance</a> depend only on the <a href="random-variables.html#def-distribution">distribution</a> of <span class="math inline">\(Y\)</span>. So let <span class="math inline">\(\Lambda\)</span> have the <a href="distributions.html#def-gamma">gamma distribution</a> with shape <span class="math inline">\(\rho\)</span> and <a href="distributions.html#def-event-rate">rate</a> <span class="math inline">\(\rho/\mu\)</span>, and let <span class="math inline">\(Y\)</span> be <a href="distributions.html#def-poisson">Poisson</a> with mean <span class="math inline">\({\lambda}\)</span> given <span class="math inline">\(\Lambda= {\lambda}\)</span>, as in <a href="#/thm-nb-gamma-mixture" class="quarto-xref">Theorem&nbsp;5</a>.</p>
@@ -1050,7 +1053,7 @@ Figure&nbsp;4: The gray bars show the <a href="https://morrison-lab.github.io/md
 \\&amp;= \frac{\mu^2}{\rho}
 &amp;&amp; \text{(cancel } \rho\text{)}
 \end{aligned}
-\tag{22}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p><strong>The count given its mean.</strong> As <a href="distributions.html#thm-poisson-properties">Theorem: Mean and variance of the Poisson distribution</a> shows, the mean and the variance of a Poisson count are equal, so <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid\Lambda\right]\mathclose{}}} = \Lambda\)</span> and <span class="math inline">\({{\operatorname{Var}\mathopen{}\left(Y \mid\Lambda\right)\mathclose{}}} = \Lambda\)</span>. The mean of <span class="math inline">\(Y^2\)</span> given <span class="math inline">\(\Lambda\)</span> is therefore <span class="math inline">\(\Lambda+ \Lambda^2\)</span>. The mean of <span class="math inline">\(\Lambda+ \Lambda^2\)</span> is less than infinity, because the mean and the variance of <span class="math inline">\(\Lambda\)</span> are. Since <span class="math inline">\(Y^2 \ge 0\)</span>, <a href="fubini-tonelli.html#cor-fubini-joint">Corollary: Joint-distribution form (without independence; corollary of Fubini–Tonelli)</a> shows that <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}\)</span> equals the mean of <span class="math inline">\(\Lambda+ \Lambda^2\)</span>. So <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}\)</span> is less than infinity, as <a href="variance-covariance.html#thm-total-variance">Theorem: Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula)</a> needs. Since <span class="math inline">\(\mathopen{}\left|Y\right|\mathclose{} \le 1 + Y^2\)</span>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left|Y\right|\mathclose{}\right]\mathclose{}}\)</span> is also less than infinity, as <a href="fubini-tonelli.html#thm-lie">Theorem: Law of iterated expectations: the mean of a conditional expectation is the mean</a> needs.</p>
 <p><strong>The mean.</strong> <a href="fubini-tonelli.html#thm-lie">Theorem: Law of iterated expectations: the mean of a conditional expectation is the mean</a> gives the first equality:</p>
 <p><span id="eq-nb-mean-proof"><span class="math display">\[
@@ -1061,9 +1064,9 @@ Figure&nbsp;4: The gray bars show the <a href="https://morrison-lab.github.io/md
 \\&amp;= {\mathbb{E}\mathopen{}\left[\Lambda\right]\mathclose{}}
 &amp;&amp; \text{(Poisson mean)}
 \\&amp;= \mu
-&amp;&amp; \text{(}\href{#eq-nb-gamma-moments}{\text{Equation~22}}\text{)}
+&amp;&amp; \text{(}\href{#eq-nb-gamma-moments}{\text{Equation~26}}\text{)}
 \end{aligned}
-\tag{23}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p><strong>The variance.</strong> <a href="variance-covariance.html#thm-total-variance">Theorem: Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula)</a> gives the first equality:</p>
 <p><span id="eq-nb-variance-proof"><span class="math display">\[
 \begin{aligned}
@@ -1073,9 +1076,9 @@ Figure&nbsp;4: The gray bars show the <a href="https://morrison-lab.github.io/md
 \\&amp;= {\mathbb{E}\mathopen{}\left[\Lambda\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\Lambda\right)\mathclose{}}
 &amp;&amp; \text{(Poisson variance and mean)}
 \\&amp;= \mu+ \frac{\mu^2}{\rho}
-&amp;&amp; \text{(}\href{#eq-nb-gamma-moments}{\text{Equation~22}}\text{)}
+&amp;&amp; \text{(}\href{#eq-nb-gamma-moments}{\text{Equation~26}}\text{)}
 \end{aligned}
-\tag{24}\]</span></span></p>
+\tag{28}\]</span></span></p>
 <p>The second term is positive, so the variance is greater than the mean.</p>
 </div>
 </section><section class="slide level2"><div id="exm-nb" class="theorem example">
@@ -1095,7 +1098,7 @@ Figure&nbsp;4: The gray bars show the <a href="https://morrison-lab.github.io/md
 <p>Let <span class="math inline">\(Y\)</span> and <span class="math inline">\(\Lambda\)</span> be the variables of <a href="#/thm-nb-gamma-mixture" class="quarto-xref">Theorem&nbsp;5</a>, so that <span class="math inline">\(Y\)</span> has a <a href="#/def-nb">negative binomial distribution</a>. Its <a href="random-variables.html#def-pmf">mass function</a> has the form of a <a href="#/def-mixture">mixture</a>, but it combines one <a href="distributions.html#def-poisson">Poisson</a> mass function for each positive number <span class="math inline">\({\lambda}\)</span>:</p>
 <p><span id="eq-nb-mixture"><span class="math display">\[
 {\mathbb{P}\mathopen{}\left(Y = y\right)\mathclose{}} = \int_0^\infty {\mathbb{p}\mathopen{}\left(\Lambda= {\lambda}\right)\mathclose{}} \cdot{{\mathbb{P}\mathopen{}\left(Y = y \mid\Lambda= {\lambda}\right)\mathclose{}}}\,d{\lambda}
-\tag{25}\]</span></span></p>
+\tag{29}\]</span></span></p>
 <p>The <a href="distributions.html#def-gamma">gamma</a> <a href="random-variables.html#def-pdf">density</a> <span class="math inline">\({\mathbb{p}\mathopen{}\left(\Lambda= {\lambda}\right)\mathclose{}}\)</span> plays the role of the <a href="#/def-mixing-weights">mixing weights</a>, and the <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral" class="cross-site-xref">integral</a> replaces the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> in <a href="#/def-mixture" class="quarto-xref">Definition&nbsp;1</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-choose-distribution" class="theorem exercise">

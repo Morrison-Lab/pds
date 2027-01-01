@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:52:06 (PST)
+Last modified: 2027-01-01 01:14:20 (PST)
 
 # 1 Conditional precision and coprecision
 
@@ -156,13 +156,13 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > *Proof*. By [Theorem 1](#thm-precision-matrix-inverse), $\mathbf{K}= {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}$, so ${\det\mathopen{}\left(\mathbf{K}\right)\mathclose{}} = 1 / {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}$ (the [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) of an [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the determinant). Substituting both into the [joint density](joint-conditional.llms.md#def-joint-pdf) of [Corollary: The multivariate normal density decreases with Mahalanobis distance](multivariate-gaussian.llms.md#cor-mvn-mahalanobis), with the [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis) written out:
 >
 > $$\begin{aligned}
-> \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+> &\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \\
 > &= \frac{1}{(2\pi)^{p/2} {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{1/2}}
 > \text{e}^{-\frac{1}{2} {{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}}^{\top} {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}}
-> && \text{(the multivariate Gaussian density)} \\
+> && \text{(multivariate Gaussian density)} \\
 > &= \frac{{\det\mathopen{}\left(\mathbf{K}\right)\mathclose{}}^{1/2}}{(2\pi)^{p/2}}
 > \text{e}^{-\frac{1}{2} {{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}}^{\top} \mathbf{K} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\right)\mathclose{}}}
-> && \text{(substitute } {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} = \mathbf{K}\text{ and } 1 / {\det\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}} = {\det\mathopen{}\left(\mathbf{K}\right)\mathclose{}} \text{)}
+> && \text{(substitute } \mathbf{K}\text{)}
 > \end{aligned}
 > \tag{11}$$
 
@@ -311,9 +311,9 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > *Proof*. By [Example: The univariate normal is the case](multivariate-gaussian.llms.md#exm-mvn-univariate) $p = 1$, $X$ is the case $p = 1$ of the [multivariate Gaussian distribution](multivariate-gaussian.llms.md#def-mvn), with $\mathbf{\Sigma} = (\sigma^2)$. By [the mean and variance of the Gaussian distribution](random-variables.llms.md#thm-normal-moments), ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \sigma^2$, so the [precision](variance-covariance.llms.md#def-precision) of $X$ is $1 / \sigma^2= \kappa$. By [Theorem 1](#thm-precision-matrix-inverse), the [concentration matrix](covariance-matrix.llms.md#def-precision-matrix) of $X$ is the $1 \times 1$ [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of $(\sigma^2)$, which is $\mathbf{K}= (\kappa)$, so by [Theorem 3](#thm-mvn-density-precision) with $p = 1$:
 >
 > $$\begin{aligned}
-> \mathbb{p}(X = x)
+> &\mathbb{p}(X = x) \\
 > &= \frac{\kappa^{1/2}}{(2\pi)^{1/2}} \text{e}^{-\frac{1}{2} {\mathopen{}\left(x - \mu\right)\mathclose{}} \kappa{\mathopen{}\left(x - \mu\right)\mathclose{}}}
-> && \text{(substitute into the concentration-matrix form)} \\
+> && \text{(}\href{#thm-mvn-density-precision}{\text{Theorem~3}}\text{)} \\
 > &= \sqrt{\frac{\kappa}{2\pi}} \text{e}^{-\frac{\kappa}{2} {\mathopen{}\left(x - \mu\right)\mathclose{}}^2}
 > && \text{(simplify)}
 > \end{aligned}

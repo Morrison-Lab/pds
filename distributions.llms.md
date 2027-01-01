@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:52:06 (PST)
+Last modified: 2027-01-01 01:14:20 (PST)
 
 > **NOTE:**
 >
@@ -74,19 +74,22 @@ Last modified: 2027-01-01 00:52:06 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Two heads in three flips)** Let $X \sim {\operatorname{Bin}\mathopen{}\left(3, 1/2\right)\mathclose{}}$ be the number of heads in three flips of a fair coin. By [Equation 1](#eq-binom-pmf):
+> **Example 2 (Two heads in three flips)**
+>
+> Let $X \sim {\operatorname{Bin}\mathopen{}\left(3, 1/2\right)\mathclose{}}$ be the number of heads in three flips of a fair coin. The value $x = 2$ in [Equation 1](#eq-binom-pmf) gives:
 >
 > $$\begin{aligned}
 > \mathbb{P}(X = 2)
 > &= \binom{3}{2} \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^2 \mathopen{}\left(1 - \frac{1}{2}\right)\mathclose{}^{3 - 2}
-> && \text{(binomial PMF with } n = 3,\ \pi= 1/2,\ x = 2 \text{)} \\
+> && \text{(binomial PMF)} \\
 > &= \frac{3!}{2!\,1!} \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^2 \mathopen{}\left(\frac{1}{2}\right)\mathclose{}^1
 > && \text{(definition of } \tbinom{3}{2} \text{; } 1 - 1/2 = 1/2 \text{)} \\
 > &= 3 \cdot\frac{1}{4} \cdot\frac{1}{2}
 > && \text{(evaluate the factorials and powers)} \\
 > &= \frac{3}{8}
 > && \text{(multiply)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{2}$$
 >
 > The three [outcomes](probability-basics.llms.md#def-experiment-outcome) with two heads are $HHT$, $HTH$, and $THH$, each with [probability](probability-basics.llms.md#def-probability) $1/8$.
 
@@ -107,7 +110,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= \frac{1}{6}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{3}$$
 >
 > If $X$ were ${\operatorname{Bin}\mathopen{}\left(2, 1/2\right)\mathclose{}}$, [Equation 1](#eq-binom-pmf) would give a different probability:
 >
@@ -118,15 +121,20 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \\&= \frac{1}{4}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 
 > **NOTE:**
 >
-> **Theorem 1 (A sum of IID Bernoulli variables is binomial)** If $X_1, \ldots, X_n$ are [IID](independence.llms.md#def-iid) $\operatorname{Ber}(\pi)$ [random variables](random-variables.llms.md#def-random-variable), then their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $S = \sum_{i=1}^nX_i$ has the ${\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$ [distribution](random-variables.llms.md#def-distribution).
+> **Theorem 1 (A sum of IID Bernoulli variables is binomial)**
+>
+> If $X_1, \ldots, X_n$ are [IID](independence.llms.md#def-iid) $\operatorname{Ber}(\pi)$ [random variables](random-variables.llms.md#def-random-variable), then their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $S = \sum_{i=1}^nX_i$ has the ${\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$ [distribution](random-variables.llms.md#def-distribution):
+>
+> $$S \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}
+> \tag{5}$$
 
 > **NOTE:**
 >
-> *Proof*. Each $X_i$ is $0$ or $1$, so $S$ takes values in ${\mathopen{}\left\{0, 1, \dots, n\right\}\mathclose{}}$. Let $x \in {\mathopen{}\left\{0, 1, \dots, n\right\}\mathclose{}}$ be a value of $S$, and let $A_x$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $(s_1, \ldots, s_n) \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ with exactly $x$ ones. The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{S = x\right\}\mathclose{}}$ is the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the events ${\mathopen{}\left\{X_1 = s_1, \ldots, X_n = s_n\right\}\mathclose{}}$ over $(s_1, \ldots, s_n) \in A_x$. For one such sequence:
+> *Proof*. Each $X_i$ is $0$ or $1$, so $S$ takes values in ${\mathopen{}\left\{0, 1, \dots, n\right\}\mathclose{}}$. Let $x \in {\mathopen{}\left\{0, 1, \dots, n\right\}\mathclose{}}$ be a value of $S$, and let $A_x$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $(s_1, \ldots, s_n) \in {\mathopen{}\left\{0, 1\right\}\mathclose{}}^n$ with exactly $x$ ones. The [event](probability-basics.llms.md#def-event) ${\mathopen{}\left\{S = x\right\}\mathclose{}}$ is the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the events ${\mathopen{}\left\{X_1 = s_1, \ldots, X_n = s_n\right\}\mathclose{}}$ over $(s_1, \ldots, s_n) \in A_x$. For one such sequence, whose [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is $x$:
 >
 > $$\begin{aligned}
 > \mathbb{P}(X_1 = s_1, \ldots, X_n = s_n)
@@ -137,8 +145,9 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &= \pi^{\sum_{i=1}^ns_i} (1 - \pi)^{\sum_{i=1}^n(1 - s_i)}
 > && \text{(collect exponents)} \\
 > &= \pi^x (1 - \pi)^{n - x}
-> && \text{(} \textstyle\sum_{i=1}^ns_i = x \text{ for a sequence in } A_x \text{)}
-> \end{aligned}$$
+> && \text{(} \textstyle\sum_{i=1}^ns_i = x \text{)}
+> \end{aligned}
+> \tag{6}$$
 >
 > Choosing which $x$ of the $n$ positions hold the ones determines the sequence, so $A_x$ has $\binom{n}{x}$ [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element). Therefore:
 >
@@ -156,17 +165,20 @@ Last modified: 2027-01-01 00:52:06 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Counting treatment responders)** Suppose five patients each respond to a treatment with [probability](probability-basics.llms.md#def-probability) $0.2$, [independently](independence.llms.md#def-indpt) of one another, and let $X_i = 1$ if patient $i$ responds and $X_i = 0$ otherwise. By [Theorem 1](#thm-binomial-sum-bernoulli), the number of responders $S = \sum_{i=1}^5 X_i$ is ${\operatorname{Bin}\mathopen{}\left(5, 0.2\right)\mathclose{}}$, so the probability that nobody responds is:
+> **Example 4 (Counting treatment responders)**
+>
+> Suppose five patients each respond to a treatment with [probability](probability-basics.llms.md#def-probability) $0.2$, [independently](independence.llms.md#def-indpt) of one another, and let $X_i = 1$ if patient $i$ responds and $X_i = 0$ otherwise. By [Theorem 1](#thm-binomial-sum-bernoulli), the number of responders $S = \sum_{i=1}^5 X_i$ is ${\operatorname{Bin}\mathopen{}\left(5, 0.2\right)\mathclose{}}$, so the value $x = 0$ in [Equation 1](#eq-binom-pmf) gives the probability that nobody responds:
 >
 > $$\begin{aligned}
 > \mathbb{P}(S = 0)
 > &= \binom{5}{0} (0.2)^0 (1 - 0.2)^{5 - 0}
-> && \text{(binomial PMF with } n = 5,\ \pi= 0.2,\ x = 0 \text{)} \\
+> && \text{(binomial PMF)} \\
 > &= 1 \cdot 1 \cdot(0.8)^5
 > && \text{(} \tbinom{5}{0} = 1 \text{ and } (0.2)^0 = 1 \text{)} \\
 > &= 0.32768
 > && \text{(evaluate the power)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{7}$$
 
 > **NOTE:**
 >
@@ -226,7 +238,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 >
 > **Definition 2 (Poisson distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **Poisson [distribution](random-variables.llms.md#def-distribution)** with [mean](expectation.llms.md#def-expectation) parameter $\mu> 0$, written $Y \sim \operatorname{Pois}(\mu)$ [\[3\]](#ref-wikipedia_poisson_distribution), [\[4\]](#ref-wiktionary_poisson_distribution), if:
 >
-> $$\mathbb{P}(Y = y) \stackrel{\text{def}}{=}\frac{\mu^{y} \text{e}^{-\mu}}{y!} \, \text{1}_{y \in {\mathbb{Z}_{\geq 0}}}, \quad y \in \mathbb{R} \tag{4}$$
+> $$\mathbb{P}(Y = y) \stackrel{\text{def}}{=}\frac{\mu^{y} \text{e}^{-\mu}}{y!} \, \text{1}_{y \in {\mathbb{Z}_{\geq 0}}}, \quad y \in \mathbb{R} \tag{8}$$
 >
 > where ${\mathbb{Z}_{\geq 0}}= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}}$ is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [non-negative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers). The [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) makes the [mass](random-variables.llms.md#def-pmf) $0$ outside ${\mathbb{Z}_{\geq 0}}$, where $y!$ is undefined.
 
@@ -320,17 +332,17 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &= {\mathopen{}\left\{0, 1, 2, \dots\right\}\mathclose{}} \\
 > &= {\mathbb{Z}_{\geq 0}}
 > \end{aligned}
-> \tag{5}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
 > **Theorem 3 (CDF of Poisson distribution)** If $Y \sim \operatorname{Pois}(\mu)$, then for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $y$:
 >
-> $$\mathbb{P}(Y \le y) = e^{-\mu} \sum_{j=0}^{\mathopen{}\left\lfloor y\right\rfloor\mathclose{}}\frac{\mu^j}{j!} \tag{6}$$
+> $$\mathbb{P}(Y \le y) = e^{-\mu} \sum_{j=0}^{\mathopen{}\left\lfloor y\right\rfloor\mathclose{}}\frac{\mu^j}{j!} \tag{10}$$
 
 > **NOTE:**
 >
-> *Proof*. For $y < 0$, both sides are $0$ (the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is empty). For any $y \ge 0$, the [event](probability-basics.llms.md#def-event) $\{Y \le y\}$ is the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of events $\{Y = j\}$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [non-negative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers) $j \le \mathopen{}\left\lfloor y\right\rfloor\mathclose{}$. Applying the [Poisson](#def-poisson) [PMF](random-variables.llms.md#def-pmf) ([Equation 4](#eq-pois-pmf)) and factoring out the common term $e^{-\mu}$:
+> *Proof*. For $y < 0$, both sides are $0$ (the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is empty). For any $y \ge 0$, the [event](probability-basics.llms.md#def-event) $\{Y \le y\}$ is the [disjoint](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-disjoint-sets) [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of events $\{Y = j\}$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [non-negative integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers) $j \le \mathopen{}\left\lfloor y\right\rfloor\mathclose{}$. Applying the [Poisson](#def-poisson) [PMF](random-variables.llms.md#def-pmf) ([Equation 8](#eq-pois-pmf)) and factoring out the common term $e^{-\mu}$:
 >
 > $$\begin{aligned}
 > \mathbb{P}(Y \le y)
@@ -463,7 +475,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > *Solution 2*. The [probability](probability-basics.llms.md#def-probability) is a value of the [Poisson](#def-poisson) [mass function](random-variables.llms.md#def-pmf):
 >
 > $${\Pr\mathopen{}\left(X= 4\right)\mathclose{}} = \frac{\mu^4 \, {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}}{4!}
-> \tag{7}$$
+> \tag{11}$$
 >
 > The R [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [`dpois()`](https://rdrr.io/r/stats/Poisson.html) calculates it:
 >
@@ -490,7 +502,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > The [probability](probability-basics.llms.md#def-probability) is a value of the [CDF](cumulative-distributions.llms.md#def-cdf), which adds the probabilities of the values up to $7$:
 >
 > $${\Pr\mathopen{}\left(X\le 7\right)\mathclose{}} = \sum_{k = 0}^{7} \frac{\mu^k \, {\operatorname{exp}\mathopen{}\left\{-\mu\right\}\mathclose{}}}{k!}
-> \tag{8}$$
+> \tag{12}$$
 >
 > The R [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [`ppois()`](https://rdrr.io/r/stats/Poisson.html) calculates it:
 >
@@ -515,7 +527,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > *Solution 4*. A [Poisson](#def-poisson) count is either at most $5$ or more than $5$, so the two [probabilities](probability-basics.llms.md#def-probability) add up to $1$:
 >
 > $${\Pr\mathopen{}\left(X> 5\right)\mathclose{}} = 1 - {\Pr\mathopen{}\left(X\le 5\right)\mathclose{}}
-> \tag{9}$$
+> \tag{13}$$
 >
 > The R [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [`ppois()`](https://rdrr.io/r/stats/Poisson.html) calculates the left side when `lower.tail = FALSE`:
 >
@@ -536,7 +548,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 >
 > If $X$ has the [Poisson distribution](#def-poisson) with mean parameter $\mu$, then its [expectation](expectation.llms.md#def-expectation) $\mathbb{E}[X]$ and its [variance](variance-covariance.llms.md#def-variance) $\operatorname{Var}(X)$ are both equal to $\mu$:
 >
-> $$\mathbb{E}[X] = \mu\qquad \text{and} \qquad \operatorname{Var}(X) = \mu \tag{10}$$
+> $$\mathbb{E}[X] = \mu\qquad \text{and} \qquad \operatorname{Var}(X) = \mu \tag{14}$$
 
 > **NOTE:**
 >
@@ -610,7 +622,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > For many count [outcomes](loss-risk.llms.md#def-outcome), there is some sense of an **exposure magnitude**, such as population size or duration of observation, which multiplicatively rescales the [expected](expectation.llms.md#def-expectation) (mean) count. For a count $Y$ with exposure magnitude $t$, the expected count is $t$ times a factor ${\lambda}$ that does not depend on $t$:
 >
 > $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\lambda}\, t.
-> \tag{11}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
@@ -641,7 +653,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 >
 > **Definition 4 (Event rate)** For a count $Y$ observed over a fixed, known [exposure magnitude](#def-exposure) $t > 0$, the **event rate**, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${\lambda}$, is the mean of $Y$ divided by the exposure magnitude:
 >
-> $${\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{12}$$
+> $${\lambda}\stackrel{\text{def}}{=}\frac{{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}}{t} \tag{16}$$
 
 > **NOTE:**
 >
@@ -651,7 +663,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 >
 > **Theorem 6 (Transformation function from event rate to mean)** If a count $Y$ is observed over [exposure magnitude](#def-exposure) $t > 0$ with [event rate](#def-event-rate) ${\lambda}$, then its mean $\mu\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is:
 >
-> $$\mu= {\lambda}\cdot t \tag{13}$$
+> $$\mu= {\lambda}\cdot t \tag{17}$$
 
 > **NOTE:**
 >
@@ -754,7 +766,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 >
 > If $X$ and $Y$ are [independent](independence.llms.md#def-indpt) [Poisson](#def-poisson) [random variables](random-variables.llms.md#def-random-variable) with [means](expectation.llms.md#def-expectation) $\mu_X$ and $\mu_Y$, then their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $Z = X + Y$ is also a Poisson random variable, with mean $\mu_X + \mu_Y$:
 >
-> $$Z \sim \operatorname{Pois}(\mu_X + \mu_Y) \tag{14}$$
+> $$Z \sim \operatorname{Pois}(\mu_X + \mu_Y) \tag{18}$$
 
 > **NOTE:**
 >
@@ -788,7 +800,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 >
 > **Definition 6 (Laplace distribution)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ has the **Laplace [distribution](random-variables.llms.md#def-distribution)** with location parameter $\mu\in \mathbb{R}$ and scale parameter $b > 0$, written $Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$ [\[5\]](#ref-wikipedia_laplace_distribution), if $Y$ is [continuous](random-variables.llms.md#def-continuous-rv) with [density](random-variables.llms.md#def-pdf):
 >
-> $$\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{15}$$
+> $$\mathbb{p}(Y=y) \stackrel{\text{def}}{=}\frac{1}{2b} \text{e}^{-\frac{\mathopen{}\left|y - \mu\right|\mathclose{}}{b}}, \quad y \in \mathbb{R} \tag{19}$$
 
 > **NOTE:**
 >
@@ -826,11 +838,11 @@ Last modified: 2027-01-01 00:52:06 (PST)
 >
 > **Theorem 10 (Mean and variance of the Laplace distribution)** If $Y \sim {\operatorname{Laplace}\mathopen{}\left(\mu, b\right)\mathclose{}}$ ([Definition 6](#def-laplace)), then
 >
-> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{16}$$
+> $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\quad \text{and} \quad {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 2b^2. \tag{20}$$
 
 > **NOTE:**
 >
-> *Proof*. Write $U = Y - \mu$. By [Equation 15](#eq-laplace-pdf), $U$ has [density](random-variables.llms.md#def-pdf) $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
+> *Proof*. Write $U = Y - \mu$. By [Equation 19](#eq-laplace-pdf), $U$ has [density](random-variables.llms.md#def-pdf) $\frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$, which is symmetric about $0$.
 >
 > For the [mean](expectation.llms.md#def-expectation), the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) $u \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [odd function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-odd-function), so its [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) over $\mathbb{R}$ is $0$, by the improper-integral form of [the theorem on integrals of odd functions over symmetric intervals](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-odd-function). The improper-integral form applies because the integrand decays exponentially. Therefore ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$, and
 >
@@ -846,7 +858,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
 > \end{aligned}$$
 >
-> because ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$. The integrand $u^2 \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [even function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-even-function), so
+> because ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$. The integrand $u^2 \cdot \frac{1}{2b}\text{e}^{-\mathopen{}\left|u\right|\mathclose{}/b}$ is an [even function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-even-function), so its integral over $\mathbb{R}$ is twice its integral over the positive numbers. Integrate by parts twice, with boundary terms equal to $0$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
@@ -855,12 +867,13 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &= \frac{1}{b} \int_0^\infty u^2 \text{e}^{-u/b} \, du
 > && \text{(multiplying the constants)} \\
 > &= \frac{1}{b} \mathopen{}\left(2b \int_0^\infty u \text{e}^{-u/b} \, du\right)\mathclose{}
-> && \text{(integration by parts; the boundary terms are $0$)} \\
+> && \text{(integrate by parts)} \\
 > &= \frac{1}{b} \mathopen{}\left(2b \cdot b^2\right)\mathclose{}
-> && \text{(integration by parts again; the boundary terms are $0$)} \\
+> && \text{(integrate by parts)} \\
 > &= 2b^2.
 > && \text{(multiplying the constants)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{21}$$
 
 > **NOTE:**
 >
@@ -891,7 +904,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > >
 > > Figure 3: Laplace and standard normal densities with the same mean (0) and variance (1)
 >
-> The [probability](probability-basics.llms.md#def-probability) of landing more than $3$ [standard deviations](variance-covariance.llms.md#def-sd) from the mean shows how the tails differ. For the [Laplace distribution](#def-laplace), $\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} > t) = \text{e}^{-t/b}$, because each tail has probability $\frac{1}{2}\text{e}^{-t/b}$ by integrating [Equation 15](#eq-laplace-pdf).
+> The [probability](probability-basics.llms.md#def-probability) of landing more than $3$ [standard deviations](variance-covariance.llms.md#def-sd) from the mean shows how the tails differ. For the [Laplace distribution](#def-laplace), $\mathbb{P}(\mathopen{}\left|Y\right|\mathclose{} > t) = \text{e}^{-t/b}$, because each tail has probability $\frac{1}{2}\text{e}^{-t/b}$ by integrating [Equation 19](#eq-laplace-pdf).
 >
 > ``` downlit
 > t <- 3
@@ -917,7 +930,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \, t^{\alpha- 1} \text{e}^{-{\lambda}t}, & t > 0 \\
 > 0, & t \le 0
 > \end{cases}
-> \tag{17}$$
+> \tag{22}$$
 >
 > where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
 
@@ -928,7 +941,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > If $T \sim {\operatorname{Gam}\mathopen{}\left(2, {\lambda}\right)\mathclose{}}$, then $\Gamma(2) = 1$, so the [density](#def-gamma) is:
 >
 > $$\mathbb{f}(t) = {\lambda}^2 \, t \, \text{e}^{-{\lambda}t}, \quad t > 0
-> \tag{18}$$
+> \tag{23}$$
 >
 > The density is $0$ at $t = 0$, rises to a peak at $t = 1/{\lambda}$, and then decays. [Figure 4](#fig-gamma-density) shows it for three values of ${\lambda}$.
 >
@@ -983,28 +996,30 @@ Last modified: 2027-01-01 00:52:06 (PST)
 
 > **NOTE:**
 >
-> **Theorem 11 (Moments of the gamma distribution)** If $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, then for every [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) $k \ge 0$:
+> **Theorem 11 (Moments of the gamma distribution)**
 >
-> $${\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}} = \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}$$
+> If $T \sim {\operatorname{Gam}\mathopen{}\left(\alpha, {\lambda}\right)\mathclose{}}$, then [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) $k \ge 0$, the [expectation of](expectation.llms.md#def-expectation) $T^k$ is a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of two values of the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function), divided by ${\lambda}^k$:
+>
+> $${\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}} = \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k} \tag{24}$$
 
 > **NOTE:**
 >
-> *Proof*. The substitution below reduces the [expectation](expectation.llms.md#def-expectation) to the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function):
+> *Proof*. Let $T$ have the [density](random-variables.llms.md#def-pdf) of [Definition 7](#def-gamma). The substitution $u = {\lambda}t$ reduces the [expectation](expectation.llms.md#def-expectation) to the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T^k\right]\mathclose{}}
 > &= \int_0^\infty t^k \, \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \, t^{\alpha- 1} \text{e}^{-{\lambda}t} \, dt
-> && (\text{expectation of a continuous random variable, with the gamma density}) \\
+> && \text{(expectation of a function)} \\
 > &= \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \int_0^\infty t^{\alpha+ k - 1} \text{e}^{-{\lambda}t} \, dt
-> && (t^k \cdot t^{\alpha- 1} = t^{\alpha+ k - 1}) \\
-> &= \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \cdot \frac{1}{{\lambda}^{\alpha+ k}} \int_0^\infty u^{\alpha+ k - 1} \text{e}^{-u} \, du
+> && \text{(add the exponents of } t \text{)} \\
+> &= \frac{{\lambda}^{\alpha}}{\Gamma(\alpha) \, {\lambda}^{\alpha+ k}} \int_0^\infty u^{\alpha+ k - 1} \text{e}^{-u} \, du
 > && (\text{substitute } u = {\lambda}t) \\
 > &= \frac{{\lambda}^{\alpha}}{\Gamma(\alpha)} \cdot \frac{\Gamma(\alpha+ k)}{{\lambda}^{\alpha+ k}}
 > && (\text{definition of } \Gamma) \\
 > &= \frac{\Gamma(\alpha+ k)}{\Gamma(\alpha) \, {\lambda}^k}
-> && ({\lambda}^{\alpha} / {\lambda}^{\alpha+ k} = {\lambda}^{-k})
+> && \text{(cancel } {\lambda}^{\alpha} \text{)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{25}$$
 
 > **NOTE:**
 >
@@ -1068,7 +1083,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > {\lambda}\text{e}^{-{\lambda}t}, & t > 0 \\
 > 0, & t \le 0
 > \end{cases}
-> \tag{20}$$
+> \tag{26}$$
 
 > **NOTE:**
 >
@@ -1083,7 +1098,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &= {\lambda}\text{e}^{-{\lambda}t}
 > && (t^0 = 1)
 > \end{aligned}
-> \tag{21}$$
+> \tag{27}$$
 >
 > and $\mathbb{f}(t) = 0$ for $t \le 0$. This [density](random-variables.llms.md#def-pdf) differs from the [exponential density with rate](random-variables.llms.md#def-exponential) ${\lambda}$ only at $t = 0$. There it is $0$ instead of ${\lambda}$. [Theorem: A density is not unique](random-variables.llms.md#thm-density-not-unique) shows that two densities that differ at one number belong to the same [distribution](random-variables.llms.md#def-distribution).
 
@@ -1105,7 +1120,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \mathbb{f}(t) &= \alpha{\lambda}t^{\alpha-1}\text{e}^{-{\lambda}t^\alpha} \\
 > {\mathbb{h}}(t) &= \alpha{\lambda}t^{\alpha-1}
 > \end{aligned}
-> \tag{22}$$
+> \tag{28}$$
 
 > **NOTE:**
 >
@@ -1115,7 +1130,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > \mathbb{f}&= \mathbb{F}' \\
 > &= -\mathbb{S}'
 > \end{aligned}
-> \tag{23}$$
+> \tag{29}$$
 >
 > The [density function](random-variables.llms.md#def-pdf) $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) every $t > 0$, so [Theorem: The hazard equals the density over the survival function](survival-hazard.llms.md#thm-hazard-dens-surv) gives the [hazard](survival-hazard.llms.md#def-hazard) there:
 >
@@ -1131,7 +1146,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &= \alpha{\lambda}t^{\alpha-1}
 > && \text{(cancel)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
@@ -1161,7 +1176,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 >
 > If $T$ has the [Weibull distribution](#def-weibull) with shape $\alpha= 1$ and [rate](#def-event-rate) ${\lambda}$, then $T$ has the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}$, whose [density](random-variables.llms.md#def-pdf) at $t \ge 0$ is:
 >
-> $$\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{25}$$
+> $$\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{31}$$
 
 > **NOTE:**
 >
@@ -1176,7 +1191,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &= {\lambda}\text{e}^{-{\lambda}t}
 > && (t^0 = 1 \text{ and } t^1 = t)
 > \end{aligned}
-> \tag{26}$$
+> \tag{32}$$
 >
 > For $t < 0$, the density is $\mathbb{f}(t) = 0$, because $T$ is non-negative. This density matches the [exponential density](random-variables.llms.md#def-exponential) at every $t \ne 0$. Changing a density at the single point $t = 0$ does not change its [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over any [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set), so $T$ has the [exponential distribution with rate](random-variables.llms.md#def-exponential) ${\lambda}$.
 

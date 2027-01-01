@@ -5687,7 +5687,7 @@
   ],
   [
    "pds/distributions#thm-gamma-moments",
-   "mds/calculus-ftc#def-gamma-function"
+   "pds/distributions#def-gamma"
   ],
   [
    "pds/distributions#thm-gamma-moments",
@@ -7148,10 +7148,6 @@
   [
    "pds/loss-risk#thm-best-predictor",
    "pds/loss-risk#thm-risk-decomposition"
-  ],
-  [
-   "pds/loss-risk#thm-constant-prediction-decompose",
-   "mds/algebra-sums#def-term"
   ],
   [
    "pds/loss-risk#thm-constant-prediction-decompose",

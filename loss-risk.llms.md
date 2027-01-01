@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:52:06 (PST)
+Last modified: 2027-01-01 01:14:20 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -996,20 +996,20 @@ Last modified: 2027-01-01 00:52:06 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Add and subtract $\mu$ inside the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), [expand](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-expand-product) it, and take the [expectation](expectation.llms.md#def-expectation) [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) by term:
+> *Proof*. Add and subtract $\mu$ inside the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), [expand](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-expand-product) it, and take the [expectation](expectation.llms.md#def-expectation) [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) by term, with $\mu$ and $c$ as [constants](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant):
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
+> &{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}} \\
 > &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left(Y - \mu\right)\mathclose{}} + {\mathopen{}\left(\mu - c\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > && \text{(add and subtract } \mu\text{)} \\
 > &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2} + 2{\mathopen{}\left(\mu - c\right)\mathclose{}}{\mathopen{}\left(Y - \mu\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\right]\mathclose{}}
-> && \text{(expand the square of a sum)} \\
+> && \text{(expand)} \\
 > &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + 2{\mathopen{}\left(\mu - c\right)\mathclose{}}{\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
-> && \text{(linearity of expectation; } \mu\text{ and } c \text{ are constants)} \\
+> && \text{(linearity)} \\
 > &= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + 2{\mathopen{}\left(\mu - c\right)\mathclose{}}{\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
-> && \text{(variance as expected squared deviation)} \\
+> && \text{(variance)} \\
 > &= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + 2{\mathopen{}\left(\mu - c\right)\mathclose{}} \cdot 0 + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
-> && \text{(} {\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} - \mu= 0 \text{)} \\
+> && \text{(} {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\text{)} \\
 > &= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
 > && \text{(zero times a number)}
 > \end{aligned}

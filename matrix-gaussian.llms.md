@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:52:06 (PST)
+Last modified: 2027-01-01 01:14:20 (PST)
 
 # 1 Definition
 
@@ -62,7 +62,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > }{
 > {\mathopen{}\left(2 \pi\right)\mathclose{}}^{n/ 2} \cdot 1^{n/ 2} {\det\mathopen{}\left(\mathbf{U}\right)\mathclose{}}^{1 / 2}
 > }
-> && \text{(trace of a } 1 \times 1 \text{ matrix)} \\
+> && \text{(trace of one entry)} \\
 > &= \frac{
 > \text{e}^{-\frac{1}{2} {{\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}}^{\top} {\mathbf{U}^{-1}} {\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}}
 > }{
@@ -71,7 +71,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > && \text{(} 1^{n/ 2} = 1 \text{)} \\
 > &= \frac{1}{{\mathopen{}\left(2 \pi\right)\mathclose{}}^{n/ 2} {\det\mathopen{}\left(\mathbf{U}\right)\mathclose{}}^{1 / 2}}
 > \text{e}^{-\frac{\Delta(\mathbf{x})^2}{2}}
-> && \text{(squared Mahalanobis distance)}
+> && \text{(squared distance)}
 > \end{aligned}
 > \tag{2}$$
 >
@@ -142,7 +142,7 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > Substituting [Equation 4](#eq-matrix-gaussian-cross-product-rows) in the first equality:
 >
 > $$\begin{aligned}
-> {\operatorname{tr}\mathopen{}\left({\mathbf{V}^{-1}} {{\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}}^{\top} {\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}\right)\mathclose{}}
+> &{\operatorname{tr}\mathopen{}\left({\mathbf{V}^{-1}} {{\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}}^{\top} {\mathopen{}\left(\mathbf{x} - \mathbf{M}\right)\mathclose{}}\right)\mathclose{}} \\
 > &= {\operatorname{tr}\mathopen{}\left({\mathbf{V}^{-1}} \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1}^{\top} + \cdots + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_{n} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_{n}}^{\top}\right)\mathclose{}\right)\mathclose{}}
 > && \text{(substitute)} \\
 > &= {\operatorname{tr}\mathopen{}\left({\mathbf{V}^{-1}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_1}^{\top} + \cdots + {\mathbf{V}^{-1}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_{n} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_{n}}^{\top}\right)\mathclose{}}

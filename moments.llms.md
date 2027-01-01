@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:52:06 (PST)
+Last modified: 2027-01-01 01:14:20 (PST)
 
 # 1 Powers of a random variable
 
@@ -100,13 +100,13 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[[\mathbb{d}(X)]^3\right]\mathclose{}}
 > &= \sum_{x \in {\mathopen{}\left\{0,1\right\}\mathclose{}}} {\mathopen{}\left(x - \pi\right)\mathclose{}}^3 \cdot\mathbb{P}(X = x)
-> && \text{(expectation of a function of a discrete random variable)} \\
+> && \text{(expectation of a function)} \\
 > &= (0 - \pi)^3 (1 - \pi) + (1 - \pi)^3 \pi
-> && \text{(substitute the Bernoulli probabilities)} \\
+> && \text{(Bernoulli probabilities)} \\
 > &= \pi(1 - \pi)\mathopen{}\left((1 - \pi)^2 - \pi^2\right)\mathclose{}
 > && \text{(factor out } \pi(1 - \pi) \text{)} \\
 > &= \pi(1 - \pi)(1 - 2\pi)
-> && \text{(difference of squares: } (1-\pi)^2 - \pi^2 = 1 - 2\pi\text{)}
+> && \text{(difference of squares)}
 > \end{aligned}
 > \tag{2}$$
 >
@@ -266,31 +266,36 @@ Last modified: 2027-01-01 00:52:06 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (Moment generating function of a Bernoulli random variable)** Let $X \sim \operatorname{Ber}(\pi)$, so $\mathbb{P}(X = 1) = \pi$ and $\mathbb{P}(X = 0) = 1 - \pi$. For every $t$:
+> **Example 5 (Moment generating function of a Bernoulli random variable)**
+>
+> Let $X \sim \operatorname{Ber}(\pi)$, so $\mathbb{P}(X = 1) = \pi$ and $\mathbb{P}(X = 0) = 1 - \pi$. For every $t$:
 >
 > $$\begin{aligned}
 > M_X(t)
 > &= {\mathbb{E}\mathopen{}\left[\text{e}^{tX}\right]\mathclose{}}
-> && \text{(definition of the moment generating function)} \\
+> && \text{(moment generating function)} \\
 > &= \sum_{x \in {\mathopen{}\left\{0,1\right\}\mathclose{}}} \text{e}^{tx} \cdot\mathbb{P}(X = x)
-> && \text{(expectation of a function of a discrete random variable)} \\
+> && \text{(expectation of a function)} \\
 > &= \text{e}^{0} \cdot(1 - \pi) + \text{e}^{t} \cdot\pi
 > && \text{(substitute the Bernoulli probabilities)} \\
 > &= 1 - \pi+ \pi\,\text{e}^{t}
 > && \text{(} \text{e}^{0} = 1 \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{3}$$
 
 > **NOTE:**
 >
-> **Theorem 2 (Moments from the moment generating function)** If $M_X(t)$ is defined at every $t$ in some [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) around $0$, then for every [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $k$, the $k$-th [raw moment](#def-moment) of $X$ is the $k$-th [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $M_X$ at $0$:
+> **Theorem 2 (Moments from the moment generating function)**
 >
-> $${\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}} = M_X^{(k)}(0)$$
+> If $M_X(t)$ is defined at every $t$ in some [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) around $0$, then for every [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $k$, the $k$-th [raw moment](#def-moment) of $X$ is the $k$-th [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $M_X$ at $0$:
+>
+> $${\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}} = M_X^{(k)}(0) \tag{4}$$
 
 > **NOTE:**
 >
 > *Proof*. Let $h > 0$ be such that $M_X(t)$ is defined for every $\mathopen{}\left|t\right|\mathclose{} < h$. For any such $t$, the [series](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of the [exponential](random-variables.llms.md#def-exponential) gives:
 >
-> $$\text{e}^{tX} = \sum_{k=0}^{\infty} \frac{t^k X^k}{k!}$$
+> $$\text{e}^{tX} = \sum_{k=0}^{\infty} \frac{t^k X^k}{k!} \tag{5}$$
 >
 > The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of each summand is at most the matching summand of $\text{e}^{\mathopen{}\left|tX\right|\mathclose{}}$. Also, $\text{e}^{\mathopen{}\left|tX\right|\mathclose{}} \le \text{e}^{tX} + \text{e}^{-tX}$, and $M_X(t)$ and $M_X(-t)$ are both defined, so ${\mathbb{E}\mathopen{}\left[\text{e}^{\mathopen{}\left|tX\right|\mathclose{}}\right]\mathclose{}} < \infty$. This domination lets the [expectation](expectation.llms.md#def-expectation) pass through the series, by the [Fubini–Tonelli](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) exchange:
 >
@@ -299,8 +304,9 @@ Last modified: 2027-01-01 00:52:06 (PST)
 > &= {\mathbb{E}\mathopen{}\left[\sum_{k=0}^{\infty} \frac{t^k X^k}{k!}\right]\mathclose{}}
 > && \text{(power series of the exponential)} \\
 > &= \sum_{k=0}^{\infty} \frac{t^k}{k!}{\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}
-> && \text{(pass the expectation through the sum; linearity of expectation)}
-> \end{aligned}$$
+> && \text{(Fubini--Tonelli, linearity)}
+> \end{aligned}
+> \tag{6}$$
 >
 > A [Taylor series](https://morrison-lab.github.io/mds/calculus-taylor-series.html#def-taylor-series) can be differentiated one summand at a time inside the [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval) where it [converges](https://morrison-lab.github.io/mds/calculus-taylor-series.html#def-taylor-series). The $k$-th [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $0$ keeps only the summand with $t^k$, and that summand’s [coefficient](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-coefficient) is multiplied by $k!$. So $M_X^{(k)}(0) = k! \cdot\frac{{\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}}{k!} = {\mathbb{E}\mathopen{}\left[X^k\right]\mathclose{}}$.
 
@@ -344,15 +350,18 @@ Last modified: 2027-01-01 00:52:06 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Moment generating function of a binomial random variable)** By the [sum of Bernoulli variables](distributions.llms.md#thm-binomial-sum-bernoulli), a [binomial](distributions.llms.md#def-binomial) [random variable](random-variables.llms.md#def-random-variable) $S \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $S = \sum_{i=1}^n X_i$ of $n$ [independent](independence.llms.md#def-indpt) $\operatorname{Ber}(\pi)$ variables. Each has [moment generating function](#def-mgf) $1 - \pi+ \pi\,\text{e}^{t}$ ([Example 5](#exm-mgf-bernoulli)). Applying [Theorem 3](#thm-mgf-sum) one summand at a time:
+> **Example 7 (Moment generating function of a binomial random variable)**
+>
+> By the [sum of Bernoulli variables](distributions.llms.md#thm-binomial-sum-bernoulli), a [binomial](distributions.llms.md#def-binomial) [random variable](random-variables.llms.md#def-random-variable) $S \sim {\operatorname{Bin}\mathopen{}\left(n, \pi\right)\mathclose{}}$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $S = \sum_{i=1}^n X_i$ of $n$ [independent](independence.llms.md#def-indpt) $\operatorname{Ber}(\pi)$ variables. Each has [moment generating function](#def-mgf) $1 - \pi+ \pi\,\text{e}^{t}$ ([Example 5](#exm-mgf-bernoulli)). Applying [Theorem 3](#thm-mgf-sum) one summand at a time:
 >
 > $$\begin{aligned}
 > M_S(t)
 > &= \prod_{i=1}^{n} M_{X_i}(t)
-> && \text{(moment generating function of a sum of independent random variables)} \\
+> && \text{(}\href{#thm-mgf-sum}{\text{Theorem~3}}\text{)} \\
 > &= \mathopen{}\left(1 - \pi+ \pi\,\text{e}^{t}\right)\mathclose{}^n
-> && \text{(each factor is the Bernoulli moment generating function)}
-> \end{aligned}$$
+> && \text{(}\href{#exm-mgf-bernoulli}{\text{Example~5}}\text{)}
+> \end{aligned}
+> \tag{7}$$
 
 # Definitions on this page
 
