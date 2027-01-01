@@ -21,6 +21,6 @@ for different reference measures.
 Because the two share that role,
 these notes let $f_X$ [denote](@mcs:def-denotes) either one,
 and the [joint-distribution form of Fubini--Tonelli](fubini-tonelli.qmd#cor-fubini-joint) <!-- check-forward-crossrefs: allow: a further-reading pointer to a later page -->
-covers PMFs, PDFs, and density-mass [functions](@mcs:def-function) in one [statement](@mcs:def-proposition).
+covers PMFs, PDFs, and density-mass [functions](@mcs:def-function) at once.
 
 :::

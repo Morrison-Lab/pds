@@ -1,7 +1,7 @@
 :::{#exm-kernel-exponential}
 #### The kernel, normalizing constant, and mode of an exponential density
 
-The [exponential density](#def-exponential) with [rate](@mds:def-rate) $\rate$ is $f(t) = \rate \ef{-\rate t}$ for $t \ge 0$, and $f(t) = 0$ for $t < 0$.
+The [exponential density with rate](#def-exponential) $\rate$ is $f(t) = \rate \ef{-\rate t}$ for $t \ge 0$, and $f(t) = 0$ for $t < 0$.
 Its [kernel](#def-kernel) is $g(t) = \ef{-\rate t}$ for $t \ge 0$, and $g(t) = 0$ for $t < 0$,
 and the [normalizing constant](#def-normalizing-constant) is
 

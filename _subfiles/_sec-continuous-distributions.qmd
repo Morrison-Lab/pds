@@ -23,8 +23,8 @@ $$\Pr(X = a) = 0$$
 Why?
 As Brian Hutchinson notes [@hutchinson2024data471], what is the probability that someone's height is *exactly* $6.0000000000\dots$ feet?
 Zero.
-A single [real](@mcs:def-real-numbers) [point](@lads:def-real-coordinate-space) has width zero,
-so the [integral](@mds:def-integral) over a single point is zero.
+A single [real number](@mcs:def-real-numbers) has width zero,
+so the [integral](@mds:def-integral) over a single number is zero.
 
 Non-zero probabilities attach to [intervals](@mcs:def-interval) or regions of non-zero width:
 

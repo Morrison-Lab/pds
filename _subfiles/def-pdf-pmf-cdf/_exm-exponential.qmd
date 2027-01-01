@@ -1,7 +1,7 @@
 :::{#exm-exponential}
 #### Probability of an event within one time unit
 
-Let $T$ be [exponential](#def-exponential) with [rate](@mds:def-rate) $\rate$.
+Let $T$ be [exponential with rate](#def-exponential) $\rate$.
 The [probability](#def-probability) that $T$ falls in $[0, 1]$ is:
 
 $$
