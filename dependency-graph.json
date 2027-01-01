@@ -148,6 +148,10 @@
      "title": "Beta distribution"
     },
     {
+     "page": "chaos",
+     "title": "Chaos and probability"
+    },
+    {
      "page": "mixture-distributions",
      "title": "Mixture distributions"
     },
@@ -1134,6 +1138,76 @@
    "title": "Two counts of a multinomial distribution have a covariance of zero or less",
    "external": false,
    "position": 4
+  },
+  {
+   "id": "pds/chaos#def-doubling-map",
+   "site": "pds",
+   "page": "chaos",
+   "div": "def-doubling-map",
+   "kind": "def",
+   "title": "Doubling map, dyadic transformation",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "pds/chaos#def-logistic-map",
+   "site": "pds",
+   "page": "chaos",
+   "div": "def-logistic-map",
+   "kind": "def",
+   "title": "Logistic map",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "pds/chaos#def-sensitive-dependence",
+   "site": "pds",
+   "page": "chaos",
+   "div": "def-sensitive-dependence",
+   "kind": "def",
+   "title": "Sensitive dependence on the start, sensitivity to initial conditions",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/chaos#thm-doubling-coin-flips",
+   "site": "pds",
+   "page": "chaos",
+   "div": "thm-doubling-coin-flips",
+   "kind": "thm",
+   "title": "The doubling map turns a uniform start into independent fair coin flips",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/chaos#thm-doubling-sensitive",
+   "site": "pds",
+   "page": "chaos",
+   "div": "thm-doubling-sensitive",
+   "kind": "thm",
+   "title": "Any two different starts of the doubling map are at some time at least 1/4 apart",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/chaos#thm-doubling-uniform",
+   "site": "pds",
+   "page": "chaos",
+   "div": "thm-doubling-uniform",
+   "kind": "thm",
+   "title": "The doubling map keeps a uniform distribution uniform",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/chaos#thm-logistic-beta",
+   "site": "pds",
+   "page": "chaos",
+   "div": "thm-logistic-beta",
+   "kind": "thm",
+   "title": "The logistic map with parameter 4 keeps a beta distribution with shapes 1/2 and 1/2 <!-- check-avoided-words: allow -->",
+   "external": false,
+   "position": 6
   },
   {
    "id": "pds/conditional-expectation#cor-cond-expectation-general-y",
@@ -4904,6 +4978,26 @@
   [
    "pds/categorical-multinomial#thm-multinomial-covariance",
    "pds/categorical-multinomial#thm-multinomial-count-binomial"
+  ],
+  [
+   "pds/chaos#thm-doubling-coin-flips",
+   "pds/chaos#def-doubling-map"
+  ],
+  [
+   "pds/chaos#thm-doubling-coin-flips",
+   "pds/chaos#thm-doubling-uniform"
+  ],
+  [
+   "pds/chaos#thm-doubling-sensitive",
+   "pds/chaos#def-doubling-map"
+  ],
+  [
+   "pds/chaos#thm-doubling-uniform",
+   "pds/chaos#def-doubling-map"
+  ],
+  [
+   "pds/chaos#thm-logistic-beta",
+   "pds/chaos#def-logistic-map"
   ],
   [
    "pds/conditional-expectation#cor-cond-expectation-general-y",

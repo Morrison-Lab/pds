@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 02:52:55 (PST)
+Last modified: 2027-01-01 03:26:42 (PST)
 
 # Welcome
 
@@ -39,6 +39,7 @@ These notes collect the probability that data science courses assume. Some key r
 - [Key distributions](distributions.llms.md): the [Bernoulli distribution](random-variables.llms.md#def-bernoulli), [binomial distribution](distributions.llms.md#def-binomial), [Poisson distribution](distributions.llms.md#def-poisson), [Laplace distribution](distributions.llms.md#def-laplace), [gamma distribution](distributions.llms.md#def-gamma), and [Weibull distribution](distributions.llms.md#def-weibull)
 - [Categorical and multinomial distributions](categorical-multinomial.llms.md): the [categorical](categorical-multinomial.llms.md#def-categorical-dist) and [multinomial](categorical-multinomial.llms.md#def-multinomial-dist) distributions, and the [covariance of two counts](categorical-multinomial.llms.md#thm-multinomial-covariance)
 - [Beta distribution](beta-distribution.llms.md): the [definition](beta-distribution.llms.md#def-beta-dist), its [mean](beta-distribution.llms.md#thm-beta-mean), and its [variance](beta-distribution.llms.md#thm-beta-variance)
+- [Chaos and probability](chaos.llms.md): the [doubling map](chaos.llms.md#def-doubling-map), [sensitive dependence on the start](chaos.llms.md#def-sensitive-dependence), and [how a rule without chance gives coin flips](chaos.llms.md#thm-doubling-coin-flips)
 - [Mixture distributions](mixture-distributions.llms.md): the [mixture of densities](mixture-distributions.llms.md#def-mixture), its [mean](mixture-distributions.llms.md#thm-mixture-mean), and the [negative binomial distribution](mixture-distributions.llms.md#def-nb)
 - [Multivariate Gaussian distribution](multivariate-gaussian.llms.md): [Mahalanobis distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html#def-mahalanobis), and [conditional](joint-conditional.llms.md#def-cond-density) and [marginal distributions](joint-conditional.llms.md#def-marginal)
 - [Concentration matrices of Gaussian vectors](gaussian-concentration.llms.md): the [concentration matrix](covariance-matrix.llms.md#def-precision-matrix) and [partial correlation](gaussian-concentration.llms.md#def-partial-correlation)
