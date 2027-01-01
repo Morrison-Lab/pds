@@ -1,0 +1,8 @@
+:::{#rem-surprisal-units}
+#### The base of the logarithm sets the unit of surprisal
+
+With the [natural logarithm](@mds:def-natural-log),
+the [surprisal](#def-surprisal) is measured in [nats](@itds:def-nat).
+With [base](@mds:def-logarithm) 2, it is measured in [bits](@itds:def-bit).
+
+:::
