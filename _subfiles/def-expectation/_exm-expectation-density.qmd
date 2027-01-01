@@ -1,5 +1,6 @@
 :::{#exm-expectation-density}
 #### Expected number of heads in two fair coin flips
+<!-- check-literal-math-letters: ignore-file: X is the number of heads, and x is its value -->
 
 <!-- no-figure: a sum of three tabulated probabilities; there is no data, curve or model to plot -->
 
