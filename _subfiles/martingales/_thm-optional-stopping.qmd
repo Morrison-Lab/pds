@@ -1,0 +1,77 @@
+::: {#thm-optional-stopping}
+#### Optional stopping theorem: a martingale has the same mean at every bounded stopping time
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the stopping time, t is a value of it, n is the largest value that T can take, and h_0 is a number. -->
+
+Let $\martingale{0}, \martingale{1}, \ldots$ be a [martingale](#def-martingale),
+where [for every](@mcs:def-universal-quantifier) $n$
+the variables $\dsn{\Rvar}$ have a [density](#def-density-measure) $\pdf$ as in @thm-lie-list.
+Let $T$ be a [stopping time](#def-stopping-time) for the same variables
+that is never larger than some [positive integer](@mcs:def-positive-integer) $n$: $T \le n$.
+Let $\martingale{T}$ be the [random variable](#def-random-variable) that equals $\martingale{\iobs}$ when $T = \iobs$.
+Then the [mean](#def-expectation) $\E{\cdot}$ of the martingale at the time $T$ is its first term
+[@wikipedia_optional_stopping]:
+
+$$
+\E{\martingale{T}} = \martingale{0}
+$$ {#eq-optional-stopping}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+When $T = t$,
+the [sum](@mds:def-summation) below keeps the first $t$ changes $\martingale{\iobs} - \martingale{\iobs - 1}$,
+and they add up to $\martingale{t} - \martingale{0}$:
+
+$$
+\martingale{T} = \martingale{0} + \sumover{\iobs = 1}^{n} \indicp{T \ge \iobs} \cd \paren{\martingale{\iobs} - \martingale{\iobs - 1}}
+$$ {#eq-optional-stopping-sum}
+
+The [absolute value](@mds:def-absolute-value) of term $\iobs$ of the sum is at most $\abs{\martingale{\iobs}} + \abs{\martingale{\iobs - 1}}$,
+whose mean is less than infinity,
+so each term has a mean.
+
+**The first term.**
+$\indicp{T \ge 1} = 1 - \indicp{T = 0}$ is the number $1 - h_0$,
+and $\E{\martingale{1}} = \martingale{0}$ by @eq-def-martingale.
+So the mean of the first term of the sum is $0$.
+
+**The other terms.**
+Let $\iobs \ge 2$.
+The first $\iobs - 1$ variables decide whether $T \ge \iobs$:
+
+$$
+\indicp{T \ge \iobs} = 1 - \indicp{T = 0} - \cdots - \indicp{T = \iobs - 1}
+$$ {#eq-optional-stopping-played}
+
+So $\indicp{T \ge \iobs}$ factors out of the [conditional expectation](#def-cond-expectation-general) given these variables,
+as in @thm-cond-pull-out,
+and the value of $\martingale{\iobs - 1}$ is known:
+
+$$
+\ba
+&\condE{\indicp{T \ge \iobs} \cd \paren{\martingale{\iobs} - \martingale{\iobs - 1}}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}}
+\\&= \indicp{T \ge \iobs} \cd \condE{\martingale{\iobs} - \martingale{\iobs - 1}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}}
+&& \text{(factor out)}
+\\&= \indicp{T \ge \iobs} \cd \paren{\condE{\martingale{\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}} - \martingale{\iobs - 1}}
+&& \text{(linearity)}
+\\&= \indicp{T \ge \iobs} \cd \paren{\martingale{\iobs - 1} - \martingale{\iobs - 1}}
+&& \text{(martingale)}
+\\&= 0
+&& \text{(subtract)}
+\ea
+$$ {#eq-optional-stopping-round}
+
+The mean of term $\iobs$ is the mean of this conditional expectation,
+as @thm-lie-list says,
+so it is also $0$.
+
+**The mean of the whole.**
+By [linearity of expectation](#thm-linearity-expectation),
+the mean of $\martingale{T}$ is $\martingale{0}$ plus the mean of each term of the sum,
+and the mean of each term is $0$.
+
+:::

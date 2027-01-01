@@ -1,0 +1,87 @@
+::: {#exm-stopping-time}
+#### The first win is a stopping time, and the last win is not
+<!-- check-literal-math-letters: ignore-file -->
+<!-- T is the time of the first win, and h_0 is the function in the definition. -->
+
+Let $\Rvar_\iobs$ be $1$ if round $\iobs$ is a win, and $0$ if it is a loss.
+Let $T$ be the round of the first win,
+or $\infty$ if no round is a win.
+$T$ is never $0$,
+so $h_0 = 0$.
+For $\iobs \ge 1$,
+the first $\iobs$ rounds decide whether the first win is in round $\iobs$:
+
+$$
+\indicp{T = \iobs} = (1 - \Rvar_1) \cdots (1 - \Rvar_{\iobs - 1}) \cd \Rvar_\iobs
+$$ {#eq-exm-stopping-time}
+
+So $T$ is a [stopping time](#def-stopping-time).
+@fig-stopping-time marks the first win in four games.
+
+The round of the last win in a game of 4 rounds is not a stopping time.
+In games 1 and 2 of @fig-stopping-time the first two rounds are the same.
+Round 2 is the last win in game 1,
+but not in game 2,
+so the first two rounds do not decide whether round 2 is the last win.
+
+:::{#fig-stopping-time}
+
+```{r}
+#| fig-alt: >-
+#|   A grid of four games with four rounds each, with W for a win and L for a
+#|   loss. Game 1 is L W L L, game 2 is L W L W, game 3 is W L W W, and game 4
+#|   is L L L W. The first win of each game is shaded: rounds 2, 2, 1, and 4.
+#| fig-width: 5
+#| fig-height: 3
+
+games <-
+  tibble::tribble(
+    ~game, ~results,
+    1, "LWLL",
+    2, "LWLW",
+    3, "WLWW",
+    4, "LLLW"
+  ) |>
+  tidyr::separate_longer_position(
+    cols = results,
+    width = 1
+  ) |>
+  dplyr::mutate(
+    round = dplyr::row_number(),
+    is_first_win = results == "W" & cumsum(results == "W") == 1,
+    .by = game
+  )
+
+win_colors <- c("white", "#56B4E9")
+round_label <- "Round"
+game_label <- "Game"
+
+games_plot <-
+  games |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = round,
+    y = game
+  ) +
+  ggplot2::geom_tile(
+    mapping = ggplot2::aes(fill = is_first_win),
+    color = "gray50",
+    show.legend = FALSE
+  ) +
+  ggplot2::geom_text(mapping = ggplot2::aes(label = results)) +
+  ggplot2::scale_fill_manual(values = win_colors) +
+  ggplot2::scale_y_reverse() +
+  ggplot2::labs(
+    x = round_label,
+    y = game_label
+  )
+
+print(games_plot)
+```
+
+Wins (W) and losses (L) in four games of 4 rounds.
+The shaded round is the first win, $T$.
+
+:::
+
+:::

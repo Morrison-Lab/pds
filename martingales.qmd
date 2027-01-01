@@ -95,6 +95,34 @@ This section extends them to any number of given variables.
 
 {{< include pds/_subfiles/martingales/_exm-doob-check.qmd >}}
 
+# Quitting a fair game {#sec-optional-stopping}
+
+{{< include pds/_subfiles/martingales/_exr-doubling-stake.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_sol-doubling-stake.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_def-stopping-time.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_exm-stopping-time.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_thm-optional-stopping.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_exm-optional-stopping.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/martingales/_exm-unbounded-stopping.qmd >}}
+
 # Further reading
 
 - Section 35 of @billingsley1995probability defines [martingales](#def-martingale),
