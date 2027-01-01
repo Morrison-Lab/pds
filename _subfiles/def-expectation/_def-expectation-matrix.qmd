@@ -6,7 +6,7 @@
 
 For a [random matrix](random-vectors.qmd#def-random-matrix) $\matr{A}$ of size $m \times n$
 with $(i,j)$-th entry $A_{ij}$,
-the **[expectation](#def-expectation)** $\Expp\matr{A}$ is the $m \times n$ matrix
+the **[expectation](#def-expectation)** $\Expp\matr{A}$ is the $m \times n$ [matrix](@lads:def-matrix)
 whose $(i,j)$-th entry is $\E{A_{ij}}$:
 
 $$

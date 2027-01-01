@@ -4,7 +4,7 @@
 
 Let $\dsn{X}$ be [independent](#def-indpt) draws from the same [distribution](#def-distribution),
 each with [population mean](#def-expectation) $\mean$ and variance $\varpar$,
-and let $\bar X = \avgin X_i$ be their sample mean.
+and let $\bar X = \avgin X_i$ be their [sample mean](@lads:def-mean).
 
 Use @thm-linearity-expectation to show that $\Ep[\bar X] = \mean$,
 and say in one sentence what that does *not* tell us.

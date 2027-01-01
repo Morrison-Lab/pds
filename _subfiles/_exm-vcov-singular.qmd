@@ -18,7 +18,7 @@ $$
 \end{aligned}
 $$
 
-so $\Varf{\vX}$ is positive semidefinite
+so $\Varf{\vX}$ is [positive semidefinite](@lads:def-positive-semidefinite)
 but not [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite)
 (compare [this example](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#exm-positive-semidefinite)).
 If $X_1$ is [continuous](random-variables.qmd#def-continuous-rv),

@@ -12,12 +12,12 @@ $$
 \end{aligned}
 $$
 
-So the sample mean is right *on average*.
+So the [sample mean](@lads:def-mean) is right *on average*.
 [Independence](#def-indpt) was never used: @thm-linearity-expectation holds regardless,
 so this much would be true even for draws that influence one another.
 
 What it does not tell us is how far any *particular* sample mean falls
-from $\mean$ --- that is a statement about variance, not expectation,
+from $\mean$ --- that is a statement about variance, not [expectation](#def-expectation),
 and it is where independence does the work.
 The distinction matters because an estimator or fitted model is a [function](@mcs:def-function) of one
 particular sample.

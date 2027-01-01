@@ -14,7 +14,7 @@ The largest difference is $\tfrac{2}{5}$,
 so the [total variation distance](#def-tv-distance) is $\tvdistf{p}{q} = \tfrac{2}{5}$.
 @fig-tv-distance-coins shows the two [mass functions](random-variables.qmd#def-pmf):
 $q$ moves $\tfrac{2}{5}$ of the probability of tails onto heads,
-and that shifted amount is the distance.
+and that shifted amount is the [distance](#def-tv-distance).
 
 ```{r}
 #| label: fig-tv-distance-coins

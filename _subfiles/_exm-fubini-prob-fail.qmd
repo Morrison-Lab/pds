@@ -49,7 +49,7 @@ The following calculation is what someone would *erroneously* write
 if they assumed [independence](#def-indpt) and used $f_X(x)\,f_Y(y)$ as a "joint density"
 --- a [function](@mcs:def-function) that does not in fact correspond to the joint distribution of $(X, X)$.
 The marginals $X \sim \mathrm{Uniform}(0,1)$ and $Y \sim \mathrm{Uniform}(0,1)$
-do have densities
+do have [densities](#def-pdf)
 
 $$
 \begin{aligned}

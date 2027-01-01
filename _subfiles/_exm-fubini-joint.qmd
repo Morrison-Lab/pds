@@ -68,7 +68,7 @@ cat(
 )
 ```
 
-[Joint density](#def-joint-pdf) $f_{X,Y}(x, y) = 2$ on the triangular support
+[Joint density](#def-joint-pdf) $f_{X,Y}(x, y) = 2$ on the triangular [support](@mds:def-support)
 $\{(x, y) : 0 \le x \le y \le 1\}$, and zero elsewhere.
 The total "volume" under the density is $2 \cdot \tfrac{1}{2} = 1$, as required.
 

@@ -4,7 +4,7 @@
 The [total variation distance](#def-tv-distance) is a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) over all $2^K$ [events](probability-basics.qmd#def-event),
 so computing it from its [definition](@mcs:def-definition) requires checking every event,
 as @exm-tv-distance-coins does for $K = 2$.
-Writing the distance in terms of the [outcome](probability-basics.qmd#def-experiment-outcome) [probabilities](probability-basics.qmd#def-probability) alone avoids that search.
+Writing the [distance](#def-tv-distance) in terms of the [outcome](probability-basics.qmd#def-experiment-outcome) [probabilities](probability-basics.qmd#def-probability) alone avoids that search.
 
 ::: {.callout-tip title="Hint"}
 Let $B$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of $k$ with $p_k > q_k$,

@@ -1,6 +1,6 @@
 ::: {.remark .notes}
 
-Many sources define a probability measure by these three axioms instead;
+Many sources define a [probability measure](#def-probability) by these three [axioms](@mcs:def-axiom) instead;
 the [theorem](@mcs:def-theorem) shows that the two [definitions](@mcs:def-definition) agree.
 The axioms are named for Kolmogorov,
 who introduced them in 1933

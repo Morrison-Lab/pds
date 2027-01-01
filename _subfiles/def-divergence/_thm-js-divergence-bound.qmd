@@ -7,7 +7,7 @@ $$
 \jsdivf{p}{q} \le \log 2,
 $$ {#eq-js-divergence-bound}
 
-which is $1$ bit with [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to [base](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-base) 2.
+which is $1$ [bit](@itds:def-bit) with [logarithms](@mds:def-logarithm) to [base](@mds:def-power-base) 2.
 Equality holds [exactly when](@mcs:def-iff) no $k$ has both $p_k > 0$ and $q_k > 0$.
 
 :::
