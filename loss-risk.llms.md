@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 13:28:25 (PST)
+Last modified: 2027-01-01 13:53:34 (PST)
 
 # 1 Loss, risk, and the best predictor
 
@@ -703,7 +703,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > \end{aligned}
 > \tag{34}$$
 >
-> The two risks are equal [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [expectation](expectation.llms.md#def-expectation) in [Equation 34](#eq-best-predictor-proof) is zero. The squared variable inside it is never negative, so its expectation is zero exactly when the variable is $0$ with [probability](probability-basics.llms.md#def-probability) $1$, as the [proof about reducible risk](#prp-reducible-risk-zero) shows. The variable is $0$ exactly when ${m\mathopen{}\left(X\right)\mathclose{}} = {m^*\mathopen{}\left(X\right)\mathclose{}}$.
+> The two risks are equal [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [expectation](expectation.llms.md#def-expectation) in [Equation 34](#eq-best-predictor-proof) is zero. The squared variable inside it is never negative, so its expectation [is zero](expectation.llms.md#thm-zero-mean) exactly when the variable is $0$ with [probability](probability-basics.llms.md#def-probability) $1$. The variable is $0$ exactly when ${m\mathopen{}\left(X\right)\mathclose{}} = {m^*\mathopen{}\left(X\right)\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -825,50 +825,9 @@ Last modified: 2027-01-01 13:28:25 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Let $Z \stackrel{\text{def}}{=}{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}$. A [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is never negative, and it is $0$ only when the squared number is $0$. So $Z \ge 0$, and $Z = 0$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) ${m\mathopen{}\left(X\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$.
+> *Proof*. Let $Z \stackrel{\text{def}}{=}{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}$. A [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is never negative, and it is $0$ only when the squared number is $0$. So $Z$ is $0$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) ${m\mathopen{}\left(X\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$.
 >
-> **(**$\Leftarrow$) Suppose $\Pr(Z = 0) = 1$. Then the [expectation of](expectation.llms.md#def-expectation) $Z$ is $0$, because $0$ is its only value with positive [probability](probability-basics.llms.md#def-probability).
->
-> **(**$\Rightarrow$) Suppose ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}} = 0$, and let $a > 0$ be any positive number. When $Z \ge a$, the product $a \cdot\text{1}_{Z \ge a}$ is $a$, which is at most $Z$. Otherwise the product is $0$, which is also at most $Z$. So $a \cdot\text{1}_{Z \ge a} \le Z$, and:
->
-> $$\begin{aligned}
-> 0
-> &= {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
-> && \text{(assumption)}
-> \\&\ge {\mathbb{E}\mathopen{}\left[a \cdot\text{1}_{Z \ge a}\right]\mathclose{}}
-> && \text{(expectation keeps the order)}
-> \\&= a \cdot{\mathbb{E}\mathopen{}\left[\text{1}_{Z \ge a}\right]\mathclose{}}
-> && \text{(constant factor)}
-> \\&= a \cdot\Pr(Z \ge a)
-> && \text{(expectation of an indicator)}
-> \end{aligned}
-> \tag{41}$$
->
-> A [probability](probability-basics.llms.md#def-probability) is never negative, so $\Pr(Z \ge a) = 0$ for every $a > 0$. For $n = 1, 2, \ldots$, let $A_n$ be the [event](probability-basics.llms.md#def-event) that $Z$ is positive and smaller than $1/n$. These events decrease as $n$ grows, and no [outcome](probability-basics.llms.md#def-experiment-outcome) is in all of them. The [continuity of probability](probability-basics.llms.md#thm-continuity-probability) shows that $\Pr(A_n)$ [converges to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $0$. Then:
->
-> $$\begin{aligned}
-> \Pr(Z > 0)
-> &= \Pr(A_n) + \Pr(Z \ge 1/n)
-> && \text{(two disjoint cases)}
-> \\&= \Pr(A_n)
-> && \text{(} a = 1/n \text{ above)}
-> \\&\to 0
-> && \text{(continuity of probability)}
-> \end{aligned}
-> \tag{42}$$
->
-> The left side does not depend on $n$, so $\Pr(Z > 0) = 0$. Because $Z$ is never negative, the only other possibility is $Z = 0$:
->
-> $$\begin{aligned}
-> \Pr(Z = 0)
-> &= 1 - \Pr(Z > 0)
-> && \text{(complement)}
-> \\&= 1 - 0
-> && \text{(}\href{#eq-reducible-risk-zero-limit}{\text{Equation~42}}\text{)}
-> \\&= 1
-> && \text{(subtract)}
-> \end{aligned}
-> \tag{43}$$
+> The [expectation of](expectation.llms.md#def-expectation) $Z$ [is](expectation.llms.md#thm-zero-mean) $0$ exactly when $Z$ is $0$ with [probability](probability-basics.llms.md#def-probability) 1, which proves [Equation 40](#eq-reducible-risk-zero).
 
 > **NOTE:**
 >
@@ -879,7 +838,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > *Remark*. This characterization of the best [prediction function](#def-prediction-function) under [squared error loss](#def-squared-error-loss) follows Hastie et al. [\[3, Sec. 2.4\]](#ref-hastie2009elements), eq. 2.11. The [risk](#def-risk) [identity](https://morrison-lab.github.io/mds/algebra-basics.html#def-identity) in [Theorem 1](#thm-risk-decomposition)
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> \tag{44}$$
+> \tag{41}$$
 >
 > shows that the total [squared-error risk](#def-squared-error-risk) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the residual risk ([Definition 12](#def-irreducible-risk)) and the reducible risk ([Definition 13](#def-reducible-risk)). James et al. [\[5, Sec. 2.1.1\]](#ref-james2021islr2e), pp. 18–19 calls the squared difference between a [prediction function](#def-prediction-function) and the [conditional mean](conditional-expectation.llms.md#def-cond-expectation-function) the “reducible error”.
 
@@ -888,7 +847,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > **Corollary 1 (Conditional mean as the minimizer of squared-error risk)** Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Suppose $Y^2$ has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ that is less than infinity. Among the [prediction functions](#def-prediction-function) $m$ where ${m\mathopen{}\left(X\right)\mathclose{}}^2$ has an expectation ${\mathbb{E}\mathopen{}\left[{m\mathopen{}\left(X\right)\mathclose{}}^2\right]\mathclose{}}$ that is less than infinity, the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the [squared-error risk](#def-squared-error-risk):
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \in \arg \min_{m} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y- {m\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> \tag{45}$$
+> \tag{42}$$
 >
 > Here $\arg \min$ is the [set of minimizers](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin).
 
@@ -905,7 +864,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > **Corollary 2 (The minimizer of squared-error risk is unique up to probability-1 equality)** Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Suppose $Y^2$ has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$ that is less than infinity. Let $m$ be a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the [squared-error risk](#def-squared-error-risk) among the [prediction functions](#def-prediction-function) of [Corollary 1](#cor-best-predictor-argmin). Then $m$ equals the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) with [probability](probability-basics.llms.md#def-probability) $1$:
 >
 > $${\Pr\mathopen{}\left({m\mathopen{}\left(X\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}} = 1
-> \tag{46}$$
+> \tag{43}$$
 
 > **NOTE:**
 >
@@ -951,19 +910,19 @@ Last modified: 2027-01-01 13:28:25 (PST)
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
 > = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left(Y - \mu\right)\mathclose{}} + {\mathopen{}\left(\mu - c\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}} .
-> \tag{47}$$
+> \tag{44}$$
 >
 > [Expand](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-expand-product) the square, using the [square of a sum](https://morrison-lab.github.io/mds/algebra-sums.html#thm-square-of-a-sum):
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
 > = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2} + 2 {\mathopen{}\left(Y - \mu\right)\mathclose{}}{\mathopen{}\left(\mu - c\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}\right]\mathclose{}} .
-> \tag{48}$$
+> \tag{45}$$
 >
 > Apply [linearity of expectation](expectation.llms.md#thm-linearity-expectation). The numbers $\mu$ and $c$ are [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function)s, so $2{\mathopen{}\left(\mu - c\right)\mathclose{}}$ and ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$ come outside the expectation:
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
 > = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + 2 {\mathopen{}\left(\mu - c\right)\mathclose{}} {\mathbb{E}\mathopen{}\left[Y - \mu\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .
-> \tag{49}$$
+> \tag{46}$$
 >
 > The middle expectation is zero, because
 >
@@ -977,13 +936,13 @@ Last modified: 2027-01-01 13:28:25 (PST)
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
 > = {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - \mu\right)\mathclose{}}^{2}\right]\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .
-> \tag{50}$$
+> \tag{47}$$
 >
 > The first term is the [variance of](variance-covariance.llms.md#thm-variance-expanded) $Y$:
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}}
 > = {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2} .
-> \tag{51}$$
+> \tag{48}$$
 
 > **NOTE:**
 >
@@ -992,7 +951,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > Let $Y$ be a [random variable](random-variables.llms.md#def-random-variable) with [mean](expectation.llms.md#def-expectation) $\mu$ and finite [variance](variance-covariance.llms.md#def-variance). Then for every number $c$, the [expected squared error](#def-squared-error-risk) of $c$ is the variance of $Y$ plus the squared [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between $\mu$ and $c$:
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - c\right)\mathclose{}}^{2}\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}.
-> \tag{52}$$
+> \tag{49}$$
 
 > **NOTE:**
 >
@@ -1013,7 +972,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > &= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} + {\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}
 > && \text{(zero times a number)}
 > \end{aligned}
-> \tag{53}$$
+> \tag{50}$$
 
 > **NOTE:**
 >
@@ -1023,11 +982,11 @@ Last modified: 2027-01-01 13:28:25 (PST)
 >
 > > **TIP:**
 > >
-> > In [Equation 52](#eq-constant-prediction-decompose), ask which term depends on $c$, and when a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is smallest.
+> > In [Equation 49](#eq-constant-prediction-decompose), ask which term depends on $c$, and when a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is smallest.
 
 > **NOTE:**
 >
-> *Solution 17*. In [Equation 52](#eq-constant-prediction-decompose), the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), so it is never negative, and it is zero [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $c = \mu$. So
+> *Solution 17*. In [Equation 49](#eq-constant-prediction-decompose), the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), so it is never negative, and it is zero [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $c = \mu$. So
 >
 > $$\begin{aligned}
 > c &= \mu\\
@@ -1044,7 +1003,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 >
 > > **TIP:**
 > >
-> > Use [Equation 52](#eq-constant-prediction-decompose) and your answer to [Exercise 17](#exr-best-constant).
+> > Use [Equation 49](#eq-constant-prediction-decompose) and your answer to [Exercise 17](#exr-best-constant).
 
 > **NOTE:**
 >
@@ -1066,11 +1025,11 @@ Last modified: 2027-01-01 13:28:25 (PST)
 
 > **NOTE:**
 >
-> *Proof*. In [Equation 52](#eq-constant-prediction-decompose) the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), so it is never negative, and it is zero [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $c = \mu$. So $c = \mu$ minimizes the [expected squared error](#def-squared-error-risk) and no other number does, and at $c = \mu$ the expected squared error is ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$.
+> *Proof*. In [Equation 49](#eq-constant-prediction-decompose) the first term, ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, does not depend on $c$. The second term, ${\mathopen{}\left(\mu- c\right)\mathclose{}}^{2}$, is a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), so it is never negative, and it is zero [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $c = \mu$. So $c = \mu$ minimizes the [expected squared error](#def-squared-error-risk) and no other number does, and at $c = \mu$ the expected squared error is ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 21 (The best constant prediction of fuel economy)** Take the 392 cars in the Auto data [described on the limit theorems page](limit-theorems.llms.md#exm-clt-auto) as the whole population, and [predict](#def-prediction) the fuel economy (`mpg`) of a car drawn [at random](probability-basics.llms.md#def-random-choice) with one number $c$. This code computes the [expected squared error](#def-squared-error-risk) of three constant [predictions](#def-prediction), and puts each beside the right side of [Equation 52](#eq-constant-prediction-decompose).
+> **Example 21 (The best constant prediction of fuel economy)** Take the 392 cars in the Auto data [described on the limit theorems page](limit-theorems.llms.md#exm-clt-auto) as the whole population, and [predict](#def-prediction) the fuel economy (`mpg`) of a car drawn [at random](probability-basics.llms.md#def-random-choice) with one number $c$. This code computes the [expected squared error](#def-squared-error-risk) of three constant [predictions](#def-prediction), and puts each beside the right side of [Equation 49](#eq-constant-prediction-decompose).
 >
 > ``` downlit
 > auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)

@@ -2604,6 +2604,16 @@
    "position": 12
   },
   {
+   "id": "pds/expectation#thm-zero-mean",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-zero-mean",
+   "kind": "thm",
+   "title": "The mean of a nonnegative random variable is 0 exactly when the variable is 0 with probability 1",
+   "external": false,
+   "position": 14
+  },
+  {
    "id": "pds/fubini-tonelli#cor-fubini-joint",
    "site": "pds",
    "page": "fubini-tonelli",
@@ -5011,7 +5021,7 @@
    "kind": "def",
    "title": "Conditional variance",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "pds/variance-covariance#def-deviation",
@@ -5051,7 +5061,7 @@
    "kind": "def",
    "title": "Heteroskedasticity",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "pds/variance-covariance#def-homosked",
@@ -5061,7 +5071,7 @@
    "kind": "def",
    "title": "Homoskedasticity",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "pds/variance-covariance#def-precision",
@@ -5071,7 +5081,7 @@
    "kind": "def",
    "title": "Precision",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "pds/variance-covariance#def-sd",
@@ -5081,7 +5091,7 @@
    "kind": "def",
    "title": "Standard deviation",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "pds/variance-covariance#def-variance",
@@ -5101,7 +5111,7 @@
    "kind": "lem",
    "title": "The second moment is the variance plus the squared mean",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "pds/variance-covariance#thm-total-variance",
@@ -5111,7 +5121,7 @@
    "kind": "thm",
    "title": "Law of total variance (conditional variance formula, Eve's law, variance decomposition formula)",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "pds/variance-covariance#thm-variance",
@@ -5142,6 +5152,16 @@
    "title": "The variance of a random variable is unchanged by adding a constant",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "pds/variance-covariance#thm-variance-zero",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "thm-variance-zero",
+   "kind": "thm",
+   "title": "The variance of a random variable is 0 exactly when the variable equals its mean with probability 1",
+   "external": false,
+   "position": 7
   },
   {
    "id": "pds/wasserstein-distance#cor-wasserstein-distance-ordered-cdfs",
@@ -6816,6 +6836,18 @@
    "pds/expectation#thm-linearity-expectation"
   ],
   [
+   "pds/expectation#thm-zero-mean",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "pds/expectation#thm-zero-mean",
+   "pds/expectation#thm-bernoulli-mean"
+  ],
+  [
+   "pds/expectation#thm-zero-mean",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
    "pds/fubini-tonelli#cor-fubini-joint",
    "pds/fubini-tonelli#thm-fubini-tonelli-measure"
   ],
@@ -7770,10 +7802,6 @@
   [
    "pds/loss-risk#thm-best-predictor",
    "pds/loss-risk#def-squared-error-risk"
-  ],
-  [
-   "pds/loss-risk#thm-best-predictor",
-   "pds/loss-risk#prp-reducible-risk-zero"
   ],
   [
    "pds/loss-risk#thm-best-predictor",
@@ -9640,6 +9668,14 @@
    "pds/variance-covariance#def-variance"
   ],
   [
+   "pds/variance-covariance#thm-variance-zero",
+   "pds/variance-covariance#def-deviation-pop-mean"
+  ],
+  [
+   "pds/variance-covariance#thm-variance-zero",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
    "pds/wasserstein-distance#cor-wasserstein-distance-ordered-cdfs",
    "pds/wasserstein-distance#def-coupling"
   ],
@@ -9677,10 +9713,5 @@
   ]
  ],
  "cycles": [],
- "forwardReferences": [
-  [
-   "pds/loss-risk#thm-best-predictor",
-   "pds/loss-risk#prp-reducible-risk-zero"
-  ]
- ]
+ "forwardReferences": []
 }

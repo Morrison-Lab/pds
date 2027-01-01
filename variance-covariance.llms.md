@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 13:28:25 (PST)
+Last modified: 2027-01-01 13:53:34 (PST)
 
 # 1 Deviation, error, and noise
 
@@ -385,18 +385,62 @@ Last modified: 2027-01-01 13:28:25 (PST)
 
 > **NOTE:**
 >
+> **Exercise 1 (The top and the bottom of a die)**
+>
+> On a standard die, two numbers on opposite faces add to 7 [\[5\]](#ref-wikipedia_dice). Roll the die, and let $X$ be the number on the top plus the number on the bottom.
+>
+> What is the [variance](#def-variance) of $X$?
+
+> **NOTE:**
+>
+> *Solution 1*.
+>
+> Every roll gives $X = 7$, so the mean of $X$ is $7$. Its [deviation from the mean](#def-deviation-pop-mean) is always $0$, and so is its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square):
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\mathbb{d}(X)\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(definition of variance)} \\
+> &= {\mathbb{E}\mathopen{}\left[0^2\right]\mathclose{}}
+> && \text{(the deviation is always } 0 \text{)} \\
+> &= 0
+> && \text{(mean of a constant)}
+> \end{aligned}
+> \tag{13}$$
+
+> **NOTE:**
+>
+> **Theorem 4 (The variance of a random variable is 0 exactly when the variable equals its mean with probability 1)**
+>
+> Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) whose [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has a mean ${\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}}$ that is less than $\infty$. Its [variance](#def-variance) is $0$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-biconditional) $X$ equals its [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ with [probability](probability-basics.llms.md#def-probability) $1$:
+>
+> $$({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 0) \iff (\Pr(X = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}) = 1)
+> \tag{14}$$
+
+> **NOTE:**
+>
+> *Proof*. The [variance](#def-variance) is the mean of the squared [deviation](#def-deviation-pop-mean) ${\mathopen{}\left(\mathbb{d}(X)\right)\mathclose{}}^{2}$, which is never negative. The mean of $X^2$ is less than $\infty$, so the variance is defined. So [the variance is](expectation.llms.md#thm-zero-mean) $0$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-biconditional) the squared deviation is $0$ with [probability](probability-basics.llms.md#def-probability) $1$. The squared deviation is $0$ exactly when $X = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$.
+
+> **NOTE:**
+>
+> **Example 6 (A coin with variance 0 lands on one side with probability 1)**
+>
+> A coin lands heads with [probability](probability-basics.llms.md#def-probability) $\pi$. Let $X$ be $1$ for heads and $0$ for tails, so $X \sim \operatorname{Ber}(\pi)$, as in [Example 4](#exm-variance-bernoulli). Its [variance](#def-variance) $\pi(1 - \pi)$ is $0$ only for $\pi= 0$ and $\pi= 1$. For $\pi= 1$, the mean is $1$, and the coin lands heads with probability $1$. For $\pi= 0$, the mean is $0$, and the coin lands tails with probability $1$. For any other $\pi$, the variance is positive, and the coin can land on either side. So the variance is $0$ only when $X$ equals its mean with probability $1$, as [Theorem 4](#thm-variance-zero) says.
+
+> **NOTE:**
+>
 > **Definition 5 (Conditional variance)**
 >
-> The **conditional variance** of $Y$ given $X = x$ is the [variance](#def-variance) of $Y$ under its [conditional distribution](joint-conditional.llms.md#def-cond-distribution) given $X = x$ [\[5\]](#ref-wikipedia_conditional_variance):
+> The **conditional variance** of $Y$ given $X = x$ is the [variance](#def-variance) of $Y$ under its [conditional distribution](joint-conditional.llms.md#def-cond-distribution) given $X = x$ [\[6\]](#ref-wikipedia_conditional_variance):
 >
 > $${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - {{\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}}\right)\mathclose{}}^2 \mid X = x\right]\mathclose{}}}
-> \tag{13}$$
+> \tag{15}$$
 >
 > Evaluating this [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $x$ at $X$ gives the [random variable](random-variables.llms.md#def-random-variable) ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$, just as the [conditional expectation function](conditional-expectation.llms.md#def-cond-expectation-function) at $X$ gives ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$.
 
 > **NOTE:**
 >
-> **Example 6 (Conditional variance of a binary outcome)**
+> **Example 7 (Conditional variance of a binary outcome)**
 >
 > Let $X$ and $Y$ have the [joint PMF](joint-conditional.llms.md#def-joint-pmf) of [Exercise: Expectation of a sum, given a joint PMF](fubini-tonelli.llms.md#exr-fubini-joint-disc):
 >
@@ -406,7 +450,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > {\mathbb{P}\mathopen{}\left(X=1,\, Y=0\right)\mathclose{}} &= 0.1 \\
 > {\mathbb{P}\mathopen{}\left(X=1,\, Y=1\right)\mathclose{}} &= 0.4
 > \end{aligned}
-> \tag{14}$$
+> \tag{16}$$
 >
 > **Given** $X=0$. $Y$ is $0$ or $1$, so its [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) is the [conditional probability](joint-conditional.llms.md#def-cond-pmf) that it is $1$:
 >
@@ -415,61 +459,61 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > \\&= {{\mathbb{P}\mathopen{}\left(Y=1 \mid X=0\right)\mathclose{}}}
 > && \text{(} Y \text{ is } 0 \text{ or } 1 \text{)}
 > \\&= \frac{0.3}{0.2 + 0.3}
-> && \text{(}\href{#eq-exm-cond-variance-pmf}{\text{Equation~14}}\text{)}
+> && \text{(}\href{#eq-exm-cond-variance-pmf}{\text{Equation~16}}\text{)}
 > \\&= 0.6
 > && \text{(divide)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{17}$$
 >
 > [Definition 5](#def-cond-variance) then gives the [conditional variance](#def-cond-variance):
 >
 > $$\begin{aligned}
 > &{{\operatorname{Var}\mathopen{}\left(Y \mid X=0\right)\mathclose{}}}
 > \\&= (0 - 0.6)^2 \cdot 0.4 + (1 - 0.6)^2 \cdot 0.6
-> && \text{(}\href{#eq-cond-variance}{\text{Equation~13}}\text{)}
+> && \text{(}\href{#eq-cond-variance}{\text{Equation~15}}\text{)}
 > \\&= 0.144 + 0.096
 > && \text{(multiply)}
 > \\&= 0.24
 > && \text{(add)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{18}$$
 >
 > **Given** $X=1$. The conditional expectation is larger:
 >
 > $$\begin{aligned}
 > &{{\mathbb{E}\mathopen{}\left[Y \mid X=1\right]\mathclose{}}}
 > \\&= \frac{0.4}{0.1 + 0.4}
-> && \text{(}\href{#eq-exm-cond-variance-pmf}{\text{Equation~14}}\text{)}
+> && \text{(}\href{#eq-exm-cond-variance-pmf}{\text{Equation~16}}\text{)}
 > \\&= 0.8
 > && \text{(divide)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{19}$$
 >
 > The conditional variance is smaller:
 >
 > $$\begin{aligned}
 > &{{\operatorname{Var}\mathopen{}\left(Y \mid X=1\right)\mathclose{}}}
 > \\&= (0 - 0.8)^2 \cdot 0.2 + (1 - 0.8)^2 \cdot 0.8
-> && \text{(}\href{#eq-cond-variance}{\text{Equation~13}}\text{)}
+> && \text{(}\href{#eq-cond-variance}{\text{Equation~15}}\text{)}
 > \\&= 0.128 + 0.032
 > && \text{(multiply)}
 > \\&= 0.16
 > && \text{(add)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
 > **Definition 6 (Homoskedasticity)**
 >
-> A [random variable](random-variables.llms.md#def-random-variable) $Y$ is **homoskedastic** with respect to a random variable or [random vector](random-vectors.llms.md#def-random-vector) $X$ if the [conditional variance](#def-cond-variance) of $Y$ given $X = x$ is the same number $\sigma^2$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) values $x$ [\[6\]](#ref-wiktionary_homoskedasticity), [\[7\]](#ref-wikipedia_homoskedasticity):
+> A [random variable](random-variables.llms.md#def-random-variable) $Y$ is **homoskedastic** with respect to a random variable or [random vector](random-vectors.llms.md#def-random-vector) $X$ if the [conditional variance](#def-cond-variance) of $Y$ given $X = x$ is the same number $\sigma^2$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) values $x$ [\[7\]](#ref-wiktionary_homoskedasticity), [\[8\]](#ref-wikipedia_homoskedasticity):
 >
 > $${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}} = \sigma^2
-> \tag{19}$$
+> \tag{21}$$
 
 > **NOTE:**
 >
-> **Example 7 (A homoskedastic total)**
+> **Example 8 (A homoskedastic total)**
 >
 > Flip two fair coins. Let $X_1$ be $1$ if the first coin lands heads and $0$ otherwise, and let $Y$ be the total number of heads.
 >
@@ -484,7 +528,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > {{\operatorname{Var}\mathopen{}\left(Y \mid X_1 = 1\right)\mathclose{}}} &= {\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}}^{2} \\
 > &= \tfrac{1}{4}
 > \end{aligned}
-> \tag{20}$$
+> \tag{22}$$
 >
 > So $Y$ is [homoskedastic](#def-homosked) with respect to $X_1$, with $\sigma^2= 1/4$.
 
@@ -493,37 +537,37 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > **Definition 7 (Heteroskedasticity)** A [random variable](random-variables.llms.md#def-random-variable) $Y$ is **heteroskedastic** with respect to $X$ if it is not [homoskedastic](#def-homosked) with respect to $X$: that is, if the [conditional variance](#def-cond-variance) differs between some two values $x$ and $x'$ of $X$:
 >
 > $${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}} \ne {{\operatorname{Var}\mathopen{}\left(Y \mid X = x'\right)\mathclose{}}}.
-> \tag{21}$$
+> \tag{23}$$
 
 > **NOTE:**
 >
-> **Example 8 (A heteroskedastic binary outcome)**
+> **Example 9 (A heteroskedastic binary outcome)**
 >
-> In [Example 6](#exm-cond-variance), the [conditional variance](#def-cond-variance) of $Y$ changes with the value of $X$:
+> In [Example 7](#exm-cond-variance), the [conditional variance](#def-cond-variance) of $Y$ changes with the value of $X$:
 >
 > $$\begin{aligned}
 > {{\operatorname{Var}\mathopen{}\left(Y \mid X = 0\right)\mathclose{}}} &= 0.24 \\
 > {{\operatorname{Var}\mathopen{}\left(Y \mid X = 1\right)\mathclose{}}} &= 0.16
 > \end{aligned}
-> \tag{22}$$
+> \tag{24}$$
 >
 > So $Y$ is [heteroskedastic](#def-heterosked) with respect to $X$.
 >
 > Now let $Y$ be any [random variable](random-variables.llms.md#def-random-variable) that is always $0$ or $1$. Let $\pi(x) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Y = 1 \mid X = x\right)\mathclose{}}}$ be its [conditional probability](probability-basics.llms.md#def-conditional-prob) of being $1$. Its conditional variance is that of a [Bernoulli](random-variables.llms.md#def-bernoulli) variable:
 >
 > $${{\operatorname{Var}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}} = \pi(x) \cdot\mathopen{}\left(1 - \pi(x)\right)\mathclose{}
-> \tag{23}$$
+> \tag{25}$$
 >
 > The right side is the same for two values of $x$ only if their two [probabilities](probability-basics.llms.md#def-probability) are equal or add up to $1$. If some two values of $x$ do neither, then $Y$ is heteroskedastic with respect to $X$.
 
 > **NOTE:**
 >
-> **Theorem 4 (Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula))**
+> **Theorem 5 (Law of total variance (conditional variance formula, Eve’s law, variance decomposition formula))**
 >
 > Let $X$ and $Y$ be [jointly distributed random variables](joint-conditional.llms.md#def-jointly-distributed). Each is [discrete](random-variables.llms.md#def-discrete-rv) or [continuous](random-variables.llms.md#def-continuous-rv). Let ${\mathbb{p}\mathopen{}\left(X=x,\, Y=y\right)\mathclose{}}$ be their [joint PMF](joint-conditional.llms.md#def-joint-pmf), [joint density](joint-conditional.llms.md#def-joint-pdf), or [joint density-mass function](joint-conditional.llms.md#def-joint-density-mass). Let the [mean](expectation.llms.md#def-expectation) of $Y^2$ be less than infinity. Then the [variance](#def-variance) ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$ is the mean of the [conditional variance](#def-cond-variance) ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$, plus the variance of the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation-rv) ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$:
 >
 > $${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
-> \tag{24}$$
+> \tag{26}$$
 
 > **NOTE:**
 >
@@ -532,20 +576,20 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > **The [conditional variance](#def-cond-variance).** The [conditional distribution](joint-conditional.llms.md#def-cond-distribution) of $Y$ given $X=x$ is a [distribution](random-variables.llms.md#def-distribution), so [Theorem 2](#thm-variance) holds for the [conditional variance](#def-cond-variance) too:
 >
 > $${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}} - {\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}
-> \tag{25}$$
+> \tag{27}$$
 >
-> The left side is at least $0$, so ${\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}$ on the right is at most ${{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}}$. By [Corollary: The law of iterated expectations holds for a function of](fubini-tonelli.llms.md#cor-lie-function) $X$ and $Y$ with $h(x, y) = y^2$, the mean of ${{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}}$ is ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$. So both [terms](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) on the right of [Equation 25](#eq-cond-variance-simplified) have a mean that is less than infinity.
+> The left side is at least $0$, so ${\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}$ on the right is at most ${{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}}$. By [Corollary: The law of iterated expectations holds for a function of](fubini-tonelli.llms.md#cor-lie-function) $X$ and $Y$ with $h(x, y) = y^2$, the mean of ${{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}}$ is ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}$. So both [terms](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) on the right of [Equation 27](#eq-cond-variance-simplified) have a mean that is less than infinity.
 >
 > **The first term of the law:**
 >
 > $$\begin{aligned}
 > &{\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
 > \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y^2 \mid X\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> && \text{(}\href{#eq-cond-variance-simplified}{\text{Equation~25}}\text{, linearity)}
+> && \text{(}\href{#eq-cond-variance-simplified}{\text{Equation~27}}\text{, linearity)}
 > \\&= {\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > && \text{(iterated expectations)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{28}$$
 >
 > **The second term of the law:**
 >
@@ -556,24 +600,24 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > \\&= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\right)\mathclose{}}^{2}
 > && \text{(iterated expectations)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{29}$$
 >
 > **Both terms together:**
 >
 > $$\begin{aligned}
 > &{\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
 > \\&= {\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}\right)\mathclose{}}^{2}
-> && \text{(add }\href{#eq-total-variance-within}{\text{Equation~26}}\text{ and }\href{#eq-total-variance-between}{\text{Equation~27}}\text{)}
+> && \text{(add }\href{#eq-total-variance-within}{\text{Equation~28}}\text{ and }\href{#eq-total-variance-between}{\text{Equation~29}}\text{)}
 > \\&= {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
 > && \text{(}\href{#thm-variance}{\text{Theorem~2}}\text{)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
-> **Example 9 (Decomposing the variance of a binary outcome)**
+> **Example 10 (Decomposing the variance of a binary outcome)**
 >
-> In [Example 6](#exm-cond-variance), $X$ is $0$ or $1$ with [probability](probability-basics.llms.md#def-probability) $0.5$ each. The [law of iterated expectations](fubini-tonelli.llms.md#thm-lie) gives the [mean](expectation.llms.md#def-expectation) of $Y$:
+> In [Example 7](#exm-cond-variance), $X$ is $0$ or $1$ with [probability](probability-basics.llms.md#def-probability) $0.5$ each. The [law of iterated expectations](fubini-tonelli.llms.md#thm-lie) gives the [mean](expectation.llms.md#def-expectation) of $Y$:
 >
 > $$\begin{aligned}
 > &{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
@@ -582,7 +626,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > \\&= 0.7
 > && \text{(multiply and add)}
 > \end{aligned}
-> \tag{29}$$
+> \tag{31}$$
 >
 > The mean of the [conditional variances](#def-cond-variance) is:
 >
@@ -593,7 +637,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > \\&= 0.20
 > && \text{(multiply and add)}
 > \end{aligned}
-> \tag{30}$$
+> \tag{32}$$
 >
 > The [variance](#def-variance) of the [conditional expectations](conditional-expectation.llms.md#def-cond-expectation) is:
 >
@@ -604,24 +648,24 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > \\&= 0.01
 > && \text{(multiply and add)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{33}$$
 >
-> [Theorem 4](#thm-total-variance) adds the two:
+> [Theorem 5](#thm-total-variance) adds the two:
 >
 > $$\begin{aligned}
 > &{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
 > \\&= 0.20 + 0.01
-> && \text{(}\href{#eq-total-variance}{\text{Equation~24}}\text{)}
+> && \text{(}\href{#eq-total-variance}{\text{Equation~26}}\text{)}
 > \\&= 0.21
 > && \text{(add)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{34}$$
 >
 > As a check, $Y$ is [Bernoulli](random-variables.llms.md#def-bernoulli) with success probability $0.7$, and [Example 4](#exm-variance-bernoulli) gives the same variance, $0.7 \cdot 0.3 = 0.21$.
 
 > **NOTE:**
 >
-> **Example 10 (The variance of fuel economy, within and between cylinder counts)** Pick one of the models of the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example [at random](probability-basics.llms.md#def-random-choice). Let $X$ be its number of cylinders, and let $Y$ be its fuel economy in miles per gallon. Each model has the same [probability](probability-basics.llms.md#def-probability), so the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) and the [conditional variance](#def-cond-variance) of $Y$ given $X = x$ are the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) and the [variance](#def-variance) among the models with $x$ cylinders. The code computes both, and then the two terms of [Theorem 4](#thm-total-variance):
+> **Example 11 (The variance of fuel economy, within and between cylinder counts)** Pick one of the models of the Auto data from the [car model](probability-basics.llms.md#exm-random-experiment) example [at random](probability-basics.llms.md#def-random-choice). Let $X$ be its number of cylinders, and let $Y$ be its fuel economy in miles per gallon. Each model has the same [probability](probability-basics.llms.md#def-probability), so the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) and the [conditional variance](#def-cond-variance) of $Y$ given $X = x$ are the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) and the [variance](#def-variance) among the models with $x$ cylinders. The code computes both, and then the two terms of [Theorem 5](#thm-total-variance):
 >
 > ## Python
 >
@@ -699,7 +743,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
 > \\ &\approx 21.8 + 39.0.
 > \end{aligned}
-> \tag{33}$$
+> \tag{35}$$
 >
 > The two terms add to 60.8, the variance that the code computes from all the models at once. The second term is 64% of the variance: that share is between models with different cylinder counts, and the rest is among models with the same count. [Figure 4](#fig-total-variance-auto) shows both. The [conditional means](conditional-expectation.llms.md#def-cond-expectation) are far from the overall mean, and the models of one count spread around their own mean.
 >
@@ -808,7 +852,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > - **[Marginal](joint-conditional.llms.md#def-marginal) noise:** the [deviation from the mean](#def-deviation-pop-mean) $Y - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, measured from ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, which [averages](expectation.llms.md#def-expectation) over every value of $X$.
 > - **[Conditional](conditional-expectation.llms.md#def-cond-expectation) noise:** the deviation $Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$, measured from the [conditional expectation](conditional-expectation.llms.md#def-cond-expectation) of $Y$ given $X$. The [statistics notes](https://morrison-lab.github.io/sds/model-validation.html#def-noise) use “noise” for this deviation.
 >
-> The two deviations differ by ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, the part of the deviation of $Y$ that varies with $X$. Both have [expectation](expectation.llms.md#def-expectation) zero, by the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie). Their [variances](#def-variance) differ. The marginal noise has variance ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$. The conditional noise has variance ${\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}$, as [Corollary: The law of iterated expectations holds for a function of](fubini-tonelli.llms.md#cor-lie-function) $X$ and $Y$ gives with $h(X, Y) = {\mathopen{}\left(Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^2$. The two variances differ by ${\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}$, as [Theorem 4](#thm-total-variance) says. In [Example 9](#exm-total-variance), those variances are $0.21$ and $0.20$.
+> The two deviations differ by ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, the part of the deviation of $Y$ that varies with $X$. Both have [expectation](expectation.llms.md#def-expectation) zero, by the [law of iterated expectations](fubini-tonelli.llms.md#thm-lie). Their [variances](#def-variance) differ. The marginal noise has variance ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$. The conditional noise has variance ${\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}$, as [Corollary: The law of iterated expectations holds for a function of](fubini-tonelli.llms.md#cor-lie-function) $X$ and $Y$ gives with $h(X, Y) = {\mathopen{}\left(Y - {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}^2$. The two variances differ by ${\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}$, as [Theorem 5](#thm-total-variance) says. In [Example 10](#exm-total-variance), those variances are $0.21$ and $0.20$.
 
 > **NOTE:**
 >
@@ -839,7 +883,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Precision and standard deviation of a fair coin flip)** In [Example 4](#exm-variance-bernoulli), a fair coin flip has ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 1/4$, so its [precision](#def-precision) is
+> **Example 12 (Precision and standard deviation of a fair coin flip)** In [Example 4](#exm-variance-bernoulli), a fair coin flip has ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = 1/4$, so its [precision](#def-precision) is
 >
 > $$\begin{aligned}
 > \kappa(X) &= 1 / (1/4) \\
@@ -860,7 +904,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > For any [random variable](random-variables.llms.md#def-random-variable) $Z$ whose [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has an [expectation](expectation.llms.md#def-expectation) ${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}}$ less than $\infty$, that expectation is the [variance](#def-variance) of $Z$ plus the square of the mean ${\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}$:
 >
 > $${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Z\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}}^{2}
-> \tag{34}$$
+> \tag{36}$$
 
 > **NOTE:**
 >
@@ -868,7 +912,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (The second moment of a Bernoulli random variable)** Let $Z$ be a [Bernoulli](random-variables.llms.md#def-bernoulli) [random variable](random-variables.llms.md#def-random-variable) with success [probability](probability-basics.llms.md#def-probability) $\pi$, so $Z \sim \operatorname{Ber}(\pi)$. Then ${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} = \pi$ directly, because $Z^2 = Z$ when $Z$ is $0$ or $1$. The [lemma](#lem-second-moment-variance) gives the same value from the [mean](expectation.llms.md#def-expectation) and the [variance](#def-variance):
+> **Example 13 (The second moment of a Bernoulli random variable)** Let $Z$ be a [Bernoulli](random-variables.llms.md#def-bernoulli) [random variable](random-variables.llms.md#def-random-variable) with success [probability](probability-basics.llms.md#def-probability) $\pi$, so $Z \sim \operatorname{Ber}(\pi)$. Then ${\mathbb{E}\mathopen{}\left[Z^2\right]\mathclose{}} = \pi$ directly, because $Z^2 = Z$ when $Z$ is $0$ or $1$. The [lemma](#lem-second-moment-variance) gives the same value from the [mean](expectation.llms.md#def-expectation) and the [variance](#def-variance):
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Z\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}}^{2}
@@ -880,7 +924,7 @@ Last modified: 2027-01-01 13:28:25 (PST)
 
 > **NOTE:**
 >
-> 5MinuteAI explains [variance](https://www.youtube.com/watch?v=5CT1DXPp2HY) in five minutes, following the University of Washington’s CSE 312 [\[8\]](#ref-fiveminuteai_probstat).
+> 5MinuteAI explains [variance](https://www.youtube.com/watch?v=5CT1DXPp2HY) in five minutes, following the University of Washington’s CSE 312 [\[9\]](#ref-fiveminuteai_probstat).
 
 # Definitions on this page
 
@@ -914,17 +958,21 @@ Wikipedia contributors, “Variance — Wikipedia, the free encyclopedia.” 202
 
 \[5\]
 
-Wikipedia contributors, “Conditional variance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_variance>
+Wikipedia contributors, “Dice — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Dice>
 
 \[6\]
 
-Wiktionary contributors, “Homoskedasticity — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/homoskedasticity>
+Wikipedia contributors, “Conditional variance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Conditional_variance>
 
 \[7\]
 
-Wikipedia contributors, “Homoscedasticity and heteroscedasticity — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Homoscedasticity_and_heteroscedasticity>
+Wiktionary contributors, “Homoskedasticity — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/homoskedasticity>
 
 \[8\]
+
+Wikipedia contributors, “Homoscedasticity and heteroscedasticity — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Homoscedasticity_and_heteroscedasticity>
+
+\[9\]
 
 5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
 

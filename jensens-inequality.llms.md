@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 13:28:25 (PST)
+Last modified: 2027-01-01 13:53:34 (PST)
 
 Suppose that you know the mean fuel economy of some cars, in miles per gallon. Does it tell you the mean fuel that they use to drive 100 miles? It does not, because the [expectation of](expectation.llms.md#def-expectation) a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a [random variable](random-variables.llms.md#def-random-variable) is usually not the function of the [expectation](expectation.llms.md#def-expectation). [Jensen’s inequality](#thm-jensen-expectation) says which of the two is at least as large as the other when the function is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function), and [Theorem 2](#thm-jensen-equality) says when they are equal.
 
@@ -134,7 +134,7 @@ Suppose that you know the mean fuel economy of some cars, in miles per gallon. D
 >
 > *Proof*. Let $c = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$.
 >
-> First let $c$ be an [endpoint](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of $J$. If $c$ is the right endpoint, then $c - X$ is never negative and has mean $0$. Such a variable is $0$ with [probability](probability-basics.llms.md#def-probability) $1$ [\[2\]](#ref-billingsley1995probability), so $X = c$ with probability $1$. Then $c$ is in $J$, and both sides of the claim are $g(c)$. The left endpoint works the same way, with $X - c$.
+> First let $c$ be an [endpoint](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of $J$. If $c$ is the right endpoint, then $c - X$ is never negative and has mean $0$. [Such a variable is](expectation.llms.md#thm-zero-mean) $0$ with [probability](probability-basics.llms.md#def-probability) $1$, so $X = c$ with probability $1$. Then $c$ is in $J$, and both sides of the claim are $g(c)$. The left endpoint works the same way, with $X - c$.
 >
 > Now let $c$ not be an endpoint of $J$. No value of $X$ is past an endpoint of $J$, so neither is the mean $c$, and $c$ is in $J$. [Lemma 1](#lem-line-below-convex) gives a [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $s$ with $g(x) - g(c) - s \cdot(x - c) \ge 0$ [for every](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $x$ in $J$. So the [random variable](random-variables.llms.md#def-random-variable) $g(X) - g(c) - s \cdot(X - c)$ is never negative, and neither is its mean:
 >
@@ -293,7 +293,7 @@ Suppose that you know the mean fuel economy of some cars, in miles per gallon. D
 >
 > *Proof*. Let $c = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$. If $X = c$ with [probability](probability-basics.llms.md#def-probability) $1$, then both sides are $g(c)$.
 >
-> For the other direction, suppose that $g(c) = {\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}}$. First let $c$ be an [endpoint](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of $J$. Then one of $X - c$ and $c - X$ is never negative, and its mean is $0$. Such a variable is $0$ with probability $1$ [\[2\]](#ref-billingsley1995probability), so $X = c$ with probability $1$.
+> For the other direction, suppose that $g(c) = {\mathbb{E}\mathopen{}\left[g(X)\right]\mathclose{}}$. First let $c$ be an [endpoint](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of $J$. Then one of $X - c$ and $c - X$ is never negative, and its mean is $0$. [Such a variable is](expectation.llms.md#thm-zero-mean) $0$ with probability $1$, so $X = c$ with probability $1$.
 >
 > Now let $c$ not be an endpoint of $J$. No value of $X$ is past an endpoint of $J$, so neither is the mean $c$, and $c$ is in $J$. Let $s$ be the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) that [Lemma 1](#lem-line-below-convex) gives for $c$, and let
 >
@@ -411,9 +411,5 @@ Suppose that you know the mean fuel economy of some cars, in miles per gallon. D
 \[1\]
 
 Wikipedia contributors, “Jensen’s inequality — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Jensen%27s_inequality>
-
-\[2\]
-
-P. Billingsley, *Probability and measure*, 3rd ed. in Wiley series in probability and mathematical statistics. New York: Wiley, 1995.
 
 Back to top

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 13:28:25 (PST)
+Last modified: 2027-01-01 13:53:34 (PST)
 
 # 1 Defining expectation
 
@@ -1002,7 +1002,94 @@ Last modified: 2027-01-01 13:28:25 (PST)
 > >
 > > Figure 1: The V is the absolute value of the amount won, and the dashed line joins its two possible values. Above the mean amount, -1/19, the dashed line is at the mean absolute value, 1, and the V is at the absolute value of the mean, 1/19.
 
-# 5 Further reading
+# 5 A mean of zero
+
+> **NOTE:**
+>
+> **Exercise 8 (A raffle with a mean prize of 0 dollars)**
+>
+> Every ticket in a raffle wins a prize of 0 dollars or more. Let $X$ be the prize in dollars for a ticket [chosen at random](probability-basics.llms.md#def-random-choice), and let its [expectation](#def-expectation) be ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 0$.
+>
+> What is the [probability](probability-basics.llms.md#def-probability) that the prize is at least 1 cent?
+
+> **NOTE:**
+>
+> *Solution 8*.
+>
+> Replace each prize of at least 1 cent by exactly 1 cent, and every other prize by 0 dollars. The new prize is $0.01$ dollars with [probability](probability-basics.llms.md#def-probability) $\Pr(X \ge 0.01)$, so its mean is $0.01 \cdot\Pr(X \ge 0.01)$. No prize goes up, so the new mean prize is at most the old one:
+>
+> $$\begin{aligned}
+> 0.01 \cdot\Pr(X \ge 0.01)
+> &\le {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}
+> && \text{(no prize goes up)} \\
+> &= 0
+> && \text{(given)}
+> \end{aligned}
+> \tag{43}$$
+>
+> A probability is never negative, so $\Pr(X \ge 0.01) = 0$.
+
+> **NOTE:**
+>
+> **Theorem 7 (The mean of a nonnegative random variable is 0 exactly when the variable is 0 with probability 1)**
+>
+> Let $X$ be a [random variable](random-variables.llms.md#def-random-variable) that is never negative and has a defined [expectation](#def-expectation). Its expectation is $0$ [exactly when](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-biconditional) $X$ is $0$ with [probability](probability-basics.llms.md#def-probability) $1$ [\[5\]](#ref-billingsley1995probability):
+>
+> $$({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 0) \iff (\Pr(X = 0) = 1)
+> \tag{44}$$
+
+> **NOTE:**
+>
+> *Proof*. If $X = 0$ with [probability](probability-basics.llms.md#def-probability) $1$, then $X$ has the same [distribution](random-variables.llms.md#def-distribution) as the constant $0$. The mean depends only on the distribution, so the mean of $X$ is $0$.
+>
+> For the other direction, suppose that ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 0$. Split the [event](probability-basics.llms.md#def-event) that $X$ is positive into these events:
+>
+> $$\begin{aligned}
+> A_1 &= {\mathopen{}\left\{X \ge 1\right\}\mathclose{}} \\
+> A_n &= {\mathopen{}\left\{X \in \left[\tfrac{1}{n}, \tfrac{1}{n - 1}\right)\right\}\mathclose{}}
+> \quad \text{for } n = 2, 3, \ldots
+> \end{aligned}
+> \tag{45}$$
+>
+> Let $\mathbb{1}_{A_n}$ be the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of $A_n$, which is $1$ if $A_n$ happens and $0$ if it does not. Its mean [is the probability](#thm-bernoulli-mean) of $A_n$.
+>
+> If $A_n$ happens, then $X$ is at least $\frac{1}{n}$. If it does not happen, then $X$ is at least $0$. So $X - \frac{1}{n} \mathbb{1}_{A_n}$ is never negative, and neither is its mean:
+>
+> $$\begin{aligned}
+> 0
+> &\le {\mathbb{E}\mathopen{}\left[X - \tfrac{1}{n} \mathbb{1}_{A_n}\right]\mathclose{}}
+> && \text{(never negative)} \\
+> &= {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} - \tfrac{1}{n} {\mathbb{E}\mathopen{}\left[\mathbb{1}_{A_n}\right]\mathclose{}}
+> && \text{(}\href{#thm-linearity-expectation}{\text{Theorem~4}}\text{)} \\
+> &= - \tfrac{1}{n} \Pr(A_n)
+> && \text{(} {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = 0 \text{, mean of an indicator)}
+> \end{aligned}
+> \tag{46}$$
+>
+> So $\Pr(A_n)$ is at most $0$. A [probability](probability-basics.llms.md#def-probability) is never negative, so every $A_n$ has probability $0$.
+>
+> The [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) in [Equation 45](#eq-zero-mean-events) do not overlap, and together they hold every positive number. So the events are [mutually exclusive](probability-basics.llms.md#def-mutually-exclusive), and one of them happens whenever $X$ is positive:
+>
+> $$\begin{aligned}
+> \Pr(X > 0)
+> &= \sum_{n=1}^{\infty} \Pr(A_n)
+> && \text{(countable additivity)} \\
+> &= 0
+> && \text{(every term is } 0 \text{)}
+> \end{aligned}
+> \tag{47}$$
+>
+> The first line is an [axiom of probability](probability-basics.llms.md#thm-kolmogorov-axioms). $X$ is never negative, so $X$ is $0$ whenever it is not positive, and the [complement of an event](probability-basics.llms.md#def-complement) with probability $0$ [has probability](probability-basics.llms.md#thm-total-prob-1) $1$.
+
+> **NOTE:**
+>
+> **Example 16 (A scale with a mean error of 0 that is never right)**
+>
+> A bathroom scale reads 1 kilogram too high or 1 kilogram too low, each with [probability](probability-basics.llms.md#def-probability) $\frac{1}{2}$. Let $Z$ be its error. The mean error is $\frac{1}{2} \cdot 1 + \frac{1}{2} \cdot(-1) = 0$, but the scale is never right. [Theorem 7](#thm-zero-mean) does not apply to $Z$, because $Z$ can be negative.
+>
+> [Theorem 7](#thm-zero-mean) does apply to the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the error, which is never negative. For this scale ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} = 1$. A scale with ${\mathbb{E}\mathopen{}\left[\mathopen{}\left|Z\right|\mathclose{}\right]\mathclose{}} = 0$ is right with probability $1$.
+
+# 6 Further reading
 
 > **TIP:**
 >
