@@ -1,0 +1,23 @@
+::: {#sol-chain-rule-joint-pmf}
+#### Three red draws in a row
+<!-- check-literal-math-letters: ignore-file: the X_i mark the colors of the draws -->
+
+Before the second draw, the urn holds two red balls and one blue ball.
+Before the third draw, it holds three red balls and one blue ball:
+
+$$
+\ba
+&\P(X_1 = 1, X_2 = 1, X_3 = 1) \\
+&= \P(X_1 = 1) \cd \condPr{X_2 = 1}{X_1 = 1} \\
+&\quad \cd \condPr{X_3 = 1}{X_1 = 1, X_2 = 1}
+&& \text{(@thm-chain-rule-joint-pmf)} \\
+&= \frac{1}{2} \cd \frac{2}{3} \cd \frac{3}{4}
+&& \text{(count the balls)} \\
+&= \frac{1}{4}
+&& \text{(multiply)}
+\ea
+$$ {#eq-sol-chain-rule-joint-pmf}
+
+Three flips of a fair coin all land heads with [probability](#def-probability) $\frac{1}{8}$, half as much.
+
+:::

@@ -1,12 +1,7 @@
 ::: {.remark .notes}
 
-A [joint density](#def-joint-pdf) of $p$ [random variables](#def-random-variable) is the $p$-variable analogue of a
-[joint density](joint-conditional.qmd#def-joint-pdf) of two:
-a non-negative [function](@mcs:def-function) on $\reals^p$
-whose [integral](@mds:def-integral) over any region $A \subseteq \reals^p$
-is $\Pr(\vX \in A)$.
-
-The [density](#def-pdf) is well defined
+The [joint density](#def-joint-pdf) of $\vX$ in @def-mvn is the joint density of its entries.
+It is well defined
 because $\matr{\covmat}$ [is positive definite](@lads:def-positive-definite):
 
 - $\matr{\covmat}$ has an [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) $\concmat$,

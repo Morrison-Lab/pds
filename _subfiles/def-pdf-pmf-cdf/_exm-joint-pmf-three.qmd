@@ -1,0 +1,23 @@
+:::{#exm-joint-pmf-three}
+#### Joint PMF of three shuffled cards
+<!-- check-literal-math-letters: ignore-file: the X_i are the numbers on three cards, not predictors -->
+<!-- no-figure: the joint PMF takes only two values, and the display lists both -->
+
+Shuffle three cards that carry the numbers 1, 2, and 3,
+and let $X_i$ be the number on the $i$th card from the top.
+The six orders of the cards are equally likely.
+So the [joint PMF](#def-joint-pmf) of the three numbers is:
+
+$$
+\P(X_1 = x_1, X_2 = x_2, X_3 = x_3) =
+\begin{cases}
+\tfrac{1}{6}, & \set{x_1, x_2, x_3} = \set{1, 2, 3} \\
+0, & \text{otherwise}
+\end{cases}
+$$ {#eq-exm-joint-pmf-three}
+
+The order $(2, 3, 1)$ has [probability](#def-probability) $\frac{1}{6}$.
+The [tuple](@mcs:def-tuple) $(2, 2, 1)$ has probability $0$,
+because no number is on two cards.
+
+:::

@@ -6,6 +6,22 @@
 
 {{< slidebreak >}}
 
+{{< include /pds/_subfiles/def-cond-expectation/_thm-chain-rule-joint-pmf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-cond-expectation/_exm-chain-rule-joint-pmf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-cond-expectation/_exr-chain-rule-joint-pmf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /pds/_subfiles/def-cond-expectation/_sol-chain-rule-joint-pmf.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /pds/_subfiles/def-cond-expectation/_def-cond-pdf.qmd >}}
 
 {{< slidebreak >}}

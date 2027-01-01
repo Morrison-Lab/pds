@@ -58,6 +58,10 @@ reticulate::py_require(python_packages)
 
 {{< slidebreak >}}
 
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-joint-pmf-three.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include pds/_subfiles/def-pdf-pmf-cdf/_def-marginal.qmd >}}
 
 {{< include pds/_subfiles/def-pdf-pmf-cdf/_rem-marginal.qmd >}}
@@ -87,6 +91,10 @@ reticulate::py_require(python_packages)
 {{< slidebreak >}}
 
 {{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-joint-pdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include pds/_subfiles/def-pdf-pmf-cdf/_exm-joint-pdf-three.qmd >}}
 
 {{< slidebreak >}}
 

@@ -1,0 +1,9 @@
+::: {#exr-chain-rule-joint-pmf}
+#### Three red draws in a row
+<!-- check-literal-math-letters: ignore-file: the X_i mark the colors of the draws -->
+
+Draw three times from the urn of @exm-chain-rule-joint-pmf.
+
+What is the [probability](#def-probability) $\P(X_1 = 1, X_2 = 1, X_3 = 1)$ that every draw is red?
+
+:::
