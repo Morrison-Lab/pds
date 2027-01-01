@@ -4,7 +4,9 @@ Code
 
 Published
 
-Last modified: 2027-01-01 07:28:49 (PST)
+Last modified: 2027-01-01 07:58:44 (PST)
+
+The [weak law](limit-theorems.llms.md#thm-wlln) is about one large number of draws at a time: the [sample mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) is close to the [population mean](expectation.llms.md#def-expectation) with high [probability](probability-basics.llms.md#def-probability). This page asks about one whole [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of draws: does the sample mean settle at the population mean and stay there?
 
 # 1 Converging with probability one
 
@@ -663,6 +665,152 @@ Last modified: 2027-01-01 07:28:49 (PST)
 > >
 > > Figure 7: The smallest of the first $n$ [uniform](random-variables.llms.md#def-uniform) variables in five simulations
 
+# 4 The strong law of large numbers
+
+> **NOTE:**
+>
+> **Theorem 5 (The strong law of large numbers: sample means of bounded variables converge almost surely to the population mean)**
+>
+> Let $X_1, X_2, \ldots$ be [IID](independence.llms.md#def-iid) [random variables](random-variables.llms.md#def-random-variable) with values in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $\mathopen{}\left[a, b\right]\mathclose{}$ of positive length. Let $\mu$ be their [population mean](expectation.llms.md#def-expectation), and let ${{\bar{X}}_{n}}$ be the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first $n$ of them. Then ${{\bar{X}}_{n}}$ [converges almost surely](#def-almost-sure-convergence) to $\mu$ [\[7\]](#ref-wikipedia_law_of_large_numbers):
+>
+> $${\Pr\mathopen{}\left(\lim_{n \to \infty} {{\bar{X}}_{n}} = \mu\right)\mathclose{}} = 1
+> \tag{24}$$
+
+> **NOTE:**
+>
+> *Proof*. The variables $Z_i \stackrel{\text{def}}{=}\frac{X_i - a}{b - a}$ are [IID](independence.llms.md#def-iid) with values in $\mathopen{}\left[0, 1\right]\mathclose{}$. Their [population mean](expectation.llms.md#def-expectation) is $\frac{\mu- a}{b - a}$, and the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first $n$ of them is $\frac{{{\bar{X}}_{n}} - a}{b - a}$. The two differ by $\frac{{{\bar{X}}_{n}} - \mu}{b - a}$.
+>
+> Let $\varepsilon$ be a positive number, and let $r \stackrel{\text{def}}{=}\text{e}^{-2 \varepsilon^2 / (b - a)^2}$. The [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) is negative, so $r \in (0, 1)$. [Hoeffding’s inequality](limit-theorems.llms.md#cor-hoeffding-two-sided) for the $Z_i$ gives:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(\mathopen{}\left|\frac{{{\bar{X}}_{n}} - \mu}{b - a}\right|\mathclose{} \ge \frac{\varepsilon}{b - a}\right)\mathclose{}}
+> && \text{(divide by } b - a \text{)} \\
+> &\le 2 \text{e}^{-2 n \varepsilon^2 / (b - a)^2}
+> && \text{(Hoeffding)} \\
+> &= 2 r^n
+> && \text{(definition of } r \text{)}
+> \end{aligned}
+> \tag{25}$$
+>
+> The [sum](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of these [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) over $n$ is less than $\infty$, by [the sum of geometric probabilities](geometric-distribution.llms.md#lem-geometric-partial-sum) with success [probability](probability-basics.llms.md#def-probability) $1 - r$:
+>
+> $$\begin{aligned}
+> \sum_{n=1}^{\infty} {\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
+> &\le \sum_{n=1}^{\infty} 2 r^n
+> && \text{(}\href{#eq-prf-strong-law-tail}{\text{Equation~25}}\text{)} \\
+> &= \frac{2 r}{1 - r}
+> && \text{(sum of powers of } r \text{)}
+> \end{aligned}
+> \tag{26}$$
+>
+> [Theorem 4](#thm-almost-sure-summable) then shows that ${{\bar{X}}_{n}}$ [converges almost surely](#def-almost-sure-convergence) to $\mu$.
+
+> **NOTE:**
+>
+> **Example 9 (The share of European cars settles in every simulated sequence)**
+>
+> In [Example: The number of cars chosen until the first European one](geometric-distribution.llms.md#exm-geometric-dist), $68$ of the $392$ cars are European. Choose cars [at random](probability-basics.llms.md#def-random-choice) with replacement, again and again. Let $X_i$ be $1$ if car $i$ is European and $0$ if it is not. The $X_i$ are [IID](independence.llms.md#def-iid) with values in $\mathopen{}\left[0, 1\right]\mathclose{}$, so [Theorem 5](#thm-strong-law-bounded) applies to the share ${{\bar{X}}_{n}}$ of European cars among the first $n$:
+>
+> $${\Pr\mathopen{}\left(\lim_{n \to \infty} {{\bar{X}}_{n}} = \frac{68}{392}\right)\mathclose{}} = 1
+> \tag{27}$$
+>
+> The [weak law](limit-theorems.llms.md#thm-wlln) is about one $n$ at a time: for a large $n$, the share is close to $\frac{68}{392} \approx 0.173$ with high [probability](probability-basics.llms.md#def-probability). The strong law is about one whole [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of cars: [almost surely](#def-almost-surely), its share gets close to $0.173$ and stays close. [Figure 8](#fig-strong-law-bounded) draws five simulated sequences.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > set.seed(836)
+> > european_share <- 68 / 392
+> > n_sequences <- 5
+> > n_cars <- 10000
+> > n_choices <- n_sequences * n_cars
+> > sequences <- seq_len(n_sequences)
+> > car_numbers <- seq_len(n_cars)
+> >
+> > share_paths <-
+> >   tidyr::expand_grid(
+> >     sequence = sequences,
+> >     cars = car_numbers
+> >   ) |>
+> >   dplyr::mutate(
+> >     is_european = stats::runif(n_choices) < european_share,
+> >     Simulation = factor(sequence)
+> >   ) |>
+> >   dplyr::mutate(
+> >     share = cumsum(is_european) / cars,
+> >     .by = "sequence"
+> >   ) |>
+> >   dplyr::filter(cars >= 10)
+> >
+> > cars_label <- "Number of cars (n)"
+> > share_label <- "Share of European cars so far"
+> >
+> > share_plot <-
+> >   share_paths |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = cars,
+> >     y = share,
+> >     color = Simulation
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_hline(
+> >     yintercept = european_share,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::scale_x_log10() +
+> >   ggplot2::theme(legend.position = "bottom") +
+> >   ggplot2::labs(
+> >     x = cars_label,
+> >     y = share_label
+> >   )
+> >
+> > print(share_plot)
+> > ```
+> >
+> > [![Five paths of the share of European cars against the number of cars from 10 to 10,000, on a logarithmic axis. The paths are spread out at 10 cars. They come together along a dashed line at 0.173, and all are within 0.02 of it from 3000 cars on.](almost-sure-convergence_files/figure-html/unnamed-chunk-11-1.png)](almost-sure-convergence_files/figure-html/unnamed-chunk-11-1.png "Figure 8: The share of European cars among the first n cars in five simulations, with the share \frac{68}{392} in the data as a dashed line")
+> >
+> > Figure 8: The share of European cars among the first $n$ cars in five simulations, with the share $\frac{68}{392}$ in the data as a dashed line
+
+> **NOTE:**
+>
+> *Remark 1* (The strong law without bounds on the values).
+>
+> [Theorem 5](#thm-strong-law-bounded) asks for values in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $\mathopen{}\left[a, b\right]\mathclose{}$ to make the [proof](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof) short. The same [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) holds [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [IID](independence.llms.md#def-iid) variables whose [mean](expectation.llms.md#def-expectation) is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) [\[5, p. 282\]](#ref-billingsley1995probability), with a longer proof.
+
+> **NOTE:**
+>
+> **Exercise 1 (Finding the limit of the average surprisal of coin flips)**
+>
+> A coin lands heads with [probability](probability-basics.llms.md#def-probability) $\frac{1}{4}$. The flips of the coin are [independent](independence.llms.md#def-indpt) of each other, and $X_i$ is the side that flip $i$ shows. The [surprisal](entropy.llms.md#def-surprisal) ${\mathbb{s}\mathopen{}\left(X_i\right)\mathclose{}}$ of each flip is in [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit).
+>
+> To which number does the average surprisal $\frac{1}{n}\sum_{i=1}^n{\mathbb{s}\mathopen{}\left(X_i\right)\mathclose{}}$ [converge almost surely](#def-almost-sure-convergence)?
+
+> **NOTE:**
+>
+> *Solution 1*.
+>
+> The [surprisal](entropy.llms.md#def-surprisal) of a flip has two possible values:
+>
+> - $-\log_2 \frac{1}{4} = 2$ [bits](https://morrison-lab.github.io/itds/entropy.html#def-bit) for heads
+> - $-\log_2 \frac{3}{4} \approx 0.415$ bits for tails
+>
+> The surprisals of the flips are [IID](independence.llms.md#def-iid), because the flips are, and their values are in $\mathopen{}\left[0, 2\right]\mathclose{}$. [Theorem 5](#thm-strong-law-bounded) shows that their average [converges almost surely](#def-almost-sure-convergence) to their [expectation](expectation.llms.md#def-expectation), which is the [entropy](entropy.llms.md#def-entropy) of one flip:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X_1\right)\mathclose{}}\right]\mathclose{}}
+> &= {\mathbb{H}\mathopen{}\left(X_1\right)\mathclose{}}
+> && \text{(definition of entropy)} \\
+> &= \tfrac{1}{4} \cdot 2 + \tfrac{3}{4} \cdot\mathopen{}\left(-\log_2 \tfrac{3}{4}\right)\mathclose{}
+> && \text{(weight by probability)} \\
+> &\approx 0.811 \text{ bits}
+> && \text{(compute)}
+> \end{aligned}
+> \tag{28}$$
+
 # Definitions on this page
 
 - [Definition 1 (Almost surely)](#def-almost-surely)
@@ -694,5 +842,9 @@ P. Billingsley, *Probability and measure*, 3rd ed. in Wiley series in probabilit
 \[6\]
 
 Wikipedia contributors, “Borel–cantelli lemma — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Borel%E2%80%93Cantelli_lemma>
+
+\[7\]
+
+Wikipedia contributors, “Law of large numbers — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Law_of_large_numbers>
 
 Back to top

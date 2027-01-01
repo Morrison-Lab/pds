@@ -360,10 +360,10 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 07:28:49 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 07:58:44 (PST)</p>
+</section><section class="slide level2"><p>The <a href="limit-theorems.html#thm-wlln">weak law</a> is about one large number of draws at a time: the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">sample mean</a> is close to the <a href="expectation.html#def-expectation">population mean</a> with high <a href="probability-basics.html#def-probability">probability</a>. This page asks about one whole <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> of draws: does the sample mean settle at the population mean and stay there?</p>
 </section><section id="sec-almost-sure-convergence" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Converging with probability one</h2>
-
 </section><section class="slide level2"><div id="def-almost-surely" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Almost surely)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
@@ -1023,6 +1023,152 @@ Figure&nbsp;7: The smallest of the first <span class="math inline">\(n\)</span> 
 </figure>
 </div>
 </div>
+</section><section id="sec-strong-law" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> The strong law of large numbers</h2>
+</section><section class="slide level2"><div id="thm-strong-law-bounded" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (The strong law of large numbers: sample means of bounded variables converge almost surely to the population mean)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X_i are any bounded random variables, i numbers them, n counts them, a and b are the ends of an interval, Z is a rescaled variable, and r is a ratio. -->
+<p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="independence.html#def-iid">IID</a> <a href="random-variables.html#def-random-variable">random variables</a> with values in an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span> of positive length. Let <span class="math inline">\(\mu\)</span> be their <a href="expectation.html#def-expectation">population mean</a>, and let <span class="math inline">\({{\bar{X}}_{n}}\)</span> be the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">mean</a> of the first <span class="math inline">\(n\)</span> of them. Then <span class="math inline">\({{\bar{X}}_{n}}\)</span> <a href="#/def-almost-sure-convergence">converges almost surely</a> to <span class="math inline">\(\mu\)</span> <span class="citation" data-cites="wikipedia_law_of_large_numbers"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>:</p>
+<p><span id="eq-strong-law-bounded"><span class="math display">\[
+{\Pr\mathopen{}\left(\lim_{n \to \infty} {{\bar{X}}_{n}} = \mu\right)\mathclose{}} = 1
+\tag{24}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The variables <span class="math inline">\(Z_i \stackrel{\text{def}}{=}\frac{X_i - a}{b - a}\)</span> are <a href="independence.html#def-iid">IID</a> with values in <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>. Their <a href="expectation.html#def-expectation">population mean</a> is <span class="math inline">\(\frac{\mu- a}{b - a}\)</span>, and the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean" class="cross-site-xref">mean</a> of the first <span class="math inline">\(n\)</span> of them is <span class="math inline">\(\frac{{{\bar{X}}_{n}} - a}{b - a}\)</span>. The two differ by <span class="math inline">\(\frac{{{\bar{X}}_{n}} - \mu}{b - a}\)</span>.</p>
+<p>Let <span class="math inline">\(\varepsilon\)</span> be a positive number, and let <span class="math inline">\(r \stackrel{\text{def}}{=}\text{e}^{-2 \varepsilon^2 / (b - a)^2}\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent" class="cross-site-xref">exponent</a> is negative, so <span class="math inline">\(r \in (0, 1)\)</span>. <a href="limit-theorems.html#cor-hoeffding-two-sided">Hoeffding’s inequality</a> for the <span class="math inline">\(Z_i\)</span> gives:</p>
+<p><span id="eq-prf-strong-law-tail"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
+&amp;= {\Pr\mathopen{}\left(\mathopen{}\left|\frac{{{\bar{X}}_{n}} - \mu}{b - a}\right|\mathclose{} \ge \frac{\varepsilon}{b - a}\right)\mathclose{}}
+&amp;&amp; \text{(divide by } b - a \text{)} \\
+&amp;\le 2 \text{e}^{-2 n \varepsilon^2 / (b - a)^2}
+&amp;&amp; \text{(Hoeffding)} \\
+&amp;= 2 r^n
+&amp;&amp; \text{(definition of } r \text{)}
+\end{aligned}
+\tag{25}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum" class="cross-site-xref">sum</a> of these <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound" class="cross-site-xref">bounds</a> over <span class="math inline">\(n\)</span> is less than <span class="math inline">\(\infty\)</span>, by <a href="geometric-distribution.html#lem-geometric-partial-sum">the sum of geometric probabilities</a> with success <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(1 - r\)</span>:</p>
+<p><span id="eq-prf-strong-law-sum"><span class="math display">\[
+\begin{aligned}
+\sum_{n=1}^{\infty} {\Pr\mathopen{}\left(\mathopen{}\left|{{\bar{X}}_{n}} - \mu\right|\mathclose{} \ge \varepsilon\right)\mathclose{}}
+&amp;\le \sum_{n=1}^{\infty} 2 r^n
+&amp;&amp; \text{(}\href{#eq-prf-strong-law-tail}{\text{Equation~25}}\text{)} \\
+&amp;= \frac{2 r}{1 - r}
+&amp;&amp; \text{(sum of powers of } r \text{)}
+\end{aligned}
+\tag{26}\]</span></span></p>
+<p><a href="#/thm-almost-sure-summable" class="quarto-xref">Theorem&nbsp;4</a> then shows that <span class="math inline">\({{\bar{X}}_{n}}\)</span> <a href="#/def-almost-sure-convergence">converges almost surely</a> to <span class="math inline">\(\mu\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-strong-law-bounded" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (The share of European cars settles in every simulated sequence)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X_i are indicators, i numbers them, and n counts them. -->
+<p>In <a href="geometric-distribution.html#exm-geometric-dist">Example: The number of cars chosen until the first European one</a>, <span class="math inline">\(68\)</span> of the <span class="math inline">\(392\)</span> cars are European. Choose cars <a href="probability-basics.html#def-random-choice">at random</a> with replacement, again and again. Let <span class="math inline">\(X_i\)</span> be <span class="math inline">\(1\)</span> if car <span class="math inline">\(i\)</span> is European and <span class="math inline">\(0\)</span> if it is not. The <span class="math inline">\(X_i\)</span> are <a href="independence.html#def-iid">IID</a> with values in <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>, so <a href="#/thm-strong-law-bounded" class="quarto-xref">Theorem&nbsp;5</a> applies to the share <span class="math inline">\({{\bar{X}}_{n}}\)</span> of European cars among the first <span class="math inline">\(n\)</span>:</p>
+<p><span id="eq-exm-strong-law-bounded"><span class="math display">\[
+{\Pr\mathopen{}\left(\lim_{n \to \infty} {{\bar{X}}_{n}} = \frac{68}{392}\right)\mathclose{}} = 1
+\tag{27}\]</span></span></p>
+<p>The <a href="limit-theorems.html#thm-wlln">weak law</a> is about one <span class="math inline">\(n\)</span> at a time: for a large <span class="math inline">\(n\)</span>, the share is close to <span class="math inline">\(\frac{68}{392} \approx 0.173\)</span> with high <a href="probability-basics.html#def-probability">probability</a>. The strong law is about one whole <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> of cars: <a href="#/def-almost-surely">almost surely</a>, its share gets close to <span class="math inline">\(0.173\)</span> and stays close. <a href="#/fig-strong-law-bounded" class="quarto-xref">Figure&nbsp;8</a> draws five simulated sequences.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">836</span>)</span>
+<span id="cb8-2"><a aria-label="2"></a>european_share <span class="ot">&lt;-</span> <span class="dv">68</span> <span class="sc">/</span> <span class="dv">392</span></span>
+<span id="cb8-3"><a aria-label="3"></a>n_sequences <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<span id="cb8-4"><a aria-label="4"></a>n_cars <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb8-5"><a aria-label="5"></a>n_choices <span class="ot">&lt;-</span> n_sequences <span class="sc">*</span> n_cars</span>
+<span id="cb8-6"><a aria-label="6"></a>sequences <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(n_sequences)</span>
+<span id="cb8-7"><a aria-label="7"></a>car_numbers <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(n_cars)</span>
+<span id="cb8-8"><a aria-label="8"></a></span>
+<span id="cb8-9"><a aria-label="9"></a>share_paths <span class="ot">&lt;-</span></span>
+<span id="cb8-10"><a aria-label="10"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb8-11"><a aria-label="11"></a>    <span class="at">sequence =</span> sequences,</span>
+<span id="cb8-12"><a aria-label="12"></a>    <span class="at">cars =</span> car_numbers</span>
+<span id="cb8-13"><a aria-label="13"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb8-15"><a aria-label="15"></a>    <span class="at">is_european =</span> stats<span class="sc">::</span><span class="fu">runif</span>(n_choices) <span class="sc">&lt;</span> european_share,</span>
+<span id="cb8-16"><a aria-label="16"></a>    <span class="at">Simulation =</span> <span class="fu">factor</span>(sequence)</span>
+<span id="cb8-17"><a aria-label="17"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb8-19"><a aria-label="19"></a>    <span class="at">share =</span> <span class="fu">cumsum</span>(is_european) <span class="sc">/</span> cars,</span>
+<span id="cb8-20"><a aria-label="20"></a>    <span class="at">.by =</span> <span class="st">"sequence"</span></span>
+<span id="cb8-21"><a aria-label="21"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(cars <span class="sc">&gt;=</span> <span class="dv">10</span>)</span>
+<span id="cb8-23"><a aria-label="23"></a></span>
+<span id="cb8-24"><a aria-label="24"></a>cars_label <span class="ot">&lt;-</span> <span class="st">"Number of cars (n)"</span></span>
+<span id="cb8-25"><a aria-label="25"></a>share_label <span class="ot">&lt;-</span> <span class="st">"Share of European cars so far"</span></span>
+<span id="cb8-26"><a aria-label="26"></a></span>
+<span id="cb8-27"><a aria-label="27"></a>share_plot <span class="ot">&lt;-</span></span>
+<span id="cb8-28"><a aria-label="28"></a>  share_paths <span class="sc">|&gt;</span></span>
+<span id="cb8-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb8-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb8-31"><a aria-label="31"></a>    <span class="at">x =</span> cars,</span>
+<span id="cb8-32"><a aria-label="32"></a>    <span class="at">y =</span> share,</span>
+<span id="cb8-33"><a aria-label="33"></a>    <span class="at">color =</span> Simulation</span>
+<span id="cb8-34"><a aria-label="34"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb8-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb8-37"><a aria-label="37"></a>    <span class="at">yintercept =</span> european_share,</span>
+<span id="cb8-38"><a aria-label="38"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb8-39"><a aria-label="39"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb8-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb8-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb8-43"><a aria-label="43"></a>    <span class="at">x =</span> cars_label,</span>
+<span id="cb8-44"><a aria-label="44"></a>    <span class="at">y =</span> share_label</span>
+<span id="cb8-45"><a aria-label="45"></a>  )</span>
+<span id="cb8-46"><a aria-label="46"></a></span>
+<span id="cb8-47"><a aria-label="47"></a><span class="fu">print</span>(share_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-strong-law-bounded" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-strong-law-bounded-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: The share of European cars among the first <span class="math inline">\(n\)</span> cars in five simulations, with the share <span class="math inline">\(\frac{68}{392}\)</span> in the data as a dashed line
+</figcaption><div aria-describedby="fig-strong-law-bounded-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="almost-sure-convergence_files/figure-html/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: The share of European cars among the first n cars in five simulations, with the share \frac{68}{392} in the data as a dashed line"><img data-src="almost-sure-convergence_files/figure-html/unnamed-chunk-11-1.png" alt="Five paths of the share of European cars against the number of cars from 10 to 10,000, on a logarithmic axis. The paths are spread out at 10 cars. They come together along a dashed line at 0.173, and all are within 0.02 of it from 3000 cars on." width="624"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-strong-law-general" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (The strong law without bounds on the values). </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<p><a href="#/thm-strong-law-bounded" class="quarto-xref">Theorem&nbsp;5</a> asks for values in an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> <span class="math inline">\(\mathopen{}\left[a, b\right]\mathclose{}\)</span> to make the <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-proof" class="cross-site-xref">proof</a> short. The same <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit" class="cross-site-xref">limit</a> holds <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for all</a> <a href="independence.html#def-iid">IID</a> variables whose <a href="expectation.html#def-expectation">mean</a> is a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="citation" data-cites="billingsley1995probability"><a href="#/references" role="doc-biblioref" onclick="">[5, p. 282]</a></span>, with a longer proof.</p>
+</div>
+</section><section class="slide level2"><div id="exr-average-surprisal" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Finding the limit of the average surprisal of coin flips)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X_i are coin flips, i numbers them, and n counts them. -->
+<!-- no-figure: the answer is one number -->
+<p>A coin lands heads with <a href="probability-basics.html#def-probability">probability</a> <span class="math inline">\(\frac{1}{4}\)</span>. The flips of the coin are <a href="independence.html#def-indpt">independent</a> of each other, and <span class="math inline">\(X_i\)</span> is the side that flip <span class="math inline">\(i\)</span> shows. The <a href="entropy.html#def-surprisal">surprisal</a> <span class="math inline">\({\mathbb{s}\mathopen{}\left(X_i\right)\mathclose{}}\)</span> of each flip is in <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a>.</p>
+<p>To which number does the average surprisal <span class="math inline">\(\frac{1}{n}\sum_{i=1}^n{\mathbb{s}\mathopen{}\left(X_i\right)\mathclose{}}\)</span> <a href="#/def-almost-sure-convergence">converge almost surely</a>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-average-surprisal" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The X_i are coin flips, i numbers them, and n counts them. -->
+<p>The <a href="entropy.html#def-surprisal">surprisal</a> of a flip has two possible values:</p>
+<ul>
+<li>
+<span class="math inline">\(-\log_2 \frac{1}{4} = 2\)</span> <a href="https://morrison-lab.github.io/itds/entropy.html#def-bit" class="cross-site-xref">bits</a> for heads</li>
+<li>
+<span class="math inline">\(-\log_2 \frac{3}{4} \approx 0.415\)</span> bits for tails</li>
+</ul>
+<p>The surprisals of the flips are <a href="independence.html#def-iid">IID</a>, because the flips are, and their values are in <span class="math inline">\(\mathopen{}\left[0, 2\right]\mathclose{}\)</span>. <a href="#/thm-strong-law-bounded" class="quarto-xref">Theorem&nbsp;5</a> shows that their average <a href="#/def-almost-sure-convergence">converges almost surely</a> to their <a href="expectation.html#def-expectation">expectation</a>, which is the <a href="entropy.html#def-entropy">entropy</a> of one flip:</p>
+<p><span id="eq-sol-average-surprisal"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X_1\right)\mathclose{}}\right]\mathclose{}}
+&amp;= {\mathbb{H}\mathopen{}\left(X_1\right)\mathclose{}}
+&amp;&amp; \text{(definition of entropy)} \\
+&amp;= \tfrac{1}{4} \cdot 2 + \tfrac{3}{4} \cdot\mathopen{}\left(-\log_2 \tfrac{3}{4}\right)\mathclose{}
+&amp;&amp; \text{(weight by probability)} \\
+&amp;\approx 0.811 \text{ bits}
+&amp;&amp; \text{(compute)}
+\end{aligned}
+\tag{28}\]</span></span></p>
+</div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-wikipedia_almost_surely" class="csl-entry" role="listitem">
@@ -1052,6 +1198,11 @@ Figure&nbsp;7: The smallest of the first <span class="math inline">\(n\)</span> 
 <div id="ref-wikipedia_borel_cantelli_lemma" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Borel–cantelli lemma — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Borel%E2%80%93Cantelli_lemma">https://en.wikipedia.org/wiki/Borel%E2%80%93Cantelli_lemma</a>
+</div>
+</div>
+<div id="ref-wikipedia_law_of_large_numbers" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Law of large numbers — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Law_of_large_numbers">https://en.wikipedia.org/wiki/Law_of_large_numbers</a>
 </div>
 </div>
 </div>

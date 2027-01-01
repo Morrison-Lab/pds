@@ -184,6 +184,10 @@
      "title": "Almost sure convergence"
     },
     {
+     "page": "markov-long-run",
+     "title": "Markov chains in the long run"
+    },
+    {
      "page": "delta-method",
      "title": "The delta method"
     }
@@ -1100,6 +1104,16 @@
    "title": "The union bound: the probability of a union of events is at most the sum of their probabilities",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "pds/almost-sure-convergence#thm-strong-law-bounded",
+   "site": "pds",
+   "page": "almost-sure-convergence",
+   "div": "thm-strong-law-bounded",
+   "kind": "thm",
+   "title": "The strong law of large numbers: sample means of bounded variables converge almost surely to the population mean",
+   "external": false,
+   "position": 7
   },
   {
    "id": "pds/beta-distribution#def-beta-dist",
@@ -3602,6 +3616,56 @@
    "position": 3
   },
   {
+   "id": "pds/markov-long-run#cor-markov-limit",
+   "site": "pds",
+   "page": "markov-long-run",
+   "div": "cor-markov-limit",
+   "kind": "cor",
+   "title": "The distribution of a Markov chain converges to its stationary distribution if one value can follow every value",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "pds/markov-long-run#cor-markov-share",
+   "site": "pds",
+   "page": "markov-long-run",
+   "div": "cor-markov-share",
+   "kind": "cor",
+   "title": "The long-run share of time at a value is its stationary probability",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "pds/markov-long-run#thm-markov-converges",
+   "site": "pds",
+   "page": "markov-long-run",
+   "div": "thm-markov-converges",
+   "kind": "thm",
+   "title": "The distance from the distribution of a Markov chain to a stationary distribution is at most a power of a fixed number",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "pds/markov-long-run#thm-markov-share",
+   "site": "pds",
+   "page": "markov-long-run",
+   "div": "thm-markov-share",
+   "kind": "thm",
+   "title": "The expected squared difference between a share of time and the stationary probability is less than a constant over the number of times",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "pds/markov-long-run#thm-step-closer",
+   "site": "pds",
+   "page": "markov-long-run",
+   "div": "thm-step-closer",
+   "kind": "thm",
+   "title": "After a transition, the distance between two distributions is at most a fixed share of what it was",
+   "external": false,
+   "position": 0
+  },
+  {
    "id": "pds/matrix-gaussian#def-matrix-gaussian",
    "site": "pds",
    "page": "matrix-gaussian",
@@ -5146,6 +5210,14 @@
   [
    "pds/almost-sure-convergence#thm-borel-cantelli",
    "pds/almost-sure-convergence#thm-countable-union-bound"
+  ],
+  [
+   "pds/almost-sure-convergence#thm-strong-law-bounded",
+   "pds/almost-sure-convergence#def-almost-sure-convergence"
+  ],
+  [
+   "pds/almost-sure-convergence#thm-strong-law-bounded",
+   "pds/almost-sure-convergence#thm-almost-sure-summable"
   ],
   [
    "pds/beta-distribution#def-beta-dist",
@@ -7638,6 +7710,26 @@
   [
    "pds/markov-chains#thm-markov-step",
    "pds/markov-chains#def-transition-matrix"
+  ],
+  [
+   "pds/markov-long-run#cor-markov-limit",
+   "pds/markov-long-run#thm-markov-converges"
+  ],
+  [
+   "pds/markov-long-run#cor-markov-limit",
+   "pds/markov-long-run#thm-step-closer"
+  ],
+  [
+   "pds/markov-long-run#cor-markov-share",
+   "pds/markov-long-run#thm-markov-share"
+  ],
+  [
+   "pds/markov-long-run#thm-markov-converges",
+   "pds/markov-long-run#thm-step-closer"
+  ],
+  [
+   "pds/markov-long-run#thm-markov-share",
+   "pds/markov-long-run#thm-markov-converges"
   ],
   [
    "pds/matrix-gaussian#def-matrix-gaussian",

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 07:28:49 (PST)
+Last modified: 2027-01-01 07:58:44 (PST)
 
 # Welcome
 
@@ -47,7 +47,8 @@ These notes collect the probability that data science courses assume. Some key r
 - [Matrix Gaussian distribution](matrix-gaussian.llms.md): the [definition](matrix-gaussian.llms.md#def-matrix-gaussian) and [when its rows are independent](matrix-gaussian.llms.md#thm-matrix-gaussian-indpt-rows)
 - [Limit theorems](limit-theorems.llms.md): the Central Limit Theorem
 - [The Chernoff bound](chernoff-bound.llms.md): the [bound for a mean](chernoff-bound.llms.md#thm-chernoff-mean), and the [KL divergence as its rate](chernoff-bound.llms.md#thm-chernoff-kl) for a share of successes
-- [Almost sure convergence](almost-sure-convergence.llms.md): a [stronger kind of convergence](almost-sure-convergence.llms.md#def-almost-sure-convergence), and the [first Borel-Cantelli lemma](almost-sure-convergence.llms.md#thm-borel-cantelli)
+- [Almost sure convergence](almost-sure-convergence.llms.md): the [first Borel-Cantelli lemma](almost-sure-convergence.llms.md#thm-borel-cantelli), and the [strong law of large numbers](almost-sure-convergence.llms.md#thm-strong-law-bounded)
+- [Markov chains in the long run](markov-long-run.llms.md): the [approach to the stationary distribution](markov-long-run.llms.md#cor-markov-limit), and the [share of time at each value](markov-long-run.llms.md#cor-markov-share)
 - [The delta method](delta-method.llms.md): the [limit in distribution](limit-theorems.llms.md#def-convergence-in-distribution) of a function of an estimate
 
 Most of this material should be review from an introductory probability or mathematical statistics course (e.g., UC Davis’s Epi 202). These notes began as the probability chapter of the Morrison Lab’s [*Regression Models for Epidemiology*](https://morrison-lab.github.io/rme/), which applies them to regression and survival models (see [Additional resources](#sec-additional-resources)).
