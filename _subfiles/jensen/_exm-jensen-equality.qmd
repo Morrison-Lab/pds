@@ -1,0 +1,17 @@
+::: {#exm-jensen-equality}
+#### The mean fuel use must be larger when the cars differ
+
+<!-- check-literal-math-letters: ignore-file: X is the fuel economy of a random car, and g turns it into fuel used -->
+<!-- no-figure: the example is an argument from two facts, with no computed quantity to plot -->
+
+In @exm-jensen-expectation-auto, the mean fuel used is larger than the fuel used at the mean economy.
+@thm-jensen-equality says so without computing either number.
+The [function](@mcs:def-function) $g(x) = \frac{100}{x}$ is [strictly convex](@mds:def-strictly-convex) on the positive numbers,
+and the cars do not all have the same fuel economy.
+So $X$ is not constant,
+and the two sides are not equal.
+
+If every car had the same economy of $25$ miles per gallon,
+then both sides would be $\frac{100}{25} = 4$ gallons.
+
+:::
